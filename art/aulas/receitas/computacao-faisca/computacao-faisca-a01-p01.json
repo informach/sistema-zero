@@ -15,9 +15,71 @@
       "y": 331,
       "escala": 0.9,
       "de": "a Debinha"
+    },
+    {
+      "id": "zappy",
+      "x": 1640,
+      "y": 120,
+      "escala": 0.75,
+      "de": "Comigo está",
+      "ate": "Vamos começar"
     }
   ],
   "pecas": [
+    {
+      "id": "curso-fila-0",
+      "arte": "flor",
+      "x": 415,
+      "y": 300,
+      "escala": 1,
+      "de": "você vai descobrir",
+      "ate": "Vamos começar"
+    },
+    {
+      "id": "curso-fila-1",
+      "arte": "abelha",
+      "x": 601,
+      "y": 300,
+      "escala": 1,
+      "de": "você vai descobrir",
+      "ate": "Vamos começar"
+    },
+    {
+      "id": "curso-fila-2",
+      "arte": "vazio",
+      "x": 787,
+      "y": 300,
+      "escala": 1,
+      "de": "você vai descobrir",
+      "ate": "Vamos começar"
+    },
+    {
+      "id": "curso-abelha",
+      "arte": "abelha",
+      "x": 620,
+      "y": 480,
+      "escala": 1,
+      "de": "levar uma abelha",
+      "ate": "Vamos começar",
+      "mover": [
+        {
+          "em": "até a flor",
+          "x": 980,
+          "y": 480,
+          "duracao": 0.9,
+          "arco": 60
+        }
+      ]
+    },
+    {
+      "id": "curso-flor",
+      "arte": "flor",
+      "x": 1160,
+      "y": 480,
+      "escala": 1,
+      "de": "levar uma abelha",
+      "ate": "Vamos começar"
+    },
     {
       "id": "casa-0",
       "arte": "flor",
@@ -37,7 +99,10 @@
       "arte": "abelha",
       "x": 601,
       "y": 300,
-      "de": "uma abelha",
+      "de": {
+        "fala": "uma abelha",
+        "vez": 2
+      },
       "pulsar": [
         {
           "fala": "mãos",
@@ -115,6 +180,12 @@
       "em": 0.3,
       "pose": "aceno",
       "segundos": 1.1
+    },
+    {
+      "ator": "helena",
+      "em": "Comigo está",
+      "pose": "apresentar",
+      "segundos": 2
     },
     {
       "ator": "helena",
@@ -253,6 +324,13 @@
     {
       "acao": "Representar a segunda figura com um gesto",
       "ilustracao": "casa-1"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Eu também quero aprender a dar instruções!",
+      "tomada": "fala-zappy-computacao-1-abertura"
     }
   ]
 }

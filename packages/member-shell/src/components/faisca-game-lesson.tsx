@@ -19,6 +19,24 @@ import { cn } from '../lib/cn'
 import { FaiscaGameStage } from './activity-library/games/faisca-game-stage'
 import { ZappyOuvirButton } from './zappy-ouvir-button'
 
+/** As mecânicas das aulas da Faísca: a criança ainda não lê, então a tela só mostra o que serve a ela. */
+const DA_FAISCA: ReadonlySet<string> = new Set([
+  'aula_computacao',
+  'aula_financas',
+  'aula_lugares',
+  'aula_chegou',
+  'aula_iguais',
+  'aula_bloco',
+  'aula_gira',
+  'aula_passos',
+  'aula_montar',
+  'aula_fitas',
+  'aula_semente',
+  'aula_pistas',
+  'aula_sacola',
+  'aula_pares',
+])
+
 /** O estado guardado do momento, ou o do começo (resposta antiga ou de outra mecânica: recomeça). */
 function estadoDo(
   activity: PublicFaiscaGameActivity,
@@ -105,8 +123,9 @@ export function FaiscaGameMomentos({
   if (!momento) return null
   const narrativas = activity.momentos.flatMap((m) => {
     const c = m.interaction.config
-    return c.mechanic === 'aula_computacao' ||
-      c.mechanic === 'aula_exp_computacao' ||
+    // Na Faísca não há "ler a história": é a fala do vídeo que ela acabou de ver, em texto. Quem
+    // quer lembrar toca em Rever, que fala a frase-chave.
+    return c.mechanic === 'aula_exp_computacao' ||
       c.mechanic === 'aula_rl_computacao' ||
       c.mechanic === 'aula_vs_computacao' ||
       c.mechanic === 'aula_aq_computacao' ||
@@ -161,6 +180,8 @@ export function FaiscaGameMomentos({
   }
   const momentoFeito = (i: number) =>
     i < index || (i === index && passou) || Boolean(result?.passed)
+
+  const daFaisca = DA_FAISCA.has(momento.interaction.config.mechanic)
 
   return (
     <div className="sz-faisca-faca space-y-4" data-momento={momento.key}>
@@ -243,7 +264,7 @@ export function FaiscaGameMomentos({
             </strong>
             {momento.rever.replace(/^\s*No vídeo:\s*/i, '')}
           </span>
-          <ZappyOuvirButton textos={[momento.rever]} compacto />
+          <ZappyOuvirButton textos={[momento.rever]} compacto falarAoAbrir={daFaisca} />
         </div>
       ) : null}
       <FaiscaGameStage

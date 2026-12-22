@@ -37,6 +37,13 @@ import {
  */
 
 const momento = z.union([z.literal(1), z.literal(2)])
+/**
+ * `semAntecipar: true` (guardar, trocas e produtos; o Arquiteto liga, revisão de 22/12/2026): as
+ * falas fixas não dizem o número de uma lacuna ainda vazia nem a conta que dá esse número (o produto
+ * das caixas cheias antes da sobra, a sobra na caixa a mais, as fichas de uma coluna, o corte
+ * certo); dizem o que conferir. Ausente = como antes.
+ */
+const semAntecipar = z.literal(true)
 /** Quantos algarismos cada lacuna do registro mostra, na ordem em que o teclado as abre. */
 const klacunas = z.array(xint(1, 5)).min(1).max(8).readonly()
 /** O teclado aceita pelo menos 2 algarismos (o erro “11” numa lacuna de um algarismo). */
@@ -447,6 +454,7 @@ const guardarConfig = z
     cabe: xint(2, 6),
     caixas: xint(2, 9),
     lacunas: klacunas,
+    semAntecipar: semAntecipar.optional(),
     ...KIT_CONFIG,
     card: card.optional(),
   })
@@ -567,7 +575,9 @@ function avaliaGuardar(
     if (conferido.tipo === 'errado') return conferido.avaliacao
     if (conferido.tipo === 'falta')
       return xnotYet(
-        `${q} caixas cheias: ${q} × ${cabe} = ${q * cabe}. Quantas peças sobraram? Escreva no registro.`,
+        config.semAntecipar
+          ? 'Não cabe mais nenhuma caixa cheia. Quantas peças sobraram? Escreva no registro.'
+          : `${q} caixas cheias: ${q} × ${cabe} = ${q * cabe}. Quantas peças sobraram? Escreva no registro.`,
         `${q} cheias; falta a sobra.`,
         ['etapa-2'],
       )
@@ -612,7 +622,14 @@ function avaliaGuardar(
         ? [`caixa-${vazia}`]
         : []
   if (!comSobra && pilha === 0 && resposta === certo - 1)
-    return errou(`A caixa com as ${sobra} da sobra também conta.`, ultima, resposta, mostra)
+    return errou(
+      config.semAntecipar
+        ? 'A caixa da sobra também conta.'
+        : `A caixa com as ${sobra} da sobra também conta.`,
+      ultima,
+      resposta,
+      mostra,
+    )
   const conferido = kConfereRegistro(solution.registro, play.registro, {
     desde: ultima,
     extras: mostra,
@@ -637,6 +654,7 @@ const trocasConfig = z
     a: xint(1000, 9999),
     b: xint(1, 9999),
     lacunas: klacunas,
+    semAntecipar: semAntecipar.optional(),
     ...KIT_CONFIG,
     card: card.optional(),
   })
@@ -767,12 +785,22 @@ function avaliaColunas(
       ])
     if (v === certoDe(solution.registro, i)) continue
     if ((play.trocas[c] ?? 0) > 0 && v === topo + 1 - tira)
-      return errou(`Depois de trocar, a ordem fica com uma a menos: são ${topo}.`, i, v, [
-        `ordem-${c}`,
-      ])
-    return errou(`Confira no quadro: são ${topo} ${K4_ORDENS[c]}; tire ${tira}.`, i, v, [
-      `ordem-${c}`,
-    ])
+      return errou(
+        config.semAntecipar
+          ? 'Depois de trocar, a ordem fica com uma a menos. Conte as fichas dela no quadro.'
+          : `Depois de trocar, a ordem fica com uma a menos: são ${topo}.`,
+        i,
+        v,
+        [`ordem-${c}`],
+      )
+    return errou(
+      config.semAntecipar
+        ? `Confira no quadro quantas fichas há ${c === 0 ? 'nos' : 'nas'} ${K4_ORDENS[c]} agora e tire as da conta de baixo.`
+        : `Confira no quadro: são ${topo} ${K4_ORDENS[c]}; tire ${tira}.`,
+      i,
+      v,
+      [`ordem-${c}`],
+    )
   }
   const res = config.a - config.b
   const conferido = kConfereRegistro(solution.registro, play.registro, { desde: 4 })
@@ -846,6 +874,7 @@ const produtosConfig = z
       .readonly()
       .optional(),
     lacunas: klacunas,
+    semAntecipar: semAntecipar.optional(),
     ...KIT_CONFIG,
     card: card.optional(),
   })
@@ -988,7 +1017,7 @@ function avaliaProdutos(
     if (toque === null || toque === k4CorteCerto(lado, cortes)) continue
     const [d, u] = k4Partes(lado)
     return xnotYet(
-      config.momento === 1
+      config.momento === 1 && !config.semAntecipar
         ? `Corte em dezenas e unidades: ${d} e ${u}.`
         : `Corte em dezenas e unidades: quantas dezenas inteiras cabem no ${lado}?`,
       `Corte ${toque + 1} no lado ${lado}.`,

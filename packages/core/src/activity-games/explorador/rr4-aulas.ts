@@ -1,4 +1,4 @@
-import { AULAS_ARQUITETO } from '../aulas-arquiteto'
+import { AULAS_ARQUITETO_BASE } from '../aulas-arquiteto'
 import { AULAS_VISIONARIO } from '../aulas-visionario'
 import type { AulaFaiscaMomento, AulasFaiscaDoGrupo } from './aulas-tipos'
 import { momentoDe, type PassoRea, realizador, temaRealizador } from './rr-comum'
@@ -342,7 +342,7 @@ export const RR4_AULAS: AulasFaiscaDoGrupo = {
     },
   ]),
   // R57 ← A31 · Triângulos no polígono: 9 lados → 7 triângulos, 1260°; 7 lados → 900°.
-  57: par(57, AULAS_ARQUITETO, 31, [
+  57: par(57, AULAS_ARQUITETO_BASE, 31, [
     {
       prever: {
         perg: 'De um canto do polígono de 9 lados saem quantos triângulos?',
@@ -749,7 +749,7 @@ export const RR4_AULAS: AulasFaiscaDoGrupo = {
     },
   ]),
   // R62 ← A23 · O lado do quadrado: 144 → lado 12; 196 → 14.
-  62: par(62, AULAS_ARQUITETO, 23, [
+  62: par(62, AULAS_ARQUITETO_BASE, 23, [
     {
       prever: {
         perg: 'Um quadrado com 144 quadradinhos. O lado vai ficar entre 10 e 15?',

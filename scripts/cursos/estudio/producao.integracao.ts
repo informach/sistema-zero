@@ -6,7 +6,7 @@ import { pathToFileURL } from 'node:url'
 import { EDISVG_APP } from '../lib/edisvg'
 import { read, sha, work } from './kit'
 import { paths, published } from './producao'
-import { catalog, inspect, recipe } from './receita'
+import { available, catalog, inspect, recipe } from './receita'
 import { reconcile } from './reconciliar'
 
 const load = (s: string) => import(pathToFileURL(join(EDISVG_APP, s + '.ts')).href)
@@ -90,7 +90,8 @@ test.skipIf(!base)('Preserva a boca e os braços ao remontar com outra posição
     for (const [k, t] of before) expect(after.get(k)).toEqual(t)
   }
 })
-test.skipIf(!base)('Entrega portável, uma voz e um arquivo por clipe', () => {
+// O filme só existe com a narração do texto atual: roteiro novo ainda sem voz pula a entrega.
+test.skipIf(!base || !available(clip))('Entrega portável, uma voz e um arquivo por clipe', () => {
   const dir = published(clip)
   if (!dir) throw Error('Execute lote computacao-faisca 1')
   const proj = JSON.parse(read(join(dir, clip.c.clipe + '.ediaula')))

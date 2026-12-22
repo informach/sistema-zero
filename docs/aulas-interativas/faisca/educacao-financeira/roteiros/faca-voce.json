@@ -173,8 +173,8 @@
     "casos": [
       {
         "cena": "valor",
-        "prompt": "O cartão valia cinco. Em que caminho passou a valer menos?",
-        "depois": "E em que caminho o cartão passou a valer mais?",
+        "prompt": "O cartão valia cinco. Onde ele passou a valer menos?",
+        "depois": "E onde o cartão passou a valer mais?",
         "rever": "Um caminho foi de cinco para quatro. O outro, de cinco para seis.",
         "hints": [
           "Compare cada grupo com as cinco fichas do começo.",

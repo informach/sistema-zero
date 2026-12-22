@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: O que importa nesta escolha?\n\nComparar necessidades, desejos, contexto e influência da publicidade sem moralizar o consumo.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a02-p01"
+      "plannedVideo": "Título: O que importa nesta escolha?\n\nSeparar necessidade de uso, preferência e pressão comercial numa escolha de compra e reconhecer que a necessidade depende da situação.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a02-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Entradas, saídas e saldo\n\nOrganizar receitas e despesas do mesmo período e calcular ou representar o saldo.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a02-p02"
+      "plannedVideo": "Título: Entradas, saídas e saldo\n\nCalcular o resultado de um mês com as entradas e saídas do mesmo período, somar o saldo inicial para achar o saldo final e deixar fora o dinheiro prometido.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a02-p02"
     },
     {
       "key": "faca-voce",
@@ -32,9 +32,9 @@
                 "kind": "faisca_game",
                 "prompt": "Relacione cada fato ao seu papel.",
                 "hints": [
-                  "Compare a tarefa que fica bloqueada com a vantagem estética.",
-                  "Pergunte se gravar exige ter a propriedade do cabo.",
-                  "Compare a tarefa urgente com a necessidade de ser dono do equipamento."
+                  "Pergunte de cada fato: o que acontece com a gravação de hoje se ele não for atendido?",
+                  "Com o cabo emprestado, o que ainda impede a gravação de hoje?",
+                  "Volte ao objetivo de hoje: do que L precisa para gravar?"
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
@@ -72,9 +72,9 @@
                   "fim": 1,
                   "previsao": 1,
                   "revisao": 0,
-                  "variacao": "Teste a mudança. Pergunte se gravar exige ter a propriedade do cabo.",
-                  "ajuste": "Confira o quadro. Compare a tarefa que fica bloqueada com a vantagem estética.",
-                  "tente": "Compare a tarefa urgente com a necessidade de ser dono do equipamento.",
+                  "variacao": "Teste a mudança. Com o cabo emprestado, o que ainda impede a gravação de hoje?",
+                  "ajuste": "Confira o quadro. Pergunte de cada fato: o que acontece com a gravação de hoje se ele não for atendido?",
+                  "tente": "Volte ao objetivo de hoje: do que L precisa para gravar?",
                   "explanation": "A urgência era conseguir gravar. O empréstimo atende à necessidade sem tornar errada uma compra futura por preferência."
                 }
               }
@@ -88,9 +88,9 @@
                 "kind": "faisca_game",
                 "prompt": "Reconstrua o fechamento de caixa.",
                 "hints": [
-                  "Marque o que entrou ou saiu. Mantenha a promessa fora do caixa.",
-                  "Retire o apoio e mantenha os R$ 80 iniciais.",
-                  "Separe o saldo que veio de março do resultado gerado em abril."
+                  "Confira de cada linha: o dinheiro já entrou ou saiu do caixa?",
+                  "Sem o apoio, refaça o resultado de abril. O saldo final usa só ele?",
+                  "Compare as duas contas: o que abril gerou e o que havia no caixa no fim."
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
@@ -129,9 +129,9 @@
                   "fim": 0,
                   "previsao": 2,
                   "revisao": 1,
-                  "variacao": "Teste a mudança. Retire o apoio e mantenha os R$ 80 iniciais.",
-                  "ajuste": "Confira o quadro. Marque o que entrou ou saiu. Mantenha a promessa fora do caixa.",
-                  "tente": "Separe o saldo que veio de março do resultado gerado em abril.",
+                  "variacao": "Teste a mudança. Sem o apoio, refaça o resultado de abril. O saldo final usa só ele?",
+                  "ajuste": "Confira o quadro. Confira de cada linha: o dinheiro já entrou ou saiu do caixa?",
+                  "tente": "Compare as duas contas: o que abril gerou e o que havia no caixa no fim.",
                   "explanation": "O primeiro fechamento dá R$ 120. Sem o apoio, o movimento mensal é de menos R$ 50. Ainda restam R$ 30 dos R$ 80 iniciais."
                 }
               }
@@ -145,7 +145,7 @@
     {
       "key": "parte-1",
       "title": "O que importa nesta escolha?",
-      "objective": "Comparar necessidades, desejos, contexto e influência da publicidade sem moralizar o consumo.",
+      "objective": "Separar necessidade de uso, preferência e pressão comercial numa escolha de compra e reconhecer que a necessidade depende da situação.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -159,7 +159,7 @@
     {
       "key": "parte-2",
       "title": "Entradas, saídas e saldo",
-      "objective": "Organizar receitas e despesas do mesmo período e calcular ou representar o saldo.",
+      "objective": "Calcular o resultado de um mês com as entradas e saídas do mesmo período, somar o saldo inicial para achar o saldo final e deixar fora o dinheiro prometido.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

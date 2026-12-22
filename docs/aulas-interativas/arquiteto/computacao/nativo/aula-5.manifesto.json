@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Dois estados\n\nConstruir um autômato e depurar transições com uma sequência de eventos.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a05-p01"
+      "plannedVideo": "Título: Estados e eventos\n\nConstruir um autômato e depurar transições com uma sequência de eventos.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a05-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Tempo esgotado\n\nConstruir um autômato e depurar transições com uma sequência de eventos.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a05-p02"
+      "plannedVideo": "Título: A seta que faltava\n\nConstruir um autômato e depurar transições com uma sequência de eventos.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a05-p02"
     },
     {
       "key": "faca-voce",
@@ -26,20 +26,20 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Começo • fechada. Teste • ingresso válido, passagem, nova passagem.",
+              "rever": "Numa máquina de estados, cada situação é um estado e só os eventos com seta mudam o estado; um evento sem seta naquele estado não muda nada, como o pulo do jogador diante do guarda do jogo da Debinha.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra com ingresso válido e feche após a passagem.",
+                "prompt": "Programe a catraca para que cada ingresso válido deixe passar uma pessoa só.",
                 "hints": [
-                  "Sem abrir, ninguém consegue passar.",
-                  "Confira se o mesmo ingresso permite duas passagens."
+                  "Execute e conte as passagens. Quantas pessoas entraram com um ingresso só?",
+                  "Depois da primeira passagem, em que estado a catraca ficou? É o estado certo para quem chega sem ingresso?"
                 ],
                 "config": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "porta",
-                  "historia": "A catraca pode estar fechada ou aberta. Um ingresso válido abre a passagem. Ao passar uma pessoa, a catraca fecha. Receber um evento inesperado não deve abrir uma passagem extra. Programe as mudanças e siga o histórico de estados.",
-                  "titulo": "Dois estados",
+                  "historia": "No jogo que a Debinha está programando, o guarda do castelo faz só duas coisas: ou patrulha, ou persegue. Cada situação é um estado. O que faz trocar de estado é um evento: se ele vê o jogador, passa a perseguir; se perde o jogador de vista, volta a patrulhar. No desenho, os estados viram caixas e os eventos viram setas entre elas. Um sistema assim se chama máquina de estados, ou autômato. Na versão antiga, quando o jogador pulava, o guarda saía correndo atrás dele. Começando em patrulha, o guarda vê o jogador, e o jogador pula. Em que estado o guarda termina? Aponte. Perseguindo: o pulo não tem seta. Então que seta a mais fazia o pulo mudar o guarda? Por que ela não deveria existir? Guarde essa ideia, porque daqui a pouco é você quem vai programar a catraca da feira.",
+                  "titulo": "Estados e eventos",
                   "quadro": "Começo • fechada. Teste • ingresso válido, passagem, nova passagem.",
                   "grupos": [
                     {
@@ -51,6 +51,7 @@
                       "opcoes": ["Fechar", "Manter aberta"]
                     }
                   ],
+                  "exemplo": [0, 1],
                   "previsao": {
                     "nome": "Quantas pessoas passam?",
                     "opcoes": ["0", "1", "2"]
@@ -69,21 +70,21 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "A passagem deve fechar se o tempo acabar. Teste • ingresso válido, fim do prazo, passagem.",
+              "rever": "Uma falha de máquina de estados costuma ser uma transição que falta: reproduza a sequência, veja em que estado o sistema fica e mude só a seta do evento esquecido, como o tempo sem uso no celular do Dedé.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Corrija a falha sem bloquear o ingresso válido.",
                 "hints": [
-                  "A entrada válida ainda precisa abrir.",
-                  "Qual evento vem imediatamente antes da passagem indevida?"
+                  "Execute a versão como está, sem mudar nada. Em que evento a catraca deveria ter mudado de estado?",
+                  "Das duas regras, qual foi usada no fim do prazo?"
                 ],
                 "config": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "evento",
-                  "historia": "Às vezes a pessoa valida o ingresso e desiste. Sem uma transição para o fim do prazo, a passagem fica aberta. Reproduza o erro. Mude só a regra que falhou e experimente uma passagem depois do prazo.",
-                  "titulo": "Tempo esgotado",
-                  "quadro": "A passagem deve fechar se o tempo acabar. Teste • ingresso válido, fim do prazo, passagem.",
+                  "historia": "O celular do Dedé tem dois estados: bloqueado e desbloqueado. A digital desbloqueia, e o botão do lado bloqueia. Só que ele tirou o bloqueio por tempo, deixou o celular na mesa do intervalo e, na volta, o papel de parede era uma foto da Debinha fazendo careta. Faltava uma transição: o evento tempo sem uso, saindo de desbloqueado. Para achar uma falha assim, primeiro reproduza a sequência; depois mude só a seta que faltou e teste de novo. Depois da digital e de cinco minutos sem uso, o celular do Dedé continua desbloqueado? Responda com o polegar. Continua, e qualquer pessoa mexe. Por que acrescentar só a seta do tempo, sem mexer na digital? E que teste mostra que a digital ainda funciona? Agora é a sua vez: programe a catraca e, depois, corrija a falha de quem valida o ingresso e desiste.",
+                  "titulo": "A seta que faltava",
+                  "quadro": "Relato da feira • alguém validou o ingresso e desistiu; depois do prazo, outra pessoa passou sem ingresso.",
                   "grupos": [
                     {
                       "nome": "Fechada + ingresso",
@@ -94,6 +95,7 @@
                       "opcoes": ["Fechar", "Manter aberta"]
                     }
                   ],
+                  "exemplo": [0, 1],
                   "previsao": {
                     "nome": "Na versão inicial, alguém passa após o prazo?",
                     "opcoes": ["Sim", "Não"]
@@ -117,7 +119,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Dois estados",
+      "title": "Estados e eventos",
       "objective": "Construir um autômato e depurar transições com uma sequência de eventos.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
@@ -131,7 +133,7 @@
     },
     {
       "key": "parte-2",
-      "title": "Tempo esgotado",
+      "title": "A seta que faltava",
       "objective": "Construir um autômato e depurar transições com uma sequência de eventos.",
       "intent": "explanation",
       "blockKeys": ["video-2"],

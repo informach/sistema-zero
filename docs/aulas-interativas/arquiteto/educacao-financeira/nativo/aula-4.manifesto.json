@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Uma parte de qual total?\n\nRelacionar fração, decimal e porcentagem e identificar a base de cálculo.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a04-p01"
+      "plannedVideo": "Título: Uma parte de qual total?\n\nReconhecer a fração como uma relação com o total e representar a mesma parte como fração, número decimal e porcentagem, uma representação por vez.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a04-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Desconto, aumento e nova base\n\nCalcular variações percentuais e verificar a base em mudanças sucessivas.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a04-p02"
+      "plannedVideo": "Título: Desconto, aumento e nova base\n\nCalcular um aumento e um desconto percentuais seguidos e explicar que a segunda porcentagem usa o preço novo como base.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a04-p02"
     },
     {
       "key": "faca-voce",
@@ -32,9 +32,9 @@
                 "kind": "faisca_game",
                 "prompt": "Converta a fração e distribua o orçamento.",
                 "hints": [
-                  "Divida o total por oito, tome três partes e reserve as outras cinco.",
-                  "A mesma fração passa a incidir sobre R$ 512.",
-                  "Se o total perde um quinto, observe o que acontece com cada uma das oito partes."
+                  "Quanto vale uma das oito partes? Para a porcentagem, pense em quanto seria em cada cem.",
+                  "Primeiro ache o novo total. A fração do som continua a mesma?",
+                  "Compare a parte do som antes e depois: em que proporção ela mudou?"
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
@@ -72,9 +72,9 @@
                   "fim": 1,
                   "previsao": 0,
                   "revisao": 1,
-                  "variacao": "Teste a mudança. A mesma fração passa a incidir sobre R$ 512.",
-                  "ajuste": "Confira o quadro. Divida o total por oito, tome três partes e reserve as outras cinco.",
-                  "tente": "Se o total perde um quinto, observe o que acontece com cada uma das oito partes.",
+                  "variacao": "Teste a mudança. Primeiro ache o novo total. A fração do som continua a mesma?",
+                  "ajuste": "Confira o quadro. Quanto vale uma das oito partes? Para a porcentagem, pense em quanto seria em cada cem.",
+                  "tente": "Compare a parte do som antes e depois: em que proporção ela mudou?",
                   "explanation": "Três oitavos equivalem a 37,5%. A quantia cai de R$ 240 para R$ 192, pois o total e a parte variam na mesma proporção."
                 }
               }
@@ -88,8 +88,8 @@
                 "kind": "faisca_game",
                 "prompt": "Reconstrua a mudança de base.",
                 "hints": [
-                  "Calcule o desconto sobre o preço aumentado.",
-                  "Compare R$ 120 com o valor depois do aumento.",
+                  "Antes de calcular o desconto, confira qual preço está na etiqueta naquele momento.",
+                  "Faça a conta dos 20% sobre a etiqueta que está valendo e compare com o preço do começo.",
                   "Pergunte de qual preço os R$ 120 precisam ser retirados."
                 ],
                 "config": {
@@ -128,8 +128,8 @@
                   "fim": 1,
                   "previsao": 2,
                   "revisao": 2,
-                  "variacao": "Teste a mudança. Compare R$ 120 com o valor depois do aumento.",
-                  "ajuste": "Confira o quadro. Calcule o desconto sobre o preço aumentado.",
+                  "variacao": "Teste a mudança. Faça a conta dos 20% sobre a etiqueta que está valendo e compare com o preço do começo.",
+                  "ajuste": "Confira o quadro. Antes de calcular o desconto, confira qual preço está na etiqueta naquele momento.",
                   "tente": "Pergunte de qual preço os R$ 120 precisam ser retirados.",
                   "explanation": "O aumento levou a R$ 600. O desconto de 25% tirou R$ 150. Para voltar a R$ 480, basta retirar R$ 120, ou 20% da nova base."
                 }
@@ -144,7 +144,7 @@
     {
       "key": "parte-1",
       "title": "Uma parte de qual total?",
-      "objective": "Relacionar fração, decimal e porcentagem e identificar a base de cálculo.",
+      "objective": "Reconhecer a fração como uma relação com o total e representar a mesma parte como fração, número decimal e porcentagem, uma representação por vez.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -158,7 +158,7 @@
     {
       "key": "parte-2",
       "title": "Desconto, aumento e nova base",
-      "objective": "Calcular variações percentuais e verificar a base em mudanças sucessivas.",
+      "objective": "Calcular um aumento e um desconto percentuais seguidos e explicar que a segunda porcentagem usa o preço novo como base.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

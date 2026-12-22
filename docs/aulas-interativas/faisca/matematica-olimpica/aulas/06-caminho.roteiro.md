@@ -6,7 +6,7 @@
 
 **Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-06.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; toda criança ilustrada é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena e, nos clipes que o storyboard indica, dizem uma frase curta com a própria voz; toda criança ilustrada é um dos dois. O Zappy entra só nos clipes que o storyboard indica, com uma dúvida curta dita com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.
 
 **Pausas:** cada `[short pause]` depois de uma pergunta ou de um pedido de gesto é a vez da criança. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
@@ -28,12 +28,12 @@
 
 **Clipe:** `video-6-ideia`
 
-**Na tela:** No "A Debinha está jogando um jogo de trilha.", vista de cima do tabuleiro de trilha, com a casa do começo marcada e Debinha ao lado. No "ela tirou três no dado", o dado mostra três pintas. No "Até onde o pino vai?", pausa com o pino parado na casa do começo. No "a casa onde o pino está não conta", a casa do começo fica cinza e não ganha número. No "Um, dois, três.", o pino dá um pulo em arco a cada número, e cada casa de chegada ganha o seu número. No "Mostre com o dedo", pausa com o trajeto dos três pulos visível.
+**Na tela:** No "A Debinha está jogando um jogo de trilha.", vista de cima do tabuleiro de trilha, com a casa do começo marcada e Debinha ao lado. No "ela tirou três no dado", o dado mostra três pintas. No "Até onde o pino vai?", pausa com o pino parado na casa do começo. No "Posso contar a casa do começo?", o Zappy aparece fora do tabuleiro e faz a pergunta. No "a casa onde o pino está não conta", a casa do começo fica cinza e não ganha número. No "Um, dois, três.", o pino dá um pulo em arco a cada número, e cada casa de chegada ganha o seu número. No "Mostre com o dedo", pausa com o trajeto dos três pulos visível.
 
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] A Debinha está jogando um jogo de trilha. O pino dela está na casa do começo, e ela tirou três no dado. [curious] Até onde o pino vai? [short pause] [engaging, energetic, conversational voice] Repare: a casa onde o pino está não conta. Ela é o começo, e ali ainda não teve nenhum passo. Cada pulo para a casa vizinha é um passo. [confident, clear, unhurried voice] Um, dois, três. [pleased, lively voice] Olha só onde o pino parou: três pulos, três passos. [upbeat, encouraging voice] Mostre com o dedo: pule de casa em casa e conte junto, um, dois, três. [short pause] Agora clique em Próxima parte.
+[upbeat, welcoming voice] A Debinha está jogando um jogo de trilha. O pino dela está na casa do começo, e ela tirou três no dado. [curious] Até onde o pino vai? [short pause] [curious] Posso contar a casa do começo? [engaging, energetic, conversational voice] Repare, Zappy: a casa onde o pino está não conta. Ela é o começo, e ali ainda não teve nenhum passo. Cada pulo para a casa vizinha é um passo. [confident, clear, unhurried voice] Um, dois, três. [pleased, lively voice] Olha só onde o pino parou: três pulos, três passos. [upbeat, encouraging voice] Mostre com o dedo: pule de casa em casa e conte junto, um, dois, três. [short pause] Agora toque em Próxima parte.
 ```
 
 ## Parte 2 · Pedra por pedra
@@ -45,7 +45,7 @@
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] No jardim, tem uma fila de pedras, e a Debinha está na primeira, a pedra do começo. Ela vai avançar pulando de pedra em pedra. Para não se perder, dá para pular com o dedo e contar cada pulo. Onde o último pulo para, é ali que ela chega. [upbeat, encouraging voice] Agora é a sua vez. A Debinha vai avançar dois espaços. [curious] Até onde ela chega? Mostre com o dedo. [short pause] Para descobrir, clique em Próxima parte.
+[engaging, energetic, conversational voice] No jardim, tem uma fila de pedras, e a Debinha está na primeira, a pedra do começo. Ela vai avançar pulando de pedra em pedra. Para não se perder, dá para pular com o dedo e contar cada pulo. Onde o último pulo para, é ali que ela chega. [upbeat, encouraging voice] Agora é a sua vez. A Debinha vai avançar dois espaços. [curious] Até onde ela chega? Mostre com o dedo. [short pause] Para descobrir, toque em Próxima parte.
 ```
 
 ## Faça você

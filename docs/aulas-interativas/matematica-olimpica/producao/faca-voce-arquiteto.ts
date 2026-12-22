@@ -7,9 +7,11 @@
  * `verificacao` e a seção `revisao` (a da pergunta, se ainda existirem) e põe o bloco interativo
  * `faca-voce` (o jogo com os dois momentos do catálogo `AULAS_ARQUITETO` do core, com a previsão e a
  * revisão da solução de um colega) com a sua seção (intenção de aplicação, concluída pelo jogo).
- * Nas aulas 1 a 22 a seção entra antes do vídeo 7 (`conferir`, o erro comum que fecha a aula); nas
- * aulas 23 a 38, que têm dois vídeos, depois do vídeo 2. O rascunho que já tinha a pergunta a
- * aposenta por `retireBlockKeys`. As aulas 3, 8, 21 e 22, que não tinham pergunta, ganham só a seção.
+ * Nas aulas 1 a 22 a seção entra antes do vídeo 3 (`conferir`, a revisão com critério que fecha a
+ * aula); nas aulas 23 a 38, que têm dois vídeos, depois do vídeo 2. O rascunho que já tinha a
+ * pergunta a aposenta por `retireBlockKeys`, e as outras aposentadorias do gerador continuam (os
+ * vídeos 3 a 6 das aulas 1 a 22, que saíram na revisão de 22/12/2026). As aulas 3, 8, 21 e 22, que
+ * não tinham pergunta, ganham só a seção.
  *
  *   bun docs/aulas-interativas/matematica-olimpica/producao/faca-voce-arquiteto.ts          (escreve)
  *   bun docs/aulas-interativas/matematica-olimpica/producao/faca-voce-arquiteto.ts --check  (confere)
@@ -25,7 +27,7 @@ import { isLearningManifest } from '../../../../packages/core/src/learning'
 const AULAS = resolve(import.meta.dir, '../../arquiteto/matematica-olimpica/aulas')
 const BLOCO = 'faca-voce'
 const PERGUNTA_ANTIGA = 'verificacao'
-/** A seção do vídeo 7 (aulas 1 a 22): o "Faça você" vem logo antes dela. */
+/** A seção do vídeo 3 (aulas 1 a 22): o "Faça você" vem logo antes dela. */
 const FECHAMENTO = 'conferir'
 
 type Bloco = { key: string; [campo: string]: unknown }
@@ -95,12 +97,18 @@ export function comFacaVoceArquiteto(manifesto: Manifesto, numero: number): Mani
   }
   const blocks = inserir(blocosAntes, bloco, (b) => Boolean(fechamento?.blockKeys.includes(b.key)))
   const sections = inserir(secoesAntes, secao, (s) => s.key === FECHAMENTO)
-  const { retireBlockKeys: _antigo, ...resto } = manifesto
+  // As outras aposentadorias (os vídeos 3 a 6 das aulas 1 a 22, que saíram na revisão de 22/12/2026)
+  // vêm do gerador e continuam, depois da pergunta antiga.
+  const { retireBlockKeys: antigas = [], ...resto } = manifesto
+  const retirar = [
+    ...(tinhaPergunta ? [PERGUNTA_ANTIGA] : []),
+    ...antigas.filter((chave) => chave !== PERGUNTA_ANTIGA),
+  ]
   return {
     ...resto,
     blocks,
     sections,
-    ...(tinhaPergunta ? { retireBlockKeys: [PERGUNTA_ANTIGA] } : {}),
+    ...(retirar.length ? { retireBlockKeys: retirar } : {}),
   }
 }
 

@@ -17,7 +17,7 @@ A identidade está no rosto, no cabelo e nos óculos, mais uma cor-assinatura. A
 - **Dedé** (cabelo preto, óculos pretos; azul-marinho e tênis vermelho): camiseta com estrela aos 6, camisa vermelha aberta aos 11, moletom com capuz aos 13, jaqueta verde-oliva aos 16. Adulto, **André**: camisa azul-marinho por dentro da calça preta, com cinto.
 - **Debinha** (cabelo castanho ondulado com franja, óculos magenta; rosa): vestido de gola clara com legging aos 6, jaqueta jeans com saia aos 11, cardigã com jeans aos 13, blazer aos 16. Adulta, **Débora**: camisa rosa por dentro da calça azul-marinho, com cinto fino.
 - **Família atual em Pensar também se treina** — Helena narra como mãe de Debinha (8) e Dedé (12). Júlio participa do jantar. Dedé usa a versão Inventor. Nas citações diretas, articular somente o rosto do filho que está falando.
-- **Zappy:** arte oficial, sem redesenho.
+- **Zappy:** arte oficial, sem redesenho. Quando e como ele entra em cena está em [STORYBOARD-EDISVG.md](STORYBOARD-EDISVG.md).
 
 Fontes vetoriais: [prototipos.json](../../../art/aulas/flat-2d/prototipos.json). Comparação com o acervo: [revisao-visual.html](revisao-visual.html).
 

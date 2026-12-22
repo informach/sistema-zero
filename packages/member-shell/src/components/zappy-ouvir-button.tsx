@@ -17,6 +17,7 @@ export function ZappyOuvirButton({
   rotulo = 'Ouvir',
   textoLivre = false,
   compacto = false,
+  falarAoAbrir = false,
   className,
   style,
 }: {
@@ -39,6 +40,8 @@ export function ZappyOuvirButton({
    * o leitor de tela, que já lê o `rotulo`.
    */
   compacto?: boolean
+  /** Fala assim que aparece: quem o abriu já pediu para ouvir (o "Rever" da Faísca). */
+  falarAoAbrir?: boolean
   className?: string
   /** Medidas que o host calcula (o alvo de 56 px do Explorador dentro do palco que encolhe). */
   style?: CSSProperties
@@ -51,8 +54,25 @@ export function ZappyOuvirButton({
     !voz.hospedada &&
     (Boolean(audioUrl) ||
       filaDeVoz(roteiros ?? textos.map((t) => roteiroDoZappy(t)), vozes) !== null)
-  if (!temArquivo && !voz.temVoz) return null
+  // `temVoz` só fica pronto depois da montagem, então a fala espera por ele, uma vez só. Tudo
+  // acontece logo depois do clique que abriu a caixa: o navegador não barra o áudio.
+  const pronto = temArquivo || voz.temVoz
+  const falarRef = useRef<() => void>(() => {})
+  const jaFalou = useRef(false)
+  useEffect(() => {
+    if (!falarAoAbrir || !pronto || jaFalou.current) return
+    jaFalou.current = true
+    falarRef.current()
+  }, [falarAoAbrir, pronto])
+  if (!pronto) return null
   const ocupado = carregando || voz.falando
+  const falar = () => {
+    // ⚠️ Sem `await`: o Safari do iOS só libera o áudio dentro do gesto (ver o balão).
+    void requestLessonMediaFocus(owner.current)
+    if (!voz.hospedada && audioUrl) voz.tocarArquivos([audioUrl])
+    else voz.falar(textos, vozes, roteiros, audioUrl)
+  }
+  falarRef.current = falar
   return (
     <Button
       type="button"
@@ -80,10 +100,7 @@ export function ZappyOuvirButton({
           parar()
           return
         }
-        // ⚠️ Sem `await`: o Safari do iOS só libera o áudio dentro do gesto (ver o balão).
-        void requestLessonMediaFocus(owner.current)
-        if (!voz.hospedada && audioUrl) voz.tocarArquivos([audioUrl])
-        else voz.falar(textos, vozes, roteiros, audioUrl)
+        falar()
       }}
     >
       {carregando ? (

@@ -2,15 +2,15 @@
   "version": 5,
   "courseSlug": "educacao-financeira-arquiteto",
   "lessonSlug": "educacao-financeira-arquiteto-aula-14",
-  "title": "Ler situações e continuar a preparação",
+  "title": "Ler com calma e conferir",
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Ofertas, pressão e proteção dos dados\n\nReconhecer custos ocultos, pressão comercial e pedidos de dados e comparar ofertas em simulação.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a14-p01"
+      "plannedVideo": "Título: Ofertas, pressão e proteção dos dados\n\nComparar ofertas pelo total confirmado, com frete e só o desconto oficial, deixar fora a promessa que pede código e não compartilhar código nem senha.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a14-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Como pensar e conferir suas respostas\n\nIdentificar o que se pede, selecionar dados, verificar alternativas e planejar a revisão da prova.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a14-p02"
+      "plannedVideo": "Título: Como pensar e conferir suas respostas\n\nReescrever a pergunta com a unidade da resposta, separar os dados que ela pede, estimar e conferir o resultado por outro caminho.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a14-p02"
     },
     {
       "key": "faca-voce",
@@ -33,7 +33,7 @@
                 "prompt": "Reconstrua o custo confirmado de A.",
                 "hints": [
                   "Use preço, entrega e cupom verificável da mesma loja.",
-                  "Some produto e entrega sem o cupom. Ignore a promessa da mensagem.",
+                  "Sem o cupom, refaça o total de A e compare com o de B.",
                   "Considere o que alguém poderia fazer ao receber o código de acesso."
                 ],
                 "config": {
@@ -73,7 +73,7 @@
                   "fim": 1,
                   "previsao": 1,
                   "revisao": 2,
-                  "variacao": "Teste a mudança. Some produto e entrega sem o cupom. Ignore a promessa da mensagem.",
+                  "variacao": "Teste a mudança. Sem o cupom, refaça o total de A e compare com o de B.",
                   "ajuste": "Confira o quadro. Use preço, entrega e cupom verificável da mesma loja.",
                   "tente": "Considere o que alguém poderia fazer ao receber o código de acesso.",
                   "explanation": "Com o cupom, A custa R$ 244. Sem ele, sobe para R$ 274. B permanece em R$ 249. Um código de acesso não deve ser compartilhado para obter desconto."
@@ -89,9 +89,9 @@
                 "kind": "faisca_game",
                 "prompt": "Reconstrua o cálculo na unidade pedida.",
                 "hints": [
-                  "Divida o acréscimo pelo valor recebido no início.",
-                  "Distribua a taxa total igualmente pelos quatro meses no regime indicado.",
-                  "Parta da taxa mensal e reconstrua o pagamento ao fim dos quatro meses."
+                  "Quanto foi só de juros? Compare esse valor com o que foi emprestado.",
+                  "Em juros simples, os meses rendem igual. O que isso diz sobre a taxa de cada mês?",
+                  "Volte ao caso: a taxa que você achou leva de R$ 750 a R$ 840?"
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
@@ -129,9 +129,9 @@
                   "fim": 1,
                   "previsao": 1,
                   "revisao": 0,
-                  "variacao": "Teste a mudança. Distribua a taxa total igualmente pelos quatro meses no regime indicado.",
-                  "ajuste": "Confira o quadro. Divida o acréscimo pelo valor recebido no início.",
-                  "tente": "Parta da taxa mensal e reconstrua o pagamento ao fim dos quatro meses.",
+                  "variacao": "Teste a mudança. Em juros simples, os meses rendem igual. O que isso diz sobre a taxa de cada mês?",
+                  "ajuste": "Confira o quadro. Quanto foi só de juros? Compare esse valor com o que foi emprestado.",
+                  "tente": "Volte ao caso: a taxa que você achou leva de R$ 750 a R$ 840?",
                   "explanation": "R$ 90 equivalem a 12% do capital. A 3% simples por mês, cada mês acrescenta R$ 22,50 e os quatro levam a R$ 840. Em juros compostos a relação seria outra."
                 }
               }
@@ -145,7 +145,7 @@
     {
       "key": "parte-1",
       "title": "Ofertas, pressão e proteção dos dados",
-      "objective": "Reconhecer custos ocultos, pressão comercial e pedidos de dados e comparar ofertas em simulação.",
+      "objective": "Comparar ofertas pelo total confirmado, com frete e só o desconto oficial, deixar fora a promessa que pede código e não compartilhar código nem senha.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -159,7 +159,7 @@
     {
       "key": "parte-2",
       "title": "Como pensar e conferir suas respostas",
-      "objective": "Identificar o que se pede, selecionar dados, verificar alternativas e planejar a revisão da prova.",
+      "objective": "Reescrever a pergunta com a unidade da resposta, separar os dados que ela pede, estimar e conferir o resultado por outro caminho.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

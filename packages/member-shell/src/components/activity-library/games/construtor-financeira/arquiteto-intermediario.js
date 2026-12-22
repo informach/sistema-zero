@@ -1995,7 +1995,8 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     if (m.kind === 'link') {
       const index = marks.find((t) => t.startsWith('bilhete-'))
       const i = index ? Number(index.split('-')[1]) : Math.max(0, S.indexOf(-1))
-      return 'Bilhete ' + (i + 1) + ' · ' + m.rows[i][2] + '.'
+      // A descrição da ficha certa entregava o bilhete (revisão de 22/12/2026).
+      return 'Bilhete ' + (i + 1) + ' · De que ele fala? Compare com a descrição de cada ficha.'
     }
     if (phase === 'why') return msg === helpForReason() ? vocab[n][1] : helpForReason()
     return msg === m.h ? vocab[n][1] : m.h

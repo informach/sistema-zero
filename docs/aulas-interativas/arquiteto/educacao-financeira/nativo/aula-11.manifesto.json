@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Quem recebe o empréstimo?\n\nDistinguir títulos de bancos, cooperativas e empresas e separar dívida de participação societária.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a11-p01"
+      "plannedVideo": "Título: Quem recebe o empréstimo?\n\nSeguir o dinheiro até o emissor de cada papel e distinguir quem é credor, num título de dívida, de quem é sócio, numa ação.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a11-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Proteção tem cobertura e limite\n\nReconhecer o papel e os limites de garantias sem concluir risco zero.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a11-p02"
+      "plannedVideo": "Título: Proteção tem cobertura e limite\n\nReconhecer que o FGC cobre alguns produtos até um limite por pessoa em cada instituição ou grupo e aplicar esse limite a depósitos de um mesmo grupo.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a11-p02"
     },
     {
       "key": "faca-voce",
@@ -33,7 +33,7 @@
                 "prompt": "Associe os instrumentos de dívida aos emissores.",
                 "hints": [
                   "Diferencie credor de sócio mesmo quando o aplicativo é o mesmo.",
-                  "A troca elimina uma dívida da lista e acrescenta participação.",
+                  "Depois da troca, a debênture ainda existe? O que entrou no lugar dela?",
                   "Pergunte o que o titular recebe em troca do dinheiro em cada instrumento."
                 ],
                 "config": {
@@ -72,7 +72,7 @@
                   "fim": 1,
                   "previsao": 1,
                   "revisao": 2,
-                  "variacao": "Teste a mudança. A troca elimina uma dívida da lista e acrescenta participação.",
+                  "variacao": "Teste a mudança. Depois da troca, a debênture ainda existe? O que entrou no lugar dela?",
                   "ajuste": "Confira o quadro. Diferencie credor de sócio mesmo quando o aplicativo é o mesmo.",
                   "tente": "Pergunte o que o titular recebe em troca do dinheiro em cada instrumento.",
                   "explanation": "LCI e RDC continuam ligados a obrigações do banco e da cooperativa. As duas classes de ação são participações, com direitos que podem variar."
@@ -86,10 +86,10 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Aplique o limite uma vez ao grupo.",
+                "prompt": "Organize os valores diante do limite do FGC.",
                 "hints": [
-                  "Some antes de comparar com R$ 250 mil.",
-                  "Teste cada quantia separadamente contra o limite por grupo.",
+                  "Confira se os dois bancos são do mesmo grupo antes de aplicar o limite.",
+                  "Em grupos diferentes, cada depósito tem o seu limite? Compare.",
                   "Separe a instituição que vende o produto da regra que garante o depósito."
                 ],
                 "config": {
@@ -128,8 +128,8 @@
                   "fim": 0,
                   "previsao": 0,
                   "revisao": 1,
-                  "variacao": "Teste a mudança. Teste cada quantia separadamente contra o limite por grupo.",
-                  "ajuste": "Confira o quadro. Some antes de comparar com R$ 250 mil.",
+                  "variacao": "Teste a mudança. Em grupos diferentes, cada depósito tem o seu limite? Compare.",
+                  "ajuste": "Confira o quadro. Confira se os dois bancos são do mesmo grupo antes de aplicar o limite.",
                   "tente": "Separe a instituição que vende o produto da regra que garante o depósito.",
                   "explanation": "No primeiro caso, R$ 280 mil superam o limite em R$ 30 mil. No segundo, cada valor fica abaixo dele. Há outros critérios e limite global. Cooperativas têm regras próprias do FGCoop."
                 }
@@ -144,7 +144,7 @@
     {
       "key": "parte-1",
       "title": "Quem recebe o empréstimo?",
-      "objective": "Distinguir títulos de bancos, cooperativas e empresas e separar dívida de participação societária.",
+      "objective": "Seguir o dinheiro até o emissor de cada papel e distinguir quem é credor, num título de dívida, de quem é sócio, numa ação.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -158,7 +158,7 @@
     {
       "key": "parte-2",
       "title": "Proteção tem cobertura e limite",
-      "objective": "Reconhecer o papel e os limites de garantias sem concluir risco zero.",
+      "objective": "Reconhecer que o FGC cobre alguns produtos até um limite por pessoa em cada instituição ou grupo e aplicar esse limite a depósitos de um mesmo grupo.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

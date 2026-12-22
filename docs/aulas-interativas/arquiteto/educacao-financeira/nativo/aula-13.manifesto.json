@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Ganhar reais e ganhar poder de compra\n\nCalcular resultado bruto, líquido e real em um modelo explícito e reconhecer suas hipóteses.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a13-p01"
+      "plannedVideo": "Título: Ganhar reais e ganhar poder de compra\n\nDistinguir saldo bruto, líquido e real e verificar ganho de poder de compra comparando quantas cestas o saldo líquido compra antes e depois.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a13-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Comparar valores em datas diferentes\n\nOrganizar fluxos em linha do tempo e aplicar uma regra consistente para comparar datas.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a13-p02"
+      "plannedVideo": "Título: Comparar valores em datas diferentes\n\nLevar valores de datas diferentes a uma data comum, multiplicando pelo fator para avançar e dividindo para voltar, antes de comparar.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a13-p02"
     },
     {
       "key": "faca-voce",
@@ -30,9 +30,9 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Divida o fator do saldo líquido pelo fator dos preços e retire 1.",
+                "prompt": "Ligue cada número ao que ele mede.",
                 "hints": [
-                  "Compare R$ 550 com R$ 525. A base do ganho real é o preço novo da cesta.",
+                  "Primeiro, quanto sobrou depois dos custos? Depois compare esse crescimento com a alta da cesta.",
                   "Compare quantas cestas inteiras se compram no início e no fim.",
                   "Para obter um ganho real, pergunte quanto o saldo líquido compra aos preços novos."
                 ],
@@ -73,7 +73,7 @@
                   "previsao": 1,
                   "revisao": 0,
                   "variacao": "Teste a mudança. Compare quantas cestas inteiras se compram no início e no fim.",
-                  "ajuste": "Confira o quadro. Compare R$ 550 com R$ 525. A base do ganho real é o preço novo da cesta.",
+                  "ajuste": "Confira o quadro. Primeiro, quanto sobrou depois dos custos? Depois compare esse crescimento com a alta da cesta.",
                   "tente": "Para obter um ganho real, pergunte quanto o saldo líquido compra aos preços novos.",
                   "explanation": "O saldo líquido subiu 10%. A alta da cesta foi 5%. A razão entre os fatores dá cerca de 4,76% de ganho real. Com a cesta a R$ 550, o poder de compra fica igual."
                 }
@@ -88,9 +88,9 @@
                 "kind": "faisca_game",
                 "prompt": "Compare na mesma data. Arredonde para centavos.",
                 "hints": [
-                  "Para avançar um ano multiplique por 1,10. Para voltar divida pelo mesmo fator.",
-                  "Leve R$ 400 ao fim do ano com fator 1,15.",
-                  "Compare o que R$ 400 geram em cada taxa com o mesmo pagamento futuro."
+                  "Leve os dois valores para a mesma data antes de comparar. Onde R$ 400 chegam em um ano a 10%?",
+                  "Com a taxa nova, onde os R$ 400 chegam no fim do ano?",
+                  "Qual dos valores do quadro mudou quando a taxa mudou?"
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
@@ -132,9 +132,9 @@
                   "fim": 2,
                   "previsao": 2,
                   "revisao": 0,
-                  "variacao": "Teste a mudança. Leve R$ 400 ao fim do ano com fator 1,15.",
-                  "ajuste": "Confira o quadro. Para avançar um ano multiplique por 1,10. Para voltar divida pelo mesmo fator.",
-                  "tente": "Compare o que R$ 400 geram em cada taxa com o mesmo pagamento futuro.",
+                  "variacao": "Teste a mudança. Com a taxa nova, onde os R$ 400 chegam no fim do ano?",
+                  "ajuste": "Confira o quadro. Leve os dois valores para a mesma data antes de comparar. Onde R$ 400 chegam em um ano a 10%?",
+                  "tente": "Qual dos valores do quadro mudou quando a taxa mudou?",
                   "explanation": "Com 10%, os R$ 450 futuros equivalem a R$ 409,09 hoje. Com 15%, R$ 400 chegam a R$ 460. A conclusão depende da taxa e das condições assumidas."
                 }
               }
@@ -148,7 +148,7 @@
     {
       "key": "parte-1",
       "title": "Ganhar reais e ganhar poder de compra",
-      "objective": "Calcular resultado bruto, líquido e real em um modelo explícito e reconhecer suas hipóteses.",
+      "objective": "Distinguir saldo bruto, líquido e real e verificar ganho de poder de compra comparando quantas cestas o saldo líquido compra antes e depois.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -162,7 +162,7 @@
     {
       "key": "parte-2",
       "title": "Comparar valores em datas diferentes",
-      "objective": "Organizar fluxos em linha do tempo e aplicar uma regra consistente para comparar datas.",
+      "objective": "Levar valores de datas diferentes a uma data comum, multiplicando pelo fator para avançar e dividindo para voltar, antes de comparar.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

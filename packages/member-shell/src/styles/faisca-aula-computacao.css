@@ -236,6 +236,16 @@
     box-shadow: none;
     background: #f3f8ff;
   }
+  /* No álbum o desenho guardado vira miniatura: menor e com moldura. */
+  .pc-dupla[data-cena="cartao"][data-depois="true"] .pc-opcoes svg:not(.pc-erro) {
+    width: 72px;
+    height: 72px;
+    margin: 15px 0;
+    padding: 6px;
+    border: 3px solid #526894;
+    border-radius: 12px;
+    background: #fff;
+  }
   .pc-cenario[data-cena="cartao"][data-fim="true"] .pc-guardada .pc-fig {
     width: min(28cqw, 135px);
   }
@@ -369,6 +379,16 @@
     overflow: hidden;
     background: linear-gradient(#d7f4ff 76%, #b6ea99 76%);
   }
+  /* Dentro de casa: parede e piso, no lugar do gramado. */
+  .pc-cenario:is(
+    [data-cena="vento"],
+    [data-cena="cartao"],
+    [data-cena="selo"],
+    [data-cena="foto"],
+    [data-cena="aviso"]
+  ) {
+    background: linear-gradient(#fff3dc 74%, #f6dcae 74% 76%, #d9a56c 76%);
+  }
   .pc-cenario .pc-fig {
     width: min(27cqw, 152px);
   }
@@ -414,6 +434,29 @@
     justify-content: center;
     gap: 14px;
   }
+  .pc-ventilador {
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding: 10px;
+    margin-bottom: 34px;
+    border: 5px solid #182b4f;
+    border-radius: 50%;
+    background: #f4fbff;
+  }
+  .pc-ventilador::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    width: 62%;
+    height: 34px;
+    background: #5e9bff;
+    border: 5px solid #182b4f;
+    clip-path: polygon(38% 0, 62% 0, 62% 50%, 100% 50%, 100% 100%, 0 100%, 0 50%, 38% 50%);
+  }
+  .pc-ventilador .pc-fig {
+    width: min(20cqw, 112px);
+  }
   .pc-aparelho b {
     font-size: clamp(22px, 6cqw, 48px);
     color: #1760ae;
@@ -434,8 +477,8 @@
   }
   .pc-nao {
     position: absolute;
-    top: 6px;
-    left: 8px;
+    top: 14%;
+    left: 17%;
     background: white;
     border-radius: 24px;
     border: 3px solid #dc6755;
@@ -487,6 +530,48 @@
   @media (prefers-reduced-motion: reduce) {
     .pc-mapa > span {
       transition: none;
+    }
+  }
+  /* Com largura, o jardim fica de um lado e as setas do outro: o voo e o plano se veem juntos. */
+  @container (min-width: 640px) {
+    .pc-plano[data-voo="true"] {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      grid-template-rows: 1fr repeat(4, auto) 1fr;
+      column-gap: 28px;
+      align-items: center;
+    }
+    .pc-plano[data-voo="true"] > * {
+      grid-column: 2;
+    }
+    .pc-plano[data-voo="true"] > .pc-mapa {
+      grid-column: 1;
+      grid-row: 1 / -1;
+      width: 100%;
+      max-width: 520px;
+      aspect-ratio: 1.45;
+    }
+    .pc-plano[data-voo="true"] > .pc-passos {
+      grid-row: 2;
+    }
+    .pc-plano[data-voo="true"] > .pc-opcoes {
+      grid-row: 3;
+    }
+    .pc-plano[data-voo="true"] > .pc-nota {
+      grid-row: 4;
+    }
+    .pc-plano[data-voo="true"] > .pc-acoes {
+      grid-row: 5;
+    }
+    .pc-cenario {
+      min-height: 184px;
+      height: 184px;
+    }
+    .pc-cenario img {
+      height: 156px;
+    }
+    .pc-cenario .pc-fig {
+      width: 122px;
     }
   }
   @container (max-width: 340px) {

@@ -42,6 +42,12 @@ import { aulaContorno, aulaHora, aulaMesmoRetangulo, aulaRetangulos } from './x4
  */
 
 const momento = z.union([z.literal(1), z.literal(2)])
+/**
+ * `semAntecipar: true` (divisão; o Arquiteto liga, revisão de 22/12/2026): as falas fixas e a tela
+ * não dizem o número de uma lacuna ainda vazia (o contador mostra as etapas, não o total de grupos;
+ * a fala do registro não diz o que sobrou); dizem o que conferir. Ausente = como antes.
+ */
+const semAntecipar = z.literal(true)
 const soma = (values: readonly number[]) => values.reduce((total, value) => total + value, 0)
 const algarismos = (n: number) => String(n).length
 
@@ -137,6 +143,7 @@ const divisaoConfig = z
     divisor: xint(2, 9),
     /** 2 lacunas: os grupos e o resto; 1: só o resto. */
     lacunas: z.array(klacunaTela).min(1).max(2).readonly(),
+    semAntecipar: semAntecipar.optional(),
     ...KIT_CONFIG,
     /** As experiências das aulas não têm cartão A–E. */
     card: z.never().optional(),
@@ -266,7 +273,9 @@ const divisao = defineExplorador(
         const grupos = solution.registro[0]
         if (v === null)
           jogo = xnotYet(
-            `Sobram ${resta}. Agora o registro: quantos grupos de ${d} ao todo?`,
+            config.semAntecipar
+              ? `Não cabe mais nenhum grupo de ${d}. Agora o registro: some os grupos de cada etapa.`
+              : `Sobram ${resta}. Agora o registro: quantos grupos de ${d} ao todo?`,
             'Tirou todos; falta o registro.',
             ['etapa-3'],
           )
@@ -825,7 +834,8 @@ const retangulos = defineExplorador(
 
 // ── C25 · Triângulos dentro do polígono ──
 /**
- * Um polígono convexo de `lados` lados (5 a 12: o Inventor usa o pentágono, o hexágono e o dodecágono) com os
+ * Um polígono convexo de `lados` lados (5 a 14: o Inventor usa o pentágono, o hexágono e o dodecágono;
+ * o Arquiteto, 13 e 14 na aula 31) com os
  * cantos marcados; o canto 0 (no alto) é o escolhido. Tocar noutro canto traça a diagonal (vizinho
  * e repetida a tela recusa). Com as `lados − 3` diagonais, os triângulos se pintam. Com 2 lacunas:
  * “triângulos: ☐” (numerados) e “7 × 180 = ☐☐☐☐”; com 1, só a soma dos ângulos.
@@ -834,7 +844,7 @@ const diagonaisConfig = z
   .strictObject({
     mechanic: z.literal('aula_con_diagonais'),
     momento,
-    lados: xint(5, 12),
+    lados: xint(5, 14),
     /** 2 lacunas: quantos triângulos e a soma; 1: só a soma. */
     lacunas: z.array(klacunaTela).min(1).max(2).readonly(),
     ...KIT_CONFIG,
@@ -846,7 +856,7 @@ const diagonaisPlay = z
   .strictObject({
     mechanic: z.literal('aula_con_diagonais'),
     /** Os cantos ligados ao canto escolhido (0), na ordem. */
-    diagonais: z.array(xint(2, 10)).max(9).readonly(),
+    diagonais: z.array(xint(2, 12)).max(11).readonly(),
     registro: kregistro,
     ...KIT_JOGADA,
   })
@@ -875,6 +885,8 @@ export const AULA_POLIGONO: Readonly<Record<number, string>> = {
   10: 'decágono',
   11: 'undecágono',
   12: 'dodecágono',
+  13: 'tridecágono',
+  14: 'tetradecágono',
 }
 
 const diagonais = defineExplorador(

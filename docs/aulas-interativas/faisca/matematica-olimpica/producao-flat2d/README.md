@@ -1,6 +1,6 @@
 # Matemática da Faísca em flat 2D: o acervo da produção
 
-Curso **Um mundo de descobertas matemáticas** (Faísca, 5 e 6 anos): 12 aulas, 24 clipes, cerca de 17 minutos de vídeo (998 s estimados pela fala, com as pausas de participação; o tempo real vem do áudio gerado). O contrato de produção é o [Storyboard para produção no EdiSVG](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md); a direção visual é a da [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). O review pedagógico e o que mudou estão em [REVIEW.md](REVIEW.md).
+Curso **Um mundo de descobertas matemáticas** (Faísca, 5 e 6 anos): 12 aulas, 24 clipes, cerca de 17 minutos de vídeo (1.020 s estimados pela fala, com as pausas de participação; o tempo real vem do áudio gerado). O contrato de produção é o [Storyboard para produção no EdiSVG](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md); a direção visual é a da [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). O review pedagógico e o que mudou estão em [REVIEW.md](REVIEW.md).
 
 | Arquivo | O que tem |
 | --- | --- |
@@ -28,8 +28,9 @@ O `--so-faisca` regera só a Faísca (curso-editorial, roteiros, falas e manifes
 - **Clipe 2 (`video-N-exemplo`)**: a ideia do momento 2, noutra situação, e no fim o caso do momento 1, no visual do jogo, parado na pergunta. O vídeo nunca mostra a resposta do Faça você.
 - **Pausa de participação**: cada `[short pause]` da fala é uma pausa de 3 s na edição. A imagem fica parada, a Helena fica em `escuta` com a boca em repouso, e nada se revela antes do fim. Na geração do ElevenLabs a tag marca o lugar; o silêncio de 3 s é ajustado na montagem (contrato de voz, "Pausas e cortes"). Entre os dois clipes, `[long pause]`, com uns 3 s para o corte.
 - **Professora**: Helena em todos os clipes. Entra no começo, sai do quadro quando o conteúdo precisa da tela (planos `detalhe`, `superior` e `comparacao`, em que só a voz conduz) e volta para o convite final.
-- **Crianças**: Dedé e Debinha criança atuam sem voz própria. Nenhuma frase da fala é dita por eles; quando a Helena conta o que um deles pensou ("achou que tinha virado outra forma"), a criança da cena reage com a expressão.
-- **Zappy**: não aparece nem fala no vídeo. Ele acompanha o Faça você na página.
+- **Crianças**: Dedé e Debinha atuam na cena e, em dez clipes, dizem uma frase curta com a própria voz (`../vozes/dede-videos.elevenlabs.txt` e `../vozes/debinha-videos.elevenlabs.txt`). Eles nunca falam no clipe em que o Zappy fala, e a frase nunca responde à pergunta do vídeo.
+- **Zappy**: entra em 9 dos 24 clipes, com uma dúvida curta ou um engano que a criança desfaz. Ele fala com a própria voz ([zappy-videos.elevenlabs.txt](../vozes/zappy-videos.elevenlabs.txt)), a Helena responde pelo nome, e ele nunca dá a resposta (regras em `zappy_no_video.py`). Na página, continua acompanhando o Faça você.
+- **Alinhamento**: cada storyboard declara a BNCC e o que a aula prepara para a OBMEP Mirim e o Canguru ([ALINHAMENTO.md](../../ALINHAMENTO.md)).
 - **Texto na cena**: só numerais grandes (56 px ou mais, quando um número é contado) e os cartões de pista desenhados. Nenhuma palavra escrita é necessária para entender a cena.
 
 ## Elenco e figurino
@@ -39,10 +40,9 @@ O acervo flat 2D (`art/aulas/flat-2d/prototipos/`, projetos em `art/aulas/flat-2
 | Figurino | Quem | Roupa | Aulas | Situação no acervo |
 | --- | --- | --- | --- | --- |
 | `helena-aula` | Helena | Figurino de professora do acervo, definido em `art/aulas/flat-2d` (chave `helena`) | todas | existe (figurino padrão) |
-| `dede-casa` | Dedé | Camiseta azul-marinho com a estrela amarela, bermuda cinza, meias e tênis vermelho | 1, 3, 5, 10, 11, 12 | existe a camiseta; **falta** a bermuda (o padrão é calça) |
+| `dede-casa` | Dedé | Camiseta azul-marinho com a estrela amarela, bermuda cinza, meias e tênis vermelho | 1, 3, 5, 9, 10, 11, 12 | existe a camiseta; **falta** a bermuda (o padrão é calça) |
 | `dede-pijama` | Dedé | Pijama azul-marinho de estrelinhas amarelas, descalço | 7 | **falta** |
 | `dede-avental` | Dedé | `dede-casa` com avental de massinha azul-claro | 8 | **falta** o avental |
-| `dede-sair` | Dedé | Camiseta da estrela, moletom aberto azul, bermuda; tênis vermelho com cadarço que se amarra (peça própria para a aula 9) | 9 | **falta** o moletom e o tênis com cadarço solto/amarrado |
 | `debinha-casa` | Debinha | Vestido rosa de gola clara, legging azul-marinho e sapatilha rosa | 4, 6, 10, 12 | existe (figurino padrão) |
 | `debinha-praca` | Debinha | Vestido rosa com casaquinho rosa-claro e chapéu de sol | 2 | **falta** o casaquinho e o chapéu |
 | `debinha-jardim` | Debinha | Vestido rosa, galochas rosa (pedras do jardim) | 6 | **falta** as galochas |
@@ -79,7 +79,7 @@ Nenhum cenário de matemática existe no acervo (`art/aulas/flat-2d/ilustracoes/
 | `lagoa-da-praca` | 2 (os dois) | Lagoa de frente com margem, ninho na margem direita, banco da praça; variação de fim de tarde (paleta mais quente, sem escurecer o conteúdo) |
 | `tabuleiro-de-trilha` | 6-ideia | Vista de cima desenhada para isso: trilha de 8 casas grandes em curva suave, a casa do começo marcada |
 | `quarto-do-dede` | 7 (os dois) | Quarto de frente e a vista de cima do canto do chão com o contorno tracejado do tapete de encaixe |
-| `porta-de-casa` | 9-ideia | Degrau da porta de entrada, vaso de planta |
+| `pia-do-banheiro` | 9-ideia | Pia baixa com torneira, sabão e toalha à vista, espaço ao lado da toalha para o Zappy |
 | `jardim` | 9-exemplo | Jardim com arbusto e casulo pendurado; ao lado, a fileira de dias (quadrados grandes com sol ou nuvem, sem nome de dia escrito) |
 | `palco-do-jogo` | fim do clipe 2 das 12 aulas; 6-exemplo inteiro | O fundo claro do Faça você. Cada aula monta nele o caso do momento 1 com o visual do jogo (tabela abaixo) |
 
@@ -114,7 +114,7 @@ Todos faltam no acervo. Objetos grandes, contorno firme, cor nunca como única p
 - **Aula 6**: `tabuleiro-de-trilha`, `pino`, `dado` (faces 1 a 6 em pintas), arco de pulo (trajeto), `pedra-do-jardim`, `mao-de-helena` (mão solta, para apontar sem o corpo).
 - **Aula 7**: `peca-de-encaixe` (do tapete, encaixes nas bordas), `contorno-tracejado`, `grade-do-jogo`, `quadrado-tracejado`, `peca-dupla`.
 - **Aula 8**: `cobrinha-rosa`, `cobrinha-azul`, `bloco-de-montar` (todos do mesmo tamanho), `linha-de-partida`, `fita-do-jogo`.
-- **Aula 9**: `meia`, `tenis`, `cadarco` (solto e amarrado), `quadro-de-sequencia` (moldura), `casulo`, `borboleta`, `fileira-de-dias`, `adesivo-casulo`, `adesivo-borboleta`, `risquinho`, `figura-plantar`, `figura-regar`, `figura-broto`.
+- **Aula 9**: `sabao`, `torneira`, `toalha`, `quadro-de-sequencia` (moldura), `casulo`, `borboleta`, `fileira-de-dias`, `adesivo-casulo`, `adesivo-borboleta`, `risquinho`, `figura-plantar`, `figura-regar`, `figura-broto`.
 - **Aula 10**: `dado`, `bola-lisa`, `bola-listrada`, `dado-listrado`, `livro`, `cartao-pista-redondo`, `cartao-pista-listras`, `cartao-pista-tres-lados`, `peca-circulo`, `peca-quadrado`, `peca-triangulo`.
 - **Aula 11**: `caixa-em-corte` (carrinhos e bolas à vista), `saco-em-corte`, `cartao-carrinho`, `cartao-boneca`, `cartao-bola`, `sacola-do-jogo`, `estrela`, `cesto-pode`, `cesto-nao-pode`.
 - **Aula 12**: `boneca` (×4), `carrinho-de-brinquedo` (×4), `linha-de-par`, `quadro-mao-apontando`, `quadro-dedos`, `quadro-fala`, `peca-colorida`.
@@ -124,11 +124,11 @@ Todos faltam no acervo. Objetos grandes, contorno firme, cor nunca como única p
 | Aula | Desenho | Frase da fala |
 | --- | --- | --- |
 | 1 | Roda da dança das cadeiras com um ursinho sem lugar | “É igual à dança das cadeiras” |
-| 3 | Dedé e Debinha de mãos dadas na calçada, um ursinho sem mão para dar | “É como dar as mãos para atravessar a rua” |
+| 3 | Dedé e Debinha dançando de mãos dadas e o Zappy ao lado, sem par | “É como dançar em pares” |
 | 4 | Debinha cantando, o mesmo grupo de notas voltando duas vezes | “É como o refrão de uma música” |
 | 5 | Dedé de cabeça para baixo na cambalhota, sorrindo | “É como você dando uma cambalhota” |
 | 8 | Dedé e Debinha lado a lado na linha de largada | “É como numa corrida” |
-| 9 | O pé do Dedé com o tênis e a meia esticada por cima, cara de espanto | “Já pensou calçar o tênis primeiro e a meia depois?” |
+| 9 | Dedé com a toalha no ombro e as mãos pingando, cara de espanto | “A mão fica molhada no fim!” |
 
 ## Mecanismos usados
 

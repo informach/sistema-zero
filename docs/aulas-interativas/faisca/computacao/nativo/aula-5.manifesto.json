@@ -38,7 +38,7 @@
                 "config": {
                   "mechanic": "aula_computacao",
                   "cena": "pedra",
-                  "historia": "Sabe quando você monta uma torre de blocos e ela cai? Ninguém joga a torre inteira fora: a gente olha onde ela balançou e arruma ali. Com um plano é igual. A abelha tem um plano pronto: uma seta para o lado e uma seta para cima. Vamos testar? Ela tenta voar para o lado e... ih, parou! Tem uma pedra bem no caminho. Aponte onde o voo parou. O plano não está todo errado, ele só precisa de um ajuste. O que você mudaria? Fica com essa ideia, porque daqui a pouco é você quem vai consertar o plano.",
+                  "historia": "Sabe quando você monta uma torre de blocos e ela cai? Ninguém joga a torre inteira fora: a gente olha onde ela balançou e arruma ali. Com um plano é igual. A abelha tem um plano pronto: uma seta para o lado e uma seta para cima. Vamos testar? Ela tenta voar para o lado e... ih, parou! “Ué, por que ela parou?” Olhe só, Zappy: tem uma pedra bem no caminho. Aponte onde o voo parou. O plano não está todo errado, ele só precisa de um ajuste. O que você mudaria? Fica com essa ideia, porque daqui a pouco é você quem vai consertar o plano.",
                   "titulo": "Uma pedra no caminho"
                 },
                 "solution": {

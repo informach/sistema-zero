@@ -38,7 +38,7 @@
                 "config": {
                   "mechanic": "aula_computacao",
                   "cena": "cartao",
-                  "historia": "A Debinha fez dois desenhos, uma flor e uma abelha, e gostou tanto da flor que quer ver de novo amanhã. Então ela guarda a flor no álbum e, olha só, o desenho fica pequenininho, como uma figurinha. Essa figurinha se chama miniatura: é a mesma flor, só que menor, para caber junto com os outros desenhos. No outro dia, o álbum está cheio de miniaturas. Como a Debinha vai achar a flor dela no meio de tantas? Aponte a flor. Daqui a pouco é você quem vai escolher um desenho para guardar e encontrar de novo.",
+                  "historia": "A Debinha fez dois desenhos no tablet, uma flor e uma abelha, e gostou tanto da flor que quer ver de novo amanhã. Então ela guarda a flor no álbum e, olha só, o desenho fica pequenininho, como uma figurinha. “Ué, essa é outra flor?” É a mesma flor, Zappy, só que menor, para caber junto com os outros desenhos. Essa figurinha se chama miniatura. No outro dia, o álbum está cheio de miniaturas. Como a Debinha vai achar a flor dela no meio de tantas? Aponte a flor. Daqui a pouco é você quem vai escolher um desenho para guardar e encontrar de novo.",
                   "titulo": "Meu desenho",
                   "depois": "Guardado! Encontre seu desenho entre as miniaturas."
                 },
@@ -67,7 +67,7 @@
                 "config": {
                   "mechanic": "aula_computacao",
                   "cena": "selo",
-                  "historia": "Sabe o cabide da escola, onde fica a mochila? Muitas vezes, cada um da turma tem ali um desenho só seu: um sol, um peixe, um barquinho. Esse desenho é uma marca, e ela diz de quem é a mochila sem precisar escrever nome nenhum. O Dedé guardou os cartões dele numa caixa e colou nela a marca do barquinho. Mas olha o que aconteceu: alguém trocou as caixas de lugar! Ainda dá para saber qual é a caixa do Dedé? Aponte. Isso, a marca foi junto com a caixa. Agora é a sua vez: guarde um desenho no álbum, escolha uma marca para a sua caixa e encontre de novo o que é seu.",
+                  "historia": "Sabe o cabide da escola, onde fica a mochila? Muitas vezes, cada um da turma tem ali um desenho só seu: um sol, um peixe, um barquinho. Esse desenho é uma marca, e ela diz de quem é a mochila sem precisar escrever nome nenhum. O Dedé guardou os cartões dele numa caixa e colou nela a marca do barquinho. Mas olha o que aconteceu: alguém trocou as caixas de lugar! “Ué, qual caixa é a minha?” Vamos ajudar o Dedé: qual é a caixa dele? Aponte. Isso, a marca foi junto com a caixa. Agora é a sua vez: guarde um desenho no álbum, escolha uma marca para a sua caixa e encontre de novo o que é seu.",
                   "titulo": "Uma marca para a caixa",
                   "depois": "As caixas trocaram de lugar. Encontre a sua."
                 },

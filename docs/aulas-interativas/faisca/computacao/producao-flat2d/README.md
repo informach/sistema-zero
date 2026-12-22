@@ -26,15 +26,18 @@ python docs/aulas-interativas/faisca/computacao/producao-flat2d/conferir.py
 5. Conferir o último quadro com o `terminaEm`: ele sempre deixa a vez com a criança (lugar vazio, pergunta aberta ou escolha por fazer).
 6. Exportar e montar no EdiAula. Sem música por cima das pausas; efeito sonoro só confirma uma mudança e nunca revela uma resposta.
 
-Regras de cena que valem para todos os clipes: quadro 1920 × 1080 a 30 FPS, área segura x 84–1836 e y 92–1008, faixa y 922–1022 livre para a legenda do player. Nenhum texto escrito na cena: a Faísca não lê. Os rótulos são figuras, ícones e o ponto de interrogação. Cor nunca é a única pista: aceso e apagado, parado e andando, cheio e vazio também mudam de forma ou de posição. O Zappy não aparece nem fala nos vídeos.
+Regras de cena que valem para todos os clipes: quadro 1920 × 1080 a 30 FPS, área segura x 84–1836 e y 92–1008, faixa y 922–1022 livre para a legenda do player. Nenhum texto escrito na cena: a Faísca não lê. Os rótulos são figuras, ícones e o ponto de interrogação. Cor nunca é a única pista: aceso e apagado, parado e andando, cheio e vazio também mudam de forma ou de posição. O Zappy entra em nove clipes, sempre com função e longe do conteúdo (ver Elenco).
 
 ## Elenco
 
 | Id | Quem | Clipes | No acervo | Figurino |
 | --- | --- | --- | --- | --- |
 | `helena` | Professora, voz de todos os clipes | 18 | Sim, [prototipos/helena.svg](../../../../../art/aulas/flat-2d/prototipos/helena.svg), importada no EdiSVG | Figurino de professora do acervo, definido em `art/aulas/flat-2d` (chave `helena`). Igual em todo o curso. |
-| `debinha-crianca` | Debinha, 5–6 anos, sem voz própria | a01-p01, a03-p01, a05-p01, a06-p01, a07-p01, a08-p01, a09-p01, a09-p02 | Sim, [prototipos/debinha-crianca.svg](../../../../../art/aulas/flat-2d/prototipos/debinha-crianca.svg) | Vestido rosa com legging. **Falta desenhar:** pijama (a07-p01, hora de dormir). |
-| `dede-crianca` | Dedé, 5–6 anos, sem voz própria | a01-p02, a03-p02, a06-p02, a07-p02, a08-p02, a09-p01 | Sim, [prototipos/dede-crianca.svg](../../../../../art/aulas/flat-2d/prototipos/dede-crianca.svg) | Camiseta azul-marinho com estrela, calça escura e tênis vermelho. **Falta desenhar:** bermuda e boné para o piquenique (a06-p02). |
+| `debinha-crianca` | Debinha, 5–6 anos; fala em a06-p01 e a07-p01 | a01-p01, a03-p01, a05-p01, a06-p01, a07-p01, a08-p01, a09-p01, a09-p02 | Sim, [prototipos/debinha-crianca.svg](../../../../../art/aulas/flat-2d/prototipos/debinha-crianca.svg) | Vestido rosa com legging. **Falta desenhar:** pijama (a07-p01, hora de dormir). |
+| `dede-crianca` | Dedé, 5–6 anos; fala em a03-p02, a08-p02 e a09-p01 | a01-p02, a03-p02, a06-p02, a07-p02, a08-p02, a09-p01 | Sim, [prototipos/dede-crianca.svg](../../../../../art/aulas/flat-2d/prototipos/dede-crianca.svg) | Camiseta azul-marinho com estrela, calça escura e tênis vermelho. **Falta desenhar:** bermuda e boné para o piquenique (a06-p02). |
+| `zappy` | Zappy, vaga-lume, arte oficial | a01-p01, a01-p02, a02-p02, a03-p01, a04-p02, a05-p01, a06-p02, a07-p02, a08-p01, a09-p02 | Sim, [prototipos/zappy.svg](../../../../../art/aulas/flat-2d/prototipos/zappy.svg) | Sem figurino. Poses oficiais. O Estúdio de aulas move a boca e as asas quando ele fala; o voo pede edição no EdiSVG. |
+
+O Zappy observa, tem uma dúvida curta ou se engana de um jeito que a criança desfaz. Ele fala com a própria voz ([zappy-videos.elevenlabs.txt](../vozes/zappy-videos.elevenlabs.txt)), e a Helena responde pelo nome. Ele nunca dá a resposta e fica parado nas pausas. As regras estão no contrato e em `zappy_no_video.py`.
 
 Helena entra no começo, sai ou fica pequena num canto quando o conteúdo precisa da tela (os tabuleiros das aulas 4 e 5 e os detalhes) e volta em plano médio para o convite final de cada clipe. Os personagens não falam: a professora narra o que eles fazem e eles atuam. Em a09-p02, a própria Helena é o adulto de confiança que chega ao lado da Debinha.
 
@@ -77,7 +80,7 @@ Expressões (`neutra`, `curiosa`, `duvida`, `descoberta`, `atencao`, `satisfeita
 | `jardim-piquenique` | a06-p02 | desenhar: gramado com árvore à esquerda, casinha com telhado à direita, céu trocável (sol, nuvem, gotas) |
 | `quarto-da-debinha` | a07-p01 | desenhar: quarto com cama, interruptor e lâmpada de teto, em dois estados (escuro e aceso) |
 | `sala-caixinha-de-musica` | a07-p02 | desenhar: sala simples com mesinha |
-| `mesa-de-desenho` | a08-p01 | desenhar: mesa com folhas e álbum aberto |
+| `mesa-de-desenho` | a08-p01 | desenhar: mesa com o tablet e o álbum aberto na tela |
 | `corredor-da-escola` | a08-p02 | desenhar: cabides com mochilas e prateleira com caixas |
 | `sala-de-brincar` | a09-p01 | desenhar: sala com porta ao fundo |
 | `sala-com-janela` | a09-p02 | desenhar: sala com mesa e janela grande |
@@ -93,8 +96,8 @@ Os objetos que também aparecem na atividade seguem a forma das figuras dela (`p
 | Sequências | `pe-meia-tenis`, `meia`, `tenis`, `vaso-com-flor`, `vaso-so-terra`, `interrogacao`, `copo-de-suco`, `bigode-de-suco`, `laranja-inteira`, `espremedor`, `bancada` | a03 |
 | Caminhos | `tabuleiro-2x3`, `abelha-vista-de-cima`, `borboleta-vista-de-cima`, `flor-vista-de-cima`, `seta-lado`, `seta-cima`, `seta-outro-lado`, `fila-de-setas`, `pedra`, `sinal-de-parada`, `mapa-do-parque`, `balanco`, `torre-de-blocos`, `icone-joinha` | a04, a05 |
 | Condições | `sinal-de-pedestre`, `bonequinho-parado`, `bonequinho-andando`, `cabide`, `guarda-chuva-fechado`, `chapeu`, `sol`, `nuvem`, `gotas`, `gramado-com-arvore`, `casinha-com-telhado`, `toalha`, `cesta`, `quadro-do-combinado` | a06 |
-| Aparelhos | `interruptor`, `lampada-apagada`, `lampada-acesa`, `linha-de-ligacao`, `ursinho`, `cama`, `caixinha-de-musica`, `botao-ligar`, `botao-mais`, `notas-musicais`, `televisao-pequena`, `ventilador-pequeno`, `radio-pequeno` | a07 |
-| Guardar e marcar | `folha-flor`, `folha-abelha`, `album`, `miniatura`, `miniaturas-variadas`, `cabides-com-mochilas`, `marca-sol`, `marca-peixe`, `marca-barquinho`, `prateleira`, `caixa-de-cartoes`, `caixas-marcadas` | a08 |
+| Aparelhos | `interruptor`, `lampada-apagada`, `lampada-acesa`, `linha-de-ligacao`, `ursinho`, `cama`, `caixinha-de-musica`, `botao-ligar`, `botao-mais`, `notas-musicais`, `televisao-pequena`, `ventilador-pequeno`, `computador-pequeno` | a07 |
+| Guardar e marcar | `tablet`, `desenho-flor`, `desenho-abelha`, `album`, `miniatura`, `miniaturas-variadas`, `cabides-com-mochilas`, `marca-sol`, `marca-peixe`, `marca-barquinho`, `prateleira`, `caixa-de-cartoes`, `caixas-marcadas` | a08 |
 | Convivência e segurança | `folha-desenho-debinha`, `folha-desenho-dede`, `balao-pergunta`, `pasta`, `primos-ao-longe`, `tablet`, `aviso-desenhado-camera`, `janela`, `mesa` | a09 |
 
 Cuidados de desenho que vêm da pedagogia:

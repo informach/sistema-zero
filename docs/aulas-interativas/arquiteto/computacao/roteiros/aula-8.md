@@ -4,29 +4,29 @@ Distinguir indícios de um problema de uma confirmação e praticar uma resposta
 
 EF09CO04 · EF08CO10
 
-## Arquivo sem confirmação
+## Arquivo sem pedido
 
 computacao-arquiteto-a08-p01
 
-Um suposto organizador envia um arquivo inesperado. Um programa malicioso pode se passar por um documento ou aplicativo útil e tentar executar ações indesejadas. Uma mensagem urgente tenta reduzir o tempo de verificação. Como conferir sem abrir o arquivo?
+[engaging, energetic, conversational voice] O Dedé recebeu uma mensagem de um amigo do time: baixa esse mod, skin infinita, só funciona hoje! Junto veio um arquivo para instalar. [curious] Três coisas não batem: o amigo nunca escreve assim, o arquivo chegou sem ninguém pedir, e a mensagem tem pressa, que é o jeito de fazer você agir antes de pensar. Um programa feito para causar dano, um programa malicioso, costuma se disfarçar de coisa útil ou divertida, e precisa ser aberto para agir. [interested, animated voice] Abrir o arquivo para ver se ele é seguro é uma boa ideia? Responda com o polegar. [short pause] [reassuring, encouraging voice] Não. O arquivo fica fechado, e na dúvida, um adulto de confiança ajuda. [thoughtful] Se a conta do amigo foi invadida, como o Dedé confirma que foi ele mesmo, sem usar essa conversa? [short pause] [upbeat, encouraging voice] Guarde essa ideia, porque daqui a pouco é você quem vai conferir um convite da feira que chegou com anexo.
 
-**Na tela.** Mostrar um cartão fictício sem link. Separar a decisão sobre o anexo da escolha do canal de confirmação.
+**Na tela.** No "O Dedé recebeu uma mensagem de um amigo do time", sala de casa: o Dedé no sofá, o celular vibra; ele se ajeita para ler. No "baixa esse mod, skin infinita, só funciona hoje!", na tela, um balão de conversa com um avatar genérico sem rosto e a mensagem em pedaços curtos: mod, skin infinita, só hoje; nenhum nome de jogo ou loja real. No "Junto veio um arquivo para instalar.", abaixo do balão, um ícone de arquivo com uma seta de instalar, ainda fechado. No "Três coisas não batem", três ícones acendem ao lado da mensagem, um por vez: um balão com outro jeito de escrever, um pacote que ninguém pediu e um relógio correndo. No "um programa malicioso", o ícone do arquivo se abre como uma fantasia: por fora, um presente; por dentro, uma engrenagem com cara fechada, desenhada como símbolo, sem nenhuma tela real. No "Abrir o arquivo para ver se ele é seguro é uma boa ideia?", o arquivo fechado com o presente por cima; câmera parada, e a cena espera. No "O arquivo fica fechado", o ícone do arquivo ganha um cadeado e fica de lado; um adulto em silhueta aparece ao lado do Dedé. No "como o Dedé confirma que foi ele mesmo", a conversa com a mensagem estranha à esquerda; à direita, um espaço vazio pulsando onde ficaria outro jeito de falar com o amigo, e a cena espera. No "Guarde essa ideia", Helena volta ao primeiro plano; ao fundo, um cartão de convite da feira com um anexo fechado. Plano a plano em [aula-8.storyboard.md](../producao-flat2d/aula-8.storyboard.md).
 
-**Faça você.** Confira o convite mantendo o anexo fechado.
+**Faça você.** Decida o que fazer com o anexo e como conferir se o convite é mesmo da equipe.
 
-**Pistas.** Para verificar a autoria, você precisa mesmo executar algo? Escolha um canal independente da mensagem.
+**Pistas.** Abrir o arquivo diz quem mandou de verdade? Se a mensagem for falsa, quem responde ao remetente está falando com quem?
 
-## A tela mudou
+## O que você viu
 
 computacao-arquiteto-a08-p02
 
-No computador da feira apareceram anúncios e ações inesperadas depois que alguém abriu um arquivo. Pode ser um programa indesejado ou outra falha. Um programa malicioso pode alterar arquivos ou coletar informações sem autorização. Pare o uso e acione o responsável sem tentar resolver sozinho.
+[curious] A Debinha instalou um aplicativo de papel de parede no tablet. No dia seguinte, a página inicial do navegador mudou sozinha e começaram a pular anúncios. [engaging, energetic, conversational voice] Pode ser um programa malicioso, que mexe em arquivos ou copia o que você digita. Mas pode ser outra coisa, como um aplicativo lotado de propaganda. Um sinal sozinho não confirma nada. O mais seguro é parar de usar, não digitar senha nenhuma e chamar quem cuida do aparelho, contando o que viu. [interested, animated voice] Qual destas frases é o que ela viu: a página inicial mudou sozinha, ou o tablet pegou vírus? Aponte. [short pause] [pleased, lively voice] A primeira. A outra é um palpite. [thoughtful] Por que contar o que você viu ajuda mais do que um diagnóstico com certeza? [short pause] [upbeat, encouraging voice] Agora é a sua vez: confira o convite sem abrir o anexo e, depois, decida o que fazer quando a tela de um computador da feira muda sozinha.
 
-**Na tela.** Trocar a tela por uma ilustração estática. Mostrar o aviso à equipe e um relato dos sinais observados.
+**Na tela.** No "A Debinha instalou um aplicativo de papel de parede no tablet.", sala de casa: a Debinha no sofá com o tablet; na tela, um papel de parede novo e colorido. No "a página inicial do navegador mudou sozinha", a página inicial do navegador troca sozinha por uma página genérica cheia de quadrados; nada legível. No "começaram a pular anúncios.", retângulos de anúncio genéricos, sem marca, aparecem um por cima do outro. No "Mas pode ser outra coisa", dois balões de hipótese lado a lado no quadro: uma engrenagem com cara fechada e um aplicativo com megafone; nenhum é marcado. No "parar de usar, não digitar senha nenhuma e chamar quem cuida do aparelho", três ícones acendem um a um: tablet de lado, teclado com um x, e um adulto em silhueta chegando. No "Qual destas frases é o que ela viu", dois cartões lado a lado: um com o ícone de olho e a página trocada, outro com o ícone de um vírus desenhado; câmera parada, e a cena espera. No "A primeira.", o cartão do olho ganha contorno; o do vírus ganha um ponto de interrogação. No "Por que contar o que você viu ajuda mais", os dois cartões lado a lado e o adulto em silhueta segurando uma prancheta vazia; nada se escreve, e a cena espera. No "Agora é a sua vez", Helena volta ao primeiro plano; ao fundo, o convite da feira com anexo e um computador da feira com janelas desenhadas, paradas e ilegíveis. Plano a plano em [aula-8.storyboard.md](../producao-flat2d/aula-8.storyboard.md).
 
-**Faça você.** Interrompa o uso e comunique os sinais sem inventar um diagnóstico.
+**Faça você.** Decida a primeira ação e o que contar ao suporte sobre o computador da feira.
 
-**Pistas.** Evite expor novos dados enquanto há dúvida. Diferencie o que viu do que ainda precisa ser investigado.
+**Pistas.** Enquanto as janelas abrem sozinhas, o que pode acontecer com o que você digitar? Das frases do relato, qual o suporte consegue conferir olhando a tela?
 
 ## Para observar
 

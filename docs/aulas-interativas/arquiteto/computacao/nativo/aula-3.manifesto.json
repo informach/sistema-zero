@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Árvore de luz\n\nProgramar um caso de parada e uma chamada menor, observando a ida e a volta da recursão.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a03-p01"
+      "plannedVideo": "Título: A regra que chama a si mesma\n\nProgramar um caso de parada e uma chamada menor, observando a ida e a volta da recursão.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a03-p01"
     },
     {
       "key": "video-2",
@@ -26,20 +26,20 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "A função começa em 3. Cada ramo gera duas chamadas. O simulador limita a exibição a quatro níveis.",
+              "rever": "Na recursão, uma regra chama a si mesma num problema menor até chegar ao caso de parada, como a estampa do Dedé: cada triângulo chama três com o nível menos 1, e no nível zero não desenha nada.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Desenhe três níveis e encerre no zero.",
+                "prompt": "A árvore de luz precisa de três níveis de ramos. Programe a parada e o nível que cada ponta recebe.",
                 "hints": [
-                  "O último ramo visível ainda precisa ser desenhado no nível 1.",
-                  "A chamada seguinte deve chegar mais perto de zero sem pular etapas."
+                  "Teste e conte os níveis desenhados. São três?",
+                  "Escreva o nível que cada chamada recebe, a partir do 3. Em qual delas não sobra nada para desenhar?"
                 ],
                 "config": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "ramos",
-                  "historia": "Uma instalação de luz desenha um ramo. Se ainda há níveis, a função chama uma cópia de si para cada uma das duas pontas. A cópia recebe um nível a menos. No nível zero, nada é desenhado. Isso é recursão. Um limite de segurança interrompe testes que não avançam.",
-                  "titulo": "Árvore de luz",
+                  "historia": "O Dedé está desenhando a estampa da camiseta da feira: um triângulo com triângulos menores nos cantos, e esses com outros ainda menores. Ele escreveu uma regra só: se o nível ainda não chegou a zero, desenha o triângulo e chama a mesma regra três vezes, uma por canto, com o nível menos 1. No nível zero, não desenha nada e para. Uma regra que chama a si mesma num problema menor se chama recursão, e o zero é o caso de parada. Na primeira versão, sem a parada, o notebook ficou desenhando até o limite de segurança cortar. Com nível 2, quantos triângulos aparecem? Mostre com os dedos. Quatro: o grande e os três do nível 1. E se cada chamada recebesse o mesmo nível, o desenho terminaria? Por quê? Guarde essa ideia, porque daqui a pouco é você quem vai programar a árvore de luz da feira.",
+                  "titulo": "A regra que chama a si mesma",
                   "quadro": "A função começa em 3. Cada ramo gera duas chamadas. O simulador limita a exibição a quatro níveis.",
                   "grupos": [
                     {
@@ -51,6 +51,7 @@
                       "opcoes": ["Mesmo nível", "Nível menos 1", "Nível menos 2"]
                     }
                   ],
+                  "exemplo": [0, 2],
                   "previsao": {
                     "nome": "Quantos segmentos vão aparecer?",
                     "opcoes": ["3", "6", "7"]
@@ -69,21 +70,21 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "soma(0) devolve 0. Some n ao resultado da chamada menor.",
+              "rever": "Na recursão, a ida só empilha as perguntas até o caso de parada, e a resposta se monta na volta, com cada chamada juntando a sua parte ao que recebeu, como na fila do show em que cada pessoa somava 1 ao número da frente.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Some as quatro fileiras por recursão.",
                 "hints": [
-                  "A cada chamada retire apenas uma fileira.",
-                  "Na volta ainda faltam as cadeiras da fileira atual."
+                  "Que número a próxima chamada deve receber para não pular nenhuma fileira?",
+                  "Execute e confira quanto soma(4) devolveu. Ele conta as cadeiras de todas as fileiras?"
                 ],
                 "config": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "soma",
-                  "historia": "O palco terá fileiras com quatro, três, duas e uma cadeira. Para calcular o total, defina soma de zero como zero. Para um número positivo, combine a fileira atual com a resposta do problema menor. Na volta, cada chamada devolve um subtotal.",
+                  "historia": "Na fila do show da escola, a Debinha queria saber a posição dela, mas a fila dobrava o corredor. Então perguntou para a pessoa da frente: qual é a sua posição? Essa pessoa também não sabia e perguntou adiante, até o primeiro da fila, que respondeu: um, não tem ninguém na minha frente. Aí a resposta voltou: cada pessoa pegou o número que recebeu, somou 1 e devolveu para trás. Na ida, as perguntas só se empilham; o cálculo acontece na volta, quando cada chamada devolve a sua parte. A Debinha era a quinta. Que número a pessoa da frente devolveu para ela? Diga em voz alta. Quatro, e ela somou 1. E se cada pessoa só repassasse o número que recebeu, que resposta chegaria à Debinha? Por quê? Agora é a sua vez: programe a árvore de luz e, depois, some as cadeiras do palco por recursão.",
                   "titulo": "A volta das chamadas",
-                  "quadro": "soma(0) devolve 0. Some n ao resultado da chamada menor.",
+                  "quadro": "Fileiras de 4, 3, 2 e 1 cadeiras. soma(0) devolve 0: sem fileira, não há cadeira.",
                   "grupos": [
                     {
                       "nome": "Próxima chamada",
@@ -94,6 +95,7 @@
                       "opcoes": ["Devolver só n", "Adicionar n ao subtotal"]
                     }
                   ],
+                  "exemplo": [1, 0],
                   "previsao": {
                     "nome": "Quanto vale soma(4)?",
                     "opcoes": ["4", "6", "10"]
@@ -117,7 +119,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Árvore de luz",
+      "title": "A regra que chama a si mesma",
       "objective": "Programar um caso de parada e uma chamada menor, observando a ida e a volta da recursão.",
       "intent": "explanation",
       "blockKeys": ["video-1"],

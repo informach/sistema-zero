@@ -306,8 +306,8 @@
         "reason": 2,
         "explanation": "Montagem conferida.",
         "lesson": "Amortização é o que reduz o principal depois dos juros.",
-        "prediction": "R$ 60",
-        "detail": "Subtraia o preço à vista dos R$ 420 pagos ao longo do plano."
+        "prediction": "Sim",
+        "detail": "Seis prestações de R$ 70 somam R$ 420, R$ 60 acima do preço à vista."
       },
       {
         "mechanic": "fin_arquiteto",
@@ -365,14 +365,14 @@
         "explanation": "Você diferenciou os dois casos.",
         "lesson": "Subtraia as duas taxas expressas no mesmo período.",
         "prediction": "A taxa do contrato",
-        "detail": "A meta influencia o mercado. A taxa contratada é a que vale para o empréstimo."
+        "detail": "A meta influencia o mercado. A taxa do contrato é a que vale para o financiamento."
       },
       {
         "mechanic": "fin_arquiteto",
         "accepted": [[0, 1, 1]],
         "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "A nova taxa do empréstimo é incerta. A Selic é referência. Preço e risco do crédito também importam."
+        "lesson": "A nova taxa do cartão é incerta. A Selic é referência. Preço e risco do crédito também importam."
       }
     ]
   },
@@ -450,7 +450,7 @@
         "accepted": [[1, 0]],
         "reason": 0,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "Pense no que impede a conversão em dinheiro hoje.",
+        "lesson": "Risco de liquidez é não conseguir transformar o título em dinheiro a tempo.",
         "prediction": "De mercado",
         "detail": "A perda vem do preço de venda. O emissor pode estar pagando em dia."
       },
@@ -596,8 +596,8 @@
         "reason": 1,
         "explanation": "Você diferenciou os dois casos.",
         "lesson": "Consulte a instituição que assumiu a dívida.",
-        "prediction": "O banco emissor",
-        "detail": "O canal de venda pode mudar sem alterar o devedor."
+        "prediction": "Não",
+        "detail": "O CDB é dívida do banco e o RDC, da cooperativa. O aplicativo só mostra os dois."
       },
       {
         "mechanic": "fin_arquiteto",
@@ -633,7 +633,7 @@
         "accepted": [[0, 1, 1]],
         "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "R$ 300 mil. Agrupe créditos por titular e conglomerado antes de aplicar os limites."
+        "lesson": "R$ 310 mil. Agrupe créditos por titular e conglomerado antes de aplicar os limites."
       }
     ]
   },
@@ -800,7 +800,7 @@
         "explanation": "Você diferenciou os dois casos.",
         "lesson": "Compare 10% de cada preço.",
         "prediction": "Diminui",
-        "detail": "A base menor reduz o desconto de R$ 10 para R$ 8."
+        "detail": "A base menor reduz o desconto de R$ 20 para R$ 15."
       },
       {
         "mechanic": "fin_arquiteto",
@@ -865,7 +865,7 @@
         "accepted": [[1, 0, 1]],
         "reason": 2,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "5,5%. Multiplique a referência por 1,10. A regra não é uma promessa de ganho sobre o capital."
+        "lesson": "6%. Multiplique a referência pelo percentual do contrato. A regra não é uma promessa de ganho sobre o capital."
       }
     ]
   },
@@ -915,7 +915,7 @@
         "reason": 2,
         "explanation": "Você diferenciou os dois casos.",
         "lesson": "A nova oferta melhorou, mas compare com o que foi pago.",
-        "prediction": "R$ 94",
+        "prediction": "R$ 188",
         "detail": "A venda antes do vencimento usa o preço disponível agora."
       },
       {
@@ -923,7 +923,7 @@
         "accepted": [[1, 1, 0]],
         "reason": 0,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "Ganho de R$ 2. Diferencie a regra até o vencimento da cotação de mercado."
+        "lesson": "Ganho de R$ 5. Diferencie a regra até o vencimento da cotação de mercado."
       }
     ]
   },
@@ -1001,9 +1001,9 @@
         "accepted": [[0, 1]],
         "reason": 2,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "Compare cada data de liberação com o dia 70.",
-        "prediction": "As duas",
-        "detail": "O novo prazo é posterior às duas datas de liberação."
+        "lesson": "Compare cada data de liberação com o dia do uso.",
+        "prediction": "Só uma",
+        "detail": "Só a LCA libera antes do dia 50. A LCI chega depois."
       },
       {
         "mechanic": "fin_arquiteto",
@@ -1117,7 +1117,7 @@
         "accepted": [[1, 0]],
         "reason": 1,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "Converta os dez dólares em cada data.",
+        "lesson": "Converta o preço em dólar para reais em cada data.",
         "prediction": "Sobe",
         "detail": "Cada dólar do ativo passa a valer mais reais."
       },
@@ -1242,7 +1242,7 @@
         "accepted": [[1, 0, 1]],
         "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "Reduzir extras em R$ 20 por mês e guardar a diferença. Compare o que se ganha e do que se abre mão ao mudar o plano."
+        "lesson": "Cortar R$ 30 de gastos extras por mês e guardar a diferença. Compare o que se ganha e do que se abre mão ao mudar o plano."
       }
     ]
   },
@@ -1300,7 +1300,7 @@
         "accepted": [[0, 1, 1]],
         "reason": 2,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "2%. Pese cada variação pela participação inicial no custo da cesta."
+        "lesson": "3%. Pese cada variação pela participação inicial no custo da cesta."
       }
     ]
   },
@@ -1329,7 +1329,7 @@
         "accepted": [[1, 1, 0]],
         "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "B, com R$ 110. Relacione valor líquido, data de crédito e risco à necessidade."
+        "lesson": "B, com R$ 220. Relacione valor líquido, data de crédito e risco à necessidade."
       }
     ]
   },
@@ -1358,7 +1358,7 @@
         "accepted": [[1, 0, 1]],
         "reason": 0,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "R$ 42. Arredonde os pacotes para cima e some o frete uma vez por pedido."
+        "lesson": "R$ 130. Arredonde os pacotes para cima e some o frete uma vez por pedido."
       }
     ]
   },

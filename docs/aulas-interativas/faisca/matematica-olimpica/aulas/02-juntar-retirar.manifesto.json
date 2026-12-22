@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Quatro pedras no lago. Chegaram duas no carrinho. Leve as duas para o lago.",
+                "prompt": "O carrinho trouxe duas pedras. Leve as duas para o lago.",
                 "hints": [
                   "Primeiro leve as pedras do carrinho para o lago. Depois conte todas.",
                   "Conte todas as pedras do lago, uma por uma.",
@@ -70,7 +70,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Cinco pedras no lago. Chegaram mais duas. Leve para o lago.",
+                "prompt": "Chegaram mais duas pedras. Leve as duas para o lago.",
                 "hints": [
                   "Junte as que chegaram. Depois conte todas as pedras do lago.",
                   "Conte todas, uma por uma: as cinco e as duas."

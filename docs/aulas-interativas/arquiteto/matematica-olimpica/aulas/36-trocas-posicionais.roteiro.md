@@ -1,14 +1,14 @@
 # Aula 36 · Somar e subtrair entendendo as trocas
 
-**Objetivo observável:** Aplicar e justificar a relação apresentada no complemento.
+**Objetivo observável:** Subtrair pelo quadro de ordens trocando uma ficha por dez da ordem vizinha quando falta, inclusive em cadeia sobre zeros, e conferir somando o resultado com o que foi tirado.
 
 **Pré-requisitos e apoio:** Conferir o domínio dos fundamentos indicados no mapa do curso. Comparar estratégias com critérios. Manter exemplos e consulta disponíveis; ensinar a notação antes de exigi-la.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-36.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão Arquiteto (13 e 14 anos) do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; todo adolescente ilustrado é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
 
-**Evolução dos personagens:** usar Dedé e Debinha em transição ou versão adolescente adequada a esta faixa. Preservar a fisionomia reconhecível dos originais; amadurecer proporções, postura, expressão e figurino. Conferir lado a lado com as referências oficiais antes de aprovar a arte.
+**Pausas:** cada `[short pause]` depois de uma pergunta, de uma previsão, de um pedido de justificativa ou de revisão é a vez de quem assiste. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -16,46 +16,45 @@
 
 **Modelo:** Conectar exemplo, representação visual e expressão. Comparar métodos pelo que cada um torna visível e pelas condições de validade.
 
-**Participacao:** Escolher entre representações, registrar hipótese e justificar uma exclusão. Aceitar planejamento oral, desenho ou esquema.
+**Participação:** Escolher entre representações, registrar hipótese e justificar uma exclusão. Aceitar planejamento oral, desenho ou esquema.
 
 **Retirada:** Retirar o modelo de resolução em um novo caso, mantendo exemplos e convenções para consulta. Pedir uma alteração que revele compreensão.
 
-**Evidencia:** Argumento verificável, contraexemplo quando cabível e revisão de uma solução. Não inferir transferência a outros domínios de um único acerto.
+**Evidência:** Argumento verificável, contraexemplo quando cabível e revisão de uma solução. Não inferir transferência a outros domínios de um único acerto.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · Somar e subtrair entendendo as trocas
+## Parte 1 · A troca que desce em cadeia
 
 **Clipe:** `video-36-ideia`
 
-**Na tela:** No "Na numeração decimal, dez unidades formam uma dezena, dez dezenas formam uma centena e dez centenas", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "O grêmio tinha cinco mil e três reais no caixa e pagou mil oitocentos e quarenta e sete pelo som da festa.", sala do grêmio; no caderno do caixa: saldo 5003, som da festa 1847. Debinha com o lápis, Dedé conferindo; Helena à esquerda. No "Ela escreveu em linhas: nas unidades, três menos sete não dá, então sete menos três, quatro.", quadro de investigação, área Hipótese: a solução da Debinha em linhas numeradas: 1. Unidades: 7 − 3 = 4. 2. Dezenas: 4 − 0 = 4. 3. Centenas: 8 − 0 = 8. 4. Milhares: 5 − 1 = 4. Resposta: 4844. No "O critério: o resultado mais o que foi tirado tem de voltar ao número de cima.", pausa de 3 s: nada se mexe; embaixo das linhas, 4844 + 1847 = ? com um espaço vazio. No "Dá seis mil seiscentos e noventa e um, não cinco mil e três.", o espaço vira 6691 ≠ 5003 em laranja; a linha 1 fica riscada. No "O Dedé montou o quadro.", área Teste: o quadro de ordens M C D U com 5, 0, 0 e 3 fichas; uma ficha do milhar desce e vira 10 centenas, depois 1 centena vira 10 dezenas, depois 1 dezena vira 10 unidades; fica 4, 9, 9, 13. No "A troca não muda o valor: cinco mil e três é quatro mil, mais nove centenas, mais nove dezenas, mais treze.", embaixo: 5003 = 4 × 1000 + 9 × 100 + 9 × 10 + 13, com a legenda “o mesmo valor, outras fichas”; depois 13 − 7, 9 − 4, 9 − 8, 4 − 1, e o resultado 3156. No "Confira em voz alta: três mil cento e cinquenta e seis mais mil oitocentos e quarenta e sete volta a cinco mil e três?", pausa de 3 s: volta ao quadro de investigação completo, parado.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Na numeração decimal, dez unidades formam uma dezena, dez dezenas formam uma centena e dez centenas formam um milhar. Para somar 1358 e 2764, alinhe as ordens. Oito mais quatro são doze unidades: registre duas e troque dez por uma dezena. Cinco dezenas mais seis dezenas mais a recebida dão doze dezenas: registre duas e troque dez por uma centena. Três centenas mais sete mais a recebida dão onze centenas: fica uma e vai um milhar. Um milhar mais dois mais o recebido dão quatro. O total é 4122. A troca reorganiza o valor, sem criar quantidade. Para 4002 menos 1786, é preciso trocar um milhar por dez centenas; depois uma centena por dez dezenas e uma dezena por dez unidades. O registro fica com três milhares, nove centenas, nove dezenas e doze unidades. Agora retire por ordem: doze menos seis, nove menos oito, nove menos sete e três menos um. O resultado é 2216. Confira juntando 2216 e 1786 para reconstruir 4002. Uma estimativa também ajuda: quatro mil menos aproximadamente mil e oitocentos deve ficar perto de dois mil e duzentos. Ensine o significado da troca com quadro de ordens antes de pedir rapidez no algoritmo.
+[upbeat, welcoming voice] O grêmio tinha cinco mil e três reais no caixa e pagou mil oitocentos e quarenta e sete pelo som da festa. A Debinha fez a conta de cabeça, coluna por coluna. [engaging, energetic, conversational voice] Ela escreveu em linhas: nas unidades, três menos sete não dá, então sete menos três, quatro. Depois quatro, oito e quatro. Resposta: quatro mil oitocentos e quarenta e quatro. [curious] O critério: o resultado mais o que foi tirado tem de voltar ao número de cima. Volta? [short pause] [reassuring, encouraging voice] Dá seis mil seiscentos e noventa e um, não cinco mil e três. O erro começou na linha um: tirar o menor do maior troca a conta. Quando falta, a ordem pede uma ficha à vizinha da esquerda. [confident, clear, unhurried voice] O Dedé montou o quadro. Nas dezenas e nas centenas não há nada, então a troca começa no milhar: um milhar vira dez centenas, uma centena vira dez dezenas, uma dezena vira dez unidades. Com zeros no meio, a troca desce em cadeia, uma ordem por vez. [thoughtful] A troca não muda o valor: cinco mil e três é quatro mil, mais nove centenas, mais nove dezenas, mais treze. Agora cada ordem tira a sua: seis, um, cinco e três, três mil cento e cinquenta e seis. [upbeat, encouraging voice] Confira em voz alta: três mil cento e cinquenta e seis mais mil oitocentos e quarenta e sete volta a cinco mil e três? [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Um exemplo para conferir
+## Parte 2 · Trocar ou deslocar
 
 **Clipe:** `video-36-aplicar`
 
-**Na tela:** No "Escolha uma representação e diga o que ela ajuda a enxergar", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "Na aula, a conta do quadro era oito mil e dois menos três mil quinhentos e setenta e cinco.", sala do 9º ano; no quadro branco, 8002 − 3575 armada. Dedé e Debinha de uniforme nas carteiras; Helena à esquerda. No "O Dedé fez as trocas em cadeia: sete milhares, nove centenas, nove dezenas e doze unidades.", metade esquerda: o quadro de ordens com 8, 0, 0, 2 virando 7, 9, 9, 12; embaixo, 12 − 5, 9 − 7, 9 − 5, 7 − 3 e o resultado 4427. No "A Debinha tirou três dos dois números: sete mil novecentos e noventa e nove menos três mil quinhentos e setenta e dois.", metade direita, mesma altura: numa reta, 3575 e 8002 deslizam juntos três casas para a esquerda até 3572 e 7999, com a mesma distância entre eles; embaixo, a − b = (a − 3) − (b − 3) e 7999 − 3572 = 4427. No "O que cada estratégia mostra que a outra não mostra?", pausa de 3 s: as duas metades paradas, lado a lado. No "O deslocamento da Debinha mostra que a diferença é uma distância e é rápido quando aparece um número bom para tirar.", embaixo da Debinha, o rótulo “Rápido com um número bom”; embaixo do Dedé, “Vale sempre”; nas duas metades, 4427 + 3575 = 8002 acende. No "Agora é a sua vez.", fusão para o palco do jogo da aula 36; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Trocar quando falta”, “Tirar por ordem”, “Conferir somando”. No "A conta é seis mil e quatro menos dois mil setecentos e trinta e oito.", visual do jogo: o quadro de ordens com 6, 0, 0 e 4 fichas e, embaixo, a conta armada 6004 − 2738 com as lacunas vazias. No "Faça a sua aposta: o resultado dá menos de três mil, entre três mil e três mil e quinhentos, ou mais de três mil e quinhentos?", pausa de 3 s: nenhuma ficha se mexe.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Escolha uma representação e diga o que ela ajuda a enxergar. Identifique as condições e a pergunta antes de decidir. Calcule 4006 menos 1756 e confira pela operação inversa. Pause para preparar sua ideia. Depois continue para conferir. Reagrupe pelas ordens e subtraia. O resultado é 2250; somando o que foi retirado, reconstrói 4006. Compare sua escolha com o método mostrado, usando as mesmas condições. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] Na aula, a conta do quadro era oito mil e dois menos três mil quinhentos e setenta e cinco. [engaging, energetic, conversational voice] O Dedé fez as trocas em cadeia: sete milhares, nove centenas, nove dezenas e doze unidades. Depois tirou por ordem: quatro mil quatrocentos e vinte e sete. [confident, clear, unhurried voice] A Debinha tirou três dos dois números: sete mil novecentos e noventa e nove menos três mil quinhentos e setenta e dois. A diferença não muda, e nenhuma troca é precisa. [curious] Os dois chegaram ao mesmo. O que cada estratégia mostra que a outra não mostra? [short pause] [pleased, lively voice] O deslocamento da Debinha mostra que a diferença é uma distância e é rápido quando aparece um número bom para tirar. As trocas do Dedé valem para qualquer conta e mostram o valor de cada ordem. E os dois conferem do mesmo jeito: some o resultado com o que foi tirado; tem de voltar ao número de cima. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: primeiro, trocar quando falta; depois, tirar por ordem; e, por fim, conferir somando. [engaging, energetic, conversational voice] A conta é seis mil e quatro menos dois mil setecentos e trinta e oito. [curious] Faça a sua aposta: o resultado dá menos de três mil, entre três mil e três mil e quinhentos, ou mais de três mil e quinhentos? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Verificação formativa
+## Faça você
 
-Calcule 4006−1756 e confira pela operação inversa.
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a revisão da solução de um colega: tocar a linha com o erro e escolher a correção entre três cartões.
 
-**Referência para quem acompanha:** Reagrupe pelas ordens e subtraia. O resultado é 2250; somando o que foi retirado, reconstrói 4006.
+1. **Como no vídeo:** Calcule 6004 − 2738 no quadro, das unidades para a esquerda. Quando faltar, troque. Rever: “No vídeo: com zeros no meio, a troca desce em cadeia, uma ordem por vez.”
+2. **Agora outro caso:** Agora 9001 − 4386, sem ajuda por coluna. Troque no quadro e escreva o resultado. Rever: “No vídeo: some o resultado com o que foi tirado; tem de voltar ao número de cima.”
 
-## Experiência ou aplicação breve
-
-Quadro de ordens com agrupamentos e trocas visíveis; o valor total permanece identificado.
+**Verificação da apostila:** Calcule 4006−1756 e confira pela operação inversa. Referência para quem acompanha: Reagrupe pelas ordens e subtraia. O resultado é 2250; somando o que foi retirado, reconstrói 4006.
 
 **Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

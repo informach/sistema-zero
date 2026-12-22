@@ -22,8 +22,7 @@ export const A3_AULAS: AulasFaiscaDoGrupo = {
       },
     },
     {
-      prompt:
-        'A semente foi plantada no dia um. O broto saiu no dia quatro. Marque os dias que passaram até o broto.',
+      prompt: 'Quantos dias passaram até o broto sair? Toque em cada um.',
       hints: [
         'Comece no dia depois de plantar. Marque até o dia do broto.',
         'O dia de plantar é o começo: ele ainda não passou.',
@@ -46,7 +45,7 @@ export const A3_AULAS: AulasFaiscaDoGrupo = {
   ],
   10: [
     {
-      prompt: 'A pista diz: tem três lados. Toque na peça que combina.',
+      prompt: 'A pista diz: tem três lados. Qual peça é?',
       hints: [
         'Toque na pista para ouvir. Depois conte os lados de cada peça.',
         'Passe o dedo pelos lados de cada peça: um, dois, três.',
@@ -69,8 +68,7 @@ export const A3_AULAS: AulasFaiscaDoGrupo = {
       },
     },
     {
-      prompt:
-        'Duas pistas: está dentro da caixa, e tem três lados. Toque na peça que combina com as duas.',
+      prompt: 'Está dentro da caixa e tem três lados. Qual peça é?',
       hints: [
         'Confira uma pista. Agora confira a outra. A peça precisa combinar com as duas.',
         'Olhe só as peças dentro da caixa. Qual delas tem três lados?',
@@ -96,8 +94,7 @@ export const A3_AULAS: AulasFaiscaDoGrupo = {
   ],
   11: [
     {
-      prompt:
-        'A sacola tem três estrelas. Leve cada cartão para o cesto certo: pode sair, ou não pode sair.',
+      prompt: 'Pode sair da sacola ou não pode? Leve cada cartão para um cesto.',
       hints: ['Olhe dentro da sacola. O que tem lá?', 'Toque num cartão e depois num cesto.'],
       rever: 'No vídeo: o que não está lá dentro não pode sair.',
       config: {
@@ -122,8 +119,7 @@ export const A3_AULAS: AulasFaiscaDoGrupo = {
       },
     },
     {
-      prompt:
-        'Leve cada caixa para o cesto certo: vai acontecer, pode acontecer, ou não pode acontecer.',
+      prompt: 'Vai acontecer, pode acontecer ou não pode? Leve cada caixa para um cesto.',
       hints: [
         'Olhe dentro de cada caixa. Tem só uma coisa, tem as duas, ou não tem?',
         'Toque numa caixa e depois num cesto.',
@@ -165,8 +161,7 @@ export const A3_AULAS: AulasFaiscaDoGrupo = {
   ],
   12: [
     {
-      prompt:
-        'A fila comprida tem mais? Faça pares para descobrir: toque uma de cima e uma de baixo.',
+      prompt: 'A fila comprida tem mais? Toque uma de cima e uma de baixo.',
       hints: [
         'Toque numa peça de cima e numa de baixo. Uma linha liga o par.',
         'Se nenhuma sobrar, os dois grupos são iguais.',
@@ -179,8 +174,7 @@ export const A3_AULAS: AulasFaiscaDoGrupo = {
       },
     },
     {
-      prompt:
-        'Ponha peças nas duas bandejas: uma em fila, outra espalhada. Deixe as duas iguais e toque em Conferir.',
+      prompt: 'Ponha o mesmo tanto nas duas bandejas. Depois toque em Conferir.',
       hints: [
         'Ponha peças nas duas bandejas. Depois toque em Conferir: os pares vão conferir.',
         'Duas, três ou quatro em cada bandeja: o mesmo tanto nas duas.',

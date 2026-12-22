@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-23-ideia",
-      "plannedVideo": "Título: Reais, raízes e potências sem regras inventadas\n\nFala integral e direção visual no roteiro 23-reais-potencias.roteiro.md, Parte 1."
+      "plannedVideo": "Título: O lado do mapa quadrado\n\nFala integral e direção visual no roteiro 23-reais-potencias.roteiro.md, Parte 1."
     },
     {
       "key": "video-23-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 23-reais-potencias.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Perto não é exato\n\nFala integral e direção visual no roteiro 23-reais-potencias.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: 12 ao quadrado é 144; a raiz principal é não negativa.",
+              "rever": "No vídeo: a metade não é o lado. A raiz quadrada é o número não negativo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -104,7 +104,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: a raiz é o lado do quadrado. Confira lado × lado.",
+              "rever": "No vídeo: perto não basta: lado vezes lado precisa dar a área exata.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -186,8 +186,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Reais, raízes e potências sem regras inventadas",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "O lado do mapa quadrado",
+      "objective": "Montar o quadrado de área dada e ler o lado como a raiz quadrada, conferindo lado vezes lado com a área exata e escolhendo a raiz principal, que não é negativa.",
       "intent": "explanation",
       "blockKeys": ["video-23-ideia"],
       "workspaceKey": null,
@@ -200,8 +200,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Perto não é exato",
+      "objective": "Montar o quadrado de área dada e ler o lado como a raiz quadrada, conferindo lado vezes lado com a área exata e escolhendo a raiz principal, que não é negativa.",
       "intent": "explanation",
       "blockKeys": ["video-23-aplicar"],
       "workspaceKey": null,
@@ -215,7 +215,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Montar o quadrado de área dada e ler o lado como a raiz quadrada, conferindo lado vezes lado com a área exata e escolhendo a raiz principal, que não é negativa.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

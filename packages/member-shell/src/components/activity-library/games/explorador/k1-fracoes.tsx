@@ -66,7 +66,9 @@ export function ConFracoesGame({
   const tema = temaAula(config.tema)
   const N = config.pecas
   const h = N / 2
-  const P = N <= 12 ? 80 : 40
+  // A largura de cada peça: até 24 peças como sempre; 30 e 36 (Arquiteto) estreitam para a barra,
+  // com os três cortes, caber no quadro de 1152 (72 + 36 × 28 + 3 × 16 = 1128).
+  const P = N <= 12 ? 80 : N <= 24 ? 40 : N <= 30 ? 32 : 28
   const w = P - 4
   const quantas = config.lacunas.length
   const meio = quantas === 3

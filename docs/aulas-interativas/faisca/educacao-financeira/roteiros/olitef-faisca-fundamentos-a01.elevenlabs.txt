@@ -1,4 +1,6 @@
-[upbeat, welcoming voice] Debinha quer um lápis novo para desenhar. Olha a carteira dela: cada ficha vale um real de faz de conta. Vamos contar juntos? Uma, duas, três, quatro, cinco fichas!
+[upbeat, welcoming voice] Oi! Eu sou a Helena, e este é o nosso curso sobre dinheiro. Comigo está o Zappy, o vaga-lume. Para que serve o dinheiro? Boa pergunta, Zappy! A gente vai descobrir brincando de loja. Aqui, você vai pagar com fichas, escolher o que comprar e guardar para depois. Primeiro a gente assiste, e depois é você quem brinca. Vamos começar?
+
+[engaging, energetic, conversational voice] Debinha quer um lápis novo para desenhar. Sabe a moeda de um real? Na nossa brincadeira, cada ficha é uma moeda de um real de faz de conta. Olha a carteira dela! Vamos contar juntos? Uma, duas, três, quatro, cinco fichas!
 
 [engaging, energetic, conversational voice] O lápis custa três fichas. Então Debinha entrega uma ficha para a loja, mais uma e mais uma, e a loja entrega o lápis para ela. Isso é uma troca: Debinha deu fichas e recebeu o lápis.
 
@@ -6,8 +8,8 @@
 
 [long pause]
 
-[curious] Sabe quando um adulto paga alguma coisa encostando o celular na maquininha? Parece mágica, mas não é. Debinha tem um celular de faz de conta, e na tela dele cada bolinha azul é uma ficha. Conte comigo: uma, duas, três, quatro, cinco.
+[curious] A gente pode pagar com moeda, com nota e também com o celular. Sabe quando um adulto encosta o celular na maquininha? Isso é mágica? Não é, não, Zappy! Olha só. Debinha tem um celular de faz de conta, e na tela dele cada bolinha azul é uma ficha. Conte comigo: uma, duas, três, quatro, cinco.
 
-[interested, animated voice] O picolé custa duas fichas. Debinha paga pelo celular e, olha só, uma bolinha sai da tela e vai para a loja. A segunda faz o mesmo caminho. O celular não fez bolinha nova. Ele só levou as duas até a loja.
+[interested, animated voice] O picolé custa duas fichas. Debinha paga pelo celular e, repare, uma bolinha sai da tela e vai para a loja. A segunda faz o mesmo caminho. O celular não fez bolinha nova. Ele só levou as duas até a loja.
 
 [upbeat, encouraging voice] E na tela, quantas bolinhas ficaram? Conte com o dedo, bem devagar. Guarde esse número, porque daqui a pouco é você quem vai pagar pelo celular.

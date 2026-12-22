@@ -98,7 +98,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Cinco notas de R$ 10 valem R$ 50. Dá para manter o valor usando menos notas?",
-                    "hints": ["Troque duas notas de R$ 10 por uma de R$ 20 e compare as somas."],
+                    "hints": [
+                      "Compare uma nota de R$ 20 com duas de R$ 10. O que muda na quantidade e o que fica igual no valor?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_arquiteto",
@@ -134,7 +136,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Uma carteira tinha seis notas de R$ 10. Reduza o volume sem perder dinheiro.",
-                    "hints": ["Troque duas notas de R$ 10 por uma de R$ 20 e compare as somas."],
+                    "hints": [
+                      "Compare uma nota de R$ 20 com duas de R$ 10. O que muda na quantidade e o que fica igual no valor?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_arquiteto",
@@ -308,7 +312,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Dinheiro, conta, Pix e instituições” do curso de educação financeira."
+              "Assista à parte de vídeo “O que já está na conta hoje?” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em quatro quadros, leitura em voz alta e pistas.",
@@ -326,7 +330,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
-                    "hints": ["Bilhete 1 · Emite o CDB."],
+                    "hints": [
+                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_arquiteto",
@@ -362,9 +368,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Quem pode mudar a oferta de um banco e quem pode mudar a meta de juros?",
-                    "hints": [
-                      "Procure nas fichas estes critérios. Emite o CDB e Define a meta Selic."
-                    ],
+                    "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_arquiteto",
@@ -1926,7 +1930,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Após 3 meses a 10% ao mês, com juros simples, o saldo é R$ 130. Sem aportes.",
-                    "hints": ["Três juros de 10% da mesma base dão fator 1,30."],
+                    "hints": [
+                      "Nos juros simples, cada mês soma 10% da mesma base. Teste capitais e compare com o saldo."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_arquiteto",
@@ -1962,7 +1968,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Após 3 meses a 10% ao mês, com juros simples, o saldo é R$ 260. Sem aportes.",
-                    "hints": ["Três juros de 10% da mesma base dão fator 1,30."],
+                    "hints": [
+                      "Nos juros simples, cada mês soma 10% da mesma base. Teste capitais e compare com o saldo."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_arquiteto",
@@ -2154,7 +2162,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Após 3 meses a 10% ao mês, com juros compostos, o saldo é R$ 133,10. Sem aportes.",
-                    "hints": ["Divida o saldo por 1,10 para voltar cada mês."],
+                    "hints": [
+                      "Nos juros compostos, cada mês multiplica o saldo do mês anterior. Teste capitais e compare com o saldo."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_arquiteto",
@@ -2190,7 +2200,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Após 3 meses a 10% ao mês, com juros compostos, o saldo é R$ 266,20. Sem aportes.",
-                    "hints": ["Divida o saldo por 1,10 para voltar cada mês."],
+                    "hints": [
+                      "Nos juros compostos, cada mês multiplica o saldo do mês anterior. Teste capitais e compare com o saldo."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_arquiteto",
@@ -2846,7 +2858,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
-                    "hints": ["Bilhete 1 · Referência nacional."],
+                    "hints": [
+                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_arquiteto",
@@ -2882,9 +2896,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "A taxa de referência e o custo de um empréstimo precisam andar juntos?",
-                    "hints": [
-                      "Procure nas fichas estes critérios. Preço do crédito e Referência nacional."
-                    ],
+                    "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_arquiteto",
@@ -3286,7 +3298,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Guardar, investir e ter um objetivo” do curso de educação financeira."
+              "Assista à parte de vídeo “Rendimento ou dinheiro novo?” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em quatro quadros, leitura em voz alta e pistas.",
@@ -3304,7 +3316,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Qual critério combina com cada bilhete?",
-                    "hints": ["Bilhete 1 · Acesso próximo."],
+                    "hints": [
+                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_arquiteto",
@@ -3340,7 +3354,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Em qual dos dois projetos o acesso rápido ao dinheiro é mais importante?",
-                    "hints": ["Procure nas fichas estes critérios. Acesso próximo e Uso distante."],
+                    "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_arquiteto",
@@ -3532,7 +3546,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
-                    "hints": ["Bilhete 1 · Falha no pagamento."],
+                    "hints": [
+                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_arquiteto",
@@ -3568,9 +3584,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Que risco se concretizou em cada caso?",
-                    "hints": [
-                      "Procure nas fichas estes critérios. Preço de venda e Falha no pagamento."
-                    ],
+                    "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_arquiteto",
@@ -3762,7 +3776,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Qual critério combina com cada bilhete?",
-                    "hints": ["Bilhete 1 · Data combinada."],
+                    "hints": [
+                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_arquiteto",
@@ -3798,7 +3814,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Quando o preço de mercado interfere no que você recebe?",
-                    "hints": ["Procure nas fichas estes critérios. Data combinada e Preço do dia."],
+                    "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_arquiteto",
@@ -3972,7 +3988,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “CDI, IPCA e comparações de rendimento” do curso de educação financeira."
+              "Assista à parte de vídeo “Por cento de uma taxa” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em quatro quadros, leitura em voz alta e pistas.",
@@ -4068,7 +4084,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "O contrato usa 110% de uma referência. Para simular, a equipe supôs referência de 10% no período.",
-                    "hints": ["110% de uma taxa equivale a 1,10 vezes essa taxa."],
+                    "hints": [
+                      "O percentual do contrato vale sobre a referência, não sobre o capital."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_arquiteto",
@@ -4222,7 +4240,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
-                    "hints": ["Bilhete 1 · Até 03/05/2012."],
+                    "hints": [
+                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_arquiteto",
@@ -4258,9 +4278,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Duas quantias na mesma poupança podem seguir regras diferentes?",
-                    "hints": [
-                      "Procure nas fichas estes critérios. Desde 04/05/2012 e Até 03/05/2012."
-                    ],
+                    "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_arquiteto",
@@ -4434,7 +4452,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+              "Assista à parte de vídeo “Emprestar ao governo” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em quatro quadros, leitura em voz alta e pistas.",
@@ -4452,7 +4470,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
-                    "hints": ["Bilhete 1 · Quando usar."],
+                    "hints": [
+                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_arquiteto",
@@ -4488,7 +4508,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Qual informação ajuda a planejar o dia do pagamento?",
-                    "hints": ["Procure nas fichas estes critérios. Quando usar e Como rende."],
+                    "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_arquiteto",
@@ -4680,7 +4700,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
-                    "hints": ["Bilhete 1 · Depósito cooperativo."],
+                    "hints": [
+                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_arquiteto",
@@ -4716,9 +4738,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "O que o tipo de instituição revela sobre o depósito?",
-                    "hints": [
-                      "Procure nas fichas estes critérios. Depósito cooperativo e Depósito bancário."
-                    ],
+                    "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_arquiteto",
@@ -5370,7 +5390,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
-                    "hints": ["Bilhete 1 · Setor imobiliário."],
+                    "hints": [
+                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_arquiteto",
@@ -5406,9 +5428,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Que tipo de fundo aparece em cada descrição?",
-                    "hints": [
-                      "Procure nas fichas estes critérios. Setor imobiliário e Cadeia agroindustrial."
-                    ],
+                    "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_arquiteto",
@@ -5601,7 +5621,7 @@
                     "version": 1,
                     "prompt": "O saldo líquido foi de R$ 100 a R$ 110. A cesta de R$ 100 passou a R$ 105.",
                     "hints": [
-                      "Divida o saldo final pelo preço da cesta. Subtraia 1 e multiplique por 100."
+                      "Reconstrua os dois valores do enunciado e veja quantas cestas o saldo compra."
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -5639,7 +5659,7 @@
                     "version": 1,
                     "prompt": "O saldo líquido foi de R$ 100 a R$ 112. A cesta de R$ 100 passou a R$ 106.",
                     "hints": [
-                      "Divida o saldo final pelo preço da cesta. Subtraia 1 e multiplique por 100."
+                      "Reconstrua os dois valores do enunciado e veja quantas cestas o saldo compra."
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -6060,7 +6080,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Qual critério combina com cada bilhete?",
-                    "hints": ["Bilhete 1 · Não enviar dados."],
+                    "hints": [
+                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_arquiteto",
@@ -6096,9 +6118,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Qual ação protege seu acesso à conta?",
-                    "hints": [
-                      "Procure nas fichas estes critérios. Não enviar dados e Canal independente."
-                    ],
+                    "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_arquiteto",
@@ -6290,7 +6310,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Qual critério combina com cada bilhete?",
-                    "hints": ["Bilhete 1 · Mesmo procedimento."],
+                    "hints": [
+                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_arquiteto",
@@ -6326,9 +6348,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Como distinguir quem repetiu uma conta de quem entendeu a relação?",
-                    "hints": [
-                      "Procure nas fichas estes critérios. Usar em outro caso e Mesmo procedimento."
-                    ],
+                    "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_arquiteto",
@@ -6502,7 +6522,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Dinheiro, conta, Pix e instituições” do curso de educação financeira."
+              "Assista à parte de vídeo “O que já está na conta hoje?” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em quatro quadros, leitura em voz alta e pistas.",
@@ -6520,7 +6540,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
-                    "hints": ["Bilhete 1 · Fiscaliza o setor."],
+                    "hints": [
+                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_arquiteto",
@@ -6556,9 +6578,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Qual situação trata de fiscalização e qual trata de atendimento?",
-                    "hints": [
-                      "Procure nas fichas estes critérios. Fiscaliza o setor e Atende o cliente."
-                    ],
+                    "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_arquiteto",
@@ -6730,7 +6750,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “CDI, IPCA e comparações de rendimento” do curso de educação financeira."
+              "Assista à parte de vídeo “Por cento de uma taxa” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em quatro quadros, leitura em voz alta e pistas.",
@@ -7190,7 +7210,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+              "Assista à parte de vídeo “Emprestar ao governo” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em quatro quadros, leitura em voz alta e pistas.",
@@ -7208,7 +7228,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
-                    "hints": ["Bilhete 1 · Inflação e taxa real."],
+                    "hints": [
+                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_arquiteto",
@@ -7244,9 +7266,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Você precisará vender o título hoje. Qual dos dados indica o preço?",
-                    "hints": [
-                      "Procure nas fichas estes critérios. Inflação e taxa real e Preço para vender."
-                    ],
+                    "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_arquiteto",
@@ -7418,7 +7438,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+              "Assista à parte de vídeo “Emprestar ao governo” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em quatro quadros, leitura em voz alta e pistas.",
@@ -7436,7 +7456,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
-                    "hints": ["Bilhete 1 · Devolve o capital."],
+                    "hints": [
+                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_arquiteto",
@@ -7472,9 +7494,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Quanto da parcela devolve o dinheiro aplicado e quanto é rendimento?",
-                    "hints": [
-                      "Procure nas fichas estes critérios. Devolve o capital e Ganho da aplicação."
-                    ],
+                    "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_arquiteto",
@@ -7646,7 +7666,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+              "Assista à parte de vídeo “Emprestar ao governo” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em quatro quadros, leitura em voz alta e pistas.",
@@ -7664,7 +7684,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Qual critério combina com cada bilhete?",
-                    "hints": ["Bilhete 1 · Regra de atualização."],
+                    "hints": [
+                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_arquiteto",
@@ -7700,9 +7722,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Onde procurar a informação sobre quando o dinheiro estará disponível?",
-                    "hints": [
-                      "Procure nas fichas estes critérios. Condições de resgate e Regra de atualização."
-                    ],
+                    "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_arquiteto",
@@ -7892,7 +7912,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
-                    "hints": ["Bilhete 1 · Crédito imobiliário."],
+                    "hints": [
+                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_arquiteto",
@@ -7928,9 +7950,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Qual é a origem dos créditos em cada letra?",
-                    "hints": [
-                      "Procure nas fichas estes critérios. Crédito imobiliário e Crédito do agro."
-                    ],
+                    "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_arquiteto",
@@ -8120,7 +8140,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
-                    "hints": ["Bilhete 1 · Instituições associadas."],
+                    "hints": [
+                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_arquiteto",
@@ -8156,9 +8178,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Quem pode dar cobertura em cada tipo de instituição?",
-                    "hints": [
-                      "Procure nas fichas estes critérios. Instituições associadas e Sistema cooperativo."
-                    ],
+                    "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_arquiteto",
@@ -8578,7 +8598,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Qual critério combina com cada bilhete?",
-                    "hints": ["Bilhete 1 · Valor observado."],
+                    "hints": [
+                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_arquiteto",
@@ -8614,9 +8636,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Qual registro comprova uma entrada e qual é uma previsão?",
-                    "hints": [
-                      "Procure nas fichas estes critérios. Valor observado e Valor estimado."
-                    ],
+                    "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_arquiteto",
@@ -8806,7 +8826,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
-                    "hints": ["Bilhete 1 · Negociado aqui."],
+                    "hints": [
+                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_arquiteto",
@@ -8842,9 +8864,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Como separar o recibo negociado aqui do ativo que ele representa?",
-                    "hints": [
-                      "Procure nas fichas estes critérios. Negociado aqui e Origem da exposição."
-                    ],
+                    "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_arquiteto",
@@ -9034,7 +9054,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
-                    "hints": ["Bilhete 1 · Desempenho da empresa."],
+                    "hints": [
+                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_arquiteto",
@@ -9070,9 +9092,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "O lucro de uma empresa e o valor repassado aos sócios são a mesma coisa?",
-                    "hints": [
-                      "Procure nas fichas estes critérios. Repasse aos sócios e Desempenho da empresa."
-                    ],
+                    "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_arquiteto",
@@ -9723,7 +9743,7 @@
                     "version": 1,
                     "prompt": "Renda R$ 1.500. Compromissos R$ 1.100. Já há R$ 200 para juntar R$ 1.200 em 8 meses, sem juros.",
                     "hints": [
-                      "Divida o que falta pelo prazo. A soma de lazer e aporte não pode exceder R$ 400."
+                      "Divida o que falta pelo prazo. Lazer e aporte juntos não podem passar do que sobra depois dos compromissos."
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -9779,7 +9799,7 @@
                     "version": 1,
                     "prompt": "Renda R$ 1.800. Compromissos R$ 1.230. Já há R$ 200 para juntar R$ 1.800 em 10 meses, sem juros.",
                     "hints": [
-                      "Divida o que falta pelo prazo. A soma de lazer e aporte não pode exceder R$ 570."
+                      "Divida o que falta pelo prazo. Lazer e aporte juntos não podem passar do que sobra depois dos compromissos."
                     ],
                     "kind": "faisca_game",
                     "config": {

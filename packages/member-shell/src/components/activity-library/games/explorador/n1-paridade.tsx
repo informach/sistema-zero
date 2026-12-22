@@ -118,6 +118,9 @@ function Cartoes({
     if (trio === 0) return decide(jogada)
     const s = soma(valoresDe(novo))
     onPlay(jogada)
+    // Com `semAntecipar`, os três juntos não dizem a soma nem o par ou ímpar antes da escolha.
+    if (config.semAntecipar && novo.length === 3)
+      return onSay('Os três juntos. Olhe a bolinha sozinha e escolha: par ou ímpar?')
     onSay(
       `${s}${s % 2 === 0 ? ': par.' : ': ímpar.'}${resto.length > 1 ? ' Junte o outro, ou escolha par ou ímpar.' : ' Escolha: par ou ímpar?'}`,
     )
@@ -201,6 +204,13 @@ function Cartoes({
         const valores = valoresDe(g)
         const s = soma(valores)
         const junto = valores.length > 1
+        // Com `semAntecipar`, o cartão dos três juntos só mostra a soma depois do registro certo
+        // (no 2º trio, depois da escolha) e o par ou ímpar dela só depois da escolha.
+        const tres = Boolean(config.semAntecipar) && valores.length === 3 && !acertou
+        const escolheu = play.paridade[trio] === 'impar'
+        const somaOculta = tres && (trio === 0 ? !okSoma : !escolheu)
+        const paridadeOculta = tres && !escolheu
+        const somaTxt = somaOculta ? '?' : String(s)
         const lugar = lugares[k] ?? { x: 36, w: 180 }
         const arrastando = arrasto.arrasto?.item === `grupo-${k}`
         const bind = arrasto.bind(`grupo-${k}`, parado || !podeJuntar)
@@ -209,7 +219,7 @@ function Cartoes({
           <button
             key={g.join(',')}
             type="button"
-            aria-label={`Cartão ${junto ? `${valores.join(' + ')} = ${s}` : valores[0]}`}
+            aria-label={`Cartão ${junto ? `${valores.join(' + ')} = ${somaTxt}` : valores[0]}`}
             aria-pressed={escolhido}
             disabled={parado}
             onPointerDown={bind.onPointerDown}
@@ -242,7 +252,7 @@ function Cartoes({
               aria-hidden="true"
               style={{ ...BALOO, ...em(18, 4), fontSize: 56, lineHeight: '70px', color: tema.deep }}
             >
-              {junto ? s : valores[0]}
+              {junto ? somaTxt : valores[0]}
             </span>
             <span
               aria-hidden="true"
@@ -255,12 +265,13 @@ function Cartoes({
                 height: 34,
                 padding: '0 14px',
                 borderRadius: 17,
-                background: junto ? (s % 2 === 0 ? COR.verde : '#c2410c') : '#9aa6bb',
+                background:
+                  junto && !paridadeOculta ? (s % 2 === 0 ? COR.verde : '#c2410c') : '#9aa6bb',
                 color: '#fff',
                 fontSize: 19,
               }}
             >
-              {junto ? (s % 2 === 0 ? 'par' : 'ímpar') : 'ímpar'}
+              {paridadeOculta ? '?' : junto ? (s % 2 === 0 ? 'par' : 'ímpar') : 'ímpar'}
             </span>
             <Bolinhas valores={valores} cor={tema.main} treme={sozinhaTreme} />
           </button>
@@ -490,7 +501,9 @@ function Tabuleiro({
     const cob = dominos.length * 2
     if (!invParidadeCabe(lado, dominos))
       return onSay(
-        `${cob} casas cobertas e ${casas - cob} sem dominó: não cabe mais nenhum. Conte as casas.`,
+        config.semAntecipar
+          ? 'Não cabe mais nenhum dominó. Conte as casas.'
+          : `${cob} casas cobertas e ${casas - cob} sem dominó: não cabe mais nenhum. Conte as casas.`,
       )
     onSay(
       dominos.length === 3

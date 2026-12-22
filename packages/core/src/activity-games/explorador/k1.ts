@@ -828,6 +828,13 @@ const ciclo = defineExplorador(
 /** O que acende no material: a metade usada, o novo inteiro, o terço usado, o que sobra. */
 export const CON_FRACOES_REALCES = ['usada', 'resto', 'terco', 'sobra'] as const
 export const CON_FRACOES_METADES = ['esquerda', 'direita'] as const
+/**
+ * A barra mais comprida: 36 peças (até 24 desde o Construtor; 30 e 36 entraram na revisão do
+ * Arquiteto de 22/12/2026, sem as tesouras, que só cabem até 24 peças na tela).
+ */
+export const CON_FRACOES_MAX_PECAS = 36
+/** Até quantas peças a barra pode ter as tesouras de cada corte. */
+export const CON_FRACOES_MAX_PECAS_TESOURAS = 24
 type Metade = (typeof CON_FRACOES_METADES)[number]
 
 /**
@@ -841,8 +848,8 @@ const fracoesConfig = z
   .strictObject({
     mechanic: z.literal('aula_con_fracoes'),
     momento,
-    /** Quantas peças a barra tem (a metade se reparte em 3). */
-    pecas: xint(6, 24),
+    /** Quantas peças a barra tem (a metade se reparte em 3): 6 a 36, múltiplo de 6. */
+    pecas: xint(6, CON_FRACOES_MAX_PECAS),
     /** As tesouras de cada corte (além dos botões ÷ 2 e ÷ 3). */
     tesouras: z.boolean(),
     /** 3 lacunas (metade, terço do resto, sobram) ou 1 (sobram). */
@@ -855,13 +862,17 @@ const fracoesPlay = z
   .strictObject({
     mechanic: z.literal('aula_con_fracoes'),
     /** O corte da metade (antes da peça `corte`). */
-    corte: xint(1, 23).nullable(),
+    corte: xint(1, CON_FRACOES_MAX_PECAS - 1).nullable(),
     /** A metade usada. */
     metade: z.enum(CON_FRACOES_METADES).nullable(),
     /** Os cortes do resto em 3 partes. */
-    cortes: z.array(xint(1, 23)).max(2).refine(xunique).readonly(),
+    cortes: z
+      .array(xint(1, CON_FRACOES_MAX_PECAS - 1))
+      .max(2)
+      .refine(xunique)
+      .readonly(),
     /** A primeira peça da parte do resto usada. */
-    terco: xint(0, 23).nullable(),
+    terco: xint(0, CON_FRACOES_MAX_PECAS - 1).nullable(),
     registro: kregistro,
     ...KIT_JOGADA,
   })
@@ -870,7 +881,7 @@ const fracoesSolution = z
   .strictObject({
     mechanic: z.literal('aula_con_fracoes'),
     /** Quantas peças sobram. */
-    sobram: xint(1, 24),
+    sobram: xint(1, CON_FRACOES_MAX_PECAS),
     registro: kregistroSolucao,
     realce: realce.optional(),
     explanation: xexplanation,
@@ -905,6 +916,8 @@ const fracoes = defineExplorador(
       const cartao = semCartao(config)
       if (cartao) return cartao
       if (config.pecas % 6) return [['pecas'], 'A metade da barra se reparte em 3 partes iguais.']
+      if (config.tesouras && config.pecas > CON_FRACOES_MAX_PECAS_TESOURAS)
+        return [['tesouras'], 'As tesouras só cabem em barras de até 24 peças.']
       if (config.lacunas.length !== 1 && config.lacunas.length !== 3)
         return [['lacunas'], 'O registro tem 3 lacunas (metade, terço, sobram) ou só a última.']
       return null

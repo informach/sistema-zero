@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: A distância até a feira\n\nAnalisar dados simulados de mobilidade e conectividade, identificando quem é excluído por uma decisão.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a13-p01"
+      "plannedVideo": "Título: Número ou proporção?\n\nAnalisar dados simulados de mobilidade e conectividade, identificando quem é excluído por uma decisão.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a13-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Uma inscrição possível\n\nAnalisar dados simulados de mobilidade e conectividade, identificando quem é excluído por uma decisão.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a13-p02"
+      "plannedVideo": "Título: Quem consegue se inscrever?\n\nAnalisar dados simulados de mobilidade e conectividade, identificando quem é excluído por uma decisão.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a13-p02"
     },
     {
       "key": "faca-voce",
@@ -26,20 +26,20 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Centro • 20 de 100. Vale • 12 de 30. Compare a parcela dentro de cada bairro.",
+              "rever": "Número absoluto e proporção respondem perguntas diferentes: compare cada parte com o total do próprio grupo, como nos notebooks da escola, em que o 8º A tinha mais pessoas sem computador e o 8º B, a maior proporção.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Priorize o bairro com maior proporção de pessoas sem transporte.",
                 "hints": [
-                  "Cada grupo tem seu próprio total.",
-                  "Doze em trinta equivalem a quatro em dez."
+                  "Cada bairro tem o seu próprio total.",
+                  "Quantos de cada dez inscritos do Vale precisam de transporte?"
                 ],
                 "config": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "bairro",
-                  "historia": "Os dados são fictícios. No Centro, vinte de cem inscritos dependem de transporte de apoio. No Vale, doze de trinta precisam dele. Um total maior não implica uma proporção maior. Compare as duas medidas antes de propor o primeiro teste de um serviço.",
-                  "titulo": "A distância até a feira",
+                  "historia": "A escola conseguiu alguns notebooks para emprestar e precisa decidir por qual turma começar. No oitavo A, 10 de 40 estudantes não têm computador em casa; no oitavo B, 9 de 20. Pelo número de pessoas, o A parece precisar mais: 10 contra 9. Mas cada turma tem um total diferente. Dentro do A, 10 em 40 é um em cada quatro, 25%. Dentro do B, 9 em 20 é quase metade, 45%. Número absoluto e proporção respondem perguntas diferentes, e o critério escolhido muda quem vem primeiro. Em número de pessoas, qual turma tem mais estudantes sem computador? Aponte. O oitavo A, com 10. Se a pergunta é onde a falta pesa mais, que número você usaria? E quem ficaria para depois olhando só o total? Guarde essa ideia, porque daqui a pouco é você quem vai decidir onde a feira testa primeiro um transporte de apoio.",
+                  "titulo": "Número ou proporção?",
                   "quadro": "Centro • 20 de 100. Vale • 12 de 30. Compare a parcela dentro de cada bairro.",
                   "grupos": [
                     {
@@ -55,6 +55,7 @@
                       "opcoes": ["Centro", "Vale"]
                     }
                   ],
+                  "exemplo": [1, 0, 0],
                   "previsao": {
                     "nome": "Qual bairro tem mais pessoas sem transporte em números absolutos?",
                     "opcoes": ["Centro", "Vale"]
@@ -73,20 +74,20 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Perfis • rede estável, plano de 2 MB e sem internet. Vídeo obrigatório consome 30 MB. Texto consome 1 MB.",
+              "rever": "Uma decisão técnica pode escolher quem participa: antes de definir um formato, pergunte quem tem conexão, aparelho e dados para usá-lo, como na inscrição só por vídeo que deixou a prima da Debinha de fora.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Atenda os três perfis com até 2 MB e uma alternativa sem rede.",
+                "prompt": "Monte uma inscrição que atenda os três perfis.",
                 "hints": [
-                  "Compare o consumo com o plano de dados mais curto.",
-                  "Mesmo uma página leve ainda exige conexão."
+                  "Compare o consumo de cada versão com o plano de 2 MB.",
+                  "E quem está sem internet nenhuma: como faz a inscrição?"
                 ],
                 "config": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "acesso",
-                  "historia": "Em uma comunidade há rede estável. Em outra, as famílias dividem um aparelho e compram poucos dados móveis. Uma inscrição só por vídeo dá mais poder de decisão a quem tem uma conexão melhor. Esse padrão ocorre entre regiões e países com acesso desigual à infraestrutura.",
-                  "titulo": "Uma inscrição possível",
+                  "historia": "O campeonato de jogos da escola abriu inscrição só por vídeo: dois minutos de apresentação, pelo aplicativo. Com wi-fi em casa, é fácil. Mas a prima da Debinha divide um celular com a família e tem um plano de dados que acaba no meio do mês. O vídeo pesa mais que o plano inteiro dela. Ou seja, uma decisão técnica, o formato da inscrição, escolheu quem participa antes de qualquer partida. Isso também acontece entre bairros, cidades e países com acesso desigual à internet. Quem fica de fora dessa inscrição? Aponte. Quem não tem conexão nem dados suficientes. Por que só gravar um vídeo parece fácil para quem decide as regras? Que pergunta faltou fazer antes? Agora é a sua vez: compare as proporções de dois bairros e, depois, monte uma inscrição para a feira que não deixe ninguém de fora.",
+                  "titulo": "Quem consegue se inscrever?",
                   "quadro": "Perfis • rede estável, plano de 2 MB e sem internet. Vídeo obrigatório consome 30 MB. Texto consome 1 MB.",
                   "grupos": [
                     {
@@ -97,7 +98,8 @@
                       "nome": "Sem conexão",
                       "opcoes": ["Só formulário online", "Balcão presencial"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 0]
                 },
                 "solution": {
                   "mechanic": "aula_aq_computacao",
@@ -117,7 +119,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "A distância até a feira",
+      "title": "Número ou proporção?",
       "objective": "Analisar dados simulados de mobilidade e conectividade, identificando quem é excluído por uma decisão.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
@@ -131,7 +133,7 @@
     },
     {
       "key": "parte-2",
-      "title": "Uma inscrição possível",
+      "title": "Quem consegue se inscrever?",
       "objective": "Analisar dados simulados de mobilidade e conectividade, identificando quem é excluído por uma decisão.",
       "intent": "explanation",
       "blockKeys": ["video-2"],

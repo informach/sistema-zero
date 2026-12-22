@@ -38,7 +38,7 @@
                 "config": {
                   "mechanic": "aula_computacao",
                   "cena": "foto",
-                  "historia": "A Debinha fez um desenho de que gostou muito, e o Dedé achou tão bonito que quer mostrar para os primos. Mas o desenho não é dele, é da Debinha. Por isso, antes de mostrar, ele pergunta para ela: posso mostrar o seu desenho? E ela balança a cabeça assim: não. Ela prefere guardar só para ela. E tudo bem dizer não, porque o desenho é dela. O Dedé respeita a resposta e devolve o desenho. Agora pense no contrário: se o desenho fosse do Dedé, o que a Debinha faria antes de mostrar? Responda com um gesto ou com a sua voz. Daqui a pouco é você quem vai decidir o que fazer com um desenho que não é seu.",
+                  "historia": "A Debinha fez um desenho de que gostou muito, e o Dedé achou tão bonito que quer mostrar para os primos. Mas o desenho não é dele, é da Debinha. Por isso, antes de mostrar, ele vai falar com ela. “Debinha, posso mostrar o seu desenho?” E ela balança a cabeça assim: não. Ela prefere guardar só para ela. E tudo bem dizer não, porque o desenho é dela. O Dedé respeita a resposta e devolve o desenho. Agora pense no contrário: se o desenho fosse do Dedé, o que a Debinha faria antes de mostrar? Responda com um gesto ou com a sua voz. Daqui a pouco é você quem vai decidir o que fazer com um desenho que não é seu.",
                   "titulo": "O desenho da Debinha",
                   "depois": "Dedé disse não. Guarde o desenho dele."
                 },
@@ -67,7 +67,7 @@
                 "config": {
                   "mechanic": "aula_computacao",
                   "cena": "aviso",
-                  "historia": "Às vezes a tela mostra uma coisa que a gente não esperava, como um aviso pedindo uma foto sua. Quando isso acontece, você não precisa resolver por conta própria. Você para e chama um adulto de confiança, alguém da sua casa ou da escola. Aponte para a pessoa que você chamaria. E parar também é bom em outras horas, porque, depois de um tempo olhando a tela, os olhos e o corpo gostam de uma pausa. Dá para olhar bem longe, pela janela, ou esticar os braços bem alto. Estique comigo! Agora é a sua vez: decida o que fazer com o desenho do Dedé, chame um adulto quando a tela pedir uma foto e escolha a sua pausa.",
+                  "historia": "Às vezes a tela mostra uma coisa que a gente não esperava, como um aviso pedindo uma foto sua. E a sua foto é só sua, igual ao desenho que era da Debinha. Quando isso acontece, você não precisa resolver por conta própria. Você para e chama um adulto de confiança, alguém da sua casa ou da escola. Aponte para a pessoa que você chamaria. E parar também é bom em outras horas, porque, depois de um tempo olhando a tela, os olhos e o corpo gostam de uma pausa. Dá para olhar bem longe, pela janela, ou esticar os braços bem alto. Estique comigo e com o Zappy! Agora é a sua vez: decida o que fazer com o desenho do Dedé, chame um adulto quando a tela pedir uma foto e escolha a sua pausa.",
                   "titulo": "Hora de pedir ajuda",
                   "depois": "Hora da pausa. Quer olhar longe ou se espreguiçar?"
                 },

@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-10-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 10-equacoes-em.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Somar as condições\n\nFala integral e direção visual no roteiro 10-equacoes-em.roteiro.md, Parte 1."
     },
     {
       "key": "video-10-ideia-1",
-      "plannedVideo": "Título: Segundo grau e além\n\nFala integral e direção visual no roteiro 10-equacoes-em.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-10-ideia-2",
-      "plannedVideo": "Título: Sistemas\n\nFala integral e direção visual no roteiro 10-equacoes-em.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-10-ideia-3",
-      "plannedVideo": "Título: Módulos e raízes\n\nFala integral e direção visual no roteiro 10-equacoes-em.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-10-ideia-4",
-      "plannedVideo": "Título: Exponenciais e logaritmos\n\nFala integral e direção visual no roteiro 10-equacoes-em.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-10-ideia-5",
-      "plannedVideo": "Título: Inequações e decisões\n\nFala integral e direção visual no roteiro 10-equacoes-em.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Somar ou substituir\n\nFala integral e direção visual no roteiro 10-equacoes-em.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,87 +26,88 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: somam 7, diferença 3. Somando, 2 × maior = 10: o maior é 5.",
+              "rever": "No vídeo: some as duas equações, lado com lado.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Estes pares somam 7. Toque num par para testar a diferença.",
+                "prompt": "Estes pares somam 8. Toque num par para testar a diferença.",
                 "hints": ["Toque nos pares da tabela e olhe a diferença de cada um."],
                 "config": {
                   "mechanic": "aula_arq_candidatos",
                   "momento": 1,
-                  "soma": 7,
-                  "diferenca": 3,
+                  "soma": 8,
+                  "diferenca": 6,
                   "plano": ["Testar os pares", "Voltar ao enunciado", "Só um par?"],
                   "tema": "#7036a7",
                   "previsao": {
-                    "pergunta": "Quantos pares somam 7 e têm diferença 3?",
+                    "pergunta": "Quantos pares somam 8 e têm diferença 6?",
                     "opcoes": ["Nenhum", "Um só", "Vários"]
                   },
                   "revisao": {
-                    "titulo": "A solução de um colega para soma 7 e diferença 3",
+                    "titulo": "A solução de um colega para soma 8 e diferença 6",
                     "linhas": [
-                      "Os números somam 7; a diferença é 3.",
-                      "Tiro a diferença: 7 − 3 = 4.",
-                      "Então o maior é 4.",
-                      "Resposta: o maior é 4."
+                      "Os números somam 8; a diferença é 6.",
+                      "Tiro a diferença: 8 − 6 = 2.",
+                      "Então o maior é 2.",
+                      "Resposta: o maior é 2."
                     ],
                     "pergunta": "Como fica a linha 3 certa?",
                     "itens": [
-                      "Então o maior é 4 + 3 = 7.",
-                      "O 4 são dois menores iguais: menor 2, maior 2 + 3 = 5.",
-                      "Então o maior é 4 ÷ 2 = 2."
+                      "Então o maior é 2 + 6 = 8.",
+                      "O 2 são dois menores iguais: menor 1, maior 1 + 6 = 7.",
+                      "Então o maior é 2 ÷ 2 = 1."
                     ]
-                  }
+                  },
+                  "semAntecipar": true
                 },
                 "solution": {
                   "mechanic": "aula_arq_candidatos",
-                  "maior": 5,
+                  "maior": 7,
                   "registro": [
                     {
-                      "certo": 7,
+                      "certo": 8,
                       "erros": [
                         {
-                          "valor": 3,
-                          "fala": "3 é a diferença. Aqui é a soma: o maior mais o menor."
+                          "valor": 6,
+                          "fala": "6 é a diferença. Aqui é a soma: o maior mais o menor."
                         }
                       ],
-                      "outro": "Some os dois números da linha marcada: 5 e 2."
+                      "outro": "Some os dois números da linha marcada."
                     },
                     {
-                      "certo": 3,
+                      "certo": 6,
                       "erros": [
                         {
-                          "valor": 7,
-                          "fala": "7 é a soma. A diferença é o maior menos o menor."
+                          "valor": 8,
+                          "fala": "8 é a soma. A diferença é o maior menos o menor."
                         }
                       ],
                       "outro": "Tire o menor do maior, na linha marcada."
                     },
                     {
-                      "certo": 10,
+                      "certo": 14,
                       "erros": [
                         {
-                          "valor": 4,
-                          "fala": "7 − 3 = 4 tira a diferença: dá menor + menor. Aqui é maior + maior."
-                        },
-                        {
-                          "valor": 5,
-                          "fala": "5 é um maior só. Aqui são dois: maior + maior."
+                          "valor": 2,
+                          "fala": "8 − 6 tira a diferença: dá menor + menor. Aqui é maior + maior."
                         },
                         {
                           "valor": 7,
-                          "fala": "7 é só a soma. Junte as duas condições: 7 + 3."
+                          "fala": "Esse é um maior só. Aqui são dois: maior + maior."
                         },
                         {
-                          "valor": 21,
+                          "valor": 8,
+                          "fala": "8 é só a soma. Junte também a outra condição, a diferença."
+                        },
+                        {
+                          "valor": 48,
                           "fala": "Junte as condições somando, não multiplicando."
                         }
                       ],
                       "outro": "Some as duas condições: a soma e a diferença."
                     }
                   ],
-                  "explanation": "Isso! Maior + maior = 10, então o maior é 5. Só o par 5 e 2 serve.",
+                  "explanation": "Isso! Maior + maior = 14, então o maior é 7. Só o par 7 e 1 serve.",
                   "previsao": 1,
                   "revisao": {
                     "errada": 2,
@@ -134,9 +119,9 @@
                     ],
                     "certo": 1,
                     "falas": [
-                      "Com maior 7, o menor é 0: a diferença daria 7, não 3.",
-                      "Isso! Maior + maior = 10, então o maior é 5. Só o par 5 e 2 serve.",
-                      "2 é o menor: cada parte igual. O maior tem 3 a mais."
+                      "Com maior 8, o menor é 0: a diferença daria 8, não 6.",
+                      "Isso! Maior + maior = 14, então o maior é 7. Só o par 7 e 1 serve.",
+                      "1 é o menor: cada parte igual. O maior tem 6 a mais."
                     ]
                   }
                 }
@@ -145,59 +130,64 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: depois de achar, substitua a resposta nas duas condições.",
+              "rever": "No vídeo: um par que cumpre uma condição só ainda não é solução.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora os pares somam 8 e a diferença é 0. Teste os pares.",
-                "hints": ["Procure o par com diferença 0: o ponto cai no eixo."],
+                "prompt": "Agora os pares somam 6 e a diferença é 4. Teste os pares.",
+                "hints": ["Procure o par com diferença 4: o ponto cai na linha tracejada."],
                 "config": {
                   "mechanic": "aula_arq_candidatos",
                   "momento": 2,
-                  "soma": 8,
-                  "diferenca": 0,
+                  "soma": 6,
+                  "diferenca": 4,
                   "plano": ["Testar os pares", "O maior"],
                   "tema": "#7036a7",
                   "previsao": {
-                    "pergunta": "Agora a diferença é 0. Os dois números vão ser…",
-                    "opcoes": ["Iguais", "Diferentes"]
+                    "pergunta": "Soma 6 e diferença 4. O menor dos dois vai ser…",
+                    "opcoes": ["Menos que 2", "Exatamente 2", "Mais que 2"]
                   },
                   "revisao": {
-                    "titulo": "Outra solução, para soma 8 e diferença 0",
+                    "titulo": "Outra solução, para soma 6 e diferença 4",
                     "linhas": [
-                      "Os números somam 8; a diferença é 0.",
-                      "Testei 5 e 3: 5 + 3 = 8. Serve.",
-                      "O maior desse par é 5.",
-                      "Resposta: 5."
+                      "Os números somam 6; a diferença é 4.",
+                      "Testei 4 e 2: 4 + 2 = 6. Serve.",
+                      "O maior desse par é 4.",
+                      "Resposta: 4."
                     ],
                     "pergunta": "O que está errado na linha 2?",
                     "itens": [
-                      "A conta: 5 + 3 não dá 8.",
-                      "Faltou testar 6 e 2 também.",
-                      "Esqueceu a diferença: 5 − 3 = 2, não 0. Só 4 e 4 cumpre as duas."
+                      "A conta: 4 + 2 não dá 6.",
+                      "Faltou testar 3 e 3 também.",
+                      "Esqueceu a diferença: 4 − 2 = 2, não 4. Só 5 e 1 cumpre as duas."
                     ]
-                  }
+                  },
+                  "semAntecipar": true
                 },
                 "solution": {
                   "mechanic": "aula_arq_candidatos",
-                  "maior": 4,
+                  "maior": 5,
                   "registro": [
                     {
-                      "certo": 4,
+                      "certo": 5,
                       "erros": [
                         {
-                          "valor": 8,
-                          "fala": "8 é a soma dos dois. O maior é um número só."
+                          "valor": 6,
+                          "fala": "6 é a soma dos dois. O maior é um número só."
                         },
                         {
-                          "valor": 0,
-                          "fala": "0 é a diferença. O maior é um dos números do par."
+                          "valor": 4,
+                          "fala": "4 é a diferença. O maior é um dos números do par."
+                        },
+                        {
+                          "valor": 1,
+                          "fala": "Esse é o menor do par. A pergunta pede o maior."
                         }
                       ],
-                      "outro": "Leia o maior na linha com diferença 0."
+                      "outro": "Leia o maior na linha em que as duas condições batem."
                     }
                   ],
-                  "explanation": "O maior é 4: só 4 e 4 somam 8 com diferença 0.",
+                  "explanation": "O maior é 5: só 5 e 1 somam 6 com diferença 4.",
                   "previsao": 0,
                   "revisao": {
                     "errada": 1,
@@ -209,9 +199,9 @@
                     ],
                     "certo": 2,
                     "falas": [
-                      "5 + 3 = 8 está certo. O problema é outro.",
-                      "6 − 2 = 4, não 0. Somar 8 não basta: falta a diferença.",
-                      "O maior é 4: só 4 e 4 somam 8 com diferença 0."
+                      "4 + 2 = 6 está certo. O problema é outro.",
+                      "3 − 3 = 0, não 4. Somar 6 não basta: falta a diferença.",
+                      "O maior é 5: só 5 e 1 somam 6 com diferença 4."
                     ]
                   }
                 }
@@ -223,14 +213,14 @@
     },
     {
       "key": "video-10-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 10-equacoes-em.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Revisão com critério: a resposta que não voltou ao enunciado\n\nFala integral e direção visual no roteiro 10-equacoes-em.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar equações, restrições e soluções que precisam voltar ao início, conferindo condições e resultado.",
+      "title": "Somar as condições",
+      "objective": "Escrever as duas condições de um problema como equações, achar o par pela soma das equações e conferir a resposta nas duas condições do enunciado, explicando por que um par que cumpre uma condição só não é solução.",
       "intent": "explanation",
       "blockKeys": ["video-10-ideia"],
       "workspaceKey": null,
@@ -243,8 +233,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Segundo grau e além",
-      "objective": "Explicar e aplicar equações, restrições e soluções que precisam voltar ao início, conferindo condições e resultado.",
+      "title": "Somar ou substituir",
+      "objective": "Escrever as duas condições de um problema como equações, achar o par pela soma das equações e conferir a resposta nas duas condições do enunciado, explicando por que um par que cumpre uma condição só não é solução.",
       "intent": "explanation",
       "blockKeys": ["video-10-ideia-1"],
       "workspaceKey": null,
@@ -256,65 +246,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Sistemas",
-      "objective": "Explicar e aplicar equações, restrições e soluções que precisam voltar ao início, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-10-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-10-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Módulos e raízes",
-      "objective": "Explicar e aplicar equações, restrições e soluções que precisam voltar ao início, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-10-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-10-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Exponenciais e logaritmos",
-      "objective": "Explicar e aplicar equações, restrições e soluções que precisam voltar ao início, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-10-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-10-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Inequações e decisões",
-      "objective": "Explicar e aplicar equações, restrições e soluções que precisam voltar ao início, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-10-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-10-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar equações, restrições e soluções que precisam voltar ao início, conferindo condições e resultado.",
+      "objective": "Escrever as duas condições de um problema como equações, achar o par pela soma das equações e conferir a resposta nas duas condições do enunciado, explicando por que um par que cumpre uma condição só não é solução.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -327,8 +261,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar equações, restrições e soluções que precisam voltar ao início, conferindo condições e resultado.",
+      "title": "Revisão com critério: a resposta que não voltou ao enunciado",
+      "objective": "Escrever as duas condições de um problema como equações, achar o par pela soma das equações e conferir a resposta nas duas condições do enunciado, explicando por que um par que cumpre uma condição só não é solução.",
       "intent": "explanation",
       "blockKeys": ["video-10-conferir"],
       "workspaceKey": null,
@@ -340,5 +274,11 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": [
+    "verificacao",
+    "video-10-ideia-2",
+    "video-10-ideia-3",
+    "video-10-ideia-4",
+    "video-10-ideia-5"
+  ]
 }

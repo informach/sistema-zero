@@ -6,7 +6,7 @@
 
 **Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-05.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; toda criança ilustrada é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena e, nos clipes que o storyboard indica, dizem uma frase curta com a própria voz; toda criança ilustrada é um dos dois. O Zappy entra só nos clipes que o storyboard indica, com uma dúvida curta dita com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.
 
 **Pausas:** cada `[short pause]` depois de uma pergunta ou de um pedido de gesto é a vez da criança. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
@@ -28,24 +28,24 @@
 
 **Clipe:** `video-5-ideia`
 
-**Na tela:** No "O Dedé recortou um quadrado de papel", Dedé com a tesoura sem ponta e o quadrado de papel na mesa. No "Como a gente sabe que é um quadrado?", pausa com o quadrado parado. No "Um, dois, três, quatro lados", o dedo de Helena percorre a borda e cada lado acende quando o número é falado. No "E quatro cantos.", os quatro cantos ganham um ponto. No "Passe o dedo no ar junto comigo", Helena faz o gesto no ar; o quadrado continua com os lados acesos.
+**Na tela:** No "O Dedé recortou um quadrado de papel", Dedé com a tesoura sem ponta e o quadrado de papel na mesa. No "Eu vou fazer uma pipa!", o Dedé fala e mostra o papel. No "Como a gente sabe que esse papel é um quadrado?", pausa com o quadrado parado. No "Um, dois, três, quatro lados", o dedo de Helena percorre a borda e cada lado acende quando o número é falado. No "E quatro cantos.", os quatro cantos ganham um ponto. No "Passe o dedo no ar junto comigo", Helena faz o gesto no ar; o quadrado continua com os lados acesos.
 
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] O Dedé recortou um quadrado de papel para fazer uma pipa. [curious] Como a gente sabe que é um quadrado? [short pause] [engaging, energetic, conversational voice] Eu passo o dedo pela borda e conto os lados retos. [confident, clear, unhurried voice] Um, dois, três, quatro lados, todos do mesmo tamanho. E quatro cantos. [engaging, energetic, conversational voice] Para saber que forma é, a gente conta os lados e os cantos, passando o dedo. [upbeat, encouraging voice] Passe o dedo no ar junto comigo: um, dois, três, quatro. [short pause] Agora clique em Próxima parte.
+[upbeat, welcoming voice] O Dedé recortou um quadrado de papel. [pleased, lively voice] Eu vou fazer uma pipa! [curious] Que legal, Dedé! Como a gente sabe que esse papel é um quadrado? [short pause] [engaging, energetic, conversational voice] Eu passo o dedo pela borda e conto os lados retos. [confident, clear, unhurried voice] Um, dois, três, quatro lados, todos do mesmo tamanho. E quatro cantos. [engaging, energetic, conversational voice] Para saber que forma é, a gente conta os lados e os cantos, passando o dedo. [upbeat, encouraging voice] Passe o dedo no ar junto comigo: um, dois, três, quatro. [short pause] Agora toque em Próxima parte.
 ```
 
 ## Parte 2 · Girou e continua quadrado
 
 **Clipe:** `video-5-exemplo`
 
-**Na tela:** No "Aí o Dedé girou o papel", o quadrado gira devagar até ficar com a ponta para baixo; Dedé faz cara de surpresa. No "Será que virou mesmo?", pausa com o quadrado girado. No "Vamos contar de novo", os lados acendem de novo, um de cada vez. No "A ponta mudou de lugar", comparação: o quadrado deitado e o girado lado a lado, do mesmo tamanho. No "É como você dando uma cambalhota", desenho de 2 a 3 segundos: Dedé de cabeça para baixo, sorrindo. No "Agora é a sua vez, com um triângulo.", troca para o visual do jogo: um triângulo grande, parado, sem números.
+**Na tela:** No "Aí o Dedé girou o papel", o quadrado gira devagar até ficar com a ponta para baixo; Dedé faz cara de surpresa. No "Olha, virou outra forma!", o Zappy, no canto da mesa, inclina a cabeça, olha o papel e fala. No "será que virou mesmo?", pausa com o quadrado girado. No "Vamos contar de novo", os lados acendem de novo, um de cada vez. No "A ponta mudou de lugar", comparação: o quadrado deitado e o girado lado a lado, do mesmo tamanho. No "É como você dando uma cambalhota", desenho de 2 a 3 segundos: Dedé de cabeça para baixo, sorrindo. No "Agora é a sua vez, com um triângulo.", troca para o visual do jogo: um triângulo grande, parado, sem números.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Aí o Dedé girou o papel, com a ponta para baixo, e achou que tinha virado outra forma. [curious] Será que virou mesmo? [short pause] [confident, clear, unhurried voice] Vamos contar de novo: um, dois, três, quatro lados, todos do mesmo tamanho. [pleased, lively voice] A ponta mudou de lugar, mas a forma continua a mesma: ainda é um quadrado. [engaging, energetic, conversational voice] É como você dando uma cambalhota: de cabeça para baixo, continua sendo você. [upbeat, encouraging voice] Agora é a sua vez, com um triângulo. Quantos lados ele tem? E se ele girar? [short pause] Para descobrir, clique em Próxima parte.
+[engaging, energetic, conversational voice] Aí o Dedé girou o papel, com a ponta para baixo. [curious] Olha, virou outra forma! [engaging, energetic, conversational voice] Hum, Zappy, será que virou mesmo? [short pause] [confident, clear, unhurried voice] Vamos contar de novo: um, dois, três, quatro lados, todos do mesmo tamanho. [pleased, lively voice] A ponta mudou de lugar, mas a forma continua a mesma: ainda é um quadrado. [engaging, energetic, conversational voice] É como você dando uma cambalhota: de cabeça para baixo, continua sendo você. [upbeat, encouraging voice] Agora é a sua vez, com um triângulo. Quantos lados ele tem? E se ele girar? [short pause] Para descobrir, toque em Próxima parte.
 ```
 
 ## Faça você

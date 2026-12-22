@@ -1,13 +1,13 @@
-[curious] Em renda fixa, o investidor conhece a regra da remuneração. Isso não garante que todo valor final já esteja determinado. O emissor também pode enfrentar dificuldades para pagar.
+[upbeat, welcoming voice] A turma juntou dinheiro para a viagem e pediu a Debinha que comparasse onde deixá-lo até lá. Nas opções do banco aparece muito a expressão renda fixa. Parece que fixo é o valor que você vai receber, mas não é bem isso: em renda fixa, o que fica combinado desde o começo é a regra do rendimento. E saber a regra não garante receber, porque quem pegou o dinheiro, o emissor, também pode ter dificuldade para pagar.
 
-[engaging, conversational voice] No contrato prefixado, a taxa é definida na contratação. No pós-fixado, o resultado acompanha uma referência variável, como o CDI. Na regra híbrida, uma taxa é combinada com a variação de um índice como o IPCA.
+[confident, clear, unhurried voice] Pense em três regras de exemplo. Na primeira, um título paga doze por cento ao ano, e esse número fica travado desde a contratação, como um cadeado: é a regra prefixada. Na segunda, ele paga noventa e cinco por cento do CDI, e o resultado acompanha essa referência, que muda ao longo do tempo, como um ponteiro: é a regra pós-fixada. Na terceira, paga a variação do IPCA mais cinco por cento ao ano, um pedaço travado e um pedaço que acompanha a inflação, cadeado e ponteiro juntos: é a regra híbrida. Nas duas últimas, parte do resultado só se conhece depois.
 
-[engaging, conversational voice] Imagine que o CDI tenha fechado o ano em oito por cento. Compare uma taxa prefixada de nove por cento e outra de cem por cento do CDI. Para a regra híbrida ligada à inflação, qual dado ainda falta?
+[curious] Agora três contratos para o mesmo período, sem custos: A paga nove por cento combinados na contratação, B acompanha cem por cento do CDI, e C combina o IPCA com quatro por cento. Antes de classificar, um palpite: em qual deles a taxa já é conhecida desde o início?
 
 [long pause]
 
-[curious] Noventa por cento do CDI é uma fração de uma taxa de referência. Se a referência do período for doze por cento, faça uma estimativa multiplicando doze por zero vírgula nove. O contrato real pode usar fatores diários.
+[curious] Dedé viu um anúncio piscando: cento e vinte por cento do CDI! Parece que o dinheiro vai crescer cento e vinte por cento, né? Não é isso. O CDI é uma taxa de referência que muda com o tempo, e a porcentagem do anúncio vale sobre essa taxa. Se o CDI do período for cinco por cento ao ano, cento e vinte por cento dele são cinco mais um quinto de cinco: seis por cento ao ano. Ou seja, é uma porcentagem de uma taxa, e não do dinheiro.
 
-[engaging, conversational voice] Compare essa estimativa com dez por cento prefixados para o mesmo período. Depois diminua apenas o CDI. O vencedor da primeira comparação permanece na frente? Identifique a condição responsável pela troca.
+[confident, clear, unhurried voice] Para comparar com outro título, os dois precisam estar na mesma unidade: taxa ao ano, no mesmo período. Um título que paga cinco e meio por cento prefixados fica nos cinco e meio, aconteça o que acontecer. O do anúncio, com o CDI em cinco, chega a seis. Essa conta proporcional é uma estimativa para comparar, sem custos nem impostos; o contrato real faz a conta com mais detalhe. E repare numa coisa: só um dos dois números depende do CDI.
 
-[engaging, conversational voice] IPCA e IGP-M medem preços com metodologias próprias. Em uma regra que combina inflação de quatro por cento com taxa real de cinco, multiplique os fatores um vírgula zero quatro e um vírgula zero cinco. O resultado nominal é nove vírgula dois por cento. Uma soma simples seria apenas uma aproximação.
+[curious] Agora dois contratos para o mesmo período: A paga noventa por cento do CDI, e B, dez por cento prefixados. Use um CDI de doze por cento. Antes de calcular, um palpite: qual dos dois rende mais nessa estimativa?

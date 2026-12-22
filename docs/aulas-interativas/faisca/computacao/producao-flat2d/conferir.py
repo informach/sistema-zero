@@ -9,7 +9,8 @@ Confere que:
 - a fala dos roteiros é a do aulas-faisca.elevenlabs.txt, com as mesmas tags, separadas por [long pause];
 - a história de cada momento no manifesto é a fala do vídeo sem tags, com o mesmo título;
 - o arquivo do Zappy reúne, na ordem, os textos que a atividade lê;
-- as falas usam só as tags de voz do contrato e não têm travessão.
+- as falas usam só as tags de voz do contrato e não têm travessão;
+- o Zappy segue o contrato (zappy_no_video.py): só com função, sem conduzir pausa nem apontar resposta.
 Só usa a biblioteca padrão.
 """
 
@@ -31,10 +32,11 @@ TAGS = {
     '[interested, animated voice]',
     '[confident, clear, unhurried voice]',
     '[reassuring, encouraging voice]',
-    '[playful]',
     '[short pause]',
 }
 erros: list[str] = []
+sys.path.insert(0, str(AQUI.parents[4] / 'docs/propostas/aulas-animadas-2026-12-21'))
+from zappy_no_video import conferir_criancas, conferir_zappy, falas_do_elenco, lotes  # noqa: E402
 
 
 def falha(msg: str) -> None:
@@ -91,6 +93,21 @@ for c, b in zip(clipes, blocos):
         falha(f"voz: a parte de {c['id']} difere da fala do roteiro")
 
 # Manifestos e Zappy.
+cenas = json.loads((AQUI / 'cenas.json').read_text(encoding='utf-8'))
+falas_do_clipe = {x['clipe']: [f for _, f in falas_do_elenco(x['eventos'])] for x in cenas['clipes']}
+for arquivo, texto in lotes(cenas['clipes']).items():
+    if (CURSO / 'vozes' / arquivo).read_text(encoding='utf-8') != texto:
+        falha(f'voz: {arquivo} difere das falas do cenas.json')
+
+
+def historia(cid: str, fala: str) -> str:
+    """Na página, a fala do Zappy, do Dedé e da Debinha vai entre aspas."""
+    texto = limpa(fala)
+    for f in falas_do_clipe.get(cid, []):
+        texto = texto.replace(f, f'“{f}”')
+    return (texto).split('Vamos começar? ', 1)[-1]
+
+
 zappy_esperado = []
 for n in range(1, 10):
     m = json.loads((CURSO / 'nativo' / f'aula-{n}.manifesto.json').read_text(encoding='utf-8'))
@@ -101,7 +118,9 @@ for n in range(1, 10):
         i = mo['interaction']
         cfg, sol = i['config'], i['solution']
         if c:
-            if cfg['historia'] != limpa(c['fala']):
+            if len(cfg['historia']) > 800:
+                falha(f'{cid}: a história passa de 800 caracteres e o corretor recusa a atividade')
+            if cfg['historia'] != historia(cid, c['fala']):
                 falha(f'{cid}: a história do manifesto difere da fala do vídeo')
             if cfg['titulo'] != c['titulo'] or m['sections'][j]['title'] != c['titulo']:
                 falha(f'{cid}: título do manifesto difere do roteiro')
@@ -116,7 +135,6 @@ if [t.strip() for t in zappy.strip().split('\n\n')] != zappy_esperado:
     falha('zappy: zappy-atividades.elevenlabs.txt não corresponde aos textos dos manifestos')
 
 # cenas.json.
-cenas = json.loads((AQUI / 'cenas.json').read_text(encoding='utf-8'))
 if cenas.get('curso') != 'computacao-faisca':
     falha('cenas.json: curso errado')
 cena_ids = [x['clipe'] for x in cenas['clipes']]
@@ -136,8 +154,10 @@ for x in cenas['clipes']:
             falha(f"cenas.json {x['clipe']}: âncora \"{a}\" não está na fala")
     if not x.get('terminaEm'):
         falha(f"cenas.json {x['clipe']}: falta terminaEm")
-    if 'helena' not in x['elenco'] or 'zappy' in x['elenco']:
-        falha(f"cenas.json {x['clipe']}: elenco precisa de Helena e não leva o Zappy")
+    if 'helena' not in x['elenco']:
+        falha(f"cenas.json {x['clipe']}: elenco precisa de Helena")
+    for erro in conferir_zappy(x, fala) + conferir_criancas(x, fala):
+        falha(f"cenas.json {x['clipe']}: {erro}")
     if x['aula'] != int(x['clipe'][19:21]):
         falha(f"cenas.json {x['clipe']}: aula errada")
     pausas = [e for e in x['eventos'] if e.get('pausaS')]

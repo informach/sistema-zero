@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-21-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 21-logica-n2.roteiro.md, Parte 1."
+      "plannedVideo": "Título: O regulamento do interclasse\n\nFala integral e direção visual no roteiro 21-logica-n2.roteiro.md, Parte 1."
     },
     {
       "key": "video-21-ideia-1",
-      "plannedVideo": "Título: Verdade, mentira e contradição\n\nFala integral e direção visual no roteiro 21-logica-n2.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-21-ideia-2",
-      "plannedVideo": "Título: Tabelas de possibilidades\n\nFala integral e direção visual no roteiro 21-logica-n2.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-21-ideia-3",
-      "plannedVideo": "Título: Dedução em cadeia\n\nFala integral e direção visual no roteiro 21-logica-n2.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-21-ideia-4",
-      "plannedVideo": "Título: Interpretar procedimentos\n\nFala integral e direção visual no roteiro 21-logica-n2.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-21-ideia-5",
-      "plannedVideo": "Título: Lógica para argumentar\n\nFala integral e direção visual no roteiro 21-logica-n2.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Três casos ou um contraexemplo\n\nFala integral e direção visual no roteiro 21-logica-n2.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,42 +26,42 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: todos os triangulares são listrados. Um cartão é triangular: ele é listrado.",
+              "rever": "No vídeo: a palavra todo não deixa exceção: quem está no grupo da regra tem o que ela garante.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Comece pelo plano: toque na placa e leia a regra.",
                 "hints": [
-                  "Leia a regra: ela fala de todo triângulo.",
-                  "O cartão é um triângulo. O que a regra diz dele?"
+                  "Leia a regra: ela fala de todo círculo.",
+                  "O cartão é um círculo. O que a regra diz dele?"
                 ],
                 "config": {
                   "mechanic": "aula_con_pistas",
                   "momento": 1,
                   "regra": {
-                    "forma": "triangulo",
-                    "pintura": "listrado"
+                    "forma": "circulo",
+                    "pintura": "liso"
                   },
-                  "cartao": "triangulo",
+                  "cartao": "circulo",
                   "plano": ["Ler a regra", "Olhar o cartão", "Concluir"],
                   "tema": "#0b6e8a",
                   "previsao": {
-                    "pergunta": "A regra fala de todo triângulo. Ela diz algo dos quadrados?",
+                    "pergunta": "A regra fala de todo círculo. Ela diz algo dos triângulos?",
                     "opcoes": ["Diz", "Não diz"]
                   },
                   "revisao": {
                     "titulo": "A solução de um colega: o cartão virado",
                     "linhas": [
-                      "Regra: todos os triangulares são listrados.",
-                      "O cartão virado é triangular.",
+                      "Regra: todos os círculos são lisos.",
+                      "O cartão virado é um círculo.",
                       "Mas a regra pode valer só para a maioria.",
-                      "Resposta: não dá para saber se é listrado."
+                      "Resposta: não dá para saber se é liso."
                     ],
                     "pergunta": "Como fica a linha 3 certa?",
                     "itens": [
                       "A regra só vale para os cartões que dá para ver.",
-                      "A regra vale para todo triângulo: este também é listrado.",
-                      "Só vendo as listras dá para ter certeza."
+                      "A regra vale para todo círculo: este também é liso.",
+                      "Só vendo o cartão por dentro dá para ter certeza."
                     ]
                   }
                 },
@@ -85,46 +69,46 @@
                   "mechanic": "aula_con_pistas",
                   "falas": [
                     "Comece pelo plano: toque na placa e leia a regra.",
-                    "A regra: todo triângulo é listrado. Agora toque no cartão.",
-                    "O cartão é um triângulo. Como ele é por dentro?",
+                    "A regra: todo círculo é liso. Agora toque no cartão.",
+                    "O cartão é um círculo. Como ele é por dentro?",
                     "Isso! Agora complete o registro: leve o desenho certo para a lacuna."
                   ],
                   "conclusao": {
-                    "certa": "listrado",
+                    "certa": "liso",
                     "erros": [
                       {
-                        "valor": "liso",
-                        "fala": "Liso não pode: a regra vale para todo triângulo."
+                        "valor": "listrado",
+                        "fala": "Listrado não pode: a regra vale para todo círculo."
                       },
                       {
                         "valor": "nao",
-                        "fala": "Dá para saber, sim. A regra garante: todo triângulo é listrado."
+                        "fala": "Dá para saber, sim: a regra não deixa nenhum círculo de fora, nem o virado."
                       }
                     ]
                   },
                   "desenho": {
-                    "certa": "listrado",
+                    "certa": "liso",
                     "erros": [
                       {
-                        "valor": "liso",
-                        "fala": "Liso não pode: o cartão é triângulo, e todo triângulo é listrado."
+                        "valor": "listrado",
+                        "fala": "Listrado não pode: o cartão é círculo, e a regra vale para todo círculo."
                       }
                     ]
                   },
-                  "explanation": "Isso! A regra vale para todo triângulo: esse cartão é listrado.",
+                  "explanation": "Isso! A regra vale para todo círculo: esse cartão é liso.",
                   "previsao": 1,
                   "revisao": {
                     "errada": 2,
                     "falasLinhas": [
                       "Esta está certa: é a regra, como está escrita.",
-                      "Esta está certa: o contorno é de triângulo.",
+                      "Esta está certa: o contorno é de círculo.",
                       "",
                       "A resposta vem do erro de antes. Procure onde ele começou."
                     ],
                     "certo": 1,
                     "falas": [
-                      "A regra vale para todo triângulo, virado ou não.",
-                      "Isso! A regra vale para todo triângulo: esse cartão é listrado.",
+                      "A regra vale para todo círculo, virado ou não.",
+                      "Isso! A regra vale para todo círculo: esse cartão é liso.",
                       "O cartão estava virado: quem garante é a regra."
                     ]
                   }
@@ -134,49 +118,49 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: confira cada pista sem trocar possível por necessário.",
+              "rever": "No vídeo: a regra não vira ao contrário. Um caso que respeita a regra e quebra a volta basta.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Um cartão é listrado. Precisa ser triângulo? Monte cartões e teste a regra.",
+                "prompt": "Um cartão é listrado. Precisa ser quadrado? Monte cartões e teste a regra.",
                 "hints": [
                   "Monte cartões listrados de várias formas e veja a tabela.",
-                  "Procure um cartão listrado que respeite a regra sem ser triângulo."
+                  "Leia o porquê de cada linha da tabela: o que a regra proíbe de verdade?"
                 ],
                 "config": {
                   "mechanic": "aula_con_pistas",
                   "momento": 2,
                   "regra": {
-                    "forma": "triangulo",
+                    "forma": "quadrado",
                     "pintura": "listrado"
                   },
                   "respostaPorRazao": true,
                   "plano": ["Montar cartões", "Conferir a regra", "Revisar"],
                   "tema": "#0b6e8a",
                   "previsao": {
-                    "pergunta": "Um cartão listrado precisa ser triângulo?",
+                    "pergunta": "Um cartão listrado precisa ser quadrado?",
                     "opcoes": ["Precisa", "Não precisa"]
                   },
                   "revisao": {
                     "titulo": "Outra solução, para o cartão listrado",
                     "linhas": [
-                      "Regra: todos os triangulares são listrados.",
-                      "Então todos os listrados são triangulares.",
-                      "O cartão é listrado, logo é triangular.",
-                      "Resposta: precisa ser triangular."
+                      "Regra: todos os quadrados são listrados.",
+                      "Então todos os listrados são quadrados.",
+                      "O cartão é listrado, logo é quadrado.",
+                      "Resposta: precisa ser quadrado."
                     ],
                     "pergunta": "O que está errado na linha 2?",
                     "itens": [
-                      "Nada: testei 3 cartões listrados e todos eram triângulos.",
-                      "Deveria ser: nenhum listrado é triangular.",
-                      "A regra não vira ao contrário: um quadrado listrado a respeita."
+                      "Nada: testei 3 cartões listrados e todos eram quadrados.",
+                      "Deveria ser: nenhum listrado é quadrado.",
+                      "A regra não vira ao contrário: um triângulo listrado a respeita."
                     ]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_con_pistas",
                   "falas": [
-                    "Um cartão é listrado. Precisa ser triângulo? Monte cartões e teste a regra."
+                    "Um cartão é listrado. Precisa ser quadrado? Monte cartões e teste a regra."
                   ],
                   "dica": "Teste outras formas listradas.",
                   "explanation": "Não precisa! Um listrado pode ser de outra forma e respeitar a regra.",
@@ -192,7 +176,7 @@
                     "certo": 2,
                     "falas": [
                       "Testes não bastam. Um contraexemplo basta: veja a sua tabela.",
-                      "Também não: os triângulos são listrados. Isso troca um erro por outro.",
+                      "Também não: os quadrados são listrados. Isso troca um erro por outro.",
                       "Não precisa! Um listrado pode ser de outra forma e respeitar a regra."
                     ]
                   }
@@ -205,14 +189,14 @@
     },
     {
       "key": "video-21-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 21-logica-n2.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Revisão com critério: a palavra que manda\n\nFala integral e direção visual no roteiro 21-logica-n2.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar dedução em cadeia e análise de procedimentos, conferindo condições e resultado.",
+      "title": "O regulamento do interclasse",
+      "objective": "Tirar de uma regra “todo … é …” a conclusão que ela garante para um caso do grupo, mostrar com um contraexemplo que a regra não vale ao contrário, e revisar uma solução que enfraquece o “todo” ou inverte a regra.",
       "intent": "explanation",
       "blockKeys": ["video-21-ideia"],
       "workspaceKey": null,
@@ -225,8 +209,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Verdade, mentira e contradição",
-      "objective": "Explicar e aplicar dedução em cadeia e análise de procedimentos, conferindo condições e resultado.",
+      "title": "Três casos ou um contraexemplo",
+      "objective": "Tirar de uma regra “todo … é …” a conclusão que ela garante para um caso do grupo, mostrar com um contraexemplo que a regra não vale ao contrário, e revisar uma solução que enfraquece o “todo” ou inverte a regra.",
       "intent": "explanation",
       "blockKeys": ["video-21-ideia-1"],
       "workspaceKey": null,
@@ -238,65 +222,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Tabelas de possibilidades",
-      "objective": "Explicar e aplicar dedução em cadeia e análise de procedimentos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-21-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-21-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Dedução em cadeia",
-      "objective": "Explicar e aplicar dedução em cadeia e análise de procedimentos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-21-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-21-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Interpretar procedimentos",
-      "objective": "Explicar e aplicar dedução em cadeia e análise de procedimentos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-21-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-21-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Lógica para argumentar",
-      "objective": "Explicar e aplicar dedução em cadeia e análise de procedimentos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-21-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-21-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar dedução em cadeia e análise de procedimentos, conferindo condições e resultado.",
+      "objective": "Tirar de uma regra “todo … é …” a conclusão que ela garante para um caso do grupo, mostrar com um contraexemplo que a regra não vale ao contrário, e revisar uma solução que enfraquece o “todo” ou inverte a regra.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -309,8 +237,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar dedução em cadeia e análise de procedimentos, conferindo condições e resultado.",
+      "title": "Revisão com critério: a palavra que manda",
+      "objective": "Tirar de uma regra “todo … é …” a conclusão que ela garante para um caso do grupo, mostrar com um contraexemplo que a regra não vale ao contrário, e revisar uma solução que enfraquece o “todo” ou inverte a regra.",
       "intent": "explanation",
       "blockKeys": ["video-21-conferir"],
       "workspaceKey": null,
@@ -321,5 +249,11 @@
         "blockIds": ["video-21-conferir"]
       }
     }
+  ],
+  "retireBlockKeys": [
+    "video-21-ideia-2",
+    "video-21-ideia-3",
+    "video-21-ideia-4",
+    "video-21-ideia-5"
   ]
 }

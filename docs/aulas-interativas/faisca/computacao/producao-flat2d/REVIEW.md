@@ -60,7 +60,7 @@ O vídeo 1 dava o combinado inteiro que a atividade cobra. Agora a decisão em d
 
 ### Aula 7 · O botão e a mudança (EI03CO07, EI03CO08, EI03CO09)
 
-Ver os achados 1 e 2. A aula agora vai do controle mais concreto (o interruptor, com a ligação desenhada entre a mão e a lâmpada) à linguagem dos desenhos nos aparelhos (o desenho de ligar aparece na televisão, no ventilador e no rádio), e pergunta o que o sinal de mais faria com a caixinha desligada, que é exatamente a ordem que o ventilador da atividade cobra. O Para observar pede para procurar o desenho de ligar em casa.
+Ver os achados 1 e 2. A aula agora vai do controle mais concreto (o interruptor, com a ligação desenhada entre a mão e a lâmpada) à linguagem dos desenhos nos aparelhos (o desenho de ligar aparece na televisão, no computador e em muitos aparelhos da casa), e pergunta o que o sinal de mais faria com a caixinha desligada, que é exatamente a ordem que o ventilador da atividade cobra. O Para observar pede para procurar o desenho de ligar em casa.
 
 ### Aula 8 · Guarde e encontre (EF01CO04, EF01CO05, EF01CO06)
 
@@ -73,3 +73,27 @@ Ver o achado 6. A aula fecha o curso com a criança no papel de quem decide (per
 ## O que continua na atividade
 
 A atividade nativa, as soluções, as pistas (exceto a palavra bolinha da aula 7) e os retornos do Zappy não mudaram: as rotas e as combinações aceitas são as que o teste do curso confere. Dois pontos da atividade ficam registrados para quem cuidar dela: a segunda pista do primeiro momento da aula 5 ("Toque na seta que quer tirar. Suba antes da pedra.") junta duas instruções numa pista só, e a nota escrita "Toque em Testar e siga as setas." só alcança a criança que não lê se o Zappy a disser. As bibliotecas de jogos do curso são independentes das aulas e não citam os vídeos nem os títulos que mudaram; o conteúdo delas não foi revisado aqui.
+
+## Segunda revisão (22/12/2026): proposta, BNCC e Zappy
+
+Os nove temas foram conferidos com o texto da BNCC Computação. As habilidades declaradas batem com o que a criança faz; o alcance de cada uma está em [ALINHAMENTO.md](../../ALINHAMENTO.md).
+
+| Clipe | O que faltava | O que mudou |
+| --- | --- | --- |
+| a06-p01 | O sinal de pedestre ensinava a atravessar sem um adulto | "a gente atravessa de mãos dadas com um adulto" |
+| a07-p02 | EI03CO09 e EF01CO06 pedem dispositivos computacionais, e só apareciam aparelhos simples | O computador entrou entre os aparelhos, e o Para observar ganhou o brinquedo que funciona sem ligar |
+| a08-p01 | EF01CO04 fala de informação guardada, e o desenho era de papel | Os desenhos são feitos e guardados no tablet |
+| a09-p02 | EF01CO07 trata dos dados da pessoa, e a foto não era ligada a isso | "E a sua foto é só sua, igual ao desenho que era da Debinha." |
+
+O Zappy entrou em nove clipes, um por aula. Na 1.2 ele não é citado, porque a voz desse clipe já foi gravada; na 5.1 ele só leva um susto. A fala da aula 1 não mudou.
+
+**História no Faça você.** Ela repetia a fala da Helena. Saiu da tela na terceira revisão.
+
+## Terceira revisão (22/12/2026): voz do Zappy, abertura e Faça você
+
+- **Zappy.** Ele fala com a própria voz, e a Helena responde pelo nome. Antes, ela citava a fala dele.
+- **Abertura do curso.** O primeiro clipe conta o que é o curso e o que a criança vai fazer nele, antes da história da aula 1. A regra está no [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md).
+- **Faça você.** Os pedidos ficaram mais curtos, uma ação por vez, e a tela foi ajustada para o tablet deitado, com a dica e o recomeço ao lado do jogo.
+- **"Ouvir a história" saiu da tela.** Era a fala inteira do vídeo em texto, atrás de um segundo toque, ao lado do Ouvir do Zappy. O Rever agora fala o resumo num toque só, e o vídeo continua na parte anterior.
+- **Desenhos.** Caixa, álbum, guarda-chuva, casa e piquenique foram redesenhados, o ventilador ganhou suporte, e a primeira parte certa mostra o avanço no balão do Zappy.
+- **Debinha e Dedé.** Uma frase curta com a própria voz em cinco clipes. A lista está em [ALINHAMENTO.md](../../ALINHAMENTO.md).

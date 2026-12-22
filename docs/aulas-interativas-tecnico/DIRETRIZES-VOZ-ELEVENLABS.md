@@ -22,7 +22,7 @@ O usuário precisa abrir o `.elevenlabs.txt`, selecionar tudo e colar no ElevenL
 - Não colocar frases como Na tela, Professora, Debinha, não gravar ou inserir pausa de três segundos. Elas seriam conteúdo indevido para a síntese.
 - Conservar integralmente a fala da professora, inclusive a frase que será substituída na edição kids.
 - Usar colchetes somente para direção de áudio. Nunca usar `[Debinha]`, `[cortar aqui]` ou `[mostrar o bloco]` como se fossem tags do ElevenLabs.
-- Exportar as partes gravadas na ordem do manifesto. Seções sem vídeo, recados da página e textos do Zappy não entram no áudio.
+- Exportar as partes gravadas na ordem do manifesto. Seções sem vídeo, recados da página e textos que o Zappy diz na página não entram no áudio. Nas aulas animadas, o Zappy pode dizer uma frase curta com a própria voz, gravada em tomada separada ([contrato de storyboard](../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md)).
 - Manter a aula completa em um arquivo, mesmo quando houver gerações auxiliares por clipe. Conferir o limite do produto/modelo selecionado ao gerar; uma limitação de envio não pode resultar em perda de texto.
 - O arquivo principal usa uma voz selecionada. Gerar cada personagem com sua voz selecionada e seu arquivo próprio; não depender de nomes de falantes dentro do texto para trocar a voz.
 

@@ -108,11 +108,17 @@ function Dupla({ config, play, disabled, marks, onDecide, onPlay }: Props) {
     alvo.current?.querySelector<HTMLButtonElement>('button')?.focus({ preventScroll: true })
   }, [depois, disabled])
   return (
-    <div className="pc-dupla">
+    <div className="pc-dupla" data-cena={c} data-depois={depois}>
       <div className="pc-cenario" data-cena={c} data-acesa={c === 'luz' && mudou} data-fim={fim}>
         {ligou ? (
           <div className="pc-aparelho" data-girando={c === 'vento' && depois}>
-            <FiguraNaCena f={c === 'luz' ? 'lampada' : 'vento'} />
+            {c === 'luz' ? (
+              <FiguraNaCena f="lampada" />
+            ) : (
+              <span className="pc-ventilador">
+                <FiguraNaCena f="vento" />
+              </span>
+            )}
             {c === 'vento' && depois && (
               <b role="img" aria-label={fim ? 'Vento forte' : 'Vento fraco'}>
                 {fim ? '≋ ≋ ≋' : '≋'}
@@ -324,7 +330,7 @@ function Plano({ config, play, onPlay, onDecide, disabled, marks }: Props) {
     )
   }
   return (
-    <div ref={quadro} className="pc-plano" data-demo={demo}>
+    <div ref={quadro} className="pc-plano" data-demo={demo} data-voo={voo}>
       {voo ? (
         <Jardim c={c} passos={plano} n={demo === 2 ? 1 : duracao} />
       ) : grupo ? (

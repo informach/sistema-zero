@@ -1,39 +1,39 @@
-# O dinheiro e as instituições
+# Dinheiro, reserva e conta
 
 Fonte de produção. Depois dos dois vídeos, o estudante participa da seção Faça você.
 
 ## Parte 1. Para que existe dinheiro?
 
-**Objetivo:** Explicar como uma unidade de valor facilita trocas e reconhecer que o dinheiro disponível é limitado.
+**Objetivo:** Reconhecer o dinheiro como uma medida comum para comparar e somar preços e proteger a reserva antes de testar se uma proposta cabe no orçamento.
 
 **Clipe:** `olitef-arquiteto-fundamentos-a01-p01`
 
-**Na tela:** No "Uma mostra de fotos precisa de impressões e de um suporte", separar a foto do serviço da gráfica e mostrar a troca interrompida. No "Compare tudo na mesma unidade", dividir a verba em reserva e gasto possível. Mostrar a redução ao incluir as impressões. No "Teste painel e varal separadamente", alternar os suportes e deslocar a linha de reserva até cinquenta e cinco reais.
+**Na tela:** No "O clube de fotografia da escola vai montar uma mostra no pátio", sala do clube: Debinha organiza fotos na bancada, em três áreas fixas (fotos, gráfica e verba); colegas figurantes penduram molduras ao fundo. Helena entra pela direita. No "pagar as impressões com uma das fotos da mostra", meme vetorial de 2 s: no balcão da gráfica, Debinha estende a foto emoldurada e o dono, figurante, levanta uma sobrancelha. No "Será que a gráfica topou?", o meme parado no balcão, a foto no ar. Pausa de três segundos. No "todo mundo aceita a mesma medida, o real", a seta foto e impressão entre as áreas é riscada; no lugar, etiquetas de impressão, papel e tinta em reais aparecem lado a lado, do mesmo tamanho. No "O caixa da mostra tem cento e oitenta reais", uma barra de 180 em escala fixa, presa ao painel da bancada. No "Essa é a reserva, e ela sai primeiro", o trecho de 40 da barra se separa, ganha um cadeado e o rótulo reserva; o resto da barra recebe o número 140. No "As impressões custam oitenta e nove reais e cinquenta centavos", o bloco das impressões, 89,50, ocupa a sua parte da barra; o que sobra fica pontilhado, sem número. No "um painel, por cinquenta reais, ou um varal, por trinta e dois", os cartões do painel, 50, e do varal, 32, na mesma escala, encostados ao lado do trecho pontilhado, sem entrar nele. No "quais suportes cabem no que sobrou, testando um de cada vez?", os dois cartões fora da barra e o trecho livre pontilhado, sem conta. Pausa de quatro segundos.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Uma mostra de fotos precisa de impressões e de um suporte. Se a gráfica não aceitar uma foto em troca da impressão, o dinheiro permite pagar pelo trabalho sem encontrar duas pessoas que queiram trocar exatamente seus produtos.
+[upbeat, welcoming voice] O clube de fotografia da escola vai montar uma mostra no pátio, e Debinha ficou com as compras. Na gráfica, ela teve uma ideia ousada: pagar as impressões com uma das fotos da mostra. Será que a gráfica topou? O dono até gostou da foto, mas explicou que precisa pagar o papel, a tinta e a conta de luz, e nenhum fornecedor dele aceita foto como pagamento. É para isso que o dinheiro existe: em vez de procurar alguém que queira exatamente o que você tem, todo mundo aceita a mesma medida, o real. E, com tudo em reais, dá para somar, comparar e saber se cabe.
 
-[engaging, conversational voice] Compare tudo na mesma unidade. Dos cento e oitenta reais, proteja quarenta para a próxima mostra. Restam cento e quarenta para o pedido. Impressões de oitenta e nove reais e cinquenta centavos deixam quanto para o suporte?
+[confident, clear, unhurried voice] O caixa da mostra tem cento e oitenta reais. Antes de escolher qualquer coisa, o clube protege quarenta para a próxima mostra. Essa é a reserva, e ela sai primeiro, porque é um dinheiro que já tem destino. Sobram cento e quarenta para o pedido. As impressões custam oitenta e nove reais e cinquenta centavos, e com elas o pedido já ocupa boa parte desse espaço.
 
-[engaging, conversational voice] Teste painel e varal separadamente. Um custa cinquenta reais e o outro, trinta e dois. Antes de fechar o pedido, aumente a reserva sem mudar os preços. Qual das propostas continua possível?
+[curious] Falta o suporte para pendurar as fotos, e há duas propostas: um painel, por cinquenta reais, ou um varal, por trinta e dois. Arrisque um palpite antes da conta: sem mexer na reserva, quais suportes cabem no que sobrou, testando um de cada vez?
 ```
 
-## Parte 2. Dinheiro, conta, Pix e instituições
+## Parte 2. O que já está na conta hoje?
 
-**Objetivo:** Distinguir saldo, meio de pagamento e instituição; relacionar serviços a seus responsáveis.
+**Objetivo:** Calcular o saldo do dia só com o que já aconteceu, reconhecer o Pix como meio que move o dinheiro entre contas e separar do saldo o limite, que é crédito, e o que está agendado.
 
 **Clipe:** `olitef-arquiteto-fundamentos-a01-p02`
 
-**Na tela:** No "Um Pix recebido aumenta o saldo da conta", separar saldo, limite e ordem agendada em três cartões. No "No Sistema Financeiro Nacional, bancos e cooperativas oferecem serviços, corretoras intermedeiam investimentos e seguradoras oferecem proteção contratada", ligar as quatro áreas de supervisão aos exemplos correspondentes, uma de cada vez. No "Uma conta começa com noventa e cinco reais", percorrer os dois dias e deixar o limite fora da soma.
+**Na tela:** No "Dedé arrumou o primeiro trabalho", quarto de Dedé: ele edita um vídeo da padaria no notebook; na tela, um pão girando. Helena entra pela esquerda. No "se sentiu rico por uns cinco segundos", o celular desenhado vibra com uma notificação sem marca; Dedé ergue o punho e, no quadro seguinte, abaixa devagar. No "ele só leva o dinheiro de uma conta para outra", duas caixas de conta, a da padaria e a de Dedé; uma seta Pix leva 50 de uma para a outra, e a primeira fica 50 menor. O prédio do banco, ao fundo, registra a linha. No "o débito tira na hora do que já está na conta", o cartão de débito tira 14 da caixa de Dedé, que fica com 66; a conta 30 + 50 − 14 aparece ao lado. No "Dá para somar esse limite ao saldo?", a etiqueta limite, 100, flutua ao lado da caixa de 66, sem encostar. Pausa de três segundos. No "esse dinheiro não é de Dedé", a etiqueta do limite vai para fora da caixa, presa a uma corrente que leva ao prédio do banco, com o rótulo crédito. No "agendada para sexta", o cartão da mensalidade fica preso na folha de sexta de um calendário da semana; a caixa de 66 não se mexe. No "Agora uma conta que começa o dia com noventa e cinco reais", um extrato de cinco linhas: 95 no começo, Pix +65, débito −42, limite 80 e transferência de amanhã −30; o saldo fica vazio. No "o saldo de hoje passa de cem reais?", o extrato parado com a linha do saldo vazia pulsando e uma marca tracejada em 100. Pausa de quatro segundos.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Um Pix recebido aumenta o saldo da conta. O Pix permite transferir. O banco mantém a conta. No débito, o valor sai do saldo disponível. No crédito, surge um compromisso a pagar. A tela pode mostrar limite e saldo juntos, mas somá-los criaria uma falsa impressão de riqueza.
+[curious] Dedé arrumou o primeiro trabalho: editar os vídeos da padaria do bairro para as redes sociais. No fim da semana, a dona mandou um Pix de cinquenta reais, e ele, que tinha trinta na conta, se sentiu rico por uns cinco segundos. O Pix não cria dinheiro: ele só leva o dinheiro de uma conta para outra, da conta da padaria para a dele. Quem guarda a conta e registra cada movimento é o banco. Depois, Dedé pagou catorze reais no débito, e o débito tira na hora do que já está na conta. Trinta mais cinquenta, menos catorze: o saldo de hoje é sessenta e seis.
 
-[engaging, conversational voice] No Sistema Financeiro Nacional, bancos e cooperativas oferecem serviços, corretoras intermedeiam investimentos e seguradoras oferecem proteção contratada. O Banco Central supervisiona instituições financeiras, a CVM atua no mercado de valores mobiliários, a Susep nos seguros e a Previc na previdência complementar fechada.
+[thoughtful] Só que o aplicativo mostra mais um número, bem grande: limite, cem reais. Dá para somar esse limite ao saldo? Não dá, porque esse dinheiro não é de Dedé. É um valor que o banco aceita emprestar, e o que for usado vira uma conta para pagar depois, muitas vezes com juros. Somar os dois daria uma falsa impressão de riqueza. E ainda tem a mensalidade do curso de edição, agendada para sexta: enquanto sexta não chega, ela está no plano, mas o dinheiro ainda não saiu.
 
-[engaging, conversational voice] Uma conta começa com noventa e cinco reais. Entram sessenta e cinco e saem quarenta e dois. Há outra saída marcada para amanhã. Compare o saldo de hoje com o de amanhã, se a ordem for executada.
+[upbeat, encouraging voice] Agora uma conta que começa o dia com noventa e cinco reais. Entra um Pix de sessenta e cinco, sai um débito de quarenta e dois, a tela mostra um limite de oitenta e há uma transferência de trinta marcada para amanhã. Antes de calcular, um palpite: o saldo de hoje passa de cem reais? E o que muda amanhã?
 ```

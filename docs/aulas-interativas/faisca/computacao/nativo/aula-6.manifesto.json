@@ -38,7 +38,7 @@
                 "config": {
                   "mechanic": "aula_computacao",
                   "cena": "chuva",
-                  "historia": "Sabe o sinal de atravessar a rua, aquele com um bonequinho? Quando o bonequinho está parado, a gente espera, e quando ele está andando, a gente atravessa. Por isso, antes de escolher, a gente olha o sinal. Vamos brincar: bonequinho parado, mão parada na frente, assim. Bonequinho andando, dedinhos andando no ar. A Debinha também olha uma coisa antes de escolher o que levar para o quintal: o céu. Na porta estão pendurados o guarda-chuva e o chapéu. Ela olha lá para cima e vê o céu assim. O que você acha que ela deve levar? Daqui a pouco é você quem vai olhar o céu e escolher por ela.",
+                  "historia": "Sabe o sinal de atravessar a rua, aquele com um bonequinho? Quando o bonequinho está parado, a gente espera, e quando ele está andando, a gente atravessa de mãos dadas com um adulto. Por isso, antes de escolher, a gente olha o sinal. Vamos brincar: bonequinho parado, mão parada na frente, assim. Bonequinho andando, dedinhos andando no ar. E a Debinha está na porta do quintal. “Eu quero brincar lá fora!” Então, Debinha, olhe o céu antes de escolher o que levar. Na porta estão pendurados o guarda-chuva e o chapéu. Ela olha lá para cima e vê o céu assim. O que você acha que ela deve levar? Daqui a pouco é você quem vai olhar o céu e escolher por ela.",
                   "titulo": "Olhe o céu",
                   "depois": "A chuva parou. Escolha o chapéu de sol."
                 },
@@ -64,7 +64,7 @@
                 "config": {
                   "mechanic": "aula_computacao",
                   "cena": "sol",
-                  "historia": "O Dedé vai fazer um piquenique e combinou assim: se tiver sol, a toalha vai para o gramado, e se chover, a cesta vai para dentro da casinha. Vamos fazer o combinado com o corpo? Sol: abra os braços bem grandes. Chuva: faça um telhado com as mãos em cima da cabeça. Só que o céu pode mudar no meio do piquenique. Por isso o Dedé não olha uma vez só: ele olha o céu de novo cada vez que precisa escolher. E se as gotas voltarem bem na hora do lanche? Agora é a sua vez: olhe o céu da Debinha e o do Dedé, e escolha de novo cada vez que o céu mudar.",
+                  "historia": "O Dedé vai fazer um piquenique e combinou assim: se tiver sol, a toalha vai para o gramado, e se chover, a cesta vai para dentro da casinha. Vamos fazer o combinado com o corpo? Sol: abra os braços bem grandes. Chuva: faça um telhado com as mãos em cima da cabeça. “Eu já olhei o céu uma vez. Preciso olhar de novo?” Precisa, Zappy, porque o céu pode mudar no meio do piquenique. Por isso o Dedé não olha uma vez só: ele olha o céu de novo cada vez que precisa escolher. E se as gotas voltarem bem na hora do lanche? Agora é a sua vez: olhe o céu da Debinha e o do Dedé, e escolha de novo cada vez que o céu mudar.",
                   "titulo": "Piquenique no jardim",
                   "depois": "Começou a chover. Onde há um teto?"
                 },

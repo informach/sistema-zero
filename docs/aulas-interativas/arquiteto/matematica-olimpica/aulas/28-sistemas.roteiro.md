@@ -1,14 +1,14 @@
 # Aula 28 · Duas condições precisam valer ao mesmo tempo
 
-**Objetivo observável:** Aplicar e justificar a relação apresentada no complemento.
+**Objetivo observável:** Resolver duas relações ao mesmo tempo tirando uma da outra para isolar um preço, achar o outro e conferir o mesmo par nas duas relações.
 
 **Pré-requisitos e apoio:** Conferir o domínio dos fundamentos indicados no mapa do curso. Comparar estratégias com critérios. Manter exemplos e consulta disponíveis; ensinar a notação antes de exigi-la.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-28.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão Arquiteto (13 e 14 anos) do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; todo adolescente ilustrado é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
 
-**Evolução dos personagens:** usar Dedé e Debinha em transição ou versão adolescente adequada a esta faixa. Preservar a fisionomia reconhecível dos originais; amadurecer proporções, postura, expressão e figurino. Conferir lado a lado com as referências oficiais antes de aprovar a arte.
+**Pausas:** cada `[short pause]` depois de uma pergunta, de uma previsão, de um pedido de justificativa ou de revisão é a vez de quem assiste. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -16,46 +16,45 @@
 
 **Modelo:** Conectar exemplo, representação visual e expressão. Comparar métodos pelo que cada um torna visível e pelas condições de validade.
 
-**Participacao:** Escolher entre representações, registrar hipótese e justificar uma exclusão. Aceitar planejamento oral, desenho ou esquema.
+**Participação:** Escolher entre representações, registrar hipótese e justificar uma exclusão. Aceitar planejamento oral, desenho ou esquema.
 
 **Retirada:** Retirar o modelo de resolução em um novo caso, mantendo exemplos e convenções para consulta. Pedir uma alteração que revele compreensão.
 
-**Evidencia:** Argumento verificável, contraexemplo quando cabível e revisão de uma solução. Não inferir transferência a outros domínios de um único acerto.
+**Evidência:** Argumento verificável, contraexemplo quando cabível e revisão de uma solução. Não inferir transferência a outros domínios de um único acerto.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · Duas condições precisam valer ao mesmo tempo
+## Parte 1 · Suco e pão de queijo
 
 **Clipe:** `video-28-ideia`
 
-**Na tela:** No "Um sistema procura valores que respeitam todas as equações", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "Na cantina, a Debinha pagou dezenove reais por dois sucos e um pão de queijo.", cantina; no balcão, a bandeja da Debinha com dois sucos e um pão de queijo e a do Dedé com um suco e um pão de queijo; acima, “R$ 19” e “R$ 12”. Helena à esquerda. No "A Debinha chutou: dezenove dividido por três dá uns seis reais cada coisa.", na área Hipótese do quadro de investigação: 19 ÷ 3 ≈ 6 por item. No "Esse chute pode estar certo?", pausa de 3 s: nada se mexe; a área Teste, vazia, pulsa. No "Seis mais seis mais seis dá dezoito, e não dezenove.", na área Teste: 6 + 6 + 6 = 18 ≠ 19, com um x vermelho; o suco e o pão de queijo aparecem em tamanhos diferentes. No "Em equações: dois esse mais pê é igual a dezenove, e esse mais pê é igual a doze.", as duas compras viram 2s + p = 19 e s + p = 12, com “s: o suco” e “p: o pão de queijo” embaixo das letras. No "Repare: a compra da Debinha é a do Dedé com mais um suco.", a bandeja do Dedé desce sobre a da Debinha; o suco e o pão de queijo iguais se apagam e sobra um suco; embaixo, (2s + p) − (s + p) = s = 7. No "Daí o pão de queijo custa doze menos sete, cinco reais.", na área Teste: p = 12 − 7 = 5; depois 2 · 7 + 5 = 19 e 7 + 5 = 12, os dois com visto verde. No "Explique em voz alta por que tirar uma compra da outra deixa só um suco.", pausa de 3 s: volta às duas bandejas e ao quadro de investigação completo, parados.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Um sistema procura valores que respeitam todas as equações. Se x mais y é igual a 10 e x menos y é igual a 2, somar as equações produz 2x é igual a 12; então x é igual a 6 e y é igual a 4. A soma elimina y porque y e seu oposto se cancelam. Confira os dois valores nas duas equações. Outra estratégia é substituir: de x mais y é igual a 10 tiramos y é igual a 10 menos x e colocamos isso na segunda condição. Não use só uma equação: x é igual a 9 e y é igual a 1 respeitam a primeira, mas falham na segunda. Na representação gráfica, cada equação linear de duas incógnitas forma uma reta. Uma interseção representa um par que satisfaz ambas. Retas paralelas distintas não têm solução comum; duas equações que descrevem a mesma reta têm infinitas soluções reais. O contexto pode restringir os valores a inteiros não negativos e reduzir as possibilidades. Em 2x mais y é igual a 12 com x e y contagens, por exemplo, não aceite quantidades fracionárias. Nas desigualdades, marque também a fronteira: maior que exclui a igualdade, maior ou igual inclui. Multiplicar ou dividir uma desigualdade por negativo inverte o sentido. Substituir um valor de teste ajuda a conferir esse cuidado.
+[upbeat, welcoming voice] Na cantina, a Debinha pagou dezenove reais por dois sucos e um pão de queijo. O Dedé pagou doze reais por um suco e um pão de queijo. [thoughtful] A Debinha chutou: dezenove dividido por três dá uns seis reais cada coisa. [curious] Esse chute pode estar certo? [short pause] [confident, clear, unhurried voice] Seis mais seis mais seis dá dezoito, e não dezenove. E dividir por três supõe três preços iguais, mas suco e pão de queijo custam diferente. Em equações: dois esse mais pê é igual a dezenove, e esse mais pê é igual a doze. Esse é o preço do suco, e pê, o do pão de queijo. [interested, animated voice] Repare: a compra da Debinha é a do Dedé com mais um suco. Tirando uma relação da outra, a parte igual some: sobra um suco, de dezenove menos doze, sete reais. [confident, clear, unhurried voice] Daí o pão de queijo custa doze menos sete, cinco reais. Conferindo nas duas: catorze mais cinco dá dezenove, e sete mais cinco dá doze. [upbeat, encouraging voice] Explique em voz alta por que tirar uma compra da outra deixa só um suco. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Um exemplo para conferir
+## Parte 2 · Uma relação só não decide
 
 **Clipe:** `video-28-aplicar`
 
-**Na tela:** No "Escolha uma representação e diga o que ela ajuda a enxergar", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "O grêmio encomendou camisetas e bonés.", sala do grêmio; sobre a mesa, uma camiseta e um boné com o logotipo da turma e um cartaz com “2 camisetas + 1 boné = R$ 100” e “1 camiseta + 1 boné = R$ 65”; Dedé e Debinha de uniforme. Helena à esquerda. No "A Debinha listou pares que servem na primeira relação: camiseta quarenta e boné vinte, camiseta trinta e cinco e boné trinta, camiseta trinta e boné quarenta.", na metade esquerda, a tabela da Debinha: (40, 20), (35, 30), (30, 40), cada linha com “= 100” verde. No "Os três pares dão cem na primeira.", pausa de 3 s: nada se mexe; a coluna “2ª relação”, vazia, pulsa. No "Só camiseta trinta e cinco e boné trinta, que somam sessenta e cinco.", na coluna da 2ª relação: 60 ✗, 65 ✓, 70 ✗. No "O Dedé tirou uma relação da outra: cem menos sessenta e cinco, trinta e cinco reais a camiseta, direto.", na metade direita, na mesma altura: (2c + b) − (c + b) = c = 100 − 65 = 35. No "Um colega escreveu em linhas: um, duas camisetas e um boné custam cem.", a solução em três linhas numeradas: “1. 2 camisetas + 1 boné = 100.”, “2. Testei 40 e 20: 40 + 40 + 20 = 100.”, “3. Então o par serve.”. No "Qual linha não passa no critério de conferir o mesmo par nas duas relações?", pausa de 3 s: nada se mexe; as três linhas paradas. No "A linha três.", a linha 3 fica riscada; ao lado, 40 + 20 = 60 ≠ 65; embaixo das duas metades, “uma parte igual nas duas”. No "Agora é a sua vez, com ingressos.", fusão para o palco do jogo da aula 28; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Tirar a 2ª da 1ª”, “Achar o inteiro”, “Achar o reduzido”. No "Dois inteiros e um reduzido custam vinte e oito, e um inteiro e um reduzido custam dezessete.", visual do jogo: a 1ª barra (inteiro, inteiro, reduzido) com 28 e a 2ª barra (inteiro, reduzido) com 17, em escala, aparecendo quando faladas. No "Antes de mexer nas barras, aposte: tirando a segunda barra da primeira, o que sobra?", pausa de 3 s: as barras continuam inteiras.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Escolha uma representação e diga o que ela ajuda a enxergar. Confira o mesmo par de valores nas duas condições. Dois ingressos inteiros e um reduzido custam 28. Um inteiro e um reduzido custam 17. Quanto custa o inteiro? Pause para preparar sua ideia. Depois continue para conferir. Subtraia as duas relações: resta um ingresso inteiro, de valor 11. Compare sua escolha com o método mostrado, usando as mesmas condições. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] O grêmio encomendou camisetas e bonés. Duas camisetas e um boné custam cem reais, e uma camiseta e um boné custam sessenta e cinco. [engaging, energetic, conversational voice] A Debinha listou pares que servem na primeira relação: camiseta quarenta e boné vinte, camiseta trinta e cinco e boné trinta, camiseta trinta e boné quarenta. [curious] Os três pares dão cem na primeira. Qual deles serve também na segunda? [short pause] [confident, clear, unhurried voice] Só camiseta trinta e cinco e boné trinta, que somam sessenta e cinco. A primeira relação sozinha tem muitos pares; a segunda escolhe um. [engaging, energetic, conversational voice] O Dedé tirou uma relação da outra: cem menos sessenta e cinco, trinta e cinco reais a camiseta, direto. Um colega escreveu em linhas: um, duas camisetas e um boné custam cem. Dois, testei quarenta e vinte, e deu cem. Três, então o par serve. [curious] Qual linha não passa no critério de conferir o mesmo par nas duas relações? [short pause] [reassuring, encouraging voice] A linha três. Na segunda, quarenta mais vinte dá sessenta, e não sessenta e cinco. A subtração do Dedé chega direto, e vale quando as duas compras têm uma parte igual para sumir. [upbeat, encouraging voice] Agora é a sua vez, com ingressos. O plano tem três passos: tirar a segunda da primeira, achar o inteiro e achar o reduzido. [engaging, energetic, conversational voice] Dois inteiros e um reduzido custam vinte e oito, e um inteiro e um reduzido custam dezessete. [curious] Antes de mexer nas barras, aposte: tirando a segunda barra da primeira, o que sobra? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Verificação formativa
+## Faça você
 
-Dois ingressos inteiros e um reduzido custam 28. Um inteiro e um reduzido custam 17. Quanto custa o inteiro?
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a revisão da solução de um colega: tocar a linha com o erro e escolher a correção entre três cartões.
 
-**Referência para quem acompanha:** Subtraia as duas relações: resta um ingresso inteiro, de valor 11.
+1. **Como no vídeo:** 2 inteiros e 1 reduzido custam 28; 1 inteiro e 1 reduzido, 17. Leve a 2ª barra até a 1ª. Rever: “No vídeo: tirando uma relação da outra, a parte igual some.”
+2. **Agora outro caso:** Agora 34 e 21. Tire a 2ª da 1ª e ache os dois preços. Rever: “No vídeo: a primeira relação sozinha tem muitos pares; a segunda escolhe um.”
 
-## Experiência ou aplicação breve
-
-Barras e duas relações lado a lado, seguidas de tabela e gráfico; registrar domínio e conferência.
+**Verificação da apostila:** Dois ingressos inteiros e um reduzido custam 28. Um inteiro e um reduzido custam 17. Quanto custa o inteiro? Referência para quem acompanha: Subtraia as duas relações: resta um ingresso inteiro, de valor 11.
 
 **Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

@@ -1,14 +1,14 @@
 # Aula 27 · Conjuntos que se sobrepõem
 
-**Objetivo observável:** Aplicar e justificar a relação apresentada no complemento.
+**Objetivo observável:** Contar quem está em pelo menos um de dois grupos pondo no meio dos aros quem está nos dois, separar só A e só B, e explicar por que a soma dos dois grupos conta o meio duas vezes.
 
 **Pré-requisitos e apoio:** Conferir o domínio dos fundamentos indicados no mapa do curso. Comparar estratégias com critérios. Manter exemplos e consulta disponíveis; ensinar a notação antes de exigi-la.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-27.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão Arquiteto (13 e 14 anos) do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; todo adolescente ilustrado é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
 
-**Evolução dos personagens:** usar Dedé e Debinha em transição ou versão adolescente adequada a esta faixa. Preservar a fisionomia reconhecível dos originais; amadurecer proporções, postura, expressão e figurino. Conferir lado a lado com as referências oficiais antes de aprovar a arte.
+**Pausas:** cada `[short pause]` depois de uma pergunta, de uma previsão, de um pedido de justificativa ou de revisão é a vez de quem assiste. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -16,46 +16,45 @@
 
 **Modelo:** Conectar exemplo, representação visual e expressão. Comparar métodos pelo que cada um torna visível e pelas condições de validade.
 
-**Participacao:** Escolher entre representações, registrar hipótese e justificar uma exclusão. Aceitar planejamento oral, desenho ou esquema.
+**Participação:** Escolher entre representações, registrar hipótese e justificar uma exclusão. Aceitar planejamento oral, desenho ou esquema.
 
 **Retirada:** Retirar o modelo de resolução em um novo caso, mantendo exemplos e convenções para consulta. Pedir uma alteração que revele compreensão.
 
-**Evidencia:** Argumento verificável, contraexemplo quando cabível e revisão de uma solução. Não inferir transferência a outros domínios de um único acerto.
+**Evidência:** Argumento verificável, contraexemplo quando cabível e revisão de uma solução. Não inferir transferência a outros domínios de um único acerto.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · Conjuntos que se sobrepõem
+## Parte 1 · Praia ou serra
 
 **Clipe:** `video-27-ideia`
 
-**Na tela:** No "Uma coleção pode pertencer a dois grupos", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "Para escolher o destino da viagem de formatura, a turma votou: quarenta e dois querem praia, trinta querem serra, e doze aceitam os dois.", sala do 9º ano; no quadro branco, um guarda-sol com 42, uma montanha com 30 e os dois juntos com 12, cada um quando é falado; Dedé e Debinha de uniforme. Helena à esquerda. No "O Dedé somou: setenta e dois votos.", na área Hipótese do quadro de investigação: 42 + 30 = 72; na área Problema, “turma: 60”. No "De onde vieram os doze votos a mais?", pausa de 3 s: nada se mexe; o 72 e o 60 pulsam. No "A Debinha desenhou dois aros que se cruzam, praia e serra.", na área Teste, dois aros que se cruzam, com o guarda-sol sobre um e a montanha sobre o outro; doze bolinhas entram no meio. No "Os doze do meio estão dentro dos quarenta e dois e também dentro dos trinta.", as bolinhas do meio piscam uma vez dentro de cada aro; as três regiões acendem com 30, 12 e 18; um 60 aparece embaixo. No "Na notação de conjuntos, quem está em A ou em B é o número de A, mais o de B, menos o de quem está em A e em B.", embaixo dos aros: n(A ∪ B) = n(A) + n(B) − n(A ∩ B), com “∪: ou” e “∩: e, o meio” embaixo dos símbolos; ao lado, 42 + 30 − 12 = 60. No "Diga em voz alta por que o meio entra uma vez só na conta.", pausa de 3 s: volta aos aros cheios e à fórmula, parados.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Uma coleção pode pertencer a dois grupos. Para contar quem está em A ou B, some os totais e retire quem foi contado duas vezes: interseção. Se há 12 leitores de aventura, 9 de mistério e 4 dos dois, a união tem 12 mais 9 menos 4 é igual a 17. Só aventura tem 12 menos 4 é igual a 8. Se a turma tem 20, três não estão em nenhum grupo. O desenho de regiões precisa distinguir só A, ambos, só B e nenhum. Não subtraia a interseção de novo quando a pergunta já fornece grupos exclusivos.
+[upbeat, welcoming voice] Para escolher o destino da viagem de formatura, a turma votou: quarenta e dois querem praia, trinta querem serra, e doze aceitam os dois. [thoughtful] O Dedé somou: setenta e dois votos. Só que a turma tem sessenta alunos, e cada um votou uma vez. [curious] De onde vieram os doze votos a mais? [short pause] [engaging, energetic, conversational voice] A Debinha desenhou dois aros que se cruzam, praia e serra. Quem aceita os dois fica no meio, dentro dos dois aros. [confident, clear, unhurried voice] Os doze do meio estão dentro dos quarenta e dois e também dentro dos trinta. Só praia são trinta, só serra são dezoito, e o meio tem doze: sessenta. Na notação de conjuntos, quem está em A ou em B é o número de A, mais o de B, menos o de quem está em A e em B. O menos tira a segunda contagem do meio. [upbeat, encouraging voice] Diga em voz alta por que o meio entra uma vez só na conta. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Um exemplo para conferir
+## Parte 2 · O meio grande
 
 **Clipe:** `video-27-aplicar`
 
-**Na tela:** No "Escolha uma representação e diga o que ela ajuda a enxergar", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "Na feira de ciências, vinte e cinco trabalhos usam sensor, vinte e dois usam motor, e quinze usam os dois.", feira de ciências; no painel, um ícone de sensor com 25, um de motor com 22 e os dois juntos com 15; Dedé e Debinha de uniforme diante do painel. Helena à esquerda. No "O Dedé foi pela fórmula: vinte e cinco mais vinte e dois, menos quinze, dá trinta e dois trabalhos.", na metade esquerda do painel, a conta do Dedé: 25 + 22 − 15 = 32. No "A Debinha foi pelas regiões: só sensor são dez, só motor são sete, e o meio tem quinze.", na metade direita, na mesma altura, os aros da Debinha com 10, 15 e 7 nas regiões, acesos um de cada vez. No "Depois, o Dedé usou a fórmula nas regiões e escreveu em linhas: um, só sensor, dez.", a solução do Dedé em três linhas numeradas: “1. Só sensor: 10.”, “2. Só motor: 7.”, “3. Tiro o meio: 10 + 7 − 15 = 2.”. No "Pelo critério de contar cada trabalho uma vez só, qual linha falha?", pausa de 3 s: nada se mexe; as três linhas paradas. No "A linha três.", a linha 3 fica riscada; nos aros, o meio esvazia por um instante e volta a encher. No "A fórmula é rápida, mas só tira o meio quando os dois grupos o contam.", as duas metades lado a lado; os aros da Debinha ganham contorno. No "Agora é a sua vez, com dois aros.", fusão para o palco do jogo da aula 27; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Os dois juntos”, “Só A e só B”, “Todos”. No "Trinta e quatro usam A, vinte e sete usam B, e oito usam os dois.", visual do jogo: dois aros vazios, A e B, e os números 34, 27 e 8 ao lado, aparecendo quando falados. No "Antes de contar, aposte: quem usa pelo menos um dá trinta e quatro mais vinte e sete, sessenta e um, ou dá menos?", pausa de 3 s: nenhum número entra nos aros.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Escolha uma representação e diga o que ela ajuda a enxergar. Identifique as condições e a pergunta antes de decidir. 13 pessoas usam A, 11 usam B e 3 usam ambos. Quantas usam pelo menos um? Pause para preparar sua ideia. Depois continue para conferir. Some e retire a interseção: 13 mais 11 menos 3 é igual a 21. Compare sua escolha com o método mostrado, usando as mesmas condições. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] Na feira de ciências, vinte e cinco trabalhos usam sensor, vinte e dois usam motor, e quinze usam os dois. [engaging, energetic, conversational voice] O Dedé foi pela fórmula: vinte e cinco mais vinte e dois, menos quinze, dá trinta e dois trabalhos. A Debinha foi pelas regiões: só sensor são dez, só motor são sete, e o meio tem quinze. Dez, mais quinze, mais sete: trinta e dois também. Depois, o Dedé usou a fórmula nas regiões e escreveu em linhas: um, só sensor, dez. Dois, só motor, sete. Três, tiro o meio: dez mais sete menos quinze dá dois. [curious] Pelo critério de contar cada trabalho uma vez só, qual linha falha? [short pause] [reassuring, encouraging voice] A linha três. Só sensor e só motor já estão sem o meio, então o meio entra somando, uma vez. Tirar de novo apaga os quinze que usam os dois. [pleased, lively voice] A fórmula é rápida, mas só tira o meio quando os dois grupos o contam. As regiões da Debinha mostram antes de somar se as partes se cruzam ou não, e servem para qualquer pergunta. [upbeat, encouraging voice] Agora é a sua vez, com dois aros. O plano tem três passos: os dois juntos, só A e só B, e todos. [engaging, energetic, conversational voice] Trinta e quatro usam A, vinte e sete usam B, e oito usam os dois. [curious] Antes de contar, aposte: quem usa pelo menos um dá trinta e quatro mais vinte e sete, sessenta e um, ou dá menos? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Verificação formativa
+## Faça você
 
-13 pessoas usam A, 11 usam B e 3 usam ambos. Quantas usam pelo menos um?
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a revisão da solução de um colega: tocar a linha com o erro e escolher a correção entre três cartões.
 
-**Referência para quem acompanha:** Some e retire a interseção: 13+11−3=21.
+1. **Como no vídeo:** 34 usam A, 27 usam B e 8 usam os dois. Onde ficam os 8? Toque na região. Rever: “No vídeo: quem aceita os dois fica no meio, dentro dos dois aros.”
+2. **Agora outro caso:** Agora: 40 usam A, 33 usam B e 17 usam os dois. Quantos usam pelo menos um? Rever: “No vídeo: só sensor e só motor já estão sem o meio, então o meio entra somando, uma vez.”
 
-## Experiência ou aplicação breve
-
-Use dois aros com objetos marcados e depois uma tabela; pedir previsão antes de mover uma peça.
+**Verificação da apostila:** 13 pessoas usam A, 11 usam B e 3 usam ambos. Quantas usam pelo menos um? Referência para quem acompanha: Some e retire a interseção: 13+11−3=21.
 
 **Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

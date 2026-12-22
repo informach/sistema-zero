@@ -1,14 +1,14 @@
 # Aula 38 · Dividir em etapas e interpretar o resto
 
-**Objetivo observável:** Aplicar e justificar a relação apresentada no complemento.
+**Objetivo observável:** Dividir tirando grupos de cem, de dez e de um, escrever o dividendo como divisor vezes quociente mais resto, com o resto menor que o divisor, e dizer o que o resto significa na pergunta.
 
 **Pré-requisitos e apoio:** Conferir o domínio dos fundamentos indicados no mapa do curso. Comparar estratégias com critérios. Manter exemplos e consulta disponíveis; ensinar a notação antes de exigi-la.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-38.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão Arquiteto (13 e 14 anos) do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; todo adolescente ilustrado é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
 
-**Evolução dos personagens:** usar Dedé e Debinha em transição ou versão adolescente adequada a esta faixa. Preservar a fisionomia reconhecível dos originais; amadurecer proporções, postura, expressão e figurino. Conferir lado a lado com as referências oficiais antes de aprovar a arte.
+**Pausas:** cada `[short pause]` depois de uma pergunta, de uma previsão, de um pedido de justificativa ou de revisão é a vez de quem assiste. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -16,46 +16,45 @@
 
 **Modelo:** Conectar exemplo, representação visual e expressão. Comparar métodos pelo que cada um torna visível e pelas condições de validade.
 
-**Participacao:** Escolher entre representações, registrar hipótese e justificar uma exclusão. Aceitar planejamento oral, desenho ou esquema.
+**Participação:** Escolher entre representações, registrar hipótese e justificar uma exclusão. Aceitar planejamento oral, desenho ou esquema.
 
 **Retirada:** Retirar o modelo de resolução em um novo caso, mantendo exemplos e convenções para consulta. Pedir uma alteração que revele compreensão.
 
-**Evidencia:** Argumento verificável, contraexemplo quando cabível e revisão de uma solução. Não inferir transferência a outros domínios de um único acerto.
+**Evidência:** Argumento verificável, contraexemplo quando cabível e revisão de uma solução. Não inferir transferência a outros domínios de um único acerto.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · Dividir em etapas e interpretar o resto
+## Parte 1 · O zero do quociente
 
 **Clipe:** `video-38-ideia`
 
-**Na tela:** No "Dividir 1234 por sete procura quantos grupos completos de sete cabem e o que sobra", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "Na robótica, chegaram mil oitocentos e cinquenta parafusos, e cada kit leva seis.", laboratório de ideias; uma caixa grande com a etiqueta 1850 parafusos e saquinhos de kit com 6 cada. Debinha separa, Dedé anota; Helena à esquerda. No "Ela escreveu em linhas: trezentos kits usam mil e oitocentos, restam cinquenta; kits de dez em dez não cabem, pula; oito kits usam quarenta e oito, restam dois.", quadro de investigação, área Hipótese: a solução da Debinha em linhas numeradas: 1. 300 kits de 6 usam 1800; restam 50. 2. 10 kits usam 60: não cabe; pulo. 3. 8 kits usam 48; restam 2. 4. Resposta: 38 kits, sobram 2. No "O critério: multiplique de volta.", pausa de 3 s: nada se mexe; embaixo das linhas, 6 × 38 = ? com um espaço vazio. No "Dá duzentos e vinte e oito, longe demais.", o espaço vira 228 em laranja; a linha 4 fica riscada; ao lado, três casas: centenas 3, dezenas 0, unidades 8, com o 0 em destaque. No "O Dedé escreveu a igualdade: mil oitocentos e cinquenta é seis vezes trezentos e oito, mais dois.", embaixo: 1850 = 6 × 308 + 2 e, abaixo, a = b × q + r, 0 ≤ r < b; sob cada letra, a legenda: a = parafusos; b = por kit; q = kits completos; r = sobra. No "Explique em voz alta por que o zero do quociente não pode sumir.", pausa de 3 s: volta ao quadro de investigação completo, parado.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Dividir 1234 por sete procura quantos grupos completos de sete cabem e o que sobra. Podemos decompor o quociente: cem grupos usam setecentas unidades e deixam 534; setenta grupos usam 490 e deixam 44; seis grupos usam 42 e deixam dois. Ao todo são 176 grupos e resto dois, pois 1234 é igual a 7 vezes 176 mais 2. O algoritmo escrito organiza essas mesmas trocas por ordem: em doze centenas cabem uma centena de grupos de sete e sobram cinco centenas; com as três dezenas, são 53 dezenas, que dão sete dezenas de grupos e sobram quatro dezenas; com as quatro unidades, temos 44, que dão seis grupos e resto dois. Esse resto precisa ser não negativo e menor que o divisor. Quando o resto é zero, a divisão é exata. Se 1234 pessoas precisam de transporte em veículos de sete lugares, 176 veículos deixam duas pessoas sem lugar; são necessários 177 veículos. Se o problema pede grupos completos, a resposta pode ser 176. O contexto decide como usar quociente e resto. Confira sempre multiplicando e reconstruindo o dividendo; não escolha arredondamento automaticamente.
+[upbeat, welcoming voice] Na robótica, chegaram mil oitocentos e cinquenta parafusos, e cada kit leva seis. A Debinha vai montar os kits. [engaging, energetic, conversational voice] Ela escreveu em linhas: trezentos kits usam mil e oitocentos, restam cinquenta; kits de dez em dez não cabem, pula; oito kits usam quarenta e oito, restam dois. Resposta: trinta e oito kits, e sobram dois. [curious] O critério: multiplique de volta. Seis vezes trinta e oito chega perto de mil oitocentos e cinquenta? [short pause] [reassuring, encouraging voice] Dá duzentos e vinte e oito, longe demais. As contas das linhas estão certas, mas a linha quatro juntou trezentos e oito como se fosse trinta e oito. Quando um tamanho de grupo não cabe, a etapa vale zero, e o zero fica no quociente. [confident, clear, unhurried voice] O Dedé escreveu a igualdade: mil oitocentos e cinquenta é seis vezes trezentos e oito, mais dois. Em geral, a é igual a b vezes q, mais r, com r maior ou igual a zero e menor que b. O a é o total de parafusos, o b o tamanho do kit, o q os kits completos e o r o que sobra. [upbeat, encouraging voice] Explique em voz alta por que o zero do quociente não pode sumir. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Um exemplo para conferir
+## Parte 2 · O que a calculadora esconde
 
 **Clipe:** `video-38-aplicar`
 
-**Na tela:** No "Escolha uma representação e diga o que ela ajuda a enxergar", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "Os mesmos mil oitocentos e cinquenta parafusos, agora com duas estratégias lado a lado.", laboratório; a caixa de parafusos no meio da bancada; Debinha com a calculadora, Dedé com o caderno; Helena à esquerda. No "A Debinha usou a calculadora: trezentos e oito vírgula três, três, três.", metade esquerda: o visor da calculadora com 308,333…; um balão “resto 33?” riscado; embaixo, 6 × 308 = 1848 e 1850 − 1848 = 2. No "O Dedé tirou grupos em etapas: trezentos kits, nenhum de dez, oito de um.", metade direita, mesma altura: o estoque 1850 caindo para 50 depois de 300 kits, a etapa de dez com 0, e para 2 depois de 8 kits; o contador mostra 308. No "O que cada estratégia mostra que a outra não mostra?", pausa de 3 s: as duas metades paradas, lado a lado. No "A calculadora dá o quociente rápido, mas esconde o resto: depois da vírgula vêm pedaços de kit, não parafusos.", embaixo da Debinha, o rótulo “Rápida, esconde o resto”; embaixo do Dedé, “Mostra o resto: 0 ≤ r < 6”; dois cartões de pergunta: “kits completos?” → q; “guardar todos?” → q + 1. No "Agora é a sua vez.", fusão para o palco do jogo da aula 38; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Grupos grandes”, “Grupos menores”, “O que sobra”. No "No estoque há dois mil cento e trinta, e cada grupo tem sete.", visual do jogo: o estoque 2130 e os três botões, 100 grupos de 7, 10 grupos de 7 e 1 grupo de 7; o contador de grupos em 0. No "Faça a sua aposta: quantos algarismos tem o número de grupos?", pausa de 3 s: nenhum grupo sai do estoque.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Escolha uma representação e diga o que ela ajuda a enxergar. Identifique as condições e a pergunta antes de decidir. Qual é o resto de 1125 dividido por 7? Pause para preparar sua ideia. Depois continue para conferir. 1125 é igual a 7 vezes 160 mais 5. Compare sua escolha com o método mostrado, usando as mesmas condições. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] Os mesmos mil oitocentos e cinquenta parafusos, agora com duas estratégias lado a lado. [engaging, energetic, conversational voice] A Debinha usou a calculadora: trezentos e oito vírgula três, três, três. Ela pensou que o resto era trinta e três. Depois multiplicou de volta: seis vezes trezentos e oito, mil oitocentos e quarenta e oito, e faltam dois. [confident, clear, unhurried voice] O Dedé tirou grupos em etapas: trezentos kits, nenhum de dez, oito de um. O que fica no estoque é o resto, e ele aparece junto com o quociente. [curious] Os dois acharam o mesmo resto. O que cada estratégia mostra que a outra não mostra? [short pause] [pleased, lively voice] A calculadora dá o quociente rápido, mas esconde o resto: depois da vírgula vêm pedaços de kit, não parafusos. As etapas do Dedé mostram o resto e a regra dele: o resto é sempre menor que o divisor; se não for, ainda cabe mais um grupo. E a pergunta decide: kits completos são trezentos e oito; para nenhum parafuso ficar de fora, um kit a mais. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: primeiro, grupos grandes; depois, grupos menores; e, por fim, o que sobra. [engaging, energetic, conversational voice] No estoque há dois mil cento e trinta, e cada grupo tem sete. [curious] Faça a sua aposta: quantos algarismos tem o número de grupos? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Verificação formativa
+## Faça você
 
-Qual é o resto de 1125 dividido por 7?
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a revisão da solução de um colega: tocar a linha com o erro e escolher a correção entre três cartões.
 
-**Referência para quem acompanha:** 1125=7×160+5.
+1. **Como no vídeo:** Qual é o resto de 2130 dividido por 7? Tire grupos de 7 do estoque. Rever: “No vídeo: quando um tamanho de grupo não cabe, a etapa vale zero, e o zero fica no quociente.”
+2. **Agora outro caso:** Agora 862 dividido por 8. Tire os grupos e digite só o resto. Rever: “No vídeo: o resto é sempre menor que o divisor; se não for, ainda cabe mais um grupo.”
 
-## Experiência ou aplicação breve
-
-Grupos por centenas, dezenas e unidades, com dividendo reconstruído a cada etapa.
+**Verificação da apostila:** Qual é o resto de 1125 dividido por 7? Referência para quem acompanha: 1125=7×160+5.
 
 **Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

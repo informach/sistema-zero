@@ -157,6 +157,16 @@ Bun.serve({
     if (path === '/quiz-zappy.js') return new Response(quizScript)
     if (path === '/mascot-idle.js') return new Response(mascotScript)
     if (path === '/faca-voce.js') return new Response(facaVoceScript)
+    const manifesto = path.match(/^\/manifesto\/(computacao|educacao-financeira)\/(\d{1,2})$/)
+    if (manifesto)
+      return new Response(
+        Bun.file(
+          resolve(
+            app,
+            `../../docs/aulas-interativas/faisca/${manifesto[1]}/nativo/aula-${manifesto[2]}.manifesto.json`,
+          ),
+        ),
+      )
     if (path === '/zappy/assista-ao-video-v1.mp3')
       return new Response(Bun.file(resolve(app, `public${path}`)))
     // Only owned content-addressed generated artwork is served by this local fixture.

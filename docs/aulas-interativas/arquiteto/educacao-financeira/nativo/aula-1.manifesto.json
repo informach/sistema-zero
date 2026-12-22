@@ -2,15 +2,15 @@
   "version": 5,
   "courseSlug": "educacao-financeira-arquiteto",
   "lessonSlug": "educacao-financeira-arquiteto-aula-1",
-  "title": "O dinheiro e as instituições",
+  "title": "Dinheiro, reserva e conta",
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Para que existe dinheiro?\n\nExplicar como uma unidade de valor facilita trocas e reconhecer que o dinheiro disponível é limitado.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a01-p01"
+      "plannedVideo": "Título: Para que existe dinheiro?\n\nReconhecer o dinheiro como uma medida comum para comparar e somar preços e proteger a reserva antes de testar se uma proposta cabe no orçamento.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a01-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Dinheiro, conta, Pix e instituições\n\nDistinguir saldo, meio de pagamento e instituição; relacionar serviços a seus responsáveis.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a01-p02"
+      "plannedVideo": "Título: O que já está na conta hoje?\n\nCalcular o saldo do dia só com o que já aconteceu, reconhecer o Pix como meio que move o dinheiro entre contas e separar do saldo o limite, que é crédito, e o que está agendado.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a01-p02"
     },
     {
       "key": "consulta",
@@ -42,7 +42,7 @@
                 "prompt": "Monte uma proposta com a reserva mínima.",
                 "hints": [
                   "Inclua impressões e um único suporte. Confira a sobra.",
-                  "Compare as duas sobras com R$ 55.",
+                  "Com a reserva maior, quanto fica livre para o pedido? Teste de novo cada suporte.",
                   "Separe o que mudou no orçamento do que continuou igual nas etiquetas."
                 ],
                 "config": {
@@ -82,7 +82,7 @@
                   "fim": 1,
                   "previsao": 1,
                   "revisao": 2,
-                  "variacao": "Teste a mudança. Compare as duas sobras com R$ 55.",
+                  "variacao": "Teste a mudança. Com a reserva maior, quanto fica livre para o pedido? Teste de novo cada suporte.",
                   "ajuste": "Confira o quadro. Inclua impressões e um único suporte. Confira a sobra.",
                   "tente": "Separe o que mudou no orçamento do que continuou igual nas etiquetas.",
                   "explanation": "Com painel sobram R$ 40,50 e com varal, R$ 58,50. Os preços são os mesmos. A nova reserva reduz o que se pode gastar."
@@ -98,9 +98,9 @@
                 "kind": "faisca_game",
                 "prompt": "Registre apenas movimentos concluídos.",
                 "hints": [
-                  "O limite é crédito. Uma ordem futura ainda não saiu.",
-                  "Retire R$ 30 apenas uma vez, quando a ordem for executada.",
-                  "Identifique quem guarda o dinheiro e por qual meio ele se move."
+                  "Pergunte de cada linha: o dinheiro já se mexeu hoje? Ele é mesmo da conta?",
+                  "O que acontece amanhã com a ordem marcada? Parta do saldo de hoje.",
+                  "Confira cada frase com o extrato: o que é da conta, o que é empréstimo e o que só transfere?"
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
@@ -139,9 +139,9 @@
                   "fim": 2,
                   "previsao": 0,
                   "revisao": 1,
-                  "variacao": "Teste a mudança. Retire R$ 30 apenas uma vez, quando a ordem for executada.",
-                  "ajuste": "Confira o quadro. O limite é crédito. Uma ordem futura ainda não saiu.",
-                  "tente": "Identifique quem guarda o dinheiro e por qual meio ele se move.",
+                  "variacao": "Teste a mudança. O que acontece amanhã com a ordem marcada? Parta do saldo de hoje.",
+                  "ajuste": "Confira o quadro. Pergunte de cada linha: o dinheiro já se mexeu hoje? Ele é mesmo da conta?",
+                  "tente": "Confira cada frase com o extrato: o que é da conta, o que é empréstimo e o que só transfere?",
                   "explanation": "Os R$ 118 caem para R$ 88 com a saída. O Pix é um meio de transferência. Usar o limite do banco pode gerar uma dívida."
                 }
               }
@@ -155,7 +155,7 @@
     {
       "key": "parte-1",
       "title": "Para que existe dinheiro?",
-      "objective": "Explicar como uma unidade de valor facilita trocas e reconhecer que o dinheiro disponível é limitado.",
+      "objective": "Reconhecer o dinheiro como uma medida comum para comparar e somar preços e proteger a reserva antes de testar se uma proposta cabe no orçamento.",
       "intent": "explanation",
       "blockKeys": ["video-1", "consulta"],
       "workspaceKey": null,
@@ -168,8 +168,8 @@
     },
     {
       "key": "parte-2",
-      "title": "Dinheiro, conta, Pix e instituições",
-      "objective": "Distinguir saldo, meio de pagamento e instituição; relacionar serviços a seus responsáveis.",
+      "title": "O que já está na conta hoje?",
+      "objective": "Calcular o saldo do dia só com o que já aconteceu, reconhecer o Pix como meio que move o dinheiro entre contas e separar do saldo o limite, que é crédito, e o que está agendado.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

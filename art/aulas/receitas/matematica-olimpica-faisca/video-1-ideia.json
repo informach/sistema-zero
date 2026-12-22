@@ -12,36 +12,103 @@
       "id": "dede-crianca",
       "x": 1693,
       "y": 297,
-      "escala": 0.96
+      "escala": 0.96,
+      "de": "O Dedé está"
+    },
+    {
+      "id": "zappy",
+      "x": 1560,
+      "y": 120,
+      "escala": 0.75,
+      "de": "Comigo está",
+      "ate": "Vamos começar"
     }
   ],
   "pecas": [
     {
+      "id": "curso-contar-0",
+      "arte": "urso-canela",
+      "x": 400,
+      "y": 640,
+      "escala": 0.8,
+      "de": "você vai contar",
+      "ate": "Vamos começar"
+    },
+    {
+      "id": "curso-contar-1",
+      "arte": "urso-mel",
+      "x": 565,
+      "y": 640,
+      "escala": 0.8,
+      "de": "você vai contar",
+      "ate": "Vamos começar"
+    },
+    {
+      "id": "curso-contar-2",
+      "arte": "urso-cacau",
+      "x": 730,
+      "y": 640,
+      "escala": 0.8,
+      "de": "você vai contar",
+      "ate": "Vamos começar"
+    },
+    {
+      "id": "curso-figura-0",
+      "arte": "peca-0",
+      "x": 960,
+      "y": 655,
+      "escala": 1,
+      "de": "montar figuras",
+      "ate": "Vamos começar"
+    },
+    {
+      "id": "curso-figura-1",
+      "arte": "peca-1",
+      "x": 1110,
+      "y": 655,
+      "escala": 1,
+      "de": "montar figuras",
+      "ate": "Vamos começar"
+    },
+    {
+      "id": "curso-pista",
+      "arte": "incognita",
+      "x": 1280,
+      "y": 590,
+      "escala": 2.2,
+      "de": "seguir pistas",
+      "ate": "Vamos começar"
+    },
+    {
       "id": "mesa",
       "arte": "mesa-brincar",
       "x": 0,
-      "y": 35
+      "y": 35,
+      "de": "O Dedé está"
     },
     {
       "id": "cadeira-0",
       "arte": "cadeirinha",
       "x": 510,
       "y": 302,
-      "escala": 1.05
+      "escala": 1.05,
+      "de": "O Dedé está"
     },
     {
       "id": "cadeira-1",
       "arte": "cadeirinha",
       "x": 813,
       "y": 302,
-      "escala": 1.05
+      "escala": 1.05,
+      "de": "O Dedé está"
     },
     {
       "id": "cadeira-2",
       "arte": "cadeirinha",
       "x": 1116,
       "y": 302,
-      "escala": 1.05
+      "escala": 1.05,
+      "de": "O Dedé está"
     },
     {
       "id": "canela",
@@ -57,7 +124,8 @@
           "duracao": 0.53,
           "arco": 24
         }
-      ]
+      ],
+      "de": "O Dedé está"
     },
     {
       "id": "mel",
@@ -73,7 +141,8 @@
           "duracao": 0.53,
           "arco": 24
         }
-      ]
+      ],
+      "de": "O Dedé está"
     },
     {
       "id": "cacau",
@@ -89,7 +158,8 @@
           "duracao": 0.53,
           "arco": 24
         }
-      ]
+      ],
+      "de": "O Dedé está"
     },
     {
       "id": "baunilha",
@@ -97,7 +167,8 @@
       "x": 1242,
       "y": 648,
       "escala": 0.93,
-      "mover": []
+      "mover": [],
+      "de": "O Dedé está"
     },
     {
       "id": "atencao",
@@ -137,7 +208,10 @@
     },
     {
       "ator": "dede-crianca",
-      "em": 1.2,
+      "em": {
+        "fala": "O Dedé está arrumando",
+        "offset": 0.6
+      },
       "pose": "pensar",
       "alvo": "mel",
       "segundos": 1.6
@@ -148,6 +222,13 @@
     {
       "acao": "Distribuir os ursos um a um",
       "ilustracao": "canela"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Matemática é só fazer conta?",
+      "tomada": "fala-zappy-matematica-1-abertura"
     }
   ]
 }

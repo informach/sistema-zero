@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-7-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 07-restos.roteiro.md, Parte 1."
+      "plannedVideo": "Título: O resto é menor que o divisor\n\nFala integral e direção visual no roteiro 07-restos.roteiro.md, Parte 1."
     },
     {
       "key": "video-7-ideia-1",
-      "plannedVideo": "Título: O que o resto conta\n\nFala integral e direção visual no roteiro 07-restos.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-7-ideia-2",
-      "plannedVideo": "Título: Critérios que economizam contas\n\nFala integral e direção visual no roteiro 07-restos.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-7-ideia-3",
-      "plannedVideo": "Título: Restos que se somam e se multiplicam\n\nFala integral e direção visual no roteiro 07-restos.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-7-ideia-4",
-      "plannedVideo": "Título: Problemas que só o resto resolve\n\nFala integral e direção visual no roteiro 07-restos.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-7-ideia-5",
-      "plannedVideo": "Título: Restos para provar\n\nFala integral e direção visual no roteiro 07-restos.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Três testes ou uma conta com o resto\n\nFala integral e direção visual no roteiro 07-restos.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,58 +26,63 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: 16 = 3 × 5 + 1; 1 é menor que 3.",
+              "rever": "No vídeo: O resto precisa ser menor que o divisor.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "16 peças. Faça grupos de 3: toque em \"+1 grupo de 3\".",
+                "prompt": "19 peças. Faça grupos de 4: toque em \"+1 grupo de 4\".",
                 "hints": [
-                  "Faça grupos de 3 até não caber mais nenhum. O que fica solto é o resto."
+                  "Feche grupos de 4 enquanto der. O que fica solto precisa ser menor que 4."
                 ],
                 "config": {
                   "mechanic": "aula_inv_restos",
                   "momento": 1,
-                  "divisor": 3,
-                  "pecas": 16,
-                  "plano": ["Grupos de 3", "Ver a sobra", "Registrar"],
+                  "divisor": 4,
+                  "pecas": 19,
+                  "plano": ["Grupos de 4", "Ver a sobra", "Registrar"],
                   "tema": "#1b5cf3",
                   "previsao": {
-                    "pergunta": "16 em grupos de 3: vai sobrar alguma peça?",
-                    "opcoes": ["Sobra", "Não sobra"]
+                    "pergunta": "19 peças em grupos de 4: vão sobrar mais de 2 peças?",
+                    "opcoes": ["Mais de 2", "2 ou menos"]
                   },
                   "revisao": {
-                    "titulo": "Uma solução para 16 dividido por 3",
+                    "titulo": "Uma solução para 19 dividido por 4",
                     "linhas": [
-                      "Faço grupos de 3 com as 16 peças.",
-                      "Fecho 4 grupos: 4 × 3 = 12, e sobram 4.",
-                      "Então 16 = 3 × 4 + 4.",
-                      "Resposta: resto 4."
+                      "Faço grupos de 4 com as 19 peças.",
+                      "Fecho 3 grupos: 3 × 4 = 12, e sobram 7.",
+                      "Então 19 = 4 × 3 + 7.",
+                      "Resposta: resto 7."
                     ],
                     "pergunta": "Como fica a linha 2 certa?",
                     "itens": [
-                      "4 grupos e sobram 4: o resto pode ser 4.",
-                      "Com 4 sobrando cabe mais um grupo: 5 grupos, e sobra 1.",
-                      "Fecho 6 grupos: 6 × 3 = 18."
+                      "3 grupos e sobram 7: o resto pode ser 7.",
+                      "Com 7 sobrando cabe mais um grupo: 4 grupos, e sobram 3.",
+                      "Fecho 5 grupos: 5 × 4 = 20."
                     ]
-                  }
+                  },
+                  "semAntecipar": true
                 },
                 "solution": {
                   "mechanic": "aula_inv_restos",
-                  "resto": 1,
-                  "quociente": 5,
+                  "resto": 3,
+                  "quociente": 4,
                   "registro": [
                     {
-                      "certo": 5,
+                      "certo": 4,
                       "erros": [
                         {
-                          "valor": 4,
-                          "fala": "Com 4 sobrando, ainda cabe um grupo de 3."
+                          "valor": 3,
+                          "fala": "Com 7 sobrando, ainda cabe um grupo de 4."
+                        },
+                        {
+                          "valor": 5,
+                          "fala": "5 grupos de 4 pedem 20 peças, e só há 19."
                         }
                       ],
                       "outro": "Conte as bandejas cheias."
                     },
                     {
-                      "certo": 1,
+                      "certo": 3,
                       "erros": [
                         {
                           "valor": 0,
@@ -103,11 +92,11 @@
                       "outro": "Conte as peças que ficaram fora das bandejas."
                     }
                   ],
-                  "grande": "O resto é sempre menor que 3. Com {n} soltas, ainda cabe um grupo.",
+                  "grande": "O resto é sempre menor que 4. Com {n} soltas, ainda cabe um grupo.",
                   "realce": [
                     {
                       "lacuna": 0,
-                      "valor": 4,
+                      "valor": 3,
                       "marca": "sobra"
                     },
                     {
@@ -120,21 +109,21 @@
                       "marca": "sobra"
                     }
                   ],
-                  "explanation": "Isso! 16 = 3 × 5 + 1. O resto, 1, é menor que 3.",
+                  "explanation": "Isso! 19 = 4 × 4 + 3. O resto, 3, é menor que 4.",
                   "previsao": 0,
                   "revisao": {
                     "errada": 1,
                     "falasLinhas": [
-                      "Esta está certa: dividir por 3 é fazer grupos de 3.",
+                      "Esta está certa: dividir por 4 é fazer grupos de 4.",
                       "",
                       "Esta só repete o erro de antes. Procure onde ele começou.",
                       "A resposta vem do erro de antes. Procure onde ele começou."
                     ],
                     "certo": 1,
                     "falas": [
-                      "Com 4 sobrando ainda cabe um grupo de 3. O resto é menor que 3.",
-                      "Isso! 16 = 3 × 5 + 1. O resto, 1, é menor que 3.",
-                      "18 passa de 16: não há peças para o 6º grupo."
+                      "Com 7 sobrando ainda cabe um grupo de 4. O resto é menor que 4.",
+                      "Isso! 19 = 4 × 4 + 3. O resto, 3, é menor que 4.",
+                      "20 passa de 19: não há peças para o 5º grupo."
                     ]
                   }
                 }
@@ -143,59 +132,78 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: 3 × 2 + 1 = 7, cujo resto por 5 é 2.",
+              "rever": "No vídeo: Só o resto importa. Troque o número pelo resto e faça a conta.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Os cartões deixam resto 2 por 5. Toque num deles e veja a máquina.",
-                "hints": ["Toque num cartão e veja onde o ponteiro para. Depois teste outro."],
+                "prompt": "Os cartões deixam resto 3 por 7. Toque num deles e veja a máquina.",
+                "hints": ["Teste um cartão, depois outro. Compare onde o ponteiro para nos dois."],
                 "config": {
                   "mechanic": "aula_inv_restos",
                   "momento": 2,
-                  "divisor": 5,
-                  "cartoes": [7, 12, 17],
-                  "vezes": 3,
-                  "mais": 1,
+                  "divisor": 7,
+                  "cartoes": [10, 17, 31],
+                  "vezes": 2,
+                  "mais": 5,
                   "plano": ["Testar um número", "Testar outro", "Concluir"],
                   "tema": "#1b5cf3",
                   "previsao": {
-                    "pergunta": "Um número deixa resto 2 por 5. O triplo mais 1 deixa que resto?",
+                    "pergunta": "Um número deixa resto 3 por 7. O dobro mais 5 deixa que resto?",
                     "opcoes": ["Sempre o mesmo", "Depende do número"]
                   },
                   "revisao": {
-                    "titulo": "Outra solução: resto 2 por 5",
+                    "titulo": "Outra solução: resto 3 por 7",
                     "linhas": [
-                      "O número deixa resto 2 por 5.",
-                      "Só o resto importa: 3 × 2 + 1 = 7.",
-                      "Então o triplo mais 1 deixa resto 7.",
-                      "Resposta: resto 7."
+                      "O número deixa resto 3 por 7.",
+                      "Só o resto importa: 2 × 3 + 5 = 11.",
+                      "Então o dobro mais 5 deixa resto 11.",
+                      "Resposta: resto 11."
                     ],
                     "pergunta": "O que está errado na linha 3?",
                     "itens": [
-                      "Testei 7 e 12, e deu 2 nos dois: isso basta.",
-                      "O resto é 7 − 2 = 5.",
-                      "Resto por 5 vai de 0 a 4: 7 = 5 + 2, então o resto é 2."
+                      "Testei 10 e 17, e deu o mesmo resto nos dois: isso basta.",
+                      "O resto é 11 − 3 = 8.",
+                      "Resto por 7 vai de 0 a 6: 11 = 7 + 4, então o resto é 4."
                     ]
-                  }
+                  },
+                  "semAntecipar": true
                 },
                 "solution": {
                   "mechanic": "aula_inv_restos",
-                  "resto": 2,
+                  "resto": 4,
                   "registro": [
                     {
-                      "certo": 2,
+                      "certo": 4,
+                      "erros": [
+                        {
+                          "valor": 6,
+                          "fala": "6 é só 2 × 3. Falta o + 5 da máquina."
+                        }
+                      ],
                       "outro": "Olhe a casa onde o ponteiro parou."
                     },
                     {
-                      "certo": 2,
+                      "certo": 4,
+                      "erros": [
+                        {
+                          "valor": 6,
+                          "fala": "6 é só 2 × 3. Falta o + 5 da máquina."
+                        }
+                      ],
                       "outro": "Olhe a casa onde o ponteiro parou."
                     },
                     {
-                      "certo": 2,
+                      "certo": 4,
+                      "erros": [
+                        {
+                          "valor": 6,
+                          "fala": "6 é só 2 × 3. Falta o + 5 da máquina."
+                        }
+                      ],
                       "outro": "Nos dois testes o ponteiro parou na mesma casa. Qual?"
                     }
                   ],
-                  "grande": "O resto por 5 vai de 0 a 4.",
+                  "grande": "O resto por 7 vai de 0 a 6.",
                   "voltas": "{n} são as voltas completas. O resto é onde o ponteiro parou.",
                   "realce": [
                     {
@@ -207,21 +215,21 @@
                       "marca": "ponteiro"
                     }
                   ],
-                  "explanation": "O resto é sempre 2: só o resto do número importa.",
+                  "explanation": "O resto é sempre 4: n = 7q + 3 dá 2n + 5 = 7(2q + 1) + 4.",
                   "previsao": 0,
                   "revisao": {
                     "errada": 2,
                     "falasLinhas": [
                       "Esta está certa: é o dado do problema.",
-                      "Esta está certa: o triplo mais 1 do resto dá 7.",
+                      "Esta está certa: o dobro mais 5 do resto dá 11.",
                       "",
                       "A resposta vem do erro de antes. Procure onde ele começou."
                     ],
                     "certo": 2,
                     "falas": [
                       "Dois testes não provam para todos. A conta com o resto prova.",
-                      "O resto por 5 vai de 0 a 4. 5 é uma volta inteira.",
-                      "O resto é sempre 2: só o resto do número importa."
+                      "8 passa de 6: o resto por 7 vai de 0 a 6.",
+                      "O resto é sempre 4: n = 7q + 3 dá 2n + 5 = 7(2q + 1) + 4."
                     ]
                   }
                 }
@@ -233,14 +241,14 @@
     },
     {
       "key": "video-7-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 07-restos.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Revisão com critério: a sobra maior que o grupo\n\nFala integral e direção visual no roteiro 07-restos.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar divisibilidade e o que sobra, conferindo condições e resultado.",
+      "title": "O resto é menor que o divisor",
+      "objective": "Escrever uma divisão como n = d × q + r, com o resto menor que o divisor e o nome de cada letra, e mostrar, trocando o número pelo resto, que uma conta como o dobro mais cinco deixa sempre o mesmo resto.",
       "intent": "explanation",
       "blockKeys": ["video-7-ideia"],
       "workspaceKey": null,
@@ -253,8 +261,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "O que o resto conta",
-      "objective": "Explicar e aplicar divisibilidade e o que sobra, conferindo condições e resultado.",
+      "title": "Três testes ou uma conta com o resto",
+      "objective": "Escrever uma divisão como n = d × q + r, com o resto menor que o divisor e o nome de cada letra, e mostrar, trocando o número pelo resto, que uma conta como o dobro mais cinco deixa sempre o mesmo resto.",
       "intent": "explanation",
       "blockKeys": ["video-7-ideia-1"],
       "workspaceKey": null,
@@ -266,65 +274,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Critérios que economizam contas",
-      "objective": "Explicar e aplicar divisibilidade e o que sobra, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-7-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-7-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Restos que se somam e se multiplicam",
-      "objective": "Explicar e aplicar divisibilidade e o que sobra, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-7-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-7-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Problemas que só o resto resolve",
-      "objective": "Explicar e aplicar divisibilidade e o que sobra, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-7-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-7-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Restos para provar",
-      "objective": "Explicar e aplicar divisibilidade e o que sobra, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-7-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-7-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar divisibilidade e o que sobra, conferindo condições e resultado.",
+      "objective": "Escrever uma divisão como n = d × q + r, com o resto menor que o divisor e o nome de cada letra, e mostrar, trocando o número pelo resto, que uma conta como o dobro mais cinco deixa sempre o mesmo resto.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -337,8 +289,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar divisibilidade e o que sobra, conferindo condições e resultado.",
+      "title": "Revisão com critério: a sobra maior que o grupo",
+      "objective": "Escrever uma divisão como n = d × q + r, com o resto menor que o divisor e o nome de cada letra, e mostrar, trocando o número pelo resto, que uma conta como o dobro mais cinco deixa sempre o mesmo resto.",
       "intent": "explanation",
       "blockKeys": ["video-7-conferir"],
       "workspaceKey": null,
@@ -350,5 +302,11 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": [
+    "verificacao",
+    "video-7-ideia-2",
+    "video-7-ideia-3",
+    "video-7-ideia-4",
+    "video-7-ideia-5"
+  ]
 }

@@ -270,6 +270,13 @@ function GameStage({
   }, [checked, result?.feedback])
   const balloon =
     said ?? (checked && result?.feedback && !toy ? falaDaRodada(result.feedback) : asked)
+  /** Fez a primeira parte certa e falta a segunda: é avanço, não engano. */
+  const avancou =
+    (config.mechanic === 'aula_computacao' || config.mechanic === 'aula_financas') &&
+    checked &&
+    !passed &&
+    Boolean(segundoGesto) &&
+    !result?.marks?.includes('ajustar')
   const palco = useRef<HTMLElement>(null)
   const painel = useRef<HTMLDivElement>(null)
   const dentro = useRef<HTMLDivElement>(null)
@@ -337,7 +344,7 @@ function GameStage({
           className="shrink-0 rounded-full"
         >
           <ZappyStill
-            expression={passed ? 'celebrating' : said ? 'speaking' : 'thinking'}
+            expression={passed ? 'celebrating' : said || avancou ? 'speaking' : 'thinking'}
             className={cn(
               'size-[4.5rem] sm:size-[6.5rem]',
               preencher && BAIXA.zappy,
@@ -350,7 +357,11 @@ function GameStage({
           className={cn(
             'fg-balloon sz-display relative flex min-h-20 min-w-0 flex-1 flex-wrap items-center gap-3 rounded-3xl border-4 bg-white p-3 text-xl leading-[1.15] sm:px-6 sm:py-4 sm:text-[1.75rem]',
             preencher && BAIXA.balao,
-            passed ? 'border-emerald-300' : checked ? 'border-amber-300' : 'border-sky-200',
+            passed || avancou
+              ? 'border-emerald-300'
+              : checked
+                ? 'border-amber-300'
+                : 'border-sky-200',
           )}
         >
           <p className="min-w-0 flex-1">

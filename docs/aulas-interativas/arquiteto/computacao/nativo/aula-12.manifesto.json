@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Um aviso em circulação\n\nDecidir o que compartilhar, respeitar a autorização de imagem e registrar autoria.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a12-p01"
+      "plannedVideo": "Título: Antes de repassar\n\nDecidir o que compartilhar, respeitar a autorização de imagem e registrar autoria.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a12-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Imagem para a página\n\nDecidir o que compartilhar, respeitar a autorização de imagem e registrar autoria.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a12-p02"
+      "plannedVideo": "Título: Autorização e crédito\n\nDecidir o que compartilhar, respeitar a autorização de imagem e registrar autoria.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a12-p02"
     },
     {
       "key": "faca-voce",
@@ -26,20 +26,20 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Captura sem data • cancelada. Boletim da escola hoje • feira mantida às 14 h.",
+              "rever": "Antes de repassar, confira quem escreveu e quando, e procure o canal oficial; cada reenvio leva a mensagem mais longe, como o print sem data que o Dedé quase mandou para o grupo da família.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Corrija o aviso no grupo de inscritos com uma fonte verificável.",
+                "prompt": "O boato chegou ao grupo dos inscritos. Corrija o aviso com uma fonte que dê para conferir.",
                 "hints": [
-                  "Procure autoria e data.",
-                  "Uma correção precisa alcançar quem recebeu o boato."
+                  "Qual das duas imagens tem autoria e data?",
+                  "Depois do teste, pense: quem recebeu o boato vai ver a correção? Ela foi mais longe do que precisava?"
                 ],
                 "config": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "boato",
-                  "historia": "Uma captura antiga afirma que a feira foi cancelada. A data está cortada. Antes de repetir o aviso, verifique a programação atual. Se houver correção, encaminhe a informação confirmada ao mesmo grupo sem reproduzir a imagem duvidosa. Um reenvio pode alcançar gente além do público inicial.",
-                  "titulo": "Um aviso em circulação",
+                  "historia": "No grupo da turma apareceu um print: escola fechada amanhã por falta de água. O pedaço com a data foi cortado, e ninguém sabe quem escreveu primeiro. O Dedé já ia repassar no grupo da família, só por garantia. Antes de repassar, vale conferir quem escreveu e quando. A fonte que resolve é o canal oficial, o site ou o aplicativo da escola, que dizia: aula normal. E cada reenvio leva a mensagem para gente que nem estava na conversa. O que falta no print para alguém confiar nele? Aponte. A data e quem escreveu. Se o print era falso, por que repassar por garantia piora a situação? E onde a correção precisa aparecer? Guarde essa ideia, porque daqui a pouco é você quem vai corrigir um aviso que está circulando sobre a feira.",
+                  "titulo": "Antes de repassar",
                   "quadro": "Captura sem data • cancelada. Boletim da escola hoje • feira mantida às 14 h.",
                   "grupos": [
                     {
@@ -54,7 +54,8 @@
                       "nome": "Público",
                       "opcoes": ["Rede aberta", "Grupo de inscritos"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 1, 0]
                 },
                 "solution": {
                   "mechanic": "aula_aq_computacao",
@@ -69,11 +70,11 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Foto • uso interno. Desenho • coletivo da turma. Ícone • Lia, licença CC BY 4.0. Ambos os desenhos têm uso público autorizado.",
+              "rever": "Autorização de imagem tem alcance, e o crédito não o amplia: o crédito diz quem fez e a autorização diz onde pode aparecer, como no cartaz do Dedé, com a foto do goleiro liberada só para o grupo do time.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Escolha uma imagem para o site público e credite a autoria correta.",
+                "prompt": "Escolha uma imagem para a página pública da feira e credite a autoria correta.",
                 "hints": [
                   "Primeiro confira o público permitido.",
                   "Use a ficha da imagem que você escolheu."
@@ -81,9 +82,9 @@
                 "config": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "credito",
-                  "historia": "A turma preparou um desenho original autorizado para a página pública. Uma fotografia de um visitante só tem autorização para uso interno. Uma ilustração licenciada exige crédito. Atribuir autoria não amplia o alcance de uma autorização de imagem.",
-                  "titulo": "Imagem para a página",
-                  "quadro": "Foto • uso interno. Desenho • coletivo da turma. Ícone • Lia, licença CC BY 4.0. Ambos os desenhos têm uso público autorizado.",
+                  "historia": "O Dedé está montando o cartaz do campeonato para o perfil aberto do time. Ele tem três imagens: uma foto do goleiro, que autorizou só para o grupo do time; um desenho de bola de um ilustrador, com licença que libera o uso se o autor for citado; e um escudo que ele mesmo desenhou. Autorização de imagem tem alcance: para o grupo não é para a internet. E dar crédito não aumenta esse alcance; o crédito diz quem fez, a autorização diz onde pode aparecer. Pôr o nome do goleiro embaixo da foto libera o perfil aberto? Responda com o polegar. Não libera. Para isso, ele precisa pedir de novo. Por que a licença do ilustrador pede o crédito, se o desenho já está liberado? Agora é a sua vez: corrija um boato sobre a feira com uma fonte e, depois, escolha e credite uma imagem para a página pública.",
+                  "titulo": "Autorização e crédito",
+                  "quadro": "Foto • uso interno. Desenho • coletivo da turma. Ícone • Lia, licença CC BY 4.0. O desenho e o ícone têm uso público autorizado.",
                   "grupos": [
                     {
                       "nome": "Imagem",
@@ -97,7 +98,8 @@
                         "Sem identificação"
                       ]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 2]
                 },
                 "solution": {
                   "mechanic": "aula_aq_computacao",
@@ -117,7 +119,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Um aviso em circulação",
+      "title": "Antes de repassar",
       "objective": "Decidir o que compartilhar, respeitar a autorização de imagem e registrar autoria.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
@@ -131,7 +133,7 @@
     },
     {
       "key": "parte-2",
-      "title": "Imagem para a página",
+      "title": "Autorização e crédito",
       "objective": "Decidir o que compartilhar, respeitar a autorização de imagem e registrar autoria.",
       "intent": "explanation",
       "blockKeys": ["video-2"],

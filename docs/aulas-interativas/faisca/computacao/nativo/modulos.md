@@ -32,7 +32,7 @@ Observar uma condição visível e mudar a escolha quando ela muda. EI03CO06.
 
 ### Aula 7. O botão e a mudança
 
-Relacionar controle, aparelho e efeito visível. EI03CO07, EI03CO08, EI03CO09.
+Relacionar controle, aparelho e efeito visível. EI03CO07, EI03CO08, EI03CO09, EF01CO06.
 
 ### Aula 8. Guarde e encontre
 

@@ -1,14 +1,14 @@
 # Aula 5 · Garantir exige olhar o pior caso
 
-**Objetivo observável:** Explicar e aplicar garantir exige olhar o pior caso, conferindo condições e resultado.
+**Objetivo observável:** Achar a menor quantidade de peças que garante uma meta numa caixa montando o pior caso, todas as caixas no limite, e mais uma; escrever a conta como caixas vezes (meta menos um) mais um e explicar por que uma distribuição com sorte ou muitos testes não garantem.
 
 **Pré-requisitos e apoio:** Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade. Comparar estratégias com critérios. Manter exemplos e consulta disponíveis; ensinar a notação antes de exigi-la.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-05.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão Arquiteto (13 e 14 anos) do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; todo adolescente ilustrado é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
 
-**Evolução dos personagens:** usar Dedé e Debinha em transição ou versão adolescente adequada a esta faixa. Preservar a fisionomia reconhecível dos originais; amadurecer proporções, postura, expressão e figurino. Conferir lado a lado com as referências oficiais antes de aprovar a arte.
+**Pausas:** cada `[short pause]` depois de uma pergunta, de uma previsão, de um pedido de justificativa ou de revisão é a vez de quem assiste. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -16,106 +16,57 @@
 
 **Modelo:** Conectar exemplo, representação visual e expressão. Comparar métodos pelo que cada um torna visível e pelas condições de validade.
 
-**Participacao:** Escolher entre representações, registrar hipótese e justificar uma exclusão. Aceitar planejamento oral, desenho ou esquema.
+**Participação:** Escolher entre representações, registrar hipótese e justificar uma exclusão. Aceitar planejamento oral, desenho ou esquema.
 
 **Retirada:** Retirar o modelo de resolução em um novo caso, mantendo exemplos e convenções para consulta. Pedir uma alteração que revele compreensão.
 
-**Evidencia:** Argumento verificável, contraexemplo quando cabível e revisão de uma solução. Não inferir transferência a outros domínios de um único acerto.
+**Evidência:** Argumento verificável, contraexemplo quando cabível e revisão de uma solução. Não inferir transferência a outros domínios de um único acerto.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · A ideia que organiza a solução
+## Parte 1 · Sorte não é garantia
 
 **Clipe:** `video-5-ideia`
 
-**Na tela:** No "Se há mais objetos que caixas, alguma caixa recebe pelo menos dois objetos", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "Na sala do grêmio, a Debinha prepara a gincana: numa caixa fechada há pulseiras de três cores, muitas de cada.", sala do grêmio; Debinha de uniforme segura uma caixa fechada com um furo na tampa; na mesa, três pulseiras de amostra: azul, verde e laranja. Dedé ao lado. Helena à esquerda. No "Cada equipe tira pulseiras sem olhar.", o quadro de investigação aparece ao lado da caixa com as três áreas fixas: Problema, Hipótese e Teste; na área Problema, “garantir 4 da mesma cor” e as três cores. No "O Dedé respondeu rápido: quatro bastam, se vierem todas azuis.", na área Hipótese, “4 bastam?” e quatro pulseiras azuis em fila. No "Quatro pulseiras garantem quatro da mesma cor?", pausa de 3 s: nada se mexe; um ponto de interrogação aparece sobre a área Hipótese. No "Não garantem.", na área Teste, as pulseiras saem da caixa uma de cada vez e formam três colunas por cor, até ficarem três em cada; uma faixa marca o 3 como o teto de cada coluna. No "São três cores vezes três pulseiras: nove, e ainda nenhuma cor com quatro.", embaixo das colunas aparece 3 × 3 + 1; sob o primeiro 3, “cores”; sob o segundo, “o máximo sem chegar a 4”; sob o + 1, “a pulseira seguinte”. Uma pulseira a mais entra na coluna azul, que acende. No "Quem garante não conta com a sorte.", embaixo de 3 × 3 + 1 aparece c × (m − 1) + 1, com “c: as cores” e “m: a meta” escritos sob as letras. No "E o pior caso também mostra que não dá para gastar menos: com uma pulseira a menos, ainda existe o sorteio de três em cada.", a última pulseira sai; as três colunas de três ganham um contorno com o rótulo “ainda possível”. No "Agora mude a meta: com as mesmas três cores, quantas pulseiras garantem duas iguais?", pausa de 3 s: volta ao quadro de investigação completo, parado.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Se há mais objetos que caixas, alguma caixa recebe pelo menos dois objetos. Para garantir pelo menos k objetos numa das n caixas, são suficientes n vezes k menos um, mais um objeto. A razão é o pior caso: sem atingir k, cada caixa comporta no máximo k menos um. Primeiro defina o que são objetos e o que são caixas; podem ser pessoas e meses, números e restos, ou pontos e regiões. Em retiradas sem olhar, encontre a maior sequência que ainda evita o objetivo e acrescente uma retirada. Mostrar uma situação favorável prova que é possível, mas não que é garantido. Para provar que o limite é mínimo, construa também uma distribuição com uma unidade a menos em que a garantia falha.
+[upbeat, welcoming voice] Na sala do grêmio, a Debinha prepara a gincana: numa caixa fechada há pulseiras de três cores, muitas de cada. [engaging, energetic, conversational voice] Cada equipe tira pulseiras sem olhar. Quantas é preciso tirar para garantir quatro da mesma cor? [thoughtful] O Dedé respondeu rápido: quatro bastam, se vierem todas azuis. [curious] Quatro pulseiras garantem quatro da mesma cor? [short pause] [thoughtful] Não garantem. Garantir quer dizer que acontece em qualquer sorteio, até no mais azarado. E o mais azarado espalha: três azuis, três verdes e três laranja, sem nenhuma cor com quatro. [confident, clear, unhurried voice] São três cores vezes três pulseiras: nove, e ainda nenhuma cor com quatro. A pulseira seguinte cai numa coluna que já tem três. [pleased, lively voice] Quem garante não conta com a sorte. Monta o pior caso e põe mais um. Em geral, com c cores e a meta m: o pior caso tem m menos um de cada cor, c vezes, e a garantia vem com mais um. [thoughtful] E o pior caso também mostra que não dá para gastar menos: com uma pulseira a menos, ainda existe o sorteio de três em cada. [upbeat, encouraging voice] Agora mude a meta: com as mesmas três cores, quantas pulseiras garantem duas iguais? Diga em voz alta qual é o pior caso. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Quando uma repetição é certa
+## Parte 2 · Cem sorteios ou um pior caso
 
 **Clipe:** `video-5-ideia-1`
 
-**Na tela:** No "Declare as condições e confira os fundamentos usados neste exemplo", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Você distribui 6 peças em 5 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
+**Na tela:** No "No jogo que o Dedé desenvolve no Estúdio, um baú solta gemas de seis tipos, ao acaso.", quarto do Dedé; ele à escrivaninha; no notebook, um baú aberto soltando gemas de seis cores. Debinha de pé ao lado. Helena à esquerda. No "O Dedé programou uma simulação e abriu o baú cem vezes.", na metade esquerda, o gráfico da simulação do Dedé: “100 sorteios” e uma barra para cada espera; as barras vão até 6, e a barra do 6 é baixinha. No "A Debinha não sorteou nada.", na metade direita, na mesma altura, seis gemas de cores diferentes em fila, cada uma numa caixinha com o nome do tipo. No "E a sétima gema?", pausa de 3 s: nada se mexe; uma sétima caixinha vazia pulsa no fim da fila. No "Ela escreveu em três linhas.", a solução da Debinha em linhas numeradas: “1. Sem repetir: no máximo 1 de cada tipo.” “2. 6 tipos: 6 gemas sem repetição.” “3. A 7ª repete.” A linha 2 ganha contorno, e a fila de seis gemas diferentes acende ao lado. No "Testar muitas vezes mostra o que é comum, não o que é garantido.", embaixo da simulação, o rótulo “O que é comum”; embaixo do pior caso, “O que é garantido”. No "Agora é a sua vez, com caixas.", fusão para o palco do jogo da aula 5; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Pior caso: 4 em cada”, “Mais uma”, “Contar”. No "São duas caixas e um montinho de dez peças.", visual do jogo: duas caixas abertas e vazias e o montinho de 10 peças embaixo. No "Antes de pôr as peças, aposte: com duas caixas, garantir cinco numa pede dez peças, cinco em cada?", pausa de 3 s: nenhuma peça entra nas caixas.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Declare as condições e confira os fundamentos usados neste exemplo. Identifique os dados, a condição e a pergunta antes de decidir. Você distribui 6 peças em 5 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Se cada caixa tivesse no máximo uma, só caberiam 5 peças. Separe leitura da notação, cálculo e relação matemática ao revisar. Compare outro caso: Cinco marcadores são guardados em quatro caixas. Qual afirmação é garantida? Pause para tentar. Ao continuar, confira: Se cada caixa tivesse no máximo um, caberiam só quatro marcadores. O quinto força uma repetição.
+[upbeat, welcoming voice] No jogo que o Dedé desenvolve no Estúdio, um baú solta gemas de seis tipos, ao acaso. Ele quer saber quantas gemas garantem duas do mesmo tipo. [engaging, energetic, conversational voice] O Dedé programou uma simulação e abriu o baú cem vezes. A repetição quase sempre veio cedo, e a espera mais longa foi de seis gemas. Conclusão dele: seis garantem. A Debinha não sorteou nada. Ela montou o caso mais azarado: uma gema de cada tipo, seis gemas, todas diferentes. [curious] E a sétima gema? [short pause] [confident, clear, unhurried voice] Ela escreveu em três linhas. Um: sem repetir, cabe no máximo uma de cada tipo. Dois: com seis tipos, são seis gemas sem repetição. Três: a sétima repete um tipo. Confira a linha dois por um critério: esse pior caso existe? Existe, e a fila mostra. [pleased, lively voice] Testar muitas vezes mostra o que é comum, não o que é garantido. A simulação diz o que costuma acontecer; o pior caso diz o que sempre acontece, e continua valendo com mais tipos e outras metas. [upbeat, encouraging voice] Agora é a sua vez, com caixas. O plano tem três passos: o pior caso, quatro em cada; mais uma peça; e contar. [engaging, energetic, conversational voice] São duas caixas e um montinho de dez peças. A meta é cinco numa caixa. [curious] Antes de pôr as peças, aposte: com duas caixas, garantir cinco numa pede dez peças, cinco em cada? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Parte 3 · Inventar os grupos certos
+## Faça você
 
-**Clipe:** `video-5-ideia-2`
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a revisão da solução de um colega: tocar a linha com o erro e escolher a correção entre três cartões. Depois do jogo, o vídeo 3 revisa com critério uma solução escrita em linhas, com o engano comum da aula, e fecha a aula.
 
-**Na tela:** No "Escolha uma representação e diga o que ela ajuda a enxergar", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Você distribui 7 peças em 6 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
+1. **Como no vídeo:** Quantas peças garantem 5 numa caixa? Monte o pior caso: 4 em cada. Rever: “No vídeo: Quem garante não conta com a sorte. Monta o pior caso e põe mais um.”
+2. **Agora outro caso:** Agora 3 caixas e a mesma meta: 5 numa. Pior caso: ponha sem deixar 5 numa. Toque na caixa para pôr. Rever: “No vídeo: Testar muitas vezes mostra o que é comum, não o que é garantido.”
 
-**Fala para ElevenLabs:**
+**Verificação da apostila:** Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 4 caixas? Referência para quem acompanha: Sem quatro, cabem no máximo três por caixa: 12; mais uma garante quatro.
 
-```text
-[engaging, energetic, conversational voice] Escolha uma representação e diga o que ela ajuda a enxergar. Identifique os dados, a condição e a pergunta antes de decidir. Você distribui 7 peças em 6 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Se cada caixa tivesse no máximo uma, só caberiam 6 peças. Compare sua escolha com o método mostrado, usando as mesmas condições. Compare outro caso: Cartões de 1 a 8 formam quatro pares cuja soma é 9. Qual é o menor número de cartões distintos suficiente para garantir um par de soma 9? Pause para tentar. Ao continuar, confira: Os pares são (1,8), (2,7), (3,6), (4,5). Quatro escolhas podem pegar só um de cada par; cinco forçam um par completo.
-```
+**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
 
-## Parte 4 · Quando repetir é inevitável
-
-**Clipe:** `video-5-ideia-3`
-
-**Na tela:** No "Antes de conferir, procure uma segunda maneira de começar", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 2 caixas? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Antes de conferir, procure uma segunda maneira de começar. Identifique os dados, a condição e a pergunta antes de decidir. Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 2 caixas? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Sem quatro, cabem no máximo três por caixa: 6; mais uma garante quatro. Explique qual método organiza melhor os dados deste caso e por quê. Compare outro caso: 13 cartões são distribuídos em 12 caixas. Qual é o menor valor possível para a quantidade de cartões na caixa mais cheia? Pause para tentar. Ao continuar, confira: Dividimos e arredondamos para cima: alguma caixa atinge pelo menos o teto da média.
-```
-
-## Parte 5 · Garantias no pior caso
-
-**Clipe:** `video-5-ideia-4`
-
-**Na tela:** No "Considere uma alteração e pergunte se o método continua válido", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 3 caixas? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Considere uma alteração e pergunte se o método continua válido. Identifique os dados, a condição e a pergunta antes de decidir. Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 3 caixas? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Sem quatro, cabem no máximo três por caixa: 9; mais uma garante quatro. Procure uma condição necessária ou um contraexemplo permitido, sem depender da aparência. Compare outro caso: 25 cartões são distribuídos em 8 caixas. Qual é o menor valor possível para a quantidade de cartões na caixa mais cheia? Pause para tentar. Ao continuar, confira: Dividimos e arredondamos para cima: alguma caixa atinge pelo menos o teto da média.
-```
-
-## Parte 6 · Distribuições e limites
-
-**Clipe:** `video-5-ideia-5`
-
-**Na tela:** No "Construa uma justificativa verificável antes de consultar a referência", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Qual é a menor quantidade de peças que garante pelo menos 3 numa das 4 caixas? Prove que sua quantidade garante e que uma a menos não garante. Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Construa uma justificativa verificável antes de consultar a referência. Identifique os dados, a condição e a pergunta antes de decidir. Qual é a menor quantidade de peças que garante pelo menos 3 numa das 4 caixas? Prove que sua quantidade garante e que uma a menos não garante. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 9. Sem 3, cada caixa comporta no máximo 2, total 8. Essa distribuição é possível; acrescentar uma força o objetivo. Revise a conclusão, as hipóteses e os casos excluídos. Métodos diferentes podem produzir argumentos corretos. Compare outro caso: 37 cartões são distribuídos em 9 caixas. Qual é o menor valor possível para a quantidade de cartões na caixa mais cheia? Pause para tentar. Ao continuar, confira: Dividimos e arredondamos para cima: alguma caixa atinge pelo menos o teto da média.
-```
-
-## Parte 7 · Uma escolha sua
+## Parte 3 · Revisão com critério: quem garante não escolhe
 
 **Clipe:** `video-5-conferir`
 
-**Na tela:** No "Usar a média como se todos recebessem a mesma quantidade ou confundir possibilidade com certeza", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "O grêmio abriu inscrições para o torneio de xadrez, e as quatro turmas do nono ano podem participar.", sala do 9º ano; no quadro branco, o cartaz do torneio de xadrez e as quatro turmas: 9º A, B, C e D. Dedé de pé com uma ficha. Debinha sentada. Helena à esquerda. No "Ele escreveu a solução em linhas.", a solução do Dedé no quadro, em linhas numeradas: “1. Quero 3 da mesma turma.” “2. Se os 3 primeiros forem do 9º A, pronto.” “3. Então 3 inscrições bastam.”. No "Em que linha está a falha?", pausa de 3 s: nada se mexe; as três linhas paradas. No "Na linha dois.", a linha 2 ganha contorno e fica riscada; ao lado, “Quem garante não escolhe”. No "O critério que pega essa falha é montar o pior caso.", quatro colunas, uma por turma, recebem dois inscritos cada; embaixo, 4 × 2 = 8, com “turmas” e “o máximo sem chegar a 3” sob os números. No "O Dedé reescreveu a linha dois: no pior caso ficam dois em cada turma, e só a nona inscrição garante três de uma turma.", a linha 2 é reescrita: “2. No pior caso, 2 em cada turma: 8. A 9ª garante.”; a linha 3 passa a “Então 9 inscrições garantem.”. No "Agora justifique em voz alta, como se fosse para o Dedé, por que oito inscrições ainda não garantem.", pausa de 3 s: a solução corrigida parada ao lado das quatro colunas de dois.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Usar a média como se todos recebessem a mesma quantidade ou confundir possibilidade com certeza. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] O grêmio abriu inscrições para o torneio de xadrez, e as quatro turmas do nono ano podem participar. O Dedé quis saber quantas inscrições garantem três alunos de uma mesma turma. [engaging, energetic, conversational voice] Ele escreveu a solução em linhas. Um: quero três inscritos da mesma turma. Dois: se os três primeiros forem do nono A, pronto. Três: então três inscrições bastam. [curious] Em que linha está a falha? [short pause] [reassuring, encouraging voice] Na linha dois. O Dedé escolheu a ordem das inscrições, e escolheu a mais favorável. Só que quem garante não escolhe: precisa dar certo em qualquer ordem. [confident, clear, unhurried voice] O critério que pega essa falha é montar o pior caso. Sem três da mesma turma, cada turma tem no máximo dois inscritos: quatro turmas vezes dois, oito inscrições, e ainda nenhuma turma com três. [pleased, lively voice] O Dedé reescreveu a linha dois: no pior caso ficam dois em cada turma, e só a nona inscrição garante três de uma turma. [upbeat, encouraging voice] Agora justifique em voz alta, como se fosse para o Dedé, por que oito inscrições ainda não garantem. [short pause] Quando terminar, clique em Concluir aula.
 ```
-
-## Verificação formativa
-
-Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 4 caixas?
-
-**Referência para quem acompanha:** Sem quatro, cabem no máximo três por caixa: 12; mais uma garante quatro.
-
-## Experiência ou aplicação breve
-
-Distribuição em caixas com limite ajustável; pedir um contraexemplo abaixo do limite e uma justificativa acima dele.
-
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

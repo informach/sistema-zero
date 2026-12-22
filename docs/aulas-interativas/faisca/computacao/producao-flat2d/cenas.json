@@ -6,10 +6,15 @@
       "clipe": "computacao-faisca-a01-p01",
       "aula": 1,
       "titulo": "Duas figuras, um ritmo",
-      "duracaoEstimadaS": 48,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 78,
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "jardim-cordao",
       "objetos": [
+        "tablet",
+        "quadrinho-fila",
+        "quadrinho-semente-flor",
+        "quadrinho-abelha-setas",
+        "mao-crianca",
         "cordao-seis-lugares",
         "flor",
         "abelha",
@@ -20,7 +25,33 @@
       ],
       "planos": [
         {
-          "ancora": "Oi! Eu sou a Helena.",
+          "ancora": "Oi! Eu sou a Helena,",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Comigo está o Zappy, o vaga-lume.",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Sabe os jogos do tablet?",
+          "plano": "proximo",
+          "alvo": "tablet"
+        },
+        {
+          "ancora": "Eu também quero aprender a dar instruções!",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "você vai descobrir o que vem depois,",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "depois é você quem brinca.",
+          "plano": "proximo",
+          "alvo": "quadrinhos-do-curso"
+        },
+        {
+          "ancora": "Vamos começar?",
           "plano": "medio-da-professora"
         },
         {
@@ -57,15 +88,105 @@
       ],
       "eventos": [
         {
-          "ancora": "Oi! Eu sou a Helena.",
+          "ancora": "Oi! Eu sou a Helena,",
           "alvo": "helena",
           "mecanismo": "aparecer",
-          "detalhe": "Helena entra pela esquerda e acena; jardim claro, cordão ainda vazio à direita."
+          "detalhe": "Helena entra pela esquerda e acena; jardim claro ao fundo, ainda sem o cordão."
         },
         {
-          "ancora": "Oi! Eu sou a Helena.",
+          "ancora": "Oi! Eu sou a Helena,",
           "alvo": "helena",
           "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Comigo está o Zappy, o vaga-lume.",
+          "alvo": "zappy",
+          "mecanismo": "mover",
+          "detalhe": "O Zappy entra voando, aceso, e pousa ao lado de Helena."
+        },
+        {
+          "ancora": "Comigo está o Zappy, o vaga-lume.",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Comigo está o Zappy, o vaga-lume.",
+          "alvo": "zappy",
+          "pose": "saudacao",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Sabe os jogos do tablet?",
+          "alvo": "tablet",
+          "mecanismo": "trajeto",
+          "detalhe": "Um tablet aparece ao lado; na tela, um bichinho anda três casinhas, uma por vez, e cada seta acende antes do passo."
+        },
+        {
+          "ancora": "Sabe os jogos do tablet?",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Eu também quero aprender a dar instruções!",
+          "alvo": "zappy",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O Zappy dá um pulinho ao lado do tablet e fala."
+        },
+        {
+          "ancora": "Eu também quero aprender a dar instruções!",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Eu também quero aprender a dar instruções!",
+          "alvo": "zappy",
+          "pose": "falando",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "você vai descobrir o que vem depois,",
+          "alvo": "quadrinhos-do-curso",
+          "mecanismo": "aparecer",
+          "detalhe": "Três quadrinhos do curso entram um por um, cada um na sua frase: a fila com um lugar vazio, a semente que vira flor e a abelha com as setas."
+        },
+        {
+          "ancora": "você vai descobrir o que vem depois,",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "depois é você quem brinca.",
+          "alvo": "quadrinho-abelha-setas",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Uma mão de criança toca no quadrinho da abelha, e a abelha anda uma casinha."
+        },
+        {
+          "ancora": "depois é você quem brinca.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Vamos começar?",
+          "alvo": "quadrinhos-do-curso",
+          "mecanismo": "mover",
+          "detalhe": "Os quadrinhos saem, o Zappy acena e voa para fora; o jardim fica limpo, com o cordão vazio à direita."
+        },
+        {
+          "ancora": "Vamos começar?",
+          "alvo": "helena",
+          "pose": "comemorar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Vamos começar?",
+          "alvo": "zappy",
+          "pose": "saudacao",
           "expressao": "satisfeita"
         },
         {
@@ -180,7 +301,7 @@
       "aula": 1,
       "titulo": "Quando escurece",
       "duracaoEstimadaS": 56,
-      "elenco": ["helena", "dede-crianca"],
+      "elenco": ["helena", "dede-crianca", "zappy"],
       "cenario": "ceu-noturno-cordao",
       "objetos": [
         "cordao-seis-lugares",
@@ -230,12 +351,18 @@
           "ancora": "E quando escurece?",
           "alvo": "ceu",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Fusão de 1 s: o céu do jardim escurece, aparecem lua e estrelas no fundo."
+          "detalhe": "Fusão de 1 s: o céu do jardim escurece, aparecem lua e estrelas no fundo. O Zappy, vaga-lume, aparece aceso no canto de baixo, longe do cordão, e fica ali até o fim."
         },
         {
           "ancora": "E quando escurece?",
           "alvo": "helena",
           "pose": "pensar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "E quando escurece?",
+          "alvo": "zappy",
+          "pose": "saudacao",
           "expressao": "curiosa"
         },
         {
@@ -324,7 +451,7 @@
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "céu com lua, estrela, lua, estrela e dois lugares vazios; acima, a fila do jardim em tamanho menor, também com dois lugares vazios; Helena em repouso"
+      "terminaEm": "céu com lua, estrela, lua, estrela e dois lugares vazios; acima, a fila do jardim em tamanho menor, também com dois lugares vazios; Helena em repouso e Zappy parado no canto"
     },
     {
       "clipe": "computacao-faisca-a02-p01",
@@ -485,8 +612,8 @@
       "clipe": "computacao-faisca-a02-p02",
       "aula": 2,
       "titulo": "A regra mudou",
-      "duracaoEstimadaS": 56,
-      "elenco": ["helena"],
+      "duracaoEstimadaS": 60,
+      "elenco": ["helena", "zappy"],
       "cenario": "jardim-casinhas-alto-e-chao",
       "objetos": [
         "cartao-passarinho",
@@ -509,6 +636,10 @@
         },
         {
           "ancora": "Vamos brincar assim:",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Eu sou vaga-lume, já estou batendo as asas!",
           "plano": "conjunto"
         },
         {
@@ -578,6 +709,24 @@
           "ancora": "Vamos brincar assim:",
           "alvo": "helena",
           "pose": "maos-ao-alto",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Eu sou vaga-lume, já estou batendo as asas!",
+          "alvo": "zappy",
+          "mecanismo": "mover",
+          "detalhe": "O Zappy entra voando ao lado de Helena, bate as asas duas vezes e pousa no canto, fora da área dos cartões."
+        },
+        {
+          "ancora": "Eu sou vaga-lume, já estou batendo as asas!",
+          "alvo": "helena",
+          "pose": "surpresa",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Eu sou vaga-lume, já estou batendo as asas!",
+          "alvo": "zappy",
+          "pose": "falando",
           "expressao": "satisfeita"
         },
         {
@@ -674,8 +823,8 @@
       "clipe": "computacao-faisca-a03-p01",
       "aula": 3,
       "titulo": "Uma flor no vaso",
-      "duracaoEstimadaS": 50,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 55,
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "varanda-vaso",
       "objetos": [
         "pe-meia-tenis",
@@ -687,7 +836,15 @@
       ],
       "planos": [
         {
-          "ancora": "Imagina calçar o tênis e só depois colocar a meia,",
+          "ancora": "Hora de calçar o tênis!",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "E se a gente calçar o tênis primeiro e a meia depois?",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Ih, Zappy, a meia ficou por cima do tênis!",
           "plano": "detalhe",
           "alvo": "pe"
         },
@@ -721,13 +878,49 @@
       ],
       "eventos": [
         {
-          "ancora": "Imagina calçar o tênis e só depois colocar a meia,",
-          "alvo": "pe-meia-tenis",
+          "ancora": "Hora de calçar o tênis!",
+          "alvo": "pe-tenis-meia",
           "mecanismo": "aparecer",
-          "detalhe": "Um pé com tênis e a meia esticada por cima, desajeitada."
+          "detalhe": "Um pé descalço, um tênis e uma meia. O Zappy ao lado, com a mão no queixo."
         },
         {
-          "ancora": "Imagina calçar o tênis e só depois colocar a meia,",
+          "ancora": "Hora de calçar o tênis!",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Hora de calçar o tênis!",
+          "alvo": "zappy",
+          "pose": "pensando",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "E se a gente calçar o tênis primeiro e a meia depois?",
+          "alvo": "zappy",
+          "mecanismo": "aparecer",
+          "detalhe": "O Zappy fala; o pé, o tênis e a meia ficam parados."
+        },
+        {
+          "ancora": "E se a gente calçar o tênis primeiro e a meia depois?",
+          "alvo": "zappy",
+          "pose": "falando",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "E se a gente calçar o tênis primeiro e a meia depois?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Ih, Zappy, a meia ficou por cima do tênis!",
+          "alvo": "pe-meia-tenis",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O pé calça o tênis e a meia vem por cima, esticada e desajeitada."
+        },
+        {
+          "ancora": "Ih, Zappy, a meia ficou por cima do tênis!",
           "alvo": "helena",
           "pose": "surpresa",
           "expressao": "curiosa"
@@ -825,13 +1018,17 @@
       "clipe": "computacao-faisca-a03-p02",
       "aula": 3,
       "titulo": "Um copo de suco",
-      "duracaoEstimadaS": 45,
+      "duracaoEstimadaS": 47,
       "elenco": ["helena", "dede-crianca"],
       "cenario": "cozinha-bancada",
       "objetos": ["copo-de-suco", "bigode-de-suco", "laranja-inteira", "espremedor", "bancada"],
       "planos": [
         {
           "ancora": "Olha quem apareceu com um copo de suco de laranja:",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Hum, que suco gostoso!",
           "plano": "conjunto"
         },
         {
@@ -873,6 +1070,24 @@
           "ancora": "Olha quem apareceu com um copo de suco de laranja:",
           "alvo": "helena",
           "pose": "surpresa",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Hum, que suco gostoso!",
+          "alvo": "bigode-de-suco",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Dedé toma um gole e fala, com o bigode laranja em cima da boca."
+        },
+        {
+          "ancora": "Hum, que suco gostoso!",
+          "alvo": "dede-crianca",
+          "pose": "falando",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Hum, que suco gostoso!",
+          "alvo": "helena",
+          "pose": "escuta",
           "expressao": "satisfeita"
         },
         {
@@ -1123,8 +1338,8 @@
       "clipe": "computacao-faisca-a04-p02",
       "aula": 4,
       "titulo": "A flor mais distante",
-      "duracaoEstimadaS": 51,
-      "elenco": ["helena"],
+      "duracaoEstimadaS": 56,
+      "elenco": ["helena", "zappy"],
       "cenario": "jardim-tabuleiro-superior",
       "objetos": [
         "tabuleiro-2x3",
@@ -1138,6 +1353,11 @@
       "planos": [
         {
           "ancora": "A borboleta também quer uma flor,",
+          "plano": "superior",
+          "alvo": "tabuleiro"
+        },
+        {
+          "ancora": "Será que só tem um caminho até lá?",
           "plano": "superior",
           "alvo": "tabuleiro"
         },
@@ -1182,6 +1402,24 @@
           "ancora": "A borboleta também quer uma flor,",
           "alvo": "helena",
           "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Será que só tem um caminho até lá?",
+          "alvo": "zappy",
+          "mecanismo": "aparecer",
+          "detalhe": "O Zappy aparece no canto, fora do tabuleiro, e fala; nenhum caminho é desenhado."
+        },
+        {
+          "ancora": "Será que só tem um caminho até lá?",
+          "alvo": "zappy",
+          "pose": "falando",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Será que só tem um caminho até lá?",
+          "alvo": "helena",
+          "pose": "escuta",
           "expressao": "curiosa"
         },
         {
@@ -1264,8 +1502,8 @@
       "clipe": "computacao-faisca-a05-p01",
       "aula": 5,
       "titulo": "Uma pedra no caminho",
-      "duracaoEstimadaS": 48,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 51,
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "jardim-tabuleiro-superior",
       "objetos": [
         "torre-de-blocos",
@@ -1300,6 +1538,11 @@
         },
         {
           "ancora": "Ela tenta voar para o lado e... ih, parou!",
+          "plano": "superior",
+          "alvo": "tabuleiro"
+        },
+        {
+          "ancora": "Ué, por que ela parou?",
           "plano": "superior",
           "alvo": "tabuleiro"
         },
@@ -1376,13 +1619,37 @@
           "ancora": "Ela tenta voar para o lado e... ih, parou!",
           "alvo": "abelha-vista-de-cima",
           "mecanismo": "trajeto",
-          "detalhe": "A primeira seta acende; a abelha avança um pouco, esbarra na pedra e volta à partida com um sinal de exclamação. A segunda seta não acende."
+          "detalhe": "A primeira seta acende; a abelha avança um pouco, esbarra na pedra e volta à partida com um sinal de exclamação. A segunda seta não acende. No canto oposto à pedra, o Zappy leva um susto e para."
         },
         {
           "ancora": "Ela tenta voar para o lado e... ih, parou!",
           "alvo": "helena",
           "pose": "surpresa",
           "expressao": "atencao"
+        },
+        {
+          "ancora": "Ela tenta voar para o lado e... ih, parou!",
+          "alvo": "zappy",
+          "pose": "pensando",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "Ué, por que ela parou?",
+          "alvo": "zappy",
+          "mecanismo": "aparecer",
+          "detalhe": "O Zappy fala no canto oposto; a abelha, a pedra e o sinal de exclamação ficam parados."
+        },
+        {
+          "ancora": "Ué, por que ela parou?",
+          "alvo": "zappy",
+          "pose": "falando",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "Ué, por que ela parou?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
         },
         {
           "ancora": "Aponte onde o voo parou.",
@@ -1570,7 +1837,7 @@
       "clipe": "computacao-faisca-a06-p01",
       "aula": 6,
       "titulo": "Olhe o céu",
-      "duracaoEstimadaS": 54,
+      "duracaoEstimadaS": 59,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "porta-do-quintal",
       "objetos": [
@@ -1605,6 +1872,14 @@
         {
           "ancora": "dedinhos andando no ar.",
           "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "E a Debinha está na porta do quintal.",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Eu quero brincar lá fora!",
+          "plano": "conjunto"
         },
         {
           "ancora": "Na porta estão pendurados o guarda-chuva e o chapéu.",
@@ -1652,7 +1927,7 @@
           "ancora": "quando ele está andando,",
           "alvo": "bonequinho-andando",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Apaga o de cima e acende o de baixo, com o bonequinho andando."
+          "detalhe": "Apaga o de cima e acende o de baixo, com o bonequinho andando. Na calçada, Helena dá a mão para a Debinha."
         },
         {
           "ancora": "quando ele está andando,",
@@ -1699,10 +1974,40 @@
           "detalhe": "gesto parado à espera da criança; boca em repouso"
         },
         {
+          "ancora": "E a Debinha está na porta do quintal.",
+          "alvo": "debinha-crianca",
+          "mecanismo": "aparecer",
+          "detalhe": "Íris para a porta do quintal: Debinha de frente para a porta, com o cabide ao lado."
+        },
+        {
+          "ancora": "E a Debinha está na porta do quintal.",
+          "alvo": "debinha-crianca",
+          "pose": "repouso",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Eu quero brincar lá fora!",
+          "alvo": "debinha-crianca",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Debinha fala e aponta o quintal."
+        },
+        {
+          "ancora": "Eu quero brincar lá fora!",
+          "alvo": "debinha-crianca",
+          "pose": "falando",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Eu quero brincar lá fora!",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "satisfeita"
+        },
+        {
           "ancora": "Na porta estão pendurados o guarda-chuva e o chapéu.",
           "alvo": "cabide",
           "mecanismo": "aparecer",
-          "detalhe": "Íris para a porta do quintal: Debinha na porta, cabide com guarda-chuva fechado e chapéu de sol."
+          "detalhe": "No cabide aparecem o guarda-chuva fechado e o chapéu de sol."
         },
         {
           "ancora": "Na porta estão pendurados o guarda-chuva e o chapéu.",
@@ -1766,8 +2071,8 @@
       "clipe": "computacao-faisca-a06-p02",
       "aula": 6,
       "titulo": "Piquenique no jardim",
-      "duracaoEstimadaS": 56,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 61,
+      "elenco": ["helena", "dede-crianca", "zappy"],
       "cenario": "jardim-piquenique",
       "objetos": [
         "gramado-com-arvore",
@@ -1799,6 +2104,10 @@
         {
           "ancora": "faça um telhado com as mãos em cima da cabeça.",
           "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Eu já olhei o céu uma vez. Preciso olhar de novo?",
+          "plano": "conjunto"
         },
         {
           "ancora": "ele olha o céu de novo cada vez que precisa escolher.",
@@ -1889,6 +2198,24 @@
           "detalhe": "gesto parado à espera da criança; boca em repouso"
         },
         {
+          "ancora": "Eu já olhei o céu uma vez. Preciso olhar de novo?",
+          "alvo": "zappy",
+          "mecanismo": "aparecer",
+          "detalhe": "O Zappy aparece ao lado da cesta, olha para cima e fala; o céu continua de sol."
+        },
+        {
+          "ancora": "Eu já olhei o céu uma vez. Preciso olhar de novo?",
+          "alvo": "zappy",
+          "pose": "falando",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Eu já olhei o céu uma vez. Preciso olhar de novo?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
           "ancora": "ele olha o céu de novo cada vez que precisa escolher.",
           "alvo": "ceu",
           "mecanismo": "troca-de-estado",
@@ -1951,7 +2278,11 @@
       ],
       "planos": [
         {
-          "ancora": "Está escuro no quarto da Debinha,",
+          "ancora": "Está escuro no quarto da Debinha.",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Cadê o meu ursinho?",
           "plano": "conjunto"
         },
         {
@@ -1990,15 +2321,27 @@
       ],
       "eventos": [
         {
-          "ancora": "Está escuro no quarto da Debinha,",
+          "ancora": "Está escuro no quarto da Debinha.",
           "alvo": "quarto-da-debinha",
           "mecanismo": "aparecer",
           "detalhe": "Quarto azul-escuro; Debinha na porta; interruptor na parede; o ursinho é só uma silhueta na cama."
         },
         {
-          "ancora": "Está escuro no quarto da Debinha,",
+          "ancora": "Está escuro no quarto da Debinha.",
           "alvo": "debinha-crianca",
           "pose": "pensar",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "Cadê o meu ursinho?",
+          "alvo": "debinha-crianca",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Debinha fala da porta, olhando para dentro do quarto escuro."
+        },
+        {
+          "ancora": "Cadê o meu ursinho?",
+          "alvo": "debinha-crianca",
+          "pose": "falando",
           "expressao": "duvida"
         },
         {
@@ -2112,8 +2455,8 @@
       "clipe": "computacao-faisca-a07-p02",
       "aula": 7,
       "titulo": "A caixinha de música",
-      "duracaoEstimadaS": 56,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 58,
+      "elenco": ["helena", "dede-crianca", "zappy"],
       "cenario": "sala-caixinha-de-musica",
       "objetos": [
         "caixinha-de-musica",
@@ -2122,7 +2465,7 @@
         "notas-musicais",
         "televisao-pequena",
         "ventilador-pequeno",
-        "radio-pequeno"
+        "computador-pequeno"
       ],
       "planos": [
         {
@@ -2161,7 +2504,11 @@
           "plano": "conjunto"
         },
         {
-          "ancora": "se a caixinha estivesse desligada,",
+          "ancora": "E se a caixinha estivesse desligada, o sinal de mais ia funcionar?",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "O que você acha?",
           "plano": "comparacao",
           "alvo": "duas-caixinhas"
         },
@@ -2211,7 +2558,7 @@
           "ancora": "muitos aparelhos da sua casa.",
           "alvo": "aparelhos-da-casa",
           "mecanismo": "aparecer",
-          "detalhe": "Televisão, ventilador e rádio pequenos aparecem em fila, cada um com o mesmo desenho de ligar destacado."
+          "detalhe": "Televisão, computador e ventilador pequenos aparecem em fila, cada um com o mesmo desenho de ligar destacado."
         },
         {
           "ancora": "muitos aparelhos da sua casa.",
@@ -2281,13 +2628,31 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "se a caixinha estivesse desligada,",
+          "ancora": "E se a caixinha estivesse desligada, o sinal de mais ia funcionar?",
+          "alvo": "zappy",
+          "mecanismo": "aparecer",
+          "detalhe": "O Zappy aparece no canto, longe dos botões, e fala."
+        },
+        {
+          "ancora": "E se a caixinha estivesse desligada, o sinal de mais ia funcionar?",
+          "alvo": "zappy",
+          "pose": "falando",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "E se a caixinha estivesse desligada, o sinal de mais ia funcionar?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "O que você acha?",
           "alvo": "duas-caixinhas",
           "mecanismo": "comparar-lado-a-lado",
           "detalhe": "Ao lado aparece a mesma caixinha apagada, sem notinhas; um ponto de interrogação sobre o sinal de mais dela. Nada é tocado."
         },
         {
-          "ancora": "se a caixinha estivesse desligada,",
+          "ancora": "O que você acha?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "duvida",
@@ -2312,13 +2677,20 @@
       "clipe": "computacao-faisca-a08-p01",
       "aula": 8,
       "titulo": "Meu desenho",
-      "duracaoEstimadaS": 44,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 48,
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "mesa-de-desenho",
-      "objetos": ["folha-flor", "folha-abelha", "album", "miniatura", "miniaturas-variadas"],
+      "objetos": [
+        "tablet",
+        "desenho-flor",
+        "desenho-abelha",
+        "album",
+        "miniatura",
+        "miniaturas-variadas"
+      ],
       "planos": [
         {
-          "ancora": "A Debinha fez dois desenhos,",
+          "ancora": "A Debinha fez dois desenhos no tablet,",
           "plano": "conjunto"
         },
         {
@@ -2327,7 +2699,11 @@
           "alvo": "album"
         },
         {
-          "ancora": "é a mesma flor, só que menor,",
+          "ancora": "Ué, essa é outra flor?",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "É a mesma flor, Zappy, só que menor,",
           "plano": "comparacao",
           "alvo": "flor-e-miniatura"
         },
@@ -2348,22 +2724,22 @@
       ],
       "eventos": [
         {
-          "ancora": "A Debinha fez dois desenhos,",
-          "alvo": "folhas",
+          "ancora": "A Debinha fez dois desenhos no tablet,",
+          "alvo": "desenhos",
           "mecanismo": "aparecer",
-          "detalhe": "Debinha à mesa com a folha da flor e a folha da abelha."
+          "detalhe": "Debinha à mesa com o tablet; na tela, o desenho da flor e o da abelha."
         },
         {
-          "ancora": "A Debinha fez dois desenhos,",
+          "ancora": "A Debinha fez dois desenhos no tablet,",
           "alvo": "debinha-crianca",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
           "ancora": "ela guarda a flor no álbum",
-          "alvo": "folha-flor",
+          "alvo": "desenho-flor",
           "mecanismo": "mover",
-          "detalhe": "A folha da flor entra no álbum e encolhe até uma miniatura, que fica na primeira casa do álbum; a folha da abelha fica na mesa."
+          "detalhe": "O desenho da flor entra no álbum da tela e encolhe até uma miniatura, que fica na primeira casa do álbum; o desenho da abelha fica fora dele."
         },
         {
           "ancora": "ela guarda a flor no álbum",
@@ -2372,13 +2748,31 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "é a mesma flor, só que menor,",
+          "ancora": "Ué, essa é outra flor?",
+          "alvo": "zappy",
+          "mecanismo": "aparecer",
+          "detalhe": "O Zappy aparece do outro lado da mesa e olha a miniatura de longe e fala, sem cobrir a tela."
+        },
+        {
+          "ancora": "Ué, essa é outra flor?",
+          "alvo": "zappy",
+          "pose": "falando",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "Ué, essa é outra flor?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "É a mesma flor, Zappy, só que menor,",
           "alvo": "flor-e-miniatura",
           "mecanismo": "comparar-lado-a-lado",
           "detalhe": "A flor grande volta ao lado da miniatura, na mesma posição e cores; um contorno liga as duas."
         },
         {
-          "ancora": "é a mesma flor, só que menor,",
+          "ancora": "É a mesma flor, Zappy, só que menor,",
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "descoberta"
@@ -2421,13 +2815,13 @@
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "álbum aberto cheio de miniaturas, a flor entre elas, nenhuma destacada; Helena em escuta"
+      "terminaEm": "álbum aberto na tela, cheio de miniaturas, a flor entre elas, nenhuma destacada; Helena em escuta"
     },
     {
       "clipe": "computacao-faisca-a08-p02",
       "aula": 8,
       "titulo": "Uma marca para a caixa",
-      "duracaoEstimadaS": 52,
+      "duracaoEstimadaS": 54,
       "elenco": ["helena", "dede-crianca"],
       "cenario": "corredor-da-escola",
       "objetos": [
@@ -2455,6 +2849,10 @@
         },
         {
           "ancora": "alguém trocou as caixas de lugar!",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Ué, qual caixa é a minha?",
           "plano": "conjunto"
         },
         {
@@ -2521,6 +2919,18 @@
           "expressao": "duvida"
         },
         {
+          "ancora": "Ué, qual caixa é a minha?",
+          "alvo": "dede-crianca",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Dedé fala, olhando de uma caixa para outra, sem apontar nenhuma."
+        },
+        {
+          "ancora": "Ué, qual caixa é a minha?",
+          "alvo": "dede-crianca",
+          "pose": "falando",
+          "expressao": "duvida"
+        },
+        {
           "ancora": "Aponte.",
           "alvo": "prateleira",
           "mecanismo": "lugar-vazio-pulsando",
@@ -2564,7 +2974,7 @@
       "clipe": "computacao-faisca-a09-p01",
       "aula": 9,
       "titulo": "O desenho da Debinha",
-      "duracaoEstimadaS": 54,
+      "duracaoEstimadaS": 55,
       "elenco": ["helena", "debinha-crianca", "dede-crianca"],
       "cenario": "sala-de-brincar",
       "objetos": [
@@ -2589,7 +2999,7 @@
           "alvo": "folha"
         },
         {
-          "ancora": "ele pergunta para ela:",
+          "ancora": "Debinha, posso mostrar o seu desenho?",
           "plano": "conjunto"
         },
         {
@@ -2652,15 +3062,15 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "ele pergunta para ela:",
+          "ancora": "Debinha, posso mostrar o seu desenho?",
           "alvo": "balao-pergunta",
           "mecanismo": "aparecer",
           "detalhe": "Balão com ponto de interrogação sobre Dedé, virado para Debinha."
         },
         {
-          "ancora": "ele pergunta para ela:",
+          "ancora": "Debinha, posso mostrar o seu desenho?",
           "alvo": "dede-crianca",
-          "pose": "apresentar",
+          "pose": "falando",
           "expressao": "curiosa"
         },
         {
@@ -2737,14 +3147,19 @@
       "clipe": "computacao-faisca-a09-p02",
       "aula": 9,
       "titulo": "Hora de pedir ajuda",
-      "duracaoEstimadaS": 57,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 64,
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "sala-com-janela",
-      "objetos": ["tablet", "aviso-desenhado-camera", "janela", "mesa"],
+      "objetos": ["tablet", "aviso-desenhado-camera", "folha-desenho-debinha", "janela", "mesa"],
       "planos": [
         {
           "ancora": "Às vezes a tela mostra uma coisa que a gente não esperava,",
           "plano": "conjunto"
+        },
+        {
+          "ancora": "E a sua foto é só sua,",
+          "plano": "proximo",
+          "alvo": "debinha"
         },
         {
           "ancora": "Você para e chama um adulto de confiança,",
@@ -2763,7 +3178,7 @@
           "plano": "conjunto"
         },
         {
-          "ancora": "Estique comigo!",
+          "ancora": "Estique comigo e com o Zappy!",
           "plano": "conjunto"
         },
         {
@@ -2783,6 +3198,18 @@
           "alvo": "debinha-crianca",
           "pose": "surpresa",
           "expressao": "duvida"
+        },
+        {
+          "ancora": "E a sua foto é só sua,",
+          "alvo": "folha-desenho-debinha",
+          "mecanismo": "aparecer",
+          "detalhe": "Ao lado da Debinha aparece, pequeno, o desenho dela da parte anterior; o aviso continua parado na tela."
+        },
+        {
+          "ancora": "E a sua foto é só sua,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
         },
         {
           "ancora": "Você para e chama um adulto de confiança,",
@@ -2840,25 +3267,31 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Estique comigo!",
+          "ancora": "Estique comigo e com o Zappy!",
           "alvo": "helena",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Helena e Debinha esticam os braços bem alto."
+          "detalhe": "Helena e Debinha esticam os braços bem alto; o Zappy, perto da janela, abre as asas e fica parado."
         },
         {
-          "ancora": "Estique comigo!",
+          "ancora": "Estique comigo e com o Zappy!",
+          "alvo": "zappy",
+          "pose": "alivio",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Estique comigo e com o Zappy!",
           "alvo": "helena",
           "pose": "esticar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Estique comigo!",
+          "ancora": "Estique comigo e com o Zappy!",
           "alvo": "debinha-crianca",
           "pose": "esticar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Estique comigo!",
+          "ancora": "Estique comigo e com o Zappy!",
           "alvo": "cena",
           "mecanismo": "pausa",
           "pausaS": 3,

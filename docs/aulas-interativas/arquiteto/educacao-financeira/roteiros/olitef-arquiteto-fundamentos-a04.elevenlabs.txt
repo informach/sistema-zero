@@ -1,13 +1,13 @@
-[curious] A equipe de som recebe três oitavos da verba. Para dividir seiscentos e quarenta reais, faça oito partes iguais e junte três. A fração descreve uma relação. Para chegar ao valor em reais, precisamos saber o total.
+[upbeat, welcoming voice] A feira de ciências da escola recebeu seiscentos e quarenta reais de verba, e a comissão decidiu que três oitavos vão para o som. O resto fica com a iluminação. Repare que três oitavos não é um valor em reais: é uma relação, a parte do som em cada oito partes iguais da verba. Para virar reais, a fração precisa de um total.
 
-[engaging, conversational voice] Divida três por oito. O resultado é zero vírgula trezentos e setenta e cinco. Multiplique por cem para expressar a mesma relação em porcentagem. O restante da verba pertence à iluminação.
+[confident, clear, unhurried voice] A mesma parte pode aparecer de três jeitos, e vale ver os três num caso pequeno. Quando Dedé divide uma pizza em quatro pedaços iguais com os amigos e fica com um, ele ficou com um quarto, que é uma fração. Em número decimal, um dividido por quatro dá zero vírgula vinte e cinco. E em porcentagem, que é quanto seria em cada cem, isso vira vinte e cinco por cento. Fração, decimal e porcentagem dizem a mesma coisa; o valor em reais é que depende do tamanho do total.
 
-[engaging, conversational voice] Reduza o orçamento em vinte por cento. Mantenha os três oitavos para o som. Descubra se a porcentagem mudou e depois confira o que aconteceu com a quantia em reais.
+[curious] Volte à feira. Antes de calcular, um palpite: a parte do som, três oitavos da verba, passa de trinta e cinco por cento do total?
 
 [long pause]
 
-[curious] Uma câmera de quatrocentos e oitenta reais aumentou vinte e cinco por cento. Um quarto do preço vale cento e vinte reais. Some o aumento e marque o novo preço. Essa etiqueta passa a ser a base de qualquer desconto seguinte.
+[curious] O ingresso da festa de formatura custava cinquenta reais, e a comissão avisou que ia subir vinte por cento. Vinte por cento de cinquenta são dez, e o ingresso foi para sessenta. Semanas depois, para vender o resto, anunciaram vinte por cento de desconto. Subiu vinte, desceu vinte: o preço volta para cinquenta?
 
-[engaging, conversational voice] Agora retire vinte e cinco por cento. Um quarto de seiscentos é maior que um quarto de quatrocentos e oitenta. Outro caminho é aplicar os fatores um vírgula vinte e cinco e zero vírgula setenta e cinco em sequência.
+[engaging, energetic, conversational voice] Não volta, porque o desconto é calculado sobre o preço que está valendo agora, os sessenta, e não sobre os cinquenta do começo. Vinte por cento de sessenta são doze, e o ingresso fica por quarenta e oito. A porcentagem foi a mesma, mas a base mudou, e por isso o valor em reais também mudou. Ou seja, porcentagens seguidas não se cancelam nem se somam direto. Antes de calcular, vale perguntar sempre: por cento de quê?
 
-[engaging, conversational voice] Qual desconto desfaz exatamente o aumento? Use os cento e vinte reais que precisam sair e divida pelo preço aumentado. Confira a resposta voltando à primeira etiqueta.
+[thoughtful] Agora uma câmera de quatrocentos e oitenta reais ficou vinte e cinco por cento mais cara e, depois, ganhou vinte e cinco por cento de desconto sobre a etiqueta nova. As duas taxas parecem se anular. O preço final fica acima, igual ou abaixo dos quatrocentos e oitenta?

@@ -1,6 +1,6 @@
 [curious] Debinha está desenhando uma casa, mas, ih, a ponta do lápis quebrou! Ela tem três fichas. Na loja tem um lápis por três fichas e uma bola, também por três. Então não dá para levar os dois.
 
-[engaging, energetic, conversational voice] O que ajuda Debinha a terminar a casa agora? Mostre com o dedo. É o lápis! Com ele, Debinha faz o telhado, e o desenho fica pronto. A bola é legal, mas bola não desenha.
+[engaging, energetic, conversational voice] O que ajuda Debinha a terminar a casa agora? Mostre com o dedo. É o lápis! Com ele, Debinha faz o telhado, e o desenho fica pronto. Ué, com a bola eu não consigo desenhar! É, Zappy, bola não desenha!
 
 [upbeat, encouraging voice] No outro dia, Debinha volta à loja com mais três fichas. Hoje ela quer brincar no quintal com Dedé. Repare: o que ela quer fazer mudou. E agora, o que ajuda mais, o lápis ou a bola?
 
@@ -8,6 +8,6 @@
 
 [warmly] Lembra do lápis? Debinha tinha cinco fichas, usou três e ficaram duas na carteira. Vou guardar uma foto dessa carteira aqui no canto, para a gente comparar depois.
 
-[engaging, energetic, conversational voice] Hoje Debinha começa de novo com cinco fichas. Só que agora ela quer um picolé, e o picolé custa duas fichas. Repare: da outra vez ela usou três, e hoje vai usar só duas.
+[engaging, energetic, conversational voice] Hoje Debinha começa de novo com cinco fichas. Eu quero um picolé! Olha, Debinha: o picolé custa duas fichas. Repare: da outra vez ela usou três, e hoje vai usar só duas.
 
 [curious] Então, o que você acha: hoje vai sobrar mais ou menos fichas do que na foto? Mão para cima é mais, mão para baixo é menos. Mostre com a mão! Guarde a sua ideia, porque daqui a pouco você vai testar.

@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-1-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 01-contar-e-comparar.roteiro.md, Parte 1."
+      "plannedVideo": "Título: A regra que o robô precisa seguir\n\nFala integral e direção visual no roteiro 01-contar-e-comparar.roteiro.md, Parte 1."
     },
     {
       "key": "video-1-ideia-1",
-      "plannedVideo": "Título: Quantos são?\n\nFala integral e direção visual no roteiro 01-contar-e-comparar.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-1-ideia-2",
-      "plannedVideo": "Título: Mais ou menos?\n\nFala integral e direção visual no roteiro 01-contar-e-comparar.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-1-ideia-3",
-      "plannedVideo": "Título: Juntar e separar\n\nFala integral e direção visual no roteiro 01-contar-e-comparar.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-1-ideia-4",
-      "plannedVideo": "Título: Dobro, metade e grupos\n\nFala integral e direção visual no roteiro 01-contar-e-comparar.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-1-ideia-5",
-      "plannedVideo": "Título: Pensar antes de contar\n\nFala integral e direção visual no roteiro 01-contar-e-comparar.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Dois cartões iguais\n\nFala integral e direção visual no roteiro 01-contar-e-comparar.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,79 +26,79 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: a maior ordem recebe 4, depois 3; zero fica na unidade. O maior é 430.",
+              "rever": "No vídeo: se a é maior que b, pôr a na centena ganha noventa vezes a diferença.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Forme o maior número com 0, 3 e 4. Siga o plano: comece pela centena.",
+                "prompt": "Forme o maior número com 0, 5 e 9. Siga o plano: comece pela centena.",
                 "hints": [
-                  "A casa das centenas vale mais: comece por ela, com o maior cartão.",
+                  "Cada casa vale dez vezes a da direita: comece pela centena, com o maior cartão.",
                   "Toque num cartão e depois na casa."
                 ],
                 "config": {
                   "mechanic": "aula_con_casas",
                   "momento": 1,
-                  "cartas": [3, 0, 4],
+                  "cartas": [5, 0, 9],
                   "lacunas": [3],
                   "plano": ["Maior na centena", "Depois a dezena", "Ler o número"],
                   "tema": "#0b7a3e",
                   "previsao": {
-                    "pergunta": "Com 0, 3 e 4, o maior número vai passar de 400?",
-                    "opcoes": ["Passa de 400", "Não passa"]
+                    "pergunta": "Com 0, 5 e 9, em que casa o zero vai ficar no maior número?",
+                    "opcoes": ["Na dezena", "Na unidade"]
                   },
                   "revisao": {
-                    "titulo": "A solução de um colega para 0, 3 e 4",
+                    "titulo": "A solução de um colega para 0, 5 e 9",
                     "linhas": [
-                      "O maior cartão, 4, vai na centena.",
+                      "O maior cartão, 9, vai na centena.",
                       "Depois o 0 na dezena, para o número ficar redondo.",
-                      "O 3 fica na unidade: 403.",
-                      "Resposta: 403."
+                      "O 5 fica na unidade: 905.",
+                      "Resposta: 905."
                     ],
                     "pergunta": "Como fica a linha 2 certa?",
                     "itens": [
-                      "Depois o 3 na dezena, porque a dezena vale mais que a unidade.",
+                      "Depois o 5 na dezena, porque a dezena vale mais que a unidade.",
                       "Depois o 0 na dezena: o zero não muda nada.",
-                      "Somar 4 + 3 + 0 para conferir o total."
+                      "Somar 9 + 5 + 0 para conferir o total."
                     ]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_con_casas",
-                  "numero": 430,
+                  "numero": 950,
                   "registro": [
                     {
-                      "certo": 430,
+                      "certo": 950,
                       "erros": [
                         {
-                          "valor": 7,
-                          "fala": "4 + 3 + 0 soma os algarismos. Cada um vale pela casa: 400, 30 e 0."
+                          "valor": 14,
+                          "fala": "Isso soma os algarismos. Cada um vale pela casa em que está: o da centena vale cem vezes ele."
                         },
                         {
-                          "valor": 403,
+                          "valor": 905,
                           "fala": "Leia na ordem das casas: centena, dezena, unidade."
                         },
                         {
-                          "valor": 340,
+                          "valor": 590,
                           "fala": "Leia na ordem das casas: centena, dezena, unidade."
                         },
                         {
-                          "valor": 304,
+                          "valor": 509,
                           "fala": "Leia na ordem das casas: centena, dezena, unidade."
                         },
                         {
-                          "valor": 34,
+                          "valor": 95,
                           "fala": "Leia na ordem das casas: centena, dezena, unidade."
                         },
                         {
-                          "valor": 43,
+                          "valor": 59,
                           "fala": "Leia na ordem das casas: centena, dezena, unidade."
                         }
                       ],
-                      "outro": "Confira: 400 mais 30 mais 0."
+                      "outro": "Leia o número que você montou, casa por casa, da esquerda para a direita."
                     }
                   ],
-                  "explanation": "Isso! 400 + 30 + 0 = 430, o maior número com 0, 3 e 4.",
-                  "previsao": 0,
+                  "explanation": "Isso! 9 × 100 + 5 × 10 + 0 = 950, o maior número com 0, 5 e 9.",
+                  "previsao": 1,
                   "revisao": {
                     "errada": 1,
                     "falasLinhas": [
@@ -125,9 +109,9 @@
                     ],
                     "certo": 0,
                     "falas": [
-                      "Isso! 400 + 30 + 0 = 430, o maior número com 0, 3 e 4.",
-                      "Muda: 403 é menor que 430. O zero na dezena desperdiça a casa.",
-                      "A soma é 7 em qualquer ordem: ela não diz qual é o maior número."
+                      "Isso! 9 × 100 + 5 × 10 + 0 = 950, o maior número com 0, 5 e 9.",
+                      "Muda, sim: na dezena o 0 vale 0 × 10, e o 5 valeria 5 × 10. O zero desperdiça a casa.",
+                      "A soma é 14 em qualquer ordem: ela não diz qual número é o maior."
                     ]
                   }
                 }
@@ -136,58 +120,58 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: relacione cada algarismo ao valor da casa que ele ocupa.",
+              "rever": "No vídeo: o mesmo algarismo vale cem vezes ele na centena e dez vezes ele na dezena.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora sem registro: forme o maior número com 0, 4 e 5.",
+                "prompt": "Agora sem registro: forme o maior número com 0, 7 e 7.",
                 "hints": [
-                  "Siga o plano: o maior cartão na centena, depois a dezena.",
+                  "Os dois setes não valem o mesmo: o valor depende da casa em que cada um fica.",
                   "Toque num cartão e depois na casa."
                 ],
                 "config": {
                   "mechanic": "aula_con_casas",
                   "momento": 2,
-                  "cartas": [4, 0, 5],
+                  "cartas": [7, 0, 7],
                   "plano": ["Maior na centena", "Depois a dezena", "Ler o número"],
                   "tema": "#0b7a3e",
                   "previsao": {
-                    "pergunta": "Agora o 3 vira 5. O maior número muda?",
-                    "opcoes": ["Fica maior", "Fica igual", "Fica menor"]
+                    "pergunta": "Agora há dois setes. No maior número, os dois setes vão valer o mesmo?",
+                    "opcoes": ["Valem o mesmo", "Valem diferente"]
                   },
                   "revisao": {
-                    "titulo": "Outra solução, para 0, 4 e 5",
+                    "titulo": "Outra solução, para 0, 7 e 7",
                     "linhas": [
-                      "O maior cartão, 5, vai na centena.",
-                      "Depois o 4 na dezena.",
-                      "O zero não vale nada, então tanto faz: 504 ou 540.",
-                      "Resposta: 504."
+                      "Um 7 vai na centena: é a casa que vale mais.",
+                      "Sobram o outro 7 e o 0.",
+                      "Os dois setes são iguais, então tanto faz: 707 ou 770.",
+                      "Resposta: 707."
                     ],
                     "pergunta": "O que está errado na linha 3?",
                     "itens": [
-                      "O 5 deveria ir na unidade.",
-                      "Não tanto faz: com o 4 na dezena e o 0 na unidade, 540 é maior que 504.",
+                      "O outro 7 deveria ir na unidade.",
+                      "Não tanto faz: o 7 na dezena vale 70, e na unidade, só 7. 770 é maior que 707.",
                       "O zero deveria ir na centena."
                     ]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_con_casas",
-                  "numero": 540,
-                  "explanation": "540 é o maior. A maior casa ficou com o maior cartão.",
-                  "previsao": 0,
+                  "numero": 770,
+                  "explanation": "770 é o maior: o mesmo 7 vale 700 na centena e 70 na dezena.",
+                  "previsao": 1,
                   "revisao": {
                     "errada": 2,
                     "falasLinhas": [
-                      "Esta está certa: o 5 rende mais na centena.",
-                      "Esta está certa: o 4 é o maior que sobrou.",
+                      "Esta está certa: a centena leva um 7.",
+                      "Esta está certa: é o que sobra para a dezena e a unidade.",
                       "",
                       "A resposta vem do erro de antes. Procure onde ele começou."
                     ],
                     "certo": 1,
                     "falas": [
-                      "Na unidade o 5 vale só 5. Na centena vale 500.",
-                      "540 é o maior. A maior casa ficou com o maior cartão.",
+                      "Na unidade o 7 vale só 7. Na dezena vale 70.",
+                      "770 é o maior: o mesmo 7 vale 700 na centena e 70 na dezena.",
                       "Zero na centena não forma número de três algarismos."
                     ]
                   }
@@ -200,14 +184,14 @@
     },
     {
       "key": "video-1-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 01-contar-e-comparar.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Revisão com critério: o zero não guarda a casa\n\nFala integral e direção visual no roteiro 01-contar-e-comparar.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado.",
+      "title": "A regra que o robô precisa seguir",
+      "objective": "Formar o maior número de três algarismos com três cartões, escrevê-lo como cem vezes a centena mais dez vezes a dezena mais a unidade e justificar, pelo valor de cada casa, por que nenhuma troca o aumenta, também com algarismos repetidos.",
       "intent": "explanation",
       "blockKeys": ["video-1-ideia"],
       "workspaceKey": null,
@@ -220,8 +204,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Quantos são?",
-      "objective": "Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado.",
+      "title": "Dois cartões iguais",
+      "objective": "Formar o maior número de três algarismos com três cartões, escrevê-lo como cem vezes a centena mais dez vezes a dezena mais a unidade e justificar, pelo valor de cada casa, por que nenhuma troca o aumenta, também com algarismos repetidos.",
       "intent": "explanation",
       "blockKeys": ["video-1-ideia-1"],
       "workspaceKey": null,
@@ -233,65 +217,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Mais ou menos?",
-      "objective": "Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-1-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-1-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Juntar e separar",
-      "objective": "Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-1-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-1-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Dobro, metade e grupos",
-      "objective": "Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-1-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-1-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Pensar antes de contar",
-      "objective": "Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-1-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-1-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado.",
+      "objective": "Formar o maior número de três algarismos com três cartões, escrevê-lo como cem vezes a centena mais dez vezes a dezena mais a unidade e justificar, pelo valor de cada casa, por que nenhuma troca o aumenta, também com algarismos repetidos.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -304,8 +232,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado.",
+      "title": "Revisão com critério: o zero não guarda a casa",
+      "objective": "Formar o maior número de três algarismos com três cartões, escrevê-lo como cem vezes a centena mais dez vezes a dezena mais a unidade e justificar, pelo valor de cada casa, por que nenhuma troca o aumenta, também com algarismos repetidos.",
       "intent": "explanation",
       "blockKeys": ["video-1-conferir"],
       "workspaceKey": null,
@@ -317,5 +245,11 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": [
+    "verificacao",
+    "video-1-ideia-2",
+    "video-1-ideia-3",
+    "video-1-ideia-4",
+    "video-1-ideia-5"
+  ]
 }

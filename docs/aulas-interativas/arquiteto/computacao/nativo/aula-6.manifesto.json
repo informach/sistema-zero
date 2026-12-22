@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Repartir o trabalho\n\nDividir um cálculo entre dois postos e evitar perda de atualizações em um recurso compartilhado.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a06-p01"
+      "plannedVideo": "Título: Dividir o trabalho\n\nDividir um cálculo entre dois postos e evitar perda de atualizações em um recurso compartilhado.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a06-p01"
     },
     {
       "key": "video-2",
@@ -26,20 +26,20 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "As caixas têm 2, 5, 4 e 1 kits. Divida a fila em dois lotes. Combinar os totais é imediato no modelo.",
+              "rever": "Dividir um trabalho em paralelo faz cada parte andar ao mesmo tempo: o tempo total é o de quem demora mais, e o resultado é a soma dos subtotais, com cada item contado uma vez, como as urnas do grêmio contadas pela dupla.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Conte quatro caixas em dois minutos e reúna os totais.",
+                "prompt": "Conte as quatro caixas em dois minutos e registre o total de kits.",
                 "hints": [
-                  "O segundo balcão recebe as caixas restantes.",
-                  "A maior soma parcial não inclui as caixas do outro balcão."
+                  "Cada balcão leva um minuto por caixa. Quantos minutos o balcão mais carregado vai levar?",
+                  "Depois do teste, o registro bate com o total das quatro caixas?"
                 ],
                 "config": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "paralelo",
-                  "historia": "Cada balcão leva um minuto por caixa para contar os kits. Se os dois trabalharem juntos, o tempo da contagem será o do balcão mais lento. Cada caixa deve ser contada uma vez. No final, combine os resultados parciais para obter o total.",
-                  "titulo": "Repartir o trabalho",
+                  "historia": "Na eleição do grêmio, a Debinha e o Dedé contam os votos de seis urnas, e cada urna leva um minuto. Sozinha, a Debinha levaria seis minutos. Se cada um pega uma parte e os dois contam juntos, o trabalho anda em paralelo. Só que o Dedé pegou quatro urnas e deixou duas para ela: a Debinha terminou em dois minutos e ficou esperando. Em paralelo, o tempo é o de quem demora mais. No fim, cada um tem um subtotal, e o resultado é a soma dos dois, com cada urna contada uma vez. Como dividir as seis urnas para terminar mais rápido, e em quantos minutos? Mostre com os dedos. Três urnas para cada um, em três minutos. E se uma mesma urna fosse contada pelos dois, o que aconteceria com o total? Guarde essa ideia, porque daqui a pouco é você quem vai dividir a contagem de kits entre dois balcões.",
+                  "titulo": "Dividir o trabalho",
                   "quadro": "As caixas têm 2, 5, 4 e 1 kits. Divida a fila em dois lotes. Combinar os totais é imediato no modelo.",
                   "grupos": [
                     {
@@ -51,6 +51,7 @@
                       "opcoes": ["Maior subtotal", "Somar os dois", "Só balcão A"]
                     }
                   ],
+                  "exemplo": [2, 0],
                   "previsao": {
                     "nome": "Qual o total de kits?",
                     "opcoes": ["7", "10", "12"]
@@ -69,19 +70,19 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Saldo inicial 5. A retira 2. B retira 1. Cada balcão usa a própria leitura para gravar.",
+              "rever": "Quando dois leem e gravam o mesmo valor ao mesmo tempo, a ordem das operações muda o resultado, e uma gravação pode apagar a outra sem aviso, como no placar da gincana, que ficou em 15 quando devia mostrar 18.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Registre as duas retiradas sem perder uma atualização.",
                 "hints": [
-                  "Um balcão precisa ler antes de gravar.",
-                  "Compare o valor lido pelo segundo com o saldo do primeiro."
+                  "Execute e acompanhe o saldo depois de cada gravação. Alguma retirada sumiu?",
+                  "Quando o segundo balcão leu, a retirada do primeiro já estava gravada?"
                 ],
                 "config": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "concorrencia",
-                  "historia": "Há cinco kits. O balcão A retira dois e o B retira um. Se ambos lerem cinco antes de qualquer gravação, o segundo resultado pode apagar o primeiro. Monte uma ordem em que cada leitura veja o saldo mais recente. Experimente começar por outro balcão.",
+                  "historia": "Na gincana, o placar da sala fica numa planilha que a turma toda edita. Estava em 10. O Dedé abriu, leu 10 e foi somar os 3 pontos da prova de música. Ao mesmo tempo, a Debinha também leu 10 e foi somar os 5 da dança. O Dedé gravou 13. Logo depois, a Debinha gravou 15, feito com o 10 que tinha lido. A última gravação apagou a primeira, e nenhum erro apareceu. Quando dois usam o mesmo valor ao mesmo tempo, a ordem de ler e gravar muda o resultado; isso se chama concorrência, e a pontuação sumida é uma atualização perdida. Quanto o placar deveria mostrar? Diga em voz alta. 18: 10, mais 3, mais 5. Por que a planilha não percebeu nada, se cada conta estava certa? Agora é a sua vez: divida a contagem entre dois balcões e, depois, registre duas retiradas do mesmo estoque sem perder nenhuma.",
                   "titulo": "A última gravação",
                   "quadro": "Saldo inicial 5. A retira 2. B retira 1. Cada balcão usa a própria leitura para gravar.",
                   "grupos": [
@@ -102,6 +103,7 @@
                       "opcoes": ["A lê", "B lê", "A grava", "B grava"]
                     }
                   ],
+                  "exemplo": [2, 0, 3, 1],
                   "previsao": {
                     "nome": "Quanto deve restar?",
                     "opcoes": ["2", "3", "4"]
@@ -125,7 +127,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Repartir o trabalho",
+      "title": "Dividir o trabalho",
       "objective": "Dividir um cálculo entre dois postos e evitar perda de atualizações em um recurso compartilhado.",
       "intent": "explanation",
       "blockKeys": ["video-1"],

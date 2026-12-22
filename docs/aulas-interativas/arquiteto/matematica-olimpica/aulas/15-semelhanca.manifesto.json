@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-15-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 15-semelhanca.roteiro.md, Parte 1."
+      "plannedVideo": "Título: O lado triplica, e a tinta?\n\nFala integral e direção visual no roteiro 15-semelhanca.roteiro.md, Parte 1."
     },
     {
       "key": "video-15-ideia-1",
-      "plannedVideo": "Título: Figuras com a mesma forma\n\nFala integral e direção visual no roteiro 15-semelhanca.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-15-ideia-2",
-      "plannedVideo": "Título: Razão de semelhança e medidas\n\nFala integral e direção visual no roteiro 15-semelhanca.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-15-ideia-3",
-      "plannedVideo": "Título: Triângulos que se repetem\n\nFala integral e direção visual no roteiro 15-semelhanca.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-15-ideia-4",
-      "plannedVideo": "Título: Áreas de figuras semelhantes\n\nFala integral e direção visual no roteiro 15-semelhanca.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-15-ideia-5",
-      "plannedVideo": "Título: Semelhança para argumentar\n\nFala integral e direção visual no roteiro 15-semelhanca.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Recalcular ou usar o fator\n\nFala integral e direção visual no roteiro 15-semelhanca.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: razão 2, área do menor 6. A razão das áreas é 2 × 2 = 4: área 24.",
+              "rever": "No vídeo: a área vai vezes k vezes k, porque cresce nas duas direções.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -93,18 +77,18 @@
                       "erros": [
                         {
                           "valor": 12,
-                          "fala": "12 = 6 × 2 usa o fator do lado. São 4 cópias de 6."
+                          "fala": "12 = 6 × 2 usa o fator do lado. A área segue as cópias que cobrem o maior."
                         },
                         {
                           "valor": 10,
-                          "fala": "6 + 4 soma. São 4 cópias, cada uma de área 6."
+                          "fala": "6 + 4 soma. Cada cópia tem a área inteira do menor."
                         },
                         {
                           "valor": 36,
-                          "fala": "36 = 6 × 6. São 4 cópias de 6."
+                          "fala": "36 = 6 × 6 multiplica a área por ela mesma. Use o número de cópias."
                         }
                       ],
-                      "outro": "Cada cópia tem área 6. Junte as 4."
+                      "outro": "Cada cópia tem a área do menor. Junte todas as que cobrem o maior."
                     }
                   ],
                   "explanation": "Isso! Área 24: o lado dobrou e a área ficou 4 vezes maior.",
@@ -130,7 +114,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: razão 2 e área 9 → 36. A área multiplica por 4, não por 2.",
+              "rever": "No vídeo: o fator k vezes k vale para qualquer figura semelhante, mesmo sem base nem altura.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -171,7 +155,7 @@
                       "erros": [
                         {
                           "valor": 24,
-                          "fala": "24 = 12 × 2 usa o fator do lado. Veja: 2 cópias cobrem só metade."
+                          "fala": "24 = 12 × 2 usa o fator do lado. Veja quantas cópias cabem no maior."
                         },
                         {
                           "valor": 36,
@@ -207,14 +191,14 @@
     },
     {
       "key": "video-15-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 15-semelhanca.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Revisão com critério: a moldura e o vidro\n\nFala integral e direção visual no roteiro 15-semelhanca.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar mesma forma, medidas que mudam por fatores, conferindo condições e resultado.",
+      "title": "O lado triplica, e a tinta?",
+      "objective": "Reconhecer figuras semelhantes ligando cada lado ao correspondente pela mesma razão k, cobrir a figura ampliada com cópias da menor e explicar por que o comprimento multiplica por k e a área por k vezes k.",
       "intent": "explanation",
       "blockKeys": ["video-15-ideia"],
       "workspaceKey": null,
@@ -227,8 +211,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Figuras com a mesma forma",
-      "objective": "Explicar e aplicar mesma forma, medidas que mudam por fatores, conferindo condições e resultado.",
+      "title": "Recalcular ou usar o fator",
+      "objective": "Reconhecer figuras semelhantes ligando cada lado ao correspondente pela mesma razão k, cobrir a figura ampliada com cópias da menor e explicar por que o comprimento multiplica por k e a área por k vezes k.",
       "intent": "explanation",
       "blockKeys": ["video-15-ideia-1"],
       "workspaceKey": null,
@@ -240,65 +224,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Razão de semelhança e medidas",
-      "objective": "Explicar e aplicar mesma forma, medidas que mudam por fatores, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-15-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-15-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Triângulos que se repetem",
-      "objective": "Explicar e aplicar mesma forma, medidas que mudam por fatores, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-15-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-15-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Áreas de figuras semelhantes",
-      "objective": "Explicar e aplicar mesma forma, medidas que mudam por fatores, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-15-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-15-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Semelhança para argumentar",
-      "objective": "Explicar e aplicar mesma forma, medidas que mudam por fatores, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-15-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-15-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar mesma forma, medidas que mudam por fatores, conferindo condições e resultado.",
+      "objective": "Reconhecer figuras semelhantes ligando cada lado ao correspondente pela mesma razão k, cobrir a figura ampliada com cópias da menor e explicar por que o comprimento multiplica por k e a área por k vezes k.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -311,8 +239,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar mesma forma, medidas que mudam por fatores, conferindo condições e resultado.",
+      "title": "Revisão com critério: a moldura e o vidro",
+      "objective": "Reconhecer figuras semelhantes ligando cada lado ao correspondente pela mesma razão k, cobrir a figura ampliada com cópias da menor e explicar por que o comprimento multiplica por k e a área por k vezes k.",
       "intent": "explanation",
       "blockKeys": ["video-15-conferir"],
       "workspaceKey": null,
@@ -324,5 +252,11 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": [
+    "verificacao",
+    "video-15-ideia-2",
+    "video-15-ideia-3",
+    "video-15-ideia-4",
+    "video-15-ideia-5"
+  ]
 }

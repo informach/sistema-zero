@@ -8,14 +8,44 @@
       "clipe": "video-1-ideia",
       "aula": 1,
       "titulo": "Um ursinho em cada cadeira",
-      "duracaoEstimadaS": 51,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 75,
+      "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "dede-crianca": "dede-casa"
       },
       "cenario": "sala-tapete",
-      "objetos": ["cadeirinha", "ursinho", "linha-de-par", "analogia-danca-das-cadeiras"],
+      "objetos": [
+        "balao-continha",
+        "quadrinho-brinquedos",
+        "quadrinho-figura",
+        "quadrinho-lupa",
+        "mao-crianca",
+        "cadeirinha",
+        "ursinho",
+        "linha-de-par",
+        "analogia-danca-das-cadeiras"
+      ],
       "planos": [
+        {
+          "ancora": "Oi! Eu sou a Helena,",
+          "plano": "medio",
+          "alvo": "helena"
+        },
+        {
+          "ancora": "Comigo está o Zappy, o vaga-lume.",
+          "plano": "conjunto",
+          "alvo": "zappy"
+        },
+        {
+          "ancora": "depois é você quem brinca.",
+          "plano": "proximo",
+          "alvo": "quadrinho-figura"
+        },
+        {
+          "ancora": "Vamos começar?",
+          "plano": "medio",
+          "alvo": "quadrinhos-do-curso"
+        },
         {
           "ancora": "O Dedé está arrumando um lanche de faz de conta.",
           "plano": "conjunto",
@@ -40,6 +70,96 @@
         }
       ],
       "eventos": [
+        {
+          "ancora": "Oi! Eu sou a Helena,",
+          "alvo": "helena",
+          "mecanismo": "aparecer",
+          "detalhe": "Helena acena; o tapete da sala ao fundo, ainda vazio."
+        },
+        {
+          "ancora": "Oi! Eu sou a Helena,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Comigo está o Zappy, o vaga-lume.",
+          "alvo": "zappy",
+          "mecanismo": "mover",
+          "detalhe": "O Zappy entra voando, aceso, e pousa ao lado de Helena."
+        },
+        {
+          "ancora": "Comigo está o Zappy, o vaga-lume.",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Comigo está o Zappy, o vaga-lume.",
+          "alvo": "zappy",
+          "pose": "saudacao",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Matemática é só fazer conta?",
+          "alvo": "balao-continha",
+          "mecanismo": "aparecer",
+          "detalhe": "O Zappy fala; um balão com uma continha de bolinhas aparece em cima dele."
+        },
+        {
+          "ancora": "Matemática é só fazer conta?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Matemática é só fazer conta?",
+          "alvo": "zappy",
+          "pose": "falando",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "você vai contar, montar figuras e seguir pistas",
+          "alvo": "quadrinhos-do-curso",
+          "mecanismo": "aparecer",
+          "detalhe": "O balão sai. Três quadrinhos do curso entram um por um, cada um na sua palavra: brinquedos em fila, duas peças formando um quadrado e uma lupa com uma pista."
+        },
+        {
+          "ancora": "você vai contar, montar figuras e seguir pistas",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "depois é você quem brinca.",
+          "alvo": "quadrinho-figura",
+          "mecanismo": "mover",
+          "detalhe": "Uma mão de criança encaixa a peça que falta no quadrinho do quadrado."
+        },
+        {
+          "ancora": "depois é você quem brinca.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Vamos começar?",
+          "alvo": "quadrinhos-do-curso",
+          "mecanismo": "mover",
+          "detalhe": "Os quadrinhos saem e o Zappy acena e voa para fora; fica o tapete da sala."
+        },
+        {
+          "ancora": "Vamos começar?",
+          "alvo": "helena",
+          "pose": "comemorar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Vamos começar?",
+          "alvo": "zappy",
+          "pose": "saudacao",
+          "expressao": "satisfeita"
+        },
         {
           "ancora": "O Dedé está arrumando um lanche de faz de conta.",
           "alvo": "cena",
@@ -151,8 +271,8 @@
       "clipe": "video-1-exemplo",
       "aula": 1,
       "titulo": "Contar cada um uma vez",
-      "duracaoEstimadaS": 51,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 49,
+      "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "dede-crianca": "dede-casa"
       },
@@ -205,16 +325,28 @@
           "pose": "sentado"
         },
         {
-          "ancora": "será que ficaram mais ursinhos?",
+          "ancora": "Ih, será que ficaram mais ursinhos?",
+          "alvo": "zappy",
+          "mecanismo": "aparecer",
+          "detalhe": "O Zappy fala na beira do tapete, longe dos ursinhos; nada mais se mexe. pausa de 3 s"
+        },
+        {
+          "ancora": "Ih, será que ficaram mais ursinhos?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         },
         {
-          "ancora": "será que ficaram mais ursinhos?",
+          "ancora": "Ih, será que ficaram mais ursinhos?",
           "alvo": "dede-crianca",
           "pose": "pensar"
+        },
+        {
+          "ancora": "Ih, será que ficaram mais ursinhos?",
+          "alvo": "zappy",
+          "pose": "falando",
+          "expressao": "duvida"
         },
         {
           "ancora": "o ursinho que eu já contei vai para o lado",
@@ -307,7 +439,7 @@
       "clipe": "video-2-ideia",
       "aula": 2,
       "titulo": "Chegaram mais patinhos",
-      "duracaoEstimadaS": 43,
+      "duracaoEstimadaS": 45,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "debinha-crianca": "debinha-praca"
@@ -355,21 +487,22 @@
           "pose": "repouso"
         },
         {
-          "ancora": "mais dois!",
+          "ancora": "Olha, estão chegando mais dois!",
           "alvo": "patinhos-novos",
           "mecanismo": "mover",
-          "detalhe": "Dois patinhos entram pela direita e param um pouco afastados dos três."
+          "detalhe": "Debinha fala e aponta; dois patinhos entram pela direita e param um pouco afastados dos três."
         },
         {
-          "ancora": "mais dois!",
+          "ancora": "Olha, estão chegando mais dois!",
           "alvo": "helena",
-          "pose": "apontar-d",
-          "expressao": "descoberta"
+          "pose": "escuta",
+          "expressao": "satisfeita"
         },
         {
-          "ancora": "mais dois!",
+          "ancora": "Olha, estão chegando mais dois!",
           "alvo": "debinha-crianca",
-          "pose": "surpresa"
+          "pose": "falando",
+          "expressao": "descoberta"
         },
         {
           "ancora": "eu deixo os que chegaram um pouquinho separados",
@@ -570,10 +703,11 @@
       "clipe": "video-3-ideia",
       "aula": 3,
       "titulo": "Quem sobra sem par",
-      "duracaoEstimadaS": 41,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 42,
+      "elenco": ["helena", "dede-crianca", "debinha-crianca", "zappy"],
       "figurino": {
-        "dede-crianca": "dede-casa"
+        "dede-crianca": "dede-casa",
+        "debinha-crianca": "debinha-casa"
       },
       "cenario": "sala-tapete",
       "objetos": [
@@ -581,7 +715,7 @@
         "garagem-amarela",
         "carrinho-de-brinquedo",
         "linha-de-par",
-        "analogia-maos-dadas"
+        "analogia-danca-em-pares"
       ],
       "planos": [
         {
@@ -600,7 +734,7 @@
           "alvo": "cena"
         },
         {
-          "ancora": "É como dar as mãos para atravessar a rua",
+          "ancora": "É como dançar em pares",
           "plano": "proximo",
           "alvo": "quadro-analogia",
           "transicao": "corte"
@@ -678,15 +812,43 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "É como dar as mãos para atravessar a rua",
+          "ancora": "É como dançar em pares",
           "alvo": "quadro-analogia",
           "mecanismo": "analogia",
-          "detalhe": "Desenho de 2 a 3 s: Dedé e Debinha de mãos dadas na calçada e um ursinho sem mão para dar."
+          "detalhe": "Desenho de 2 a 3 s: Dedé e Debinha dançam de mãos dadas; o Zappy fica ao lado, sem par."
         },
         {
-          "ancora": "É como dar as mãos para atravessar a rua",
+          "ancora": "É como dançar em pares",
           "alvo": "helena",
           "pose": "repouso",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "É como dançar em pares",
+          "alvo": "dede-crianca",
+          "pose": "comemorar"
+        },
+        {
+          "ancora": "É como dançar em pares",
+          "alvo": "debinha-crianca",
+          "pose": "comemorar"
+        },
+        {
+          "ancora": "E eu fiquei sem par!",
+          "alvo": "zappy",
+          "mecanismo": "troca-estado",
+          "detalhe": "Dedé e Debinha param; o Zappy fala e bate as asas no ritmo."
+        },
+        {
+          "ancora": "E eu fiquei sem par!",
+          "alvo": "helena",
+          "pose": "repouso",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "E eu fiquei sem par!",
+          "alvo": "zappy",
+          "pose": "falando",
           "expressao": "satisfeita"
         },
         {
@@ -714,7 +876,7 @@
       "clipe": "video-3-exemplo",
       "aula": 3,
       "titulo": "Passar um deixa igual",
-      "duracaoEstimadaS": 45,
+      "duracaoEstimadaS": 46,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "dede-crianca": "dede-casa"
@@ -732,7 +894,7 @@
       ],
       "planos": [
         {
-          "ancora": "O Dedé quer as duas garagens com o mesmo tanto de carrinhos.",
+          "ancora": "Agora o Dedé teve uma ideia.",
           "plano": "conjunto",
           "alvo": "cena"
         },
@@ -760,21 +922,33 @@
       ],
       "eventos": [
         {
-          "ancora": "O Dedé quer as duas garagens com o mesmo tanto de carrinhos.",
+          "ancora": "Agora o Dedé teve uma ideia.",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "As garagens de novo: quatro na azul, dois na amarela."
         },
         {
-          "ancora": "O Dedé quer as duas garagens com o mesmo tanto de carrinhos.",
+          "ancora": "Agora o Dedé teve uma ideia.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "O Dedé quer as duas garagens com o mesmo tanto de carrinhos.",
+          "ancora": "Agora o Dedé teve uma ideia.",
           "alvo": "dede-crianca",
           "pose": "pensar"
+        },
+        {
+          "ancora": "Eu quero o mesmo tanto nas duas garagens!",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Eu quero o mesmo tanto nas duas garagens!",
+          "alvo": "dede-crianca",
+          "pose": "falando",
+          "expressao": "satisfeita"
         },
         {
           "ancora": "O que ele pode fazer?",
@@ -898,7 +1072,7 @@
           "alvo": "cena"
         },
         {
-          "ancora": "Ela põe duas contas redondas e uma quadrada.",
+          "ancora": "Ela põe duas pecinhas redondas e uma quadrada.",
           "plano": "detalhe",
           "alvo": "fio"
         },
@@ -909,7 +1083,7 @@
           "transicao": "corte"
         },
         {
-          "ancora": "redonda, redonda, quadrada. Três contas.",
+          "ancora": "redonda, redonda, quadrada. Três pecinhas.",
           "plano": "detalhe",
           "alvo": "pedacinho-1",
           "transicao": "corte"
@@ -939,13 +1113,13 @@
           "pose": "sentado"
         },
         {
-          "ancora": "Ela põe duas contas redondas e uma quadrada.",
+          "ancora": "Ela põe duas pecinhas redondas e uma quadrada.",
           "alvo": "fio",
           "mecanismo": "aparecer",
           "detalhe": "As contas entram no fio na ordem falada; depois o segundo pedacinho igual."
         },
         {
-          "ancora": "Ela põe duas contas redondas e uma quadrada.",
+          "ancora": "Ela põe duas pecinhas redondas e uma quadrada.",
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "atencao"
@@ -987,32 +1161,32 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "redonda, redonda, quadrada. Três contas.",
+          "ancora": "redonda, redonda, quadrada. Três pecinhas.",
           "alvo": "pedacinho-1",
           "mecanismo": "contar",
           "detalhe": "Volta ao fio; as três contas do primeiro pedacinho acendem uma de cada vez."
         },
         {
-          "ancora": "redonda, redonda, quadrada. Três contas.",
+          "ancora": "redonda, redonda, quadrada. Três pecinhas.",
           "alvo": "helena",
           "pose": "contar-dedos",
           "expressao": "atencao"
         },
         {
-          "ancora": "E qual conta vem agora?",
+          "ancora": "E qual pecinha vem agora?",
           "alvo": "fim-do-fio",
           "mecanismo": "lugar-vazio",
           "detalhe": "Um lugar vazio pulsa no fim do fio. pausa de 3 s"
         },
         {
-          "ancora": "E qual conta vem agora?",
+          "ancora": "E qual pecinha vem agora?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         },
         {
-          "ancora": "E qual conta vem agora?",
+          "ancora": "E qual pecinha vem agora?",
           "alvo": "debinha-crianca",
           "pose": "pensar"
         },
@@ -1047,7 +1221,7 @@
       "clipe": "video-4-exemplo",
       "aula": 4,
       "titulo": "Um ritmo com o corpo",
-      "duracaoEstimadaS": 30,
+      "duracaoEstimadaS": 31,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "debinha-crianca": "debinha-casa"
@@ -1056,7 +1230,7 @@
       "objetos": ["figura-palma", "figura-toque", "lugar-tracejado"],
       "planos": [
         {
-          "ancora": "Agora a Debinha inventou um ritmo com o corpo",
+          "ancora": "Olha só a Debinha!",
           "plano": "conjunto",
           "alvo": "cena"
         },
@@ -1068,21 +1242,33 @@
       ],
       "eventos": [
         {
-          "ancora": "Agora a Debinha inventou um ritmo com o corpo",
+          "ancora": "Olha só a Debinha!",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Debinha de pé ao lado da mesa, Helena à esquerda."
         },
         {
-          "ancora": "Agora a Debinha inventou um ritmo com o corpo",
+          "ancora": "Olha só a Debinha!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Agora a Debinha inventou um ritmo com o corpo",
+          "ancora": "Olha só a Debinha!",
           "alvo": "debinha-crianca",
           "pose": "repouso"
+        },
+        {
+          "ancora": "Eu inventei um ritmo com o corpo!",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Eu inventei um ritmo com o corpo!",
+          "alvo": "debinha-crianca",
+          "pose": "falando",
+          "expressao": "satisfeita"
         },
         {
           "ancora": "Falar e fazer junto ajuda a sentir o pedacinho que volta.",
@@ -1137,7 +1323,7 @@
       "clipe": "video-5-ideia",
       "aula": 5,
       "titulo": "Contar os lados com o dedo",
-      "duracaoEstimadaS": 37,
+      "duracaoEstimadaS": 39,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "dede-crianca": "dede-casa"
@@ -1146,12 +1332,12 @@
       "objetos": ["quadrado-de-papel", "tesoura-sem-ponta", "ponto-de-canto", "numeral-grande"],
       "planos": [
         {
-          "ancora": "O Dedé recortou um quadrado de papel para fazer uma pipa.",
+          "ancora": "O Dedé recortou um quadrado de papel.",
           "plano": "conjunto",
           "alvo": "cena"
         },
         {
-          "ancora": "Como a gente sabe que é um quadrado?",
+          "ancora": "Como a gente sabe que esse papel é um quadrado?",
           "plano": "detalhe",
           "alvo": "quadrado"
         },
@@ -1163,31 +1349,43 @@
       ],
       "eventos": [
         {
-          "ancora": "O Dedé recortou um quadrado de papel para fazer uma pipa.",
+          "ancora": "O Dedé recortou um quadrado de papel.",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Dedé à mesa com a tesoura sem ponta e o quadrado de papel."
         },
         {
-          "ancora": "O Dedé recortou um quadrado de papel para fazer uma pipa.",
+          "ancora": "O Dedé recortou um quadrado de papel.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "O Dedé recortou um quadrado de papel para fazer uma pipa.",
+          "ancora": "O Dedé recortou um quadrado de papel.",
           "alvo": "dede-crianca",
           "pose": "sentado"
         },
         {
-          "ancora": "Como a gente sabe que é um quadrado?",
+          "ancora": "Eu vou fazer uma pipa!",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Eu vou fazer uma pipa!",
+          "alvo": "dede-crianca",
+          "pose": "falando",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Como a gente sabe que esse papel é um quadrado?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         },
         {
-          "ancora": "Como a gente sabe que é um quadrado?",
+          "ancora": "Como a gente sabe que esse papel é um quadrado?",
           "alvo": "dede-crianca",
           "pose": "pensar"
         },
@@ -1242,7 +1440,7 @@
       "aula": 5,
       "titulo": "Girou e continua quadrado",
       "duracaoEstimadaS": 41,
-      "elenco": ["helena", "dede-crianca"],
+      "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "dede-crianca": "dede-casa"
       },
@@ -1301,14 +1499,32 @@
           "pose": "surpresa"
         },
         {
-          "ancora": "Será que virou mesmo?",
+          "ancora": "Olha, virou outra forma!",
+          "alvo": "zappy",
+          "mecanismo": "aparecer",
+          "detalhe": "O Zappy, no canto da mesa, inclina a cabeça e fala; o quadrado girado fica parado."
+        },
+        {
+          "ancora": "Olha, virou outra forma!",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Olha, virou outra forma!",
+          "alvo": "zappy",
+          "pose": "falando",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "será que virou mesmo?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "duvida",
           "pausaS": 3
         },
         {
-          "ancora": "Será que virou mesmo?",
+          "ancora": "será que virou mesmo?",
           "alvo": "dede-crianca",
           "pose": "pensar"
         },
@@ -1374,8 +1590,8 @@
       "clipe": "video-6-ideia",
       "aula": 6,
       "titulo": "A casa do começo não é passo",
-      "duracaoEstimadaS": 43,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 46,
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "debinha-crianca": "debinha-casa"
       },
@@ -1434,6 +1650,24 @@
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
+        },
+        {
+          "ancora": "Posso contar a casa do começo?",
+          "alvo": "zappy",
+          "mecanismo": "aparecer",
+          "detalhe": "O Zappy aparece fora do tabuleiro, no canto, e fala."
+        },
+        {
+          "ancora": "Posso contar a casa do começo?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Posso contar a casa do começo?",
+          "alvo": "zappy",
+          "pose": "falando",
+          "expressao": "curiosa"
         },
         {
           "ancora": "a casa onde o pino está não conta",
@@ -1593,7 +1827,7 @@
       "aula": 7,
       "titulo": "Sem buraco e sem peça em cima",
       "duracaoEstimadaS": 45,
-      "elenco": ["helena", "dede-crianca"],
+      "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "dede-crianca": "dede-pijama"
       },
@@ -1679,12 +1913,30 @@
         },
         {
           "ancora": "E se uma peça ficar em cima da outra?",
+          "alvo": "zappy",
+          "mecanismo": "aparecer",
+          "detalhe": "O Zappy fala na beira do quadro, longe do vão; as peças ficam paradas."
+        },
+        {
+          "ancora": "E se uma peça ficar em cima da outra?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "E se uma peça ficar em cima da outra?",
+          "alvo": "zappy",
+          "pose": "falando",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Também não vale, Zappy,",
           "alvo": "peca",
           "mecanismo": "troca-estado",
           "detalhe": "Uma peça sobe em cima da outra, aparece um pedaço vazio do contorno e a peça volta."
         },
         {
-          "ancora": "E se uma peça ficar em cima da outra?",
+          "ancora": "Também não vale, Zappy,",
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "duvida"
@@ -1719,7 +1971,7 @@
       "clipe": "video-7-exemplo",
       "aula": 7,
       "titulo": "Girar para caber",
-      "duracaoEstimadaS": 38,
+      "duracaoEstimadaS": 39,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "dede-crianca": "dede-pijama"
@@ -1774,6 +2026,18 @@
           "ancora": "Ela cabe assim?",
           "alvo": "dede-crianca",
           "pose": "pensar"
+        },
+        {
+          "ancora": "Ih, não coube!",
+          "alvo": "peca",
+          "mecanismo": "mover",
+          "detalhe": "Dedé fala; a peça volta para o lado do lugar."
+        },
+        {
+          "ancora": "Ih, não coube!",
+          "alvo": "dede-crianca",
+          "pose": "falando",
+          "expressao": "duvida"
         },
         {
           "ancora": "Então o Dedé gira a peça e testa de novo.",
@@ -1862,7 +2126,7 @@
           "alvo": "cena"
         },
         {
-          "ancora": "A da Debinha parece mais comprida.",
+          "ancora": "A minha é a mais comprida!",
           "plano": "superior",
           "alvo": "cobrinhas",
           "transicao": "corte"
@@ -1904,16 +2168,16 @@
           "pose": "sentado"
         },
         {
-          "ancora": "A da Debinha parece mais comprida.",
+          "ancora": "A minha é a mais comprida!",
           "alvo": "cobrinhas",
           "mecanismo": "aparecer",
-          "detalhe": "Vista de cima: a cobrinha rosa da Debinha começa mais à direita que a azul do Dedé e parece passar dela."
+          "detalhe": "Debinha fala. Vista de cima: a cobrinha rosa dela começa mais à direita que a azul do Dedé e parece passar dela."
         },
         {
-          "ancora": "A da Debinha parece mais comprida.",
-          "alvo": "helena",
-          "pose": "apontar-d",
-          "expressao": "duvida"
+          "ancora": "A minha é a mais comprida!",
+          "alvo": "debinha-crianca",
+          "pose": "falando",
+          "expressao": "satisfeita"
         },
         {
           "ancora": "Mas será que é mesmo?",
@@ -2164,39 +2428,34 @@
     {
       "clipe": "video-9-ideia",
       "aula": 9,
-      "titulo": "Primeiro a meia, depois o tênis",
-      "duracaoEstimadaS": 34,
-      "elenco": ["helena", "dede-crianca"],
+      "titulo": "Primeiro o sabão, depois a água",
+      "duracaoEstimadaS": 37,
+      "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
-        "dede-crianca": "dede-sair"
+        "dede-crianca": "dede-casa"
       },
-      "cenario": "porta-de-casa",
-      "objetos": ["meia", "tenis", "cadarco", "quadro-de-sequencia", "analogia-tenis-e-meia"],
+      "cenario": "pia-do-banheiro",
+      "objetos": ["sabao", "torneira", "toalha", "quadro-de-sequencia", "analogia-maos-pingando"],
       "planos": [
         {
-          "ancora": "O Dedé vai sair para brincar e precisa se calçar.",
+          "ancora": "O Dedé vai lanchar e precisa lavar as mãos.",
           "plano": "conjunto",
           "alvo": "cena"
         },
         {
-          "ancora": "Já pensou calçar o tênis primeiro e a meia depois?",
+          "ancora": "A mão fica molhada no fim!",
           "plano": "proximo",
           "alvo": "quadro-analogia",
           "transicao": "corte"
         },
         {
-          "ancora": "Não dá certo, né?",
-          "plano": "conjunto",
-          "alvo": "cena",
+          "ancora": "Algumas coisas têm uma ordem certa",
+          "plano": "medio",
+          "alvo": "molduras",
           "transicao": "corte"
         },
         {
-          "ancora": "Algumas coisas têm uma ordem certa",
-          "plano": "medio",
-          "alvo": "molduras"
-        },
-        {
-          "ancora": "Primeiro a meia. Depois o tênis. Por último, amarrar o cadarço.",
+          "ancora": "Primeiro o sabão. Depois a água. Por último, a toalha.",
           "plano": "detalhe",
           "alvo": "molduras"
         },
@@ -2208,50 +2467,62 @@
       ],
       "eventos": [
         {
-          "ancora": "O Dedé vai sair para brincar e precisa se calçar.",
+          "ancora": "O Dedé vai lanchar e precisa lavar as mãos.",
           "alvo": "cena",
           "mecanismo": "aparecer",
-          "detalhe": "Dedé sentado no degrau da porta, de meias na mão, com o tênis vermelho ao lado."
+          "detalhe": "Dedé diante da pia baixa, com o sabão, a torneira fechada e a toalha à vista."
         },
         {
-          "ancora": "O Dedé vai sair para brincar e precisa se calçar.",
+          "ancora": "O Dedé vai lanchar e precisa lavar as mãos.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "O Dedé vai sair para brincar e precisa se calçar.",
+          "ancora": "O Dedé vai lanchar e precisa lavar as mãos.",
           "alvo": "dede-crianca",
-          "pose": "sentado"
+          "pose": "repouso"
         },
         {
-          "ancora": "Já pensou calçar o tênis primeiro e a meia depois?",
-          "alvo": "quadro-analogia",
-          "mecanismo": "analogia",
-          "detalhe": "Desenho de 2 a 3 s: o pé do Dedé com o tênis e a meia esticada por cima, e a cara de espanto dele; o desenho fica parado na pausa. pausa de 3 s"
+          "ancora": "E se a gente usar a toalha primeiro e a água depois?",
+          "alvo": "zappy",
+          "mecanismo": "aparecer",
+          "detalhe": "O Zappy fala ao lado da toalha; nada mais se mexe. pausa de 3 s"
         },
         {
-          "ancora": "Já pensou calçar o tênis primeiro e a meia depois?",
+          "ancora": "E se a gente usar a toalha primeiro e a água depois?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         },
         {
-          "ancora": "Já pensou calçar o tênis primeiro e a meia depois?",
+          "ancora": "E se a gente usar a toalha primeiro e a água depois?",
           "alvo": "dede-crianca",
-          "pose": "surpresa"
+          "pose": "pensar"
         },
         {
-          "ancora": "Não dá certo, né?",
+          "ancora": "E se a gente usar a toalha primeiro e a água depois?",
+          "alvo": "zappy",
+          "pose": "falando",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "A mão fica molhada no fim!",
+          "alvo": "quadro-analogia",
+          "mecanismo": "analogia",
+          "detalhe": "Desenho de 2 a 3 s: Dedé com a toalha no ombro e as mãos pingando, com cara de espanto."
+        },
+        {
+          "ancora": "A mão fica molhada no fim!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Não dá certo, né?",
+          "ancora": "A mão fica molhada no fim!",
           "alvo": "dede-crianca",
-          "pose": "comemorar"
+          "pose": "surpresa"
         },
         {
           "ancora": "Algumas coisas têm uma ordem certa",
@@ -2266,19 +2537,19 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "Primeiro a meia. Depois o tênis. Por último, amarrar o cadarço.",
+          "ancora": "Primeiro o sabão. Depois a água. Por último, a toalha.",
           "alvo": "molduras",
           "mecanismo": "aparecer",
-          "detalhe": "Cada quadro entra na sua moldura quando é falado: a meia, o tênis, o cadarço amarrado."
+          "detalhe": "Cada quadro entra na sua moldura quando é falado: mãos com espuma, mãos na água corrente, mãos na toalha."
         },
         {
-          "ancora": "Primeiro a meia. Depois o tênis. Por último, amarrar o cadarço.",
+          "ancora": "Primeiro o sabão. Depois a água. Por último, a toalha.",
           "alvo": "helena",
           "pose": "contar-dedos",
           "expressao": "atencao"
         },
         {
-          "ancora": "Primeiro a meia. Depois o tênis. Por último, amarrar o cadarço.",
+          "ancora": "Primeiro o sabão. Depois a água. Por último, a toalha.",
           "alvo": "dede-crianca",
           "pose": "repouso"
         },
@@ -2295,13 +2566,13 @@
           "pose": "contar-dedos"
         }
       ],
-      "terminaEm": "os três quadros em ordem, meia, tênis e cadarço, enquanto a criança conta nos dedos"
+      "terminaEm": "os três quadros em ordem, sabão, água e toalha, enquanto a criança conta nos dedos"
     },
     {
       "clipe": "video-9-exemplo",
       "aula": 9,
       "titulo": "Os dias que passaram",
-      "duracaoEstimadaS": 38,
+      "duracaoEstimadaS": 41,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "dede-crianca": "dede-sair"
@@ -2320,9 +2591,9 @@
       ],
       "planos": [
         {
-          "ancora": "o Dedé achou um casulo no dia um e marcou no calendário",
+          "ancora": "Olha, eu achei um casulo!",
           "plano": "conjunto",
-          "alvo": "fileira-de-dias"
+          "alvo": "casulo"
         },
         {
           "ancora": "A borboleta saiu no dia três.",
@@ -2343,19 +2614,37 @@
       ],
       "eventos": [
         {
-          "ancora": "o Dedé achou um casulo no dia um e marcou no calendário",
-          "alvo": "fileira-de-dias",
+          "ancora": "Olha, eu achei um casulo!",
+          "alvo": "casulo",
           "mecanismo": "aparecer",
-          "detalhe": "Dedé no jardim olhando o casulo; ao lado, uma fileira de dias desenhados como quadradinhos com figuras (sol, nuvem), o dia um com o adesivo de casulo."
+          "detalhe": "Dedé no jardim, olhando o casulo; ele fala."
         },
         {
-          "ancora": "o Dedé achou um casulo no dia um e marcou no calendário",
+          "ancora": "Olha, eu achei um casulo!",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Olha, eu achei um casulo!",
+          "alvo": "dede-crianca",
+          "pose": "falando",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "Isso foi no dia um, e ele marcou no calendário.",
+          "alvo": "fileira-de-dias",
+          "mecanismo": "aparecer",
+          "detalhe": "Ao lado, uma fileira de dias desenhados como quadradinhos com figuras (sol, nuvem), o dia um com o adesivo de casulo."
+        },
+        {
+          "ancora": "Isso foi no dia um, e ele marcou no calendário.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "o Dedé achou um casulo no dia um e marcou no calendário",
+          "ancora": "Isso foi no dia um, e ele marcou no calendário.",
           "alvo": "dede-crianca",
           "pose": "apontar-d"
         },
@@ -2401,13 +2690,13 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "Dia dois, um dia. Dia três, dois dias.",
+          "ancora": "Um risquinho, dois risquinhos.",
           "alvo": "dias",
           "mecanismo": "contar",
-          "detalhe": "Cada dia depois do começo ganha um risquinho quando é falado."
+          "detalhe": "O dia dois ganha um risquinho e depois o dia três ganha outro, quando a fala diz."
         },
         {
-          "ancora": "Dia dois, um dia. Dia três, dois dias.",
+          "ancora": "Um risquinho, dois risquinhos.",
           "alvo": "helena",
           "pose": "contar-dedos",
           "expressao": "atencao"
@@ -2473,7 +2762,7 @@
       "clipe": "video-10-ideia",
       "aula": 10,
       "titulo": "Uma pista ajuda a escolher",
-      "duracaoEstimadaS": 38,
+      "duracaoEstimadaS": 39,
       "elenco": ["helena", "debinha-crianca", "dede-crianca"],
       "figurino": {
         "debinha-crianca": "debinha-casa",
@@ -2529,21 +2818,16 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "Ela pensou num deles e deu uma pista: é redondo.",
+          "ancora": "É uma coisa redonda!",
           "alvo": "cartao",
           "mecanismo": "aparecer",
-          "detalhe": "Um cartão com o desenho de um círculo aparece acima da fila."
+          "detalhe": "Debinha fala; um cartão com o desenho de um círculo aparece acima da fila."
         },
         {
-          "ancora": "Ela pensou num deles e deu uma pista: é redondo.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "atencao"
-        },
-        {
-          "ancora": "Ela pensou num deles e deu uma pista: é redondo.",
+          "ancora": "É uma coisa redonda!",
           "alvo": "debinha-crianca",
-          "pose": "apontar-d"
+          "pose": "falando",
+          "expressao": "satisfeita"
         },
         {
           "ancora": "Qual pode ser?",
@@ -2600,8 +2884,8 @@
       "clipe": "video-10-exemplo",
       "aula": 10,
       "titulo": "Duas pistas, as duas valem",
-      "duracaoEstimadaS": 43,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 46,
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "debinha-crianca": "debinha-casa"
       },
@@ -2719,13 +3003,31 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "O dado tem listras, mas não é redondo.",
+          "ancora": "E o dado, não serve?",
+          "alvo": "zappy",
+          "mecanismo": "aparecer",
+          "detalhe": "O Zappy aparece do lado oposto à bola listrada, olha o dado e fala."
+        },
+        {
+          "ancora": "E o dado, não serve?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "E o dado, não serve?",
+          "alvo": "zappy",
+          "pose": "falando",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "o dado tem listras, mas não é redondo.",
           "alvo": "dado-listrado",
           "mecanismo": "troca-estado",
           "detalhe": "O dado acende só com o cartão das listras e apaga."
         },
         {
-          "ancora": "O dado tem listras, mas não é redondo.",
+          "ancora": "o dado tem listras, mas não é redondo.",
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "duvida"
@@ -2769,7 +3071,7 @@
       "aula": 11,
       "titulo": "O que está lá dentro",
       "duracaoEstimadaS": 42,
-      "elenco": ["helena", "dede-crianca"],
+      "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "dede-crianca": "dede-casa"
       },
@@ -2865,19 +3167,31 @@
         },
         {
           "ancora": "E uma boneca, pode sair?",
+          "alvo": "cartao-boneca",
+          "mecanismo": "aparecer",
+          "detalhe": "O Zappy aparece junto de um cartão de boneca, ao lado da caixa, e fala. pausa de 3 s"
+        },
+        {
+          "ancora": "E uma boneca, pode sair?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         },
         {
-          "ancora": "Não pode: não tem nenhuma boneca lá dentro.",
+          "ancora": "E uma boneca, pode sair?",
+          "alvo": "zappy",
+          "pose": "falando",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Não pode, Zappy: não tem nenhuma boneca lá dentro.",
           "alvo": "cartao-boneca",
           "mecanismo": "troca-estado",
           "detalhe": "O cartão da boneca ganha contorno tracejado e fica de fora (forma e posição, não só cor)."
         },
         {
-          "ancora": "Não pode: não tem nenhuma boneca lá dentro.",
+          "ancora": "Não pode, Zappy: não tem nenhuma boneca lá dentro.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "atencao"
@@ -2902,7 +3216,7 @@
       "clipe": "video-11-exemplo",
       "aula": 11,
       "titulo": "Quando só tem um tipo",
-      "duracaoEstimadaS": 40,
+      "duracaoEstimadaS": 39,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "dede-crianca": "dede-casa"
@@ -2925,7 +3239,7 @@
           "alvo": "saco"
         },
         {
-          "ancora": "o que vai sair?",
+          "ancora": "O que vai sair?",
           "plano": "detalhe",
           "alvo": "saco"
         },
@@ -2970,14 +3284,26 @@
           "pose": "sentado"
         },
         {
-          "ancora": "o que vai sair?",
+          "ancora": "Eu vou pegar uma coisa sem olhar!",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Eu vou pegar uma coisa sem olhar!",
+          "alvo": "dede-crianca",
+          "pose": "falando",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "O que vai sair?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         },
         {
-          "ancora": "o que vai sair?",
+          "ancora": "O que vai sair?",
           "alvo": "dede-crianca",
           "pose": "olhos-fechados"
         },
@@ -3017,13 +3343,13 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "é possível, mas não é certeza",
+          "ancora": "é um talvez",
           "alvo": "caixa",
           "mecanismo": "troca-estado",
           "detalhe": "Na caixa misturada, uma bola e um carrinho acendem alternados."
         },
         {
-          "ancora": "é possível, mas não é certeza",
+          "ancora": "é um talvez",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "duvida"
@@ -3066,7 +3392,7 @@
       "clipe": "video-12-ideia",
       "aula": 12,
       "titulo": "Fila comprida engana",
-      "duracaoEstimadaS": 42,
+      "duracaoEstimadaS": 41,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "dede-crianca": "dede-casa",
@@ -3132,23 +3458,24 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "E o Dedé achou que tinha mais.",
+          "ancora": "Olha, tem mais carrinhos!",
           "alvo": "helena",
-          "pose": "repouso",
+          "pose": "escuta",
           "expressao": "curiosa"
         },
         {
-          "ancora": "E o Dedé achou que tinha mais.",
+          "ancora": "Olha, tem mais carrinhos!",
           "alvo": "dede-crianca",
-          "pose": "maos-ao-alto"
+          "pose": "falando",
+          "expressao": "satisfeita"
         },
         {
-          "ancora": "E o Dedé achou que tinha mais.",
+          "ancora": "Olha, tem mais carrinhos!",
           "alvo": "debinha-crianca",
           "pose": "pensar"
         },
         {
-          "ancora": "Será?",
+          "ancora": "Será, Dedé?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "duvida",

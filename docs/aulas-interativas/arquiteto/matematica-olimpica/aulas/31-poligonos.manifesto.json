@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-31-ideia",
-      "plannedVideo": "Título: Lados, cantos e decomposições de polígonos\n\nFala integral e direção visual no roteiro 31-poligonos.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Triângulos que não se sobrepõem\n\nFala integral e direção visual no roteiro 31-poligonos.roteiro.md, Parte 1."
     },
     {
       "key": "video-31-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 31-poligonos.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Um lado a mais\n\nFala integral e direção visual no roteiro 31-poligonos.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,19 +26,22 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: são 7 triângulos de 180°: 1260°.",
+              "rever": "No vídeo: de um canto, as diagonais cortam o polígono em triângulos que não se sobrepõem.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Qual é a soma dos ângulos de um polígono de 9 lados? Do canto amarelo, trace as diagonais.",
-                "hints": ["Do canto amarelo, toque nos cantos que não são vizinhos."],
+                "prompt": "Qual é a soma dos ângulos de um polígono de 14 lados? Do canto amarelo, trace as diagonais.",
+                "hints": [
+                  "Do canto amarelo, toque nos cantos que não são vizinhos.",
+                  "Conte os triângulos antes de multiplicar."
+                ],
                 "config": {
                   "mechanic": "aula_con_diagonais",
                   "momento": 1,
-                  "lados": 9,
+                  "lados": 14,
                   "lacunas": [
                     {
-                      "caixas": 1,
+                      "caixas": 2,
                       "max": 2
                     },
                     {
@@ -49,22 +52,22 @@
                   "plano": ["Diagonais de um canto", "Contar triângulos", "180 cada"],
                   "tema": "#3f3fb5",
                   "previsao": {
-                    "pergunta": "De um canto do polígono de 9 lados saem quantos triângulos?",
-                    "opcoes": ["9", "7", "6"]
+                    "pergunta": "A soma dos ângulos do polígono de 14 lados passa de 2000°?",
+                    "opcoes": ["Passa", "Não passa"]
                   },
                   "revisao": {
-                    "titulo": "A solução de um colega para 9 lados",
+                    "titulo": "A solução de um colega para 14 lados",
                     "linhas": [
-                      "O polígono tem 9 lados e 9 cantos.",
-                      "Cada lado forma um triângulo: são 9 triângulos.",
-                      "Cada triângulo tem 180°: 9 × 180 = 1620.",
-                      "Resposta: os ângulos somam 1620°."
+                      "O polígono tem 14 lados e 14 cantos.",
+                      "Cada lado forma um triângulo: são 14 triângulos.",
+                      "Cada triângulo tem 180°: 14 × 180 = 2520.",
+                      "Resposta: os ângulos somam 2520°."
                     ],
                     "pergunta": "Como fica a linha 2 certa?",
                     "itens": [
-                      "São 6 triângulos, um para cada diagonal.",
-                      "De um canto saem 6 diagonais, que formam 9 − 2 = 7 triângulos.",
-                      "São 9 triângulos, mas cada um tem 140°."
+                      "São 11 triângulos, um para cada diagonal.",
+                      "De um canto saem 11 diagonais, que formam 14 − 2 = 12 triângulos.",
+                      "São 13 triângulos: só o canto amarelo fica de fora."
                     ]
                   }
                 },
@@ -72,41 +75,45 @@
                   "mechanic": "aula_con_diagonais",
                   "registro": [
                     {
-                      "certo": 7,
+                      "certo": 12,
                       "erros": [
                         {
-                          "valor": 6,
-                          "fala": "6 são as diagonais. Conte os triângulos pintados."
+                          "valor": 11,
+                          "fala": "11 são as diagonais. Conte os triângulos pintados."
+                        },
+                        {
+                          "valor": 14,
+                          "fala": "14 são os lados. Os dois lados do canto amarelo ficam no mesmo triângulo dos vizinhos."
                         }
                       ],
                       "outro": "Conte os triângulos pintados."
                     },
                     {
-                      "certo": 1260,
+                      "certo": 2160,
                       "erros": [
                         {
-                          "valor": 1620,
-                          "fala": "1620 usa os 9 lados. Use os 7 triângulos: 7 × 180."
+                          "valor": 2520,
+                          "fala": "2520 usa os 14 lados. Use os triângulos que você contou."
                         }
                       ],
-                      "outro": "Confira a conta: 7 × 100 + 7 × 80."
+                      "outro": "Confira a conta: cada triângulo vale 180, e 180 = 100 + 80."
                     }
                   ],
-                  "explanation": "Isso! 7 triângulos de 180°: 7 × 180 = 1260°.",
-                  "previsao": 1,
+                  "explanation": "Isso! 12 triângulos de 180°: 12 × 180 = 2160°. Com n lados, (n − 2) × 180°.",
+                  "previsao": 0,
                   "revisao": {
                     "errada": 1,
                     "falasLinhas": [
                       "Esta está certa: são os dados do polígono.",
                       "",
-                      "Cada triângulo tem 180° mesmo, mas o 9 veio do erro de antes.",
+                      "Cada triângulo tem 180° mesmo, mas o 14 veio do erro de antes.",
                       "A resposta vem do erro de antes. Procure onde ele começou."
                     ],
                     "certo": 1,
                     "falas": [
-                      "6 são as diagonais. Elas cortam o polígono em mais partes: conte.",
-                      "Isso! 7 triângulos de 180°: 7 × 180 = 1260°.",
-                      "Todo triângulo tem 180°. O que muda é quantos triângulos cabem."
+                      "11 são as diagonais. Elas cortam o polígono em mais partes: conte.",
+                      "Isso! 12 triângulos de 180°: 12 × 180 = 2160°. Com n lados, (n − 2) × 180°.",
+                      "Os dois lados do canto amarelo ficam nos triângulos dos vizinhos: são dois a menos, não um."
                     ]
                   }
                 }
@@ -115,16 +122,16 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: um polígono de 9 lados vira 7 triângulos de 180°.",
+              "rever": "No vídeo: um lado a mais é um triângulo a mais, e cada triângulo soma cento e oitenta graus.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora um polígono de 7 lados. Trace as diagonais do canto amarelo e ache a soma dos ângulos.",
+                "prompt": "Agora um polígono de 13 lados. Trace as diagonais do canto amarelo e ache a soma dos ângulos.",
                 "hints": ["Trace todas as diagonais do canto amarelo.", "Cada triângulo tem 180°."],
                 "config": {
                   "mechanic": "aula_con_diagonais",
                   "momento": 2,
-                  "lados": 7,
+                  "lados": 13,
                   "lacunas": [
                     {
                       "caixas": 4,
@@ -134,22 +141,22 @@
                   "plano": ["Diagonais de um canto", "Contar triângulos", "180 cada"],
                   "tema": "#3f3fb5",
                   "previsao": {
-                    "pergunta": "Com 7 lados, a soma é menor que 1260?",
-                    "opcoes": ["Menor", "Igual", "Maior"]
+                    "pergunta": "De 14 para 13 lados, quanto a soma dos ângulos diminui?",
+                    "opcoes": ["1°", "180°", "360°"]
                   },
                   "revisao": {
-                    "titulo": "Outra solução, para 7 lados",
+                    "titulo": "Outra solução, para 13 lados",
                     "linhas": [
-                      "Com 9 lados, a soma deu 1260°.",
-                      "Agora são 7 lados: 2 lados a menos.",
-                      "Cada lado a menos tira 1°: 1260 − 2 = 1258.",
-                      "Resposta: os ângulos somam 1258°."
+                      "Com 14 lados, a soma deu 2160°.",
+                      "Agora são 13 lados: 1 lado a menos.",
+                      "Cada lado a menos tira 1°: 2160 − 1 = 2159.",
+                      "Resposta: os ângulos somam 2159°."
                     ],
                     "pergunta": "O que está errado na linha 3?",
                     "itens": [
-                      "Cada lado a menos tira um triângulo, 180°: 1260 − 360 = 900.",
-                      "Cada lado a menos tira 90°: 1260 − 180 = 1080.",
-                      "Com menos lados a soma não muda: 1260°."
+                      "Com menos lados a soma não muda: 2160°.",
+                      "Cada lado a menos tira 360°: 2160 − 360 = 1800.",
+                      "Cada lado a menos tira um triângulo, 180°: 2160 − 180 = 1980."
                     ]
                   }
                 },
@@ -157,39 +164,39 @@
                   "mechanic": "aula_con_diagonais",
                   "registro": [
                     {
-                      "certo": 900,
+                      "certo": 1980,
                       "erros": [
                         {
-                          "valor": 1260,
-                          "fala": "1260 é para 9 lados."
+                          "valor": 2160,
+                          "fala": "2160 é para 14 lados. Conte os triângulos pintados."
                         },
                         {
-                          "valor": 1080,
-                          "fala": "Conte de novo os triângulos."
+                          "valor": 2340,
+                          "fala": "13 × 180 conta um triângulo por lado. Conte os triângulos pintados."
                         },
                         {
-                          "valor": 720,
-                          "fala": "4 são as diagonais. Conte os triângulos pintados."
+                          "valor": 1800,
+                          "fala": "1800 são as 10 diagonais × 180. Conte os triângulos pintados."
                         }
                       ],
                       "outro": "Conte os triângulos pintados. Cada um tem 180°."
                     }
                   ],
-                  "explanation": "Isso! 5 triângulos de 180°: 900°.",
-                  "previsao": 0,
+                  "explanation": "Isso! 11 triângulos de 180°: 11 × 180 = 1980°.",
+                  "previsao": 1,
                   "revisao": {
                     "errada": 2,
                     "falasLinhas": [
-                      "Esta está certa: 7 triângulos de 180° dão 1260°.",
-                      "Esta está certa: 9 − 2 = 7.",
+                      "Esta está certa: 12 triângulos de 180° dão 2160°.",
+                      "Esta está certa: 14 − 13 = 1.",
                       "",
                       "A resposta vem do erro de antes. Procure onde ele começou."
                     ],
-                    "certo": 0,
+                    "certo": 2,
                     "falas": [
-                      "Isso! 5 triângulos de 180°: 900°.",
-                      "Cada lado a menos tira um triângulo inteiro, e um triângulo tem 180°.",
-                      "Muda: com 7 lados cabem menos triângulos que com 9."
+                      "Muda: com 13 lados cabe um triângulo a menos que com 14.",
+                      "Um lado a menos tira um triângulo só, e um triângulo tem 180°.",
+                      "Isso! 11 triângulos de 180°: 11 × 180 = 1980°."
                     ]
                   }
                 }
@@ -203,8 +210,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Lados, cantos e decomposições de polígonos",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Triângulos que não se sobrepõem",
+      "objective": "Decompor um polígono convexo em triângulos traçando as diagonais de um só canto, explicar por que são n − 2 triângulos e calcular a soma dos ângulos, prevendo quanto ela muda quando o número de lados muda.",
       "intent": "explanation",
       "blockKeys": ["video-31-ideia"],
       "workspaceKey": null,
@@ -217,8 +224,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Um lado a mais",
+      "objective": "Decompor um polígono convexo em triângulos traçando as diagonais de um só canto, explicar por que são n − 2 triângulos e calcular a soma dos ângulos, prevendo quanto ela muda quando o número de lados muda.",
       "intent": "explanation",
       "blockKeys": ["video-31-aplicar"],
       "workspaceKey": null,
@@ -232,7 +239,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Decompor um polígono convexo em triângulos traçando as diagonais de um só canto, explicar por que são n − 2 triângulos e calcular a soma dos ângulos, prevendo quanto ela muda quando o número de lados muda.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

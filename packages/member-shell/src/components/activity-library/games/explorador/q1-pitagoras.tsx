@@ -300,7 +300,9 @@ export function ArqPitagorasGame({
             rotulo="O quadrado do outro lado"
           />
           <RotuloN1 left={RX} top={382} largura={400} tamanho={16} cor="#5b6880">
-            {`o lado: que número vezes ele mesmo dá ${q}?`}
+            {config.semAntecipar && !temQ
+              ? 'o lado: que número vezes ele mesmo dá esse quadrado?'
+              : `o lado: que número vezes ele mesmo dá ${q}?`}
           </RotuloN1>
           <LinhaQ1
             teclado={teclado}

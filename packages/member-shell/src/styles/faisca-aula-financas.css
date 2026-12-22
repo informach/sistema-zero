@@ -268,6 +268,29 @@
     grid-template-columns: repeat(3, 1fr);
     justify-items: center;
   }
+  .ef-scene[data-cena="valor"] .ef-choice .ef-minis[data-n="4"] {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .ef-scene[data-cena="caminho"] .ef-bin:nth-child(2) .ef-slots {
+    max-width: 200px;
+  }
+  .ef-premio {
+    display: grid;
+    padding: 4px;
+    border: 3px dashed #ab7830;
+    border-radius: 50%;
+    opacity: 0.6;
+    transition: opacity 0.3s;
+  }
+  .ef-label .ef-premio svg {
+    width: 42px;
+    height: 42px;
+  }
+  .ef-premio[data-chegou="true"] {
+    border: 3px solid #138254;
+    background: #dcfce7;
+    opacity: 1;
+  }
   .ef-scene[data-cena="valor"] .ef-choice .ef-minis svg {
     width: clamp(32px, 7cqw, 44px);
   }

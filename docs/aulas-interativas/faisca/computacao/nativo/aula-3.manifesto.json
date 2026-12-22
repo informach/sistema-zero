@@ -35,7 +35,7 @@
                 "config": {
                   "mechanic": "aula_computacao",
                   "cena": "semente",
-                  "historia": "Imagina calçar o tênis e só depois colocar a meia, por cima do tênis! Não dá certo, né? É que muita coisa acontece uma de cada vez, numa ordem: primeiro a meia, depois o tênis. Faz comigo, de mentirinha: primeiro a meia, depois o tênis. Agora olha o vaso da Debinha. Hoje ele tem uma flor bem bonita, mas lá no começo não tinha flor nenhuma, só terra. Então o que será que aconteceu antes de a flor aparecer? Mostre com as mãos como tudo começou. Pense nisso, porque daqui a pouco é você quem vai contar a história dessa flor, do começo ao fim.",
+                  "historia": "Hora de calçar o tênis! “E se a gente calçar o tênis primeiro e a meia depois?” Ih, Zappy, a meia ficou por cima do tênis! Não dá certo, né? É que muita coisa acontece uma de cada vez, numa ordem: primeiro a meia, depois o tênis. Faz comigo, de mentirinha: primeiro a meia, depois o tênis. Agora olha o vaso da Debinha. Hoje ele tem uma flor bem bonita, mas lá no começo não tinha flor nenhuma, só terra. Então o que será que aconteceu antes de a flor aparecer? Mostre com as mãos como tudo começou. Pense nisso, porque daqui a pouco é você quem vai contar a história dessa flor, do começo ao fim.",
                   "titulo": "Uma flor no vaso"
                 },
                 "solution": {
@@ -63,7 +63,7 @@
                 "config": {
                   "mechanic": "aula_computacao",
                   "cena": "suco",
-                  "historia": "Olha quem apareceu com um copo de suco de laranja: o Dedé! E ele ainda ganhou um bigode de suco. Ele fez esse suco com a ajuda de um adulto, só que eu não vi como foi. Mas dá para descobrir olhando o fim, porque, se o copo está cheio de suco, alguma coisa aconteceu antes. Repare nestas três figuras: uma laranja inteira, um espremedor e o copo cheio. Mostre com as mãos o que você acha que o Dedé fez. Agora é a sua vez: conte a história da flor e descubra como o suco chegou ao copo.",
+                  "historia": "Olha quem apareceu com um copo de suco de laranja: o Dedé! “Hum, que suco gostoso!” E você ganhou um bigode de suco, Dedé! Ele fez esse suco com a ajuda de um adulto, só que eu não vi como foi. Mas dá para descobrir olhando o fim, porque, se o copo está cheio de suco, alguma coisa aconteceu antes. Repare nestas três figuras: uma laranja inteira, um espremedor e o copo cheio. Mostre com as mãos o que você acha que o Dedé fez. Agora é a sua vez: conte a história da flor e descubra como o suco chegou ao copo.",
                   "titulo": "Um copo de suco"
                 },
                 "solution": {

@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Palma, toque na mesa, palma, toque na mesa... Qual é o quinto gesto? Leve para o lugar vazio.",
+                "prompt": "Palma, mesa, palma, mesa... Qual gesto vem agora?",
                 "hints": [
                   "Fale junto: palma, toque, palma, toque... e agora?",
                   "Depois, toque nas duas figuras que recomeçam: palma e toque."

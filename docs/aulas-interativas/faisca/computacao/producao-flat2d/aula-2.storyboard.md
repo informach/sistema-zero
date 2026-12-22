@@ -25,21 +25,24 @@ Duração estimada: 52 s (pela fala) · Elenco: Helena · Cenário: `jardim-casi
 
 ## Clipe computacao-faisca-a02-p02 · A regra mudou
 
-Duração estimada: 56 s (pela fala) · Elenco: Helena · Cenário: `jardim-casinhas-alto-e-chao`
+Duração estimada: 60 s (pela fala) · Elenco: Helena, Zappy · Cenário: `jardim-casinhas-alto-e-chao`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “E se a gente mudar a pergunta?” | médio da professora | As casinhas de plantas e bichos deslizam para fora; o jardim fica limpo. | Helena `pensar` | jardim | mudar a regra |
 | 2 | “quem voa?” | médio da professora | Um ponto de interrogação grande aparece ao lado de Helena. | Helena `apresentar` | jardim | nomear o critério |
 | 3 | “Vamos brincar assim:” | conjunto | Helena mostra os dois gestos: braços batendo como asas e pés firmes no chão. | Helena faz `bater-asas` e depois `pes-firmes` | fundo | combinar o gesto |
-| 4 | “Passarinho?” | próximo | Cartão com passarinho pousado, asas fechadas. **Pausa de 2 s.** | Helena `escuta` | cartão | aplicar a regra |
-| 5 | “Isso, passarinho voa!” | próximo | O passarinho abre as asas e sobe um pouco no cartão. | Helena `comemorar` curto | cartão | confirmar o aquecimento |
-| 6 | “E cachorro?” | próximo | Troca para o cartão do cachorro, sentado. **Pausa de 2 s.** | Helena `escuta` | cartão | aplicar a regra |
-| 7 | “as casinhas novas:” | conjunto | Uma casinha aparece num galho alto com a borboleta batendo as asas; outra no chão com o caracol. | Helena aponta para cima e depois para baixo | galho e chão | situar |
-| 8 | “Lembra da abelha e do peixinho?” | conjunto | Abelha e peixinho entram juntos e param no meio, fora das casinhas. | Helena aponta os dois | casinhas | retomar o grupo anterior |
-| 9 | “Será que, com a pergunta nova, eles continuam juntos?” | conjunto | Nada se move. **Pausa de 3 s.** | Helena `escuta` | tudo | prever |
-| 10 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; abelha e peixinho continuam no meio. | Helena `apresentar` para a câmera | cena | passar a vez |
+| 4 | “Eu sou vaga-lume, já estou batendo as asas!” | conjunto | O Zappy entra voando ao lado de Helena, bate as asas duas vezes e pousa no canto, fora da área dos cartões. | Zappy fala e bate as asas; Helena olha para ele e ri | fundo | humor e exemplo do gesto |
+| 5 | “Passarinho?” | próximo | Cartão com passarinho pousado, asas fechadas. **Pausa de 2 s.** | Helena `escuta` | cartão | aplicar a regra |
+| 6 | “Isso, passarinho voa!” | próximo | O passarinho abre as asas e sobe um pouco no cartão. | Helena `comemorar` curto | cartão | confirmar o aquecimento |
+| 7 | “E cachorro?” | próximo | Troca para o cartão do cachorro, sentado. **Pausa de 2 s.** | Helena `escuta` | cartão | aplicar a regra |
+| 8 | “as casinhas novas:” | conjunto | Uma casinha aparece num galho alto com a borboleta batendo as asas; outra no chão com o caracol. | Helena aponta para cima e depois para baixo | galho e chão | situar |
+| 9 | “Lembra da abelha e do peixinho?” | conjunto | Abelha e peixinho entram juntos e param no meio, fora das casinhas. | Helena aponta os dois | casinhas | retomar o grupo anterior |
+| 10 | “Será que, com a pergunta nova, eles continuam juntos?” | conjunto | Nada se move. **Pausa de 3 s.** | Helena `escuta` | tudo | prever |
+| 11 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; abelha e peixinho continuam no meio. | Helena `apresentar` para a câmera | cena | passar a vez |
+
+**Voz do Zappy:** “Eu sou vaga-lume, já estou batendo as asas!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Termina em:** casinha alta com a borboleta e casinha no chão com o caracol; abelha e peixinho juntos no meio, fora das duas; Helena em escuta.
 
-**Acervo usado:** `helena`; cenário `jardim-casinhas-alto-e-chao`; objetos `cartao-passarinho`, `cartao-cachorro`, `casinha-no-galho`, `casinha-no-chao`, `borboleta`, `caracol`, `abelha`, `peixe-no-aquario`.
+**Acervo usado:** `helena`, `zappy`; cenário `jardim-casinhas-alto-e-chao`; objetos `cartao-passarinho`, `cartao-cachorro`, `casinha-no-galho`, `casinha-no-chao`, `borboleta`, `caracol`, `abelha`, `peixe-no-aquario`.

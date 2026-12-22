@@ -104,8 +104,10 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
   const gestures: { at: number; pose: string; actor: string; aim?: Alvo; seconds?: number }[] = []
   const gesture = (t: number, pose: string, actor = speaker, aim?: Alvo, seconds?: number) =>
     gestures.push({ at: t, pose, actor, aim, seconds })
+  const flights: [number, number][] = []
   if (plan) {
     plan.compose({
+      wings: (from, to) => flights.push([from, to]),
       actor,
       gesture,
       key,
@@ -180,6 +182,22 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
         return [p, n.id]
       }),
     )
+  if (nodes.has('zappy')) {
+    mouthNodes('zappy')
+    for (const [side, px, turn] of [
+      ['d', 240, 18],
+      ['e', 260, -18],
+    ] as const) {
+      const wing = node('zappy-asa-' + side)
+      Object.assign(wing.transform, { px, py: 331 })
+      for (const [from, to] of flights) {
+        const beats: Key[] = [[from, 0]]
+        for (let t = from + 0.13, i = 0; t < to - 0.13; t += 0.13, i++)
+          beats.push([t, i % 2 ? -turn / 2 : turn])
+        key(wing.id, 'rotation', [...beats, [to, 0]])
+      }
+    }
+  }
   const targets = mouthNodes(speaker)
   const guestLines = plan.guests
   const guests = [...new Set(guestLines.map((g) => g.actor))].map((actor) => ({

@@ -82,7 +82,7 @@ section('adolescentes','Adolescentes: espaço para hipótese e autoria.', '''
 <h3 style="margin-top:30px">Atuação, câmera e ritmo</h3>
 <p>O jovem aparece propondo, verificando ou revendo uma decisão. As expressões são mais contidas e o humor vem da situação. O Zappy pergunta “Como você verificaria isso?” em vez de comemorar cada clique. Discordância aparece com respeito, sem ridicularizar quem errou.</p>
 <p>O plano de comparação é a ferramenta principal: duas condições com o mesmo estado inicial, cálculo ao lado do resultado, hipótese ao lado do teste. A câmera fica parada durante a leitura de números, de código ou de um fluxo. Anotação nunca cobre a informação usada para justificar a previsão.</p>
-<div class="note green"><strong>Como fica no piloto de Educação financeira</strong>A verba de R$ 180 vira uma barra em escala fixa. A reserva se separa, as impressões ocupam a sua parte e o espaço do suporte fica pontilhado com um “?”. Depois a linha da reserva desliza até R$ 55 e a pergunta fica com o estudante.</div>
+<div class="note green"><strong>Como fica no piloto de Educação financeira</strong>A verba de R$ 180 vira uma barra em escala fixa. A reserva se separa, as impressões ocupam a sua parte e o espaço do suporte fica pontilhado com um “?”. Por fim, os cartões do painel e do varal ficam ao lado do trecho livre, na mesma escala, e a pergunta fica com o estudante: quais cabem sem mexer na reserva?</div>
 ''')
 
 section('adultos','Adultos: clareza, aplicação e respeito ao iniciante.', '''

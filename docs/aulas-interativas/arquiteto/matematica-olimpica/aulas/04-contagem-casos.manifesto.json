@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-4-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 04-contagem-casos.roteiro.md, Parte 1."
+      "plannedVideo": "Título: A camiseta da formatura\n\nFala integral e direção visual no roteiro 04-contagem-casos.roteiro.md, Parte 1."
     },
     {
       "key": "video-4-ideia-1",
-      "plannedVideo": "Título: Multiplicar possibilidades\n\nFala integral e direção visual no roteiro 04-contagem-casos.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-4-ideia-2",
-      "plannedVideo": "Título: Separar em casos\n\nFala integral e direção visual no roteiro 04-contagem-casos.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-4-ideia-3",
-      "plannedVideo": "Título: Arranjos e ordem\n\nFala integral e direção visual no roteiro 04-contagem-casos.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-4-ideia-4",
-      "plannedVideo": "Título: Escolher sem ordem\n\nFala integral e direção visual no roteiro 04-contagem-casos.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-4-ideia-5",
-      "plannedVideo": "Título: Contagem para argumentar\n\nFala integral e direção visual no roteiro 04-contagem-casos.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Complemento ou casos\n\nFala integral e direção visual no roteiro 04-contagem-casos.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,39 +26,42 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: 2 símbolos e 5 molduras. Conte todos os pares e tire o proibido.",
+              "rever": "No vídeo: conte todas as combinações e tire só as proibidas.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Toque num símbolo para testar cada moldura. A casa do cadeado é proibida.",
-                "hints": ["Toque num símbolo: ele testa cada moldura. Depois troque o símbolo."],
+                "prompt": "3 símbolos e 4 molduras. Toque num símbolo para testar cada moldura. A casa do cadeado é proibida.",
+                "hints": [
+                  "Toque num símbolo: ele testa cada moldura. Depois troque o símbolo.",
+                  "Primeiro conte a tabela toda, até a casa do cadeado. Depois tire só ela."
+                ],
                 "config": {
                   "mechanic": "aula_con_tabela",
                   "momento": 1,
-                  "simbolos": ["estrela", "lua"],
-                  "molduras": ["circulo", "quadrado", "triangulo", "losango", "hexagono"],
-                  "proibido": [1, 2],
+                  "simbolos": ["estrela", "lua", "coracao"],
+                  "molduras": ["circulo", "quadrado", "triangulo", "losango"],
+                  "proibido": [2, 3],
                   "contas": ["todos", "podem"],
                   "registro": [2, 2],
                   "plano": ["Todos os pares", "Tirar o proibido", "Contar"],
                   "tema": "#0b7a3e",
                   "previsao": {
-                    "pergunta": "2 símbolos e 5 molduras: há mais de 7 pares?",
-                    "opcoes": ["Mais de 7", "Até 7"]
+                    "pergunta": "3 símbolos, 4 molduras e um par proibido. Há mais de 10 pares permitidos?",
+                    "opcoes": ["Mais de 10", "Até 10"]
                   },
                   "revisao": {
-                    "titulo": "Uma solução para 2 símbolos e 5 molduras",
+                    "titulo": "Uma solução para 3 símbolos e 4 molduras",
                     "linhas": [
-                      "Cada símbolo pode ir com 5 molduras.",
-                      "São 2 símbolos: 2 × 5 = 10 pares.",
+                      "Cada símbolo pode ir com 4 molduras.",
+                      "São 3 símbolos: 3 × 4 = 12 pares.",
                       "Um par é proibido.",
-                      "Tiro 1 de cada símbolo: 10 − 2 = 8."
+                      "Tiro 1 de cada símbolo: 12 − 3 = 9."
                     ],
                     "pergunta": "Como fica a linha 4 certa?",
                     "itens": [
-                      "2 + 5 = 7 pares.",
-                      "Só um par é proibido: 10 − 1 = 9.",
-                      "Fica 10: o proibido também é um par."
+                      "3 + 4 = 7 pares.",
+                      "Só um par é proibido: 12 − 1 = 11.",
+                      "Fica 12: o proibido também é um par."
                     ]
                   }
                 },
@@ -82,49 +69,61 @@
                   "mechanic": "aula_con_tabela",
                   "lacunas": [
                     {
-                      "certo": 10,
+                      "certo": 12,
                       "erros": [
                         {
                           "valor": 7,
-                          "fala": "2 mais 5 conta as peças, não os pares. Cada linha tem 5 casas."
+                          "fala": "3 mais 4 conta as peças, não os pares. Cada linha da tabela tem uma casa por moldura."
                         },
                         {
-                          "valor": 9,
-                          "fala": "9 deixa o proibido de fora. Aqui conte todas as casas, até a do cadeado."
+                          "valor": 11,
+                          "fala": "Esse número deixa o proibido de fora. Aqui conte todas as casas, até a do cadeado."
                         }
                       ],
-                      "outro": "Conte as casas: 2 linhas de 5."
+                      "outro": "Conte as casas: uma linha por símbolo, uma casa por moldura."
                     },
                     {
-                      "certo": 9,
+                      "certo": 11,
                       "erros": [
                         {
+                          "valor": 12,
+                          "fala": "Essa conta ainda tem o par proibido. Tire só ele."
+                        },
+                        {
                           "valor": 10,
-                          "fala": "10 conta o proibido também. Tire ele."
+                          "fala": "Só um par é proibido. Tire só ele."
                         },
                         {
                           "valor": 8,
-                          "fala": "Só um par é proibido. Tire só ele."
+                          "fala": "Só sai a casa do cadeado, não a linha inteira do coração."
+                        },
+                        {
+                          "valor": 9,
+                          "fala": "Só sai a casa do cadeado, não a coluna inteira do losango."
+                        },
+                        {
+                          "valor": 6,
+                          "fala": "Só sai a casa do cadeado, não a linha e a coluna dela."
                         }
                       ],
-                      "outro": "Confira: 10 menos o par proibido."
+                      "outro": "Confira: todos os pares menos o do cadeado."
                     }
                   ],
-                  "proximos": ["Isso, 10 pares ao todo. Agora tire o proibido: 10 − 1."],
-                  "explanation": "Isso! 10 pares ao todo, menos 1 proibido: 9.",
+                  "proximos": ["Isso: esses são todos os pares. Agora tire só o do cadeado."],
+                  "explanation": "Isso! 3 × 4 = 12 pares ao todo, menos 1 proibido: 11.",
                   "previsao": 0,
                   "revisao": {
                     "errada": 3,
                     "falasLinhas": [
-                      "Esta está certa: cada linha da tabela tem 5 casas.",
-                      "Esta está certa: 2 linhas de 5 casas dão 10 pares.",
+                      "Esta está certa: cada linha da tabela tem 4 casas.",
+                      "Esta está certa: 3 linhas de 4 casas dão 12 pares.",
                       "Esta está certa: só a casa do cadeado é proibida.",
                       ""
                     ],
                     "certo": 1,
                     "falas": [
-                      "Somar conta as peças. Os pares são símbolo com moldura: 2 × 5.",
-                      "Isso! 10 pares ao todo, menos 1 proibido: 9.",
+                      "Somar conta as peças. Os pares são símbolo com moldura: 3 × 4.",
+                      "Isso! 3 × 4 = 12 pares ao todo, menos 1 proibido: 11.",
                       "O proibido não pode ser feito. Ele sai da conta."
                     ]
                   }
@@ -134,39 +133,39 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: conte todos os pares e retire só o proibido.",
+              "rever": "No vídeo: o complemento tira só os pares proibidos, cada um uma vez.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora 4 símbolos e 4 molduras. Um par é proibido. Faça a tabela.",
-                "hints": ["Conte a tabela toda e tire só o proibido."],
+                "prompt": "Agora 4 símbolos e 5 molduras. Um par é proibido. Faça a tabela.",
+                "hints": ["Conte a tabela toda e tire só o par do cadeado."],
                 "config": {
                   "mechanic": "aula_con_tabela",
                   "momento": 2,
                   "simbolos": ["estrela", "lua", "coracao", "gota"],
-                  "molduras": ["circulo", "quadrado", "triangulo", "losango"],
-                  "proibido": [2, 1],
+                  "molduras": ["circulo", "quadrado", "triangulo", "losango", "hexagono"],
+                  "proibido": [1, 4],
                   "contas": ["podem"],
                   "registro": [2],
                   "plano": ["Todos os pares", "Tirar o proibido", "Contar"],
                   "tema": "#0b7a3e",
                   "previsao": {
-                    "pergunta": "4 símbolos, 4 molduras, 1 proibido. Passa de 12?",
-                    "opcoes": ["Passa", "Não passa"]
+                    "pergunta": "4 símbolos, 5 molduras e um par proibido. Os permitidos chegam a 20?",
+                    "opcoes": ["Chegam", "Não chegam"]
                   },
                   "revisao": {
-                    "titulo": "Outra solução, para 4 símbolos e 4 molduras",
+                    "titulo": "Outra solução, para 4 símbolos e 5 molduras",
                     "linhas": [
-                      "4 símbolos com 4 molduras: 4 × 4 = 16 pares.",
-                      "O par proibido é o coração no quadrado.",
-                      "Tiro os pares com coração e com quadrado: 16 − 7.",
-                      "Resposta: 9 pares."
+                      "4 símbolos com 5 molduras: 4 × 5 = 20 pares.",
+                      "O par proibido é a lua no hexágono.",
+                      "Tiro os pares com lua e com hexágono: 20 − 8.",
+                      "Resposta: 12 pares."
                     ],
                     "pergunta": "O que está errado na linha 3?",
                     "itens": [
-                      "Só sai o par coração no quadrado: 16 − 1 = 15.",
-                      "Devia tirar só os 4 com coração: 16 − 4 = 12.",
-                      "Devia somar as peças: 4 + 4 = 8 pares."
+                      "Só sai o par lua no hexágono: 20 − 1 = 19.",
+                      "Devia tirar só os 5 com lua: 20 − 5 = 15.",
+                      "Devia somar as peças: 4 + 5 = 9 pares."
                     ]
                   }
                 },
@@ -174,35 +173,51 @@
                   "mechanic": "aula_con_tabela",
                   "lacunas": [
                     {
-                      "certo": 15,
+                      "certo": 19,
                       "erros": [
                         {
-                          "valor": 16,
-                          "fala": "16 é a tabela toda. Um par é proibido."
+                          "valor": 20,
+                          "fala": "Essa é a tabela toda. Um par é proibido."
+                        },
+                        {
+                          "valor": 9,
+                          "fala": "4 mais 5 conta as peças, não os pares."
                         },
                         {
                           "valor": 8,
-                          "fala": "4 mais 4 conta as peças, não os pares."
+                          "fala": "Somar as peças e tirar o proibido ainda conta peças. Os pares são as casas da tabela."
+                        },
+                        {
+                          "valor": 15,
+                          "fala": "Só sai a casa do cadeado, não a linha inteira da lua."
+                        },
+                        {
+                          "valor": 16,
+                          "fala": "Só sai a casa do cadeado, não a coluna inteira do hexágono."
+                        },
+                        {
+                          "valor": 12,
+                          "fala": "Só sai a casa do cadeado, não a linha e a coluna dela."
                         }
                       ],
                       "outro": "Conte os pares de cada linha e some."
                     }
                   ],
-                  "explanation": "Isso! 16 pares na tabela, menos o proibido: 15.",
-                  "previsao": 0,
+                  "explanation": "Isso! 4 × 5 = 20 pares na tabela, menos o proibido: 19.",
+                  "previsao": 1,
                   "revisao": {
                     "errada": 2,
                     "falasLinhas": [
-                      "Esta está certa: a tabela 4 por 4 tem 16 casas.",
+                      "Esta está certa: a tabela 4 por 5 tem 20 casas.",
                       "Esta está certa: é a casa do cadeado.",
                       "",
                       "A resposta vem do erro de antes. Procure onde ele começou."
                     ],
                     "certo": 0,
                     "falas": [
-                      "Isso! 16 pares na tabela, menos o proibido: 15.",
-                      "O coração em outra moldura é permitido. Só um par é proibido.",
-                      "Somar conta as peças. Os pares são as 16 casas da tabela."
+                      "Isso! 4 × 5 = 20 pares na tabela, menos o proibido: 19.",
+                      "A lua em outra moldura é permitida. Só um par é proibido.",
+                      "Somar conta as peças. Os pares são as 20 casas da tabela."
                     ]
                   }
                 }
@@ -214,14 +229,14 @@
     },
     {
       "key": "video-4-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 04-contagem-casos.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Revisão com critério: tirar o proibido, e só ele\n\nFala integral e direção visual no roteiro 04-contagem-casos.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar contagem em etapas e por casos, conferindo condições e resultado.",
+      "title": "A camiseta da formatura",
+      "objective": "Contar os pares de uma tabela pelo princípio multiplicativo, tirar só os pares proibidos, cada um uma vez, e comparar o complemento com a contagem por casos, dizendo quando cada um é mais curto.",
       "intent": "explanation",
       "blockKeys": ["video-4-ideia"],
       "workspaceKey": null,
@@ -234,8 +249,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Multiplicar possibilidades",
-      "objective": "Explicar e aplicar contagem em etapas e por casos, conferindo condições e resultado.",
+      "title": "Complemento ou casos",
+      "objective": "Contar os pares de uma tabela pelo princípio multiplicativo, tirar só os pares proibidos, cada um uma vez, e comparar o complemento com a contagem por casos, dizendo quando cada um é mais curto.",
       "intent": "explanation",
       "blockKeys": ["video-4-ideia-1"],
       "workspaceKey": null,
@@ -247,65 +262,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Separar em casos",
-      "objective": "Explicar e aplicar contagem em etapas e por casos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-4-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-4-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Arranjos e ordem",
-      "objective": "Explicar e aplicar contagem em etapas e por casos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-4-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-4-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Escolher sem ordem",
-      "objective": "Explicar e aplicar contagem em etapas e por casos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-4-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-4-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Contagem para argumentar",
-      "objective": "Explicar e aplicar contagem em etapas e por casos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-4-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-4-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar contagem em etapas e por casos, conferindo condições e resultado.",
+      "objective": "Contar os pares de uma tabela pelo princípio multiplicativo, tirar só os pares proibidos, cada um uma vez, e comparar o complemento com a contagem por casos, dizendo quando cada um é mais curto.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -318,8 +277,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar contagem em etapas e por casos, conferindo condições e resultado.",
+      "title": "Revisão com critério: tirar o proibido, e só ele",
+      "objective": "Contar os pares de uma tabela pelo princípio multiplicativo, tirar só os pares proibidos, cada um uma vez, e comparar o complemento com a contagem por casos, dizendo quando cada um é mais curto.",
       "intent": "explanation",
       "blockKeys": ["video-4-conferir"],
       "workspaceKey": null,
@@ -331,5 +290,11 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": [
+    "verificacao",
+    "video-4-ideia-2",
+    "video-4-ideia-3",
+    "video-4-ideia-4",
+    "video-4-ideia-5"
+  ]
 }

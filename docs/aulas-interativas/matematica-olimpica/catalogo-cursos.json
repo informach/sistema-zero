@@ -12,7 +12,7 @@
     "slug": "matematica-olimpica-faisca",
     "estado": "autoria-local",
     "pasta": "docs/aulas-interativas/faisca/matematica-olimpica",
-    "apresentador": "Helena, desenhada em flat 2D e com a voz do ElevenLabs; Dedé e Debinha atuam sem voz própria.",
+    "apresentador": "Helena, desenhada em flat 2D e com a voz do ElevenLabs; Dedé, Debinha e o Zappy dizem frases curtas com a própria voz.",
     "didaticaDoPerfil": {
       "entrada": "Explorar uma coleção ou peça familiar. Observar quantidade, compreensão oral e modo de apontar antes de usar o registro numérico.",
       "modelo": "Demonstrar uma ação e deixar o efeito visível. Relacionar a palavra falada ao objeto; não exigir que leia o comando.",
@@ -108,7 +108,7 @@
     "slug": "matematica-olimpica-arquiteto",
     "estado": "autoria-local",
     "pasta": "docs/aulas-interativas/arquiteto/matematica-olimpica",
-    "apresentador": "A definir pela direção: Helena ou Júlio. Avatar em vídeo; nenhuma voz foi atribuída.",
+    "apresentador": "Helena, desenhada em flat 2D e com a voz do ElevenLabs; Dedé e Debinha atuam sem voz própria.",
     "didaticaDoPerfil": {
       "entrada": "Diagnosticar cálculo, leitura da notação e relação matemática separadamente. Uma iniciação deve manter contexto juvenil.",
       "modelo": "Conectar exemplo, representação visual e expressão. Comparar métodos pelo que cada um torna visível e pelas condições de validade.",
@@ -117,7 +117,7 @@
       "evidencia": "Argumento verificável, contraexemplo quando cabível e revisão de uma solução. Não inferir transferência a outros domínios de um único acerto."
     },
     "aulas": 38,
-    "partes": 186
+    "partes": 98
   },
   {
     "nome": "Visionário",

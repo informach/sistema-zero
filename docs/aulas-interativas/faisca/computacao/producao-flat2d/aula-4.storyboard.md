@@ -26,18 +26,21 @@ Duração estimada: 52 s (pela fala) · Elenco: Helena · Cenário: `jardim-tabu
 
 ## Clipe computacao-faisca-a04-p02 · A flor mais distante
 
-Duração estimada: 51 s (pela fala) · Elenco: Helena · Cenário: `jardim-tabuleiro-superior`
+Duração estimada: 56 s (pela fala) · Elenco: Helena, Zappy · Cenário: `jardim-tabuleiro-superior`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “A borboleta também quer uma flor,” | superior | Tabuleiro espelhado: borboleta embaixo à direita, flor em cima à esquerda. | Helena no canto, fora do tabuleiro | flor | situar |
-| 2 | “Sabe quando você vai ao parque” | superior | Corte para um mapa desenhado: casa à esquerda, parque com balanço à direita, praça em cima e padaria embaixo. | Helena pequena no canto | mapa | analogia |
-| 3 | “Dá para passar pela praça ou pela padaria,” | superior | Um caminho se desenha pela praça; depois outro pela padaria; os dois terminam no mesmo balanço e continuam à vista. | Helena aponta o balanço no fim | mapa | comparar caminhos |
-| 4 | “tem mais de um caminho até a flor.” | superior | Fusão de volta ao tabuleiro da borboleta, sem trajetos. | Helena aponta o tabuleiro | borboleta e flor | transferir a ideia |
-| 5 | “Olhe bem a ponta das setas,” | detalhe | Seta para cima e seta para o outro lado aparecem fora do tabuleiro; a ponta da segunda recebe um contorno. | Helena estende o braço para o outro lado | tabuleiro | ler o símbolo |
-| 6 | “Com o dedo, faça no ar um caminho até a flor.” | superior | Nenhum trajeto aparece. **Pausa de 3 s.** | Helena `escuta` | tudo | planejar |
-| 7 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano, com o tabuleiro ao fundo. | Helena `apresentar` para a câmera | tabuleiro | passar a vez |
+| 2 | “Será que só tem um caminho até lá?” | superior | O Zappy aparece no canto, fora do tabuleiro, e fala; nenhum caminho é desenhado. | Zappy fala e olha para a flor; Helena escuta | tabuleiro | pergunta curta do Zappy |
+| 3 | “Sabe quando você vai ao parque” | superior | Corte para um mapa desenhado: casa à esquerda, parque com balanço à direita, praça em cima e padaria embaixo. | Helena pequena no canto | mapa | analogia |
+| 4 | “Dá para passar pela praça ou pela padaria,” | superior | Um caminho se desenha pela praça; depois outro pela padaria; os dois terminam no mesmo balanço e continuam à vista. | Helena aponta o balanço no fim | mapa | comparar caminhos |
+| 5 | “tem mais de um caminho até a flor.” | superior | Fusão de volta ao tabuleiro da borboleta, sem trajetos. | Helena aponta o tabuleiro | borboleta e flor | transferir a ideia |
+| 6 | “Olhe bem a ponta das setas,” | detalhe | Seta para cima e seta para o outro lado aparecem fora do tabuleiro; a ponta da segunda recebe um contorno. | Helena estende o braço para o outro lado | tabuleiro | ler o símbolo |
+| 7 | “Com o dedo, faça no ar um caminho até a flor.” | superior | Nenhum trajeto aparece. **Pausa de 3 s.** | Helena `escuta` | tudo | planejar |
+| 8 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano, com o tabuleiro ao fundo. | Helena `apresentar` para a câmera | tabuleiro | passar a vez |
+
+**Voz do Zappy:** “Será que só tem um caminho até lá?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Termina em:** tabuleiro com a borboleta embaixo à direita e a flor em cima à esquerda, sem trajeto; as duas setas fora do tabuleiro; Helena convidando.
 
-**Acervo usado:** `helena`; cenário `jardim-tabuleiro-superior`; objetos `tabuleiro-2x3`, `borboleta-vista-de-cima`, `flor-vista-de-cima`, `mapa-do-parque`, `balanco`, `seta-outro-lado`, `seta-cima`.
+**Acervo usado:** `helena`, `zappy`; cenário `jardim-tabuleiro-superior`; objetos `tabuleiro-2x3`, `borboleta-vista-de-cima`, `flor-vista-de-cima`, `mapa-do-parque`, `balanco`, `seta-outro-lado`, `seta-cima`.

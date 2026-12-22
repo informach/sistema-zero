@@ -1,0 +1,188 @@
+"""Confere a produção flat 2D da Matemática do Arquiteto contra os roteiros (só biblioteca padrão e o checar da fonte:
+o jogo vem dos manifestos, sem precisar do bun).
+
+    python docs/aulas-interativas/arquiteto/matematica-olimpica/producao-flat2d/conferir.py
+
+1. Os roteiros têm 98 clipes (3 nas aulas 1 a 22, 2 nas aulas 23 a 38), todos no cenas.json, e só eles.
+2. Toda âncora do cenas.json (planos e eventos) e do storyboard existe literalmente na fala do clipe.
+3. A fala de cada roteiro é igual ao .elevenlabs.txt (partes separadas por [long pause]), com uma tag de voz
+   no começo de cada parte, e igual à fala montada da fonte (`arquiteto_video/`).
+4. Cada [short pause] da fala tem uma pausa de participação marcada (pausaS), e o último momento de cada
+   clipe é uma pausa: o vídeo termina com a vez de quem assiste.
+5. Cada citação do Na tela existe na fala da parte.
+6. A fonte passa no `arquiteto_video/checar.py` com o jogo dos manifestos: convites, pausas, vocabulário,
+   acervo, fala sem algarismos nem travessão, nenhuma resposta do Faça você dita, duas estratégias comparadas,
+   o plano do jogo no cartão do plano, a solução em linhas revisada e o Rever (o mesmo da fonte) citando frases dos vídeos que vêm antes do
+   jogo, sem a resposta.
+7. Elenco só Helena, Dedé e Debinha na versão Arquiteto (o Zappy não entra no vídeo), e Dedé ou Debinha em todo
+   clipe.
+8. Os manifestos aposentam os vídeos 3 a 6 antigos das aulas 1 a 22 (retireBlockKeys) sem tê-los nos blocos,
+   e cada aula tem as seções na ordem certa.
+9. Os storyboards, o cenas.json e o README estão em dia com storyboards.py.
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+PASTA = Path(__file__).resolve().parent
+CURSO = PASTA.parent
+sys.path.insert(0, str(PASTA))
+import storyboards  # noqa: E402
+from arquiteto_video import ARQUITETO_VIDEO, aposentados, chaves, montar  # noqa: E402
+from arquiteto_video import checar  # noqa: E402
+
+CLIPES = sum(len(chaves(n)) for n in range(1, 39))
+erros = []
+
+
+def erro(msg):
+    erros.append(msg)
+
+
+def ler_roteiros():
+    """{clipe: {'aula': n, 'fala': texto com tags, 'natela': texto}} e a fala por aula, na ordem."""
+    clipes, por_aula = {}, {}
+    for roteiro in sorted((CURSO / 'aulas').glob('*.roteiro.md')):
+        n = int(roteiro.name[:2])
+        texto = roteiro.read_text(encoding='utf-8')
+        partes = re.findall(r'\*\*Clipe:\*\* `([^`]+)`\s+\*\*Na tela:\*\* (.*?)\n\s*\*\*Fala para ElevenLabs:\*\*\s*```text\n(.*?)\n```', texto, re.S)
+        esperado = [f'video-{n}-{k}' for k in chaves(n)]
+        if [p[0] for p in partes] != esperado:
+            erro(f'{roteiro.name}: esperava os clipes {esperado}, achei {[p[0] for p in partes]}')
+        por_aula[n] = (roteiro, [])
+        for clipe, natela, fala in partes:
+            clipes[clipe] = dict(aula=n, fala=fala.strip(), natela=natela.strip())
+            por_aula[n][1].append(fala.strip())
+    return clipes, por_aula
+
+
+def main():
+    clipes, por_aula = ler_roteiros()
+    cenas = json.loads((PASTA / 'cenas.json').read_text(encoding='utf-8'))
+    por_clipe = {c['clipe']: c for c in cenas['clipes']}
+
+    # 1. clipes
+    if len(clipes) != CLIPES:
+        erro(f'esperava {CLIPES} clipes nos roteiros, achei {len(clipes)}')
+    for chave in clipes:
+        if chave not in por_clipe:
+            erro(f'{chave}: está no roteiro e falta no cenas.json')
+    for chave in por_clipe:
+        if chave not in clipes:
+            erro(f'{chave}: está no cenas.json e não existe nos roteiros')
+
+    # 3. fala do roteiro = .elevenlabs.txt = fonte
+    for n, (roteiro, falas) in por_aula.items():
+        voz = roteiro.with_name(roteiro.name.replace('.roteiro.md', '.elevenlabs.txt')).read_text(encoding='utf-8')
+        if voz != '\n\n[long pause]\n\n'.join(falas) + '\n':
+            erro(f'{roteiro.name}: a fala do roteiro não é igual ao .elevenlabs.txt')
+        for linha in voz.splitlines():
+            if linha.strip() and not linha.lstrip().startswith('['):
+                erro(f'{roteiro.name}: linha do .elevenlabs.txt sem tag de voz no começo: {linha[:60]}')
+        for fala, c in zip(falas, ARQUITETO_VIDEO[n]['clipes']):
+            fonte, _ = montar(c)
+            if re.sub(r'\s+', ' ', fonte).strip() != fala:
+                erro(f'{roteiro.name}: a fala de "{c["titulo"]}" não é a da fonte (rode gerar_conteudo.py --faixa arquiteto)')
+
+    pausas_no_md = 0
+    for chave, rot in clipes.items():
+        fala = rot['fala']
+        c = por_clipe.get(chave)
+        # 5. Na tela
+        citacoes = re.findall(r'No "([^"]+)"', rot['natela'])
+        if len(citacoes) < 4:
+            erro(f'{chave}: o Na tela tem menos de 4 momentos')
+        for citacao in citacoes:
+            if citacao not in fala:
+                erro(f'{chave}: o Na tela cita "{citacao}", que não está na fala')
+        if not c:
+            continue
+        # 2. âncoras literais
+        for item in c['planos'] + c['eventos']:
+            if item['ancora'] not in fala:
+                erro(f'{chave}: âncora "{item["ancora"]}" não está na fala')
+        # 4. pausas
+        curtas = fala.count('[short pause]')
+        com_pausa = []
+        for e in c['eventos']:
+            if e.get('pausaS') and e['ancora'] not in com_pausa:
+                com_pausa.append(e['ancora'])
+        if curtas != len(com_pausa) or curtas < 2:
+            erro(f'{chave}: {curtas} [short pause] na fala e {len(com_pausa)} pausas de participação no cenas.json (mínimo 2)')
+        for ancora in com_pausa:
+            depois = fala[fala.index(ancora) + len(ancora):]
+            if '[short pause]' not in depois:
+                erro(f'{chave}: a pausa marcada em "{ancora}" não tem [short pause] depois dela')
+        ultima = c['eventos'][-1]['ancora'] if c['eventos'] else None
+        if ultima not in com_pausa:
+            erro(f'{chave}: o último momento não é uma pausa de participação')
+        if not c.get('terminaEm'):
+            erro(f'{chave}: sem terminaEm')
+        # 7. elenco
+        for e in c['elenco']:
+            if e not in storyboards.ELENCO:
+                erro(f'{chave}: elenco fora do curso ({e})')
+        if not {'dede-arquiteto', 'debinha-arquiteto'} & set(c['elenco']):
+            erro(f'{chave}: sem Dedé nem Debinha no elenco')
+        if re.search(r'Zappy', fala):
+            erro(f'{chave}: o Zappy não fala nem é citado no vídeo')
+        for e in c['eventos']:
+            if e.get('alvo') in ('dede-arquiteto', 'debinha-arquiteto') and e['alvo'] not in c['elenco']:
+                erro(f'{chave}: {e["alvo"]} atua sem estar no elenco')
+
+    # 2b. âncoras do storyboard
+    for md in sorted(PASTA.glob('aula-*.storyboard.md')):
+        atual = None
+        for linha in md.read_text(encoding='utf-8').splitlines():
+            m = re.match(r'## Clipe (\S+)', linha)
+            if m:
+                atual = m.group(1)
+                continue
+            m = re.match(r'\| \d+ \| “(.*?)” \|', linha)
+            if m and atual:
+                pausas_no_md += 'pausa de' in linha
+                if m.group(1) not in clipes.get(atual, {}).get('fala', ''):
+                    erro(f'{md.name}/{atual}: âncora "{m.group(1)}" não está na fala')
+
+    # 6. a fonte contra o jogo dos manifestos e 8. aposentadorias e ordem das seções
+    jogo = {}
+    for n, (roteiro, _) in por_aula.items():
+        manifesto = json.loads(roteiro.with_name(roteiro.name.replace('.roteiro.md', '.manifesto.json')).read_text(encoding='utf-8'))
+        momentos = next(b['content']['activity'] for b in manifesto['blocks'] if b['key'] == 'faca-voce')['momentos']
+        jogo[n] = [dict(prompt=m['interaction']['prompt'], config=m['interaction']['config'], solution=m['interaction']['solution'], rever=m['rever']) for m in momentos]
+        blocos = {b['key'] for b in manifesto['blocks']}
+        for chave in aposentados(n):
+            if chave not in manifesto.get('retireBlockKeys', []):
+                erro(f'{roteiro.name}: {chave} não está no retireBlockKeys')
+            if chave in blocos:
+                erro(f'{roteiro.name}: {chave} aposentado e ainda nos blocos')
+        secoes = [s['key'] for s in manifesto['sections']]
+        esperado = ['ideia', 'ideia-1', 'faca-voce', 'conferir'] if n <= 22 else ['ideia', 'aplicar', 'faca-voce']
+        if secoes != esperado:
+            erro(f'{roteiro.name}: seções {secoes}, esperava {esperado}')
+    problemas, _ = checar.conferir(sorted(jogo), jogo)
+    erros.extend(problemas)
+
+    # 9. em dia com a fonte
+    for nome, texto in storyboards.montar_arquivos().items():
+        alvo = PASTA / nome
+        if not alvo.exists():
+            erro(f'{nome}: ausente (rode storyboards.py)')
+            continue
+        atual = alvo.read_text(encoding='utf-8')
+        if (json.loads(atual) != json.loads(texto)) if nome.endswith('.json') else (atual != texto):
+            erro(f'{nome}: fora da fonte (rode storyboards.py)')
+
+    total_pausas = sum(1 for c in cenas['clipes'] for e in c['eventos'] if e.get('pausaS') and e.get('alvo') == 'helena')
+    if erros:
+        print('\n'.join(erros))
+        print(f'{len(erros)} problema(s).')
+        sys.exit(1)
+    print(json.dumps(dict(clipes=len(clipes), ancoras=sum(len(c['planos']) + len(c['eventos']) for c in cenas['clipes']),
+                          pausasDeParticipacao=total_pausas, linhasDeStoryboardComPausa=pausas_no_md,
+                          segundosEstimados=sum(c['duracaoEstimadaS'] for c in cenas['clipes'])), ensure_ascii=False))
+
+
+if __name__ == '__main__':
+    main()

@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-27-ideia",
-      "plannedVideo": "Título: Conjuntos que se sobrepõem\n\nFala integral e direção visual no roteiro 27-conjuntos.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Praia ou serra\n\nFala integral e direção visual no roteiro 27-conjuntos.roteiro.md, Parte 1."
     },
     {
       "key": "video-27-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 27-conjuntos.roteiro.md, Parte 2."
+      "plannedVideo": "Título: O meio grande\n\nFala integral e direção visual no roteiro 27-conjuntos.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,38 +26,38 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: some e retire a interseção: 13 mais 11 menos 3 é igual a 21.",
+              "rever": "No vídeo: quem aceita os dois fica no meio, dentro dos dois aros.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "13 usam A, 11 usam B e 3 usam os dois. Onde ficam os 3? Toque na região.",
+                "prompt": "34 usam A, 27 usam B e 8 usam os dois. Onde ficam os 8? Toque na região.",
                 "hints": ["Quem usa os dois fica dentro dos dois aros: no meio."],
                 "config": {
                   "mechanic": "aula_con_aros",
                   "momento": 1,
-                  "a": 13,
-                  "b": 11,
-                  "ab": 3,
-                  "lacunas": [2, 1, 2],
+                  "a": 34,
+                  "b": 27,
+                  "ab": 8,
+                  "lacunas": [2, 2, 2],
                   "plano": ["Os dois juntos", "Só A e só B", "Todos"],
                   "tema": "#8a5a00",
                   "previsao": {
-                    "pergunta": "Quem usa pelo menos um: dá 13 + 11 = 24?",
-                    "opcoes": ["Dá 24", "Dá menos"]
+                    "pergunta": "Quem usa pelo menos um: dá 34 + 27 = 61?",
+                    "opcoes": ["Dá 61", "Dá menos"]
                   },
                   "revisao": {
-                    "titulo": "A solução de um colega para 13, 11 e 3",
+                    "titulo": "A solução de um colega para 34, 27 e 8",
                     "linhas": [
-                      "13 usam A, 11 usam B e 3 usam os dois.",
-                      "Pelo menos um: 13 + 11 = 24.",
-                      "Confiro: 24 é mais que 13 e mais que 11.",
-                      "Resposta: 24 usam pelo menos um."
+                      "34 usam A, 27 usam B e 8 usam os dois.",
+                      "Pelo menos um: 34 + 27 = 61.",
+                      "Confiro: 61 é mais que 34 e mais que 27.",
+                      "Resposta: 61 usam pelo menos um."
                     ],
                     "pergunta": "Como fica a linha 2 certa?",
                     "itens": [
-                      "Pelo menos um: 13 + 11 + 3 = 27.",
-                      "Pelo menos um: 13 − 3 = 10.",
-                      "Os 3 do meio estão no 13 e no 11: 13 + 11 − 3 = 21."
+                      "Pelo menos um: 34 + 27 + 8 = 69.",
+                      "Pelo menos um: 34 − 8 = 26.",
+                      "Os 8 do meio estão no 34 e no 27: 34 + 27 − 8 = 53."
                     ]
                   }
                 },
@@ -65,55 +65,59 @@
                   "mechanic": "aula_con_aros",
                   "registro": [
                     {
-                      "certo": 10,
+                      "certo": 26,
                       "erros": [
                         {
-                          "valor": 13,
-                          "fala": "13 conta também os 3 do meio. Só A é sem eles."
+                          "valor": 34,
+                          "fala": "34 conta também os 8 do meio. Só A é sem eles."
                         }
                       ],
-                      "outro": "Confira: 13 usam A; tire os 3 que estão no meio."
+                      "outro": "Confira: 34 usam A; tire os 8 que estão no meio."
                     },
                     {
-                      "certo": 8,
+                      "certo": 19,
                       "erros": [
                         {
-                          "valor": 11,
-                          "fala": "11 conta também os 3 do meio. Só B é sem eles."
+                          "valor": 27,
+                          "fala": "27 conta também os 8 do meio. Só B é sem eles."
                         }
                       ],
-                      "outro": "Confira: 11 usam B; tire os 3 que estão no meio."
+                      "outro": "Confira: 27 usam B; tire os 8 que estão no meio."
                     },
                     {
-                      "certo": 21,
+                      "certo": 53,
                       "erros": [
                         {
-                          "valor": 24,
-                          "fala": "Os 3 do meio foram contados duas vezes."
+                          "valor": 61,
+                          "fala": "Os 8 do meio foram contados duas vezes."
                         },
                         {
-                          "valor": 18,
-                          "fala": "Faltou o meio: os 3 que usam os dois."
+                          "valor": 45,
+                          "fala": "Faltou o meio: os 8 que usam os dois."
+                        },
+                        {
+                          "valor": 37,
+                          "fala": "Tirou o meio duas vezes: o meio conta uma vez."
                         }
                       ],
-                      "outro": "Some as três regiões: 10, 3 e 8."
+                      "outro": "Some as três regiões: 26, 8 e 19."
                     }
                   ],
-                  "explanation": "Isso! 10 + 3 + 8 = 21. Os 3 do meio contam uma vez só.",
+                  "explanation": "Isso! 26 + 8 + 19 = 53. Os 8 do meio contam uma vez só.",
                   "previsao": 1,
                   "revisao": {
                     "errada": 1,
                     "falasLinhas": [
                       "Esta está certa: são os dados do problema.",
                       "",
-                      "Comparar não confere a conta. O 24 vem do erro de antes: procure.",
+                      "Comparar não confere a conta. O 61 vem do erro de antes: procure.",
                       "A resposta vem do erro de antes. Procure onde ele começou."
                     ],
                     "certo": 2,
                     "falas": [
-                      "Somar o meio de novo piora: os 3 já estão dentro do 13 e do 11.",
-                      "10 é só A. Faltam o meio e só B.",
-                      "Isso! 10 + 3 + 8 = 21. Os 3 do meio contam uma vez só."
+                      "Somar o meio de novo piora: os 8 já estão dentro do 34 e do 27.",
+                      "26 é só A. Faltam o meio e só B.",
+                      "Isso! 26 + 8 + 19 = 53. Os 8 do meio contam uma vez só."
                     ]
                   }
                 }
@@ -122,38 +126,38 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: o desenho precisa distinguir só A, A e B, e só B.",
+              "rever": "No vídeo: só sensor e só motor já estão sem o meio, então o meio entra somando, uma vez.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora: 15 usam A, 12 usam B e 5 usam os dois. Quantos usam pelo menos um?",
-                "hints": ["Ponha o 5 no meio. Depois pense em só A e só B."],
+                "prompt": "Agora: 40 usam A, 33 usam B e 17 usam os dois. Quantos usam pelo menos um?",
+                "hints": ["Ponha o 17 no meio. Depois pense em só A e só B."],
                 "config": {
                   "mechanic": "aula_con_aros",
                   "momento": 2,
-                  "a": 15,
-                  "b": 12,
-                  "ab": 5,
+                  "a": 40,
+                  "b": 33,
+                  "ab": 17,
                   "lacunas": [2],
                   "plano": ["Os dois juntos", "Só A e só B", "Todos"],
                   "tema": "#8a5a00",
                   "previsao": {
-                    "pergunta": "Agora 15, 12 e 5 nos dois. O total passa de 27?",
+                    "pergunta": "Agora 40, 33 e 17 nos dois. O total passa de 50?",
                     "opcoes": ["Passa", "Não passa"]
                   },
                   "revisao": {
-                    "titulo": "Outra solução, para 15, 12 e 5",
+                    "titulo": "Outra solução, para 40, 33 e 17",
                     "linhas": [
-                      "15 usam A, 12 usam B e 5 usam os dois.",
-                      "Só A: 15 − 5 = 10. Só B: 12 − 5 = 7.",
-                      "A regra é sempre tirar o meio: 10 + 7 − 5 = 12.",
-                      "Resposta: 12 usam pelo menos um."
+                      "40 usam A, 33 usam B e 17 usam os dois.",
+                      "Só A: 40 − 17 = 23. Só B: 33 − 17 = 16.",
+                      "A regra é sempre tirar o meio: 23 + 16 − 17 = 22.",
+                      "Resposta: 22 usam pelo menos um."
                     ],
                     "pergunta": "O que está errado na linha 3?",
                     "itens": [
-                      "Só A e só B já não têm o meio: some o meio uma vez, 10 + 5 + 7 = 22.",
-                      "Tirar o meio mais uma vez: 10 + 7 − 5 − 5 = 7.",
-                      "Faltou só somar 15 + 12 = 27."
+                      "Só A e só B já não têm o meio: some o meio uma vez, 23 + 17 + 16 = 56.",
+                      "Tirar o meio mais uma vez: 23 + 16 − 17 − 17 = 5.",
+                      "Faltou só somar 40 + 33 = 73."
                     ]
                   }
                 },
@@ -161,35 +165,39 @@
                   "mechanic": "aula_con_aros",
                   "registro": [
                     {
-                      "certo": 22,
+                      "certo": 56,
                       "erros": [
                         {
-                          "valor": 27,
-                          "fala": "Os 5 do meio foram contados duas vezes."
+                          "valor": 73,
+                          "fala": "Os 17 do meio foram contados duas vezes."
                         },
                         {
-                          "valor": 17,
+                          "valor": 39,
                           "fala": "Tirou o meio duas vezes."
+                        },
+                        {
+                          "valor": 90,
+                          "fala": "Somar o meio de novo piora: os 17 já estão no 40 e no 33."
                         }
                       ],
                       "outro": "Conte cada região uma vez: só A, o meio e só B."
                     }
                   ],
-                  "explanation": "Isso! 10 + 5 + 7 = 22. O meio conta uma vez só.",
-                  "previsao": 1,
+                  "explanation": "Isso! 23 + 17 + 16 = 56. O meio conta uma vez só.",
+                  "previsao": 0,
                   "revisao": {
                     "errada": 2,
                     "falasLinhas": [
                       "Esta está certa: são os dados do problema.",
-                      "Esta está certa: só A e só B já estão sem os 5 do meio.",
+                      "Esta está certa: só A e só B já estão sem os 17 do meio.",
                       "",
                       "A resposta vem do erro de antes. Procure onde ele começou."
                     ],
                     "certo": 0,
                     "falas": [
-                      "Isso! 10 + 5 + 7 = 22. O meio conta uma vez só.",
+                      "Isso! 23 + 17 + 16 = 56. O meio conta uma vez só.",
                       "Tirar de novo piora. Só A e só B já estão sem o meio.",
-                      "Em 27, os 5 do meio contam duas vezes."
+                      "Em 73, os 17 do meio contam duas vezes."
                     ]
                   }
                 }
@@ -203,8 +211,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Conjuntos que se sobrepõem",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Praia ou serra",
+      "objective": "Contar quem está em pelo menos um de dois grupos pondo no meio dos aros quem está nos dois, separar só A e só B, e explicar por que a soma dos dois grupos conta o meio duas vezes.",
       "intent": "explanation",
       "blockKeys": ["video-27-ideia"],
       "workspaceKey": null,
@@ -217,8 +225,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "O meio grande",
+      "objective": "Contar quem está em pelo menos um de dois grupos pondo no meio dos aros quem está nos dois, separar só A e só B, e explicar por que a soma dos dois grupos conta o meio duas vezes.",
       "intent": "explanation",
       "blockKeys": ["video-27-aplicar"],
       "workspaceKey": null,
@@ -232,7 +240,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Contar quem está em pelo menos um de dois grupos pondo no meio dos aros quem está nos dois, separar só A e só B, e explicar por que a soma dos dois grupos conta o meio duas vezes.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

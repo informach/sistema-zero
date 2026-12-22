@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Comparar o que realmente se compra\n\nComparar quantidades equivalentes, preço por unidade e custo completo.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a03-p01"
+      "plannedVideo": "Título: Comparar o que realmente se compra\n\nComparar ofertas pelo preço por unidade e pelo total da mesma quantidade, com a entrega somada uma vez por pedido.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a03-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Quanto falta e em quanto tempo?\n\nRelacionar valor inicial, objetivo, aporte e prazo sem confundir poupar e obter rendimento.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a03-p02"
+      "plannedVideo": "Título: Quanto falta e em quanto tempo?\n\nCalcular quanto falta para uma meta, conferir o saldo aporte a aporte para achar o prazo e reconhecer o efeito de um aporte menor nos saldos seguintes.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a03-p02"
     },
     {
       "key": "faca-voce",
@@ -32,9 +32,9 @@
                 "kind": "faisca_game",
                 "prompt": "Compare pedidos de 48 unidades.",
                 "hints": [
-                  "Faça quatro pacotes de A e seis de B. Some o frete uma vez.",
-                  "Compare a diferença entre os custos sem frete com a entrega de A.",
-                  "Para A vencer, o frete precisa deixar o custo total abaixo do de B. Empate não basta."
+                  "Quantos pacotes de cada loja fazem 48 camisetas? Veja como cada loja cobra a entrega.",
+                  "Com o frete novo, monte de novo o total de A e compare com o de B.",
+                  "Releia a pergunta: ela pede o empate ou que A fique mais barata?"
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
@@ -72,9 +72,9 @@
                   "fim": 0,
                   "previsao": 1,
                   "revisao": 2,
-                  "variacao": "Teste a mudança. Compare a diferença entre os custos sem frete com a entrega de A.",
-                  "ajuste": "Confira o quadro. Faça quatro pacotes de A e seis de B. Some o frete uma vez.",
-                  "tente": "Para A vencer, o frete precisa deixar o custo total abaixo do de B. Empate não basta.",
+                  "variacao": "Teste a mudança. Com o frete novo, monte de novo o total de A e compare com o de B.",
+                  "ajuste": "Confira o quadro. Quantos pacotes de cada loja fazem 48 camisetas? Veja como cada loja cobra a entrega.",
+                  "tente": "Releia a pergunta: ela pede o empate ou que A fique mais barata?",
                   "explanation": "A parte dos produtos em A custa R$ 384 e em B, R$ 408. A diferença é R$ 24. Com esse frete há empate. Abaixo dele A vence."
                 }
               }
@@ -88,9 +88,9 @@
                 "kind": "faisca_game",
                 "prompt": "Teste o último mês e o anterior.",
                 "hints": [
-                  "Some ao saldo inicial cinco depósitos e depois mais um.",
-                  "A diferença de R$ 20 ocorre uma vez. Confira o saldo do sexto mês.",
-                  "Compare o saldo do sexto mês com a meta. A equipe recebe juros?"
+                  "Comece pelo que falta. Depois acompanhe o saldo depósito a depósito.",
+                  "O depósito menor muda só aquele mês ou também os saldos seguintes?",
+                  "Que dado do quadro mostra se a meta foi atingida no sexto mês?"
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
@@ -132,9 +132,9 @@
                   "fim": 2,
                   "previsao": 1,
                   "revisao": 0,
-                  "variacao": "Teste a mudança. A diferença de R$ 20 ocorre uma vez. Confira o saldo do sexto mês.",
-                  "ajuste": "Confira o quadro. Some ao saldo inicial cinco depósitos e depois mais um.",
-                  "tente": "Compare o saldo do sexto mês com a meta. A equipe recebe juros?",
+                  "variacao": "Teste a mudança. O depósito menor muda só aquele mês ou também os saldos seguintes?",
+                  "ajuste": "Confira o quadro. Comece pelo que falta. Depois acompanhe o saldo depósito a depósito.",
+                  "tente": "Que dado do quadro mostra se a meta foi atingida no sexto mês?",
                   "explanation": "Antes, o sexto depósito levava a R$ 505. Com o aporte menor, são R$ 485, e o sétimo eleva o total a R$ 545. Não houve juros."
                 }
               }
@@ -148,7 +148,7 @@
     {
       "key": "parte-1",
       "title": "Comparar o que realmente se compra",
-      "objective": "Comparar quantidades equivalentes, preço por unidade e custo completo.",
+      "objective": "Comparar ofertas pelo preço por unidade e pelo total da mesma quantidade, com a entrega somada uma vez por pedido.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -162,7 +162,7 @@
     {
       "key": "parte-2",
       "title": "Quanto falta e em quanto tempo?",
-      "objective": "Relacionar valor inicial, objetivo, aporte e prazo sem confundir poupar e obter rendimento.",
+      "objective": "Calcular quanto falta para uma meta, conferir o saldo aporte a aporte para achar o prazo e reconhecer o efeito de um aporte menor nos saldos seguintes.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

@@ -282,7 +282,13 @@ function Activity({
         {faisca ? <Hand size={14} aria-hidden /> : <Gamepad2 size={14} aria-hidden />}
         {faisca ? 'Faça você' : 'Jogue'}
       </p>
-      <h3 id={`${id}-title`} className="sz-display font-semibold text-xl">
+      {/* "Faça você" já está no chip: o título igual fica só para o leitor de tela. */}
+      <h3
+        id={`${id}-title`}
+        className={
+          faisca && content.title === 'Faça você' ? 'sr-only' : 'sz-display font-semibold text-xl'
+        }
+      >
         {content.title}
       </h3>
       {a.type !== 'project-play' &&

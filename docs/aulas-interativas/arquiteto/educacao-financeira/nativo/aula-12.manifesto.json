@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Emprestar e ser sócio são papéis diferentes\n\nReconhecer participação societária, oscilação, dividendos e retorno total sem prometer ganhos.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a12-p01"
+      "plannedVideo": "Título: Emprestar e ser sócio são papéis diferentes\n\nReconhecer a ação como participação sujeita a oscilação e calcular o resultado só com o dinheiro que passou de mão: compra, venda, dividendos e custos.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a12-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Bolsa, índices e diferentes fundos\n\nDistinguir bolsa e índice e reconhecer FII, Fiagro, ETF e BDR por suas características.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a12-p02"
+      "plannedVideo": "Título: Bolsa, índices e diferentes fundos\n\nDistinguir a bolsa, lugar de negociação, do índice, que resume um grupo de ações, passar cada mudança para reais antes de juntar porcentagens e reconhecer o ETF e o FII como fundos.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a12-p02"
     },
     {
       "key": "faca-voce",
@@ -32,9 +32,9 @@
                 "kind": "faisca_game",
                 "prompt": "Registre somente fluxos realizados.",
                 "hints": [
-                  "Inclua custos e dividendos. A máxima não foi preço de venda.",
-                  "Reduza em R$ 4 apenas a entrada dos dividendos.",
-                  "Calcule o valor que compensa tanto a diferença de preço quanto os custos."
+                  "Pense no dinheiro que saiu e no que voltou de verdade para quem comprou.",
+                  "Só os dividendos mudaram. Refaça o caixa com o valor novo.",
+                  "Para não perder nada, o dividendo precisa cobrir o quê?"
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
@@ -73,9 +73,9 @@
                   "fim": 2,
                   "previsao": 2,
                   "revisao": 1,
-                  "variacao": "Teste a mudança. Reduza em R$ 4 apenas a entrada dos dividendos.",
-                  "ajuste": "Confira o quadro. Inclua custos e dividendos. A máxima não foi preço de venda.",
-                  "tente": "Calcule o valor que compensa tanto a diferença de preço quanto os custos.",
+                  "variacao": "Teste a mudança. Só os dividendos mudaram. Refaça o caixa com o valor novo.",
+                  "ajuste": "Confira o quadro. Pense no dinheiro que saiu e no que voltou de verdade para quem comprou.",
+                  "tente": "Para não perder nada, o dividendo precisa cobrir o quê?",
                   "explanation": "O primeiro resultado é R$ 1 e o segundo, menos R$ 3. A cotação máxima não é uma entrada no caixa. Dividendos futuros não são garantidos."
                 }
               }
@@ -90,8 +90,8 @@
                 "prompt": "Calcule em reais antes de juntar as taxas.",
                 "hints": [
                   "Use o valor inicial de cada posição como base.",
-                  "Calcule 10% e 20% sobre R$ 200. Um ganho e uma perda.",
-                  "Compare a distribuição inicial do capital nos dois cenários."
+                  "Com R$ 200 em cada uma, quanto cada posição ganha ou perde em reais?",
+                  "As porcentagens mudaram de um cenário para o outro? Então o que mudou?"
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
@@ -129,9 +129,9 @@
                   "fim": 0,
                   "previsao": 0,
                   "revisao": 2,
-                  "variacao": "Teste a mudança. Calcule 10% e 20% sobre R$ 200. Um ganho e uma perda.",
+                  "variacao": "Teste a mudança. Com R$ 200 em cada uma, quanto cada posição ganha ou perde em reais?",
                   "ajuste": "Confira o quadro. Use o valor inicial de cada posição como base.",
-                  "tente": "Compare a distribuição inicial do capital nos dois cenários.",
+                  "tente": "As porcentagens mudaram de um cenário para o outro? Então o que mudou?",
                   "explanation": "A carteira inicial ganhou R$ 10. Com pesos iguais perderia R$ 20. Um índice como o Ibovespa resume uma carteira segundo regras próprias. A B3 é a bolsa."
                 }
               }
@@ -145,7 +145,7 @@
     {
       "key": "parte-1",
       "title": "Emprestar e ser sócio são papéis diferentes",
-      "objective": "Reconhecer participação societária, oscilação, dividendos e retorno total sem prometer ganhos.",
+      "objective": "Reconhecer a ação como participação sujeita a oscilação e calcular o resultado só com o dinheiro que passou de mão: compra, venda, dividendos e custos.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -159,7 +159,7 @@
     {
       "key": "parte-2",
       "title": "Bolsa, índices e diferentes fundos",
-      "objective": "Distinguir bolsa e índice e reconhecer FII, Fiagro, ETF e BDR por suas características.",
+      "objective": "Distinguir a bolsa, lugar de negociação, do índice, que resume um grupo de ações, passar cada mudança para reais antes de juntar porcentagens e reconhecer o ETF e o FII como fundos.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Quais postos precisam de kits?\n\nPercorrer uma lista e atualizar um item sem apagar os outros.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a01-p01"
+      "plannedVideo": "Título: Uma regra para a lista inteira\n\nPercorrer uma lista e atualizar um item sem apagar os outros.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a01-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Mudança de turno\n\nPercorrer uma lista e atualizar um item sem apagar os outros.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a01-p02"
+      "plannedVideo": "Título: Mexer em um item só\n\nPercorrer uma lista e atualizar um item sem apagar os outros.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a01-p02"
     },
     {
       "key": "faca-voce",
@@ -26,21 +26,21 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Postos A, B, C e D têm 4, 1, 3 e 2 kits. O limite de reposição é estrito.",
+              "rever": "Percorrer uma lista é olhar item por item, comparar cada valor com a regra e guardar o que quem vai usar a lista precisa saber, como a playlist do Dedé, que guardou o título das músicas de até 3 minutos.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Liste os postos com menos de três kits.",
+                "prompt": "Monte a lista dos postos que precisam de reposição antes de a feira abrir.",
                 "hints": [
-                  "Experimente a regra no posto C.",
-                  "Quem vai entregar os kits precisa saber aonde ir."
+                  "Leia a regra escolhida com o posto C, que tem exatamente três. Ele precisa de reposição?",
+                  "Quem vai levar os kits precisa saber aonde ir. O que a lista deve guardar?"
                 ],
                 "config": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "estoque",
-                  "historia": "A antiga estação vai receber uma feira de ciência. Antes de abrir os portões, precisamos saber onde falta material. Uma lista guarda as quantidades na ordem dos postos. Um programa pode percorrê-la, comparar cada valor com um limite e guardar os nomes que atendem à regra.",
-                  "titulo": "Quais postos precisam de kits?",
-                  "quadro": "Postos A, B, C e D têm 4, 1, 3 e 2 kits. O limite de reposição é estrito.",
+                  "historia": "Oi! Eu sou a Helena, e acompanho a turma que está organizando a feira de ciência na Estação Aberta, a antiga estação de trem do bairro. Antes da feira, tem o intervalo de todo dia, e quem cuida da rádio da escola é o Dedé. No intervalo, só cabem músicas de até 3 minutos, e a lista dele tem quatro músicas com 4, 3, 5 e 2 minutos. Um programa resolve isso percorrendo a lista item por item: compara cada duração com o limite e guarda o nome de quem passa. Quais músicas entram na playlist? Aponte. A de 3 e a de 2, porque até 3 inclui o próprio 3. E se a regra fosse menos de 3 minutos, quem sairia? E por que guardar o nome da música, e não a duração? Guarde essa ideia, porque daqui a pouco é você quem vai percorrer a lista de kits da feira.",
+                  "titulo": "Uma regra para a lista inteira",
+                  "quadro": "Postos A, B, C e D têm 4, 1, 3 e 2 kits. Cada posto precisa de pelo menos três para abrir.",
                   "grupos": [
                     {
                       "nome": "A cada posto",
@@ -51,6 +51,7 @@
                       "opcoes": ["Nome do posto", "Quantidade"]
                     }
                   ],
+                  "exemplo": [2, 1],
                   "previsao": {
                     "nome": "Quantos postos entram na lista?",
                     "opcoes": ["1", "2", "3"]
@@ -62,27 +63,27 @@
                   "planos": [[1, 0]],
                   "ajuste": "C tem exatamente três. Examine se a comparação inclui o limite.",
                   "tente": "Você encontrou valores baixos. Agora identifique os postos.",
-                  "explanation": "B e D precisam de kits. O valor três ficou fora porque a comparação é estrita."
+                  "explanation": "B e D precisam de kits. C tem exatamente três e já pode abrir, por isso ficou fora."
                 }
               }
             },
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "A lista começa na posição 1. Saldo inicial • 4, 1, 3, 2.",
+              "rever": "Atualizar um item pede a posição certa e a operação certa, somar ao que já tinha ou trocar; depois, compare cada posição antes e depois, como na mochila da Debinha, em que só a casa da maçã podia mudar.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Acrescente dois kits ao posto B. Preserve os demais.",
+                "prompt": "Chegaram dois kits para o posto B. Atualize a lista sem mexer nos outros postos.",
                 "hints": [
-                  "Localize B na ordem dos postos.",
-                  "Uma entrega se junta ao estoque existente."
+                  "Em que posição da lista o posto B está?",
+                  "Depois do teste, compare o saldo de B antes e depois. O kit que já estava lá continua contado?"
                 ],
                 "config": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "editar",
-                  "historia": "Chegaram dois kits para o segundo posto. Guardar um número na posição errada pode parecer correto se você olhar só para a soma. Compare cada posição antes e depois. Acompanhe também a diferença entre somar uma entrega e substituir o saldo.",
-                  "titulo": "Mudança de turno",
+                  "historia": "No jogo da Debinha, a mochila é uma lista: na posição 1 ficam 2 poções, na 2, 10 flechas, e na 3, 1 maçã. Ela achou 3 maçãs num baú, e o Dedé quis ajudar. Ele escreveu 3 na posição 2, e as flechas viraram 3. Tentou de novo, pôs 3 na posição 3, e a maçã que já estava lá sumiu da conta. Atualizar um item pede duas decisões: a posição certa e a operação certa, somar ao que já tinha ou trocar pelo valor novo. E o jeito de conferir é comparar cada posição antes e depois, porque só uma pode mudar. Quantas maçãs a mochila devia ter? Mostre com os dedos. Quatro: a que estava lá mais as 3 do baú. Por que olhar só o total de itens da mochila pode esconder um erro de posição? Agora é a sua vez: monte a lista de reposição dos postos e, depois, registre uma entrega sem mexer nos outros postos.",
+                  "titulo": "Mexer em um item só",
                   "quadro": "A lista começa na posição 1. Saldo inicial • 4, 1, 3, 2.",
                   "grupos": [
                     {
@@ -94,6 +95,7 @@
                       "opcoes": ["Definir 2", "Somar 2", "Retirar 1"]
                     }
                   ],
+                  "exemplo": [0, 2],
                   "previsao": {
                     "nome": "Qual será o novo saldo de B?",
                     "opcoes": ["2", "3", "4"]
@@ -117,7 +119,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Quais postos precisam de kits?",
+      "title": "Uma regra para a lista inteira",
       "objective": "Percorrer uma lista e atualizar um item sem apagar os outros.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
@@ -131,7 +133,7 @@
     },
     {
       "key": "parte-2",
-      "title": "Mudança de turno",
+      "title": "Mexer em um item só",
       "objective": "Percorrer uma lista e atualizar um item sem apagar os outros.",
       "intent": "explanation",
       "blockKeys": ["video-2"],

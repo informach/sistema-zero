@@ -1,14 +1,14 @@
 # Aula 10 · Equações, restrições e soluções que precisam voltar ao início
 
-**Objetivo observável:** Explicar e aplicar equações, restrições e soluções que precisam voltar ao início, conferindo condições e resultado.
+**Objetivo observável:** Escrever as duas condições de um problema como equações, achar o par pela soma das equações e conferir a resposta nas duas condições do enunciado, explicando por que um par que cumpre uma condição só não é solução.
 
 **Pré-requisitos e apoio:** Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade. Comparar estratégias com critérios. Manter exemplos e consulta disponíveis; ensinar a notação antes de exigi-la.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-10.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão Arquiteto (13 e 14 anos) do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; todo adolescente ilustrado é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
 
-**Evolução dos personagens:** usar Dedé e Debinha em transição ou versão adolescente adequada a esta faixa. Preservar a fisionomia reconhecível dos originais; amadurecer proporções, postura, expressão e figurino. Conferir lado a lado com as referências oficiais antes de aprovar a arte.
+**Pausas:** cada `[short pause]` depois de uma pergunta, de uma previsão, de um pedido de justificativa ou de revisão é a vez de quem assiste. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -16,106 +16,57 @@
 
 **Modelo:** Conectar exemplo, representação visual e expressão. Comparar métodos pelo que cada um torna visível e pelas condições de validade.
 
-**Participacao:** Escolher entre representações, registrar hipótese e justificar uma exclusão. Aceitar planejamento oral, desenho ou esquema.
+**Participação:** Escolher entre representações, registrar hipótese e justificar uma exclusão. Aceitar planejamento oral, desenho ou esquema.
 
 **Retirada:** Retirar o modelo de resolução em um novo caso, mantendo exemplos e convenções para consulta. Pedir uma alteração que revele compreensão.
 
-**Evidencia:** Argumento verificável, contraexemplo quando cabível e revisão de uma solução. Não inferir transferência a outros domínios de um único acerto.
+**Evidência:** Argumento verificável, contraexemplo quando cabível e revisão de uma solução. Não inferir transferência a outros domínios de um único acerto.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · A ideia que organiza a solução
+## Parte 1 · Somar as condições
 
 **Clipe:** `video-10-ideia`
 
-**Na tela:** No "Resolver uma equação exige preservar seu conjunto de soluções", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "O grêmio encomendou dezoito camisetas da formatura do nono ano, de dois tamanhos, médio e grande.", sala do grêmio; na mesa, a caixa aberta com camisetas da formatura e duas pilhas, “M” e “G”; na nota, “Total: 18” e “M: 4 a mais que G”. Dedé e Debinha de uniforme. Helena à esquerda. No "O Dedé arriscou: metade de dezoito é nove, e com mais quatro vieram treze médias.", o quadro de investigação aparece com as três áreas fixas; em Problema, “total 18, diferença 4”; em Hipótese, “18 ÷ 2 + 4 = 13”. No "Como você testaria esse treze?", pausa de 3 s: nada se mexe; a área Teste, vazia, pulsa. No "Volte ao enunciado.", na área Teste: 13 + 5 = 18 com um visto; 13 − 5 = 8 com um x e “≠ 4”. No "Para não chutar, escreva as duas condições.", duas equações, uma embaixo da outra: x + y = 18 e x − y = 4; embaixo de x, “camisetas médias”; embaixo de y, “camisetas grandes”. No "Agora some as duas equações, lado com lado.", as duas equações se juntam; o +y e o −y se cancelam com um risco; fica 2x = 22, depois x = 11 e y = 7. No "E a resposta volta ao início: onze mais sete dá dezoito, e onze menos sete dá quatro.", na área Teste, 11 + 7 = 18 e 11 − 7 = 4, os dois com visto; a área ganha contorno verde. No "Um limite: se a nota dissesse cinco a mais, x mais x daria vinte e três, e cada tamanho teria camisetas com meio.", Helena de frente; ao lado, 2x = 23 e x = 11,5 riscado, com um cartão “camisetas são inteiras”. No "Explique em voz alta por que somar as duas equações faz o y sumir.", pausa de 3 s: o quadro de investigação completo, parado.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Resolver uma equação exige preservar seu conjunto de soluções. Elevar ao quadrado pode introduzir candidatos que não resolvem a equação original; dividir por uma expressão pode apagar casos em que ela vale zero. Registre domínio e restrições primeiro. Em segundo grau, fatorar pode revelar as raízes; completar quadrados mostra também o vértice e ajuda em máximos e mínimos. Módulo representa distância: o valor absoluto de x menos a é a distância de x a a. Em inequações, multiplicar por um número negativo inverte a ordem. Equações exponenciais e logarítmicas exigem bases e argumentos admissíveis. Ao terminar, substitua os candidatos na expressão original e nas condições do contexto. Um cálculo correto numa transformação não reversível ainda pode produzir uma resposta incorreta.
+[upbeat, welcoming voice] O grêmio encomendou dezoito camisetas da formatura do nono ano, de dois tamanhos, médio e grande. A Debinha anotou que vieram quatro médias a mais que grandes. [thoughtful] O Dedé arriscou: metade de dezoito é nove, e com mais quatro vieram treze médias. [curious] Como você testaria esse treze? [short pause] [confident, clear, unhurried voice] Volte ao enunciado. Com treze médias, seriam cinco grandes, porque juntas são dezoito. Mas treze menos cinco dá oito, e não quatro. Para não chutar, escreva as duas condições. Chame de x as camisetas médias e de y as grandes: x mais y é igual a dezoito, e x menos y é igual a quatro. [interested, animated voice] Agora some as duas equações, lado com lado. O y entra numa e sai na outra, e sobra x mais x igual a vinte e dois. Então x é onze, e y é sete. [pleased, lively voice] E a resposta volta ao início: onze mais sete dá dezoito, e onze menos sete dá quatro. As duas condições batem. [thoughtful] Um limite: se a nota dissesse cinco a mais, x mais x daria vinte e três, e cada tamanho teria camisetas com meio. A conta anda, mas não existe meia camiseta: o problema não teria solução. [upbeat, encouraging voice] Explique em voz alta por que somar as duas equações faz o y sumir. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Segundo grau e além
+## Parte 2 · Somar ou substituir
 
 **Clipe:** `video-10-ideia-1`
 
-**Na tela:** No "Declare as condições e confira os fundamentos usados neste exemplo", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Resolva 3x+5=14. Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Diga o domínio e substitua a resposta nas condições originais.].
+**Na tela:** No "No treino de basquete, o Dedé e a Debinha acertaram juntos dez cestas, e a Debinha acertou duas a mais.", quadra da escola; no placar eletrônico, “Juntos: 10” e “Debinha: +2”; os dois de camiseta de time, com a bola; embaixo, B + D = 10 e B − D = 2, com “B: cestas da Debinha” e “D: cestas do Dedé”. Helena à esquerda. No "O Dedé somou as condições: o D some, B mais B dá doze, e a Debinha acertou seis.", na metade esquerda, as contas do Dedé: as duas equações somadas, o +D e o −D riscados, 2B = 12 e B = 6. No "A Debinha substituiu: da segunda condição, B é D mais dois.", na metade direita, na mesma altura: B = D + 2; (D + 2) + D = 10; 2D = 8; D = 4 e B = 6. No "Quando o jeito do Dedé deixa de funcionar?", pausa de 3 s: as duas metades paradas, lado a lado. No "Somar só faz uma letra sumir quando ela aparece com sinais opostos, como o mais D e o menos D.", embaixo da soma, “só com sinais opostos”; embaixo da substituição, “vale para outras condições”; um cartão novo: B + D = 12 e B = 2D, a soma riscada e D + 2D = 12 com visto. No "Nos dois jeitos, falta o último passo.", uma solução em três linhas numeradas: 1. “Juntos: 10 cestas.” 2. “Testei 7 e 3: 7 + 3 = 10. Serve.” 3. “Resposta: a Debinha fez 7.”. No "Que critério pega a falha da linha dois?", pausa de 3 s: nada se mexe; a linha 2 pulsa. No "Substituir nas duas condições.", ao lado da linha 2: 7 + 3 = 10 com visto e 7 − 3 = 4 com x; a linha 2 ganha contorno. No "Agora é a sua vez.", fusão para o palco do jogo da aula 10; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Testar os pares”, “Voltar ao enunciado”, “Só um par?”. No "Estes pares somam oito, e a linha tracejada marca a diferença seis.", visual do jogo: a tabela com os pares 4 e 4, 5 e 3, 6 e 2, 7 e 1, 8 e 0, nenhum testado, e o gráfico vazio com a linha tracejada na diferença 6. No "Antes de testar, aposte: quantos pares somam oito e têm diferença seis?", pausa de 3 s: nenhum par testado; nenhum ponto no gráfico.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Declare as condições e confira os fundamentos usados neste exemplo. Diga o domínio e substitua a resposta nas condições originais. Resolva 3x mais 5 é igual a 14. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 3x é igual a 9; x é igual a 3. Conferir na equação inicial. Separe leitura da notação, cálculo e relação matemática ao revisar.
+[upbeat, welcoming voice] No treino de basquete, o Dedé e a Debinha acertaram juntos dez cestas, e a Debinha acertou duas a mais. Com B para as dela e D para as dele: B mais D igual a dez, e B menos D igual a dois. [engaging, energetic, conversational voice] O Dedé somou as condições: o D some, B mais B dá doze, e a Debinha acertou seis. A Debinha substituiu: da segunda condição, B é D mais dois. Na primeira, D mais dois mais D dá dez, então D é quatro, e B, seis. [curious] Os dois chegaram ao mesmo par. Quando o jeito do Dedé deixa de funcionar? [short pause] [pleased, lively voice] Somar só faz uma letra sumir quando ela aparece com sinais opostos, como o mais D e o menos D. Se a Debinha tivesse acertado o dobro do Dedé, somar não cancelaria nada, e a substituição continuaria valendo. [thoughtful] Nos dois jeitos, falta o último passo. Veja esta solução em linhas. [curious] Que critério pega a falha da linha dois? [short pause] [reassuring, encouraging voice] Substituir nas duas condições. Sete e três somam dez, mas a diferença é quatro, e não dois. Um par que cumpre uma condição só ainda não é solução. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: testar os pares, voltar ao enunciado e perguntar se só um par serve. [engaging, energetic, conversational voice] Estes pares somam oito, e a linha tracejada marca a diferença seis. [curious] Antes de testar, aposte: quantos pares somam oito e têm diferença seis? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Parte 3 · Sistemas
+## Faça você
 
-**Clipe:** `video-10-ideia-2`
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a revisão da solução de um colega: tocar a linha com o erro e escolher a correção entre três cartões. Depois do jogo, o vídeo 3 revisa com critério uma solução escrita em linhas, com o engano comum da aula, e fecha a aula.
 
-**Na tela:** No "Escolha uma representação e diga o que ela ajuda a enxergar", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Quanto vale 2 elevado a 6? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
+1. **Como no vídeo:** Estes pares somam 8. Toque num par para testar a diferença. Rever: “No vídeo: some as duas equações, lado com lado.”
+2. **Agora outro caso:** Agora os pares somam 6 e a diferença é 4. Teste os pares. Rever: “No vídeo: um par que cumpre uma condição só ainda não é solução.”
 
-**Fala para ElevenLabs:**
+**Verificação da apostila:** Dois números somam 8; a diferença entre o maior e o menor é 0. Qual é o maior? Referência para quem acompanha: Somando as equações, duas vezes o maior é 8; maior=4.
 
-```text
-[engaging, energetic, conversational voice] Escolha uma representação e diga o que ela ajuda a enxergar. Identifique os dados, a condição e a pergunta antes de decidir. Quanto vale 2 elevado a 6? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Multiplique 6 fatores iguais a dois: 64. Compare sua escolha com o método mostrado, usando as mesmas condições. Compare outro caso: No sistema 2x mais 3y é igual a 13 e x menos y é igual a menos 1, quanto vale x? Pause para tentar. Ao continuar, confira: x é igual a y menos 1; 2(y menos 1) mais 3y é igual a 13 dá y é igual a 3, x é igual a 2.
-```
+**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
 
-## Parte 4 · Módulos e raízes
-
-**Clipe:** `video-10-ideia-3`
-
-**Na tela:** No "Antes de conferir, procure uma segunda maneira de começar", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Dois números somam 7; a diferença entre o maior e o menor é 3. Qual é o maior? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Diga o domínio e substitua a resposta nas condições originais.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Antes de conferir, procure uma segunda maneira de começar. Diga o domínio e substitua a resposta nas condições originais. Dois números somam 7; a diferença entre o maior e o menor é 3. Qual é o maior? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Somando as equações, duas vezes o maior é 10; maior é igual a 5. Explique qual método organiza melhor os dados deste caso e por quê.
-```
-
-## Parte 5 · Exponenciais e logaritmos
-
-**Clipe:** `video-10-ideia-4`
-
-**Na tela:** No "Considere uma alteração e pergunte se o método continua válido", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Calcule a raiz quadrada principal de 36. Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Considere uma alteração e pergunte se o método continua válido. Identifique os dados, a condição e a pergunta antes de decidir. Calcule a raiz quadrada principal de 36. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 6 ao quadrado é igual a 36; a raiz principal é não negativa. Procure uma condição necessária ou um contraexemplo permitido, sem depender da aparência. Compare outro caso: Resolva 3ˣ⁺¹ é igual a 81. Pause para tentar. Ao continuar, confira: 81 é igual a 3⁴, então x mais 1 é igual a 4.
-```
-
-## Parte 6 · Inequações e decisões
-
-**Clipe:** `video-10-ideia-5`
-
-**Na tela:** No "Construa uma justificativa verificável antes de consultar a referência", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma pessoa escreve x²=16 e conclui que x=4. A conclusão contém todas as soluções reais? Justifique e depois explique o que muda se x for uma medida de comprimento positiva. Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Diga o domínio e substitua a resposta nas condições originais.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Construa uma justificativa verificável antes de consultar a referência. Diga o domínio e substitua a resposta nas condições originais. Uma pessoa escreve x ao quadrado é igual a 16 e conclui que x é igual a 4. A conclusão contém todas as soluções reais? Justifique e depois explique o que muda se x for uma medida de comprimento positiva. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. As soluções reais são 4 e menos 4. Se x representa comprimento positivo, só 4 é admissível. Revise a conclusão, as hipóteses e os casos excluídos. Métodos diferentes podem produzir argumentos corretos.
-```
-
-## Parte 7 · Uma escolha sua
+## Parte 3 · Revisão com critério: a resposta que não voltou ao enunciado
 
 **Clipe:** `video-10-conferir`
 
-**Na tela:** No "Aceitar raízes após elevar ao quadrado sem conferir a equação original ou esquecer as restrições do", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "Na robótica, o Dedé e a Debinha compraram uma caixa de sensores e uma de cabos.", bancada do laboratório; duas caixas com etiquetas “sensores” e “cabos” e a nota fiscal “Total: R$ 26”. Dedé e Debinha diante das caixas. Helena à esquerda. No "O Dedé escreveu a solução em quatro linhas.", a solução do Dedé em linhas numeradas: 1. “Juntas: R$ 26; sensores: R$ 8 a mais.” 2. “Tiro a diferença: 26 − 8 = 18.” 3. “Então os sensores custam 18.” 4. “Resposta: R$ 18.”. No "Em que linha está a falha?", pausa de 3 s: nada se mexe. No "Na linha três.", ao lado da linha 3: 18 + 8 = 26 com visto; 18 − 8 = 10 com x; a linha 3 ganha contorno. No "A linha dois está certa, mas o dezoito não é o preço dos sensores.", duas barras, sensores e cabos; o pedaço de 8 da barra dos sensores sai; sobram duas barras iguais que juntas somam 18. No "Então os cabos custam nove, e os sensores, nove mais oito, dezessete.", cada barra igual ganha 9; o pedaço de 8 volta para a barra dos sensores: 17. No "O Dedé refez a conferência: dezessete mais nove dá vinte e seis, e dezessete menos nove dá oito.", o Dedé corrige a linha 3 para “Cabos: 18 ÷ 2 = 9; sensores: 9 + 8 = 17” e escreve as duas conferências com visto. No "Refaça em voz alta a conferência que pegou o erro, com os números do Dedé.", pausa de 3 s: a solução corrigida parada, com as duas conferências.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Aceitar raízes após elevar ao quadrado sem conferir a equação original ou esquecer as restrições do denominador e do logaritmo. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] Na robótica, o Dedé e a Debinha compraram uma caixa de sensores e uma de cabos. As duas custaram vinte e seis reais, e a de sensores custou oito reais a mais. [engaging, energetic, conversational voice] O Dedé escreveu a solução em quatro linhas. [curious] Em que linha está a falha? [short pause] [reassuring, encouraging voice] Na linha três. O critério é voltar ao enunciado: com sensores a dezoito, os cabos custariam oito, e a diferença seria dez, e não oito. A linha dois está certa, mas o dezoito não é o preço dos sensores. Sem os oito a mais, as duas caixas ficam com o mesmo preço: o dezoito são duas caixas de cabos. [confident, clear, unhurried voice] Então os cabos custam nove, e os sensores, nove mais oito, dezessete. [pleased, lively voice] O Dedé refez a conferência: dezessete mais nove dá vinte e seis, e dezessete menos nove dá oito. Agora as duas condições batem. [upbeat, encouraging voice] Refaça em voz alta a conferência que pegou o erro, com os números do Dedé. [short pause] Quando terminar, clique em Concluir aula.
 ```
-
-## Verificação formativa
-
-Dois números somam 8; a diferença entre o maior e o menor é 0. Qual é o maior?
-
-**Referência para quem acompanha:** Somando as equações, duas vezes o maior é 8; maior=4.
-
-## Experiência ou aplicação breve
-
-Tabela e gráfico para localizar candidatos, seguidos de substituição algébrica; o gráfico apoia e não substitui a prova.
-
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

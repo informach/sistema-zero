@@ -1,4 +1,4 @@
-import { AULAS_ARQUITETO } from '../aulas-arquiteto'
+import { AULAS_ARQUITETO_BASE } from '../aulas-arquiteto'
 import type { AulaFaiscaMomento, AulasFaiscaDoGrupo } from './aulas-tipos'
 import { momentoDe, type PassoVis, temaVisionario, visionario } from './wr-comum'
 
@@ -31,8 +31,8 @@ const par = (
   passos: readonly [PassoVis, PassoVis],
   muda: readonly [Muda, Muda] = [{}, {}],
 ): readonly [AulaFaiscaMomento, AulaFaiscaMomento] => [
-  visionario(momentoDe(AULAS_ARQUITETO, base, 1), temaVisionario(aula), passos[0], muda[0]),
-  visionario(momentoDe(AULAS_ARQUITETO, base, 2), temaVisionario(aula), passos[1], muda[1]),
+  visionario(momentoDe(AULAS_ARQUITETO_BASE, base, 1), temaVisionario(aula), passos[0], muda[0]),
+  visionario(momentoDe(AULAS_ARQUITETO_BASE, base, 2), temaVisionario(aula), passos[1], muda[1]),
 ]
 
 // ── V26 · A pirâmide no prisma (base A18) ───────────────────────────────────────────────────────

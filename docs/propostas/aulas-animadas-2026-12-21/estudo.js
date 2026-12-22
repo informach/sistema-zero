@@ -303,18 +303,19 @@
     juvenil: {
       kicker: 'Laboratório de ideias · Arquiteto 13–14',
       title: 'Educação financeira · Para que existe dinheiro?',
-      copy: 'Primeiros segundos do clipe olitef-arquiteto-fundamentos-a01-p01. Helena narra; Debinha, na versão Arquiteto, prepara uma mostra de fotos. A troca direta falha, a verba vira uma unidade comum e a parte do suporte fica como pergunta.',
+      copy: 'Primeiros segundos do clipe olitef-arquiteto-fundamentos-a01-p01. Helena narra; Debinha, na versão Arquiteto, prepara uma mostra de fotos. A troca direta falha, tudo vira real, a reserva sai primeiro e o suporte fica como pergunta.',
       bg: '#e8eff8',
       camera: 'Plano de trabalho estável: a barra da verba não se move enquanto é lida.',
       acting:
         'Atuação: Helena aponta a bancada e recolhe o gesto antes dos números. Debinha olha o que muda.',
-      action: 'Depois do vídeo: o estudante compara painel e varal com a reserva maior.',
+      action:
+        'Depois do vídeo: o estudante testa o painel e o varal, um de cada vez, sem mexer na reserva.',
       label: 'EDUCAÇÃO FINANCEIRA · ARQUITETO · PARA QUE EXISTE DINHEIRO?',
       captions: [
-        'Uma mostra de fotos precisa de impressões e de um suporte.',
-        'Se a gráfica não aceitar uma foto em troca, o dinheiro paga o trabalho.',
-        'Compare tudo na mesma unidade. Dos 180 reais, proteja 40.',
-        'Restam 140. Impressões de R$ 89,50 deixam quanto para o suporte?',
+        'O clube de fotografia vai montar uma mostra, e Debinha ficou com as compras.',
+        'Pagar as impressões com uma foto? Todo mundo aceita a mesma medida, o real.',
+        'O caixa tem cento e oitenta reais. A reserva de quarenta sai primeiro.',
+        'As impressões custam R$ 89,50. Quais suportes cabem no que sobrou?',
       ],
       speech: [
         [0, 2.8],

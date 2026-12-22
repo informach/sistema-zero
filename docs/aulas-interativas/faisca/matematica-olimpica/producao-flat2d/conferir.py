@@ -9,7 +9,8 @@
    momento de cada clipe é uma pausa: o vídeo termina com a vez da criança.
 5. Cada citação do Na tela existe na fala da parte.
 6. Cada "rever" do Faça você (o botão Rever do jogo, catálogo do core) cita frases ditas na aula.
-7. Elenco só Helena, Dedé e Debinha (o Zappy não entra no vídeo); poses, planos e mecanismos do vocabulário.
+7. Elenco Helena, Dedé, Debinha e, quando tem função, o Zappy (regras em zappy_no_video.py); poses, planos e
+   mecanismos do vocabulário. Cada aula declara a BNCC e a base olímpica.
 8. A fala não tem travessão, não chama quem assiste de "criança" e não manda "aperte".
 9. Os storyboards e o cenas.json estão em dia com storyboards.py.
 """
@@ -22,7 +23,9 @@ from pathlib import Path
 PASTA = Path(__file__).resolve().parent
 CURSO = PASTA.parent
 sys.path.insert(0, str(PASTA))
+sys.path.insert(0, str(PASTA.parents[4] / 'docs/propostas/aulas-animadas-2026-12-21'))
 import storyboards  # noqa: E402
+from zappy_no_video import conferir_criancas, conferir_zappy  # noqa: E402
 
 erros = []
 
@@ -68,6 +71,8 @@ def main():
     for chave in por_clipe:
         if chave not in clipes:
             erro(f'{chave}: está no cenas.json e não existe nos roteiros')
+    if set(storyboards.ALINHAMENTO) != set(por_aula) or not all(b and o for b, o in storyboards.ALINHAMENTO.values()):
+        erro('ALINHAMENTO: toda aula declara a BNCC e a base olímpica')
     if len(clipes) != 24:
         erro(f'esperava 24 clipes nos roteiros, achei {len(clipes)}')
 
@@ -92,8 +97,6 @@ def main():
             erro(f'{chave}: a fala chama quem assiste de criança')
         if re.search(r'\baperte\b', fala, re.I):
             erro(f'{chave}: "aperte" na fala (use clique ou toque)')
-        if 'Zappy' in fala:
-            erro(f'{chave}: o Zappy não fala nem é citado no vídeo')
         # 5. Na tela
         for citacao in re.findall(r'No "([^"]+)"', rot['natela']):
             if citacao not in fala:
@@ -123,6 +126,8 @@ def main():
         if not c.get('terminaEm'):
             erro(f'{chave}: sem terminaEm')
         # 7. vocabulário
+        for problema in conferir_zappy(c, sem_tags(fala)) + conferir_criancas(c, sem_tags(fala)):
+            erro(f'{chave}: {problema}')
         for e in c['elenco']:
             if e not in storyboards.ELENCO:
                 erro(f'{chave}: elenco fora do curso ({e})')
@@ -130,7 +135,7 @@ def main():
             if p['plano'] not in storyboards.PLANOS or p.get('transicao') not in storyboards.TRANSICOES:
                 erro(f'{chave}: plano ou transição fora do vocabulário ({p})')
         for e in c['eventos']:
-            if 'pose' in e and e['pose'] not in storyboards.POSES:
+            if 'pose' in e and e['alvo'] != 'zappy' and e['pose'] not in storyboards.POSES:
                 erro(f'{chave}: pose fora do vocabulário ({e["pose"]})')
             if 'expressao' in e and e['expressao'] not in storyboards.EXPRESSOES:
                 erro(f'{chave}: expressão fora do vocabulário ({e["expressao"]})')

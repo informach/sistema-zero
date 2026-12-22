@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-3-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 03-padroes.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Do desenho à regra: n igual a quatro q mais r\n\nFala integral e direção visual no roteiro 03-padroes.roteiro.md, Parte 1."
     },
     {
       "key": "video-3-ideia-1",
-      "plannedVideo": "Título: Descobrir e verificar uma regra\n\nFala integral e direção visual no roteiro 03-padroes.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-3-ideia-2",
-      "plannedVideo": "Título: Do desenho à generalização\n\nFala integral e direção visual no roteiro 03-padroes.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-3-ideia-3",
-      "plannedVideo": "Título: Da repetição à regra\n\nFala integral e direção visual no roteiro 03-padroes.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-3-ideia-4",
-      "plannedVideo": "Título: Posição e termo\n\nFala integral e direção visual no roteiro 03-padroes.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-3-ideia-5",
-      "plannedVideo": "Título: Padrões de diferenças\n\nFala integral e direção visual no roteiro 03-padroes.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Resto zero: o fim do bloco\n\nFala integral e direção visual no roteiro 03-padroes.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,40 +26,40 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: use o resto da posição na divisão por três. Na posição 23 fica o círculo.",
+              "rever": "No vídeo: o q conta os blocos inteiros, e o r diz o lugar dentro do bloco seguinte.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Estrela, círculo, quadrado... Qual fica na posição 23? Primeiro toque no bloco que se repete.",
+                "prompt": "Estrela, círculo, quadrado... Qual fica na posição 38? Primeiro toque no bloco que se repete.",
                 "hints": [
-                  "Pule de bloco em bloco sem passar do 23. Depois veja quantas posições sobram."
+                  "Pule de bloco em bloco sem passar do 38. Depois veja quantas posições sobram."
                 ],
                 "config": {
                   "mechanic": "aula_con_ciclo",
                   "momento": 1,
                   "bloco": ["estrela", "circulo", "quadrado"],
                   "mostra": 9,
-                  "posicao": 23,
+                  "posicao": 38,
                   "marcado": false,
                   "lacunas": [1],
                   "plano": ["Achar o bloco", "Pular blocos", "Ver a sobra"],
                   "tema": "#0b7a3e",
                   "previsao": {
-                    "pergunta": "A posição 23 cai no começo, no meio ou no fim de um bloco?",
+                    "pergunta": "A posição 38 cai no começo, no meio ou no fim de um bloco?",
                     "opcoes": ["Começo", "Meio", "Fim"]
                   },
                   "revisao": {
-                    "titulo": "A solução de um colega para a posição 23",
+                    "titulo": "A solução de um colega para a posição 38",
                     "linhas": [
                       "O bloco é estrela, círculo, quadrado: 3 símbolos.",
-                      "7 blocos de 3 chegam ao 21. De 21 a 23 sobram 2.",
-                      "Conto o 21 como estrela, então o 23 é quadrado.",
+                      "12 blocos de 3 chegam ao 36. De 36 a 38 sobram 2.",
+                      "Conto o 36 como estrela, então o 38 é quadrado.",
                       "Resposta: quadrado."
                     ],
                     "pergunta": "O que está errado na linha 3?",
                     "itens": [
-                      "Devia contar 2 depois do 23: 24 e 25.",
-                      "O 21 fecha o 7º bloco: é quadrado. O 22 é estrela e o 23, círculo.",
+                      "Devia contar 2 depois do 38: 39 e 40.",
+                      "O 36 fecha o 12º bloco: é quadrado. O 37 é estrela e o 38, círculo.",
                       "Desenhar até o 9 e ver o símbolo que mais aparece."
                     ]
                   }
@@ -89,10 +73,10 @@
                       "erros": [
                         {
                           "valor": 3,
-                          "fala": "Com 3 fecha outro bloco: chegaria ao 24."
+                          "fala": "Com 3 fecha outro bloco: chegaria ao 39, depois do 38."
                         }
                       ],
-                      "outro": "De 21 até 23 faltam quantas?"
+                      "outro": "Do fim do último bloco inteiro até o 38, quantas posições sobram?"
                     }
                   ],
                   "realce": [
@@ -109,30 +93,30 @@
                   "porques": [
                     {
                       "figura": "estrela",
-                      "text": "Sobra 2: é o 2º do bloco.",
+                      "text": "A estrela abre o bloco: seria sobra 1. Confira a sobra do registro.",
                       "marca": "sobra"
                     },
                     {
                       "figura": "quadrado",
-                      "text": "O quadrado fecha o bloco. Sobra 2: é o 2º.",
+                      "text": "O quadrado fecha o bloco: seria sobra zero. Confira a sobra do registro.",
                       "marca": "sobra"
                     }
                   ],
-                  "explanation": "Isso! 23 = 7 blocos de 3 + 2. Sobra 2: o 2º do bloco é o círculo.",
+                  "explanation": "Isso! 38 = 3 × 12 + 2. Sobra 2: o 2º do bloco é o círculo.",
                   "previsao": 1,
                   "revisao": {
                     "errada": 2,
                     "falasLinhas": [
                       "Esta está certa: o bloco que se repete tem 3 símbolos.",
-                      "Esta está certa: 7 × 3 = 21, e de 21 até 23 faltam 2.",
+                      "Esta está certa: 12 × 3 = 36, e de 36 até 38 faltam 2.",
                       "",
                       "A resposta vem do erro de antes. Procure onde ele começou."
                     ],
                     "certo": 1,
                     "falas": [
-                      "A pergunta é a posição 23. Passar dela muda a pergunta.",
-                      "Isso! 23 = 7 blocos de 3 + 2. Sobra 2: o 2º do bloco é o círculo.",
-                      "Contar o que mais aparece não diz quem está no 23. O resto por 3 diz."
+                      "A pergunta é a posição 38. Passar dela muda a pergunta.",
+                      "Isso! 38 = 3 × 12 + 2. Sobra 2: o 2º do bloco é o círculo.",
+                      "Contar o que mais aparece não diz quem está no 38. O resto por 3 diz."
                     ]
                   }
                 }
@@ -141,69 +125,71 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: resto zero indica o terceiro símbolo do bloco.",
+              "rever": "No vídeo: resto zero quer dizer que a posição fecha um bloco.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora a posição 30. O bloco já está marcado: pule blocos e escolha o símbolo.",
-                "hints": ["Pule blocos até o 30. Se não sobrar nada, é o último do bloco."],
+                "prompt": "Agora o bloco começa no círculo. Qual fica na posição 42? Pule blocos e escolha o símbolo.",
+                "hints": [
+                  "Pule blocos sem passar do 42 e veja o que sobra. Sobra zero quer dizer que a posição fecha um bloco."
+                ],
                 "config": {
                   "mechanic": "aula_con_ciclo",
                   "momento": 2,
-                  "bloco": ["estrela", "circulo", "quadrado"],
+                  "bloco": ["circulo", "quadrado", "estrela"],
                   "mostra": 9,
-                  "posicao": 30,
+                  "posicao": 42,
                   "marcado": true,
                   "plano": ["Achar o bloco", "Pular blocos", "Ver a sobra"],
                   "tema": "#0b7a3e",
                   "previsao": {
-                    "pergunta": "Na posição 30, o resto por 3 vai ser zero?",
+                    "pergunta": "O bloco agora começa no círculo. Na posição 42, o resto por 3 vai ser zero?",
                     "opcoes": ["Sim", "Não"]
                   },
                   "revisao": {
-                    "titulo": "Outra solução, para a posição 30",
+                    "titulo": "Outra solução, para a posição 42",
                     "linhas": [
-                      "30 ÷ 3 = 10 blocos, e não sobra nada.",
-                      "Sem sobra, o 30 abre um bloco novo: estrela.",
-                      "Resposta: estrela."
+                      "42 ÷ 3 = 14 blocos, e não sobra nada.",
+                      "Sem sobra, o 42 abre um bloco novo: círculo.",
+                      "Resposta: círculo."
                     ],
                     "pergunta": "Como fica a linha 2 certa?",
                     "itens": [
-                      "Sem sobra, o 30 fica no meio: círculo.",
-                      "A posição 10 é estrela, então a 30 também é.",
-                      "Sem sobra, o 30 fecha o 10º bloco: é o último, o quadrado."
+                      "Sem sobra, o 42 fica no meio: quadrado.",
+                      "Sem sobra, o 42 fecha o 14º bloco: é o último, a estrela.",
+                      "A posição 14 tem o quadrado, então a 42 também tem."
                     ]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_con_ciclo",
-                  "figura": "quadrado",
+                  "figura": "estrela",
                   "porques": [
                     {
-                      "figura": "estrela",
-                      "text": "Sobra zero: a posição 30 fecha o 10º bloco.",
+                      "figura": "circulo",
+                      "text": "O círculo abre o bloco. Veja se sobra alguma posição depois dos blocos inteiros.",
                       "marca": "ultimo"
                     },
                     {
-                      "figura": "circulo",
-                      "text": "Círculo fica no meio do bloco.",
+                      "figura": "quadrado",
+                      "text": "O quadrado fica no meio do bloco. Veja onde termina o último bloco inteiro.",
                       "marca": "meio"
                     }
                   ],
-                  "explanation": "Quadrado! Sobra zero: o 30 fecha o 10º bloco.",
+                  "explanation": "Estrela! 42 = 3 × 14 + 0: o 42 fecha o 14º bloco, e este bloco termina na estrela.",
                   "previsao": 0,
                   "revisao": {
                     "errada": 1,
                     "falasLinhas": [
-                      "Esta está certa: 10 blocos de 3 chegam ao 30, sem sobra.",
+                      "Esta está certa: 14 blocos de 3 chegam ao 42, sem sobra.",
                       "",
                       "A resposta vem do erro de antes. Procure onde ele começou."
                     ],
-                    "certo": 2,
+                    "certo": 1,
                     "falas": [
-                      "Meio é sobra 2, como no 23. Sobra zero não é o meio.",
-                      "Um caso não prova. E o 10 deixa sobra 1; o 30, sobra 0.",
-                      "Quadrado! Sobra zero: o 30 fecha o 10º bloco."
+                      "Meio é sobra 2. Sobra zero não é o meio.",
+                      "Estrela! 42 = 3 × 14 + 0: o 42 fecha o 14º bloco, e este bloco termina na estrela.",
+                      "O 14 conta os blocos, não é uma posição do caso. E o 14 deixa sobra 2; o 42, sobra 0."
                     ]
                   }
                 }
@@ -215,14 +201,14 @@
     },
     {
       "key": "video-3-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 03-padroes.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Revisão com critério: onde termina o bloco\n\nFala integral e direção visual no roteiro 03-padroes.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar do desenho à generalização, conferindo condições e resultado.",
+      "title": "Do desenho à regra: n igual a quatro q mais r",
+      "objective": "Achar o símbolo de uma posição distante escrevendo a posição como o tamanho do bloco vezes q mais r, dizer o que q e r contam e explicar por que o resto zero indica o último símbolo do bloco, seja qual for a ordem.",
       "intent": "explanation",
       "blockKeys": ["video-3-ideia"],
       "workspaceKey": null,
@@ -235,8 +221,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Descobrir e verificar uma regra",
-      "objective": "Explicar e aplicar do desenho à generalização, conferindo condições e resultado.",
+      "title": "Resto zero: o fim do bloco",
+      "objective": "Achar o símbolo de uma posição distante escrevendo a posição como o tamanho do bloco vezes q mais r, dizer o que q e r contam e explicar por que o resto zero indica o último símbolo do bloco, seja qual for a ordem.",
       "intent": "explanation",
       "blockKeys": ["video-3-ideia-1"],
       "workspaceKey": null,
@@ -248,65 +234,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Do desenho à generalização",
-      "objective": "Explicar e aplicar do desenho à generalização, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-3-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-3-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Da repetição à regra",
-      "objective": "Explicar e aplicar do desenho à generalização, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-3-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-3-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Posição e termo",
-      "objective": "Explicar e aplicar do desenho à generalização, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-3-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-3-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Padrões de diferenças",
-      "objective": "Explicar e aplicar do desenho à generalização, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-3-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-3-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar do desenho à generalização, conferindo condições e resultado.",
+      "objective": "Achar o símbolo de uma posição distante escrevendo a posição como o tamanho do bloco vezes q mais r, dizer o que q e r contam e explicar por que o resto zero indica o último símbolo do bloco, seja qual for a ordem.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -319,8 +249,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar do desenho à generalização, conferindo condições e resultado.",
+      "title": "Revisão com critério: onde termina o bloco",
+      "objective": "Achar o símbolo de uma posição distante escrevendo a posição como o tamanho do bloco vezes q mais r, dizer o que q e r contam e explicar por que o resto zero indica o último símbolo do bloco, seja qual for a ordem.",
       "intent": "explanation",
       "blockKeys": ["video-3-conferir"],
       "workspaceKey": null,
@@ -331,5 +261,6 @@
         "blockIds": ["video-3-conferir"]
       }
     }
-  ]
+  ],
+  "retireBlockKeys": ["video-3-ideia-2", "video-3-ideia-3", "video-3-ideia-4", "video-3-ideia-5"]
 }

@@ -54,6 +54,30 @@ export function partida(c: Cenario, p: Plano) {
       )
   }
 }
+/**
+ * O "Ver exemplo": monta o plano de exemplo da cena (`config.exemplo`), uma escolha por quadro, e
+ * para antes do teste. O exemplo ensina o gesto de montar; o resultado de um plano só aparece no
+ * teste do próprio estudante, para o exemplo nunca dizer qual escolha passa ou falha.
+ */
+export function quadrosDoExemplo(c: Cenario): Quadro[] {
+  const exemplo = c.exemplo
+  if (!exemplo) return []
+  return [
+    ...exemplo.map((_, i) => ({
+      ...partida(
+        c,
+        exemplo.map((v, k) => (k <= i ? v : -1)),
+      ),
+      texto: c.grupos[i]!.nome + ' • ' + nomeBloco(c, exemplo, i),
+      nota: 'Montando o exemplo • ' + (i + 1) + ' de ' + exemplo.length,
+    })),
+    {
+      ...partida(c, exemplo),
+      texto: 'Exemplo montado',
+      nota: 'O resultado aparece quando você testa o seu plano.',
+    },
+  ]
+}
 export function simularEstacao(c: Cenario, p: Plano): Quadro[] {
   if (p.includes(-1)) return [partida(c, p)]
   const [a, b, d] = p as readonly [number, number, number]

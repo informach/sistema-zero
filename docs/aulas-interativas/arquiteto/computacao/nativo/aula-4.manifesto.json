@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Totem de orientação\n\nModelar decisões com uma árvore e deslocamentos com um grafo, comparando caminhos possíveis.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a04-p01"
+      "plannedVideo": "Título: Perguntas que abrem ramos\n\nModelar decisões com uma árvore e deslocamentos com um grafo, comparando caminhos possíveis.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a04-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Rotas pela feira\n\nModelar decisões com uma árvore e deslocamentos com um grafo, comparando caminhos possíveis.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a04-p02"
+      "plannedVideo": "Título: Pontos e ligações\n\nModelar decisões com uma árvore e deslocamentos com um grafo, comparando caminhos possíveis.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a04-p02"
     },
     {
       "key": "faca-voce",
@@ -26,21 +26,21 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Sem oficina • Pátio. Oficina sonora • Estúdio. Outra oficina • Bancada.",
+              "rever": "Numa árvore de decisão, cada resposta abre um ramo e cada ponta é um destino; quem sai por um ramo não passa pelas perguntas do outro, como no atendimento do jogo do Dedé, em que quem fala de pagamento não vê a pergunta do travamento.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Programe o totem para os três perfis.",
+                "prompt": "Programe o totem para três visitantes: quem veio passear, quem vai a uma oficina com som e quem vai a uma oficina sem som.",
                 "hints": [
-                  "O primeiro ramo resolve o pedido de quem veio passear.",
-                  "Teste os dois casos que passam pela segunda pergunta."
+                  "Siga a árvore com cada visitante. Que pergunta ele responde primeiro? Ele chega a ver a segunda?",
+                  "Uma oficina com som precisa de que tipo de lugar? Leia o que cada lugar oferece."
                 ],
                 "config": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "arvore",
-                  "historia": "O totem pergunta se a pessoa veio para uma oficina. Quem responde não vai ao pátio. Para uma oficina, ele pergunta se a atividade envolve som. Se sim, indica o estúdio. Caso contrário, indica a bancada. Uma árvore representa decisões que abrem novos ramos.",
-                  "titulo": "Totem de orientação",
-                  "quadro": "Sem oficina • Pátio. Oficina sonora • Estúdio. Outra oficina • Bancada.",
+                  "historia": "Sabe o atendimento automático de um jogo, que vai fazendo perguntas? O do jogo do Dedé primeiro pergunta se o problema é com pagamento. Se é, manda para uma pessoa da equipe. Se não é, faz outra pergunta: o jogo trava? Se trava, mostra a página de atualização; se não trava, manda para o fórum. Desenhado, isso parece uma árvore de cabeça para baixo: a primeira pergunta é a raiz, cada resposta abre um ramo, e cada ponta é um destino. Por isso se chama árvore de decisão. O Dedé perdeu uma skin, não pagou nada e o jogo não trava. Para onde ele vai? Aponte. Para o fórum, depois de duas perguntas. Por que quem fala de pagamento nunca vê a segunda pergunta? O que isso diz sobre a ordem das perguntas? Guarde essa ideia, porque daqui a pouco é você quem vai programar o totem de orientação da feira.",
+                  "titulo": "Perguntas que abrem ramos",
+                  "quadro": "Pátio • exposições abertas. Estúdio • sala com isolamento acústico. Bancada • mesas de montagem, sem isolamento.",
                   "grupos": [
                     {
                       "nome": "Sem oficina",
@@ -54,14 +54,15 @@
                       "nome": "Com oficina sem som",
                       "opcoes": ["Estúdio", "Pátio", "Bancada"]
                     }
-                  ]
+                  ],
+                  "exemplo": [1, 0, 0]
                 },
                 "solution": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "arvore",
                   "planos": [[0, 1, 2]],
                   "ajuste": "Uma pessoa sem oficina foi encaminhada a uma atividade.",
-                  "tente": "Siga o ramo destacado e confira se o som leva ao estúdio.",
+                  "tente": "Siga o ramo de quem tem oficina. O lugar escolhido combina com som ou sem som?",
                   "explanation": "Os três perfis chegaram a seus destinos. A segunda pergunta só foi necessária em duas rotas."
                 }
               }
@@ -69,20 +70,20 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Entrada e Palco ligam-se ao Jardim e à Praça. O Café só se liga ao Jardim.",
+              "rever": "Um grafo tem pontos e ligações que valem nos dois sentidos, e pode haver mais de um caminho entre dois pontos, como no mapa do bairro da Debinha: da casa ao cinema dá para ir pelo terminal ou pela praça, e a padaria só se liga à casa.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Ligue a Entrada ao Palco em dois trechos.",
                 "hints": [
-                  "Toque em um vizinho direto da Entrada.",
-                  "O segundo trecho precisa terminar no destino pedido."
+                  "Quais lugares têm ligação direta com a Entrada?",
+                  "Depois do teste, confira onde o segundo trecho terminou."
                 ],
                 "config": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "grafo",
-                  "historia": "No mapa da estação, cada ponto é um lugar e cada linha é um caminho que vale nos dois sentidos. A equipe precisa ligar a entrada ao palco em dois trechos. Você pode passar por lugares diferentes. Se um caminho estiver fechado, teste a alternativa.",
-                  "titulo": "Rotas pela feira",
+                  "historia": "A Debinha quer ir de casa até o cinema e abriu o mapa do bairro. Ela desenhou cada lugar como um ponto e cada rua como uma linha: da casa saem linhas para o terminal, para a praça e para a padaria, e o terminal e a praça também se ligam ao cinema. Uma rua vale nos dois sentidos, e dá para passar duas vezes pelo mesmo lugar. Um desenho de pontos e ligações assim se chama grafo. Na árvore, cada resposta só leva adiante; no grafo, pode haver mais de um caminho. Quantos lugares estão a um trecho da casa? Mostre com os dedos. Três: terminal, praça e padaria. Se a rua entre a praça e o cinema fechar, ela ainda chega em dois trechos? Por onde, e por que a padaria não ajuda? Agora é a sua vez: programe o totem para três visitantes e, depois, ligue a entrada da feira ao palco.",
+                  "titulo": "Pontos e ligações",
                   "quadro": "Entrada e Palco ligam-se ao Jardim e à Praça. O Café só se liga ao Jardim.",
                   "grupos": [
                     {
@@ -94,6 +95,7 @@
                       "opcoes": ["Café", "Palco", "Entrada"]
                     }
                   ],
+                  "exemplo": [1, 2],
                   "previsao": {
                     "nome": "Quantas rotas de dois trechos atendem?",
                     "opcoes": ["1", "2", "3"]
@@ -117,7 +119,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Totem de orientação",
+      "title": "Perguntas que abrem ramos",
       "objective": "Modelar decisões com uma árvore e deslocamentos com um grafo, comparando caminhos possíveis.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
@@ -131,7 +133,7 @@
     },
     {
       "key": "parte-2",
-      "title": "Rotas pela feira",
+      "title": "Pontos e ligações",
       "objective": "Modelar decisões com uma árvore e deslocamentos com um grafo, comparando caminhos possíveis.",
       "intent": "explanation",
       "blockKeys": ["video-2"],

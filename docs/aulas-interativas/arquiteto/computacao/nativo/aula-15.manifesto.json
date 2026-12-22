@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Uma rota para as baterias\n\nIntegrar um mapa, uma regra de energia e eventos em um jogo com duas estratégias, testar e documentar a solução.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a15-p01"
+      "plannedVideo": "Título: Mapa, carga e portão\n\nIntegrar um mapa, uma regra de energia e eventos em um jogo com duas estratégias, testar e documentar a solução.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a15-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Sua versão jogável\n\nIntegrar um mapa, uma regra de energia e eventos em um jogo com duas estratégias, testar e documentar a solução.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a15-p02"
+      "plannedVideo": "Título: Uma fase possível\n\nIntegrar um mapa, uma regra de energia e eventos em um jogo com duas estratégias, testar e documentar a solução.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a15-p02"
     },
     {
       "key": "faca-voce",
@@ -26,20 +26,20 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Estação → Oficina custa 3. Estação → Solar custa 1 e recupera 2. Solar → Oficina custa 2. Oficina → Palco custa 2.",
+              "rever": "Um jogo junta peças: um mapa de lugares, uma carga que cada trecho gasta e um portão com uma regra; teste o caso que funciona, o que fica sem carga e a chegada sem o troféu, como no jogo do patinete da dupla.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Entregue a bateria ao Palco com cinco unidades iniciais.",
                 "hints": [
-                  "A saída pode ser direta ou passar pela recarga.",
-                  "O portão precisa rejeitar uma chegada sem bateria, mesmo em um teste que passa com ela."
+                  "Calcule quanto de energia sobra em cada rota antes de testar.",
+                  "Teste também uma chegada sem a bateria. O portão deixa entrar?"
                 ],
                 "config": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "resgate",
-                  "historia": "O palco precisa de uma bateria. O robô parte da Estação com cinco unidades de energia. Pode pegar a bateria na Oficina e chegar ao Palco com a carga exata. Outra rota passa pelo Solar, onde a recarga é automática, depois pela Oficina. O portão do Palco só abre com a bateria.",
-                  "titulo": "Uma rota para as baterias",
+                  "historia": "A Debinha e o Dedé estão juntando tudo num jogo só: um patinete elétrico precisa levar o troféu da secretaria até o pódio. O mapa é um grafo de lugares. A carga é um valor que cada trecho gasta: o patinete sai da quadra com 7, ir direto à secretaria custa 4, e de lá ao pódio, 2. Também dá para passar pela tomada, que custa 2 e devolve 3, e de lá à secretaria são mais 2. E o portão do pódio tem uma regra: só abre com o troféu. Pela rota direta, quanto de carga sobra no pódio? Diga em voz alta. Sobra 1: 7, menos 4, menos 2. O jogo funcionou com o troféu. Por que testar também uma chegada sem ele, e uma carga que acaba no meio do caminho? Guarde essa ideia, porque daqui a pouco é você quem vai programar uma entrega na Estação Aberta.",
+                  "titulo": "Mapa, carga e portão",
                   "quadro": "Estação → Oficina custa 3. Estação → Solar custa 1 e recupera 2. Solar → Oficina custa 2. Oficina → Palco custa 2.",
                   "grupos": [
                     {
@@ -55,6 +55,7 @@
                       "opcoes": ["Abrir sempre", "Exigir bateria"]
                     }
                   ],
+                  "exemplo": [0, 1, 0],
                   "previsao": {
                     "nome": "Quanto resta pela rota direta?",
                     "opcoes": ["0", "1", "2"]
@@ -73,20 +74,20 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "As duas rotas custam 5. A rota solar recebe a recarga uma única vez. Programe o portão para os dois casos.",
+              "rever": "Uma fase precisa ser possível: compare a carga com o custo de cada rota, mude uma coisa de cada vez e registre a previsão, a tentativa que falhou e a mudança que resolveu, como na versão do Dedé, que só fechou quando a tomada passou a devolver 3.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Crie uma fase possível que bloqueie entregas sem bateria.",
                 "hints": [
-                  "Some a energia inicial à recarga. Há uma rota com pelo menos cinco?",
-                  "A energia resolve o deslocamento. A condição do portão resolve a entrega."
+                  "Antes de testar, siga uma rota no mapa. A energia dá para todos os trechos?",
+                  "A energia resolve o deslocamento. O que resolve a entrega sem bateria?"
                 ],
                 "config": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "projeto",
-                  "historia": "Agora você decide quanto de energia o robô tem e quanto o Solar devolve. Programe também a proteção do portão. O teste automático procura uma rota possível. Depois jogue, tente chegar sem a bateria e compare com outro projeto. Você pode guardar uma cópia do jogo com as regras para uma dupla testar.",
-                  "titulo": "Sua versão jogável",
+                  "historia": "Agora o Dedé fez a versão dele, mais difícil: o patinete sai com 3 de carga, e a tomada devolve só 1. Ele testou, e o patinete parou antes da secretaria em todas as rotas. Uma fase que ninguém consegue vencer não é difícil, é impossível. A Debinha sugeriu mudar uma coisa só e testar de novo: a carga ficou em 3, e a tomada subiu. E registraram a previsão, a tentativa que falhou e a mudança que resolveu, com um manual para outra dupla jogar e tentar quebrar. Com 3 de carga, gasta 2 até a tomada e mais 2 até a secretaria. Quanto a tomada precisa devolver para chegar lá com 2? Diga em voz alta. 3. Por que mudar uma coisa de cada vez ajuda a saber o que resolveu? Agora é a sua vez: entregue a bateria ao palco da Estação e, depois, crie uma fase possível que barre entregas sem bateria.",
+                  "titulo": "Uma fase possível",
                   "quadro": "As duas rotas custam 5. A rota solar recebe a recarga uma única vez. Programe o portão para os dois casos.",
                   "grupos": [
                     {
@@ -101,7 +102,8 @@
                       "nome": "Portão",
                       "opcoes": ["Abrir sempre", "Exigir bateria"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 0, 0]
                 },
                 "solution": {
                   "mechanic": "aula_aq_computacao",
@@ -121,7 +123,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Uma rota para as baterias",
+      "title": "Mapa, carga e portão",
       "objective": "Integrar um mapa, uma regra de energia e eventos em um jogo com duas estratégias, testar e documentar a solução.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
@@ -135,7 +137,7 @@
     },
     {
       "key": "parte-2",
-      "title": "Sua versão jogável",
+      "title": "Uma fase possível",
       "objective": "Integrar um mapa, uma regra de energia e eventos em um jogo com duas estratégias, testar e documentar a solução.",
       "intent": "explanation",
       "blockKeys": ["video-2"],

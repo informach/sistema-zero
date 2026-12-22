@@ -1,6 +1,6 @@
 # Educação financeira · Faísca · produção em flat 2D
 
-Doze clipes em seis aulas, animados no EdiSVG e montados no EdiAula, seguindo o contrato de [STORYBOARD-EDISVG.md](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). Duração estimada pela fala: 629 s no total, de 48 a 56 s por clipe, já com 3 a 8 s de pausas de participação em cada um.
+Doze clipes em seis aulas, animados no EdiSVG e montados no EdiAula, seguindo o contrato de [STORYBOARD-EDISVG.md](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). Duração estimada pela fala: 676 s no total, de 48 a 80 s por clipe (o de 80 s traz a apresentação do curso), já com 3 a 8 s de pausas de participação em cada um.
 
 | Arquivo | Para que serve |
 | --- | --- |
@@ -18,11 +18,13 @@ A família vem do acervo canônico ([`art/aulas/flat-2d/prototipos.json`](../../
 | Personagem | ID | Figurino neste curso | Papel nas cenas |
 | --- | --- | --- | --- |
 | Helena | `helena` | Professora: figurino de professora do acervo, definido em `art/aulas/flat-2d` (chave `helena`). | Voz de todas as aulas. Entra no começo de cada clipe, sai quando a cena precisa da tela inteira e volta para a pergunta e o convite. Nas pausas fica em `escuta`, com a boca em repouso. |
-| Debinha criança | `debinha-crianca` | Vestido rosa de gola clara, legging, sapatilha rosa e óculos magenta, como no acervo. Na barraca de limonada, segura a jarra. | Protagonista das histórias: paga, escolhe, guarda, empresta, ganha o cartão. Sem voz própria. |
+| Debinha criança | `debinha-crianca` | Vestido rosa de gola clara, legging, sapatilha rosa e óculos magenta, como no acervo. Na barraca de limonada, segura a jarra. | Protagonista das histórias: paga, escolhe, guarda, empresta, ganha o cartão. Fala uma frase curta em 2.2, 4.2 e 5.2. |
 | Dedé criança | `dede-crianca` | Camiseta azul-marinho com estrela, calça escura, tênis vermelho e óculos pretos, como no acervo. Figurinos de cena: meio avental amarelo-claro de vendedor na barraca de limonada (aula 6, a estrela da camiseta continua à vista) e bolsos da calça virados para fora quando está sem fichas (aula 5). | Brinca no quintal, pede emprestado, devolve, vende limonada, quer comprar o cartão. Sem voz própria. |
 | Figurantes | `figurante-pipoqueiro`, `figurantes-fila`, `figurantes-feira` | Adultos e crianças de fundo no mesmo traço, sem rosto detalhado: pipoqueiro de boné e avental, fila de clientes, feirante e cliente com sacola. Não são da família. | Só ambientam; nunca recebem destaque nem gesto que concorra com o conteúdo. |
 
-O Zappy não aparece nem fala nestes vídeos: ele orienta na página e no Faça você.
+A Debinha diz uma frase curta com a própria voz em três clipes: 2.2, 4.2 e 5.2 ([debinha-videos.elevenlabs.txt](../vozes/debinha-videos.elevenlabs.txt)). O Dedé atua sem falar neste curso.
+
+O Zappy entra em sete clipes (dois na aula 1 e um em cada uma das outras), com uma dúvida curta ou um engano que a criança desfaz. Ele fala com a própria voz ([zappy-videos.elevenlabs.txt](../vozes/zappy-videos.elevenlabs.txt)), e a Helena responde pelo nome (arte oficial; regras em `zappy_no_video.py`). Ele fica longe das fichas e nunca dá a resposta. Na página, continua orientando o Faça você. O alinhamento com a BNCC e a OLITEF está em [ALINHAMENTO.md](../../ALINHAMENTO.md).
 
 ### Poses e expressões
 
@@ -80,7 +82,8 @@ A ficha é a peça central: a mesma arte em todos os clipes e a mesma do Faça v
 | `sol`, `nuvem-chuva`, `bifurcacao` | Os dois caminhos do valor do cartão, com seis e quatro fichas na mesma escala das cinco | parados, piscando juntos | 6 |
 | `laranjas`, `contorno-continuo`, `contorno-tracejado` | O que se vende e o lugar, com dois tipos de traço | contornado, sem contorno | 6 |
 | `interrogacao`, `seta-troca` | Ponto de interrogação desenhado e a seta curva de ida e volta da troca | parado, pulsando | 1, 2, 4, 6 |
-| `meme-celular-cartola`, `meme-bola-sem-traco`, `meme-laco-presente` | Memes vetoriais de 2 s, no traço da aula | só no instante da comparação | 1, 2, 5 |
+| `moeda-um-real`, `nota-dois-reais` | Moeda e nota do real em desenho simplificado, sem reproduzir a nota verdadeira | paradas | 1 |
+| `cartola`, `meme-bola-sem-traco`, `meme-laco-presente` | Memes vetoriais de 2 s, no traço da aula | só no instante da comparação | 1, 2, 5 |
 
 ## Mecanismos do curso
 
@@ -116,7 +119,7 @@ O momento Como no vídeo refaz o gesto que o primeiro clipe modela; o momento Ag
 | 5 | Emprestar não é dar; a pergunta sobre a volta da ficha fica aberta | Quem recebeu as fichas e quem combinou devolver | `devolver` e `governo` |
 | 6 | O valor do cartão pode subir ou descer; ninguém sabe o de amanhã | O que está à venda e qual é o lugar | `valor` e `feira` |
 
-Dois detalhes da tela da atividade ainda não acompanham o vídeo e ficam para a equipe do código, sem mudar os roteiros: o botão "Ver como" da cena `celular` diz "Veja uma marca." (o vídeo e a voz do Zappy dizem bolinha), e a meta da cena `caminho` não mostra a bola no fim da trilha.
+A tela da atividade acompanha o vídeo: o "Ver como" da cena `celular` diz bolinha, e a cena `caminho` mostra a bola no fim da trilha.
 
 ## Ordem de produção
 

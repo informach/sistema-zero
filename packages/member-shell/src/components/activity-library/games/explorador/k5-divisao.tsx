@@ -24,7 +24,9 @@ import type { ExploradorGameProps } from './tipos'
  * “grupos” e “restam” e a lista das etapas, cada uma reconstruindo o dividendo (“1125 − 700 =
  * 425”). Só o maior grupo que cabe: os outros tremem com o porquê. Momento 1: o registro
  * “1125 = 7 × ☐☐☐ + ☐” abre quando nenhum grupo cabe mais. Momento 2: só o resto, que dá para
- * tocar e digitar a qualquer hora.
+ * tocar e digitar a qualquer hora. Com `semAntecipar` (o Arquiteto) e o registro dos grupos, o
+ * contador mostra quantas tiradas houve de cada tamanho até a lacuna dos grupos ficar certa: o total
+ * de grupos é a criança que compõe (o zero de uma etapa vazia fica à vista).
  */
 
 const BW = 168
@@ -54,6 +56,9 @@ export function DivisaoGame({
   const q = Math.floor(config.dividendo / d)
   const restoIdx = config.lacunas.length - 1
   const gruposOk = comGrupos && play.registro[0] === q
+  // Com `semAntecipar`, o contador não diz o total antes do registro dos grupos.
+  const porEtapa = Boolean(config.semAntecipar) && comGrupos && !gruposOk
+  const deCada = GRUPOS.map((g) => play.tiradas.filter((t) => t === g).length)
   const [treme, setTreme] = useState<{ botao: number | null; resta: boolean }>({
     botao: null,
     resta: false,
@@ -237,7 +242,11 @@ export function DivisaoGame({
 
       <div
         role="status"
-        aria-label={`Grupos: ${grupos}`}
+        aria-label={
+          porEtapa
+            ? `Grupos por etapa: ${GRUPOS.map((g, k) => `${deCada[k]} de ${g}`).join(', ')}`
+            : `Grupos: ${grupos}`
+        }
         className="flex flex-col items-center justify-center"
         style={{
           ...pos(44, 468, 250, 100),
@@ -247,10 +256,25 @@ export function DivisaoGame({
           zIndex: 5,
         }}
       >
-        <span style={{ ...NUNITO, fontSize: 18, color: tema.deep }}>grupos</span>
-        <span style={{ ...BALOO, fontSize: 50, lineHeight: 1.1, color: K5_COR.tinta }}>
-          {grupos}
+        <span style={{ ...NUNITO, fontSize: 18, color: tema.deep }}>
+          {porEtapa ? 'tiradas de cada' : 'grupos'}
         </span>
+        {porEtapa ? (
+          <span
+            className="flex"
+            style={{ ...BALOO, fontSize: 22, lineHeight: 1.2, color: K5_COR.tinta, gap: 10 }}
+          >
+            {GRUPOS.map((g, k) => (
+              <span key={g} data-etapa={g}>
+                {g}: {deCada[k]}
+              </span>
+            ))}
+          </span>
+        ) : (
+          <span style={{ ...BALOO, fontSize: 50, lineHeight: 1.1, color: K5_COR.tinta }}>
+            {grupos}
+          </span>
+        )}
       </div>
       <div
         role="status"

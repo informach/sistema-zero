@@ -46,6 +46,12 @@ import {
 
 const momento = z.union([z.literal(1), z.literal(2)])
 const fala = z.string().trim().min(1).max(300)
+/**
+ * `semAntecipar: true` (restos e paridade; o Arquiteto liga, revisão de 22/12/2026): as falas fixas
+ * e a tela não dizem o número de uma lacuna ainda vazia (os grupos, a sobra, o resto da conclusão,
+ * a soma dos três cartões e o par ou ímpar dela); dizem o que conferir. Ausente = como antes.
+ */
+const semAntecipar = z.literal(true)
 
 /**
  * O que acende no material quando a lacuna `lacuna` recebe `valor` (sem `valor`: qualquer número
@@ -156,6 +162,7 @@ const restosConfig = z
     /** Momento 2: a máquina “× vezes + mais”. */
     vezes: xint(2, 9).optional(),
     mais: xint(0, 9).optional(),
+    semAntecipar: semAntecipar.optional(),
     card: z.never().optional(),
     ...KIT_CONFIG,
   })
@@ -210,12 +217,16 @@ export const invRestosFala = {
     `${config.pecas} peças. Faça grupos de ${config.divisor}: toque em "+1 grupo de ${config.divisor}".`,
   grupo: (config: RestosConfig, g: number) =>
     g === invRestosConta(config).grupos
-      ? `${g} grupos. Ainda cabe outro? Tente mais um grupo de ${config.divisor}.`
+      ? config.semAntecipar
+        ? `Ainda cabe outro? Tente mais um grupo de ${config.divisor}.`
+        : `${g} grupos. Ainda cabe outro? Tente mais um grupo de ${config.divisor}.`
       : g === 1
         ? `Um grupo de ${config.divisor} na bandeja 1. Continue.`
         : `${g} grupos. Continue.`,
   sobra: (config: RestosConfig) =>
-    `Só sobra ${invRestosConta(config).sobra}: não cabe outro grupo de ${config.divisor}. Complete o registro: quantos grupos?`,
+    config.semAntecipar
+      ? `Não cabe outro grupo de ${config.divisor}. Complete o registro: quantos grupos você fez?`
+      : `Só sobra ${invRestosConta(config).sobra}: não cabe outro grupo de ${config.divisor}. Complete o registro: quantos grupos?`,
   cartoes: (config: RestosConfig) =>
     `Os cartões deixam resto ${(config.cartoes?.[0] ?? 0) % config.divisor} por ${config.divisor}. Toque num deles e veja a máquina.`,
   maquina: (config: RestosConfig, n: number) => {
@@ -365,7 +376,9 @@ const restos = defineExplorador(
         }
         if (testados.length < 2)
           return xnotYet(
-            `Isso: resto ${solution.resto}. Será sorte? Teste outro cartão.`,
+            config.semAntecipar
+              ? 'Isso. Será sorte? Teste outro cartão.'
+              : `Isso: resto ${solution.resto}. Será sorte? Teste outro cartão.`,
             summary,
             ['etapa-2'],
           )
@@ -376,7 +389,9 @@ const restos = defineExplorador(
         })
         if (fim.tipo === 'falta')
           return xnotYet(
-            `De novo resto ${solution.resto}! Conclua: o resto é sempre quanto?`,
+            config.semAntecipar
+              ? 'De novo a mesma casa! Conclua: o resto é sempre quanto?'
+              : `De novo resto ${solution.resto}! Conclua: o resto é sempre quanto?`,
             summary,
             ['etapa-3'],
           )
@@ -419,6 +434,7 @@ const paridadeConfig = z
     trios: z.tuple([trio, trio]).readonly().optional(),
     /** Momento 2: o lado do tabuleiro (ímpar: o número de casas é ímpar). */
     lado: xint(3, 7).optional(),
+    semAntecipar: semAntecipar.optional(),
     card: z.never().optional(),
     ...KIT_CONFIG,
   })
@@ -628,7 +644,9 @@ const paridadeJogo = defineExplorador(
         })
         if (registro.tipo === 'falta')
           return xnotYet(
-            `${total}: ímpar. Uma bolinha ficou sem par. Complete: ${trio1.join(' + ')} = ?`,
+            config.semAntecipar
+              ? 'Os três juntos. Olhe a bolinha sozinha e complete a soma.'
+              : `${total}: ímpar. Uma bolinha ficou sem par. Complete: ${trio1.join(' + ')} = ?`,
             summary,
             ['etapa-3'],
           )

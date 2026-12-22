@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-32-ideia",
-      "plannedVideo": "Título: Escolher e conferir as quatro operações\n\nFala integral e direção visual no roteiro 32-operacoes.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Quem fica sem van\n\nFala integral e direção visual no roteiro 32-operacoes.roteiro.md, Parte 1."
     },
     {
       "key": "video-32-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 32-operacoes.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Caixinha por caixinha ou a igualdade\n\nFala integral e direção visual no roteiro 32-operacoes.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,102 +26,103 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: 31 peças, caixas de 5. 6 caixas guardam 30, mas sobra uma: é preciso a caixa 7.",
+              "rever": "No vídeo: o quociente conta só as vans cheias. Quando o resto não é zero, quem sobrou também precisa de lugar.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Guarde as 31 peças. Cabem 5 em cada caixa. Toque numa caixa para encher.",
+                "prompt": "Guarde as 45 peças. Cabem 6 em cada caixa. Toque numa caixa para encher.",
                 "hints": [
-                  "Toque numa caixa vazia: ela enche com 5. A sobra também precisa de caixa."
+                  "Toque numa caixa vazia: ela enche com 6. A sobra também precisa de caixa."
                 ],
                 "config": {
                   "mechanic": "aula_con_guardar",
                   "momento": 1,
-                  "pecas": 31,
-                  "cabe": 5,
-                  "caixas": 8,
+                  "pecas": 45,
+                  "cabe": 6,
+                  "caixas": 9,
                   "lacunas": [1, 1],
                   "plano": ["Encher caixas", "Ver a sobra", "Contar caixas"],
                   "tema": "#3f3fb5",
                   "previsao": {
-                    "pergunta": "31 peças em caixas de 5: bastam 6 caixas?",
-                    "opcoes": ["Bastam", "Precisa mais"]
+                    "pergunta": "45 ÷ 6 tem quociente 7. O número de caixas é o quociente?",
+                    "opcoes": ["É o quociente", "É mais que ele"]
                   },
                   "revisao": {
-                    "titulo": "A solução de um colega para 31 peças",
+                    "titulo": "A solução de um colega para 45 peças",
                     "linhas": [
-                      "São 31 peças, e cada caixa leva até 5.",
-                      "6 caixas cheias guardam 6 × 5 = 30.",
-                      "Sobra 1 peça, mas 1 é pouco: não conta.",
-                      "Resposta: bastam 6 caixas."
+                      "São 45 peças, e cada caixa leva até 6.",
+                      "45 ÷ 6 = 7,5.",
+                      "7,5 arredonda para 8, então são 8 caixas.",
+                      "Resposta: 8 caixas."
                     ],
                     "pergunta": "Como fica a linha 3 certa?",
                     "itens": [
-                      "Sobra 1 peça: ela vai numa caixa cheia.",
-                      "Não sobra nada: 31 ÷ 5 dá 6.",
-                      "Sobra 1 peça, e ela também precisa de caixa: mais uma."
+                      "Arredondo para baixo: 7 caixas, porque 7,5 não é inteiro.",
+                      "Está certa: 7,5 arredonda para 8.",
+                      "7 caixas guardam 42 e sobram 3; a sobra pede a caixa 8."
                     ]
-                  }
+                  },
+                  "semAntecipar": true
                 },
                 "solution": {
                   "mechanic": "aula_con_guardar",
                   "registro": [
                     {
-                      "certo": 1,
+                      "certo": 3,
                       "erros": [
                         {
                           "valor": 0,
                           "fala": "Olhe o montinho: ainda tem peça fora das caixas."
                         },
                         {
-                          "valor": 30,
-                          "fala": "30 já estão nas caixas. Quantas ficaram fora?"
+                          "valor": 42,
+                          "fala": "42 já estão nas caixas. Quantas ficaram fora?"
+                        },
+                        {
+                          "valor": 7,
+                          "fala": "7 são as caixas cheias. Quantas peças ficaram fora?"
                         },
                         {
                           "valor": 6,
-                          "fala": "6 são as caixas cheias. Quantas peças ficaram fora?"
-                        },
-                        {
-                          "valor": 5,
-                          "fala": "5 cabem numa caixa. Quantas ficaram fora?"
+                          "fala": "6 cabem numa caixa. Quantas ficaram fora?"
                         }
                       ],
                       "outro": "Conte as peças que ficaram no montinho."
                     },
                     {
-                      "certo": 7,
+                      "certo": 8,
                       "erros": [
                         {
-                          "valor": 6,
-                          "fala": "A peça que sobrou também precisa de caixa."
+                          "valor": 7,
+                          "fala": "As 3 peças que sobraram também precisam de caixa."
                         },
                         {
-                          "valor": 8,
-                          "fala": "A 8ª ficou vazia."
+                          "valor": 9,
+                          "fala": "A 9ª ficou vazia."
                         },
                         {
-                          "valor": 31,
-                          "fala": "31 são as peças, não as caixas."
+                          "valor": 45,
+                          "fala": "45 são as peças, não as caixas."
                         }
                       ],
                       "outro": "Conte as caixas que têm peças."
                     }
                   ],
-                  "explanation": "Isso! 6 caixas guardam 30. A peça que sobrou precisa da caixa 7.",
+                  "explanation": "Isso! 45 = 6 × 7 + 3: 7 caixas guardam 42, e as 3 que sobram pedem a caixa 8.",
                   "previsao": 1,
                   "revisao": {
                     "errada": 2,
                     "falasLinhas": [
                       "Esta está certa: são os dados do problema.",
-                      "Esta está certa: 6 × 5 = 30.",
+                      "Esta está certa: 6 × 7,5 = 45.",
                       "",
-                      "A resposta vem do erro de antes. Procure onde ele começou."
+                      "A resposta bate, mas veio do critério da linha de antes. Procure qual é."
                     ],
                     "certo": 2,
                     "falas": [
-                      "Uma caixa cheia já tem 5: não cabe mais nada.",
-                      "6 × 5 = 30. A conta deixa 1 peça de fora.",
-                      "Isso! 6 caixas guardam 30. A peça que sobrou precisa da caixa 7."
+                      "7 caixas guardam 42: 3 peças ficariam fora.",
+                      "Deu 8 por sorte. Com 43 peças, 43 ÷ 6 dá 7 e pouco e arredonda para 7, mas 1 peça fica fora.",
+                      "Isso! 45 = 6 × 7 + 3: 7 caixas guardam 42, e as 3 que sobram pedem a caixa 8."
                     ]
                   }
                 }
@@ -130,82 +131,83 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: 6 caixas guardavam 30 e sobrava uma peça. A sobra também precisou de caixa.",
+              "rever": "No vídeo: o total é o tamanho da caixinha vezes as caixinhas cheias, mais o resto.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora são 47 peças e cabem 6 em cada caixa. Guarde todas.",
+                "prompt": "Agora são 33 peças e cabem 5 em cada caixa. Guarde todas.",
                 "hints": ["Encha caixas até não caber mais uma cheia. E as peças que sobram?"],
                 "config": {
                   "mechanic": "aula_con_guardar",
                   "momento": 2,
-                  "pecas": 47,
-                  "cabe": 6,
-                  "caixas": 9,
+                  "pecas": 33,
+                  "cabe": 5,
+                  "caixas": 8,
                   "lacunas": [1],
                   "plano": ["Encher caixas", "Ver a sobra", "Contar caixas"],
                   "tema": "#3f3fb5",
                   "previsao": {
-                    "pergunta": "47 em caixas de 6: vai sobrar peça depois das caixas cheias?",
-                    "opcoes": ["Sobra", "Fica certinho"]
+                    "pergunta": "Antes de guardar: 33 é múltiplo de 5?",
+                    "opcoes": ["É", "Não é"]
                   },
                   "revisao": {
-                    "titulo": "Outra solução, para 47 peças",
+                    "titulo": "Outra solução, para 33 peças",
                     "linhas": [
-                      "São 47 peças, e cada caixa leva até 6.",
-                      "47 ÷ 6 dá 7 e sobra; arredondo para baixo: 7.",
-                      "7 caixas guardam 7 × 6 = 42.",
-                      "Resposta: 7 caixas."
+                      "São 33 peças, e cada caixa leva até 5.",
+                      "33 ÷ 5 dá 6 e sobra; fico com o quociente: 6.",
+                      "6 caixas guardam 6 × 5 = 30.",
+                      "Resposta: 6 caixas."
                     ],
                     "pergunta": "Como fica a linha 2 certa?",
                     "itens": [
-                      "Arredondo para cima porque a sobra é grande, 5.",
-                      "7 caixas cheias deixam 5 peças de fora: elas pedem a 8ª caixa.",
-                      "Sobram 5 peças: são mais 5 caixas."
+                      "Arredondo para cima porque a sobra é grande, 3.",
+                      "33 = 5 × 6 + 3: as 3 da sobra pedem a 7ª caixa.",
+                      "Sobram 3 peças: são mais 3 caixas."
                     ]
-                  }
+                  },
+                  "semAntecipar": true
                 },
                 "solution": {
                   "mechanic": "aula_con_guardar",
                   "registro": [
                     {
-                      "certo": 8,
+                      "certo": 7,
                       "erros": [
                         {
-                          "valor": 7,
-                          "fala": "Sobraram 5 peças fora. Elas também precisam de caixa."
+                          "valor": 6,
+                          "fala": "Sobraram peças fora. Elas também precisam de caixa."
                         },
                         {
-                          "valor": 5,
-                          "fala": "5 são as peças que sobram, não as caixas."
+                          "valor": 3,
+                          "fala": "3 são as peças que sobram, não as caixas."
                         },
                         {
-                          "valor": 9,
-                          "fala": "A 9ª ficaria vazia."
+                          "valor": 8,
+                          "fala": "A 8ª ficaria vazia."
                         },
                         {
-                          "valor": 47,
-                          "fala": "47 são as peças, não as caixas."
+                          "valor": 33,
+                          "fala": "33 são as peças, não as caixas."
                         }
                       ],
                       "outro": "Conte as caixas cheias. E as peças que sobram?"
                     }
                   ],
-                  "explanation": "Isso! 7 caixas guardam 42. As 5 que sobram precisam da caixa 8.",
-                  "previsao": 0,
+                  "explanation": "Isso! 33 = 5 × 6 + 3: 6 caixas guardam 30, e as 3 que sobram pedem a caixa 7.",
+                  "previsao": 1,
                   "revisao": {
                     "errada": 1,
                     "falasLinhas": [
                       "Esta está certa: são os dados do problema.",
                       "",
-                      "A conta está certa, e ela mostra o problema: 42 é menos que 47.",
+                      "A conta está certa, e ela mostra o problema: 30 é menos que 33.",
                       "A resposta vem do erro de antes. Procure onde ele começou."
                     ],
                     "certo": 1,
                     "falas": [
                       "Grande ou pequena não importa: até 1 peça de fora já pede outra caixa.",
-                      "Isso! 7 caixas guardam 42. As 5 que sobram precisam da caixa 8.",
-                      "5 são as peças que sobram. Numa caixa cabem 6, então basta uma."
+                      "Isso! 33 = 5 × 6 + 3: 6 caixas guardam 30, e as 3 que sobram pedem a caixa 7.",
+                      "3 são as peças que sobram. Numa caixa cabem 5, então basta uma."
                     ]
                   }
                 }
@@ -219,8 +221,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Escolher e conferir as quatro operações",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Quem fica sem van",
+      "objective": "Guardar peças em caixas de tamanho fixo escrevendo o total como tamanho vezes caixas cheias mais o resto, e decidir pelo significado do resto quantas caixas são precisas, sem arredondar.",
       "intent": "explanation",
       "blockKeys": ["video-32-ideia"],
       "workspaceKey": null,
@@ -233,8 +235,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Caixinha por caixinha ou a igualdade",
+      "objective": "Guardar peças em caixas de tamanho fixo escrevendo o total como tamanho vezes caixas cheias mais o resto, e decidir pelo significado do resto quantas caixas são precisas, sem arredondar.",
       "intent": "explanation",
       "blockKeys": ["video-32-aplicar"],
       "workspaceKey": null,
@@ -248,7 +250,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Guardar peças em caixas de tamanho fixo escrevendo o total como tamanho vezes caixas cheias mais o resto, e decidir pelo significado do resto quantas caixas são precisas, sem arredondar.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

@@ -127,8 +127,30 @@ Todas as correções abaixo já estão na fonte e nos derivados regenerados. Os 
 - **Vídeo e Faça você.** Os mesmos objetos e nomes nos dois lados: ficha, carteira, loja, bolinhas do celular, picolé, barracas do Sol e da Lua, trilha, caixa, cadeado e três dias, Dedé e Debinha, governo, cartão, feira. As cenas e os números da atividade não mudaram, e o servidor continua conferindo os mesmos gestos (`packages/core/tests/aulas-faisca-financas.test.ts`).
 - **Manifestos.** Títulos e objetivos das partes, a prática e a voz do Zappy foram regenerados da fonte (`faisca_derivados.py` e `faisca_pratica.py`).
 - **Mediação e apostila.** O apoio do adulto e o conteúdo da apostila saem da mesma fonte; as legendas da apostila da Faísca (`cenas_didaticas.py`) deixaram de falar em saldo e acompanham as aulas 5 e 6 novas.
-- **Fica para a equipe do código.** Dois textos da tela da atividade, fora dos roteiros: "Veja uma marca." no botão "Ver como" da cena `celular`, e a meta da cena `caminho` sem a bola desenhada.
+- **Tela da atividade.** O "Ver como" da cena `celular` diz bolinha, e a cena `caminho` mostra a bola no fim (terceira revisão).
 
 ## O que só a gravação e o teste com crianças confirmam
 
 A escuta da voz gerada (as direções são ponto de partida de ensaio), a duração real de cada pausa e se 50 s por clipe sustentam a atenção. A proposta pede o teste com três crianças da faixa antes da produção em lote; os pontos a observar são a resposta por gesto na aula 2, a compreensão do governo na aula 5 e do "talvez" na aula 6.
+
+## Segunda revisão (22/12/2026): BNCC, OLITEF e Zappy
+
+| Clipe | O que faltava | O que mudou |
+| --- | --- | --- |
+| 1.1 | A EF01MA19 pede moedas e cédulas do real, e o curso só mostrava fichas. A Helena não se apresentava | A moeda de um real aparece ao lado da ficha: "cada ficha é uma moeda de um real de faz de conta". A Helena se apresenta |
+| 1.2 | A nota não aparecia em nenhum lugar | "A gente pode pagar com moeda, com nota e também com o celular" |
+| 2 a 5 | A EF01MA19 estava declarada nas aulas 2 e 5, e a EF01MA16 nas aulas 4 e 5, sem atividade que as sustentasse | Declaração corrigida. A aula 5 ganhou a EI03EO07, sobre resolver combinados com respeito |
+
+A BNCC não tem Educação financeira como matéria. O que cada aula cobre, e até onde, está em [ALINHAMENTO.md](../../ALINHAMENTO.md). A OLITEF ainda não recebe esta idade: cada storyboard mostra a linha da matriz do curso como preparação de base.
+
+O Zappy entrou em um clipe de cada aula. Na 2.1 ele tenta desenhar com a bola; nas outras cinco, faz a pergunta que a criança faria.
+
+**Fica para depois.** Os títulos "O lugar da negociação" e "Conhecer uma participação" soam adultos para a faixa. Eles também estão na apostila, nas bibliotecas e nos roteiros de áudio já gerados, então a troca precisa ser feita em todos de uma vez, pelo workflow completo do curso.
+
+## Terceira revisão (22/12/2026): voz do Zappy, abertura e Faça você
+
+- **Zappy.** Ele fala com a própria voz, e a Helena responde pelo nome. Antes, ela citava a fala dele.
+- **Abertura do curso.** O primeiro clipe conta o que é o curso e o que a criança vai fazer nele, antes da história da aula 1. A regra está no [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md).
+- **Faça você.** Os pedidos ficaram mais curtos, uma ação por vez, e a tela foi ajustada para o tablet deitado, com a dica e o recomeço ao lado do jogo.
+- **"Ouvir a história" saiu da tela**, pelo mesmo motivo de Computação. O Rever fala o resumo num toque só.
+- **Debinha.** Uma frase curta com a própria voz em três clipes, só da Debinha. A lista está em [ALINHAMENTO.md](../../ALINHAMENTO.md).

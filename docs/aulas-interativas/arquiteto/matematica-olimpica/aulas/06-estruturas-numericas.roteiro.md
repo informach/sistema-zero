@@ -1,14 +1,14 @@
 # Aula 6 · Fatores, primos, representações e relações
 
-**Objetivo observável:** Explicar e aplicar fatores, primos, representações e relações, conferindo condições e resultado.
+**Objetivo observável:** Achar o primeiro encontro de dois ciclos como o mínimo múltiplo comum, pelas listas de múltiplos e pela decomposição em primos, e explicar por que o produto dos dois tempos é um encontro, mas nem sempre o primeiro.
 
 **Pré-requisitos e apoio:** Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade. Comparar estratégias com critérios. Manter exemplos e consulta disponíveis; ensinar a notação antes de exigi-la.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-06.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão Arquiteto (13 e 14 anos) do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; todo adolescente ilustrado é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
 
-**Evolução dos personagens:** usar Dedé e Debinha em transição ou versão adolescente adequada a esta faixa. Preservar a fisionomia reconhecível dos originais; amadurecer proporções, postura, expressão e figurino. Conferir lado a lado com as referências oficiais antes de aprovar a arte.
+**Pausas:** cada `[short pause]` depois de uma pergunta, de uma previsão, de um pedido de justificativa ou de revisão é a vez de quem assiste. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -16,106 +16,57 @@
 
 **Modelo:** Conectar exemplo, representação visual e expressão. Comparar métodos pelo que cada um torna visível e pelas condições de validade.
 
-**Participacao:** Escolher entre representações, registrar hipótese e justificar uma exclusão. Aceitar planejamento oral, desenho ou esquema.
+**Participação:** Escolher entre representações, registrar hipótese e justificar uma exclusão. Aceitar planejamento oral, desenho ou esquema.
 
 **Retirada:** Retirar o modelo de resolução em um novo caso, mantendo exemplos e convenções para consulta. Pedir uma alteração que revele compreensão.
 
-**Evidencia:** Argumento verificável, contraexemplo quando cabível e revisão de uma solução. Não inferir transferência a outros domínios de um único acerto.
+**Evidência:** Argumento verificável, contraexemplo quando cabível e revisão de uma solução. Não inferir transferência a outros domínios de um único acerto.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · A ideia que organiza a solução
+## Parte 1 · O produto é um encontro, mas é o primeiro?
 
 **Clipe:** `video-6-ideia`
 
-**Na tela:** No "Fatorar é enxergar um número como produto", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "Na bancada do laboratório, a Debinha montou duas luzes para a feira de ciências: a vermelha pisca a cada oito segundos, e a azul, a cada doze.", bancada do laboratório; uma placa com uma luz vermelha e uma azul ligadas a um cronômetro; Debinha ajusta os fios, Dedé observa. Helena à esquerda. No "Quando elas vão piscar juntas de novo?", o quadro de investigação aparece ao lado com as três áreas fixas: Problema, Hipótese e Teste; na área Problema, “8 s e 12 s: quando juntas de novo?”. No "A hipótese do Dedé: oito vezes doze, noventa e seis segundos.", na área Hipótese, “8 × 12 = 96 s?”. No "Aos noventa e seis segundos, as duas luzes piscam juntas?", pausa de 3 s: nada se mexe; a área Hipótese pulsa. No "Piscam.", embaixo da hipótese, 96 = 8 × 12 = 12 × 8; sob o 8, “luz vermelha”; sob o 12, “luz azul”; o rótulo “múltiplo comum” aparece sob o 96. No "Mas a Debinha listou as piscadas.", na área Teste, uma linha do tempo com as piscadas vermelhas em 8, 16 e 24 e as azuis em 12 e 24; o 24 acende nas duas. No "O primeiro encontro é o menor múltiplo comum, o MMC.", mMC(8, 12) = 24 aparece embaixo da linha do tempo; as letras ganham os nomes “mínimo”, “múltiplo” e “comum”; o 96 fica no fim da linha, apagado. No "O produto só é o primeiro encontro quando os dois tempos não têm nenhum fator em comum, como cinco e sete.", Helena de frente; ao lado dela, o cartão “5 e 7: nenhum fator comum”. No "Teste em voz alta: com luzes de quatro e de seis segundos, o produto é o primeiro encontro?", pausa de 3 s: volta ao quadro de investigação completo, parado.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Fatorar é enxergar um número como produto. Um primo tem exatamente dois divisores positivos: um e ele próprio; um não é primo. A decomposição em primos mostra como formar divisores. O máximo divisor comum reúne os fatores compartilhados com menores expoentes; o mínimo múltiplo comum reúne todos os fatores necessários com maiores expoentes. Para dois inteiros positivos, o produto do MDC pelo MMC é o produto dos números. Escrever um número por valor posicional ajuda nos problemas de algarismos: um número de duas ordens é dez vezes a dezena mais a unidade. Potências representam multiplicações repetidas, e raízes procuram números com determinada potência. Preserve as condições de sinal e de existência ao operar. Teste fatores e restos antes de usar contas extensas.
+[upbeat, welcoming voice] Na bancada do laboratório, a Debinha montou duas luzes para a feira de ciências: a vermelha pisca a cada oito segundos, e a azul, a cada doze. As duas acendem juntas no começo. [engaging, energetic, conversational voice] Quando elas vão piscar juntas de novo? [thoughtful] A hipótese do Dedé: oito vezes doze, noventa e seis segundos. [curious] Aos noventa e seis segundos, as duas luzes piscam juntas? [short pause] [confident, clear, unhurried voice] Piscam. Noventa e seis é oito vezes doze e também doze vezes oito: está na lista das duas luzes. Um número que está nas duas listas é um múltiplo comum. Mas a Debinha listou as piscadas. Vermelha: oito, dezesseis, vinte e quatro. Azul: doze, vinte e quatro. Aos vinte e quatro segundos, as duas já piscam juntas. [pleased, lively voice] O primeiro encontro é o menor múltiplo comum, o MMC. O produto também é um encontro, mas nem sempre o primeiro: aqui ele é só o quarto. [thoughtful] O produto só é o primeiro encontro quando os dois tempos não têm nenhum fator em comum, como cinco e sete. [upbeat, encouraging voice] Teste em voz alta: com luzes de quatro e de seis segundos, o produto é o primeiro encontro? [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Fatorar para enxergar
+## Parte 2 · Listar ou decompor
 
 **Clipe:** `video-6-ideia-1`
 
-**Na tela:** No "Declare as condições e confira os fundamentos usados neste exemplo", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Qual é o máximo divisor comum de 30 e 45? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
+**Na tela:** No "No grêmio, duas campanhas começaram no mesmo dia: a coleta de pilhas repete a cada vinte dias, e o brechó, a cada trinta.", sala do grêmio; no quadro branco, um calendário com o ícone de pilha e o de cabide marcados no dia 0. Debinha e Dedé de uniforme à mesa. Helena à esquerda. No "A Debinha listou os múltiplos.", na metade esquerda, as duas listas da Debinha, uma embaixo da outra; o 60 acende nas duas. No "O Dedé decompôs em primos: vinte é dois vezes dois vezes cinco, e trinta é dois vezes três vezes cinco.", na metade direita, na mesma altura, a árvore de fatores do Dedé: 20 = 2 × 2 × 5 e 30 = 2 × 3 × 5, com cada primo numa bolinha. No "Que primos o MMC precisa ter, e quantas vezes cada um?", pausa de 3 s: as duas metades paradas; ao lado dos fatores, um produto vazio com quatro lugares. No "Ele escreveu em linhas.", a solução do Dedé em linhas numeradas: “1. 20 = 2 × 2 × 5.” “2. 30 = 2 × 3 × 5.” “3. MMC = 2 × 2 × 3 × 5 = 60.” A linha 3 ganha contorno, e ao lado aparece 60 = 20 × 3 = 30 × 2. No "As listas mostram os dias no calendário; a decomposição explica por que o cinco, que os dois têm, entra uma vez só.", embaixo das listas, “Mostra os dias”; embaixo dos fatores, “Explica e vale para grandes”; atrás das listas, uma lista-fantasma muito comprida desce além do quadro. No "Agora é a sua vez, com dois sinais.", fusão para o palco do jogo da aula 6; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Toques de A”, “Toques de B”, “O primeiro encontro”. No "O sino A toca a cada dezoito segundos, e o apito B, a cada vinte e quatro.", visual do jogo: as duas trilhas de 0 a 96 s, com as marcas de 6 em 6, sem nenhum toque marcado. No "Antes de marcar, aposte: eles voltam a tocar juntos antes de um minuto?", pausa de 3 s: nenhum toque aparece nas trilhas.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Declare as condições e confira os fundamentos usados neste exemplo. Identifique os dados, a condição e a pergunta antes de decidir. Qual é o máximo divisor comum de 30 e 45? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 30 é igual a 2 vezes 15; 45 é igual a 3 vezes 15; como 2 e 3 são coprimos, o MDC é 15. Separe leitura da notação, cálculo e relação matemática ao revisar. Compare outro caso: Quantos divisores positivos tem 360? Pause para tentar. Ao continuar, confira: 360 é igual a 2 ao cubo vezes 3 ao quadrado vezes 5; (3 mais 1)(2 mais 1)(1 mais 1) é igual a 24.
+[upbeat, welcoming voice] No grêmio, duas campanhas começaram no mesmo dia: a coleta de pilhas repete a cada vinte dias, e o brechó, a cada trinta. Quando as duas caem no mesmo dia de novo? [engaging, energetic, conversational voice] A Debinha listou os múltiplos. Vinte, quarenta, sessenta. Trinta, sessenta. Dia sessenta. O Dedé decompôs em primos: vinte é dois vezes dois vezes cinco, e trinta é dois vezes três vezes cinco. [curious] Que primos o MMC precisa ter, e quantas vezes cada um? [short pause] [confident, clear, unhurried voice] Ele escreveu em linhas. Um: vinte é dois vezes dois vezes cinco. Dois: trinta é dois vezes três vezes cinco. Três: na decomposição, cada primo entra com a maior quantidade de vezes que aparece, então o MMC é dois vezes dois vezes três vezes cinco, sessenta. Para conferir a linha três: sessenta é vinte vezes três e trinta vezes dois. [pleased, lively voice] As listas mostram os dias no calendário; a decomposição explica por que o cinco, que os dois têm, entra uma vez só. E ela vale com números grandes: com oitenta e quatro e noventa, a lista teria quinze números. [upbeat, encouraging voice] Agora é a sua vez, com dois sinais. O plano tem três passos: os toques de A, os toques de B e o primeiro encontro. [engaging, energetic, conversational voice] O sino A toca a cada dezoito segundos, e o apito B, a cada vinte e quatro. [curious] Antes de marcar, aposte: eles voltam a tocar juntos antes de um minuto? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Parte 3 · MDC e MMC
+## Faça você
 
-**Clipe:** `video-6-ideia-2`
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a revisão da solução de um colega: tocar a linha com o erro e escolher a correção entre três cartões. Depois do jogo, o vídeo 3 revisa com critério uma solução escrita em linhas, com o engano comum da aula, e fecha a aula.
 
-**Na tela:** No "Escolha uma representação e diga o que ela ajuda a enxergar", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Quanto vale 2 elevado a 6? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
+1. **Como no vídeo:** O sino A toca a cada 18 s e o apito B a cada 24 s. Toque em +18 s para marcar A. Rever: “No vídeo: O primeiro encontro é o menor múltiplo comum, o MMC.”
+2. **Agora outro caso:** Agora 14 s e 35 s, sem o registro do meio. Marque os toques de A. Rever: “No vídeo: Na decomposição, cada primo entra com a maior quantidade de vezes que aparece.”
 
-**Fala para ElevenLabs:**
+**Verificação da apostila:** Dois sinais repetem a cada 16 e 24 segundos. Tocam juntos agora. Daqui a quantos segundos voltam a coincidir? Referência para quem acompanha: MMC(16,24)=48.
 
-```text
-[engaging, energetic, conversational voice] Escolha uma representação e diga o que ela ajuda a enxergar. Identifique os dados, a condição e a pergunta antes de decidir. Quanto vale 2 elevado a 6? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Multiplique 6 fatores iguais a dois: 64. Compare sua escolha com o método mostrado, usando as mesmas condições.
-```
+**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
 
-## Parte 4 · Restos e congruências
-
-**Clipe:** `video-6-ideia-3`
-
-**Na tela:** No "Antes de conferir, procure uma segunda maneira de começar", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Um número deixa resto 2 na divisão por 5. Qual resto seu triplo mais 1 deixa por 5? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Antes de conferir, procure uma segunda maneira de começar. Identifique os dados, a condição e a pergunta antes de decidir. Um número deixa resto 2 na divisão por 5. Qual resto seu triplo mais 1 deixa por 5? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 3 vezes 2 mais 1 é igual a 7, cujo resto por 5 é 2. Explique qual método organiza melhor os dados deste caso e por quê.
-```
-
-## Parte 5 · Dígitos e representações
-
-**Clipe:** `video-6-ideia-4`
-
-**Na tela:** No "Considere uma alteração e pergunte se o método continua válido", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Dois sinais repetem a cada 12 e 18 segundos. Tocam juntos agora. Daqui a quantos segundos voltam a coincidir? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Considere uma alteração e pergunte se o método continua válido. Identifique os dados, a condição e a pergunta antes de decidir. Dois sinais repetem a cada 12 e 18 segundos. Tocam juntos agora. Daqui a quantos segundos voltam a coincidir? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. MMC(12,18) é igual a 36. Procure uma condição necessária ou um contraexemplo permitido, sem depender da aparência. Compare outro caso: Um número de dois algarismos é igual a 4 vezes a soma de seus algarismos. Se o algarismo das dezenas é 1, qual é o número? Pause para tentar. Ao continuar, confira: 10 mais b é igual a 4(1 mais b) dá 10 mais b é igual a 4 mais 4b, b é igual a 2.
-```
-
-## Parte 6 · Provar com inteiros
-
-**Clipe:** `video-6-ideia-5`
-
-**Na tela:** No "Construa uma justificativa verificável antes de consultar a referência", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma pessoa afirma que a raiz quadrada de (16+9) é sempre 7. Dê uma conta que teste a afirmação e explique o erro geral. Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Construa uma justificativa verificável antes de consultar a referência. Identifique os dados, a condição e a pergunta antes de decidir. Uma pessoa afirma que a raiz quadrada de (16 mais 9) é sempre 7. Dê uma conta que teste a afirmação e explique o erro geral. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. (a mais b) ao quadrado é igual a a ao quadrado mais 2ab mais b ao quadrado, e 2ab>0 para estes a,b positivos. Logo a raiz de a ao quadrado mais b ao quadrado é menor que a mais b. Revise a conclusão, as hipóteses e os casos excluídos. Métodos diferentes podem produzir argumentos corretos.
-```
-
-## Parte 7 · Uma escolha sua
+## Parte 3 · Revisão com critério: o maior é múltiplo do menor?
 
 **Clipe:** `video-6-conferir`
 
-**Na tela:** No "Tratar um como primo, confundir algarismo e número ou aplicar regras de potências a somas", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "No trabalho voluntário da horta, a couve é regada a cada quatro dias, e o tomate, a cada dez.", horta comunitária; canteiros de couve e de tomate com plaquinhas “4 dias” e “10 dias”; Debinha com o regador, Dedé com a planilha. Helena à esquerda. No "A Debinha escreveu em linhas quando eles voltam a coincidir.", a solução da Debinha na planilha, em linhas numeradas: “1. Couve: de 4 em 4. Tomate: de 10 em 10.” “2. 10 é múltiplo de 4: no dia 10, os dois.” “3. Resposta: dia 10.”. No "Em que linha está a falha?", pausa de 3 s: nada se mexe; as três linhas paradas. No "Na linha dois.", a linha 2 ganha contorno e fica riscada; embaixo, a lista da couve, 4, 8, 12, com um vão onde estaria o 10. No "O critério que pega a falha é conferir o número na lista do menor.", ao lado, 4 = 2 × 2 e 10 = 2 × 5; os primos se juntam em 2 × 2 × 5 = 20, e o 20 acende nas duas listas: 4, 8, 12, 16, 20 e 10, 20. No "A Debinha corrigiu as linhas dois e três: o primeiro dia em que os dois são regados juntos é o dia vinte.", as linhas 2 e 3 são reescritas: “2. MMC(4, 10) = 2 × 2 × 5 = 20.” “3. Resposta: dia 20.”. No "Agora refaça em voz alta, pelos primos, para um canteiro de seis em seis dias e outro de nove em nove.", pausa de 3 s: a solução corrigida parada ao lado das duas listas.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Tratar um como primo, confundir algarismo e número ou aplicar regras de potências a somas. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] No trabalho voluntário da horta, a couve é regada a cada quatro dias, e o tomate, a cada dez. Hoje os dois foram regados juntos. [engaging, energetic, conversational voice] A Debinha escreveu em linhas quando eles voltam a coincidir. Um: couve de quatro em quatro dias, tomate de dez em dez. Dois: dez é múltiplo de quatro, então no dia dez regam os dois. Três: resposta, dia dez. [curious] Em que linha está a falha? [short pause] [reassuring, encouraging voice] Na linha dois. Dez é o maior, mas não é múltiplo de quatro: a couve é regada nos dias quatro, oito e doze, e pula o dez. Ser o maior não basta. [confident, clear, unhurried voice] O critério que pega a falha é conferir o número na lista do menor. Pelos primos: quatro é dois vezes dois, e dez é dois vezes cinco. O dois aparece duas vezes no quatro, então o MMC é dois vezes dois vezes cinco, vinte. [pleased, lively voice] A Debinha corrigiu as linhas dois e três: o primeiro dia em que os dois são regados juntos é o dia vinte. [upbeat, encouraging voice] Agora refaça em voz alta, pelos primos, para um canteiro de seis em seis dias e outro de nove em nove. [short pause] Quando terminar, clique em Concluir aula.
 ```
-
-## Verificação formativa
-
-Dois sinais repetem a cada 16 e 24 segundos. Tocam juntos agora. Daqui a quantos segundos voltam a coincidir?
-
-**Referência para quem acompanha:** MMC(16,24)=48.
-
-## Experiência ou aplicação breve
-
-Árvores de fatores e grupos divisores; ligar a decomposição a tabelas, sem depender de memorização isolada.
-
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

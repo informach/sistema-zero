@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-37-ideia",
-      "plannedVideo": "Título: Multiplicação pela decomposição dos fatores\n\nFala integral e direção visual no roteiro 37-multiplicar-decompor.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Os dois pedaços que sumiram\n\nFala integral e direção visual no roteiro 37-multiplicar-decompor.roteiro.md, Parte 1."
     },
     {
       "key": "video-37-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 37-multiplicar-decompor.roteiro.md, Parte 2."
+      "plannedVideo": "Título: A conta armada e as quatro áreas\n\nFala integral e direção visual no roteiro 37-multiplicar-decompor.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,21 +26,21 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: 26 vezes 14. Os quatro retângulos têm 200, 80, 60 e 24: somam 364.",
+              "rever": "No vídeo: cada parte de um lado multiplica cada parte do outro lado.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "O retângulo mede 26 por 15. Corte cada lado em dezenas e unidades.",
+                "prompt": "O retângulo mede 32 por 14. Corte cada lado em dezenas e unidades.",
                 "hints": [
                   "Corte cada lado em dezenas e unidades. Depois faça a área de cada parte."
                 ],
                 "config": {
                   "mechanic": "aula_con_produtos",
                   "momento": 1,
-                  "largura": 26,
-                  "altura": 15,
-                  "cortesLargura": [[13, 13], [20, 6], [25, 1]],
-                  "cortesAltura": [[7, 8], [14, 1], [10, 5]],
+                  "largura": 32,
+                  "altura": 14,
+                  "cortesLargura": [[16, 16], [30, 2], [31, 1]],
+                  "cortesAltura": [[7, 7], [13, 1], [10, 4]],
                   "prontas": [0, 3],
                   "malha": true,
                   "ordem": [0, 2, 1, 3],
@@ -48,126 +48,25 @@
                   "plano": ["Cortar os lados", "Quatro áreas", "Somar"],
                   "tema": "#b3261e",
                   "previsao": {
-                    "pergunta": "26 × 15 passa de 300?",
+                    "pergunta": "32 × 14 passa de 450?",
                     "opcoes": ["Passa", "Não passa"]
                   },
                   "revisao": {
-                    "titulo": "A solução de um colega para 26 × 15",
+                    "titulo": "A solução de um colega para 32 × 14",
                     "linhas": [
-                      "Corto 26 em 20 + 6 e 15 em 10 + 5.",
-                      "Faço 20 × 10 = 200 e 6 × 5 = 30.",
-                      "Somo as partes: 200 + 30 = 230.",
-                      "Resposta: 26 × 15 = 230."
+                      "Corto 32 em 30 + 2 e 14 em 10 + 4.",
+                      "Multiplico dezena com dezena e unidade com unidade: 30 × 10 = 300 e 2 × 4 = 8.",
+                      "Somo as partes: 300 + 8 = 308.",
+                      "Resposta: 32 × 14 = 308."
                     ],
                     "pergunta": "Como fica a linha 2 certa?",
                     "itens": [
-                      "Faço as 4 partes: 20 × 10, 20 × 5, 6 × 10 e 6 × 5.",
-                      "Faço 26 + 15 = 41 e ponho um 0: 410.",
-                      "Faço 20 × 10, 6 × 5 e também 6 × 10."
+                      "Faço 32 + 14 = 46 e ponho um 0: 460.",
+                      "Faço também 30 × 4, mas o 2 × 10 não precisa.",
+                      "Faço as 4 partes: 30 × 10, 30 × 4, 2 × 10 e 2 × 4."
                     ]
-                  }
-                },
-                "solution": {
-                  "mechanic": "aula_con_produtos",
-                  "registro": [
-                    {
-                      "certo": 200
-                    },
-                    {
-                      "certo": 60
-                    },
-                    {
-                      "certo": 100
-                    },
-                    {
-                      "certo": 30
-                    },
-                    {
-                      "certo": 390,
-                      "erros": [
-                        {
-                          "valor": 230,
-                          "fala": "Faltaram dois retângulos."
-                        },
-                        {
-                          "valor": 190,
-                          "fala": "Faltou um retângulo. Some as quatro áreas."
-                        },
-                        {
-                          "valor": 330,
-                          "fala": "Faltou um retângulo. Some as quatro áreas."
-                        },
-                        {
-                          "valor": 290,
-                          "fala": "Faltou um retângulo. Some as quatro áreas."
-                        },
-                        {
-                          "valor": 360,
-                          "fala": "Faltou um retângulo. Some as quatro áreas."
-                        }
-                      ],
-                      "outro": "Some as quatro áreas, uma por uma."
-                    }
-                  ],
-                  "explanation": "Isso! 200 + 100 + 60 + 30 = 390. Então 26 × 15 = 390.",
-                  "previsao": 0,
-                  "revisao": {
-                    "errada": 1,
-                    "falasLinhas": [
-                      "Esta está certa: são as dezenas e as unidades de cada lado.",
-                      "",
-                      "A soma está certa, mas faltam partes desde a linha de antes.",
-                      "A resposta vem do erro de antes. Procure onde ele começou."
-                    ],
-                    "certo": 0,
-                    "falas": [
-                      "Isso! 200 + 100 + 60 + 30 = 390. Então 26 × 15 = 390.",
-                      "Somar os lados não dá a área. A área junta as partes do retângulo.",
-                      "O corte faz 4 partes. Ainda falta o 20 × 5."
-                    ]
-                  }
-                }
-              }
-            },
-            {
-              "key": "outro-caso",
-              "title": "Agora outro caso",
-              "rever": "No vídeo: divida os dois lados em dezenas e unidades e some as quatro áreas.",
-              "interaction": {
-                "version": 1,
-                "kind": "faisca_game",
-                "prompt": "Agora 34 por 12, sem nenhuma área pronta. Corte os lados.",
-                "hints": ["Corte cada lado em dezenas e unidades. Faça as 4 áreas e some todas."],
-                "config": {
-                  "mechanic": "aula_con_produtos",
-                  "momento": 2,
-                  "largura": 34,
-                  "altura": 12,
-                  "cortesLargura": [[17, 17], [30, 4], [24, 10]],
-                  "cortesAltura": [[10, 2], [6, 6], [11, 1]],
-                  "prontas": [],
-                  "lacunas": [3, 3, 3, 3, 3],
-                  "plano": ["Cortar os lados", "Quatro áreas", "Somar"],
-                  "tema": "#b3261e",
-                  "previsao": {
-                    "pergunta": "34 × 12 passa de 400?",
-                    "opcoes": ["Passa", "Não passa"]
                   },
-                  "revisao": {
-                    "titulo": "Outra solução, para 34 × 12",
-                    "linhas": [
-                      "34 × 12: o 12 é 1 dezena e 2 unidades.",
-                      "Pelas unidades: 34 × 2 = 68.",
-                      "Pela dezena do 12, que vale 1: 34 × 1 = 34.",
-                      "Resposta: 68 + 34 = 102."
-                    ],
-                    "pergunta": "Como fica a linha 3 certa?",
-                    "itens": [
-                      "A dezena do 12 vale 2: 34 × 2 = 68.",
-                      "A dezena vale 10, então 34 + 10 = 44.",
-                      "A dezena do 12 vale 10: 34 × 10 = 340. Então 340 + 68 = 408."
-                    ]
-                  }
+                  "semAntecipar": true
                 },
                 "solution": {
                   "mechanic": "aula_con_produtos",
@@ -176,56 +75,159 @@
                       "certo": 300
                     },
                     {
-                      "certo": 40
+                      "certo": 20
                     },
                     {
-                      "certo": 60
+                      "certo": 120
                     },
                     {
                       "certo": 8
                     },
                     {
-                      "certo": 408,
+                      "certo": 448,
                       "erros": [
                         {
                           "valor": 308,
-                          "fala": "Faltaram dois retângulos: 30 × 2 e 4 × 10."
+                          "fala": "Faltaram dois retângulos."
                         },
                         {
-                          "valor": 108,
+                          "valor": 148,
                           "fala": "Faltou um retângulo. Some as quatro áreas."
                         },
                         {
-                          "valor": 368,
+                          "valor": 428,
                           "fala": "Faltou um retângulo. Some as quatro áreas."
                         },
                         {
-                          "valor": 348,
+                          "valor": 328,
                           "fala": "Faltou um retângulo. Some as quatro áreas."
                         },
                         {
-                          "valor": 400,
+                          "valor": 440,
                           "fala": "Faltou um retângulo. Some as quatro áreas."
                         }
                       ],
                       "outro": "Some as quatro áreas, uma por uma."
                     }
                   ],
-                  "explanation": "Isso! 300 + 40 + 60 + 8 = 408. Então 34 × 12 = 408.",
-                  "previsao": 0,
+                  "explanation": "Isso! 300 + 20 + 120 + 8 = 448. Então 32 × 14 = (30 + 2)(10 + 4) = 448.",
+                  "previsao": 1,
                   "revisao": {
-                    "errada": 2,
+                    "errada": 1,
                     "falasLinhas": [
-                      "Esta está certa: 12 = 10 + 2.",
-                      "Esta está certa: 34 × 2 = 68.",
+                      "Esta está certa: são as dezenas e as unidades de cada lado.",
                       "",
+                      "A soma está certa, mas faltam partes desde a linha de antes.",
                       "A resposta vem do erro de antes. Procure onde ele começou."
                     ],
                     "certo": 2,
                     "falas": [
-                      "O 2 é das unidades. A dezena do 12 é o 1, que vale 10.",
-                      "Vale 10 vezes o 34, não 10 a mais: é uma multiplicação.",
-                      "Isso! 300 + 40 + 60 + 8 = 408. Então 34 × 12 = 408."
+                      "Somar os lados não dá a área. A área junta as partes do retângulo.",
+                      "O corte faz 4 partes. O 2 × 10 também é um pedaço do retângulo.",
+                      "Isso! 300 + 20 + 120 + 8 = 448. Então 32 × 14 = (30 + 2)(10 + 4) = 448."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: a dezena do segundo fator vale dez vezes o algarismo e multiplica o primeiro fator inteiro.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 37 por 22, sem nenhuma área pronta. Corte os lados.",
+                "hints": ["Corte cada lado em dezenas e unidades. Faça as 4 áreas e some todas."],
+                "config": {
+                  "mechanic": "aula_con_produtos",
+                  "momento": 2,
+                  "largura": 37,
+                  "altura": 22,
+                  "cortesLargura": [[18, 19], [30, 7], [27, 10]],
+                  "cortesAltura": [[20, 2], [11, 11], [21, 1]],
+                  "prontas": [],
+                  "lacunas": [3, 3, 3, 3, 3],
+                  "plano": ["Cortar os lados", "Quatro áreas", "Somar"],
+                  "tema": "#b3261e",
+                  "previsao": {
+                    "pergunta": "37 × 22 passa de 800?",
+                    "opcoes": ["Passa", "Não passa"]
+                  },
+                  "revisao": {
+                    "titulo": "Outra solução, para 37 × 22",
+                    "linhas": [
+                      "37 × 22: o 22 é 2 dezenas e 2 unidades.",
+                      "Pelas unidades: 37 × 2 = 74.",
+                      "Pelas dezenas do 22, que valem 2: 37 × 2 = 74.",
+                      "Resposta: 74 + 74 = 148."
+                    ],
+                    "pergunta": "Como fica a linha 3 certa?",
+                    "itens": [
+                      "As dezenas do 22 valem 20: 37 × 20 = 740. Então 740 + 74 = 814.",
+                      "As dezenas valem 20, então 37 + 20 = 57.",
+                      "As dezenas do 22 valem 2 × 2 = 4: 37 × 4 = 148."
+                    ]
+                  },
+                  "semAntecipar": true
+                },
+                "solution": {
+                  "mechanic": "aula_con_produtos",
+                  "registro": [
+                    {
+                      "certo": 600
+                    },
+                    {
+                      "certo": 140
+                    },
+                    {
+                      "certo": 60
+                    },
+                    {
+                      "certo": 14
+                    },
+                    {
+                      "certo": 814,
+                      "erros": [
+                        {
+                          "valor": 614,
+                          "fala": "Faltaram dois retângulos: 7 × 20 e 30 × 2."
+                        },
+                        {
+                          "valor": 214,
+                          "fala": "Faltou um retângulo. Some as quatro áreas."
+                        },
+                        {
+                          "valor": 674,
+                          "fala": "Faltou um retângulo. Some as quatro áreas."
+                        },
+                        {
+                          "valor": 754,
+                          "fala": "Faltou um retângulo. Some as quatro áreas."
+                        },
+                        {
+                          "valor": 800,
+                          "fala": "Faltou um retângulo. Some as quatro áreas."
+                        }
+                      ],
+                      "outro": "Some as quatro áreas, uma por uma."
+                    }
+                  ],
+                  "explanation": "Isso! 600 + 140 + 60 + 14 = 814. Então 37 × 22 = 814.",
+                  "previsao": 0,
+                  "revisao": {
+                    "errada": 2,
+                    "falasLinhas": [
+                      "Esta está certa: 22 = 20 + 2.",
+                      "Esta está certa: 37 × 2 = 74.",
+                      "",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 0,
+                    "falas": [
+                      "Isso! 600 + 140 + 60 + 14 = 814. Então 37 × 22 = 814.",
+                      "Vale 20 vezes o 37, não 20 a mais: é uma multiplicação.",
+                      "O 2 da dezena vale 20, não 4. Confira: 37 × 22 é bem mais que 37 × 4."
                     ]
                   }
                 }
@@ -239,8 +241,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Multiplicação pela decomposição dos fatores",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Os dois pedaços que sumiram",
+      "objective": "Multiplicar dois números de dois algarismos cortando cada fator em dezenas e unidades, achar as quatro áreas de (a + b)(c + d) e somá-las, e explicar por que a dezena do segundo fator multiplica o primeiro fator inteiro.",
       "intent": "explanation",
       "blockKeys": ["video-37-ideia"],
       "workspaceKey": null,
@@ -253,8 +255,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "A conta armada e as quatro áreas",
+      "objective": "Multiplicar dois números de dois algarismos cortando cada fator em dezenas e unidades, achar as quatro áreas de (a + b)(c + d) e somá-las, e explicar por que a dezena do segundo fator multiplica o primeiro fator inteiro.",
       "intent": "explanation",
       "blockKeys": ["video-37-aplicar"],
       "workspaceKey": null,
@@ -268,7 +270,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Multiplicar dois números de dois algarismos cortando cada fator em dezenas e unidades, achar as quatro áreas de (a + b)(c + d) e somá-las, e explicar por que a dezena do segundo fator multiplica o primeiro fator inteiro.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

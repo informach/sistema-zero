@@ -116,7 +116,12 @@ function Icone({
 }
 function Fichas({ n }: { n: number }) {
   return (
-    <span className="ef-minis" role="img" aria-label={n === 1 ? 'Uma ficha' : `${n} fichas`}>
+    <span
+      className="ef-minis"
+      data-n={n}
+      role="img"
+      aria-label={n === 1 ? 'Uma ficha' : `${n} fichas`}
+    >
       {numeros.slice(0, n).map((i) => (
         <FaiscaFinArt name="moeda" key={i} />
       ))}
@@ -180,7 +185,7 @@ function Transferir({
   const soltas = numeros.slice(0, total).filter((i) => !moved.includes(i))
   function ficha(id: number) {
     const devolver = moved.includes(id)
-    const nome = cena === 'celular' ? 'marca' : 'ficha'
+    const nome = cena === 'celular' ? 'bolinha' : 'ficha'
     return (
       <button
         key={id}
@@ -215,7 +220,7 @@ function Transferir({
           <div
             className="ef-slots"
             role="group"
-            aria-label={`${fonte}, ${soltas.length} ${cena === 'celular' ? 'marcas' : 'fichas'}`}
+            aria-label={`${fonte}, ${soltas.length} ${cena === 'celular' ? 'bolinhas' : 'fichas'}`}
           >
             {soltas.map(ficha)}
             {!soltas.length && <span className="ef-empty">0</span>}
@@ -235,11 +240,16 @@ function Transferir({
               <Icone tipo="loja" />
             )}
             {destino}
+            {cena === 'caminho' && (
+              <span className="ef-premio" data-chegou={feito}>
+                <FaiscaFinArt name="bola" />
+              </span>
+            )}
           </div>
           <div
             className="ef-slots"
             role="group"
-            aria-label={`${destino}, ${base + moved.length + extra} de ${alvo} ${cena === 'celular' ? 'marcas' : 'fichas'}`}
+            aria-label={`${destino}, ${base + moved.length + extra} de ${alvo} ${cena === 'celular' ? 'bolinhas' : 'fichas'}`}
           >
             {numeros.slice(0, base).map((i) => (
               <span className="ef-saved" key={`b${i}`}>
@@ -278,7 +288,7 @@ function Transferir({
             <span role="status">
               {demo === 1
                 ? cena === 'celular'
-                  ? 'Veja uma marca.'
+                  ? 'Observe uma bolinha.'
                   : 'Observe uma ficha.'
                 : demo === 2
                   ? 'Ela foi para lá.'
