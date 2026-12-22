@@ -1,6 +1,6 @@
 # Matemática da Faísca em flat 2D: o acervo da produção
 
-Curso **Um mundo de descobertas matemáticas** (Faísca, 5 e 6 anos): 12 aulas, 24 clipes, cerca de 19 minutos (1.127 s estimados com as pausas de participação, antes das margens de corte). O contrato de produção é o [Storyboard para produção no EdiSVG](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md); a direção visual é a da [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). O review pedagógico e o que mudou estão em [REVIEW.md](REVIEW.md).
+Curso **Um mundo de descobertas matemáticas** (Faísca, 5 e 6 anos): 12 aulas, 24 clipes, cerca de 19 minutos (1.167 s estimados com as pausas de participação, antes das margens de corte). O contrato de produção é o [Storyboard para produção no EdiSVG](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md); a direção visual é a da [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). O review pedagógico e o que mudou estão em [REVIEW.md](REVIEW.md).
 
 | Arquivo | O que tem |
 | --- | --- |
@@ -44,7 +44,7 @@ O acervo flat 2D (`art/aulas/flat-2d/prototipos/`, projetos em `art/aulas/flat-2
 | `dede-pijama` | Dedé | Pijama azul-marinho de estrelinhas amarelas, descalço | 7 | **falta** |
 | `dede-avental` | Dedé | `dede-casa` com avental de massinha azul-claro | 8 | **falta** o avental |
 | `debinha-casa` | Debinha | Vestido rosa de gola clara, legging azul-marinho e sapatilha rosa | 4, 6, 10, 12 | existe (figurino padrão) |
-| `debinha-praca` | Debinha | Vestido rosa com casaquinho rosa-claro e chapéu de sol | 2 | **falta** o casaquinho e o chapéu |
+| `debinha-praca` | Debinha | Vestido rosa e óculos da Debinha criança | 2 | usado nas duas partes |
 | `debinha-jardim` | Debinha | Vestido rosa, galochas rosa (pedras do jardim) | 6 | **falta** as galochas |
 | `debinha-avental` | Debinha | `debinha-casa` com avental de massinha rosa-claro | 8 | **falta** o avental |
 
@@ -74,6 +74,14 @@ O [projeto editável no acervo privado](https://github.com/informach/sistema-zer
 
 Antes de gravar cada aula, compare o exemplo com a primeira tela do jogo. Confira se a criança consegue responder antes da pista e se entende a segunda parte mesmo depois de um dia. Nesta aula, retome os mesmos quatro ursinhos, mova cada um para a fila uma única vez e deixe os quatro lugares e as três peças do jogo sem solução. Confira as seis pausas no MP4 e escute os finais de “cadeira” e “ursinhos” ao remontar com outras tomadas.
 
+## Aula 2 · O que chegou e o que saiu
+
+O [pacote editável da aula 2](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/matematica-olimpica-faisca/matematica-olimpica-faisca-aula-2-2026-12-22T22-50-31-633Z-3d7483.zip) traz as duas partes no EdiAula. As [notas de câmera](aula-02.camera.json) acompanham as receitas do EdiSVG. O vídeo tem 3.866 quadros a 30 fps. Para separar as partes, corte no quadro 1.817 (01:00,567), no silêncio de 3,2 s entre as falas.
+
+- A Debinha diz “Olha, estão chegando mais dois!” com a voz DeboraPro. Use a tomada da Helena correspondente ao texto revisado, que passa diretamente ao pedido de apontar. A gravação integral anterior continua guardada no acervo.
+- Nas sete pausas, espere a resposta antes de destacar a dupla ou mostrar números. Verifique o caminho até o ninho quadro a quadro. A palha fica atrás dos patinhos.
+- O jogo começa com quatro pedras cinzas no lago e duas laranjas no carrinho. Mantenha as cores e posições enquanto a Helena explica a ida e a volta. A criança faz as duas ações no jogo.
+
 ## Cenários
 
 A [sala com tapete](../../../../../art/aulas/estudio/faisca-mat-sala.svg) e as peças da primeira aula ficam em `art/aulas/estudio/faisca-mat-*.svg`. Nas próximas aulas, mantenha fundos claros e destaque o objeto da ação pela forma e pela posição.
@@ -82,7 +90,7 @@ A [sala com tapete](../../../../../art/aulas/estudio/faisca-mat-sala.svg) e as p
 | --- | --- | --- |
 | `sala-tapete` | 1, 3, 11 e 12 (os dois de cada) | Tapete grande visto de frente e levemente de cima, sofá ao fundo, área livre para cadeirinhas, garagens, filas de carrinhos e bonecas |
 | `mesa-da-cozinha` | 4, 5, 8 e 10 (os dois de cada) | Mesa de madeira de frente, com cadeiras; e a **vista de cima** da mesma mesa, com a beirada reta (aula 8 usa a beirada como linha de partida) |
-| `lagoa-da-praca` | 2 (os dois) | Lagoa de frente com margem, ninho na margem direita, banco da praça; variação de fim de tarde (paleta mais quente, sem escurecer o conteúdo) |
+| `lagoa-da-praca` | 2 (os dois) | Lagoa de frente com margem, ninho à direita e variação de fim de tarde com paleta mais quente |
 | `tabuleiro-de-trilha` | 6-ideia | Vista de cima desenhada para isso: trilha de 8 casas grandes em curva suave, a casa do começo marcada |
 | `quarto-do-dede` | 7 (os dois) | Quarto de frente e a vista de cima do canto do chão com o contorno tracejado do tapete de encaixe |
 | `pia-do-banheiro` | 9-ideia | Pia baixa com torneira, sabão e toalha à vista, espaço ao lado da toalha para o Zappy |
