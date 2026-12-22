@@ -290,9 +290,7 @@
       "centroY": 290,
       "compor": [
         {
-          "ids": [
-            "helena"
-          ],
+          "ids": ["helena"],
           "dx": 764,
           "dy": -64
         }
@@ -310,16 +308,12 @@
       "centroY": 400,
       "compor": [
         {
-          "ids": [
-            "helena"
-          ],
+          "ids": ["helena"],
           "dx": 483,
           "dy": -28
         },
         {
-          "ids": [
-            "zappy"
-          ],
+          "ids": ["zappy"],
           "dx": -398,
           "dy": 30
         }
@@ -337,16 +331,12 @@
       "centroY": 421,
       "compor": [
         {
-          "ids": [
-            "zappy"
-          ],
+          "ids": ["zappy"],
           "dx": -390,
           "dy": 46
         },
         {
-          "ids": [
-            "helena"
-          ],
+          "ids": ["helena"],
           "ocultar": true
         }
       ],
@@ -363,16 +353,12 @@
       "centroY": 410,
       "compor": [
         {
-          "ids": [
-            "helena"
-          ],
+          "ids": ["helena"],
           "dx": 335,
           "dy": -36
         },
         {
-          "ids": [
-            "zappy"
-          ],
+          "ids": ["zappy"],
           "dx": -236,
           "dy": 24
         }
@@ -402,11 +388,7 @@
       "centroY": 519,
       "compor": [
         {
-          "ids": [
-            "helena",
-            "dede-crianca",
-            "zappy"
-          ],
+          "ids": ["helena", "dede-crianca", "zappy"],
           "ocultar": true
         }
       ],
@@ -423,9 +405,7 @@
       "centroY": 325,
       "compor": [
         {
-          "ids": [
-            "helena"
-          ],
+          "ids": ["helena"],
           "dx": 764,
           "dy": -54
         }
@@ -467,10 +447,7 @@
       "centroY": 581,
       "compor": [
         {
-          "ids": [
-            "helena",
-            "dede-crianca"
-          ],
+          "ids": ["helena", "dede-crianca"],
           "ocultar": true
         }
       ],
@@ -491,10 +468,7 @@
       "centroY": 750,
       "compor": [
         {
-          "ids": [
-            "helena",
-            "dede-crianca"
-          ],
+          "ids": ["helena", "dede-crianca"],
           "ocultar": true
         }
       ],
@@ -527,10 +501,7 @@
       "centroY": 564,
       "compor": [
         {
-          "ids": [
-            "helena",
-            "dede-crianca"
-          ],
+          "ids": ["helena", "dede-crianca"],
           "ocultar": true
         }
       ],
@@ -550,9 +521,7 @@
       "centroY": 356,
       "compor": [
         {
-          "ids": [
-            "helena"
-          ],
+          "ids": ["helena"],
           "dx": 760,
           "dy": -42
         },
