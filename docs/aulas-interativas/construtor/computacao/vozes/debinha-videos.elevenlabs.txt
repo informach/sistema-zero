@@ -10,7 +10,7 @@
 
 [long pause]
 
-[pleased, lively voice] Ah, não, parou bem no refrão!
+[thoughtful] Ah, não, parou bem no refrão!
 
 [long pause]
 
@@ -18,4 +18,4 @@
 
 [long pause]
 
-[pleased, lively voice] Ah, não, a bateria do tablet acabou!
+[thoughtful] Ah, não, a bateria do tablet acabou!

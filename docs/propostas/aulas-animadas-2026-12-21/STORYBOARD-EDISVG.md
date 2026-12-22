@@ -66,6 +66,9 @@ A coluna **Função** do storyboard diz qual desses papéis a linha cumpre. Um c
 
 ### Câmera
 
+- Na apresentação pessoal, começar em plano médio com o rosto no centro e o aceno inteiro. Abrir o quadro para o convidado. Na retomada de outra parte, priorizar o exemplo que a criança precisa reconhecer.
+- Registrar o alvo e a frase que motiva cada troca. Confrontar a receita com o storyboard no [guia de revisão por fala](../../../scripts/cursos/estudio/CAMERA.md). Quando dois momentos usam o mesmo plano, conferir qual gesto ou destaque conduz a atenção.
+
 - Plano conjunto antes do detalhe. Depois do detalhe, voltar ao conjunto para situar.
 - Câmera parada em contagem, comparação, leitura e procedimento. Sem zoom contínuo.
 - O olhar da professora antecipa o lugar, o gesto confirma, e só então o conteúdo muda.
@@ -89,7 +92,7 @@ Quando a fala pede que alguém aponte, conte, faça um gesto ou responda, o stor
   - Uma frase por clipe, com até 10 palavras até o Construtor e até 14 do Inventor em diante, e no máximo um clipe por aula.
   - Nunca no clipe em que o Zappy fala, nem na abertura do curso, nem na pausa. Assim a criança ouve no máximo duas vozes por clipe.
   - A frase não responde à pergunta do vídeo nem à do Faça você. A Helena não repete nem conta o que eles disseram.
-  - No `cenas.json`, a âncora é a frase inteira, com `pose: falando`. A Helena grava o clipe completo, e o Estúdio troca o trecho (`dialogos`). As falas estão em `vozes/debinha-videos.elevenlabs.txt` e `vozes/dede-videos.elevenlabs.txt`.
+  - No `cenas.json`, a âncora é a frase inteira, com `pose: falando`. A Helena grava o clipe completo, e o Estúdio troca o trecho (`dialogos`). As falas estão em `vozes/debinha-videos.elevenlabs.txt` e `vozes/dede-videos.elevenlabs.txt`. O tom de cada fala no lote sai da frase (pergunta é `[curious]`; "Ih," e "Ah, não" são `[thoughtful]`; o resto, `[pleased, lively voice]`). Quando a frase é uma objeção, um desânimo ou um plano, o evento leva `"tom"` com uma direção da lista da casa (`[thoughtful]`, `[confident, clear, unhurried voice]`…). Vale também para o Zappy.
   - A voz tem a idade da faixa: criança de 5 a 10 anos até o Construtor, adolescente de 11 a 12, 13 a 14 e 15 a 17 anos nas versões Inventor, Arquiteto e Visionário. Ouvir um teste antes de gravar o curso; se soar como adulto imitando criança ou adolescente, a frase volta para a narração da Helena.
 - As vozes nunca se sobrepõem.
 - O **figurino** é uma camada do rig e acompanha a cena (pijama, avental, galocha). Rosto, cabelo, óculos e cor-assinatura não mudam.

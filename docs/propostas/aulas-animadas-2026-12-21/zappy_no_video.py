@@ -45,12 +45,21 @@ def linha_da_voz(eventos):
                   for quem, f in ditas]] if ditas else []
 
 
-def tom(f):
-    return '[curious] ' if '?' in f else '[thoughtful] ' if f.startswith('Ih,') else '[pleased, lively voice] '
+TONS = {'[curious]', '[thoughtful]', '[excited]', '[pleased, lively voice]', '[confident, clear, unhurried voice]',
+        '[interested, animated voice]', '[warmly]'}
+
+
+def tom(f, evento=None):
+    """O tom da fala no lote de voz. O evento pode pedir um tom da lista da casa (`"tom"` no cenas.json), para
+    objeção, desânimo ou plano, que a regra simples leria como alegria."""
+    if evento and evento.get('tom'):
+        return evento['tom'] + ' '
+    return '[curious] ' if '?' in f else '[thoughtful] ' if f.startswith(('Ih,', 'Ah, não')) else '[pleased, lively voice] '
 
 
 def lote_de_voz(clipes, quem='zappy'):
-    return '\n\n[long pause]\n\n'.join(tom(f) + f for c in clipes for q, f in falas_do_elenco(c['eventos']) if q == quem) + '\n'
+    return '\n\n[long pause]\n\n'.join(tom(e['ancora'], e) + e['ancora'] for c in clipes for e in c['eventos']
+                                       if e.get('pose') == 'falando' and e.get('alvo') == quem) + '\n'
 
 
 def lotes(clipes):
@@ -80,6 +89,9 @@ def conferir_criancas(clipe, fala):
     if ditas and 'Vamos começar?' in fala:
         erros.append('a abertura do curso é da Helena e do Zappy')
     pausas = {e['ancora'] for e in clipe['eventos'] if e.get('pausaS')}
+    for e in clipe['eventos']:
+        if e.get('alvo') in LOTES and e.get('alvo') != 'zappy' and e.get('tom') and e['tom'] not in TONS:
+            erros.append(f"tom fora da lista da casa ({e['tom']})")
     for quem, f in ditas:
         if quem not in clipe['elenco']:
             erros.append(f'{quem} fala e não está no elenco')
@@ -109,6 +121,8 @@ def conferir_zappy(clipe, fala):
     for f in ditas:
         erros += conferir_frase(f, texto, 'zappy', MAX_PALAVRAS)
     for e in eventos:
+        if e.get('tom') and e['tom'] not in TONS:
+            erros.append(f"tom do Zappy fora da lista da casa ({e['tom']})")
         if 'pose' in e and e['pose'] not in POSES:
             erros.append(f"pose do Zappy fora da arte oficial ({e['pose']})")
         if e.get('pausaS'):
