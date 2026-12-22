@@ -25,7 +25,7 @@ Duração estimada: 76 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debin
 **Acervo usado:** elenco `helena`, `debinha-inventor`; cenário `extrato-viagem`; objetos `celular`, `barra-saldo`, `extrato-quatro-linhas`, `bloco-aporte`, `bloco-saque`, `linha-rendimento`, `etiqueta-bonus`, `calendario`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-inventor-fundamentos-a08-p02 · Três riscos, três perguntas
-Duração estimada: 93 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé Inventor · Cenário: bancada com o calendário da semana e as três ideias de Dedé
+Duração estimada: 97 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé Inventor · Cenário: bancada com o calendário da semana e as três ideias de Dedé
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -33,12 +33,15 @@ Duração estimada: 93 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé
 | 2 | “Um amigo promete devolver com cinco a mais” | conjunto | Um cartão com o amigo, figurante, que faz joinha; em volta dele, bilhetinhos de esqueci. | Helena sai do quadro; Dedé ergue uma sobrancelha | calendário | primeira ideia, com humor |
 | 3 | “comprar figurinhas raras e revender na sexta” | conjunto | Um segundo cartão com figurinhas raras e uma etiqueta de preço que balança. | sem gesto novo | cartão do amigo | segunda ideia |
 | 4 | “tem uma caixinha que rende um pouco” | conjunto | Um terceiro cartão com uma caixinha trancada e um calendário do fim do mês pendurado. | sem gesto novo | cartões anteriores | terceira ideia |
-| 5 | “Qual dessas ideias te deixa mais tranquilo?” | conjunto | Os três cartões parados. **Pausa de 3 s.** | Helena volta, `escuta` | tudo | participação: escolher |
-| 6 | “se chama liquidez” | comparação | Uma linha vertical no sábado atravessa o calendário: a caixinha ainda está trancada nela. A caixinha ganha a pergunta chega a tempo? e o rótulo liquidez. | Helena `apontar-d` | outros cartões | nomear |
-| 7 | “Isso é risco de mercado” | comparação | A etiqueta das figurinhas desce um pouco; o cartão ganha a pergunta o preço pode cair? e o rótulo risco de mercado. | Helena `contar-dedos` | caixinha | nomear |
-| 8 | “Isso é risco de crédito” | comparação | O cartão do amigo ganha a pergunta quem deve vai pagar? e o rótulo risco de crédito. | Helena `contar-dedos` | outros dois | nomear |
-| 9 | “Agora o clube precisa pagar o ônibus no dia doze” | comparação | Um calendário do mês com o dia 12 marcado por um ônibus; três cartões, A, B e C, com os dias 11 e 15 e um preço com ponto de interrogação, sem ligação com as perguntas. | Helena sai do quadro | as três perguntas pequenas no alto | nova situação |
-| 10 | “qual opção responde a ela?” | comparação | Os cartões A, B e C parados e as três perguntas sem nenhuma ligação. **Pausa de 4 s.** | Helena volta, `escuta` | tudo | passar a vez |
+| 5 | “Aposto nas figurinhas raras, figurinha rara sempre valoriza!” | conjunto | Dedé fala, segurando o cartão das figurinhas; os três cartões continuam lado a lado. | Dedé fala, confiante | cartões | a aposta dele |
+| 6 | “Qual dessas ideias te deixa mais tranquilo?” | conjunto | Os três cartões parados. **Pausa de 3 s.** | Helena volta, `escuta` | tudo | participação: escolher |
+| 7 | “se chama liquidez” | comparação | Uma linha vertical no sábado atravessa o calendário: a caixinha ainda está trancada nela. A caixinha ganha a pergunta chega a tempo? e o rótulo liquidez. | Helena `apontar-d` | outros cartões | nomear |
+| 8 | “Isso é risco de mercado” | comparação | A etiqueta das figurinhas desce um pouco; o cartão ganha a pergunta o preço pode cair? e o rótulo risco de mercado. | Helena `contar-dedos` | caixinha | nomear |
+| 9 | “Isso é risco de crédito” | comparação | O cartão do amigo ganha a pergunta quem deve vai pagar? e o rótulo risco de crédito. | Helena `contar-dedos` | outros dois | nomear |
+| 10 | “Agora o clube precisa pagar o ônibus no dia doze” | comparação | Um calendário do mês com o dia 12 marcado por um ônibus; três cartões, A, B e C, com os dias 11 e 15 e um preço com ponto de interrogação, sem ligação com as perguntas. | Helena sai do quadro | as três perguntas pequenas no alto | nova situação |
+| 11 | “qual opção responde a ela?” | comparação | Os cartões A, B e C parados e as três perguntas sem nenhuma ligação. **Pausa de 4 s.** | Helena volta, `escuta` | tudo | passar a vez |
+
+**Voz do Dedé:** “Aposto nas figurinhas raras, figurinha rara sempre valoriza!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 2, somando 7 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 

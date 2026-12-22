@@ -6,7 +6,7 @@
 
 [long pause]
 
-[curious] Dedé quer ir ao show da banda favorita, e o ingresso precisa ser pago até sexta. Ele tem dinheiro em três lugares, e cada um tem um problema diferente. Cinquenta reais estão com um amigo, que prometeu devolver e já esqueceu duas vezes. Uma camiseta de edição limitada pode ser vendida, mas ninguém sabe por quanto. E o resto está numa caixinha que só libera o dinheiro daqui a um mês. Qual desses lugares garante o ingresso até sexta?
+[curious] Dedé quer ir ao show da banda favorita, e o ingresso precisa ser pago até sexta. Ele tem dinheiro em três lugares, e cada um tem um problema diferente. Cinquenta reais estão com um amigo, que prometeu devolver e já esqueceu duas vezes. Uma camiseta de edição limitada pode ser vendida, mas ninguém sabe por quanto. E o resto está numa caixinha que só libera o dinheiro daqui a um mês. Eu vendo a camiseta e pronto, ingresso garantido! Qual desses lugares garante o ingresso até sexta?
 
 [engaging, energetic, conversational voice] Nenhum garante, e cada um por um motivo, que tem nome. Quando quem deve pode não pagar, como o amigo esquecido, é risco de crédito. Quando o valor depende de vender por um preço que ainda não se sabe, como a camiseta, é risco de mercado. E quando o dinheiro existe, mas não dá para tirar a tempo, nas condições de que você precisa, é risco de liquidez. Por isso, antes de comparar quanto cada opção paga, vale perguntar quando o dinheiro fica disponível. De pouco adianta um valor maior que chega depois do show.
 

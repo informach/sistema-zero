@@ -5,20 +5,23 @@
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Texto na cena só em números, letras de loja e rótulos curtos (no mínimo 56 px, até seis palavras); a fala explica.
 
 ## Clipe olitef-explorador-fundamentos-a12-p01 · Um pedacinho da empresa
-Duração estimada: 62 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debinha criança · Cenário: sorveteria da Vila e a bifurcação dos dois caminhos
+Duração estimada: 63 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debinha criança · Cenário: sorveteria da Vila e a bifurcação dos dois caminhos
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Lembra da fatia de pizza?” | médio | A pizza da aula anterior aparece por um instante no canto. | Helena `apresentar` | fundo | retomar |
 | 2 | “Imagine que a sorveteria da Vila foi dividida em muitos pedacinhos” | conjunto | A fachada da sorveteria se divide em pedacinhos, como um quebra-cabeça. | Helena sai do quadro | rua | situar |
 | 3 | “Debinha comprou um por dez fichas” | conjunto | Um pedacinho vai para a mão de Debinha, e dez fichas vão para o balcão. | Debinha `comemorar` curto | sorveteria | comprar a parte |
-| 4 | “Só que o preço desse pedacinho pode mudar” | comparação | Do pedacinho saem dois caminhos, um para cima e outro para baixo. | sem personagem no quadro | pedacinho | possibilidades |
-| 5 | “Se chega o verão” | comparação | Caminho de cima: sol, fila na sorveteria e doze fichas na mesma escala das dez. | sem personagem no quadro | caminho de baixo | pode subir |
-| 6 | “Se vem o frio” | comparação | Caminho de baixo: casacos e cachecóis, a sorveteria vazia e oito fichas. | sem personagem no quadro | caminho de cima | pode cair |
-| 7 | “Qual dos dois mostra uma queda?” | comparação | Os dois caminhos parados. **Pausa de 3 s.** | Helena volta, `escuta` | tudo | participação: apontar |
-| 8 | “No caminho do frio” | comparação | As oito fichas ficam lado a lado com as dez, por pares; as duas sem par ganham contorno. | Helena `apontar-d` | caminho de cima | conferir |
-| 9 | “E amanhã, sobe ou cai?” | comparação | Um ponto de interrogação no céu; os dois caminhos piscam juntos, com o mesmo destaque. | Helena `pensar` | caminhos | incerteza |
-| 10 | “Agora é a sua vez de comparar os caminhos” | comparação | A bifurcação parada, sem caminho marcado. | Helena `apresentar` e termina em `escuta` | tudo | passar a vez |
+| 4 | “Agora eu sou dona da sorveteria!” | conjunto | Debinha fala, segurando o pedacinho no alto; a fachada continua dividida em pedacinhos. | Debinha fala, `comemorar` curto | sorveteria | a opinião dela |
+| 5 | “Só que o preço desse pedacinho pode mudar” | comparação | Do pedacinho saem dois caminhos, um para cima e outro para baixo. | sem personagem no quadro | pedacinho | possibilidades |
+| 6 | “Se chega o verão” | comparação | Caminho de cima: sol, fila na sorveteria e doze fichas na mesma escala das dez. | sem personagem no quadro | caminho de baixo | pode subir |
+| 7 | “Se vem o frio” | comparação | Caminho de baixo: casacos e cachecóis, a sorveteria vazia e oito fichas. | sem personagem no quadro | caminho de cima | pode cair |
+| 8 | “Qual dos dois mostra uma queda?” | comparação | Os dois caminhos parados. **Pausa de 3 s.** | Helena volta, `escuta` | tudo | participação: apontar |
+| 9 | “No caminho do frio” | comparação | As oito fichas ficam lado a lado com as dez, por pares; as duas sem par ganham contorno. | Helena `apontar-d` | caminho de cima | conferir |
+| 10 | “E amanhã, sobe ou cai?” | comparação | Um ponto de interrogação no céu; os dois caminhos piscam juntos, com o mesmo destaque. | Helena `pensar` | caminhos | incerteza |
+| 11 | “Agora é a sua vez de comparar os caminhos” | comparação | A bifurcação parada, sem caminho marcado. | Helena `apresentar` e termina em `escuta` | tudo | passar a vez |
+
+**Voz da Debinha:** “Agora eu sou dona da sorveteria!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Pausas de participação:** 1, somando 3 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 

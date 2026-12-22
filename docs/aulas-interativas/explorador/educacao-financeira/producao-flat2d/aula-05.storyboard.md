@@ -5,25 +5,28 @@
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Texto na cena só em números, letras de loja e rótulos curtos (no mínimo 56 px, até seis palavras); a fala explica.
 
 ## Clipe olitef-explorador-fundamentos-a05-p01 · O juro de cada rodada
-Duração estimada: 69 s (pela fala, com 6 s de pausas) · Elenco: Helena, Dedé criança · Cenário: balcão do banco de brincadeira da praça
+Duração estimada: 79 s (pela fala, com 6 s de pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: balcão do banco de brincadeira da praça
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Sabe quando alguém empresta uma coisa” | médio | Helena em plano médio; ao fundo, a praça. | Helena `apresentar`, expressão `curiosa` | praça | situação conhecida |
 | 2 | “Dedé pegou dez fichas emprestadas” | conjunto | Balcão do banco de brincadeira: dez fichas azuis em duas fileiras passam para a mão de Dedé; a atendente, figurante, sorri atrás do balcão. | Helena sai do quadro; Dedé recebe as fichas | balcão | situar |
-| 3 | “Essa ficha a mais se chama juro” | próximo | Uma ficha dourada aparece ao lado das dez, com contorno. | Helena volta, `apontar-d` | fichas azuis | nomear a ideia |
-| 4 | “depois da primeira rodada” | comparação | Quadro com as colunas início, primeira e segunda rodada; na primeira, as dez azuis e uma dourada. | sem gesto novo | coluna início | primeira rodada |
-| 5 | “Depois da segunda rodada” | comparação | Entra mais uma dourada; as dez azuis não se movem. | Helena `contar-dedos` | fichas azuis | segunda rodada |
-| 6 | “das doze, quantas são de juro?” | comparação | As douradas à vista, sem contorno. **Pausa de 3 s.** | Helena `escuta` | tudo | participação: contar |
-| 7 | “São duas, uma de cada rodada” | comparação | As duas douradas acendem, uma por vez. | Helena `contar-dedos` | azuis | conferir |
-| 8 | “ele se chama juro simples” | comparação | As duas douradas ganham o mesmo contorno. | Helena `apresentar` | azuis | nomear a ideia |
-| 9 | “E se passar mais uma rodada” | comparação | A coluna da terceira rodada aparece vazia e pulsando. **Pausa de 3 s.** | Helena `escuta` | tudo | passar a vez |
+| 3 | “Ué, por que devolver mais do que pegou?” | conjunto | O Zappy pousa no balcão, longe das fichas, e fala; as dez fichas azuis continuam na mão de Dedé. | Zappy fala, curioso; Helena, fora do quadro, de boca parada | fichas azuis | a pergunta do Zappy |
+| 4 | “Essa ficha a mais se chama juro” | próximo | Uma ficha dourada aparece ao lado das dez, com contorno. | Helena volta, `apontar-d` | fichas azuis | nomear a ideia |
+| 5 | “depois da primeira rodada” | comparação | Quadro com as colunas início, primeira e segunda rodada; na primeira, as dez azuis e uma dourada. | sem gesto novo | coluna início | primeira rodada |
+| 6 | “Depois da segunda rodada” | comparação | Entra mais uma dourada; as dez azuis não se movem. | Helena `contar-dedos` | fichas azuis | segunda rodada |
+| 7 | “das doze, quantas são de juro?” | comparação | As douradas à vista, sem contorno. **Pausa de 3 s.** | Helena `escuta` | tudo | participação: contar |
+| 8 | “São duas, uma de cada rodada” | comparação | As duas douradas acendem, uma por vez. | Helena `contar-dedos` | azuis | conferir |
+| 9 | “ele se chama juro simples” | comparação | As duas douradas ganham o mesmo contorno. | Helena `apresentar` | azuis | nomear a ideia |
+| 10 | “E se passar mais uma rodada” | comparação | A coluna da terceira rodada aparece vazia e pulsando. **Pausa de 3 s.** | Helena `escuta` | tudo | passar a vez |
+
+**Voz do Zappy:** “Ué, por que devolver mais do que pegou?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 2, somando 6 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
 **Último quadro:** Quadro com início, primeira e segunda rodada preenchidas e a coluna da terceira vazia pulsando.
 
-**Acervo usado:** elenco `helena`, `dede-crianca`; cenário `banco-brincadeira`; objetos `ficha-azul`, `ficha-dourada`, `quadro-rodadas`, `figurante-caixa-banco`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`, `dede-crianca`, `zappy`; cenário `banco-brincadeira`; objetos `ficha-azul`, `ficha-dourada`, `quadro-rodadas`, `figurante-caixa-banco`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-explorador-fundamentos-a05-p02 · A bola de neve dos juros
 Duração estimada: 67 s (pela fala, com 4 s de pausas) · Elenco: Helena · Cenário: mesa com as duas trilhas de fichas

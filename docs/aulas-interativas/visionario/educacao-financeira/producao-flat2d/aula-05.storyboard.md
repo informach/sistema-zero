@@ -12,13 +12,15 @@ Duração estimada: 103 s (pela fala, com 7 s de pausas) · Elenco: Helena, Ded�
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Dedé quer uma guitarra usada de mil reais” | conjunto | Loja de instrumentos usados: Dedé olha a guitarra na parede, com a etiqueta 1.000; o vendedor, figurante, mostra uma proposta. Helena entra pela direita. | Helena `apresentar`; Dedé, expressão `curiosa` | loja | situar |
-| 2 | “vinte e quatro por cento de mil, duzentos e quarenta de juros” | médio | Dedé arregala os olhos; no papel da proposta, a conta 24% de 1.000 = 240 aparece rabiscada. | Dedé, expressão `surpresa` contida | guitarra | engano comum |
+| 2 | “Vinte e quatro por cento de mil, duzentos e quarenta de juros!” | médio | Dedé fala, de olhos arregalados; no papel da proposta, a conta 24% de 1.000 = 240 aparece rabiscada. | Dedé fala, expressão `surpresa` contida | guitarra | engano comum |
 | 3 | “Será que é isso?” | médio | O papel parado com a conta rabiscada. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | participação: prever |
 | 4 | “as duas precisam falar a mesma língua antes da conta” | comparação | Duas réguas lado a lado: a da taxa, marcada ao ano, e a do prazo, em meses; a régua do ano se divide em doze partes. | Helena `apontar-d` para as réguas | papel | nomear a ideia |
 | 5 | “Nos juros simples, a base fica fixa” | comparação | O bloco do capital, 1.000, fica parado; a cada mês, um bloco de juros de 20 sai dele e empilha ao lado. | Helena `contar-dedos`, três | réguas | modelar |
 | 6 | “os saldos de cada mês ficam numa reta” | detalhe | Os saldos 1.020, 1.040 e 1.060 viram pontos num gráfico e se ligam numa reta, com degraus iguais. | Helena `pensar` | blocos | representar |
 | 7 | “Agora um contrato de exemplo cobra juros simples de dezoito por cento ao ano sobre oitocentos reais” | comparação | Fusão para o cartão do contrato: 800, 18% ao ano, 8 meses; as réguas do ano e dos meses aparecem vazias. | Helena sai do quadro; câmera parada | cartão | nova situação |
 | 8 | “os juros passam de cem reais?” | comparação | O cartão parado com as réguas vazias e uma marca tracejada em 100. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+
+**Voz do Dedé:** “Vinte e quatro por cento de mil, duzentos e quarenta de juros!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 2, somando 7 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 

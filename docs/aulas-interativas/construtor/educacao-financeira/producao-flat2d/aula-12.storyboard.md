@@ -5,7 +5,7 @@
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Texto na cena só em números, letras de loja, siglas e rótulos curtos (no mínimo 56 px, até seis palavras); a fala explica.
 
 ## Clipe olitef-construtor-fundamentos-a12-p01 · O resultado de uma ação
-Duração estimada: 80 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé criança · Cenário: sorveteria da cidade e a linha do tempo da ação
+Duração estimada: 82 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé criança · Cenário: sorveteria da cidade e a linha do tempo da ação
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -14,11 +14,14 @@ Duração estimada: 80 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé
 | 3 | “No verão, a sorveteria vendeu bastante” | conjunto | Sol e fila de figurantes, de roupa de verão, na porta da sorveteria. | sem gesto novo | fachada | lucro |
 | 4 | “Dedé recebeu quatro reais” | comparação | Quatro reais entram na carteira de Dedé, e uma linha do tempo com compra e dividendo aparece embaixo. | Dedé `comemorar` curto | sorveteria | dividendo |
 | 5 | “Meses depois, Dedé vendeu a ação por quarenta e oito” | comparação | A linha do tempo ganha a venda. | Dedé, de casaco, entrega o pedacinho | compra e dividendo | venda |
-| 6 | “Então ele perdeu dinheiro?” | comparação | A linha do tempo parada. **Pausa de 3 s.** | Helena volta, `escuta` | tudo | participação: prever |
-| 7 | “junte tudo o que voltou para ele” | comparação | A venda e o dividendo se juntam numa barra de 52, ao lado da barra de 50 da compra, na mesma escala. | Helena `contar-dedos` | linha do tempo | juntar |
-| 8 | “sobraram dois reais, sem contar taxas” | comparação | O pedaço que passa da barra de 50 ganha contorno. | Helena `apontar-d` | barras | conferir |
-| 9 | “o preço que a ação teve depois da venda não entra” | comparação | Uma etiqueta de preço mais adiante na linha do tempo fica apagada, sem número. | Helena `pensar` | barras | o que não entrou |
-| 10 | “como ficaria a conta?” | comparação | A etiqueta da venda tracejada, sem número novo. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+| 6 | “Ah, não, perdi dois reais!” | comparação | Dedé fala, com a mão na testa; a linha do tempo continua parada. | Dedé fala, expressão `duvida` | linha do tempo | o que ele sente |
+| 7 | “Então ele perdeu dinheiro?” | comparação | A linha do tempo parada. **Pausa de 3 s.** | Helena volta, `escuta` | tudo | participação: prever |
+| 8 | “junte tudo o que voltou para ele” | comparação | A venda e o dividendo se juntam numa barra de 52, ao lado da barra de 50 da compra, na mesma escala. | Helena `contar-dedos` | linha do tempo | juntar |
+| 9 | “sobraram dois reais, sem contar taxas” | comparação | O pedaço que passa da barra de 50 ganha contorno. | Helena `apontar-d` | barras | conferir |
+| 10 | “o preço que a ação teve depois da venda não entra” | comparação | Uma etiqueta de preço mais adiante na linha do tempo fica apagada, sem número. | Helena `pensar` | barras | o que não entrou |
+| 11 | “como ficaria a conta?” | comparação | A etiqueta da venda tracejada, sem número novo. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+
+**Voz do Dedé:** “Ah, não, perdi dois reais!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 2, somando 7 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 

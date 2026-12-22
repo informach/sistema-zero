@@ -1,4 +1,4 @@
-[upbeat, welcoming voice] Debinha precisa de uma mochila nova para o ano que vem. Na loja, o cartaz diz: oitenta reais à vista, ou quatro parcelas de vinte e cinco. A parcela parece pequena, não parece? Mas quanto a família pagaria, ao todo, se escolhesse as parcelas?
+[upbeat, welcoming voice] Debinha precisa de uma mochila nova para o ano que vem. Na loja, o cartaz diz: oitenta reais à vista, ou quatro parcelas de vinte e cinco. Vinte e cinco por mês é baratinho! Mas quanto a família pagaria, ao todo, se escolhesse as parcelas?
 
 [confident, clear, unhurried voice] Para saber, a gente põe todos os pagamentos numa fila, um em cada mês. Duas parcelas dão cinquenta, e quatro dão cem reais. E cada parcela é um compromisso: a família leva a mochila hoje e precisa ter vinte e cinco reais livres em cada um dos quatro meses, mesmo quando a mochila já estiver nas costas de Debinha.
 
@@ -8,6 +8,6 @@
 
 [curious] Dedé leva vinte reais à banca para comprar pacotes de figurinhas. Cada pacote custa quatro reais, então ele separa quatro reais para cada um: quatro, oito, doze, dezesseis, vinte. Cabem cinco pacotes.
 
-[engaging, energetic, conversational voice] Meses depois, ele volta com os mesmos vinte reais, mas o pacote agora custa cinco. Com cinco reais por pacote, cabem só quatro. O dinheiro é o mesmo, mas compra menos, e a gente diz que ele perdeu poder de compra. Quando os preços de muitas coisas sobem ao longo do tempo, isso tem um nome: inflação. Para medir a inflação, não basta olhar um produto, é preciso acompanhar muitos preços.
+[engaging, energetic, conversational voice] Meses depois, ele volta com os mesmos vinte reais, mas o pacote agora custa cinco. Mesmos vinte reais, mesmos cinco pacotes! Calma, Zappy: com cinco reais por pacote, cabem só quatro. O dinheiro é o mesmo, mas compra menos, e a gente diz que ele perdeu poder de compra. Quando os preços de muitas coisas sobem ao longo do tempo, isso tem um nome: inflação. Para medir a inflação, não basta olhar um produto, é preciso acompanhar muitos preços.
 
 [thoughtful] Agora pense na família de Debinha. Ela separou cem reais para a cesta de compras do mês, e no mês passado esse dinheiro dava certinho. Neste mês, a mesma cesta custa cento e dez. Com os mesmos cem reais, o que acontece agora?

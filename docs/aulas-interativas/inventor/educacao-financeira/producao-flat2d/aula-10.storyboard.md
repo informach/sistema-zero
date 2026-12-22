@@ -5,7 +5,7 @@
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Texto na cena só em números, letras de loja, siglas e rótulos curtos (no mínimo 56 px, até seis palavras); a fala explica.
 
 ## Clipe olitef-inventor-fundamentos-a10-p01 · Poupar é uma ação; poupança é um produto
-Duração estimada: 86 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debinha Inventor · Cenário: sala da avó com o calendário de agosto e setembro
+Duração estimada: 90 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debinha Inventor, Zappy · Cenário: sala da avó com o calendário de agosto e setembro
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -15,16 +15,19 @@ Duração estimada: 86 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debin
 | 4 | “Uma regra da poupança é o aniversário do depósito” | conjunto | Sala da avó: a avó, figurante, e Debinha diante de um calendário de agosto e setembro. | Helena sai do quadro; Debinha aponta o calendário | sala | situar |
 | 5 | “o aniversário é no dia quinze de setembro” | superior | O dia 15 de agosto marcado; um bolo de aniversário pequeno no dia 15 de setembro e uma linha que liga um ao outro. | sem personagem no quadro; câmera parada | calendário | aniversário |
 | 6 | “calculado sobre o menor saldo do período” | superior | Um cartão pequeno com uma escadinha que desce e o rótulo menor saldo, preso à linha. | Helena volta, `apontar-d` | linha | regra do cálculo |
-| 7 | “ela pode sacar no dia vinte de agosto” | superior | O dia 20 de agosto pisca uma vez; a caderneta abre e uma nota sai, com a linha do ciclo ainda inteira. | Helena `apresentar` | bolo | acesso ao dinheiro |
-| 8 | “se tirar tudo antes do dia quinze de setembro” | superior | Num caminho de baixo, a caderneta fica vazia e a linha do ciclo se apaga antes do bolo. | Helena `pensar` | caminho de cima | consequência |
-| 9 | “Agora um depósito único foi feito no dia oito de maio” | superior | Um calendário novo de maio e junho, com o dia 8 de maio marcado e o dia 7 de junho com um ponto de interrogação; nenhum bolo desenhado. | Helena sai do quadro | calendário de agosto pequeno no canto | nova situação |
-| 10 | “qual é a primeira data em que o rendimento entra?” | superior | O calendário de maio e junho sem bolo e sem linha. **Pausa de 4 s.** | Helena volta, `escuta` | tudo | passar a vez |
+| 7 | “Então o dinheiro fica preso até o aniversário?” | superior | O Zappy pousa no alto do calendário, longe da linha do ciclo, e fala. | Zappy fala, curioso; Helena, de boca parada | linha | a pergunta do Zappy |
+| 8 | “ela pode sacar no dia vinte de agosto” | superior | O dia 20 de agosto pisca uma vez; a caderneta abre e uma nota sai, com a linha do ciclo ainda inteira. | Helena `apresentar` | bolo | acesso ao dinheiro |
+| 9 | “se tirar tudo antes do dia quinze de setembro” | superior | Num caminho de baixo, a caderneta fica vazia e a linha do ciclo se apaga antes do bolo. | Helena `pensar` | caminho de cima | consequência |
+| 10 | “Agora um depósito único foi feito no dia oito de maio” | superior | Um calendário novo de maio e junho, com o dia 8 de maio marcado e o dia 7 de junho com um ponto de interrogação; nenhum bolo desenhado. | Helena sai do quadro | calendário de agosto pequeno no canto | nova situação |
+| 11 | “qual é a primeira data em que o rendimento entra?” | superior | O calendário de maio e junho sem bolo e sem linha. **Pausa de 4 s.** | Helena volta, `escuta` | tudo | passar a vez |
+
+**Voz do Zappy:** “Então o dinheiro fica preso até o aniversário?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 2, somando 7 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
 **Último quadro:** O calendário de maio e junho com o depósito no dia 8 e o ponto de interrogação no dia 7, sem bolo nem linha.
 
-**Acervo usado:** elenco `helena`, `debinha-inventor`; cenário `calendario-poupanca`; objetos `cofrinho`, `gaveta`, `predio-banco`, `caderneta`, `calendario-dois-meses`, `bolo-aniversario`, `linha-ciclo`, `cartao-menor-saldo`, `calendario-maio-junho`, `figurante-avo`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`, `debinha-inventor`, `zappy`; cenário `calendario-poupanca`; objetos `cofrinho`, `gaveta`, `predio-banco`, `caderneta`, `calendario-dois-meses`, `bolo-aniversario`, `linha-ciclo`, `cartao-menor-saldo`, `calendario-maio-junho`, `figurante-avo`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-inventor-fundamentos-a10-p02 · Emprestar ao governo
 Duração estimada: 87 s (pela fala, com 7 s de pausas) · Elenco: Helena · Cenário: rua com a escola, o posto de saúde, a pracinha e o prédio do governo

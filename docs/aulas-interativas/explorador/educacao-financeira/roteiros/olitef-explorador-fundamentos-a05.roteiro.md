@@ -8,12 +8,12 @@ Fonte de produção. Depois dos dois vídeos, a criança participa da seção Fa
 
 **Clipe:** `olitef-explorador-fundamentos-a05-p01`
 
-**Na tela:** No "Sabe quando alguém empresta uma coisa", Helena em plano médio, com gesto de apresentar. No "Dedé pegou dez fichas emprestadas", Dedé no balcão do banco de brincadeira; dez fichas azuis em duas fileiras passam para a mão dele. No "Essa ficha a mais se chama juro", uma ficha dourada aparece ao lado das dez, com contorno. No "depois da primeira rodada", um quadro com as colunas início, primeira e segunda rodada; na primeira, as dez azuis e uma dourada. No "Depois da segunda rodada", entra mais uma dourada; as dez azuis não se movem. No "das doze, quantas são de juro?", pausa de três segundos com as douradas à vista. No "ele se chama juro simples", as duas douradas ganham o mesmo contorno. No "E se passar mais uma rodada", a coluna da terceira rodada aparece vazia e pulsando; a imagem para por três segundos.
+**Na tela:** No "Sabe quando alguém empresta uma coisa", Helena em plano médio, com gesto de apresentar. No "Dedé pegou dez fichas emprestadas", Dedé no balcão do banco de brincadeira; dez fichas azuis em duas fileiras passam para a mão dele. No "Ué, por que devolver mais do que pegou?", o Zappy pousa no balcão, longe das fichas, e fala. No "Essa ficha a mais se chama juro", uma ficha dourada aparece ao lado das dez, com contorno. No "depois da primeira rodada", um quadro com as colunas início, primeira e segunda rodada; na primeira, as dez azuis e uma dourada. No "Depois da segunda rodada", entra mais uma dourada; as dez azuis não se movem. No "das doze, quantas são de juro?", pausa de três segundos com as douradas à vista. No "ele se chama juro simples", as duas douradas ganham o mesmo contorno. No "E se passar mais uma rodada", a coluna da terceira rodada aparece vazia e pulsando; a imagem para por três segundos.
 
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] Sabe quando alguém empresta uma coisa e pede um pouquinho a mais na volta? Na brincadeira da Vila, Dedé pegou dez fichas emprestadas do banco de brincadeira da praça. O combinado é devolver as dez e mais uma ficha a cada rodada que passar. Essa ficha a mais se chama juro.
+[upbeat, welcoming voice] Sabe quando alguém empresta uma coisa e pede um pouquinho a mais na volta? Na brincadeira da Vila, Dedé pegou dez fichas emprestadas do banco de brincadeira da praça. O combinado é devolver as dez e mais uma ficha a cada rodada que passar. Ué, por que devolver mais do que pegou? Boa pergunta, Zappy! Quem empresta fica um tempo sem as fichas e cobra por isso. Essa ficha a mais se chama juro.
 
 [interested, animated voice] Olha só: depois da primeira rodada, Dedé teria que devolver dez e mais uma, onze. Depois da segunda rodada, chega mais uma ficha de juro: doze. Repare que as dez do começo ficam paradas, e só as fichas novas vão chegando ao lado.
 

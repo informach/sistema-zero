@@ -5,20 +5,23 @@
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Texto na cena só em números, letras de loja, siglas e rótulos curtos (no mínimo 56 px, até seis palavras); a fala explica.
 
 ## Clipe olitef-inventor-fundamentos-a11-p01 · Quem recebe o empréstimo?
-Duração estimada: 84 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debinha Inventor · Cenário: sala da avó com o aplicativo desenhado e os cartões de papel
+Duração estimada: 87 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debinha Inventor · Cenário: sala da avó com o aplicativo desenhado e os cartões de papel
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “o aplicativo do banco mostrou uma lista” | conjunto | Sala da avó: a avó, figurante, e Debinha olham um celular com uma lista desenhada de três cartões, CDB, debênture e ação, sem marca. | Helena `apresentar`; Debinha, expressão `curiosa` | sala | situar |
 | 2 | “e quem fica com o meu dinheiro?” | conjunto | Os três cartões saem do celular e ficam parados sobre a mesa. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | participação: perguntar junto |
-| 3 | “seguir a seta até quem emitiu o papel” | comparação | Uma seta espera ao lado de cada cartão; o celular fica de lado, apagado. | Helena `apontar-d` | cartões | estratégia |
-| 4 | “Num CDB, a pessoa empresta para um banco” | comparação | A seta do CDB chega a um prédio de banco sem logotipo, com o nome do banco que emitiu num cartão; o celular de outro banco fica fora da seta. | sem gesto novo | outros cartões | emissor |
-| 5 | “Numa debênture, quem pega o dinheiro emprestado é uma empresa” | comparação | A seta da debênture chega à fábrica de bicicletas da cidade. | Helena `contar-dedos` | CDB e banco | emissor |
-| 6 | “quem aplica é credor” | comparação | As duas setas ganham uma seta tracejada de volta, com o rótulo credor. | Helena `apresentar` | prédios | nomear |
-| 7 | “Já a ação é diferente” | comparação | O cartão ação fica sem seta. | Helena `pensar` | setas | contraste |
-| 8 | “como uma fatia de pizza” | médio | Meme vetorial de 2 s: uma pizza com o desenho da fábrica, e uma fatia vai para o cartão ação, com o rótulo sócio. | Helena sorri | cartões | analogia |
-| 9 | “Agora pense numa cooperativa de crédito” | comparação | Uma casa com várias pessoas lado a lado, a cooperativa, e um cartão de depósito com uma seta que ainda não aponta para lugar nenhum. | Helena `apontar-d` | cartões anteriores | nova situação |
-| 10 | “esse depósito é dívida ou participação?” | comparação | A seta do depósito parada no meio do caminho. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+| 3 | “Aposto que fica tudo com o banco do aplicativo, vó.” | conjunto | Debinha fala, apontando o celular da avó; os três cartões continuam sobre a mesa. | Debinha fala, confiante | cartões | a aposta dela |
+| 4 | “seguir a seta até quem emitiu o papel” | comparação | Uma seta espera ao lado de cada cartão; o celular fica de lado, apagado. | Helena `apontar-d` | cartões | estratégia |
+| 5 | “Num CDB, a pessoa empresta para um banco” | comparação | A seta do CDB chega a um prédio de banco sem logotipo, com o nome do banco que emitiu num cartão; o celular de outro banco fica fora da seta. | sem gesto novo | outros cartões | emissor |
+| 6 | “Numa debênture, quem pega o dinheiro emprestado é uma empresa” | comparação | A seta da debênture chega à fábrica de bicicletas da cidade. | Helena `contar-dedos` | CDB e banco | emissor |
+| 7 | “quem aplica é credor” | comparação | As duas setas ganham uma seta tracejada de volta, com o rótulo credor. | Helena `apresentar` | prédios | nomear |
+| 8 | “Já a ação é diferente” | comparação | O cartão ação fica sem seta. | Helena `pensar` | setas | contraste |
+| 9 | “como uma fatia de pizza” | médio | Meme vetorial de 2 s: uma pizza com o desenho da fábrica, e uma fatia vai para o cartão ação, com o rótulo sócio. | Helena sorri | cartões | analogia |
+| 10 | “Agora pense numa cooperativa de crédito” | comparação | Uma casa com várias pessoas lado a lado, a cooperativa, e um cartão de depósito com uma seta que ainda não aponta para lugar nenhum. | Helena `apontar-d` | cartões anteriores | nova situação |
+| 11 | “esse depósito é dívida ou participação?” | comparação | A seta do depósito parada no meio do caminho. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+
+**Voz da Debinha:** “Aposto que fica tudo com o banco do aplicativo, vó.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Pausas de participação:** 2, somando 7 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 

@@ -29,18 +29,21 @@ Duração estimada: 122 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debi
 **Acervo usado:** elenco `helena`, `debinha-visionario`, `zappy`; cenário `quarto-debinha-fone`; objetos `extrato-bruto-liquido`, `fone-vitrine`, `fila-fones`, `regua-fatores`, `extrato-caso`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-visionario-fundamentos-a13-p02 · Comparar valores em datas diferentes
-Duração estimada: 107 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé Visionário · Cenário: loja de instrumentos com a linha do tempo de dois anos
+Duração estimada: 110 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé Visionário · Cenário: loja de instrumentos com a linha do tempo de dois anos
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Dedé vai vender a guitarra” | conjunto | Loja de instrumentos: Dedé com a guitarra no case; o comprador, figurante, mostra duas propostas num papel. Helena entra pela direita. | Helena `apresentar`; Dedé, expressão `curiosa` | loja | situar |
 | 2 | “setecentos reais hoje, ou seiscentos daqui a um ano e trezentos e sessenta daqui a dois anos” | comparação | Linha do tempo de dois anos: 700 em hoje; 600 em um ano e 360 em dois anos; uma soma 960 aparece rabiscada. | câmera parada | loja | mostrar as propostas |
-| 3 | “Dá para somar valores de datas diferentes e comparar?” | comparação | A linha parada com o 960 rabiscado. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | participação: prever |
-| 4 | “escolha uma data comum e leve todos os valores para ela” | comparação | O 960 some; a data hoje ganha um contorno; setas de ida (vezes 1,2) e de volta (dividido por 1,2) aparecem entre os anos. | Helena `apontar-d` para as setas | linha | nomear a ideia |
-| 5 | “Os seiscentos de daqui a um ano, trazidos para hoje, valem quinhentos” | comparação | O 600 volta um ano e vira 500; o 360 volta dois anos, passando por 300, e vira 250. | Helena `contar-dedos`, dois recuos | setas | valor presente |
-| 6 | “Agora sim, na mesma data, dá para somar” | detalhe | Na data hoje: 500 + 250 = 750, ao lado de 700. | Helena `pensar` | linha | comparar na mesma data |
-| 7 | “Agora compare receber seiscentos reais hoje” | comparação | Fusão para a linha do caso: 600 hoje; 330 no fim do ano 1 e 363 no fim do ano 2; a taxa de 10% numa etiqueta; nenhuma seta. | Helena sai do quadro; câmera parada | linha | nova situação |
-| 8 | “qual proposta vale mais hoje?” | comparação | A linha do caso parada, sem setas, com a data hoje contornada. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+| 3 | “Novecentos e sessenta é mais que setecentos, fico com a proposta parcelada.” | comparação | Dedé fala, apontando o 960 rabiscado na linha do tempo. | Dedé fala, confiante | linha | a aposta dele |
+| 4 | “Dá para somar valores de datas diferentes e comparar?” | comparação | A linha parada com o 960 rabiscado. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | participação: prever |
+| 5 | “escolha uma data comum e leve todos os valores para ela” | comparação | O 960 some; a data hoje ganha um contorno; setas de ida (vezes 1,2) e de volta (dividido por 1,2) aparecem entre os anos. | Helena `apontar-d` para as setas | linha | nomear a ideia |
+| 6 | “Os seiscentos de daqui a um ano, trazidos para hoje, valem quinhentos” | comparação | O 600 volta um ano e vira 500; o 360 volta dois anos, passando por 300, e vira 250. | Helena `contar-dedos`, dois recuos | setas | valor presente |
+| 7 | “Agora sim, na mesma data, dá para somar” | detalhe | Na data hoje: 500 + 250 = 750, ao lado de 700. | Helena `pensar` | linha | comparar na mesma data |
+| 8 | “Agora compare receber seiscentos reais hoje” | comparação | Fusão para a linha do caso: 600 hoje; 330 no fim do ano 1 e 363 no fim do ano 2; a taxa de 10% numa etiqueta; nenhuma seta. | Helena sai do quadro; câmera parada | linha | nova situação |
+| 9 | “qual proposta vale mais hoje?” | comparação | A linha do caso parada, sem setas, com a data hoje contornada. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+
+**Voz do Dedé:** “Novecentos e sessenta é mais que setecentos, fico com a proposta parcelada.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 2, somando 7 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 

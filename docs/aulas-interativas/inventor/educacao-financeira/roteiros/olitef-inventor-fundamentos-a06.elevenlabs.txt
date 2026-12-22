@@ -6,7 +6,7 @@
 
 [long pause]
 
-[curious] A mesada de Dedé subiu dez por cento, de cinquenta para cinquenta e cinco reais. Ele comemorou, até ver que o lanche da cantina subiu de cinco para seis. Antes, cinquenta reais pagavam dez lanches. E agora, com cinquenta e cinco?
+[curious] A mesada de Dedé subiu dez por cento, de cinquenta para cinquenta e cinco reais. Dez por cento a mais, finalmente uma mesada de respeito! A festa durou até ele ver que o lanche da cantina subiu de cinco para seis. Antes, cinquenta reais pagavam dez lanches. E agora, com cinquenta e cinco?
 
 [engaging, energetic, conversational voice] Agora pagam nove, e ainda sobra um real. Ele tem mais reais na mão, mas compra menos lanches: o dinheiro dele perdeu poder de compra. Quando muitos preços sobem ao longo do tempo, isso tem um nome: inflação. E ela não é medida por um produto só. Um índice de preços, como o IPCA, acompanha uma cesta grande de produtos e serviços, por isso o lanche de Dedé sozinho não mede a inflação, e cada família pode sentir uma alta diferente da média.
 

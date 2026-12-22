@@ -12,13 +12,15 @@ Duração estimada: 114 s (pela fala, com 7 s de pausas) · Elenco: Helena, Ded�
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “O celular de Dedé morreu” | conjunto | Loja de celulares: Dedé põe no balcão o celular apagado; o vendedor, figurante, mostra duas plaquinhas, à vista e parcelado. Helena entra pela direita. | Helena `apresentar`; Dedé, expressão `duvida` | loja | situar |
-| 2 | “A parcela cabe no salário de jovem aprendiz” | médio | Dedé encosta a plaquinha da parcela, 200, no contracheque, e ela cabe com folga. | Dedé sorri, expressão `satisfeita` | balcão | o atalho comum |
+| 2 | “Duzentos por mês cabe no meu salário, então está ótimo.” | médio | Dedé fala e encosta a plaquinha da parcela, 200, no contracheque, e ela cabe com folga. | Dedé fala, expressão `satisfeita` | balcão | o atalho comum |
 | 3 | “Isso basta para saber quanto custa a compra parcelada?” | médio | A plaquinha encostada no contracheque, parada. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | participação: prever |
 | 4 | “Primeiro, todas as saídas de dinheiro, cada uma uma vez” | comparação | Calendário dos pagamentos: entrada 300 e tarifa 30 hoje, cinco parcelas de 200 nos meses seguintes; uma barra soma tudo, 1.330, ao lado da barra à vista, 1.200. | Helena `contar-dedos`, três tipos | calendário | modelar |
 | 5 | “Por isso existe o custo efetivo total” | detalhe | A diferença de 130 ganha a etiqueta não é a taxa; uma etiqueta CET aparece ligada às datas do calendário. | Helena `apontar-d` para as datas | barras | nomear a ideia |
 | 6 | “E cada parcela tem duas partes” | comparação | A primeira parcela, 200, se divide em dois blocos: 27 de juros e 173 que descem e diminuem a barra da dívida de 900. | Helena `pensar` | calendário | juros e amortização |
 | 7 | “Agora uma compra de oitocentos reais à vista” | comparação | Fusão para um calendário novo: à vista 800 de um lado; do outro, entrada 160 e tarifa 20 hoje e quatro parcelas de 170 nos meses seguintes. A barra do total fica vazia. | Helena sai do quadro; câmera parada | calendário | nova situação |
 | 8 | “a diferença para o preço à vista passa de cinquenta reais?” | comparação | O calendário parado, a barra do total vazia e uma marca tracejada de 50 ao lado da barra à vista. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+
+**Voz do Dedé:** “Duzentos por mês cabe no meu salário, então está ótimo.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 2, somando 7 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 

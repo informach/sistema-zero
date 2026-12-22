@@ -26,12 +26,12 @@ Duração estimada: 64 s (pela fala, com 4 s de pausas) · Elenco: Helena · Cen
 **Acervo usado:** elenco `helena`; cenário `cartoes-setas`; objetos `cartao-cdb`, `cartao-rdc`, `cartao-debenture`, `cartao-acao`, `selo-exemplo`, `seta-emprestimo`, `seta-volta`, `predio-banco`, `casa-cooperativa`, `fabrica-bicicletas`, `meme-pizza`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-construtor-fundamentos-a11-p02 · Um escudo com limite
-Duração estimada: 69 s (pela fala, com 4 s de pausas) · Elenco: Helena · Cenário: vitrine de um banco e o escudo do FGC
+Duração estimada: 71 s (pela fala, com 4 s de pausas) · Elenco: Helena, Zappy · Cenário: vitrine de um banco e o escudo do FGC
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Lembra do CDB” | médio | O cartão CDB com a seta de volta tracejada do banco. | Helena `apresentar` | fundo | retomar |
-| 2 | “E se o banco quebrar e não conseguir devolver?” | comparação | A seta de volta se apaga. | Helena `surpresa` | cartão | risco |
+| 2 | “E se o banco quebrar e não conseguir devolver?” | comparação | O Zappy pousa ao lado do cartão, longe da seta, e fala; a seta de volta se apaga. | Zappy fala, preocupado; Helena, de boca parada | cartão | a pergunta do Zappy |
 | 3 | “existe uma proteção chamada FGC” | comparação | Um escudo com as letras FGC cobre o cartão CDB. | Helena `apresentar` | banco | nomear |
 | 4 | “até um limite” | comparação | O escudo ganha uma marca de altura, como uma régua. | sem gesto novo | cartão | limite |
 | 5 | “Só que o escudo tem regras escritas” | comparação | Uma folha de regras com três ícones em linha (produto, pessoa e limite), sem texto miúdo. | Helena `apontar-d` | escudo | regras |
@@ -40,8 +40,10 @@ Duração estimada: 69 s (pela fala, com 4 s de pausas) · Elenco: Helena · Cen
 | 8 | “Imagine um escudo que cobre até dez fichas” | comparação | Doze fichas atrás de um escudo da altura de dez; duas ficam acima da borda. | Helena volta, `contar-dedos` | prédios | limite em fichas |
 | 9 | “ou os dois contam juntos?” | comparação | Os cartões CDB e RDB dentro da faixa do mesmo grupo, e o escudo parado acima, sem cobrir nenhum. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
 
+**Voz do Zappy:** “E se o banco quebrar e não conseguir devolver?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
+
 **Pausas de participação:** 1, somando 4 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
 **Último quadro:** Os cartões CDB e RDB dentro da faixa do mesmo grupo e o escudo do FGC parado acima, sem cobrir nenhum.
 
-**Acervo usado:** elenco `helena`; cenário `vitrine-escudo`; objetos `cartao-cdb`, `cartao-rdb`, `cartao-acao`, `seta-volta`, `escudo-fgc`, `folha-regras`, `predio-banco`, `faixa-grupo`, `ficha`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`, `zappy`; cenário `vitrine-escudo`; objetos `cartao-cdb`, `cartao-rdb`, `cartao-acao`, `seta-volta`, `escudo-fgc`, `folha-regras`, `predio-banco`, `faixa-grupo`, `ficha`. O que ainda falta desenhar está no [README](README.md).

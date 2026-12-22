@@ -6,7 +6,7 @@
 
 [long pause]
 
-[thoughtful] Muita gente acha que, se o banco quebrar, todo dinheiro aplicado ali está protegido. Não é bem assim. Existe uma proteção chamada FGC, o Fundo Garantidor de Créditos, que funciona como um escudo, mas um escudo com régua: ele cobre alguns produtos, como poupança, CDB e RDB, e só até um limite. Ações, cotas de fundos e debêntures ficam fora, mesmo quando aparecem no aplicativo do banco.
+[thoughtful] Muita gente acha que, se o banco quebrar, todo dinheiro aplicado ali está protegido. Eu também acho, o banco devolve tudo! Não é bem assim, Zappy. Existe uma proteção chamada FGC, o Fundo Garantidor de Créditos, que funciona como um escudo, mas um escudo com régua: ele cobre alguns produtos, como poupança, CDB e RDB, e só até um limite. Ações, cotas de fundos e debêntures ficam fora, mesmo quando aparecem no aplicativo do banco.
 
 [confident, clear, unhurried voice] O limite, no caso que a gente vai usar, é de duzentos e cinquenta mil reais por pessoa em cada instituição ou grupo de bancos, o chamado conglomerado, já contando os juros. Grupo é o detalhe que mais engana. Imagine que os bancos Aurora e Brisa são do mesmo grupo. Uma pessoa com duzentos mil no Aurora e cem mil no Brisa tem trezentos mil no grupo, e só duzentos e cinquenta mil cabem embaixo do escudo: cinquenta mil ficam fora. Se o Brisa fosse de outro grupo, cada depósito teria o seu próprio limite. Ou seja, o escudo é medido por pessoa e por grupo.
 

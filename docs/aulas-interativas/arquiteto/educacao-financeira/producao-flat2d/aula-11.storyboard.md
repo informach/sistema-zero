@@ -26,22 +26,25 @@ Duração estimada: 100 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debi
 **Acervo usado:** elenco `helena`, `debinha-arquiteto`; cenário `sala-avo-app`; objetos `figurante-avo`, `celular-banco`, `cartoes-siglas`, `seta-emissor`, `predio-banco`, `fabrica-bicicletas`, `cartao-credor`, `meme-pizza`, `cartao-socio`, `cartoes-quatro-papeis`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-arquiteto-fundamentos-a11-p02 · Proteção tem cobertura e limite
-Duração estimada: 99 s (pela fala, com 4 s de pausas) · Elenco: Helena · Cenário: painel do escudo do FGC com os grupos de bancos
+Duração estimada: 102 s (pela fala, com 4 s de pausas) · Elenco: Helena, Zappy · Cenário: painel do escudo do FGC com os grupos de bancos
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Muita gente acha que, se o banco quebrar” | médio | Um banco desenhado com uma rachadura; notas de vários produtos voando em volta, sem marca. | Helena `pensar`, expressão `atencao` | fundo | situar |
-| 2 | “funciona como um escudo, mas um escudo com régua” | comparação | Um escudo com o rótulo FGC aparece, e uma régua se prende a ele, marcando um limite. | Helena `apresentar` | banco | analogia |
-| 3 | “Ações, cotas de fundos e debêntures ficam fora” | comparação | Cartões de poupança, CDB e RDB entram atrás do escudo; ação, fundo e debênture ficam do lado de fora, mesmo dentro da moldura do aplicativo. | Helena `apontar-d` | escudo | o que cobre |
-| 4 | “por pessoa em cada instituição ou grupo de bancos, o chamado conglomerado” | detalhe | Uma faixa com o rótulo grupo abraça dois prédios; a régua do escudo mostra 250 mil. | Helena `contar-dedos` | cartões | nomear |
-| 5 | “Imagine que os bancos Aurora e Brisa são do mesmo grupo” | comparação | Os prédios Aurora e Brisa dentro da mesma faixa; 200 mil e 100 mil se empilham numa barra só, de 300 mil, encostada na régua. | Helena sai do quadro; câmera parada | escudo | exemplo |
-| 6 | “cinquenta mil ficam fora” | comparação | A barra passa da régua: até 250 mil fica atrás do escudo, e o pedaço de 50 mil fica do lado de fora. | sem personagem no quadro; câmera parada | prédios | conferir |
-| 7 | “Se o Brisa fosse de outro grupo” | comparação | A faixa se abre e o Brisa sai dela; cada prédio ganha a sua própria régua. | Helena volta, `apresentar` | barra | outra condição |
-| 8 | “Agora um titular com um CDB de cento e oitenta e cinco mil reais” | comparação | Dois prédios novos dentro da mesma faixa, com os cartões CDB 185 mil e RDB 95 mil; a régua do escudo ao lado, sem barra montada. | Helena sai do quadro; câmera parada | Aurora e Brisa pequenos no canto | nova situação |
-| 9 | “quanto passa desse limite?” | comparação | Os dois cartões parados ao lado da régua, sem soma. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+| 2 | “Eu também acho, o banco devolve tudo!” | médio | O Zappy pousa ao lado do banco rachado, longe das notas, e fala. | Zappy fala, seguro; Helena, de boca parada | banco | contraponto do Zappy |
+| 3 | “funciona como um escudo, mas um escudo com régua” | comparação | Um escudo com o rótulo FGC aparece, e uma régua se prende a ele, marcando um limite. | Helena `apresentar` | banco | analogia |
+| 4 | “Ações, cotas de fundos e debêntures ficam fora” | comparação | Cartões de poupança, CDB e RDB entram atrás do escudo; ação, fundo e debênture ficam do lado de fora, mesmo dentro da moldura do aplicativo. | Helena `apontar-d` | escudo | o que cobre |
+| 5 | “por pessoa em cada instituição ou grupo de bancos, o chamado conglomerado” | detalhe | Uma faixa com o rótulo grupo abraça dois prédios; a régua do escudo mostra 250 mil. | Helena `contar-dedos` | cartões | nomear |
+| 6 | “Imagine que os bancos Aurora e Brisa são do mesmo grupo” | comparação | Os prédios Aurora e Brisa dentro da mesma faixa; 200 mil e 100 mil se empilham numa barra só, de 300 mil, encostada na régua. | Helena sai do quadro; câmera parada | escudo | exemplo |
+| 7 | “cinquenta mil ficam fora” | comparação | A barra passa da régua: até 250 mil fica atrás do escudo, e o pedaço de 50 mil fica do lado de fora. | sem personagem no quadro; câmera parada | prédios | conferir |
+| 8 | “Se o Brisa fosse de outro grupo” | comparação | A faixa se abre e o Brisa sai dela; cada prédio ganha a sua própria régua. | Helena volta, `apresentar` | barra | outra condição |
+| 9 | “Agora um titular com um CDB de cento e oitenta e cinco mil reais” | comparação | Dois prédios novos dentro da mesma faixa, com os cartões CDB 185 mil e RDB 95 mil; a régua do escudo ao lado, sem barra montada. | Helena sai do quadro; câmera parada | Aurora e Brisa pequenos no canto | nova situação |
+| 10 | “quanto passa desse limite?” | comparação | Os dois cartões parados ao lado da régua, sem soma. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+
+**Voz do Zappy:** “Eu também acho, o banco devolve tudo!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 1, somando 4 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
 **Último quadro:** Os prédios do mesmo grupo com o CDB de 185 mil e o RDB de 95 mil ao lado da régua do escudo, sem soma.
 
-**Acervo usado:** elenco `helena`; cenário `painel-escudo`; objetos `escudo-fgc`, `regua-limite`, `cartoes-cobertos`, `cartoes-fora`, `faixa-grupo`, `predios-aurora-brisa`, `barra-grupo`, `predios-mesmo-grupo`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`, `zappy`; cenário `painel-escudo`; objetos `escudo-fgc`, `regua-limite`, `cartoes-cobertos`, `cartoes-fora`, `faixa-grupo`, `predios-aurora-brisa`, `barra-grupo`, `predios-mesmo-grupo`. O que ainda falta desenhar está no [README](README.md).

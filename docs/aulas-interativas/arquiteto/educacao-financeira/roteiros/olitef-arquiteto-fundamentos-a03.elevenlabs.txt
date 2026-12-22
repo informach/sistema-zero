@@ -1,12 +1,12 @@
 [curious] A turma vai fazer camisetas para a viagem de formatura, quarenta e oito ao todo, e Dedé ficou com a pesquisa de preço. A loja A vende um pacote com doze camisetas por noventa e seis reais. A loja B vende um pacote com oito por sessenta e oito. Com pacotes de tamanhos diferentes, a etiqueta sozinha engana. Qual parece mais barata?
 
-[engaging, energetic, conversational voice] Um jeito de comparar é achar o preço de cada camiseta: dividir o preço do pacote pelo número de peças. Em A, noventa e seis dividido por doze dá oito reais por camiseta. Em B, sessenta e oito dividido por oito dá oito e cinquenta. Só que a turma não compra uma camiseta: compra quarenta e oito. Por isso, a comparação justa é montar a mesma quantidade nas duas lojas e ver quanto sai do caixa em cada pedido inteiro.
+[engaging, energetic, conversational voice] Um jeito de comparar é achar o preço de cada camiseta: dividir o preço do pacote pelo número de peças. Em A, noventa e seis dividido por doze dá oito reais por camiseta. Em B, sessenta e oito dividido por oito dá oito e cinquenta. Mas quem compra uma camiseta só? Boa, Zappy: a turma não compra uma camiseta, compra quarenta e oito. Por isso, a comparação justa é montar a mesma quantidade nas duas lojas e ver quanto sai do caixa em cada pedido inteiro.
 
 [thoughtful] E aí aparece a letrinha embaixo do preço: a loja A cobra trinta reais de entrega por pedido, não importa quantos pacotes, e a B já entrega sem cobrar a mais. Antes de fazer a conta, arrisque: com a entrega incluída, qual pedido de quarenta e oito camisetas sai mais barato?
 
 [long pause]
 
-[upbeat, welcoming voice] A tela do celular de Debinha trincou, e ela decidiu juntar para um aparelho de seiscentos reais. Já tem cento e cinquenta e consegue guardar oitenta no fim de cada mês, do dinheiro que ganha cuidando dos primos à tarde. Cada depósito do plano se chama aporte. Antes de contar meses, ela descobre quanto falta: de cento e cinquenta até seiscentos, quatrocentos e cinquenta.
+[upbeat, welcoming voice] A tela do celular de Debinha trincou, e ela decidiu juntar para um aparelho de seiscentos reais. Já tem cento e cinquenta e consegue guardar oitenta no fim de cada mês, do dinheiro que ganha cuidando dos primos à tarde. Cuidar dos primos à tarde vai pagar esse celular. Cada depósito do plano se chama aporte. Antes de contar meses, ela descobre quanto falta: de cento e cinquenta até seiscentos, quatrocentos e cinquenta.
 
 [confident, clear, unhurried voice] Quatrocentos e cinquenta divididos por oitenta dá cinco e mais um pedaço. Só que não existe meio aporte: o dinheiro só entra no fim de cada mês. Então ela confere o saldo depósito a depósito. Depois do quinto, tem quinhentos e cinquenta, e ainda faltam cinquenta. Depois do sexto, seiscentos e trinta: é aí que a meta fecha. E aqui o dinheiro parado não rende nada, então tudo o que cresce vem dos aportes.
 

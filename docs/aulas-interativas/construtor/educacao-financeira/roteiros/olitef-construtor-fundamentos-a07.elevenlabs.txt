@@ -1,6 +1,6 @@
 [curious] O jornal da cidade chegou com duas notícias lado a lado. Na primeira, o pão da padaria continua custando dois reais. Na segunda, a Selic passou de dez para doze por cento ao ano. Que nome estranho, né? A Selic é uma taxa de juros que serve de referência para o país, como um ponteiro que outros juros acompanham.
 
-[engaging, energetic, conversational voice] Quem decide a Selic é o Copom, um grupo do Banco Central que se reúne de tempos em tempos. Repare nas unidades: o pão está em reais, e a Selic, em por cento ao ano. Na escala, de dez até doze são dois passos, e cada passo se chama ponto percentual. A Selic subiu dois pontos percentuais, e esse dois não é dinheiro: não são dois reais.
+[engaging, energetic, conversational voice] Quem decide a Selic é o Copom, um grupo do Banco Central que se reúne de tempos em tempos. Repare nas unidades: o pão está em reais, e a Selic, em por cento ao ano. Na escala, de dez até doze são dois passos, e cada passo se chama ponto percentual. Então a Selic subiu dois reais? Não, Zappy: a Selic subiu dois pontos percentuais, e esse dois não é dinheiro: não são dois reais.
 
 [thoughtful] Com o tempo, juros mais altos deixam mais caro pegar dinheiro emprestado, e isso pode mexer com as compras e com os preços. Então pense comigo: no dia seguinte à notícia, a padaria é obrigada a aumentar o pão?
 

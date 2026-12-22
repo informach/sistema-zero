@@ -7,18 +7,21 @@
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Texto na cena só em números, letras de opção, siglas e rótulos curtos (no mínimo 56 px, até seis palavras); a fala explica.
 
 ## Clipe olitef-visionario-fundamentos-a09-p01 · O que fica combinado na renda fixa?
-Duração estimada: 129 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debinha Visionário · Cenário: tela desenhada do simulador com o cadeado, o ponteiro e a régua dos fatores
+Duração estimada: 134 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debinha Visionário · Cenário: tela desenhada do simulador com o cadeado, o ponteiro e a régua dos fatores
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Com o primeiro dinheiro guardado do estágio” | conjunto | Debinha diante da tela desenhada do simulador, sem marca, com a expressão renda fixa no topo. Helena entra pela direita. | Helena `apresentar`; Debinha, expressão `curiosa` | simulador | situar |
-| 2 | “o que fica combinado na contratação é a regra do rendimento” | médio | A palavra fixa se desloca do valor final para um cartão de regra. | Helena `apontar-d` para o cartão | tela | nomear a ideia |
-| 3 | “Há três tipos de regra” | comparação | Uma legenda de exemplo aparece, item por item: cadeado (taxa travada), ponteiro (referência que muda) e cadeado com ponteiro (as duas coisas). | Helena `contar-dedos`, três | tela | legenda |
-| 4 | “os dois pedaços não se somam: se multiplicam” | comparação | Régua dos fatores: 1,03 da inflação e 1,07 da taxa travada; a soma 10% aparece riscada e o produto 1,1021 aparece ao lado. | Helena `pensar` | legenda | modelar |
-| 5 | “Por que o resultado passa um pouco de dez?” | comparação | A régua parada com o produto em destaque. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | participação: explicar |
-| 6 | “Porque os sete por cento também incidem sobre a correção da inflação” | detalhe | Um pedacinho da barra de juros cresce sobre o trecho da correção. | Helena `apresentar` | régua | o porquê |
-| 7 | “Agora três contratos para um ano” | comparação | Fusão para três cartões, A, B e C, com os dados do caso; a legenda fica ao lado e nenhum cartão recebe símbolo. | Helena sai do quadro; câmera parada | cartões | nova situação |
-| 8 | “ao combinar os fatores, C passa A?” | comparação | Os três cartões parados, sem símbolo, e a régua vazia. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+| 2 | “Renda fixa, então já sei quanto vou ter daqui a um ano.” | médio | Debinha fala, apontando a expressão renda fixa no topo da tela. | Debinha fala, confiante | tela | a aposta dela |
+| 3 | “o que fica combinado na contratação é a regra do rendimento” | médio | A palavra fixa se desloca do valor final para um cartão de regra. | Helena `apontar-d` para o cartão | tela | nomear a ideia |
+| 4 | “Há três tipos de regra” | comparação | Uma legenda de exemplo aparece, item por item: cadeado (taxa travada), ponteiro (referência que muda) e cadeado com ponteiro (as duas coisas). | Helena `contar-dedos`, três | tela | legenda |
+| 5 | “os dois pedaços não se somam: se multiplicam” | comparação | Régua dos fatores: 1,03 da inflação e 1,07 da taxa travada; a soma 10% aparece riscada e o produto 1,1021 aparece ao lado. | Helena `pensar` | legenda | modelar |
+| 6 | “Por que o resultado passa um pouco de dez?” | comparação | A régua parada com o produto em destaque. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | participação: explicar |
+| 7 | “Porque os sete por cento também incidem sobre a correção da inflação” | detalhe | Um pedacinho da barra de juros cresce sobre o trecho da correção. | Helena `apresentar` | régua | o porquê |
+| 8 | “Agora três contratos para um ano” | comparação | Fusão para três cartões, A, B e C, com os dados do caso; a legenda fica ao lado e nenhum cartão recebe símbolo. | Helena sai do quadro; câmera parada | cartões | nova situação |
+| 9 | “ao combinar os fatores, C passa A?” | comparação | Os três cartões parados, sem símbolo, e a régua vazia. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+
+**Voz da Debinha:** “Renda fixa, então já sei quanto vou ter daqui a um ano.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Pausas de participação:** 2, somando 7 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 

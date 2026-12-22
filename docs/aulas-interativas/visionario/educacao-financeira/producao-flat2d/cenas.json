@@ -483,7 +483,7 @@
     {
       "clipe": "olitef-visionario-fundamentos-a02-p02",
       "aula": 2,
-      "duracaoEstimadaS": 116,
+      "duracaoEstimadaS": 120,
       "elenco": ["helena", "dede-visionario"],
       "cenario": "escrivaninha-dede",
       "objetos": [
@@ -534,6 +534,18 @@
           "alvo": "orcamento-mes",
           "mecanismo": "aparecer",
           "detalhe": "Na folha, entradas e saídas em duas colunas e o total 230 no pé, com o selo."
+        },
+        {
+          "ancora": "Sobrou no fim, então o mês inteiro está garantido.",
+          "alvo": "dede-visionario",
+          "mecanismo": "troca de estado",
+          "detalhe": "Dedé fala, apontando o total 230 com o selo verde."
+        },
+        {
+          "ancora": "Sobrou no fim, então o mês inteiro está garantido.",
+          "alvo": "dede-visionario",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
         },
         {
           "ancora": "Fechar no azul garante dinheiro no dia de cada pagamento?",
@@ -741,7 +753,7 @@
     {
       "clipe": "olitef-visionario-fundamentos-a03-p02",
       "aula": 3,
-      "duracaoEstimadaS": 107,
+      "duracaoEstimadaS": 111,
       "elenco": ["helena", "debinha-visionario"],
       "cenario": "mesa-cursinho",
       "objetos": [
@@ -793,6 +805,18 @@
           "ancora": "Debinha conseguiu um estágio de meio período e decidiu juntar para a matrícula do cursinho",
           "alvo": "helena",
           "pose": "apresentar"
+        },
+        {
+          "ancora": "Cinco meses de estágio e a matrícula está paga.",
+          "alvo": "debinha-visionario",
+          "mecanismo": "troca de estado",
+          "detalhe": "Debinha fala, prendendo o folheto do cursinho na luminária."
+        },
+        {
+          "ancora": "Cinco meses de estágio e a matrícula está paga.",
+          "alvo": "debinha-visionario",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
         },
         {
           "ancora": "Quanto precisa guardar por mês?",
@@ -1127,7 +1151,7 @@
           "plano": "conjunto"
         },
         {
-          "ancora": "vinte e quatro por cento de mil, duzentos e quarenta de juros",
+          "ancora": "Vinte e quatro por cento de mil, duzentos e quarenta de juros!",
           "plano": "médio"
         },
         {
@@ -1156,10 +1180,16 @@
           "pose": "apresentar"
         },
         {
-          "ancora": "vinte e quatro por cento de mil, duzentos e quarenta de juros",
+          "ancora": "Vinte e quatro por cento de mil, duzentos e quarenta de juros!",
           "alvo": "cartao-contrato",
           "mecanismo": "aparecer",
-          "detalhe": "Dedé arregala os olhos; no papel da proposta, a conta 24% de 1.000 = 240 aparece rabiscada."
+          "detalhe": "Dedé fala, de olhos arregalados; no papel da proposta, a conta 24% de 1.000 = 240 aparece rabiscada."
+        },
+        {
+          "ancora": "Vinte e quatro por cento de mil, duzentos e quarenta de juros!",
+          "alvo": "dede-visionario",
+          "pose": "falando",
+          "tom": "[thoughtful]"
         },
         {
           "ancora": "Será que é isso?",
@@ -1370,7 +1400,7 @@
           "plano": "conjunto"
         },
         {
-          "ancora": "A parcela cabe no salário de jovem aprendiz",
+          "ancora": "Duzentos por mês cabe no meu salário, então está ótimo.",
           "plano": "médio"
         },
         {
@@ -1399,10 +1429,16 @@
           "pose": "apresentar"
         },
         {
-          "ancora": "A parcela cabe no salário de jovem aprendiz",
+          "ancora": "Duzentos por mês cabe no meu salário, então está ótimo.",
           "alvo": "calendario-pagamentos",
           "mecanismo": "mover",
-          "detalhe": "Dedé encosta a plaquinha da parcela, 200, no contracheque, e ela cabe com folga."
+          "detalhe": "Dedé fala e encosta a plaquinha da parcela, 200, no contracheque, e ela cabe com folga."
+        },
+        {
+          "ancora": "Duzentos por mês cabe no meu salário, então está ótimo.",
+          "alvo": "dede-visionario",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
         },
         {
           "ancora": "Isso basta para saber quanto custa a compra parcelada?",
@@ -1822,7 +1858,7 @@
     {
       "clipe": "olitef-visionario-fundamentos-a08-p01",
       "aula": 8,
-      "duracaoEstimadaS": 130,
+      "duracaoEstimadaS": 129,
       "elenco": ["helena", "debinha-visionario"],
       "cenario": "quarto-debinha-extrato",
       "objetos": [
@@ -1838,7 +1874,7 @@
           "plano": "conjunto"
         },
         {
-          "ancora": "ela comemorou: a aplicação rendeu duzentos e vinte e seis!",
+          "ancora": "A aplicação rendeu duzentos e vinte e seis!",
           "plano": "médio"
         },
         {
@@ -1867,10 +1903,16 @@
           "pose": "apresentar"
         },
         {
-          "ancora": "ela comemorou: a aplicação rendeu duzentos e vinte e seis!",
+          "ancora": "A aplicação rendeu duzentos e vinte e seis!",
           "alvo": "extrato-debinha",
           "mecanismo": "troca de estado",
-          "detalhe": "O saldo do extrato pula de 2.000 para 2.226, e Debinha comemora com o punho fechado, curto."
+          "detalhe": "O saldo do extrato pula de 2.000 para 2.226, e Debinha fala, comemorando com o punho fechado, curto."
+        },
+        {
+          "ancora": "A aplicação rendeu duzentos e vinte e seis!",
+          "alvo": "debinha-visionario",
+          "pose": "falando",
+          "tom": "[excited]"
         },
         {
           "ancora": "Quanto disso a aplicação rendeu de verdade?",
@@ -2077,7 +2119,7 @@
     {
       "clipe": "olitef-visionario-fundamentos-a09-p01",
       "aula": 9,
-      "duracaoEstimadaS": 129,
+      "duracaoEstimadaS": 134,
       "elenco": ["helena", "debinha-visionario"],
       "cenario": "simulador-renda-fixa",
       "objetos": [
@@ -2094,7 +2136,7 @@
           "plano": "conjunto"
         },
         {
-          "ancora": "o que fica combinado na contratação é a regra do rendimento",
+          "ancora": "Renda fixa, então já sei quanto vou ter daqui a um ano.",
           "plano": "médio"
         },
         {
@@ -2121,6 +2163,18 @@
           "ancora": "Com o primeiro dinheiro guardado do estágio",
           "alvo": "helena",
           "pose": "apresentar"
+        },
+        {
+          "ancora": "Renda fixa, então já sei quanto vou ter daqui a um ano.",
+          "alvo": "debinha-visionario",
+          "mecanismo": "troca de estado",
+          "detalhe": "Debinha fala, apontando a expressão renda fixa no topo da tela."
+        },
+        {
+          "ancora": "Renda fixa, então já sei quanto vou ter daqui a um ano.",
+          "alvo": "debinha-visionario",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
         },
         {
           "ancora": "o que fica combinado na contratação é a regra do rendimento",
@@ -2574,7 +2628,7 @@
     {
       "clipe": "olitef-visionario-fundamentos-a11-p01",
       "aula": 11,
-      "duracaoEstimadaS": 106,
+      "duracaoEstimadaS": 110,
       "elenco": ["helena", "debinha-visionario"],
       "cenario": "corretora-tela",
       "objetos": [
@@ -2591,7 +2645,7 @@
           "plano": "conjunto"
         },
         {
-          "ancora": "Então é a corretora que fica com o dinheiro?",
+          "ancora": "Aposto que é tudo dinheiro emprestado para a corretora.",
           "plano": "médio"
         },
         {
@@ -2618,6 +2672,18 @@
           "ancora": "Debinha abriu a conta numa corretora pela primeira vez",
           "alvo": "helena",
           "pose": "apresentar"
+        },
+        {
+          "ancora": "Aposto que é tudo dinheiro emprestado para a corretora.",
+          "alvo": "debinha-visionario",
+          "mecanismo": "troca de estado",
+          "detalhe": "Debinha fala, apontando o logotipo repetido nos quatro cartões."
+        },
+        {
+          "ancora": "Aposto que é tudo dinheiro emprestado para a corretora.",
+          "alvo": "debinha-visionario",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
         },
         {
           "ancora": "Então é a corretora que fica com o dinheiro?",
@@ -3197,7 +3263,7 @@
     {
       "clipe": "olitef-visionario-fundamentos-a13-p02",
       "aula": 13,
-      "duracaoEstimadaS": 107,
+      "duracaoEstimadaS": 110,
       "elenco": ["helena", "dede-visionario"],
       "cenario": "loja-guitarra-propostas",
       "objetos": [
@@ -3242,6 +3308,18 @@
           "alvo": "linha-tempo-dois-anos",
           "mecanismo": "aparecer",
           "detalhe": "Linha do tempo de dois anos: 700 em hoje; 600 em um ano e 360 em dois anos; uma soma 960 aparece rabiscada."
+        },
+        {
+          "ancora": "Novecentos e sessenta é mais que setecentos, fico com a proposta parcelada.",
+          "alvo": "dede-visionario",
+          "mecanismo": "troca de estado",
+          "detalhe": "Dedé fala, apontando o 960 rabiscado na linha do tempo."
+        },
+        {
+          "ancora": "Novecentos e sessenta é mais que setecentos, fico com a proposta parcelada.",
+          "alvo": "dede-visionario",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
         },
         {
           "ancora": "Dá para somar valores de datas diferentes e comparar?",
@@ -3312,7 +3390,7 @@
     {
       "clipe": "olitef-visionario-fundamentos-a14-p01",
       "aula": 14,
-      "duracaoEstimadaS": 118,
+      "duracaoEstimadaS": 123,
       "elenco": ["helena", "dede-visionario"],
       "cenario": "quarto-dede-compra",
       "objetos": [
@@ -3334,7 +3412,7 @@
           "plano": "detalhe"
         },
         {
-          "ancora": "O preço da vitrine é o preço da compra?",
+          "ancora": "Cento e trinta com entrega grátis, essa é a minha loja.",
           "plano": "médio"
         },
         {
@@ -3375,6 +3453,18 @@
           "alvo": "asterisco-clube",
           "mecanismo": "troca de estado",
           "detalhe": "O asterisco da segunda loja cresce e mostra o clube: dois meses de 25."
+        },
+        {
+          "ancora": "Cento e trinta com entrega grátis, essa é a minha loja.",
+          "alvo": "dede-visionario",
+          "mecanismo": "troca de estado",
+          "detalhe": "Dedé fala, com o dedo na segunda loja; o asterisco continua aberto."
+        },
+        {
+          "ancora": "Cento e trinta com entrega grátis, essa é a minha loja.",
+          "alvo": "dede-visionario",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
         },
         {
           "ancora": "O preço da vitrine é o preço da compra?",

@@ -27,18 +27,21 @@ Duração estimada: 103 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debi
 **Acervo usado:** elenco `helena`, `debinha-visionario`; cenário `quarto-debinha`; objetos `notebook`, `anuncio-relogio`, `camera`, `cartao-locadora`, `barras-tres-diarias`, `ficha-vestibular`, `microfone`, `cartao-aluguel`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-visionario-fundamentos-a02-p02 · Entradas, saídas e saldo
-Duração estimada: 116 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé Visionário · Cenário: escrivaninha de Dedé com o calendário do mês e a linha do caixa
+Duração estimada: 120 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé Visionário · Cenário: escrivaninha de Dedé com o calendário do mês e a linha do caixa
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Dedé montou o orçamento do mês e ficou orgulhoso” | conjunto | Escrivaninha de Dedé: uma folha do orçamento com um selo verde, no azul, ao lado do calendário do mês. Helena entra pela esquerda. | Helena `apresentar`; Dedé ergue a folha, expressão `satisfeita` | escrivaninha | situar |
 | 2 | “No fim do mês, sobram duzentos e trinta” | médio | Na folha, entradas e saídas em duas colunas e o total 230 no pé, com o selo. | câmera parada | calendário | mostrar o fechamento |
-| 3 | “Fechar no azul garante dinheiro no dia de cada pagamento?” | médio | A folha parada, o selo verde em destaque. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | participação: prever |
-| 4 | “O fluxo de caixa olha as datas, uma linha depois da outra” | comparação | O calendário vira uma linha do tempo: o salário vai para o dia 20 e a mensalidade para o dia 10, cada um com o seu cartão. | Helena `apontar-d` para a linha | folha | nomear a ideia |
-| 5 | “Faltam setenta naquele dia” | detalhe | No dia 10, a caixa de 50 encontra o cartão de 120 e fica com um buraco vermelho de 70. | Dedé franze a testa, expressão `atencao` | linha | o menor saldo |
-| 6 | “vale procurar o menor saldo do mês, e não só o último” | comparação | Uma lupa passa pela linha e para no dia 10; o selo do fim do mês continua verde. | Helena `pensar` | linha | regra para guardar |
-| 7 | “Agora o caixa do projeto, que começa com cento e vinte reais” | comparação | Fusão para uma tabela de quatro datas: dia 5 entra 180, dia 10 sai 270, dia 20 entra 260, dia 25 sai 160; a coluna do saldo fica vazia. | Helena sai do quadro; câmera parada | tabela | nova situação |
-| 8 | “o menor saldo do mês fica abaixo de cinquenta reais?” | comparação | A tabela parada com a coluna do saldo vazia e uma linha tracejada em 50. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+| 3 | “Sobrou no fim, então o mês inteiro está garantido.” | médio | Dedé fala, apontando o total 230 com o selo verde. | Dedé fala, orgulhoso | calendário | a aposta dele |
+| 4 | “Fechar no azul garante dinheiro no dia de cada pagamento?” | médio | A folha parada, o selo verde em destaque. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | participação: prever |
+| 5 | “O fluxo de caixa olha as datas, uma linha depois da outra” | comparação | O calendário vira uma linha do tempo: o salário vai para o dia 20 e a mensalidade para o dia 10, cada um com o seu cartão. | Helena `apontar-d` para a linha | folha | nomear a ideia |
+| 6 | “Faltam setenta naquele dia” | detalhe | No dia 10, a caixa de 50 encontra o cartão de 120 e fica com um buraco vermelho de 70. | Dedé franze a testa, expressão `atencao` | linha | o menor saldo |
+| 7 | “vale procurar o menor saldo do mês, e não só o último” | comparação | Uma lupa passa pela linha e para no dia 10; o selo do fim do mês continua verde. | Helena `pensar` | linha | regra para guardar |
+| 8 | “Agora o caixa do projeto, que começa com cento e vinte reais” | comparação | Fusão para uma tabela de quatro datas: dia 5 entra 180, dia 10 sai 270, dia 20 entra 260, dia 25 sai 160; a coluna do saldo fica vazia. | Helena sai do quadro; câmera parada | tabela | nova situação |
+| 9 | “o menor saldo do mês fica abaixo de cinquenta reais?” | comparação | A tabela parada com a coluna do saldo vazia e uma linha tracejada em 50. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+
+**Voz do Dedé:** “Sobrou no fim, então o mês inteiro está garantido.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 2, somando 7 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 

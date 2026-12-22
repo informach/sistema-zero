@@ -10,7 +10,8 @@ Só usa a biblioteca padrão. Confere:
    e a fala sem as tags de voz é o texto da fonte;
 4. as citações do Na tela estão na fala, cada fala tem pelo menos 65 palavras e as tags de voz
    estão na lista da casa;
-5. pausas, poses, elenco e último quadro seguem o contrato do STORYBOARD-EDISVG.md;
+5. pausas, poses, elenco, as vozes do Zappy, do Dedé e da Debinha (zappy_no_video.py, com os lotes de vozes/ e a
+   Helena respondendo ao Zappy pelo nome), a abertura do curso e o último quadro seguem o contrato do STORYBOARD-EDISVG.md;
 6. a apresentadora é Helena, toda parte tem voiceTags, a fala não volta aos termos que saíram da faixa,
    o primeiro clipe não diz a previsão nem a explicação do momento Como no vídeo e o segundo clipe não diz
    a resposta do momento Agora outro caso;
@@ -29,13 +30,16 @@ CURSO = AQUI.parent
 RAIZ = CURSO.parents[3]
 ROTEIROS = CURSO / 'roteiros'
 TAGS_PERMITIDAS = set(json.loads((RAIZ / 'docs/aulas-interativas-tecnico/qa/direcoes-voz.json').read_text(encoding='utf-8')))
-POSES = {'repouso', 'apontar-e', 'apontar-d', 'apresentar', 'palma', 'maos-ao-alto', 'escuta', 'pensar', 'contar-dedos', 'surpresa', 'comemorar'}
-ELENCO = {'helena', 'debinha-arquiteto', 'dede-arquiteto'}
+POSES = {'repouso', 'apontar-e', 'apontar-d', 'apresentar', 'palma', 'maos-ao-alto', 'escuta', 'pensar', 'contar-dedos', 'surpresa', 'comemorar', 'falando'}
+ELENCO = {'helena', 'debinha-arquiteto', 'dede-arquiteto', 'zappy'}
 MECANISMOS = {'aparecer', 'contorno progressivo', 'contar', 'mover', 'copiar', 'separar e juntar', 'comparar lado a lado',
               'barra em escala fixa', 'trajeto', 'troca de estado', 'lugar vazio pulsando'}
 PLANOS = {'conjunto', 'médio', 'próximo', 'detalhe', 'comparação', 'superior'}
 TRACOS = (chr(0x2014), chr(0x2013))
 TAG = re.compile(r'\[[^\]]+\]')
+
+sys.path.insert(0, str(RAIZ / 'docs/propostas/aulas-animadas-2026-12-21'))
+from zappy_no_video import conferir_criancas, conferir_zappy, falas_do_zappy, lotes  # noqa: E402
 
 erros = []
 
@@ -74,6 +78,10 @@ for n, aula in enumerate(curso['lessons'], 1):
 
 # cenas.json
 cenas = json.loads((AQUI / 'cenas.json').read_text(encoding='utf-8'))
+for arquivo, texto in lotes(cenas['clipes']).items():
+    caminho = CURSO / 'vozes' / arquivo
+    if not caminho.exists() or caminho.read_text(encoding='utf-8') != texto:
+        falha(f'vozes/{arquivo} difere das falas do cenas.json (rode gerar_storyboards.py).')
 vistos = {}
 for clipe in cenas['clipes']:
     chave = clipe['clipe']
@@ -86,6 +94,13 @@ for clipe in cenas['clipes']:
         falha(f'cenas.json: {chave} está na aula {clipe["aula"]}, mas a fonte diz {aula}.')
     if not set(clipe['elenco']) <= ELENCO or 'helena' not in clipe['elenco']:
         falha(f'cenas.json: elenco fora do contrato em {chave}: {clipe["elenco"]}')
+    for problema in conferir_zappy(clipe, fala) + conferir_criancas(clipe, fala):
+        falha(f'cenas.json: {chave}: {problema}')
+    # A Helena não repete a fala do Zappy: responde pelo nome na frase seguinte (STORYBOARD-EDISVG.md, Zappy).
+    for dita in falas_do_zappy(clipe['eventos']):
+        seguinte = re.split(r'(?<=[.?!])\s', fala.split(dita, 1)[-1].strip(), maxsplit=1)[0]
+        if 'Zappy' not in seguinte:
+            falha(f'cenas.json: {chave}: depois da fala do Zappy, a Helena responde pelo nome ("{seguinte}").')
     if not clipe.get('terminaEm', '').strip():
         falha(f'cenas.json: {chave} sem terminaEm.')
     if not clipe.get('duracaoEstimadaS', 0) > 0:
@@ -98,7 +113,7 @@ for clipe in cenas['clipes']:
             falha(f'cenas.json: plano desconhecido em {chave}: {plano["plano"]}')
     pausas = 0
     for evento in clipe['eventos']:
-        if 'pose' in evento and evento['pose'] not in POSES:
+        if 'pose' in evento and evento.get('alvo') != 'zappy' and evento['pose'] not in POSES:
             falha(f'cenas.json: pose fora do vocabulário em {chave}: {evento["pose"]}')
         if 'mecanismo' in evento and evento['mecanismo'] not in MECANISMOS:
             falha(f'cenas.json: mecanismo fora do vocabulário em {chave}: {evento["mecanismo"]}')
@@ -110,6 +125,10 @@ for clipe in cenas['clipes']:
                 falha(f'cenas.json: na pausa de participação Helena fica em escuta ({chave}).')
     if not pausas:
         falha(f'cenas.json: {chave} sem pausa de participação.')
+# A abertura do curso (STORYBOARD-EDISVG.md): o primeiro clipe apresenta o curso, com a Helena e uma frase do Zappy.
+primeiro = curso['lessons'][0]['parts'][0]['script'].split('\n\n')[0]
+if not re.match(r'Oi[!,] [Ee]u sou a Helena', primeiro) or 'Vamos começar?' not in primeiro or 'Zappy' not in primeiro:
+    falha('O primeiro clipe não abre o curso (Helena se apresenta, o Zappy fala e ela termina em "Vamos começar?").')
 for chave in falas:
     if vistos.get(chave) != 1:
         falha(f'cenas.json: {chave} aparece {vistos.get(chave, 0)} vezes.')
@@ -154,7 +173,7 @@ if curso.get('presenterAvatar') != 'Helena':
 # LCI, RDC e TR ficam: a atividade usa os três nomes (cenas 19 e 21), e a fala os apresenta uma vez.
 FORA_DA_FAIXA = ('Previc', 'Susep', 'CVM', 'Sistema Financeiro Nacional', 'Taxa Referencial', 'LCA', 'FGCoop', 'Fiagro',
                  'BDR', 'Cetip', 'custo efetivo', 'teto global', 'IGP-M', 'intermediação', 'fatores diários', 'elevado a',
-                 'Recibo de Depósito Cooperativo', 'mensalizada', 'Zappy', 'nós vamos', 'Vamos estudar', 'Vamos reduzir')
+                 'Recibo de Depósito Cooperativo', 'mensalizada', 'nós vamos', 'Vamos estudar', 'Vamos reduzir')
 # O clipe 1 monta o caso do momento Como no vídeo e para na previsão; o clipe 2 ensina com outro caso e monta o
 # momento Agora outro caso. Nenhum dos dois diz o resultado que o estudante vai achar (previsão, montagem, mudança)
 # nem a explicação com os dados do caso.
@@ -274,4 +293,6 @@ if erros:
         print(' -', e)
     sys.exit(1)
 total = sum(c['duracaoEstimadaS'] for c in cenas['clipes'])
-print(f'Tudo certo: {len(falas)} clipes nos roteiros, no cenas.json e nos storyboards; âncoras literais; fala igual ao ElevenLabs. Duração estimada: {total} s.')
+zappy = sum('zappy' in c['elenco'] for c in cenas['clipes'])
+criancas = sum(any(e.get('pose') == 'falando' and e['alvo'] != 'zappy' for e in c['eventos']) for c in cenas['clipes'])
+print(f'Tudo certo: {len(falas)} clipes nos roteiros, no cenas.json e nos storyboards; âncoras literais; fala igual ao ElevenLabs; Zappy em {zappy} clipes; Dedé ou Debinha falam em {criancas}. Duração estimada: {total} s.')

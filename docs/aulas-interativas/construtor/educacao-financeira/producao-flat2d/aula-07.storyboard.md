@@ -5,7 +5,7 @@
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Texto na cena só em números, letras de loja, siglas e rótulos curtos (no mínimo 56 px, até seis palavras); a fala explica.
 
 ## Clipe olitef-construtor-fundamentos-a07-p01 · Quem decide a Selic?
-Duração estimada: 76 s (pela fala, com 4 s de pausas) · Elenco: Helena · Cenário: jornal da cidade, mesa do Copom e a escala da taxa
+Duração estimada: 79 s (pela fala, com 4 s de pausas) · Elenco: Helena, Zappy · Cenário: jornal da cidade, mesa do Copom e a escala da taxa
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -17,14 +17,17 @@ Duração estimada: 76 s (pela fala, com 4 s de pausas) · Elenco: Helena · Cen
 | 6 | “Quem decide a Selic é o Copom” | conjunto | Uma mesa com figurantes de terno e blazer diante de um prédio de colunas sem bandeira nem brasão. | Helena sai do quadro | prédio | quem decide |
 | 7 | “Repare nas unidades” | comparação | Os cartões reais e por cento ao ano em destaque, um de cada vez. | Helena volta, `apontar-d` | notícias | unidades |
 | 8 | “de dez até doze são dois passos” | comparação | Um marcador caminha na escala de 10 a 12 em dois passos, e cada passo acende. | Helena `contar-dedos` | cartões | pontos percentuais |
-| 9 | “não são dois reais” | comparação | O cartão R$ 2 fica riscado ao lado da escala. | Helena `apresentar` | escala | separar as unidades |
-| 10 | “a padaria é obrigada a aumentar o pão?” | comparação | A etiqueta do pão parada em R$ 2 ao lado da escala, sem seta entre elas. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+| 9 | “Então a Selic subiu dois reais?” | comparação | O Zappy pousa no alto da escala, longe dos cartões, e fala; o marcador continua no 12. | Zappy fala, curioso; Helena, de boca parada | escala | engano comum do Zappy |
+| 10 | “não são dois reais” | comparação | O cartão R$ 2 fica riscado ao lado da escala. | Helena `apresentar` | escala | separar as unidades |
+| 11 | “a padaria é obrigada a aumentar o pão?” | comparação | A etiqueta do pão parada em R$ 2 ao lado da escala, sem seta entre elas. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+
+**Voz do Zappy:** “Então a Selic subiu dois reais?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 1, somando 4 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
 **Último quadro:** A escala da Selic em 12% e a etiqueta do pão parada em R$ 2, sem seta entre elas.
 
-**Acervo usado:** elenco `helena`; cenário `jornal-copom`; objetos `jornal`, `selo-exemplo`, `etiqueta-pao`, `noticia-selic`, `mostrador-ponteiro`, `mesa-copom`, `predio-banco-central`, `cartao-unidade`, `escala-taxa`, `figurantes-copom`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`, `zappy`; cenário `jornal-copom`; objetos `jornal`, `selo-exemplo`, `etiqueta-pao`, `noticia-selic`, `mostrador-ponteiro`, `mesa-copom`, `predio-banco-central`, `cartao-unidade`, `escala-taxa`, `figurantes-copom`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-construtor-fundamentos-a07-p02 · O que a cidade produziu
 Duração estimada: 75 s (pela fala, com 7 s de pausas) · Elenco: Helena · Cenário: rua da cidade de manhã: padaria, oficina e calçada

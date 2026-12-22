@@ -25,19 +25,22 @@ Duração estimada: 94 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé
 **Acervo usado:** elenco `helena`, `dede-arquiteto`; cenário `oficina-tio`; objetos `figurante-tio`, `ferramentas`, `barra-divida`, `cartao-taxa`, `faixa-prestacao`, `conta-rapida`, `parte-juros`, `parte-amortizacao`, `marca-quatrocentos-setenta`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-arquiteto-fundamentos-a06-p02 · O mesmo dinheiro compra a mesma coisa?
-Duração estimada: 108 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debinha Arquiteto · Cenário: ponto de ônibus da escola com a cantina ao fundo e as barras da semana
+Duração estimada: 109 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debinha Arquiteto · Cenário: ponto de ônibus da escola com a cantina ao fundo e as barras da semana
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Debinha gasta, por semana, cinquenta reais de ônibus e cinquenta de lanche” | conjunto | Ponto de ônibus da escola: Debinha com a mochila; ao lado, duas barras de 50 lado a lado, ônibus e lanche, somando 100. | Helena `apresentar`; Debinha olha o cartão de passagem | ponto | situar |
 | 2 | “a passagem subiu vinte por cento” | comparação | Uma seta de aumento só na barra do ônibus; a do lanche não se mexe. A barra da mesada, 100, aparece ao lado com uma setinha de +5%. | Helena `apontar-d` | barra do lanche | o que mudou |
-| 3 | “Mas consegue comprar a mesma coisa?” | comparação | As barras paradas, antes das contas. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | participação: prever |
-| 4 | “o ônibus foi a sessenta” | comparação | A barra do ônibus cresce até 60 e a semana vira 110; a mesada cresce até 105; as duas pilhas ficam alinhadas pela base, na mesma escala. | Helena `contar-dedos`; câmera parada | barra do lanche | conferir |
-| 5 | “aplicar essa taxa à semana inteira exageraria” | detalhe | Uma tentativa de seta de 20% sobre a semana inteira é riscada; a barra do lanche continua igual. | Helena `pensar` | barras | erro provável |
-| 6 | “perdeu poder de compra” | comparação | O vão de 5 entre a pilha da semana e a da mesada ganha contorno; o cartão poder de compra aparece embaixo. | Debinha `pensar` | pilhas | nomear a ideia |
-| 7 | “o IPCA é um índice que acompanha uma cesta bem ampla” | comparação | Uma cesta grande com muitos itens de pesos diferentes (comida, luz, transporte, remédio), com o cartão IPCA; a cesta de Debinha aparece pequena ao lado. | Helena `apresentar` | pilhas pequenas no canto | índice |
-| 8 | “Agora a cesta da equipe” | comparação | Barras da equipe em escala fixa: transporte 80 e alimentação 120, somando 200; ao lado, a barra da verba de 200, com as setas +25% e +5% sem resultado. | Helena sai do quadro; câmera parada | cesta ampla pequena | nova situação |
-| 9 | “a verba nova cobre a mesma cesta?” | comparação | As duas pilhas com os trechos novos pontilhados, sem valores. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+| 3 | “Mesada maior, agora vai sobrar dinheiro toda semana!” | comparação | Debinha fala, de olho na setinha de +5% da mesada. | Debinha fala, animada | barras | a aposta dela |
+| 4 | “Mas consegue comprar a mesma coisa?” | comparação | As barras paradas, antes das contas. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | participação: prever |
+| 5 | “o ônibus foi a sessenta” | comparação | A barra do ônibus cresce até 60 e a semana vira 110; a mesada cresce até 105; as duas pilhas ficam alinhadas pela base, na mesma escala. | Helena `contar-dedos`; câmera parada | barra do lanche | conferir |
+| 6 | “aplicar essa taxa à semana inteira exageraria” | detalhe | Uma tentativa de seta de 20% sobre a semana inteira é riscada; a barra do lanche continua igual. | Helena `pensar` | barras | erro provável |
+| 7 | “perdeu poder de compra” | comparação | O vão de 5 entre a pilha da semana e a da mesada ganha contorno; o cartão poder de compra aparece embaixo. | Debinha `pensar` | pilhas | nomear a ideia |
+| 8 | “o IPCA é um índice que acompanha uma cesta bem ampla” | comparação | Uma cesta grande com muitos itens de pesos diferentes (comida, luz, transporte, remédio), com o cartão IPCA; a cesta de Debinha aparece pequena ao lado. | Helena `apresentar` | pilhas pequenas no canto | índice |
+| 9 | “Agora a cesta da equipe” | comparação | Barras da equipe em escala fixa: transporte 80 e alimentação 120, somando 200; ao lado, a barra da verba de 200, com as setas +25% e +5% sem resultado. | Helena sai do quadro; câmera parada | cesta ampla pequena | nova situação |
+| 10 | “a verba nova cobre a mesma cesta?” | comparação | As duas pilhas com os trechos novos pontilhados, sem valores. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+
+**Voz da Debinha:** “Mesada maior, agora vai sobrar dinheiro toda semana!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Pausas de participação:** 2, somando 7 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 

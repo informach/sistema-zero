@@ -30,19 +30,22 @@ Duração estimada: 120 s (pela fala, com 7 s de pausas) · Elenco: Helena, Ded�
 **Acervo usado:** elenco `helena`, `dede-visionario`, `zappy`; cenário `estudio-ensaio`; objetos `placa-norte`, `placa-sul`, `faixas-norte`, `bloco-taxa`, `barras-estudios`, `cartaz-festival`, `cartao-grafica-a`, `cartao-grafica-b`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-visionario-fundamentos-a03-p02 · Quanto falta e em quanto tempo?
-Duração estimada: 107 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debinha Visionário · Cenário: mesa de estudos de Debinha com o folheto do cursinho e a barra da meta
+Duração estimada: 111 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debinha Visionário · Cenário: mesa de estudos de Debinha com o folheto do cursinho e a barra da meta
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Debinha conseguiu um estágio de meio período e decidiu juntar para a matrícula do cursinho” | conjunto | Mesa de estudos: Debinha com o crachá do estágio e o folheto do cursinho, 1.200, preso na luminária. Helena entra pela esquerda. | Helena `apresentar`; Debinha faz contas num caderno, expressão `curiosa` | mesa | situar |
-| 2 | “Quanto precisa guardar por mês?” | médio | A barra da meta de 1.200 com o trecho de 300 preenchido e cinco casas vazias abaixo. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | participação: prever |
-| 3 | “Primeiro, o que falta” | comparação | O trecho vazio da barra, 900, ganha um colchete; ele se divide em cinco blocos iguais de 180, um por casa. | Helena `apontar-d` para os blocos | barra | modelar |
-| 4 | “dá para conferir somando” | comparação | Os cinco blocos sobem e completam a barra até 1.200, um por vez. | Helena `contar-dedos`, cinco | casas | conferir |
-| 5 | “no quarto mês, os óculos quebraram” | detalhe | Meme vetorial de 2 s: os óculos de Debinha caem e trincam; o quarto bloco sai voando para a ótica. | Debinha leva a mão ao rosto, expressão `surpresa` contida | barra | humor da situação |
-| 6 | “agora resta um único depósito” | comparação | A barra mostra 840 preenchidos; o que falta, 360, fica sobre a única casa restante, maior que as outras. | Helena `pensar` | meses anteriores | refazer o plano |
-| 7 | “A matemática mostra o tamanho do problema” | médio | Três cartões aparecem ao lado: adiar, outro cursinho, cortar uma despesa. | Debinha escolhe com calma, expressão `atencao` | barra | decidir com a vida real |
-| 8 | “Agora a meta do grupo: novecentos e cinquenta reais em seis meses” | comparação | Fusão para a barra do grupo, 950, com 230 preenchidos e seis casas vazias abaixo; nenhum bloco desenhado. | Helena sai do quadro; câmera parada | barra | nova situação |
-| 9 | “cento e quinze reais por mês bastam?” | comparação | A barra do grupo parada, as seis casas vazias e uma etiqueta 115 fora da barra. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+| 2 | “Cinco meses de estágio e a matrícula está paga.” | conjunto | Debinha fala, prendendo o folheto do cursinho na luminária. | Debinha fala, decidida | folheto | o plano dela |
+| 3 | “Quanto precisa guardar por mês?” | médio | A barra da meta de 1.200 com o trecho de 300 preenchido e cinco casas vazias abaixo. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | participação: prever |
+| 4 | “Primeiro, o que falta” | comparação | O trecho vazio da barra, 900, ganha um colchete; ele se divide em cinco blocos iguais de 180, um por casa. | Helena `apontar-d` para os blocos | barra | modelar |
+| 5 | “dá para conferir somando” | comparação | Os cinco blocos sobem e completam a barra até 1.200, um por vez. | Helena `contar-dedos`, cinco | casas | conferir |
+| 6 | “no quarto mês, os óculos quebraram” | detalhe | Meme vetorial de 2 s: os óculos de Debinha caem e trincam; o quarto bloco sai voando para a ótica. | Debinha leva a mão ao rosto, expressão `surpresa` contida | barra | humor da situação |
+| 7 | “agora resta um único depósito” | comparação | A barra mostra 840 preenchidos; o que falta, 360, fica sobre a única casa restante, maior que as outras. | Helena `pensar` | meses anteriores | refazer o plano |
+| 8 | “A matemática mostra o tamanho do problema” | médio | Três cartões aparecem ao lado: adiar, outro cursinho, cortar uma despesa. | Debinha escolhe com calma, expressão `atencao` | barra | decidir com a vida real |
+| 9 | “Agora a meta do grupo: novecentos e cinquenta reais em seis meses” | comparação | Fusão para a barra do grupo, 950, com 230 preenchidos e seis casas vazias abaixo; nenhum bloco desenhado. | Helena sai do quadro; câmera parada | barra | nova situação |
+| 10 | “cento e quinze reais por mês bastam?” | comparação | A barra do grupo parada, as seis casas vazias e uma etiqueta 115 fora da barra. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+
+**Voz da Debinha:** “Cinco meses de estágio e a matrícula está paga.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Pausas de participação:** 2, somando 7 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 

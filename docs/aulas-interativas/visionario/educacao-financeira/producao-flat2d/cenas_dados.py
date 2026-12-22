@@ -47,9 +47,11 @@ CENARIOS = {
 }
 
 
-def L(ancora, plano, imagem, atuacao, fica, funcao, alvo, mecanismo, pose=None, pausa=None, plano_alvo=None, zappy=None):
+# voz: Dedé ou Debinha, quando a âncora é a fala deles;
+# tom: direção de voz da lista da casa para a fala que não é alegre (objeção, desânimo, plano), em zappy_no_video.tom()
+def L(ancora, plano, imagem, atuacao, fica, funcao, alvo, mecanismo, pose=None, pausa=None, plano_alvo=None, zappy=None, voz=None, tom=None):
     return dict(ancora=ancora, plano=plano, imagem=imagem, atuacao=atuacao, fica=fica, funcao=funcao,
-                alvo=alvo, mecanismo=mecanismo, pose=pose, pausa=pausa, plano_alvo=plano_alvo, zappy=zappy)
+                alvo=alvo, mecanismo=mecanismo, pose=pose, pausa=pausa, plano_alvo=plano_alvo, zappy=zappy, voz=voz, tom=tom)
 
 
 def ESCUTA(ancora, plano, imagem, segundos, funcao, alvo, atuacao='Helena `escuta`, boca em repouso', plano_alvo=None):
@@ -133,6 +135,7 @@ AULAS = {
         linhas=[
             L('Dedé montou o orçamento do mês e ficou orgulhoso', 'conjunto', 'Escrivaninha de Dedé: uma folha do orçamento com um selo verde, no azul, ao lado do calendário do mês. Helena entra pela esquerda.', 'Helena `apresentar`; Dedé ergue a folha, expressão `satisfeita`', 'escrivaninha', 'situar', 'cena', 'aparecer', pose='apresentar'),
             L('No fim do mês, sobram duzentos e trinta', 'médio', 'Na folha, entradas e saídas em duas colunas e o total 230 no pé, com o selo.', 'câmera parada', 'calendário', 'mostrar o fechamento', 'orcamento-mes', 'aparecer'),
+            L('Sobrou no fim, então o mês inteiro está garantido.', 'médio', 'Dedé fala, apontando o total 230 com o selo verde.', 'Dedé fala, orgulhoso', 'calendário', 'a aposta dele', 'dede-visionario', 'troca de estado', voz='dede-visionario', tom='[confident, clear, unhurried voice]'),
             ESCUTA('Fechar no azul garante dinheiro no dia de cada pagamento?', 'médio', 'A folha parada, o selo verde em destaque.', 3, 'participação: prever', 'orcamento-mes'),
             L('O fluxo de caixa olha as datas, uma linha depois da outra', 'comparação', 'O calendário vira uma linha do tempo: o salário vai para o dia 20 e a mensalidade para o dia 10, cada um com o seu cartão.', 'Helena `apontar-d` para a linha', 'folha', 'nomear a ideia', 'linha-caixa', 'trajeto', pose='apontar-d'),
             L('Faltam setenta naquele dia', 'detalhe', 'No dia 10, a caixa de 50 encontra o cartão de 120 e fica com um buraco vermelho de 70.', 'Dedé franze a testa, expressão `atencao`', 'linha', 'o menor saldo', 'marca-menor-saldo', 'troca de estado'),
@@ -170,6 +173,7 @@ AULAS = {
         objetos=['folheto-cursinho', 'barra-meta', 'blocos-deposito', 'oculos-quebrados', 'linha-meses', 'barra-meta-grupo'],
         linhas=[
             L('Debinha conseguiu um estágio de meio período e decidiu juntar para a matrícula do cursinho', 'conjunto', 'Mesa de estudos: Debinha com o crachá do estágio e o folheto do cursinho, 1.200, preso na luminária. Helena entra pela esquerda.', 'Helena `apresentar`; Debinha faz contas num caderno, expressão `curiosa`', 'mesa', 'situar', 'cena', 'aparecer', pose='apresentar'),
+            L('Cinco meses de estágio e a matrícula está paga.', 'conjunto', 'Debinha fala, prendendo o folheto do cursinho na luminária.', 'Debinha fala, decidida', 'folheto', 'o plano dela', 'debinha-visionario', 'troca de estado', voz='debinha-visionario', tom='[confident, clear, unhurried voice]'),
             ESCUTA('Quanto precisa guardar por mês?', 'médio', 'A barra da meta de 1.200 com o trecho de 300 preenchido e cinco casas vazias abaixo.', 3, 'participação: prever', 'barra-meta'),
             L('Primeiro, o que falta', 'comparação', 'O trecho vazio da barra, 900, ganha um colchete; ele se divide em cinco blocos iguais de 180, um por casa.', 'Helena `apontar-d` para os blocos', 'barra', 'modelar', 'blocos-deposito', 'separar e juntar', pose='apontar-d'),
             L('dá para conferir somando', 'comparação', 'Os cinco blocos sobem e completam a barra até 1.200, um por vez.', 'Helena `contar-dedos`, cinco', 'casas', 'conferir', 'barra-meta', 'contar', pose='contar-dedos'),
@@ -230,7 +234,7 @@ AULAS = {
         objetos=['guitarra', 'etiqueta-24-ano', 'regua-unidades', 'blocos-juros', 'reta-saldos', 'cartao-contrato'],
         linhas=[
             L('Dedé quer uma guitarra usada de mil reais', 'conjunto', 'Loja de instrumentos usados: Dedé olha a guitarra na parede, com a etiqueta 1.000; o vendedor, figurante, mostra uma proposta. Helena entra pela direita.', 'Helena `apresentar`; Dedé, expressão `curiosa`', 'loja', 'situar', 'cena', 'aparecer', pose='apresentar'),
-            L('vinte e quatro por cento de mil, duzentos e quarenta de juros', 'médio', 'Dedé arregala os olhos; no papel da proposta, a conta 24% de 1.000 = 240 aparece rabiscada.', 'Dedé, expressão `surpresa` contida', 'guitarra', 'engano comum', 'cartao-contrato', 'aparecer'),
+            L('Vinte e quatro por cento de mil, duzentos e quarenta de juros!', 'médio', 'Dedé fala, de olhos arregalados; no papel da proposta, a conta 24% de 1.000 = 240 aparece rabiscada.', 'Dedé fala, expressão `surpresa` contida', 'guitarra', 'engano comum', 'cartao-contrato', 'aparecer', voz='dede-visionario', tom='[thoughtful]'),
             ESCUTA('Será que é isso?', 'médio', 'O papel parado com a conta rabiscada.', 3, 'participação: prever', 'cartao-contrato'),
             L('as duas precisam falar a mesma língua antes da conta', 'comparação', 'Duas réguas lado a lado: a da taxa, marcada ao ano, e a do prazo, em meses; a régua do ano se divide em doze partes.', 'Helena `apontar-d` para as réguas', 'papel', 'nomear a ideia', 'regua-unidades', 'separar e juntar', pose='apontar-d'),
             L('Nos juros simples, a base fica fixa', 'comparação', 'O bloco do capital, 1.000, fica parado; a cada mês, um bloco de juros de 20 sai dele e empilha ao lado.', 'Helena `contar-dedos`, três', 'réguas', 'modelar', 'blocos-juros', 'contar', pose='contar-dedos'),
@@ -268,7 +272,7 @@ AULAS = {
         objetos=['celular-quebrado', 'cartao-a-vista', 'calendario-pagamentos', 'barra-saidas', 'etiqueta-cet', 'parcela-duas-partes', 'calendario-caso'],
         linhas=[
             L('O celular de Dedé morreu', 'conjunto', 'Loja de celulares: Dedé põe no balcão o celular apagado; o vendedor, figurante, mostra duas plaquinhas, à vista e parcelado. Helena entra pela direita.', 'Helena `apresentar`; Dedé, expressão `duvida`', 'loja', 'situar', 'cena', 'aparecer', pose='apresentar'),
-            L('A parcela cabe no salário de jovem aprendiz', 'médio', 'Dedé encosta a plaquinha da parcela, 200, no contracheque, e ela cabe com folga.', 'Dedé sorri, expressão `satisfeita`', 'balcão', 'o atalho comum', 'calendario-pagamentos', 'mover'),
+            L('Duzentos por mês cabe no meu salário, então está ótimo.', 'médio', 'Dedé fala e encosta a plaquinha da parcela, 200, no contracheque, e ela cabe com folga.', 'Dedé fala, expressão `satisfeita`', 'balcão', 'o atalho comum', 'calendario-pagamentos', 'mover', voz='dede-visionario', tom='[confident, clear, unhurried voice]'),
             ESCUTA('Isso basta para saber quanto custa a compra parcelada?', 'médio', 'A plaquinha encostada no contracheque, parada.', 3, 'participação: prever', 'calendario-pagamentos'),
             L('Primeiro, todas as saídas de dinheiro, cada uma uma vez', 'comparação', 'Calendário dos pagamentos: entrada 300 e tarifa 30 hoje, cinco parcelas de 200 nos meses seguintes; uma barra soma tudo, 1.330, ao lado da barra à vista, 1.200.', 'Helena `contar-dedos`, três tipos', 'calendário', 'modelar', 'barra-saidas', 'barra em escala fixa', pose='contar-dedos'),
             L('Por isso existe o custo efetivo total', 'detalhe', 'A diferença de 130 ganha a etiqueta não é a taxa; uma etiqueta CET aparece ligada às datas do calendário.', 'Helena `apontar-d` para as datas', 'barras', 'nomear a ideia', 'etiqueta-cet', 'aparecer', pose='apontar-d'),
@@ -341,7 +345,7 @@ AULAS = {
         objetos=['extrato-debinha', 'painel-dois-grupos', 'divisao-taxa', 'nuvem-previsao', 'extrato-caso'],
         linhas=[
             L('Debinha guarda o que sobra do estágio para a faculdade', 'conjunto', 'Quarto de Debinha: o extrato desenhado ao lado do notebook, com um porquinho de faculdade, uma capelo, na estante. Helena entra pela direita.', 'Helena `apresentar`; Debinha, expressão `atencao`', 'quarto', 'situar', 'cena', 'aparecer', pose='apresentar'),
-            L('ela comemorou: a aplicação rendeu duzentos e vinte e seis!', 'médio', 'O saldo do extrato pula de 2.000 para 2.226, e Debinha comemora com o punho fechado, curto.', 'Debinha `comemorar` curto', 'extrato', 'humor da situação', 'extrato-debinha', 'troca de estado'),
+            L('A aplicação rendeu duzentos e vinte e seis!', 'médio', 'O saldo do extrato pula de 2.000 para 2.226, e Debinha fala, comemorando com o punho fechado, curto.', 'Debinha fala, `comemorar` curto', 'extrato', 'humor da situação', 'extrato-debinha', 'troca de estado', voz='debinha-visionario', tom='[excited]'),
             ESCUTA('Quanto disso a aplicação rendeu de verdade?', 'médio', 'O extrato parado com a alta de 226 em destaque.', 3, 'participação: prever', 'extrato-debinha'),
             L('separe o extrato em dois grupos', 'comparação', 'Painel de duas colunas: à esquerda, o que Debinha fez, aporte 300 e saque 100; à direita, o que a aplicação fez, rendimento 30 e custos 4.', 'Helena `apontar-d` para a coluna da direita', 'extrato', 'modelar', 'painel-dois-grupos', 'separar e juntar', pose='apontar-d'),
             L('divida o ganho líquido pelo dinheiro que estava rendendo', 'comparação', 'Na coluna da direita, 26 sobre 2.000, e a taxa 1,3% aparece embaixo; a coluna da esquerda fica apagada.', 'Helena `contar-dedos`, dois', 'coluna da esquerda', 'a base certa', 'divisao-taxa', 'aparecer', pose='contar-dedos'),
@@ -379,6 +383,7 @@ AULAS = {
         objetos=['tela-simulador', 'cadeado', 'ponteiro', 'cadeado-ponteiro', 'regua-fatores', 'cartoes-contratos'],
         linhas=[
             L('Com o primeiro dinheiro guardado do estágio', 'conjunto', 'Debinha diante da tela desenhada do simulador, sem marca, com a expressão renda fixa no topo. Helena entra pela direita.', 'Helena `apresentar`; Debinha, expressão `curiosa`', 'simulador', 'situar', 'cena', 'aparecer', pose='apresentar'),
+            L('Renda fixa, então já sei quanto vou ter daqui a um ano.', 'médio', 'Debinha fala, apontando a expressão renda fixa no topo da tela.', 'Debinha fala, confiante', 'tela', 'a aposta dela', 'debinha-visionario', 'troca de estado', voz='debinha-visionario', tom='[confident, clear, unhurried voice]'),
             L('o que fica combinado na contratação é a regra do rendimento', 'médio', 'A palavra fixa se desloca do valor final para um cartão de regra.', 'Helena `apontar-d` para o cartão', 'tela', 'nomear a ideia', 'tela-simulador', 'mover', pose='apontar-d'),
             L('Há três tipos de regra', 'comparação', 'Uma legenda de exemplo aparece, item por item: cadeado (taxa travada), ponteiro (referência que muda) e cadeado com ponteiro (as duas coisas).', 'Helena `contar-dedos`, três', 'tela', 'legenda', 'cadeado-ponteiro', 'aparecer', pose='contar-dedos'),
             L('os dois pedaços não se somam: se multiplicam', 'comparação', 'Régua dos fatores: 1,03 da inflação e 1,07 da taxa travada; a soma 10% aparece riscada e o produto 1,1021 aparece ao lado.', 'Helena `pensar`', 'legenda', 'modelar', 'regua-fatores', 'separar e juntar', pose='pensar'),
@@ -453,6 +458,7 @@ AULAS = {
         objetos=['tela-corretora', 'cartoes-papeis', 'setas-emissores', 'fatia-pizza', 'barra-carteira', 'cartoes-caso'],
         linhas=[
             L('Debinha abriu a conta numa corretora pela primeira vez', 'conjunto', 'Tela desenhada da corretora, sem marca real: quatro cartões, CDB, Tesouro, debênture e ação, todos com o mesmo logotipo inventado. Helena entra pela esquerda.', 'Helena `apresentar`; Debinha, expressão `duvida`', 'tela', 'situar', 'cena', 'aparecer', pose='apresentar'),
+            L('Aposto que é tudo dinheiro emprestado para a corretora.', 'médio', 'Debinha fala, apontando o logotipo repetido nos quatro cartões.', 'Debinha fala, confiante', 'cartões', 'a aposta dela', 'debinha-visionario', 'troca de estado', voz='debinha-visionario', tom='[confident, clear, unhurried voice]'),
             ESCUTA('Então é a corretora que fica com o dinheiro?', 'médio', 'Os quatro cartões parados com o logotipo da corretora.', 3, 'participação: prever', 'cartoes-papeis'),
             L('A corretora é a vitrine, o distribuidor', 'comparação', 'O logotipo vira uma moldura de vitrine; de cada cartão sai uma seta que atravessa a vitrine.', 'Helena `apontar-d` para as setas', 'cartões', 'nomear a ideia', 'setas-emissores', 'trajeto', pose='apontar-d'),
             L('O título do Tesouro é uma dívida do governo federal', 'comparação', 'As setas chegam aos emissores: a do Tesouro a um prédio de governo; a da debênture a uma fábrica, com o rótulo credor.', 'Helena `contar-dedos`, dois', 'vitrine', 'seguir a seta', 'setas-emissores', 'trajeto', pose='contar-dedos'),
@@ -545,6 +551,7 @@ AULAS = {
         linhas=[
             L('Dedé vai vender a guitarra', 'conjunto', 'Loja de instrumentos: Dedé com a guitarra no case; o comprador, figurante, mostra duas propostas num papel. Helena entra pela direita.', 'Helena `apresentar`; Dedé, expressão `curiosa`', 'loja', 'situar', 'cena', 'aparecer', pose='apresentar'),
             L('setecentos reais hoje, ou seiscentos daqui a um ano e trezentos e sessenta daqui a dois anos', 'comparação', 'Linha do tempo de dois anos: 700 em hoje; 600 em um ano e 360 em dois anos; uma soma 960 aparece rabiscada.', 'câmera parada', 'loja', 'mostrar as propostas', 'linha-tempo-dois-anos', 'aparecer'),
+            L('Novecentos e sessenta é mais que setecentos, fico com a proposta parcelada.', 'comparação', 'Dedé fala, apontando o 960 rabiscado na linha do tempo.', 'Dedé fala, confiante', 'linha', 'a aposta dele', 'dede-visionario', 'troca de estado', voz='dede-visionario', tom='[confident, clear, unhurried voice]'),
             ESCUTA('Dá para somar valores de datas diferentes e comparar?', 'comparação', 'A linha parada com o 960 rabiscado.', 3, 'participação: prever', 'linha-tempo-dois-anos'),
             L('escolha uma data comum e leve todos os valores para ela', 'comparação', 'O 960 some; a data hoje ganha um contorno; setas de ida (vezes 1,2) e de volta (dividido por 1,2) aparecem entre os anos.', 'Helena `apontar-d` para as setas', 'linha', 'nomear a ideia', 'setas-fator', 'trajeto', pose='apontar-d'),
             L('Os seiscentos de daqui a um ano, trazidos para hoje, valem quinhentos', 'comparação', 'O 600 volta um ano e vira 500; o 360 volta dois anos, passando por 300, e vira 250.', 'Helena `contar-dedos`, dois recuos', 'setas', 'valor presente', 'setas-fator', 'trajeto', pose='contar-dedos'),
@@ -567,6 +574,7 @@ AULAS = {
         linhas=[
             L('Dedé achou o fone que queria em duas lojas', 'conjunto', 'Quarto de Dedé: o notebook com duas lojas desenhadas, sem marca, lado a lado. Helena entra pela direita.', 'Helena `apresentar`; Dedé, expressão `curiosa`', 'quarto', 'situar', 'cena', 'aparecer', pose='apresentar'),
             L('a compra exige assinar o clube da loja por pelo menos dois meses', 'detalhe', 'O asterisco da segunda loja cresce e mostra o clube: dois meses de 25.', 'Dedé se aproxima da tela', 'lojas', 'a letra miúda', 'asterisco-clube', 'troca de estado'),
+            L('Cento e trinta com entrega grátis, essa é a minha loja.', 'médio', 'Dedé fala, com o dedo na segunda loja; o asterisco continua aberto.', 'Dedé fala, empolgado', 'lojas', 'a aposta dele', 'dede-visionario', 'troca de estado', voz='dede-visionario', tom='[confident, clear, unhurried voice]'),
             ESCUTA('O preço da vitrine é o preço da compra?', 'médio', 'As duas lojas paradas, o asterisco aberto.', 3, 'participação: prever', 'duas-lojas'),
             L('O custo mínimo junta tudo o que é obrigatório', 'comparação', 'Duas barras na mesma escala: 150 + 20 = 170 e 130 + 25 + 25 = 180.', 'Helena `contar-dedos`, três parcelas da segunda', 'lojas', 'modelar', 'barras-custo-minimo', 'barra em escala fixa', pose='contar-dedos'),
             L('Aí chega uma mensagem', 'médio', 'Uma mensagem desenhada, sem link legível nem número real, promete 50 de desconto em troca do código do SMS.', 'Dedé, expressão `duvida`', 'barras', 'nova pressão', 'mensagem-codigo', 'aparecer'),

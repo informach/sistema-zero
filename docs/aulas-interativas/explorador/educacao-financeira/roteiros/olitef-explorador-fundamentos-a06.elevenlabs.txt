@@ -1,4 +1,4 @@
-[upbeat, welcoming voice] Debinha quer uma bicicleta de brinquedo. Na loja, ela custa seis fichas para pagar hoje, de uma vez. Mas tem outro jeito: três parcelas de três fichas, uma por semana. Três fichas parece pouquinho, né? Mas quantas fichas vão sair até o fim?
+[upbeat, welcoming voice] Debinha quer uma bicicleta de brinquedo. Na loja, ela custa seis fichas para pagar hoje, de uma vez. Mas tem outro jeito: três parcelas de três fichas, uma por semana. Três fichas por semana é pouquinho! Mas quantas fichas vão sair até o fim?
 
 [confident, clear, unhurried voice] Vamos juntar as parcelas no calendário. Primeira semana, três. Segunda semana, mais três, seis. Terceira semana, mais três, nove. Parcelando, a bicicleta custa nove fichas, três a mais do que pagando hoje.
 
@@ -8,6 +8,6 @@
 
 [upbeat, welcoming voice] Dedé foi à feira com dez fichas para comprar maçãs. Cada maçã custava duas fichas. Então, para cada maçã, ele separa um par de fichas: um par, dois, três, quatro, cinco pares. Couberam cinco maçãs na sacola.
 
-[curious] Meses depois, Dedé voltou com as mesmas dez fichas. Só que agora cada maçã custa cinco. Com cinco fichas para cada maçã, ele só consegue levar duas. O dinheiro é o mesmo, mas comprou menos maçãs. A gente diz que ele perdeu poder de compra.
+[curious] Meses depois, Dedé voltou com as mesmas dez fichas. Mesmas dez fichas, mesmas cinco maçãs! Calma, Zappy: agora cada maçã custa cinco. Com cinco fichas para cada maçã, ele só consegue levar duas. O dinheiro é o mesmo, mas comprou menos maçãs. A gente diz que ele perdeu poder de compra.
 
 [thoughtful] Quando muitos preços sobem ao mesmo tempo, isso tem um nome: inflação. E aí vem a pergunta: só olhando a maçã, dá para dizer que tudo na Vila ficou mais caro?

@@ -7,19 +7,22 @@
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Texto na cena só em números, letras de opção, siglas e rótulos curtos (no mínimo 56 px, até seis palavras); a fala explica.
 
 ## Clipe olitef-visionario-fundamentos-a14-p01 · Ofertas, pressão e proteção dos dados
-Duração estimada: 118 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé Visionário · Cenário: quarto de Dedé com o notebook, as duas lojas e o celular desenhado
+Duração estimada: 123 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé Visionário · Cenário: quarto de Dedé com o notebook, as duas lojas e o celular desenhado
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Dedé achou o fone que queria em duas lojas” | conjunto | Quarto de Dedé: o notebook com duas lojas desenhadas, sem marca, lado a lado. Helena entra pela direita. | Helena `apresentar`; Dedé, expressão `curiosa` | quarto | situar |
 | 2 | “a compra exige assinar o clube da loja por pelo menos dois meses” | detalhe | O asterisco da segunda loja cresce e mostra o clube: dois meses de 25. | Dedé se aproxima da tela | lojas | a letra miúda |
-| 3 | “O preço da vitrine é o preço da compra?” | médio | As duas lojas paradas, o asterisco aberto. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | participação: prever |
-| 4 | “O custo mínimo junta tudo o que é obrigatório” | comparação | Duas barras na mesma escala: 150 + 20 = 170 e 130 + 25 + 25 = 180. | Helena `contar-dedos`, três parcelas da segunda | lojas | modelar |
-| 5 | “Aí chega uma mensagem” | médio | Uma mensagem desenhada, sem link legível nem número real, promete 50 de desconto em troca do código do SMS. | Dedé, expressão `duvida` | barras | nova pressão |
-| 6 | “Não mande o código e não clique no link” | comparação | A mensagem é interrompida por um escudo; um caminho alternativo leva ao site oficial digitado à mão. | Helena `palma`, firme e calma | barras | regra de segurança |
-| 7 | “se o código já foi enviado” | detalhe | Dois passos em ícones: falar com um adulto de confiança e avisar a instituição pelo canal oficial, com um relógio de agora. | Helena `apresentar` | escudo | o que fazer |
-| 8 | “Agora duas ofertas” | comparação | Fusão para as ofertas do caso: A com 260 e frete 18; B com 240 entregue e três mensalidades de 14; a mensagem de 30 de desconto num canto, com o escudo. As barras ficam vazias. | Helena sai do quadro; câmera parada | ofertas | nova situação |
-| 9 | “qual oferta confirmada custa menos?” | comparação | As duas ofertas paradas e as barras vazias. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+| 3 | “Cento e trinta com entrega grátis, essa é a minha loja.” | médio | Dedé fala, com o dedo na segunda loja; o asterisco continua aberto. | Dedé fala, empolgado | lojas | a aposta dele |
+| 4 | “O preço da vitrine é o preço da compra?” | médio | As duas lojas paradas, o asterisco aberto. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | participação: prever |
+| 5 | “O custo mínimo junta tudo o que é obrigatório” | comparação | Duas barras na mesma escala: 150 + 20 = 170 e 130 + 25 + 25 = 180. | Helena `contar-dedos`, três parcelas da segunda | lojas | modelar |
+| 6 | “Aí chega uma mensagem” | médio | Uma mensagem desenhada, sem link legível nem número real, promete 50 de desconto em troca do código do SMS. | Dedé, expressão `duvida` | barras | nova pressão |
+| 7 | “Não mande o código e não clique no link” | comparação | A mensagem é interrompida por um escudo; um caminho alternativo leva ao site oficial digitado à mão. | Helena `palma`, firme e calma | barras | regra de segurança |
+| 8 | “se o código já foi enviado” | detalhe | Dois passos em ícones: falar com um adulto de confiança e avisar a instituição pelo canal oficial, com um relógio de agora. | Helena `apresentar` | escudo | o que fazer |
+| 9 | “Agora duas ofertas” | comparação | Fusão para as ofertas do caso: A com 260 e frete 18; B com 240 entregue e três mensalidades de 14; a mensagem de 30 de desconto num canto, com o escudo. As barras ficam vazias. | Helena sai do quadro; câmera parada | ofertas | nova situação |
+| 10 | “qual oferta confirmada custa menos?” | comparação | As duas ofertas paradas e as barras vazias. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+
+**Voz do Dedé:** “Cento e trinta com entrega grátis, essa é a minha loja.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 2, somando 7 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 

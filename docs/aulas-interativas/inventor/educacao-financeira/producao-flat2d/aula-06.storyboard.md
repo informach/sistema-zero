@@ -25,19 +25,22 @@ Duração estimada: 72 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debin
 **Acervo usado:** elenco `helena`, `debinha-inventor`; cenário `cozinha-avo`; objetos `geladeira`, `barra-divida`, `faixa-prestacao`, `meme-bicicleta-alugada`, `coluna-juros`, `coluna-amortizacao`, `calendario-meses`, `figurante-avo`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-inventor-fundamentos-a06-p02 · O mesmo dinheiro compra a mesma coisa?
-Duração estimada: 78 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé Inventor · Cenário: cantina da escola com o balcão do lanche e as barras de verba
+Duração estimada: 83 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé Inventor · Cenário: cantina da escola com o balcão do lanche e as barras de verba
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “A mesada de Dedé subiu dez por cento” | conjunto | Cantina da escola: Dedé com o celular mostrando a mesada; uma barra de 50 cresce para 55. | Helena `apresentar`; Dedé comemora com o punho fechado, `comemorar` curto | cantina | situar |
-| 2 | “o lanche da cantina subiu de cinco para seis” | próximo | A etiqueta do lanche troca de 5 para 6; Dedé para no meio da comemoração. | Dedé `surpresa`; Helena sai do quadro | barra | humor da situação |
-| 3 | “E agora, com cinquenta e cinco?” | comparação | À esquerda, a foto de antes com 50 e dez lanches; à direita, 55 sem lanches desenhados. **Pausa de 3 s.** | Helena volta, `escuta` | tudo | participação: calcular |
-| 4 | “Agora pagam nove” | comparação | Nove lanches aparecem do lado direito, um por número, e uma moeda de 1 sobra. | Helena `contar-dedos`; câmera parada | foto de antes | contar |
-| 5 | “perdeu poder de compra” | comparação | Antes e agora lado a lado: mais reais e menos lanches. | Helena `apontar-d` | lanches | nomear |
-| 6 | “isso tem um nome: inflação” | conjunto | Várias etiquetas da cidade sobem um pouco ao mesmo tempo. | Helena `apresentar` | cantina ao fundo | nomear |
-| 7 | “Um índice de preços, como o IPCA” | comparação | Uma cesta grande com muitos itens e o cartão IPCA; o lanche de Dedé é um item pequeno dentro dela. | Helena `pensar` | etiquetas | um preço não é a inflação |
-| 8 | “Agora a cesta de compras de uma família” | comparação | Duas barras de 200 alinhadas, uma do orçamento e outra da cesta; ao lado delas, as setas 5% e 10%, sem barras novas. | Helena sai do quadro | cesta do índice pequena no canto | nova situação |
-| 9 | “dá para repetir a mesma compra?” | comparação | As duas barras iguais e as setas paradas; nenhum trecho novo desenhado. **Pausa de 4 s.** | Helena volta, `escuta` | tudo | passar a vez |
+| 2 | “Dez por cento a mais, finalmente uma mesada de respeito!” | conjunto | Dedé fala, com o celular no alto; a barra de 55 continua à vista. | Dedé fala, `comemorar` curto | cantina | o que ele sente |
+| 3 | “o lanche da cantina subiu de cinco para seis” | próximo | A etiqueta do lanche troca de 5 para 6; Dedé para no meio da comemoração. | Dedé `surpresa`; Helena sai do quadro | barra | humor da situação |
+| 4 | “E agora, com cinquenta e cinco?” | comparação | À esquerda, a foto de antes com 50 e dez lanches; à direita, 55 sem lanches desenhados. **Pausa de 3 s.** | Helena volta, `escuta` | tudo | participação: calcular |
+| 5 | “Agora pagam nove” | comparação | Nove lanches aparecem do lado direito, um por número, e uma moeda de 1 sobra. | Helena `contar-dedos`; câmera parada | foto de antes | contar |
+| 6 | “perdeu poder de compra” | comparação | Antes e agora lado a lado: mais reais e menos lanches. | Helena `apontar-d` | lanches | nomear |
+| 7 | “isso tem um nome: inflação” | conjunto | Várias etiquetas da cidade sobem um pouco ao mesmo tempo. | Helena `apresentar` | cantina ao fundo | nomear |
+| 8 | “Um índice de preços, como o IPCA” | comparação | Uma cesta grande com muitos itens e o cartão IPCA; o lanche de Dedé é um item pequeno dentro dela. | Helena `pensar` | etiquetas | um preço não é a inflação |
+| 9 | “Agora a cesta de compras de uma família” | comparação | Duas barras de 200 alinhadas, uma do orçamento e outra da cesta; ao lado delas, as setas 5% e 10%, sem barras novas. | Helena sai do quadro | cesta do índice pequena no canto | nova situação |
+| 10 | “dá para repetir a mesma compra?” | comparação | As duas barras iguais e as setas paradas; nenhum trecho novo desenhado. **Pausa de 4 s.** | Helena volta, `escuta` | tudo | passar a vez |
+
+**Voz do Dedé:** “Dez por cento a mais, finalmente uma mesada de respeito!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 2, somando 7 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 

@@ -10,8 +10,8 @@ Só usa a biblioteca padrão. Confere:
    e a fala sem as tags de voz é o texto da fonte;
 4. as citações do Na tela estão na fala, cada fala tem pelo menos 65 palavras e as tags de voz
    estão na lista da casa;
-5. pausas, poses, elenco, Zappy (zappy_no_video.py, com o lote vozes/zappy-videos.elevenlabs.txt e a Helena
-   respondendo pelo nome), a abertura do curso e o último quadro seguem o contrato do STORYBOARD-EDISVG.md;
+5. pausas, poses, elenco, as vozes do Zappy, do Dedé e da Debinha (zappy_no_video.py, com os lotes de vozes/ e a
+   Helena respondendo ao Zappy pelo nome), a abertura do curso e o último quadro seguem o contrato do STORYBOARD-EDISVG.md;
 6. a apresentadora é Helena, toda parte tem voiceTags, resolvedExample e takeaway, a fala não volta aos termos
    que saíram da faixa, o primeiro clipe não diz a previsão, a montagem, a mudança nem a justificativa do
    momento Como no vídeo e o segundo clipe não diz as do momento Agora outro caso;
@@ -30,7 +30,7 @@ CURSO = AQUI.parent
 RAIZ = CURSO.parents[3]
 ROTEIROS = CURSO / 'roteiros'
 TAGS_PERMITIDAS = set(json.loads((RAIZ / 'docs/aulas-interativas-tecnico/qa/direcoes-voz.json').read_text(encoding='utf-8')))
-POSES = {'repouso', 'apontar-e', 'apontar-d', 'apresentar', 'palma', 'maos-ao-alto', 'escuta', 'pensar', 'contar-dedos', 'surpresa', 'comemorar'}
+POSES = {'repouso', 'apontar-e', 'apontar-d', 'apresentar', 'palma', 'maos-ao-alto', 'escuta', 'pensar', 'contar-dedos', 'surpresa', 'comemorar', 'falando'}
 ELENCO = {'helena', 'debinha-visionario', 'dede-visionario', 'zappy'}
 MECANISMOS = {'aparecer', 'contorno progressivo', 'contar', 'mover', 'copiar', 'separar e juntar', 'comparar lado a lado',
               'barra em escala fixa', 'trajeto', 'troca de estado', 'lugar vazio pulsando'}
@@ -40,7 +40,7 @@ TAG = re.compile(r'\[[^\]]+\]')
 
 sys.path.insert(0, str(RAIZ / 'docs/propostas/aulas-animadas-2026-12-21'))
 sys.path.insert(0, str(AQUI))
-from zappy_no_video import conferir_zappy, falas_do_zappy, lote_de_voz  # noqa: E402
+from zappy_no_video import conferir_criancas, conferir_zappy, falas_do_zappy, lotes  # noqa: E402
 from aplicar_revisao_20261222 import FV_TROCAS  # noqa: E402
 
 erros = []
@@ -80,8 +80,10 @@ for n, aula in enumerate(curso['lessons'], 1):
 
 # cenas.json
 cenas = json.loads((AQUI / 'cenas.json').read_text(encoding='utf-8'))
-if (CURSO / 'vozes/zappy-videos.elevenlabs.txt').read_text(encoding='utf-8') != lote_de_voz(cenas['clipes']):
-    falha('vozes/zappy-videos.elevenlabs.txt difere das falas do Zappy no cenas.json (rode gerar_storyboards.py).')
+for arquivo, texto in lotes(cenas['clipes']).items():
+    caminho = CURSO / 'vozes' / arquivo
+    if not caminho.exists() or caminho.read_text(encoding='utf-8') != texto:
+        falha(f'vozes/{arquivo} difere das falas do cenas.json (rode gerar_storyboards.py).')
 vistos = {}
 for clipe in cenas['clipes']:
     chave = clipe['clipe']
@@ -94,7 +96,7 @@ for clipe in cenas['clipes']:
         falha(f'cenas.json: {chave} está na aula {clipe["aula"]}, mas a fonte diz {aula}.')
     if not set(clipe['elenco']) <= ELENCO or 'helena' not in clipe['elenco']:
         falha(f'cenas.json: elenco fora do contrato em {chave}: {clipe["elenco"]}')
-    for problema in conferir_zappy(clipe, fala):
+    for problema in conferir_zappy(clipe, fala) + conferir_criancas(clipe, fala):
         falha(f'cenas.json: {chave}: {problema}')
     # A Helena não repete a fala do Zappy: responde pelo nome na frase seguinte (STORYBOARD-EDISVG.md, Zappy).
     for dita in falas_do_zappy(clipe['eventos']):
@@ -289,4 +291,5 @@ if erros:
     sys.exit(1)
 total = sum(c['duracaoEstimadaS'] for c in cenas['clipes'])
 zappy = sum('zappy' in c['elenco'] for c in cenas['clipes'])
-print(f'Tudo certo: {len(falas)} clipes nos roteiros, no cenas.json e nos storyboards; âncoras literais; fala igual ao ElevenLabs; Zappy em {zappy} clipes. Duração estimada: {total} s.')
+criancas = sum(any(e.get('pose') == 'falando' and e['alvo'] != 'zappy' for e in c['eventos']) for c in cenas['clipes'])
+print(f'Tudo certo: {len(falas)} clipes nos roteiros, no cenas.json e nos storyboards; âncoras literais; fala igual ao ElevenLabs; Zappy em {zappy} clipes; Dedé ou Debinha falam em {criancas}. Duração estimada: {total} s.')

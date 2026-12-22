@@ -7,18 +7,20 @@
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Texto na cena só em números, letras de opção, siglas e rótulos curtos (no mínimo 56 px, até seis palavras); a fala explica.
 
 ## Clipe olitef-visionario-fundamentos-a08-p01 · Rendimento ou dinheiro novo?
-Duração estimada: 130 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debinha Visionário · Cenário: quarto de Debinha com o extrato desenhado e as duas colunas do painel
+Duração estimada: 129 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debinha Visionário · Cenário: quarto de Debinha com o extrato desenhado e as duas colunas do painel
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Debinha guarda o que sobra do estágio para a faculdade” | conjunto | Quarto de Debinha: o extrato desenhado ao lado do notebook, com um porquinho de faculdade, uma capelo, na estante. Helena entra pela direita. | Helena `apresentar`; Debinha, expressão `atencao` | quarto | situar |
-| 2 | “ela comemorou: a aplicação rendeu duzentos e vinte e seis!” | médio | O saldo do extrato pula de 2.000 para 2.226, e Debinha comemora com o punho fechado, curto. | Debinha `comemorar` curto | extrato | humor da situação |
+| 2 | “A aplicação rendeu duzentos e vinte e seis!” | médio | O saldo do extrato pula de 2.000 para 2.226, e Debinha fala, comemorando com o punho fechado, curto. | Debinha fala, `comemorar` curto | extrato | humor da situação |
 | 3 | “Quanto disso a aplicação rendeu de verdade?” | médio | O extrato parado com a alta de 226 em destaque. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | participação: prever |
 | 4 | “separe o extrato em dois grupos” | comparação | Painel de duas colunas: à esquerda, o que Debinha fez, aporte 300 e saque 100; à direita, o que a aplicação fez, rendimento 30 e custos 4. | Helena `apontar-d` para a coluna da direita | extrato | modelar |
 | 5 | “divida o ganho líquido pelo dinheiro que estava rendendo” | comparação | Na coluna da direita, 26 sobre 2.000, e a taxa 1,3% aparece embaixo; a coluna da esquerda fica apagada. | Helena `contar-dedos`, dois | coluna da esquerda | a base certa |
 | 6 | “previsão ainda não é dinheiro” | detalhe | Uma nuvem com a previsão do mês que vem fica fora das duas colunas. | Helena `pensar` | painel | o que fica fora |
 | 7 | “Agora um extrato que começa em setecentos reais” | comparação | Fusão para o extrato do caso: 700, rendimento 42, custos 7, aporte 130, saque 65 e uma linha de previsão; as duas colunas vazias. | Helena sai do quadro; câmera parada | extrato | nova situação |
 | 8 | “o aumento do saldo passa de dez por cento do valor inicial?” | comparação | O extrato parado, as colunas vazias e uma marca tracejada em 10% de 700. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+
+**Voz da Debinha:** “A aplicação rendeu duzentos e vinte e seis!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Pausas de participação:** 2, somando 7 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 

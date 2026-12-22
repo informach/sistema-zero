@@ -18,7 +18,7 @@ RAIZ = SAIDA.parents[4]
 sys.path.insert(0, str(SAIDA))
 sys.path.insert(0, str(RAIZ / 'docs/propostas/aulas-animadas-2026-12-21'))
 from cenas_dados import AULAS, CENARIOS, NOMES  # noqa: E402
-from zappy_no_video import linha_da_voz, lote_de_voz  # noqa: E402
+from zappy_no_video import linha_da_voz, lotes  # noqa: E402
 
 PASTA = SAIDA.parent
 curso = json.loads((PASTA / 'roteiros/curso.json').read_text(encoding='utf-8'))
@@ -56,7 +56,7 @@ for n, aula in AULAS.items():
                '| --- | --- | --- | --- | --- | --- | --- |']
         for i, l in enumerate(linhas, 1):
             md.append(f'| {i} | “{l["ancora"]}” | {l["plano"]} | {l["imagem"]} | {l["atuacao"]} | {l["fica"]} | {l["funcao"]} |')
-        md += linha_da_voz([dict(alvo='zappy', pose=l['zappy'], ancora=l['ancora']) for l in linhas if l['zappy']])
+        md += linha_da_voz([dict(alvo=l['voz'] or 'zappy', pose='falando' if l['voz'] else l['zappy'], ancora=l['ancora']) for l in linhas if l['zappy'] or l['voz']])
         md += ['', f'**Pausas de participação:** {len(pausas)}, somando {sum(pausas)} s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.',
                '', f'**Último quadro:** {clipe["termina"]}', '',
                '**Acervo usado:** elenco ' + ', '.join('`' + e + '`' for e in clipe['elenco']) + f'; cenário `{clipe["cenario"]}`; objetos {objetos_md(clipe["objetos"])}. O que ainda falta desenhar está no [README](README.md).', '']
@@ -71,7 +71,9 @@ for n, aula in AULAS.items():
             if l['alvo'] != 'helena':
                 eventos.append(dict(ancora=l['ancora'], alvo=l['alvo'], mecanismo=l['mecanismo'], detalhe=l['imagem'].replace('**', '')))
             if l['zappy']:
-                eventos.append(dict(ancora=l['ancora'], alvo='zappy', pose=l['zappy']))
+                eventos.append(dict(ancora=l['ancora'], alvo='zappy', pose=l['zappy'], **({'tom': l['tom']} if l.get('tom') else {})))
+            if l['voz']:
+                eventos.append(dict(ancora=l['ancora'], alvo=l['voz'], pose='falando', **({'tom': l['tom']} if l.get('tom') else {})))
             if l['pose']:
                 e = dict(ancora=l['ancora'], alvo='helena', pose=l['pose'])
                 if l['pausa']:
@@ -82,7 +84,8 @@ for n, aula in AULAS.items():
         cenas['clipes'].append(dict(clipe=chave, aula=n, duracaoEstimadaS=seg, elenco=clipe['elenco'], cenario=clipe['cenario'], objetos=clipe['objetos'], planos=planos, eventos=eventos, terminaEm=clipe['termina']))
     (SAIDA / f'aula-{n:02d}.storyboard.md').write_bytes(('\n'.join(md)).encode('utf-8'))
 (SAIDA / 'cenas.json').write_bytes((json.dumps(cenas, ensure_ascii=False, indent=2) + '\n').encode('utf-8'))
-(PASTA / 'vozes/zappy-videos.elevenlabs.txt').write_bytes(lote_de_voz(cenas['clipes']).encode('utf-8'))
+for arquivo, texto in lotes(cenas['clipes']).items():
+    (PASTA / 'vozes' / arquivo).write_bytes(texto.encode('utf-8'))
 # O repositório formata JSON com o Biome; sem ele o cenas.json sai válido, só com outra quebra de linha.
 biome = RAIZ / 'node_modules/.bin' / ('biome.exe' if sys.platform == 'win32' else 'biome')
 if not biome.exists():

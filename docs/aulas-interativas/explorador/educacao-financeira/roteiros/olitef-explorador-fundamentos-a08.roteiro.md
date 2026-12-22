@@ -26,12 +26,12 @@ Fonte de produção. Depois dos dois vídeos, a criança participa da seção Fa
 
 **Clipe:** `olitef-explorador-fundamentos-a08-p02`
 
-**Na tela:** No "Dedé vai precisar de fichas amanhã", Dedé com o bilhete do passeio, desenhado com um ônibus. No "Ele guardou fichas em duas caixas", duas caixas iguais: a A com a tampa aberta e a letra A, a B com cadeado e a letra B. No "hoje ainda é dia um", uma faixa de calendário com hoje, amanhã e dia cinco; hoje destacado. No "qual caixa ajuda Dedé?", o destaque passa para amanhã; pausa de três segundos com as duas caixas paradas. No "A caixa A, porque ela já abre", Dedé tira fichas da caixa A. No "As fichas da caixa B existem, mas ainda estão presas", as fichas aparecem por uma janelinha da caixa B, com o cadeado fechado. No "tem um nome: liquidez", a palavra liquidez aparece junto da caixa A. No "imagine que o passeio foi adiado para o dia cinco", o bilhete do passeio desliza no calendário até o dia cinco. No "quais caixas servem?", pausa final de quatro segundos com o calendário no dia cinco e o cadeado ainda fechado.
+**Na tela:** No "Dedé vai precisar de fichas amanhã", Dedé com o bilhete do passeio, desenhado com um ônibus. No "Oba, amanhã tem passeio!", o Dedé fala e mostra o bilhete. No "Ele guardou fichas em duas caixas", duas caixas iguais: a A com a tampa aberta e a letra A, a B com cadeado e a letra B. No "hoje ainda é dia um", uma faixa de calendário com hoje, amanhã e dia cinco; hoje destacado. No "qual caixa ajuda Dedé?", o destaque passa para amanhã; pausa de três segundos com as duas caixas paradas. No "A caixa A, porque ela já abre", Dedé tira fichas da caixa A. No "As fichas da caixa B existem, mas ainda estão presas", as fichas aparecem por uma janelinha da caixa B, com o cadeado fechado. No "tem um nome: liquidez", a palavra liquidez aparece junto da caixa A. No "imagine que o passeio foi adiado para o dia cinco", o bilhete do passeio desliza no calendário até o dia cinco. No "quais caixas servem?", pausa final de quatro segundos com o calendário no dia cinco e o cadeado ainda fechado.
 
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] Dedé vai precisar de fichas amanhã, para pagar o passeio. Ele guardou fichas em duas caixas. A caixa A abre a qualquer hora. A caixa B tem um cadeado que só abre no dia cinco, e hoje ainda é dia um.
+[upbeat, welcoming voice] Dedé vai precisar de fichas amanhã, para pagar o passeio. Oba, amanhã tem passeio! Ele guardou fichas em duas caixas. A caixa A abre a qualquer hora. A caixa B tem um cadeado que só abre no dia cinco, e hoje ainda é dia um.
 
 [curious] Então, amanhã, qual caixa ajuda Dedé? A caixa A, porque ela já abre. As fichas da caixa B existem, mas ainda estão presas. Conseguir usar o dinheiro na hora em que precisa, sem perder valor, tem um nome: liquidez. A caixa A tem mais liquidez.
 

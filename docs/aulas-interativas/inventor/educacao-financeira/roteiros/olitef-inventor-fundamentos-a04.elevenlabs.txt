@@ -8,6 +8,6 @@
 
 [curious] Um fone custava cem reais e subiu dez por cento. Dez por cento de cem são dez, e o fone foi para cento e dez. Semanas depois, a loja anunciou dez por cento de desconto. Subiu dez, desceu dez: o preço volta para cem?
 
-[engaging, energetic, conversational voice] Não volta, porque o desconto é calculado sobre o preço que está na etiqueta agora, cento e dez, e não sobre os cem do começo. Dez por cento de cento e dez são onze, e o fone fica por noventa e nove. A porcentagem é a mesma, mas a base mudou, e por isso o valor em reais também mudou. Antes de calcular uma porcentagem, então, vale perguntar: por cento de quê?
+[engaging, energetic, conversational voice] Volta para cem, um desconto cancela o aumento! Não volta, Zappy, porque o desconto é calculado sobre o preço que está na etiqueta agora, cento e dez, e não sobre os cem do começo. Dez por cento de cento e dez são onze, e o fone fica por noventa e nove. A porcentagem é a mesma, mas a base mudou, e por isso o valor em reais também mudou. Antes de calcular uma porcentagem, então, vale perguntar: por cento de quê?
 
 [thoughtful] Agora uma mesa de duzentos reais ficou vinte por cento mais cara e, na semana seguinte, ganhou vinte por cento de desconto. As duas taxas parecem se cancelar. O preço final volta a duzentos, fica acima ou fica abaixo?

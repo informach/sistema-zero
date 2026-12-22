@@ -5,26 +5,33 @@
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Texto na cena só em números, letras de loja, siglas e rótulos curtos (no mínimo 56 px, até seis palavras); a fala explica.
 
 ## Clipe olitef-construtor-fundamentos-a01-p01 · Para que serve o dinheiro?
-Duração estimada: 80 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debinha criança, Dedé criança · Cenário: sala da turma com a mesa de cartolinas e a barra do caixa
+Duração estimada: 109 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debinha criança, Dedé criança, Zappy · Cenário: sala da turma com a mesa de cartolinas e a barra do caixa
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “A turma de Debinha e Dedé vai fazer cartazes” | conjunto | Sala da turma: Debinha e Dedé diante de uma mesa com cartolinas e pincéis. Helena entra pela esquerda. | Helena `apresentar`; as crianças olham as cartolinas, expressão `curiosa` | sala | situar |
-| 2 | “levar um bolo” | médio | Meme vetorial de 2 s: o dono da papelaria olha um bolo no balcão com cara de dúvida. | Helena `pensar` e sorri | fundo | analogia |
-| 3 | “todos os preços ficam na mesma medida” | comparação | Etiquetas de papel, canetas e giz em reais, lado a lado e do mesmo tamanho. | Helena `apontar-d` para as etiquetas | mesa | nomear a ideia |
-| 4 | “Na caixa da turma tem oitenta reais” | comparação | A caixa da turma aberta e, ao lado, uma barra de oitenta em oito blocos de dez. | Helena sai do quadro; Dedé segura a caixa | etiquetas | situar o dinheiro |
-| 5 | “esse dinheiro separado tem um nome: reserva” | comparação | Quatro blocos da barra ganham um cadeado; os outros quatro ficam livres. | sem personagem no quadro | blocos livres | nomear a ideia |
-| 6 | “quanto a turma pode gastar hoje?” | comparação | A barra parada, com o cadeado nos quatro blocos. **Pausa de 3 s.** | Helena volta, `escuta` | tudo | participação: calcular |
-| 7 | “O papel custa vinte e dois reais e cinquenta centavos” | comparação | As etiquetas do papel e das canetas em destaque; a do giz fica apagada ao fundo. | Helena `apontar-d` | barra | dados |
-| 8 | “Junte primeiro os centavos” | detalhe | As duas moedas de cinquenta centavos deslizam uma para a outra e viram uma moeda de um real. | Helena `contar-dedos` | etiquetas | juntar centavos |
-| 9 | “Depois os reais” | comparação | A conta 22 + 17 = 39 e, com o real, 40, ao lado da parte livre da barra, que fica exatamente cheia. | Helena `apresentar` | cadeado | conferir |
-| 10 | “quanto volta de troco?” | comparação | Uma nota de cinquenta ao lado do kit, sem troco desenhado. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+| 1 | “Oi! Eu sou a Helena” | médio | Abertura do curso: Helena em plano médio, sobre um fundo claro; ao lado dela, uma moeda grande de um real. | Helena `apresentar` | fundo | apresentar o curso |
+| 2 | “Promoção é sempre uma boa?” | médio | O Zappy entra voando, pousa longe da moeda e fala. | Zappy fala; Helena sorri, de boca parada | moeda | apresentar o companheiro |
+| 3 | “Aqui, você vai somar preços com centavos” | comparação | Três desenhos entram um por vez, cada um quando é falado: duas moedas que se juntam (somar), duas etiquetas lado a lado (comparar) e um cofrinho com uma faixa de semanas (planejar), sem nenhum caso da atividade. | Helena `contar-dedos`, um a três | Zappy | o que a criança vai fazer |
+| 4 | “Primeiro a gente assiste, e depois é você quem faz” | médio | Os três desenhos se juntam num quadro vazio do Faça você. | Helena `apontar-d` para o quadro | desenhos | como as aulas funcionam |
+| 5 | “Vamos começar?” | médio | A abertura sai da tela por fusão; o Zappy voa para fora. | Helena `apresentar` | fundo | passar para a história |
+| 6 | “A turma de Debinha e Dedé vai fazer cartazes” | conjunto | Sala da turma: Debinha e Dedé diante de uma mesa com cartolinas e pincéis. Helena entra pela esquerda. | Helena `apresentar`; as crianças olham as cartolinas, expressão `curiosa` | sala | situar |
+| 7 | “levar um bolo” | médio | Meme vetorial de 2 s: o dono da papelaria olha um bolo no balcão com cara de dúvida. | Helena `pensar` e sorri | fundo | analogia |
+| 8 | “todos os preços ficam na mesma medida” | comparação | Etiquetas de papel, canetas e giz em reais, lado a lado e do mesmo tamanho. | Helena `apontar-d` para as etiquetas | mesa | nomear a ideia |
+| 9 | “Na caixa da turma tem oitenta reais” | comparação | A caixa da turma aberta e, ao lado, uma barra de oitenta em oito blocos de dez. | Helena sai do quadro; Dedé segura a caixa | etiquetas | situar o dinheiro |
+| 10 | “esse dinheiro separado tem um nome: reserva” | comparação | Quatro blocos da barra ganham um cadeado; os outros quatro ficam livres. | sem personagem no quadro | blocos livres | nomear a ideia |
+| 11 | “quanto a turma pode gastar hoje?” | comparação | A barra parada, com o cadeado nos quatro blocos. **Pausa de 3 s.** | Helena volta, `escuta` | tudo | participação: calcular |
+| 12 | “O papel custa vinte e dois reais e cinquenta centavos” | comparação | As etiquetas do papel e das canetas em destaque; a do giz fica apagada ao fundo. | Helena `apontar-d` | barra | dados |
+| 13 | “Junte primeiro os centavos” | detalhe | As duas moedas de cinquenta centavos deslizam uma para a outra e viram uma moeda de um real. | Helena `contar-dedos` | etiquetas | juntar centavos |
+| 14 | “Depois os reais” | comparação | A conta 22 + 17 = 39 e, com o real, 40, ao lado da parte livre da barra, que fica exatamente cheia. | Helena `apresentar` | cadeado | conferir |
+| 15 | “quanto volta de troco?” | comparação | Uma nota de cinquenta ao lado do kit, sem troco desenhado. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+
+**Voz do Zappy:** “Promoção é sempre uma boa?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 2, somando 7 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
 **Último quadro:** O kit de papel e canetas ao lado de uma nota de cinquenta, sem troco desenhado; a reserva continua trancada na barra.
 
-**Acervo usado:** elenco `helena`, `debinha-crianca`, `dede-crianca`; cenário `sala-turma`; objetos `cartolina`, `meme-bolo-balcao`, `etiqueta`, `caixa-turma`, `barra-blocos`, `cadeado-reserva`, `moeda-centavos`, `nota-cinquenta`, `figurante-papeleiro`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`, `debinha-crianca`, `dede-crianca`, `zappy`; cenário `sala-turma`; objetos `cartolina`, `meme-bolo-balcao`, `etiqueta`, `caixa-turma`, `barra-blocos`, `cadeado-reserva`, `moeda-centavos`, `nota-cinquenta`, `figurante-papeleiro`, `abertura-curso`, `desenho-somar`, `desenho-comparar`, `desenho-planejar`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-construtor-fundamentos-a01-p02 · O que está na conta hoje?
 Duração estimada: 76 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debinha criança · Cenário: balcão da padaria e o quadro das duas contas

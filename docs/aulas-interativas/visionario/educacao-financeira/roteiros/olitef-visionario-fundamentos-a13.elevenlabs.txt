@@ -6,7 +6,7 @@
 
 [long pause]
 
-[curious] Dedé vai vender a guitarra, e o comprador fez duas propostas: setecentos reais hoje, ou seiscentos daqui a um ano e trezentos e sessenta daqui a dois anos. Novecentos e sessenta parece mais que setecentos. Dá para somar valores de datas diferentes e comparar?
+[curious] Dedé vai vender a guitarra, e o comprador fez duas propostas: setecentos reais hoje, ou seiscentos daqui a um ano e trezentos e sessenta daqui a dois anos. Novecentos e sessenta é mais que setecentos, fico com a proposta parcelada. Dá para somar valores de datas diferentes e comparar?
 
 [confident, clear, unhurried voice] Não dá, porque o dinheiro de hoje pode render até lá. Para comparar, escolha uma data comum e leve todos os valores para ela. Num modelo didático com juros compostos de vinte por cento ao ano, avançar um ano é multiplicar por um vírgula dois, e voltar um ano é dividir por um vírgula dois. Os seiscentos de daqui a um ano, trazidos para hoje, valem quinhentos. Os trezentos e sessenta de daqui a dois anos precisam voltar dois anos: divididos por um vírgula dois duas vezes, valem duzentos e cinquenta. Esse é o valor presente. Agora sim, na mesma data, dá para somar: setecentos e cinquenta hoje, contra setecentos à vista. Com outra taxa, a comparação pode mudar, e ela ainda não conta riscos, como o comprador deixar de pagar.
 

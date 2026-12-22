@@ -6,7 +6,7 @@
 
 [long pause]
 
-[curious] O jornal da Vila trouxe uns cartões com letras juntas, como IPCA e CDI. Parece sopa de letrinhas, né? Mas cada cartão é o nome de um número que alguém acompanha, e esses números são de dois tipos.
+[curious] O jornal da Vila trouxe uns cartões com letras juntas, como IPCA e CDI. Parece sopa de letrinhas! Mas cada cartão é o nome de um número que alguém acompanha, e esses números são de dois tipos.
 
 [engaging, energetic, conversational voice] Alguns acompanham os preços, como o da maçã, o do pão e o da passagem de ônibus. Na legenda, eles ficam com o desenho de uma cesta de compras. Outros acompanham os juros e ficam com o desenho de um ponteiro. Lembra da Selic, da notícia do Copom? Ela é do grupo do ponteiro.
 

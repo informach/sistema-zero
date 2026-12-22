@@ -5,19 +5,22 @@
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Texto na cena só em números, letras de loja e rótulos curtos (no mínimo 56 px, até seis palavras); a fala explica.
 
 ## Clipe olitef-explorador-fundamentos-a02-p01 · O que importa nesta escolha?
-Duração estimada: 62 s (pela fala, com 6 s de pausas) · Elenco: Helena, Debinha criança · Cenário: rua com chuva e vitrine; depois a quadra com sol
+Duração estimada: 64 s (pela fala, com 6 s de pausas) · Elenco: Helena, Debinha criança · Cenário: rua com chuva e vitrine; depois a quadra com sol
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Está chovendo na Vila” | conjunto | Rua com chuva; Debinha com um capuz improvisado diante da vitrine. Helena entra pela esquerda, de guarda-chuva. | Helena `apresentar`; Debinha olha o céu | rua | situar |
 | 2 | “uma capa de chuva do tamanho dela e uma bola nova” | próximo | Na vitrine, a capa e a bola lado a lado, do mesmo tamanho. | Helena sai do quadro | chuva | mostrar as opções |
 | 3 | “uma placa piscando” | próximo | A placa de desconto pisca uma única vez sobre a bola. | Debinha olha a bola, expressão `curiosa` | capa | a força do anúncio |
-| 4 | “O que ajuda agora?” | conjunto | Capa e bola paradas na vitrine, com o mesmo destaque. **Pausa de 3 s.** | Helena volta, `escuta` | tudo | participação: escolher |
-| 5 | “Querer a bola é natural” | médio | Helena em plano médio, sorrindo. | Helena `apresentar`, expressão `satisfeita` | vitrine ao fundo | acolher o desejo |
-| 6 | “Mas Debinha já tem uma bola em casa” | próximo | Um pequeno retrato da bola no quarto de Debinha abre no canto. | Helena `apontar-d` para o retrato | vitrine | informação nova |
-| 7 | “é a capa que impede a roupa de molhar” | conjunto | Debinha veste a capa e as gotas escorrem por ela. | Debinha `comemorar` curto, protegida | bola na vitrine | consequência |
-| 8 | “Uma semana depois, o sol apareceu” | conjunto | Fusão para a quadra com sol: o time, figurantes, sem bola; a bola do time murcha no chão, furada. | Debinha de camiseta do time, olha a bola murcha; Helena `pensar` | quadra | a situação muda |
-| 9 | “E agora, o que faz falta?” | conjunto | Quadra parada, sem bola nova e sem destaque. **Pausa de 3 s.** | Helena `escuta` | tudo | passar a vez |
+| 4 | “Eu quero a bola nova!” | próximo | Debinha fala, de olho na bola; a capa e a bola continuam lado a lado na vitrine. | Debinha fala, expressão `curiosa` | vitrine | mostrar o que ela quer |
+| 5 | “O que ajuda agora?” | conjunto | Capa e bola paradas na vitrine, com o mesmo destaque. **Pausa de 3 s.** | Helena volta, `escuta` | tudo | participação: escolher |
+| 6 | “Querer a bola é natural” | médio | Helena em plano médio, sorrindo. | Helena `apresentar`, expressão `satisfeita` | vitrine ao fundo | acolher o desejo |
+| 7 | “Mas Debinha já tem uma bola em casa” | próximo | Um pequeno retrato da bola no quarto de Debinha abre no canto. | Helena `apontar-d` para o retrato | vitrine | informação nova |
+| 8 | “é a capa que impede a roupa de molhar” | conjunto | Debinha veste a capa e as gotas escorrem por ela. | Debinha `comemorar` curto, protegida | bola na vitrine | consequência |
+| 9 | “Uma semana depois, o sol apareceu” | conjunto | Fusão para a quadra com sol: o time, figurantes, sem bola; a bola do time murcha no chão, furada. | Debinha de camiseta do time, olha a bola murcha; Helena `pensar` | quadra | a situação muda |
+| 10 | “E agora, o que faz falta?” | conjunto | Quadra parada, sem bola nova e sem destaque. **Pausa de 3 s.** | Helena `escuta` | tudo | passar a vez |
+
+**Voz da Debinha:** “Eu quero a bola nova!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Pausas de participação:** 2, somando 6 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
@@ -26,7 +29,7 @@ Duração estimada: 62 s (pela fala, com 6 s de pausas) · Elenco: Helena, Debin
 **Acervo usado:** elenco `helena`, `debinha-crianca`; cenário `vitrine-chuva`; objetos `capa-chuva`, `bola`, `placa-desconto`, `retrato-quarto`, `gotas`, `bola-furada`, `figurantes-time`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-explorador-fundamentos-a02-p02 · O que entrou e o que saiu
-Duração estimada: 55 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé criança · Cenário: mesa com a folha de duas colunas
+Duração estimada: 57 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: mesa com a folha de duas colunas
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -34,13 +37,16 @@ Duração estimada: 55 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé
 | 2 | “anotar tudo numa folha com duas colunas” | superior | Vista de cima da folha: uma seta entrando no alto de uma coluna e uma seta saindo no alto da outra, sem palavras. | Helena sai do quadro | fichas | organizar |
 | 3 | “o lanche custou três fichas” | superior | Três fichas passam da carteira para a coluna do que saiu, uma por vez; o lanche aparece desenhado ao lado. | sem personagem no quadro | outras fichas | primeira saída |
 | 4 | “depois o suco custou mais duas” | superior | Mais duas fichas passam para a mesma coluna, separadas das três por um pequeno espaço; o copo de suco aparece ao lado. | sem personagem no quadro | as três já movidas | segunda saída |
-| 5 | “tem um nome: saldo” | superior | Contorno nas fichas que ficaram na carteira, sem número. | Helena volta em plano médio, `apontar-d` | colunas | nomear a ideia |
-| 6 | “E quantas ficaram?” | superior | Folha inteira à vista, nada acende. **Pausa de 4 s.** | Helena `escuta` | tudo | participação: contar |
-| 7 | “Na volta, Dedé viu um caderno de quatro fichas” | conjunto | O caderno aparece com quatro contornos de ficha ao lado da carteira. | Dedé olha o caderno, expressão `curiosa` | folha | nova situação |
-| 8 | “Com o saldo que sobrou, será que dá para comprar?” | conjunto | Imagem parada, sem juntar fichas e contornos. **Pausa de 3 s.** | Helena `escuta` | tudo | passar a vez |
+| 5 | “Ih, as fichas sumiram!” | superior | O Zappy pousa na beirada da folha, longe das colunas, e olha a carteira; as cinco fichas continuam à vista na coluna do que saiu. | Zappy fala, espantado; Helena, fora do quadro, de boca parada | fichas | engano comum do Zappy |
+| 6 | “tem um nome: saldo” | superior | Contorno nas fichas que ficaram na carteira, sem número. | Helena volta em plano médio, `apontar-d` | colunas | nomear a ideia |
+| 7 | “E quantas ficaram?” | superior | Folha inteira à vista, nada acende. **Pausa de 4 s.** | Helena `escuta` | tudo | participação: contar |
+| 8 | “Na volta, Dedé viu um caderno de quatro fichas” | conjunto | O caderno aparece com quatro contornos de ficha ao lado da carteira. | Dedé olha o caderno, expressão `curiosa` | folha | nova situação |
+| 9 | “Com o saldo que sobrou, será que dá para comprar?” | conjunto | Imagem parada, sem juntar fichas e contornos. **Pausa de 3 s.** | Helena `escuta` | tudo | passar a vez |
+
+**Voz do Zappy:** “Ih, as fichas sumiram!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 2, somando 7 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
 **Último quadro:** O caderno com quatro contornos de ficha ao lado da carteira com o saldo; nenhum par feito.
 
-**Acervo usado:** elenco `helena`, `dede-crianca`; cenário `folha-colunas`; objetos `ficha`, `carteira`, `folha-colunas`, `seta-entrou`, `seta-saiu`, `lanche`, `copo-suco`, `caderno`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`, `dede-crianca`, `zappy`; cenário `folha-colunas`; objetos `ficha`, `carteira`, `folha-colunas`, `seta-entrou`, `seta-saiu`, `lanche`, `copo-suco`, `caderno`. O que ainda falta desenhar está no [README](README.md).
