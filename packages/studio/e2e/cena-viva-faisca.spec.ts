@@ -294,7 +294,8 @@ test.describe('Cena Viva no Explorador', () => {
     const button = (name: string) => page.getByRole('button', { name, exact: true })
     const drawer = (name: string) => page.getByRole('treeitem', { name, exact: true })
     const add = async (category: string, label: RegExp) => {
-      if (!(await drawer(category).isVisible())) await drawer('Cena Viva').tap()
+      if (category === 'Quando' && !(await drawer(category).isVisible()))
+        await drawer('Cena Viva').tap()
       await drawer(category).tap()
       await page
         .locator('.blocklyFlyout g.blocklyDraggable:visible')

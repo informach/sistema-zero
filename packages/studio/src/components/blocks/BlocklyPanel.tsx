@@ -120,7 +120,12 @@ import { Spinner } from '../layout/LoadingViews'
 import { STUDIO_COMPACT_MAX_PX } from '../layout/layoutBreakpoints'
 import { AssemblerPanel } from './AssemblerPanel'
 import { createBlocklyHistory, forgetBlocklyHistory } from './blocklyHistory'
-import { attachCenaTap, attachFaiscaEditor, setCenaLitBlocks } from './faiscaEditor'
+import {
+  attachCenaTap,
+  attachFaiscaEditor,
+  keepCenaDrawerOpen,
+  setCenaLitBlocks,
+} from './faiscaEditor'
 import { InventorQuemMaisUsa } from './InventorQuemMaisUsa'
 import { openTutorCategory } from './tutorCategory'
 import { ZappyDicaDaFaixa } from './ZappyDicaDaFaixa'
@@ -1318,7 +1323,9 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
     if (!workspace) return
     if (appliedToolboxRef.current === toolbox) return
     if (faiscaKey !== null && appliedFaiscaKey.current === faiscaKey) return
+    const restoreDrawer = exploradorRef.current ? keepCenaDrawerOpen(workspace) : undefined
     workspace.updateToolbox(toolbox)
+    restoreDrawer?.()
     appliedFaiscaKey.current = faiscaKey
     appliedToolboxRef.current = toolbox
     scheduleBlocklyResize(workspace)
