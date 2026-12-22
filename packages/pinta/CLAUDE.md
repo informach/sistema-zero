@@ -699,7 +699,9 @@ editor com `band="explorador"`). Pixel e mapa seguem no editor comum.
   `CreatorPresentationControls`, sem o Ouvir), "Me ajuda" (só com `hostChrome.askHelp`) e "Pronto!".
   Saíram Tamanho, nuvem, atalhos, Baixar, Usar no Estúdio e Refazer.
 - **Trilho**: Lápis `brush`, Balde `fill`, Formas, Peças, Mexer `select`, Apagar `eraser`
-  (`faiscaEditor.ts`). Formas e Peças também ligam `select`. Uma ferramenta trocada por fora (atalho)
+  (`faiscaEditor.ts`). As figuras prontas e as peças exigem `select`. Em Formas, Linha usa
+  apenas `line`. Arrastar mostra a prévia com a cor e a grossura escolhidas. Soltar conclui um
+  traço e mantém a Linha ativa. Cada traço tem seu próprio desfazer. Uma troca por fora (atalho)
   move o trilho (`faiscaToolFor`) ou volta para a do instrumento.
 - **Cartas** (flutuam por cima da folha desde 17/12/2026; antes, faixa fixa de 118 px): grossura 3/8/16 (abre no médio 8), formas e peças
   (`pecas.ts`), Mexer (Maior/Menor com `FAISCA_SCALE_STEP`, Copiar, Na frente/Atrás = `moveOrder(±1)`,
@@ -726,9 +728,14 @@ editor com `band="explorador"`). Pixel e mapa seguem no editor comum.
 - `PintaHostAdapter.renderPlatformListen?({ textos, rotulo? })`: o Ouvir do host (voz do Zappy). Sem
   ele, a pílula lê com a voz do aparelho e some onde o aparelho não fala. O tipo usa
   `import('react').ReactNode` inline, porque `types.ts` é alcançável do barril puro `/assets`.
-- `PintaHostAdapter.newDrawingSize?: {width, height}`: a folha nova do "Desenhar"
-  (`newDrawingSizeOf` em `GalleryScreen`). Fora de 16 a 2048 inteiros (os limites do cenário vetorial
-  em `customSizeSpecFor`), ou ausente, fica 480 x 360.
+- `PintaHostAdapter.newDrawingSize?: {width, height}` dá a área de referência do cenário novo
+  em Desenhar. A Faísca usa `faiscaSceneSizeOf` em `GalleryScreen` para aproximar essa área com
+  a proporção do palco da Cena Viva (1180 × 600). Pequena gera 413 × 210, Média gera 590 × 300
+  e Grande gera 1003 × 510. Se faltar uma dimensão ou ela sair dos limites inteiros de 16 a
+  2048, vale a folha de 590 × 300. O personagem continua com quadros de 128 × 128.
+  Fora da aula, a grade de seis colunas e quatro linhas é uma guia do editor de cenários.
+  Nos desenhos antigos ela indica o recorte central. O arquivo conserva suas dimensões e a
+  exportação inclui somente a arte.
 - `PintaHostAdapter.guardianInbox?: { list(), ack(id) }` (`PintaGuardianInbox`): ao carregar a
   galeria, em qualquer faixa, cada arquivo entra por `importBackupFile`, o mesmo caminho do "Trazer de
   volta". `ack` só depois de entrar. Falha não confirma, só vai para o `console.warn`. Depois vem um
