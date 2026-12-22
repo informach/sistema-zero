@@ -197,7 +197,10 @@ describe('a galeria da Faísca: começar', () => {
   test('os modelos trazem as figuras da Cena Viva; o gato nasce com os dois desenhos', async () => {
     const persistence = await galeria([])
     fireEvent.click(screen.getByRole('button', { name: T.modelo }))
-    const janela = within(await screen.findByRole('dialog', { name: T.modelos.titulo }))
+    // A primeira abertura carrega o diálogo e as figuras da Cena Viva sob demanda.
+    const janela = within(
+      await screen.findByRole('dialog', { name: T.modelos.titulo }, { timeout: 5000 }),
+    )
     for (const nome of [
       'Fantasminha',
       'Céu com sol',
