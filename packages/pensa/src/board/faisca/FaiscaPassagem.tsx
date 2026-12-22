@@ -18,6 +18,18 @@ export const DESENHOS_NAO_VIERAM = 'Seus desenhos não vieram agora'
 export const DESENHO_NAO_VEIO = 'O desenho não veio'
 export const HISTORIA_CONTINUA = 'Sua história continua aqui.'
 
+export const ESTUDIO_FALHA = {
+  'board-save': {
+    titulo: 'Sua ideia ainda não foi guardada',
+    detalhe: 'Seu quadro continua aberto. Toque em Tentar de novo para guardar e abrir o Estúdio.',
+  },
+  'cloud-check': {
+    titulo: 'O Estúdio não conseguiu conferir seus jogos',
+    detalhe: IDEIA_CONTINUA_NO_PENSA,
+  },
+  failed: { titulo: ESTUDIO_NAO_ABRIU, detalhe: IDEIA_CONTINUA_NO_PENSA },
+}
+
 type Listen = (textos: string[], rotulo: string, textoLivre?: boolean) => ReactNode
 
 export function FxPassagemIndo({
