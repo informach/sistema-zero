@@ -311,7 +311,10 @@ test.describe('Cena Viva no Explorador', () => {
       .first()
       .tap()
     await button('Pôr um personagem').waitFor()
-    if (await button('Pular').isVisible()) await button('Pular').tap()
+    // O passeio abre depois da paleta. Em um perfil novo ele pode cobrir o primeiro bloco.
+    const tour = page.getByRole('dialog', { name: 'Primeiros passos' })
+    await tour.getByRole('button', { name: 'Pular', exact: true }).tap()
+    await expect(tour).toBeHidden()
     await button('Pôr um personagem').tap()
     await button('sapo').tap()
     const stage = page.frameLocator('iframe').locator('#tela')
