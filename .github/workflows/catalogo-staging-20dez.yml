@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'f7161bf05ee76fc1a9045dadd8d3e3d1d2979266'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '2e3f0dbf3283eda6e4b5ac2948f7419f9771dd15'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -51,7 +51,11 @@ jobs:
             let output=''
             try{
              output=execFileSync('railway',['ssh','-p',target.project,'-e',target.environment,'-s',target.members,'-i',ssh.identity,'--','bun','-e',cmd],{env,input,encoding:'utf8',stdio:["pipe","pipe","pipe"],timeout:170000,maxBuffer:10485760})
-            }catch(e){output=String(e.stdout??'')}
+            }catch(e){
+             output=String(e.stdout??'')
+             const codes=(String(e.stderr??'')+' '+output).match(/rate limit|ECONNRESET|handshake|WebSocket|not found|timed out|closed|ssh connection|unavailable|too many|forbidden|cannot connect|unauthorized|permission denied|refused|no active|no running|service not|failed to|invalid|token expired|limit exceeded|broken pipe|connection reset|\b[45]\d\d\b/ig)||[]
+             if(!output.includes("SZ_CATALOGO=")) console.log('CATALOGO canal',JSON.stringify({status:e.status,signal:e.signal,codes:codes.slice(0,6),bytes:output.length}))
+            }
             const result=output.split(/\r?\n/).find(l=>l.startsWith('SZ_CATALOGO='))
             if(!result)throw Error(output.match(/SZ_FALHA=[A-Za-z0-9_ ]{1,55}/)?.[0]??'Sem recibo de staging')
             return JSON.parse(result.slice(12))
