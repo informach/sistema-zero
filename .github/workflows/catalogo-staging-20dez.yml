@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'a3d61e71a3c1336c58db215e5aae03f104924e18'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'ec0e10183136130c3d384e0fe0f3cbc2732ddb60'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -34,7 +34,7 @@ jobs:
             /docs/aulas-interativas/**/*.manifesto.json
             /docs/aulas-interativas/**/*.biblioteca.json
       - uses: ./.github/actions/setup-railway
-      - name: check
+      - name: probe
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
@@ -335,7 +335,26 @@ jobs:
            const old=await preview(prev),diff=await preview(doc)
            const vids=t=>t.blocks.filter(x=>x.content.kind==='video')
            const pending=a.plannedVideos,live=vids(b)
-           const stats={old:old.blocks.filter(x=>x.action!=='preserve').map(x=>x.action),oldsections:same(old.sections,a.sections),oldremoved:old.removedSections.length,actions:diff.blocks.filter(x=>x.action!=='preserve').map(x=>x.action+'-'+(a.blocks.find(b=>b.id===x.id)?.content.kind??'')).sort(),rm:diff.removedSections.length,extra:diff.removedExamples.length,attach:sameAttachments(a.attachments,b.attachments),mid:pending.every((v,i)=>v.videoId===null&&live.some(x=>x.id===v.blockId)&&!a.blocks.find(x=>x.id===v.blockId).content.src),num:new Set(live.map(x=>x.content.src)).size,optional:a.sections.filter(s=>!s.completion?.blockIds.length).map(x=>x.title),sameSec:same(a.sections,b.sections)}
+           const qa=structuredClone(prev)
+           const map=new Map()
+           for(const v of qa.blocks.filter(t=>t.plannedVideo)){
+           map.set(v.key,'qa-'+v.key);v.key='qa-'+v.key;v.plannedVideo='Homologação • '+v.plannedVideo
+           }
+           for(const s of qa.sections){
+           s.blockKeys=s.blockKeys.map(k=>map.get(k)??k)
+           if(s.completion)s.completion.blockIds=s.completion.blockIds.map(k=>map.get(k)??k)
+           }
+           const liveIds=live.map(x=>x.id)
+           const variant=liveIds.every(id=>pending.some(v=>v.blockId===id))?'original':'qa'
+           const effective=variant==='qa'?await preview(qa):old
+           const optional=structuredClone(effective.sections)
+           for(const s of [...optional]){
+           if(s.completion?.blockIds.length)continue
+           const t=optional.find(x=>x.completion?.blockIds.some(id=>liveIds.includes(id)))
+           if(t){t.blockIds.push(...s.blockIds);optional.splice(optional.indexOf(s),1)}
+           }
+           const retired=diff.blocks.filter(x=>x.action==='retire')
+           const stats={old:old.blocks.filter(x=>x.action!=='preserve').map(x=>x.action),oldsections:same(old.sections,a.sections),hasMaterial:a.blocks.some(x=>x.content.kind==='materials'),ret:retired.length,ok:retired.every(x=>pending.some(v=>v.blockId===x.id))&&diff.removedSections.length===retired.length&&!diff.removedExamples.length&&!diff.blocks.some(x=>x.action==='remove'),variant,matched:liveIds.every(id=>effective.blocks.some(x=>x.id===id&&['preserve','create'].includes(x.action))),pending:pending.every(v=>v.videoId===null&&!a.blocks.find(x=>x.id===v.blockId).content.src),same:same(optional,b.sections),sameIds:same(optional.map(s=>s.id),b.sections.map(s=>s.id)),pdf:slug==='pensar-tambem-se-treina'&&doc.lessonSlug.endsWith('-1')?a.attachments.map(x=>[x.sizeBytes,x.url.includes('242977b00aa3b5e7521f846ab474b0d554281cdfbf6836841e67f36af3e2b4ca')]):undefined}
            report.push(stats)
            }
            return report
@@ -344,7 +363,7 @@ jobs:
           for(const [slug,paths] of Object.entries(groups)){
            const stats={}
            for(let i=0;i<paths.length;i+=8){
-           const docs=paths.slice(i,i+8).map(x=>['anterior/',''].map(base=>withMaterials(read(base+x),slug.startsWith('matematica-')&&x.endsWith('/aula-1.manifesto.json'))))
+           const docs=paths.slice(i,i+8).map(x=>['anterior/',''].map(base=>withMaterials(read(base+x),slug.startsWith('matematica-')&&x.includes('/aulas/01-'))))
            const res=request(source,async(p,payload)=>run({...p,payload}),{slug,docs})
            for(const row of res){const k=JSON.stringify(row);stats[k]=(stats[k]??0)+1}
            }
