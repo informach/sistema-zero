@@ -1,0 +1,758 @@
+{
+  "versao": 1,
+  "cenario": "faisca-mat-atelie",
+  "marca": false,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 182,
+      "y": 96,
+      "escala": 1.16
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1740,
+      "y": 217,
+      "escala": 0.98
+    }
+  ],
+  "pecas": [
+    {
+      "id": "mesa",
+      "arte": "faisca-mat-mesa-atelie",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": "ela escolheu",
+      "ate": "olhe a ordem",
+      "entrada": "fixa",
+      "fundoIntegral": true,
+      "frente": true
+    },
+    {
+      "id": "escolha",
+      "arte": "faisca-mat-boite-contas",
+      "x": 525,
+      "y": 693,
+      "escala": 1,
+      "de": "ela escolheu",
+      "ate": "olhe a ordem",
+      "entrada": "fixa",
+      "frente": true
+    },
+    {
+      "id": "tabua",
+      "arte": "faisca-mat-bandeja-colar",
+      "x": 350,
+      "y": 261,
+      "escala": 1,
+      "de": "olhe a ordem",
+      "entrada": "fixa"
+    },
+    {
+      "id": "trio-0",
+      "arte": "faisca-mat-moldura-trio",
+      "x": 457,
+      "y": 382,
+      "escala": 1,
+      "de": {
+        "fala": "veja aqui",
+        "offset": 0.26,
+        "vez": 1
+      },
+      "ate": "é como o refrão",
+      "entrada": "crescer"
+    },
+    {
+      "id": "trio-1",
+      "arte": "faisca-mat-moldura-trio",
+      "x": 883,
+      "y": 382,
+      "escala": 1,
+      "de": {
+        "fala": "e aqui o mesmo",
+        "offset": 0.17,
+        "vez": 1
+      },
+      "ate": "é como o refrão",
+      "entrada": "crescer"
+    },
+    {
+      "id": "conta-0",
+      "arte": "faisca-mat-conta-rosa",
+      "x": 470,
+      "y": 418,
+      "escala": 1,
+      "de": {
+        "fala": "uma redonda mais",
+        "offset": 0.14,
+        "vez": 1
+      },
+      "entrada": "crescer"
+    },
+    {
+      "id": "conta-1",
+      "arte": "faisca-mat-conta-rosa",
+      "x": 612,
+      "y": 418,
+      "escala": 1,
+      "de": {
+        "fala": "mais uma redonda",
+        "offset": 0.19,
+        "vez": 1
+      },
+      "entrada": "crescer"
+    },
+    {
+      "id": "conta-2",
+      "arte": "faisca-mat-conta-azul",
+      "x": 754,
+      "y": 418,
+      "escala": 1,
+      "de": {
+        "fala": "e uma quadrada de",
+        "offset": 0.17,
+        "vez": 1
+      },
+      "entrada": "crescer"
+    },
+    {
+      "id": "conta-3",
+      "arte": "faisca-mat-conta-rosa",
+      "x": 896,
+      "y": 418,
+      "escala": 1,
+      "de": {
+        "fala": "redonda redonda quadrada",
+        "offset": 0.01,
+        "vez": 1
+      },
+      "entrada": "crescer"
+    },
+    {
+      "id": "conta-4",
+      "arte": "faisca-mat-conta-rosa",
+      "x": 1038,
+      "y": 418,
+      "escala": 1,
+      "de": {
+        "fala": "redonda quadrada que",
+        "offset": 0.01,
+        "vez": 1
+      },
+      "entrada": "crescer"
+    },
+    {
+      "id": "conta-5",
+      "arte": "faisca-mat-conta-azul",
+      "x": 1180,
+      "y": 418,
+      "escala": 1,
+      "de": {
+        "fala": "quadrada que pedacinho",
+        "offset": 0.01,
+        "vez": 1
+      },
+      "entrada": "crescer"
+    },
+    {
+      "id": "notas-a",
+      "arte": "faisca-mat-refrao",
+      "x": 365,
+      "y": 377,
+      "escala": 1,
+      "de": {
+        "fala": "você canta",
+        "offset": 0.06,
+        "vez": 1
+      },
+      "ate": "a debinha quer continuar",
+      "entrada": "crescer"
+    },
+    {
+      "id": "notas-b",
+      "arte": "faisca-mat-refrao",
+      "x": 1165,
+      "y": 377,
+      "escala": 1,
+      "de": {
+        "fala": "daqui a pouco",
+        "offset": 0.23,
+        "vez": 1
+      },
+      "ate": "a debinha quer continuar",
+      "entrada": "crescer"
+    },
+    {
+      "id": "qual",
+      "arte": "faisca-mat-incognita-colar",
+      "x": 1320,
+      "y": 414,
+      "escala": 1,
+      "de": {
+        "fala": "depois dessa última",
+        "offset": 0.08,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "uma redonda olhe",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "entrada": "crescer"
+    },
+    {
+      "id": "conta-6",
+      "arte": "faisca-mat-conta-rosa",
+      "x": 1322,
+      "y": 418,
+      "escala": 1,
+      "de": {
+        "fala": "uma redonda olhe",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "entrada": "crescer"
+    },
+    {
+      "id": "surpresa",
+      "arte": "faisca-mat-estrelinhas",
+      "x": 1292,
+      "y": 390,
+      "escala": 1,
+      "de": {
+        "fala": "uma redonda olhe",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": "olhe o começo",
+      "entrada": "crescer"
+    },
+    {
+      "id": "inicio-0",
+      "arte": "faisca-mat-foco-conta",
+      "x": 455,
+      "y": 404,
+      "escala": 1,
+      "de": "olhe o começo",
+      "ate": "agora passe",
+      "entrada": "crescer"
+    },
+    {
+      "id": "inicio-1",
+      "arte": "faisca-mat-foco-conta",
+      "x": 1307,
+      "y": 404,
+      "escala": 1,
+      "de": "ele começa",
+      "ate": "agora passe",
+      "entrada": "crescer"
+    },
+    {
+      "id": "grupo-fim",
+      "arte": "faisca-mat-moldura-trio",
+      "x": 457,
+      "y": 382,
+      "escala": 1,
+      "de": {
+        "fala": "esse é o pedacinho",
+        "offset": 0.21,
+        "vez": 1
+      },
+      "entrada": "crescer"
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.41,
+      "pose": "aceno",
+      "segundos": 1.43
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "ela escolheu",
+        "offset": 0.65,
+        "vez": 1
+      },
+      "pose": "aceno",
+      "segundos": 1.48
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "a parte que recomeça",
+        "offset": 0.53,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 2.18
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "é como o refrão",
+        "offset": 1.27,
+        "vez": 1
+      },
+      "pose": "comemorar",
+      "segundos": 1.42
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "a debinha quer continuar",
+        "offset": 0.48,
+        "vez": 1
+      },
+      "pose": "pensar",
+      "segundos": 1.02
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "na próxima parte",
+        "offset": 0.34,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.65
+    }
+  ],
+  "camera": [
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "ate": "ela escolheu",
+      "zoom": 2.04,
+      "centroX": 960,
+      "centroY": 310,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 778,
+          "dy": -44
+        },
+        {
+          "ids": ["debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "de": "ela escolheu",
+      "ate": "olhe a ordem",
+      "zoom": 1.11,
+      "centroX": 960,
+      "centroY": 530,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 441,
+          "dy": -39
+        },
+        {
+          "ids": ["debinha-crianca"],
+          "dx": -459,
+          "dy": -78
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "tabua",
+      "de": "olhe a ordem",
+      "ate": "de novo",
+      "zoom": 1.46,
+      "centroX": 960,
+      "centroY": 508,
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "tabua",
+      "de": "de novo",
+      "ate": "que pedacinho do colar",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 508,
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "tabua",
+      "de": "que pedacinho do colar",
+      "ate": {
+        "fala": "veja aqui",
+        "offset": 0.26,
+        "vez": 1
+      },
+      "zoom": 1.53,
+      "centroX": 960,
+      "centroY": 508,
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "tabua",
+      "de": {
+        "fala": "veja aqui",
+        "offset": 0.26,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e aqui o mesmo",
+        "offset": 0.17,
+        "vez": 1
+      },
+      "zoom": 1.52,
+      "centroX": 960,
+      "centroY": 491,
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "tabua",
+      "de": {
+        "fala": "e aqui o mesmo",
+        "offset": 0.17,
+        "vez": 1
+      },
+      "ate": "a parte que recomeça",
+      "zoom": 1.56,
+      "centroX": 960,
+      "centroY": 508,
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "de": "a parte que recomeça",
+      "ate": "é como o refrão",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "proximo",
+      "alvo": "debinha-crianca",
+      "de": "é como o refrão",
+      "ate": "a debinha quer continuar",
+      "zoom": 1.19,
+      "centroX": 960,
+      "centroY": 462,
+      "compor": [
+        {
+          "ids": ["debinha-crianca"],
+          "dx": -780,
+          "dy": -143
+        },
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        },
+        {
+          "ids": ["tabua", "conta-0", "conta-1", "conta-2", "conta-3", "conta-4", "conta-5"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "de": "a debinha quer continuar",
+      "ate": "depois dessa última",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "tabua",
+      "de": "depois dessa última",
+      "ate": {
+        "fala": "uma redonda olhe",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "zoom": 1.51,
+      "centroX": 960,
+      "centroY": 508,
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "tabua",
+      "de": {
+        "fala": "uma redonda olhe",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": "olhe o começo",
+      "zoom": 1.55,
+      "centroX": 960,
+      "centroY": 508,
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "tabua",
+      "de": "olhe o começo",
+      "ate": "agora passe",
+      "zoom": 1.55,
+      "centroX": 960,
+      "centroY": 508,
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "tabua",
+      "de": "agora passe",
+      "ate": {
+        "fala": "esse é o pedacinho",
+        "offset": 0.21,
+        "vez": 1
+      },
+      "zoom": 1.53,
+      "centroX": 960,
+      "centroY": 508,
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "tabua",
+      "de": {
+        "fala": "esse é o pedacinho",
+        "offset": 0.21,
+        "vez": 1
+      },
+      "ate": "na próxima parte",
+      "zoom": 1.54,
+      "centroX": 960,
+      "centroY": 508,
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "de": "na próxima parte",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [],
+      "entradaS": 0,
+      "saidaS": 0
+    }
+  ],
+  "som": {
+    "efeitos": [
+      {
+        "em": {
+          "fala": "uma redonda mais",
+          "offset": 0.31000000000000005,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.55
+      },
+      {
+        "em": {
+          "fala": "mais uma redonda",
+          "offset": 0.36,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.55
+      },
+      {
+        "em": {
+          "fala": "e uma quadrada de",
+          "offset": 0.34,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.55
+      },
+      {
+        "em": {
+          "fala": "redonda redonda quadrada",
+          "offset": 0.18000000000000002,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.55
+      },
+      {
+        "em": {
+          "fala": "redonda quadrada que",
+          "offset": 0.18000000000000002,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.55
+      },
+      {
+        "em": {
+          "fala": "quadrada que pedacinho",
+          "offset": 0.18000000000000002,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.55
+      },
+      {
+        "em": {
+          "fala": "uma redonda olhe",
+          "offset": 0.41000000000000003,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.55
+      },
+      {
+        "em": {
+          "fala": "veja aqui",
+          "offset": 0.26,
+          "vez": 1
+        },
+        "efeito": "sinal",
+        "volume": 0.31
+      },
+      {
+        "em": {
+          "fala": "e aqui o mesmo",
+          "offset": 0.17,
+          "vez": 1
+        },
+        "efeito": "sinal",
+        "volume": 0.31
+      },
+      {
+        "em": {
+          "fala": "você canta",
+          "offset": 0.13,
+          "vez": 1
+        },
+        "efeito": "motivo-tres-notas",
+        "volume": 0.58
+      },
+      {
+        "em": {
+          "fala": "daqui a pouco",
+          "offset": 0.23,
+          "vez": 1
+        },
+        "efeito": "motivo-tres-notas",
+        "volume": 0.58
+      },
+      {
+        "em": {
+          "fala": "esse é o pedacinho",
+          "offset": 0.21,
+          "vez": 1
+        },
+        "efeito": "sinal",
+        "volume": 0.36
+      }
+    ]
+  },
+  "situacoes": [
+    {
+      "acao": "Duas redondas e uma quadrada em cada trio",
+      "ilustracao": "trio-1"
+    },
+    {
+      "acao": "A nova redonda retoma o começo",
+      "ilustracao": "conta-6"
+    },
+    {
+      "acao": "O mesmo motivo musical volta",
+      "ilustracao": "notas-b"
+    }
+  ]
+}
