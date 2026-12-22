@@ -716,7 +716,7 @@ function drawRect(stage: HTMLElement, from: [number, number], to: [number, numbe
     clientY: from[1],
   })
   fireEvent.pointerMove(stage, { pointerId: 1, clientX: to[0], clientY: to[1] })
-  fireEvent.pointerUp(stage, { pointerId: 1 })
+  fireEvent.pointerUp(stage, { pointerId: 1, clientX: to[0], clientY: to[1] })
 }
 
 describe('UI vetorial (F5)', () => {
