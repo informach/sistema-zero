@@ -339,10 +339,14 @@ describe('formas, peças e o Mexer', () => {
     expect(desfazer().disabled).toBe(true)
   })
 
-  test.each([
+  const aulasComFormas: { allowTools: string[]; opcoes: string[] }[] = [
     { allowTools: ['line'], opcoes: ['Linha'] },
     { allowTools: ['select', 'ellipse'], opcoes: ['Bola', 'Coração', 'Nuvem'] },
-  ])('Formas respeita a curadoria da aula ($allowTools)', async ({ allowTools, opcoes }) => {
+  ]
+  test.each(aulasComFormas)('Formas respeita a curadoria da aula ($allowTools)', async ({
+    allowTools,
+    opcoes,
+  }) => {
     render(
       <PintaLesson
         initialAsset={desenho()}
