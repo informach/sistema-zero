@@ -443,9 +443,10 @@ dbTest(
       fetch(`${harness.endpoint}/internal/v1/revocations`, {
         method: 'POST',
         headers: { 'content-type': 'application/json', 'x-multiplayer-revocation-token': token },
+        // Pelo perfil de quem tem lugar (a sala é de uma publicação de outra conta neste ensaio).
         body: JSON.stringify({
-          accountId: host.actor.accountId,
-          profileIds: [],
+          accountId: null,
+          profileIds: [host.actor.subjectId],
           reason: 'account_status',
         }),
       })

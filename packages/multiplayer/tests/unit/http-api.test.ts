@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test'
+import { PROFILE_REVOCATION_PATH } from '@sistemazero/core/multiplayer/profile-revocation'
 import type { RoomService } from '../../src/application/rooms/room.service'
 import { RoomRefusal } from '../../src/domain/room-refusal'
 import { ROOMS_HTTP_ROUTES } from '../../src/infrastructure/colyseus/server'
@@ -379,6 +380,9 @@ describe('HTTP das salas', () => {
       ['/internal/v1/rooms/:roomId/recover', 'POST'],
       ['/internal/v1/rooms/:roomId/shutdown', 'POST'],
       ['/internal/v1/rooms/:roomId/remove', 'POST'],
+      // 5.5c: o aviso imediato e o repasse ao nó dono.
+      [PROFILE_REVOCATION_PATH, 'POST'],
+      ['/internal/v1/rooms/:roomId/recheck', 'POST'],
     ]
     expect([...ROOMS_HTTP_ROUTES].sort()).toEqual(expected.sort())
   })
