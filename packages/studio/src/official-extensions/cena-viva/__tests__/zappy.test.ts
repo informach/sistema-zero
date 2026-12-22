@@ -52,6 +52,13 @@ describe('o Zappy da criação nova (16/12/2026)', () => {
     const ids = [...sheet.matchAll(/id="([^"]+)"/g)].map((match) => match[1])
     expect(ids.length).toBeGreaterThan(0)
     expect(new Set(ids).size).toBe(ids.length)
+    for (const pose of CENA_ZAPPY_POSES) {
+      const body = pose.slice(pose.indexOf('>') + 1, -'</svg>'.length)
+      expect(sheet).toContain(body)
+      const refs = [...pose.matchAll(/url\(#([^)]+)\)/g)]
+      expect(refs.length).toBeGreaterThan(0)
+      for (const [, id] of refs) expect(pose).toContain(`id="${id}"`)
+    }
     expect(CENA_ZAPPY_POSES[0]).not.toBe(CENA_ZAPPY_POSES[1])
     expect(sanitizeProjectAssets([asset])).toEqual([asset])
   })
