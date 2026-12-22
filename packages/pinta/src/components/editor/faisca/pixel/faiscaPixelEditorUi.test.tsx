@@ -24,7 +24,7 @@ import {
 import type { VisionarioWork } from '@sistemazero/core/creations/visionario-work'
 import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
 import { PINTA_PIXEL_TOOL_NAMES } from '@sistemazero/core/creator-tools/tool-names'
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { COPY } from '../../../../core/copy'
 import { savePixelVersion } from '../../../../core/pixelVersions'
 import {
@@ -103,7 +103,11 @@ function abrir(asset: PintaAsset, band: Faixa, adapter: Partial<PintaHostAdapter
 }
 
 const casca = () => document.querySelector('[data-pin-pixel]')
-const esperarCasca = () => waitFor(() => expect(casca() !== null).toBe(true))
+const esperarCasca = async () => {
+  await waitFor(() => expect(casca() !== null).toBe(true))
+  // O teclado e a sessão da ferramenta são ligados depois de montar a casca.
+  await act(async () => {})
+}
 const esperarComum = () =>
   waitFor(() =>
     expect(screen.queryByRole('toolbar', { name: COPY.a11y.tools }) !== null).toBe(true),
