@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-12-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 12-medidas.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Menos palco, mais fita\n\nFala integral e direção visual no roteiro 12-medidas.roteiro.md, Parte 1."
     },
     {
       "key": "video-12-ideia-1",
-      "plannedVideo": "Título: Por dentro e pela borda\n\nFala integral e direção visual no roteiro 12-medidas.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-12-ideia-2",
-      "plannedVideo": "Título: Tirar uma peça muda o quê?\n\nFala integral e direção visual no roteiro 12-medidas.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-12-ideia-3",
-      "plannedVideo": "Título: Contorno e cobertura\n\nFala integral e direção visual no roteiro 12-medidas.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-12-ideia-4",
-      "plannedVideo": "Título: Compor e recortar áreas\n\nFala integral e direção visual no roteiro 12-medidas.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-12-ideia-5",
-      "plannedVideo": "Título: Medidas em representações\n\nFala integral e direção visual no roteiro 12-medidas.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Dividir ou completar\n\nFala integral e direção visual no roteiro 12-medidas.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: de um retângulo 5 por 7, tira-se um 3 por 2. Área total, menos o pedaço.",
+              "rever": "No vídeo: a área é a área toda menos o pedaço que saiu. Área e contorno são perguntas diferentes.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -123,7 +107,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: área total, menos a área do pedaço que saiu.",
+              "rever": "No vídeo: completar o retângulo e tirar o pedaço dá o mesmo que dividir a figura em dois retângulos.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -200,14 +184,14 @@
     },
     {
       "key": "video-12-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 12-medidas.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Olho no raciocínio: a borda que muda de lugar\n\nFala integral e direção visual no roteiro 12-medidas.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar área e perímetro são perguntas diferentes, conferindo condições e resultado.",
+      "title": "Menos palco, mais fita",
+      "objective": "Calcular a área de uma figura tirando da área toda o pedaço que saiu, comparar com a divisão em retângulos e distinguir o que acontece com a área e com o contorno.",
       "intent": "explanation",
       "blockKeys": ["video-12-ideia"],
       "workspaceKey": null,
@@ -220,8 +204,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Por dentro e pela borda",
-      "objective": "Explicar e aplicar área e perímetro são perguntas diferentes, conferindo condições e resultado.",
+      "title": "Dividir ou completar",
+      "objective": "Calcular a área de uma figura tirando da área toda o pedaço que saiu, comparar com a divisão em retângulos e distinguir o que acontece com a área e com o contorno.",
       "intent": "explanation",
       "blockKeys": ["video-12-ideia-1"],
       "workspaceKey": null,
@@ -233,65 +217,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Tirar uma peça muda o quê?",
-      "objective": "Explicar e aplicar área e perímetro são perguntas diferentes, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-12-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-12-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Contorno e cobertura",
-      "objective": "Explicar e aplicar área e perímetro são perguntas diferentes, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-12-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-12-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Compor e recortar áreas",
-      "objective": "Explicar e aplicar área e perímetro são perguntas diferentes, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-12-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-12-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Medidas em representações",
-      "objective": "Explicar e aplicar área e perímetro são perguntas diferentes, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-12-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-12-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar área e perímetro são perguntas diferentes, conferindo condições e resultado.",
+      "objective": "Calcular a área de uma figura tirando da área toda o pedaço que saiu, comparar com a divisão em retângulos e distinguir o que acontece com a área e com o contorno.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -304,8 +232,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar área e perímetro são perguntas diferentes, conferindo condições e resultado.",
+      "title": "Olho no raciocínio: a borda que muda de lugar",
+      "objective": "Calcular a área de uma figura tirando da área toda o pedaço que saiu, comparar com a divisão em retângulos e distinguir o que acontece com a área e com o contorno.",
       "intent": "explanation",
       "blockKeys": ["video-12-conferir"],
       "workspaceKey": null,
@@ -317,5 +245,11 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": [
+    "verificacao",
+    "video-12-ideia-2",
+    "video-12-ideia-3",
+    "video-12-ideia-4",
+    "video-12-ideia-5"
+  ]
 }

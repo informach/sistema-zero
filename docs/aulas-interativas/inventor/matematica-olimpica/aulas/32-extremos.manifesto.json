@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-32-ideia",
-      "plannedVideo": "Título: Como saber que não existe uma escolha melhor\n\nFala integral e direção visual no roteiro 32-extremos.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Quando a lista está completa\n\nFala integral e direção visual no roteiro 32-extremos.roteiro.md, Parte 1."
     },
     {
       "key": "video-32-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 32-extremos.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Dois testes ou a lista toda\n\nFala integral e direção visual no roteiro 32-extremos.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: com 12 quadradinhos, 1 × 12, 2 × 6 e 3 × 4. Contornos 26, 16 e 14.",
+              "rever": "No vídeo: liste em ordem, linha por linha, até os retângulos começarem a se repetir virados.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -101,7 +101,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: liste todos os pares de lados. Como todos foram vistos, 14 é o menor.",
+              "rever": "No vídeo: só a lista completa prova que não existe escolha melhor.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -209,8 +209,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Como saber que não existe uma escolha melhor",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Quando a lista está completa",
+      "objective": "Listar em ordem todos os retângulos que se formam com uma quantidade de quadradinhos, saber quando a lista está completa e escolher o de menor contorno com a certeza de não ter esquecido nenhum.",
       "intent": "explanation",
       "blockKeys": ["video-32-ideia"],
       "workspaceKey": null,
@@ -223,8 +223,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Dois testes ou a lista toda",
+      "objective": "Listar em ordem todos os retângulos que se formam com uma quantidade de quadradinhos, saber quando a lista está completa e escolher o de menor contorno com a certeza de não ter esquecido nenhum.",
       "intent": "explanation",
       "blockKeys": ["video-32-aplicar"],
       "workspaceKey": null,
@@ -238,7 +238,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Listar em ordem todos os retângulos que se formam com uma quantidade de quadradinhos, saber quando a lista está completa e escolher o de menor contorno com a certeza de não ter esquecido nenhum.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

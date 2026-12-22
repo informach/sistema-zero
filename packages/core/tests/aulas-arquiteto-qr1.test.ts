@@ -6,6 +6,7 @@ import { evaluateFaiscaGame } from '../src/activity-games/evaluate'
 import type { AulaFaiscaMomento } from '../src/activity-games/explorador/aulas-tipos'
 import { K_REVISAO_PEDIDO } from '../src/activity-games/explorador/kit-aulas'
 import { QR1_AULAS } from '../src/activity-games/explorador/qr1-aulas'
+import { REVER_ANTES_DO_INVENTOR_FLAT2D } from '../src/activity-games/explorador/rever-antes-do-inventor'
 import {
   type ActivityFaiscaGameState,
   createFaiscaGameState,
@@ -939,7 +940,9 @@ describe('aulas do Arquiteto, grupo qr1 (A01–A09, A11, A12)', () => {
       if (!base) throw new Error(`Sem base: ${dados.inventor}`)
       expect(item.prompt).toBe(base.prompt)
       expect(item.hints).toEqual(base.hints)
-      expect(item.rever).toBe(base.rever)
+      // O "No vídeo:" é o do Inventor de antes da revisão flat 2D do Inventor (22/12/2026), que passou
+      // a citar os próprios vídeos: o Arquiteto continua com o texto de antes.
+      expect(item.rever).toBe(REVER_ANTES_DO_INVENTOR_FLAT2D[dados.inventor]?.[m - 1] as never)
       expect(item.rever.startsWith('No vídeo:')).toBe(true)
       const { porque: _c, tema: _t, revisao: _r, ...configBase } = base.config as Patch
       const { porque: _s, revisao: _rs, ...solucaoBase } = base.solution as Patch

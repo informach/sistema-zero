@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-2-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 02-fracoes.roteiro.md, Parte 1."
+      "plannedVideo": "Título: O que sobrou vira o novo inteiro\n\nFala integral e direção visual no roteiro 02-fracoes.roteiro.md, Parte 1."
     },
     {
       "key": "video-2-ideia-1",
-      "plannedVideo": "Título: O tamanho de uma parte\n\nFala integral e direção visual no roteiro 02-fracoes.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-2-ideia-2",
-      "plannedVideo": "Título: Inteiros diferentes\n\nFala integral e direção visual no roteiro 02-fracoes.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-2-ideia-3",
-      "plannedVideo": "Título: Quatro jeitos de mostrar uma ideia\n\nFala integral e direção visual no roteiro 02-fracoes.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-2-ideia-4",
-      "plannedVideo": "Título: Frações em relações\n\nFala integral e direção visual no roteiro 02-fracoes.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-2-ideia-5",
-      "plannedVideo": "Título: Frações em várias etapas\n\nFala integral e direção visual no roteiro 02-fracoes.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Se o começo dobra\n\nFala integral e direção visual no roteiro 02-fracoes.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: após usar metade, restam 6. Um terço dessas é 2; sobram 4.",
+              "rever": "No vídeo: depois do primeiro passo, o que sobrou vira o novo inteiro.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -149,7 +133,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: marque qual é o todo antes e depois de cada ação.",
+              "rever": "No vídeo: em cada passo, diga qual é o inteiro.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -230,14 +214,14 @@
     },
     {
       "key": "video-2-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 02-fracoes.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Olho no raciocínio: o terço de quê?\n\nFala integral e direção visual no roteiro 02-fracoes.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar frações com um inteiro de referência, conferindo condições e resultado.",
+      "title": "O que sobrou vira o novo inteiro",
+      "objective": "Tirar frações seguidas de uma quantidade dizendo qual é o inteiro em cada passo, e prever o que acontece com o resultado quando a quantidade do começo dobra.",
       "intent": "explanation",
       "blockKeys": ["video-2-ideia"],
       "workspaceKey": null,
@@ -250,8 +234,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "O tamanho de uma parte",
-      "objective": "Explicar e aplicar frações com um inteiro de referência, conferindo condições e resultado.",
+      "title": "Se o começo dobra",
+      "objective": "Tirar frações seguidas de uma quantidade dizendo qual é o inteiro em cada passo, e prever o que acontece com o resultado quando a quantidade do começo dobra.",
       "intent": "explanation",
       "blockKeys": ["video-2-ideia-1"],
       "workspaceKey": null,
@@ -263,65 +247,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Inteiros diferentes",
-      "objective": "Explicar e aplicar frações com um inteiro de referência, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-2-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-2-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Quatro jeitos de mostrar uma ideia",
-      "objective": "Explicar e aplicar frações com um inteiro de referência, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-2-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-2-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Frações em relações",
-      "objective": "Explicar e aplicar frações com um inteiro de referência, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-2-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-2-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Frações em várias etapas",
-      "objective": "Explicar e aplicar frações com um inteiro de referência, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-2-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-2-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar frações com um inteiro de referência, conferindo condições e resultado.",
+      "objective": "Tirar frações seguidas de uma quantidade dizendo qual é o inteiro em cada passo, e prever o que acontece com o resultado quando a quantidade do começo dobra.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -334,8 +262,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar frações com um inteiro de referência, conferindo condições e resultado.",
+      "title": "Olho no raciocínio: o terço de quê?",
+      "objective": "Tirar frações seguidas de uma quantidade dizendo qual é o inteiro em cada passo, e prever o que acontece com o resultado quando a quantidade do começo dobra.",
       "intent": "explanation",
       "blockKeys": ["video-2-conferir"],
       "workspaceKey": null,
@@ -347,5 +275,11 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": [
+    "verificacao",
+    "video-2-ideia-2",
+    "video-2-ideia-3",
+    "video-2-ideia-4",
+    "video-2-ideia-5"
+  ]
 }

@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-21-ideia",
-      "plannedVideo": "Título: Sinais, frações e operações com significado\n\nFala integral e direção visual no roteiro 21-inteiros-racionais.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Duas condições ao mesmo tempo\n\nFala integral e direção visual no roteiro 21-inteiros-racionais.roteiro.md, Parte 1."
     },
     {
       "key": "video-21-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 21-inteiros-racionais.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Tabela de tentativas ou barras\n\nFala integral e direção visual no roteiro 21-inteiros-racionais.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: somando as equações, duas vezes o maior é 12; o maior é 6.",
+              "rever": "No vídeo: tire a diferença primeiro, e as duas barras ficam iguais.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -130,7 +130,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: tire a diferença, reparta e devolva o pedaço ao maior.",
+              "rever": "No vídeo: depois de repartir, devolva a diferença ao maior. Confira as duas condições.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -234,8 +234,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Sinais, frações e operações com significado",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Duas condições ao mesmo tempo",
+      "objective": "Achar dois números conhecendo a soma e a diferença: tirar a diferença, repartir o que sobra e devolver a diferença ao maior, conferindo as duas condições.",
       "intent": "explanation",
       "blockKeys": ["video-21-ideia"],
       "workspaceKey": null,
@@ -248,8 +248,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Tabela de tentativas ou barras",
+      "objective": "Achar dois números conhecendo a soma e a diferença: tirar a diferença, repartir o que sobra e devolver a diferença ao maior, conferindo as duas condições.",
       "intent": "explanation",
       "blockKeys": ["video-21-aplicar"],
       "workspaceKey": null,
@@ -263,7 +263,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Achar dois números conhecendo a soma e a diferença: tirar a diferença, repartir o que sobra e devolver a diferença ao maior, conferindo as duas condições.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

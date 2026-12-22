@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-3-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 03-porcentagem.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Dez por cento de quê?\n\nFala integral e direção visual no roteiro 03-porcentagem.roteiro.md, Parte 1."
     },
     {
       "key": "video-3-ideia-1",
-      "plannedVideo": "Título: Cem partes, uma referência\n\nFala integral e direção visual no roteiro 03-porcentagem.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-3-ideia-2",
-      "plannedVideo": "Título: Quando a base muda\n\nFala integral e direção visual no roteiro 03-porcentagem.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-3-ideia-3",
-      "plannedVideo": "Título: A base da porcentagem\n\nFala integral e direção visual no roteiro 03-porcentagem.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-3-ideia-4",
-      "plannedVideo": "Título: Mudanças percentuais\n\nFala integral e direção visual no roteiro 03-porcentagem.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-3-ideia-5",
-      "plannedVideo": "Título: Porcentagens de trás para frente\n\nFala integral e direção visual no roteiro 03-porcentagem.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Passo a passo ou pela barra\n\nFala integral e direção visual no roteiro 03-porcentagem.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: 200 vezes 1,2 vezes 0,75 é igual a 180.",
+              "rever": "No vídeo: depois do aumento, a base passou a ser o valor novo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -130,7 +114,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: em mudanças sucessivas, a segunda taxa usa o novo valor.",
+              "rever": "No vídeo: cada passo pega uma porcentagem do que existe naquele momento.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -212,14 +196,14 @@
     },
     {
       "key": "video-3-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 03-porcentagem.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Olho no raciocínio: desconto em cima de desconto\n\nFala integral e direção visual no roteiro 03-porcentagem.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar a porcentagem precisa de uma base, conferindo condições e resultado.",
+      "title": "Dez por cento de quê?",
+      "objective": "Calcular um aumento seguido de um desconto com a barra de colunas de dez por cento, refazendo a base depois de cada mudança, e explicar por que o valor não volta ao de antes.",
       "intent": "explanation",
       "blockKeys": ["video-3-ideia"],
       "workspaceKey": null,
@@ -232,8 +216,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Cem partes, uma referência",
-      "objective": "Explicar e aplicar a porcentagem precisa de uma base, conferindo condições e resultado.",
+      "title": "Passo a passo ou pela barra",
+      "objective": "Calcular um aumento seguido de um desconto com a barra de colunas de dez por cento, refazendo a base depois de cada mudança, e explicar por que o valor não volta ao de antes.",
       "intent": "explanation",
       "blockKeys": ["video-3-ideia-1"],
       "workspaceKey": null,
@@ -245,65 +229,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Quando a base muda",
-      "objective": "Explicar e aplicar a porcentagem precisa de uma base, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-3-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-3-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "A base da porcentagem",
-      "objective": "Explicar e aplicar a porcentagem precisa de uma base, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-3-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-3-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Mudanças percentuais",
-      "objective": "Explicar e aplicar a porcentagem precisa de uma base, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-3-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-3-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Porcentagens de trás para frente",
-      "objective": "Explicar e aplicar a porcentagem precisa de uma base, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-3-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-3-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar a porcentagem precisa de uma base, conferindo condições e resultado.",
+      "objective": "Calcular um aumento seguido de um desconto com a barra de colunas de dez por cento, refazendo a base depois de cada mudança, e explicar por que o valor não volta ao de antes.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -316,8 +244,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar a porcentagem precisa de uma base, conferindo condições e resultado.",
+      "title": "Olho no raciocínio: desconto em cima de desconto",
+      "objective": "Calcular um aumento seguido de um desconto com a barra de colunas de dez por cento, refazendo a base depois de cada mudança, e explicar por que o valor não volta ao de antes.",
       "intent": "explanation",
       "blockKeys": ["video-3-conferir"],
       "workspaceKey": null,
@@ -329,5 +257,11 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": [
+    "verificacao",
+    "video-3-ideia-2",
+    "video-3-ideia-3",
+    "video-3-ideia-4",
+    "video-3-ideia-5"
+  ]
 }

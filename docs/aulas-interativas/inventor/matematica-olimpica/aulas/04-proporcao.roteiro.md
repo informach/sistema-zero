@@ -1,14 +1,14 @@
 # Aula 4 · Razões, proporcionalidade e situações que não são proporcionais
 
-**Objetivo observável:** Explicar e aplicar razões, proporcionalidade e situações que não são proporcionais, conferindo condições e resultado.
+**Objetivo observável:** Ler uma escala como o valor de cada centímetro do mapa, passar centímetros a metros conferindo a ordem de grandeza e prever o que acontece com a distância real quando a escala muda.
 
 **Pré-requisitos e apoio:** Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade. Exemplos numéricos antes da generalização. Diagrama, tabela e expressão conectados explicitamente. Planejar em etapas.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-04.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão Inventor (11 e 12 anos) do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; todo jovem ilustrado é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
 
-**Evolução dos personagens:** usar Dedé e Debinha em transição ou versão adolescente adequada a esta faixa. Preservar a fisionomia reconhecível dos originais; amadurecer proporções, postura, expressão e figurino. Conferir lado a lado com as referências oficiais antes de aprovar a arte.
+**Pausas:** cada `[short pause]` depois de uma pergunta, de uma aposta ou de um pedido de explicação é a vez de quem assiste. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -16,106 +16,57 @@
 
 **Modelo:** Relacionar caso pequeno, diagrama ou tabela e símbolo. Explicar o que permanece e o que muda em cada registro.
 
-**Participacao:** Registrar previsão e testar uma mudança por vez. Separar resultado observado e interpretação; oferecer modelo de registro.
+**Participação:** Registrar previsão e testar uma mudança por vez. Separar resultado observado e interpretação; oferecer modelo de registro.
 
 **Retirada:** Pedir alteração de um exemplo e discussão do limite da hipótese. Oferecer pistas por necessidade, sem pressupor autonomia por idade.
 
-**Evidencia:** Justificativa curta com condições claras e aplicação em outro caso. Vários testes favoráveis não bastam para provar afirmação universal.
+**Evidência:** Justificativa curta com condições claras e aplicação em outro caso. Vários testes favoráveis não bastam para provar afirmação universal.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · A ideia que organiza a solução
+## Parte 1 · Um centímetro no mapa
 
 **Clipe:** `video-4-ideia`
 
-**Na tela:** No "Uma razão compara grandezas em uma ordem definida", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "A Debinha vai correr uma prova de orientação no parque, com mapa e pontos de controle.", entrada do parque; Debinha de roupa de time diante da placa grande do mapa, com os pontos de controle numerados. Helena à esquerda. No "No mapa, da largada até o primeiro ponto, a régua mede quatro centímetros, e no canto está escrito: escala um para cinco mil.", o mapa de frente; a régua de escola encosta no trecho entre a largada e o ponto 1, com o zero no começo: 4 cm; no canto, “1 : 5000” com contorno. No "Aposte antes de calcular: esse trecho tem mais ou menos que um quilômetro?", pausa de 3 s: nada se mexe; a área Hipótese do quadro de investigação, ao lado do mapa, pulsa. No "Um para cinco mil quer dizer que cada centímetro do mapa vale cinco mil centímetros de verdade: o segundo número da escala diz quanto vale cada centímetro.", ao lado do mapa, 1 cm no mapa → 5000 cm de verdade, com o 1 e o 5000 ligados por uma seta. No "São quatro centímetros, então o trecho tem quatro vezes cinco mil: vinte mil centímetros.", os 4 cm da régua acendem um a um, cada um com 5000 em cima; embaixo, 4 × 5000 = 20000 cm. No "Ninguém mede um parque em centímetros.", 20000 cm se transforma em 200 m; o rótulo “100 cm = 1 m” aparece ao lado. No "Duzentos metros é pouco mais que duas voltas numa quadra de futebol de salão: faz sentido para o primeiro ponto.", desenho de 2 a 3 s no mesmo traço: uma quadra de futebol de salão vista de cima, com uma pessoa dando duas voltas e um pouco mais. No "Mostre com os dedos o tamanho de um centímetro e diga quantos metros ele vale nesse mapa.", pausa de 3 s: volta ao mapa com a régua sobre o trecho, parada.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Uma razão compara grandezas em uma ordem definida. Três peças azuis para duas verdes não é a mesma razão que duas para três. Em uma proporcionalidade direta, multiplicar uma grandeza por um fator multiplica a outra pelo mesmo fator. Em uma inversa, o produto fica constante, sob condições mantidas. Dobrar o número de torneiras só reduz o tempo pela metade se vazões forem iguais e simultâneas, sem outras limitações. Comece por uma tabela e verifique que relação permanece, em vez de montar regra de três automaticamente. Escalas comparam comprimentos correspondentes; áreas e volumes mudam pelo quadrado e pelo cubo do fator linear. Velocidade e densidade são razões com unidades próprias. Confira também se existe uma parcela fixa, que pode impedir a proporcionalidade.
+[upbeat, welcoming voice] A Debinha vai correr uma prova de orientação no parque, com mapa e pontos de controle. [engaging, energetic, conversational voice] No mapa, da largada até o primeiro ponto, a régua mede quatro centímetros, e no canto está escrito: escala um para cinco mil. [curious] Aposte antes de calcular: esse trecho tem mais ou menos que um quilômetro? [short pause] [confident, clear, unhurried voice] Um para cinco mil quer dizer que cada centímetro do mapa vale cinco mil centímetros de verdade: o segundo número da escala diz quanto vale cada centímetro. São quatro centímetros, então o trecho tem quatro vezes cinco mil: vinte mil centímetros. Ninguém mede um parque em centímetros. Cem centímetros fazem um metro, então vinte mil centímetros são duzentos metros. [pleased, lively voice] Duzentos metros é pouco mais que duas voltas numa quadra de futebol de salão: faz sentido para o primeiro ponto. Conferir a ordem de grandeza evita um resultado absurdo. [upbeat, encouraging voice] Mostre com os dedos o tamanho de um centímetro e diga quantos metros ele vale nesse mapa. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Razões que comparam
+## Parte 2 · Quando a escala muda
 
 **Clipe:** `video-4-ideia-1`
 
-**Na tela:** No "Vamos começar por um caso concreto e dar significado a cada símbolo usado", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Para cada 5 peças claras há 3 escuras. Se há 10 claras, quantas escuras mantêm a razão? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Mantenha as grandezas e a unidade identificadas ao comparar a razão.].
+**Na tela:** No "No mapa da fase que o Dedé desenhou, cada centímetro valia dez metros do jogo, e um corredor de cinco centímetros tinha cinquenta metros.", quarto do Dedé; no notebook, o mapa da fase com um corredor marcado e o rótulo 1 cm = 10 m; Debinha sentada ao lado. Helena à esquerda. No "Depois, ele resolveu que o mundo do jogo seria maior: sem redesenhar o mapa, cada centímetro passou a valer trinta metros.", o rótulo do mapa troca para 1 cm = 30 m; o corredor continua com os mesmos 5 cm na régua. No "E de verdade, dentro do jogo?", pausa de 3 s: nada se mexe. No "A Debinha refez a conta: cinco vezes trinta, cento e cinquenta metros.", na metade esquerda, a folha de contas da Debinha: 5 × 30 = 150 m. No "O Dedé pensou na escala: cada centímetro passou a valer o triplo, então o corredor também triplicou.", na metade direita, o corredor de 50 m e, embaixo, três corredores de 50 m enfileirados, na mesma escala, somando 150. No "É a proporcionalidade: quando o valor de cada centímetro muda, a distância de verdade muda na mesma proporção.", as duas estratégias com 150 m acesos ao mesmo tempo. No "É como o zoom do mapa no celular: quando você afasta o zoom, o mesmo centímetro da tela passa a mostrar muito mais rua.", desenho de 2 a 3 s no mesmo traço: um celular com um mapa; o zoom se afasta e, no mesmo pedaço da tela, aparecem mais quarteirões. No "Mas nem tudo é proporcional.", Helena de volta; ao lado dela, um gráfico simples de altura por idade que sobe e depois quase para. No "Agora é a sua vez.", fusão para o palco do jogo da aula 4; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Medir no mapa”, “Cada cm vale 2000”, “Passar a metros”. No "Antes de medir, aposte: três centímetros nesse mapa dão mais ou menos que cem metros na rua?", pausa de 3 s: visual do jogo: o mapa com o segmento, a régua fora dele e a escala 1 : 2000 no canto; nada é medido.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Vamos começar por um caso concreto e dar significado a cada símbolo usado. Mantenha as grandezas e a unidade identificadas ao comparar a razão. Para cada 5 peças claras há 3 escuras. Se há 10 claras, quantas escuras mantêm a razão? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Dobrar uma quantidade exige dobrar a outra para conservar a razão. Relacione o resultado ao desenho ou à tabela antes de generalizar. Compare outro caso: Em uma turma há 12 meninas e 18 meninos. Qual é a razão entre o número de meninas e o de meninos, na forma mais simples? Pause para tentar. Ao continuar, confira: 12 : 18 dividido por 6 nos dois termos dá 2 : 3.
+[upbeat, welcoming voice] No mapa da fase que o Dedé desenhou, cada centímetro valia dez metros do jogo, e um corredor de cinco centímetros tinha cinquenta metros. [engaging, energetic, conversational voice] Depois, ele resolveu que o mundo do jogo seria maior: sem redesenhar o mapa, cada centímetro passou a valer trinta metros. [curious] O corredor continua com cinco centímetros no mapa. E de verdade, dentro do jogo? [short pause] [engaging, energetic, conversational voice] A Debinha refez a conta: cinco vezes trinta, cento e cinquenta metros. O Dedé pensou na escala: cada centímetro passou a valer o triplo, então o corredor também triplicou. [pleased, lively voice] É a proporcionalidade: quando o valor de cada centímetro muda, a distância de verdade muda na mesma proporção. [engaging, energetic, conversational voice] É como o zoom do mapa no celular: quando você afasta o zoom, o mesmo centímetro da tela passa a mostrar muito mais rua. [thoughtful] Mas nem tudo é proporcional. A idade e a altura, por exemplo: com o dobro da idade, ninguém fica com o dobro da altura. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: medir no mapa, lembrar que cada centímetro vale dois mil e passar a metros. [curious] O mapa tem escala um para dois mil. Antes de medir, aposte: três centímetros nesse mapa dão mais ou menos que cem metros na rua? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Parte 3 · Grandezas que caminham juntas
+## Faça você
 
-**Clipe:** `video-4-ideia-2`
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e terminam no “Por quê?”, a escolha da razão certa entre três cartões. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
-**Na tela:** No "Formule uma previsão para este segundo caso e registre por que a espera", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Para cada 6 peças claras há 4 escuras. Se há 12 claras, quantas escuras mantêm a razão? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Mantenha as grandezas e a unidade identificadas ao comparar a razão.].
+1. **Como no vídeo:** Escala 1 : 2000. Leve a régua até o começo do segmento, ou toque nela. Rever: “No vídeo: o segundo número da escala diz quanto vale cada centímetro. Cem centímetros fazem um metro.”
+2. **Agora outro caso:** Agora a escala é 1 : 4000. Meça o segmento com a régua. Rever: “No vídeo: quando o valor de cada centímetro muda, a distância de verdade muda na mesma proporção.”
 
-**Fala para ElevenLabs:**
+**Verificação da apostila:** Um mapa tem escala 1:4000. Um segmento de 3 cm representa quantos metros? Referência para quem acompanha: 3×4000 cm=12000 cm=120 m.
 
-```text
-[engaging, energetic, conversational voice] Formule uma previsão para este segundo caso e registre por que a espera. Mantenha as grandezas e a unidade identificadas ao comparar a razão. Para cada 6 peças claras há 4 escuras. Se há 12 claras, quantas escuras mantêm a razão? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Dobrar uma quantidade exige dobrar a outra para conservar a razão. Compare previsão e resultado. Separe o que observou da explicação que propôs. Compare outro caso: 5 cadernos iguais custam R$ 40. Quanto custam 8 desses cadernos, em reais? Pause para tentar. Ao continuar, confira: Cada caderno custa 40 dividido por 5 é igual a 8 reais; 8 vezes 8 é igual a 64.
-```
+**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
 
-## Parte 4 · Escala, velocidade e densidade
-
-**Clipe:** `video-4-ideia-3`
-
-**Na tela:** No "Acompanhe a mesma relação numa representação diferente", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Um mapa tem escala 1:2000. Um segmento de 3 cm representa quantos metros? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Mantenha as grandezas e a unidade identificadas ao comparar a razão.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Acompanhe a mesma relação numa representação diferente. Mantenha as grandezas e a unidade identificadas ao comparar a razão. Um mapa tem escala 1:2000. Um segmento de 3 cm representa quantos metros? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 3 vezes 2000 cm é igual a 6000 cm é igual a 60 m. Indique o que cada parte do registro representa e onde as duas leituras concordam. Compare outro caso: Um ciclista percorre 36 km em 2 horas. Qual é a velocidade média dele, em km/h? Pause para tentar. Ao continuar, confira: 36 dividido por 2 é igual a 18 km/h.
-```
-
-## Parte 5 · Quando uma cresce e a outra diminui
-
-**Clipe:** `video-4-ideia-4`
-
-**Na tela:** No "Teste uma mudança por vez e observe quais condições continuam necessárias", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Um mapa tem escala 1:3000. Um segmento de 3 cm representa quantos metros? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Mantenha as grandezas e a unidade identificadas ao comparar a razão.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Teste uma mudança por vez e observe quais condições continuam necessárias. Mantenha as grandezas e a unidade identificadas ao comparar a razão. Um mapa tem escala 1:3000. Um segmento de 3 cm representa quantos metros? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 3 vezes 3000 cm é igual a 9000 cm é igual a 90 m. Um caso favorável pode apoiar uma hipótese, mas sozinho não prova que ela vale sempre. Compare outro caso: 4 pedreiros levantam um muro em 12 dias. Com o mesmo ritmo, 6 pedreiros levariam quantos dias? Pause para tentar. Ao continuar, confira: 4 vezes 12 é igual a 48 dias de trabalho de um pedreiro; 48 dividido por 6 é igual a 8 dias.
-```
-
-## Parte 6 · Proporções encadeadas
-
-**Clipe:** `video-4-ideia-5`
-
-**Na tela:** No "Agora a tarefa pede explicar ou justificar", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma figura é ampliada com todos os comprimentos dobrados. Um colega diz que a área também dobra. Mostre se isso é correto e explique. Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Mantenha as grandezas e a unidade identificadas ao comparar a razão.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Agora a tarefa pede explicar ou justificar. Prepare um argumento antes de conferir. Mantenha as grandezas e a unidade identificadas ao comparar a razão. Uma figura é ampliada com todos os comprimentos dobrados. Um colega diz que a área também dobra. Mostre se isso é correto e explique. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Não: a área quadruplica. Um retângulo de lados x,y passa a 2x,2y e sua área vira 4xy; a decomposição em unidades quadradas mostra o mesmo fator. Confira se o argumento atende a todos os casos declarados. Uma fala ou um esquema pode preparar a escrita. Compare outro caso: R$ 350 serão divididos entre duas pessoas na razão 2 : 5. Quanto recebe quem tem a parte maior? Pause para tentar. Ao continuar, confira: São 7 partes; 350 dividido por 7 é igual a 50; a parte maior tem 5 vezes 50 é igual a 250.
-```
-
-## Parte 7 · Uma escolha sua
+## Parte 3 · Olho no raciocínio: um quarto do tamanho de uma piscina
 
 **Clipe:** `video-4-conferir`
 
-**Na tela:** No "Usar regra de três sem verificar o modelo ou aplicar a escala linear diretamente à área", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "A Debinha vai mudar os móveis do quarto e pegou a planta do apartamento, na escala um para cinquenta.", quarto da Debinha; ela com a planta do apartamento aberta na escrivaninha e a régua sobre o quarto: 8 cm; no canto, “1 : 50”. Dedé encostado na porta. Helena à esquerda. No "Ela fez oito vezes cinquenta, quatrocentos, e depois tirou um zero, como faz às vezes: quarenta metros.", um balão de pensamento sobre a Debinha com 8 × 50 = 400 → 40 m. No "O que está estranho nesse resultado?", pausa de 3 s: nada se mexe. No "Quarenta metros é quase o comprimento de uma piscina olímpica: nenhum quarto tem esse tamanho.", desenho de 2 a 3 s no mesmo traço: uma piscina olímpica comprida e, ao lado, um quarto pequeno com uma cama, na mesma escala. No "Os quatrocentos estão em centímetros, porque a escala diz que cada centímetro da planta vale cinquenta centímetros do quarto.", a conta 8 × 50 = 400 cm, com o “cm” em destaque; ao lado, “100 cm = 1 m”; o “tirar um zero” aparece riscado. No "Quatrocentos centímetros são quatro metros: agora, sim, um quarto de verdade.", o balão da Debinha troca 40 m por 4 m; ela olha a planta e sorri; Dedé faz sinal de positivo. No "Explique em voz alta, como se fosse para a Debinha, por que tirar um zero não passa centímetros para metros.", pausa de 3 s: a cena parada na planta com a conta até 4 m.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Usar regra de três sem verificar o modelo ou aplicar a escala linear diretamente à área. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] A Debinha vai mudar os móveis do quarto e pegou a planta do apartamento, na escala um para cinquenta. Na planta, o quarto mede oito centímetros de comprimento. [thoughtful] Ela fez oito vezes cinquenta, quatrocentos, e depois tirou um zero, como faz às vezes: quarenta metros. [curious] O que está estranho nesse resultado? [short pause] [reassuring, encouraging voice] Quarenta metros é quase o comprimento de uma piscina olímpica: nenhum quarto tem esse tamanho. A ordem de grandeza já avisa que alguma passagem falhou. [confident, clear, unhurried voice] Os quatrocentos estão em centímetros, porque a escala diz que cada centímetro da planta vale cinquenta centímetros do quarto. Tirar um zero divide por dez, mas um metro tem cem centímetros. [pleased, lively voice] Quatrocentos centímetros são quatro metros: agora, sim, um quarto de verdade. [upbeat, encouraging voice] Explique em voz alta, como se fosse para a Debinha, por que tirar um zero não passa centímetros para metros. [short pause] Quando terminar, clique em Concluir aula.
 ```
-
-## Verificação formativa
-
-Um mapa tem escala 1:4000. Um segmento de 3 cm representa quantos metros?
-
-**Referência para quem acompanha:** 3×4000 cm=12000 cm=120 m.
-
-## Experiência ou aplicação breve
-
-Tabelas ligadas a barras e figuras ampliáveis; variar uma grandeza por vez e observar a relação conservada.
-
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

@@ -1,14 +1,14 @@
 # Aula 19 · Códigos e números escondidos
 
-**Objetivo observável:** Aplicar e justificar a relação apresentada no complemento.
+**Objetivo observável:** Descobrir o valor escondido num código tirando dos dois lados o que já se conhece e repartindo o resto, começando pela pista de um símbolo só e conferindo os valores em todas as pistas.
 
 **Pré-requisitos e apoio:** Conferir o domínio dos fundamentos indicados no mapa do curso. Exemplos numéricos antes da generalização. Diagrama, tabela e expressão conectados explicitamente. Planejar em etapas.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-19.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão Inventor (11 e 12 anos) do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; todo jovem ilustrado é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
 
-**Evolução dos personagens:** usar Dedé e Debinha em transição ou versão adolescente adequada a esta faixa. Preservar a fisionomia reconhecível dos originais; amadurecer proporções, postura, expressão e figurino. Conferir lado a lado com as referências oficiais antes de aprovar a arte.
+**Pausas:** cada `[short pause]` depois de uma pergunta, de uma aposta ou de um pedido de explicação é a vez de quem assiste. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -16,46 +16,45 @@
 
 **Modelo:** Relacionar caso pequeno, diagrama ou tabela e símbolo. Explicar o que permanece e o que muda em cada registro.
 
-**Participacao:** Registrar previsão e testar uma mudança por vez. Separar resultado observado e interpretação; oferecer modelo de registro.
+**Participação:** Registrar previsão e testar uma mudança por vez. Separar resultado observado e interpretação; oferecer modelo de registro.
 
 **Retirada:** Pedir alteração de um exemplo e discussão do limite da hipótese. Oferecer pistas por necessidade, sem pressupor autonomia por idade.
 
-**Evidencia:** Justificativa curta com condições claras e aplicação em outro caso. Vários testes favoráveis não bastam para provar afirmação universal.
+**Evidência:** Justificativa curta com condições claras e aplicação em outro caso. Vários testes favoráveis não bastam para provar afirmação universal.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · Códigos e números escondidos
+## Parte 1 · Tirar o que você já conhece
 
 **Clipe:** `video-19-ideia`
 
-**Na tela:** No "Um código combina uma regra e sinais", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "O clube de enigmas da escola deixou um desafio na bancada: uma balança reta, com três caixas iguais e quatro pesinhos de um lado, e vinte e cinco pesinhos do outro.", laboratório maker; na bancada, uma balança de pratos reta: à esquerda, 3 caixas fechadas iguais e 4 pesinhos; à direita, 25 pesinhos. Dedé e Debinha olhando. Helena à esquerda. No "Quantos pesinhos tem em cada caixa?", pausa de 3 s: nada se mexe; na área Problema do quadro de investigação, uma caixa com um ponto de interrogação. No "A primeira ideia do Dedé foi repartir os vinte e cinco em três, e não deu um número inteiro.", um balão de pensamento sobre o Dedé com 25 ÷ 3; os 4 pesinhos soltos piscam no prato. No "A Debinha fez diferente: primeiro tire dos dois lados o que você já conhece, depois reparta o que sobrou.", quatro pesinhos saem da esquerda e quatro da direita, juntos; a balança continua reta: 3 caixas contra 21. No "Repartindo vinte e um em três grupos iguais, dá sete em cada caixa.", os 21 pesinhos se separam em três grupos de 7, um embaixo de cada caixa. No "E a conferência é na balança do começo: sete, mais sete, mais sete, mais quatro dá vinte e cinco.", cada caixa se abre e mostra 7 pesinhos; com os 4 soltos, são 25 contra 25, e a balança fica reta. No "Dá para escrever o enigma com uma letra, o c, que guarda o lugar do número escondido em cada caixa: três c mais quatro é igual a vinte e cinco.", embaixo da balança, 3c + 4 = 25; uma seta liga o c a uma das caixas e o 4 aos pesinhos soltos. No "Com o dedo no ar, desenhe a balança e mostre o que sai de cada prato primeiro.", pausa de 3 s: a balança do começo de volta, com as caixas fechadas, parada.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Um código combina uma regra e sinais. Letras ou desenhos iguais representam valores iguais quando essa condição é declarada. Se estrela mais estrela vale 14, cada estrela vale 7. Se estrela mais lua vale 11, a lua vale 4. Confira os valores em todas as relações. Em códigos com algarismos, a posição importa: AB representa 10A mais B, não A mais B, e o primeiro algarismo de um número de duas ordens não pode ser zero. Na conta 10A mais B mais 10B mais A é igual a 77, temos 11(A mais B) é igual a 77, então A mais B é igual a 7. Se as letras precisam representar algarismos diferentes, essa condição também precisa ser conferida. Antes de usar símbolos, modele a mesma relação com peças ou barras.
+[upbeat, welcoming voice] O clube de enigmas da escola deixou um desafio na bancada: uma balança reta, com três caixas iguais e quatro pesinhos de um lado, e vinte e cinco pesinhos do outro. [curious] Quantos pesinhos tem em cada caixa? [short pause] [thoughtful] A primeira ideia do Dedé foi repartir os vinte e cinco em três, e não deu um número inteiro. Só que, assim, os quatro pesinhos soltos também foram repartidos, como se estivessem dentro das caixas. [confident, clear, unhurried voice] A Debinha fez diferente: primeiro tire dos dois lados o que você já conhece, depois reparta o que sobrou. Saem quatro pesinhos de cada prato, e a balança continua reta: três caixas contra vinte e um. Repartindo vinte e um em três grupos iguais, dá sete em cada caixa. [pleased, lively voice] E a conferência é na balança do começo: sete, mais sete, mais sete, mais quatro dá vinte e cinco. Os dois pratos batem. [engaging, energetic, conversational voice] Dá para escrever o enigma com uma letra, o c, que guarda o lugar do número escondido em cada caixa: três c mais quatro é igual a vinte e cinco. [upbeat, encouraging voice] Com o dedo no ar, desenhe a balança e mostre o que sai de cada prato primeiro. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Um exemplo para conferir
+## Parte 2 · Começar pela pista mais simples
 
 **Clipe:** `video-19-aplicar`
 
-**Na tela:** No "Formule uma previsão para este segundo caso e registre por que a espera", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "O clube mandou para a Debinha uma mensagem cifrada com três pistas.", quarto da Debinha; ela e o Dedé diante do notebook com a mensagem; as três pistas aparecem uma de cada vez, com os desenhos do coração e do sol. Helena à esquerda. No "A Debinha chutou os dois de uma vez: cinco e cinco.", na metade esquerda, a tabela de chutes da Debinha: coração 5, sol 5; a pista 2 com um sinal de certo e a pista 1 com um X. No "O Dedé começou pela primeira pista, que tem um símbolo só: dois corações valem doze, então cada coração vale seis.", na metade direita, na mesma altura: dois corações = 12 e, embaixo, um coração = 6. No "E o sol, quanto vale?", pausa de 3 s: nada se mexe; a pista 2 pulsa. No "Na segunda pista, coração mais sol vale dez.", na metade direita, sol = 4; depois a pista 3 acende com 4 + 4 + 6 = 14 e um sinal de certo. No "O chute pode até acertar uma pista por sorte.", as duas metades lado a lado: a tabela de chutes com um X e as contas do Dedé com três sinais de certo. No "Agora é a sua vez, com a balança.", fusão para o palco do jogo da aula 19; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Tirar o 6”, “Repartir”, “Conferir”. No "As duas peças são iguais, e com seis cubinhos elas equilibram dezesseis.", visual do jogo: a balança reta com as duas peças iguais e seis cubinhos de um lado, dezesseis do outro. No "Antes de tirar qualquer cubinho, aposte: cada peça vale mais ou menos que seis?", pausa de 3 s: nenhum cubinho sai.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Formule uma previsão para este segundo caso e registre por que a espera. Mostre o que os dois lados representam e preserve a equivalência. Duas peças iguais e mais 6 unidades somam 16. Quanto vale cada peça? Pause para preparar sua ideia. Depois continue para conferir. Retire 6: sobram 10; divida por duas peças: 5. Compare previsão e resultado. Separe o que observou da explicação que propôs. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] O clube mandou para a Debinha uma mensagem cifrada com três pistas. Coração mais coração vale doze. Coração mais sol vale dez. E sol mais sol mais coração vale catorze. [engaging, energetic, conversational voice] A Debinha chutou os dois de uma vez: cinco e cinco. Deu certo na segunda pista, mas na primeira deu dez, e não doze. O Dedé começou pela primeira pista, que tem um símbolo só: dois corações valem doze, então cada coração vale seis. [curious] E o sol, quanto vale? [short pause] [confident, clear, unhurried voice] Na segunda pista, coração mais sol vale dez. Com o coração valendo seis, sobram quatro para o sol. E ainda falta conferir a terceira: quatro, mais quatro, mais seis dá catorze. [pleased, lively voice] O chute pode até acertar uma pista por sorte. Por isso, comece pela pista que tem um símbolo só e confira os valores em todas as pistas. [upbeat, encouraging voice] Agora é a sua vez, com a balança. O plano tem três passos: tirar o seis, repartir e conferir. [engaging, energetic, conversational voice] As duas peças são iguais, e com seis cubinhos elas equilibram dezesseis. [curious] Antes de tirar qualquer cubinho, aposte: cada peça vale mais ou menos que seis? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Verificação formativa
+## Faça você
 
-Duas peças iguais e mais 6 unidades somam 16. Quanto vale cada peça?
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e terminam no “Por quê?”, a escolha da razão certa entre três cartões.
 
-**Referência para quem acompanha:** Retire 6: sobram 10; divida por duas peças: 5.
+1. **Como no vídeo:** As duas peças são iguais. Tire 6 cubinhos dos dois lados, um de cada vez. Rever: “No vídeo: primeiro tire dos dois lados o que você já conhece, depois reparta o que sobrou.”
+2. **Agora outro caso:** Cada símbolo esconde um número. Quanto vale a estrela? Olhe a pista 1. Rever: “No vídeo: comece pela pista que tem um símbolo só e confira os valores em todas as pistas.”
 
-## Experiência ou aplicação breve
-
-Trocas e balanças com símbolos identificáveis por forma e rótulo; registrar a regra antes de revelar um valor.
+**Verificação da apostila:** Duas peças iguais e mais 6 unidades somam 16. Quanto vale cada peça? Referência para quem acompanha: Retire 6: sobram 10; divida por duas peças: 5.
 
 **Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

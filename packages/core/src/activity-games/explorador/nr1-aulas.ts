@@ -41,7 +41,7 @@ export const NR1_AULAS: AulasFaiscaDoGrupo = {
         'A casa das centenas vale mais: comece por ela, com o maior cartão.',
         'Toque num cartão e depois na casa.',
       ],
-      rever: 'No vídeo: a maior ordem recebe 4, depois 3; zero fica na unidade. O maior é 430.',
+      rever: 'No vídeo: o maior algarismo vai na casa que vale mais.',
       config: {
         mechanic: 'aula_con_casas',
         momento: 1,
@@ -100,7 +100,7 @@ export const NR1_AULAS: AulasFaiscaDoGrupo = {
         'Siga o plano: o maior cartão na centena, depois a dezena.',
         'Toque num cartão e depois na casa.',
       ],
-      rever: 'No vídeo: relacione cada algarismo ao valor da casa que ele ocupa.',
+      rever: 'No vídeo: a dezena vale mais que a unidade, então o segundo maior vai na dezena.',
       config: {
         mechanic: 'aula_con_casas',
         momento: 2,
@@ -141,7 +141,7 @@ export const NR1_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'A barra tem 12 peças. Use a metade: corte a barra em 2 partes iguais.',
       hints: ['Corte a barra no meio e use uma metade. Depois o resto vira o novo inteiro.'],
-      rever: 'No vídeo: após usar metade, restam 6. Um terço dessas é 2; sobram 4.',
+      rever: 'No vídeo: depois do primeiro passo, o que sobrou vira o novo inteiro.',
       config: {
         mechanic: 'aula_con_fracoes',
         momento: 1,
@@ -205,7 +205,7 @@ export const NR1_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'Agora são 24 peças. Use a metade, depois um terço do que restou.',
       hints: ['Primeiro a metade. Depois um terço do que restou, não das 24.'],
-      rever: 'No vídeo: marque qual é o todo antes e depois de cada ação.',
+      rever: 'No vídeo: em cada passo, diga qual é o inteiro.',
       config: {
         mechanic: 'aula_con_fracoes',
         momento: 2,
@@ -266,7 +266,7 @@ export const NR1_AULAS: AulasFaiscaDoGrupo = {
         'Cada coluna da barra é 10% de 200.',
         'Depois do aumento, a nova barra é o novo valor: tire um quarto dela.',
       ],
-      rever: 'No vídeo: 200 vezes 1,2 vezes 0,75 é igual a 180.',
+      rever: 'No vídeo: depois do aumento, a base passou a ser o valor novo.',
       config: {
         mechanic: 'aula_con_porcento',
         momento: 1,
@@ -332,7 +332,7 @@ export const NR1_AULAS: AulasFaiscaDoGrupo = {
         'Primeiro aumente, depois faça a nova barra e tire um quarto dela.',
         'Os 25% são do novo valor, não de 400.',
       ],
-      rever: 'No vídeo: em mudanças sucessivas, a segunda taxa usa o novo valor.',
+      rever: 'No vídeo: cada passo pega uma porcentagem do que existe naquele momento.',
       config: {
         mechanic: 'aula_con_porcento',
         momento: 2,
@@ -396,7 +396,8 @@ export const NR1_AULAS: AulasFaiscaDoGrupo = {
         'Ponha o 0 da régua no começo do segmento.',
         'Cada cm do mapa vale 2000 cm de verdade. E 100 cm = 1 m.',
       ],
-      rever: 'No vídeo: 3 vezes 2000 cm é igual a 6000 cm, que é igual a 60 m.',
+      rever:
+        'No vídeo: o segundo número da escala diz quanto vale cada centímetro. Cem centímetros fazem um metro.',
       config: {
         mechanic: 'aula_con_escala',
         momento: 1,
@@ -459,7 +460,8 @@ export const NR1_AULAS: AulasFaiscaDoGrupo = {
         'Meça, conte os cm e passe para metros: 100 cm = 1 m.',
         'Com 1 : 4000, cada cm do mapa vale 4000 cm de verdade.',
       ],
-      rever: 'No vídeo: mantenha as grandezas e a unidade identificadas.',
+      rever:
+        'No vídeo: quando o valor de cada centímetro muda, a distância de verdade muda na mesma proporção.',
       config: {
         mechanic: 'aula_con_escala',
         momento: 2,
@@ -521,7 +523,7 @@ export const NR1_AULAS: AulasFaiscaDoGrupo = {
       prompt:
         'Estrela, círculo, quadrado... Qual fica na posição 23? Primeiro toque no bloco que se repete.',
       hints: ['Pule de bloco em bloco sem passar do 23. Depois veja quantas posições sobram.'],
-      rever: 'No vídeo: use o resto da posição na divisão por três. Na posição 23 fica o círculo.',
+      rever: 'No vídeo: ache o bloco que se repete, pule de bloco em bloco e veja quanto sobra.',
       config: {
         mechanic: 'aula_con_ciclo',
         momento: 1,
@@ -582,7 +584,8 @@ export const NR1_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'Agora a posição 30. O bloco já está marcado: pule blocos e escolha o símbolo.',
       hints: ['Pule blocos até o 30. Se não sobrar nada, é o último do bloco.'],
-      rever: 'No vídeo: resto zero indica o terceiro símbolo do bloco.',
+      rever:
+        'No vídeo: resto zero quer dizer que o bloco fechou, então a posição cai no último do bloco.',
       config: {
         mechanic: 'aula_con_ciclo',
         momento: 2,
@@ -634,7 +637,8 @@ export const NR1_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'Quanto somam os ângulos do pentágono? Do canto amarelo, trace as diagonais.',
       hints: ['Do canto amarelo, toque nos cantos que não são vizinhos.'],
-      rever: 'No vídeo: de um vértice, dividimos o pentágono em 3 triângulos: 540°.',
+      rever:
+        'No vídeo: a soma dos três ângulos de um triângulo é sempre cento e oitenta graus, meia volta. Medir parece, mas não prova.',
       config: {
         mechanic: 'aula_con_diagonais',
         momento: 1,
@@ -692,7 +696,7 @@ export const NR1_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'Agora o hexágono, 6 lados. Trace as diagonais do canto amarelo e ache a soma.',
       hints: ['Trace todas as diagonais do canto amarelo. Cada triângulo tem 180°.'],
-      rever: 'No vídeo: de um canto, o polígono vira triângulos de 180° cada.',
+      rever: 'No vídeo: conte os triângulos e multiplique por cento e oitenta.',
       config: {
         mechanic: 'aula_con_diagonais',
         momento: 2,
@@ -744,7 +748,8 @@ export const NR1_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'Quantos quadradinhos tem o retângulo todo, de 5 por 7? Complete o registro.',
       hints: ['Conte uma linha: 7. Quantas linhas de 7 há?'],
-      rever: 'No vídeo: de um retângulo 5 por 7, tira-se um 3 por 2. Área total, menos o pedaço.',
+      rever:
+        'No vídeo: a área é a área toda menos o pedaço que saiu. Área e contorno são perguntas diferentes.',
       config: {
         mechanic: 'aula_con_area',
         momento: 1,
@@ -803,7 +808,8 @@ export const NR1_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'Agora 7 por 6, tirando um pedaço de 3 por 2. Tire o pedaço e diga quanto sobra.',
       hints: ['Primeiro a área toda, depois tire o pedaço.'],
-      rever: 'No vídeo: área total, menos a área do pedaço que saiu.',
+      rever:
+        'No vídeo: completar o retângulo e tirar o pedaço dá o mesmo que dividir a figura em dois retângulos.',
       config: {
         mechanic: 'aula_con_area',
         momento: 2,
@@ -864,7 +870,7 @@ export const NR1_AULAS: AulasFaiscaDoGrupo = {
         'O cartão é um triângulo. O que a regra diz dele?',
       ],
       rever:
-        'No vídeo: todos os triangulares são listrados. Um cartão é triangular: ele é listrado.',
+        'No vídeo: uma regra com todo vale para cada um daquele tipo e não diz nada dos outros.',
       config: {
         mechanic: 'aula_con_pistas',
         momento: 1,
@@ -930,7 +936,7 @@ export const NR1_AULAS: AulasFaiscaDoGrupo = {
         'Monte cartões listrados de várias formas e veja a tabela.',
         'Procure um cartão listrado que respeite a regra sem ser triângulo.',
       ],
-      rever: 'No vídeo: confira cada pista sem trocar possível por necessário.',
+      rever: 'No vídeo: para derrubar uma conclusão, basta um contraexemplo.',
       config: {
         mechanic: 'aula_con_pistas',
         momento: 2,
@@ -976,7 +982,7 @@ export const NR1_AULAS: AulasFaiscaDoGrupo = {
         'A menor vai à esquerda e a maior à direita.',
         'Toque numa barra e depois no lugar dela.',
       ],
-      rever: 'No vídeo: as medidas são 6, 8 e 13. Em ordem, a mediana é a do meio: 8.',
+      rever: 'No vídeo: primeiro ponha tudo em ordem; a mediana é o valor do meio.',
       config: {
         mechanic: 'aula_con_mediana',
         momento: 1,
@@ -1033,7 +1039,8 @@ export const NR1_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'A fila 6, 8, 13 já está em ordem. Toque em “O 13 virou 31” e veja a barra mudar.',
       hints: ['Olhe a barra do meio. Para a média, some as três e reparta em 3.'],
-      rever: 'No vídeo: a mediana é o valor do meio; a média é a soma repartida.',
+      rever:
+        'No vídeo: a média é a soma repartida igualmente. Aumentar uma ponta mexe na média, mas não muda quem está no meio.',
       config: {
         mechanic: 'aula_con_mediana',
         momento: 2,

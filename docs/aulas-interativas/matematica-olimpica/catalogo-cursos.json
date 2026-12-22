@@ -84,7 +84,7 @@
     "slug": "matematica-olimpica-inventor",
     "estado": "autoria-local",
     "pasta": "docs/aulas-interativas/inventor/matematica-olimpica",
-    "apresentador": "A definir pela direção: Helena ou Júlio. Avatar em vídeo; nenhuma voz foi atribuída.",
+    "apresentador": "Helena, desenhada em flat 2D e com a voz do ElevenLabs; Dedé e Debinha atuam sem voz própria.",
     "didaticaDoPerfil": {
       "entrada": "Pedir uma hipótese em um exemplo concreto. Conferir número, unidade, notação e condições antes de usar uma expressão geral.",
       "modelo": "Relacionar caso pequeno, diagrama ou tabela e símbolo. Explicar o que permanece e o que muda em cada registro.",
@@ -93,7 +93,7 @@
       "evidencia": "Justificativa curta com condições claras e aplicação em outro caso. Vários testes favoráveis não bastam para provar afirmação universal."
     },
     "aulas": 32,
-    "partes": 154
+    "partes": 82
   },
   {
     "nome": "Arquiteto",

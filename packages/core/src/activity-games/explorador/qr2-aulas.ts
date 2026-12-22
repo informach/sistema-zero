@@ -5,6 +5,7 @@ import { N2_AULAS } from './n2-aulas'
 import { N3_AULAS } from './n3-aulas'
 import { NR1_AULAS } from './nr1-aulas'
 import { NR2_AULAS } from './nr2-aulas'
+import { comReverAntesDoInventor } from './rever-antes-do-inventor'
 
 /**
  * Os dois momentos das aulas do Arquiteto que reaproveitam um brinquedo do Inventor, com o passo
@@ -43,10 +44,11 @@ type Revisar = Readonly<{
   cartoes: readonly (readonly [texto: string, porque: string])[]
 }>
 
+/** O momento do Inventor com o "No vídeo:" de antes da revisão flat 2D do Inventor (`rever-antes-do-inventor.ts`). */
 function doInventor(grupo: AulasFaiscaDoGrupo, aula: number, m: 1 | 2): AulaFaiscaMomento {
   const momento = grupo[aula]?.[m - 1]
   if (!momento) throw new Error(`Momento do Inventor ausente: aula ${aula}, momento ${m}.`)
-  return momento
+  return comReverAntesDoInventor(momento, aula, m)
 }
 
 /** O momento do Inventor sem o porquê, com o tema do Arquiteto, a revisão e o que mais mudou. */

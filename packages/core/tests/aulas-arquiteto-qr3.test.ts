@@ -11,6 +11,7 @@ import { K_REVISAO_PEDIDO } from '../src/activity-games/explorador/kit-aulas'
 import { N3_AULAS } from '../src/activity-games/explorador/n3-aulas'
 import { NR2_AULAS } from '../src/activity-games/explorador/nr2-aulas'
 import { QR3_AULAS } from '../src/activity-games/explorador/qr3-aulas'
+import { REVER_ANTES_DO_INVENTOR_FLAT2D } from '../src/activity-games/explorador/rever-antes-do-inventor'
 import {
   type ActivityFaiscaGameState,
   createFaiscaGameState,
@@ -891,7 +892,11 @@ describe('aulas do Arquiteto que reaproveitam o Inventor (qr3: A29–A38)', () =
       if (!base) throw new Error(`Sem base: ${chave}`)
       expect(item.prompt).toBe(base.prompt)
       expect(item.hints).toEqual(base.hints)
-      expect(item.rever).toBe(base.rever)
+      // O "No vídeo:" é o do Inventor de antes da revisão flat 2D do Inventor (22/12/2026), que passou
+      // a citar os próprios vídeos: o Arquiteto continua com o texto de antes.
+      expect(item.rever).toBe(
+        REVER_ANTES_DO_INVENTOR_FLAT2D[esperado.inventor]?.[Number(chave.at(-1)) - 1] as never,
+      )
       const { tema, previsao, revisao, ...resto } = item.config as Record<string, unknown>
       const {
         tema: _temaBase,

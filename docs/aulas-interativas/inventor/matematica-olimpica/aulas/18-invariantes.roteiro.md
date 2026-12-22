@@ -1,14 +1,14 @@
 # Aula 18 · O que uma transformação não consegue mudar
 
-**Objetivo observável:** Explicar e aplicar o que uma transformação não consegue mudar, conferindo condições e resultado.
+**Objetivo observável:** Mostrar que um alvo é impossível achando o que nenhuma jogada consegue mudar, como a paridade ou uma soma, e explicar por que muitas tentativas sem sucesso não provam a impossibilidade.
 
 **Pré-requisitos e apoio:** Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade. Exemplos numéricos antes da generalização. Diagrama, tabela e expressão conectados explicitamente. Planejar em etapas.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-18.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão Inventor (11 e 12 anos) do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; todo jovem ilustrado é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
 
-**Evolução dos personagens:** usar Dedé e Debinha em transição ou versão adolescente adequada a esta faixa. Preservar a fisionomia reconhecível dos originais; amadurecer proporções, postura, expressão e figurino. Conferir lado a lado com as referências oficiais antes de aprovar a arte.
+**Pausas:** cada `[short pause]` depois de uma pergunta, de uma aposta ou de um pedido de explicação é a vez de quem assiste. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -16,106 +16,57 @@
 
 **Modelo:** Relacionar caso pequeno, diagrama ou tabela e símbolo. Explicar o que permanece e o que muda em cada registro.
 
-**Participacao:** Registrar previsão e testar uma mudança por vez. Separar resultado observado e interpretação; oferecer modelo de registro.
+**Participação:** Registrar previsão e testar uma mudança por vez. Separar resultado observado e interpretação; oferecer modelo de registro.
 
 **Retirada:** Pedir alteração de um exemplo e discussão do limite da hipótese. Oferecer pistas por necessidade, sem pressupor autonomia por idade.
 
-**Evidencia:** Justificativa curta com condições claras e aplicação em outro caso. Vários testes favoráveis não bastam para provar afirmação universal.
+**Evidência:** Justificativa curta com condições claras e aplicação em outro caso. Vários testes favoráveis não bastam para provar afirmação universal.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · A ideia que organiza a solução
+## Parte 1 · O que nenhuma jogada muda
 
 **Clipe:** `video-18-ideia`
 
-**Na tela:** No "Um invariante é uma propriedade que permanece após cada ação permitida", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "O grêmio inventou um jogo de tabuleiro: o peão começa na casa sete, e cada carta manda andar duas casas para frente ou duas para trás.", sala do grêmio; o tabuleiro numerado de 1 a 20 na mesa, o peão na casa 7; Dedé com as cartas “+2” e “−2” na mão. Helena à esquerda. No "Aposte: com as cartas certas, ele chega lá?", pausa de 3 s: a casa 10 ganha uma estrela; na área Problema do quadro de investigação, 7 → 10?; a área Hipótese pulsa. No "Ele jogou várias vezes e passou pelo nove, pelo onze, voltou ao nove, ao sete, desceu ao cinco.", o peão pula de duas em duas casas; cada casa visitada fica marcada: 9, 11, 9, 7, 5. No "Mas cinco tentativas não provam nada: talvez a sexta desse certo.", Helena de volta; atrás dela, o tabuleiro com as casas visitadas marcadas. No "Veja o sete como pares de bolinhas: três pares e uma bolinha sozinha.", sete bolinhas: três pares e uma sozinha, destacada; um par entra e o 9 aparece, depois sai e volta o 7; a bolinha sozinha nunca se mexe. No "Ou seja, o peão está sempre numa casa ímpar, e o dez é par.", todas as casas ímpares do tabuleiro acendem; a casa 10 fica apagada, com um cadeado. No "Repare no limite: se existisse uma carta de andar uma casa só, o argumento deixaria de valer.", Helena de frente; ao lado dela, uma carta “+1” com um ponto de interrogação. No "Diga em voz alta uma casa onde o peão pode cair e uma onde ele nunca cai, com o porquê.", pausa de 3 s: o tabuleiro parado, com as casas ímpares acesas.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Um invariante é uma propriedade que permanece após cada ação permitida. Pode ser um total, um resto, uma diferença, a paridade ou uma coloração. Para usá-lo, defina a propriedade, verifique uma ação genérica e compare início e objetivo. Se os valores forem incompatíveis, o objetivo é impossível. Também é útil procurar uma quantidade que só aumenta ou diminui: ela pode limitar o número de passos. Em problemas de extremos, escolher o maior, menor ou mais à esquerda pode forçar uma relação. Uma dupla contagem calcula o mesmo conjunto de duas maneiras; é preciso dizer o que cada lado conta. Exemplos ajudam a descobrir a propriedade, mas a prova precisa cobrir todas as jogadas permitidas.
+[upbeat, welcoming voice] O grêmio inventou um jogo de tabuleiro: o peão começa na casa sete, e cada carta manda andar duas casas para frente ou duas para trás. [curious] O Dedé quer cair na casa dez, que dá prêmio. Aposte: com as cartas certas, ele chega lá? [short pause] [engaging, energetic, conversational voice] Ele jogou várias vezes e passou pelo nove, pelo onze, voltou ao nove, ao sete, desceu ao cinco. Nunca caiu no dez. [thoughtful] Mas cinco tentativas não provam nada: talvez a sexta desse certo. Por isso, procure o que nenhuma jogada consegue mudar. [confident, clear, unhurried voice] Veja o sete como pares de bolinhas: três pares e uma bolinha sozinha. Andar duas casas põe ou tira um par inteiro, e a bolinha sozinha continua lá. [pleased, lively voice] Ou seja, o peão está sempre numa casa ímpar, e o dez é par. Nenhuma sequência de cartas leva até lá. Uma propriedade que nenhuma jogada muda se chama invariante. [thoughtful] Repare no limite: se existisse uma carta de andar uma casa só, o argumento deixaria de valer. [upbeat, encouraging voice] Diga em voz alta uma casa onde o peão pode cair e uma onde ele nunca cai, com o porquê. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · O que não muda
+## Parte 2 · Tentar muito ou achar o que não muda
 
 **Clipe:** `video-18-ideia-1`
 
-**Na tela:** No "Vamos começar por um caso concreto e dar significado a cada símbolo usado", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma operação retira duas peças de uma coleção. A paridade da quantidade muda? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Compare uma operação com a propriedade que ela pode preservar.].
+**Na tela:** No "No mesmo jogo, cada um tem um monte de fichas: o Dedé tem quatro, a Debinha tem dez, e cada rodada passa uma ficha do monte dela para o dele.", Dedé e Debinha à mesa do grêmio, cada um com o seu monte; uma ficha desliza do monte da Debinha para o do Dedé. Helena à esquerda. No "Dá para os montes ficarem com sete e oito?", pausa de 3 s: nada se mexe. No "A Debinha foi jogando e anotando: cinco e nove, seis e oito, sete e sete, oito e seis.", na metade esquerda, a tabela de tentativas da Debinha, uma linha de cada vez: 5 e 9, 6 e 8, 7 e 7, 8 e 6. No "O Dedé olhou para os dois montes juntos.", na metade direita, na mesma altura, os dois montes juntos numa barra de 14 fichas; a fronteira entre os montes anda uma ficha de cada vez, e a barra não muda de tamanho; ao lado, 7 + 8 com o sinal de diferente de 14. No "Qual delas garante que nunca vai dar?", pausa de 3 s: as duas metades paradas, lado a lado. No "A soma.", embaixo da tabela, o rótulo “Fez desconfiar”; embaixo da barra, “Vale para toda rodada”. No "Agora é a sua vez.", fusão para o palco do jogo da aula 18; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Jogar”, “Olhar o histórico”, “Concluir”. No "Você começa com cinco peças, e cada jogada põe duas ou tira duas.", visual do jogo: as 5 peças e o alvo 12 ao lado, sem nenhuma jogada feita. No "Antes de jogar, aposte: dá para chegar a doze?", pausa de 3 s: nenhuma peça se mexe.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Vamos começar por um caso concreto e dar significado a cada símbolo usado. Compare uma operação com a propriedade que ela pode preservar. Uma operação retira duas peças de uma coleção. A paridade da quantidade muda? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Não. Subtrair dois conserva o resto na divisão por dois. Relacione o resultado ao desenho ou à tabela antes de generalizar. Compare outro caso: Em uma lousa estão os números de 1 a 10. A cada passo, apagam-se dois números a e b e escreve-se a mais b. O que não muda a cada passo? Pause para tentar. Ao continuar, confira: Trocar a e b por a mais b mantém a soma total, que é sempre 55.
+[upbeat, welcoming voice] No mesmo jogo, cada um tem um monte de fichas: o Dedé tem quatro, a Debinha tem dez, e cada rodada passa uma ficha do monte dela para o dele. [curious] Dá para os montes ficarem com sete e oito? [short pause] [engaging, energetic, conversational voice] A Debinha foi jogando e anotando: cinco e nove, seis e oito, sete e sete, oito e seis. O sete e oito não apareceu. O Dedé olhou para os dois montes juntos. O que sai de um monte entra no outro, então a soma dos dois nunca muda: começa em catorze e fica em catorze. E sete mais oito não dá catorze. [curious] As duas estratégias apontam para o mesmo lado. Qual delas garante que nunca vai dar? [short pause] [pleased, lively voice] A soma. A tabela mostra só as rodadas que alguém jogou, e a soma vale para qualquer rodada, até as que ninguém jogou. Mas foi a tabela que fez desconfiar, e foi olhando para ela que a soma apareceu. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: jogar, olhar o histórico e concluir. [engaging, energetic, conversational voice] Você começa com cinco peças, e cada jogada põe duas ou tira duas. [curious] Antes de jogar, aposte: dá para chegar a doze? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Parte 3 · Colorir para provar
+## Faça você
 
-**Clipe:** `video-18-ideia-2`
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e terminam no “Por quê?”, a escolha da razão certa entre três cartões. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
-**Na tela:** No "Formule uma previsão para este segundo caso e registre por que a espera", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma operação retira duas peças de uma coleção. A paridade da quantidade muda? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Compare uma operação com a propriedade que ela pode preservar.].
+1. **Como no vídeo:** Comece com 5 peças. Cada jogada põe 2 ou tira 2. Jogue 4 vezes e tente chegar a 12. Rever: “No vídeo: procure o que nenhuma jogada consegue mudar.”
+2. **Agora outro caso:** Agora dois montes: a = 3 e b = 9. Passe 1 de b para a, 3 vezes. Alvo: (5, 8). Rever: “No vídeo: o que sai de um monte entra no outro, então a soma dos dois nunca muda.”
 
-**Fala para ElevenLabs:**
+**Verificação da apostila:** Você começa com 5 peças e cada jogada acrescenta ou retira duas. Pode chegar a 12? Justifique. Referência para quem acompanha: Não. Todas as quantidades alcançadas são ímpares; 12 é par.
 
-```text
-[engaging, energetic, conversational voice] Formule uma previsão para este segundo caso e registre por que a espera. Compare uma operação com a propriedade que ela pode preservar. Uma operação retira duas peças de uma coleção. A paridade da quantidade muda? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Não. Subtrair dois conserva o resto na divisão por dois. Compare previsão e resultado. Separe o que observou da explicação que propôs. Compare outro caso: Um tabuleiro 8 vezes 8 perdeu duas casas de cantos opostos. É possível cobri-lo com 31 dominós de 1 vezes 2? Pause para tentar. Ao continuar, confira: Os cantos opostos têm a mesma cor, então restam 32 casas de uma cor e 30 da outra. Cada dominó cobre uma casa de cada cor, e 31 dominós cobririam 31 de cada.
-```
+**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
 
-## Parte 4 · Casos extremos
-
-**Clipe:** `video-18-ideia-3`
-
-**Na tela:** No "Acompanhe a mesma relação numa representação diferente", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Você começa com 5 peças e cada jogada acrescenta ou retira duas. Pode chegar a 12? Justifique. Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Compare uma operação com a propriedade que ela pode preservar.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Acompanhe a mesma relação numa representação diferente. Compare uma operação com a propriedade que ela pode preservar. Você começa com 5 peças e cada jogada acrescenta ou retira duas. Pode chegar a 12? Justifique. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Não. Todas as quantidades alcançadas são ímpares; 12 é par. Indique o que cada parte do registro representa e onde as duas leituras concordam.
-```
-
-## Parte 5 · Contar de dois jeitos
-
-**Clipe:** `video-18-ideia-4`
-
-**Na tela:** No "Teste uma mudança por vez e observe quais condições continuam necessárias", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Você começa com 5 peças e cada jogada acrescenta ou retira duas. Pode chegar a 12? Justifique. Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Compare uma operação com a propriedade que ela pode preservar.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Teste uma mudança por vez e observe quais condições continuam necessárias. Compare uma operação com a propriedade que ela pode preservar. Você começa com 5 peças e cada jogada acrescenta ou retira duas. Pode chegar a 12? Justifique. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Não. Todas as quantidades alcançadas são ímpares; 12 é par. Um caso favorável pode apoiar uma hipótese, mas sozinho não prova que ela vale sempre. Compare outro caso: Em uma turma, cada um dos 20 estudantes participa de exatamente 3 clubes, e cada clube tem exatamente 5 estudantes. Quantos clubes existem? Pause para tentar. Ao continuar, confira: Contando pares (estudante, clube): 20 vezes 3 é igual a 60 é igual a 5 vezes clubes, então há 12 clubes.
-```
-
-## Parte 6 · Invariantes para provar
-
-**Clipe:** `video-18-ideia-5`
-
-**Na tela:** No "Agora a tarefa pede explicar ou justificar", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Numa operação, dois inteiros a e b são trocados por a+1 e b−1. Partindo de (3,9), é possível chegar a (5,8)? Justifique. Depois descreva um objetivo alcançável. Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Compare uma operação com a propriedade que ela pode preservar.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Agora a tarefa pede explicar ou justificar. Prepare um argumento antes de conferir. Compare uma operação com a propriedade que ela pode preservar. Numa operação, dois inteiros a e b são trocados por a mais 1 e b menos 1. Partindo de (3,9), é possível chegar a (5,8)? Justifique. Depois descreva um objetivo alcançável. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Não: a soma inicial é 12, o objetivo soma 13 e toda operação conserva a soma. (5,7) é alcançável em duas operações. Confira se o argumento atende a todos os casos declarados. Uma fala ou um esquema pode preparar a escrita. Compare outro caso: Na lousa estão escritos 10 sinais de mais e 15 sinais de menos. A cada passo, apagam-se dois sinais: iguais viram um mais, diferentes viram um menos. Qual sinal resta no fim? Pause para tentar. Ao continuar, confira: Dois menos viram um mais (menos diminui 2); dois mais viram um mais (menos não muda); um de cada vira menos (menos não muda). O número de sinais de menos nunca muda de paridade: começa em 15, ímpar, e termina em 1.
-```
-
-## Parte 7 · Uma escolha sua
+## Parte 3 · Olho no raciocínio: o invariante errado
 
 **Clipe:** `video-18-conferir`
 
-**Na tela:** No "Observar um padrão em algumas jogadas sem justificar que toda ação permitida o conserva", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "No celular, o Dedé achou um jogo de números: começa no quatro, e cada jogada soma três.", quarto do Dedé; ele e a Debinha olhando o celular; na tela, o número 4 e a jogada “+3”. Helena à esquerda. No "O Dedé respondeu rápido: o quatro é par, o jogo conserva a paridade, então fica sempre par e nunca chega ao onze, que é ímpar.", um balão de pensamento sobre o Dedé: 4 par → sempre par → 11 nunca. No "Mas onde o argumento do Dedé falha?", pausa de 3 s: nada se mexe. No "Ele não conferiu uma jogada.", a conta 4 + 3 = 7, com o 7 em destaque; no balão, “sempre par” fica riscado. No "Aqui, o que não muda é outra coisa: o resto na divisão por três.", os números 4, 7 e 10 enfileirados, cada um em grupos de 3 bolinhas com uma sobrando; o 11, ao lado, com duas sobrando. No "A resposta do Dedé estava certa, mas o porquê estava errado, e num argumento é o porquê que convence.", o balão some; o Dedé faz cara de descoberta; a Debinha sorri. No "Explique em voz alta, como se fosse para o Dedé, como conferir se uma propriedade é mesmo um invariante.", pausa de 3 s: a cena parada nos números com os grupos de três.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Observar um padrão em algumas jogadas sem justificar que toda ação permitida o conserva. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] No celular, o Dedé achou um jogo de números: começa no quatro, e cada jogada soma três. A Debinha perguntou se dá para chegar ao onze. [thoughtful] O Dedé respondeu rápido: o quatro é par, o jogo conserva a paridade, então fica sempre par e nunca chega ao onze, que é ímpar. [curious] A conclusão até pode estar certa. Mas onde o argumento do Dedé falha? [short pause] [reassuring, encouraging voice] Ele não conferiu uma jogada. Quatro mais três dá sete, que é ímpar: somar três troca a paridade. Antes de usar um invariante, teste se cada jogada permitida conserva mesmo a propriedade. [confident, clear, unhurried voice] Aqui, o que não muda é outra coisa: o resto na divisão por três. Quatro deixa resto um, sete deixa resto um, dez deixa resto um. E onze deixa resto dois, por isso nunca aparece. [pleased, lively voice] A resposta do Dedé estava certa, mas o porquê estava errado, e num argumento é o porquê que convence. [upbeat, encouraging voice] Explique em voz alta, como se fosse para o Dedé, como conferir se uma propriedade é mesmo um invariante. [short pause] Quando terminar, clique em Concluir aula.
 ```
-
-## Verificação formativa
-
-Você começa com 5 peças e cada jogada acrescenta ou retira duas. Pode chegar a 12? Justifique.
-
-**Referência para quem acompanha:** Não. Todas as quantidades alcançadas são ímpares; 12 é par.
-
-## Experiência ou aplicação breve
-
-Tabuleiros e transformações com histórico comparável; ocultar o nome do invariante até depois da primeira tentativa.
-
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

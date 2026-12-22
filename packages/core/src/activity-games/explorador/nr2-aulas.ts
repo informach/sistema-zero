@@ -10,10 +10,11 @@ import { K5_AULAS } from './k5-aulas'
  * (`aula_con_*`), com o passo do Inventor (previsão e "Por quê?"): I14, I15, I19, I22–I26 e I29–I32.
  *
  * Os protótipos destas aulas (`I14-Tabela` … `I32-Retangulos`, canvas de 18/12/2026) são os do
- * Construtor com o mesmo brinquedo, os mesmos números, as mesmas falas, dicas, "No vídeo:" e o
- * mesmo plano; só mudam o tema (o do módulo do Inventor) e o passo do Inventor (`PREVER` e
- * `RAZOES`). Por isso cada momento parte do momento do Construtor correspondente e acrescenta o
- * tema, a previsão e o porquê. A fala do cartão certo é a da festa (`explanation`).
+ * Construtor com o mesmo brinquedo, os mesmos números, as mesmas falas, dicas e o mesmo plano; mudam
+ * o tema (o do módulo do Inventor), o passo do Inventor (`PREVER` e `RAZOES`) e o "No vídeo:", que
+ * cita os vídeos do Inventor (`REVER_DO_INVENTOR_NR2`). Por isso cada momento parte do momento do
+ * Construtor correspondente e acrescenta o tema, a previsão, o porquê e o "No vídeo:". A fala do
+ * cartão certo é a da festa (`explanation`).
  */
 
 /** O tema de cada módulo de 4 aulas do Inventor. */
@@ -36,69 +37,84 @@ type Razoes = Readonly<{
 }>
 
 /**
- * O "No vídeo:" destes momentos, pela aula do Construtor de onde vêm. Na revisão de 22/12/2026 o
- * Construtor passou a citar frases dos próprios vídeos (flat 2D, `k2-aulas.ts` a `k5-aulas.ts`), que o
- * Inventor e as faixas que partem destes momentos não dizem: aqui fica o texto de antes, até a
- * revisão dos vídeos de cada faixa.
+ * O "No vídeo:" destes momentos, pela aula do Inventor: cita frases ditas nos vídeos do Inventor (flat 2D,
+ * revisão de 22/12/2026, `docs/aulas-interativas/matematica-olimpica/producao/inventor_video/`), sem a
+ * resposta. O do Construtor cita os vídeos do Construtor, que o Inventor não tem. O texto é o da fonte dos
+ * vídeos (`rever` de cada aula), copiado pelo `inventor_video/rever_no_core.py`; o Arquiteto e o Realizador,
+ * que partem destes momentos, continuam com o texto de antes (`rever-antes-do-inventor.ts`).
  */
-export const REVER_ANTES_DO_CONSTRUTOR_FLAT2D: Readonly<Record<number, readonly [string, string]>> =
-  {
-    9: [
-      'No vídeo: 2 símbolos e 5 molduras. Conte todos os pares e tire o proibido.',
-      'No vídeo: conte todos os pares e retire só o proibido.',
-    ],
-    15: [
-      'No vídeo: sem quatro, cabem no máximo três por caixa: 6; mais uma garante quatro.',
-      'No vídeo: para garantir, pense no pior caso: espalhe o máximo.',
-    ],
-    16: [
-      'No vídeo: some e retire a interseção: 13 mais 11 menos 3 é igual a 21.',
-      'No vídeo: o desenho precisa distinguir só A, A e B, e só B.',
-    ],
-    17: [
-      'No vídeo: duas peças e mais 6 dão 16. Retire 6: sobram 10. Divida por duas peças: 5.',
-      'No vídeo: estrela mais estrela vale 14, cada estrela 7. Estrela mais lua vale 11: a lua vale 4.',
-    ],
-    18: [
-      'No vídeo: 31 peças, caixas de 5. 6 caixas guardam 30, mas sobra uma: é preciso a caixa 7.',
-      'No vídeo: 6 caixas guardavam 30 e sobrava uma peça. A sobra também precisou de caixa.',
-    ],
-    19: [
-      'No vídeo: reagrupe pelas ordens e subtraia. Dá 2250; somando 1756, volta a 4006.',
-      'No vídeo: 10 unidades formam 1 dezena, 10 dezenas 1 centena e 10 centenas 1 milhar.',
-    ],
-    20: [
-      'No vídeo: 26 vezes 14. Os quatro retângulos têm 200, 80, 60 e 24: somam 364.',
-      'No vídeo: divida os dois lados em dezenas e unidades e some as quatro áreas.',
-    ],
-    21: [
-      'No vídeo: 1125 é igual a 7 vezes 160 mais 5.',
-      'No vídeo: cem grupos de 7 usam 700 e deixam 534. Depois, grupos menores.',
-    ],
-    22: [
-      'No vídeo: a caixa aguenta 6 kg e já tem 5650 g. O limite é 6000 g: sobram 350 g.',
-      'No vídeo: 6 kg viraram 6000 g. Depois, 6000 menos o que já estava na caixa.',
-    ],
-    23: [
-      'No vídeo: começa às 9h45 e dura 90 minutos. Faltam 15 para as dez. 90 menos 15: 75.',
-      'No vídeo: faltam 15 minutos para as dez. Depois, 90 menos 15.',
-    ],
-    24: [
-      'No vídeo: com 12 quadradinhos, 1 × 12, 2 × 6 e 3 × 4. Contornos 26, 16 e 14.',
-      'No vídeo: liste todos os pares de lados. Como todos foram vistos, 14 é o menor.',
-    ],
-    25: [
-      'No vídeo: são 7 triângulos de 180°: 1260°.',
-      'No vídeo: um polígono de 9 lados vira 7 triângulos de 180°.',
-    ],
-  }
+export const REVER_DO_INVENTOR_NR2: Readonly<Record<number, readonly [string, string]>> = {
+  14: [
+    'No vídeo: conte todos os pares numa tabela e depois tire o proibido.',
+    'No vídeo: só um par é proibido, então só uma casa sai da tabela.',
+  ],
+  15: [
+    'No vídeo: garantir é vencer o pior caso: espalhe o máximo sem chegar lá e ponha mais uma.',
+    'No vídeo: no pior caso, todos os montes ficam com uma a menos do que o pedido.',
+  ],
+  19: [
+    'No vídeo: primeiro tire dos dois lados o que você já conhece, depois reparta o que sobrou.',
+    'No vídeo: comece pela pista que tem um símbolo só e confira os valores em todas as pistas.',
+  ],
+  22: [
+    'No vídeo: quem está nos dois grupos fica no meio, dentro dos dois aros.',
+    'No vídeo: a soma dos dois grupos conta o meio duas vezes, então tire o meio uma vez só.',
+  ],
+  23: [
+    'No vídeo: quando falta numa casa, troque uma ficha da casa da esquerda por dez.',
+    'No vídeo: some o resultado com o que foi tirado: tem de voltar ao número de cima.',
+  ],
+  24: [
+    'No vídeo: corte cada lado em dezenas e unidades.',
+    'No vídeo: os quatro pedaços cobrem o retângulo inteiro, sem sobrar nem repetir.',
+  ],
+  25: [
+    'No vídeo: tire primeiro os grupos grandes e depois os menores.',
+    'No vídeo: o resto é sempre menor que o tamanho do grupo.',
+  ],
+  26: [
+    'No vídeo: de um canto, as diagonais cortam o polígono em triângulos, e cada triângulo soma cento e oitenta graus.',
+    'No vídeo: os dois lados que encostam no canto não ganham triângulo próprio.',
+  ],
+  29: [
+    'No vídeo: o quociente conta só os grupos cheios, e a sobra também precisa de lugar.',
+    'No vídeo: encha os grupos até não caber mais nenhum cheio. Depois, olhe o que sobrou.',
+  ],
+  30: [
+    'No vídeo: só dá para subtrair quando as duas medidas estão na mesma unidade.',
+    'No vídeo: complete até o limite e confira somando.',
+  ],
+  31: [
+    'No vídeo: o marco corta o intervalo em dois pedaços, o de antes e o de depois.',
+    'No vídeo: primeiro, quanto falta para o marco. Depois, tire esse pedaço do total.',
+  ],
+  32: [
+    'No vídeo: liste em ordem, linha por linha, até os retângulos começarem a se repetir virados.',
+    'No vídeo: só a lista completa prova que não existe escolha melhor.',
+  ],
+}
 
 function doConstrutor(grupo: AulasFaiscaDoGrupo, aula: number, m: 1 | 2): AulaFaiscaMomento {
   const momento = grupo[aula]?.[m - 1]
-  const rever = REVER_ANTES_DO_CONSTRUTOR_FLAT2D[aula]?.[m - 1]
-  if (!momento || !rever)
-    throw new Error(`Momento do Construtor ausente: aula ${aula}, momento ${m}.`)
-  return { ...momento, rever }
+  if (!momento) throw new Error(`Momento do Construtor ausente: aula ${aula}, momento ${m}.`)
+  return momento
+}
+
+/** As aulas com o "No vídeo:" do Inventor (`REVER_DO_INVENTOR_NR2`), pela aula do Inventor. */
+function comReverDoInventor(aulas: AulasFaiscaDoGrupo): AulasFaiscaDoGrupo {
+  return Object.fromEntries(
+    Object.entries(aulas).map(([aula, [m1, m2]]) => {
+      const rever = REVER_DO_INVENTOR_NR2[Number(aula)]
+      if (!rever) throw new Error(`"No vídeo:" do Inventor ausente: aula ${aula}.`)
+      return [
+        aula,
+        [
+          { ...m1, rever: rever[0] },
+          { ...m2, rever: rever[1] },
+        ] as const,
+      ]
+    }),
+  )
 }
 
 /** O momento do Construtor com o tema do Inventor, a previsão e o porquê. */
@@ -141,7 +157,7 @@ const par = (
   inventor(doConstrutor(grupo, aula, 2), tema, ...m2),
 ]
 
-export const NR2_AULAS: AulasFaiscaDoGrupo = {
+export const NR2_AULAS: AulasFaiscaDoGrupo = comReverDoInventor({
   // I14 · A tabela dos pares (base C09): 2 × 5 − 1 = 9; verificação 4 × 4 − 1 = 15.
   14: par(
     K2_AULAS,
@@ -610,4 +626,4 @@ export const NR2_AULAS: AulasFaiscaDoGrupo = {
       },
     ],
   ),
-}
+})

@@ -13,6 +13,7 @@ import {
   areaFalaTirou,
 } from '../src/activity-games/explorador/k2'
 import { K_SITUACAO_PEDIDO } from '../src/activity-games/explorador/kit-aulas'
+import { REVER_ANTES_DO_INVENTOR_FLAT2D } from '../src/activity-games/explorador/rever-antes-do-inventor'
 import { temaRealizador } from '../src/activity-games/explorador/rr-comum'
 import { RR2_AULAS } from '../src/activity-games/explorador/rr2-aulas'
 import {
@@ -1412,7 +1413,12 @@ describe('aulas do Realizador, grupo rr2 (as que reaproveitam brinquedos)', () =
       if (!mudou.textos) {
         expect(item.prompt).toBe(base.prompt)
         expect(item.hints).toEqual(base.hints)
-        expect(item.rever).toBe(base.rever)
+        // Da base do Inventor, o "No vídeo:" de antes da revisão flat 2D do Inventor (22/12/2026).
+        expect(item.rever).toBe(
+          dados.catalogo === AULAS_INVENTOR
+            ? (REVER_ANTES_DO_INVENTOR_FLAT2D[dados.base]?.[m - 1] as never)
+            : base.rever,
+        )
         expect(sol(item).explanation).toBe(
           (base.solution as unknown as { explanation: string }).explanation,
         )

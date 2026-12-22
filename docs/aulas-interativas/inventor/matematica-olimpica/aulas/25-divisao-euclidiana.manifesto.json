@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-25-ideia",
-      "plannedVideo": "Título: Dividir em etapas e interpretar o resto\n\nFala integral e direção visual no roteiro 25-divisao-euclidiana.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Grupos grandes primeiro\n\nFala integral e direção visual no roteiro 25-divisao-euclidiana.roteiro.md, Parte 1."
     },
     {
       "key": "video-25-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 25-divisao-euclidiana.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Um resto grande demais\n\nFala integral e direção visual no roteiro 25-divisao-euclidiana.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: 1125 é igual a 7 vezes 160 mais 5.",
+              "rever": "No vídeo: tire primeiro os grupos grandes e depois os menores.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -115,7 +115,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: cem grupos de 7 usam 700 e deixam 534. Depois, grupos menores.",
+              "rever": "No vídeo: o resto é sempre menor que o tamanho do grupo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -182,8 +182,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Dividir em etapas e interpretar o resto",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Grupos grandes primeiro",
+      "objective": "Dividir uma quantidade grande tirando primeiro os grupos grandes e depois os menores, escrever o resultado como grupos vezes o tamanho do grupo mais o resto, e explicar por que o resto é sempre menor que o grupo.",
       "intent": "explanation",
       "blockKeys": ["video-25-ideia"],
       "workspaceKey": null,
@@ -196,8 +196,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Um resto grande demais",
+      "objective": "Dividir uma quantidade grande tirando primeiro os grupos grandes e depois os menores, escrever o resultado como grupos vezes o tamanho do grupo mais o resto, e explicar por que o resto é sempre menor que o grupo.",
       "intent": "explanation",
       "blockKeys": ["video-25-aplicar"],
       "workspaceKey": null,
@@ -211,7 +211,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Dividir uma quantidade grande tirando primeiro os grupos grandes e depois os menores, escrever o resultado como grupos vezes o tamanho do grupo mais o resto, e explicar por que o resto é sempre menor que o grupo.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

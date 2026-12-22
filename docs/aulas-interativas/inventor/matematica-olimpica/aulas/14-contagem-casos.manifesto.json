@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-14-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 14-contagem-casos.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Uniformes numa tabela\n\nFala integral e direção visual no roteiro 14-contagem-casos.roteiro.md, Parte 1."
     },
     {
       "key": "video-14-ideia-1",
-      "plannedVideo": "Título: Multiplicar possibilidades\n\nFala integral e direção visual no roteiro 14-contagem-casos.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-14-ideia-2",
-      "plannedVideo": "Título: Separar em casos\n\nFala integral e direção visual no roteiro 14-contagem-casos.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-14-ideia-3",
-      "plannedVideo": "Título: Arranjos e ordem\n\nFala integral e direção visual no roteiro 14-contagem-casos.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-14-ideia-4",
-      "plannedVideo": "Título: Escolher sem ordem\n\nFala integral e direção visual no roteiro 14-contagem-casos.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-14-ideia-5",
-      "plannedVideo": "Título: Contagem para argumentar\n\nFala integral e direção visual no roteiro 14-contagem-casos.roteiro.md, Parte 6."
+      "plannedVideo": "Título: A lista e a tabela\n\nFala integral e direção visual no roteiro 14-contagem-casos.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: 2 símbolos e 5 molduras. Conte todos os pares e tire o proibido.",
+              "rever": "No vídeo: conte todos os pares numa tabela e depois tire o proibido.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -120,7 +104,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: conte todos os pares e retire só o proibido.",
+              "rever": "No vídeo: só um par é proibido, então só uma casa sai da tabela.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -186,14 +170,14 @@
     },
     {
       "key": "video-14-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 14-contagem-casos.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Olho no raciocínio: somar não faz pares\n\nFala integral e direção visual no roteiro 14-contagem-casos.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar contagem em etapas e por casos, conferindo condições e resultado.",
+      "title": "Uniformes numa tabela",
+      "objective": "Contar todos os pares de duas listas como as casas de uma tabela, linhas vezes colunas, tirar só o par proibido e explicar por que a tabela não repete nem esquece nenhum par.",
       "intent": "explanation",
       "blockKeys": ["video-14-ideia"],
       "workspaceKey": null,
@@ -206,8 +190,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Multiplicar possibilidades",
-      "objective": "Explicar e aplicar contagem em etapas e por casos, conferindo condições e resultado.",
+      "title": "A lista e a tabela",
+      "objective": "Contar todos os pares de duas listas como as casas de uma tabela, linhas vezes colunas, tirar só o par proibido e explicar por que a tabela não repete nem esquece nenhum par.",
       "intent": "explanation",
       "blockKeys": ["video-14-ideia-1"],
       "workspaceKey": null,
@@ -219,65 +203,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Separar em casos",
-      "objective": "Explicar e aplicar contagem em etapas e por casos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-14-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-14-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Arranjos e ordem",
-      "objective": "Explicar e aplicar contagem em etapas e por casos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-14-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-14-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Escolher sem ordem",
-      "objective": "Explicar e aplicar contagem em etapas e por casos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-14-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-14-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Contagem para argumentar",
-      "objective": "Explicar e aplicar contagem em etapas e por casos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-14-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-14-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar contagem em etapas e por casos, conferindo condições e resultado.",
+      "objective": "Contar todos os pares de duas listas como as casas de uma tabela, linhas vezes colunas, tirar só o par proibido e explicar por que a tabela não repete nem esquece nenhum par.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -290,8 +218,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar contagem em etapas e por casos, conferindo condições e resultado.",
+      "title": "Olho no raciocínio: somar não faz pares",
+      "objective": "Contar todos os pares de duas listas como as casas de uma tabela, linhas vezes colunas, tirar só o par proibido e explicar por que a tabela não repete nem esquece nenhum par.",
       "intent": "explanation",
       "blockKeys": ["video-14-conferir"],
       "workspaceKey": null,
@@ -303,5 +231,11 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": [
+    "verificacao",
+    "video-14-ideia-2",
+    "video-14-ideia-3",
+    "video-14-ideia-4",
+    "video-14-ideia-5"
+  ]
 }

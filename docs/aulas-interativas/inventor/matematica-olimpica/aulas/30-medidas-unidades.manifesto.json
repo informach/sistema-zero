@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-30-ideia",
-      "plannedVideo": "Título: Comprimento, massa e capacidade: a unidade importa\n\nFala integral e direção visual no roteiro 30-medidas-unidades.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Quilos e gramas na mesma conta\n\nFala integral e direção visual no roteiro 30-medidas-unidades.roteiro.md, Parte 1."
     },
     {
       "key": "video-30-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 30-medidas-unidades.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Tirar ou completar\n\nFala integral e direção visual no roteiro 30-medidas-unidades.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: a caixa aguenta 6 kg e já tem 5650 g. O limite é 6000 g: sobram 350 g.",
+              "rever": "No vídeo: só dá para subtrair quando as duas medidas estão na mesma unidade.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -120,7 +120,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: 6 kg viraram 6000 g. Depois, 6000 menos o que já estava na caixa.",
+              "rever": "No vídeo: complete até o limite e confira somando.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -216,8 +216,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Comprimento, massa e capacidade: a unidade importa",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Quilos e gramas na mesma conta",
+      "objective": "Pôr as duas medidas na mesma unidade antes de subtrair, achar quanto ainda cabe até um limite completando até ele e conferir o resultado somando.",
       "intent": "explanation",
       "blockKeys": ["video-30-ideia"],
       "workspaceKey": null,
@@ -230,8 +230,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Tirar ou completar",
+      "objective": "Pôr as duas medidas na mesma unidade antes de subtrair, achar quanto ainda cabe até um limite completando até ele e conferir o resultado somando.",
       "intent": "explanation",
       "blockKeys": ["video-30-aplicar"],
       "workspaceKey": null,
@@ -245,7 +245,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Pôr as duas medidas na mesma unidade antes de subtrair, achar quanto ainda cabe até um limite completando até ele e conferir o resultado somando.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

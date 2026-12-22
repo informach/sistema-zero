@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-26-ideia",
-      "plannedVideo": "Título: Lados, cantos e decomposições de polígonos\n\nFala integral e direção visual no roteiro 26-poligonos.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Triângulos a partir de um canto\n\nFala integral e direção visual no roteiro 26-poligonos.roteiro.md, Parte 1."
     },
     {
       "key": "video-26-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 26-poligonos.roteiro.md, Parte 2."
+      "plannedVideo": "Título: A tabela e o porquê\n\nFala integral e direção visual no roteiro 26-poligonos.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: são 7 triângulos de 180°: 1260°.",
+              "rever": "No vídeo: de um canto, as diagonais cortam o polígono em triângulos, e cada triângulo soma cento e oitenta graus.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -101,7 +101,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: um polígono de 9 lados vira 7 triângulos de 180°.",
+              "rever": "No vídeo: os dois lados que encostam no canto não ganham triângulo próprio.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -175,8 +175,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Lados, cantos e decomposições de polígonos",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Triângulos a partir de um canto",
+      "objective": "Somar os ângulos de um polígono cortando-o em triângulos com as diagonais de um canto e explicar, pelos lados que encostam nesse canto, por que os triângulos são sempre dois a menos que os lados.",
       "intent": "explanation",
       "blockKeys": ["video-26-ideia"],
       "workspaceKey": null,
@@ -189,8 +189,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "A tabela e o porquê",
+      "objective": "Somar os ângulos de um polígono cortando-o em triângulos com as diagonais de um canto e explicar, pelos lados que encostam nesse canto, por que os triângulos são sempre dois a menos que os lados.",
       "intent": "explanation",
       "blockKeys": ["video-26-aplicar"],
       "workspaceKey": null,
@@ -204,7 +204,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Somar os ângulos de um polígono cortando-o em triângulos com as diagonais de um canto e explicar, pelos lados que encostam nesse canto, por que os triângulos são sempre dois a menos que os lados.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

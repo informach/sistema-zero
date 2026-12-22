@@ -1,14 +1,14 @@
 # Aula 6 · Pares, ímpares e impossibilidades
 
-**Objetivo observável:** Explicar e aplicar pares, ímpares e impossibilidades, conferindo condições e resultado.
+**Objetivo observável:** Explicar a soma de números pares e ímpares pelas sobras ao formar pares e usar a contagem de casas para mostrar que uma cobertura com dominós é impossível, sem depender de tentativas.
 
 **Pré-requisitos e apoio:** Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade. Exemplos numéricos antes da generalização. Diagrama, tabela e expressão conectados explicitamente. Planejar em etapas.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-06.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão Inventor (11 e 12 anos) do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; todo jovem ilustrado é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
 
-**Evolução dos personagens:** usar Dedé e Debinha em transição ou versão adolescente adequada a esta faixa. Preservar a fisionomia reconhecível dos originais; amadurecer proporções, postura, expressão e figurino. Conferir lado a lado com as referências oficiais antes de aprovar a arte.
+**Pausas:** cada `[short pause]` depois de uma pergunta, de uma aposta ou de um pedido de explicação é a vez de quem assiste. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -16,106 +16,57 @@
 
 **Modelo:** Relacionar caso pequeno, diagrama ou tabela e símbolo. Explicar o que permanece e o que muda em cada registro.
 
-**Participacao:** Registrar previsão e testar uma mudança por vez. Separar resultado observado e interpretação; oferecer modelo de registro.
+**Participação:** Registrar previsão e testar uma mudança por vez. Separar resultado observado e interpretação; oferecer modelo de registro.
 
 **Retirada:** Pedir alteração de um exemplo e discussão do limite da hipótese. Oferecer pistas por necessidade, sem pressupor autonomia por idade.
 
-**Evidencia:** Justificativa curta com condições claras e aplicação em outro caso. Vários testes favoráveis não bastam para provar afirmação universal.
+**Evidência:** Justificativa curta com condições claras e aplicação em outro caso. Vários testes favoráveis não bastam para provar afirmação universal.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · A ideia que organiza a solução
+## Parte 1 · As sobras formam um par
 
 **Clipe:** `video-6-ideia`
 
-**Na tela:** No "Um inteiro par pode ser organizado em pares sem sobra; um ímpar deixa uma unidade", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "Na educação física, o professor pediu duplas.", quadra da escola; Dedé e Debinha de camiseta de time, cada um à frente do seu grupo desenhado em silhuetas. Helena à esquerda. No "Nos dois grupos, sobra uma pessoa sem dupla.", no quadro de investigação, área Problema: 9 bolinhas em 4 duplas e 1 solta; 7 bolinhas em 3 duplas e 1 solta. No "Se os dois grupos jogarem juntos, vai sobrar alguém sem dupla?", pausa de 3 s: nada se mexe; a área Hipótese pulsa. No "Junte os grupos: as duplas continuam duplas, e as duas pessoas que estavam sozinhas formam uma dupla nova.", na área Teste, os dois grupos deslizam um para o outro; as duas bolinhas soltas se encontram e ganham um arco de dupla. No "Então as sobras de dois ímpares formam mais um par, e a soma de dois ímpares é par.", o arco da dupla nova acende; embaixo, “ímpar + ímpar = par”. No "Dá para escrever isso: nove é igual a duas vezes quatro, mais um.", 9 = 2 × 4 + 1 aparece embaixo do grupo do Dedé, com os rótulos “duplas” e “sobra”. No "E um par com um ímpar?", um grupo de 6 em duplas desliza para junto de um grupo de 7; a bolinha solta continua solta. No "Diga em voz alta se um grupo de onze e um grupo de cinco, juntos, formam duplas sem sobra, e explique pelas sobras.", pausa de 3 s: volta ao quadro de investigação completo, parado; Helena ao lado.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Um inteiro par pode ser organizado em pares sem sobra; um ímpar deixa uma unidade. Par com par produz soma par; ímpar com ímpar também; par com ímpar produz ímpar. Em produtos, basta um fator par para o resultado ser par. Essas relações permitem provar que uma situação é impossível sem tentar todos os valores. Se cada jogada muda um total em dois, a paridade desse total permanece. Em tabuleiros alternados, um movimento pode trocar sempre a cor da casa; isso restringe os destinos após certa quantidade de passos. Diga qual propriedade está acompanhando, o que cada ação faz com ela e por que o objetivo contradiz essa regra. Um exemplo isolado não prova que todos os casos são impossíveis.
+[upbeat, welcoming voice] Na educação física, o professor pediu duplas. O grupo do Dedé tem nove pessoas, e o grupo da Debinha tem sete. [confident, clear, unhurried voice] Nos dois grupos, sobra uma pessoa sem dupla. Um número ímpar é isso: forma pares e sobra um. [curious] Se os dois grupos jogarem juntos, vai sobrar alguém sem dupla? [short pause] [confident, clear, unhurried voice] Junte os grupos: as duplas continuam duplas, e as duas pessoas que estavam sozinhas formam uma dupla nova. [pleased, lively voice] Então as sobras de dois ímpares formam mais um par, e a soma de dois ímpares é par. [confident, clear, unhurried voice] Dá para escrever isso: nove é igual a duas vezes quatro, mais um. O duas vezes quatro são as duplas, e o mais um é a sobra. [engaging, energetic, conversational voice] E um par com um ímpar? A sobra do ímpar continua sozinha, então a soma é ímpar. [upbeat, encouraging voice] Diga em voz alta se um grupo de onze e um grupo de cinco, juntos, formam duplas sem sobra, e explique pelas sobras. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · O que sobra ao formar pares
+## Parte 2 · Tentar ou contar
 
 **Clipe:** `video-6-ideia-1`
 
-**Na tela:** No "Vamos começar por um caso concreto e dar significado a cada símbolo usado", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Qual é o resto de 15 na divisão por 2? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
+**Na tela:** No "No clube de jogos, o Dedé e a Debinha pegaram um pedaço de tabuleiro de três por três e um monte de dominós, cada um do tamanho de duas casas.", mesa do clube de jogos; um tabuleiro de 3 por 3 casas no meio e uma pilha de dominós; Dedé e Debinha sentados. Helena à esquerda. No "Dá para cobrir as nove casas com dominós, sem sobrepor e sem deixar casa vazia?", pausa de 3 s: vista de cima do tabuleiro vazio, parado. No "O Dedé tentou de vários jeitos, deitando e levantando as peças, e sempre sobrou uma casa.", na metade esquerda, três tentativas do Dedé lado a lado, vistas de cima, cada uma com uma casa vazia num lugar diferente. No "A Debinha nem pegou as peças: contou as casas.", na metade direita, na mesma altura, o tabuleiro com as 9 casas numeradas; ao lado, os números que os dominós cobrem: 2, 4, 6, 8, 10; o 9 fica entre o 8 e o 10. No "As tentativas do Dedé provam que é impossível?", pausa de 3 s: as duas metades paradas. No "Ainda não: alguém poderia achar um jeito que ele não tentou.", embaixo das tentativas, o rótulo “Tentou alguns”; embaixo da contagem, “Vale para todos”. No "As tentativas não foram inúteis: foram elas que levantaram a desconfiança.", Helena de volta; Dedé e Debinha olham o tabuleiro juntos. No "Agora é a sua vez, com cartões de números ímpares.", fusão para o palco do jogo da aula 6; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Juntar dois”, “Juntar o terceiro”, “Concluir”. No "Antes de juntar, aposte: três números ímpares podem somar um número par?", pausa de 3 s: visual do jogo: os cartões de números ímpares, cada um com as suas bolinhas, separados; nenhum cartão junto de outro.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Vamos começar por um caso concreto e dar significado a cada símbolo usado. Identifique os dados, a condição e a pergunta antes de decidir. Qual é o resto de 15 na divisão por 2? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Um número ímpar deixa resto um ao ser repartido em pares. Relacione o resultado ao desenho ou à tabela antes de generalizar. Compare outro caso: A soma de dois números ímpares é sempre de que tipo? Pause para tentar. Ao continuar, confira: Cada ímpar deixa uma sobra ao formar pares. As duas sobras formam mais um par.
+[upbeat, welcoming voice] No clube de jogos, o Dedé e a Debinha pegaram um pedaço de tabuleiro de três por três e um monte de dominós, cada um do tamanho de duas casas. [curious] Dá para cobrir as nove casas com dominós, sem sobrepor e sem deixar casa vazia? [short pause] [engaging, energetic, conversational voice] O Dedé tentou de vários jeitos, deitando e levantando as peças, e sempre sobrou uma casa. A Debinha nem pegou as peças: contou as casas. Cada dominó cobre duas, então os dominós sempre cobrem um número par de casas, e nove é ímpar. [curious] As tentativas do Dedé provam que é impossível? [short pause] [pleased, lively voice] Ainda não: alguém poderia achar um jeito que ele não tentou. A conta da Debinha prova, porque vale para qualquer arrumação: cada dominó cobre duas casas, então um número ímpar de casas nunca fecha. [engaging, energetic, conversational voice] As tentativas não foram inúteis: foram elas que levantaram a desconfiança. [upbeat, encouraging voice] Agora é a sua vez, com cartões de números ímpares. O plano tem três passos: juntar dois, juntar o terceiro e concluir. [curious] Antes de juntar, aposte: três números ímpares podem somar um número par? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Parte 3 · Uma razão para ser impossível
+## Faça você
 
-**Clipe:** `video-6-ideia-2`
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e terminam no “Por quê?”, a escolha da razão certa entre três cartões. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
-**Na tela:** No "Formule uma previsão para este segundo caso e registre por que a espera", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Qual é o resto de 17 na divisão por 2? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
+1. **Como no vídeo:** Junte dois cartões: toque num e depois no outro, ou arraste um sobre o outro. Rever: “No vídeo: as sobras de dois ímpares formam mais um par.”
+2. **Agora outro caso:** Toque numa casa para pôr um dominó. "Girar" deixa o dominó deitado ou em pé. Rever: “No vídeo: cada dominó cobre duas casas, então um número ímpar de casas nunca fecha.”
 
-**Fala para ElevenLabs:**
+**Verificação da apostila:** É possível que a soma de três números ímpares seja par? Explique por pares ou por expressões. Referência para quem acompanha: Não. Dois ímpares somam um par; somar outro ímpar produz ímpar.
 
-```text
-[engaging, energetic, conversational voice] Formule uma previsão para este segundo caso e registre por que a espera. Identifique os dados, a condição e a pergunta antes de decidir. Qual é o resto de 17 na divisão por 2? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Um número ímpar deixa resto um ao ser repartido em pares. Compare previsão e resultado. Separe o que observou da explicação que propôs. Compare outro caso: Uma pilha começa com 12 fichas. Em cada jogada retiramos 2. Pode terminar com exatamente 1 ficha? Pause para tentar. Ao continuar, confira: Retirar 2 preserva a paridade. Uma quantidade inicialmente par não pode virar 1, que é ímpar.
-```
+**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
 
-## Parte 4 · Pares, ímpares e possibilidades
-
-**Clipe:** `video-6-ideia-3`
-
-**Na tela:** No "Acompanhe a mesma relação numa representação diferente", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: É possível que a soma de três números ímpares seja par? Explique por pares ou por expressões. Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Acompanhe a mesma relação numa representação diferente. Identifique os dados, a condição e a pergunta antes de decidir. É possível que a soma de três números ímpares seja par? Explique por pares ou por expressões. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Não. Dois ímpares somam um par; somar outro ímpar produz ímpar. Indique o que cada parte do registro representa e onde as duas leituras concordam. Compare outro caso: A soma de 3 números ímpares tem qual paridade? Pause para tentar. Ao continuar, confira: Pares de ímpares formam uma soma par; sobra um ímpar quando a quantidade é ímpar.
-```
-
-## Parte 5 · Restos que organizam
-
-**Clipe:** `video-6-ideia-4`
-
-**Na tela:** No "Teste uma mudança por vez e observe quais condições continuam necessárias", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: É possível que a soma de três números ímpares seja par? Explique por pares ou por expressões. Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Teste uma mudança por vez e observe quais condições continuam necessárias. Identifique os dados, a condição e a pergunta antes de decidir. É possível que a soma de três números ímpares seja par? Explique por pares ou por expressões. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Não. Dois ímpares somam um par; somar outro ímpar produz ímpar. Um caso favorável pode apoiar uma hipótese, mas sozinho não prova que ela vale sempre. Compare outro caso: A soma de 5 números ímpares tem qual paridade? Pause para tentar. Ao continuar, confira: Pares de ímpares formam uma soma par; sobra um ímpar quando a quantidade é ímpar.
-```
-
-## Parte 6 · Ciclos numéricos
-
-**Clipe:** `video-6-ideia-5`
-
-**Na tela:** No "Agora a tarefa pede explicar ou justificar", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Um tabuleiro 5×5 alterna duas cores e tem os quatro cantos da mesma cor. Pode ser coberto por dominós 1×2 sem cortar nem sobrepor? Apresente uma razão geral. Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Agora a tarefa pede explicar ou justificar. Prepare um argumento antes de conferir. Identifique os dados, a condição e a pergunta antes de decidir. Um tabuleiro 5 vezes 5 alterna duas cores e tem os quatro cantos da mesma cor. Pode ser coberto por dominós 1 vezes 2 sem cortar nem sobrepor? Apresente uma razão geral. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Não. Há 25 casas, número ímpar, e cada dominó cobre duas. Também há 13 casas de uma cor e 12 da outra, enquanto cada dominó cobre uma de cada. Confira se o argumento atende a todos os casos declarados. Uma fala ou um esquema pode preparar a escrita. Compare outro caso: A soma de 7 números ímpares tem qual paridade? Pause para tentar. Ao continuar, confira: Pares de ímpares formam uma soma par; sobra um ímpar quando a quantidade é ímpar.
-```
-
-## Parte 7 · Uma escolha sua
+## Parte 3 · Olho no raciocínio: quadrado não é o motivo
 
 **Clipe:** `video-6-conferir`
 
-**Na tela:** No "Afirmar impossibilidade porque algumas tentativas falharam, sem explicar uma propriedade que vale em toda jogada", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "O Dedé está criando as salas de um jogo, e o chão de cada sala é coberto por placas do tamanho de duas casas.", quarto do Dedé; no notebook, a planta de uma sala quadriculada e uma placa de duas casas; Debinha sentada ao lado. Helena à esquerda. No "Depois do tabuleiro de três por três, ele anotou uma regra para o jogo: sala quadrada não dá para cobrir.", um balão de pensamento sobre o Dedé: “sala quadrada → não dá”. No "Essa regra se sustenta?", pausa de 3 s: nada se mexe. No "A Debinha desenhou uma sala de quatro por quatro: são dezesseis casas, e oito placas cobrem tudo, duas em cada fileira.", vista de cima de uma sala de 4 por 4; as placas entram duas por fileira, até cobrir as 16 casas. No "O que impedia no três por três não era ser quadrado, e sim ter nove casas, um número ímpar.", lado a lado, na mesma escala: a sala de 3 por 3 com 9 casas e uma vazia, e a de 4 por 4 coberta; embaixo, “9: ímpar” e “16: par”. No "O Dedé riscou a regra e escreveu outra: com um número ímpar de casas, não dá.", o balão do Dedé troca a regra; ele sorri; Debinha faz sinal de positivo. No "Explique em voz alta, como se fosse para o Dedé, por que um único contraexemplo basta para derrubar a regra dele.", pausa de 3 s: a cena parada nas duas salas lado a lado.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Afirmar impossibilidade porque algumas tentativas falharam, sem explicar uma propriedade que vale em toda jogada. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] O Dedé está criando as salas de um jogo, e o chão de cada sala é coberto por placas do tamanho de duas casas. [thoughtful] Depois do tabuleiro de três por três, ele anotou uma regra para o jogo: sala quadrada não dá para cobrir. [curious] Essa regra se sustenta? [short pause] [reassuring, encouraging voice] A Debinha desenhou uma sala de quatro por quatro: são dezesseis casas, e oito placas cobrem tudo, duas em cada fileira. Um único caso assim, que derruba a regra, se chama contraexemplo. [confident, clear, unhurried voice] O que impedia no três por três não era ser quadrado, e sim ter nove casas, um número ímpar. O motivo é a conta das casas, e não a forma da sala. [pleased, lively voice] O Dedé riscou a regra e escreveu outra: com um número ímpar de casas, não dá. [upbeat, encouraging voice] Explique em voz alta, como se fosse para o Dedé, por que um único contraexemplo basta para derrubar a regra dele. [short pause] Quando terminar, clique em Concluir aula.
 ```
-
-## Verificação formativa
-
-É possível que a soma de três números ímpares seja par? Explique por pares ou por expressões.
-
-**Referência para quem acompanha:** Não. Dois ímpares somam um par; somar outro ímpar produz ímpar.
-
-## Experiência ou aplicação breve
-
-Tabuleiro com cores acompanhadas por símbolos; registrar a previsão de paridade antes de executar os passos.
-
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-22-ideia",
-      "plannedVideo": "Título: Conjuntos que se sobrepõem\n\nFala integral e direção visual no roteiro 22-conjuntos.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Contado duas vezes\n\nFala integral e direção visual no roteiro 22-conjuntos.roteiro.md, Parte 1."
     },
     {
       "key": "video-22-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 22-conjuntos.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Tirar o meio uma vez só\n\nFala integral e direção visual no roteiro 22-conjuntos.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: some e retire a interseção: 13 mais 11 menos 3 é igual a 21.",
+              "rever": "No vídeo: quem está nos dois grupos fica no meio, dentro dos dois aros.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -108,7 +108,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: o desenho precisa distinguir só A, A e B, e só B.",
+              "rever": "No vídeo: a soma dos dois grupos conta o meio duas vezes, então tire o meio uma vez só.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -175,8 +175,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Conjuntos que se sobrepõem",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Contado duas vezes",
+      "objective": "Contar quem está em pelo menos um de dois grupos pondo no meio quem está nos dois, e explicar por que a soma dos dois grupos conta o meio duas vezes.",
       "intent": "explanation",
       "blockKeys": ["video-22-ideia"],
       "workspaceKey": null,
@@ -189,8 +189,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Tirar o meio uma vez só",
+      "objective": "Contar quem está em pelo menos um de dois grupos pondo no meio quem está nos dois, e explicar por que a soma dos dois grupos conta o meio duas vezes.",
       "intent": "explanation",
       "blockKeys": ["video-22-aplicar"],
       "workspaceKey": null,
@@ -204,7 +204,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Contar quem está em pelo menos um de dois grupos pondo no meio quem está nos dois, e explicar por que a soma dos dois grupos conta o meio duas vezes.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

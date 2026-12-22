@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-17-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 17-logica.roteiro.md, Parte 1."
+      "plannedVideo": "Título: O que a placa garante\n\nFala integral e direção visual no roteiro 17-logica.roteiro.md, Parte 1."
     },
     {
       "key": "video-17-ideia-1",
-      "plannedVideo": "Título: O que as pistas permitem concluir\n\nFala integral e direção visual no roteiro 17-logica.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-17-ideia-2",
-      "plannedVideo": "Título: Convencer com um argumento\n\nFala integral e direção visual no roteiro 17-logica.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-17-ideia-3",
-      "plannedVideo": "Título: Pistas e conclusões\n\nFala integral e direção visual no roteiro 17-logica.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-17-ideia-4",
-      "plannedVideo": "Título: Condições sem inversão\n\nFala integral e direção visual no roteiro 17-logica.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-17-ideia-5",
-      "plannedVideo": "Título: Argumentos e contraexemplos\n\nFala integral e direção visual no roteiro 17-logica.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Três testes ou um contraexemplo\n\nFala integral e direção visual no roteiro 17-logica.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: todos os triangulares são listrados. Um cartão é triangular: ele é listrado.",
+              "rever": "No vídeo: uma regra com todo vale para cada um daquele tipo e não diz nada dos outros.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -120,7 +104,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: confira cada pista sem trocar possível por necessário.",
+              "rever": "No vídeo: para derrubar uma conclusão, basta um contraexemplo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -177,14 +161,14 @@
     },
     {
       "key": "video-17-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 17-logica.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Olho no raciocínio: a seta ao contrário\n\nFala integral e direção visual no roteiro 17-logica.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar pistas, certezas e contraexemplos, conferindo condições e resultado.",
+      "title": "O que a placa garante",
+      "objective": "Tirar de uma regra com todo só o que ela garante, sem usá-la ao contrário, e derrubar uma conclusão com um contraexemplo, sabendo que vários testes favoráveis não bastam.",
       "intent": "explanation",
       "blockKeys": ["video-17-ideia"],
       "workspaceKey": null,
@@ -197,8 +181,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "O que as pistas permitem concluir",
-      "objective": "Explicar e aplicar pistas, certezas e contraexemplos, conferindo condições e resultado.",
+      "title": "Três testes ou um contraexemplo",
+      "objective": "Tirar de uma regra com todo só o que ela garante, sem usá-la ao contrário, e derrubar uma conclusão com um contraexemplo, sabendo que vários testes favoráveis não bastam.",
       "intent": "explanation",
       "blockKeys": ["video-17-ideia-1"],
       "workspaceKey": null,
@@ -210,65 +194,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Convencer com um argumento",
-      "objective": "Explicar e aplicar pistas, certezas e contraexemplos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-17-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-17-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Pistas e conclusões",
-      "objective": "Explicar e aplicar pistas, certezas e contraexemplos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-17-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-17-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Condições sem inversão",
-      "objective": "Explicar e aplicar pistas, certezas e contraexemplos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-17-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-17-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Argumentos e contraexemplos",
-      "objective": "Explicar e aplicar pistas, certezas e contraexemplos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-17-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-17-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar pistas, certezas e contraexemplos, conferindo condições e resultado.",
+      "objective": "Tirar de uma regra com todo só o que ela garante, sem usá-la ao contrário, e derrubar uma conclusão com um contraexemplo, sabendo que vários testes favoráveis não bastam.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -281,8 +209,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar pistas, certezas e contraexemplos, conferindo condições e resultado.",
+      "title": "Olho no raciocínio: a seta ao contrário",
+      "objective": "Tirar de uma regra com todo só o que ela garante, sem usá-la ao contrário, e derrubar uma conclusão com um contraexemplo, sabendo que vários testes favoráveis não bastam.",
       "intent": "explanation",
       "blockKeys": ["video-17-conferir"],
       "workspaceKey": null,
@@ -293,5 +221,11 @@
         "blockIds": ["video-17-conferir"]
       }
     }
+  ],
+  "retireBlockKeys": [
+    "video-17-ideia-2",
+    "video-17-ideia-3",
+    "video-17-ideia-4",
+    "video-17-ideia-5"
   ]
 }

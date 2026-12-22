@@ -1,14 +1,14 @@
 # Aula 13 · Construções, vistas, planificações e volume
 
-**Objetivo observável:** Explicar e aplicar construções, vistas, planificações e volume, conferindo condições e resultado.
+**Objetivo observável:** Calcular o volume de um bloco como a área da base vezes a altura, descobrir enchendo que fração dele um sólido de mesma base e mesma altura ocupa e usar essa fração para achar o volume do sólido.
 
 **Pré-requisitos e apoio:** Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade. Exemplos numéricos antes da generalização. Diagrama, tabela e expressão conectados explicitamente. Planejar em etapas.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-13.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão Inventor (11 e 12 anos) do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; todo jovem ilustrado é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
 
-**Evolução dos personagens:** usar Dedé e Debinha em transição ou versão adolescente adequada a esta faixa. Preservar a fisionomia reconhecível dos originais; amadurecer proporções, postura, expressão e figurino. Conferir lado a lado com as referências oficiais antes de aprovar a arte.
+**Pausas:** cada `[short pause]` depois de uma pergunta, de uma aposta ou de um pedido de explicação é a vez de quem assiste. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -16,106 +16,57 @@
 
 **Modelo:** Relacionar caso pequeno, diagrama ou tabela e símbolo. Explicar o que permanece e o que muda em cada registro.
 
-**Participacao:** Registrar previsão e testar uma mudança por vez. Separar resultado observado e interpretação; oferecer modelo de registro.
+**Participação:** Registrar previsão e testar uma mudança por vez. Separar resultado observado e interpretação; oferecer modelo de registro.
 
 **Retirada:** Pedir alteração de um exemplo e discussão do limite da hipótese. Oferecer pistas por necessidade, sem pressupor autonomia por idade.
 
-**Evidencia:** Justificativa curta com condições claras e aplicação em outro caso. Vários testes favoráveis não bastam para provar afirmação universal.
+**Evidência:** Justificativa curta com condições claras e aplicação em outro caso. Vários testes favoráveis não bastam para provar afirmação universal.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · A ideia que organiza a solução
+## Parte 1 · Camadas e uma rampa de areia
 
 **Clipe:** `video-13-ideia`
 
-**Na tela:** No "Um sólido pode exigir várias representações: montagem, vista de cima, frente, lado e planificação", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "Na feira de ciências, o estande do Dedé e da Debinha compara sólidos enchendo cada um de areia.", ginásio da feira; Dedé e Debinha de jaleco atrás da bancada, com uma caixa transparente, uma rampa oca de acrílico e um balde de areia. Helena à esquerda. No "A caixa tem o fundo de três por quatro cubinhos: doze cubinhos por camada.", uma camada de 3 por 4 cubinhos se monta no fundo da caixa e ganha o rótulo 12; mais duas camadas iguais sobem por cima; embaixo, 3 × 12 = 36. No "O volume do bloco é a área da base vezes a altura.", ao lado da caixa, “base × altura”; uma seta liga “base” à camada de 12 e outra liga “altura” às 3 camadas. No "Agora a rampa: ela tem o mesmo fundo e a mesma altura da caixa, mas é cortada na diagonal.", a rampa oca ao lado da caixa, na mesma escala; o fundo dela acende igual ao da caixa e a altura também. No "Quantas rampas cheias de areia você acha que enchem a caixa?", pausa de 3 s: nada se mexe; a área Hipótese do quadro de investigação, atrás da bancada, pulsa. No "O teste: a Debinha encheu a rampa de areia e despejou na caixa duas vezes.", a areia da rampa cai na caixa até a marca da metade; a segunda leva até a borda; o rótulo 36 ÷ 2 = 18 aparece. No "Mas atenção: a metade vale para essa rampa.", Helena de volta; atrás dela, na bancada, uma pirâmide oca ainda vazia ao lado da caixa. No "Com as mãos, mostre o espaço da caixa inteira e, depois, o espaço da rampa.", pausa de 3 s: volta à caixa com a areia de uma rampa na metade, parada.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Um sólido pode exigir várias representações: montagem, vista de cima, frente, lado e planificação. Cada vista perde uma informação; combinar vistas reduz ambiguidades, mas nem sempre determina uma construção única. Contar cubos exige incluir os escondidos quando o apoio é obrigatório. Volume mede o espaço ocupado: em um bloco retangular, multiplicamos as três dimensões na mesma unidade. Área total soma as superfícies expostas, retirando as faces de contato. Uma planificação de cubo precisa dobrar em seis faces distintas sem sobreposição; ter seis quadrados é necessário, mas não suficiente. Em prismas, volume é área da base vezes altura perpendicular; pirâmides de mesma base e altura têm um terço desse volume. Distinga capacidade, volume e área da embalagem.
+[upbeat, welcoming voice] Na feira de ciências, o estande do Dedé e da Debinha compara sólidos enchendo cada um de areia. [confident, clear, unhurried voice] A caixa tem o fundo de três por quatro cubinhos: doze cubinhos por camada. Com três camadas, são três vezes doze, trinta e seis cubinhos. O volume do bloco é a área da base vezes a altura. A área da base diz quantos cubinhos cabem numa camada, e a altura diz quantas camadas cabem. [engaging, energetic, conversational voice] Agora a rampa: ela tem o mesmo fundo e a mesma altura da caixa, mas é cortada na diagonal. [curious] Quantas rampas cheias de areia você acha que enchem a caixa? [short pause] [pleased, lively voice] O teste: a Debinha encheu a rampa de areia e despejou na caixa duas vezes. Na segunda, a caixa ficou cheia. Então a rampa ocupa metade da caixa: dezoito cubinhos. [thoughtful] Mas atenção: a metade vale para essa rampa. Um sólido com outro formato, de mesmo fundo e mesma altura, pode ocupar outra fração, e só o teste diz qual. [upbeat, encouraging voice] Com as mãos, mostre o espaço da caixa inteira e, depois, o espaço da rampa. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Vértices, arestas e faces
+## Parte 2 · Medir ou calcular
 
 **Clipe:** `video-13-ideia-1`
 
-**Na tela:** No "Vamos começar por um caso concreto e dar significado a cada símbolo usado", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Um bloco retangular tem dimensões 5, 3 e 2. Qual é seu volume? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique base, altura perpendicular e a grandeza pedida.].
+**Na tela:** No "A Debinha vai imprimir uma rampa maciça para a maquete de uma pista de skate, dentro de um bloco de fundo sete por dois e altura quatro.", laboratório maker; a maquete da pista na bancada; Debinha diante da impressora 3D; Dedé com um balde de areia. O bloco transparente com a rampa dentro. Helena à esquerda. No "Quanto material a rampa vai gastar, em cubinhos?", pausa de 3 s: nada se mexe. No "O Dedé mediu: encheu um molde da rampa de areia e despejou numa caixa marcada em cubinhos.", na metade esquerda, o molde da rampa despeja areia numa caixa medidora com marcas de cubinhos; a areia para perto da marca 28, um pouco abaixo. No "A Debinha calculou: o bloco inteiro tem catorze cubinhos de base vezes quatro de altura, cinquenta e seis.", na metade direita, na mesma altura, a folha da Debinha: 7 × 2 = 14, 14 × 4 = 56, 56 ÷ 2 = 28. No "Por que a medida do Dedé deu quase, e a conta da Debinha deu exato?", pausa de 3 s: as duas metades paradas. No "Toda medida de verdade é aproximada: sobra areia no molde, e a marca é grossa.", embaixo da medida, o rótulo “Aproximado”; embaixo da conta, “Exato”; o 56 e o “÷ 2” da folha ganham contorno. No "Agora é a sua vez, com uma pirâmide.", fusão para o palco do jogo da aula 13; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “O prisma”, “Encher com a pirâmide”, “O volume”. No "O prisma tem base trinta e altura dois, e a pirâmide tem a mesma base e a mesma altura.", visual do jogo: o prisma vazio, de base 30 e altura 2, e a pirâmide oca ao lado, sem areia. No "Antes de encher, aposte: a pirâmide cabe quantas vezes no prisma?", pausa de 3 s: nada é despejado.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Vamos começar por um caso concreto e dar significado a cada símbolo usado. Identifique base, altura perpendicular e a grandeza pedida. Um bloco retangular tem dimensões 5, 3 e 2. Qual é seu volume? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. V é igual a 5 vezes 3 vezes 2 é igual a 30. Relacione o resultado ao desenho ou à tabela antes de generalizar.
+[upbeat, welcoming voice] A Debinha vai imprimir uma rampa maciça para a maquete de uma pista de skate, dentro de um bloco de fundo sete por dois e altura quatro. [curious] Quanto material a rampa vai gastar, em cubinhos? [short pause] [engaging, energetic, conversational voice] O Dedé mediu: encheu um molde da rampa de areia e despejou numa caixa marcada em cubinhos. Deu quase vinte e oito. A Debinha calculou: o bloco inteiro tem catorze cubinhos de base vezes quatro de altura, cinquenta e seis. A rampa ocupa metade do bloco, então são vinte e oito. [curious] Os dois chegaram perto do mesmo número. Por que a medida do Dedé deu quase, e a conta da Debinha deu exato? [short pause] [pleased, lively voice] Toda medida de verdade é aproximada: sobra areia no molde, e a marca é grossa. A conta não perde nada: primeiro o volume do bloco inteiro, depois a fração que o sólido ocupa. [upbeat, encouraging voice] Agora é a sua vez, com uma pirâmide. O plano tem três passos: o prisma, encher com a pirâmide e o volume. [engaging, energetic, conversational voice] O prisma tem base trinta e altura dois, e a pirâmide tem a mesma base e a mesma altura. [curious] Ela vai afinando até uma ponta. Antes de encher, aposte: a pirâmide cabe quantas vezes no prisma? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Parte 3 · Planificações e áreas
+## Faça você
 
-**Clipe:** `video-13-ideia-2`
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e terminam no “Por quê?”, a escolha da razão certa entre três cartões. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
-**Na tela:** No "Formule uma previsão para este segundo caso e registre por que a espera", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Um bloco tem 6 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Diferencie cubos, faces e vistas; confira o que pode ficar escondido.].
+1. **Como no vídeo:** Monte o prisma de base 30 e altura 2, uma camada por vez. Rever: “No vídeo: o volume do bloco é a área da base vezes a altura.”
+2. **Agora outro caso:** Agora a base é 8 × 6 = 48, e a altura é 2. Monte o prisma. Rever: “No vídeo: primeiro o volume do bloco inteiro, depois a fração que o sólido ocupa.”
 
-**Fala para ElevenLabs:**
+**Verificação da apostila:** Uma pirâmide tem área da base 48 e altura 2. Qual é seu volume? Referência para quem acompanha: V=Ab×h/3=48×2/3=32.
 
-```text
-[engaging, energetic, conversational voice] Formule uma previsão para este segundo caso e registre por que a espera. Diferencie cubos, faces e vistas; confira o que pode ficar escondido. Um bloco tem 6 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. São duas camadas com 12 cubos: 24. Compare previsão e resultado. Separe o que observou da explicação que propôs. Compare outro caso: Qual é a área total de um cubo de aresta 5? Pause para tentar. Ao continuar, confira: 6 vezes 25 é igual a 150.
-```
+**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
 
-## Parte 4 · Volumes
-
-**Clipe:** `video-13-ideia-3`
-
-**Na tela:** No "Acompanhe a mesma relação numa representação diferente", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma pirâmide tem área da base 30 e altura 2. Qual é seu volume? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique base, altura perpendicular e a grandeza pedida.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Acompanhe a mesma relação numa representação diferente. Identifique base, altura perpendicular e a grandeza pedida. Uma pirâmide tem área da base 30 e altura 2. Qual é seu volume? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. V é igual a Ab vezes h/3 é igual a 30 vezes 2 dividido por 3 é igual a 20. Indique o que cada parte do registro representa e onde as duas leituras concordam. Compare outro caso: Qual é o volume de um cilindro de raio 2 e altura 5, em termos de pi ? Responda o coeficiente de pi . Pause para tentar. Ao continuar, confira: pi vezes 4 vezes 5 é igual a 20 pi .
-```
-
-## Parte 5 · Seções e sombras
-
-**Clipe:** `video-13-ideia-4`
-
-**Na tela:** No "Teste uma mudança por vez e observe quais condições continuam necessárias", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma construção tem três colunas de alturas 3, 4 e 5, todas apoiadas na mesa e completas. Quantos cubinhos há? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Diferencie cubos, faces e vistas; confira o que pode ficar escondido.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Teste uma mudança por vez e observe quais condições continuam necessárias. Diferencie cubos, faces e vistas; confira o que pode ficar escondido. Uma construção tem três colunas de alturas 3, 4 e 5, todas apoiadas na mesa e completas. Quantos cubinhos há? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Somando as alturas: 3 mais 4 mais 5 é igual a 12. Um caso favorável pode apoiar uma hipótese, mas sozinho não prova que ela vale sempre.
-```
-
-## Parte 6 · Coordenadas e decisões no espaço
-
-**Clipe:** `video-13-ideia-5`
-
-**Na tela:** No "Agora a tarefa pede explicar ou justificar", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Um recipiente cilíndrico tem raio dobrado e altura reduzida à metade. Compare os volumes e explique. Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique base, altura perpendicular e a grandeza pedida.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Agora a tarefa pede explicar ou justificar. Prepare um argumento antes de conferir. Identifique base, altura perpendicular e a grandeza pedida. Um recipiente cilíndrico tem raio dobrado e altura reduzida à metade. Compare os volumes e explique. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Vnovo é igual a pi (2r) ao quadrado(h/2) é igual a 2 pi r ao quadradoh: o volume dobra. Confira se o argumento atende a todos os casos declarados. Uma fala ou um esquema pode preparar a escrita.
-```
-
-## Parte 7 · Uma escolha sua
+## Parte 3 · Olho no raciocínio: faltou a altura
 
 **Clipe:** `video-13-conferir`
 
-**Na tela:** No "Contar faces visíveis como área total ou aceitar qualquer conjunto de seis quadrados como planificação de", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "A Debinha vai fazer velas numa forma de pirâmide.", cozinha; Debinha com uma forma de vela em pirâmide e um pote de parafina; Dedé ao lado. Na forma, “base 9” e “altura 6”. Helena à esquerda. No "Ela lembrou que a pirâmide é um terço do prisma e fez a conta: nove dividido por três, três centímetros cúbicos de parafina.", um balão de pensamento sobre a Debinha com 9 ÷ 3 = 3. No "O que ficou de fora dessa conta?", pausa de 3 s: nada se mexe. No "A altura.", um prisma de base 9 envolve a forma; seis camadas de 9 sobem uma de cada vez; embaixo, 9 × 6 = 54. No "Um terço de cinquenta e quatro são dezoito.", o 54 se divide em três partes de 18; uma acende dentro da pirâmide; ao lado, o 3 do balão, bem pequeno. No "A fração vem depois: primeiro a área da base vezes a altura, e só então o terço.", o balão da Debinha some; ela faz cara de descoberta e corrige o pote de parafina; Dedé sorri. No "Explique em voz alta, como se fosse para a Debinha, por que nove dividido por três não é o volume da vela.", pausa de 3 s: a cena parada no prisma de seis camadas com a pirâmide dentro.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Contar faces visíveis como área total ou aceitar qualquer conjunto de seis quadrados como planificação de cubo. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] A Debinha vai fazer velas numa forma de pirâmide. A base da forma tem nove centímetros quadrados, e a altura é seis centímetros. [thoughtful] Ela lembrou que a pirâmide é um terço do prisma e fez a conta: nove dividido por três, três centímetros cúbicos de parafina. [curious] O que ficou de fora dessa conta? [short pause] [reassuring, encouraging voice] A altura. A pirâmide é um terço do prisma, mas o prisma não é só a base: são seis camadas de nove, cinquenta e quatro centímetros cúbicos. [confident, clear, unhurried voice] Um terço de cinquenta e quatro são dezoito. A vela gasta dezoito centímetros cúbicos, seis vezes mais do que a conta dela. [engaging, energetic, conversational voice] A fração vem depois: primeiro a área da base vezes a altura, e só então o terço. [upbeat, encouraging voice] Explique em voz alta, como se fosse para a Debinha, por que nove dividido por três não é o volume da vela. [short pause] Quando terminar, clique em Concluir aula.
 ```
-
-## Verificação formativa
-
-Uma pirâmide tem área da base 48 e altura 2. Qual é seu volume?
-
-**Referência para quem acompanha:** V=Ab×h/3=48×2/3=32.
-
-## Experiência ou aplicação breve
-
-Motor nativo de cubinhos e sólidos, vistas fixas e montagem por camadas; registrar uma previsão numérica antes de conferir.
-
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

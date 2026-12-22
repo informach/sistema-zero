@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-24-ideia",
-      "plannedVideo": "Título: Multiplicação pela decomposição dos fatores\n\nFala integral e direção visual no roteiro 24-multiplicar-decompor.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Cortar os lados\n\nFala integral e direção visual no roteiro 24-multiplicar-decompor.roteiro.md, Parte 1."
     },
     {
       "key": "video-24-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 24-multiplicar-decompor.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Os quatro pedaços\n\nFala integral e direção visual no roteiro 24-multiplicar-decompor.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: 26 vezes 14. Os quatro retângulos têm 200, 80, 60 e 24: somam 364.",
+              "rever": "No vídeo: corte cada lado em dezenas e unidades.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -118,7 +118,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: divida os dois lados em dezenas e unidades e some as quatro áreas.",
+              "rever": "No vídeo: os quatro pedaços cobrem o retângulo inteiro, sem sobrar nem repetir.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -211,8 +211,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Multiplicação pela decomposição dos fatores",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Cortar os lados",
+      "objective": "Multiplicar cortando os dois lados do retângulo em dezenas e unidades, somar as quatro áreas e explicar por que elas formam o produto inteiro.",
       "intent": "explanation",
       "blockKeys": ["video-24-ideia"],
       "workspaceKey": null,
@@ -225,8 +225,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Os quatro pedaços",
+      "objective": "Multiplicar cortando os dois lados do retângulo em dezenas e unidades, somar as quatro áreas e explicar por que elas formam o produto inteiro.",
       "intent": "explanation",
       "blockKeys": ["video-24-aplicar"],
       "workspaceKey": null,
@@ -240,7 +240,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Multiplicar cortando os dois lados do retângulo em dezenas e unidades, somar as quatro áreas e explicar por que elas formam o produto inteiro.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

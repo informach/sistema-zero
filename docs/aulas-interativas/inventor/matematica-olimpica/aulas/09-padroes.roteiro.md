@@ -1,14 +1,14 @@
 # Aula 9 · Do desenho à generalização
 
-**Objetivo observável:** Explicar e aplicar do desenho à generalização, conferindo condições e resultado.
+**Objetivo observável:** Achar o que fica numa posição distante de uma sequência que se repete, pulando blocos inteiros e olhando a sobra, e explicar por que sobra zero cai no último lugar do bloco.
 
 **Pré-requisitos e apoio:** Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade. Exemplos numéricos antes da generalização. Diagrama, tabela e expressão conectados explicitamente. Planejar em etapas.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-09.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão Inventor (11 e 12 anos) do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; todo jovem ilustrado é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
 
-**Evolução dos personagens:** usar Dedé e Debinha em transição ou versão adolescente adequada a esta faixa. Preservar a fisionomia reconhecível dos originais; amadurecer proporções, postura, expressão e figurino. Conferir lado a lado com as referências oficiais antes de aprovar a arte.
+**Pausas:** cada `[short pause]` depois de uma pergunta, de uma aposta ou de um pedido de explicação é a vez de quem assiste. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -16,106 +16,57 @@
 
 **Modelo:** Relacionar caso pequeno, diagrama ou tabela e símbolo. Explicar o que permanece e o que muda em cada registro.
 
-**Participacao:** Registrar previsão e testar uma mudança por vez. Separar resultado observado e interpretação; oferecer modelo de registro.
+**Participação:** Registrar previsão e testar uma mudança por vez. Separar resultado observado e interpretação; oferecer modelo de registro.
 
 **Retirada:** Pedir alteração de um exemplo e discussão do limite da hipótese. Oferecer pistas por necessidade, sem pressupor autonomia por idade.
 
-**Evidencia:** Justificativa curta com condições claras e aplicação em outro caso. Vários testes favoráveis não bastam para provar afirmação universal.
+**Evidência:** Justificativa curta com condições claras e aplicação em outro caso. Vários testes favoráveis não bastam para provar afirmação universal.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · A ideia que organiza a solução
+## Parte 1 · A cor do segundo cinquenta
 
 **Clipe:** `video-9-ideia`
 
-**Na tela:** No "Uma regra recursiva diz como chegar ao próximo termo; uma regra explícita relaciona diretamente posição e", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "O Dedé instalou no quarto uma fita de LED que troca de cor a cada segundo, sempre na mesma ordem: azul, verde, roxo e amarelo.", quarto do Dedé; ele sentado à escrivaninha; acima dela, a fita de LED acende as quatro cores na ordem falada. Helena à esquerda. No "Ele quer programar um efeito para o segundo cinquenta e precisa saber que cor vai estar acesa nessa hora.", o quadro de investigação aparece ao lado da fita, com as áreas Problema, Hipótese e Teste; na área Problema, “segundo 50: ?”. No "Que cor você aposta para o segundo cinquenta?", pausa de 3 s: nada se mexe; a área Hipótese, vazia, pulsa. No "O Dedé apostou no azul, porque cinquenta é um número redondo.", na área Hipótese, “azul?”; embaixo da fita, um arco envolve as quatro primeiras cores. No "O bloco tem quatro cores, então os blocos fecham no quatro, no oito, no doze, e assim por diante.", uma reta numerada de 0 a 50; arcos de quatro em quatro acendem até o 48, com o número de blocos contando em cima. No "Do quarenta e oito até o cinquenta, sobram dois segundos: a segunda cor do bloco, o verde.", o trecho do 49 ao 50 acende; acima dele, as duas primeiras cores do bloco, azul e verde, com o verde contornado. No "Dá para escrever tudo numa linha: cinquenta é igual a doze vezes quatro, mais dois.", embaixo da reta, 50 = 12 × 4 + 2; cada número ganha um rótulo curto: blocos, tamanho do bloco, sobra. No "A aposta no azul não resistiu ao teste: número redondo não decide nada, quem decide é a sobra.", Helena de volta; atrás dela, o quadro com “azul?” riscado e “verde” na área Teste. No "Diga em voz alta que cor vai estar acesa no segundo cinquenta e três.", pausa de 3 s: a reta parada, com os doze blocos e a sobra de dois marcados.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Uma regra recursiva diz como chegar ao próximo termo; uma regra explícita relaciona diretamente posição e valor. Uma tabela ajuda a distinguir essas funções. Em uma fileira de quadrados feitos com palitos, o primeiro exige quatro e cada novo quadrado compartilhando um lado acrescenta três. Para n quadrados, temos quatro mais três vezes n menos um. A expressão só vale para a construção descrita. Diferenças constantes sugerem uma relação linear; segundas diferenças constantes sugerem uma quadrática, mas uma lista finita, sozinha, não determina uma regra única. Para justificar a fórmula, explique de onde vem cada parcela ou construa uma correspondência. Teste o primeiro caso, um intermediário e outro maior; isso detecta erros, mas não substitui a demonstração da construção.
+[upbeat, welcoming voice] O Dedé instalou no quarto uma fita de LED que troca de cor a cada segundo, sempre na mesma ordem: azul, verde, roxo e amarelo. [engaging, energetic, conversational voice] Ele quer programar um efeito para o segundo cinquenta e precisa saber que cor vai estar acesa nessa hora. [curious] Que cor você aposta para o segundo cinquenta? [short pause] [engaging, energetic, conversational voice] O Dedé apostou no azul, porque cinquenta é um número redondo. Para testar sem esperar cinquenta segundos, ache o bloco que se repete, pule de bloco em bloco e veja quanto sobra. [confident, clear, unhurried voice] O bloco tem quatro cores, então os blocos fecham no quatro, no oito, no doze, e assim por diante. O último que cabe antes do cinquenta fecha no quarenta e oito, depois de doze blocos. Do quarenta e oito até o cinquenta, sobram dois segundos: a segunda cor do bloco, o verde. Dá para escrever tudo numa linha: cinquenta é igual a doze vezes quatro, mais dois. O doze conta os blocos inteiros, o quatro é o tamanho do bloco, e o dois é a sobra, que diz o lugar dentro do bloco. [thoughtful] A aposta no azul não resistiu ao teste: número redondo não decide nada, quem decide é a sobra. [upbeat, encouraging voice] Diga em voz alta que cor vai estar acesa no segundo cinquenta e três. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Descobrir e verificar uma regra
+## Parte 2 · Quando não sobra nada
 
 **Clipe:** `video-9-ideia-1`
 
-**Na tela:** No "Vamos começar por um caso concreto e dar significado a cada símbolo usado", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: A sequência começa em 5 e aumenta sempre de 3 em 3. Qual é o quarto termo? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque o bloco declarado e relacione a posição ao lugar dentro dele.].
+**Na tela:** No "No ônibus da excursão, a Debinha pôs a playlist da turma para repetir: são cinco músicas, sempre na mesma ordem.", ônibus da excursão; Debinha e Dedé sentados lado a lado; na tela do celular dela, cinco capas numeradas de 1 a 5. Helena à esquerda. No "Qual música vai tocar por último, quando o ônibus chegar?", pausa de 3 s: nada se mexe. No "O Dedé contou de cinco em cinco nos dedos: cinco, dez, quinze, até trinta e cinco.", na metade esquerda, uma reta de 0 a 35 com arcos de cinco em cinco; o último arco fecha exatamente no 35, que ganha contorno. No "A Debinha dividiu: trinta e cinco dividido por cinco dá sete, e não sobra nada.", na metade direita, na mesma altura, a folha de contas da Debinha com 35 = 7 × 5 + 0; o 0 ganha contorno. No "Sobrar zero quer dizer que a música é a primeira do bloco, ou a última?", pausa de 3 s: as duas metades paradas; o 0 da conta pulsa. No "A última.", o último arco da reta do Dedé e o 0 da conta da Debinha acendem juntos; a quinta capa da playlist ganha contorno. No "A contagem do Dedé mostra o porquê, e a divisão da Debinha é mais rápida com números grandes.", embaixo da reta, o rótulo “Mostra o porquê”; embaixo da conta, “Rápida com números grandes”. No "Agora é a sua vez.", fusão para o palco do jogo da aula 9; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Achar o bloco”, “Pular blocos”, “Ver a sobra”. No "A fila é estrela, círculo e quadrado, e a pergunta é a posição vinte e três.", visual do jogo: a fila de estrela, círculo e quadrado, com a casa 23 vazia, sem nenhum bloco marcado. No "Antes de pular, aposte: a posição vinte e três cai no começo, no meio ou no fim de um bloco?", pausa de 3 s: nenhum bloco é marcado; a casa 23 pulsa.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Vamos começar por um caso concreto e dar significado a cada símbolo usado. Marque o bloco declarado e relacione a posição ao lugar dentro dele. A sequência começa em 5 e aumenta sempre de 3 em 3. Qual é o quarto termo? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Existem três saltos: 5 mais 3 vezes 3 é igual a 14. Relacione o resultado ao desenho ou à tabela antes de generalizar. Compare outro caso: Uma sequência começa em 4 e aumenta sempre 3. Qual é o quinto termo? Pause para tentar. Ao continuar, confira: Os termos são 4, 7, 10, 13, 16. Do primeiro ao quinto são quatro aumentos.
+[upbeat, welcoming voice] No ônibus da excursão, a Debinha pôs a playlist da turma para repetir: são cinco músicas, sempre na mesma ordem. [curious] A viagem vai durar trinta e cinco músicas. Qual música vai tocar por último, quando o ônibus chegar? [short pause] [engaging, energetic, conversational voice] O Dedé contou de cinco em cinco nos dedos: cinco, dez, quinze, até trinta e cinco. Cada número desses fecha um bloco, então a música trinta e cinco é a última do bloco, a quinta. A Debinha dividiu: trinta e cinco dividido por cinco dá sete, e não sobra nada. [curious] Sobrar zero quer dizer que a música é a primeira do bloco, ou a última? [short pause] [pleased, lively voice] A última. Resto zero quer dizer que o bloco fechou, então a posição cai no último do bloco. [engaging, energetic, conversational voice] A contagem do Dedé mostra o porquê, e a divisão da Debinha é mais rápida com números grandes. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: achar o bloco, pular blocos e ver a sobra. [engaging, energetic, conversational voice] A fila é estrela, círculo e quadrado, e a pergunta é a posição vinte e três. [curious] Antes de pular, aposte: a posição vinte e três cai no começo, no meio ou no fim de um bloco? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Parte 3 · Do desenho à generalização
+## Faça você
 
-**Clipe:** `video-9-ideia-2`
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e terminam no “Por quê?”, a escolha da razão certa entre três cartões. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
-**Na tela:** No "Formule uma previsão para este segundo caso e registre por que a espera", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: A sequência começa em 6 e aumenta sempre de 3 em 3. Qual é o quarto termo? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque o bloco declarado e relacione a posição ao lugar dentro dele.].
+1. **Como no vídeo:** Estrela, círculo, quadrado... Qual fica na posição 23? Primeiro toque no bloco que se repete. Rever: “No vídeo: ache o bloco que se repete, pule de bloco em bloco e veja quanto sobra.”
+2. **Agora outro caso:** Agora a posição 30. O bloco já está marcado: pule blocos e escolha o símbolo. Rever: “No vídeo: resto zero quer dizer que o bloco fechou, então a posição cai no último do bloco.”
 
-**Fala para ElevenLabs:**
+**Verificação da apostila:** Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 30? Explique. Referência para quem acompanha: quadrado; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.
 
-```text
-[engaging, energetic, conversational voice] Formule uma previsão para este segundo caso e registre por que a espera. Marque o bloco declarado e relacione a posição ao lugar dentro dele. A sequência começa em 6 e aumenta sempre de 3 em 3. Qual é o quarto termo? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Existem três saltos: 6 mais 3 vezes 3 é igual a 15. Compare previsão e resultado. Separe o que observou da explicação que propôs. Compare outro caso: A quantidade na posição n é 2n mais 1. Qual é a quantidade na posição 10? Pause para tentar. Ao continuar, confira: Substituindo n por 10: 2 vezes 10 mais 1 é igual a 21.
-```
+**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
 
-## Parte 4 · Da repetição à regra
-
-**Clipe:** `video-9-ideia-3`
-
-**Na tela:** No "Acompanhe a mesma relação numa representação diferente", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 23? Explique. Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque o bloco declarado e relacione a posição ao lugar dentro dele.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Acompanhe a mesma relação numa representação diferente. Marque o bloco declarado e relacione a posição ao lugar dentro dele. Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 23? Explique. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. círculo; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo. Indique o que cada parte do registro representa e onde as duas leituras concordam.
-```
-
-## Parte 5 · Posição e termo
-
-**Clipe:** `video-9-ideia-4`
-
-**Na tela:** No "Teste uma mudança por vez e observe quais condições continuam necessárias", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 24? Explique. Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque o bloco declarado e relacione a posição ao lugar dentro dele.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Teste uma mudança por vez e observe quais condições continuam necessárias. Marque o bloco declarado e relacione a posição ao lugar dentro dele. Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 24? Explique. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. quadrado; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo. Um caso favorável pode apoiar uma hipótese, mas sozinho não prova que ela vale sempre.
-```
-
-## Parte 6 · Padrões de diferenças
-
-**Clipe:** `video-9-ideia-5`
-
-**Na tela:** No "Agora a tarefa pede explicar ou justificar", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: A posição 25 de um padrão está no símbolo estrela. O bloco declarado é estrela, círculo, quadrado. Em quais das posições 25, 26, 27, 28, 29, 30 aparece o mesmo símbolo? Justifique sem desenhar tudo. Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque o bloco declarado e relacione a posição ao lugar dentro dele.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Agora a tarefa pede explicar ou justificar. Prepare um argumento antes de conferir. Marque o bloco declarado e relacione a posição ao lugar dentro dele. A posição 25 de um padrão está no símbolo estrela. O bloco declarado é estrela, círculo, quadrado. Em quais das posições 25, 26, 27, 28, 29, 30 aparece o mesmo símbolo? Justifique sem desenhar tudo. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Nas posições 25 e 28. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo. Confira se o argumento atende a todos os casos declarados. Uma fala ou um esquema pode preparar a escrita.
-```
-
-## Parte 7 · Uma escolha sua
+## Parte 3 · Olho no raciocínio: par não decide
 
 **Clipe:** `video-9-conferir`
 
-**Na tela:** No "Extrapolar uma sequência finita sem regra declarada ou confundir testar muitos casos com provar para todos", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "O time de vôlei do Dedé reveza três treinos, um por dia: saque, defesa e ataque, sempre nessa ordem.", quadra da escola; Dedé de camiseta de time segura um calendário de treinos; Debinha quica a bola ao lado. Helena à esquerda. No "O Dedé quer saber o treino do dia vinte e oito.", um balão de pensamento sobre o Dedé: “2 é par → defesa”, “28 é par → defesa”. No "Onde está a falha no raciocínio do Dedé?", pausa de 3 s: nada se mexe. No "O bloco tem três treinos, e não dois.", o calendário de frente; arcos envolvem os dias de três em três: 1 a 3, 4 a 6, e assim por diante. No "O dia vinte e sete fecha nove blocos, então o dia vinte e oito é o primeiro do bloco seguinte: saque.", o arco do 25 ao 27 fecha o nono bloco; o 28 acende no começo do arco seguinte, com o desenho do saque. No "E o dia quatro, que também é par, foi de saque, e não de defesa.", o dia 4 pisca no calendário com o desenho do saque; o rótulo “contraexemplo” aparece ao lado. No "Para achar o lugar dentro de um bloco, divida pelo tamanho do bloco e olhe a sobra.", o balão some; Dedé olha o calendário e faz cara de descoberta; Debinha aponta o dia 4. No "Explique em voz alta, como se fosse para o Dedé, por que o par ou ímpar não serve para um bloco de três.", pausa de 3 s: a cena parada no calendário com os blocos de três marcados.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Extrapolar uma sequência finita sem regra declarada ou confundir testar muitos casos com provar para todos. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] O time de vôlei do Dedé reveza três treinos, um por dia: saque, defesa e ataque, sempre nessa ordem. O dia primeiro do mês foi de saque. [thoughtful] O Dedé quer saber o treino do dia vinte e oito. Ele pensou: o dia dois foi de defesa, e vinte e oito também é par, então vai ser defesa. [curious] Onde está a falha no raciocínio do Dedé? [short pause] [reassuring, encouraging voice] O bloco tem três treinos, e não dois. Par ou ímpar só decide quando o bloco tem duas coisas; aqui, quem decide é a sobra na divisão por três. [confident, clear, unhurried voice] O dia vinte e sete fecha nove blocos, então o dia vinte e oito é o primeiro do bloco seguinte: saque. [pleased, lively voice] E o dia quatro, que também é par, foi de saque, e não de defesa. Esse caso sozinho já derrubava a regra do par: é um contraexemplo. [engaging, energetic, conversational voice] Para achar o lugar dentro de um bloco, divida pelo tamanho do bloco e olhe a sobra. [upbeat, encouraging voice] Explique em voz alta, como se fosse para o Dedé, por que o par ou ímpar não serve para um bloco de três. [short pause] Quando terminar, clique em Concluir aula.
 ```
-
-## Verificação formativa
-
-Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 30? Explique.
-
-**Referência para quem acompanha:** quadrado; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.
-
-## Experiência ou aplicação breve
-
-Figuras que crescem e tabela posição/quantidade; prever antes da montagem e mostrar a parcela nova em cada etapa.
-
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

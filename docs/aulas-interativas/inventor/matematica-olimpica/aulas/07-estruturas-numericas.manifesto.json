@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-7-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 07-estruturas-numericas.roteiro.md, Parte 1."
+      "plannedVideo": "Título: O primeiro número das duas listas\n\nFala integral e direção visual no roteiro 07-estruturas-numericas.roteiro.md, Parte 1."
     },
     {
       "key": "video-7-ideia-1",
-      "plannedVideo": "Título: Fatorar para enxergar\n\nFala integral e direção visual no roteiro 07-estruturas-numericas.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-7-ideia-2",
-      "plannedVideo": "Título: MDC e MMC\n\nFala integral e direção visual no roteiro 07-estruturas-numericas.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-7-ideia-3",
-      "plannedVideo": "Título: Restos e congruências\n\nFala integral e direção visual no roteiro 07-estruturas-numericas.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-7-ideia-4",
-      "plannedVideo": "Título: Dígitos e representações\n\nFala integral e direção visual no roteiro 07-estruturas-numericas.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-7-ideia-5",
-      "plannedVideo": "Título: Provar com inteiros\n\nFala integral e direção visual no roteiro 07-estruturas-numericas.roteiro.md, Parte 6."
+      "plannedVideo": "Título: As duas listas ou só a do maior\n\nFala integral e direção visual no roteiro 07-estruturas-numericas.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: MMC(12, 18) = 36. Os sinais voltam a coincidir aos 36 s.",
+              "rever": "No vídeo: o primeiro encontro é o menor número que está nas duas listas.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -137,7 +121,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: liste os múltiplos de cada um e ache o primeiro comum.",
+              "rever": "No vídeo: o produto também é um encontro, mas nem sempre é o primeiro.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -218,14 +202,14 @@
     },
     {
       "key": "video-7-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 07-estruturas-numericas.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Olho no raciocínio: somar os intervalos\n\nFala integral e direção visual no roteiro 07-estruturas-numericas.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar fatores, primos, representações e relações, conferindo condições e resultado.",
+      "title": "O primeiro número das duas listas",
+      "objective": "Achar quando dois ritmos voltam a coincidir como o menor número que está nas duas listas de múltiplos e explicar por que o produto dos dois intervalos também é um encontro, mas nem sempre o primeiro.",
       "intent": "explanation",
       "blockKeys": ["video-7-ideia"],
       "workspaceKey": null,
@@ -238,8 +222,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Fatorar para enxergar",
-      "objective": "Explicar e aplicar fatores, primos, representações e relações, conferindo condições e resultado.",
+      "title": "As duas listas ou só a do maior",
+      "objective": "Achar quando dois ritmos voltam a coincidir como o menor número que está nas duas listas de múltiplos e explicar por que o produto dos dois intervalos também é um encontro, mas nem sempre o primeiro.",
       "intent": "explanation",
       "blockKeys": ["video-7-ideia-1"],
       "workspaceKey": null,
@@ -251,65 +235,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "MDC e MMC",
-      "objective": "Explicar e aplicar fatores, primos, representações e relações, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-7-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-7-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Restos e congruências",
-      "objective": "Explicar e aplicar fatores, primos, representações e relações, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-7-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-7-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Dígitos e representações",
-      "objective": "Explicar e aplicar fatores, primos, representações e relações, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-7-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-7-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Provar com inteiros",
-      "objective": "Explicar e aplicar fatores, primos, representações e relações, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-7-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-7-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar fatores, primos, representações e relações, conferindo condições e resultado.",
+      "objective": "Achar quando dois ritmos voltam a coincidir como o menor número que está nas duas listas de múltiplos e explicar por que o produto dos dois intervalos também é um encontro, mas nem sempre o primeiro.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -322,8 +250,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar fatores, primos, representações e relações, conferindo condições e resultado.",
+      "title": "Olho no raciocínio: somar os intervalos",
+      "objective": "Achar quando dois ritmos voltam a coincidir como o menor número que está nas duas listas de múltiplos e explicar por que o produto dos dois intervalos também é um encontro, mas nem sempre o primeiro.",
       "intent": "explanation",
       "blockKeys": ["video-7-conferir"],
       "workspaceKey": null,
@@ -335,5 +263,11 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": [
+    "verificacao",
+    "video-7-ideia-2",
+    "video-7-ideia-3",
+    "video-7-ideia-4",
+    "video-7-ideia-5"
+  ]
 }

@@ -1,14 +1,14 @@
 # Aula 15 · Garantir exige olhar o pior caso
 
-**Objetivo observável:** Explicar e aplicar garantir exige olhar o pior caso, conferindo condições e resultado.
+**Objetivo observável:** Achar quantos objetos garantem um tanto numa mesma caixa montando o pior caso, todas com uma a menos do que o pedido, e somando mais um; distinguir o que é possível do que é garantido.
 
 **Pré-requisitos e apoio:** Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade. Exemplos numéricos antes da generalização. Diagrama, tabela e expressão conectados explicitamente. Planejar em etapas.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-15.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão Inventor (11 e 12 anos) do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; todo jovem ilustrado é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
 
-**Evolução dos personagens:** usar Dedé e Debinha em transição ou versão adolescente adequada a esta faixa. Preservar a fisionomia reconhecível dos originais; amadurecer proporções, postura, expressão e figurino. Conferir lado a lado com as referências oficiais antes de aprovar a arte.
+**Pausas:** cada `[short pause]` depois de uma pergunta, de uma aposta ou de um pedido de explicação é a vez de quem assiste. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -16,106 +16,57 @@
 
 **Modelo:** Relacionar caso pequeno, diagrama ou tabela e símbolo. Explicar o que permanece e o que muda em cada registro.
 
-**Participacao:** Registrar previsão e testar uma mudança por vez. Separar resultado observado e interpretação; oferecer modelo de registro.
+**Participação:** Registrar previsão e testar uma mudança por vez. Separar resultado observado e interpretação; oferecer modelo de registro.
 
 **Retirada:** Pedir alteração de um exemplo e discussão do limite da hipótese. Oferecer pistas por necessidade, sem pressupor autonomia por idade.
 
-**Evidencia:** Justificativa curta com condições claras e aplicação em outro caso. Vários testes favoráveis não bastam para provar afirmação universal.
+**Evidência:** Justificativa curta com condições claras e aplicação em outro caso. Vários testes favoráveis não bastam para provar afirmação universal.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · A ideia que organiza a solução
+## Parte 1 · Meias no escuro
 
 **Clipe:** `video-15-ideia`
 
-**Na tela:** No "Se há mais objetos que caixas, alguma caixa recebe pelo menos dois objetos", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "No acampamento da escola, a lanterna do Dedé apagou.", barraca à noite; Dedé de jaqueta corta-vento, com a lanterna apagada na mão, diante de uma sacola de meias. Helena à esquerda. No "Quantas meias ele precisa tirar, sem ver, para ter certeza de um par da mesma cor?", pausa de 3 s: nada se mexe; a área Hipótese do quadro de investigação pulsa. No "Duas podem dar certo, se ele tiver sorte.", duas meias saem da sacola: uma preta e uma branca, lado a lado. No "Esse é o pior caso: espalhar o máximo sem chegar lá.", uma terceira meia sai, ainda cinza; ela se divide em duas possibilidades, preta e branca, e cada uma forma par com a meia igual. No "Garantir é vencer o pior caso: espalhe o máximo sem chegar lá e ponha mais uma.", na área Teste do quadro, “pior caso + 1”, com o pior caso desenhado como uma meia de cada cor. No "Qual é o pior caso agora?", pausa de 3 s: nada se mexe. No "Duas pretas e duas brancas: quatro meias sem conseguir.", quatro meias em dois montes, 2 pretas e 2 brancas; uma quinta meia pulsa acima delas. No "Mostre nos dedos o pior caso das três meias e, depois, a que garante.", pausa de 3 s: os dois montes de 2 e a quinta meia, parados.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Se há mais objetos que caixas, alguma caixa recebe pelo menos dois objetos. Para garantir pelo menos k objetos numa das n caixas, são suficientes n vezes k menos um, mais um objeto. A razão é o pior caso: sem atingir k, cada caixa comporta no máximo k menos um. Primeiro defina o que são objetos e o que são caixas; podem ser pessoas e meses, números e restos, ou pontos e regiões. Em retiradas sem olhar, encontre a maior sequência que ainda evita o objetivo e acrescente uma retirada. Mostrar uma situação favorável prova que é possível, mas não que é garantido. Para provar que o limite é mínimo, construa também uma distribuição com uma unidade a menos em que a garantia falha.
+[upbeat, welcoming voice] No acampamento da escola, a lanterna do Dedé apagou. Na sacola, há meias pretas e brancas misturadas, e ele precisa de duas da mesma cor. [curious] Quantas meias ele precisa tirar, sem ver, para ter certeza de um par da mesma cor? [short pause] [thoughtful] Duas podem dar certo, se ele tiver sorte. Mas pode vir uma preta e uma branca. [confident, clear, unhurried voice] Esse é o pior caso: espalhar o máximo sem chegar lá. A terceira meia vai ser preta ou branca, e as duas cores já estão na mão. Três meias garantem um par. [pleased, lively voice] Garantir é vencer o pior caso: espalhe o máximo sem chegar lá e ponha mais uma. [curious] E se o Dedé quisesse três meias da mesma cor? Qual é o pior caso agora? [short pause] [confident, clear, unhurried voice] Duas pretas e duas brancas: quatro meias sem conseguir. A quinta garante. [upbeat, encouraging voice] Mostre nos dedos o pior caso das três meias e, depois, a que garante. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Quando uma repetição é certa
+## Parte 2 · Testar ou montar o pior caso
 
 **Clipe:** `video-15-ideia-1`
 
-**Na tela:** No "Vamos começar por um caso concreto e dar significado a cada símbolo usado", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Você distribui 6 peças em 5 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
+**Na tela:** No "No grêmio, a Debinha e o Dedé discutem um desafio: quantas cartas tirar de um baralho, sem olhar, para garantir três do mesmo naipe?", sala do grêmio; um baralho na mesa e os quatro naipes desenhados no quadro branco; Dedé e Debinha de uniforme, um de cada lado. Helena à esquerda. No "O Dedé testou: tirou cartas várias vezes e anotou quando apareceram três iguais.", na metade esquerda, a folha de testes do Dedé: cinco linhas, com 6, 7, 6, 7 e 6 cartas. No "A Debinha montou o pior caso: duas cartas de cada naipe.", na metade direita, na mesma altura, quatro montes de 2 cartas, um por naipe; embaixo, 4 × 2 = 8. No "Por que eles não bastam para garantir?", pausa de 3 s: as duas metades paradas. No "Porque testes que deram certo mostram que é possível, e não que sempre acontece.", uma nona carta cai sobre um dos montes, que vira 3 e acende; as linhas do Dedé ficam com o rótulo “Possível”, e os montes, com “Garantido”. No "No pior caso, todos os montes ficam com uma a menos do que o pedido.", os quatro montes de 2 com o rótulo “3 − 1” em cima de cada um; a nona carta ao lado com “+ 1”. No "Agora é a sua vez, com caixas.", fusão para o palco do jogo da aula 15; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Pior caso: 3 em cada”, “Mais uma”, “Contar”. No "São duas caixas, e a meta é garantir quatro peças numa delas.", visual do jogo: as duas caixas vazias e as peças fora delas. No "Antes de pôr, aposte: quatro peças bastam, ou precisa de mais?", pausa de 3 s: nenhuma peça entra nas caixas.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Vamos começar por um caso concreto e dar significado a cada símbolo usado. Identifique os dados, a condição e a pergunta antes de decidir. Você distribui 6 peças em 5 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Se cada caixa tivesse no máximo uma, só caberiam 5 peças. Relacione o resultado ao desenho ou à tabela antes de generalizar. Compare outro caso: Cinco marcadores são guardados em quatro caixas. Qual afirmação é garantida? Pause para tentar. Ao continuar, confira: Se cada caixa tivesse no máximo um, caberiam só quatro marcadores. O quinto força uma repetição.
+[upbeat, welcoming voice] No grêmio, a Debinha e o Dedé discutem um desafio: quantas cartas tirar de um baralho, sem olhar, para garantir três do mesmo naipe? [engaging, energetic, conversational voice] O Dedé testou: tirou cartas várias vezes e anotou quando apareceram três iguais. Em todos os testes, seis ou sete cartas bastaram. A Debinha montou o pior caso: duas cartas de cada naipe. São oito cartas, e ainda não há três iguais. [curious] Os testes do Dedé deram certo com menos cartas. Por que eles não bastam para garantir? [short pause] [pleased, lively voice] Porque testes que deram certo mostram que é possível, e não que sempre acontece. Os oito da Debinha provam que oito ainda podem falhar, e a nona carta força um naipe a ter três. [confident, clear, unhurried voice] No pior caso, todos os montes ficam com uma a menos do que o pedido. Depois, mais uma. [upbeat, encouraging voice] Agora é a sua vez, com caixas. O plano tem três passos: pior caso, três em cada; mais uma; e contar. [engaging, energetic, conversational voice] São duas caixas, e a meta é garantir quatro peças numa delas. [curious] Antes de pôr, aposte: quatro peças bastam, ou precisa de mais? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Parte 3 · Inventar os grupos certos
+## Faça você
 
-**Clipe:** `video-15-ideia-2`
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e terminam no “Por quê?”, a escolha da razão certa entre três cartões. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
-**Na tela:** No "Formule uma previsão para este segundo caso e registre por que a espera", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Você distribui 7 peças em 6 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
+1. **Como no vídeo:** Quantas peças garantem 4 numa caixa? Monte o pior caso: 3 em cada. Rever: “No vídeo: garantir é vencer o pior caso: espalhe o máximo sem chegar lá e ponha mais uma.”
+2. **Agora outro caso:** Agora 4 caixas. Pior caso: ponha sem deixar 4 numa. Toque na caixa para pôr. Rever: “No vídeo: no pior caso, todos os montes ficam com uma a menos do que o pedido.”
 
-**Fala para ElevenLabs:**
+**Verificação da apostila:** Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 4 caixas? Referência para quem acompanha: Sem quatro, cabem no máximo três por caixa: 12; mais uma garante quatro.
 
-```text
-[engaging, energetic, conversational voice] Formule uma previsão para este segundo caso e registre por que a espera. Identifique os dados, a condição e a pergunta antes de decidir. Você distribui 7 peças em 6 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Se cada caixa tivesse no máximo uma, só caberiam 6 peças. Compare previsão e resultado. Separe o que observou da explicação que propôs. Compare outro caso: Cartões de 1 a 8 formam quatro pares cuja soma é 9. Qual é o menor número de cartões distintos suficiente para garantir um par de soma 9? Pause para tentar. Ao continuar, confira: Os pares são (1,8), (2,7), (3,6), (4,5). Quatro escolhas podem pegar só um de cada par; cinco forçam um par completo.
-```
+**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
 
-## Parte 4 · Quando repetir é inevitável
-
-**Clipe:** `video-15-ideia-3`
-
-**Na tela:** No "Acompanhe a mesma relação numa representação diferente", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 2 caixas? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Acompanhe a mesma relação numa representação diferente. Identifique os dados, a condição e a pergunta antes de decidir. Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 2 caixas? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Sem quatro, cabem no máximo três por caixa: 6; mais uma garante quatro. Indique o que cada parte do registro representa e onde as duas leituras concordam. Compare outro caso: 13 cartões são distribuídos em 12 caixas. Qual é o menor valor possível para a quantidade de cartões na caixa mais cheia? Pause para tentar. Ao continuar, confira: Dividimos e arredondamos para cima: alguma caixa atinge pelo menos o teto da média.
-```
-
-## Parte 5 · Garantias no pior caso
-
-**Clipe:** `video-15-ideia-4`
-
-**Na tela:** No "Teste uma mudança por vez e observe quais condições continuam necessárias", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 3 caixas? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Teste uma mudança por vez e observe quais condições continuam necessárias. Identifique os dados, a condição e a pergunta antes de decidir. Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 3 caixas? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Sem quatro, cabem no máximo três por caixa: 9; mais uma garante quatro. Um caso favorável pode apoiar uma hipótese, mas sozinho não prova que ela vale sempre. Compare outro caso: 25 cartões são distribuídos em 8 caixas. Qual é o menor valor possível para a quantidade de cartões na caixa mais cheia? Pause para tentar. Ao continuar, confira: Dividimos e arredondamos para cima: alguma caixa atinge pelo menos o teto da média.
-```
-
-## Parte 6 · Distribuições e limites
-
-**Clipe:** `video-15-ideia-5`
-
-**Na tela:** No "Agora a tarefa pede explicar ou justificar", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Qual é a menor quantidade de peças que garante pelo menos 3 numa das 4 caixas? Prove que sua quantidade garante e que uma a menos não garante. Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Agora a tarefa pede explicar ou justificar. Prepare um argumento antes de conferir. Identifique os dados, a condição e a pergunta antes de decidir. Qual é a menor quantidade de peças que garante pelo menos 3 numa das 4 caixas? Prove que sua quantidade garante e que uma a menos não garante. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 9. Sem 3, cada caixa comporta no máximo 2, total 8. Essa distribuição é possível; acrescentar uma força o objetivo. Confira se o argumento atende a todos os casos declarados. Uma fala ou um esquema pode preparar a escrita. Compare outro caso: 37 cartões são distribuídos em 9 caixas. Qual é o menor valor possível para a quantidade de cartões na caixa mais cheia? Pause para tentar. Ao continuar, confira: Dividimos e arredondamos para cima: alguma caixa atinge pelo menos o teto da média.
-```
-
-## Parte 7 · Uma escolha sua
+## Parte 3 · Olho no raciocínio: uma regra que bateu por acaso
 
 **Clipe:** `video-15-conferir`
 
-**Na tela:** No "Usar a média como se todos recebessem a mesma quantidade ou confundir possibilidade com certeza", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "No torneio de pingue-pongue, as bolinhas ficam num saco escuro, laranjas e brancas.", pátio coberto; Debinha e Dedé de roupa de time junto à mesa, com o saco de bolinhas pendurado na rede. Helena à esquerda. No "A Debinha criou uma regra: é sempre o número de cores mais um.", um balão de pensamento sobre a Debinha com “cores + 1” e 2 + 1 = 3. No "Três bolinhas garantem mesmo três da mesma cor?", pausa de 3 s: nada se mexe. No "Não garantem: pode vir laranja, branca e laranja, só duas iguais.", três bolinhas saem do saco: laranja, branca, laranja; as duas laranjas ganham contorno e a contagem para em 2. No "O pior caso para três iguais é duas de cada cor: quatro bolinhas sem conseguir.", dois montes, 2 laranjas e 2 brancas; uma quinta bolinha pulsa acima deles. No "Uma conta que deu certo num caso ainda é uma hipótese.", o balão da Debinha some; ela faz cara de descoberta e risca a regra num papel; Dedé sorri. No "Explique em voz alta, como se fosse para a Debinha, por que três bolinhas não garantem três da mesma cor.", pausa de 3 s: a cena parada nos dois montes de 2 e na quinta bolinha.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Usar a média como se todos recebessem a mesma quantidade ou confundir possibilidade com certeza. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] No torneio de pingue-pongue, as bolinhas ficam num saco escuro, laranjas e brancas. Para garantir duas da mesma cor, três bolinhas bastam. [thoughtful] A Debinha criou uma regra: é sempre o número de cores mais um. E usou para garantir três bolinhas da mesma cor: duas cores mais um, três bolinhas. [curious] Três bolinhas garantem mesmo três da mesma cor? [short pause] [reassuring, encouraging voice] Não garantem: pode vir laranja, branca e laranja, só duas iguais. A regra bateu no primeiro caso porque ele pedia duas; ela não diz o porquê. [confident, clear, unhurried voice] O pior caso para três iguais é duas de cada cor: quatro bolinhas sem conseguir. A quinta garante. [engaging, energetic, conversational voice] Uma conta que deu certo num caso ainda é uma hipótese. A regra segura vem do pior caso. [upbeat, encouraging voice] Explique em voz alta, como se fosse para a Debinha, por que três bolinhas não garantem três da mesma cor. [short pause] Quando terminar, clique em Concluir aula.
 ```
-
-## Verificação formativa
-
-Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 4 caixas?
-
-**Referência para quem acompanha:** Sem quatro, cabem no máximo três por caixa: 12; mais uma garante quatro.
-
-## Experiência ou aplicação breve
-
-Distribuição em caixas com limite ajustável; pedir um contraexemplo abaixo do limite e uma justificativa acima dele.
-
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

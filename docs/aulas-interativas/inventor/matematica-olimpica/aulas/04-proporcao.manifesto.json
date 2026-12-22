@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-4-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 04-proporcao.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Um centímetro no mapa\n\nFala integral e direção visual no roteiro 04-proporcao.roteiro.md, Parte 1."
     },
     {
       "key": "video-4-ideia-1",
-      "plannedVideo": "Título: Razões que comparam\n\nFala integral e direção visual no roteiro 04-proporcao.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-4-ideia-2",
-      "plannedVideo": "Título: Grandezas que caminham juntas\n\nFala integral e direção visual no roteiro 04-proporcao.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-4-ideia-3",
-      "plannedVideo": "Título: Escala, velocidade e densidade\n\nFala integral e direção visual no roteiro 04-proporcao.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-4-ideia-4",
-      "plannedVideo": "Título: Quando uma cresce e a outra diminui\n\nFala integral e direção visual no roteiro 04-proporcao.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-4-ideia-5",
-      "plannedVideo": "Título: Proporções encadeadas\n\nFala integral e direção visual no roteiro 04-proporcao.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Quando a escala muda\n\nFala integral e direção visual no roteiro 04-proporcao.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: 3 vezes 2000 cm é igual a 6000 cm, que é igual a 60 m.",
+              "rever": "No vídeo: o segundo número da escala diz quanto vale cada centímetro. Cem centímetros fazem um metro.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -135,7 +119,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: mantenha as grandezas e a unidade identificadas.",
+              "rever": "No vídeo: quando o valor de cada centímetro muda, a distância de verdade muda na mesma proporção.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -226,14 +210,14 @@
     },
     {
       "key": "video-4-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 04-proporcao.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Olho no raciocínio: um quarto do tamanho de uma piscina\n\nFala integral e direção visual no roteiro 04-proporcao.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar razões, proporcionalidade e situações que não são proporcionais, conferindo condições e resultado.",
+      "title": "Um centímetro no mapa",
+      "objective": "Ler uma escala como o valor de cada centímetro do mapa, passar centímetros a metros conferindo a ordem de grandeza e prever o que acontece com a distância real quando a escala muda.",
       "intent": "explanation",
       "blockKeys": ["video-4-ideia"],
       "workspaceKey": null,
@@ -246,8 +230,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Razões que comparam",
-      "objective": "Explicar e aplicar razões, proporcionalidade e situações que não são proporcionais, conferindo condições e resultado.",
+      "title": "Quando a escala muda",
+      "objective": "Ler uma escala como o valor de cada centímetro do mapa, passar centímetros a metros conferindo a ordem de grandeza e prever o que acontece com a distância real quando a escala muda.",
       "intent": "explanation",
       "blockKeys": ["video-4-ideia-1"],
       "workspaceKey": null,
@@ -259,65 +243,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Grandezas que caminham juntas",
-      "objective": "Explicar e aplicar razões, proporcionalidade e situações que não são proporcionais, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-4-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-4-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Escala, velocidade e densidade",
-      "objective": "Explicar e aplicar razões, proporcionalidade e situações que não são proporcionais, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-4-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-4-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Quando uma cresce e a outra diminui",
-      "objective": "Explicar e aplicar razões, proporcionalidade e situações que não são proporcionais, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-4-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-4-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Proporções encadeadas",
-      "objective": "Explicar e aplicar razões, proporcionalidade e situações que não são proporcionais, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-4-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-4-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar razões, proporcionalidade e situações que não são proporcionais, conferindo condições e resultado.",
+      "objective": "Ler uma escala como o valor de cada centímetro do mapa, passar centímetros a metros conferindo a ordem de grandeza e prever o que acontece com a distância real quando a escala muda.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -330,8 +258,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar razões, proporcionalidade e situações que não são proporcionais, conferindo condições e resultado.",
+      "title": "Olho no raciocínio: um quarto do tamanho de uma piscina",
+      "objective": "Ler uma escala como o valor de cada centímetro do mapa, passar centímetros a metros conferindo a ordem de grandeza e prever o que acontece com a distância real quando a escala muda.",
       "intent": "explanation",
       "blockKeys": ["video-4-conferir"],
       "workspaceKey": null,
@@ -343,5 +271,11 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": [
+    "verificacao",
+    "video-4-ideia-2",
+    "video-4-ideia-3",
+    "video-4-ideia-4",
+    "video-4-ideia-5"
+  ]
 }

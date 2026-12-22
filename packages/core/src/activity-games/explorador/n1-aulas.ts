@@ -30,7 +30,7 @@ export const N1_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: '16 peças. Faça grupos de 3: toque em "+1 grupo de 3".',
       hints: ['Faça grupos de 3 até não caber mais nenhum. O que fica solto é o resto.'],
-      rever: 'No vídeo: 16 = 3 × 5 + 1; 1 é menor que 3.',
+      rever: 'No vídeo: o resto precisa ser menor que o grupo, senão cabe mais um grupo.',
       config: {
         mechanic: 'aula_inv_restos',
         momento: 1,
@@ -88,7 +88,7 @@ export const N1_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'Os cartões deixam resto 2 por 5. Toque num deles e veja a máquina.',
       hints: ['Toque num cartão e veja onde o ponteiro para. Depois teste outro.'],
-      rever: 'No vídeo: 3 × 2 + 1 = 7, cujo resto por 5 é 2.',
+      rever: 'No vídeo: os grupos inteiros continuam grupos inteiros, então só o resto importa.',
       config: {
         mechanic: 'aula_inv_restos',
         momento: 2,
@@ -143,7 +143,7 @@ export const N1_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'Junte dois cartões: toque num e depois no outro, ou arraste um sobre o outro.',
       hints: ['Junte dois cartões e veja as bolinhas sozinhas: elas formam um par?'],
-      rever: 'No vídeo: dois ímpares somam um par; somar outro ímpar produz ímpar.',
+      rever: 'No vídeo: as sobras de dois ímpares formam mais um par.',
       config: {
         mechanic: 'aula_inv_paridade',
         momento: 1,
@@ -195,7 +195,7 @@ export const N1_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'Toque numa casa para pôr um dominó. "Girar" deixa o dominó deitado ou em pé.',
       hints: ['Ponha dominós. Depois conte as casas: 25, de 2 em 2.'],
-      rever: 'No vídeo: há 25 casas, número ímpar, e cada dominó cobre duas.',
+      rever: 'No vídeo: cada dominó cobre duas casas, então um número ímpar de casas nunca fecha.',
       config: {
         mechanic: 'aula_inv_paridade',
         momento: 2,
@@ -254,7 +254,7 @@ export const N1_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'O sino A toca a cada 12 s e o apito B a cada 18 s. Toque em +12 s para marcar A.',
       hints: ['Marque os toques de A e de B. Onde as duas trilhas tocam juntas?'],
-      rever: 'No vídeo: MMC(12, 18) = 36. Os sinais voltam a coincidir aos 36 s.',
+      rever: 'No vídeo: o primeiro encontro é o menor número que está nas duas listas.',
       config: {
         mechanic: 'aula_inv_sinais',
         momento: 1,
@@ -322,7 +322,7 @@ export const N1_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'Agora 16 s e 24 s, sem o registro do meio. Marque os toques de A.',
       hints: ['Marque as duas trilhas e procure o primeiro número que está nas duas.'],
-      rever: 'No vídeo: liste os múltiplos de cada um e ache o primeiro comum.',
+      rever: 'No vídeo: o produto também é um encontro, mas nem sempre é o primeiro.',
       config: {
         mechanic: 'aula_inv_sinais',
         momento: 2,
@@ -386,7 +386,7 @@ export const N1_AULAS: AulasFaiscaDoGrupo = {
       prompt:
         'Juntos são 7; o maior tem o pedaço 3 a mais. Tire o pedaço: arraste, toque nele ou no botão.',
       hints: ['Tire o pedaço da diferença. As duas barras que sobram são iguais.'],
-      rever: 'No vídeo: dois números somam 7; a diferença é 3. O maior é 5.',
+      rever: 'No vídeo: tire a diferença, reparta o resto e devolva a diferença ao maior.',
       config: {
         mechanic: 'aula_inv_barras',
         momento: 1,
@@ -454,7 +454,7 @@ export const N1_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'Agora somam 8 e a diferença é 0. Comece tirando a diferença.',
       hints: ['Sem diferença, as duas barras são iguais: reparta a soma.'],
-      rever: 'No vídeo: tire a diferença, reparta e devolva o pedaço ao maior.',
+      rever: 'No vídeo: confira as duas condições, a soma e a diferença.',
       config: {
         mechanic: 'aula_inv_barras',
         momento: 2,
@@ -508,7 +508,7 @@ export const N1_AULAS: AulasFaiscaDoGrupo = {
       prompt:
         'Juntos são 11; o maior tem o pedaço 1 a mais. Tire o pedaço: arraste, toque nele ou no botão.',
       hints: ['Tire o pedaço da diferença. As duas barras que sobram são iguais.'],
-      rever: 'No vídeo: somando as equações, duas vezes o maior é 12; o maior é 6.',
+      rever: 'No vídeo: tire a diferença primeiro, e as duas barras ficam iguais.',
       config: {
         mechanic: 'aula_inv_barras',
         momento: 1,
@@ -571,7 +571,8 @@ export const N1_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'Agora somam 14 e a diferença é 4. Tire o pedaço e descubra o maior.',
       hints: ['Tire o pedaço, reparta o resto e junte o pedaço ao maior.'],
-      rever: 'No vídeo: tire a diferença, reparta e devolva o pedaço ao maior.',
+      rever:
+        'No vídeo: depois de repartir, devolva a diferença ao maior. Confira as duas condições.',
       config: {
         mechanic: 'aula_inv_barras',
         momento: 2,

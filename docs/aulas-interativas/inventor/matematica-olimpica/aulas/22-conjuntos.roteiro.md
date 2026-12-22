@@ -1,14 +1,14 @@
 # Aula 22 · Conjuntos que se sobrepõem
 
-**Objetivo observável:** Aplicar e justificar a relação apresentada no complemento.
+**Objetivo observável:** Contar quem está em pelo menos um de dois grupos pondo no meio quem está nos dois, e explicar por que a soma dos dois grupos conta o meio duas vezes.
 
 **Pré-requisitos e apoio:** Conferir o domínio dos fundamentos indicados no mapa do curso. Exemplos numéricos antes da generalização. Diagrama, tabela e expressão conectados explicitamente. Planejar em etapas.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-22.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão Inventor (11 e 12 anos) do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; todo jovem ilustrado é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
 
-**Evolução dos personagens:** usar Dedé e Debinha em transição ou versão adolescente adequada a esta faixa. Preservar a fisionomia reconhecível dos originais; amadurecer proporções, postura, expressão e figurino. Conferir lado a lado com as referências oficiais antes de aprovar a arte.
+**Pausas:** cada `[short pause]` depois de uma pergunta, de uma aposta ou de um pedido de explicação é a vez de quem assiste. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -16,46 +16,45 @@
 
 **Modelo:** Relacionar caso pequeno, diagrama ou tabela e símbolo. Explicar o que permanece e o que muda em cada registro.
 
-**Participacao:** Registrar previsão e testar uma mudança por vez. Separar resultado observado e interpretação; oferecer modelo de registro.
+**Participação:** Registrar previsão e testar uma mudança por vez. Separar resultado observado e interpretação; oferecer modelo de registro.
 
 **Retirada:** Pedir alteração de um exemplo e discussão do limite da hipótese. Oferecer pistas por necessidade, sem pressupor autonomia por idade.
 
-**Evidencia:** Justificativa curta com condições claras e aplicação em outro caso. Vários testes favoráveis não bastam para provar afirmação universal.
+**Evidência:** Justificativa curta com condições claras e aplicação em outro caso. Vários testes favoráveis não bastam para provar afirmação universal.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · Conjuntos que se sobrepõem
+## Parte 1 · Contado duas vezes
 
 **Clipe:** `video-22-ideia`
 
-**Na tela:** No "Uma coleção pode pertencer a dois grupos", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "O grêmio da escola fez uma pesquisa sobre o intervalo: dezessete colegas jogam futebol, oito jogam xadrez, e seis fazem as duas coisas.", pátio; mesa do grêmio com a faixa; Dedé e Debinha de uniforme com uma prancheta; no mural, 17 ao lado de uma bola, 8 ao lado de um peão de xadrez e 6 ao lado dos dois juntos, cada um quando é falado. Helena à esquerda. No "O Dedé escreveu no relatório: vinte e cinco colegas participam de alguma atividade.", na área Hipótese do quadro de investigação, ao lado do mural: 17 + 8 = 25. No "São mesmo vinte e cinco pessoas diferentes?", pausa de 3 s: nada se mexe. No "A Debinha testou com um desenho: dois aros que se cruzam, um para o futebol e outro para o xadrez.", na área Teste, dois aros que se cruzam aparecem, com a bola sobre um e o peão sobre o outro. No "Quem está nos dois grupos fica no meio, dentro dos dois aros.", seis bolinhas entram na região do meio; depois piscam uma vez dentro do aro do futebol e outra vez dentro do aro do xadrez. No "Então só futebol são onze, só xadrez são dois, e o meio tem seis: dezenove pessoas diferentes.", onze bolinhas entram na parte só do futebol e duas na parte só do xadrez; as três regiões acendem com 11, 2 e 6; um 19 aparece embaixo. No "Na conta, isso fica dezessete mais oito, menos seis.", embaixo dos aros, 17 + 8 − 6 = 19; o − 6 ganha contorno e uma seta aponta para o meio. No "Com as duas mãos, faça os dois aros e aponte onde ficam os colegas que foram contados duas vezes.", pausa de 3 s: volta ao mural com os aros cheios e a conta embaixo, parados.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Uma coleção pode pertencer a dois grupos. Para contar quem está em A ou B, some os totais e retire quem foi contado duas vezes: interseção. Se há 12 leitores de aventura, 9 de mistério e 4 dos dois, a união tem 12 mais 9 menos 4 é igual a 17. Só aventura tem 12 menos 4 é igual a 8. Se a turma tem 20, três não estão em nenhum grupo. O desenho de regiões precisa distinguir só A, ambos, só B e nenhum. Não subtraia a interseção de novo quando a pergunta já fornece grupos exclusivos.
+[upbeat, welcoming voice] O grêmio da escola fez uma pesquisa sobre o intervalo: dezessete colegas jogam futebol, oito jogam xadrez, e seis fazem as duas coisas. [thoughtful] O Dedé escreveu no relatório: vinte e cinco colegas participam de alguma atividade. [curious] São mesmo vinte e cinco pessoas diferentes? O que você acha? [short pause] [engaging, energetic, conversational voice] A Debinha testou com um desenho: dois aros que se cruzam, um para o futebol e outro para o xadrez. [confident, clear, unhurried voice] Quem está nos dois grupos fica no meio, dentro dos dois aros. Os seis entram lá, e por isso foram contados no dezessete e também no oito. Então só futebol são onze, só xadrez são dois, e o meio tem seis: dezenove pessoas diferentes. [interested, animated voice] Na conta, isso fica dezessete mais oito, menos seis. O menos seis tira a segunda contagem do meio. [upbeat, encouraging voice] Com as duas mãos, faça os dois aros e aponte onde ficam os colegas que foram contados duas vezes. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Um exemplo para conferir
+## Parte 2 · Tirar o meio uma vez só
 
 **Clipe:** `video-22-aplicar`
 
-**Na tela:** No "Formule uma previsão para este segundo caso e registre por que a espera", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "Na semana cultural, catorze colegas se inscreveram no teatro, dez na música, e sete nas duas oficinas.", sala do 6º ano; no quadro branco, uma máscara de teatro com 14, uma nota musical com 10 e as duas juntas com 7; Dedé e Debinha de uniforme diante do quadro. Helena à esquerda. No "O Dedé foi pela conta: catorze mais dez, vinte e quatro, menos os sete do meio: dezessete.", na metade esquerda do quadro, a conta do Dedé, uma parte de cada vez: 14 + 10 = 24 e 24 − 7 = 17. No "A Debinha foi pelas regiões: só teatro são sete, só música são três, e o meio tem sete.", na metade direita, na mesma altura, os aros da Debinha com 7, 7 e 3 nas regiões, acesos um de cada vez. No "Na conta do Dedé, por que tirar o meio uma vez só, e não duas?", pausa de 3 s: as duas metades paradas; o − 7 da conta pulsa. No "Porque a soma dos dois grupos conta o meio duas vezes, então tire o meio uma vez só.", o meio aparece dentro do 14 e dentro do 10; um dos dois brilhos some; ao lado, a conta 24 − 7 − 7 = 10 aparece riscada, e o meio dos aros fica vazio por um instante. No "A conta é mais rápida, e o desenho mostra cada pessoa no lugar dela.", o 17 acende ao mesmo tempo na conta e nos aros. No "Agora é a sua vez, com dois aros.", fusão para o palco do jogo da aula 22; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Os dois juntos”, “Só A e só B”, “Todos”. No "Treze pessoas usam A, onze usam B, e três usam os dois.", visual do jogo: dois aros vazios, A e B, e os números 13, 11 e 3 ao lado, aparecendo quando falados. No "Onde ficam os três que usam os dois, e quantas pessoas usam pelo menos um?", pausa de 3 s: nenhum número entra nos aros.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Formule uma previsão para este segundo caso e registre por que a espera. Identifique as condições e a pergunta antes de decidir. 13 pessoas usam A, 11 usam B e 3 usam ambos. Quantas usam pelo menos um? Pause para preparar sua ideia. Depois continue para conferir. Some e retire a interseção: 13 mais 11 menos 3 é igual a 21. Compare previsão e resultado. Separe o que observou da explicação que propôs. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] Na semana cultural, catorze colegas se inscreveram no teatro, dez na música, e sete nas duas oficinas. [engaging, energetic, conversational voice] O Dedé foi pela conta: catorze mais dez, vinte e quatro, menos os sete do meio: dezessete. A Debinha foi pelas regiões: só teatro são sete, só música são três, e o meio tem sete. Sete, mais três, mais sete: dezessete também. [curious] Na conta do Dedé, por que tirar o meio uma vez só, e não duas? [short pause] [reassuring, encouraging voice] Porque a soma dos dois grupos conta o meio duas vezes, então tire o meio uma vez só. Tirando duas vezes, os sete colegas das duas oficinas sumiriam da contagem. [pleased, lively voice] A conta é mais rápida, e o desenho mostra cada pessoa no lugar dela. Quando os dois concordam, a resposta fica segura. [upbeat, encouraging voice] Agora é a sua vez, com dois aros. O plano tem três passos: os dois juntos, só A e só B, e todos. [engaging, energetic, conversational voice] Treze pessoas usam A, onze usam B, e três usam os dois. [curious] Onde ficam os três que usam os dois, e quantas pessoas usam pelo menos um? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Verificação formativa
+## Faça você
 
-13 pessoas usam A, 11 usam B e 3 usam ambos. Quantas usam pelo menos um?
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e terminam no “Por quê?”, a escolha da razão certa entre três cartões.
 
-**Referência para quem acompanha:** Some e retire a interseção: 13+11−3=21.
+1. **Como no vídeo:** 13 usam A, 11 usam B e 3 usam os dois. Onde ficam os 3? Toque na região. Rever: “No vídeo: quem está nos dois grupos fica no meio, dentro dos dois aros.”
+2. **Agora outro caso:** Agora: 15 usam A, 12 usam B e 5 usam os dois. Quantos usam pelo menos um? Rever: “No vídeo: a soma dos dois grupos conta o meio duas vezes, então tire o meio uma vez só.”
 
-## Experiência ou aplicação breve
-
-Use dois aros com objetos marcados e depois uma tabela; pedir previsão antes de mover uma peça.
+**Verificação da apostila:** 13 pessoas usam A, 11 usam B e 3 usam ambos. Quantas usam pelo menos um? Referência para quem acompanha: Some e retire a interseção: 13+11−3=21.
 
 **Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

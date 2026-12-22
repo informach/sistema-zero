@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-15-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 15-gavetas.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Meias no escuro\n\nFala integral e direção visual no roteiro 15-gavetas.roteiro.md, Parte 1."
     },
     {
       "key": "video-15-ideia-1",
-      "plannedVideo": "Título: Quando uma repetição é certa\n\nFala integral e direção visual no roteiro 15-gavetas.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-15-ideia-2",
-      "plannedVideo": "Título: Inventar os grupos certos\n\nFala integral e direção visual no roteiro 15-gavetas.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-15-ideia-3",
-      "plannedVideo": "Título: Quando repetir é inevitável\n\nFala integral e direção visual no roteiro 15-gavetas.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-15-ideia-4",
-      "plannedVideo": "Título: Garantias no pior caso\n\nFala integral e direção visual no roteiro 15-gavetas.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-15-ideia-5",
-      "plannedVideo": "Título: Distribuições e limites\n\nFala integral e direção visual no roteiro 15-gavetas.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Testar ou montar o pior caso\n\nFala integral e direção visual no roteiro 15-gavetas.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: sem quatro, cabem no máximo três por caixa: 6; mais uma garante quatro.",
+              "rever": "No vídeo: garantir é vencer o pior caso: espalhe o máximo sem chegar lá e ponha mais uma.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -114,7 +98,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: para garantir, pense no pior caso: espalhe o máximo.",
+              "rever": "No vídeo: no pior caso, todos os montes ficam com uma a menos do que o pedido.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -192,14 +176,14 @@
     },
     {
       "key": "video-15-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 15-gavetas.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Olho no raciocínio: uma regra que bateu por acaso\n\nFala integral e direção visual no roteiro 15-gavetas.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar garantir exige olhar o pior caso, conferindo condições e resultado.",
+      "title": "Meias no escuro",
+      "objective": "Achar quantos objetos garantem um tanto numa mesma caixa montando o pior caso, todas com uma a menos do que o pedido, e somando mais um; distinguir o que é possível do que é garantido.",
       "intent": "explanation",
       "blockKeys": ["video-15-ideia"],
       "workspaceKey": null,
@@ -212,8 +196,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Quando uma repetição é certa",
-      "objective": "Explicar e aplicar garantir exige olhar o pior caso, conferindo condições e resultado.",
+      "title": "Testar ou montar o pior caso",
+      "objective": "Achar quantos objetos garantem um tanto numa mesma caixa montando o pior caso, todas com uma a menos do que o pedido, e somando mais um; distinguir o que é possível do que é garantido.",
       "intent": "explanation",
       "blockKeys": ["video-15-ideia-1"],
       "workspaceKey": null,
@@ -225,65 +209,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Inventar os grupos certos",
-      "objective": "Explicar e aplicar garantir exige olhar o pior caso, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-15-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-15-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Quando repetir é inevitável",
-      "objective": "Explicar e aplicar garantir exige olhar o pior caso, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-15-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-15-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Garantias no pior caso",
-      "objective": "Explicar e aplicar garantir exige olhar o pior caso, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-15-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-15-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Distribuições e limites",
-      "objective": "Explicar e aplicar garantir exige olhar o pior caso, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-15-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-15-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar garantir exige olhar o pior caso, conferindo condições e resultado.",
+      "objective": "Achar quantos objetos garantem um tanto numa mesma caixa montando o pior caso, todas com uma a menos do que o pedido, e somando mais um; distinguir o que é possível do que é garantido.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -296,8 +224,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar garantir exige olhar o pior caso, conferindo condições e resultado.",
+      "title": "Olho no raciocínio: uma regra que bateu por acaso",
+      "objective": "Achar quantos objetos garantem um tanto numa mesma caixa montando o pior caso, todas com uma a menos do que o pedido, e somando mais um; distinguir o que é possível do que é garantido.",
       "intent": "explanation",
       "blockKeys": ["video-15-conferir"],
       "workspaceKey": null,
@@ -309,5 +237,11 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": [
+    "verificacao",
+    "video-15-ideia-2",
+    "video-15-ideia-3",
+    "video-15-ideia-4",
+    "video-15-ideia-5"
+  ]
 }

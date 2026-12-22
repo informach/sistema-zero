@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-8-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 08-equacoes.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Tirar a diferença primeiro\n\nFala integral e direção visual no roteiro 08-equacoes.roteiro.md, Parte 1."
     },
     {
       "key": "video-8-ideia-1",
-      "plannedVideo": "Título: Da frase à igualdade\n\nFala integral e direção visual no roteiro 08-equacoes.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-8-ideia-2",
-      "plannedVideo": "Título: Mantendo o equilíbrio\n\nFala integral e direção visual no roteiro 08-equacoes.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-8-ideia-3",
-      "plannedVideo": "Título: Problemas que viram equações\n\nFala integral e direção visual no roteiro 08-equacoes.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-8-ideia-4",
-      "plannedVideo": "Título: Duas incógnitas, duas condições\n\nFala integral e direção visual no roteiro 08-equacoes.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-8-ideia-5",
-      "plannedVideo": "Título: Equações que argumentam\n\nFala integral e direção visual no roteiro 08-equacoes.roteiro.md, Parte 6."
+      "plannedVideo": "Título: A tabela e as barras\n\nFala integral e direção visual no roteiro 08-equacoes.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: dois números somam 7; a diferença é 3. O maior é 5.",
+              "rever": "No vídeo: tire a diferença, reparta o resto e devolva a diferença ao maior.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -157,7 +141,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: tire a diferença, reparta e devolva o pedaço ao maior.",
+              "rever": "No vídeo: confira as duas condições, a soma e a diferença.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -227,14 +211,14 @@
     },
     {
       "key": "video-8-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 08-equacoes.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Olho no raciocínio: o que sobra depois de tirar\n\nFala integral e direção visual no roteiro 08-equacoes.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar transformar relações em equações, conferindo condições e resultado.",
+      "title": "Tirar a diferença primeiro",
+      "objective": "Achar dois números pela soma e pela diferença com duas barras, tirando a diferença, repartindo o resto e devolvendo a diferença ao maior, e conferir as duas condições no fim.",
       "intent": "explanation",
       "blockKeys": ["video-8-ideia"],
       "workspaceKey": null,
@@ -247,8 +231,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Da frase à igualdade",
-      "objective": "Explicar e aplicar transformar relações em equações, conferindo condições e resultado.",
+      "title": "A tabela e as barras",
+      "objective": "Achar dois números pela soma e pela diferença com duas barras, tirando a diferença, repartindo o resto e devolvendo a diferença ao maior, e conferir as duas condições no fim.",
       "intent": "explanation",
       "blockKeys": ["video-8-ideia-1"],
       "workspaceKey": null,
@@ -260,65 +244,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Mantendo o equilíbrio",
-      "objective": "Explicar e aplicar transformar relações em equações, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-8-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-8-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Problemas que viram equações",
-      "objective": "Explicar e aplicar transformar relações em equações, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-8-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-8-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Duas incógnitas, duas condições",
-      "objective": "Explicar e aplicar transformar relações em equações, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-8-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-8-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Equações que argumentam",
-      "objective": "Explicar e aplicar transformar relações em equações, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-8-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-8-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar transformar relações em equações, conferindo condições e resultado.",
+      "objective": "Achar dois números pela soma e pela diferença com duas barras, tirando a diferença, repartindo o resto e devolvendo a diferença ao maior, e conferir as duas condições no fim.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -331,8 +259,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar transformar relações em equações, conferindo condições e resultado.",
+      "title": "Olho no raciocínio: o que sobra depois de tirar",
+      "objective": "Achar dois números pela soma e pela diferença com duas barras, tirando a diferença, repartindo o resto e devolvendo a diferença ao maior, e conferir as duas condições no fim.",
       "intent": "explanation",
       "blockKeys": ["video-8-conferir"],
       "workspaceKey": null,
@@ -344,5 +272,11 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": [
+    "verificacao",
+    "video-8-ideia-2",
+    "video-8-ideia-3",
+    "video-8-ideia-4",
+    "video-8-ideia-5"
+  ]
 }

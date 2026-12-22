@@ -1,14 +1,14 @@
 # Aula 8 · Transformar relações em equações
 
-**Objetivo observável:** Explicar e aplicar transformar relações em equações, conferindo condições e resultado.
+**Objetivo observável:** Achar dois números pela soma e pela diferença com duas barras, tirando a diferença, repartindo o resto e devolvendo a diferença ao maior, e conferir as duas condições no fim.
 
 **Pré-requisitos e apoio:** Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade. Exemplos numéricos antes da generalização. Diagrama, tabela e expressão conectados explicitamente. Planejar em etapas.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-08.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão Inventor (11 e 12 anos) do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; todo jovem ilustrado é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
 
-**Evolução dos personagens:** usar Dedé e Debinha em transição ou versão adolescente adequada a esta faixa. Preservar a fisionomia reconhecível dos originais; amadurecer proporções, postura, expressão e figurino. Conferir lado a lado com as referências oficiais antes de aprovar a arte.
+**Pausas:** cada `[short pause]` depois de uma pergunta, de uma aposta ou de um pedido de explicação é a vez de quem assiste. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -16,106 +16,57 @@
 
 **Modelo:** Relacionar caso pequeno, diagrama ou tabela e símbolo. Explicar o que permanece e o que muda em cada registro.
 
-**Participacao:** Registrar previsão e testar uma mudança por vez. Separar resultado observado e interpretação; oferecer modelo de registro.
+**Participação:** Registrar previsão e testar uma mudança por vez. Separar resultado observado e interpretação; oferecer modelo de registro.
 
 **Retirada:** Pedir alteração de um exemplo e discussão do limite da hipótese. Oferecer pistas por necessidade, sem pressupor autonomia por idade.
 
-**Evidencia:** Justificativa curta com condições claras e aplicação em outro caso. Vários testes favoráveis não bastam para provar afirmação universal.
+**Evidência:** Justificativa curta com condições claras e aplicação em outro caso. Vários testes favoráveis não bastam para provar afirmação universal.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · A ideia que organiza a solução
+## Parte 1 · Tirar a diferença primeiro
 
 **Clipe:** `video-8-ideia`
 
-**Na tela:** No "Uma equação afirma que duas expressões têm o mesmo valor", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "No campeonato de skate do bairro, o Dedé e a Debinha fizeram, juntos, trinta pontos, e o Dedé fez oito pontos a mais que ela.", pista de skate; Dedé e Debinha de capacete, com o skate na mão, diante do placar de pontos. Helena à esquerda. No "A primeira aposta da Debinha foi quinze para cada um.", no quadro de investigação, área Hipótese: 15 e 15, com a diferença 0 riscada. No "Como partir trinta em duas partes com oito de diferença?", pausa de 3 s: nada se mexe; a área Teste fica vazia. No "Desenhe duas barras: a do Dedé é igual à da Debinha, mais um pedaço de oito.", na área Teste, duas barras: a de cima, do Dedé, um pouco mais comprida, com o pedaço de 8 em outra cor; uma chave junta as duas com 30. No "Tire o pedaço da diferença: sobram vinte e dois, e agora as duas barras são iguais.", o pedaço de 8 sai para o lado; as duas barras ficam do mesmo tamanho, com 11 em cada. No "Devolva o pedaço ao maior: o Dedé fez onze mais oito, dezenove, e a Debinha fez onze.", o pedaço de 8 volta para a barra do Dedé: 19; a da Debinha fica com 11; o placar mostra os dois números. No "Ou seja: tire a diferença, reparta o resto e devolva a diferença ao maior.", Helena de volta, ao lado do quadro parado; os dois skatistas comemoram. No "Com as mãos, mostre duas barras, uma igual à outra mais um pedaço, e aponte o pedaço que sai primeiro.", pausa de 3 s: as duas barras paradas no quadro.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Uma equação afirma que duas expressões têm o mesmo valor. A letra pode representar uma quantidade desconhecida. Defina o significado e a unidade dessa quantidade antes de escrever. Fazer a mesma operação reversível nos dois lados conserva as soluções; dividir exige divisor não nulo. Para resolver, simplifique, isole o desconhecido e confira na relação original. Um sistema combina condições: a resposta precisa satisfazer todas. Substituir uma expressão por outra equivalente ou somar equações pode eliminar uma incógnita. Nos problemas com idades, partes ou transferências, desenhe as quantidades e registre o que muda. Nem toda equação tem uma única solução; pode haver nenhuma ou infinitas. As restrições do contexto, como quantidade inteira e não negativa, também fazem parte da resposta.
+[upbeat, welcoming voice] No campeonato de skate do bairro, o Dedé e a Debinha fizeram, juntos, trinta pontos, e o Dedé fez oito pontos a mais que ela. [thoughtful] A primeira aposta da Debinha foi quinze para cada um. Mas, assim, a diferença seria zero, e não oito. [curious] Como partir trinta em duas partes com oito de diferença? [short pause] [confident, clear, unhurried voice] Desenhe duas barras: a do Dedé é igual à da Debinha, mais um pedaço de oito. Juntas, as duas valem trinta. Tire o pedaço da diferença: sobram vinte e dois, e agora as duas barras são iguais. Repartindo, onze para cada uma. [pleased, lively voice] Devolva o pedaço ao maior: o Dedé fez onze mais oito, dezenove, e a Debinha fez onze. Conferindo: dezenove mais onze dá trinta, e a diferença é oito. [engaging, energetic, conversational voice] Ou seja: tire a diferença, reparta o resto e devolva a diferença ao maior. [upbeat, encouraging voice] Com as mãos, mostre duas barras, uma igual à outra mais um pedaço, e aponte o pedaço que sai primeiro. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Da frase à igualdade
+## Parte 2 · A tabela e as barras
 
 **Clipe:** `video-8-ideia-1`
 
-**Na tela:** No "Vamos começar por um caso concreto e dar significado a cada símbolo usado", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Resolva 3x+5=14. Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Diga o domínio e substitua a resposta nas condições originais.].
+**Na tela:** No "O Dedé e a Debinha juntaram as playlists para a festa da turma: são quarenta músicas, e a playlist do Dedé tem seis a mais.", quarto da Debinha; os dois diante do notebook, com duas playlists abertas lado a lado. Helena à esquerda. No "O Dedé fez uma tabela: começou com vinte e vinte, e foi passando uma música de uma lista para a outra.", na metade esquerda, a tabela do Dedé cresce linha a linha: 20 e 20 (0), 21 e 19 (2), 22 e 18 (4), 23 e 17 (6). No "A Debinha usou as barras: tirou as seis a mais, repartiu trinta e quatro em dezessete e dezessete, e devolveu as seis ao Dedé.", na metade direita, na mesma altura, duas barras: o pedaço de 6 sai, as barras iguais ficam com 17 cada, e o pedaço volta para a barra do Dedé: 23. No "O que a tabela do Dedé mostra que as barras não mostram?", pausa de 3 s: as duas metades paradas. No "Que cada música que muda de lista aumenta a diferença em dois.", na tabela, setas de “+2” aparecem entre as diferenças; embaixo das barras, o rótulo “Direto”. No "Nas duas estratégias, confira as duas condições, a soma e a diferença: vinte e três mais dezessete dá quarenta, e a diferença é seis.", 23 + 17 = 40 e 23 − 17 = 6 aparecem embaixo das duas metades, cada um com um visto. No "Agora é a sua vez, com barras.", fusão para o palco do jogo da aula 8; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Tirar a diferença”, “Repartir”, “Achar o maior”. No "Juntos são sete, e o maior tem três a mais.", pausa de 3 s: visual do jogo: as duas barras, a maior com o pedaço da diferença marcado, e o total 7 ao lado; nada se mexe.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Vamos começar por um caso concreto e dar significado a cada símbolo usado. Diga o domínio e substitua a resposta nas condições originais. Resolva 3x mais 5 é igual a 14. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 3x é igual a 9; x é igual a 3. Conferir na equação inicial. Relacione o resultado ao desenho ou à tabela antes de generalizar. Compare outro caso: Um número somado ao seu dobro dá 27. Qual equação descreve essa frase, chamando o número de x? Pause para tentar. Ao continuar, confira: O dobro de x é 2x; a soma do número com o dobro é x mais 2x, e isso vale 27.
+[upbeat, welcoming voice] O Dedé e a Debinha juntaram as playlists para a festa da turma: são quarenta músicas, e a playlist do Dedé tem seis a mais. [engaging, energetic, conversational voice] O Dedé fez uma tabela: começou com vinte e vinte, e foi passando uma música de uma lista para a outra. Vinte e um e dezenove, diferença dois; vinte e dois e dezoito, diferença quatro; vinte e três e dezessete, diferença seis. A Debinha usou as barras: tirou as seis a mais, repartiu trinta e quatro em dezessete e dezessete, e devolveu as seis ao Dedé. [curious] O que a tabela do Dedé mostra que as barras não mostram? [short pause] [pleased, lively voice] Que cada música que muda de lista aumenta a diferença em dois. As barras chegam direto; a tabela mostra como a diferença cresce. [confident, clear, unhurried voice] Nas duas estratégias, confira as duas condições, a soma e a diferença: vinte e três mais dezessete dá quarenta, e a diferença é seis. [upbeat, encouraging voice] Agora é a sua vez, com barras. O plano tem três passos: tirar a diferença, repartir e achar o maior. [curious] Juntos são sete, e o maior tem três a mais. Antes de mexer nas barras, aposte: o maior passa da metade de sete? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Parte 3 · Mantendo o equilíbrio
+## Faça você
 
-**Clipe:** `video-8-ideia-2`
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e terminam no “Por quê?”, a escolha da razão certa entre três cartões. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
-**Na tela:** No "Formule uma previsão para este segundo caso e registre por que a espera", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Resolva 3x+6=18. Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Diga o domínio e substitua a resposta nas condições originais.].
+1. **Como no vídeo:** Juntos são 7; o maior tem o pedaço 3 a mais. Tire o pedaço: arraste, toque nele ou no botão. Rever: “No vídeo: tire a diferença, reparta o resto e devolva a diferença ao maior.”
+2. **Agora outro caso:** Agora somam 8 e a diferença é 0. Comece tirando a diferença. Rever: “No vídeo: confira as duas condições, a soma e a diferença.”
 
-**Fala para ElevenLabs:**
+**Verificação da apostila:** Dois números somam 8; a diferença entre o maior e o menor é 0. Qual é o maior? Referência para quem acompanha: Somando as equações, duas vezes o maior é 8; maior=4.
 
-```text
-[engaging, energetic, conversational voice] Formule uma previsão para este segundo caso e registre por que a espera. Diga o domínio e substitua a resposta nas condições originais. Resolva 3x mais 6 é igual a 18. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 3x é igual a 12; x é igual a 4. Conferir na equação inicial. Compare previsão e resultado. Separe o que observou da explicação que propôs. Compare outro caso: Resolva: 5x menos 4 é igual a 3x mais 10. Qual é o valor de x? Pause para tentar. Ao continuar, confira: 5x menos 3x é igual a 10 mais 4, ou seja, 2x é igual a 14, então x é igual a 7.
-```
+**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
 
-## Parte 4 · Problemas que viram equações
-
-**Clipe:** `video-8-ideia-3`
-
-**Na tela:** No "Acompanhe a mesma relação numa representação diferente", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Dois números somam 7; a diferença entre o maior e o menor é 3. Qual é o maior? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Diga o domínio e substitua a resposta nas condições originais.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Acompanhe a mesma relação numa representação diferente. Diga o domínio e substitua a resposta nas condições originais. Dois números somam 7; a diferença entre o maior e o menor é 3. Qual é o maior? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Somando as equações, duas vezes o maior é 10; maior é igual a 5. Indique o que cada parte do registro representa e onde as duas leituras concordam. Compare outro caso: A soma de três números consecutivos é 72. Qual é o menor deles? Pause para tentar. Ao continuar, confira: n mais (n mais 1) mais (n mais 2) é igual a 72, então 3n mais 3 é igual a 72 e n é igual a 23.
-```
-
-## Parte 5 · Duas incógnitas, duas condições
-
-**Clipe:** `video-8-ideia-4`
-
-**Na tela:** No "Teste uma mudança por vez e observe quais condições continuam necessárias", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Dois números somam 9; a diferença entre o maior e o menor é 3. Qual é o maior? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Diga o domínio e substitua a resposta nas condições originais.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Teste uma mudança por vez e observe quais condições continuam necessárias. Diga o domínio e substitua a resposta nas condições originais. Dois números somam 9; a diferença entre o maior e o menor é 3. Qual é o maior? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Somando as equações, duas vezes o maior é 12; maior é igual a 6. Um caso favorável pode apoiar uma hipótese, mas sozinho não prova que ela vale sempre. Compare outro caso: No sistema y é igual a x mais 3 e x mais y é igual a 11, o valor de x é: Pause para tentar. Ao continuar, confira: Substituindo: x mais (x mais 3) é igual a 11, então 2x é igual a 8 e x é igual a 4.
-```
-
-## Parte 6 · Equações que argumentam
-
-**Clipe:** `video-8-ideia-5`
-
-**Na tela:** No "Agora a tarefa pede explicar ou justificar", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma pessoa escreve x²=16 e conclui que x=4. A conclusão contém todas as soluções reais? Justifique e depois explique o que muda se x for uma medida de comprimento positiva. Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Diga o domínio e substitua a resposta nas condições originais.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Agora a tarefa pede explicar ou justificar. Prepare um argumento antes de conferir. Diga o domínio e substitua a resposta nas condições originais. Uma pessoa escreve x ao quadrado é igual a 16 e conclui que x é igual a 4. A conclusão contém todas as soluções reais? Justifique e depois explique o que muda se x for uma medida de comprimento positiva. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. As soluções reais são 4 e menos 4. Se x representa comprimento positivo, só 4 é admissível. Confira se o argumento atende a todos os casos declarados. Uma fala ou um esquema pode preparar a escrita. Compare outro caso: Um número de dois algarismos tem soma dos algarismos 11 e, trocando os algarismos de lugar, aumenta 27. Qual é o número? Pause para tentar. Ao continuar, confira: Se o número é 10d mais u com d mais u é igual a 11: 10u mais d menos (10d mais u) é igual a 27 dá u menos d é igual a 3; então u é igual a 7, d é igual a 4: 47.
-```
-
-## Parte 7 · Uma escolha sua
+## Parte 3 · Olho no raciocínio: o que sobra depois de tirar
 
 **Clipe:** `video-8-conferir`
 
-**Na tela:** No "Escrever uma letra sem definir o que representa ou aceitar uma solução que satisfaz a conta", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "Numa caixa de vinte e seis lápis de cor, há dez lápis de tons quentes a mais do que de tons frios.", sala de aula; Dedé com uma caixa aberta de 26 lápis, os quentes de um lado e os frios do outro; Debinha na carteira ao lado. Helena à esquerda. No "O Dedé fez vinte e seis menos dez e anunciou: dezesseis lápis de tons quentes.", um balão de pensamento sobre o Dedé: 26 − 10 = 16 quentes. No "Onde está a falha?", pausa de 3 s: nada se mexe. No "Os dezesseis são as duas barras iguais juntas, depois que a diferença saiu.", duas barras: o pedaço de 10 sai da barra dos quentes; as duas barras iguais, juntas, mostram 16; depois se separam com 8 em cada. No "Devolvendo a diferença ao maior, são dezoito lápis quentes e oito frios.", o pedaço de 10 volta para a barra dos quentes: 18; a dos frios fica com 8. No "Conferindo as duas condições: dezoito mais oito dá vinte e seis, e dezoito menos oito dá dez.", 18 + 8 = 26 e 18 − 8 = 10 com um visto cada; ao lado, 16 e 10 com a diferença 6 riscada. No "Explique em voz alta, como se fosse para o Dedé, o que os dezesseis representam no desenho das barras.", pausa de 3 s: a cena parada nas duas barras e nas conferências; Dedé olha as barras, Debinha também.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Escrever uma letra sem definir o que representa ou aceitar uma solução que satisfaz a conta mas viola o contexto. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] Numa caixa de vinte e seis lápis de cor, há dez lápis de tons quentes a mais do que de tons frios. [thoughtful] O Dedé fez vinte e seis menos dez e anunciou: dezesseis lápis de tons quentes. [curious] Onde está a falha? [short pause] [reassuring, encouraging voice] Os dezesseis são as duas barras iguais juntas, depois que a diferença saiu. Ainda falta repartir: oito para cada uma. [confident, clear, unhurried voice] Devolvendo a diferença ao maior, são dezoito lápis quentes e oito frios. [pleased, lively voice] Conferindo as duas condições: dezoito mais oito dá vinte e seis, e dezoito menos oito dá dez. Com dezesseis quentes, os frios seriam dez, e a diferença seria só seis. [upbeat, encouraging voice] Explique em voz alta, como se fosse para o Dedé, o que os dezesseis representam no desenho das barras. [short pause] Quando terminar, clique em Concluir aula.
 ```
-
-## Verificação formativa
-
-Dois números somam 8; a diferença entre o maior e o menor é 0. Qual é o maior?
-
-**Referência para quem acompanha:** Somando as equações, duas vezes o maior é 8; maior=4.
-
-## Experiência ou aplicação breve
-
-Balanças e barras como ponte para símbolos; ocultar a solução até o aluno registrar a previsão e a verificação.
-
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

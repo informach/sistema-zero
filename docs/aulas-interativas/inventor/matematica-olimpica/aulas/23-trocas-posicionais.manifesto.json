@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-23-ideia",
-      "plannedVideo": "Título: Somar e subtrair entendendo as trocas\n\nFala integral e direção visual no roteiro 23-trocas-posicionais.roteiro.md, Parte 1."
+      "plannedVideo": "Título: A troca não muda a quantidade\n\nFala integral e direção visual no roteiro 23-trocas-posicionais.roteiro.md, Parte 1."
     },
     {
       "key": "video-23-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 23-trocas-posicionais.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Conferir somando\n\nFala integral e direção visual no roteiro 23-trocas-posicionais.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: reagrupe pelas ordens e subtraia. Dá 2250; somando 1756, volta a 4006.",
+              "rever": "No vídeo: quando falta numa casa, troque uma ficha da casa da esquerda por dez.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -97,7 +97,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: 10 unidades formam 1 dezena, 10 dezenas 1 centena e 10 centenas 1 milhar.",
+              "rever": "No vídeo: some o resultado com o que foi tirado: tem de voltar ao número de cima.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -179,8 +179,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Somar e subtrair entendendo as trocas",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "A troca não muda a quantidade",
+      "objective": "Subtrair com trocas em cadeia quando há casas vazias, explicando por que a troca muda a escrita sem mudar a quantidade, e conferir o resultado pela soma.",
       "intent": "explanation",
       "blockKeys": ["video-23-ideia"],
       "workspaceKey": null,
@@ -193,8 +193,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Conferir somando",
+      "objective": "Subtrair com trocas em cadeia quando há casas vazias, explicando por que a troca muda a escrita sem mudar a quantidade, e conferir o resultado pela soma.",
       "intent": "explanation",
       "blockKeys": ["video-23-aplicar"],
       "workspaceKey": null,
@@ -208,7 +208,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Subtrair com trocas em cadeia quando há casas vazias, explicando por que a troca muda a escrita sem mudar a quantidade, e conferir o resultado pela soma.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

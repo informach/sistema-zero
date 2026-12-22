@@ -23,7 +23,7 @@ export const N3_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'Comece com 5 peças. Cada jogada põe 2 ou tira 2. Jogue 4 vezes e tente chegar a 12.',
       hints: ['Jogue e olhe o histórico: o que todos os números têm em comum?'],
-      rever: 'No vídeo: começa com 5 e cada jogada põe ou tira 2. Todos ficam ímpares; 12 é par.',
+      rever: 'No vídeo: procure o que nenhuma jogada consegue mudar.',
       config: {
         mechanic: 'aula_inv_invariante',
         momento: 1,
@@ -82,7 +82,7 @@ export const N3_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'Agora dois montes: a = 3 e b = 9. Passe 1 de b para a, 3 vezes. Alvo: (5, 8).',
       hints: ['Some cada dupla do histórico. Essa soma muda quando você passa 1?'],
-      rever: 'No vídeo: de (3, 9), a + 1 e b − 1 conservam a soma 12; (5, 8) soma 13.',
+      rever: 'No vídeo: o que sai de um monte entra no outro, então a soma dos dois nunca muda.',
       config: {
         mechanic: 'aula_inv_invariante',
         momento: 2,
@@ -140,7 +140,8 @@ export const N3_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'Qual é a soma de cada linha? Siga o plano: primeiro some todos, de 1 a 9.',
       hints: ['Siga o plano: some todos, reparta em 3 e complete a grade.'],
-      rever: 'No vídeo: a soma de todos é 45; as três linhas têm a mesma soma: 45 ÷ 3 = 15.',
+      rever:
+        'No vídeo: as três linhas usam todos os números, uma vez cada, então a soma de todos se reparte igualmente entre elas.',
       config: {
         mechanic: 'aula_inv_magico',
         momento: 1,
@@ -203,7 +204,8 @@ export const N3_AULAS: AulasFaiscaDoGrupo = {
       hints: [
         'Some de 2 até 10 e reparta em 3. Depois comece por uma linha com uma casa só vazia.',
       ],
-      rever: 'No vídeo: some todos os números e reparta pelas 3 linhas.',
+      rever:
+        'No vídeo: cada linha tem três números, então, se cada número cresce, a linha cresce três vezes isso.',
       config: {
         mechanic: 'aula_inv_magico',
         momento: 2,
@@ -258,7 +260,7 @@ export const N3_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'A máquina dobra e depois soma 5. Saiu 17. Qual era a entrada? Desfaça um passo.',
       hints: ['Qual foi o último passo da máquina? Comece por ele.'],
-      rever: 'No vídeo: a máquina dobra e soma 5; saiu 17. Desfaça ao contrário: (17 − 5) ÷ 2 = 6.',
+      rever: 'No vídeo: desfazer é usar a operação inversa, do último passo para o primeiro.',
       config: {
         mechanic: 'aula_inv_maquina',
         momento: 1,
@@ -321,7 +323,7 @@ export const N3_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'Nova máquina: + 3 e depois × 3. Saiu 33. Desfaça os passos e ache a entrada.',
       hints: ['A máquina terminou com × 3. Desfaça esse primeiro.'],
-      rever: 'No vídeo: desfaça na ordem inversa, do último passo para o primeiro.',
+      rever: 'No vídeo: confira voltando pela máquina.',
       config: {
         mechanic: 'aula_inv_maquina',
         momento: 2,

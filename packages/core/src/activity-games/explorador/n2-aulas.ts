@@ -24,7 +24,8 @@ export const N2_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'A está em (0, 0). Leve o ponto até B = (12, 16). Cada quadrado vale 4.',
       hints: ['Primeiro x: para a direita até 12. Depois y: para cima até 16.'],
-      rever: 'No vídeo: A = (0, 0) e B = (12, 16). 144 + 256 = 400, e 20 × 20 = 400: AB = 20.',
+      rever:
+        'No vídeo: o primeiro número diz quanto andar para a direita, e o segundo, quanto subir. A reta é mais curta que o caminho pela malha.',
       config: {
         mechanic: 'aula_inv_malha',
         momento: 1,
@@ -93,7 +94,7 @@ export const N2_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'Agora cada quadrado vale 8. Leve o ponto até B = (24, 32) e ache AB.',
       hints: ['Cada quadrado vale 8. O triângulo é o de antes, ampliado.'],
-      rever: 'No vídeo: com B = (18, 24), a distância deu 30. Os lados cresceram juntos.',
+      rever: 'No vídeo: quando o triângulo é ampliado, todos os lados crescem na mesma proporção.',
       config: {
         mechanic: 'aula_inv_malha',
         momento: 2,
@@ -148,7 +149,7 @@ export const N2_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'Monte o prisma de base 30 e altura 2, uma camada por vez.',
       hints: ['Monte o prisma camada por camada. Depois despeje a pirâmide até encher.'],
-      rever: 'No vídeo: a pirâmide tem base 30 e altura 2. V = 30 × 2 ÷ 3 = 20.',
+      rever: 'No vídeo: o volume do bloco é a área da base vezes a altura.',
       config: {
         mechanic: 'aula_inv_piramide',
         momento: 1,
@@ -215,7 +216,7 @@ export const N2_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'Agora a base é 8 × 6 = 48, e a altura é 2. Monte o prisma.',
       hints: ['Primeiro o prisma inteiro. A pirâmide enche que parte dele?'],
-      rever: 'No vídeo: o volume da pirâmide é a base vezes a altura, dividido por 3.',
+      rever: 'No vídeo: primeiro o volume do bloco inteiro, depois a fração que o sólido ocupa.',
       config: {
         mechanic: 'aula_inv_piramide',
         momento: 2,
@@ -276,7 +277,7 @@ export const N2_AULAS: AulasFaiscaDoGrupo = {
       prompt: 'Na urna há peças A e B. Qual é a chance de a 1ª ser A? Complete a fração.',
       hints: ['Em cima, quantas A; embaixo, quantas peças ao todo.'],
       rever:
-        'No vídeo: 2 A e 5 B, sem reposição. Primeira A: 2/7. Segunda A, após A: 1/6. Multiplique.',
+        'No vídeo: a chance é casos favoráveis sobre casos possíveis. Sem devolver, a urna muda: conte de novo antes da segunda retirada.',
       config: {
         mechanic: 'aula_inv_urna',
         momento: 1,
@@ -342,7 +343,7 @@ export const N2_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'Agora 4 A e 4 B. A 1ª ser A: 4/8. Tire uma A da urna.',
       hints: ['Tire uma A e conte de novo o que sobrou na urna.'],
-      rever: 'No vídeo: depois de cada retirada a urna muda. Não use a urna do começo.',
+      rever: 'No vídeo: a chance das duas juntas é uma fração da chance da primeira.',
       config: {
         mechanic: 'aula_inv_urna',
         momento: 2,

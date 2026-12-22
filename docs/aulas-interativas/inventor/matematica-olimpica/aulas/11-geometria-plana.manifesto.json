@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-11-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 11-geometria-plana.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Medir ou provar\n\nFala integral e direção visual no roteiro 11-geometria-plana.roteiro.md, Parte 1."
     },
     {
       "key": "video-11-ideia-1",
-      "plannedVideo": "Título: Ângulos que se encontram\n\nFala integral e direção visual no roteiro 11-geometria-plana.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-11-ideia-2",
-      "plannedVideo": "Título: Semelhança e razões\n\nFala integral e direção visual no roteiro 11-geometria-plana.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-11-ideia-3",
-      "plannedVideo": "Título: Áreas por decomposição\n\nFala integral e direção visual no roteiro 11-geometria-plana.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-11-ideia-4",
-      "plannedVideo": "Título: Círculos\n\nFala integral e direção visual no roteiro 11-geometria-plana.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-11-ideia-5",
-      "plannedVideo": "Título: Argumentar com figuras\n\nFala integral e direção visual no roteiro 11-geometria-plana.roteiro.md, Parte 6."
+      "plannedVideo": "Título: De um canto só\n\nFala integral e direção visual no roteiro 11-geometria-plana.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: de um vértice, dividimos o pentágono em 3 triângulos: 540°.",
+              "rever": "No vídeo: a soma dos três ângulos de um triângulo é sempre cento e oitenta graus, meia volta. Medir parece, mas não prova.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -121,7 +105,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: de um canto, o polígono vira triângulos de 180° cada.",
+              "rever": "No vídeo: conte os triângulos e multiplique por cento e oitenta.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -193,14 +177,14 @@
     },
     {
       "key": "video-11-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 11-geometria-plana.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Olho no raciocínio: a volta do meio\n\nFala integral e direção visual no roteiro 11-geometria-plana.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar relações geométricas que explicam a figura, conferindo condições e resultado.",
+      "title": "Medir ou provar",
+      "objective": "Somar os ângulos de um polígono dividindo-o em triângulos com as diagonais de um canto só, e justificar por que essa divisão não deixa sobrar nem faltar ângulo.",
       "intent": "explanation",
       "blockKeys": ["video-11-ideia"],
       "workspaceKey": null,
@@ -213,8 +197,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Ângulos que se encontram",
-      "objective": "Explicar e aplicar relações geométricas que explicam a figura, conferindo condições e resultado.",
+      "title": "De um canto só",
+      "objective": "Somar os ângulos de um polígono dividindo-o em triângulos com as diagonais de um canto só, e justificar por que essa divisão não deixa sobrar nem faltar ângulo.",
       "intent": "explanation",
       "blockKeys": ["video-11-ideia-1"],
       "workspaceKey": null,
@@ -226,65 +210,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Semelhança e razões",
-      "objective": "Explicar e aplicar relações geométricas que explicam a figura, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-11-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-11-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Áreas por decomposição",
-      "objective": "Explicar e aplicar relações geométricas que explicam a figura, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-11-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-11-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Círculos",
-      "objective": "Explicar e aplicar relações geométricas que explicam a figura, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-11-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-11-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Argumentar com figuras",
-      "objective": "Explicar e aplicar relações geométricas que explicam a figura, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-11-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-11-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar relações geométricas que explicam a figura, conferindo condições e resultado.",
+      "objective": "Somar os ângulos de um polígono dividindo-o em triângulos com as diagonais de um canto só, e justificar por que essa divisão não deixa sobrar nem faltar ângulo.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -297,8 +225,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar relações geométricas que explicam a figura, conferindo condições e resultado.",
+      "title": "Olho no raciocínio: a volta do meio",
+      "objective": "Somar os ângulos de um polígono dividindo-o em triângulos com as diagonais de um canto só, e justificar por que essa divisão não deixa sobrar nem faltar ângulo.",
       "intent": "explanation",
       "blockKeys": ["video-11-conferir"],
       "workspaceKey": null,
@@ -310,5 +238,11 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": [
+    "verificacao",
+    "video-11-ideia-2",
+    "video-11-ideia-3",
+    "video-11-ideia-4",
+    "video-11-ideia-5"
+  ]
 }

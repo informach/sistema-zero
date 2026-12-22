@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-31-ideia",
-      "plannedVideo": "Título: Semanas, meses e intervalos de tempo\n\nFala integral e direção visual no roteiro 31-calendario.roteiro.md, Parte 1."
+      "plannedVideo": "Título: O marco corta o intervalo\n\nFala integral e direção visual no roteiro 31-calendario.roteiro.md, Parte 1."
     },
     {
       "key": "video-31-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 31-calendario.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Pelo fim ou pelo total\n\nFala integral e direção visual no roteiro 31-calendario.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: começa às 9h45 e dura 90 minutos. Faltam 15 para as dez. 90 menos 15: 75.",
+              "rever": "No vídeo: o marco corta o intervalo em dois pedaços, o de antes e o de depois.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -109,7 +109,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: faltam 15 minutos para as dez. Depois, 90 menos 15.",
+              "rever": "No vídeo: primeiro, quanto falta para o marco. Depois, tire esse pedaço do total.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -183,8 +183,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Semanas, meses e intervalos de tempo",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "O marco corta o intervalo",
+      "objective": "Achar quanto de um intervalo passa de uma hora marcada cortando o tempo no marco: primeiro quanto falta até ele, depois o que sobra do total.",
       "intent": "explanation",
       "blockKeys": ["video-31-ideia"],
       "workspaceKey": null,
@@ -197,8 +197,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Pelo fim ou pelo total",
+      "objective": "Achar quanto de um intervalo passa de uma hora marcada cortando o tempo no marco: primeiro quanto falta até ele, depois o que sobra do total.",
       "intent": "explanation",
       "blockKeys": ["video-31-aplicar"],
       "workspaceKey": null,
@@ -212,7 +212,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Achar quanto de um intervalo passa de uma hora marcada cortando o tempo no marco: primeiro quanto falta até ele, depois o que sobra do total.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
