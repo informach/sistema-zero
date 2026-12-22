@@ -8,17 +8,19 @@ Fala completa e Na tela: [roteiro da aula](../aulas/10-pistas.roteiro.md). As â
 
 ## Clipe video-10-ideia · Uma pista ajuda a escolher
 
-Duração estimada: 38 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Dedé criança · Cenário: `mesa-da-cozinha` · Figurino: Debinha criança `debinha-casa`, Dedé criança `dede-casa`
+Duração estimada: 39 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Dedé criança · Cenário: `mesa-da-cozinha` · Figurino: Debinha criança `debinha-casa`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “A Debinha está brincando de adivinha com o Dedé.” | conjunto | Os dois à mesa; Debinha com a mão no queixo, Dedé esperando. | Helena `apresentar` (curiosa); Debinha `pensar`; Dedé `sentado` | mesa | situar |
 | 2 | “Na mesa tem um dado, uma bola e um livro.” | detalhe | O dado, a bola e o livro em fila, aparecendo quando nomeados. | Helena `apontar-d` (atencao) | fila | apresentar as opções |
-| 3 | “Ela pensou num deles e deu uma pista: é redondo.” | detalhe | Um cartão com o desenho de um círculo aparece acima da fila. | Helena `apresentar` (atencao); Debinha `apontar-d` | fila | apresentar a pista |
+| 3 | “É uma coisa redonda!” | detalhe | Debinha fala; um cartão com o desenho de um círculo aparece acima da fila. | Debinha `falando` (satisfeita) | fila | apresentar a pista |
 | 4 | “Qual pode ser?” | detalhe | Fila parada. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar` | tudo | prever |
 | 5 | “O dado tem cantos, não é redondo.” | detalhe | O dado é comparado com o cartão (os cantos piscam) e fica apagado; depois o livro. | Helena `apontar-d` (atencao) | bola e cartão | conferir cada uma |
 | 6 | “A bola é redonda: combina com a pista!” | detalhe | A bola ganha contorno. | Helena `apresentar` (satisfeita); Dedé `comemorar` | tudo | mostrar o resultado |
 | 7 | “Aponte para o que combina com a pista.” | detalhe | A bola continua em destaque. **pausa de 3 s** | Helena `escuta` (atencao) | tudo | passar a vez |
+
+**Voz da Debinha:** “É uma coisa redonda!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Último quadro:** a bola em destaque ao lado do cartão da pista.
 

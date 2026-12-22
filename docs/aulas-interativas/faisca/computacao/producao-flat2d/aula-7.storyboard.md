@@ -10,15 +10,18 @@ Duração estimada: 44 s (pela fala) · Elenco: Helena, Debinha criança · Cen�
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Está escuro no quarto da Debinha,” | conjunto | Quarto azul-escuro; Debinha na porta; interruptor na parede; o ursinho é só uma silhueta na cama. | Debinha procura com o olhar | quarto | situar |
-| 2 | “ela aperta o interruptor na parede” | detalhe | A mão de Debinha aperta o interruptor; ele muda de posição. | Debinha aperta | lâmpada | ação |
-| 3 | “a lâmpada acendeu!” | conjunto | A lâmpada acende e o quarto clareia. | Debinha `surpresa` | interruptor | efeito |
-| 4 | “A mão aperta aqui embaixo,” | conjunto | Uma linha tracejada sobe do interruptor até a lâmpada; os dois recebem contorno. | Helena, pequena no canto, aponta embaixo e depois em cima | quarto | ligar controle e efeito |
-| 5 | “aperte um interruptor no ar com o dedo.” | médio da professora | Helena aperta no ar. **Pausa de 2 s.** | Helena `apertar-no-ar` e espera | quarto ao fundo | participar com o corpo |
-| 6 | “Achou o ursinho!” | conjunto | Debinha abraça o ursinho. | Debinha `comemorar` com o ursinho | lâmpada acesa | resultado |
-| 7 | “a luz precisa apagar.” | conjunto | Debinha vai até a parede; a lâmpada continua acesa. | Debinha `pensar` perto do interruptor | lâmpada | abrir a pergunta |
-| 8 | “O que você acha?” | conjunto | Nada se move. **Pausa de 3 s.** | Helena `escuta` | tudo | prever |
-| 9 | “Daqui a pouco você vai testar isso com outra luz.” | médio da professora | Helena volta ao primeiro plano; o quarto aceso ao fundo. | Helena `apresentar` para a câmera | quarto | passar a vez |
+| 1 | “Está escuro no quarto da Debinha.” | conjunto | Quarto azul-escuro; Debinha na porta; interruptor na parede; o ursinho é só uma silhueta na cama. | Debinha procura com o olhar | quarto | situar |
+| 2 | “Cadê o meu ursinho?” | conjunto | Debinha fala da porta, olhando para dentro do quarto escuro. | Debinha fala | quarto | mostrar o que ela quer |
+| 3 | “ela aperta o interruptor na parede” | detalhe | A mão de Debinha aperta o interruptor; ele muda de posição. | Debinha aperta | lâmpada | ação |
+| 4 | “a lâmpada acendeu!” | conjunto | A lâmpada acende e o quarto clareia. | Debinha `surpresa` | interruptor | efeito |
+| 5 | “A mão aperta aqui embaixo,” | conjunto | Uma linha tracejada sobe do interruptor até a lâmpada; os dois recebem contorno. | Helena, pequena no canto, aponta embaixo e depois em cima | quarto | ligar controle e efeito |
+| 6 | “aperte um interruptor no ar com o dedo.” | médio da professora | Helena aperta no ar. **Pausa de 2 s.** | Helena `apertar-no-ar` e espera | quarto ao fundo | participar com o corpo |
+| 7 | “Achou o ursinho!” | conjunto | Debinha abraça o ursinho. | Debinha `comemorar` com o ursinho | lâmpada acesa | resultado |
+| 8 | “a luz precisa apagar.” | conjunto | Debinha vai até a parede; a lâmpada continua acesa. | Debinha `pensar` perto do interruptor | lâmpada | abrir a pergunta |
+| 9 | “O que você acha?” | conjunto | Nada se move. **Pausa de 3 s.** | Helena `escuta` | tudo | prever |
+| 10 | “Daqui a pouco você vai testar isso com outra luz.” | médio da professora | Helena volta ao primeiro plano; o quarto aceso ao fundo. | Helena `apresentar` para a câmera | quarto | passar a vez |
+
+**Voz da Debinha:** “Cadê o meu ursinho?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Termina em:** quarto iluminado, Debinha com a mão perto do interruptor, lâmpada ainda acesa; Helena em escuta.
 

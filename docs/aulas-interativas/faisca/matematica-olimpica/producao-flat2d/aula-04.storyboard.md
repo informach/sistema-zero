@@ -28,14 +28,17 @@ Duração estimada: 47 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-4-exemplo · Um ritmo com o corpo
 
-Duração estimada: 30 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `mesa-da-cozinha` · Figurino: Debinha criança `debinha-casa`
+Duração estimada: 31 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `mesa-da-cozinha` · Figurino: Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Agora a Debinha inventou um ritmo com o corpo” | conjunto | Debinha de pé ao lado da mesa, Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `repouso` | mesa | situar |
-| 2 | “Falar e fazer junto ajuda a sentir o pedacinho que volta.” | medio | Helena olha para a criança. | Helena `apresentar` (atencao); Debinha `repouso` | cena | nomear a ideia |
-| 3 | “palma, toque na mesa, palma, toque na mesa.” | medio | Helena e Debinha fazem cada gesto quando ele é falado; a figura do gesto entra numa fila no alto, da esquerda para a direita. | Helena `palma` (atencao); Debinha `palma` | figuras já na fila | fazer junto |
-| 4 | “E agora, qual é o próximo gesto?” | medio | A fila tem quatro figuras e um lugar vazio que pulsa. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar` | tudo | passar a vez |
+| 1 | “Olha só a Debinha!” | conjunto | Debinha de pé ao lado da mesa, Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `repouso` | mesa | situar |
+| 2 | “Eu inventei um ritmo com o corpo!” | conjunto | Debinha fala, com as mãos prontas para bater palma. | Helena `escuta` (satisfeita); Debinha `falando` (satisfeita) | mesa | mostrar o que ela fez |
+| 3 | “Falar e fazer junto ajuda a sentir o pedacinho que volta.” | medio | Helena olha para a criança. | Helena `apresentar` (atencao); Debinha `repouso` | cena | nomear a ideia |
+| 4 | “palma, toque na mesa, palma, toque na mesa.” | medio | Helena e Debinha fazem cada gesto quando ele é falado; a figura do gesto entra numa fila no alto, da esquerda para a direita. | Helena `palma` (atencao); Debinha `palma` | figuras já na fila | fazer junto |
+| 5 | “E agora, qual é o próximo gesto?” | medio | A fila tem quatro figuras e um lugar vazio que pulsa. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar` | tudo | passar a vez |
+
+**Voz da Debinha:** “Eu inventei um ritmo com o corpo!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Último quadro:** a fila palma, toque, palma, toque com o quinto lugar vazio pulsando até o fim, também durante "Guarde o seu palpite".
 

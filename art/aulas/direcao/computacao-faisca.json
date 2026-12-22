@@ -10,7 +10,11 @@
       "aula": 1,
       "titulo": "Duas figuras, um ritmo",
       "duracaoEstimadaS": 78,
-      "elenco": ["helena", "debinha-crianca", "zappy"],
+      "elenco": [
+        "helena",
+        "debinha-crianca",
+        "zappy"
+      ],
       "cenario": "jardim-cordao",
       "objetos": [
         "tablet",
@@ -339,7 +343,11 @@
       "aula": 1,
       "titulo": "Quando escurece",
       "duracaoEstimadaS": 56,
-      "elenco": ["helena", "dede-crianca", "zappy"],
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "zappy"
+      ],
       "cenario": "ceu-noturno-cordao",
       "objetos": [
         "cordao-seis-lugares",
@@ -513,7 +521,9 @@
       "aula": 2,
       "titulo": "Plantas e bichos",
       "duracaoEstimadaS": 52,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "jardim-casinhas",
       "objetos": [
         "prateleira-duas-caixas",
@@ -688,7 +698,10 @@
       "aula": 2,
       "titulo": "A regra mudou",
       "duracaoEstimadaS": 60,
-      "elenco": ["helena", "zappy"],
+      "elenco": [
+        "helena",
+        "zappy"
+      ],
       "cenario": "jardim-casinhas-alto-e-chao",
       "objetos": [
         "cartao-passarinho",
@@ -943,7 +956,11 @@
       "aula": 3,
       "titulo": "Uma flor no vaso",
       "duracaoEstimadaS": 55,
-      "elenco": ["helena", "debinha-crianca", "zappy"],
+      "elenco": [
+        "helena",
+        "debinha-crianca",
+        "zappy"
+      ],
       "cenario": "varanda-vaso",
       "objetos": [
         "pe-meia-tenis",
@@ -1166,13 +1183,27 @@
       "clipe": "computacao-faisca-a03-p02",
       "aula": 3,
       "titulo": "Um copo de suco",
-      "duracaoEstimadaS": 45,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 47,
+      "elenco": [
+        "helena",
+        "dede-crianca"
+      ],
       "cenario": "cozinha-bancada",
-      "objetos": ["copo-de-suco", "bigode-de-suco", "laranja-inteira", "espremedor", "bancada"],
+      "objetos": [
+        "copo-de-suco",
+        "bigode-de-suco",
+        "laranja-inteira",
+        "espremedor",
+        "bancada"
+      ],
       "planos": [
         {
           "ancora": "Olha quem apareceu com um copo de suco de laranja:",
+          "plano": "conjunto",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Hum, que suco gostoso!",
           "plano": "conjunto",
           "transicao": "continuidade"
         },
@@ -1220,6 +1251,24 @@
           "ancora": "Olha quem apareceu com um copo de suco de laranja:",
           "alvo": "helena",
           "pose": "surpresa",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Hum, que suco gostoso!",
+          "alvo": "bigode-de-suco",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Dedé toma um gole e fala, com o bigode laranja em cima da boca."
+        },
+        {
+          "ancora": "Hum, que suco gostoso!",
+          "alvo": "dede-crianca",
+          "pose": "falando",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Hum, que suco gostoso!",
+          "alvo": "helena",
+          "pose": "escuta",
           "expressao": "satisfeita"
         },
         {
@@ -1308,7 +1357,9 @@
       "aula": 4,
       "titulo": "Para onde aponta a seta?",
       "duracaoEstimadaS": 52,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "jardim-tabuleiro-superior",
       "objetos": [
         "tabuleiro-2x3",
@@ -1516,7 +1567,10 @@
       "aula": 4,
       "titulo": "A flor mais distante",
       "duracaoEstimadaS": 56,
-      "elenco": ["helena", "zappy"],
+      "elenco": [
+        "helena",
+        "zappy"
+      ],
       "cenario": "jardim-tabuleiro-superior",
       "objetos": [
         "tabuleiro-2x3",
@@ -1699,7 +1753,11 @@
       "aula": 5,
       "titulo": "Uma pedra no caminho",
       "duracaoEstimadaS": 51,
-      "elenco": ["helena", "debinha-crianca", "zappy"],
+      "elenco": [
+        "helena",
+        "debinha-crianca",
+        "zappy"
+      ],
       "cenario": "jardim-tabuleiro-superior",
       "objetos": [
         "torre-de-blocos",
@@ -1920,7 +1978,9 @@
       "aula": 5,
       "titulo": "Outro lugar para a pedra",
       "duracaoEstimadaS": 52,
-      "elenco": ["helena"],
+      "elenco": [
+        "helena"
+      ],
       "cenario": "jardim-tabuleiro-superior",
       "objetos": [
         "tabuleiro-2x3",
@@ -2084,8 +2144,11 @@
       "clipe": "computacao-faisca-a06-p01",
       "aula": 6,
       "titulo": "Olhe o céu",
-      "duracaoEstimadaS": 56,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 59,
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
       "cenario": "porta-do-quintal",
       "objetos": [
         "sinal-de-pedestre",
@@ -2123,6 +2186,16 @@
         {
           "ancora": "dedinhos andando no ar.",
           "plano": "medio-da-professora",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "E a Debinha está na porta do quintal.",
+          "plano": "conjunto",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Eu quero brincar lá fora!",
+          "plano": "conjunto",
           "transicao": "continuidade"
         },
         {
@@ -2236,10 +2309,40 @@
           }
         },
         {
+          "ancora": "E a Debinha está na porta do quintal.",
+          "alvo": "debinha-crianca",
+          "mecanismo": "aparecer",
+          "detalhe": "Íris para a porta do quintal: Debinha de frente para a porta, com o cabide ao lado."
+        },
+        {
+          "ancora": "E a Debinha está na porta do quintal.",
+          "alvo": "debinha-crianca",
+          "pose": "repouso",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Eu quero brincar lá fora!",
+          "alvo": "debinha-crianca",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Debinha fala e aponta o quintal."
+        },
+        {
+          "ancora": "Eu quero brincar lá fora!",
+          "alvo": "debinha-crianca",
+          "pose": "falando",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Eu quero brincar lá fora!",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "satisfeita"
+        },
+        {
           "ancora": "Na porta estão pendurados o guarda-chuva e o chapéu.",
           "alvo": "cabide",
           "mecanismo": "aparecer",
-          "detalhe": "Íris para a porta do quintal: Debinha na porta, cabide com guarda-chuva fechado e chapéu de sol."
+          "detalhe": "No cabide aparecem o guarda-chuva fechado e o chapéu de sol."
         },
         {
           "ancora": "Na porta estão pendurados o guarda-chuva e o chapéu.",
@@ -2314,7 +2417,11 @@
       "aula": 6,
       "titulo": "Piquenique no jardim",
       "duracaoEstimadaS": 61,
-      "elenco": ["helena", "dede-crianca", "zappy"],
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "zappy"
+      ],
       "cenario": "jardim-piquenique",
       "objetos": [
         "gramado-com-arvore",
@@ -2541,7 +2648,10 @@
       "aula": 7,
       "titulo": "Um quarto iluminado",
       "duracaoEstimadaS": 44,
-      "elenco": ["helena", "debinha-crianca"],
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
       "cenario": "quarto-da-debinha",
       "objetos": [
         "interruptor",
@@ -2553,7 +2663,12 @@
       ],
       "planos": [
         {
-          "ancora": "Está escuro no quarto da Debinha,",
+          "ancora": "Está escuro no quarto da Debinha.",
+          "plano": "conjunto",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Cadê o meu ursinho?",
           "plano": "conjunto",
           "transicao": "continuidade"
         },
@@ -2601,15 +2716,27 @@
       ],
       "eventos": [
         {
-          "ancora": "Está escuro no quarto da Debinha,",
+          "ancora": "Está escuro no quarto da Debinha.",
           "alvo": "quarto-da-debinha",
           "mecanismo": "aparecer",
           "detalhe": "Quarto azul-escuro; Debinha na porta; interruptor na parede; o ursinho é só uma silhueta na cama."
         },
         {
-          "ancora": "Está escuro no quarto da Debinha,",
+          "ancora": "Está escuro no quarto da Debinha.",
           "alvo": "debinha-crianca",
           "pose": "pensar",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "Cadê o meu ursinho?",
+          "alvo": "debinha-crianca",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Debinha fala da porta, olhando para dentro do quarto escuro."
+        },
+        {
+          "ancora": "Cadê o meu ursinho?",
+          "alvo": "debinha-crianca",
+          "pose": "falando",
           "expressao": "duvida"
         },
         {
@@ -2742,7 +2869,11 @@
       "aula": 7,
       "titulo": "A caixinha de música",
       "duracaoEstimadaS": 58,
-      "elenco": ["helena", "dede-crianca", "zappy"],
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "zappy"
+      ],
       "cenario": "sala-caixinha-de-musica",
       "objetos": [
         "caixinha-de-musica",
@@ -2992,7 +3123,11 @@
       "aula": 8,
       "titulo": "Meu desenho",
       "duracaoEstimadaS": 48,
-      "elenco": ["helena", "debinha-crianca", "zappy"],
+      "elenco": [
+        "helena",
+        "debinha-crianca",
+        "zappy"
+      ],
       "cenario": "mesa-de-desenho",
       "objetos": [
         "tablet",
@@ -3153,8 +3288,11 @@
       "clipe": "computacao-faisca-a08-p02",
       "aula": 8,
       "titulo": "Uma marca para a caixa",
-      "duracaoEstimadaS": 52,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 54,
+      "elenco": [
+        "helena",
+        "dede-crianca"
+      ],
       "cenario": "corredor-da-escola",
       "objetos": [
         "cabides-com-mochilas",
@@ -3184,6 +3322,11 @@
         },
         {
           "ancora": "alguém trocou as caixas de lugar!",
+          "plano": "conjunto",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Ué, qual caixa é a minha?",
           "plano": "conjunto",
           "transicao": "continuidade"
         },
@@ -3255,6 +3398,18 @@
           "expressao": "duvida"
         },
         {
+          "ancora": "Ué, qual caixa é a minha?",
+          "alvo": "dede-crianca",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Dedé fala, olhando de uma caixa para outra, sem apontar nenhuma."
+        },
+        {
+          "ancora": "Ué, qual caixa é a minha?",
+          "alvo": "dede-crianca",
+          "pose": "falando",
+          "expressao": "duvida"
+        },
+        {
           "ancora": "Aponte.",
           "alvo": "prateleira",
           "mecanismo": "lugar-vazio-pulsando",
@@ -3308,8 +3463,12 @@
       "clipe": "computacao-faisca-a09-p01",
       "aula": 9,
       "titulo": "O desenho da Debinha",
-      "duracaoEstimadaS": 54,
-      "elenco": ["helena", "debinha-crianca", "dede-crianca"],
+      "duracaoEstimadaS": 55,
+      "elenco": [
+        "helena",
+        "debinha-crianca",
+        "dede-crianca"
+      ],
       "cenario": "sala-de-brincar",
       "objetos": [
         "folha-desenho-debinha",
@@ -3336,7 +3495,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "ele pergunta para ela:",
+          "ancora": "Debinha, posso mostrar o seu desenho?",
           "plano": "conjunto",
           "transicao": "continuidade"
         },
@@ -3405,15 +3564,15 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "ele pergunta para ela:",
+          "ancora": "Debinha, posso mostrar o seu desenho?",
           "alvo": "balao-pergunta",
           "mecanismo": "aparecer",
           "detalhe": "Balão com ponto de interrogação sobre Dedé, virado para Debinha."
         },
         {
-          "ancora": "ele pergunta para ela:",
+          "ancora": "Debinha, posso mostrar o seu desenho?",
           "alvo": "dede-crianca",
-          "pose": "apresentar",
+          "pose": "falando",
           "expressao": "curiosa"
         },
         {
@@ -3502,9 +3661,19 @@
       "aula": 9,
       "titulo": "Hora de pedir ajuda",
       "duracaoEstimadaS": 64,
-      "elenco": ["helena", "debinha-crianca", "zappy"],
+      "elenco": [
+        "helena",
+        "debinha-crianca",
+        "zappy"
+      ],
       "cenario": "sala-com-janela",
-      "objetos": ["tablet", "aviso-desenhado-camera", "folha-desenho-debinha", "janela", "mesa"],
+      "objetos": [
+        "tablet",
+        "aviso-desenhado-camera",
+        "folha-desenho-debinha",
+        "janela",
+        "mesa"
+      ],
       "planos": [
         {
           "ancora": "Às vezes a tela mostra uma coisa que a gente não esperava,",

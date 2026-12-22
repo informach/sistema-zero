@@ -6,7 +6,7 @@
 
 **Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-10.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; toda criança ilustrada é um dos dois. O Zappy entra só nos clipes que o storyboard indica, com uma dúvida curta dita com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena e, nos clipes que o storyboard indica, dizem uma frase curta com a própria voz; toda criança ilustrada é um dos dois. O Zappy entra só nos clipes que o storyboard indica, com uma dúvida curta dita com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.
 
 **Pausas:** cada `[short pause]` depois de uma pergunta ou de um pedido de gesto é a vez da criança. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
@@ -28,12 +28,12 @@
 
 **Clipe:** `video-10-ideia`
 
-**Na tela:** No "brincando de adivinha com o Dedé", Debinha e Dedé à mesa; o dado, a bola e o livro em fila. No "deu uma pista: é redondo", um cartão com o desenho de um círculo aparece acima da fila. No "Qual pode ser?", pausa com a fila parada. No "O dado tem cantos", o dado é conferido com o cartão e fica apagado; depois o livro. No "A bola é redonda", a bola ganha contorno. No "Aponte para o que combina com a pista.", pausa com a bola em destaque.
+**Na tela:** No "brincando de adivinha com o Dedé", Debinha e Dedé à mesa; o dado, a bola e o livro em fila. No "É uma coisa redonda!", a Debinha fala; um cartão com o desenho de um círculo aparece acima da fila. No "Qual pode ser?", pausa com a fila parada. No "O dado tem cantos", o dado é conferido com o cartão e fica apagado; depois o livro. No "A bola é redonda", a bola ganha contorno. No "Aponte para o que combina com a pista.", pausa com a bola em destaque.
 
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] A Debinha está brincando de adivinha com o Dedé. Na mesa tem um dado, uma bola e um livro. Ela pensou num deles e deu uma pista: é redondo. [curious] Qual pode ser? [short pause] [engaging, energetic, conversational voice] A gente olha cada coisa e vê se combina com a pista. O dado tem cantos, não é redondo. O livro também não. [pleased, lively voice] A bola é redonda: combina com a pista! [upbeat, encouraging voice] Aponte para o que combina com a pista. [short pause] Agora toque em Próxima parte.
+[upbeat, welcoming voice] A Debinha está brincando de adivinha com o Dedé. Na mesa tem um dado, uma bola e um livro. Ela pensou num deles e vai dar uma pista. [pleased, lively voice] É uma coisa redonda! [curious] Qual pode ser? [short pause] [engaging, energetic, conversational voice] A gente olha cada coisa e vê se combina com a pista. O dado tem cantos, não é redondo. O livro também não. [pleased, lively voice] A bola é redonda: combina com a pista! [upbeat, encouraging voice] Aponte para o que combina com a pista. [short pause] Agora toque em Próxima parte.
 ```
 
 ## Parte 2 · Duas pistas, as duas valem

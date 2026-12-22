@@ -108,3 +108,4 @@ O Zappy entrou em oito clipes. As aulas 2, 4, 8 e 12 ficaram sem ele porque a ce
 - **Abertura do curso.** O primeiro clipe conta o que é o curso e o que a criança vai fazer nele, antes da história da aula 1. A regra está no [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md).
 - **Faça você.** Os pedidos ficaram mais curtos, uma ação por vez, e a tela foi ajustada para o tablet deitado, com a dica e o recomeço ao lado do jogo.
 - **Triângulo da aula 5.** Fica no meio enquanto a criança conta os lados e abre lugar para o Girar depois.
+- **Debinha e Dedé.** Uma frase curta com a própria voz em dez clipes. A lista está em [ALINHAMENTO.md](../../ALINHAMENTO.md).

@@ -153,3 +153,4 @@ O Zappy entrou em um clipe de cada aula. Na 2.1 ele tenta desenhar com a bola; n
 - **Abertura do curso.** O primeiro clipe conta o que é o curso e o que a criança vai fazer nele, antes da história da aula 1. A regra está no [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md).
 - **Faça você.** Os pedidos ficaram mais curtos, uma ação por vez, e a tela foi ajustada para o tablet deitado, com a dica e o recomeço ao lado do jogo.
 - **"Ouvir a história" saiu da tela**, pelo mesmo motivo de Computação. O Rever fala o resumo num toque só.
+- **Debinha.** Uma frase curta com a própria voz em três clipes, só da Debinha. A lista está em [ALINHAMENTO.md](../../ALINHAMENTO.md).

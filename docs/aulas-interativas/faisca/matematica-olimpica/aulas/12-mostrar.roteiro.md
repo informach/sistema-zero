@@ -6,7 +6,7 @@
 
 **Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-12.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; toda criança ilustrada é um dos dois. O Zappy entra só nos clipes que o storyboard indica, com uma dúvida curta dita com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena e, nos clipes que o storyboard indica, dizem uma frase curta com a própria voz; toda criança ilustrada é um dos dois. O Zappy entra só nos clipes que o storyboard indica, com uma dúvida curta dita com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.
 
 **Pausas:** cada `[short pause]` depois de uma pergunta ou de um pedido de gesto é a vez da criança. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
@@ -28,12 +28,12 @@
 
 **Clipe:** `video-12-ideia`
 
-**Na tela:** No "O Dedé enfileirou os carrinhos", Dedé e Debinha no tapete: a fila de carrinhos, comprida, em cima; as bonecas juntinhas embaixo. No "Será?", pausa com as duas filas. No "Um par, dois pares, três pares, quatro pares.", uma linha liga cada carrinho a uma boneca quando o número é falado. No "Nenhum ficou sem par.", as quatro linhas ficam paradas. No "Fila comprida não quer dizer mais.", comparação: as duas filas, sem mexer nas posições. No "Mostre com o dedo um par", pausa com um par em destaque.
+**Na tela:** No "O Dedé enfileirou os carrinhos", Dedé e Debinha no tapete: a fila de carrinhos, comprida, em cima; as bonecas juntinhas embaixo. No "Olha, tem mais carrinhos!", o Dedé fala, orgulhoso, com os braços abertos. No "Será, Dedé?", pausa com as duas filas. No "Um par, dois pares, três pares, quatro pares.", uma linha liga cada carrinho a uma boneca quando o número é falado. No "Nenhum ficou sem par.", as quatro linhas ficam paradas. No "Fila comprida não quer dizer mais.", comparação: as duas filas, sem mexer nas posições. No "Mostre com o dedo um par", pausa com um par em destaque.
 
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] O Dedé enfileirou os carrinhos bem separados, numa fila comprida. A Debinha deixou as bonecas juntinhas. E o Dedé achou que tinha mais carrinhos do que bonecas. [curious] Será? [short pause] [engaging, energetic, conversational voice] Vamos fazer pares: um carrinho com uma boneca, de cada vez. [confident, clear, unhurried voice] Um par, dois pares, três pares, quatro pares. [pleased, lively voice] Nenhum ficou sem par. Então é o mesmo tanto! [engaging, energetic, conversational voice] Fila comprida não quer dizer mais. E quem descobre com pares pode mostrar os pares para todo mundo ver. [upbeat, encouraging voice] Mostre com o dedo um par: um carrinho e uma boneca. [short pause] Agora toque em Próxima parte.
+[upbeat, welcoming voice] O Dedé enfileirou os carrinhos bem separados, numa fila comprida. A Debinha deixou as bonecas juntinhas. [pleased, lively voice] Olha, tem mais carrinhos! [curious] Será, Dedé? [short pause] [engaging, energetic, conversational voice] Vamos fazer pares: um carrinho com uma boneca, de cada vez. [confident, clear, unhurried voice] Um par, dois pares, três pares, quatro pares. [pleased, lively voice] Nenhum ficou sem par. Então é o mesmo tanto! [engaging, energetic, conversational voice] Fila comprida não quer dizer mais. E quem descobre com pares pode mostrar os pares para todo mundo ver. [upbeat, encouraging voice] Mostre com o dedo um par: um carrinho e uma boneca. [short pause] Agora toque em Próxima parte.
 ```
 
 ## Parte 2 · Mostrar como descobriu

@@ -29,19 +29,22 @@ Duração estimada: 42 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-3-exemplo · Passar um deixa igual
 
-Duração estimada: 45 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `sala-tapete` · Figurino: Dedé criança `dede-casa`
+Duração estimada: 46 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `sala-tapete` · Figurino: Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “O Dedé quer as duas garagens com o mesmo tanto de carrinhos.” | conjunto | As garagens de novo: quatro na azul, dois na amarela. | Helena `apresentar` (curiosa); Dedé `pensar` | garagens | situar |
-| 2 | “O que ele pode fazer?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar` | tudo | prever |
-| 3 | “leva para a outra” | detalhe | Um carrinho vai da garagem azul para a amarela; a vaga de onde saiu fica marcada. | Helena `apontar-d` (atencao); Dedé `apontar-d` | os outros carrinhos | mostrar a mudança |
-| 4 | “uma garagem perde um e a outra ganha um” | detalhe | Seta saindo sobre a azul e seta chegando sobre a amarela, sem números. | Helena `apresentar` (descoberta) | carrinhos | nomear a ideia |
-| 5 | “um par, dois pares, três pares.” | detalhe | Três linhas ligam os pares, uma a cada número falado; nenhum sobra. | Helena `contar-dedos` (atencao) | pares já feitos | conferir com pares |
-| 6 | “Nenhum sobrou, então ficaram iguais.” | conjunto | Os três pares parados. | Helena `apresentar` (satisfeita); Dedé `comemorar` | tudo | mostrar o resultado |
-| 7 | “Agora é a sua vez, com morangos.” | medio (fusao) | Fusão para o palco do jogo da aula 3. | Helena `apresentar` (curiosa) | palco | ponte |
-| 8 | “Um prato tem cinco, o outro tem três.” | conjunto | Dois pratos de morangos lado a lado, cinco e três, aparecendo quando nomeados. | Helena `apontar-d` (atencao) | pratos | apresentar o caso |
-| 9 | “Como deixar os dois pratos iguais?” | conjunto | Nenhum morango se mexe. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 1 | “Agora o Dedé teve uma ideia.” | conjunto | As garagens de novo: quatro na azul, dois na amarela. | Helena `apresentar` (curiosa); Dedé `pensar` | garagens | situar |
+| 2 | “Eu quero o mesmo tanto nas duas garagens!” | conjunto | Dedé fala, olhando de uma garagem para a outra. | Helena `escuta` (satisfeita); Dedé `falando` (satisfeita) | garagens | mostrar o que ele quer |
+| 3 | “O que ele pode fazer?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar` | tudo | prever |
+| 4 | “leva para a outra” | detalhe | Um carrinho vai da garagem azul para a amarela; a vaga de onde saiu fica marcada. | Helena `apontar-d` (atencao); Dedé `apontar-d` | os outros carrinhos | mostrar a mudança |
+| 5 | “uma garagem perde um e a outra ganha um” | detalhe | Seta saindo sobre a azul e seta chegando sobre a amarela, sem números. | Helena `apresentar` (descoberta) | carrinhos | nomear a ideia |
+| 6 | “um par, dois pares, três pares.” | detalhe | Três linhas ligam os pares, uma a cada número falado; nenhum sobra. | Helena `contar-dedos` (atencao) | pares já feitos | conferir com pares |
+| 7 | “Nenhum sobrou, então ficaram iguais.” | conjunto | Os três pares parados. | Helena `apresentar` (satisfeita); Dedé `comemorar` | tudo | mostrar o resultado |
+| 8 | “Agora é a sua vez, com morangos.” | medio (fusao) | Fusão para o palco do jogo da aula 3. | Helena `apresentar` (curiosa) | palco | ponte |
+| 9 | “Um prato tem cinco, o outro tem três.” | conjunto | Dois pratos de morangos lado a lado, cinco e três, aparecendo quando nomeados. | Helena `apontar-d` (atencao) | pratos | apresentar o caso |
+| 10 | “Como deixar os dois pratos iguais?” | conjunto | Nenhum morango se mexe. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+
+**Voz do Dedé:** “Eu quero o mesmo tanto nas duas garagens!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** os dois pratos, cinco e três, sem nenhum morango mudar de lugar.
 

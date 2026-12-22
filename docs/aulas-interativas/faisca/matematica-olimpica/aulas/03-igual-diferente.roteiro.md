@@ -6,7 +6,7 @@
 
 **Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-03.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; toda criança ilustrada é um dos dois. O Zappy entra só nos clipes que o storyboard indica, com uma dúvida curta dita com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena e, nos clipes que o storyboard indica, dizem uma frase curta com a própria voz; toda criança ilustrada é um dos dois. O Zappy entra só nos clipes que o storyboard indica, com uma dúvida curta dita com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.
 
 **Pausas:** cada `[short pause]` depois de uma pergunta ou de um pedido de gesto é a vez da criança. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
@@ -40,12 +40,12 @@
 
 **Clipe:** `video-3-exemplo`
 
-**Na tela:** No "O que ele pode fazer?", pausa com as duas garagens. No "leva para a outra", um carrinho vai da garagem azul para a amarela, com a origem marcada. No "uma garagem perde um e a outra ganha um", um sinal de menos aparece sobre a azul e um de mais sobre a amarela, desenhados como setas, sem números. No "um par, dois pares, três pares.", três linhas ligam os pares, uma de cada vez. No "Um prato tem cinco, o outro tem três.", troca para o visual do jogo: dois pratos de morangos, cinco e três. No "Como deixar os dois pratos iguais?", pausa final; nenhum morango se mexe.
+**Na tela:** No "Eu quero o mesmo tanto nas duas garagens!", o Dedé fala, olhando para as duas garagens. No "O que ele pode fazer?", pausa com as duas garagens. No "leva para a outra", um carrinho vai da garagem azul para a amarela, com a origem marcada. No "uma garagem perde um e a outra ganha um", um sinal de menos aparece sobre a azul e um de mais sobre a amarela, desenhados como setas, sem números. No "um par, dois pares, três pares.", três linhas ligam os pares, uma de cada vez. No "Um prato tem cinco, o outro tem três.", troca para o visual do jogo: dois pratos de morangos, cinco e três. No "Como deixar os dois pratos iguais?", pausa final; nenhum morango se mexe.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] O Dedé quer as duas garagens com o mesmo tanto de carrinhos. [curious] O que ele pode fazer? [short pause] [engaging, energetic, conversational voice] Ele pega um carrinho da garagem que tem mais e leva para a outra. Repare: uma garagem perde um e a outra ganha um. Por isso, uma mudança só já mexe nos dois lados. [confident, clear, unhurried voice] Vamos conferir com pares: um par, dois pares, três pares. [pleased, lively voice] Nenhum sobrou, então ficaram iguais. [upbeat, encouraging voice] Agora é a sua vez, com morangos. Um prato tem cinco, o outro tem três. Como deixar os dois pratos iguais? [short pause] Para descobrir, toque em Próxima parte.
+[engaging, energetic, conversational voice] Agora o Dedé teve uma ideia. [pleased, lively voice] Eu quero o mesmo tanto nas duas garagens! [curious] O que ele pode fazer? [short pause] [engaging, energetic, conversational voice] Ele pega um carrinho da garagem que tem mais e leva para a outra. Repare: uma garagem perde um e a outra ganha um. Por isso, uma mudança só já mexe nos dois lados. [confident, clear, unhurried voice] Vamos conferir com pares: um par, dois pares, três pares. [pleased, lively voice] Nenhum sobrou, então ficaram iguais. [upbeat, encouraging voice] Agora é a sua vez, com morangos. Um prato tem cinco, o outro tem três. Como deixar os dois pratos iguais? [short pause] Para descobrir, toque em Próxima parte.
 ```
 
 ## Faça você

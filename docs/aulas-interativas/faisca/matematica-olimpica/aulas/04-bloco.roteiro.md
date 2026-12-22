@@ -6,7 +6,7 @@
 
 **Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-04.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; toda criança ilustrada é um dos dois. O Zappy entra só nos clipes que o storyboard indica, com uma dúvida curta dita com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena e, nos clipes que o storyboard indica, dizem uma frase curta com a própria voz; toda criança ilustrada é um dos dois. O Zappy entra só nos clipes que o storyboard indica, com uma dúvida curta dita com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.
 
 **Pausas:** cada `[short pause]` depois de uma pergunta ou de um pedido de gesto é a vez da criança. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
@@ -40,12 +40,12 @@
 
 **Clipe:** `video-4-exemplo`
 
-**Na tela:** No "inventou um ritmo com o corpo", Debinha de pé ao lado da mesa. No "Faça comigo", Helena e Debinha fazem cada gesto quando ele é falado; a figura do gesto aparece numa fila. No "qual é o próximo gesto?", pausa: Helena escuta, a fila tem quatro figuras e um lugar vazio pulsando. No "Guarde o seu palpite.", o lugar vazio continua vazio até o fim.
+**Na tela:** No "Eu inventei um ritmo com o corpo!", a Debinha fala, de pé ao lado da mesa. No "Faça comigo", Helena e Debinha fazem cada gesto quando ele é falado; a figura do gesto aparece numa fila. No "qual é o próximo gesto?", pausa: Helena escuta, a fila tem quatro figuras e um lugar vazio pulsando. No "Guarde o seu palpite.", o lugar vazio continua vazio até o fim.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Agora a Debinha inventou um ritmo com o corpo: bate palma e depois toca na mesa. Falar e fazer junto ajuda a sentir o pedacinho que volta. [upbeat, encouraging voice] Faça comigo: [confident, clear, unhurried voice] palma, toque na mesa, palma, toque na mesa. [curious] E agora, qual é o próximo gesto? [short pause] [upbeat, encouraging voice] Guarde o seu palpite. Agora é a sua vez de descobrir, com as figuras dos gestos. Toque em Próxima parte.
+[engaging, energetic, conversational voice] Olha só a Debinha! [pleased, lively voice] Eu inventei um ritmo com o corpo! [engaging, energetic, conversational voice] Ela bate palma e depois toca na mesa. Falar e fazer junto ajuda a sentir o pedacinho que volta. [upbeat, encouraging voice] Faça comigo: [confident, clear, unhurried voice] palma, toque na mesa, palma, toque na mesa. [curious] E agora, qual é o próximo gesto? [short pause] [upbeat, encouraging voice] Guarde o seu palpite. Agora é a sua vez de descobrir, com as figuras dos gestos. Toque em Próxima parte.
 ```
 
 ## Faça você

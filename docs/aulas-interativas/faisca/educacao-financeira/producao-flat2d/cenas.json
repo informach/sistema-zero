@@ -529,7 +529,7 @@
     {
       "clipe": "olitef-faisca-fundamentos-a02-p02",
       "aula": 2,
-      "duracaoEstimadaS": 48,
+      "duracaoEstimadaS": 47,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "loja-brincadeira",
       "objetos": [
@@ -593,6 +593,17 @@
           "alvo": "carteira",
           "mecanismo": "aparecer",
           "detalhe": "Carteira nova com cinco fichas; o picolé no balcão."
+        },
+        {
+          "ancora": "Eu quero um picolé!",
+          "alvo": "debinha-crianca",
+          "mecanismo": "troca de estado",
+          "detalhe": "Debinha fala, olhando o picolé no balcão."
+        },
+        {
+          "ancora": "Eu quero um picolé!",
+          "alvo": "debinha-crianca",
+          "pose": "falando"
         },
         {
           "ancora": "o picolé custa duas fichas",
@@ -1156,6 +1167,17 @@
           "detalhe": "O pipoqueiro empurra o carrinho de pipoca pela direita e para."
         },
         {
+          "ancora": "Eu quero uma pipoca hoje!",
+          "alvo": "debinha-crianca",
+          "mecanismo": "troca de estado",
+          "detalhe": "Debinha fala, olhando o carrinho."
+        },
+        {
+          "ancora": "Eu quero uma pipoca hoje!",
+          "alvo": "debinha-crianca",
+          "pose": "falando"
+        },
+        {
           "ancora": "Qual caixa ajuda agora?",
           "alvo": "helena",
           "pose": "escuta",
@@ -1364,7 +1386,7 @@
           "alvo": "parquinho"
         },
         {
-          "ancora": "Debinha empresta duas",
+          "ancora": "Eu empresto duas fichas!",
           "plano": "conjunto"
         },
         {
@@ -1418,10 +1440,15 @@
           "detalhe": "O escorregador quebrado em detalhe, com cones de obra."
         },
         {
-          "ancora": "Debinha empresta duas",
+          "ancora": "Eu empresto duas fichas!",
           "alvo": "seta",
           "mecanismo": "contorno progressivo",
-          "detalhe": "Debinha com duas fichas; uma seta é desenhada da mão dela até a porta do prédio."
+          "detalhe": "Debinha fala, com duas fichas na mão; uma seta é desenhada da mão dela até a porta do prédio."
+        },
+        {
+          "ancora": "Eu empresto duas fichas!",
+          "alvo": "debinha-crianca",
+          "pose": "falando"
         },
         {
           "ancora": "Siga a seta com o dedo",

@@ -35,7 +35,7 @@
                 "config": {
                   "mechanic": "aula_computacao",
                   "cena": "luz",
-                  "historia": "Está escuro no quarto da Debinha, e ela quer achar o ursinho dela. Então ela aperta o interruptor na parede e, olha só, a lâmpada acendeu! A mão aperta aqui embaixo, e a mudança aparece lá em cima, na lâmpada. Agora você: aperte um interruptor no ar com o dedo. Achou o ursinho! Mas agora é hora de dormir, e a luz precisa apagar. Será que ela precisa de outro botão para apagar, ou o mesmo interruptor serve? O que você acha? Daqui a pouco você vai testar isso com outra luz.",
+                  "historia": "Está escuro no quarto da Debinha. “Cadê o meu ursinho?” Para achar, ela aperta o interruptor na parede e, olha só, a lâmpada acendeu! A mão aperta aqui embaixo, e a mudança aparece lá em cima, na lâmpada. Agora você: aperte um interruptor no ar com o dedo. Achou o ursinho! Mas agora é hora de dormir, e a luz precisa apagar. Será que ela precisa de outro botão para apagar, ou o mesmo interruptor serve? O que você acha? Daqui a pouco você vai testar isso com outra luz.",
                   "titulo": "Um quarto iluminado",
                   "depois": "Acendeu! Agora apague a luz."
                 },

@@ -6,7 +6,7 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-6.md). V
 
 ## Clipe computacao-faisca-a06-p01 · Olhe o céu
 
-Duração estimada: 56 s (pela fala) · Elenco: Helena, Debinha criança · Cenário: `porta-do-quintal`
+Duração estimada: 59 s (pela fala) · Elenco: Helena, Debinha criança · Cenário: `porta-do-quintal`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -15,10 +15,14 @@ Duração estimada: 56 s (pela fala) · Elenco: Helena, Debinha criança · Cen�
 | 3 | “quando ele está andando,” | detalhe | Apaga o de cima e acende o de baixo, com o bonequinho andando. Na calçada, Helena dá a mão para a Debinha. | Helena aponta o quadro de baixo | rua | mostrar a condição |
 | 4 | “mão parada na frente, assim.” | médio da professora | Helena mostra a palma para a câmera. **Pausa de 2 s.** | Helena `mao-pare` e espera | sinal | participar com o corpo |
 | 5 | “dedinhos andando no ar.” | médio da professora | Os dedos de Helena andam no ar. **Pausa de 2 s.** | Helena `dedos-andando` e espera | sinal | participar com o corpo |
-| 6 | “Na porta estão pendurados o guarda-chuva e o chapéu.” | conjunto | Íris para a porta do quintal: Debinha na porta, cabide com guarda-chuva fechado e chapéu de sol. | Helena aponta o cabide | céu ainda claro | situar |
-| 7 | “Ela olha lá para cima e vê o céu assim.” | conjunto | O céu lá fora fica cinza; nuvens e gotas aparecem. | Debinha olha para cima | cabide | mostrar a condição |
-| 8 | “O que você acha que ela deve levar?” | conjunto | Nada sai do cabide. **Pausa de 3 s.** | Helena `escuta`; Debinha `pensar` | tudo | escolher |
-| 9 | “Daqui a pouco é você quem vai olhar o céu” | médio da professora | Helena volta ao primeiro plano; a porta com a chuva ao fundo. | Helena `apresentar` para a câmera | cena | passar a vez |
+| 6 | “E a Debinha está na porta do quintal.” | conjunto | Íris para a porta do quintal: Debinha de frente para a porta, com o cabide ao lado. | Debinha espera na porta | céu ainda claro | situar |
+| 7 | “Eu quero brincar lá fora!” | conjunto | Debinha fala e aponta o quintal. | Debinha fala; Helena olha para ela | porta e cabide | mostrar o que ela quer |
+| 8 | “Na porta estão pendurados o guarda-chuva e o chapéu.” | conjunto | No cabide aparecem o guarda-chuva fechado e o chapéu de sol. | Helena aponta o cabide | céu ainda claro | mostrar as escolhas |
+| 9 | “Ela olha lá para cima e vê o céu assim.” | conjunto | O céu lá fora fica cinza; nuvens e gotas aparecem. | Debinha olha para cima | cabide | mostrar a condição |
+| 10 | “O que você acha que ela deve levar?” | conjunto | Nada sai do cabide. **Pausa de 3 s.** | Helena `escuta`; Debinha `pensar` | tudo | escolher |
+| 11 | “Daqui a pouco é você quem vai olhar o céu” | médio da professora | Helena volta ao primeiro plano; a porta com a chuva ao fundo. | Helena `apresentar` para a câmera | cena | passar a vez |
+
+**Voz da Debinha:** “Eu quero brincar lá fora!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Termina em:** Debinha na porta olhando para cima, céu com nuvens e gotas, guarda-chuva e chapéu ainda no cabide; Helena em escuta.
 

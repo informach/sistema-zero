@@ -28,16 +28,19 @@ Duração estimada: 55 s (pela fala) · Elenco: Helena, Debinha criança, Zappy 
 
 ## Clipe computacao-faisca-a03-p02 · Um copo de suco
 
-Duração estimada: 45 s (pela fala) · Elenco: Helena, Dedé criança · Cenário: `cozinha-bancada`
+Duração estimada: 47 s (pela fala) · Elenco: Helena, Dedé criança · Cenário: `cozinha-bancada`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Olha quem apareceu com um copo de suco de laranja:” | conjunto | Dedé entra na cozinha segurando o copo, com um bigode laranja. | Dedé `apresentar` o copo; Helena `surpresa` | cozinha | humor e situação |
-| 2 | “só que eu não vi como foi.” | médio da professora | Helena dá de ombros; a bancada atrás está vazia. | Helena `pensar` | Dedé | criar o mistério |
-| 3 | “Mas dá para descobrir olhando o fim,” | conjunto | O copo cheio vai para a direita da bancada e fica ali. | Helena aponta o copo | bancada | nomear a ideia |
-| 4 | “Repare nestas três figuras:” | próximo | Laranja inteira e espremedor aparecem soltos, fora de ordem, ao lado do copo; nenhuma seta. | Helena aponta cada figura quando é nomeada | copo | observar |
-| 5 | “Mostre com as mãos o que você acha que o Dedé fez.” | conjunto | Nada se move. **Pausa de 3 s.** | Helena `escuta`; Dedé `pensar` | tudo | representar com o corpo |
-| 6 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano. | Helena `apresentar` para a câmera | bancada | passar a vez |
+| 2 | “Hum, que suco gostoso!” | conjunto | Dedé toma um gole e fala, com o bigode laranja em cima da boca. | Dedé fala, com o copo na mão; Helena olha para ele | cozinha | dar voz a quem viveu a cena |
+| 3 | “só que eu não vi como foi.” | médio da professora | Helena dá de ombros; a bancada atrás está vazia. | Helena `pensar` | Dedé | criar o mistério |
+| 4 | “Mas dá para descobrir olhando o fim,” | conjunto | O copo cheio vai para a direita da bancada e fica ali. | Helena aponta o copo | bancada | nomear a ideia |
+| 5 | “Repare nestas três figuras:” | próximo | Laranja inteira e espremedor aparecem soltos, fora de ordem, ao lado do copo; nenhuma seta. | Helena aponta cada figura quando é nomeada | copo | observar |
+| 6 | “Mostre com as mãos o que você acha que o Dedé fez.” | conjunto | Nada se move. **Pausa de 3 s.** | Helena `escuta`; Dedé `pensar` | tudo | representar com o corpo |
+| 7 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano. | Helena `apresentar` para a câmera | bancada | passar a vez |
+
+**Voz do Dedé:** “Hum, que suco gostoso!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Termina em:** três figuras soltas na bancada, sem setas e fora de ordem; Dedé com o copo; Helena convidando.
 

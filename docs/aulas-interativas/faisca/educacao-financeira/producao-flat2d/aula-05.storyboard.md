@@ -42,12 +42,14 @@ Duração estimada: 55 s (pela fala, com 8 s de pausas) · Elenco: Helena, Debin
 | 3 | “Emprestar é diferente” | comparação | Miniatura da cena anterior ao lado da caixa: Dedé e Debinha de mãos dadas no combinado. | Helena `apresentar` | caixa | lembrar o combinado |
 | 4 | “Agora olha este prédio” | conjunto | Corte para a praça: prédio do governo com escadaria e colunas, uma escola e uma rua ao fundo e o parquinho com o escorregador quebrado ao lado. | Helena `apontar-d` para o prédio | praça | situar |
 | 5 | “O governo quer consertar o parquinho da praça” | detalhe | O escorregador quebrado em detalhe, com cones de obra. | Helena sai do quadro | prédio | motivo |
-| 6 | “Debinha empresta duas” | conjunto | Debinha com duas fichas; uma seta é desenhada da mão dela até a porta do prédio. | Debinha `apresentar` | prédio | emprestar |
+| 6 | “Eu empresto duas fichas!” | conjunto | Debinha fala, com duas fichas na mão; uma seta é desenhada da mão dela até a porta do prédio. | Debinha fala e mostra as fichas | prédio | emprestar |
 | 7 | “Siga a seta com o dedo” | conjunto | As duas fichas percorrem a seta devagar até a porta do prédio. | Debinha acompanha com o olhar | resto da cena | trajeto |
 | 8 | “Onde as fichas chegaram?” | conjunto | Imagem parada. **Pausa de 3 s.** | Helena volta, `escuta` | tudo | participação: apontar |
 | 9 | “quem recebeu as fichas emprestadas” | comparação | A caixa à esquerda e o prédio à direita, lado a lado; a seta à vista e as fichas paradas na porta do prédio. **Pausa de 2 s.** | Helena `pensar` e depois `escuta` | tudo | participação: escolher |
 | 10 | “E quem combinou devolver?” | comparação | Nada muda e nenhum símbolo de combinado aparece. **Pausa de 3 s.** | Helena `escuta` | tudo | participação: escolher |
 | 11 | “Pense na seta” | comparação | A seta pulsa uma vez; nada mais muda. | Helena `apresentar` e termina em `escuta` | tudo | passar a vez |
+
+**Voz da Debinha:** “Eu empresto duas fichas!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Pausas de participação:** 3, somando 8 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 

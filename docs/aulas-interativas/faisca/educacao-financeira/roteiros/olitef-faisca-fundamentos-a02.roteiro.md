@@ -26,14 +26,14 @@ Fonte de produção. Depois dos dois vídeos, a criança participa da seção Fa
 
 **Clipe:** `olitef-faisca-fundamentos-a02-p02`
 
-**Na tela:** No "Lembra do lápis?", mostrar de novo a carteira com duas fichas e a loja com três. No "Vou guardar uma foto dessa carteira", encolher essa carteira numa moldura de foto no canto superior esquerdo, onde ela fica até o fim. No "Hoje Debinha começa de novo com cinco fichas", mostrar a carteira cheia e o picolé no balcão com duas fichas desenhadas ao lado, sem mover nenhuma ficha. No "Mão para cima é mais", Helena levanta uma mão. No "mão para baixo é menos", ela abaixa a outra. No "Mostre com a mão!", Helena fica em escuta numa pausa de três segundos, com a foto e a carteira de hoje lado a lado.
+**Na tela:** No "Lembra do lápis?", mostrar de novo a carteira com duas fichas e a loja com três. No "Vou guardar uma foto dessa carteira", encolher essa carteira numa moldura de foto no canto superior esquerdo, onde ela fica até o fim. No "Hoje Debinha começa de novo com cinco fichas", mostrar a carteira cheia e o picolé no balcão com duas fichas desenhadas ao lado, sem mover nenhuma ficha. No "Eu quero um picolé!", a Debinha fala. No "Mão para cima é mais", Helena levanta uma mão. No "mão para baixo é menos", ela abaixa a outra. No "Mostre com a mão!", Helena fica em escuta numa pausa de três segundos, com a foto e a carteira de hoje lado a lado.
 
 **Fala para ElevenLabs:**
 
 ```text
 [warmly] Lembra do lápis? Debinha tinha cinco fichas, usou três e ficaram duas na carteira. Vou guardar uma foto dessa carteira aqui no canto, para a gente comparar depois.
 
-[engaging, energetic, conversational voice] Hoje Debinha começa de novo com cinco fichas. Só que agora ela quer um picolé, e o picolé custa duas fichas. Repare: da outra vez ela usou três, e hoje vai usar só duas.
+[engaging, energetic, conversational voice] Hoje Debinha começa de novo com cinco fichas. Eu quero um picolé! Olha, Debinha: o picolé custa duas fichas. Repare: da outra vez ela usou três, e hoje vai usar só duas.
 
 [curious] Então, o que você acha: hoje vai sobrar mais ou menos fichas do que na foto? Mão para cima é mais, mão para baixo é menos. Mostre com a mão! Guarde a sua ideia, porque daqui a pouco você vai testar.
 ```

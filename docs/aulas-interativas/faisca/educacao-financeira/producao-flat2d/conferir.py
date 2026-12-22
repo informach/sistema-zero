@@ -23,7 +23,7 @@ CURSO = AQUI.parent
 RAIZ = CURSO.parents[3]
 ROTEIROS = CURSO / 'roteiros'
 TAGS_PERMITIDAS = set(json.loads((RAIZ / 'docs/aulas-interativas-tecnico/qa/direcoes-voz.json').read_text(encoding='utf-8')))
-POSES = {'repouso', 'apontar-e', 'apontar-d', 'apresentar', 'palma', 'maos-ao-alto', 'escuta', 'pensar', 'contar-dedos', 'surpresa', 'comemorar'}
+POSES = {'repouso', 'apontar-e', 'apontar-d', 'apresentar', 'palma', 'maos-ao-alto', 'escuta', 'pensar', 'contar-dedos', 'surpresa', 'comemorar', 'falando'}
 ELENCO = {'helena', 'debinha-crianca', 'dede-crianca', 'zappy'}
 MECANISMOS = {'aparecer', 'contorno progressivo', 'contar', 'mover', 'copiar', 'separar e juntar', 'comparar lado a lado',
               'barra em escala fixa', 'trajeto', 'troca de estado', 'lugar vazio pulsando'}
@@ -32,7 +32,7 @@ TRACOS = (chr(0x2014), chr(0x2013))
 TAG = re.compile(r'\[[^\]]+\]')
 
 sys.path.insert(0, str(RAIZ / 'docs/propostas/aulas-animadas-2026-12-21'))
-from zappy_no_video import conferir_zappy, lote_de_voz  # noqa: E402
+from zappy_no_video import conferir_criancas, conferir_zappy, lotes  # noqa: E402
 
 erros = []
 
@@ -71,8 +71,9 @@ for n, aula in enumerate(curso['lessons'], 1):
 
 # cenas.json
 cenas = json.loads((AQUI / 'cenas.json').read_text(encoding='utf-8'))
-if (CURSO / 'vozes/zappy-videos.elevenlabs.txt').read_text(encoding='utf-8') != lote_de_voz(cenas['clipes']):
-    falha('vozes/zappy-videos.elevenlabs.txt difere das falas do Zappy no cenas.json (rode storyboards.py).')
+for arquivo, texto in lotes(cenas['clipes']).items():
+    if (CURSO / 'vozes' / arquivo).read_text(encoding='utf-8') != texto:
+        falha(f'vozes/{arquivo} difere das falas do cenas.json (rode storyboards.py).')
 vistos = {}
 for clipe in cenas['clipes']:
     chave = clipe['clipe']
@@ -85,7 +86,7 @@ for clipe in cenas['clipes']:
         falha(f'cenas.json: {chave} está na aula {clipe["aula"]}, mas a fonte diz {aula}.')
     if not set(clipe['elenco']) <= ELENCO or 'helena' not in clipe['elenco']:
         falha(f'cenas.json: elenco fora do contrato em {chave}: {clipe["elenco"]}')
-    for problema in conferir_zappy(clipe, fala):
+    for problema in conferir_zappy(clipe, fala) + conferir_criancas(clipe, fala):
         falha(f'cenas.json: {chave}: {problema}')
     if not clipe.get('terminaEm', '').strip():
         falha(f'cenas.json: {chave} sem terminaEm.')

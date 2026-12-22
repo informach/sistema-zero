@@ -38,7 +38,7 @@
                 "config": {
                   "mechanic": "aula_computacao",
                   "cena": "foto",
-                  "historia": "A Debinha fez um desenho de que gostou muito, e o Dedé achou tão bonito que quer mostrar para os primos. Mas o desenho não é dele, é da Debinha. Por isso, antes de mostrar, ele pergunta para ela: posso mostrar o seu desenho? E ela balança a cabeça assim: não. Ela prefere guardar só para ela. E tudo bem dizer não, porque o desenho é dela. O Dedé respeita a resposta e devolve o desenho. Agora pense no contrário: se o desenho fosse do Dedé, o que a Debinha faria antes de mostrar? Responda com um gesto ou com a sua voz. Daqui a pouco é você quem vai decidir o que fazer com um desenho que não é seu.",
+                  "historia": "A Debinha fez um desenho de que gostou muito, e o Dedé achou tão bonito que quer mostrar para os primos. Mas o desenho não é dele, é da Debinha. Por isso, antes de mostrar, ele vai falar com ela. “Debinha, posso mostrar o seu desenho?” E ela balança a cabeça assim: não. Ela prefere guardar só para ela. E tudo bem dizer não, porque o desenho é dela. O Dedé respeita a resposta e devolve o desenho. Agora pense no contrário: se o desenho fosse do Dedé, o que a Debinha faria antes de mostrar? Responda com um gesto ou com a sua voz. Daqui a pouco é você quem vai decidir o que fazer com um desenho que não é seu.",
                   "titulo": "O desenho da Debinha",
                   "depois": "Dedé disse não. Guarde o desenho dele."
                 },

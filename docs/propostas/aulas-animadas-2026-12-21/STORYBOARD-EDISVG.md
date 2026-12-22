@@ -85,7 +85,13 @@ Quando a fala pede que alguém aponte, conte, faça um gesto ou responda, o stor
 
 - **Professora: Helena, em todas as faixas.** Entra no começo, sai quando o conteúdo precisa da tela inteira (a voz continua) e volta para passar a vez. Na primeira aula do curso ela se apresenta.
 - **Dedé e Debinha** têm a idade da faixa: criança até o Construtor, depois Inventor, Arquiteto e Visionário; no Realizador, André e Débora. Nos cursos para pais, Debinha criança e Dedé Inventor.
-- Eles atuam sem voz própria, a menos que o roteiro marque a substituição da edição kids: Helena grava a frase inteira, e só a frase citada é trocada pela voz do personagem. A versão sem a troca precisa soar completa, e as vozes nunca se sobrepõem.
+- **Na Faísca, eles podem dizer uma frase curta com a própria voz.** Dizem o que querem, o que sentem ou o que estão fazendo ("Cadê o meu ursinho?"). Podem também ter uma opinião que a cena vai conferir ("A minha é a mais comprida!").
+  - Uma frase por clipe, com até 10 palavras, e no máximo um clipe por aula.
+  - Nunca no clipe em que o Zappy fala, nem na abertura do curso, nem na pausa. Assim a criança ouve no máximo duas vozes por clipe.
+  - A frase não responde à pergunta do vídeo nem à do Faça você. A Helena não repete nem conta o que eles disseram.
+  - No `cenas.json`, a âncora é a frase inteira, com `pose: falando`. A Helena grava o clipe completo, e o Estúdio troca o trecho (`dialogos`). As falas estão em `vozes/debinha-videos.elevenlabs.txt` e `vozes/dede-videos.elevenlabs.txt`.
+  - A voz precisa soar como a de uma criança de 5 ou 6 anos. Ouvir um teste antes de gravar o curso; se soar como adulto imitando criança, a frase volta para a narração da Helena.
+- Nas outras faixas, eles atuam sem voz própria, a menos que o roteiro marque a troca da edição kids: Helena grava a frase inteira, e só a frase citada é trocada. As vozes nunca se sobrepõem.
 - O **figurino** é uma camada do rig e acompanha a cena (pijama, avental, galocha). Rosto, cabelo, óculos e cor-assinatura não mudam.
 
 ### Zappy
@@ -206,6 +212,7 @@ A âncora é o trecho exato da fala em que o evento começa. O tempo vem do áud
 - [ ] Cada pausa tem um pedido claro antes dela.
 - [ ] A BNCC declarada corresponde ao que a criança faz. A olimpíada está ligada com honestidade.
 - [ ] O Zappy, se entrou, tem função, fala com a própria voz e está longe do resultado.
+- [ ] A fala do Dedé ou da Debinha, se entrou, é deles (vontade, sentimento, ação) e não responde nada.
 - [ ] A primeira aula do curso abre com a apresentação do curso.
 - [ ] Segurança (rua, tela, foto, dinheiro) tem um adulto na cena ou na fala.
 - [ ] O `conferir.py` do curso passa.

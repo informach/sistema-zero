@@ -26,7 +26,7 @@ Duração estimada: 48 s (pela fala) · Elenco: Helena, Debinha criança, Zappy 
 
 ## Clipe computacao-faisca-a08-p02 · Uma marca para a caixa
 
-Duração estimada: 52 s (pela fala) · Elenco: Helena, Dedé criança · Cenário: `corredor-da-escola`
+Duração estimada: 54 s (pela fala) · Elenco: Helena, Dedé criança · Cenário: `corredor-da-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -34,9 +34,12 @@ Duração estimada: 52 s (pela fala) · Elenco: Helena, Dedé criança · Cenár
 | 2 | “Esse desenho é uma marca,” | próximo | Os três desenhos recebem contorno, um de cada vez. | Helena aponta cada marca | mochilas | nomear a ideia |
 | 3 | “colou nela a marca do barquinho.” | conjunto | Dedé cola o barquinho na caixa dele; na prateleira há mais duas caixas com outras marcas (nuvem e bola). | Dedé cola e mostra | outras caixas | situar |
 | 4 | “alguém trocou as caixas de lugar!” | conjunto | As três caixas trocam de posição em arcos; cada marca vai junto com a sua caixa. | Dedé `surpresa` | marcas presas às caixas | mudar o caso |
-| 5 | “Aponte.” | conjunto | Nada se move. **Pausa de 3 s.** | Helena `escuta` | tudo | reencontrar |
-| 6 | “Isso, a marca foi junto com a caixa.” | próximo | A caixa do barquinho recebe contorno. | Dedé `comemorar` curto | outras caixas | confirmar a ideia |
-| 7 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; a prateleira ao fundo. | Helena `apresentar` para a câmera | prateleira | passar a vez |
+| 5 | “Ué, qual caixa é a minha?” | conjunto | Dedé fala, olhando de uma caixa para outra, sem apontar nenhuma. | Dedé fala | caixas | pedir ajuda |
+| 6 | “Aponte.” | conjunto | Nada se move. **Pausa de 3 s.** | Helena `escuta` | tudo | reencontrar |
+| 7 | “Isso, a marca foi junto com a caixa.” | próximo | A caixa do barquinho recebe contorno. | Dedé `comemorar` curto | outras caixas | confirmar a ideia |
+| 8 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; a prateleira ao fundo. | Helena `apresentar` para a câmera | prateleira | passar a vez |
+
+**Voz do Dedé:** “Ué, qual caixa é a minha?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Termina em:** prateleira com as caixas já trocadas de lugar, a do barquinho com contorno, Dedé ao lado; Helena convidando.
 

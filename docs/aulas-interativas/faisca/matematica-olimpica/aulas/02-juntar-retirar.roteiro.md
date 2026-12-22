@@ -6,7 +6,7 @@
 
 **Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-02.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; toda criança ilustrada é um dos dois. O Zappy entra só nos clipes que o storyboard indica, com uma dúvida curta dita com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena e, nos clipes que o storyboard indica, dizem uma frase curta com a própria voz; toda criança ilustrada é um dos dois. O Zappy entra só nos clipes que o storyboard indica, com uma dúvida curta dita com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.
 
 **Pausas:** cada `[short pause]` depois de uma pergunta ou de um pedido de gesto é a vez da criança. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
@@ -28,12 +28,12 @@
 
 **Clipe:** `video-2-ideia`
 
-**Na tela:** No "Na lagoa da praça", Debinha na beira da lagoa; três patinhos nadando no meio. No "mais dois!", dois patinhos entram pela direita e param um pouco afastados. No "Quantos patinhos tem na lagoa agora?", pausa com os dois grupos separados. No "Vamos contar todos", os dois patinhos novos nadam até a turma; cada patinho acende quando o número é falado. No "Quando chega alguém, a turma fica maior.", a turma de cinco fica parada. No "Mostre com os dedos quantos patinhos chegaram.", pausa; os dois que chegaram ganham contorno.
+**Na tela:** No "Na lagoa da praça", Debinha na beira da lagoa; três patinhos nadando no meio. No "Olha, estão chegando mais dois!", a Debinha fala; dois patinhos entram pela direita e param um pouco afastados. No "Quantos patinhos tem na lagoa agora?", pausa com os dois grupos separados. No "Vamos contar todos", os dois patinhos novos nadam até a turma; cada patinho acende quando o número é falado. No "Quando chega alguém, a turma fica maior.", a turma de cinco fica parada. No "Mostre com os dedos quantos patinhos chegaram.", pausa; os dois que chegaram ganham contorno.
 
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] Na lagoa da praça, a Debinha está olhando os patinhos. Tem três patinhos nadando. [curious] E olha quem vem chegando: mais dois! [engaging, energetic, conversational voice] Antes de contar tudo, eu deixo os que chegaram um pouquinho separados, para a gente ver o que mudou. [curious] Quantos patinhos tem na lagoa agora? [short pause] [confident, clear, unhurried voice] Vamos contar todos: um, dois, três, quatro, cinco. [pleased, lively voice] Cinco patinhos! [engaging, energetic, conversational voice] Quando chega alguém, a turma fica maior. Por isso a gente conta todos, os que já estavam e os que chegaram. [upbeat, encouraging voice] Mostre com os dedos quantos patinhos chegaram. [short pause] Agora toque em Próxima parte.
+[upbeat, welcoming voice] Na lagoa da praça, a Debinha está olhando os patinhos. Tem três patinhos nadando. [pleased, lively voice] Olha, estão chegando mais dois! [engaging, energetic, conversational voice] Que bom que você viu, Debinha! Antes de contar tudo, eu deixo os que chegaram um pouquinho separados, para a gente ver o que mudou. [curious] Quantos patinhos tem na lagoa agora? [short pause] [confident, clear, unhurried voice] Vamos contar todos: um, dois, três, quatro, cinco. [pleased, lively voice] Cinco patinhos! [engaging, energetic, conversational voice] Quando chega alguém, a turma fica maior. Por isso a gente conta todos, os que já estavam e os que chegaram. [upbeat, encouraging voice] Mostre com os dedos quantos patinhos chegaram. [short pause] Agora toque em Próxima parte.
 ```
 
 ## Parte 2 · Saíram dois patinhos

@@ -6,19 +6,21 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-9.md). V
 
 ## Clipe computacao-faisca-a09-p01 · O desenho da Debinha
 
-Duração estimada: 54 s (pela fala) · Elenco: Helena, Debinha criança, Dedé criança · Cenário: `sala-de-brincar`
+Duração estimada: 55 s (pela fala) · Elenco: Helena, Debinha criança, Dedé criança · Cenário: `sala-de-brincar`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “A Debinha fez um desenho de que gostou muito,” | conjunto | Debinha mostra a folha com um desenho de casa e sol. | Debinha `apresentar` | sala | situar |
 | 2 | “quer mostrar para os primos.” | conjunto | Dedé olha a folha e aponta para a porta; os primos aparecem de longe, sem rosto detalhado. | Dedé `apontar-d` para a porta | folha | criar o dilema |
 | 3 | “Mas o desenho não é dele, é da Debinha.” | próximo | Contorno na folha e uma seta curta ligando a folha a Debinha. | Helena, pequena no canto, aponta Debinha | personagens | autoria |
-| 4 | “ele pergunta para ela:” | conjunto | Balão com ponto de interrogação sobre Dedé, virado para Debinha. | Dedé com a mão aberta, perguntando | folha | pedir permissão |
+| 4 | “Debinha, posso mostrar o seu desenho?” | conjunto | Balão com ponto de interrogação sobre Dedé, virado para Debinha. | Dedé fala, com a mão aberta | folha | pedir permissão |
 | 5 | “E ela balança a cabeça assim: não.” | próximo | Debinha balança a cabeça; o balão some. | Debinha `balancar-cabeca-nao`, calma | Dedé | recusa |
 | 6 | “O Dedé respeita a resposta e devolve o desenho.” | conjunto | Dedé devolve a folha; Debinha guarda na pasta dela, que fecha. | os dois sorriem | sala | respeitar |
 | 7 | “se o desenho fosse do Dedé,” | conjunto | Dedé aparece com uma folha dele (um foguete); Debinha ao lado; nenhum balão. | Debinha `pensar` | sala | inverter os papéis |
 | 8 | “Responda com um gesto ou com a sua voz.” | conjunto | Nada se move. **Pausa de 3 s.** | Helena `escuta` | tudo | decidir |
 | 9 | “Daqui a pouco é você quem vai decidir” | médio da professora | Helena volta ao primeiro plano. | Helena `apresentar` para a câmera | sala | passar a vez |
+
+**Voz do Dedé:** “Debinha, posso mostrar o seu desenho?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Termina em:** Dedé segurando a folha dele, Debinha ao lado, nenhum balão; Helena em escuta.
 

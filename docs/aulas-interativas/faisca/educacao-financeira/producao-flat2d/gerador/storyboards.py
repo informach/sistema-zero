@@ -7,7 +7,7 @@ from pathlib import Path
 PASTA = Path(__file__).resolve().parents[2]
 SAIDA = PASTA / 'producao-flat2d'
 sys.path.insert(0, str(PASTA.parents[3] / 'docs/propostas/aulas-animadas-2026-12-21'))
-from zappy_no_video import linha_da_voz, lote_de_voz  # noqa: E402
+from zappy_no_video import linha_da_voz, lotes  # noqa: E402
 curso = json.loads((PASTA / 'roteiros/curso.json').read_text(encoding='utf-8'))
 partes = {p['key']: (li, p) for li, l in enumerate(curso['lessons'], 1) for p in l['parts']}
 
@@ -28,10 +28,11 @@ CENARIOS = {
 }
 
 # Cada linha: âncora, plano, imagem e movimento, atuação, fica parado, função, dados do cenas.json
-# dados: alvo, mecanismo, pose (de Helena, quando muda), pausa (s), plano_alvo, zappy (pose oficial do Zappy)
-def L(ancora, plano, imagem, atuacao, fica, funcao, alvo, mecanismo, pose=None, pausa=None, plano_alvo=None, zappy=None):
+# dados: alvo, mecanismo, pose (de Helena, quando muda), pausa (s), plano_alvo, zappy (pose oficial do Zappy),
+# voz (Dedé ou Debinha, quando a âncora é a fala dele)
+def L(ancora, plano, imagem, atuacao, fica, funcao, alvo, mecanismo, pose=None, pausa=None, plano_alvo=None, zappy=None, voz=None):
     return dict(ancora=ancora, plano=plano, imagem=imagem, atuacao=atuacao, fica=fica, funcao=funcao,
-                alvo=alvo, mecanismo=mecanismo, pose=pose, pausa=pausa, plano_alvo=plano_alvo, zappy=zappy)
+                alvo=alvo, mecanismo=mecanismo, pose=pose, pausa=pausa, plano_alvo=plano_alvo, zappy=zappy, voz=voz)
 
 AULAS = {
 1: dict(
@@ -111,6 +112,7 @@ AULAS = {
             L('Lembra do lápis?', 'conjunto', 'O último estado da aula 1: carteira com duas fichas e balcão com três.', 'Helena `apresentar`', 'tudo', 'retomar', 'carteira', 'aparecer', pose='apresentar'),
             L('Vou guardar uma foto dessa carteira', 'conjunto', 'A carteira com duas fichas encolhe para uma moldura de foto no canto superior esquerdo, onde fica até o fim do clipe.', 'Helena `apontar-e` para a foto', 'resto da cena', 'guardar a referência', 'foto-moldura', 'copiar', pose='apontar-e'),
             L('Hoje Debinha começa de novo com cinco fichas', 'conjunto', 'Carteira nova com cinco fichas; o picolé no balcão.', 'Debinha `apresentar` a carteira; Helena sai do quadro', 'foto', 'nova rodada', 'carteira', 'aparecer'),
+            L('Eu quero um picolé!', 'conjunto', 'Debinha fala, olhando o picolé no balcão.', 'Debinha fala', 'carteira', 'mostrar o que ela quer', 'debinha-crianca', 'troca de estado', voz='debinha-crianca'),
             L('o picolé custa duas fichas', 'detalhe', 'Dois contornos de ficha ao lado do picolé.', 'Debinha olha o picolé', 'carteira', 'preço', 'picole', 'aparecer', plano_alvo='picolé'),
             L('Repare: da outra vez ela usou três', 'comparação', 'Ao lado da foto, três contornos de ficha (o que saiu da outra vez); ao lado da carteira de hoje, os dois contornos do picolé. Nenhuma ficha se move.', 'Helena volta, `apontar-e` e depois `apontar-d`', 'fotos e carteira', 'comparar o que sai', 'foto-moldura', 'comparar lado a lado', pose='apontar-d'),
             L('Então, o que você acha', 'comparação', 'Foto e carteira de hoje lado a lado; um ponto de interrogação aparece sobre a carteira de hoje.', 'Helena `pensar`', 'tudo', 'pergunta', 'interrogacao', 'aparecer', pose='pensar'),
@@ -193,6 +195,7 @@ AULAS = {
             L('Esta outra tem um cadeado', 'detalhe', 'Aproximar o cadeado fechado.', 'Helena `apontar-d`', 'caixa da esquerda', 'estado da segunda caixa', 'cadeado', 'aparecer', pose='apontar-d', plano_alvo='cadeado'),
             L('Olha os três sóis no calendário', 'detalhe', 'Uma faixa de calendário acima da caixa do cadeado; três sóis acendem um por vez.', 'Helena sai do quadro', 'caixas', 'tempo concreto', 'calendario-sois', 'contar', plano_alvo='calendário'),
             L('Agora passou o carrinho de pipoca', 'conjunto', 'O pipoqueiro empurra o carrinho de pipoca pela direita e para.', 'Debinha `apontar-d` para o carrinho, expressão `curiosa`', 'caixas', 'necessidade', 'carrinho-pipoca', 'mover'),
+            L('Eu quero uma pipoca hoje!', 'conjunto', 'Debinha fala, olhando o carrinho.', 'Debinha fala', 'caixas', 'mostrar o que ela quer', 'debinha-crianca', 'troca de estado', voz='debinha-crianca'),
             L('Qual caixa ajuda agora?', 'comparação', 'As duas caixas lado a lado. **Pausa de 3 s.**', 'Helena volta, `escuta`', 'tudo', 'participação: apontar', 'caixa-guardar', 'lugar vazio pulsando', pose='escuta', pausa=3),
             L('A caixa que abre hoje!', 'conjunto', 'Debinha abre a caixa da esquerda, pega a ficha e troca pela pipoca; o cadeado continua fechado.', 'Debinha `comemorar`', 'caixa do cadeado', 'confirmar', 'ficha', 'mover'),
             L('A do cadeado ainda está fechada', 'detalhe', 'O cadeado em detalhe, com os três sóis acima.', 'sem personagem no quadro', 'tudo', 'consequência', 'cadeado', 'aparecer', plano_alvo='cadeado'),
@@ -234,7 +237,7 @@ AULAS = {
             L('Emprestar é diferente', 'comparação', 'Miniatura da cena anterior ao lado da caixa: Dedé e Debinha de mãos dadas no combinado.', 'Helena `apresentar`', 'caixa', 'lembrar o combinado', 'helena', 'comparar lado a lado', pose='apresentar'),
             L('Agora olha este prédio', 'conjunto', 'Corte para a praça: prédio do governo com escadaria e colunas, uma escola e uma rua ao fundo e o parquinho com o escorregador quebrado ao lado.', 'Helena `apontar-d` para o prédio', 'praça', 'situar', 'predio-governo', 'aparecer', pose='apontar-d'),
             L('O governo quer consertar o parquinho da praça', 'detalhe', 'O escorregador quebrado em detalhe, com cones de obra.', 'Helena sai do quadro', 'prédio', 'motivo', 'parquinho', 'aparecer', plano_alvo='parquinho'),
-            L('Debinha empresta duas', 'conjunto', 'Debinha com duas fichas; uma seta é desenhada da mão dela até a porta do prédio.', 'Debinha `apresentar`', 'prédio', 'emprestar', 'seta', 'contorno progressivo'),
+            L('Eu empresto duas fichas!', 'conjunto', 'Debinha fala, com duas fichas na mão; uma seta é desenhada da mão dela até a porta do prédio.', 'Debinha fala e mostra as fichas', 'prédio', 'emprestar', 'seta', 'contorno progressivo', voz='debinha-crianca'),
             L('Siga a seta com o dedo', 'conjunto', 'As duas fichas percorrem a seta devagar até a porta do prédio.', 'Debinha acompanha com o olhar', 'resto da cena', 'trajeto', 'ficha', 'trajeto'),
             L('Onde as fichas chegaram?', 'conjunto', 'Imagem parada. **Pausa de 3 s.**', 'Helena volta, `escuta`', 'tudo', 'participação: apontar', 'ficha', 'lugar vazio pulsando', pose='escuta', pausa=3),
             L('quem recebeu as fichas emprestadas', 'comparação', 'A caixa à esquerda e o prédio à direita, lado a lado; a seta à vista e as fichas paradas na porta do prédio. **Pausa de 2 s.**', 'Helena `pensar` e depois `escuta`', 'tudo', 'participação: escolher', 'predio-governo', 'comparar lado a lado', pose='escuta', pausa=2),
@@ -315,7 +318,7 @@ for n, aula in AULAS.items():
                '| --- | --- | --- | --- | --- | --- | --- |']
         for i, l in enumerate(linhas, 1):
             md.append(f'| {i} | “{l["ancora"]}” | {l["plano"]} | {l["imagem"]} | {l["atuacao"]} | {l["fica"]} | {l["funcao"]} |')
-        md += linha_da_voz([dict(alvo='zappy', pose=l['zappy'], ancora=l['ancora']) for l in linhas if l['zappy']])
+        md += linha_da_voz([dict(alvo=l['voz'] or 'zappy', pose='falando' if l['voz'] else l['zappy'], ancora=l['ancora']) for l in linhas if l['zappy'] or l['voz']])
         md += ['', f'**Pausas de participação:** {len(pausas)}, somando {sum(pausas)} s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.',
                '', f'**Último quadro:** {clipe["termina"]}', '',
                f'**Acervo usado:** elenco ' + ', '.join('`' + e + '`' for e in clipe['elenco']) + f'; cenário `{clipe["cenario"]}`; objetos {objetos_md(clipe["objetos"])}. O que ainda falta desenhar está no [README](README.md).', '']
@@ -332,6 +335,8 @@ for n, aula in AULAS.items():
                 eventos.append(dict(ancora=l['ancora'], alvo=l['alvo'], mecanismo=l['mecanismo'], detalhe=l['imagem'].replace('**', '')))
             if l['zappy']:
                 eventos.append(dict(ancora=l['ancora'], alvo='zappy', pose=l['zappy']))
+            if l['voz']:
+                eventos.append(dict(ancora=l['ancora'], alvo=l['voz'], pose='falando'))
             if l['pose']:
                 e = dict(ancora=l['ancora'], alvo='helena', pose=l['pose'])
                 if l['pausa']:
@@ -340,7 +345,8 @@ for n, aula in AULAS.items():
         cenas['clipes'].append(dict(clipe=chave, aula=n, duracaoEstimadaS=seg, elenco=clipe['elenco'], cenario=clipe['cenario'], objetos=clipe['objetos'], planos=planos, eventos=eventos, terminaEm=clipe['termina']))
     (SAIDA / f'aula-{n:02d}.storyboard.md').write_bytes(('\n'.join(md)).encode('utf-8'))
 (SAIDA / 'cenas.json').write_bytes((json.dumps(cenas, ensure_ascii=False, indent=2) + '\n').encode('utf-8'))
-(SAIDA.parent / 'vozes/zappy-videos.elevenlabs.txt').write_bytes(lote_de_voz(cenas['clipes']).encode('utf-8'))
+for arquivo, texto in lotes(cenas['clipes']).items():
+    (SAIDA.parent / 'vozes' / arquivo).write_bytes(texto.encode('utf-8'))
 total = sum(c['duracaoEstimadaS'] for c in cenas['clipes'])
 print('clipes', len(cenas['clipes']), 'duração total estimada', total, 's')
 for c in cenas['clipes']:

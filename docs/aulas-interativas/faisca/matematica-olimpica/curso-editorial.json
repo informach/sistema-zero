@@ -11,7 +11,7 @@
   "slug": "matematica-olimpica-faisca",
   "estado": "autoria-local",
   "pasta": "docs/aulas-interativas/faisca/matematica-olimpica",
-  "apresentador": "Helena, desenhada em flat 2D e com a voz do ElevenLabs; Dedé e Debinha atuam sem voz própria.",
+  "apresentador": "Helena, desenhada em flat 2D e com a voz do ElevenLabs; Dedé, Debinha e o Zappy dizem frases curtas com a própria voz.",
   "aulas": [
     {
       "id": "um-a-um",
@@ -130,10 +130,13 @@
         {
           "key": "ideia",
           "titulo": "Chegaram mais patinhos",
-          "fala": "[upbeat, welcoming voice] Na lagoa da praça, a Debinha está olhando os patinhos. Tem três patinhos nadando. [curious] E olha quem vem chegando: mais dois! [engaging, energetic, conversational voice] Antes de contar tudo, eu deixo os que chegaram um pouquinho separados, para a gente ver o que mudou. [curious] Quantos patinhos tem na lagoa agora? [short pause] [confident, clear, unhurried voice] Vamos contar todos: um, dois, três, quatro, cinco. [pleased, lively voice] Cinco patinhos! [engaging, energetic, conversational voice] Quando chega alguém, a turma fica maior. Por isso a gente conta todos, os que já estavam e os que chegaram. [upbeat, encouraging voice] Mostre com os dedos quantos patinhos chegaram. [short pause] Agora toque em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] Na lagoa da praça, a Debinha está olhando os patinhos. Tem três patinhos nadando. [pleased, lively voice] Olha, estão chegando mais dois! [engaging, energetic, conversational voice] Que bom que você viu, Debinha! Antes de contar tudo, eu deixo os que chegaram um pouquinho separados, para a gente ver o que mudou. [curious] Quantos patinhos tem na lagoa agora? [short pause] [confident, clear, unhurried voice] Vamos contar todos: um, dois, três, quatro, cinco. [pleased, lively voice] Cinco patinhos! [engaging, energetic, conversational voice] Quando chega alguém, a turma fica maior. Por isso a gente conta todos, os que já estavam e os que chegaram. [upbeat, encouraging voice] Mostre com os dedos quantos patinhos chegaram. [short pause] Agora toque em Próxima parte.",
           "naTela": [
             ["Na lagoa da praça", "Debinha na beira da lagoa; três patinhos nadando no meio"],
-            ["mais dois!", "dois patinhos entram pela direita e param um pouco afastados"],
+            [
+              "Olha, estão chegando mais dois!",
+              "a Debinha fala; dois patinhos entram pela direita e param um pouco afastados"
+            ],
             ["Quantos patinhos tem na lagoa agora?", "pausa com os dois grupos separados"],
             [
               "Vamos contar todos",
@@ -240,8 +243,12 @@
         {
           "key": "exemplo",
           "titulo": "Passar um deixa igual",
-          "fala": "[engaging, energetic, conversational voice] O Dedé quer as duas garagens com o mesmo tanto de carrinhos. [curious] O que ele pode fazer? [short pause] [engaging, energetic, conversational voice] Ele pega um carrinho da garagem que tem mais e leva para a outra. Repare: uma garagem perde um e a outra ganha um. Por isso, uma mudança só já mexe nos dois lados. [confident, clear, unhurried voice] Vamos conferir com pares: um par, dois pares, três pares. [pleased, lively voice] Nenhum sobrou, então ficaram iguais. [upbeat, encouraging voice] Agora é a sua vez, com morangos. Um prato tem cinco, o outro tem três. Como deixar os dois pratos iguais? [short pause] Para descobrir, toque em Próxima parte.",
+          "fala": "[engaging, energetic, conversational voice] Agora o Dedé teve uma ideia. [pleased, lively voice] Eu quero o mesmo tanto nas duas garagens! [curious] O que ele pode fazer? [short pause] [engaging, energetic, conversational voice] Ele pega um carrinho da garagem que tem mais e leva para a outra. Repare: uma garagem perde um e a outra ganha um. Por isso, uma mudança só já mexe nos dois lados. [confident, clear, unhurried voice] Vamos conferir com pares: um par, dois pares, três pares. [pleased, lively voice] Nenhum sobrou, então ficaram iguais. [upbeat, encouraging voice] Agora é a sua vez, com morangos. Um prato tem cinco, o outro tem três. Como deixar os dois pratos iguais? [short pause] Para descobrir, toque em Próxima parte.",
           "naTela": [
+            [
+              "Eu quero o mesmo tanto nas duas garagens!",
+              "o Dedé fala, olhando para as duas garagens"
+            ],
             ["O que ele pode fazer?", "pausa com as duas garagens"],
             [
               "leva para a outra",
@@ -320,9 +327,9 @@
         {
           "key": "exemplo",
           "titulo": "Um ritmo com o corpo",
-          "fala": "[engaging, energetic, conversational voice] Agora a Debinha inventou um ritmo com o corpo: bate palma e depois toca na mesa. Falar e fazer junto ajuda a sentir o pedacinho que volta. [upbeat, encouraging voice] Faça comigo: [confident, clear, unhurried voice] palma, toque na mesa, palma, toque na mesa. [curious] E agora, qual é o próximo gesto? [short pause] [upbeat, encouraging voice] Guarde o seu palpite. Agora é a sua vez de descobrir, com as figuras dos gestos. Toque em Próxima parte.",
+          "fala": "[engaging, energetic, conversational voice] Olha só a Debinha! [pleased, lively voice] Eu inventei um ritmo com o corpo! [engaging, energetic, conversational voice] Ela bate palma e depois toca na mesa. Falar e fazer junto ajuda a sentir o pedacinho que volta. [upbeat, encouraging voice] Faça comigo: [confident, clear, unhurried voice] palma, toque na mesa, palma, toque na mesa. [curious] E agora, qual é o próximo gesto? [short pause] [upbeat, encouraging voice] Guarde o seu palpite. Agora é a sua vez de descobrir, com as figuras dos gestos. Toque em Próxima parte.",
           "naTela": [
-            ["inventou um ritmo com o corpo", "Debinha de pé ao lado da mesa"],
+            ["Eu inventei um ritmo com o corpo!", "a Debinha fala, de pé ao lado da mesa"],
             [
               "Faça comigo",
               "Helena e Debinha fazem cada gesto quando ele é falado; a figura do gesto aparece numa fila"
@@ -375,13 +382,14 @@
         {
           "key": "ideia",
           "titulo": "Contar os lados com o dedo",
-          "fala": "[upbeat, welcoming voice] O Dedé recortou um quadrado de papel para fazer uma pipa. [curious] Como a gente sabe que é um quadrado? [short pause] [engaging, energetic, conversational voice] Eu passo o dedo pela borda e conto os lados retos. [confident, clear, unhurried voice] Um, dois, três, quatro lados, todos do mesmo tamanho. E quatro cantos. [engaging, energetic, conversational voice] Para saber que forma é, a gente conta os lados e os cantos, passando o dedo. [upbeat, encouraging voice] Passe o dedo no ar junto comigo: um, dois, três, quatro. [short pause] Agora toque em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] O Dedé recortou um quadrado de papel. [pleased, lively voice] Eu vou fazer uma pipa! [curious] Que legal, Dedé! Como a gente sabe que esse papel é um quadrado? [short pause] [engaging, energetic, conversational voice] Eu passo o dedo pela borda e conto os lados retos. [confident, clear, unhurried voice] Um, dois, três, quatro lados, todos do mesmo tamanho. E quatro cantos. [engaging, energetic, conversational voice] Para saber que forma é, a gente conta os lados e os cantos, passando o dedo. [upbeat, encouraging voice] Passe o dedo no ar junto comigo: um, dois, três, quatro. [short pause] Agora toque em Próxima parte.",
           "naTela": [
             [
               "O Dedé recortou um quadrado de papel",
               "Dedé com a tesoura sem ponta e o quadrado de papel na mesa"
             ],
-            ["Como a gente sabe que é um quadrado?", "pausa com o quadrado parado"],
+            ["Eu vou fazer uma pipa!", "o Dedé fala e mostra o papel"],
+            ["Como a gente sabe que esse papel é um quadrado?", "pausa com o quadrado parado"],
             [
               "Um, dois, três, quatro lados",
               "o dedo de Helena percorre a borda e cada lado acende quando o número é falado"
@@ -565,13 +573,14 @@
         {
           "key": "exemplo",
           "titulo": "Girar para caber",
-          "fala": "[engaging, energetic, conversational voice] Sobrou um lugar comprido em pé, e a última peça estava deitada. [curious] Ela cabe assim? [short pause] [engaging, energetic, conversational voice] Deitada, não cabe: fica sobrando para fora. Então o Dedé gira a peça e testa de novo. [pleased, lively voice] Em pé, ela encaixa certinho! Quando a peça não cabe deitada, dá para girar e testar em pé. [upbeat, encouraging voice] Agora é a sua vez. Tem um quadrado tracejado e duas peças. Será que as duas cobrem o quadrado, sem buraco? [short pause] Para descobrir, toque em Próxima parte.",
+          "fala": "[engaging, energetic, conversational voice] Sobrou um lugar comprido em pé, e a última peça estava deitada. [curious] Ela cabe assim? [short pause] [thoughtful] Ih, não coube! [engaging, energetic, conversational voice] Deitada, ela fica sobrando para fora. Então o Dedé gira a peça e testa de novo. [pleased, lively voice] Em pé, ela encaixa certinho! Quando a peça não cabe deitada, dá para girar e testar em pé. [upbeat, encouraging voice] Agora é a sua vez. Tem um quadrado tracejado e duas peças. Será que as duas cobrem o quadrado, sem buraco? [short pause] Para descobrir, toque em Próxima parte.",
           "naTela": [
             [
               "Sobrou um lugar comprido em pé",
               "o lugar vazio, alto e estreito, pulsa; a peça deitada espera ao lado"
             ],
             ["Ela cabe assim?", "pausa com a peça deitada sobre o lugar, sobrando para fora"],
+            ["Ih, não coube!", "o Dedé fala"],
             ["Então o Dedé gira a peça", "a peça gira um quarto de volta em torno do centro"],
             ["Em pé, ela encaixa certinho!", "a peça desce no lugar"],
             [
@@ -624,12 +633,13 @@
         {
           "key": "ideia",
           "titulo": "Começar na mesma linha",
-          "fala": "[upbeat, welcoming voice] A Debinha e o Dedé fizeram cobrinhas de massinha. A da Debinha parece mais comprida. [curious] Mas será que é mesmo? [short pause] [engaging, energetic, conversational voice] Repare: a cobrinha dela começa mais para a frente. Assim não dá para comparar. É como numa corrida: todo mundo sai da mesma linha. [confident, clear, unhurried voice] Então eu encosto as duas cobrinhas na beirada da mesa. [pleased, lively voice] Olha só: agora a do Dedé vai mais longe. [engaging, energetic, conversational voice] Para comparar, as duas começam na mesma linha. Aí é só olhar qual vai mais longe. [upbeat, encouraging voice] Aponte para a cobrinha mais comprida. [short pause] Agora toque em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] A Debinha e o Dedé fizeram cobrinhas de massinha. [pleased, lively voice] A minha é a mais comprida! [curious] Parece, Debinha. Mas será que é mesmo? [short pause] [engaging, energetic, conversational voice] Repare: a cobrinha dela começa mais para a frente. Assim não dá para comparar. É como numa corrida: todo mundo sai da mesma linha. [confident, clear, unhurried voice] Então eu encosto as duas cobrinhas na beirada da mesa. [pleased, lively voice] Olha só: agora a do Dedé vai mais longe. [engaging, energetic, conversational voice] Para comparar, as duas começam na mesma linha. Aí é só olhar qual vai mais longe. [upbeat, encouraging voice] Aponte para a cobrinha mais comprida. [short pause] Agora toque em Próxima parte.",
           "naTela": [
             [
               "fizeram cobrinhas de massinha",
               "vista de cima da mesa: a cobrinha rosa da Debinha começa mais à direita que a azul do Dedé"
             ],
+            ["A minha é a mais comprida!", "a Debinha fala e aponta a cobrinha rosa"],
             ["Mas será que é mesmo?", "pausa com as cobrinhas paradas"],
             [
               "começa mais para a frente",
@@ -736,11 +746,12 @@
         {
           "key": "exemplo",
           "titulo": "Os dias que passaram",
-          "fala": "[engaging, energetic, conversational voice] No jardim, o Dedé achou um casulo no dia um e marcou no calendário. A borboleta saiu no dia três. [curious] Quantos dias passaram? [short pause] [engaging, energetic, conversational voice] Repare: o dia do começo ainda não passou. Então a gente faz um risquinho em cada dia que veio depois. [confident, clear, unhurried voice] Um risquinho, dois risquinhos. [pleased, lively voice] Passaram dois dias até a borboleta sair. [upbeat, encouraging voice] Agora é a sua vez, com uma sementinha. As figuras estão misturadas. O que acontece primeiro? [short pause] Para descobrir, toque em Próxima parte.",
+          "fala": "[engaging, energetic, conversational voice] No jardim, o Dedé fez uma descoberta. [pleased, lively voice] Olha, eu achei um casulo! [engaging, energetic, conversational voice] Isso foi no dia um, e ele marcou no calendário. A borboleta saiu no dia três. [curious] Quantos dias passaram? [short pause] [engaging, energetic, conversational voice] Repare: o dia do começo ainda não passou. Então a gente faz um risquinho em cada dia que veio depois. [confident, clear, unhurried voice] Um risquinho, dois risquinhos. [pleased, lively voice] Passaram dois dias até a borboleta sair. [upbeat, encouraging voice] Agora é a sua vez, com uma sementinha. As figuras estão misturadas. O que acontece primeiro? [short pause] Para descobrir, toque em Próxima parte.",
           "naTela": [
+            ["Olha, eu achei um casulo!", "o Dedé fala, no jardim, olhando o casulo"],
             [
-              "o Dedé achou um casulo no dia um",
-              "Dedé no jardim olhando o casulo; ao lado, uma fileira de dias com figuras, o dia um com um adesivo de casulo"
+              "Isso foi no dia um",
+              "ao lado, uma fileira de dias com figuras, o dia um com um adesivo de casulo"
             ],
             ["A borboleta saiu no dia três.", "o dia três ganha um adesivo de borboleta"],
             ["Quantos dias passaram?", "pausa com os dois adesivos"],
@@ -796,15 +807,15 @@
         {
           "key": "ideia",
           "titulo": "Uma pista ajuda a escolher",
-          "fala": "[upbeat, welcoming voice] A Debinha está brincando de adivinha com o Dedé. Na mesa tem um dado, uma bola e um livro. Ela pensou num deles e deu uma pista: é redondo. [curious] Qual pode ser? [short pause] [engaging, energetic, conversational voice] A gente olha cada coisa e vê se combina com a pista. O dado tem cantos, não é redondo. O livro também não. [pleased, lively voice] A bola é redonda: combina com a pista! [upbeat, encouraging voice] Aponte para o que combina com a pista. [short pause] Agora toque em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] A Debinha está brincando de adivinha com o Dedé. Na mesa tem um dado, uma bola e um livro. Ela pensou num deles e vai dar uma pista. [pleased, lively voice] É uma coisa redonda! [curious] Qual pode ser? [short pause] [engaging, energetic, conversational voice] A gente olha cada coisa e vê se combina com a pista. O dado tem cantos, não é redondo. O livro também não. [pleased, lively voice] A bola é redonda: combina com a pista! [upbeat, encouraging voice] Aponte para o que combina com a pista. [short pause] Agora toque em Próxima parte.",
           "naTela": [
             [
               "brincando de adivinha com o Dedé",
               "Debinha e Dedé à mesa; o dado, a bola e o livro em fila"
             ],
             [
-              "deu uma pista: é redondo",
-              "um cartão com o desenho de um círculo aparece acima da fila"
+              "É uma coisa redonda!",
+              "a Debinha fala; um cartão com o desenho de um círculo aparece acima da fila"
             ],
             ["Qual pode ser?", "pausa com a fila parada"],
             ["O dado tem cantos", "o dado é conferido com o cartão e fica apagado; depois o livro"],
@@ -910,10 +921,11 @@
         {
           "key": "exemplo",
           "titulo": "Quando só tem um tipo",
-          "fala": "[engaging, energetic, conversational voice] Agora o Dedé guardou só bolas num saco. [curious] Se ele pegar um brinquedo sem olhar, o que vai sair? [short pause] [engaging, energetic, conversational voice] Uma bola, com certeza, porque só tem bola. Quando só tem um tipo, vai sair esse tipo, com certeza. Mas na caixa misturada, a bola pode sair e pode não sair: é um talvez. [upbeat, encouraging voice] Agora é a sua vez. A sacola tem três estrelas. O que pode sair dela, e o que não pode? [short pause] Para descobrir, toque em Próxima parte.",
+          "fala": "[engaging, energetic, conversational voice] Agora o Dedé guardou só bolas num saco. [pleased, lively voice] Eu vou pegar uma coisa sem olhar! [curious] O que vai sair? [short pause] [engaging, energetic, conversational voice] Uma bola, com certeza, porque só tem bola. Quando só tem um tipo, vai sair esse tipo, com certeza. Mas na caixa misturada, a bola pode sair e pode não sair: é um talvez. [upbeat, encouraging voice] Agora é a sua vez. A sacola tem três estrelas. O que pode sair dela, e o que não pode? [short pause] Para descobrir, toque em Próxima parte.",
           "naTela": [
             ["guardou só bolas num saco", "o saco em corte mostra só bolas"],
-            ["o que vai sair?", "pausa com a mão do Dedé parada na boca do saco"],
+            ["Eu vou pegar uma coisa sem olhar!", "o Dedé fala e fecha os olhos"],
+            ["O que vai sair?", "pausa com a mão do Dedé parada na boca do saco"],
             ["Uma bola, com certeza", "sai uma bola"],
             [
               "Mas na caixa misturada",
@@ -969,13 +981,14 @@
         {
           "key": "ideia",
           "titulo": "Fila comprida engana",
-          "fala": "[upbeat, welcoming voice] O Dedé enfileirou os carrinhos bem separados, numa fila comprida. A Debinha deixou as bonecas juntinhas. E o Dedé achou que tinha mais carrinhos do que bonecas. [curious] Será? [short pause] [engaging, energetic, conversational voice] Vamos fazer pares: um carrinho com uma boneca, de cada vez. [confident, clear, unhurried voice] Um par, dois pares, três pares, quatro pares. [pleased, lively voice] Nenhum ficou sem par. Então é o mesmo tanto! [engaging, energetic, conversational voice] Fila comprida não quer dizer mais. E quem descobre com pares pode mostrar os pares para todo mundo ver. [upbeat, encouraging voice] Mostre com o dedo um par: um carrinho e uma boneca. [short pause] Agora toque em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] O Dedé enfileirou os carrinhos bem separados, numa fila comprida. A Debinha deixou as bonecas juntinhas. [pleased, lively voice] Olha, tem mais carrinhos! [curious] Será, Dedé? [short pause] [engaging, energetic, conversational voice] Vamos fazer pares: um carrinho com uma boneca, de cada vez. [confident, clear, unhurried voice] Um par, dois pares, três pares, quatro pares. [pleased, lively voice] Nenhum ficou sem par. Então é o mesmo tanto! [engaging, energetic, conversational voice] Fila comprida não quer dizer mais. E quem descobre com pares pode mostrar os pares para todo mundo ver. [upbeat, encouraging voice] Mostre com o dedo um par: um carrinho e uma boneca. [short pause] Agora toque em Próxima parte.",
           "naTela": [
             [
               "O Dedé enfileirou os carrinhos",
               "Dedé e Debinha no tapete: a fila de carrinhos, comprida, em cima; as bonecas juntinhas embaixo"
             ],
-            ["Será?", "pausa com as duas filas"],
+            ["Olha, tem mais carrinhos!", "o Dedé fala, orgulhoso, com os braços abertos"],
+            ["Será, Dedé?", "pausa com as duas filas"],
             [
               "Um par, dois pares, três pares, quatro pares.",
               "uma linha liga cada carrinho a uma boneca quando o número é falado"

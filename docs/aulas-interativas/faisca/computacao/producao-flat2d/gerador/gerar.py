@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from dados import AULAS, PISTAS, REVER  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[6] / 'docs/propostas/aulas-animadas-2026-12-21'))
-from zappy_no_video import falas_do_zappy, linha_da_voz, lote_de_voz  # noqa: E402
+from zappy_no_video import linha_da_voz, lotes  # noqa: E402
 
 CURSO = Path(__file__).resolve().parents[2]
 ROT = CURSO / 'roteiros'
@@ -32,9 +32,9 @@ def limpa(fala):
 
 
 def historia(c):
-    """A história da página é texto corrido: a fala do Zappy vai entre aspas para se ver quem falou."""
+    """A história da página é texto corrido: a fala do Zappy, do Dedé e da Debinha vai entre aspas para se ver quem falou."""
     texto = limpa(c['fala'])
-    for f in falas_do_zappy(c['linhas'], lambda l: l['a'], lambda l: l['poses'].get('zappy', ('',))[0]):
+    for f in [l['a'] for l in c['linhas'] if any(pose[0] == 'falando' for pose in l['poses'].values())]:
         texto = texto.replace(f, f'“{f}”')
     # A apresentação do curso (aula 1) não faz parte da situação da atividade.
     return texto.split('Vamos começar? ', 1)[-1]
@@ -146,5 +146,6 @@ for a in AULAS:
     w(PROD / f"aula-{a['n']}.storyboard.md", '\n'.join(out))
 
 w(PROD / 'cenas.json', json.dumps({'curso': 'computacao-faisca', 'versao': 1, 'clipes': clipes_json}, ensure_ascii=False, indent=2) + '\n')
-w(VOZ / 'zappy-videos.elevenlabs.txt', lote_de_voz(clipes_json))
+for arquivo, texto in lotes(clipes_json).items():
+    w(VOZ / arquivo, texto)
 print('ok', len(clipes_json), 'clipes')

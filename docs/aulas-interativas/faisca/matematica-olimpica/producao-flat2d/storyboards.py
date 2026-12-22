@@ -15,7 +15,7 @@ from pathlib import Path
 
 PASTA = Path(__file__).resolve().parent
 sys.path.insert(0, str(PASTA.parents[4] / 'docs/propostas/aulas-animadas-2026-12-21'))
-from zappy_no_video import linha_da_voz, lote_de_voz  # noqa: E402
+from zappy_no_video import linha_da_voz, lotes  # noqa: E402
 
 CURSO = PASTA.parent
 PALAVRAS_POR_SEGUNDO = 2.4
@@ -77,7 +77,7 @@ CLIPES = {
   objetos=['patinho', 'numeral-grande'],
   linhas=[
    L('Na lagoa da praça, a Debinha está olhando os patinhos.', 'conjunto', 'Lagoa vista de frente; Debinha na margem; três patinhos nadando no meio.', 'h:apresentar/curiosa b:repouso', 'lagoa', 'situar', 'aparecer', 'cena'),
-   L('mais dois!', 'conjunto', 'Dois patinhos entram pela direita e param um pouco afastados dos três.', 'h:apontar-d/descoberta b:surpresa', 'os três patinhos', 'mostrar o que chegou', 'mover', 'patinhos-novos'),
+   L('Olha, estão chegando mais dois!', 'conjunto', 'Debinha fala e aponta; dois patinhos entram pela direita e param um pouco afastados dos três.', 'h:escuta/satisfeita b:falando/descoberta', 'os três patinhos', 'mostrar o que chegou', 'mover', 'patinhos-novos'),
    L('eu deixo os que chegaram um pouquinho separados', 'conjunto', 'Um arco leve envolve os dois que chegaram.', 'h:apontar-d/atencao', 'os dois grupos', 'separar o que mudou', 'contorno', 'patinhos-novos'),
    L('Quantos patinhos tem na lagoa agora?', 'conjunto', 'Os dois grupos separados, parados. **pausa de 3 s**', 'h:escuta/curiosa b:pensar', 'tudo', 'prever', 'nenhum', 'cena', 3),
    L('Vamos contar todos: um, dois, três, quatro, cinco.', 'detalhe', 'Os dois novos nadam até a turma; cada patinho acende com o numeral quando o número é falado.', 'h:contar-dedos/atencao', 'patinhos já contados', 'contar junto', 'contar', 'patinhos'),
@@ -118,7 +118,8 @@ CLIPES = {
   elenco=['helena', 'dede-crianca'], cenario='sala-tapete', figurino={'dede-crianca': 'dede-casa'},
   objetos=['garagem-azul', 'garagem-amarela', 'carrinho-de-brinquedo', 'seta-sai', 'seta-chega', 'linha-de-par', 'prato', 'morango'],
   linhas=[
-   L('O Dedé quer as duas garagens com o mesmo tanto de carrinhos.', 'conjunto', 'As garagens de novo: quatro na azul, dois na amarela.', 'h:apresentar/curiosa d:pensar', 'garagens', 'situar', 'aparecer', 'cena'),
+   L('Agora o Dedé teve uma ideia.', 'conjunto', 'As garagens de novo: quatro na azul, dois na amarela.', 'h:apresentar/curiosa d:pensar', 'garagens', 'situar', 'aparecer', 'cena'),
+   L('Eu quero o mesmo tanto nas duas garagens!', 'conjunto', 'Dedé fala, olhando de uma garagem para a outra.', 'h:escuta/satisfeita d:falando/satisfeita', 'garagens', 'mostrar o que ele quer', 'nenhum', 'cena'),
    L('O que ele pode fazer?', 'conjunto', 'Nada se mexe. **pausa de 3 s**', 'h:escuta/curiosa d:pensar', 'tudo', 'prever', 'nenhum', 'cena', 3),
    L('leva para a outra', 'detalhe', 'Um carrinho vai da garagem azul para a amarela; a vaga de onde saiu fica marcada.', 'h:apontar-d/atencao d:apontar-d', 'os outros carrinhos', 'mostrar a mudança', 'mover', 'carrinho-que-passa'),
    L('uma garagem perde um e a outra ganha um', 'detalhe', 'Seta saindo sobre a azul e seta chegando sobre a amarela, sem números.', 'h:apresentar/descoberta', 'carrinhos', 'nomear a ideia', 'aparecer', 'setas'),
@@ -150,7 +151,8 @@ CLIPES = {
   elenco=['helena', 'debinha-crianca'], cenario='mesa-da-cozinha', figurino={'debinha-crianca': 'debinha-casa'},
   objetos=['figura-palma', 'figura-toque', 'lugar-tracejado'],
   linhas=[
-   L('Agora a Debinha inventou um ritmo com o corpo', 'conjunto', 'Debinha de pé ao lado da mesa, Helena à esquerda.', 'h:apresentar/curiosa b:repouso', 'mesa', 'situar', 'aparecer', 'cena'),
+   L('Olha só a Debinha!', 'conjunto', 'Debinha de pé ao lado da mesa, Helena à esquerda.', 'h:apresentar/curiosa b:repouso', 'mesa', 'situar', 'aparecer', 'cena'),
+   L('Eu inventei um ritmo com o corpo!', 'conjunto', 'Debinha fala, com as mãos prontas para bater palma.', 'h:escuta/satisfeita b:falando/satisfeita', 'mesa', 'mostrar o que ela fez', 'nenhum', 'cena'),
    L('Falar e fazer junto ajuda a sentir o pedacinho que volta.', 'medio', 'Helena olha para a criança.', 'h:apresentar/atencao b:repouso', 'cena', 'nomear a ideia', 'nenhum', 'helena'),
    L('palma, toque na mesa, palma, toque na mesa.', 'medio', 'Helena e Debinha fazem cada gesto quando ele é falado; a figura do gesto entra numa fila no alto, da esquerda para a direita.', 'h:palma/atencao b:palma', 'figuras já na fila', 'fazer junto', 'aparecer', 'fila-de-gestos'),
    L('E agora, qual é o próximo gesto?', 'medio', 'A fila tem quatro figuras e um lugar vazio que pulsa. **pausa de 3 s**', 'h:escuta/curiosa b:pensar', 'tudo', 'passar a vez', 'lugar-vazio', 'fila-de-gestos', 3),
@@ -162,8 +164,9 @@ CLIPES = {
   elenco=['helena', 'dede-crianca'], cenario='mesa-da-cozinha', figurino={'dede-crianca': 'dede-casa'},
   objetos=['quadrado-de-papel', 'tesoura-sem-ponta', 'ponto-de-canto', 'numeral-grande'],
   linhas=[
-   L('O Dedé recortou um quadrado de papel para fazer uma pipa.', 'conjunto', 'Dedé à mesa com a tesoura sem ponta e o quadrado de papel.', 'h:apresentar/curiosa d:sentado', 'mesa', 'situar', 'aparecer', 'cena'),
-   L('Como a gente sabe que é um quadrado?', 'detalhe', 'O quadrado grande no centro, parado. **pausa de 3 s**', 'h:escuta/curiosa d:pensar', 'tudo', 'prever', 'nenhum', 'quadrado', 3),
+   L('O Dedé recortou um quadrado de papel.', 'conjunto', 'Dedé à mesa com a tesoura sem ponta e o quadrado de papel.', 'h:apresentar/curiosa d:sentado', 'mesa', 'situar', 'aparecer', 'cena'),
+   L('Eu vou fazer uma pipa!', 'conjunto', 'Dedé fala e mostra o papel.', 'h:escuta/satisfeita d:falando/satisfeita', 'mesa', 'mostrar o que ele quer', 'nenhum', 'cena'),
+   L('Como a gente sabe que esse papel é um quadrado?', 'detalhe', 'O quadrado grande no centro, parado. **pausa de 3 s**', 'h:escuta/curiosa d:pensar', 'tudo', 'prever', 'nenhum', 'quadrado', 3),
    L('Um, dois, três, quatro lados', 'detalhe', 'O dedo de Helena percorre a borda; cada lado acende com o numeral quando o número é falado.', 'h:apontar-d/atencao', 'lados já contados', 'contar os lados', 'contar', 'lados'),
    L('E quatro cantos.', 'detalhe', 'Os quatro cantos ganham um ponto.', 'h:apontar-d/descoberta', 'lados acesos', 'contar os cantos', 'aparecer', 'cantos'),
    L('a gente conta os lados e os cantos, passando o dedo.', 'medio', 'Quadrado com lados e cantos marcados.', 'h:apresentar/satisfeita', 'quadrado', 'nomear a ideia', 'nenhum', 'quadrado'),
@@ -235,6 +238,7 @@ CLIPES = {
   linhas=[
    L('Sobrou um lugar comprido em pé', 'superior', 'O lugar vazio, alto e estreito, pulsa; a última peça espera deitada ao lado.', 'h:apontar-d/atencao', 'peças encaixadas', 'situar', 'lugar-vazio', 'lugar-comprido'),
    L('Ela cabe assim?', 'superior', 'A peça deitada sobre o lugar, sobrando para fora. **pausa de 3 s**', 'h:escuta/duvida d:pensar', 'tudo', 'prever', 'nenhum', 'peca', 3),
+   L('Ih, não coube!', 'superior', 'Dedé fala; a peça volta para o lado do lugar.', 'd:falando/duvida', 'o resto do tapete', 'reagir ao teste', 'mover', 'peca'),
    L('Então o Dedé gira a peça e testa de novo.', 'superior', 'A peça gira um quarto de volta em torno do próprio centro.', 'h:apresentar/atencao d:agachado', 'o resto do tapete', 'mostrar a estratégia', 'mover', 'peca'),
    L('Em pé, ela encaixa certinho!', 'superior', 'A peça desce no lugar.', 'h:apresentar/satisfeita d:comemorar', 'tapete', 'mostrar o resultado', 'mover', 'peca'),
    L('Agora é a sua vez.', 'medio', 'Fusão para o palco do jogo da aula 7.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', None, 'fusao'),
@@ -249,7 +253,7 @@ CLIPES = {
   objetos=['cobrinha-rosa', 'cobrinha-azul', 'linha-de-partida', 'analogia-largada'],
   linhas=[
    L('A Debinha e o Dedé fizeram cobrinhas de massinha.', 'conjunto', 'Os dois à mesa, de avental, com as cobrinhas de massinha.', 'h:apresentar/curiosa b:sentado d:sentado', 'mesa', 'situar', 'aparecer', 'cena'),
-   L('A da Debinha parece mais comprida.', 'superior', 'Vista de cima: a cobrinha rosa da Debinha começa mais à direita que a azul do Dedé e parece passar dela.', 'h:apontar-d/duvida', 'cobrinhas', 'apresentar o caso', 'aparecer', 'cobrinhas', None, 'corte'),
+   L('A minha é a mais comprida!', 'superior', 'Debinha fala. Vista de cima: a cobrinha rosa dela começa mais à direita que a azul do Dedé e parece passar dela.', 'b:falando/satisfeita', 'cobrinhas', 'apresentar o caso', 'aparecer', 'cobrinhas', None, 'corte'),
    L('Mas será que é mesmo?', 'superior', 'Nada se mexe. **pausa de 3 s**', 'h:escuta/duvida', 'tudo', 'prever', 'nenhum', 'cobrinhas', 3),
    L('a cobrinha dela começa mais para a frente', 'superior', 'Os dois começos ganham uma marca, em lugares diferentes.', 'h:apontar-d/atencao', 'cobrinhas', 'mostrar o problema', 'contorno', 'comecos'),
    L('É como numa corrida', 'proximo', 'Desenho de 2 a 3 s: Dedé e Debinha lado a lado na linha de largada.', 'h:repouso/satisfeita', 'nada da cena principal', 'analogia', 'analogia', 'quadro-analogia', None, 'corte'),
@@ -293,7 +297,8 @@ CLIPES = {
   elenco=['helena', 'dede-crianca'], cenario='jardim', figurino={'dede-crianca': 'dede-sair'},
   objetos=['casulo', 'borboleta', 'fileira-de-dias', 'adesivo-casulo', 'adesivo-borboleta', 'risquinho', 'figura-plantar', 'figura-regar', 'figura-broto'],
   linhas=[
-   L('o Dedé achou um casulo no dia um e marcou no calendário', 'conjunto', 'Dedé no jardim olhando o casulo; ao lado, uma fileira de dias desenhados como quadradinhos com figuras (sol, nuvem), o dia um com o adesivo de casulo.', 'h:apresentar/curiosa d:apontar-d', 'jardim', 'situar', 'aparecer', 'fileira-de-dias'),
+   L('Olha, eu achei um casulo!', 'conjunto', 'Dedé no jardim, olhando o casulo; ele fala.', 'h:escuta/satisfeita d:falando/descoberta', 'jardim', 'dar voz à descoberta', 'aparecer', 'casulo'),
+   L('Isso foi no dia um, e ele marcou no calendário.', 'conjunto', 'Ao lado, uma fileira de dias desenhados como quadradinhos com figuras (sol, nuvem), o dia um com o adesivo de casulo.', 'h:apresentar/curiosa d:apontar-d', 'jardim', 'situar', 'aparecer', 'fileira-de-dias'),
    L('A borboleta saiu no dia três.', 'detalhe', 'A borboleta sai do casulo; o dia três ganha o adesivo de borboleta.', 'h:apontar-d/descoberta d:surpresa', 'fileira', 'apresentar o caso', 'aparecer', 'dia-tres'),
    L('Quantos dias passaram?', 'detalhe', 'Os dois adesivos, parados. **pausa de 3 s**', 'h:escuta/curiosa d:pensar', 'tudo', 'prever', 'nenhum', 'fileira-de-dias', 3),
    L('o dia do começo ainda não passou', 'detalhe', 'O dia um fica cinza.', 'h:apontar-d/atencao', 'fileira', 'nomear a ideia', 'troca-estado', 'dia-um'),
@@ -312,7 +317,7 @@ CLIPES = {
   linhas=[
    L('A Debinha está brincando de adivinha com o Dedé.', 'conjunto', 'Os dois à mesa; Debinha com a mão no queixo, Dedé esperando.', 'h:apresentar/curiosa b:pensar d:sentado', 'mesa', 'situar', 'aparecer', 'cena'),
    L('Na mesa tem um dado, uma bola e um livro.', 'detalhe', 'O dado, a bola e o livro em fila, aparecendo quando nomeados.', 'h:apontar-d/atencao', 'fila', 'apresentar as opções', 'aparecer', 'fila'),
-   L('Ela pensou num deles e deu uma pista: é redondo.', 'detalhe', 'Um cartão com o desenho de um círculo aparece acima da fila.', 'h:apresentar/atencao b:apontar-d', 'fila', 'apresentar a pista', 'aparecer', 'cartao'),
+   L('É uma coisa redonda!', 'detalhe', 'Debinha fala; um cartão com o desenho de um círculo aparece acima da fila.', 'b:falando/satisfeita', 'fila', 'apresentar a pista', 'aparecer', 'cartao'),
    L('Qual pode ser?', 'detalhe', 'Fila parada. **pausa de 3 s**', 'h:escuta/curiosa d:pensar', 'tudo', 'prever', 'nenhum', 'fila', 3),
    L('O dado tem cantos, não é redondo.', 'detalhe', 'O dado é comparado com o cartão (os cantos piscam) e fica apagado; depois o livro.', 'h:apontar-d/atencao', 'bola e cartão', 'conferir cada uma', 'troca-estado', 'dado-e-livro'),
    L('A bola é redonda: combina com a pista!', 'detalhe', 'A bola ganha contorno.', 'h:apresentar/satisfeita d:comemorar', 'tudo', 'mostrar o resultado', 'contorno', 'bola'),
@@ -357,7 +362,8 @@ CLIPES = {
   objetos=['saco-em-corte', 'bola-lisa', 'caixa-em-corte', 'carrinho-de-brinquedo', 'sacola-do-jogo', 'estrela', 'cesto-pode', 'cesto-nao-pode'],
   linhas=[
    L('Agora o Dedé guardou só bolas num saco.', 'conjunto', 'O saco em corte mostra só bolas.', 'h:apresentar/curiosa d:sentado', 'saco', 'situar', 'aparecer', 'saco'),
-   L('o que vai sair?', 'detalhe', 'A mão do Dedé parada na boca do saco. **pausa de 3 s**', 'h:escuta/curiosa d:olhos-fechados', 'tudo', 'prever', 'nenhum', 'saco', 3),
+   L('Eu vou pegar uma coisa sem olhar!', 'conjunto', 'Dedé fala e fecha os olhos.', 'h:escuta/satisfeita d:falando/satisfeita', 'saco', 'preparar a pergunta', 'nenhum', 'cena'),
+   L('O que vai sair?', 'detalhe', 'A mão do Dedé parada na boca do saco. **pausa de 3 s**', 'h:escuta/curiosa d:olhos-fechados', 'tudo', 'prever', 'nenhum', 'saco', 3),
    L('Uma bola, com certeza, porque só tem bola.', 'detalhe', 'Sai uma bola.', 'h:apresentar/descoberta d:comemorar', 'saco', 'mostrar o resultado', 'mover', 'bola'),
    L('Quando só tem um tipo, vai sair esse tipo, com certeza.', 'medio', 'Saco parado.', 'h:apresentar/satisfeita', 'tudo', 'nomear a ideia', 'nenhum', 'saco'),
    L('Mas na caixa misturada', 'comparacao', 'Lado a lado: o saco só com bolas e a caixa misturada da parte anterior, no mesmo tamanho.', 'h:apontar-e/atencao', 'os dois recipientes', 'comparar', 'comparar', 'saco-e-caixa'),
@@ -375,8 +381,8 @@ CLIPES = {
   linhas=[
    L('O Dedé enfileirou os carrinhos bem separados, numa fila comprida.', 'conjunto', 'Dedé e Debinha no tapete; a fila de carrinhos, comprida, em cima.', 'h:apresentar/curiosa d:sentado b:sentado', 'tapete', 'situar', 'aparecer', 'fila-de-carrinhos'),
    L('A Debinha deixou as bonecas juntinhas.', 'conjunto', 'As quatro bonecas juntinhas embaixo.', 'h:apontar-d/atencao', 'carrinhos', 'situar', 'aparecer', 'bonecas'),
-   L('E o Dedé achou que tinha mais carrinhos do que bonecas.', 'conjunto', 'Dedé abre os braços, orgulhoso; Debinha cruza os braços.', 'h:repouso/curiosa d:maos-ao-alto b:pensar', 'filas', 'apresentar o conflito', 'nenhum', 'criancas'),
-   L('Será?', 'conjunto', 'Tudo parado. **pausa de 3 s**', 'h:escuta/duvida', 'tudo', 'prever', 'nenhum', 'cena', 3),
+   L('Olha, tem mais carrinhos!', 'conjunto', 'Dedé fala com os braços abertos, orgulhoso; Debinha cruza os braços.', 'h:escuta/curiosa d:falando/satisfeita b:pensar', 'filas', 'apresentar o conflito', 'nenhum', 'criancas'),
+   L('Será, Dedé?', 'conjunto', 'Tudo parado. **pausa de 3 s**', 'h:escuta/duvida', 'tudo', 'prever', 'nenhum', 'cena', 3),
    L('Um par, dois pares, três pares, quatro pares.', 'detalhe', 'Uma linha liga cada carrinho a uma boneca quando o número é falado.', 'h:contar-dedos/atencao', 'pares já ligados', 'fazer pares', 'contar', 'pares'),
    L('Nenhum ficou sem par.', 'detalhe', 'As quatro linhas paradas.', 'h:apresentar/descoberta d:surpresa b:comemorar', 'tudo', 'mostrar o resultado', 'nenhum', 'pares'),
    L('Fila comprida não quer dizer mais.', 'comparacao', 'As duas filas como estão, sem mexer nas posições, com os pares ligados.', 'h:apresentar/satisfeita', 'tudo', 'nomear a ideia', 'comparar', 'filas'),
@@ -416,7 +422,7 @@ ALINHAMENTO = {
  12: (['EI03EO04', 'EF01MA03'], 'conferir e mostrar como descobriu'),
 }
 
-POSES = ['repouso', 'apontar-e', 'apontar-d', 'apresentar', 'palma', 'maos-ao-alto', 'escuta', 'pensar', 'contar-dedos', 'surpresa', 'comemorar', 'sentado', 'agachado', 'olhos-fechados']
+POSES = ['repouso', 'apontar-e', 'apontar-d', 'apresentar', 'palma', 'maos-ao-alto', 'escuta', 'pensar', 'contar-dedos', 'surpresa', 'comemorar', 'sentado', 'agachado', 'olhos-fechados', 'falando']  # falando: só de Dedé e Debinha, com a frase inteira como âncora
 POSES_ZAPPY = ['saudacao', 'pensando', 'celebrando', 'dormindo', 'alivio', 'falando']  # arte oficial, sem redesenho
 EXPRESSOES = ['neutra', 'curiosa', 'duvida', 'descoberta', 'atencao', 'satisfeita']
 PLANOS = ['conjunto', 'medio', 'proximo', 'detalhe', 'comparacao', 'superior']
@@ -513,7 +519,8 @@ def montar():
         arquivos[f'aula-{a["numero"]:02d}.storyboard.md'] = '\n'.join(md).rstrip() + '\n'
     cenas = dict(curso='matematica-olimpica-faisca', versao=1, linguagem='descobrir-fazendo', fonteDaFala='curso-editorial.json', clipes=clipes)
     arquivos['cenas.json'] = json.dumps(cenas, ensure_ascii=False, indent=2) + '\n'
-    arquivos['../vozes/zappy-videos.elevenlabs.txt'] = lote_de_voz(clipes)
+    for arquivo, texto in lotes(clipes).items():
+        arquivos['../vozes/' + arquivo] = texto
     return arquivos
 
 

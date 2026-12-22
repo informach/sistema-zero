@@ -96,3 +96,4 @@ O Zappy entrou em nove clipes, um por aula. Na 1.2 ele não é citado, porque a 
 - **Faça você.** Os pedidos ficaram mais curtos, uma ação por vez, e a tela foi ajustada para o tablet deitado, com a dica e o recomeço ao lado do jogo.
 - **"Ouvir a história" saiu da tela.** Era a fala inteira do vídeo em texto, atrás de um segundo toque, ao lado do Ouvir do Zappy. O Rever agora fala o resumo num toque só, e o vídeo continua na parte anterior.
 - **Desenhos.** Caixa, álbum, guarda-chuva, casa e piquenique foram redesenhados, o ventilador ganhou suporte, e a primeira parte certa mostra o avanço no balão do Zappy.
+- **Debinha e Dedé.** Uma frase curta com a própria voz em cinco clipes. A lista está em [ALINHAMENTO.md](../../ALINHAMENTO.md).

@@ -25,7 +25,7 @@ CURSO = PASTA.parent
 sys.path.insert(0, str(PASTA))
 sys.path.insert(0, str(PASTA.parents[4] / 'docs/propostas/aulas-animadas-2026-12-21'))
 import storyboards  # noqa: E402
-from zappy_no_video import conferir_zappy  # noqa: E402
+from zappy_no_video import conferir_criancas, conferir_zappy  # noqa: E402
 
 erros = []
 
@@ -126,7 +126,7 @@ def main():
         if not c.get('terminaEm'):
             erro(f'{chave}: sem terminaEm')
         # 7. vocabulário
-        for problema in conferir_zappy(c, sem_tags(fala)):
+        for problema in conferir_zappy(c, sem_tags(fala)) + conferir_criancas(c, sem_tags(fala)):
             erro(f'{chave}: {problema}')
         for e in c['elenco']:
             if e not in storyboards.ELENCO:

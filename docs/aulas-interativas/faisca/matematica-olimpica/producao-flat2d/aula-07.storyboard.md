@@ -30,17 +30,20 @@ Duração estimada: 45 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-7-exemplo · Girar para caber
 
-Duração estimada: 38 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `quarto-do-dede` · Figurino: Dedé criança `dede-pijama`
+Duração estimada: 39 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `quarto-do-dede` · Figurino: Dedé criança `dede-pijama`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Sobrou um lugar comprido em pé” | superior | O lugar vazio, alto e estreito, pulsa; a última peça espera deitada ao lado. | Helena `apontar-d` (atencao) | peças encaixadas | situar |
 | 2 | “Ela cabe assim?” | superior | A peça deitada sobre o lugar, sobrando para fora. **pausa de 3 s** | Helena `escuta` (duvida); Dedé `pensar` | tudo | prever |
-| 3 | “Então o Dedé gira a peça e testa de novo.” | superior | A peça gira um quarto de volta em torno do próprio centro. | Helena `apresentar` (atencao); Dedé `agachado` | o resto do tapete | mostrar a estratégia |
-| 4 | “Em pé, ela encaixa certinho!” | superior | A peça desce no lugar. | Helena `apresentar` (satisfeita); Dedé `comemorar` | tapete | mostrar o resultado |
-| 5 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 7. | Helena `apresentar` (curiosa) | palco | ponte |
-| 6 | “Tem um quadrado tracejado e duas peças.” | superior | A grade do jogo com o quadrado tracejado e as duas peças fora dele. | Helena `apontar-d` (atencao) | grade | apresentar o caso |
-| 7 | “Será que as duas cobrem o quadrado, sem buraco?” | superior | As peças não se mexem. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 3 | “Ih, não coube!” | superior | Dedé fala; a peça volta para o lado do lugar. | Dedé `falando` (duvida) | o resto do tapete | reagir ao teste |
+| 4 | “Então o Dedé gira a peça e testa de novo.” | superior | A peça gira um quarto de volta em torno do próprio centro. | Helena `apresentar` (atencao); Dedé `agachado` | o resto do tapete | mostrar a estratégia |
+| 5 | “Em pé, ela encaixa certinho!” | superior | A peça desce no lugar. | Helena `apresentar` (satisfeita); Dedé `comemorar` | tapete | mostrar o resultado |
+| 6 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 7. | Helena `apresentar` (curiosa) | palco | ponte |
+| 7 | “Tem um quadrado tracejado e duas peças.” | superior | A grade do jogo com o quadrado tracejado e as duas peças fora dele. | Helena `apontar-d` (atencao) | grade | apresentar o caso |
+| 8 | “Será que as duas cobrem o quadrado, sem buraco?” | superior | As peças não se mexem. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+
+**Voz do Dedé:** “Ih, não coube!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** o quadrado tracejado vazio e as duas peças fora dele.
 

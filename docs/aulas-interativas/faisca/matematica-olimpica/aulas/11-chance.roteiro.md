@@ -6,7 +6,7 @@
 
 **Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-11.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; toda criança ilustrada é um dos dois. O Zappy entra só nos clipes que o storyboard indica, com uma dúvida curta dita com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena e, nos clipes que o storyboard indica, dizem uma frase curta com a própria voz; toda criança ilustrada é um dos dois. O Zappy entra só nos clipes que o storyboard indica, com uma dúvida curta dita com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.
 
 **Pausas:** cada `[short pause]` depois de uma pergunta ou de um pedido de gesto é a vez da criança. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
@@ -40,12 +40,12 @@
 
 **Clipe:** `video-11-exemplo`
 
-**Na tela:** No "guardou só bolas num saco", o saco em corte mostra só bolas. No "o que vai sair?", pausa com a mão do Dedé parada na boca do saco. No "Uma bola, com certeza", sai uma bola. No "Mas na caixa misturada", comparação: o saco só com bolas e a caixa misturada, lado a lado. No "A sacola tem três estrelas.", troca para o visual do jogo: a sacola com três estrelas e os dois cestos vazios. No "O que pode sair dela, e o que não pode?", pausa final; nenhum cartão vai para os cestos.
+**Na tela:** No "guardou só bolas num saco", o saco em corte mostra só bolas. No "Eu vou pegar uma coisa sem olhar!", o Dedé fala e fecha os olhos. No "O que vai sair?", pausa com a mão do Dedé parada na boca do saco. No "Uma bola, com certeza", sai uma bola. No "Mas na caixa misturada", comparação: o saco só com bolas e a caixa misturada, lado a lado. No "A sacola tem três estrelas.", troca para o visual do jogo: a sacola com três estrelas e os dois cestos vazios. No "O que pode sair dela, e o que não pode?", pausa final; nenhum cartão vai para os cestos.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Agora o Dedé guardou só bolas num saco. [curious] Se ele pegar um brinquedo sem olhar, o que vai sair? [short pause] [engaging, energetic, conversational voice] Uma bola, com certeza, porque só tem bola. Quando só tem um tipo, vai sair esse tipo, com certeza. Mas na caixa misturada, a bola pode sair e pode não sair: é um talvez. [upbeat, encouraging voice] Agora é a sua vez. A sacola tem três estrelas. O que pode sair dela, e o que não pode? [short pause] Para descobrir, toque em Próxima parte.
+[engaging, energetic, conversational voice] Agora o Dedé guardou só bolas num saco. [pleased, lively voice] Eu vou pegar uma coisa sem olhar! [curious] O que vai sair? [short pause] [engaging, energetic, conversational voice] Uma bola, com certeza, porque só tem bola. Quando só tem um tipo, vai sair esse tipo, com certeza. Mas na caixa misturada, a bola pode sair e pode não sair: é um talvez. [upbeat, encouraging voice] Agora é a sua vez. A sacola tem três estrelas. O que pode sair dela, e o que não pode? [short pause] Para descobrir, toque em Próxima parte.
 ```
 
 ## Faça você

@@ -251,11 +251,11 @@ export function inspect(e: Entry, r: Recipe) {
       throw Error('Locutor convidado ausente ou inválido')
   for (const v of e.c.eventos)
     if (
-      v.alvo === 'zappy' &&
       v.pose === 'falando' &&
-      !r.dialogos.some((d) => d.ator === 'zappy' && d.fala === v.ancora)
+      v.alvo !== e.c.locutor &&
+      !r.dialogos.some((d) => d.ator === v.alvo && d.fala === v.ancora)
     )
-      throw Error('Falta a fala do Zappy em dialogos: ' + v.ancora)
+      throw Error(`Falta a fala de ${v.alvo} em dialogos: ${v.ancora}`)
   if (r.camera.some((c) => !names.includes(c.alvo))) throw Error('Alvo da câmera ausente')
   const assets = Object.fromEntries(
     [

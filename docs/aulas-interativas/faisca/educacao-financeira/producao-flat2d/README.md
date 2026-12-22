@@ -1,6 +1,6 @@
 # Educação financeira · Faísca · produção em flat 2D
 
-Doze clipes em seis aulas, animados no EdiSVG e montados no EdiAula, seguindo o contrato de [STORYBOARD-EDISVG.md](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). Duração estimada pela fala: 677 s no total, de 48 a 80 s por clipe (o de 80 s traz a apresentação do curso), já com 3 a 8 s de pausas de participação em cada um.
+Doze clipes em seis aulas, animados no EdiSVG e montados no EdiAula, seguindo o contrato de [STORYBOARD-EDISVG.md](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). Duração estimada pela fala: 676 s no total, de 48 a 80 s por clipe (o de 80 s traz a apresentação do curso), já com 3 a 8 s de pausas de participação em cada um.
 
 | Arquivo | Para que serve |
 | --- | --- |
@@ -18,9 +18,11 @@ A família vem do acervo canônico ([`art/aulas/flat-2d/prototipos.json`](../../
 | Personagem | ID | Figurino neste curso | Papel nas cenas |
 | --- | --- | --- | --- |
 | Helena | `helena` | Professora: figurino de professora do acervo, definido em `art/aulas/flat-2d` (chave `helena`). | Voz de todas as aulas. Entra no começo de cada clipe, sai quando a cena precisa da tela inteira e volta para a pergunta e o convite. Nas pausas fica em `escuta`, com a boca em repouso. |
-| Debinha criança | `debinha-crianca` | Vestido rosa de gola clara, legging, sapatilha rosa e óculos magenta, como no acervo. Na barraca de limonada, segura a jarra. | Protagonista das histórias: paga, escolhe, guarda, empresta, ganha o cartão. Sem voz própria. |
+| Debinha criança | `debinha-crianca` | Vestido rosa de gola clara, legging, sapatilha rosa e óculos magenta, como no acervo. Na barraca de limonada, segura a jarra. | Protagonista das histórias: paga, escolhe, guarda, empresta, ganha o cartão. Fala uma frase curta em 2.2, 4.2 e 5.2. |
 | Dedé criança | `dede-crianca` | Camiseta azul-marinho com estrela, calça escura, tênis vermelho e óculos pretos, como no acervo. Figurinos de cena: meio avental amarelo-claro de vendedor na barraca de limonada (aula 6, a estrela da camiseta continua à vista) e bolsos da calça virados para fora quando está sem fichas (aula 5). | Brinca no quintal, pede emprestado, devolve, vende limonada, quer comprar o cartão. Sem voz própria. |
 | Figurantes | `figurante-pipoqueiro`, `figurantes-fila`, `figurantes-feira` | Adultos e crianças de fundo no mesmo traço, sem rosto detalhado: pipoqueiro de boné e avental, fila de clientes, feirante e cliente com sacola. Não são da família. | Só ambientam; nunca recebem destaque nem gesto que concorra com o conteúdo. |
+
+A Debinha diz uma frase curta com a própria voz em três clipes: 2.2, 4.2 e 5.2 ([debinha-videos.elevenlabs.txt](../vozes/debinha-videos.elevenlabs.txt)). O Dedé atua sem falar neste curso.
 
 O Zappy entra em sete clipes (dois na aula 1 e um em cada uma das outras), com uma dúvida curta ou um engano que a criança desfaz. Ele fala com a própria voz ([zappy-videos.elevenlabs.txt](../vozes/zappy-videos.elevenlabs.txt)), e a Helena responde pelo nome (arte oficial; regras em `zappy_no_video.py`). Ele fica longe das fichas e nunca dá a resposta. Na página, continua orientando o Faça você. O alinhamento com a BNCC e a OLITEF está em [ALINHAMENTO.md](../../ALINHAMENTO.md).
 

@@ -8,16 +8,19 @@ Fala completa e Na tela: [roteiro da aula](../aulas/05-formas.roteiro.md). As â
 
 ## Clipe video-5-ideia · Contar os lados com o dedo
 
-Duração estimada: 37 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `mesa-da-cozinha` · Figurino: Dedé criança `dede-casa`
+Duração estimada: 39 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `mesa-da-cozinha` · Figurino: Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “O Dedé recortou um quadrado de papel para fazer uma pipa.” | conjunto | Dedé à mesa com a tesoura sem ponta e o quadrado de papel. | Helena `apresentar` (curiosa); Dedé `sentado` | mesa | situar |
-| 2 | “Como a gente sabe que é um quadrado?” | detalhe | O quadrado grande no centro, parado. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar` | tudo | prever |
-| 3 | “Um, dois, três, quatro lados” | detalhe | O dedo de Helena percorre a borda; cada lado acende com o numeral quando o número é falado. | Helena `apontar-d` (atencao) | lados já contados | contar os lados |
-| 4 | “E quatro cantos.” | detalhe | Os quatro cantos ganham um ponto. | Helena `apontar-d` (descoberta) | lados acesos | contar os cantos |
-| 5 | “a gente conta os lados e os cantos, passando o dedo.” | medio | Quadrado com lados e cantos marcados. | Helena `apresentar` (satisfeita) | quadrado | nomear a ideia |
-| 6 | “Passe o dedo no ar junto comigo” | medio | Helena faz o contorno no ar; os lados do quadrado acendem de novo no ritmo. **pausa de 3 s** | Helena `apontar-d` (atencao) | quadrado | passar a vez |
+| 1 | “O Dedé recortou um quadrado de papel.” | conjunto | Dedé à mesa com a tesoura sem ponta e o quadrado de papel. | Helena `apresentar` (curiosa); Dedé `sentado` | mesa | situar |
+| 2 | “Eu vou fazer uma pipa!” | conjunto | Dedé fala e mostra o papel. | Helena `escuta` (satisfeita); Dedé `falando` (satisfeita) | mesa | mostrar o que ele quer |
+| 3 | “Como a gente sabe que esse papel é um quadrado?” | detalhe | O quadrado grande no centro, parado. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar` | tudo | prever |
+| 4 | “Um, dois, três, quatro lados” | detalhe | O dedo de Helena percorre a borda; cada lado acende com o numeral quando o número é falado. | Helena `apontar-d` (atencao) | lados já contados | contar os lados |
+| 5 | “E quatro cantos.” | detalhe | Os quatro cantos ganham um ponto. | Helena `apontar-d` (descoberta) | lados acesos | contar os cantos |
+| 6 | “a gente conta os lados e os cantos, passando o dedo.” | medio | Quadrado com lados e cantos marcados. | Helena `apresentar` (satisfeita) | quadrado | nomear a ideia |
+| 7 | “Passe o dedo no ar junto comigo” | medio | Helena faz o contorno no ar; os lados do quadrado acendem de novo no ritmo. **pausa de 3 s** | Helena `apontar-d` (atencao) | quadrado | passar a vez |
+
+**Voz do Dedé:** “Eu vou fazer uma pipa!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** o quadrado com os quatro lados acesos, enquanto a criança desenha no ar.
 

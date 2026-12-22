@@ -13,7 +13,7 @@ Duração estimada: 44 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “A Debinha e o Dedé fizeram cobrinhas de massinha.” | conjunto | Os dois à mesa, de avental, com as cobrinhas de massinha. | Helena `apresentar` (curiosa); Debinha `sentado`; Dedé `sentado` | mesa | situar |
-| 2 | “A da Debinha parece mais comprida.” | superior (corte) | Vista de cima: a cobrinha rosa da Debinha começa mais à direita que a azul do Dedé e parece passar dela. | Helena `apontar-d` (duvida) | cobrinhas | apresentar o caso |
+| 2 | “A minha é a mais comprida!” | superior (corte) | Debinha fala. Vista de cima: a cobrinha rosa dela começa mais à direita que a azul do Dedé e parece passar dela. | Debinha `falando` (satisfeita) | cobrinhas | apresentar o caso |
 | 3 | “Mas será que é mesmo?” | superior | Nada se mexe. **pausa de 3 s** | Helena `escuta` (duvida) | tudo | prever |
 | 4 | “a cobrinha dela começa mais para a frente” | superior | Os dois começos ganham uma marca, em lugares diferentes. | Helena `apontar-d` (atencao) | cobrinhas | mostrar o problema |
 | 5 | “É como numa corrida” | proximo (corte) | Desenho de 2 a 3 s: Dedé e Debinha lado a lado na linha de largada. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
@@ -21,6 +21,8 @@ Duração estimada: 44 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 | 7 | “Olha só: agora a do Dedé vai mais longe.” | superior | A ponta da cobrinha azul ganha contorno. | Helena `apontar-d` (descoberta); Debinha `surpresa`; Dedé `comemorar` | cobrinhas | mostrar o resultado |
 | 8 | “Para comparar, as duas começam na mesma linha.” | superior | Cobrinhas alinhadas, paradas. | Helena `apresentar` (satisfeita) | tudo | nomear a ideia |
 | 9 | “Aponte para a cobrinha mais comprida.” | superior | Tudo parado. **pausa de 3 s** | Helena `escuta` (atencao) | tudo | passar a vez |
+
+**Voz da Debinha:** “A minha é a mais comprida!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Último quadro:** as duas cobrinhas alinhadas na beirada da mesa.
 

@@ -36,7 +36,7 @@ TAGS = {
 }
 erros: list[str] = []
 sys.path.insert(0, str(AQUI.parents[4] / 'docs/propostas/aulas-animadas-2026-12-21'))
-from zappy_no_video import conferir_zappy, falas_do_zappy, lote_de_voz  # noqa: E402
+from zappy_no_video import conferir_criancas, conferir_zappy, falas_do_elenco, lotes  # noqa: E402
 
 
 def falha(msg: str) -> None:
@@ -94,15 +94,16 @@ for c, b in zip(clipes, blocos):
 
 # Manifestos e Zappy.
 cenas = json.loads((AQUI / 'cenas.json').read_text(encoding='utf-8'))
-falas_zappy = {x['clipe']: falas_do_zappy(x['eventos']) for x in cenas['clipes']}
-if (CURSO / 'vozes' / 'zappy-videos.elevenlabs.txt').read_text(encoding='utf-8') != lote_de_voz(cenas['clipes']):
-    falha('voz: zappy-videos.elevenlabs.txt difere das falas do Zappy no cenas.json')
+falas_do_clipe = {x['clipe']: [f for _, f in falas_do_elenco(x['eventos'])] for x in cenas['clipes']}
+for arquivo, texto in lotes(cenas['clipes']).items():
+    if (CURSO / 'vozes' / arquivo).read_text(encoding='utf-8') != texto:
+        falha(f'voz: {arquivo} difere das falas do cenas.json')
 
 
 def historia(cid: str, fala: str) -> str:
-    """Na página, a fala do Zappy vai entre aspas."""
+    """Na página, a fala do Zappy, do Dedé e da Debinha vai entre aspas."""
     texto = limpa(fala)
-    for f in falas_zappy.get(cid, []):
+    for f in falas_do_clipe.get(cid, []):
         texto = texto.replace(f, f'“{f}”')
     return (texto).split('Vamos começar? ', 1)[-1]
 
@@ -155,7 +156,7 @@ for x in cenas['clipes']:
         falha(f"cenas.json {x['clipe']}: falta terminaEm")
     if 'helena' not in x['elenco']:
         falha(f"cenas.json {x['clipe']}: elenco precisa de Helena")
-    for erro in conferir_zappy(x, fala):
+    for erro in conferir_zappy(x, fala) + conferir_criancas(x, fala):
         falha(f"cenas.json {x['clipe']}: {erro}")
     if x['aula'] != int(x['clipe'][19:21]):
         falha(f"cenas.json {x['clipe']}: aula errada")
