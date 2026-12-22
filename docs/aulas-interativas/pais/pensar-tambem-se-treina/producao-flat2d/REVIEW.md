@@ -40,3 +40,7 @@ Review do curso inteiro e das oito aulas (22 vídeos, leitura, fichas, apostila 
 ## Produção
 
 Os storyboards, o `cenas.json` e o Na tela dos roteiros saem do [gerador](gerador/); as vozes do Zappy, da Debinha e do Dedé estão em [vozes/](../vozes/). O que ainda falta desenhar e como montar estão no [README](README.md).
+
+## Conferência do Mural (22/12/2026)
+
+A fala da aula 5 ("na idade dela um responsável precisa avaliar o pedido") confere com o código: a Debinha tem 8 anos, está na faixa Explorador pela idade, e só essa faixa passa pelo pedido ao responsável antes de mostrar uma criação do Estúdio no Mural dos Criadores (`packages/member-shell/src/server/mural-pedido-gate.ts`, `packages/core/src/mural/pedidos.ts`; o responsável decide no Família). As outras faixas publicam direto; o mural da escola e a oficina ao vivo têm regras próprias.
