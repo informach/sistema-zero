@@ -14,6 +14,15 @@ import type { CenaIcon } from '../cena-art/icons'
 import type { PensaBoardDocument } from './board'
 import { PensaBoardImageSchema } from './board-image'
 
+export {
+  FAISCA_DESCRIBED_ACTOR_ART,
+  FAISCA_SKETCH_INK,
+  FAISCA_SKETCH_SPRITE_SIZE,
+  faiscaSketchPaths,
+  faiscaSketchSprite,
+  strokePath,
+} from './faisca-sketch'
+
 /** As gavetas da Cena Viva na Faísca: a mesma cor do bloco no Estúdio. */
 export const FAISCA_DRAWERS = {
   mover: { name: 'Mover', colour: '#2f6fe0' },
@@ -230,7 +239,7 @@ export interface PensaFaiscaStoryStep {
   figura: string | null
 }
 
-/** A ideia como o Estúdio a recebe: figuras, imagens do quadro e ações, sem os balões. */
+/** Figuras, traços do personagem, imagens e ações. O texto dos balões fica no quadro. */
 export interface PensaFaiscaStory {
   titulo: string
   /** A figura de Quem? (`pronta:<id>` na Cena Viva), ou `null`. */
@@ -239,8 +248,12 @@ export interface PensaFaiscaStory {
   onde: string | null
   /** Cópias do quadro. Não dependem de acesso à biblioteca de outro perfil. */
   imagens?: Partial<Record<'quem' | 'onde', string>>
-  /** Lugares com rascunho no quadro, para a faixa explicar o uso da figura padrão no jogo. */
-  rascunhos?: ('quem' | 'onde')[]
+  /** Traços editáveis do personagem, sem a folha branca do quadro. */
+  tracosQuem?: PensaBoardDocument['nodes'][number]['strokes']
+  /** O personagem foi contado no balão. O texto da criança fica no quadro. */
+  quemContado?: true
+  /** O rascunho de cenário fica no quadro. */
+  rascunhoOnde?: true
   /** Referência local de Quem. A imagem do quadro é a referência visual para conferir a origem. */
   personagemPintaId?: string
   passos: PensaFaiscaStoryStep[]
@@ -318,13 +331,16 @@ export function readPensaFaiscaStory(doc: PensaBoardDocument): PensaFaiscaStory 
   const slotOf = faiscaSlotGroups(doc)
   if (!slotOf) return null
   const imagens: NonNullable<PensaFaiscaStory['imagens']> = {}
-  const rascunhos: NonNullable<PensaFaiscaStory['rascunhos']> = []
+  let tracosQuem: PensaFaiscaStory['tracosQuem']
+  let quemContado = false
+  let rascunhoOnde = false
   let personagemPintaId: string | null = null
   const items = new Map<string, { figura: string | null; acao: string | null }>()
   for (const node of doc.nodes) {
     const slot = node.kind === 'group' || !node.groupId ? undefined : slotOf.get(node.groupId)
     if (!slot || items.has(slot)) continue
-    if (node.kind === 'drawing' && (slot === 'quem' || slot === 'onde')) rascunhos.push(slot)
+    if (node.kind === 'drawing' && slot === 'quem' && node.strokes.length) tracosQuem = node.strokes
+    if (node.kind === 'drawing' && slot === 'onde') rascunhoOnde = true
     if (node.kind === 'image' && (slot === 'quem' || slot === 'onde')) {
       const image = PensaBoardImageSchema.safeParse(node.image)
       if (image.success) {
@@ -334,8 +350,10 @@ export function readPensaFaiscaStory(doc: PensaBoardDocument): PensaFaiscaStory 
       }
     }
     const acao = node.kind === 'text' ? labelAfter(node.labels, ACTION) : null
+    const figura = node.kind === 'text' ? labelAfter(node.labels, FIGURE) : null
+    if (slot === 'quem' && node.kind === 'text' && !figura && node.text.trim()) quemContado = true
     items.set(slot, {
-      figura: node.kind === 'text' ? labelAfter(node.labels, FIGURE) : null,
+      figura,
       acao: acao && faiscaAction(acao) ? acao : null,
     })
   }
@@ -343,7 +361,9 @@ export function readPensaFaiscaStory(doc: PensaBoardDocument): PensaFaiscaStory 
     titulo: doc.title,
     ...(personagemPintaId ? { personagemPintaId } : {}),
     ...(imagens.quem || imagens.onde ? { imagens } : {}),
-    ...(rascunhos.length ? { rascunhos } : {}),
+    ...(tracosQuem ? { tracosQuem } : {}),
+    ...(quemContado ? { quemContado: true } : {}),
+    ...(rascunhoOnde ? { rascunhoOnde: true } : {}),
     quem: items.get('quem')?.figura ?? null,
     onde: items.get('onde')?.figura ?? null,
     passos: PENSA_FAISCA_STEPS.map((lugar) => ({

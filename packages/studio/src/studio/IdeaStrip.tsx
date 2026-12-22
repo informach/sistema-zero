@@ -1,9 +1,13 @@
 import { cenaReadyArtById, svgDataUrl } from '@sistemazero/core/cena-art'
-import { CENA_DEFAULT_SCENE_ID, CENA_FALLBACK_ACTOR_ID } from '@sistemazero/core/cena-art/defaults'
+import { CENA_DEFAULT_SCENE_ID } from '@sistemazero/core/cena-art/defaults'
 import { CENA_ICONS } from '@sistemazero/core/cena-art/icons'
 import { faiscaFigureArticle, type PensaFaiscaStoryStep } from '@sistemazero/core/pensa/faisca'
-import { useId, useState } from 'react'
-import { pensaStoryActor, pensaStoryProgress } from '../official-extensions/cena-viva/pensaStory'
+import { useId, useMemo, useState } from 'react'
+import {
+  pensaStoryActor,
+  pensaStoryActorImage,
+  pensaStoryProgress,
+} from '../official-extensions/cena-viva/pensaStory'
 import { useProjectStore } from '../state/projectStore'
 import type { StudioPensaIdea } from './types'
 
@@ -37,11 +41,13 @@ function Figure({
   id,
   empty,
   image,
+  imageLabel = 'Meu desenho',
   sketch,
 }: {
   id: string | null
   empty: string
   image?: string | undefined
+  imageLabel?: string
   sketch?: boolean | undefined
 }) {
   const art = id ? cenaReadyArtById(id) : undefined
@@ -56,7 +62,7 @@ function Figure({
           ?
         </span>
       )}
-      <figcaption>{image ? 'Meu desenho' : art ? art.label : empty}</figcaption>
+      <figcaption>{image ? imageLabel : art ? art.label : empty}</figcaption>
       {sketch ? <span className="text-xs">Rascunho no Pensa</span> : null}
     </figure>
   )
@@ -143,9 +149,10 @@ function IdeaStripLoaded({
   }
   const mainId = useId()
   const [collapsed, setCollapsed] = useState(false)
-  const ir = useProjectStore((state) => state.project?.ir)
+  const project = useProjectStore((state) => state.project)
   const actor = pensaStoryActor(story)
-  const steps = pensaStoryProgress(ir, story)
+  const actorImage = useMemo(() => pensaStoryActorImage(story), [story])
+  const steps = pensaStoryProgress(project?.ir, story)
   const withAction = steps.filter((entry) => entry.action)
   const doneCount = withAction.filter((entry) => entry.done).length
   const title = story.titulo.trim() || 'Minha ideia'
@@ -159,10 +166,16 @@ function IdeaStripLoaded({
   // O personagem do palco: o Quem, ou o gato do começo quando o Quem ficou vazio.
   const actorId = actor.replace(/^pronta:/, '')
   const article = faiscaFigureArticle(actorId)
-  const actorName = story.imagens?.quem ? 'desenho' : (cenaReadyArtById(actorId)?.label ?? 'gato')
+  const actorName = actorImage
+    ? story.quemContado
+      ? 'personagem'
+      : 'desenho'
+    : (cenaReadyArtById(actorId)?.label ?? 'gato')
   const Who = `${capitalize(article)} ${actorName}`
-  const sketchActor = story.rascunhos?.includes('quem')
-  const sketchScene = story.rascunhos?.includes('onde')
+  const drawingOnlyInPlan =
+    story.tracosQuem?.length &&
+    project?.id === idea.projectId &&
+    !project.assets?.some((asset) => asset.kind === 'image' && asset.name === actor)
 
   return (
     <aside
@@ -208,16 +221,16 @@ function IdeaStripLoaded({
           <div className="sz-tool-mission-panel__body">
             <section className="sz-idea-stage" aria-label="O palco">
               <Figure
-                image={story.imagens?.quem}
-                id={sketchActor ? CENA_FALLBACK_ACTOR_ID : story.quem}
+                image={actorImage}
+                imageLabel={story.quemContado ? 'Meu personagem' : 'Meu desenho'}
+                id={story.quem}
                 empty="Quem?"
-                sketch={sketchActor}
               />
               <Figure
                 image={story.imagens?.onde}
-                id={sketchScene ? CENA_DEFAULT_SCENE_ID : story.onde}
+                id={story.rascunhoOnde ? CENA_DEFAULT_SCENE_ID : story.onde}
                 empty="Onde?"
-                sketch={sketchScene}
+                sketch={story.rascunhoOnde}
               />
             </section>
             <ol className="sz-idea-steps">
@@ -252,10 +265,16 @@ function IdeaStripLoaded({
                 )
               })}
             </ol>
-            <p className="sz-idea-hint">
-              Use os blocos {article === 'a' ? 'da' : 'do'} {actorName} para fazer cada passo. A
-              ideia é sua: pode mudar!
-            </p>
+            {drawingOnlyInPlan ? (
+              <p className="sz-idea-hint">
+                Seu desenho aparece no plano. O jogo abriu com os personagens que você guardou.
+              </p>
+            ) : (
+              <p className="sz-idea-hint">
+                Use os blocos {article === 'a' ? 'da' : 'do'} {actorName} para fazer cada passo. A
+                ideia é sua: pode mudar!
+              </p>
+            )}
           </div>
           {idea.onBack ? (
             <div className="sz-tool-mission-panel__foot">

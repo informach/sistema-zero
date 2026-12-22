@@ -102,7 +102,9 @@ export function FaiscaBoard({
   onDelete,
   versions,
   linked = false,
+  pintaApplied = false,
   onOpenStudio,
+  onOpenPinta,
   notices,
 }: {
   /** Os avisos do app (suporte, erro, recado): logo abaixo do cabeçalho. */
@@ -135,8 +137,11 @@ export function FaiscaBoard({
   }
   /** A ideia já tem projeto no Estúdio deste aparelho: "Abrir no Estúdio" vai direto. */
   linked?: boolean
+  /** A edição que acabou de chegar do Pinta ainda é a última do quadro. */
+  pintaApplied?: boolean
   /** Guarda o quadro e abre a ideia no Estúdio (só com o host que sabe). */
   onOpenStudio?: () => Promise<void>
+  onOpenPinta?: () => Promise<void>
 }) {
   const [selected, setSelected] = useState<FaiscaSlotId | null>(null)
   const [sheet, setSheet] = useState<Sheet>(null)
@@ -147,16 +152,28 @@ export function FaiscaBoard({
   const [naming, setNaming] = useState(false)
   const [history, setHistory] = useState(false)
   const [studio, setStudio] = useState<'idle' | 'opening' | keyof typeof ESTUDIO_FALHA>('idle')
+  const [pinta, setPinta] = useState<'idle' | 'opening' | 'failed'>('idle')
   const studioFailure = studio === 'idle' || studio === 'opening' ? null : ESTUDIO_FALHA[studio]
   const storyButton = useRef<HTMLButtonElement | null>(null)
   const studioButton = useRef<HTMLButtonElement | null>(null)
   const opener = useRef<HTMLElement | null>(null)
-  const locked = blocked || readOnly || studio === 'opening'
+  const locked = blocked || readOnly || studio === 'opening' || pinta === 'opening'
   const who = view.items.quem
   const next = faiscaNextSlot(view)
   const complete = next === null
   // Uma gravação falha trava a edição do quadro, mas a nova tentativa precisa poder concluí-la.
-  const canTryStudio = !readOnly && (complete || linked) && balloon === null && studio !== 'opening'
+  const canTryStudio =
+    !readOnly &&
+    (complete || linked) &&
+    balloon === null &&
+    studio !== 'opening' &&
+    pinta !== 'opening'
+  const canTryPinta =
+    !readOnly &&
+    Boolean(who?.strokes?.length) &&
+    balloon === null &&
+    studio !== 'opening' &&
+    pinta !== 'opening'
   const pintaDrawings = adapter.pintaDrawings
   const mascot = adapter.mascotImages
   const zappyTalk = mascot?.speaking ?? mascot?.happy
@@ -216,6 +233,17 @@ export function FaiscaBoard({
     }
   }
 
+  async function openPinta() {
+    if (!onOpenPinta || !canTryPinta) return
+    setPinta('opening')
+    try {
+      await onOpenPinta()
+      setPinta('idle')
+    } catch {
+      setPinta('failed')
+    }
+  }
+
   const sheetSlot = sheet ? FAISCA_SLOT[sheet.slot] : null
   const steps = FAISCA_SLOTS.filter((slot) => slot.kind === 'step')
   const showStudio = Boolean(onOpenStudio) && !readOnly && (complete || linked)
@@ -241,6 +269,7 @@ export function FaiscaBoard({
       setBalloon(slot.id)
     },
     onErase: () => erase(slot.id),
+    onPolish: slot.id === 'quem' && onOpenPinta && canTryPinta ? openPinta : undefined,
     onCaption: (text: string) => {
       onChange(setFaiscaCaption(doc, view, slot.id, text))
       setBalloon(null)
@@ -425,6 +454,20 @@ export function FaiscaBoard({
           ficar={{ rotulo: FICAR_NO_PENSA, onClick: () => setStudio('idle') }}
         />
       ) : null}
+      {pinta === 'opening' ? (
+        <FxPassagemIndo frase="Levando seu desenho para o Pinta" de="ideia" para="pincel" />
+      ) : null}
+      {pinta === 'failed' ? (
+        <FxNaoVeio
+          titulo="Seu desenho ainda não foi guardado"
+          detalhe="Seu desenho continua no quadro. Toque em Tentar de novo para abrir o Pinta."
+          zappy={zappyThinking}
+          listen={listen}
+          onRetry={() => void openPinta()}
+          retryDisabled={!canTryPinta}
+          ficar={{ rotulo: FICAR_NO_PENSA, onClick: () => setPinta('idle') }}
+        />
+      ) : null}
 
       <section className="pz-fx-board" aria-label="Minha história">
         <div className="pz-fx-board__top">
@@ -467,6 +510,13 @@ export function FaiscaBoard({
             onUndo()
             setToast(null)
           }}
+        />
+      ) : pintaApplied ? (
+        <FxToast
+          message="Seu desenho está em Quem?"
+          icon="figura"
+          undoDisabled={locked || !canUndo}
+          onUndo={onUndo}
         />
       ) : null}
 
@@ -600,6 +650,7 @@ function FaiscaSlot({
   onSwap,
   onTell,
   onErase,
+  onPolish,
   onCaption,
   onCancelCaption,
 }: {
@@ -617,6 +668,7 @@ function FaiscaSlot({
   onSwap(from: HTMLElement): void
   onTell(): void
   onErase(): void
+  onPolish?: (() => void) | undefined
   onCaption(text: string): void
   onCancelCaption(): void
 }) {
@@ -760,7 +812,14 @@ function FaiscaSlot({
         </div>
       )}
       {selected && !locked ? (
-        <SlotToolbar step={step} name={name} onSwap={onSwap} onTell={onTell} onErase={onErase} />
+        <SlotToolbar
+          step={step}
+          name={name}
+          onSwap={onSwap}
+          onTell={onTell}
+          onErase={onErase}
+          onPolish={onPolish}
+        />
       ) : null}
     </section>
   )
@@ -773,12 +832,14 @@ function SlotToolbar({
   onSwap,
   onTell,
   onErase,
+  onPolish,
 }: {
   step: boolean
   name: string
   onSwap(from: HTMLElement): void
   onTell(): void
   onErase(): void
+  onPolish?: (() => void) | undefined
 }) {
   function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return
@@ -792,7 +853,7 @@ function SlotToolbar({
     <div
       role="toolbar"
       aria-label={`O que fazer com ${name}`}
-      className={`pz-fx-bar${step ? ' pz-fx-bar--step' : ''}`}
+      className={`pz-fx-bar${step ? ' pz-fx-bar--step' : ''}${onPolish ? ' pz-fx-bar--with-pinta' : ''}`}
       onKeyDown={onKeyDown}
     >
       <button
@@ -803,6 +864,17 @@ function SlotToolbar({
         <FxIcon name="trocar" size={22} stroke={2.4} />
         Trocar
       </button>
+      {onPolish ? (
+        <button
+          type="button"
+          className="pz-fx-bar__btn pz-fx-bar__btn--pinta"
+          aria-label="Caprichar no Pinta"
+          onClick={onPolish}
+        >
+          <FxIcon name="pincel" size={22} stroke={2.4} />
+          Caprichar
+        </button>
+      ) : null}
       <button type="button" className="pz-fx-bar__btn" onClick={onTell}>
         <FxIcon name="microfone" size={22} stroke={2.4} />
         Contar

@@ -119,7 +119,7 @@ test('a ideia sem título usa o nome uma vez e distingue mudar de cena de andar'
   )
 })
 
-test('com o Quem desenhado (fora das figuras prontas), o gato do começo faz os passos', () => {
+test('com o Quem desenhado, a faixa mostra o desenho e fala dele nos passos', () => {
   render(
     <IdeaStrip
       save={async () => {}}
@@ -127,16 +127,34 @@ test('com o Quem desenhado (fora das figuras prontas), o gato do começo faz os 
         story: {
           ...story,
           quem: null,
-          rascunhos: ['quem'],
+          tracosQuem: [[{ x: 14, y: 25 }]],
           passos: [{ lugar: 'primeiro', acao: 'som', figura: null }],
         },
         projectId: 'ideia-x',
       }}
     />,
   )
-  expect(screen.getByText('O gato faz um som')).toBeTruthy()
-  expect(screen.getByText('Rascunho no Pensa')).toBeTruthy()
+  expect(screen.getByText('O desenho faz um som')).toBeTruthy()
+  expect(screen.getByText('Meu desenho')).toBeTruthy()
   expect(screen.queryByRole('button', { name: 'Voltar ao meu plano' })).toBeNull()
+})
+
+test('no jogo anterior à importação, a faixa mostra o desenho como parte do plano', () => {
+  const oldStory = { ...story, quem: null }
+  const project = buildProjectFromIR(oldStory.titulo, cenaVivaIRFromPensaStory(oldStory, '2d'))
+  useProjectStore.setState({ project, isDirty: false })
+  render(
+    <IdeaStrip
+      save={async () => {}}
+      idea={{
+        story: { ...oldStory, tracosQuem: [[{ x: 14, y: 25 }]] },
+        projectId: project.id,
+      }}
+    />,
+  )
+  expect(screen.getByText('Meu desenho')).toBeTruthy()
+  expect(screen.getByText(/O jogo abriu com os personagens que você guardou/)).toBeTruthy()
+  expect(screen.queryByText(/Use os blocos do desenho/)).toBeNull()
 })
 
 test('falha ao guardar mantém o editor e a volta só acontece após a nova gravação', async () => {
