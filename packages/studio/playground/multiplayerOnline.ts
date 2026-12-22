@@ -1,4 +1,16 @@
-import { OnlineRoomRefusal, type StudioMultiplayerOnline } from '@sistemazero/studio'
+import type { StudioMultiplayerOnline } from '@sistemazero/studio'
+
+/**
+ * A recusa com o código que veio (a tela lê o `code`). Local de propósito: importar um VALOR do
+ * índice do Estúdio puxaria o editor para a lista inicial do playground (`js-session-python-payload`
+ * e a conferência da lista inicial medem isso).
+ */
+class PlaygroundOnlineRefusal extends Error {
+  constructor(readonly code: string) {
+    super(code)
+    this.name = 'OnlineRoomRefusal'
+  }
+}
 
 /**
  * O adaptador da sala online do ensaio no navegador: o mesmo contrato e as mesmas rotas do BFF dos
@@ -25,7 +37,7 @@ export function createPlaygroundMultiplayerOnline(options: {
     })
     const body: unknown = await response.json().catch(() => null)
     if (!response.ok)
-      throw new OnlineRoomRefusal(
+      throw new PlaygroundOnlineRefusal(
         record(body) && record(body.error) && text(body.error.code)
           ? body.error.code
           : `HTTP_${response.status}`,
@@ -51,7 +63,7 @@ export function createPlaygroundMultiplayerOnline(options: {
       )
       const created = record(body) && record(body.room) ? body.room : null
       if (!created || !text(created.roomId) || typeof created.generation !== 'number')
-        throw new OnlineRoomRefusal('UPSTREAM_INCOMPATIBLE')
+        throw new PlaygroundOnlineRefusal('UPSTREAM_INCOMPATIBLE')
       return { roomId: created.roomId, generation: created.generation }
     },
     async admit({ roomId, generation, signal }) {
@@ -66,7 +78,7 @@ export function createPlaygroundMultiplayerOnline(options: {
         !text(body.upgradeTicket) ||
         !text(body.socketUrl)
       )
-        throw new OnlineRoomRefusal('UPSTREAM_INCOMPATIBLE')
+        throw new PlaygroundOnlineRefusal('UPSTREAM_INCOMPATIBLE')
       return {
         seat: {
           name: seat.name,
@@ -82,7 +94,7 @@ export function createPlaygroundMultiplayerOnline(options: {
     },
     async artifact({ roomId, signal }) {
       const body = await call(room(roomId, 'jogo'), { method: 'GET' }, signal)
-      if (!record(body)) throw new OnlineRoomRefusal('UPSTREAM_INCOMPATIBLE')
+      if (!record(body)) throw new PlaygroundOnlineRefusal('UPSTREAM_INCOMPATIBLE')
       return { project: body.project, rules: body.rules, declarationRules: body.declarationRules }
     },
     async close({ roomId, generation, signal }) {
