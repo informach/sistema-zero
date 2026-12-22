@@ -84,6 +84,11 @@ describe('a ideia do Pensa vira palco da Cena Viva', () => {
     expect(data.casas).toHaveLength(1)
   })
 
+  test('Quem contado recebe um personagem neutro e Quem vazio recebe o gato', () => {
+    expect(pensaStoryActor(story({ quem: null, quemContado: true }))).toBe('meu-desenho')
+    expect(pensaStoryActor(story({ quem: null }))).toBe(CENA_READY_FALLBACK_ACTOR)
+  })
+
   test('a IR passa no esquema, instala só a Cena Viva e não traz nenhum bloco', () => {
     const ir = cenaVivaIRFromPensaStory(story(), '2d')
     const scene = ir.behavior.start[0]

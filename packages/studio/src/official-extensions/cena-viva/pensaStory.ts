@@ -8,7 +8,10 @@
  * de cada passo é lido dos programas da cena, procurando o bloco da ação embaixo do personagem.
  */
 import {
+  FAISCA_DESCRIBED_ACTOR_ART,
+  FAISCA_SKETCH_SPRITE_SIZE,
   faiscaAction,
+  faiscaSketchSprite,
   type PensaFaiscaStory,
   type PensaFaiscaStoryStep,
 } from '@sistemazero/core/pensa/faisca'
@@ -40,11 +43,16 @@ function readyValue(id: string | null, kind: 'character' | 'scene'): string | nu
   return art && art.kind === kind ? art.value : null
 }
 
+export function pensaStoryActorImage(story: PensaFaiscaStory): string | undefined {
+  if (story.tracosQuem?.length) return faiscaSketchSprite(story.tracosQuem)
+  return story.imagens?.quem ?? (story.quemContado ? FAISCA_DESCRIBED_ACTOR_ART : undefined)
+}
+
 /** As imagens ficam nos materiais do projeto. Os blocos só guardam os nomes. */
 export function pensaStoryAssets(story: PensaFaiscaStory): ProjectAsset[] {
   const assets: ProjectAsset[] = []
   for (const slot of ['quem', 'onde'] as const) {
-    const dataUrl = story.imagens?.[slot]
+    const dataUrl = slot === 'quem' ? pensaStoryActorImage(story) : story.imagens?.onde
     const name = DRAWINGS[slot]
     if (!dataUrl) continue
     assets.push({
@@ -54,6 +62,17 @@ export function pensaStoryAssets(story: PensaFaiscaStory): ProjectAsset[] {
       source: 'upload',
       dataUrl,
       ...(slot === 'onde' ? { background: true as const } : {}),
+      ...(slot === 'quem' && story.tracosQuem?.length
+        ? {
+            width: FAISCA_SKETCH_SPRITE_SIZE,
+            height: FAISCA_SKETCH_SPRITE_SIZE,
+            sprite: {
+              frameW: FAISCA_SKETCH_SPRITE_SIZE,
+              frameH: FAISCA_SKETCH_SPRITE_SIZE,
+              animations: [{ name: 'parado', from: 0, to: 0, fps: 1, loop: false }],
+            },
+          }
+        : {}),
     })
   }
   return assets
@@ -61,7 +80,7 @@ export function pensaStoryAssets(story: PensaFaiscaStory): ProjectAsset[] {
 
 /** O personagem principal da ideia na Cena Viva: o Quem, ou o gato do começo de sempre. */
 export function pensaStoryActor(story: PensaFaiscaStory): string {
-  if (story.imagens?.quem) return DRAWINGS.quem
+  if (story.tracosQuem?.length || story.imagens?.quem || story.quemContado) return DRAWINGS.quem
   return readyValue(story.quem, 'character') ?? CENA_READY_FALLBACK_ACTOR
 }
 

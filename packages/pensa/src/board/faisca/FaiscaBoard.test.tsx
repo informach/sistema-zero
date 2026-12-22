@@ -5,6 +5,7 @@ import {
   PensaBoardDocumentSchema,
   pensaBoardNode,
 } from '@sistemazero/core/pensa'
+import { faiscaSketchSprite, readPensaFaiscaStory } from '@sistemazero/core/pensa/faisca'
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { useState } from 'react'
 import { type PensaHostAdapter, PensaStudioOpenError } from '../../core/types'
@@ -403,7 +404,7 @@ describe('o quadro da Faísca', () => {
     await waitFor(() => expect(screen.queryByRole('dialog') === null).toBe(true))
   })
 
-  test('a ponte explica o rascunho e avisa se não conseguiu conferir os jogos', async () => {
+  test('a ponte mostra o desenho de Quem e o preserva se não conseguir abrir o Estúdio', async () => {
     const start = faiscaEmptyBoard()
     const view = faiscaSlots(start)
     if (!view) throw Error('Faltam os lugares')
@@ -414,21 +415,21 @@ describe('o quadro da Faísca', () => {
       ],
     ]
     const { doc } = setFaiscaItem(start, view, 'quem', { strokes })
-    const host = adapter()
-    host.pintaDrawings = { list: async () => [], image: async () => '' }
     const onOpenStudio = async () => {
       throw new PensaStudioOpenError('cloud-check')
     }
-    render(<Harness start={doc} host={host} extra={{ onOpenStudio }} />)
+    render(<Harness start={doc} host={adapter()} extra={{ onOpenStudio }} />)
     figure('Onde?', 'floresta')
     action('Primeiro', 'Andar')
     action('Depois', 'Pular')
     action('No final', 'Ganhar estrela')
     fireEvent.click(screen.getByRole('button', { name: 'Fazer no Estúdio' }))
-    expect(
-      dialog().getByRole('img', { name: 'O palco começa com o gato na floresta' }),
-    ).toBeTruthy()
-    expect(dialog().getByText(/Seu rascunho fica no Pensa.*desenhe no Pinta/)).toBeTruthy()
+    const palco = dialog().getByRole('img', { name: 'O palco começa com seu desenho na floresta' })
+    expect(palco.querySelector('.pz-fx-bridge__who')?.getAttribute('src')).toBe(
+      faiscaSketchSprite(strokes),
+    )
+    expect(readPensaFaiscaStory(current())?.tracosQuem).toEqual(strokes)
+    expect(dialog().getByText('Seu desenho vai junto para o palco novo.')).toBeTruthy()
     fireEvent.click(dialog().getByRole('button', { name: 'Abrir no Estúdio' }))
     await waitFor(() =>
       expect(dialog().getByRole('alert').textContent).toContain('conferir seus jogos'),
