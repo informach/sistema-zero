@@ -129,6 +129,9 @@ export class DrizzleSponsoredPlayRepository implements SponsoredPlayRepository {
 
   async remove(input: { sponsorUserId: string; guestId: string; now: Date }): Promise<boolean> {
     return this.db.transaction(async (tx) => {
+      // Revisão da 5.4: a mesma ordem de travas da troca do código (conta, depois código e
+      // convidado), para o apagar e a troca ao mesmo tempo não se travarem (deadlock).
+      if (!(await lockActiveAccounts(tx, [input.sponsorUserId]))) return false
       const [guest] = await tx
         .update(sponsoredPlayGuests)
         .set({ deletedAt: input.now })

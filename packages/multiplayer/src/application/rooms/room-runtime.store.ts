@@ -5,6 +5,7 @@ import { RoomRefusal } from '../../domain/room-refusal'
 import { RoomRepository } from '../../infrastructure/persistence/drizzle/room.repository'
 import { roomOriginOf } from '../../infrastructure/persistence/drizzle/room-origin'
 import {
+  admissionRequests,
   hostRoomLeases,
   roomBlocks,
   roomCheckpoints,
@@ -795,7 +796,27 @@ export class RoomRuntimeStore implements JournalStore {
             .select({ roomId: hostRoomLeases.roomId })
             .from(hostRoomLeases)
             .where(eq(hostRoomLeases.hostProfileId, profileId))
-          if (seat?.status !== 'connected' || seat.sessionKind === 'guest' || blocked || hosting)
+          // Revisão da 5.3b: quem entrou como outra família (pela aprovação do responsável dela ou
+          // pelo vínculo de confiança) nunca hospeda: quem hospeda lê os pedidos e o "Na sala" com o
+          // nome de quem é da família, e o vínculo de confiança vale para a sala de quem hospeda.
+          const [otherFamily] = await context.db
+            .select({ id: admissionRequests.id })
+            .from(admissionRequests)
+            .where(
+              and(
+                eq(admissionRequests.roomId, room.id),
+                eq(admissionRequests.profileId, profileId),
+                inArray(admissionRequests.guardianVia, ['guardian', 'trusted_link']),
+              ),
+            )
+            .limit(1)
+          if (
+            seat?.status !== 'connected' ||
+            seat.sessionKind === 'guest' ||
+            otherFamily ||
+            blocked ||
+            hosting
+          )
             return 'skip' as const
           await context.db
             .update(rooms)

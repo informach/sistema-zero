@@ -497,6 +497,25 @@ dbTest(
   },
 )
 
+dbTest(
+  'revisão da 5.3b: quem entrou como outra família nunca recebe a vez de anfitrião',
+  async () => {
+    const ctx = await setup()
+    const { rig, invitations, host, room, store } = ctx
+    const { invitation } = await invitations.issue(host, room.roomId)
+    const friend = childOf(host, 'Amiga')
+    await seated(ctx, friend, invitation.code)
+    // O pedido dela foi aprovado pelo responsável de OUTRA família (5.3b).
+    await rig.db.sql`
+    update multiplayer.admission_requests set guardian_via='guardian',
+      guardian_account_id=${randomUUID()}, guardian_decided_at=now()
+    where room_id=${room.roomId} and profile_id=${friend.subjectId}`
+    expect(
+      await store.transferHost(room.roomId, room.generation, host.subjectId, [friend.subjectId]),
+    ).toEqual({ kind: 'none' })
+  },
+)
+
 dbTest('5.4: o convidado gratuito nunca recebe a vez de anfitrião', async () => {
   const ctx = await setup()
   const { rig, invitations, host, room, store } = ctx

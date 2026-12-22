@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { TEAM_ROLES } from '@sistemazero/core/identity'
 import { SignJWT } from 'jose'
 import config from '../../gateway.config'
 import { createClaimsUserResolver } from '../../src/application/auth/claims-user-resolver'
@@ -234,6 +235,8 @@ describe('convidado gratuito na borda (5.4): rotas reais', () => {
       expect(route?.id).toBe(id)
       expect(route?.auth).toMatchObject({ required: true, strategies: ['jwt'] })
       expect(route?.authorize?.statuses).toEqual(['active'])
+      // Revisão da 5.4: só a equipe, enquanto durar a trava da construção do Multiplayer.
+      expect(route?.authorize?.roles).toEqual([...TEAM_ROLES])
       if (method !== 'GET') expect(route?.audit).toBeDefined()
     }
   })

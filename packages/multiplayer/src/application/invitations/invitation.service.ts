@@ -217,13 +217,12 @@ export class InvitationService {
         (row) => row.request.status !== 'approved' || !viaRevokedLink(row),
       )?.request
       if (existing) return this.view(existing, room)
-      const pending = await context.db
-        .select({ id: admissionRequests.id })
+      const waiting = await context.db
+        .select({ status: admissionRequests.status })
         .from(admissionRequests)
         .where(
           and(eq(admissionRequests.roomId, room.id), inArray(admissionRequests.status, WAITING)),
         )
-      if (pending.length >= MAX_PENDING_ADMISSIONS_PER_ROOM) return refuse('RATE_LIMITED')
       // De outra família: o vínculo de confiança ativo com quem hospeda agora pula a espera do
       // responsável. A trava da criança serializa com o "desfazer" (que devolve à espera os pedidos
       // que o vínculo pulou).
@@ -242,6 +241,12 @@ export class InvitationService {
           )
           .limit(1)
       }
+      // Revisão da 5.3b: duas filas de no máximo oito, a de quem hospeda (`pending`) e a da espera
+      // dos responsáveis (`guardian_pending`, que quem hospeda não vê nem recusa): pedidos de outras
+      // famílias esperando não travam os pedidos que quem hospeda pode decidir.
+      const queue = sameFamily || link ? 'pending' : 'guardian_pending'
+      if (waiting.filter((row) => row.status === queue).length >= MAX_PENDING_ADMISSIONS_PER_ROOM)
+        return refuse('RATE_LIMITED')
       const [created] = await context.db
         .insert(admissionRequests)
         .values({
@@ -457,7 +462,14 @@ export class InvitationService {
         .set(values)
         .where(and(eq(admissionRequests.id, request.id), eq(admissionRequests.status, 'pending')))
         .returning()
-      return this.view(updated as typeof admissionRequests.$inferSelect, room)
+      if (updated) return this.view(updated, room)
+      // Revisão da 5.3b: o "desfazer" do vínculo devolveu o pedido à espera do responsável no meio
+      // da decisão; a decisão não vale e a pessoa vê o estado de agora (sem erro 500).
+      const [now2] = await context.db
+        .select()
+        .from(admissionRequests)
+        .where(eq(admissionRequests.id, request.id))
+      return this.view(now2 ?? request, room)
     })
   }
 
@@ -781,7 +793,9 @@ export class InvitationService {
           .returning()
         return this.view(denied ?? request, room)
       }
-      if (options.trust === true) {
+      // Revisão da 5.3b: o amigo de jogo é uma CRIANÇA (a sala do Kids); numa sala de adulto, a
+      // aprovação vale só para este pedido e nenhum vínculo nasce.
+      if (options.trust === true && room.audience === 'kids') {
         const friend = request.hostProfileId ?? room.hostProfileId
         if (friend !== request.profileId) {
           await context.db.execute(trustLock(request.profileId))

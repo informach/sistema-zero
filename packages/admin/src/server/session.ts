@@ -69,6 +69,9 @@ function verifyOptions(): JWTVerifyOptions {
 }
 
 function claimsToUser(payload: Record<string, unknown>): SessionUser | null {
+  // Revisão da 5.4: o token do convidado gratuito do Multiplayer (claim `guest`) só vale na borda,
+  // para o próprio perfil, o convite e a sala. Nunca vira sessão de app.
+  if (payload.guest !== undefined) return null
   // Pina o TIPO do token: só `typ: 'access'` autoriza (espelha o `toClaims` do
   // auth). Hoje o access JWT é o único assinado pela chave, mas um JWT futuro de
   // outro tipo (ex.: verificação de e-mail) assinado pela MESMA chave — com mesmo
