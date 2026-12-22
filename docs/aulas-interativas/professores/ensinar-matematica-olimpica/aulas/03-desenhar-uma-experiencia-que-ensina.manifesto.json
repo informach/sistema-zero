@@ -6,15 +6,15 @@
   "blocks": [
     {
       "key": "video-3-ideia",
-      "plannedVideo": "Título: Desenhar uma experiência que ensina\n\nFala integral e direção visual no roteiro 03-desenhar-uma-experiencia-que-ensina.roteiro.md, Parte 1."
+      "plannedVideo": "Título: O aplicativo que só brilhava\n\nFala integral e direção visual no roteiro 03-desenhar-uma-experiencia-que-ensina.roteiro.md, Parte 1."
     },
     {
       "key": "video-3-caso",
-      "plannedVideo": "Título: Uma situação para analisar\n\nFala integral e direção visual no roteiro 03-desenhar-uma-experiencia-que-ensina.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Seis quadradinhos, um tapete\n\nFala integral e direção visual no roteiro 03-desenhar-uma-experiencia-que-ensina.roteiro.md, Parte 2."
     },
     {
       "key": "video-3-aplicar",
-      "plannedVideo": "Título: Leve a ideia para sua prática\n\nFala integral e direção visual no roteiro 03-desenhar-uma-experiencia-que-ensina.roteiro.md, Parte 3."
+      "plannedVideo": "Título: Nesta semana: uma experiência com começo, meio e outro caso\n\nFala integral e direção visual no roteiro 03-desenhar-uma-experiencia-que-ensina.roteiro.md, Parte 3."
     },
     {
       "key": "faca-voce-explorar",
@@ -26,26 +26,26 @@
         "required": true,
         "activity": {
           "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Uma cena mostra retângulos de perímetro 20 com lados inteiros. O que pedir antes de manipular?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Informar qual tem maior área e pedir que repitam</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Deixar que alterem área e perímetro ao mesmo tempo sem registro</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Prever qual dos dois tem maior área e justificar a previsão</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>É possível comparar, por exemplo, 1 × 9 e 5 × 5, mantendo a soma dos lados adjacentes em 10.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Numa turma de 2º ano, cada criança tem uma balança de pratos e cubinhos iguais. O que pedir antes de deixar mexer?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Que monte livremente e descubra sozinha como a balança funciona</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Que escute a explicação de como a balança funciona antes de tocar</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Que cada uma diga quantos cubinhos acha que equilibram a peça</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>A investigação muda uma coisa por vez e compara com o que a criança esperava.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
         },
         "checkpoint": {
-          "prompt": "Uma cena mostra retângulos de perímetro 20 com lados inteiros. O que pedir antes de manipular?",
+          "prompt": "Numa turma de 2º ano, cada criança tem uma balança de pratos e cubinhos iguais. O que pedir antes de deixar mexer?",
           "choices": [
             {
               "id": "a",
-              "label": "Informar qual tem maior área e pedir que repitam"
+              "label": "Que monte livremente e descubra sozinha como a balança funciona"
             },
             {
               "id": "b",
-              "label": "Deixar que alterem área e perímetro ao mesmo tempo sem registro"
+              "label": "Que escute a explicação de como a balança funciona antes de tocar"
             },
             {
               "id": "c",
-              "label": "Prever qual dos dois tem maior área e justificar a previsão"
+              "label": "Que cada uma diga quantos cubinhos acha que equilibram a peça"
             }
           ],
           "correctChoiceId": "c",
-          "explanation": "Uma previsão registrada pode ser confrontada com a evidência produzida sob a condição fixa."
+          "explanation": "A previsão dita antes de mexer dá algo para confrontar com o que a balança mostra."
         }
       }
     },
@@ -59,26 +59,26 @@
         "required": true,
         "activity": {
           "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Depois da cena anterior, como avaliar a transferência?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Pedir uma comparação com perímetro 24, com desenho e justificativa</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Repetir a configuração de perímetro 20 na mesma cena</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Trocar para classificação de ângulos</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Uma nova tarefa pode manter a relação entre área e perímetro e variar o valor usado.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Depois da investigação com a balança, como saber se a ideia passou para um caso novo?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Mostrar o desenho de outra peça e pedir a previsão, sem cubinhos</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Repetir a mesma peça com cubinhos de outra cor</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Pedir que contem quantas vezes a balança ficou equilibrada na aula</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>O caso novo mantém a relação e tira uma parte do apoio.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
         },
         "checkpoint": {
-          "prompt": "Depois da cena anterior, como avaliar a transferência?",
+          "prompt": "Depois da investigação com a balança, como saber se a ideia passou para um caso novo?",
           "choices": [
             {
               "id": "a",
-              "label": "Pedir uma comparação com perímetro 24, com desenho e justificativa"
+              "label": "Mostrar o desenho de outra peça e pedir a previsão, sem cubinhos"
             },
             {
               "id": "b",
-              "label": "Repetir a configuração de perímetro 20 na mesma cena"
+              "label": "Repetir a mesma peça com cubinhos de outra cor"
             },
             {
               "id": "c",
-              "label": "Trocar para classificação de ângulos"
+              "label": "Pedir que contem quantas vezes a balança ficou equilibrada na aula"
             }
           ],
           "correctChoiceId": "a",
-          "explanation": "Uma variação com os mesmos princípios exige reconstruir o argumento."
+          "explanation": "Sem os cubinhos e com outra peça, a criança precisa usar a relação que descobriu, e não repetir o que viu."
         }
       }
     }
@@ -86,8 +86,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Desenhar uma experiência que ensina",
-      "objective": "Cada interação tem função no objetivo e há alternativa de acesso.",
+      "title": "O aplicativo que só brilhava",
+      "objective": "Desenhar uma experiência a partir da pergunta matemática: o que a turma prevê, o que muda (uma coisa por vez), o que observa, como guarda o que já fez, o que explica e qual caso novo vem depois, com menos apoio.",
       "intent": "explanation",
       "blockKeys": ["video-3-ideia"],
       "workspaceKey": null,
@@ -100,8 +100,8 @@
     },
     {
       "key": "caso",
-      "title": "Uma situação para analisar",
-      "objective": "Cada interação tem função no objetivo e há alternativa de acesso.",
+      "title": "Seis quadradinhos, um tapete",
+      "objective": "Desenhar uma experiência a partir da pergunta matemática: o que a turma prevê, o que muda (uma coisa por vez), o que observa, como guarda o que já fez, o que explica e qual caso novo vem depois, com menos apoio.",
       "intent": "explanation",
       "blockKeys": ["video-3-caso"],
       "workspaceKey": null,
@@ -114,8 +114,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Leve a ideia para sua prática",
-      "objective": "Cada interação tem função no objetivo e há alternativa de acesso.",
+      "title": "Nesta semana: uma experiência com começo, meio e outro caso",
+      "objective": "Desenhar uma experiência a partir da pergunta matemática: o que a turma prevê, o que muda (uma coisa por vez), o que observa, como guarda o que já fez, o que explica e qual caso novo vem depois, com menos apoio.",
       "intent": "explanation",
       "blockKeys": ["video-3-aplicar"],
       "workspaceKey": null,

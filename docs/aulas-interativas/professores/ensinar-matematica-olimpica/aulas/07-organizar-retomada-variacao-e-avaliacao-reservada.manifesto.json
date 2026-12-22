@@ -6,15 +6,15 @@
   "blocks": [
     {
       "key": "video-7-ideia",
-      "plannedVideo": "Título: Organizar retomada, variação e avaliação reservada\n\nFala integral e direção visual no roteiro 07-organizar-retomada-variacao-e-avaliacao-reservada.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Todo mundo acertou na sexta\n\nFala integral e direção visual no roteiro 07-organizar-retomada-variacao-e-avaliacao-reservada.roteiro.md, Parte 1."
     },
     {
       "key": "video-7-caso",
-      "plannedVideo": "Título: Uma situação para analisar\n\nFala integral e direção visual no roteiro 07-organizar-retomada-variacao-e-avaliacao-reservada.roteiro.md, Parte 2."
+      "plannedVideo": "Título: O campeonato de seis times\n\nFala integral e direção visual no roteiro 07-organizar-retomada-variacao-e-avaliacao-reservada.roteiro.md, Parte 2."
     },
     {
       "key": "video-7-aplicar",
-      "plannedVideo": "Título: Leve a ideia para sua prática\n\nFala integral e direção visual no roteiro 07-organizar-retomada-variacao-e-avaliacao-reservada.roteiro.md, Parte 3."
+      "plannedVideo": "Título: Nesta semana: o calendário de um assunto\n\nFala integral e direção visual no roteiro 07-organizar-retomada-variacao-e-avaliacao-reservada.roteiro.md, Parte 3."
     },
     {
       "key": "faca-voce-explorar",
@@ -26,26 +26,26 @@
         "required": true,
         "activity": {
           "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Após uma aula sobre média, vários alunos somam os dados e esquecem de dividir. Qual retomada é mais informativa?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Propor outra distribuição e pedir que expliquem total e quantidade por grupo</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Reaplicar o mesmo item até decorarem o resultado</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Trocar para cálculo de perímetro</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Distribuir fichas igualmente evidencia a diferença entre total e média.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Na segunda, o 7º ano aprendeu a contar quantas duplas de sabores se formam com cinco sabores de sorvete. Que problema usar na retomada, duas semanas depois?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Quantas estradas ligam cinco cidades, duas a duas, no mapa</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Quantas duplas de sabores se formam com cinco sabores</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Quantas duplas de sabores se formam agora com oito sabores</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>A retomada traz a mesma ideia num contexto que não parece o mesmo.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
         },
         "checkpoint": {
-          "prompt": "Após uma aula sobre média, vários alunos somam os dados e esquecem de dividir. Qual retomada é mais informativa?",
+          "prompt": "Na segunda, o 7º ano aprendeu a contar quantas duplas de sabores se formam com cinco sabores de sorvete. Que problema usar na retomada, duas semanas depois?",
           "choices": [
             {
               "id": "a",
-              "label": "Propor outra distribuição e pedir que expliquem total e quantidade por grupo"
+              "label": "Quantas estradas ligam cinco cidades, duas a duas, no mapa"
             },
             {
               "id": "b",
-              "label": "Reaplicar o mesmo item até decorarem o resultado"
+              "label": "Quantas duplas de sabores se formam com cinco sabores"
             },
             {
               "id": "c",
-              "label": "Trocar para cálculo de perímetro"
+              "label": "Quantas duplas de sabores se formam agora com oito sabores"
             }
           ],
           "correctChoiceId": "a",
-          "explanation": "A retomada aponta para o significado da divisão e permite observar se a dificuldade persistiu."
+          "explanation": "As estradas pedem a mesma contagem de duplas sem parecer o problema do sorvete. Repetir o sorvete, mesmo com outro número, mede familiaridade."
         }
       }
     },
@@ -59,26 +59,26 @@
         "required": true,
         "activity": {
           "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Qual item reservar para avaliar transferência sobre média?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Repetir 3, 5 e 7 com nomes de pessoas diferentes</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Usar outra quantidade de dados e pedir justificativa sobre o efeito de acrescentar um valor</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Apresentar o resultado e pedir que o copiem</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Em aula já foi resolvido um problema com dados 3, 5 e 7.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>O professor vai montar o simulado do fim do mês. Qual cuidado protege a avaliação reservada?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Escolher os itens da lista que a turma mais errou</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Separar os itens agora e não usá-los em aula nem na lista</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Usar no simulado os exemplos resolvidos em aula, para dar confiança</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Um item reservado mede a primeira resposta independente.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
         },
         "checkpoint": {
-          "prompt": "Qual item reservar para avaliar transferência sobre média?",
+          "prompt": "O professor vai montar o simulado do fim do mês. Qual cuidado protege a avaliação reservada?",
           "choices": [
             {
               "id": "a",
-              "label": "Repetir 3, 5 e 7 com nomes de pessoas diferentes"
+              "label": "Escolher os itens da lista que a turma mais errou"
             },
             {
               "id": "b",
-              "label": "Usar outra quantidade de dados e pedir justificativa sobre o efeito de acrescentar um valor"
+              "label": "Separar os itens agora e não usá-los em aula nem na lista"
             },
             {
               "id": "c",
-              "label": "Apresentar o resultado e pedir que o copiem"
+              "label": "Usar no simulado os exemplos resolvidos em aula, para dar confiança"
             }
           ],
           "correctChoiceId": "b",
-          "explanation": "O novo conjunto e a mudança pedem que o estudante aplique a ideia em condições diferentes."
+          "explanation": "O que foi ensinado ou corrigido em aula já tem resposta conhecida. Só um item separado antes mostra se a turma usa a ideia sozinha."
         }
       }
     }
@@ -86,8 +86,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Organizar retomada, variação e avaliação reservada",
-      "objective": "Nenhum item reservado foi usado para ensinar e há registro das ajudas.",
+      "title": "Todo mundo acertou na sexta",
+      "objective": "Organizar o treino com retomadas espaçadas, a mesma ideia em problemas de aparência diferente, uma avaliação reservada desde o começo e um registro que separa primeira exposição, pista, revisão e acerto sem ajuda.",
       "intent": "explanation",
       "blockKeys": ["video-7-ideia"],
       "workspaceKey": null,
@@ -100,8 +100,8 @@
     },
     {
       "key": "caso",
-      "title": "Uma situação para analisar",
-      "objective": "Nenhum item reservado foi usado para ensinar e há registro das ajudas.",
+      "title": "O campeonato de seis times",
+      "objective": "Organizar o treino com retomadas espaçadas, a mesma ideia em problemas de aparência diferente, uma avaliação reservada desde o começo e um registro que separa primeira exposição, pista, revisão e acerto sem ajuda.",
       "intent": "explanation",
       "blockKeys": ["video-7-caso"],
       "workspaceKey": null,
@@ -114,8 +114,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Leve a ideia para sua prática",
-      "objective": "Nenhum item reservado foi usado para ensinar e há registro das ajudas.",
+      "title": "Nesta semana: o calendário de um assunto",
+      "objective": "Organizar o treino com retomadas espaçadas, a mesma ideia em problemas de aparência diferente, uma avaliação reservada desde o começo e um registro que separa primeira exposição, pista, revisão e acerto sem ajuda.",
       "intent": "explanation",
       "blockKeys": ["video-7-aplicar"],
       "workspaceKey": null,

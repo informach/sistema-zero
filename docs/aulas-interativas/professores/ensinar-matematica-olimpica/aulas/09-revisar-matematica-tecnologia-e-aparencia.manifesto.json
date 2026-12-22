@@ -6,15 +6,15 @@
   "blocks": [
     {
       "key": "video-9-ideia",
-      "plannedVideo": "Título: Revisar matemática, tecnologia e aparência\n\nFala integral e direção visual no roteiro 09-revisar-matematica-tecnologia-e-aparencia.roteiro.md, Parte 1."
+      "plannedVideo": "Título: O gabarito errado\n\nFala integral e direção visual no roteiro 09-revisar-matematica-tecnologia-e-aparencia.roteiro.md, Parte 1."
     },
     {
       "key": "video-9-caso",
-      "plannedVideo": "Título: Uma situação para analisar\n\nFala integral e direção visual no roteiro 09-revisar-matematica-tecnologia-e-aparencia.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Duas moedas\n\nFala integral e direção visual no roteiro 09-revisar-matematica-tecnologia-e-aparencia.roteiro.md, Parte 2."
     },
     {
       "key": "video-9-aplicar",
-      "plannedVideo": "Título: Leve a ideia para sua prática\n\nFala integral e direção visual no roteiro 09-revisar-matematica-tecnologia-e-aparencia.roteiro.md, Parte 3."
+      "plannedVideo": "Título: Nesta semana: três itens revisados antes da aula\n\nFala integral e direção visual no roteiro 09-revisar-matematica-tecnologia-e-aparencia.roteiro.md, Parte 3."
     },
     {
       "key": "faca-voce-explorar",
@@ -26,26 +26,26 @@
         "required": true,
         "activity": {
           "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Em uma cena de frações, a imagem muda de tamanho ao comparar parcelas do mesmo inteiro. Qual correção tem prioridade?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Melhorar a animação de transição primeiro</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Trocar a paleta sem revisar os tamanhos</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Fixar a unidade e verificar as comparações com casos simples</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>O tamanho da unidade é parte da hipótese matemática do problema.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Um item baixado para o 8º ano pergunta a probabilidade de tirar soma sete com dois dados. O gabarito diz um onze avos. O que conferir primeiro?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Conferir se as cinco alternativas estão em ordem crescente na folha</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Ver se o item está legível no projetor do fundo da sala</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Escrever os trinta e seis pares de resultados dos dois dados</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Resultados que parecem casos podem não ter a mesma chance.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
         },
         "checkpoint": {
-          "prompt": "Em uma cena de frações, a imagem muda de tamanho ao comparar parcelas do mesmo inteiro. Qual correção tem prioridade?",
+          "prompt": "Um item baixado para o 8º ano pergunta a probabilidade de tirar soma sete com dois dados. O gabarito diz um onze avos. O que conferir primeiro?",
           "choices": [
             {
               "id": "a",
-              "label": "Melhorar a animação de transição primeiro"
+              "label": "Conferir se as cinco alternativas estão em ordem crescente na folha"
             },
             {
               "id": "b",
-              "label": "Trocar a paleta sem revisar os tamanhos"
+              "label": "Ver se o item está legível no projetor do fundo da sala"
             },
             {
               "id": "c",
-              "label": "Fixar a unidade e verificar as comparações com casos simples"
+              "label": "Escrever os trinta e seis pares de resultados dos dois dados"
             }
           ],
           "correctChoiceId": "c",
-          "explanation": "A comparação por área só representa frações do mesmo inteiro quando a unidade é mantida."
+          "explanation": "As onze somas não têm a mesma chance. Só o espaço dos trinta e seis pares mostra que o gabarito contou mal."
         }
       }
     },
@@ -59,26 +59,26 @@
         "required": true,
         "activity": {
           "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Dois estados na cena dão a mesma resposta embora surjam de caminhos diferentes. Que teste ajuda a revisão?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Reproduzir ambos os caminhos e verificar cada estado intermediário</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Conferir apenas a captura da tela final</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Dar como concluído porque o resultado final coincide</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>A meta é conferir se as operações respeitam as escolhas feitas ao longo da interação.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>A figura de um problema parece mostrar um quadrado, mas o enunciado só diz quadrilátero de lados iguais. O que a revisão faz?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Desenhar um losango não quadrado e ver se a conclusão continua</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Trocar a figura por outra mais caprichada, com régua e esquadro</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Aumentar a figura e as letras para a turma do fundo enxergar</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Uma figura que parece valer numa vista pode falhar em outra.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
         },
         "checkpoint": {
-          "prompt": "Dois estados na cena dão a mesma resposta embora surjam de caminhos diferentes. Que teste ajuda a revisão?",
+          "prompt": "A figura de um problema parece mostrar um quadrado, mas o enunciado só diz quadrilátero de lados iguais. O que a revisão faz?",
           "choices": [
             {
               "id": "a",
-              "label": "Reproduzir ambos os caminhos e verificar cada estado intermediário"
+              "label": "Desenhar um losango não quadrado e ver se a conclusão continua"
             },
             {
               "id": "b",
-              "label": "Conferir apenas a captura da tela final"
+              "label": "Trocar a figura por outra mais caprichada, com régua e esquadro"
             },
             {
               "id": "c",
-              "label": "Dar como concluído porque o resultado final coincide"
+              "label": "Aumentar a figura e as letras para a turma do fundo enxergar"
             }
           ],
           "correctChoiceId": "a",
-          "explanation": "Examinar cada transição revela erros que podem ficar escondidos quando só se observa a resposta final."
+          "explanation": "Se a conclusão depende do ângulo reto que a figura sugere e o enunciado não garante, o item tem um erro. Outra vista revela isso."
         }
       }
     }
@@ -86,8 +86,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Revisar matemática, tecnologia e aparência",
-      "objective": "O parecer distingue correção matemática, funcionamento, acesso e evidência pedagógica.",
+      "title": "O gabarito errado",
+      "objective": "Antes de levar um problema ou um material para a turma, resolver cada item, conferir hipótese, espaço de possibilidades, gabarito e unicidade, testar a figura em mais de uma vista e ver a aparência onde a turma vai ver, separando no parecer matemática, funcionamento, acesso e evidência pedagógica.",
       "intent": "explanation",
       "blockKeys": ["video-9-ideia"],
       "workspaceKey": null,
@@ -100,8 +100,8 @@
     },
     {
       "key": "caso",
-      "title": "Uma situação para analisar",
-      "objective": "O parecer distingue correção matemática, funcionamento, acesso e evidência pedagógica.",
+      "title": "Duas moedas",
+      "objective": "Antes de levar um problema ou um material para a turma, resolver cada item, conferir hipótese, espaço de possibilidades, gabarito e unicidade, testar a figura em mais de uma vista e ver a aparência onde a turma vai ver, separando no parecer matemática, funcionamento, acesso e evidência pedagógica.",
       "intent": "explanation",
       "blockKeys": ["video-9-caso"],
       "workspaceKey": null,
@@ -114,8 +114,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Leve a ideia para sua prática",
-      "objective": "O parecer distingue correção matemática, funcionamento, acesso e evidência pedagógica.",
+      "title": "Nesta semana: três itens revisados antes da aula",
+      "objective": "Antes de levar um problema ou um material para a turma, resolver cada item, conferir hipótese, espaço de possibilidades, gabarito e unicidade, testar a figura em mais de uma vista e ver a aparência onde a turma vai ver, separando no parecer matemática, funcionamento, acesso e evidência pedagógica.",
       "intent": "explanation",
       "blockKeys": ["video-9-aplicar"],
       "workspaceKey": null,

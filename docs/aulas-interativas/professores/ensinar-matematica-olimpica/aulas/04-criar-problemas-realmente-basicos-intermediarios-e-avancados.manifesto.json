@@ -6,15 +6,15 @@
   "blocks": [
     {
       "key": "video-4-ideia",
-      "plannedVideo": "Título: Criar problemas realmente básicos, intermediários e avançados\n\nFala integral e direção visual no roteiro 04-criar-problemas-realmente-basicos-intermediarios-e-avancados.roteiro.md, Parte 1."
+      "plannedVideo": "Título: O avançado com número grande\n\nFala integral e direção visual no roteiro 04-criar-problemas-realmente-basicos-intermediarios-e-avancados.roteiro.md, Parte 1."
     },
     {
       "key": "video-4-caso",
-      "plannedVideo": "Título: Uma situação para analisar\n\nFala integral e direção visual no roteiro 04-criar-problemas-realmente-basicos-intermediarios-e-avancados.roteiro.md, Parte 2."
+      "plannedVideo": "Título: A lanchonete em três níveis\n\nFala integral e direção visual no roteiro 04-criar-problemas-realmente-basicos-intermediarios-e-avancados.roteiro.md, Parte 2."
     },
     {
       "key": "video-4-aplicar",
-      "plannedVideo": "Título: Leve a ideia para sua prática\n\nFala integral e direção visual no roteiro 04-criar-problemas-realmente-basicos-intermediarios-e-avancados.roteiro.md, Parte 3."
+      "plannedVideo": "Título: Nesta semana: um tema, três decisões\n\nFala integral e direção visual no roteiro 04-criar-problemas-realmente-basicos-intermediarios-e-avancados.roteiro.md, Parte 3."
     },
     {
       "key": "faca-voce-explorar",
@@ -26,26 +26,26 @@
         "required": true,
         "activity": {
           "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Em uma tarefa de contagem de combinações, qual extensão muda a demanda cognitiva?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Pedir que decidam como a resposta muda se certas combinações forem proibidas</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Multiplicar os números de cores e formatos sem mudar a pergunta</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Pedir que desenhem os mesmos resultados com outra cor</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>O problema inicial permite montar uma tabela com três cores e dois formatos.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>No 7º ano, o problema básico pede quantas duplas diferentes se formam com quatro alunos. Qual versão é de fato intermediária?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Com a condição de que dois alunos não fiquem juntos</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>A mesma pergunta, agora com quarenta alunos na turma</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Formar duplas com seis alunos, desenhando todas</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>O intermediário pede para organizar casos, por exemplo com uma restrição.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
         },
         "checkpoint": {
-          "prompt": "Em uma tarefa de contagem de combinações, qual extensão muda a demanda cognitiva?",
+          "prompt": "No 7º ano, o problema básico pede quantas duplas diferentes se formam com quatro alunos. Qual versão é de fato intermediária?",
           "choices": [
             {
               "id": "a",
-              "label": "Pedir que decidam como a resposta muda se certas combinações forem proibidas"
+              "label": "Com a condição de que dois alunos não fiquem juntos"
             },
             {
               "id": "b",
-              "label": "Multiplicar os números de cores e formatos sem mudar a pergunta"
+              "label": "A mesma pergunta, agora com quarenta alunos na turma"
             },
             {
               "id": "c",
-              "label": "Pedir que desenhem os mesmos resultados com outra cor"
+              "label": "Formar duplas com seis alunos, desenhando todas"
             }
           ],
           "correctChoiceId": "a",
-          "explanation": "A restrição pede distinguir os casos permitidos dos excluídos e justificar a contagem."
+          "explanation": "A restrição obriga a decidir quais casos saem e a conferir a lista. Com mais alunos, a decisão é a mesma e só a conta cresce."
         }
       }
     },
@@ -59,26 +59,26 @@
         "required": true,
         "activity": {
           "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Que entrada mantém o raciocínio combinatório para quem precisa de apoio?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Entregar todas as combinações para copiar</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Dar cartões e dois espaços de organização, deixando a turma descobrir como garantir cobertura</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Trocar a tarefa por uma soma de quantidade de cartões</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>A meta é organizar casos completos sem repetição.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>No 9º ano, um problema avançado pede o maior número de peças que cabem numa caixa. Um aluno mostrou um arranjo com dez peças e parou. O que falta?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Mostrar outro arranjo diferente com dez peças</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Mostrar por que onze peças não cabem</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Explicar com mais detalhes como montou o arranjo</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Um exemplo que funciona mostra que o valor é possível; ainda falta outra parte.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
         },
         "checkpoint": {
-          "prompt": "Que entrada mantém o raciocínio combinatório para quem precisa de apoio?",
+          "prompt": "No 9º ano, um problema avançado pede o maior número de peças que cabem numa caixa. Um aluno mostrou um arranjo com dez peças e parou. O que falta?",
           "choices": [
             {
               "id": "a",
-              "label": "Entregar todas as combinações para copiar"
+              "label": "Mostrar outro arranjo diferente com dez peças"
             },
             {
               "id": "b",
-              "label": "Dar cartões e dois espaços de organização, deixando a turma descobrir como garantir cobertura"
+              "label": "Mostrar por que onze peças não cabem"
             },
             {
               "id": "c",
-              "label": "Trocar a tarefa por uma soma de quantidade de cartões"
+              "label": "Explicar com mais detalhes como montou o arranjo"
             }
           ],
           "correctChoiceId": "b",
-          "explanation": "O suporte reduz a carga de registro e conserva a decisão matemática."
+          "explanation": "Sem o limite, dez é só um exemplo que deu certo. O argumento de que onze não cabe é o que torna a resposta completa."
         }
       }
     }
@@ -86,8 +86,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Criar problemas realmente básicos, intermediários e avançados",
-      "objective": "O avanço muda a decisão matemática e não apenas a extensão da conta.",
+      "title": "O avançado com número grande",
+      "objective": "Escrever três problemas do mesmo tema que mudam a decisão matemática (aplicar uma relação, organizar casos com uma restrição, provar um limite e construir o caso que o atinge) e explicar a diferença, sem subir o nível só com números maiores.",
       "intent": "explanation",
       "blockKeys": ["video-4-ideia"],
       "workspaceKey": null,
@@ -100,8 +100,8 @@
     },
     {
       "key": "caso",
-      "title": "Uma situação para analisar",
-      "objective": "O avanço muda a decisão matemática e não apenas a extensão da conta.",
+      "title": "A lanchonete em três níveis",
+      "objective": "Escrever três problemas do mesmo tema que mudam a decisão matemática (aplicar uma relação, organizar casos com uma restrição, provar um limite e construir o caso que o atinge) e explicar a diferença, sem subir o nível só com números maiores.",
       "intent": "explanation",
       "blockKeys": ["video-4-caso"],
       "workspaceKey": null,
@@ -114,8 +114,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Leve a ideia para sua prática",
-      "objective": "O avanço muda a decisão matemática e não apenas a extensão da conta.",
+      "title": "Nesta semana: um tema, três decisões",
+      "objective": "Escrever três problemas do mesmo tema que mudam a decisão matemática (aplicar uma relação, organizar casos com uma restrição, provar um limite e construir o caso que o atinge) e explicar a diferença, sem subir o nível só com números maiores.",
       "intent": "explanation",
       "blockKeys": ["video-4-aplicar"],
       "workspaceKey": null,
