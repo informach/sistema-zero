@@ -31,6 +31,8 @@ const motion = z.strictObject({
   y: z.number(),
   duracao: z.number().positive().default(0.55),
   arco: z.number().default(0),
+  graus: z.number().min(-360).max(360).optional(),
+  encaixarCom: z.strictObject({ ator: id, x: z.number(), y: z.number() }).optional(),
 })
 const artItem = z.strictObject({
   id,
@@ -81,6 +83,7 @@ export const recipe = z.strictObject({
               'vidro',
               'trilha',
               'sinal',
+              'pedra',
             ]),
             volume: z.number().min(0).max(1),
           }),
@@ -100,6 +103,7 @@ export const recipe = z.strictObject({
         id,
         ...location,
         ...span,
+        susto: time.optional(),
         retornos: z.array(z.strictObject({ de: time, ate: time, ...location })).default([]),
       }),
     )
@@ -139,6 +143,8 @@ export const recipe = z.strictObject({
                 'bater-asas',
                 'vestir-meia',
                 'calcar-tenis',
+                'joinha-cima',
+                'joinha-baixo',
               ].includes(v),
             'Pose não cadastrada',
           ),
@@ -410,6 +416,8 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
       if (start > 0) check(start, start + 0.38, obj.id)
       if (end < duration) check(end - 0.18, end, obj.id)
       const actor = !('arte' in obj)
+      if (actor && obj.susto !== undefined && obj.id !== 'zappy')
+        throw Error('O recuo de voo é exclusivo do Zappy')
       const xml =
         obj.id === 'zappy'
           ? zappyArt(svg('zappy', true))
@@ -498,6 +506,27 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
         trace,
       )
       if (actor) {
+        if (obj.susto !== undefined) {
+          const t = time(obj.susto)
+          if (
+            t < start + 0.82 ||
+            t + 0.52 > end ||
+            guests.some((g) => g.actor === obj.id && g.from / 30 < t + 0.52 && g.to / 30 > t)
+          )
+            throw Error('Reserve o recuo do Zappy entre a entrada e a fala')
+          check(t, t + 0.52, obj.id)
+          api.key(node, 'x', [
+            [t, 0],
+            [t + 0.16, obj.x > 960 ? 46 : -46],
+            [t + 0.52, 0],
+          ])
+          api.key(node, 'y', [
+            [t, 0],
+            [t + 0.16, -64],
+            [t + 0.52, 0],
+          ])
+          api.wings(t, t + 0.52)
+        }
         // Entrada curta, com desaceleração, pouso e asas independentes da boca.
         if (
           start > 0 &&
@@ -586,7 +615,8 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
         })
         api.gesture(start, 'segurar-d', grip.ator, wrist(obj.x, obj.y), 0)
         for (const m of obj.mover) {
-          if (m.arco) throw Error('Use trechos retos para conduzir a pegada')
+          if (m.arco || m.graus !== undefined || m.encaixarCom)
+            throw Error('Use trechos retos para conduzir a pegada')
           api.gesture(time(m.em) + m.duracao, 'segurar-d', grip.ator, wrist(m.x, m.y), m.duracao)
         }
         if (end < duration) api.gesture(end, 'soltar-d', grip.ator)
@@ -630,6 +660,7 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
         ])
       }
       let last = start,
+        angle = 0,
         dx = 0,
         dy = 0
       for (const m of obj.mover) {
@@ -656,8 +687,49 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
         }
         xs.push([z, nx])
         ys.push([z, ny])
+        const touch = m.encaixarCom
+        if (touch) {
+          const actor = r.atores.find((v) => v.id === touch.ator)
+          if (
+            !actor ||
+            actor.id === 'zappy' ||
+            obj.frente ||
+            a - 0.25 < Math.max(start, time(actor.de)) ||
+            z + 0.32 > Math.min(end, time(actor.ate, duration)) ||
+            m.duracao < 0.4
+          )
+            throw Error('Reserve espaço para a mão alcançar e soltar ' + obj.id)
+          check(a - 0.25, z + 0.32, obj.id)
+          // A mão acompanha o bloco antes de soltá-lo. A rotação é em torno da origem da arte.
+          for (const [j, [t, x]] of xs.entries()) {
+            const rad =
+              ((angle + ((m.graus ?? angle) - angle) * ((t - a) / m.duracao)) * Math.PI) / 180
+            api.gesture(
+              t,
+              'encaixar-d',
+              actor.id,
+              {
+                x: obj.x + x + obj.escala * (touch.x * Math.cos(rad) - touch.y * Math.sin(rad)),
+                y:
+                  obj.y +
+                  ys[j]![1] +
+                  obj.escala * (touch.x * Math.sin(rad) + touch.y * Math.cos(rad)),
+              },
+              j ? t - xs[j - 1]![0] : 0.25,
+            )
+          }
+          api.gesture(z + 0.32, 'repouso', actor.id)
+        }
         api.key(node, 'x', xs)
         api.key(node, 'y', ys)
+        if (m.graus !== undefined) {
+          if (obj.oscilar) throw Error('Separe a rotação do trajeto da oscilação em ' + obj.id)
+          api.key(node, 'rotation', [
+            [a, angle],
+            [z, m.graus],
+          ])
+          angle = m.graus
+        }
         positions.get(obj.id)!.push({ t: z, x: m.x, y: m.y })
         last = z
         dx = nx

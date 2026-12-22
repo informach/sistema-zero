@@ -15,7 +15,6 @@ const gestures: Record<string, string> = {
   pensando: 'pensar',
   'olhos-fechados': 'piscar',
   'mao-pare': 'aceno',
-  'joinha-cima': 'comemorar',
   'apertar-no-ar': 'apresentar',
   'dedos-andando': 'apresentar',
   'contar-dedos': 'apresentar',
