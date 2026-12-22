@@ -73,7 +73,11 @@ Os botões do ventilador seguem a ordem da atividade, com o mais à esquerda e l
 
 ### Aula 8 · Guarde e encontre (EF01CO04, EF01CO05, EF01CO06)
 
-O vídeo 1 era uma lista de ações ("Olhe, ele ficou pequenininho. É a mesma figura! Posso abrir de novo procurando essa imagem."). Agora a Debinha guarda a flor porque quer vê-la amanhã, a palavra miniatura é apresentada como figurinha (a mesma flor, só que menor), e a criança procura a flor num álbum cheio de desenhos bem diferentes entre si. O vídeo 2 ganhou a situação mais familiar da faixa, o cabide da escola com um desenho para cada um, que mostra que uma marca diz de quem é algo "sem precisar escrever nome nenhum". O Dedé usa o barquinho; a lua e a estrela ficam para a escolha da criança.
+**Pergunta que orienta a revisão.** O que a criança precisa reconhecer depois que uma figura diminui ou muda de lado? Conferimos as opções e as duas respostas aceitas em cada etapa de `aula-computacao.tsx` e do manifesto.
+
+- No álbum, a flor continua com o mesmo miolo amarelo e as mesmas pétalas. A abelha também entra no álbum antes da procura. Depois dos três segundos para apontar, a miniatura ganha contorno e a flor volta ao tamanho original. A criança pode guardar e reencontrar qualquer um dos desenhos.
+- A segunda parte começa com uma comparação que funciona sozinha. A miniatura representa o desenho. A marca identifica a caixa. A Helena espera uma ideia para distinguir duas caixas iguais. O Dedé guarda os cartões e usa a lua. A estrela fica na outra tampa. A criança tem três segundos para lembrar a marca e, depois da troca, mais três para localizar a caixa. O contorno confirma a escolha e some antes de devolver as duas opções à criança.
+- No jogo, o álbum mantém a ordem das figuras. As caixas invertem a ordem. Confira as [27 âncoras de imagem](aula-8.camera.json) e, com uma criança, observe se ela também consegue escolher a abelha e a estrela e reencontrá-las por conta própria.
 
 ### Aula 9 · Posso mostrar? (EI03CO10, EI03CO11, EF01CO07)
 
