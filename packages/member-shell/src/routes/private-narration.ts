@@ -65,6 +65,7 @@ export async function resolvePrivateNarration(
   ref: PrivateNarratableRef,
   loadContext = loadPensaContext,
   audience: 'kids' | 'adult' = 'kids',
+  useCurrentBoard = false,
 ): Promise<string | null> {
   if (ref.origin === 'pensa_board') {
     if (user.status !== 'active') return null
@@ -84,7 +85,7 @@ export async function resolvePrivateNarration(
       read.status !== 200 ||
       !board.success ||
       board.data.id !== ref.boardId ||
-      board.data.revision !== ref.revision
+      (!useCurrentBoard && board.data.revision !== ref.revision)
     )
       return null
     return board.data.document.nodes.find((node) => node.id === ref.nodeId)?.text.trim() || null
@@ -164,13 +165,17 @@ export function createPrivateNarrationRoutes({
   members,
   session,
   audience = 'kids',
-  resolveSource = (user, ref) =>
-    resolvePrivateNarration(members, user, ref, loadPensaContext, audience),
+  resolveSource = (user, ref, useCurrentBoard) =>
+    resolvePrivateNarration(members, user, ref, loadPensaContext, audience, useCurrentBoard),
 }: {
   audience?: 'kids' | 'adult'
   members: PrivateNarrationMembers
   session: Pick<SessionModule, 'getSession'>
-  resolveSource?: (user: SessionUser, ref: PrivateNarratableRef) => Promise<string | null>
+  resolveSource?: (
+    user: SessionUser,
+    ref: PrivateNarratableRef,
+    useCurrentBoard?: boolean,
+  ) => Promise<string | null>
 }) {
   return {
     privateNarration: {
@@ -270,6 +275,7 @@ export function createPrivateNarrationRoutes({
           )
         const key = reservation.body.key
         const started = Date.now()
+        let audioGuardado = false
         try {
           if (reservation.body.status === 'generate') {
             const response = await fetch(
@@ -293,12 +299,16 @@ export function createPrivateNarrationRoutes({
               contentType: 'audio/mpeg',
               cacheControl: 'private, no-store',
             })
+          }
+          // Uma edição em outro cartão não invalida esta fala. Confere novamente o acesso e o
+          // texto do próprio cartão antes de confirmar a gravação ou assinar sua URL.
+          if ((await resolveSource(user, ref, true)) !== original)
+            throw new Error('VOICE_SOURCE_CHANGED')
+          if (reservation.body.status === 'generate') {
             const committed = await members.privateNarration(actor, { ...input, type: 'commit' })
             if (committed.status !== 200) throw new Error('VOICE_COMMIT_FAILED')
+            audioGuardado = true
           }
-          // Uma exclusão, revisão ou troca de acesso durante a síntese invalida o resultado.
-          if ((await resolveSource(user, parsed.data)) !== original)
-            throw new Error('VOICE_SOURCE_CHANGED')
           if (ref.origin === 'pensa_board') {
             console.info('[pensa] narração do quadro', {
               gerada: reservation.body.status === 'generate',
@@ -324,7 +334,7 @@ export function createPrivateNarrationRoutes({
             reason:
               cause instanceof Error && cause.message.startsWith('VOICE_') ? cause.message : null,
           })
-          if (reservation.body.status === 'generate') {
+          if (reservation.body.status === 'generate' && !audioGuardado) {
             await members
               .privateNarration(actor, { ...input, type: 'fail' })
               .catch((failure: unknown) =>

@@ -113,9 +113,10 @@ export function useNarracaoZappy(
         else setIndisponivel(true)
       }
       const efetivos = trechosDaFala(textos, roteiros).roteiros
-      const partes = saudacao
-        ? [saudacao, ...dividirRoteiros(efetivos.slice(1))]
-        : dividirRoteiros(efetivos)
+      const restantes = saudacao ? efetivos.slice(1) : efetivos
+      const trechos = dividirRoteiros(restantes)
+      if (saudacao && restantes.length && !trechos.length) return semFila()
+      const partes = saudacao ? [saudacao, ...trechos] : trechos
       const arquivos = saudacao ? null : audioUrl ? [audioUrl] : filaDeVoz(efetivos, vozes)
       const prontas = vozesJaResolvidas(partes)
       if (prontas) return tocarArquivos(prontas)
