@@ -87,31 +87,26 @@ export class MultiplayerHostingService {
     if ('allowed' in actor) return actor
     // Reconferência (5.5): a sala pela condição do autor; o lugar pela sessão de quem o ocupa.
     if (request.edge === null && !(await this.stillHolds(request))) return deny('session')
-    // Abertura e entrada do adulto (5.5e): a borda confere o token, que segue válido até vencer
-    // depois de a conta ser suspensa ou entrar em remoção; a sessão da criança a borda confere no
-    // Auth a cada pedido. Sem esta pergunta, quem a reconferência tirou voltava pelo mesmo token.
-    if (
-      request.edge !== null &&
-      subject.audience === 'adult' &&
-      !(await this.deps.standing(subject))
-    )
-      return deny('session')
-    let accessEnd: Date | null = null
-    if (request.purpose === 'host') {
-      try {
-        ;({ coverageEnd: accessEnd } = await this.deps.freeStudio.executeWithWindow(
-          actor,
-          'creation',
-          request.language,
-        ))
-      } catch (error) {
-        if (error instanceof AccessDeniedError) return deny('editor_rights')
-        throw error
-      }
-    }
-    const now = this.deps.clock().getTime()
     // A criança fala pela própria sessão de estudante; a prévia da equipe não tem chave dos pais.
     const child = subject.audience === 'kids' && !actor.privileged
+    // Abertura e entrada fora da sessão de estudo (5.5e): a borda confere só o token, que segue
+    // válido até vencer depois de a conta ser suspensa ou entrar em remoção (a sessão de estudo a
+    // borda confere no Auth a cada pedido). Sem esta pergunta, quem a reconferência tirou voltava
+    // pelo mesmo token. A prévia da equipe é sempre a conta adulta de quem a abre. Corre junto com
+    // a regra do editor: as duas cabem no prazo do Multiplayer.
+    const standing =
+      request.edge !== null && !child
+        ? this.deps.standing({
+            accountId: subject.accountId,
+            profileId: subject.accountId,
+            audience: 'adult',
+          })
+        : true
+    const [standsNow, rights] = await Promise.all([standing, this.editorRights(request, actor)])
+    if (!standsNow) return deny('session')
+    if (rights === 'denied') return deny('editor_rights')
+    let accessEnd = rights
+    const now = this.deps.clock().getTime()
     if (child) {
       const [controls, usage] = await Promise.all([
         this.deps.parentControls.forChild(subject.profileId),
@@ -147,6 +142,25 @@ export class MultiplayerHostingService {
       recheckAt: recheckAt === null ? null : new Date(recheckAt).toISOString(),
       policyVersion: EDITOR_RIGHTS_HOSTING_POLICY_VERSION,
       rightsEpoch: 0,
+    }
+  }
+
+  /** Hospedar: o fim da cobertura do editor (`null` = sem fim); participar não pede licença. */
+  private async editorRights(
+    request: HostingDecisionRequest,
+    actor: FreeStudioActor,
+  ): Promise<Date | null | 'denied'> {
+    if (request.purpose !== 'host') return null
+    try {
+      const { coverageEnd } = await this.deps.freeStudio.executeWithWindow(
+        actor,
+        'creation',
+        request.language,
+      )
+      return coverageEnd
+    } catch (error) {
+      if (error instanceof AccessDeniedError) return 'denied'
+      throw error
     }
   }
 

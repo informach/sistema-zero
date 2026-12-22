@@ -332,12 +332,26 @@ describe('quem pode hospedar, pela regra do editor', () => {
       { kind: 'standing', input: adult },
       { kind: 'standing', input: adult },
     ])
-    // Conta suspensa ou em remoção: nem abre nem entra, e o editor nem é consultado.
+    // As duas perguntas da abertura correm juntas (cabem no prazo de 3 s do Multiplayer).
+    expect(calls).toHaveLength(1)
+    // Conta suspensa ou em remoção: nem abre nem entra, mesmo com o direito do editor.
     auth.holds = false
-    calls.length = 0
     expect(await service.decide(host())).toEqual({ allowed: false, reason: 'session' })
     expect(await service.decide(enter())).toEqual({ allowed: false, reason: 'session' })
-    expect(calls).toEqual([])
+    // A prévia da equipe num projeto infantil da própria conta não passa pela conferência da
+    // sessão de estudo na borda: pergunta pela conta adulta de quem a abre.
+    auth.asked = []
+    const staff = {
+      'x-auth-user-id': ACCOUNT,
+      'x-auth-user-role': 'admin',
+      'x-auth-user-status': 'active',
+    }
+    expect(
+      await service.decide(
+        ask({ author: { accountId: ACCOUNT, profileId: ACCOUNT, audience: 'kids' }, edge: staff }),
+      ),
+    ).toEqual({ allowed: false, reason: 'session' })
+    expect(auth.asked).toEqual([{ kind: 'standing', input: adult }])
     // Auth fora do ar: sobe (indisponível no Multiplayer), nunca vira liberado.
     auth.down = true
     await expect(service.decide(enter())).rejects.toThrow('Auth fora do ar')

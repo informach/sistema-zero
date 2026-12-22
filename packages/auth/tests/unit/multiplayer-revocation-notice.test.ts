@@ -101,3 +101,51 @@ test('Multiplayer 5.5d: sair da conta avisa pela conta; o suporte e o token desc
   await service.execute({ refreshToken: 'proprio' })
   expect(notices).toEqual([ACCOUNT])
 })
+
+test('Multiplayer 5.5e: trocar a senha derruba as sessões e avisa pela conta; senha errada não', async () => {
+  const { ChangeMyPasswordService } = await import(
+    '../../src/application/me/change-password.service'
+  )
+  const notices: string[] = []
+  const revoked: string[] = []
+  const user = {
+    id: ACCOUNT,
+    version: 1,
+    passwordHash: 'h',
+    changePassword(hash: string) {
+      this.passwordHash = hash
+    },
+  }
+  const service = new ChangeMyPasswordService(
+    {
+      async findById() {
+        return user
+      },
+      async update() {
+        return true
+      },
+    } as never,
+    {
+      async revokeAllForUser(id: string) {
+        revoked.push(id)
+      },
+    } as never,
+    {
+      async verify(password: string) {
+        return password === 'certa'
+      },
+      async hash() {
+        return 'nova'
+      },
+    } as never,
+    { passwordMinLength: 8 },
+    (id) => notices.push(id),
+  )
+  await expect(
+    service.execute({ userId: ACCOUNT, currentPassword: 'errada', newPassword: 'senha-nova-1' }),
+  ).rejects.toThrow()
+  expect(notices).toEqual([])
+  await service.execute({ userId: ACCOUNT, currentPassword: 'certa', newPassword: 'senha-nova-1' })
+  expect(revoked).toEqual([ACCOUNT])
+  expect(notices).toEqual([ACCOUNT])
+})

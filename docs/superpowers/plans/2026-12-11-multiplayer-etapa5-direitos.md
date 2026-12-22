@@ -237,10 +237,12 @@ Nada no Core é importado pelo índice `@sistemazero/core/multiplayer` no editor
   `MULTIPLAYER_REVOCATION_TOKEN` no members e no auth. 5.5d: também ao sair da conta e na exclusão
   pelo Admin.
 - **5.5e (22/12):** a confirmação da remoção adulta V2 (que bloqueia a conta) avisa com
-  `account_removed`. Na abertura e na entrada do ADULTO, o Members pergunta ao Auth a condição
-  da conta (`subject-standing`), porque o token da borda continua válido até 15 min depois do
-  bloqueio e quem a reconferência tirou voltava por ele. A criança não precisa: a borda confere a
-  sessão de estudo no Auth a cada pedido. O fim de assinatura e a saída antecipada do comércio da
+  `account_removed`; trocar ou redefinir a senha (que derruba todas as sessões) avisa com
+  `session_ended`. Na abertura e na entrada fora da sessão de estudo (o adulto e a prévia da
+  equipe, sempre pela conta adulta), o Members pergunta ao Auth a condição da conta
+  (`subject-standing`), em paralelo com a regra do editor, porque o token da borda continua
+  válido até 15 min depois do bloqueio e quem a reconferência tirou voltava por ele. A sessão de
+  estudo da criança a borda já confere no Auth a cada pedido. O fim de assinatura e a saída antecipada do comércio da
   Família mexem só nas fontes do modelo novo de direitos (`access_grant_sources`), que ainda
   roda em sombra: não mudam o direito do editor e não pedem aviso. Quando o modelo novo passar a
   decidir o editor, `FulfillPurchasedComponentsService.endSubscription` e `endLicenseEarly`

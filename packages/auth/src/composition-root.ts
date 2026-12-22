@@ -415,6 +415,9 @@ export async function createApplication(env: Env): Promise<Application> {
     },
     logger,
   )
+  // Multiplayer (5.5e): senha trocada derruba as sessões; as salas da conta reconferem já.
+  const passwordSessionsEnded = (accountId: string) =>
+    multiplayerNotice({ accountId, profileIds: [], reason: 'session_ended' })
   const resetPassword = new ResetPasswordService(
     users,
     passwordResetTokens,
@@ -423,6 +426,7 @@ export async function createApplication(env: Env): Promise<Application> {
     {
       passwordMinLength: env.PASSWORD_MIN_LENGTH,
     },
+    passwordSessionsEnded,
   )
   // OTP: login passwordless + recuperação de senha por código.
   const requestOtp = new RequestOtpService(
@@ -459,11 +463,16 @@ export async function createApplication(env: Env): Promise<Application> {
       passwordMinLength: env.PASSWORD_MIN_LENGTH,
       maxAttempts: env.OTP_MAX_ATTEMPTS,
     },
+    passwordSessionsEnded,
   )
   const updateProfile = new UpdateProfileService(users)
-  const changeMyPassword = new ChangeMyPasswordService(users, refreshTokens, hasher, {
-    passwordMinLength: env.PASSWORD_MIN_LENGTH,
-  })
+  const changeMyPassword = new ChangeMyPasswordService(
+    users,
+    refreshTokens,
+    hasher,
+    { passwordMinLength: env.PASSWORD_MIN_LENGTH },
+    passwordSessionsEnded,
+  )
   // Casos de uso do painel admin (gestão de usuários).
   const listUsers = new ListUsersService(users)
   const getUser = new GetUserService(users)
@@ -502,6 +511,7 @@ export async function createApplication(env: Env): Promise<Application> {
       passwordMinLength: env.PASSWORD_MIN_LENGTH,
     },
     logger,
+    passwordSessionsEnded,
   )
   const updateUser = new UpdateUserService(users, refreshTokens, logger, (accountId) =>
     multiplayerNotice({ accountId, profileIds: [], reason: 'account_status' }),
