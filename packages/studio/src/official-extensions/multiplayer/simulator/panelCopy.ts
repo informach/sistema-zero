@@ -119,11 +119,13 @@ const ptBR = {
   'online.ready': 'Estou pronto',
   'online.start': 'Começar a partida',
   'online.leave': 'Sair da sala',
+  'online.end': 'Encerrar a sala',
   'online.screen': 'Sua tela na sala online',
   'online.problem.changed':
     'O projeto aberto mudou, então você saiu da sala. Entre de novo com o código.',
   'online.problem.code': 'Esse código não é de uma sala. Confira e tente de novo.',
   'online.problem.ended': 'A sala foi encerrada.',
+  'online.problem.ended-by-you': 'Você encerrou a sala. Já pode abrir outra.',
   'online.problem.access-ended': 'Você não pode mais jogar nesta sala.',
   'online.problem.replaced': 'Você entrou nesta sala por outra janela, e esta saiu.',
   'online.problem.transport': 'A conexão com a sala caiu e não voltou. Entre de novo com o código.',
@@ -291,11 +293,13 @@ const en: Record<SimulatorCopyKey, string> = {
   'online.ready': 'I am ready',
   'online.start': 'Start the match',
   'online.leave': 'Leave the room',
+  'online.end': 'Close the room',
   'online.screen': 'Your screen in the online room',
   'online.problem.changed':
     'The open project changed, so you left the room. Join again with the code.',
   'online.problem.code': 'That is not a room code. Check it and try again.',
   'online.problem.ended': 'The room was closed.',
+  'online.problem.ended-by-you': 'You closed the room. You can open another one now.',
   'online.problem.access-ended': 'You can no longer play in this room.',
   'online.problem.replaced': 'You joined this room from another window, and this one left.',
   'online.problem.transport':
