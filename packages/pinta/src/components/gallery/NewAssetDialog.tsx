@@ -316,7 +316,7 @@ export function NewAssetDialog({
   /** Nome do jogo do Pensa — mostra o selo "Desenho para o jogo: ..." no topo. */
   projectName?: string | null
   onClose: () => void
-  onCreate: (input: NewAssetInput) => void
+  onCreate: (input: NewAssetInput, autoName: boolean) => void
   /** Cria a partir de um modelo pronto (novo ramo do wizard). */
   onCreateFromTemplate: (input: { templateId: string; name: string }) => void
   /**
@@ -347,9 +347,9 @@ export function NewAssetDialog({
   // Só o nome escrito é persistido entre os passos. Até a primeira edição,
   // voltar e escolher outro tipo de desenho também troca a sugestão.
   const [editedName, setName] = useState<string | null>(null)
-  const name =
-    editedName ??
-    (suggestName && kind ? firstFreeName(ROLE_NAME_BASE[assetRole(kind)], takenNames) : '')
+  const suggestedBase =
+    editedName === null && suggestName && kind ? ROLE_NAME_BASE[assetRole(kind)] : null
+  const name = editedName ?? (suggestedBase ? firstFreeName(suggestedBase, takenNames) : '')
 
   // Tamanho personalizado: `sizeKey` fica na sentinela 'custom' e a chave REAL
   // ("300x200"/"96"/"50x40") é derivada dos campos — inválida ⇒ null ⇒ o
@@ -746,7 +746,10 @@ export function NewAssetDialog({
                   : {}),
               })
             else if (kind && effectiveSizeKey)
-              onCreate(buildInput(kind, effectiveSizeKey, normalized, tilesetId))
+              onCreate(
+                buildInput(kind, effectiveSizeKey, suggestedBase ?? normalized, tilesetId),
+                suggestedBase !== null,
+              )
           }}
         >
           <input

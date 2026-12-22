@@ -13,6 +13,7 @@ import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { COPY } from '../../core/copy'
 import { createPixelSpriteAsset } from '../../core/project'
+import { galleryToPintaJson } from '../../export/projectJson'
 import { clearIdbMock } from '../../testing/idbMock'
 
 const { PintaApp } = await import('../PintaApp')
@@ -249,6 +250,105 @@ describe('galeria: a tela inicial por faixa', () => {
       const names = (await persistence.listAllAssets()).map((asset) => asset.name).sort()
       expect(names).toEqual(['foguete', 'heroi', 'heroi-2'])
     })
+  })
+
+  it('Explorador recalcula a sugestão se uma criação recebida ocupar o nome durante o salvamento', async () => {
+    const incoming = createPixelSpriteAsset({ name: 'heroi-2', frameSize: 32 })
+    const persistence = createMemoryPersistence([
+      createPixelSpriteAsset({ name: 'heroi', frameSize: 32 }),
+    ])
+    const importStarted = Promise.withResolvers<void>()
+    const finishImport = Promise.withResolvers<void>()
+    render(
+      <PintaApp
+        persistence={{
+          ...persistence,
+          async persistAsset(asset) {
+            if (asset.name === incoming.name) {
+              importStarted.resolve()
+              await finishImport.promise
+            }
+            await persistence.persistAsset(asset)
+          },
+        }}
+        adapter={{
+          presentation: creatorPedagogicalPresentation('pinta', 'explorador'),
+          guardianInbox: {
+            list: async () => [
+              {
+                id: 'enviado',
+                name: 'heroi.pinta.json',
+                file: new Blob([galleryToPintaJson([incoming])], { type: 'application/json' }),
+              },
+            ],
+            ack: async () => {},
+          },
+        }}
+      />,
+    )
+    const novo = await screen.findByRole('button', { name: 'Novo desenho' })
+    try {
+      await importStarted.promise
+      fireEvent.click(novo)
+      const click = (name: RegExp | string) => fireEvent.click(screen.getByRole('button', { name }))
+      click(/Vetor/)
+      click(/^Personagem/)
+      click(COPY.newAsset.next)
+      const input = screen.getByRole('textbox', {
+        name: COPY.newAsset.nameTitle,
+      }) as HTMLInputElement
+      expect(input.value).toBe('heroi-2')
+      click(COPY.newAsset.createButton)
+    } finally {
+      finishImport.resolve()
+    }
+    await screen.findByRole('button', { name: COPY.faisca.back })
+    const assets = await persistence.listAllAssets()
+    expect(assets.map(({ name }) => name).sort()).toEqual(['heroi', 'heroi-2', 'heroi-3'])
+    expect(assets.find(({ name }) => name === 'heroi-3')?.kind).toBe('vector-sprite')
+  })
+
+  it.each([
+    ['explorador', 'Novo desenho'],
+    ['construtor', 'Novo projeto'],
+    ['inventor', 'Novo projeto'],
+    ['arquiteto', COPY.gallery.create],
+    ['visionario', COPY.gallery.create],
+    ['realizador', COPY.gallery.create],
+  ] as const)('%s: cria e reabre a galeria com dois personagens e dois cenários', async (band, start) => {
+    const persistence = await galeriaNaFaixa(band, 'nave')
+    const novos = [
+      { name: 'bicho-1', kind: 'vector-sprite', role: /^Personagem/ },
+      { name: 'bicho-2', kind: 'vector-sprite', role: /^Personagem/ },
+      { name: 'lugar-1', kind: 'vector-background', role: /^Cenário/ },
+      { name: 'lugar-2', kind: 'vector-background', role: /^Cenário/ },
+    ] as const
+
+    for (const { name, role } of novos) {
+      fireEvent.click(await screen.findByRole('button', { name: start }))
+      const click = (name: RegExp | string) =>
+        fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name }))
+      click(/Vetor/)
+      click(role)
+      click(COPY.newAsset.next)
+      fireEvent.change(screen.getByRole('textbox', { name: COPY.newAsset.nameTitle }), {
+        target: { value: name },
+      })
+      click(COPY.newAsset.createButton)
+      await waitFor(() => expect(screen.queryByRole('dialog') === null).toBe(true))
+      const back = await screen.findByRole('button', {
+        name: /^Voltar(?: para (?:Meus desenhos|Minhas criações))?$/,
+      })
+      fireEvent.click(back)
+      await screen.findByRole('button', { name: new RegExp(`^Abrir ${name}(?:$|[ ,])`) })
+    }
+
+    const saved = await persistence.listAllAssets()
+    expect(saved).toHaveLength(5)
+    expect(new Set(saved.map(({ id }) => id)).size).toBe(5)
+    expect(saved.find(({ name }) => name === 'nave')?.kind).toBe('pixel-sprite')
+    for (const { name, kind } of novos)
+      expect(saved.find((asset) => asset.name === name)?.kind).toBe(kind)
   })
 
   it('Explorador: a frase do que fazer e o "Novo desenho" grande, com os cartões de sempre', async () => {

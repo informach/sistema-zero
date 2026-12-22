@@ -891,12 +891,12 @@ export function GalleryScreen(): JSX.Element {
           setIntent(null)
           setCreateOpen(false)
         }}
-        onCreate={(input) => {
+        onCreate={(input, autoName) => {
           setCreating(true)
           const projectRef = intent?.projectRef
           void gallery
             .getState()
-            .create(projectRef ? { ...input, projectRef } : input)
+            .create(projectRef ? { ...input, projectRef } : input, { autoName })
             .then((asset) => {
               setCreating(false)
               if (asset) {
