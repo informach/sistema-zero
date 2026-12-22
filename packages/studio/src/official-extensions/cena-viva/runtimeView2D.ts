@@ -25,7 +25,6 @@ export const cenaView2DSource = `
     canvas.setAttribute('aria-label', 'Palco');
     V.canvas = canvas;
     V.ctx = canvas.getContext('2d');
-    V.still = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     return canvas;
   }
   function viewDispose() {}
@@ -48,7 +47,7 @@ export const cenaView2DSource = `
   function actorPos(a, t) {
     if (P.drag && P.drag.quem === a.quem) return logical(P.drag);
     var at = actorCell(a, t);
-    return { x: cellX(at.col) + shake(a, t), y: cellY(at.row) - at.hop * 70 };
+    return { x: cellX(at.col), y: cellY(at.row) - at.hop * 70 };
   }
 
   function drawScene(ctx) {
@@ -92,8 +91,7 @@ export const cenaView2DSource = `
       ctx.lineWidth = 6.5;
       ctx.stroke();
     }
-    // A7: arrastando, a casa de onde saiu fica tracejada e a de destino acende em verde
-    // (vermelha se já tem alguém).
+    // A7: arrastando, a casa de onde saiu fica tracejada e a de destino acende em verde.
     if (P.drag) {
       var from = P.actors[P.drag.quem];
       if (from) {
@@ -106,7 +104,7 @@ export const cenaView2DSource = `
       }
       var at = viewCellAt(P.drag), dc = Math.max(0, Math.min(COLS - 1, at.col)), dr = Math.max(0, Math.min(ROWS - 1, at.row));
       box(ctx, LEFT + CELL_W * dc + 5, TOP + CELL_H * dr + 5, CELL_W - 10, CELL_H - 10, 16);
-      ctx.fillStyle = occupant(dc, dr, from) ? 'rgba(220,38,38,0.35)' : 'rgba(34,197,94,0.45)';
+      ctx.fillStyle = 'rgba(34,197,94,0.45)';
       ctx.fill();
       ctx.strokeStyle = '#ffffff';
       ctx.lineWidth = 5;
@@ -129,7 +127,7 @@ export const cenaView2DSource = `
     var lift = P.drag && P.drag.quem === a.quem ? 1.15 : 1;
     var p = actorPos(a, t), size = 110 * a.size * lift;
     // A5: parado, um balanço leve (menos movimento: nenhum).
-    if (P.parado && !V.still && !(P.drag && P.drag.quem === a.quem)) p = { x: p.x, y: p.y + Math.sin(t / 420 + a.col * 1.7 + a.row) * 3 };
+    if (P.parado && !STILL && !(P.drag && P.drag.quem === a.quem)) p = { x: p.x, y: p.y + Math.sin(t / 420 + a.col * 1.7 + a.row) * 3 };
     var handle = image(a.quem, a.frame), img = handle && handle.loaded ? handle.img : null;
     ctx.save();
     if (!a.visible) ctx.globalAlpha = 0.35;
@@ -191,7 +189,10 @@ export const cenaView2DSource = `
     ctx.setLineDash([]);
     drawScene(ctx);
     drawGrid(ctx);
-    P.order.forEach(function (name) { drawActor(ctx, P.actors[name], t); });
+    P.order.forEach(function (name) {
+      if (!P.drag || P.drag.quem !== name) drawActor(ctx, P.actors[name], t);
+    });
+    if (P.drag) drawActor(ctx, P.actors[P.drag.quem], t);
     if (!P.light) {
       // Luz e sombra: apagada, a cena escurece (os personagens continuam à vista).
       ctx.fillStyle = 'rgba(5,10,30,0.55)';
@@ -210,7 +211,11 @@ export const cenaView2DSource = `
       var a = P.actors[P.order[i]];
       if (!a.visible && !P.parado) continue;
       var p = actorPos(a, t);
-      if (Math.abs(pt.x - p.x) <= CELL_W / 2 && Math.abs(pt.y - p.y) <= CELL_H / 2) return a.quem;
+      if (Math.abs(pt.x - p.x) <= CELL_W / 2 && Math.abs(pt.y - p.y) <= CELL_H / 2) {
+        // Parado, a miniatura permite pegar até uma figura inteiramente coberta.
+        var chosen = P.parado && P.actors[P.escolhido];
+        return chosen && chosen.col === a.col && chosen.row === a.row ? chosen.quem : a.quem;
+      }
     }
     return null;
   }

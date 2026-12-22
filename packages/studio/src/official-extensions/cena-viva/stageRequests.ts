@@ -4,6 +4,7 @@ import {
   CENA_MAX_CAST,
   CENA_ROWS,
   type CenaStageData,
+  cenaLayers,
   firstFreeCenaCell,
   normalizeCenaStageData,
 } from './stage'
@@ -75,19 +76,13 @@ export function applyCenaStageRequest(raw: unknown, request: CenaStageRequest): 
   const onStage = (quem: string) => data.casas.some((m) => m.quem === quem)
   switch (request.acao) {
     case 'casa': {
-      if (!onStage(request.quem)) return data
-      // Duas pessoas na mesma casa não: quem já estava lá fica, e o pedido é recusado.
-      const occupied = data.casas.some(
-        (m) => m.quem !== request.quem && m.coluna === request.coluna && m.linha === request.linha,
-      )
-      if (occupied) return data
-      const others = data.casas.filter((m) => m.quem !== request.quem)
-      const index = data.casas.findIndex((m) => m.quem === request.quem)
-      const member = { quem: request.quem, coluna: request.coluna, linha: request.linha }
-      if (index < 0 && data.casas.length >= CENA_MAX_CAST) return data
-      const casas =
-        index < 0 ? [...others, member] : data.casas.map((m, i) => (i === index ? member : m))
-      return { ...data, casas }
+      const { quem, coluna, linha } = request
+      const current = data.casas.find((m) => m.quem === quem)
+      if (!current || (current.coluna === coluna && current.linha === linha)) return data
+      if (data.palco === '3d' && data.casas.some((m) => m.coluna === coluna && m.linha === linha))
+        return data
+      const casas = data.casas.map((m) => (m === current ? { quem, coluna, linha } : m))
+      return moveCenaLayer({ ...data, casas }, quem, 'frente')
     }
     case 'escolhido':
       return onStage(request.quem) ? { ...data, escolhido: request.quem } : data
@@ -130,6 +125,7 @@ export function readCenaRunningLines(
  * (`readCenaStageMessage` não conhece estes pedidos), só da fila `uiStore.cenaArrumacao`.
  */
 export type CenaArrumacaoRequest =
+  | { acao: 'camada'; quem: string; destino: 'frente' | 'tras' }
   | { acao: 'colocar'; quem: string }
   | { acao: 'tirar'; quem: string }
   /**
@@ -143,6 +139,12 @@ export type CenaArrumacaoRequest =
 export function readCenaArrumacaoRequest(value: unknown): CenaArrumacaoRequest | null {
   if (!value || typeof value !== 'object') return null
   const data = value as Record<string, unknown>
+  if (
+    data.acao === 'camada' &&
+    isCenaName(data.quem) &&
+    (data.destino === 'frente' || data.destino === 'tras')
+  )
+    return { acao: 'camada', quem: data.quem, destino: data.destino }
   if ((data.acao === 'colocar' || data.acao === 'tirar') && isCenaName(data.quem))
     return { acao: data.acao, quem: data.quem }
   if (data.acao === 'porCenario' && isCenaName(data.cena))
@@ -198,6 +200,25 @@ export function placeCenaActor(raw: unknown, quem: string): CenaStageData {
     casas: [...data.casas, { quem, coluna: cell[0], linha: cell[1] }],
     escolhido: quem,
   }
+}
+
+/** Só permuta os lugares da casa compartilhada na fileira. As outras casas ficam como estavam. */
+export function moveCenaLayer(
+  raw: unknown,
+  quem: string,
+  destino: 'frente' | 'tras',
+): CenaStageData {
+  const data = normalizeCenaStageData(raw)
+  const layers = cenaLayers(data, quem)
+  const actor = layers.find((m) => m.quem === quem)
+  if (!actor || layers.length < 2) return data
+  const rest = layers.filter((m) => m !== actor)
+  const ordered = destino === 'frente' ? [...rest, actor] : [actor, ...rest]
+  const casas = data.casas.slice()
+  layers.forEach((m, i) => {
+    casas[data.casas.indexOf(m)] = ordered[i] ?? m
+  })
+  return { ...data, casas }
 }
 
 /** Tira de cena; o escolhido passa ao primeiro que ficou (ou a ninguém). */

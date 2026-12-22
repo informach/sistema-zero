@@ -104,6 +104,15 @@ describe('a arrumação da Cena Viva no Estúdio (L2)', () => {
     expect(cenarios.length).toBeGreaterThanOrEqual(2)
   })
 
+  it('o cartão permite descobrir um personagem coberto sem tirar o outro da cena', async () => {
+    const casas = BLOCKS.szCenaViva.casas.map((m) => ({ ...m, coluna: 2 }))
+    const stores = palco({ faisca: true, stage: { casas } })
+    fireEvent.click(await screen.findByRole('button', { name: 'Pôr gato na frente' }))
+    expect(stores.ui.getState().cenaArrumacao).toEqual([
+      { projectId: ID, request: { acao: 'camada', quem: 'pronta:gato', destino: 'frente' } },
+    ])
+  })
+
   it('o + abre os prontos que não estão em cena; tocar põe o personagem', async () => {
     const stores = palco()
     fireEvent.click(await screen.findByRole('button', { name: 'Pôr um personagem' }))

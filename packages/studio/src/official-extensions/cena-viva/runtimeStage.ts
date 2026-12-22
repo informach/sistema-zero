@@ -201,12 +201,6 @@ export const cenaStageShellSource = `
     }
     ctx.restore();
   }
-  /** A7: a casa ocupada recusa e o personagem treme um instante (menos movimento: nada). */
-  function shake(a, t) {
-    var p = (t - (a.treme || -1e9)) / 350;
-    return p < 1 && !STILL ? Math.sin(p * 40) * 10 * (1 - p) : 0;
-  }
-
   /** A vista do palco: o desenho (2D ou 3D) no mesmo fecho. */
   /*__SZ_CENA_VIEW__*/
 
@@ -494,8 +488,13 @@ export const cenaStageShellSource = `
     var col = Math.max(0, Math.min(COLS - 1, cell.col));
     var row = Math.max(0, Math.min(ROWS - 1, cell.row));
     var busy = occupant(col, row, a);
-    if (busy) a.treme = now();
-    if (busy || (a.col === col && a.row === row)) return;
+    if (a.col === col && a.row === row) return;
+    if (busy && P.info.palco === '3d') { a.treme = now(); return; }
+    // No palco, o desenho que a criança solta fica por cima até a prévia recarregar.
+    if (busy) {
+      P.order.splice(P.order.indexOf(a.quem), 1);
+      P.order.push(a.quem);
+    }
     // A7: um som curto de "encaixou" (o som do Jogo 2D obedece ao mudo do projeto).
     G.playSound(880, 70);
     a.col = a.fromCol = a.startCol = col;

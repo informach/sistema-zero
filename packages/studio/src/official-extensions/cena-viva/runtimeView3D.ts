@@ -15,6 +15,12 @@
  * Regras do texto: JS ES5, SEM crase nem interpolação. Comentários de linha inteira com //.
  */
 export const cenaView3DSource = `
+  /** A7: a casa ocupada recusa e o personagem treme um instante (menos movimento: nada). */
+  function shake(a, t) {
+    var p = (t - (a.treme || -1e9)) / 350;
+    return p < 1 && !STILL ? Math.sin(p * 40) * 10 * (1 - p) : 0;
+  }
+
   var W = 1180, H = 600;
   var VIEW = { kind: '3d' };
   var V = { renderer: null, scene: null, camera: null, board: null, tiles: [], items: {}, ring: null, overlay: null, octx: null, particles: [], disposed: false, cancelRecovery: null, sceneKey: '', lightKey: '' };

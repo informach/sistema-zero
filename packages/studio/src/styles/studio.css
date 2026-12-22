@@ -3550,6 +3550,13 @@
     }
   }
 
+  @container (max-width: 33rem) {
+    .sz-cena-card__body > .sz-cena-card__actions:has(.sz-cena-btn--camada) {
+      grid-column: 1 / -1;
+      flex-wrap: wrap;
+    }
+  }
+
   /* A gaveta "Trazer do Pinta / do Molda" da Cena Viva (canvas de 16/12/2026). Sobe do palco, por
      cima dele inteiro; um véu escurece o palco e um toque nele fecha. */
   .sz-cena-gaveta {
