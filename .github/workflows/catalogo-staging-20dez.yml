@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'dfa96e361d3b4c9936859c378eba06c9f3fbcc12'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '508c5ceebcc5dbbcc74460fc91cc62f75499b6f4'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -34,7 +34,7 @@ jobs:
             /docs/aulas-interativas/**/*.manifesto.json
             /docs/aulas-interativas/**/*.biblioteca.json
       - uses: ./.github/actions/setup-railway
-      - name: prevlibs
+      - name: prevaq
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
@@ -416,7 +416,7 @@ jobs:
 
            kept=view.items.filter(x=>x.status==='unchanged').length;updated=view.items.length-kept;
            return {slug,updated,kept}
-           }catch(e){return {slug,phase,updated,kept,error:String(e.message).split(':')[0].replace(/[a-f0-9-]{25,}/g,'*').slice(0,50)}}
+           }catch(e){return {slug,phase,updated,kept,error:String(e.message).split(',"details"')[0].replace(/[a-f0-9-]{25,}/g,'*').slice(0,235)}}
           }
           const fin=read(dir+'educacao-financeira/_producao/catalogo-nativo.json')
           const mt=read(math+'catalogo-staging.json')
@@ -430,5 +430,5 @@ jobs:
           }
           const approved=fin.libraries.flatMap(l=>l.files).filter(x=>libs.includes(x))
           if(approved.length!==12||!approved.every(x=>x.endsWith('-jogos-03.biblioteca.json')))throw Error('escopo')
-          for(const file of approved){publish(file);if(process.exitCode)break}
+          for(const file of approved.filter(x=>x.includes('arquiteto')))publish(file)
           NODE
