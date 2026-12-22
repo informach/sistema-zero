@@ -1,4 +1,3 @@
-import { execFileSync } from 'node:child_process'
 import {
   constants,
   copyFileSync,
@@ -10,10 +9,11 @@ import {
 } from 'node:fs'
 import { join } from 'node:path'
 import { EDISVG_APP } from '../lib/edisvg'
+import { refresh } from './catalogo'
 import { art, read, save, sha, work } from './kit'
 import { remote, request, reuse } from './mcp'
 import { montar } from './montar'
-import { available, catalog, type Entry, inspect, prepare, recipe } from './receita'
+import { available, type Entry, inspect, prepare, recipe } from './receita'
 import { render } from './render'
 export const root = join(work, 'producao')
 const hash = (path: string) => sha(readFileSync(path))
@@ -233,10 +233,8 @@ export function model(e: Entry) {
   if (!existsSync(file)) writeFileSync(file, JSON.stringify(template, null, 2), { flag: 'wx' })
   return file
 }
-export function refresh() {
-  execFileSync('python', ['-B', join(import.meta.dir, 'revisar.py')], { windowsHide: true })
-  return catalog()
-}
+export { refresh }
+
 if (import.meta.main) {
   const [cmd = 'fila', filter = '', lesson = '', ...rest] = process.argv.slice(2)
   const entries = refresh().filter(

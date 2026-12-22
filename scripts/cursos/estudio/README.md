@@ -126,8 +126,10 @@ bun scripts/cursos/estudio/pacote.ts
 bun scripts/cursos/estudio/gestos.ts
 python -B scripts/cursos/estudio/elenco.py
 python -B art/aulas/flat-2d/pecas.py arquivar todos
-bun test scripts/cursos/estudio/editavel.test.ts scripts/cursos/estudio/producao.test.ts scripts/cursos/estudio/gestos.test.ts scripts/cursos/estudio/unidade.test.ts scripts/cursos/estudio/modelos.test.ts --timeout 45000
+bun test scripts/cursos/estudio --timeout 45000
 ```
+
+No checkout isolado do Sistema Zero, a suíte reconstrói a fila editorial e confere textos, elenco, artes, estimativas de voz e a combinação de revisões. As cinco suítes de integração sinalizam a falta do repositório irmão com `skip`. Para executá-las, instale o `informach-apps` ao lado do Sistema Zero ou defina `EDISVG_APP` com o caminho de `apps/edisvg`. Nesse caso, um editor ausente ou incompleto falha no teste. A transferência nativa do ZIP requer Windows e as verificações de mídia usam as tomadas locais disponíveis.
 
 O diagnóstico fica em .cache/estudio-aulas/producao/diagnostico.json. Os registros de tempo ficam na pasta tempo ao lado dele. O comando elenco recria as versões de apresentação com nomes, sem nomes e sem fundo na pasta Elenco. As comparações de desenho ficam em .cache/estudio-aulas/pecas. Para avaliar uma troca, use `python -B art/aulas/flat-2d/pecas.py comparar helena d0b24efa0a8c palma-d` com o código da versão arquivada. Troque comparar por fixar somente depois de conferir. A fixação cria a regra local em pecas-fixas e o gerador de protótipos a aplica sem modificar outras peças. Preserve a pasta de versões ao trocar de computador.
 
