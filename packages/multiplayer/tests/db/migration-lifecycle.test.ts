@@ -1,5 +1,7 @@
 import { expect } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { resolve } from 'node:path'
+import { readMigrationFiles } from 'drizzle-orm/migrator'
 import postgres from 'postgres'
 import { createDisposableServices } from '../../../../scripts/multiplayer/disposable-services'
 import { migrateMultiplayer } from '../../src/infrastructure/persistence/drizzle/migrate'
@@ -91,6 +93,43 @@ dbTest(
         blocker.release()
       }
       await Promise.all([...clients, cancellable].map((c) => c.end({ timeout: 5 })))
+      await services.dispose()
+    }
+  },
+  45_000,
+)
+
+dbTest(
+  'a 0016 preserva um vínculo criado depois da prévia e só avança com a tabela vazia',
+  async () => {
+    const services = await createDisposableServices()
+    const sql = postgres(services.databaseUrl, { max: 1, onnotice() {} })
+    try {
+      const files = readMigrationFiles({
+        migrationsFolder: resolve(import.meta.dir, '../../migrations'),
+      })
+      await sql.begin(async (tx) => {
+        await tx`create schema drizzle`
+        await tx`create table drizzle.multiplayer_migrations (
+          id serial primary key, hash text not null, created_at bigint not null unique
+        )`
+        for (const file of files.slice(0, 16)) {
+          for (const stmt of file.sql) if (stmt.trim()) await tx.unsafe(stmt)
+          await tx`insert into drizzle.multiplayer_migrations(hash,created_at) values (${file.hash},${file.folderMillis})`
+        }
+      })
+      const marker = randomUUID()
+      await sql`insert into multiplayer.trusted_play_links
+        (id,token_hash,issuer_profile_id,recipient_profile_id,scope_kind,scope_id,consent_version,consent_hash,created_at,expires_at)
+        values (${marker},repeat('a',64),gen_random_uuid(),gen_random_uuid(),'family',gen_random_uuid(),1,repeat('b',64),now(),now()+interval '1 hour')`
+      await expect(migrateMultiplayer(sql)).rejects.toThrow('vínculos de jogo a preservar')
+      expect(await sql`select id from multiplayer.trusted_play_links`).toHaveLength(1)
+      expect(await sql`select id from drizzle.multiplayer_migrations`).toHaveLength(16)
+      await sql`delete from multiplayer.trusted_play_links where id=${marker}`
+      await migrateMultiplayer(sql)
+      expect(await sql`select id from drizzle.multiplayer_migrations`).toHaveLength(files.length)
+    } finally {
+      await sql.end({ timeout: 5 })
       await services.dispose()
     }
   },
