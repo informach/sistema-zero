@@ -1,3 +1,4 @@
+import { CENA_VIVA_PALCO_2D } from '@sistemazero/core/cena-art/defaults'
 import { newInventorId } from '@sistemazero/core/creations/inventor-work'
 import { CONSTRUTOR_FORMATO, INVENTOR_FORMATO } from '@sistemazero/core/creations/named-versions'
 import {
@@ -171,18 +172,23 @@ const ROLE_FILTER_OPTIONS: ReadonlyArray<FilterOption<GalleryRoleFilter>> = [
 /** O quadro do personagem do "Desenhar" da Faísca: o maior quadro vetorial (`VECTOR_SPRITE_SIZES`). */
 export const FAISCA_CHARACTER_SIZE = 128
 
-/** A folha nova do "Desenhar": o tamanho do responsável, se ele cabe no cenário vetorial. */
-const DEFAULT_NEW_DRAWING = { width: 480, height: 360 } as const
-export function newDrawingSizeOf(size: { width: number; height: number } | undefined): {
+/** A folha tem a proporção da Cena Viva e uma área próxima à escolhida pelo responsável. */
+function faiscaSceneSizeOf(size: { width: number; height: number } | undefined): {
   width: number
   height: number
 } {
+  const { width, height } = CENA_VIVA_PALCO_2D
+  const defaultSize = { width: width / 2, height: height / 2 }
   const spec = customSizeSpecFor('vector-background')
-  if (!size || !spec) return DEFAULT_NEW_DRAWING
+  if (!size || !spec) return defaultSize
   const ok = (value: number) => Number.isInteger(value) && value >= spec.min && value <= spec.max
-  return ok(size.width) && ok(size.height)
-    ? { width: size.width, height: size.height }
-    : DEFAULT_NEW_DRAWING
+  if (!ok(size.width) || !ok(size.height)) return defaultSize
+  // 59 × 30 é a menor folha inteira com essa proporção.
+  const unitWidth = width / 20
+  const unitHeight = height / 20
+  const units = Math.round(Math.sqrt((size.width * size.height) / (unitWidth * unitHeight)))
+  const allowedUnits = Math.max(1, Math.min(units, Math.floor(spec.max / unitWidth)))
+  return { width: unitWidth * allowedUnits, height: unitHeight * allowedUnits }
 }
 
 export function GalleryScreen(): JSX.Element {
@@ -698,7 +704,7 @@ export function GalleryScreen(): JSX.Element {
     if (selectionMode) exitSelection()
     // O cenário nasce "meu-cenario" (19/12/2026: a galeria mostra "meu cenário").
     const name = what === 'personagem' ? 'meu-personagem' : 'meu-cenario'
-    const { width, height } = newDrawingSizeOf(adapter.newDrawingSize)
+    const { width, height } = faiscaSceneSizeOf(adapter.newDrawingSize)
     try {
       const asset = await gallery
         .getState()
