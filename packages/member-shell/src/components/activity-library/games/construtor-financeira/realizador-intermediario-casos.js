@@ -18,6 +18,7 @@ import { comEscala } from './escala-do-dinheiro'
 const M = (x) => comEscala(1, () => reaisNaEscala(x))
 const mil = (x) => comEscala(1, () => milNaEscala(x))
 
+/** @type {Record<number, [string, number[], number, (v: number) => unknown, string, (v: number) => unknown, string]>} */
 export const EXPERIMENTOS_RI = {
   // Grupo A
   1: [
@@ -289,6 +290,7 @@ export const EXPERIMENTOS_RI = {
   ],
 }
 
+/** @type {Record<number, [string, (string | number)[], ...unknown[]]>} */
 export const OUTROS_TESTES_RI = {
   // Grupo A
   1: [
@@ -588,6 +590,7 @@ export const GRAFICOS_RI = {
   }),
 }
 
+/** @type {Record<number, [number, number]>} */
 export const ALVOS_RI = {
   // Grupo A
   1: [4, 1], // 260 (Sueli pede R$ 260) · 'A bicicleta' (troca direta)

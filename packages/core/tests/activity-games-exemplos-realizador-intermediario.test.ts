@@ -192,8 +192,8 @@ test('Os laboratórios têm enunciado próprio e o dinheiro numa escala própria
       laboratorios++
       const id = `#${g + 1}.${r + 1}`
       const deles = [
-        (arquitetoMid as { rounds: { q: string }[] }[])[g].rounds[r].q,
-        (visionarioMid as { rounds: { q: string }[] }[])[g].rounds[r].q,
+        (arquitetoMid as { rounds: { q: string }[] }[])[g]!.rounds[r]!.q,
+        (visionarioMid as { rounds: { q: string }[] }[])[g]!.rounds[r]!.q,
       ]
       if (deles.includes(m.q)) repetidos.push(id)
       if (!sem[g + 1] && deles.some((q) => numeros(q).join() === numeros(m.q).join()))

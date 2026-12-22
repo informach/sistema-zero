@@ -29,7 +29,7 @@ type Rodada = {
   kind: string
   init?: number[]
   speech?: string[]
-  visual: { controls?: { values: unknown[] }[]; opening?: unknown }
+  visual: { controls?: { values: unknown[] }[]; opening?: number }
 }
 type Jogo = { rounds: Rodada[] }
 
@@ -41,7 +41,7 @@ const niveis: [NivelDoVisionario, Jogo[]][] = [
 
 // Monta o laboratório como o player do Visionário monta (arquiteto.js e arquiteto-intermediario.js).
 function montar(nivel: NivelDoVisionario, jogos: Jogo[], n: number, r: number) {
-  const cena = jogos[n - 1].rounds[r]
+  const cena = jogos[n - 1]!.rounds[r]!
   if (nivel === 'basico') return { m: modelBasico(cena, n, r), ler: lerBasico }
   if (nivel === 'intermediario')
     return { m: modelIntermediario(cena, n, r, undefined, true), ler: lerIntermediario }
@@ -51,7 +51,7 @@ function montar(nivel: NivelDoVisionario, jogos: Jogo[], n: number, r: number) {
       n,
       r,
       (id: number, level: number, x: number, y: number) =>
-        calculateAdvanced(id, level, x, y, true, jogos[id - 1].rounds[level].visual.opening),
+        calculateAdvanced(id, level, x, y, true, jogos[id - 1]!.rounds[level]!.visual.opening),
       false,
     ),
     ler: lerIntermediario,
@@ -71,12 +71,12 @@ const textos = (valor: unknown): string[] =>
 // texto do Arquiteto já vem arredondado no centavo, então a diferença pode chegar a k/2 centavos).
 const VALOR = /R\$\s?(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d{1,2}))?/g
 const valores = (t: string) =>
-  [...t.matchAll(VALOR)].map((v) => Number(v[1].replace(/\./g, '')) + Number(`0.${v[2] ?? 0}`))
+  [...t.matchAll(VALOR)].map((v) => Number(v[1]!.replace(/\./g, '')) + Number(`0.${v[2] ?? 0}`))
 function mesmaConta(visionario: string, arquiteto: string, k: number) {
   if (visionario.replace(VALOR, 'R$') !== arquiteto.replace(VALOR, 'R$')) return false
   const a = valores(arquiteto),
     v = valores(visionario)
-  return a.length === v.length && a.every((x, i) => Math.abs(v[i] - x * k) <= 0.006 * k)
+  return a.length === v.length && a.every((x, i) => Math.abs(v[i]! - x * k) <= 0.006 * k)
 }
 
 function posicoes(controles: { values: unknown[] }[]) {
@@ -131,12 +131,13 @@ test('avançado · a meta de cada investigação está no índice que o gabarito
     const n = i + 1,
       guardado = jogo.rounds.find((r) => typeof r.investigation === 'number')?.investigation
     if (guardado === undefined) return
-    const teste = (EXPERIMENTOS_VA as Record<number, [string, unknown[]]>)[n]
+    const valores = EXPERIMENTOS_VA[n as keyof typeof EXPERIMENTOS_VA]?.[1]
     const meta = (METAS_VA as Record<number, unknown>)[n]
     if (meta === undefined) return
-    if (!teste || teste[1].indexOf(meta) !== guardado)
+    if (typeof meta !== 'number') throw new Error(`Meta inválida no jogo ${n}`)
+    if (!Array.isArray(valores) || valores.indexOf(meta) !== guardado)
       errados.push(
-        `jogo ${n}: meta ${String(meta)} no índice ${teste?.[1].indexOf(meta)}, gabarito ${guardado}`,
+        `jogo ${n}: meta ${String(meta)} no índice ${Array.isArray(valores) ? valores.indexOf(meta) : 'ausente'}, gabarito ${guardado}`,
       )
   })
   expect(errados).toEqual([])

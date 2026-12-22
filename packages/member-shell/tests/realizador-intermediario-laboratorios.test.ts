@@ -33,7 +33,7 @@ type Rodada = {
   kind: string
   init?: number[]
   speech?: string[]
-  visual: { controls?: { values: unknown[] }[]; opening?: unknown }
+  visual: { controls?: { values: unknown[] }[]; opening?: number }
 }
 const jogos = realizadorIntermediateGames as unknown as { rounds: Rodada[] }[]
 
@@ -50,12 +50,12 @@ const textos = (valor: unknown): string[] =>
 // arredondado no centavo, então a diferença pode chegar a k/2 centavos).
 const VALOR = /R\$\s?(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d{1,2}))?/g
 const valores = (t: string) =>
-  [...t.matchAll(VALOR)].map((v) => Number(v[1].replace(/\./g, '')) + Number(`0.${v[2] ?? 0}`))
+  [...t.matchAll(VALOR)].map((v) => Number(v[1]!.replace(/\./g, '')) + Number(`0.${v[2] ?? 0}`))
 function mesmaConta(realizador: string, arquiteto: string, k: number) {
   if (realizador.replace(VALOR, 'R$') !== arquiteto.replace(VALOR, 'R$')) return false
   const a = valores(arquiteto),
     v = valores(realizador)
-  return a.length === v.length && a.every((x, i) => Math.abs(v[i] - x * k) <= 0.006 * k)
+  return a.length === v.length && a.every((x, i) => Math.abs(v[i]! - x * k) <= 0.006 * k)
 }
 
 function posicoes(controles: { values: unknown[] }[]) {
@@ -110,8 +110,8 @@ test('Os testes do relatório usam os casos próprios do Realizador e os alvos c
   expect(Object.keys(ALVOS_RI).map(Number)).toEqual(comTeste)
   expect(Object.keys(GRAFICOS_RI).map(Number)).toEqual(comTeste)
   for (const n of comTeste) {
-    const [, itens, inicial, formato, , resultado] = EXPERIMENTOS_RI[n]
-    const [alvo1, alvo2] = ALVOS_RI[n]
+    const [, itens, inicial, formato, , resultado] = EXPERIMENTOS_RI[n]!
+    const [alvo1, alvo2] = ALVOS_RI[n]!
     expect(alvo1, `${n}`).not.toBe(inicial)
     expect(itens[alvo1], `${n}`).toBeDefined()
     const outro = OUTROS_TESTES_RI[n]
