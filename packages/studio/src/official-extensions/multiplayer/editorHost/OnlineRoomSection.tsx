@@ -57,6 +57,30 @@ const IDLE: OnlineLabState = {
   isHost: false,
   reconnecting: false,
   problem: null,
+  invitation: null,
+  requests: [],
+}
+
+/** Os pedidos para entrar são relidos a cada 3 s enquanto quem hospeda está na sala. */
+const REQUESTS_EVERY_MS = 3_000
+
+const pad = (value: number) => String(value).padStart(2, '0')
+
+/** "hoje às 14h10", "amanhã às 14h10" ou "24/12 às 14h10", no fuso de quem vê. */
+function untilText(iso: string, now = new Date()): string {
+  const at = new Date(iso)
+  const time = `${at.getHours()}h${pad(at.getMinutes())}`
+  const day = (date: Date) =>
+    new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime()
+  const days = Math.round((day(at) - day(now)) / 86_400_000)
+  if (days === 0) return t('online.invite.today', { time })
+  if (days === 1) return t('online.invite.tomorrow', { time })
+  return t('online.invite.day', { date: `${pad(at.getDate())}/${pad(at.getMonth() + 1)}`, time })
+}
+
+function askedText(iso: string, now = Date.now()): string {
+  const minutes = Math.floor((now - new Date(iso).getTime()) / 60_000)
+  return minutes < 1 ? t('online.requests.now') : t('online.requests.ago', { n: minutes })
 }
 
 /** Põe o documento num quadro protegido (só `allow-scripts`, como a prévia) e liga a ponte. */
@@ -268,6 +292,15 @@ export function OnlineRoomSection({
   useEffect(() => {
     if (!author && session && session.state.room) void session.leave()
   }, [author, session])
+  // Quem hospeda vê os pedidos chegando: lê agora e a cada 3 s, enquanto estiver na sala.
+  const hosting = state.isHost && state.room !== null
+  useEffect(() => {
+    if (!session || !hosting) return
+    void session.refreshRequests()
+    const timer = setInterval(() => void session.refreshRequests(), REQUESTS_EVERY_MS)
+    return () => clearInterval(timer)
+  }, [session, hosting])
+  const [copied, setCopied] = useState(false)
 
   const inRoom = state.room !== null && (state.phase === 'lobby' || state.phase === 'playing')
   const info = state.info
@@ -346,6 +379,89 @@ export function OnlineRoomSection({
           </output>{' '}
           <span className="text-sz-fg-soft">{t('online.codeHint')}</span>
         </p>
+      ) : null}
+      {hosting && inRoom ? (
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+          <div
+            className="flex flex-col gap-2 rounded-xl border-2 border-sz-border p-3"
+            data-online-invitation=""
+          >
+            <strong className="text-sm text-sz-fg">{t('online.invite.title')}</strong>
+            <p className="m-0 text-xs leading-snug text-sz-fg-soft">{t('online.invite.intro')}</p>
+            {state.invitation ? (
+              <>
+                <div className="flex flex-wrap items-center gap-2">
+                  <output
+                    className="max-w-[14rem] truncate rounded-lg bg-sz-surface-2 px-2 py-1 font-mono text-xs text-sz-fg"
+                    data-online-invitation-code=""
+                  >
+                    {state.invitation.code}
+                  </output>
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => {
+                      const code = state.invitation?.code
+                      if (!code) return
+                      void navigator.clipboard?.writeText(code).then(() => setCopied(true))
+                    }}
+                  >
+                    {copied ? t('online.invite.copied') : t('online.invite.copy')}
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => {
+                      setCopied(false)
+                      void session?.invite()
+                    }}
+                  >
+                    {t('online.invite.again')}
+                  </Button>
+                </div>
+                <span className="text-xs text-sz-fg-soft">
+                  {t('online.invite.expires', { when: untilText(state.invitation.expiresAt) })}
+                </span>
+              </>
+            ) : (
+              <div>
+                <Button size="sm" variant="ghost" onClick={() => void session?.invite()}>
+                  {t('online.invite.create')}
+                </Button>
+              </div>
+            )}
+          </div>
+          <div
+            className="flex flex-col gap-2 rounded-xl border-2 border-sz-border p-3"
+            data-online-requests=""
+          >
+            <strong className="text-sm text-sz-fg">
+              {t('online.requests.title', { n: state.requests.length })}
+            </strong>
+            {state.requests.length === 0 ? (
+              <p className="m-0 text-xs text-sz-fg-soft">{t('online.requests.empty')}</p>
+            ) : (
+              state.requests.map((request) => (
+                <div key={request.id} className="flex items-center gap-2 text-sm">
+                  <span className="flex-1">
+                    <strong>{request.label}</strong>{' '}
+                    <span className="text-sz-fg-soft">{askedText(request.createdAt)}</span>
+                  </span>
+                  <Button size="sm" onClick={() => void session?.decide(request.id, true)}>
+                    {t('online.requests.approve')}
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => void session?.decide(request.id, false)}
+                  >
+                    {t('online.requests.deny')}
+                  </Button>
+                </div>
+              ))
+            )}
+          </div>
+        </div>
       ) : null}
       <p role="status" className="m-0 font-bold text-sz-fg" data-online-status="">
         {state.problem ? problemText(state.problem.code) : status}

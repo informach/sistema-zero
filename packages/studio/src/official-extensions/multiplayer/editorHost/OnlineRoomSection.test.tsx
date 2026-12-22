@@ -24,6 +24,13 @@ function adapter(overrides: Partial<StudioMultiplayerOnline> = {}) {
       throw new OnlineRoomRefusal('SERVICE_UNAVAILABLE')
     },
     async close() {},
+    async issueInvitation() {
+      return { code: 'c'.repeat(43), expiresAt: '2026-12-23T14:10:00.000Z' }
+    },
+    async pendingRequests() {
+      return []
+    },
+    async decideRequest() {},
     ...overrides,
   }
   return { online, created }

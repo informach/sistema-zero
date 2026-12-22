@@ -14,7 +14,12 @@ import type {
   HostSession,
 } from '@sistemazero/multiplayer-client/host'
 import type { RoomInfoMessage } from '@sistemazero/multiplayer-client/room-protocol'
-import { OnlineRoomRefusal, type StudioMultiplayerOnline } from '../../../studio/multiplayer-online'
+import {
+  type OnlineAdmissionRequest,
+  type OnlineInvitation,
+  OnlineRoomRefusal,
+  type StudioMultiplayerOnline,
+} from '../../../studio/multiplayer-online'
 
 export { OnlineRoomRefusal }
 
@@ -33,6 +38,10 @@ export interface OnlineLabState {
   readonly isHost: boolean
   readonly reconnecting: boolean
   readonly problem: { readonly code: string; readonly detail?: string } | null
+  /** O convite que quem hospeda gerou nesta sala (some ao sair). */
+  readonly invitation: OnlineInvitation | null
+  /** Os pedidos para entrar que esperam quem hospeda. */
+  readonly requests: readonly OnlineAdmissionRequest[]
 }
 
 export interface OnlineRoomArtifact {
@@ -94,6 +103,12 @@ export interface OnlineLabSession {
   pause(): void
   resume(): void
   restart(): void
+  /** Quem hospeda gera o convite (outro cancela o anterior). */
+  invite(): Promise<void>
+  /** Quem hospeda relê os pedidos para entrar. */
+  refreshRequests(): Promise<void>
+  /** Quem hospeda aprova ou recusa um pedido. */
+  decide(requestId: string, approve: boolean): Promise<void>
   /** Quem hospeda encerra a sala para todos (o lugar de anfitriã fica livre na hora). */
   end(): Promise<void>
   leave(): Promise<void>
@@ -107,6 +122,8 @@ export function createOnlineLabSession(deps: OnlineLabDeps): OnlineLabSession {
     isHost: false,
     reconnecting: false,
     problem: null,
+    invitation: null,
+    requests: [],
   }
   /** O que vale enquanto a pessoa está numa sala; trocar de sala troca tudo junto. */
   let current: {
@@ -151,7 +168,16 @@ export function createOnlineLabSession(deps: OnlineLabDeps): OnlineLabSession {
       await active.session.close().catch((error) => console.error('[multiplayer]', error))
       deps.unmount()
     }
-    set({ phase, room: null, info: null, isHost: false, reconnecting: false, problem })
+    set({
+      phase,
+      room: null,
+      info: null,
+      isHost: false,
+      reconnecting: false,
+      problem,
+      invitation: null,
+      requests: [],
+    })
   }
 
   async function present(active: NonNullable<typeof current>, simulationId: string) {
@@ -263,6 +289,20 @@ export function createOnlineLabSession(deps: OnlineLabDeps): OnlineLabSession {
     observe(active)
   }
 
+  async function refreshRequests() {
+    const active = current
+    if (!active || !state.isHost) return
+    try {
+      const requests = await deps.online.pendingRequests({
+        roomId: active.room.roomId,
+        signal: active.lifetime.signal,
+      })
+      if (current === active) set({ requests })
+    } catch {
+      // A lista é só leitura: a próxima leitura tenta de novo, sem virar problema na tela.
+    }
+  }
+
   return {
     get state() {
       return state
@@ -317,6 +357,37 @@ export function createOnlineLabSession(deps: OnlineLabDeps): OnlineLabSession {
     },
     restart() {
       if (current && state.isHost) current.session.control('restart')
+    },
+    async invite() {
+      const active = current
+      if (!active || !state.isHost) return
+      try {
+        const invitation = await deps.online.issueInvitation({
+          roomId: active.room.roomId,
+          signal: active.lifetime.signal,
+        })
+        if (current === active) set({ invitation, problem: null })
+      } catch (error) {
+        if (current === active) set({ problem: { code: codeOf(error) } })
+      }
+    },
+    refreshRequests,
+    async decide(requestId: string, approve: boolean) {
+      const active = current
+      if (!active || !state.isHost) return
+      try {
+        await deps.online.decideRequest({
+          roomId: active.room.roomId,
+          requestId,
+          approve,
+          signal: active.lifetime.signal,
+        })
+        if (current === active)
+          set({ requests: state.requests.filter((request) => request.id !== requestId) })
+      } catch (error) {
+        if (current === active) set({ problem: { code: codeOf(error) } })
+      }
+      await refreshRequests()
     },
     async end() {
       const active = current

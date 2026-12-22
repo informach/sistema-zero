@@ -92,5 +92,29 @@ export function createMultiplayerOnlineAdapter(
     async close({ roomId, generation, signal }) {
       await call(room(roomId, 'fim'), json({ generation }), signal)
     },
+    async issueInvitation({ roomId, signal }) {
+      const body = await call(room(roomId, 'convite'), json({}), signal)
+      const invitation = record(body) && record(body.invitation) ? body.invitation : null
+      if (!invitation || !text(invitation.code) || !text(invitation.expiresAt))
+        throw new MultiplayerOnlineError('UPSTREAM_INCOMPATIBLE')
+      return { code: invitation.code, expiresAt: invitation.expiresAt }
+    },
+    async pendingRequests({ roomId, signal }) {
+      const body = await call(room(roomId, 'pedidos'), { method: 'GET' }, signal)
+      const requests = record(body) && Array.isArray(body.requests) ? body.requests : null
+      if (!requests) throw new MultiplayerOnlineError('UPSTREAM_INCOMPATIBLE')
+      return requests.flatMap((item: unknown) =>
+        record(item) && text(item.id) && text(item.label) && text(item.createdAt)
+          ? [{ id: item.id, label: item.label, createdAt: item.createdAt }]
+          : [],
+      )
+    },
+    async decideRequest({ roomId, requestId, approve, signal }) {
+      await call(
+        `${room(roomId, 'pedidos')}/${encodeURIComponent(requestId)}/${approve ? 'aprovar' : 'recusar'}`,
+        json({}),
+        signal,
+      )
+    },
   }
 }
