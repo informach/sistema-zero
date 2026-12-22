@@ -19,6 +19,7 @@ export function kitFor(e: Entry) {
   }
   const render = (name: string) => read(pathSVG(name)).replaceAll('#1b5cf3', profile.colors.action)
   add('cenario/' + spec.cenario + '.svg', render(spec.cenario))
+  if (spec.retomada) add('ilustracoes/' + spec.retomada.arte + '.svg', render(spec.retomada.arte))
   for (const p of spec.pecas) add('ilustracoes/' + p.arte + '.svg', render(p.arte))
   for (const a of spec.atores) add('elenco/' + a.id + '.svg', read(pathSVG(a.id, true)))
   const labels = profile.fonts.map(

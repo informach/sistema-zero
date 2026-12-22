@@ -1,0 +1,809 @@
+{
+  "versao": 1,
+  "marca": false,
+  "cenario": "faisca-grupo-jardim",
+  "atores": [
+    {
+      "id": "helena",
+      "x": 301,
+      "y": 136,
+      "escala": 1.16
+    },
+    {
+      "id": "zappy",
+      "x": 1280,
+      "y": 170,
+      "escala": 0.92,
+      "de": {
+        "fala": "eu sou vaga",
+        "offset": -0.52,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora olha",
+        "offset": -0.09,
+        "vez": 1
+      }
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Eu sou vaga-lume, já estou batendo as asas!",
+      "tomada": "fala-zappy-35f6bfee5b01a8fff6a7"
+    }
+  ],
+  "pecas": [
+    {
+      "id": "casa-flor",
+      "arte": "faisca-grupo-casinha",
+      "x": 553,
+      "y": 218,
+      "escala": 1,
+      "ate": {
+        "fala": "a pergunta nova",
+        "offset": -0.36,
+        "vez": 1
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "vamos separar",
+            "offset": 0.19,
+            "vez": 1
+          },
+          "x": 641,
+          "y": 218,
+          "duracao": 0.97,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "casa-abelha",
+      "arte": "faisca-grupo-casinha",
+      "x": 1303,
+      "y": 218,
+      "escala": 1,
+      "ate": {
+        "fala": "a pergunta nova",
+        "offset": -0.36,
+        "vez": 1
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "vamos separar",
+            "offset": 0.19,
+            "vez": 1
+          },
+          "x": 1391,
+          "y": 218,
+          "duracao": 0.97,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "caule",
+      "arte": "faisca-grupo-caule",
+      "x": 712,
+      "y": 451,
+      "escala": 0.81,
+      "ate": {
+        "fala": "a pergunta nova",
+        "offset": -0.36,
+        "vez": 1
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "vamos separar",
+            "offset": 0.19,
+            "vez": 1
+          },
+          "x": 800,
+          "y": 451,
+          "duracao": 0.97,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "flor",
+      "arte": "flor",
+      "x": 705,
+      "y": 363,
+      "escala": 0.91,
+      "ate": {
+        "fala": "a pergunta nova",
+        "offset": -0.36,
+        "vez": 1
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "vamos separar",
+            "offset": 0.19,
+            "vez": 1
+          },
+          "x": 793,
+          "y": 363,
+          "duracao": 0.97,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "terra",
+      "arte": "faisca-grupo-solo",
+      "x": 651,
+      "y": 554,
+      "escala": 0.87,
+      "ate": {
+        "fala": "a pergunta nova",
+        "offset": -0.36,
+        "vez": 1
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "vamos separar",
+            "offset": 0.19,
+            "vez": 1
+          },
+          "x": 739,
+          "y": 554,
+          "duracao": 0.97,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "raizes",
+      "arte": "faisca-grupo-raiz",
+      "x": 651,
+      "y": 554,
+      "escala": 0.87,
+      "ate": {
+        "fala": "a pergunta nova",
+        "offset": -0.36,
+        "vez": 1
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "vamos separar",
+            "offset": 0.19,
+            "vez": 1
+          },
+          "x": 739,
+          "y": 554,
+          "duracao": 0.97,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "abelha",
+      "arte": "abelha",
+      "x": 1444,
+      "y": 383,
+      "escala": 1.04,
+      "ate": {
+        "fala": "a pergunta nova",
+        "offset": -0.36,
+        "vez": 1
+      },
+      "silenciosa": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "vamos separar",
+            "offset": 0.19,
+            "vez": 1
+          },
+          "x": 1532,
+          "y": 383,
+          "duracao": 0.97,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "duvida",
+      "arte": "faisca-grupo-pergunta",
+      "x": 1075,
+      "y": 209,
+      "escala": 1.37,
+      "de": {
+        "fala": "a pergunta nova",
+        "offset": -0.15,
+        "vez": 1
+      },
+      "ate": "vamos brincar assim"
+    },
+    {
+      "id": "sombra",
+      "arte": "faisca-grupo-chao",
+      "x": 730,
+      "y": 853,
+      "escala": 1,
+      "de": "fica com os pés",
+      "ate": {
+        "fala": "eu sou vaga",
+        "offset": -0.48,
+        "vez": 1
+      }
+    },
+    {
+      "id": "quadro",
+      "arte": "faisca-grupo-cartao",
+      "x": 870,
+      "y": 166,
+      "escala": 1.28,
+      "de": {
+        "fala": "passarinho",
+        "offset": -0.41,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora olha",
+        "offset": -0.09,
+        "vez": 1
+      }
+    },
+    {
+      "id": "passaro",
+      "arte": "faisca-grupo-ave",
+      "x": 990,
+      "y": 329,
+      "escala": 1.28,
+      "de": {
+        "fala": "passarinho",
+        "offset": -0.41,
+        "vez": 1
+      },
+      "ate": "e cachorro",
+      "mover": [
+        {
+          "em": {
+            "fala": "isso",
+            "offset": 0.14,
+            "vez": 1
+          },
+          "x": 951,
+          "y": 242,
+          "duracao": 0.82,
+          "arco": 22
+        }
+      ]
+    },
+    {
+      "id": "asa",
+      "arte": "faisca-grupo-asa",
+      "x": 1181,
+      "y": 492,
+      "escala": 1.28,
+      "de": {
+        "fala": "passarinho",
+        "offset": -0.41,
+        "vez": 1
+      },
+      "ate": "e cachorro",
+      "mover": [
+        {
+          "em": {
+            "fala": "isso",
+            "offset": 0.14,
+            "vez": 1
+          },
+          "x": 1142,
+          "y": 405,
+          "duracao": 0.82,
+          "arco": 22
+        }
+      ],
+      "oscilar": {
+        "em": {
+          "fala": "isso",
+          "offset": 0.14,
+          "vez": 1
+        },
+        "graus": -63,
+        "ciclos": 3,
+        "periodo": 0.33
+      }
+    },
+    {
+      "id": "cachorro",
+      "arte": "faisca-grupo-cao",
+      "x": 990,
+      "y": 263,
+      "escala": 1.22,
+      "de": "e cachorro",
+      "ate": {
+        "fala": "agora olha",
+        "offset": -0.09,
+        "vez": 1
+      }
+    },
+    {
+      "id": "galho",
+      "arte": "faisca-grupo-galho",
+      "x": 0,
+      "y": 278,
+      "escala": 1.5,
+      "de": {
+        "fala": "as casinhas novas",
+        "offset": -0.23,
+        "vez": 1
+      }
+    },
+    {
+      "id": "casa-alta",
+      "arte": "faisca-grupo-casinha",
+      "x": 460,
+      "y": 78,
+      "escala": 1,
+      "de": "as casinhas novas"
+    },
+    {
+      "id": "casa-baixa",
+      "arte": "faisca-grupo-casinha",
+      "x": 1384,
+      "y": 490,
+      "escala": 1,
+      "de": {
+        "fala": "as casinhas novas",
+        "offset": 0.27,
+        "vez": 1
+      }
+    },
+    {
+      "id": "borboleta",
+      "arte": "faisca-grupo-borboleta",
+      "x": 590,
+      "y": 250,
+      "escala": 0.95,
+      "de": "numa está a borboleta",
+      "mover": [
+        {
+          "em": {
+            "fala": "borboleta",
+            "offset": -0.23,
+            "vez": 1
+          },
+          "x": 650,
+          "y": 201,
+          "duracao": 0.62,
+          "arco": 37
+        },
+        {
+          "em": {
+            "fala": "batendo as asas lá",
+            "offset": 0.12,
+            "vez": 1
+          },
+          "x": 591,
+          "y": 241,
+          "duracao": 1.35,
+          "arco": 45
+        }
+      ],
+      "oscilar": {
+        "em": "borboleta",
+        "graus": 7,
+        "ciclos": 6,
+        "periodo": 0.39
+      }
+    },
+    {
+      "id": "caracol",
+      "arte": "faisca-grupo-caracol",
+      "x": 1440,
+      "y": 680,
+      "escala": 0.79,
+      "de": "na outra está",
+      "mover": [
+        {
+          "em": "caracol",
+          "x": 1510,
+          "y": 680,
+          "duracao": 2.18,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "amiga",
+      "arte": "abelha",
+      "x": 926,
+      "y": 513,
+      "escala": 1.08,
+      "de": "lembra da abelha",
+      "silenciosa": true,
+      "entradaX": 819
+    },
+    {
+      "id": "aquario",
+      "arte": "faisca-grupo-aquario",
+      "x": 1113,
+      "y": 470,
+      "escala": 0.84,
+      "de": {
+        "fala": "lembra da abelha",
+        "offset": 0.12,
+        "vez": 1
+      },
+      "entradaX": 1203
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "pose": "pensar",
+      "em": 0.86,
+      "segundos": 1.5
+    },
+    {
+      "ator": "helena",
+      "pose": "apresentar",
+      "em": "vamos separar",
+      "segundos": 1.37
+    },
+    {
+      "ator": "helena",
+      "pose": "apresentar",
+      "em": {
+        "fala": "quem voa",
+        "offset": 0,
+        "vez": 1
+      },
+      "segundos": 1.12
+    },
+    {
+      "ator": "helena",
+      "pose": "bater-asas",
+      "em": {
+        "fala": "você bate",
+        "offset": 0.03,
+        "vez": 1
+      },
+      "segundos": 2.08
+    },
+    {
+      "ator": "helena",
+      "pose": "olhar",
+      "em": {
+        "fala": "eu sou vaga",
+        "offset": 0.11,
+        "vez": 1
+      },
+      "segundos": 2.89,
+      "alvo": "zappy"
+    },
+    {
+      "ator": "helena",
+      "pose": "comemorar",
+      "em": "boa zappy",
+      "segundos": 0.79
+    },
+    {
+      "ator": "helena",
+      "pose": "escuta",
+      "em": {
+        "fala": "passarinho",
+        "offset": -0.11,
+        "vez": 1
+      }
+    },
+    {
+      "ator": "helena",
+      "pose": "comemorar",
+      "em": {
+        "fala": "isso",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "segundos": 1.03
+    },
+    {
+      "ator": "helena",
+      "pose": "escuta",
+      "em": {
+        "fala": "e cachorro",
+        "offset": -0.1,
+        "vez": 1
+      }
+    },
+    {
+      "ator": "helena",
+      "pose": "apresentar",
+      "em": {
+        "fala": "cachorro fica",
+        "offset": 0.29,
+        "vez": 1
+      },
+      "segundos": 0.97
+    },
+    {
+      "ator": "helena",
+      "pose": "apontar-d",
+      "em": {
+        "fala": "numa está",
+        "offset": 0.03,
+        "vez": 1
+      },
+      "segundos": 2.94,
+      "alvo": "casa-alta"
+    },
+    {
+      "ator": "helena",
+      "pose": "apontar-d",
+      "em": "e na outra",
+      "segundos": 2.92,
+      "alvo": "casa-baixa"
+    },
+    {
+      "ator": "helena",
+      "pose": "apontar-d",
+      "em": {
+        "fala": "lembra da abelha",
+        "offset": 0.85,
+        "vez": 1
+      },
+      "segundos": 2.03,
+      "alvo": "amiga"
+    },
+    {
+      "ator": "helena",
+      "pose": "escuta",
+      "em": "será que"
+    },
+    {
+      "ator": "helena",
+      "pose": "apresentar",
+      "em": {
+        "fala": "agora é a sua vez",
+        "offset": 0.49,
+        "vez": 1
+      },
+      "segundos": 2.25
+    }
+  ],
+  "camera": [
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "ate": "vamos brincar assim",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": -146,
+          "dy": -171,
+          "escala": 1.82
+        },
+        {
+          "ids": ["casa-flor", "casa-abelha", "caule", "flor", "terra", "raizes", "abelha"],
+          "dx": 230,
+          "dy": 14,
+          "escala": 0.9
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "de": "vamos brincar assim",
+      "ate": {
+        "fala": "eu sou vaga",
+        "offset": -0.48,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 659,
+          "dy": 0,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "zappy",
+      "de": {
+        "fala": "eu sou vaga",
+        "offset": -0.48,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "passarinho",
+        "offset": -0.41,
+        "vez": 1
+      },
+      "zoom": 1.55,
+      "centroX": 930,
+      "centroY": 380,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 350,
+          "dy": -35,
+          "escala": 1
+        },
+        {
+          "ids": ["zappy"],
+          "dx": -110,
+          "dy": -118,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "proximo",
+      "alvo": "helena",
+      "de": {
+        "fala": "passarinho",
+        "offset": -0.41,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora olha",
+        "offset": -0.09,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": -50,
+          "dy": -145,
+          "escala": 1.78
+        },
+        {
+          "ids": ["zappy"],
+          "dx": 1005,
+          "dy": 461,
+          "escala": 0.56
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "proximo",
+      "alvo": "casa-alta",
+      "de": "borboleta",
+      "ate": {
+        "fala": "e na outra",
+        "offset": -0.22,
+        "vez": 1
+      },
+      "zoom": 1.85,
+      "centroX": 686,
+      "centroY": 303,
+      "compor": [
+        {
+          "ids": ["helena", "casa-baixa"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "proximo",
+      "alvo": "casa-baixa",
+      "de": "caracol",
+      "ate": {
+        "fala": "lembra da abelha",
+        "offset": -0.32,
+        "vez": 1
+      },
+      "zoom": 1.98,
+      "centroX": 1430,
+      "centroY": 716,
+      "compor": [
+        {
+          "ids": ["helena", "galho", "casa-alta", "borboleta"],
+          "ocultar": true
+        },
+        {
+          "ids": ["casa-baixa", "caracol"],
+          "dx": -178,
+          "dy": 0,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "de": {
+        "fala": "agora é a sua vez",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": -146,
+          "dy": -171,
+          "escala": 1.82
+        },
+        {
+          "ids": ["galho", "casa-alta", "casa-baixa", "borboleta", "caracol", "amiga", "aquario"],
+          "dx": 340,
+          "dy": 113,
+          "escala": 0.84
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.68,
+    "efeitos": [
+      {
+        "efeito": "passo",
+        "em": "pés",
+        "volume": 0.8
+      },
+      {
+        "efeito": "passarinho",
+        "em": {
+          "fala": "isso",
+          "offset": 0.33,
+          "vez": 1
+        },
+        "volume": 0.8
+      },
+      {
+        "efeito": "abelha",
+        "em": {
+          "fala": "lembra da abelha",
+          "offset": 0.18,
+          "vez": 1
+        },
+        "volume": 0.45
+      }
+    ]
+  },
+  "situacoes": [
+    {
+      "acao": "Abrir as asas depois do palpite",
+      "ilustracao": "passaro"
+    },
+    {
+      "acao": "Comparar com o cachorro sentado",
+      "ilustracao": "cachorro"
+    },
+    {
+      "acao": "Descobrir se o peixe e a abelha continuam no mesmo grupo",
+      "ilustracao": "aquario"
+    }
+  ]
+}

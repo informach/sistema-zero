@@ -258,7 +258,7 @@
     {
       "clipe": "olitef-faisca-fundamentos-a01-p02",
       "aula": 1,
-      "duracaoEstimadaS": 57,
+      "duracaoEstimadaS": 66,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "loja-brincadeira",
       "objetos": [
@@ -272,6 +272,10 @@
         "nota-dois-reais"
       ],
       "planos": [
+        {
+          "ancora": "Na lojinha, a Debinha entregou três fichas",
+          "plano": "conjunto"
+        },
         {
           "ancora": "A gente pode pagar com moeda",
           "plano": "próximo",
@@ -314,6 +318,17 @@
         }
       ],
       "eventos": [
+        {
+          "ancora": "Na lojinha, a Debinha entregou três fichas",
+          "alvo": "retomada",
+          "mecanismo": "aparecer",
+          "detalhe": "Abrir com o lápis e as três fichas no balcão."
+        },
+        {
+          "ancora": "Na lojinha, a Debinha entregou três fichas",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
         {
           "ancora": "A gente pode pagar com moeda",
           "alvo": "moeda-um-real",
@@ -529,7 +544,7 @@
     {
       "clipe": "olitef-faisca-fundamentos-a02-p02",
       "aula": 2,
-      "duracaoEstimadaS": 47,
+      "duracaoEstimadaS": 56,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "loja-brincadeira",
       "objetos": [
@@ -544,7 +559,7 @@
       ],
       "planos": [
         {
-          "ancora": "Lembra do lápis?",
+          "ancora": "A Debinha precisou escolher",
           "plano": "conjunto"
         },
         {
@@ -567,13 +582,24 @@
       ],
       "eventos": [
         {
-          "ancora": "Lembra do lápis?",
+          "ancora": "A Debinha precisou escolher",
+          "alvo": "retomada",
+          "mecanismo": "aparecer",
+          "detalhe": "Mostrar o lápis e a bola ao lado da carteira fechada."
+        },
+        {
+          "ancora": "A Debinha precisou escolher",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Para comprar o lápis",
           "alvo": "carteira",
           "mecanismo": "aparecer",
           "detalhe": "O último estado da aula 1: carteira com duas fichas e balcão com três."
         },
         {
-          "ancora": "Lembra do lápis?",
+          "ancora": "Para comprar o lápis",
           "alvo": "helena",
           "pose": "apresentar"
         },
@@ -792,13 +818,13 @@
     {
       "clipe": "olitef-faisca-fundamentos-a03-p02",
       "aula": 3,
-      "duracaoEstimadaS": 55,
+      "duracaoEstimadaS": 64,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "mesa-trilha",
       "objetos": ["bola", "ficha", "trilha-seis", "lugar-vazio"],
       "planos": [
         {
-          "ancora": "Debinha quer comprar uma bola que custa seis fichas",
+          "ancora": "Nas barracas, a gente olhou o preço",
           "plano": "conjunto"
         },
         {
@@ -817,6 +843,17 @@
         }
       ],
       "eventos": [
+        {
+          "ancora": "Nas barracas, a gente olhou o preço",
+          "alvo": "retomada",
+          "mecanismo": "aparecer",
+          "detalhe": "Mostrar as barracas e as duas etiquetas de preço."
+        },
+        {
+          "ancora": "Nas barracas, a gente olhou o preço",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
         {
           "ancora": "Debinha quer comprar uma bola que custa seis fichas",
           "alvo": "bola",
@@ -1060,7 +1097,7 @@
     {
       "clipe": "olitef-faisca-fundamentos-a04-p02",
       "aula": 4,
-      "duracaoEstimadaS": 50,
+      "duracaoEstimadaS": 58,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "calcada-pipoca",
       "objetos": [
@@ -1074,6 +1111,10 @@
         "interrogacao"
       ],
       "planos": [
+        {
+          "ancora": "Fechar a caixa não faz aparecer mais fichas",
+          "plano": "conjunto"
+        },
         {
           "ancora": "Debinha guardou uma ficha em cada caixa",
           "plano": "comparação"
@@ -1121,6 +1162,17 @@
         }
       ],
       "eventos": [
+        {
+          "ancora": "Fechar a caixa não faz aparecer mais fichas",
+          "alvo": "retomada",
+          "mecanismo": "aparecer",
+          "detalhe": "Mostrar a caixa fechada e as duas fichas que continuam dentro."
+        },
+        {
+          "ancora": "Fechar a caixa não faz aparecer mais fichas",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
         {
           "ancora": "Debinha guardou uma ficha em cada caixa",
           "alvo": "caixa-guardar",
@@ -1358,17 +1410,21 @@
     {
       "clipe": "olitef-faisca-fundamentos-a05-p02",
       "aula": 5,
-      "duracaoEstimadaS": 55,
+      "duracaoEstimadaS": 58,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "praca-governo",
       "objetos": ["caixa-guardar", "predio-governo", "parquinho", "ficha", "seta"],
       "planos": [
         {
-          "ancora": "Lembra da caixa de guardar?",
+          "ancora": "O Dedé pegou uma ficha emprestada",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Já a caixa de guardar",
           "plano": "médio"
         },
         {
-          "ancora": "A caixa só guarda",
+          "ancora": "Ela só guarda as fichas",
           "plano": "detalhe",
           "alvo": "caixa"
         },
@@ -1396,24 +1452,35 @@
       ],
       "eventos": [
         {
-          "ancora": "Lembra da caixa de guardar?",
+          "ancora": "O Dedé pegou uma ficha emprestada",
+          "alvo": "retomada",
+          "mecanismo": "aparecer",
+          "detalhe": "Retomar a ficha emprestada e a seta de volta."
+        },
+        {
+          "ancora": "O Dedé pegou uma ficha emprestada",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Já a caixa de guardar",
           "alvo": "caixa-guardar",
           "mecanismo": "aparecer",
           "detalhe": "Helena ao lado da caixa da aula anterior, parada num canto."
         },
         {
-          "ancora": "Lembra da caixa de guardar?",
+          "ancora": "Já a caixa de guardar",
           "alvo": "helena",
           "pose": "apontar-d"
         },
         {
-          "ancora": "A caixa só guarda",
+          "ancora": "Ela só guarda as fichas",
           "alvo": "caixa-guardar",
           "mecanismo": "aparecer",
           "detalhe": "A caixa parada; nenhuma ação acontece."
         },
         {
-          "ancora": "A caixa só guarda",
+          "ancora": "Ela só guarda as fichas",
           "alvo": "helena",
           "pose": "repouso"
         },
@@ -1623,7 +1690,7 @@
     {
       "clipe": "olitef-faisca-fundamentos-a06-p02",
       "aula": 6,
-      "duracaoEstimadaS": 56,
+      "duracaoEstimadaS": 65,
       "elenco": ["helena", "debinha-crianca", "dede-crianca"],
       "cenario": "feira-rua",
       "objetos": [
@@ -1636,7 +1703,7 @@
       ],
       "planos": [
         {
-          "ancora": "Você já foi a uma feira",
+          "ancora": "Na barraca do Dedé",
           "plano": "conjunto"
         },
         {
@@ -1658,6 +1725,17 @@
         }
       ],
       "eventos": [
+        {
+          "ancora": "Na barraca do Dedé",
+          "alvo": "retomada",
+          "mecanismo": "aparecer",
+          "detalhe": "Retomar a barraca de limonada e o cartão com a estrela."
+        },
+        {
+          "ancora": "Na barraca do Dedé",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
         {
           "ancora": "Você já foi a uma feira",
           "alvo": "cena",

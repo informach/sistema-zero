@@ -29,7 +29,7 @@ Duração estimada: 44 s (pela fala) · Elenco: Helena, Debinha criança · Cen�
 
 ## Clipe computacao-faisca-a07-p02 · A caixinha de música
 
-Duração estimada: 58 s (pela fala) · Elenco: Helena, Dedé criança, Zappy · Cenário: `sala-caixinha-de-musica`
+Duração estimada: 65 s (pela fala) · Elenco: Helena, Dedé criança, Zappy · Cenário: `sala-caixinha-de-musica`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

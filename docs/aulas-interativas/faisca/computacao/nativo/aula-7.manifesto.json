@@ -61,7 +61,7 @@
                 "config": {
                   "mechanic": "aula_computacao",
                   "cena": "vento",
-                  "historia": "O Dedé ganhou uma caixinha de música com dois botões, e cada botão tem um desenho. Esses desenhos contam o que o botão faz. Esta bolinha com um risquinho em cima é o desenho de ligar, que aparece na televisão, no computador e em muitos aparelhos da sua casa. Quando o Dedé toca nela, olha só: a música começa e as notinhas saem dançando. E este outro é o sinal de mais, que quer dizer mais: mais música, mais forte. Toque nele no ar comigo! Repare nas notinhas crescendo! “E se a caixinha estivesse desligada, o sinal de mais ia funcionar?” O que você acha? Agora é a sua vez: acenda e apague a luz do quarto da Debinha e faça o ventilador do Dedé ventar.",
+                  "historia": "A Debinha apertou o interruptor e a luz acendeu. E se o botão fizer um som? O Dedé ganhou uma caixinha de música com dois botões, e cada botão tem um desenho. Esses desenhos contam o que o botão faz. Esta bolinha com um risquinho em cima é o desenho de ligar, que aparece na televisão, no computador e em muitos aparelhos da sua casa. Quando o Dedé toca nela, olha só: a música começa e as notinhas saem dançando. E este outro é o sinal de mais, que quer dizer mais: mais música, mais forte. Toque nele no ar comigo! Repare nas notinhas crescendo! “E se a caixinha estivesse desligada, o sinal de mais ia funcionar?” O que você acha? Agora é a sua vez: acenda e apague a luz do quarto da Debinha e faça o ventilador do Dedé ventar.",
                   "titulo": "A caixinha de música",
                   "depois": "Já está girando. Agora aumente o vento."
                 },

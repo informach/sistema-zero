@@ -30,7 +30,7 @@ Duração estimada: 59 s (pela fala) · Elenco: Helena, Debinha criança · Cen�
 
 ## Clipe computacao-faisca-a06-p02 · Piquenique no jardim
 
-Duração estimada: 61 s (pela fala) · Elenco: Helena, Dedé criança, Zappy · Cenário: `jardim-piquenique`
+Duração estimada: 70 s (pela fala) · Elenco: Helena, Dedé criança, Zappy · Cenário: `jardim-piquenique`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

@@ -26,11 +26,11 @@ Duração estimada: 52 s (pela fala) · Elenco: Helena · Cenário: `jardim-tabu
 
 ## Clipe computacao-faisca-a04-p02 · A flor mais distante
 
-Duração estimada: 56 s (pela fala) · Elenco: Helena, Zappy · Cenário: `jardim-tabuleiro-superior`
+Duração estimada: 59 s (pela fala) · Elenco: Helena, Zappy · Cenário: `jardim-tabuleiro-superior`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “A borboleta também quer uma flor,” | superior | Tabuleiro espelhado: borboleta embaixo à direita, flor em cima à esquerda. | Helena no canto, fora do tabuleiro | flor | situar |
+| 1 | “A borboleta quer chegar até uma flor,” | superior | Tabuleiro espelhado: borboleta embaixo à direita, flor em cima à esquerda. | Helena no canto, fora do tabuleiro | flor | situar |
 | 2 | “Será que só tem um caminho até lá?” | superior | O Zappy aparece no canto, fora do tabuleiro, e fala; nenhum caminho é desenhado. | Zappy fala e olha para a flor; Helena escuta | tabuleiro | pergunta curta do Zappy |
 | 3 | “Sabe quando você vai ao parque” | superior | Corte para um mapa desenhado: casa à esquerda, parque com balanço à direita, praça em cima e padaria embaixo. | Helena pequena no canto | mapa | analogia |
 | 4 | “Dá para passar pela praça ou pela padaria,” | superior | Um caminho se desenha pela praça; depois outro pela padaria; os dois terminam no mesmo balanço e continuam à vista. | Helena aponta o balanço no fim | mapa | comparar caminhos |

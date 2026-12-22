@@ -66,7 +66,7 @@
                 "config": {
                   "mechanic": "aula_computacao",
                   "cena": "desvio",
-                  "historia": "A borboleta também tem um plano, e o dela começa com uma seta para cima. Só que aqui a pedra está em outro lugar, bem em cima da borboleta. Antes de testar, vamos prever: se você acha que esse plano chega à flor, faça um joinha para cima, e se acha que não chega, faça um joinha para baixo. E, se não chegar, onde você acha que o voo vai parar? Aponte. Quando a pedra muda de lugar, o plano também pode precisar mudar. Agora é a sua vez: teste o plano da abelha e o da borboleta, veja onde cada voo para e mude o que precisar, quantas vezes quiser.",
+                  "historia": "Uma pedra ficou no caminho da abelha. E se a gente mudar de caminho? A borboleta fez um plano para chegar à flor, e ele começa com uma seta para cima. Só que tem uma pedra bem em cima da borboleta. Antes de testar, vamos prever: se você acha que esse plano chega à flor, faça um joinha para cima, e se acha que não chega, faça um joinha para baixo. E, se não chegar, onde você acha que o voo vai parar? Aponte. Quando a pedra muda de lugar, o plano também pode precisar mudar. Agora é a sua vez: teste o plano da abelha e o da borboleta, veja onde cada voo para e mude o que precisar, quantas vezes quiser.",
                   "titulo": "Outro lugar para a pedra"
                 },
                 "solution": {

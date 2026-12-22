@@ -28,12 +28,12 @@ Fonte de produção. Depois dos dois vídeos, a criança participa da seção Fa
 
 **Clipe:** `olitef-faisca-fundamentos-a01-p02`
 
-**Na tela:** No "A gente pode pagar com moeda", aparecem uma moeda e uma nota desenhadas. No "Sabe quando um adulto encosta o celular", mostrar uma mão segurando um celular perto de uma maquininha, sem marca, aplicativo ou número de verdade. No "Isso é mágica?", o Zappy fala com uma cartola de mágico, que cai. No "Debinha tem um celular de faz de conta", trocar para o celular de Debinha em tamanho grande, com cinco bolinhas azuis que acendem uma a uma na contagem. No "O picolé custa duas fichas", mover uma bolinha da tela até a loja e depois a segunda, com a origem e a chegada visíveis. No "E na tela, quantas bolinhas ficaram?", parar a imagem com as bolinhas da tela à vista e fazer pausa de quatro segundos para a criança contar, sem número escrito e sem contagem em voz alta.
+**Na tela:** Abrir com o lápis e as três fichas no balcão. No "A gente pode pagar com moeda", aparecem uma moeda e uma nota desenhadas. No "Sabe quando um adulto encosta o celular", mostrar uma mão segurando um celular perto de uma maquininha, sem marca, aplicativo ou número de verdade. No "Isso é mágica?", o Zappy fala com uma cartola de mágico, que cai. No "Debinha tem um celular de faz de conta", trocar para o celular de Debinha em tamanho grande, com cinco bolinhas azuis que acendem uma a uma na contagem. No "O picolé custa duas fichas", mover uma bolinha da tela até a loja e depois a segunda, com a origem e a chegada visíveis. No "E na tela, quantas bolinhas ficaram?", parar a imagem com as bolinhas da tela à vista e fazer pausa de quatro segundos para a criança contar, sem número escrito e sem contagem em voz alta.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] A gente pode pagar com moeda, com nota e também com o celular. Sabe quando um adulto encosta o celular na maquininha? Isso é mágica? Não é, não, Zappy! Olha só. Debinha tem um celular de faz de conta, e na tela dele cada bolinha azul é uma ficha. Conte comigo: uma, duas, três, quatro, cinco.
+[curious] Na lojinha, a Debinha entregou três fichas e recebeu um lápis. E se ela quiser pagar de outro jeito? A gente pode pagar com moeda, com nota e também com o celular. Sabe quando um adulto encosta o celular na maquininha? Isso é mágica? Não é, não, Zappy! Olha só. Debinha tem um celular de faz de conta, e na tela dele cada bolinha azul é uma ficha. Conte comigo: uma, duas, três, quatro, cinco.
 
 [interested, animated voice] O picolé custa duas fichas. Debinha paga pelo celular e, repare, uma bolinha sai da tela e vai para a loja. A segunda faz o mesmo caminho. O celular não fez bolinha nova. Ele só levou as duas até a loja.
 

@@ -3,7 +3,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { sha } from './kit'
 import { register, summary } from './medidas'
-import { paths } from './producao'
+import { paths, report } from './producao'
 import { catalog } from './receita'
 import { adjust, changePose, previewFrame, timeline } from './revisao'
 import { assemble, captions, group } from './unidade'
@@ -56,11 +56,17 @@ test('Legenda deslocada pelo quadro inicial acumulado, sem prolongar o último s
   expect(captions([clip, clip, clip, clip])).toContain('00:00:00.100 --> 00:00:00.133')
   expect(() => captions([{ ...clip, vtt: clip.vtt.replace('.034', '.120') }])).toThrow()
 })
-// A parte 2 é a que tem narração do texto atual.
-const narrada = all.find((e) => e.id === 'computacao-faisca/computacao-faisca-a01-p02')!
-test.skipIf(!paths(narrada, false).folder)(
+// Uma revisão de roteiro pode invalidar a voz do piloto. Use uma montagem
+// válida do acervo local e teste sempre em uma cópia.
+const narrada = all.find((e) => {
+  if (!paths(e, false).folder) return false
+  const state = report(e)
+  return state.voz && !state.erro
+})
+test.skipIf(!narrada)(
   'Corrigir uma sílaba e desfazer sem tocar nos originais',
   async () => {
+    if (!narrada) throw Error('Sem projeto com voz atual')
     const source = paths(narrada, false)
     const e = { ...narrada, curso: 'teste-' + crypto.randomUUID() }
     const target = paths(e, false)

@@ -26,58 +26,65 @@
   ],
   "pecas": [
     {
-      "id": "curso-contar-0",
-      "arte": "urso-canela",
-      "x": 400,
-      "y": 640,
-      "escala": 0.8,
-      "de": "você vai contar",
-      "ate": "Vamos começar"
+      "id": "curso-pergunta",
+      "arte": "faisca-conta",
+      "x": 855,
+      "y": 213,
+      "escala": 1,
+      "de": "Matemática é só",
+      "ate": "Aqui, você vai contar"
     },
     {
-      "id": "curso-contar-1",
-      "arte": "urso-mel",
-      "x": 565,
-      "y": 640,
-      "escala": 0.8,
+      "id": "curso-contar",
+      "arte": "faisca-quadro-contar",
+      "x": 455,
+      "y": 313,
+      "escala": 1,
       "de": "você vai contar",
-      "ate": "Vamos começar"
+      "ate": "Vamos começar",
+      "entradaX": 495
     },
     {
-      "id": "curso-contar-2",
-      "arte": "urso-cacau",
-      "x": 730,
-      "y": 640,
-      "escala": 0.8,
-      "de": "você vai contar",
-      "ate": "Vamos começar"
-    },
-    {
-      "id": "curso-figura-0",
-      "arte": "peca-0",
-      "x": 960,
-      "y": 655,
+      "id": "curso-figura",
+      "arte": "faisca-quadro-figura",
+      "x": 790,
+      "y": 313,
       "escala": 1,
       "de": "montar figuras",
-      "ate": "Vamos começar"
+      "ate": "Vamos começar",
+      "entradaX": 830
     },
     {
-      "id": "curso-figura-1",
-      "arte": "peca-1",
-      "x": 1110,
-      "y": 655,
+      "id": "curso-lupa",
+      "arte": "faisca-quadro-lupa",
+      "x": 1125,
+      "y": 313,
       "escala": 1,
-      "de": "montar figuras",
-      "ate": "Vamos começar"
-    },
-    {
-      "id": "curso-pista",
-      "arte": "incognita",
-      "x": 1280,
-      "y": 590,
-      "escala": 2.2,
       "de": "seguir pistas",
-      "ate": "Vamos começar"
+      "ate": "Vamos começar",
+      "entradaX": 1165
+    },
+    {
+      "id": "curso-toque",
+      "arte": "faisca-toque",
+      "x": 1271,
+      "y": 498,
+      "escala": 0.84,
+      "de": "depois é você",
+      "ate": "Vamos começar",
+      "mover": [
+        {
+          "em": {
+            "fala": "depois é você",
+            "offset": 0.4,
+            "vez": 1
+          },
+          "x": 1257,
+          "y": 447,
+          "arco": 0,
+          "duracao": 0.3
+        }
+      ]
     },
     {
       "id": "mesa",
@@ -183,8 +190,25 @@
     {
       "ator": "helena",
       "em": 0.32,
+      "pose": "aceno",
+      "segundos": 1.3
+    },
+    {
+      "ator": "helena",
+      "em": "Comigo está",
       "pose": "apresentar",
-      "segundos": 2.4
+      "segundos": 1.8
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "seguir pistas",
+        "offset": 0.3,
+        "vez": 1
+      },
+      "pose": "apontar-d",
+      "alvo": "curso-lupa",
+      "segundos": 1.2
     },
     {
       "ator": "helena",

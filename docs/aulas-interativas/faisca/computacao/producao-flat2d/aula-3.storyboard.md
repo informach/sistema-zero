@@ -28,7 +28,7 @@ Duração estimada: 55 s (pela fala) · Elenco: Helena, Debinha criança, Zappy 
 
 ## Clipe computacao-faisca-a03-p02 · Um copo de suco
 
-Duração estimada: 47 s (pela fala) · Elenco: Helena, Dedé criança · Cenário: `cozinha-bancada`
+Duração estimada: 53 s (pela fala) · Elenco: Helena, Dedé criança · Cenário: `cozinha-bancada`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

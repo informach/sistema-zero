@@ -76,9 +76,10 @@ test.skipIf(!base)('Preserva a boca e os braços ao remontar com outra posição
     { projectId: p.id, sessionId, revision: 0, artboardId: p.artboards[0].id, commands },
   ).project
   const next = structuredClone(p)
-  const target = next.artboards[0].scene.nodes
-    .find((n: any) => n.name === 'Câmera')
-    .children.find((n: any) => n.name === 'casa-0')
+  const layers = next.artboards[0].scene.nodes.find((n: any) => n.name === 'Câmera').children
+  const target = layers
+    .flatMap((n: any) => [n, ...(n.children ?? [])])
+    .find((n: any) => n.name === 'casa-0')
   target.transform.x += 18
   const result = parseProject(reconcile(p, edit, next))
   expect(result.artboards[0].production.overrides[0].pose).toBe('MBP')

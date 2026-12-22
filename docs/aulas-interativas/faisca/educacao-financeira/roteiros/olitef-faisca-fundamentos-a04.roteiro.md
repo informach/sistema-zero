@@ -26,12 +26,12 @@ Fonte de produção. Depois dos dois vídeos, a criança participa da seção Fa
 
 **Clipe:** `olitef-faisca-fundamentos-a04-p02`
 
-**Na tela:** No "Debinha guardou uma ficha em cada caixa", mostrar as duas caixas iguais, cada uma com uma ficha: a primeira com a tampa solta e a segunda com um cadeado fechado. No "Olha os três sóis no calendário", acender três sóis numa faixa de calendário acima da segunda caixa. No "Agora passou o carrinho de pipoca", o carrinho entra pela direita e para. No "Eu quero uma pipoca hoje!", a Debinha fala. No "Qual caixa ajuda agora?", Helena fica em escuta numa pausa de três segundos. No "A caixa que abre hoje!", Debinha abre a primeira caixa e pega a ficha, e o cadeado continua fechado. No "E quando os três dias passarem", parar a imagem com o cadeado fechado em detalhe e os três sóis à vista, sem abrir nada.
+**Na tela:** Mostrar a caixa fechada e as duas fichas que continuam dentro. No "Debinha guardou uma ficha em cada caixa", mostrar as duas caixas iguais, cada uma com uma ficha: a primeira com a tampa solta e a segunda com um cadeado fechado. No "Olha os três sóis no calendário", acender três sóis numa faixa de calendário acima da segunda caixa. No "Agora passou o carrinho de pipoca", o carrinho entra pela direita e para. No "Eu quero uma pipoca hoje!", a Debinha fala. No "Qual caixa ajuda agora?", Helena fica em escuta numa pausa de três segundos. No "A caixa que abre hoje!", Debinha abre a primeira caixa e pega a ficha, e o cadeado continua fechado. No "E quando os três dias passarem", parar a imagem com o cadeado fechado em detalhe e os três sóis à vista, sem abrir nada.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Debinha guardou uma ficha em cada caixa. Esta caixa abre hoje mesmo. Esta outra tem um cadeado que só abre daqui a três dias. Olha os três sóis no calendário: um sol para cada dia.
+[curious] Fechar a caixa não faz aparecer mais fichas. Mas será que dá para abrir a caixa a qualquer hora? Debinha guardou uma ficha em cada caixa. Esta caixa abre hoje mesmo. Esta outra tem um cadeado que só abre daqui a três dias. Olha os três sóis no calendário: um sol para cada dia.
 
 [engaging, energetic, conversational voice] Agora passou o carrinho de pipoca. Eu quero uma pipoca hoje! Qual caixa ajuda agora? Aponte. A caixa que abre hoje! A do cadeado ainda está fechada, e só abre depois dos três sóis.
 

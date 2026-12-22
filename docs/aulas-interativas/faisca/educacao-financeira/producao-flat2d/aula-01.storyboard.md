@@ -39,21 +39,22 @@ Duração estimada: 80 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debin
 **Acervo usado:** elenco `helena`, `debinha-crianca`, `zappy`; cenário `loja-brincadeira`; objetos `quadrinho-pagar`, `quadrinho-escolher`, `quadrinho-guardar`, `mao-crianca`, `ficha`, `carteira`, `lapis`, `balcao-lugares`, `seta-troca`, `moeda-um-real`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-faisca-fundamentos-a01-p02 · Pagar pelo celular
-Duração estimada: 57 s (pela fala, com 4 s de pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: loja de brincadeira (balcão modular)
+Duração estimada: 66 s (pela fala, com 4 s de pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: loja de brincadeira (balcão modular)
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “A gente pode pagar com moeda” | próximo | Uma moeda de um real e uma nota de dois reais, em desenho simplificado, aparecem uma de cada vez; depois o celular. | Helena `apresentar` | fundo | reconhecer moeda e nota |
-| 2 | “Sabe quando um adulto encosta o celular na maquininha?” | próximo | Inserto desenhado: uma mão adulta encosta um celular numa maquininha, sem marca, sem aplicativo e sem números. | Helena em plano médio ao lado do inserto, `apresentar`, expressão `curiosa` | fundo | situação do dia a dia |
-| 3 | “Isso é mágica?” | médio | O Zappy aparece do lado oposto ao celular com uma cartola de mágico e fala. Em “Não é, não, Zappy!”, a cartola cai e some. | Zappy fala; Helena `repouso`, sorrindo para ele | inserto | dúvida curta do Zappy |
-| 4 | “Debinha tem um celular de faz de conta” | conjunto | Corte para a loja: Debinha segura o celular de brinquedo; aproximar a tela com cinco bolinhas azuis grandes. | Debinha `apresentar` com o celular; Helena sai do quadro | loja | localizar |
-| 5 | “Conte comigo” | detalhe | Cada bolinha acende no número falado. | sem personagem no quadro | tela | contar junto |
-| 6 | “O picolé custa duas fichas” | conjunto | Picolé no balcão com dois contornos de ficha ao lado e dois lugares vazios no tampo. | Debinha `apontar-d` para o picolé | celular | preço |
-| 7 | “uma bolinha sai da tela e vai para a loja” | conjunto | Uma bolinha sai da tela por um trajeto pontilhado e chega ao primeiro lugar do balcão como bolinha azul, do jeito que aparece no Faça você. | Debinha segura o celular parado | outras bolinhas | pagar pelo celular |
-| 8 | “A segunda faz o mesmo caminho” | conjunto | A segunda bolinha segue o mesmo trajeto; depois o picolé passa para a mão de Debinha. | Debinha `comemorar` curto | trajeto | repetir |
-| 9 | “O celular não fez bolinha nova” | comparação | Tela e balcão lado a lado, o trajeto pontilhado ainda visível; nenhum brilho na tela. | Helena volta, `apresentar` | tudo | nomear a ideia |
-| 10 | “E na tela, quantas bolinhas ficaram?” | detalhe | Aproximar a tela com as bolinhas restantes; nada acende e nenhum número aparece. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tela inteira | participação: contar |
-| 11 | “Guarde esse número” | médio | Helena ao lado do celular; a tela continua visível, sem número escrito. | Helena `apresentar` para a câmera e termina em `escuta` | tela | passar a vez |
+| 1 | “Na lojinha, a Debinha entregou três fichas” | conjunto | Abrir com o lápis e as três fichas no balcão. | Helena `apresentar` | fundo | retomar a ideia |
+| 2 | “A gente pode pagar com moeda” | próximo | Uma moeda de um real e uma nota de dois reais, em desenho simplificado, aparecem uma de cada vez; depois o celular. | Helena `apresentar` | fundo | reconhecer moeda e nota |
+| 3 | “Sabe quando um adulto encosta o celular na maquininha?” | próximo | Inserto desenhado: uma mão adulta encosta um celular numa maquininha, sem marca, sem aplicativo e sem números. | Helena em plano médio ao lado do inserto, `apresentar`, expressão `curiosa` | fundo | situação do dia a dia |
+| 4 | “Isso é mágica?” | médio | O Zappy aparece do lado oposto ao celular com uma cartola de mágico e fala. Em “Não é, não, Zappy!”, a cartola cai e some. | Zappy fala; Helena `repouso`, sorrindo para ele | inserto | dúvida curta do Zappy |
+| 5 | “Debinha tem um celular de faz de conta” | conjunto | Corte para a loja: Debinha segura o celular de brinquedo; aproximar a tela com cinco bolinhas azuis grandes. | Debinha `apresentar` com o celular; Helena sai do quadro | loja | localizar |
+| 6 | “Conte comigo” | detalhe | Cada bolinha acende no número falado. | sem personagem no quadro | tela | contar junto |
+| 7 | “O picolé custa duas fichas” | conjunto | Picolé no balcão com dois contornos de ficha ao lado e dois lugares vazios no tampo. | Debinha `apontar-d` para o picolé | celular | preço |
+| 8 | “uma bolinha sai da tela e vai para a loja” | conjunto | Uma bolinha sai da tela por um trajeto pontilhado e chega ao primeiro lugar do balcão como bolinha azul, do jeito que aparece no Faça você. | Debinha segura o celular parado | outras bolinhas | pagar pelo celular |
+| 9 | “A segunda faz o mesmo caminho” | conjunto | A segunda bolinha segue o mesmo trajeto; depois o picolé passa para a mão de Debinha. | Debinha `comemorar` curto | trajeto | repetir |
+| 10 | “O celular não fez bolinha nova” | comparação | Tela e balcão lado a lado, o trajeto pontilhado ainda visível; nenhum brilho na tela. | Helena volta, `apresentar` | tudo | nomear a ideia |
+| 11 | “E na tela, quantas bolinhas ficaram?” | detalhe | Aproximar a tela com as bolinhas restantes; nada acende e nenhum número aparece. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tela inteira | participação: contar |
+| 12 | “Guarde esse número” | médio | Helena ao lado do celular; a tela continua visível, sem número escrito. | Helena `apresentar` para a câmera e termina em `escuta` | tela | passar a vez |
 
 **Voz do Zappy:** “Isso é mágica?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

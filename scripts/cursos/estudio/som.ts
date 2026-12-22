@@ -2,7 +2,15 @@
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-export const lengths = { palma: 0.26, abelha: 0.78, jardim: 1.48, noite: 1.6 }
+export const lengths = {
+  palma: 0.26,
+  abelha: 0.78,
+  jardim: 1.48,
+  noite: 1.6,
+  madeira: 0.2,
+  passarinho: 0.62,
+  passo: 0.22,
+}
 export type Sound = { efeito: keyof typeof lengths; quadro: number; volume: number }
 const hz = 48000
 const tau = 2 * Math.PI
@@ -39,6 +47,17 @@ export function samples(event: Sound) {
       a += 0.13 * Math.sin(tau * t * 890 * tone) * Math.exp(-115 * t)
       if (i > 1250) a += 0.17 * out[i - 1251]!
       if (i > 2030) a += 0.08 * out[i - 2031]!
+    } else if (efeito === 'madeira' || efeito === 'passo') {
+      const f = (efeito === 'passo' ? 116 : 470) * tone
+      low += 0.13 * (n - low)
+      a =
+        Math.min(1, t * 700) *
+        (Math.sin(tau * t * f) + 0.38 * Math.sin(tau * t * f * 2.68) + low) *
+        Math.exp(-34 * t)
+    } else if (efeito === 'passarinho') {
+      const local = t < 0.29 ? t : t - 0.29
+      phase += (tau * (1590 + (t < 0.29 ? 0 : 320) + 720 * Math.sin(16 * local))) / hz
+      a = Math.sin(phase) * Math.sin(Math.PI * Math.min(local / 0.22, 1)) ** 2
     } else if (efeito === 'abelha') {
       phase +=
         (tau * (219 + 26 * Math.sin(tau * 0.77 * u) + 4 * Math.sin(tau * 35 * t) + 2 * n) * tone) /
@@ -65,7 +84,16 @@ export function samples(event: Sound) {
     peak = Math.max(peak, Math.abs(a))
   }
   const gain =
-    ({ palma: 0.24, abelha: 0.039, jardim: 0.013, noite: 0.009 }[efeito] * volume) /
+    ({
+      palma: 0.24,
+      abelha: 0.039,
+      jardim: 0.013,
+      noite: 0.009,
+      madeira: 0.058,
+      passarinho: 0.022,
+      passo: 0.085,
+    }[efeito] *
+      volume) /
     Math.max(0.001, peak)
   return out.map((a) => a * gain)
 }

@@ -29,19 +29,20 @@ Duração estimada: 55 s (pela fala, com 5 s de pausas) · Elenco: Helena, Debin
 **Acervo usado:** elenco `helena`, `debinha-crianca`; cenário `pracinha-barracas`; objetos `barraca-sol`, `barraca-lua`, `lapis`, `ficha`, `arco-par`, `placa-preco`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-faisca-fundamentos-a03-p02 · Um pouco de cada vez
-Duração estimada: 55 s (pela fala, com 4 s de pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: mesa com a trilha de seis lugares (vista de cima)
+Duração estimada: 64 s (pela fala, com 4 s de pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: mesa com a trilha de seis lugares (vista de cima)
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Debinha quer comprar uma bola que custa seis fichas” | conjunto | Debinha olha uma bola na vitrine; seis contornos de ficha embaixo da bola. Debinha tem duas fichas na mão. | Debinha `apontar-d` para a bola, expressão `curiosa`; Helena `apresentar` | vitrine | situação e meta |
-| 2 | “Então ela desenhou uma trilha com seis lugares” | superior | Vista de cima da mesa: a trilha é desenhada lugar por lugar, seis círculos tracejados, com a bola no fim. | Helena sai do quadro | mesa | representar a meta |
-| 3 | “As duas fichas que ela já guardou” | superior | As duas fichas entram nos dois primeiros lugares. | mão de Debinha entra pela borda | lugares vazios | ponto de partida |
-| 4 | “Hoje chegaram mais duas fichas para Debinha” | superior | Duas fichas novas entram pela borda da mesa e param fora da trilha. | mão de Debinha | trilha | chegada |
-| 5 | “Ela guarda uma no próximo lugar da trilha” | superior | A primeira ficha nova vai para o terceiro lugar; em “e a outra também”, a segunda vai para o quarto. | mão de Debinha | resto da trilha | guardar |
-| 6 | “Vamos contar juntos” | superior | As quatro fichas acendem, uma por número falado. | sem personagem no quadro | lugares vazios | contar junto |
-| 7 | “Já dá para levar a bola?” | conjunto | O Zappy aparece no canto da mesa, longe da trilha. Os lugares vazios continuam à vista, sem destaque. | Zappy fala, olhando a bola; Helena volta em plano médio | trilha | pressa do Zappy |
-| 8 | “Guardar um pouco de cada vez” | conjunto | A bola no fim da trilha brilha de leve; nenhum lugar é preenchido. | Helena `apresentar` | trilha | nomear a ideia |
-| 9 | “Então, quantos lugares ainda estão vazios até a bola?” | superior | Os dois lugares vazios pulsam devagar, sem número escrito. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | trilha | participação: apontar e passar a vez |
+| 1 | “Nas barracas, a gente olhou o preço” | conjunto | Mostrar as barracas e as duas etiquetas de preço. | Helena `apresentar` | fundo | retomar a ideia |
+| 2 | “Debinha quer comprar uma bola que custa seis fichas” | conjunto | Debinha olha uma bola na vitrine; seis contornos de ficha embaixo da bola. Debinha tem duas fichas na mão. | Debinha `apontar-d` para a bola, expressão `curiosa`; Helena `apresentar` | vitrine | situação e meta |
+| 3 | “Então ela desenhou uma trilha com seis lugares” | superior | Vista de cima da mesa: a trilha é desenhada lugar por lugar, seis círculos tracejados, com a bola no fim. | Helena sai do quadro | mesa | representar a meta |
+| 4 | “As duas fichas que ela já guardou” | superior | As duas fichas entram nos dois primeiros lugares. | mão de Debinha entra pela borda | lugares vazios | ponto de partida |
+| 5 | “Hoje chegaram mais duas fichas para Debinha” | superior | Duas fichas novas entram pela borda da mesa e param fora da trilha. | mão de Debinha | trilha | chegada |
+| 6 | “Ela guarda uma no próximo lugar da trilha” | superior | A primeira ficha nova vai para o terceiro lugar; em “e a outra também”, a segunda vai para o quarto. | mão de Debinha | resto da trilha | guardar |
+| 7 | “Vamos contar juntos” | superior | As quatro fichas acendem, uma por número falado. | sem personagem no quadro | lugares vazios | contar junto |
+| 8 | “Já dá para levar a bola?” | conjunto | O Zappy aparece no canto da mesa, longe da trilha. Os lugares vazios continuam à vista, sem destaque. | Zappy fala, olhando a bola; Helena volta em plano médio | trilha | pressa do Zappy |
+| 9 | “Guardar um pouco de cada vez” | conjunto | A bola no fim da trilha brilha de leve; nenhum lugar é preenchido. | Helena `apresentar` | trilha | nomear a ideia |
+| 10 | “Então, quantos lugares ainda estão vazios até a bola?” | superior | Os dois lugares vazios pulsam devagar, sem número escrito. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | trilha | participação: apontar e passar a vez |
 
 **Voz do Zappy:** “Já dá para levar a bola?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

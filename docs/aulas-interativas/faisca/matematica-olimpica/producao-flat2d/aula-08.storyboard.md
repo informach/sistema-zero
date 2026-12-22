@@ -30,7 +30,7 @@ Duração estimada: 44 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-8-exemplo · Medir com blocos iguais
 
-Duração estimada: 49 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Dedé criança · Cenário: `mesa-da-cozinha` · Figurino: Debinha criança `debinha-avental`, Dedé criança `dede-avental`
+Duração estimada: 51 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Dedé criança · Cenário: `mesa-da-cozinha` · Figurino: Debinha criança `debinha-avental`, Dedé criança `dede-avental`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

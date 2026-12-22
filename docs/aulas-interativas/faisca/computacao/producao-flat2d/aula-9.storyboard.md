@@ -28,7 +28,7 @@ Duração estimada: 55 s (pela fala) · Elenco: Helena, Debinha criança, Dedé 
 
 ## Clipe computacao-faisca-a09-p02 · Hora de pedir ajuda
 
-Duração estimada: 64 s (pela fala) · Elenco: Helena, Debinha criança, Zappy · Cenário: `sala-com-janela`
+Duração estimada: 72 s (pela fala) · Elenco: Helena, Debinha criança, Zappy · Cenário: `sala-com-janela`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

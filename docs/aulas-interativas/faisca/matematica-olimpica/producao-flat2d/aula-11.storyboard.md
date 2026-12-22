@@ -29,7 +29,7 @@ Duração estimada: 42 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-11-exemplo · Quando só tem um tipo
 
-Duração estimada: 39 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `sala-tapete` · Figurino: Dedé criança `dede-casa`
+Duração estimada: 46 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `sala-tapete` · Figurino: Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

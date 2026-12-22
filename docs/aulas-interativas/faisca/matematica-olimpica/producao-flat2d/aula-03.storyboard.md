@@ -29,11 +29,11 @@ Duração estimada: 42 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-3-exemplo · Passar um deixa igual
 
-Duração estimada: 46 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `sala-tapete` · Figurino: Dedé criança `dede-casa`
+Duração estimada: 50 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `sala-tapete` · Figurino: Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Agora o Dedé teve uma ideia.” | conjunto | As garagens de novo: quatro na azul, dois na amarela. | Helena `apresentar` (curiosa); Dedé `pensar` | garagens | situar |
+| 1 | “O Dedé tem quatro carrinhos na garagem azul e dois na amarela. Olha a ideia dele!” | conjunto | As garagens de novo: quatro na azul, dois na amarela. | Helena `apresentar` (curiosa); Dedé `pensar` | garagens | situar |
 | 2 | “Eu quero o mesmo tanto nas duas garagens!” | conjunto | Dedé fala, olhando de uma garagem para a outra. | Helena `escuta` (satisfeita); Dedé `falando` (satisfeita) | garagens | mostrar o que ele quer |
 | 3 | “O que ele pode fazer?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar` | tudo | prever |
 | 4 | “leva para a outra” | detalhe | Um carrinho vai da garagem azul para a amarela; a vaga de onde saiu fica marcada. | Helena `apontar-d` (atencao); Dedé `apontar-d` | os outros carrinhos | mostrar a mudança |

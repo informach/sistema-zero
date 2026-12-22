@@ -45,7 +45,7 @@
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Agora ficou mais difícil. Na mesa tem uma bola lisa, uma bola listrada e um dado listrado. A Debinha deu duas pistas: é redondo e tem listras. [curious] Qual é? [short pause] [engaging, energetic, conversational voice] Confira uma pista, depois a outra. Redondo: as duas bolas servem. Tem listras: dessas duas, só uma. [pleased, lively voice] A bola listrada combina com as duas pistas! [curious] E o dado, não serve? [engaging, energetic, conversational voice] Olhe bem, Zappy: o dado tem listras, mas não é redondo. Combinar com uma pista só não basta. [upbeat, encouraging voice] Agora é a sua vez. A pista diz: tem três lados. Qual peça combina? [short pause] Para descobrir, toque em Próxima parte.
+[engaging, energetic, conversational voice] Uma pista ajudou o Dedé a descobrir o que a Debinha escolheu. Será que ele consegue seguir duas pistas juntas? Na mesa tem uma bola lisa, uma bola listrada e um dado listrado. A Debinha deu duas pistas: é redondo e tem listras. [curious] Qual é? [short pause] [engaging, energetic, conversational voice] Confira uma pista, depois a outra. Redondo: as duas bolas servem. Tem listras: dessas duas, só uma. [pleased, lively voice] A bola listrada combina com as duas pistas! [curious] E o dado, não serve? [engaging, energetic, conversational voice] Olhe bem, Zappy: o dado tem listras, mas não é redondo. Combinar com uma pista só não basta. [upbeat, encouraging voice] Agora é a sua vez. A pista diz: tem três lados. Qual peça combina? [short pause] Para descobrir, toque em Próxima parte.
 ```
 
 ## Faça você

@@ -45,7 +45,7 @@
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] No jardim, o Dedé fez uma descoberta. [pleased, lively voice] Olha, eu achei um casulo! [engaging, energetic, conversational voice] Isso foi no dia um, e ele marcou no calendário. A borboleta saiu no dia três. [curious] Quantos dias passaram? [short pause] [engaging, energetic, conversational voice] Repare: o dia do começo ainda não passou. Então a gente faz um risquinho em cada dia que veio depois. [confident, clear, unhurried voice] Um risquinho, dois risquinhos. [pleased, lively voice] Passaram dois dias até a borboleta sair. [upbeat, encouraging voice] Agora é a sua vez, com uma sementinha. As figuras estão misturadas. O que acontece primeiro? [short pause] Para descobrir, toque em Próxima parte.
+[engaging, energetic, conversational voice] Primeiro a gente lava as mãos, depois seca. Na natureza também tem coisas que acontecem numa ordem. No jardim, o Dedé fez uma descoberta. [pleased, lively voice] Olha, eu achei um casulo! [engaging, energetic, conversational voice] Isso foi no dia um, e ele marcou no calendário. A borboleta saiu no dia três. [curious] Quantos dias passaram? [short pause] [engaging, energetic, conversational voice] Repare: o dia do começo ainda não passou. Então a gente faz um risquinho em cada dia que veio depois. [confident, clear, unhurried voice] Um risquinho, dois risquinhos. [pleased, lively voice] Passaram dois dias até a borboleta sair. [upbeat, encouraging voice] Agora é a sua vez, com uma sementinha. As figuras estão misturadas. O que acontece primeiro? [short pause] Para descobrir, toque em Próxima parte.
 ```
 
 ## Faça você

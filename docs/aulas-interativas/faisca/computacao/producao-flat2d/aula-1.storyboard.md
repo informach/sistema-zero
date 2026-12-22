@@ -33,17 +33,18 @@ Duração estimada: 78 s (pela fala) · Elenco: Helena, Debinha criança, Zappy 
 
 ## Clipe computacao-faisca-a01-p02 · Quando escurece
 
-Duração estimada: 56 s (pela fala) · Elenco: Helena, Dedé criança, Zappy · Cenário: `ceu-noturno-cordao`
+Duração estimada: 63 s (pela fala) · Elenco: Helena, Dedé criança, Zappy · Cenário: `ceu-noturno-cordao`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “E quando escurece?” | conjunto | Fusão de 1 s: o céu do jardim escurece, aparecem lua e estrelas no fundo. O Zappy, vaga-lume, aparece aceso no canto de baixo, longe do cordão, e fica ali até o fim. | Helena olha para cima; Zappy `saudacao` curta | cordão vazio | mudar o caso |
-| 2 | “O Dedé também fez um cordão,” | conjunto | Dedé entra segurando o cordão; lua, estrela, lua e estrela já penduradas; dois lugares tracejados no fim. | Dedé `apresentar` | Helena | situar |
-| 3 | “duas figuras de cada vez:” | próximo | Arco envolve lua e estrela; depois o segundo par. | Helena `apontar-d` acompanhando os arcos | lugares vazios | observar |
-| 4 | “Vamos lá!” | conjunto | Ícones de palma e mãos ao alto sobre lua e estrela; cada figura brilha quando o gesto dela acontece. | Helena alterna `palma` e `maos-ao-alto`; Dedé imita | fila e arcos | representar com o corpo |
-| 5 | “Agora continue você, só com os gestos.” | conjunto | Os dois lugares vazios do céu pulsam; nada é preenchido. **Pausa de 3 s.** | Helena `escuta`; Dedé `pensar` | tudo | continuar o padrão |
-| 6 | “o jeito de repetir é o mesmo.” | comparação | A fila do jardim desce pequena sobre o céu; os arcos das duas filas acendem juntos. | Helena aponta uma fila e depois a outra | as figuras | transferir a ideia |
-| 7 | “Agora é a sua vez:” | médio da professora | Helena volta ao centro; as duas filas ficam com os lugares vazios pulsando. | Helena `apresentar` para a câmera | filas | passar a vez |
+| 1 | “Olha o cordão da Debinha” | conjunto | Os dois pares ficam visíveis, com um arco embaixo de cada par. | Helena mostra os pares | cordão do jardim | retomar o par |
+| 2 | “E quando escurece?” | conjunto | Durante a fala de Helena, mostrar os dois pares de flor e abelha no cordão. Na pergunta, em uma fusão de 1 s, o céu do jardim escurece, aparecem lua e estrelas no fundo. O Zappy, vaga-lume, aparece aceso no canto de baixo, longe do cordão, e fica ali até o fim. | Helena olha para cima; Zappy `saudacao` curta | cordão vazio | mudar o caso |
+| 3 | “O Dedé também fez um cordão,” | conjunto | Dedé entra segurando o cordão; lua, estrela, lua e estrela já penduradas; dois lugares tracejados no fim. | Dedé `apresentar` | Helena | situar |
+| 4 | “duas figuras de cada vez:” | próximo | Arco envolve lua e estrela; depois o segundo par. | Helena `apontar-d` acompanhando os arcos | lugares vazios | observar |
+| 5 | “Vamos lá!” | conjunto | Ícones de palma e mãos ao alto sobre lua e estrela; cada figura brilha quando o gesto dela acontece. | Helena alterna `palma` e `maos-ao-alto`; Dedé imita | fila e arcos | representar com o corpo |
+| 6 | “Agora continue você, só com os gestos.” | conjunto | Os dois lugares vazios do céu pulsam; nada é preenchido. **Pausa de 3 s.** | Helena `escuta`; Dedé `pensar` | tudo | continuar o padrão |
+| 7 | “o jeito de repetir é o mesmo.” | comparação | A fila do jardim desce pequena sobre o céu; os arcos das duas filas acendem juntos. | Helena aponta uma fila e depois a outra | as figuras | transferir a ideia |
+| 8 | “Agora é a sua vez:” | médio da professora | Helena volta ao centro; as duas filas ficam com os lugares vazios pulsando. | Helena `apresentar` para a câmera | filas | passar a vez |
 
 **Termina em:** céu com lua, estrela, lua, estrela e dois lugares vazios; acima, a fila do jardim em tamanho menor, também com dois lugares vazios; Helena em repouso e Zappy parado no canto.
 

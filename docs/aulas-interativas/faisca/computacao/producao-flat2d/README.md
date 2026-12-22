@@ -1,5 +1,7 @@
 # O jardim das ideias · Produção em flat 2D
 
+Na aula 1, consulte a [revisão de direção dos 22 momentos](aula-1.camera.json) junto com o [storyboard](aula-1.storyboard.md). O [guia de câmera](../../../../../scripts/cursos/estudio/CAMERA.md) mostra como gerar a comparação visual com o MP4 e repetir a conferência nas próximas aulas.
+
 Pasta de produção dos 18 vídeos do curso de Computação da Faísca (5 e 6 anos), no formato do [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md). A direção visual é a da [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html), linguagem Descobrir fazendo.
 
 | Arquivo | Para quê |

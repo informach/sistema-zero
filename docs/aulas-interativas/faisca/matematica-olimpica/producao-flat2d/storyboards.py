@@ -59,7 +59,7 @@ CLIPES = {
   elenco=['helena', 'dede-crianca', 'zappy'], cenario='sala-tapete', figurino={'dede-crianca': 'dede-casa'},
   objetos=['ursinho', 'numeral-grande', 'peca-colorida', 'lugar-tracejado'],
   linhas=[
-   L('Depois do lanche, o Dedé espalhou os ursinhos pelo tapete.', 'conjunto', 'Os quatro ursinhos se espalham pelo tapete, longe uns dos outros.', 'h:repouso/curiosa d:sentado', 'tapete', 'situar', 'mover', 'ursinhos'),
+   L('O Dedé tinha quatro ursinhos na mesa do lanche. Ele espalhou os ursinhos pelo tapete.', 'conjunto', 'Primeiro os quatro ursinhos juntos na mesa. Em “espalhou”, eles se afastam pelo tapete.', 'h:repouso/curiosa d:sentado', 'tapete', 'situar', 'mover', 'ursinhos'),
    L('Ih, será que ficaram mais ursinhos?', 'conjunto', 'O Zappy fala na beira do tapete, longe dos ursinhos; nada mais se mexe. **pausa de 3 s**', 'h:escuta/curiosa d:pensar z:falando/duvida', 'tudo', 'prever', 'aparecer', 'zappy', 3),
    L('o ursinho que eu já contei vai para o lado', 'detalhe', 'O dedo de Helena toca um ursinho e ele vai para uma fileira à direita.', 'h:apontar-d/atencao', 'os ursinhos que faltam contar', 'mostrar a estratégia', 'mover', 'ursinho-1'),
    L('Conte comigo: um, dois, três, quatro.', 'detalhe', 'A cada número falado, um ursinho vai para a fileira, acende e ganha o numeral grande (56 px ou mais).', 'h:contar-dedos/atencao', 'fileira já contada', 'contar junto', 'contar', 'ursinhos'),
@@ -89,7 +89,7 @@ CLIPES = {
   elenco=['helena', 'debinha-crianca'], cenario='lagoa-da-praca', figurino={'debinha-crianca': 'debinha-praca'},
   objetos=['patinho', 'ninho', 'pedra-do-lago', 'carrinho-de-pedras'],
   linhas=[
-   L('Ficou tarde, e dois patinhos voltaram para o ninho.', 'conjunto', 'Luz de fim de tarde (paleta mais quente, sem escurecer o conteúdo); dois patinhos nadam até o ninho na margem, com a origem marcada por um pontilhado.', 'h:repouso/curiosa b:apontar-d', 'os patinhos que ficam', 'mostrar o que saiu', 'mover', 'patinhos-que-saem'),
+   L('Cinco patinhos nadavam na lagoa. Ficou tarde, e dois patinhos voltaram para o ninho.', 'conjunto', 'Mostrar os cinco juntos. Em “Ficou tarde”, luz mais quente e dois patinhos nadam até o ninho na margem, com a origem marcada por um pontilhado.', 'h:repouso/curiosa b:apontar-d', 'os patinhos que ficam', 'mostrar o que saiu', 'mover', 'patinhos-que-saem'),
    L('Quantos ficaram na lagoa?', 'conjunto', 'Três patinhos na lagoa e dois no ninho, parados. **pausa de 3 s**', 'h:escuta/curiosa b:pensar', 'tudo', 'prever', 'nenhum', 'cena', 3),
    L('Repare: saíram dois', 'detalhe', 'Os três patinhos da lagoa acendem um de cada vez, sem numerais.', 'h:apontar-d/atencao', 'ninho', 'conferir', 'contar', 'patinhos-da-lagoa'),
    L('Quando alguém sai, a turma fica menor.', 'comparacao', 'Lado a lado, na mesma escala: a lagoa com cinco (apagada) e a lagoa com três.', 'h:apresentar/satisfeita', 'os dois quadros', 'nomear a ideia', 'comparar', 'lagoas'),
@@ -118,7 +118,7 @@ CLIPES = {
   elenco=['helena', 'dede-crianca'], cenario='sala-tapete', figurino={'dede-crianca': 'dede-casa'},
   objetos=['garagem-azul', 'garagem-amarela', 'carrinho-de-brinquedo', 'seta-sai', 'seta-chega', 'linha-de-par', 'prato', 'morango'],
   linhas=[
-   L('Agora o Dedé teve uma ideia.', 'conjunto', 'As garagens de novo: quatro na azul, dois na amarela.', 'h:apresentar/curiosa d:pensar', 'garagens', 'situar', 'aparecer', 'cena'),
+   L('O Dedé tem quatro carrinhos na garagem azul e dois na amarela. Olha a ideia dele!', 'conjunto', 'As garagens de novo: quatro na azul, dois na amarela.', 'h:apresentar/curiosa d:pensar', 'garagens', 'situar', 'aparecer', 'cena'),
    L('Eu quero o mesmo tanto nas duas garagens!', 'conjunto', 'Dedé fala, olhando de uma garagem para a outra.', 'h:escuta/satisfeita d:falando/satisfeita', 'garagens', 'mostrar o que ele quer', 'nenhum', 'cena'),
    L('O que ele pode fazer?', 'conjunto', 'Nada se mexe. **pausa de 3 s**', 'h:escuta/curiosa d:pensar', 'tudo', 'prever', 'nenhum', 'cena', 3),
    L('leva para a outra', 'detalhe', 'Um carrinho vai da garagem azul para a amarela; a vaga de onde saiu fica marcada.', 'h:apontar-d/atencao d:apontar-d', 'os outros carrinhos', 'mostrar a mudança', 'mover', 'carrinho-que-passa'),
@@ -177,7 +177,7 @@ CLIPES = {
   elenco=['helena', 'dede-crianca', 'zappy'], cenario='mesa-da-cozinha', figurino={'dede-crianca': 'dede-casa'},
   objetos=['quadrado-de-papel', 'numeral-grande', 'analogia-cambalhota', 'triangulo-do-jogo'],
   linhas=[
-   L('Aí o Dedé girou o papel', 'detalhe', 'O quadrado gira devagar em torno do centro até ficar com a ponta para baixo.', 'h:repouso/curiosa d:surpresa', 'mesa', 'mostrar a mudança', 'mover', 'quadrado'),
+   L('O Dedé recortou um quadrado de papel e girou o quadrado', 'detalhe', 'O quadrado aparece com a base na horizontal e só em “girou” roda devagar até ficar com a ponta para baixo.', 'h:repouso/curiosa d:surpresa', 'mesa', 'mostrar a mudança', 'mover', 'quadrado'),
    L('Olha, virou outra forma!', 'detalhe', 'O Zappy, no canto da mesa, inclina a cabeça e fala; o quadrado girado fica parado.', 'h:escuta/curiosa z:falando/descoberta', 'quadrado', 'engano que a criança desfaz', 'aparecer', 'zappy'),
    L('será que virou mesmo?', 'detalhe', 'O quadrado girado parado. **pausa de 3 s**', 'h:escuta/duvida d:pensar', 'tudo', 'prever', 'nenhum', 'quadrado', 3),
    L('Vamos contar de novo: um, dois, três, quatro lados', 'detalhe', 'Os lados acendem de novo, um a cada número.', 'h:contar-dedos/atencao', 'lados já contados', 'conferir', 'contar', 'lados'),
@@ -236,7 +236,7 @@ CLIPES = {
   elenco=['helena', 'dede-crianca'], cenario='quarto-do-dede', figurino={'dede-crianca': 'dede-pijama'},
   objetos=['peca-de-encaixe', 'contorno-tracejado', 'grade-do-jogo', 'quadrado-tracejado', 'peca-dupla'],
   linhas=[
-   L('Sobrou um lugar comprido em pé', 'superior', 'O lugar vazio, alto e estreito, pulsa; a última peça espera deitada ao lado.', 'h:apontar-d/atencao', 'peças encaixadas', 'situar', 'lugar-vazio', 'lugar-comprido'),
+   L('No tapete de encaixe do Dedé, sobrou um lugar comprido em pé', 'superior', 'O lugar vazio, alto e estreito, pulsa; a última peça espera deitada ao lado.', 'h:apontar-d/atencao', 'peças encaixadas', 'situar', 'lugar-vazio', 'lugar-comprido'),
    L('Ela cabe assim?', 'superior', 'A peça deitada sobre o lugar, sobrando para fora. **pausa de 3 s**', 'h:escuta/duvida d:pensar', 'tudo', 'prever', 'nenhum', 'peca', 3),
    L('Ih, não coube!', 'superior', 'Dedé fala; a peça volta para o lado do lugar.', 'd:falando/duvida', 'o resto do tapete', 'reagir ao teste', 'mover', 'peca'),
    L('Então o Dedé gira a peça e testa de novo.', 'superior', 'A peça gira um quarto de volta em torno do próprio centro.', 'h:apresentar/atencao d:agachado', 'o resto do tapete', 'mostrar a estratégia', 'mover', 'peca'),

@@ -28,7 +28,7 @@ Duração estimada: 39 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-10-exemplo · Duas pistas, as duas valem
 
-Duração estimada: 46 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `mesa-da-cozinha` · Figurino: Debinha criança `debinha-casa`
+Duração estimada: 53 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `mesa-da-cozinha` · Figurino: Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

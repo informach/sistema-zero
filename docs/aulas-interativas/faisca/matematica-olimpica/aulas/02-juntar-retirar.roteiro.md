@@ -45,7 +45,7 @@
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Ficou tarde, e dois patinhos voltaram para o ninho. [curious] Quantos ficaram na lagoa? [short pause] [engaging, energetic, conversational voice] Repare: saíram dois, e a lagoa voltou a ficar como era no começo, com três patinhos. Quando alguém sai, a turma fica menor. E se os mesmos que chegaram vão embora, volta a ser como era antes. [upbeat, encouraging voice] Agora é a sua vez, no lago das pedras. Tem quatro pedras, e o carrinho trouxe mais duas. Quantas pedras vão ficar no lago? [short pause] Para descobrir, toque em Próxima parte.
+[engaging, energetic, conversational voice] Cinco patinhos nadavam na lagoa. Ficou tarde, e dois patinhos voltaram para o ninho. [curious] Quantos ficaram na lagoa? [short pause] [engaging, energetic, conversational voice] Repare: saíram dois. Vamos contar os que ficaram na água. Um, dois, três! Ficaram três patinhos na lagoa. Quando alguém sai, a turma fica menor. Se esses dois voltarem, a turma fica com cinco de novo. [upbeat, encouraging voice] Agora é a sua vez, no lago das pedras. Tem quatro pedras, e o carrinho trouxe mais duas. Quantas pedras vão ficar no lago? [short pause] Para descobrir, toque em Próxima parte.
 ```
 
 ## Faça você

@@ -26,12 +26,12 @@ Fonte de produção. Depois dos dois vídeos, a criança participa da seção Fa
 
 **Clipe:** `olitef-faisca-fundamentos-a05-p02`
 
-**Na tela:** No "Lembra da caixa de guardar?", mostrar a caixa da aula anterior num canto, parada. No "Agora olha este prédio", apresentar o prédio do governo com a praça e o parquinho quebrado ao lado. No "Eu empresto duas fichas!", a Debinha fala; mostrar Debinha com duas fichas e desenhar a seta da mão dela até o prédio. No "Siga a seta com o dedo", mover as duas fichas pela seta até a porta do prédio, devagar. No "Onde as fichas chegaram?", pausar três segundos para a criança apontar. No "quem recebeu as fichas emprestadas", deixar a caixa e o prédio lado a lado, com a seta à vista e as fichas paradas no prédio, sem símbolo de combinado e sem resposta escrita.
+**Na tela:** Retomar a ficha emprestada e a seta de volta. No "Já a caixa de guardar", mostrar a caixa da aula anterior num canto, parada. No "Agora olha este prédio", apresentar o prédio do governo com a praça e o parquinho quebrado ao lado. No "Eu empresto duas fichas!", a Debinha fala; mostrar Debinha com duas fichas e desenhar a seta da mão dela até o prédio. No "Siga a seta com o dedo", mover as duas fichas pela seta até a porta do prédio, devagar. No "Onde as fichas chegaram?", pausar três segundos para a criança apontar. No "quem recebeu as fichas emprestadas", deixar a caixa e o prédio lado a lado, com a seta à vista e as fichas paradas no prédio, sem símbolo de combinado e sem resposta escrita.
 
 **Fala para ElevenLabs:**
 
 ```text
-[thoughtful] Lembra da caixa de guardar? A caixa só guarda, e não combina nada com ninguém. Emprestar é diferente, porque quem recebe as fichas combina devolver. Agora olha este prédio: é o governo, que cuida das praças, das ruas e das escolas da cidade.
+[thoughtful] O Dedé pegou uma ficha emprestada e combinou devolver. Já a caixa de guardar não faz combinados. Ela só guarda as fichas. Emprestar é diferente, porque quem recebe as fichas combina devolver. Agora olha este prédio: é o governo, que cuida das praças, das ruas e das escolas da cidade.
 
 [engaging, energetic, conversational voice] O governo quer consertar o parquinho da praça e pede fichas emprestadas para as pessoas da cidade. Eu empresto duas fichas! Siga a seta com o dedo, desde a mão de Debinha. Onde as fichas chegaram?
 

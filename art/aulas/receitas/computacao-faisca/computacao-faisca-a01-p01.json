@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "cenario": "jardim",
+  "cenario": "faisca-jardim",
   "marca": false,
   "atores": [
     {
@@ -27,58 +27,176 @@
   ],
   "pecas": [
     {
-      "id": "curso-fila-0",
-      "arte": "flor",
-      "x": 415,
-      "y": 300,
+      "id": "jogo",
+      "arte": "faisca-tablet",
+      "x": 530,
+      "y": 250,
       "escala": 1,
-      "de": "você vai descobrir",
-      "ate": "Vamos começar"
+      "de": "Sabe os jogos do tablet",
+      "ate": {
+        "fala": "eu também quero",
+        "offset": -0.23,
+        "vez": 1
+      }
     },
     {
-      "id": "curso-fila-1",
-      "arte": "abelha",
-      "x": 601,
-      "y": 300,
-      "escala": 1,
-      "de": "você vai descobrir",
-      "ate": "Vamos começar"
-    },
-    {
-      "id": "curso-fila-2",
-      "arte": "vazio",
-      "x": 787,
-      "y": 300,
-      "escala": 1,
-      "de": "você vai descobrir",
-      "ate": "Vamos começar"
-    },
-    {
-      "id": "curso-abelha",
-      "arte": "abelha",
-      "x": 620,
-      "y": 480,
-      "escala": 1,
-      "de": "levar uma abelha",
-      "ate": "Vamos começar",
+      "id": "bichinho",
+      "arte": "faisca-pato",
+      "x": 602,
+      "y": 340,
+      "escala": 0.6,
+      "de": "Sabe os jogos do tablet",
+      "ate": {
+        "fala": "eu também quero",
+        "offset": -0.23,
+        "vez": 1
+      },
       "mover": [
         {
-          "em": "até a flor",
-          "x": 980,
-          "y": 480,
-          "duracao": 0.9,
-          "arco": 60
+          "em": "Eles seguem",
+          "x": 780,
+          "y": 340,
+          "arco": 43,
+          "duracao": 0.26
+        },
+        {
+          "em": "instruções, uma",
+          "x": 958,
+          "y": 340,
+          "arco": 43,
+          "duracao": 0.26
+        },
+        {
+          "em": "uma de cada vez",
+          "x": 1136,
+          "y": 340,
+          "arco": 43,
+          "duracao": 0.26
         }
       ]
     },
     {
-      "id": "curso-flor",
-      "arte": "flor",
-      "x": 1160,
-      "y": 480,
+      "id": "passo-0",
+      "arte": "faisca-direto",
+      "x": 708,
+      "y": 470,
+      "escala": 0.39,
+      "de": {
+        "fala": "Eles seguem",
+        "offset": -0.16,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "eu também quero",
+        "offset": -0.23,
+        "vez": 1
+      }
+    },
+    {
+      "id": "passo-1",
+      "arte": "faisca-direto",
+      "x": 886,
+      "y": 470,
+      "escala": 0.39,
+      "de": {
+        "fala": "instruções, uma",
+        "offset": -0.16,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "eu também quero",
+        "offset": -0.23,
+        "vez": 1
+      }
+    },
+    {
+      "id": "passo-2",
+      "arte": "faisca-direto",
+      "x": 1064,
+      "y": 470,
+      "escala": 0.39,
+      "de": {
+        "fala": "uma de cada vez",
+        "offset": -0.16,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "eu também quero",
+        "offset": -0.23,
+        "vez": 1
+      }
+    },
+    {
+      "id": "curso-fila",
+      "arte": "faisca-quadro-fila",
+      "x": 455,
+      "y": 313,
+      "escala": 1,
+      "de": "você vai descobrir",
+      "ate": "Vamos começar",
+      "entradaX": 495
+    },
+    {
+      "id": "curso-semente",
+      "arte": "faisca-quadro-semente",
+      "x": 790,
+      "y": 313,
+      "escala": 1,
+      "de": "contar uma história",
+      "ate": "Vamos começar",
+      "entradaX": 830
+    },
+    {
+      "id": "curso-voo",
+      "arte": "faisca-quadro-rota",
+      "x": 1125,
+      "y": 313,
       "escala": 1,
       "de": "levar uma abelha",
-      "ate": "Vamos começar"
+      "ate": "Vamos começar",
+      "entradaX": 1165
+    },
+    {
+      "id": "curso-toque",
+      "arte": "faisca-toque",
+      "x": 1176,
+      "y": 537,
+      "escala": 0.84,
+      "de": "depois é você",
+      "ate": "Vamos começar",
+      "mover": [
+        {
+          "em": {
+            "fala": "depois é você",
+            "offset": 0.32,
+            "vez": 1
+          },
+          "x": 1162,
+          "y": 476,
+          "arco": 0,
+          "duracao": 0.29
+        },
+        {
+          "em": {
+            "fala": "depois é você",
+            "offset": 0.78,
+            "vez": 1
+          },
+          "x": 1176,
+          "y": 534,
+          "arco": 0,
+          "duracao": 0.24
+        }
+      ],
+      "frente": true
+    },
+    {
+      "id": "varal",
+      "arte": "faisca-cordao",
+      "x": 350,
+      "y": 182,
+      "escala": 1,
+      "de": "a Debinha enfeitou"
     },
     {
       "id": "casa-0",
@@ -144,14 +262,28 @@
       "arte": "vazio",
       "x": 1159,
       "y": 300,
-      "de": "no final"
+      "de": "no final",
+      "pulsar": [
+        {
+          "fala": "dois lugares",
+          "offset": 0.15,
+          "vez": 1
+        }
+      ]
     },
     {
       "id": "casa-5",
       "arte": "vazio",
       "x": 1345,
       "y": 300,
-      "de": "no final"
+      "de": "no final",
+      "pulsar": [
+        {
+          "fala": "dois lugares",
+          "offset": 0.44999999999999996,
+          "vez": 1
+        }
+      ]
     },
     {
       "id": "par-0",
@@ -172,6 +304,101 @@
         "fala": "percebeu",
         "offset": 0.54
       }
+    },
+    {
+      "id": "gesto-0",
+      "arte": "faisca-gesto-palma",
+      "x": 444,
+      "y": 112,
+      "escala": 0.91,
+      "de": "na flor",
+      "ate": "mas o cordão",
+      "pulsar": [
+        {
+          "fala": "palma",
+          "vez": 2,
+          "offset": 0.02
+        }
+      ]
+    },
+    {
+      "id": "gesto-1",
+      "arte": "faisca-gesto-alto",
+      "x": 630,
+      "y": 112,
+      "escala": 0.91,
+      "de": "na abelha",
+      "ate": "mas o cordão",
+      "pulsar": [
+        {
+          "fala": "mãos",
+          "vez": 2,
+          "offset": 0.02
+        }
+      ]
+    },
+    {
+      "id": "gesto-2",
+      "arte": "faisca-gesto-palma",
+      "x": 816,
+      "y": 112,
+      "escala": 0.91,
+      "de": {
+        "fala": "faz comigo",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": "mas o cordão",
+      "pulsar": [
+        {
+          "fala": "palma",
+          "vez": 3,
+          "offset": 0.02
+        }
+      ]
+    },
+    {
+      "id": "gesto-3",
+      "arte": "faisca-gesto-alto",
+      "x": 1002,
+      "y": 112,
+      "escala": 0.91,
+      "de": {
+        "fala": "faz comigo",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": "mas o cordão",
+      "pulsar": [
+        {
+          "fala": "mãos",
+          "vez": 3,
+          "offset": 0.02
+        }
+      ]
+    },
+    {
+      "id": "rota-abelha",
+      "arte": "abelha",
+      "x": 1148,
+      "y": 375,
+      "escala": 0.51,
+      "de": "levar uma abelha",
+      "ate": "Vamos começar",
+      "entradaX": 1188,
+      "mover": [
+        {
+          "em": {
+            "fala": "depois é você",
+            "offset": 0.74,
+            "vez": 1
+          },
+          "x": 1237,
+          "y": 371,
+          "duracao": 0.39,
+          "arco": 24
+        }
+      ]
     }
   ],
   "gestos": [
@@ -189,10 +416,14 @@
     },
     {
       "ator": "helena",
-      "em": "uma flor",
+      "em": {
+        "fala": "um cordão",
+        "offset": -0.51,
+        "vez": 1
+      },
       "pose": "apontar-d",
-      "segundos": 2.2,
-      "alvo": "casa-0"
+      "segundos": 1.06,
+      "alvo": "varal"
     },
     {
       "ator": "helena",
@@ -293,21 +524,409 @@
       },
       "pose": "maos-ao-alto",
       "segundos": 0.56
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Sabe os jogos do tablet",
+        "offset": 0.25,
+        "vez": 1
+      },
+      "pose": "apontar-d",
+      "alvo": "jogo",
+      "segundos": 2
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "contar uma história",
+        "offset": 0.28,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.5
+    },
+    {
+      "ator": "helena",
+      "pose": "olhar",
+      "em": {
+        "fala": "comigo está",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "alvo": "zappy",
+      "segundos": 1.77
+    },
+    {
+      "ator": "helena",
+      "pose": "olhar",
+      "em": {
+        "fala": "eu também quero",
+        "offset": -0.23,
+        "vez": 1
+      },
+      "alvo": "zappy",
+      "segundos": 2.37
+    },
+    {
+      "ator": "helena",
+      "pose": "apontar-d",
+      "em": {
+        "fala": "você vai descobrir",
+        "offset": 0.25,
+        "vez": 1
+      },
+      "alvo": "curso-fila",
+      "segundos": 1.45
+    },
+    {
+      "ator": "helena",
+      "pose": "apresentar",
+      "em": {
+        "fala": "levar uma abelha",
+        "offset": 0.29,
+        "vez": 1
+      },
+      "segundos": 2.4
+    },
+    {
+      "ator": "debinha-crianca",
+      "pose": "apresentar",
+      "em": {
+        "fala": "a Debinha enfeitou",
+        "offset": 0.57,
+        "vez": 1
+      },
+      "segundos": 1.52,
+      "alvo": "varal"
+    },
+    {
+      "ator": "helena",
+      "pose": "apresentar",
+      "em": {
+        "fala": "guarde essa ideia",
+        "offset": 0.5,
+        "vez": 1
+      },
+      "segundos": 2.14
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "contar uma história",
+        "offset": 0.28,
+        "vez": 1
+      },
+      "pose": "olhar",
+      "alvo": "curso-semente",
+      "segundos": 1.5
+    },
+    {
+      "ator": "helena",
+      "pose": "olhar",
+      "em": {
+        "fala": "levar uma abelha",
+        "offset": 0.29,
+        "vez": 1
+      },
+      "alvo": "curso-voo",
+      "segundos": 2.4
     }
   ],
   "camera": [
     {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "ate": {
+        "fala": "comigo está",
+        "offset": 0,
+        "vez": 1
+      },
+      "zoom": 2.35,
+      "centroX": 910,
+      "centroY": 306,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 685,
+          "dy": -78,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "zappy",
       "de": {
-        "fala": "percebeu",
-        "offset": -0.25
+        "fala": "comigo está",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "sabe os jogos",
+        "offset": -0.16,
+        "vez": 1
+      },
+      "zoom": 1.65,
+      "centroX": 944,
+      "centroY": 371,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 451,
+          "dy": -45,
+          "escala": 1
+        },
+        {
+          "ids": ["zappy"],
+          "dx": -451,
+          "dy": 67,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "jogo",
+      "de": {
+        "fala": "tablet",
+        "offset": 0.54,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "eu também quero",
+        "offset": -0.23,
+        "vez": 1
+      },
+      "zoom": 2,
+      "centroX": 925,
+      "centroY": 460,
+      "entradaS": 0.48,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "zappy",
+      "de": {
+        "fala": "eu também quero",
+        "offset": -0.23,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "aqui você",
+        "offset": -0.1,
+        "vez": 1
+      },
+      "zoom": 1.65,
+      "centroX": 944,
+      "centroY": 371,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 451,
+          "dy": -45,
+          "escala": 1
+        },
+        {
+          "ids": ["zappy"],
+          "dx": -451,
+          "dy": 67,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "plano": "proximo",
+      "alvo": "curso-voo",
+      "de": {
+        "fala": "depois é você",
+        "offset": -0.13,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "vamos começar",
+        "offset": -0.02,
+        "vez": 1
+      },
+      "zoom": 2.67,
+      "centroX": 1118,
+      "centroY": 476,
+      "entradaS": 0.42,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["zappy"],
+          "ocultar": true
+        }
+      ]
+    },
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "de": {
+        "fala": "vamos começar",
+        "offset": -0.02,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "a Debinha enfeitou",
+        "offset": -0.18,
+        "vez": 1
+      },
+      "zoom": 2.35,
+      "centroX": 910,
+      "centroY": 306,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 685,
+          "dy": -78,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "plano": "proximo",
+      "alvo": "varal",
+      "de": {
+        "fala": "tem uma flor",
+        "offset": -0.05,
+        "vez": 1
       },
       "ate": {
         "fala": "então vamos",
-        "offset": 0.08
+        "offset": 0,
+        "vez": 1
       },
-      "alvo": "casa-2",
-      "zoom": 1.65,
-      "centroX": 965
+      "zoom": 1.54,
+      "centroX": 960,
+      "centroY": 395,
+      "entradaS": 0.37,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true
+        }
+      ]
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "de": "então vamos",
+      "ate": "faz comigo",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 62,
+          "dy": -197,
+          "escala": 1.78
+        },
+        {
+          "ids": [
+            "varal",
+            "casa-0",
+            "casa-1",
+            "casa-2",
+            "casa-3",
+            "casa-4",
+            "casa-5",
+            "par-0",
+            "par-1",
+            "gesto-0",
+            "gesto-1",
+            "gesto-2",
+            "gesto-3"
+          ],
+          "dx": 535,
+          "dy": 135,
+          "escala": 0.84
+        },
+        {
+          "ids": ["debinha-crianca", "zappy"],
+          "ocultar": true
+        }
+      ]
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "casa-4",
+      "de": {
+        "fala": "no final",
+        "offset": 0.1,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "que gesto",
+        "offset": -0.56,
+        "vez": 1
+      },
+      "zoom": 2.46,
+      "centroX": 1166,
+      "centroY": 393,
+      "entradaS": 0.43,
+      "saidaS": 0.43,
+      "compor": [
+        {
+          "ids": ["debinha-crianca"],
+          "ocultar": true
+        }
+      ]
+    },
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "de": {
+        "fala": "guarde essa ideia",
+        "offset": 0.05,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": -46,
+          "dy": -229,
+          "escala": 1.94
+        },
+        {
+          "ids": [
+            "varal",
+            "casa-0",
+            "casa-1",
+            "casa-2",
+            "casa-3",
+            "casa-4",
+            "casa-5",
+            "par-0",
+            "par-1"
+          ],
+          "dx": 495,
+          "dy": 112,
+          "escala": 0.86
+        },
+        {
+          "ids": ["debinha-crianca"],
+          "ocultar": true
+        }
+      ]
     }
   ],
   "som": {

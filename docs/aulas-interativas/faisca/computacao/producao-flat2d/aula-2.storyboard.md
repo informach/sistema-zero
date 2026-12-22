@@ -25,11 +25,11 @@ Duração estimada: 52 s (pela fala) · Elenco: Helena · Cenário: `jardim-casi
 
 ## Clipe computacao-faisca-a02-p02 · A regra mudou
 
-Duração estimada: 60 s (pela fala) · Elenco: Helena, Zappy · Cenário: `jardim-casinhas-alto-e-chao`
+Duração estimada: 62 s (pela fala) · Elenco: Helena, Zappy · Cenário: `jardim-casinhas-alto-e-chao`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “E se a gente mudar a pergunta?” | médio da professora | As casinhas de plantas e bichos deslizam para fora; o jardim fica limpo. | Helena `pensar` | jardim | mudar a regra |
+| 1 | “A gente separou as plantas de um lado” | médio da professora | As casinhas de plantas e bichos deslizam para fora; o jardim fica limpo. | Helena `pensar` | jardim | mudar a regra |
 | 2 | “quem voa?” | médio da professora | Um ponto de interrogação grande aparece ao lado de Helena. | Helena `apresentar` | jardim | nomear o critério |
 | 3 | “Vamos brincar assim:” | conjunto | Helena mostra os dois gestos: braços batendo como asas e pés firmes no chão. | Helena faz `bater-asas` e depois `pes-firmes` | fundo | combinar o gesto |
 | 4 | “Eu sou vaga-lume, já estou batendo as asas!” | conjunto | O Zappy entra voando ao lado de Helena, bate as asas duas vezes e pousa no canto, fora da área dos cartões. | Zappy fala e bate as asas; Helena olha para ele e ri | fundo | humor e exemplo do gesto |

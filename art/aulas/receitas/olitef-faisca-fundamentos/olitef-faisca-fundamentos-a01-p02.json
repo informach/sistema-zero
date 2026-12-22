@@ -1,0 +1,307 @@
+{
+  "versao": 1,
+  "cenario": "faisca-loja",
+  "marca": false,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 204,
+      "y": 144,
+      "escala": 1.12
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1690,
+      "y": 295,
+      "escala": 0.94,
+      "de": "Debinha tem"
+    },
+    {
+      "id": "zappy",
+      "x": 1635,
+      "y": 128,
+      "escala": 0.78,
+      "de": "encosta o celular",
+      "ate": "Olha só"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Isso é mágica?",
+      "tomada": "fala-zappy-financas-1-2"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "palma": 1,
+    "abelha": 0,
+    "volume": 0.7
+  },
+  "pecas": [
+    {
+      "id": "lembrar-lapis",
+      "arte": "faisca-lapis",
+      "x": 1090,
+      "y": 318,
+      "escala": 1.4,
+      "ate": "A gente pode pagar"
+    },
+    {
+      "id": "lembrar-0",
+      "arte": "faisca-ficha",
+      "x": 528,
+      "y": 390,
+      "escala": 0.82,
+      "ate": "A gente pode pagar"
+    },
+    {
+      "id": "lembrar-1",
+      "arte": "faisca-ficha",
+      "x": 698,
+      "y": 390,
+      "escala": 0.82,
+      "ate": "A gente pode pagar"
+    },
+    {
+      "id": "lembrar-2",
+      "arte": "faisca-ficha",
+      "x": 868,
+      "y": 390,
+      "escala": 0.82,
+      "ate": "A gente pode pagar"
+    },
+    {
+      "id": "moeda",
+      "arte": "faisca-moeda",
+      "x": 555,
+      "y": 315,
+      "escala": 1.12,
+      "ate": "Sabe quando",
+      "de": "A gente pode pagar"
+    },
+    {
+      "id": "nota",
+      "arte": "faisca-nota",
+      "x": 841,
+      "y": 296,
+      "escala": 1.38,
+      "de": "com nota",
+      "ate": "Sabe quando"
+    },
+    {
+      "id": "leitor",
+      "arte": "faisca-maquina",
+      "x": 770,
+      "y": 293,
+      "escala": 1.55,
+      "de": "Sabe quando",
+      "ate": "Olha só"
+    },
+    {
+      "id": "aparelho",
+      "arte": "faisca-celular",
+      "x": 1130,
+      "y": 257,
+      "escala": 1.5,
+      "de": "também com o celular",
+      "ate": "Debinha tem",
+      "mover": [
+        {
+          "em": "encosta o celular",
+          "x": 968,
+          "y": 225,
+          "arco": 49,
+          "duracao": 0.95
+        }
+      ]
+    },
+    {
+      "id": "magica",
+      "arte": "faisca-cartola",
+      "x": 1538,
+      "y": 134,
+      "escala": 0.95,
+      "de": "Isso é mágica?",
+      "ate": "não, Zappy",
+      "frente": true
+    },
+    {
+      "id": "origem",
+      "arte": "faisca-tela",
+      "x": 586,
+      "y": 174,
+      "escala": 1,
+      "de": "Debinha tem"
+    },
+    {
+      "id": "produto",
+      "arte": "faisca-picole",
+      "x": 848,
+      "y": 440,
+      "escala": 1.16,
+      "de": "O picolé custa"
+    },
+    {
+      "id": "lugar-0",
+      "arte": "vazio",
+      "x": 699,
+      "y": 675,
+      "escala": 0.82,
+      "de": "O picolé custa"
+    },
+    {
+      "id": "lugar-1",
+      "arte": "vazio",
+      "x": 1068,
+      "y": 675,
+      "escala": 0.82,
+      "de": "O picolé custa"
+    },
+    {
+      "id": "valor-0",
+      "arte": "faisca-bolinha",
+      "x": 631,
+      "y": 237,
+      "escala": 0.51,
+      "de": "na tela dele",
+      "pulsar": [],
+      "mover": [
+        {
+          "em": {
+            "fala": "uma, duas, três",
+            "offset": -0.12,
+            "vez": 1
+          },
+          "x": 631,
+          "y": 237,
+          "arco": 24,
+          "duracao": 0.4
+        },
+        {
+          "em": "uma bolinha sai",
+          "x": 713,
+          "y": 688,
+          "arco": 40,
+          "duracao": 0.63
+        }
+      ]
+    },
+    {
+      "id": "valor-1",
+      "arte": "faisca-bolinha",
+      "x": 766,
+      "y": 237,
+      "escala": 0.51,
+      "de": "na tela dele",
+      "pulsar": [],
+      "mover": [
+        {
+          "em": {
+            "fala": "duas, três, quatro",
+            "offset": -0.12,
+            "vez": 1
+          },
+          "x": 766,
+          "y": 237,
+          "arco": 24,
+          "duracao": 0.4
+        },
+        {
+          "em": "A segunda faz",
+          "x": 1082,
+          "y": 688,
+          "arco": 40,
+          "duracao": 0.63
+        }
+      ]
+    },
+    {
+      "id": "valor-2",
+      "arte": "faisca-bolinha",
+      "x": 901,
+      "y": 237,
+      "escala": 0.51,
+      "de": "na tela dele",
+      "pulsar": ["três, quatro"],
+      "mover": []
+    },
+    {
+      "id": "valor-3",
+      "arte": "faisca-bolinha",
+      "x": 1036,
+      "y": 237,
+      "escala": 0.51,
+      "de": "na tela dele",
+      "pulsar": ["quatro, cinco"],
+      "mover": []
+    },
+    {
+      "id": "valor-4",
+      "arte": "faisca-bolinha",
+      "x": 1171,
+      "y": 237,
+      "escala": 0.51,
+      "de": "na tela dele",
+      "pulsar": ["cinco"],
+      "mover": []
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.4,
+      "pose": "apresentar",
+      "segundos": 2
+    },
+    {
+      "ator": "helena",
+      "em": "encosta o celular",
+      "pose": "apontar-d",
+      "alvo": "leitor",
+      "segundos": 1.9
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "na tela dele",
+      "pose": "apontar-e",
+      "alvo": "origem",
+      "segundos": 2
+    },
+    {
+      "ator": "helena",
+      "em": "Debinha paga",
+      "pose": "apontar-d",
+      "alvo": "produto",
+      "segundos": 2.5
+    },
+    {
+      "ator": "helena",
+      "em": "E na tela, quantas",
+      "pose": "escuta"
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Mostrar o que saiu e o que ficou depois de pagar",
+      "ilustracao": "valor-0"
+    },
+    {
+      "acao": "Identificar o que se compra",
+      "ilustracao": "produto"
+    }
+  ],
+  "camera": [
+    {
+      "de": "E na tela, quantas",
+      "ate": {
+        "fala": "Conte com o dedo",
+        "offset": 0.15,
+        "vez": 1
+      },
+      "alvo": "origem",
+      "zoom": 1.055,
+      "centroX": 960
+    }
+  ]
+}
