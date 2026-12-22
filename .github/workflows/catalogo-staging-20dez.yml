@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'ac13fcc96c09dc1ebcfc5f069bd41f063335c46a'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '1a7d9adb1940ab9f12922279490e3af15780adbb'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -34,7 +34,7 @@ jobs:
             /docs/aulas-interativas/**/*.manifesto.json
             /docs/aulas-interativas/**/*.biblioteca.json
       - uses: ./.github/actions/setup-railway
-      - name: midia
+      - name: adultos
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
@@ -681,9 +681,9 @@ jobs:
            const qa=!ids.every(id=>pending.some(v=>v.blockId===id))
            const effective=qa?await preview(testing(variants[current])):previews[current]
            proof(same(ready(effective.sections,ids),b.sections)&&ids.length===pending.length&&ids.every(id=>effective.blocks.some(t=>t.id===id&&['preserve','create'].includes(t.action))),'estrutura diferente')
-           report.push({tipo:live.map(t=>[t.content.provider,t.content.durationSeconds,t.content.src?.startsWith('https://player.vimeo.com/video/'),!!t.content.src]),q:qa,planned:planned(doc).length,current});continue
-           proof(live.length&&new Set(live.map(t=>t.content.src)).size===1&&live.every(t=>t.content.provider==='vimeo'&&t.content.durationSeconds===2&&/^https:\/\/player\.vimeo\.com\/video\/\d+(?:\?|$)/.test(t.content.src)),'midia divergente')
-           const src=live[0].content.src,videoId=new URL(src).pathname.split('/').at(-1)
+           const noVideos=['computacao-realizador-educadores','computacao-realizador-responsaveis'].includes(slug)&&!live.length&&!vids(a).length&&!pending.length&&!planned(prev).length&&!planned(doc).length
+           proof(noVideos||live.length&&new Set(live.map(t=>t.content.src)).size===1&&live.every(t=>t.content.provider==='vimeo'&&t.content.durationSeconds===2&&/^https:\/\/player\.vimeo\.com\/video\/\d+(?:\?|$)/.test(t.content.src)),'midia divergente')
+           const src=live[0]?.content.src,videoId=noVideos?null:new URL(src).pathname.split('/').at(-1)
            const pdf=slug==='pensar-tambem-se-treina'&&l.slug===slug+'-aula-1'
            if(pdf){
            const item=a.attachments[0]
