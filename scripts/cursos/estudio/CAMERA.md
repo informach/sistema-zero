@@ -105,3 +105,9 @@ A procura do ursinho termina antes da brincadeira com a lâmpada. A câmera mant
 - No [quarto](../../../art/aulas/receitas/computacao-faisca/computacao-faisca-a07-p01.json), use `pressionar` para dirigir o indicador ao centro do alvo. Confira se está ao alcance do braço. Mantenha o mesmo instante para o contato, o clique e a mudança do interruptor. O traçado mostra onde o efeito aparece. O gesto `abracar` foi ajustado para a Debinha com a peça `faisca-toque-abraco`. Reenquadre as duas juntas e confira a entrada e a saída do plano.
 - Na [sala](../../../art/aulas/receitas/computacao-faisca/computacao-faisca-a07-p02.json), deixe o mais à esquerda e ligar à direita. Confira os dois contatos do Dedé. O movimento do rotor usa `giro` em voltas por segundo, com o eixo no centro da peça. No segundo toque a fita sobe e as hélices aceleram. Congele a imagem nas duas pausas.
 - Reserve `fundoIntegral` para cenário ou filtro de luz fixo de 1920 × 1080. Mantenha os objetos didáticos e o texto na área protegida. Revise também o tamanho aparente dos símbolos na tela de um celular.
+
+## Computação 8 e as duas buscas
+
+No [álbum](../../../art/aulas/receitas/computacao-faisca/computacao-faisca-a08-p01.json), use `mover[].proporcao` para animar o tamanho de uma imagem. O valor é relativo à escala da peça na receita. A flor vai a 0,62 e volta a 1. As coordenadas indicam o canto superior esquerdo do novo tamanho. Confira o toque, a miniatura e a reabertura em sequência. Para comparar dois desenhos, preserve cor e orientação. Mantenha a resposta oculta até o fim da espera.
+
+Nas [caixas](../../../art/aulas/receitas/computacao-faisca/computacao-faisca-a08-p02.json), mantenha os mesmos deslocamentos e tempos na caixa, tampa e marca. Separe as trajetórias na vertical antes da passagem horizontal. Confira o meio do cruzamento. Na volta à atividade, mostre as alternativas nas posições iniciais sem indicar uma delas.

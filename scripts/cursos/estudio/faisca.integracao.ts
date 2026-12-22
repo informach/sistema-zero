@@ -187,3 +187,60 @@ test('Faísca • os sinais, os gestos e as condições da aula 6 continuam dist
     expect(piece.mover).toHaveLength(0)
   }
 })
+
+test('Faísca • a aula 8 reabre o desenho e troca as caixas com as marcas presas', () => {
+  const partes = clips.filter((e) => e.curso === 'computacao-faisca' && e.c.aula === 8)
+  expect(partes).toHaveLength(2)
+  const [album, caixas] = partes.map((e) => recipe.parse(JSON.parse(read(e.file))))
+  const aula = JSON.parse(
+    read(
+      join(
+        import.meta.dir,
+        '../../../docs/aulas-interativas/faisca/computacao/nativo/aula-8.manifesto.json',
+      ),
+    ),
+  )
+  const [cartao, selo] = aula.blocks.at(-1).content.activity.momentos
+  expect(cartao.interaction.solution).toMatchObject({
+    cena: 'cartao',
+    planos: [
+      [0, 0],
+      [1, 1],
+    ],
+  })
+  expect(selo.interaction.solution).toMatchObject({
+    cena: 'selo',
+    planos: [
+      [0, 1],
+      [1, 0],
+    ],
+  })
+  expect(partes[0]!.texto).toMatch(
+    /flor e uma abelha.*miniatura.*Aponte\. .*?short pause.*A da flor!.*abriu bem grande/s,
+  )
+  expect(partes[1]!.texto).toMatch(
+    /escolheu uma lua.*estrela.*trocar de lugar.*Aponte para a caixa dele.*short pause.*tem a lua/s,
+  )
+  const flor = album!.pecas.find((p) => p.id === 'flor')!
+  const abelha = album!.pecas.find((p) => p.id === 'abelha')!
+  expect(flor.mover[0]!.x).toBeLessThan(abelha.mover[0]!.x)
+  expect(flor.mover[0]!.proporcao).toBeLessThan(1)
+  expect(flor.mover[0]!.proporcao).toEqual(abelha.mover[0]!.proporcao)
+  expect(flor.mover.at(-1)!.proporcao).toBe(1)
+  const piece = (id: string) => caixas!.pecas.find((p) => p.id === id)!
+  expect(piece('lua').x).toBeLessThan(piece('estrela').x)
+  expect(piece('lua').mover.at(-1)!.x).toBeGreaterThan(piece('estrela').mover.at(-1)!.x)
+  const caminho = (id: string) => {
+    const p = piece(id)
+    return p.mover.slice(-3).map((m) => ({ ...m, x: m.x - p.x, y: m.y - p.y }))
+  }
+  for (const [base, tampa, marca] of [
+    ['primeira', 'esquerda', 'lua'],
+    ['segunda', 'direita', 'estrela'],
+  ] as const) {
+    expect(caminho(base)).toEqual(caminho(tampa))
+    expect(caminho(base)).toEqual(caminho(marca))
+  }
+  expect(caixas!.dialogos[0]!.ator).toBe('dede-crianca')
+  expect(album!.dialogos[0]!.ator).toBe('zappy')
+})

@@ -3142,135 +3142,202 @@
       "clipe": "computacao-faisca-a08-p01",
       "aula": 8,
       "titulo": "Meu desenho",
-      "duracaoEstimadaS": 48,
+      "duracaoEstimadaS": 49,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "mesa-de-desenho",
-      "objetos": [
-        "tablet",
-        "desenho-flor",
-        "desenho-abelha",
-        "album",
-        "miniatura",
-        "miniaturas-variadas"
-      ],
+      "objetos": ["tablet", "flor", "abelha", "album", "miniatura", "par"],
       "planos": [
         {
-          "ancora": "A Debinha fez dois desenhos no tablet,",
+          "ancora": "Olha o que a Debinha desenhou no tablet!",
           "plano": "conjunto",
+          "alvo": "tablet",
           "transicao": "continuidade"
         },
         {
-          "ancora": "ela guarda a flor no álbum",
+          "ancora": "Uma flor e uma abelha.",
           "plano": "proximo",
+          "alvo": "desenhos",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "ela toca na flor",
+          "plano": "detalhe",
+          "alvo": "flor",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "guardar o desenho no álbum.",
+          "plano": "detalhe",
           "alvo": "album",
           "transicao": "continuidade"
         },
         {
           "ancora": "Ué, essa é outra flor?",
           "plano": "conjunto",
+          "alvo": "miniatura",
           "transicao": "continuidade"
         },
         {
-          "ancora": "É a mesma flor, Zappy, só que menor,",
+          "ancora": "É a mesma, Zappy!",
           "plano": "comparacao",
-          "alvo": "flor-e-miniatura",
+          "alvo": "par",
           "transicao": "corte"
         },
         {
-          "ancora": "o álbum está cheio de miniaturas.",
+          "ancora": "se chama miniatura.",
+          "plano": "proximo",
+          "alvo": "miniatura",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "A Debinha guardou a abelha também.",
+          "plano": "detalhe",
+          "alvo": "abelha",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "No dia seguinte, ela abriu o álbum.",
+          "plano": "conjunto",
+          "alvo": "album",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Aponte.",
           "plano": "proximo",
           "alvo": "album",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Aponte a flor.",
-          "plano": "proximo",
-          "alvo": "album",
+          "ancora": "A da flor!",
+          "plano": "detalhe",
+          "alvo": "miniatura",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Daqui a pouco é você quem vai escolher",
-          "plano": "medio-da-professora",
+          "ancora": "A Debinha tocou nela",
+          "plano": "detalhe",
+          "alvo": "flor",
           "transicao": "continuidade"
         }
       ],
       "eventos": [
         {
-          "ancora": "A Debinha fez dois desenhos no tablet,",
-          "alvo": "desenhos",
-          "mecanismo": "aparecer",
-          "detalhe": "Debinha à mesa com o tablet; na tela, o desenho da flor e o da abelha."
+          "ancora": "Olha o que a Debinha desenhou no tablet!",
+          "alvo": "tablet",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A Debinha apresenta o tablet. Os dois desenhos aparecem lado a lado."
         },
         {
-          "ancora": "A Debinha fez dois desenhos no tablet,",
+          "ancora": "Olha o que a Debinha desenhou no tablet!",
           "alvo": "debinha-crianca",
           "pose": "apresentar",
-          "expressao": "satisfeita"
+          "expressao": "atencao"
         },
         {
-          "ancora": "ela guarda a flor no álbum",
-          "alvo": "desenho-flor",
-          "mecanismo": "mover",
-          "detalhe": "O desenho da flor entra no álbum da tela e encolhe até uma miniatura, que fica na primeira casa do álbum; o desenho da abelha fica fora dele.",
-          "manterOrigemVisivel": true
+          "ancora": "Uma flor e uma abelha.",
+          "alvo": "desenhos",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O quadro aproxima a flor à esquerda e a abelha à direita."
         },
         {
-          "ancora": "ela guarda a flor no álbum",
+          "ancora": "Uma flor e uma abelha.",
           "alvo": "debinha-crianca",
-          "pose": "apontar-d",
+          "pose": "olhar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "ela toca na flor",
+          "alvo": "flor",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O toque na flor rosa seleciona o desenho. A abelha permanece à direita."
+        },
+        {
+          "ancora": "ela toca na flor",
+          "alvo": "debinha-crianca",
+          "pose": "olhar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "guardar o desenho no álbum.",
+          "alvo": "album",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A flor encolhe até caber na página do álbum. Conserva as cores e as pétalas."
+        },
+        {
+          "ancora": "guardar o desenho no álbum.",
+          "alvo": "debinha-crianca",
+          "pose": "olhar",
           "expressao": "atencao"
         },
         {
           "ancora": "Ué, essa é outra flor?",
-          "alvo": "zappy",
-          "mecanismo": "aparecer",
-          "detalhe": "O Zappy aparece do outro lado da mesa e olha a miniatura de longe e fala, sem cobrir a tela."
+          "alvo": "miniatura",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O Zappy olha a figura pequena e pergunta com a própria voz."
         },
         {
           "ancora": "Ué, essa é outra flor?",
           "alvo": "zappy",
           "pose": "falando",
-          "expressao": "duvida"
-        },
-        {
-          "ancora": "Ué, essa é outra flor?",
-          "alvo": "helena",
-          "pose": "escuta",
           "expressao": "curiosa"
         },
         {
-          "ancora": "É a mesma flor, Zappy, só que menor,",
-          "alvo": "flor-e-miniatura",
-          "mecanismo": "comparar-lado-a-lado",
-          "detalhe": "A flor grande volta ao lado da miniatura, na mesma posição e cores; um contorno liga as duas."
+          "ancora": "É a mesma, Zappy!",
+          "alvo": "par",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A Helena compara o desenho grande com a miniatura. Ambos têm pétalas cor-de-rosa e centro amarelo."
         },
         {
-          "ancora": "É a mesma flor, Zappy, só que menor,",
+          "ancora": "É a mesma, Zappy!",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "se chama miniatura.",
+          "alvo": "miniatura",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A figura pequena recebe contorno."
+        },
+        {
+          "ancora": "se chama miniatura.",
           "alvo": "helena",
           "pose": "apontar-d",
-          "expressao": "descoberta"
+          "expressao": "atencao"
         },
         {
-          "ancora": "o álbum está cheio de miniaturas.",
-          "alvo": "miniaturas-variadas",
-          "mecanismo": "aparecer",
-          "detalhe": "Fusão: o álbum se enche de miniaturas (casa, carro, sol, peixe, a flor no meio)."
+          "ancora": "A Debinha guardou a abelha também.",
+          "alvo": "abelha",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A abelha entra na segunda casa do álbum, ao lado da flor."
         },
         {
-          "ancora": "o álbum está cheio de miniaturas.",
-          "alvo": "debinha-crianca",
-          "pose": "pensar",
-          "expressao": "duvida"
-        },
-        {
-          "ancora": "Aponte a flor.",
-          "alvo": "album",
-          "mecanismo": "lugar-vazio-pulsando",
-          "detalhe": "Nenhuma miniatura se destaca."
-        },
-        {
-          "ancora": "Aponte a flor.",
+          "ancora": "A Debinha guardou a abelha também.",
           "alvo": "helena",
+          "pose": "olhar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "No dia seguinte, ela abriu o álbum.",
+          "alvo": "album",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A Debinha volta ao tablet. As duas miniaturas têm o mesmo tamanho."
+        },
+        {
+          "ancora": "No dia seguinte, ela abriu o álbum.",
+          "alvo": "debinha-crianca",
+          "pose": "olhar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Aponte.",
+          "alvo": "album",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A flor e a abelha ficam visíveis, sem contorno, gesto ou som que entregue a resposta."
+        },
+        {
+          "ancora": "Aponte.",
+          "alvo": "debinha-crianca",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3,
@@ -3283,19 +3350,31 @@
           }
         },
         {
-          "ancora": "Daqui a pouco é você quem vai escolher",
-          "alvo": "helena",
-          "mecanismo": "aparecer",
-          "detalhe": "Helena volta ao primeiro plano; o álbum ao fundo."
+          "ancora": "A da flor!",
+          "alvo": "miniatura",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O contorno identifica a miniatura da flor."
         },
         {
-          "ancora": "Daqui a pouco é você quem vai escolher",
-          "alvo": "helena",
-          "pose": "apresentar",
+          "ancora": "A da flor!",
+          "alvo": "debinha-crianca",
+          "pose": "olhar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "A Debinha tocou nela",
+          "alvo": "flor",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O toque abre a mesma flor em tamanho grande na tela."
+        },
+        {
+          "ancora": "A Debinha tocou nela",
+          "alvo": "debinha-crianca",
+          "pose": "comemorar",
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "álbum aberto na tela, cheio de miniaturas, a flor entre elas, nenhuma destacada; Helena em escuta",
+      "terminaEm": "A mesma flor aberta em tamanho grande no tablet",
       "origem": "docs/aulas-interativas/faisca/computacao/producao-flat2d/cenas.json",
       "direcao": "Reduzir o desenho a uma miniatura na tela do álbum, diante da criança. Abrir o álbum sem acender a resposta.",
       "locutor": "helena"
@@ -3304,132 +3383,136 @@
       "clipe": "computacao-faisca-a08-p02",
       "aula": 8,
       "titulo": "Uma marca para a caixa",
-      "duracaoEstimadaS": 62,
+      "duracaoEstimadaS": 65,
       "elenco": ["helena", "dede-crianca"],
-      "cenario": "corredor-da-escola",
-      "objetos": [
-        "cabides-com-mochilas",
-        "marca-sol",
-        "marca-peixe",
-        "marca-barquinho",
-        "prateleira",
-        "caixa-de-cartoes",
-        "caixas-marcadas"
-      ],
+      "cenario": "mesa-de-desenho",
+      "objetos": ["par", "caixas", "lua", "estrela", "cartoes"],
       "planos": [
         {
-          "ancora": "Sabe o cabide da escola,",
-          "plano": "conjunto",
+          "ancora": "A Debinha encontrou a flor no álbum",
+          "plano": "medio-da-professora",
+          "alvo": "par",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Esse desenho é uma marca,",
+          "ancora": "duas caixas iguais?",
+          "plano": "conjunto",
+          "alvo": "caixas",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Como ia saber qual é a sua?",
+          "plano": "conjunto",
+          "alvo": "caixas",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "O Dedé teve uma ideia.",
+          "plano": "conjunto",
+          "alvo": "caixas",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "guardou os cartões numa caixa",
           "plano": "proximo",
-          "alvo": "cabides",
+          "alvo": "cartoes",
           "transicao": "continuidade"
         },
         {
-          "ancora": "colou nela a marca do barquinho.",
-          "plano": "conjunto",
+          "ancora": "escolheu uma lua",
+          "plano": "detalhe",
+          "alvo": "lua",
           "transicao": "continuidade"
         },
         {
-          "ancora": "alguém trocou as caixas de lugar!",
+          "ancora": "Na outra caixa tem uma estrela.",
+          "plano": "comparacao",
+          "alvo": "estrela",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Qual é a marca do Dedé?",
+          "plano": "comparacao",
+          "alvo": "caixas",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "A lua!",
+          "plano": "proximo",
+          "alvo": "lua",
+          "transicao": "continuidade",
+          "ocorrencia": 1
+        },
+        {
+          "ancora": "As caixas vão trocar de lugar.",
           "plano": "conjunto",
+          "alvo": "caixas",
           "transicao": "continuidade"
         },
         {
           "ancora": "Ué, qual caixa é a minha?",
           "plano": "conjunto",
+          "alvo": "caixas",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Aponte.",
-          "plano": "conjunto",
-          "transicao": "continuidade"
+          "ancora": "Aponte para a caixa dele.",
+          "plano": "comparacao",
+          "alvo": "caixas",
+          "transicao": "corte"
         },
         {
-          "ancora": "Isso, a marca foi junto com a caixa.",
+          "ancora": "É a que tem a lua!",
           "plano": "proximo",
-          "alvo": "caixa-do-barquinho",
+          "alvo": "lua",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Agora é a sua vez:",
+          "ancora": "Escolha um desenho para guardar.",
           "plano": "medio-da-professora",
+          "alvo": "desenhos",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Na brincadeira das caixas,",
+          "plano": "medio-da-professora",
+          "alvo": "caixas",
           "transicao": "continuidade"
         }
       ],
       "eventos": [
         {
-          "ancora": "Sabe o cabide da escola,",
-          "alvo": "cabides-com-mochilas",
-          "mecanismo": "aparecer",
-          "detalhe": "Corredor com cabides e mochilas; acima de cada cabide, um desenho: sol, peixe, barquinho."
+          "ancora": "A Debinha encontrou a flor no álbum",
+          "alvo": "par",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A Helena mostra a miniatura e a flor grande para retomar a ideia."
         },
         {
-          "ancora": "Sabe o cabide da escola,",
+          "ancora": "A Debinha encontrou a flor no álbum",
           "alvo": "helena",
           "pose": "apresentar",
-          "expressao": "curiosa"
-        },
-        {
-          "ancora": "Esse desenho é uma marca,",
-          "alvo": "marcas",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "Os três desenhos recebem contorno, um de cada vez."
-        },
-        {
-          "ancora": "Esse desenho é uma marca,",
-          "alvo": "helena",
-          "pose": "apontar-d",
           "expressao": "atencao"
         },
         {
-          "ancora": "colou nela a marca do barquinho.",
-          "alvo": "marca-barquinho",
-          "mecanismo": "aparecer",
-          "detalhe": "Dedé cola o barquinho na caixa dele; na prateleira há mais duas caixas com outras marcas (nuvem e bola)."
-        },
-        {
-          "ancora": "colou nela a marca do barquinho.",
-          "alvo": "dede-crianca",
-          "pose": "apresentar",
-          "expressao": "satisfeita"
-        },
-        {
-          "ancora": "alguém trocou as caixas de lugar!",
-          "alvo": "caixas-marcadas",
-          "mecanismo": "mover",
-          "detalhe": "As três caixas trocam de posição em arcos; cada marca vai junto com a sua caixa.",
-          "manterOrigemVisivel": true
-        },
-        {
-          "ancora": "alguém trocou as caixas de lugar!",
-          "alvo": "dede-crianca",
-          "pose": "surpresa",
-          "expressao": "duvida"
-        },
-        {
-          "ancora": "Ué, qual caixa é a minha?",
-          "alvo": "dede-crianca",
+          "ancora": "duas caixas iguais?",
+          "alvo": "caixas",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Dedé fala, olhando de uma caixa para outra, sem apontar nenhuma."
+          "detalhe": "Duas caixas iguais aparecem fechadas e sem marca."
         },
         {
-          "ancora": "Ué, qual caixa é a minha?",
-          "alvo": "dede-crianca",
-          "pose": "falando",
-          "expressao": "duvida"
+          "ancora": "duas caixas iguais?",
+          "alvo": "helena",
+          "pose": "pensar",
+          "expressao": "curiosa"
         },
         {
-          "ancora": "Aponte.",
-          "alvo": "prateleira",
-          "mecanismo": "lugar-vazio-pulsando",
-          "detalhe": "Nada se move."
+          "ancora": "Como ia saber qual é a sua?",
+          "alvo": "caixas",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A Helena espera uma ideia. As duas caixas permanecem iguais."
         },
         {
-          "ancora": "Aponte.",
+          "ancora": "Como ia saber qual é a sua?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -3443,31 +3526,169 @@
           }
         },
         {
-          "ancora": "Isso, a marca foi junto com a caixa.",
-          "alvo": "caixa-de-cartoes",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "A caixa do barquinho recebe contorno."
+          "ancora": "O Dedé teve uma ideia.",
+          "alvo": "caixas",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Dedé aparece ao lado das caixas."
         },
         {
-          "ancora": "Isso, a marca foi junto com a caixa.",
+          "ancora": "O Dedé teve uma ideia.",
+          "alvo": "dede-crianca",
+          "pose": "pensar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "guardou os cartões numa caixa",
+          "alvo": "cartoes",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Um maço de cartões entra na caixa da esquerda. A tampa fecha."
+        },
+        {
+          "ancora": "guardou os cartões numa caixa",
+          "alvo": "dede-crianca",
+          "pose": "olhar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "escolheu uma lua",
+          "alvo": "lua",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Uma lua se fixa na tampa da caixa do Dedé."
+        },
+        {
+          "ancora": "escolheu uma lua",
+          "alvo": "dede-crianca",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Na outra caixa tem uma estrela.",
+          "alvo": "estrela",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A estrela aparece na tampa da caixa da direita."
+        },
+        {
+          "ancora": "Na outra caixa tem uma estrela.",
+          "alvo": "dede-crianca",
+          "pose": "olhar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Qual é a marca do Dedé?",
+          "alvo": "caixas",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "As duas caixas ficam imóveis com as marcas igualmente visíveis."
+        },
+        {
+          "ancora": "Qual é a marca do Dedé?",
+          "alvo": "dede-crianca",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "A lua!",
+          "alvo": "lua",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Um contorno destaca brevemente a marca da esquerda.",
+          "ocorrencia": 1
+        },
+        {
+          "ancora": "A lua!",
+          "alvo": "dede-crianca",
+          "pose": "olhar",
+          "expressao": "atencao",
+          "ocorrencia": 1
+        },
+        {
+          "ancora": "As caixas vão trocar de lugar.",
+          "alvo": "caixas",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "As caixas passam uma acima da outra. Cada marca se move com a sua tampa."
+        },
+        {
+          "ancora": "As caixas vão trocar de lugar.",
+          "alvo": "dede-crianca",
+          "pose": "surpresa",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Ué, qual caixa é a minha?",
+          "alvo": "caixas",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O Dedé pergunta com a própria voz sem apontar."
+        },
+        {
+          "ancora": "Ué, qual caixa é a minha?",
+          "alvo": "dede-crianca",
+          "pose": "falando",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Aponte para a caixa dele.",
+          "alvo": "caixas",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "As duas opções ficam imóveis e sem destaque."
+        },
+        {
+          "ancora": "Aponte para a caixa dele.",
+          "alvo": "dede-crianca",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "É a que tem a lua!",
+          "alvo": "lua",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O contorno identifica a caixa com lua, agora à direita."
+        },
+        {
+          "ancora": "É a que tem a lua!",
           "alvo": "dede-crianca",
           "pose": "comemorar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Agora é a sua vez:",
-          "alvo": "helena",
-          "mecanismo": "aparecer",
-          "detalhe": "Helena volta ao primeiro plano; a prateleira ao fundo."
+          "ancora": "Escolha um desenho para guardar.",
+          "alvo": "desenhos",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A Helena mostra a flor e a abelha sem sugerir uma escolha."
         },
         {
-          "ancora": "Agora é a sua vez:",
+          "ancora": "Escolha um desenho para guardar.",
           "alvo": "helena",
           "pose": "apresentar",
-          "expressao": "satisfeita"
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Na brincadeira das caixas,",
+          "alvo": "caixas",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A lua e a estrela voltam aos lados iniciais, sem destaque. Cada criança escolhe a sua marca."
+        },
+        {
+          "ancora": "Na brincadeira das caixas,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
         }
       ],
-      "terminaEm": "prateleira com as caixas já trocadas de lugar, a do barquinho com contorno, Dedé ao lado; Helena convidando",
+      "terminaEm": "Helena e as duas caixas em posição inicial, sem resposta marcada",
       "origem": "docs/aulas-interativas/faisca/computacao/producao-flat2d/cenas.json",
       "direcao": "Manter a etiqueta presa à caixa enquanto ela muda de lugar. Desligar o movimento antes de procurar.",
       "locutor": "helena"
