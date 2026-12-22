@@ -83,6 +83,8 @@ export const recipe = z.strictObject({
             efeito: z.enum([
               'passarinho',
               'madeira',
+              'toque-mesa',
+              'motivo-tres-notas',
               'passo',
               'jardim',
               'abelha',

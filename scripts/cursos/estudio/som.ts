@@ -8,6 +8,8 @@ export const lengths = {
   jardim: 1.48,
   noite: 1.6,
   madeira: 0.2,
+  'toque-mesa': 0.22,
+  'motivo-tres-notas': 1.32,
   passarinho: 0.62,
   passo: 0.22,
   tecido: 0.39,
@@ -25,6 +27,7 @@ export type Sound = { efeito: keyof typeof lengths; quadro: number; volume: numb
 const hz = 48000
 const tau = 2 * Math.PI
 const notas = [523.25, 659.25, 783.99, 1046.5, 880, 783.99]
+const motivo = [523.25, 523.25, 783.99]
 export function samples(event: Sound) {
   const { efeito, quadro, volume } = event
   let seed = quadro + 711
@@ -58,6 +61,13 @@ export function samples(event: Sound) {
       a += 0.13 * Math.sin(tau * t * 890 * tone) * Math.exp(-115 * t)
       if (i > 1250) a += 0.17 * out[i - 1251]!
       if (i > 2030) a += 0.08 * out[i - 2031]!
+    } else if (efeito === 'toque-mesa') {
+      // Ataque curto dos dedos e ressonância grave do tampo.
+      low += 0.31 * (n - low)
+      const w = tau * t * 196 * tone
+      a =
+        (Math.sin(w) + 0.51 * Math.sin(2.62 * w)) * Math.exp(-43 * t) +
+        (low + 0.35 * n) * Math.exp(-98 * t)
     } else if (efeito === 'vento') {
       low += 0.055 * (n - low)
       mid += 0.22 * (n - mid)
@@ -70,9 +80,9 @@ export function samples(event: Sound) {
       const s = t < 0.038 ? t : t - 0.038
       low += 0.32 * (n - low)
       a = (1.4 * low + Math.sin(tau * (t < 0.038 ? 1280 : 760) * s)) * Math.exp(-s * 81)
-    } else if (efeito === 'caixinha') {
+    } else if (efeito === 'caixinha' || efeito === 'motivo-tres-notas') {
       // A mesma frase nas duas intensidades. Cada lâmina ressoa até a nota seguinte.
-      for (const [j, f] of notas.entries()) {
+      for (const [j, f] of (efeito === 'caixinha' ? notas : motivo).entries()) {
         const s = t - j * 0.32
         if (s < 0) break
         const w = tau * f * s
@@ -158,6 +168,8 @@ export function samples(event: Sound) {
       jardim: 0.013,
       noite: 0.009,
       madeira: 0.058,
+      'toque-mesa': 0.22,
+      'motivo-tres-notas': 0.085,
       passarinho: 0.022,
       passo: 0.085,
       tecido: 0.036,

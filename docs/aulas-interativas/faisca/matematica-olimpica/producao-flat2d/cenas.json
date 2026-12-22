@@ -1102,7 +1102,7 @@
       "clipe": "video-4-ideia",
       "aula": 4,
       "titulo": "O pedacinho que volta",
-      "duracaoEstimadaS": 47,
+      "duracaoEstimadaS": 71,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "debinha-crianca": "debinha-casa"
@@ -1117,161 +1117,179 @@
       ],
       "planos": [
         {
-          "ancora": "A Debinha está fazendo um colar.",
+          "ancora": "Oi! Vem ver o colar que a Debinha está fazendo!",
+          "plano": "medio",
+          "alvo": "cena"
+        },
+        {
+          "ancora": "Ela escolheu pecinhas redondas e pecinhas quadradas.",
           "plano": "conjunto",
           "alvo": "cena"
         },
         {
-          "ancora": "Ela põe duas pecinhas redondas e uma quadrada.",
+          "ancora": "Olhe a ordem em que elas entram no fio.",
+          "plano": "superior",
+          "alvo": "cena"
+        },
+        {
+          "ancora": "Uma redonda, mais uma redonda e uma quadrada.",
           "plano": "detalhe",
           "alvo": "fio"
         },
         {
-          "ancora": "É como o refrão de uma música",
+          "ancora": "A parte que recomeça é o pedacinho que volta sempre igual, na mesma ordem.",
+          "plano": "medio",
+          "alvo": "cena"
+        },
+        {
+          "ancora": "É como o refrão de uma música.",
           "plano": "proximo",
           "alvo": "quadro-analogia",
           "transicao": "corte"
         },
         {
-          "ancora": "redonda, redonda, quadrada. Três pecinhas.",
-          "plano": "detalhe",
-          "alvo": "pedacinho-1",
-          "transicao": "corte"
+          "ancora": "A Debinha quer continuar o colar.",
+          "plano": "conjunto",
+          "alvo": "cena"
         },
         {
-          "ancora": "Passe o dedo no ar mostrando o pedacinho que volta.",
-          "plano": "medio",
+          "ancora": "Depois dessa última quadrada, qual pecinha vem agora?",
+          "plano": "detalhe",
           "alvo": "fio"
         }
       ],
       "eventos": [
         {
-          "ancora": "A Debinha está fazendo um colar.",
-          "alvo": "cena",
-          "mecanismo": "aparecer",
-          "detalhe": "Debinha sentada à mesa com um fio e uma tigela de contas."
-        },
-        {
-          "ancora": "A Debinha está fazendo um colar.",
+          "ancora": "Oi! Vem ver o colar que a Debinha está fazendo!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "A Debinha está fazendo um colar.",
-          "alvo": "debinha-crianca",
-          "pose": "sentado"
+          "ancora": "Ela escolheu pecinhas redondas e pecinhas quadradas.",
+          "alvo": "helena",
+          "pose": "apresentar"
         },
         {
-          "ancora": "Ela põe duas pecinhas redondas e uma quadrada.",
+          "ancora": "Ela escolheu pecinhas redondas e pecinhas quadradas.",
+          "alvo": "debinha-crianca",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Olhe a ordem em que elas entram no fio.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Uma redonda, mais uma redonda e uma quadrada.",
           "alvo": "fio",
           "mecanismo": "aparecer",
-          "detalhe": "As contas entram no fio na ordem falada; depois o segundo pedacinho igual."
+          "detalhe": "encaixar as três primeiras contas em sincronia com a fala"
         },
         {
-          "ancora": "Ela põe duas pecinhas redondas e uma quadrada.",
+          "ancora": "Uma redonda, mais uma redonda e uma quadrada.",
           "alvo": "helena",
-          "pose": "apontar-d",
-          "expressao": "atencao"
+          "pose": "repouso"
         },
         {
-          "ancora": "Percebeu o pedacinho que volta?",
+          "ancora": "De novo. Redonda, redonda, quadrada.",
+          "alvo": "fio",
+          "mecanismo": "aparecer",
+          "detalhe": "montar outro trio na mesma ordem"
+        },
+        {
+          "ancora": "De novo. Redonda, redonda, quadrada.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Que pedacinho do colar apareceu duas vezes?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
-          "pausaS": 3
+          "pausaS": 4
         },
         {
-          "ancora": "Percebeu o pedacinho que volta?",
-          "alvo": "debinha-crianca",
-          "pose": "pensar"
-        },
-        {
-          "ancora": "A parte que recomeça é o pedacinho que volta sempre igual, na mesma ordem.",
-          "alvo": "pedacinhos",
+          "ancora": "Veja aqui. Duas redondas e uma quadrada.",
+          "alvo": "trios",
           "mecanismo": "contorno",
-          "detalhe": "Um arco envolve cada pedacinho de três contas (contorno progressivo)."
+          "detalhe": "marcar o primeiro trio e em seguida o segundo com a mesma moldura"
+        },
+        {
+          "ancora": "Veja aqui. Duas redondas e uma quadrada.",
+          "alvo": "helena",
+          "pose": "repouso"
         },
         {
           "ancora": "A parte que recomeça é o pedacinho que volta sempre igual, na mesma ordem.",
           "alvo": "helena",
-          "pose": "apontar-d",
+          "pose": "apresentar",
           "expressao": "descoberta"
         },
         {
-          "ancora": "É como o refrão de uma música",
+          "ancora": "É como o refrão de uma música.",
           "alvo": "quadro-analogia",
           "mecanismo": "analogia",
-          "detalhe": "Desenho de 2 a 3 s: Debinha cantando, com o mesmo grupo de notas voltando duas vezes."
+          "detalhe": "mostrar Debinha com o mesmo conjunto de notas aparecendo duas vezes"
         },
         {
-          "ancora": "É como o refrão de uma música",
+          "ancora": "É como o refrão de uma música.",
           "alvo": "helena",
-          "pose": "repouso",
-          "expressao": "satisfeita"
+          "pose": "repouso"
         },
         {
-          "ancora": "redonda, redonda, quadrada. Três pecinhas.",
-          "alvo": "pedacinho-1",
-          "mecanismo": "contar",
-          "detalhe": "Volta ao fio; as três contas do primeiro pedacinho acendem uma de cada vez."
-        },
-        {
-          "ancora": "redonda, redonda, quadrada. Três pecinhas.",
-          "alvo": "helena",
-          "pose": "contar-dedos",
-          "expressao": "atencao"
-        },
-        {
-          "ancora": "E qual pecinha vem agora?",
-          "alvo": "fim-do-fio",
-          "mecanismo": "lugar-vazio",
-          "detalhe": "Um lugar vazio pulsa no fim do fio. pausa de 3 s"
-        },
-        {
-          "ancora": "E qual pecinha vem agora?",
-          "alvo": "helena",
-          "pose": "escuta",
-          "expressao": "curiosa",
-          "pausaS": 3
-        },
-        {
-          "ancora": "E qual pecinha vem agora?",
-          "alvo": "debinha-crianca",
-          "pose": "pensar"
-        },
-        {
-          "ancora": "Uma redonda, porque o pedacinho começa de novo.",
-          "alvo": "fim-do-fio",
-          "mecanismo": "aparecer",
-          "detalhe": "A conta redonda entra no lugar vazio."
-        },
-        {
-          "ancora": "Uma redonda, porque o pedacinho começa de novo.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "satisfeita"
-        },
-        {
-          "ancora": "Uma redonda, porque o pedacinho começa de novo.",
+          "ancora": "É como o refrão de uma música.",
           "alvo": "debinha-crianca",
           "pose": "comemorar"
         },
         {
-          "ancora": "Passe o dedo no ar mostrando o pedacinho que volta.",
+          "ancora": "A Debinha quer continuar o colar.",
           "alvo": "helena",
-          "pose": "apontar-d",
-          "expressao": "atencao",
-          "pausaS": 3
+          "pose": "repouso"
+        },
+        {
+          "ancora": "A Debinha quer continuar o colar.",
+          "alvo": "debinha-crianca",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Depois dessa última quadrada, qual pecinha vem agora?",
+          "alvo": "fio",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "esperar sem sugerir a forma da próxima peça. pausa de 4 s"
+        },
+        {
+          "ancora": "Depois dessa última quadrada, qual pecinha vem agora?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Uma redonda!",
+          "alvo": "fio",
+          "mecanismo": "aparecer",
+          "detalhe": "encaixar a sétima conta e comparar com o começo do primeiro trio"
+        },
+        {
+          "ancora": "Uma redonda!",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Agora passe o dedo no ar, da primeira redonda até a primeira quadrada.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 4
         }
       ],
-      "terminaEm": "o colar com os pedacinhos envolvidos por arcos, enquanto a criança traça no ar"
+      "terminaEm": "o colar com a primeira sequência destacada e a sétima conta no fio"
     },
     {
       "clipe": "video-4-exemplo",
       "aula": 4,
       "titulo": "Um ritmo com o corpo",
-      "duracaoEstimadaS": 39,
+      "duracaoEstimadaS": 65,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "debinha-crianca": "debinha-casa"
@@ -1280,39 +1298,89 @@
       "objetos": ["figura-palma", "figura-toque", "lugar-tracejado"],
       "planos": [
         {
-          "ancora": "Olha só a Debinha!",
+          "ancora": "Olhe o colar da Debinha.",
           "plano": "conjunto",
           "alvo": "cena"
         },
         {
+          "ancora": "Duas redondas e uma quadrada.",
+          "plano": "detalhe",
+          "alvo": "trios"
+        },
+        {
+          "ancora": "Será que dá para repetir um pedacinho assim, só com as mãos?",
+          "plano": "medio",
+          "alvo": "cena"
+        },
+        {
+          "ancora": "Eu inventei um ritmo com o corpo!",
+          "plano": "proximo",
+          "alvo": "cena"
+        },
+        {
+          "ancora": "Primeiro, ela bate uma palma.",
+          "plano": "medio",
+          "alvo": "cena"
+        },
+        {
+          "ancora": "Depois, dá um toque leve na mesa.",
+          "plano": "detalhe",
+          "alvo": "mao"
+        },
+        {
+          "ancora": "Se você estiver longe de uma mesa, pode tocar de leve na perna.",
+          "plano": "medio",
+          "alvo": "cena"
+        },
+        {
+          "ancora": "Agora dê um toque bem leve.",
+          "plano": "detalhe",
+          "alvo": "mesa"
+        },
+        {
           "ancora": "Falar e fazer junto ajuda a sentir o pedacinho que volta.",
           "plano": "medio",
-          "alvo": "helena"
+          "alvo": "cena"
+        },
+        {
+          "ancora": "Palma. Toque na mesa. Palma. Toque na mesa.",
+          "plano": "detalhe",
+          "alvo": "fila-de-gestos"
         }
       ],
       "eventos": [
         {
-          "ancora": "Olha só a Debinha!",
-          "alvo": "cena",
-          "mecanismo": "aparecer",
-          "detalhe": "Debinha de pé ao lado da mesa, Helena à esquerda."
-        },
-        {
-          "ancora": "Olha só a Debinha!",
+          "ancora": "Olhe o colar da Debinha.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Olha só a Debinha!",
+          "ancora": "Olhe o colar da Debinha.",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         },
         {
+          "ancora": "Duas redondas e uma quadrada.",
+          "alvo": "trios",
+          "mecanismo": "contorno",
+          "detalhe": "envolver o primeiro trio e depois o outro"
+        },
+        {
+          "ancora": "Duas redondas e uma quadrada.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Será que dá para repetir um pedacinho assim, só com as mãos?",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
           "ancora": "Eu inventei um ritmo com o corpo!",
           "alvo": "helena",
-          "pose": "escuta",
-          "expressao": "satisfeita"
+          "pose": "escuta"
         },
         {
           "ancora": "Eu inventei um ritmo com o corpo!",
@@ -1321,53 +1389,74 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Falar e fazer junto ajuda a sentir o pedacinho que volta.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "atencao"
+          "ancora": "Primeiro, ela bate uma palma.",
+          "alvo": "debinha-crianca",
+          "pose": "palma"
         },
         {
-          "ancora": "Falar e fazer junto ajuda a sentir o pedacinho que volta.",
-          "alvo": "debinha-crianca",
+          "ancora": "Primeiro, ela bate uma palma.",
+          "alvo": "helena",
           "pose": "repouso"
         },
         {
-          "ancora": "palma, toque na mesa, palma, toque na mesa.",
+          "ancora": "Depois, dá um toque leve na mesa.",
+          "alvo": "mao",
+          "mecanismo": "mover",
+          "detalhe": "aproximar a mão descendo até o tampo e ouvir o toque"
+        },
+        {
+          "ancora": "Depois, dá um toque leve na mesa.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Se você estiver longe de uma mesa, pode tocar de leve na perna.",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Bata uma palma.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3
+        },
+        {
+          "ancora": "Agora dê um toque bem leve.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3
+        },
+        {
+          "ancora": "Falar e fazer junto ajuda a sentir o pedacinho que volta.",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Palma. Toque na mesa. Palma. Toque na mesa.",
           "alvo": "fila-de-gestos",
           "mecanismo": "aparecer",
-          "detalhe": "Helena e Debinha fazem cada gesto quando ele é falado; a figura do gesto entra numa fila no alto, da esquerda para a direita."
+          "detalhe": "montar a fila com uma carta e um som por gesto"
         },
         {
-          "ancora": "palma, toque na mesa, palma, toque na mesa.",
+          "ancora": "Palma. Toque na mesa. Palma. Toque na mesa.",
           "alvo": "helena",
-          "pose": "palma",
-          "expressao": "atencao"
-        },
-        {
-          "ancora": "palma, toque na mesa, palma, toque na mesa.",
-          "alvo": "debinha-crianca",
-          "pose": "palma"
+          "pose": "repouso"
         },
         {
           "ancora": "E agora, qual é o próximo gesto?",
           "alvo": "fila-de-gestos",
           "mecanismo": "lugar-vazio",
-          "detalhe": "A fila tem quatro figuras e um lugar vazio que pulsa. pausa de 3 s"
+          "detalhe": "mostrar os quatro gestos e a quinta carta com interrogação até o fim. pausa de 4 s"
         },
         {
           "ancora": "E agora, qual é o próximo gesto?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
-          "pausaS": 3
-        },
-        {
-          "ancora": "E agora, qual é o próximo gesto?",
-          "alvo": "debinha-crianca",
-          "pose": "pensar"
+          "pausaS": 4
         }
       ],
-      "terminaEm": "a fila palma, toque, palma, toque com o quinto lugar vazio pulsando até o fim, também durante \"Guarde o seu palpite\""
+      "terminaEm": "a fila palma, toque, palma, toque com a interrogação até o fim, também durante \"Guarde o seu palpite\""
     },
     {
       "clipe": "video-5-ideia",
