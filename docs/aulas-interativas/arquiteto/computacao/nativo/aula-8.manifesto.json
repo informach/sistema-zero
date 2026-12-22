@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Arquivo sem confirmação\n\nDistinguir indícios de um problema de uma confirmação e praticar uma resposta segura em situações fictícias.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a08-p01"
+      "plannedVideo": "Título: Arquivo sem pedido\n\nDistinguir indícios de um problema de uma confirmação e praticar uma resposta segura em situações fictícias.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a08-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: A tela mudou\n\nDistinguir indícios de um problema de uma confirmação e praticar uma resposta segura em situações fictícias.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a08-p02"
+      "plannedVideo": "Título: O que você viu\n\nDistinguir indícios de um problema de uma confirmação e praticar uma resposta segura em situações fictícias.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a08-p02"
     },
     {
       "key": "faca-voce",
@@ -26,20 +26,20 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "“Instale o novo mapa agora ou sua inscrição expira.” A equipe não avisou sobre mudanças.",
+              "rever": "Um programa malicioso costuma chegar disfarçado, com pressa e sem ninguém pedir, e precisa ser aberto para agir; o arquivo fica fechado e a origem se confere por outro caminho, como no mod que o Dedé recebeu.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Confira o convite mantendo o anexo fechado.",
+                "prompt": "Decida o que fazer com o anexo e como conferir se o convite é mesmo da equipe.",
                 "hints": [
-                  "Para verificar a autoria, você precisa mesmo executar algo?",
-                  "Escolha um canal independente da mensagem."
+                  "Abrir o arquivo diz quem mandou de verdade?",
+                  "Se a mensagem for falsa, quem responde ao remetente está falando com quem?"
                 ],
                 "config": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "convite",
-                  "historia": "Um suposto organizador envia um arquivo inesperado. Um programa malicioso pode se passar por um documento ou aplicativo útil e tentar executar ações indesejadas. Uma mensagem urgente tenta reduzir o tempo de verificação. Como conferir sem abrir o arquivo?",
-                  "titulo": "Arquivo sem confirmação",
+                  "historia": "O Dedé recebeu uma mensagem de um amigo do time: baixa esse mod, skin infinita, só funciona hoje! Junto veio um arquivo para instalar. Três coisas não batem: o amigo nunca escreve assim, o arquivo chegou sem ninguém pedir, e a mensagem tem pressa, que é o jeito de fazer você agir antes de pensar. Um programa feito para causar dano, um programa malicioso, costuma se disfarçar de coisa útil ou divertida, e precisa ser aberto para agir. Abrir o arquivo para ver se ele é seguro é uma boa ideia? Responda com o polegar. Não. O arquivo fica fechado, e na dúvida, um adulto de confiança ajuda. Se a conta do amigo foi invadida, como o Dedé confirma que foi ele mesmo, sem usar essa conversa? Guarde essa ideia, porque daqui a pouco é você quem vai conferir um convite da feira que chegou com anexo.",
+                  "titulo": "Arquivo sem pedido",
                   "quadro": "“Instale o novo mapa agora ou sua inscrição expira.” A equipe não avisou sobre mudanças.",
                   "grupos": [
                     {
@@ -50,7 +50,8 @@
                       "nome": "Confirmar por",
                       "opcoes": ["Contato oficial já conhecido", "Resposta ao remetente"]
                     }
-                  ]
+                  ],
+                  "exemplo": [2, 1]
                 },
                 "solution": {
                   "mechanic": "aula_aq_computacao",
@@ -65,20 +66,20 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Simulação • janelas se abrem sem solicitação. A equipe de suporte está disponível.",
+              "rever": "Um sinal estranho não confirma um programa malicioso: pare de usar, não digite senhas e conte a quem cuida do aparelho o que você viu, como a Debinha diante da página inicial que mudou sozinha.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Interrompa o uso e comunique os sinais sem inventar um diagnóstico.",
+                "prompt": "Decida a primeira ação e o que contar ao suporte sobre o computador da feira.",
                 "hints": [
-                  "Evite expor novos dados enquanto há dúvida.",
-                  "Diferencie o que viu do que ainda precisa ser investigado."
+                  "Enquanto as janelas abrem sozinhas, o que pode acontecer com o que você digitar?",
+                  "Das frases do relato, qual o suporte consegue conferir olhando a tela?"
                 ],
                 "config": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "incidente",
-                  "historia": "No computador da feira apareceram anúncios e ações inesperadas depois que alguém abriu um arquivo. Pode ser um programa indesejado ou outra falha. Um programa malicioso pode alterar arquivos ou coletar informações sem autorização. Pare o uso e acione o responsável sem tentar resolver sozinho.",
-                  "titulo": "A tela mudou",
+                  "historia": "A Debinha instalou um aplicativo de papel de parede no tablet. No dia seguinte, a página inicial do navegador mudou sozinha e começaram a pular anúncios. Pode ser um programa malicioso, que mexe em arquivos ou copia o que você digita. Mas pode ser outra coisa, como um aplicativo lotado de propaganda. Um sinal sozinho não confirma nada. O mais seguro é parar de usar, não digitar senha nenhuma e chamar quem cuida do aparelho, contando o que viu. Qual destas frases é o que ela viu: a página inicial mudou sozinha, ou o tablet pegou vírus? Aponte. A primeira. A outra é um palpite. Por que contar o que você viu ajuda mais do que um diagnóstico com certeza? Agora é a sua vez: confira o convite sem abrir o anexo e, depois, decida o que fazer quando a tela de um computador da feira muda sozinha.",
+                  "titulo": "O que você viu",
                   "quadro": "Simulação • janelas se abrem sem solicitação. A equipe de suporte está disponível.",
                   "grupos": [
                     {
@@ -93,7 +94,8 @@
                         "Janelas abriram sozinhas"
                       ]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 1]
                 },
                 "solution": {
                   "mechanic": "aula_aq_computacao",
@@ -113,7 +115,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Arquivo sem confirmação",
+      "title": "Arquivo sem pedido",
       "objective": "Distinguir indícios de um problema de uma confirmação e praticar uma resposta segura em situações fictícias.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
@@ -127,7 +129,7 @@
     },
     {
       "key": "parte-2",
-      "title": "A tela mudou",
+      "title": "O que você viu",
       "objective": "Distinguir indícios de um problema de uma confirmação e praticar uma resposta segura em situações fictícias.",
       "intent": "explanation",
       "blockKeys": ["video-2"],

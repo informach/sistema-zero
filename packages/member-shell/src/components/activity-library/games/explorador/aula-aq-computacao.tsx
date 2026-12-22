@@ -18,6 +18,7 @@ import {
   type Plano,
   type PropsEstacao,
   partida,
+  quadrosDoExemplo,
   simularEstacao,
 } from './estacao-simulador'
 
@@ -63,23 +64,12 @@ export function AulaAqComputacao({
   const demo = modo === 'exemplo'
   const ocupado = modo !== null
   const bloqueado = ocupado || disabled || fim
-  const exemplo = demo
-    ? p.map((_, i) => (fila ? (i + (p[0] === 0 ? 1 : 0)) % p.length : p[i] === 0 ? 1 : 0))
-    : p
-  const montagem = demo ? exemplo.length : 0
+  // O exemplo é o plano da cena (config.exemplo), nunca derivado do que o estudante montou, e para
+  // antes do teste: ele mostra o gesto sem dizer qual escolha passa (estacao-simulador.ts).
+  const exemplo = demo && c.exemplo ? c.exemplo : p
   const visual = demo ? exemplo.map((v, i) => (i < passo ? v : -1)) : p
-  const quadros = simularEstacao(c, exemplo)
-  if (demo)
-    quadros.unshift(
-      ...exemplo.map((_, i) => ({
-        ...partida(
-          c,
-          exemplo.map((v, k) => (k <= i ? v : -1)),
-        ),
-        texto: c.grupos[i]!.nome + ' • ' + nomeBloco(c, exemplo, i),
-        nota: 'Montando o exemplo • ' + (i + 1) + ' de ' + montagem,
-      })),
-    )
+  const quadros = demo ? quadrosDoExemplo(c) : simularEstacao(c, exemplo)
+  const montagem = demo ? quadros.length : 0
   const total = quadros.length
   const n = ocupado ? passo : fim || erro >= 0 ? total : 0
   const atual = n > 0 ? quadros[n - 1]! : partida(c, visual)
@@ -174,13 +164,15 @@ export function AulaAqComputacao({
             {fila
               ? 'Selecione as peças na ordem desejada. Toque em uma posição ocupada para liberar a vaga.'
               : 'Combine opções. Troque uma escolha por vez e observe o efeito no painel.'}{' '}
-            Acompanhe cada escolha e o resultado. O exemplo pode falhar. Ao final, sua montagem
-            volta.
+            O exemplo mostra como escolher, sem dizer se a escolha está certa: o resultado só
+            aparece no teste do seu plano. Ao final, sua montagem volta.
           </p>
-          <button type="button" disabled={ocupado || disabled} onClick={() => rodar('exemplo')}>
-            <Play />
-            Ver exemplo
-          </button>
+          {c.exemplo && (
+            <button type="button" disabled={ocupado || disabled} onClick={() => rodar('exemplo')}>
+              <Play />
+              Ver exemplo
+            </button>
+          )}
         </div>
       )}
       {c.previsao && (!fim || play.palpite >= 0) && (

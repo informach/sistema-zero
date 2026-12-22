@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Um mapa sem cadastro\n\nDistinguir dados pessoais e questionar a finalidade, a retenção e o compartilhamento de informações.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a10-p01"
+      "plannedVideo": "Título: Só o dado necessário\n\nDistinguir dados pessoais e questionar a finalidade, a retenção e o compartilhamento de informações.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a10-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: A cláusula que faltava\n\nDistinguir dados pessoais e questionar a finalidade, a retenção e o compartilhamento de informações.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a10-p02"
+      "plannedVideo": "Título: O que os termos dizem\n\nDistinguir dados pessoais e questionar a finalidade, a retenção e o compartilhamento de informações.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a10-p02"
     },
     {
       "key": "faca-voce",
@@ -26,21 +26,21 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "O mapa funciona a partir do nome do portão. Contatos não participam do cálculo.",
+              "rever": "Dado pessoal diz quem você é, onde está ou com quem fala; antes de permitir, pergunte se a tarefa precisa dele, como no quiz do Dedé, que só precisava da câmera para montar a foto.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Trace uma rota usando apenas o dado necessário.",
                 "hints": [
-                  "É preciso acompanhar todos os movimentos para escolher o início?",
-                  "A lista de pessoas ajuda no trajeto?"
+                  "É preciso acompanhar todos os seus movimentos para escolher onde a rota começa?",
+                  "Os contatos mudam alguma coisa no caminho do portão até o palco?"
                 ],
                 "config": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "dados",
-                  "historia": "O mapa pode calcular um caminho a partir de um portão escolhido manualmente. Localização precisa e lista de contatos revelam informações sobre movimentos e relações. Experimente concluir a tarefa com menos dados. Não digite endereço nem use permissões reais.",
-                  "titulo": "Um mapa sem cadastro",
-                  "quadro": "O mapa funciona a partir do nome do portão. Contatos não participam do cálculo.",
+                  "historia": "O Dedé baixou um aplicativo de teste: qual personagem de anime você é? Antes do resultado, o aplicativo pediu três coisas: a câmera, para montar a foto com o personagem, a localização o tempo todo e a lista de contatos. Dado pessoal é o que diz quem você é, onde está ou com quem fala. A localização contínua mostra a sua rotina inteira: a casa, a escola, a hora em que você sai. E os contatos entregam gente que nunca baixou o aplicativo. A pergunta que resolve é: para esta tarefa, esse dado é necessário? Qual dos três pedidos tem a ver com montar a foto? Aponte. A câmera. Os outros dois não mudam o resultado. Por que dar os contatos expõe pessoas que nem sabem que o aplicativo existe? Guarde essa ideia, porque daqui a pouco é você quem vai traçar uma rota no mapa da feira.",
+                  "titulo": "Só o dado necessário",
+                  "quadro": "O mapa calcula a rota a partir de um ponto de partida. Ele pede localização contínua e acesso aos contatos.",
                   "grupos": [
                     {
                       "nome": "Origem",
@@ -50,7 +50,8 @@
                       "nome": "Contatos",
                       "opcoes": ["Recusar", "Permitir"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 1]
                 },
                 "solution": {
                   "mechanic": "aula_aq_computacao",
@@ -65,20 +66,20 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "“Usaremos os dados no aviso e em campanhas futuras de parceiros, por prazo indeterminado.”",
+              "rever": "Ao ler termos de uso, pergunte para que os dados vão servir, por quanto tempo ficam guardados e com quem são compartilhados, como no sorteio do fone, que pedia o contato para entregar o prêmio e abria outros usos sem prazo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Identifique o uso extra e peça esclarecimentos antes de ativar.",
+                "prompt": "Leia a cláusula, decida o que perguntar e o que fazer com os lembretes por enquanto.",
                 "hints": [
-                  "Compare o aviso de um dia com o uso descrito para depois.",
-                  "Uma decisão informada depende de destinatários e prazo."
+                  "Compare o lembrete do dia da feira com o uso descrito para depois.",
+                  "Que pergunta, respondida, mudaria a sua decisão de ativar?"
                 ],
                 "config": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "termos",
-                  "historia": "O serviço oferece lembretes para o dia da feira. Os termos dizem que parceiros poderão guardar os dados para futuras campanhas. Não há prazo final nem lista de parceiros. Analise o que foi prometido e o que está escrito. Que pergunta mudaria sua decisão?",
-                  "titulo": "A cláusula que faltava",
+                  "historia": "A Debinha viu um sorteio de fone: era só se cadastrar com nome, e-mail e telefone. Nos termos, depois de muita rolagem, estava escrito: os dados poderão ser compartilhados com empresas parceiras para fins de marketing, por prazo indeterminado. Para entregar o fone, a loja precisa de um contato. Só que a frase abre outros usos, sem dizer quem recebe e sem data para apagar. Três perguntas ajudam a ler um termo: para que os dados vão servir, por quanto tempo ficam guardados e com quem são compartilhados. Para entregar o prêmio, a loja precisa de um contato? Responda com o polegar. Precisa. O problema é o resto da frase. Por que o prazo indeterminado pesa tanto quanto as empresas parceiras? Agora é a sua vez: trace uma rota no mapa da feira e, depois, leia os termos de um serviço de lembretes.",
+                  "titulo": "O que os termos dizem",
                   "quadro": "“Usaremos os dados no aviso e em campanhas futuras de parceiros, por prazo indeterminado.”",
                   "grupos": [
                     {
@@ -93,7 +94,8 @@
                       "nome": "Até esclarecer",
                       "opcoes": ["Adiar ativação", "Aceitar tudo"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 0, 1]
                 },
                 "solution": {
                   "mechanic": "aula_aq_computacao",
@@ -113,7 +115,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Um mapa sem cadastro",
+      "title": "Só o dado necessário",
       "objective": "Distinguir dados pessoais e questionar a finalidade, a retenção e o compartilhamento de informações.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
@@ -127,7 +129,7 @@
     },
     {
       "key": "parte-2",
-      "title": "A cláusula que faltava",
+      "title": "O que os termos dizem",
       "objective": "Distinguir dados pessoais e questionar a finalidade, a retenção e o compartilhamento de informações.",
       "intent": "explanation",
       "blockKeys": ["video-2"],

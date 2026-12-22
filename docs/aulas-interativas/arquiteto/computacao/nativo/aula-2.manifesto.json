@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Ordenação por seleção\n\nOrdenar identificadores e justificar o descarte de parte de uma lista em uma busca binária.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a02-p01"
+      "plannedVideo": "Título: O menor de cada vez\n\nOrdenar identificadores e justificar o descarte de parte de uma lista em uma busca binária.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a02-p01"
     },
     {
       "key": "video-2",
@@ -26,21 +26,21 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Escolha sempre o menor código que ainda está na bandeja.",
+              "rever": "Na ordenação por seleção, você olha tudo o que sobrou, tira o menor e põe no fim da fila pronta, rodada após rodada, como a Debinha fez com as figurinhas do Dedé.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Organize os códigos do menor para o maior.",
                 "hints": [
-                  "O primeiro código tem um só algarismo.",
-                  "Na fila pronta, o vizinho da direita deve ser maior."
+                  "Antes de escolher, olhe a bandeja inteira. Qual é o menor código que ainda está lá?",
+                  "Depois do teste, leia a fila da esquerda para a direita. Cada código é maior que o anterior?"
                 ],
                 "config": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "ordenar",
-                  "historia": "Na recepção, recebemos cinco crachás fora de ordem. Para ordenar por seleção, procure o menor código entre os que ainda estão na bandeja e leve esse código ao fim da fila pronta. Repita com o restante. No teste, acompanhe o primeiro par que sair de ordem.",
-                  "titulo": "Ordenação por seleção",
-                  "quadro": "Escolha sempre o menor código que ainda está na bandeja.",
+                  "historia": "O Dedé tem um monte de figurinhas repetidas para trocar com a turma, mas elas estão fora de ordem: 31, 7, 22 e 15. No olho, ele arrumou 7, 22, 15 e 31, e na hora da troca ninguém achou nada. A Debinha propôs um método: olhar a pilha inteira, tirar a menor que ainda está lá e pôr no fim da fila pronta. Depois, repetir com o que sobrou, até a pilha acabar. Esse método se chama ordenação por seleção, porque a cada rodada você seleciona o menor. Qual figurinha sai da pilha na primeira rodada? Aponte. A 7. Na rodada seguinte, sobram 31, 22 e 15, e sai a 15. Por que o método manda olhar a pilha inteira a cada rodada, e não só pegar a figurinha de cima? Guarde essa ideia, porque daqui a pouco é você quem vai pôr em ordem os crachás da recepção da feira.",
+                  "titulo": "O menor de cada vez",
+                  "quadro": "Ordenação por seleção • a cada rodada, o menor código da bandeja vai para o fim da fila.",
                   "grupos": [
                     {
                       "nome": "Posição 1",
@@ -62,7 +62,8 @@
                       "nome": "Posição 5",
                       "opcoes": ["24", "12", "6", "39", "18"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 2, 1, 3, 4]
                 },
                 "solution": {
                   "mechanic": "aula_aq_computacao",
@@ -77,19 +78,19 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Lista ordenada • 6, 12, 18, 24, 39. Em caso de empate, use o meio da esquerda.",
+              "rever": "Na busca binária, você compara com o meio do trecho que ainda pode ter a resposta e descarta a metade que não pode, como o Dedé chutando 50 e depois 25. Só funciona com tudo em ordem, e o desempate entre dois meios é combinado antes.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Ache o código 12 pela busca binária.",
                 "hints": [
-                  "Trabalhe com a posição central, mesmo se já enxergou o alvo.",
-                  "Dos dois códigos que sobraram, compare primeiro o da esquerda."
+                  "Trabalhe com a posição central do trecho, mesmo se já enxergou o alvo.",
+                  "Depois de cada consulta, quais códigos ainda podem ser o 12? Qual é o meio desse trecho pela regra do quadro?"
                 ],
                 "config": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "busca",
-                  "historia": "Em uma lista ordenada, compare o alvo com o item do meio. Se o alvo for menor, descarte o meio e todos os maiores. Se for maior, descarte o meio e os menores. Quando sobrarem dois itens, nossa regra escolhe o da esquerda primeiro.",
+                  "historia": "A Debinha pensou num número de 1 a 100 e desafiou o Dedé: ele chuta, e ela só responde maior ou menor. O Dedé começou no 1, depois 2, depois 3, e no chute 30 desistiu. A Debinha mostrou outro jeito: chutar sempre o meio do que ainda pode ser. Primeiro chute: 50. Se a resposta for menor, todo o pedaço de 50 para cima sai de uma vez, e sobra de 1 a 49. Com os números em ordem, cada resposta descarta metade. Isso se chama busca binária. Quando o trecho tem dois meios, combine antes qual usar, e use sempre o mesmo. Ela disse menor que 50. Qual é o próximo chute? Diga em voz alta. 25, o meio de 1 a 49. Por que esse método não serve se os números estiverem fora de ordem? Agora é a sua vez: ordene os crachás por seleção e, depois, ache um código pela busca binária.",
                   "titulo": "Metade de cada vez",
                   "quadro": "Lista ordenada • 6, 12, 18, 24, 39. Em caso de empate, use o meio da esquerda.",
                   "grupos": [
@@ -106,6 +107,7 @@
                       "opcoes": ["6", "12", "39"]
                     }
                   ],
+                  "exemplo": [0, 1, 2],
                   "previsao": {
                     "nome": "Quantas consultas a regra fará?",
                     "opcoes": ["1", "2", "3"]
@@ -117,7 +119,7 @@
                   "planos": [[1, 0, 1]],
                   "ajuste": "A primeira consulta deve dividir a lista em dois trechos iguais.",
                   "tente": "Reconstrua o intervalo que ainda pode conter 12. A regra decide cada consulta.",
-                  "explanation": "Consultamos 18, depois 6 e enfim 12. A ordem da lista tornou seguro eliminar um trecho."
+                  "explanation": "A busca consultou 18, depois 6 e enfim 12. Com a lista em ordem, era seguro descartar um trecho inteiro."
                 }
               }
             }
@@ -129,7 +131,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Ordenação por seleção",
+      "title": "O menor de cada vez",
       "objective": "Ordenar identificadores e justificar o descarte de parte de uma lista em uma busca binária.",
       "intent": "explanation",
       "blockKeys": ["video-1"],

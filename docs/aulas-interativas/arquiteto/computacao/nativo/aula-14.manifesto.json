@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: O painel da estação\n\nComparar efeitos ambientais, culturais e trabalhistas de uma mudança técnica e planejar sua revisão coletiva.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a14-p01"
+      "plannedVideo": "Título: Energia e voz\n\nComparar efeitos ambientais, culturais e trabalhistas de uma mudança técnica e planejar sua revisão coletiva.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a14-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: O que muda no turno?\n\nComparar efeitos ambientais, culturais e trabalhistas de uma mudança técnica e planejar sua revisão coletiva.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a14-p02"
+      "plannedVideo": "Título: Mais de uma medida\n\nComparar efeitos ambientais, culturais e trabalhistas de uma mudança técnica e planejar sua revisão coletiva.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a14-p02"
     },
     {
       "key": "faca-voce",
@@ -26,11 +26,11 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Painel de 100 W. A feira dura 8 h. Limite diário de 1 kWh.",
+              "rever": "Uma mudança técnica tem efeito no ambiente e na cultura: energia é potência vezes tempo, e quem decide o conteúdo muda quem tem voz, como na rádio do intervalo, que ficou ligada o dia todo e tirou do ar as bandas da escola.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Mantenha o painel nas 8 horas da feira e inclua grupos locais na decisão.",
+                "prompt": "Programe o painel para caber no limite de energia e decida quem escolhe os avisos.",
                 "hints": [
                   "Energia em Wh é potência em W vezes horas de uso.",
                   "Quem pode propor avisos e questionar escolhas?"
@@ -38,8 +38,8 @@
                 "config": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "impacto",
-                  "historia": "Um painel automático de avisos substitui cartazes. Se ligado o dia todo, consome energia fora do horário de uso. Se a programação for controlada só por patrocinadores, grupos locais podem perder voz. Combine um horário eficiente com uma regra de participação.",
-                  "titulo": "O painel da estação",
+                  "historia": "A rádio do intervalo trocou a escolha do grêmio por uma playlist automática, num computador sempre ligado, e isso mudou duas coisas. Uma é a energia: o computador gasta 50 watts. Energia é potência vezes tempo, então em 24 horas são 1.200 watts-hora, e o intervalo dura só duas. A outra é quem escolhe: a playlist toca as mais tocadas do país, e as bandas da escola, que o grêmio punha no ar, sumiram sem ninguém decidir. Uma mudança técnica mexe no ambiente e na cultura ao mesmo tempo. Ligado só nas duas horas do intervalo, quantos watts-hora ele gasta? Diga em voz alta. 100 watts-hora. Por que uma playlist automática pode calar as bandas da escola sem ninguém querer? E quem deveria opinar? Guarde essa ideia, porque daqui a pouco é você quem vai programar o painel de avisos da feira.",
+                  "titulo": "Energia e voz",
                   "quadro": "Painel de 100 W. A feira dura 8 h. Limite diário de 1 kWh.",
                   "grupos": [
                     {
@@ -51,6 +51,7 @@
                       "opcoes": ["Conselho local com critérios públicos", "Somente patrocinadores"]
                     }
                   ],
+                  "exemplo": [0, 1],
                   "previsao": {
                     "nome": "Quanto o painel gasta em 8 horas?",
                     "opcoes": ["0,8 kWh", "2,4 kWh", "8 kWh"]
@@ -69,20 +70,20 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Antes • 12 min de fila e 4 pausas. Plano A • 6 min e 1 pausa. Plano B • 8 min e 4 pausas.",
+              "rever": "Para testar uma mudança no trabalho, olhe mais de uma medida, inclua quem faz o trabalho e deixe um jeito de contestar e revisar, como no aplicativo do primo do Dedé, que ficou mais rápido e cortou as pausas.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Reduza a espera sem piorar as pausas. Preveja revisão humana.",
+                "prompt": "Escolha a escala, como ela será revista e o que acompanhar nos turnos.",
                 "hints": [
-                  "Compare os dois indicadores com a situação inicial.",
-                  "O que a equipe pode fazer se o plano falhar no turno real?"
+                  "Compare os dois planos com a situação inicial, nas duas medidas.",
+                  "O que a equipe pode fazer se a escala falhar no turno real?"
                 ],
                 "config": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "trabalho",
-                  "historia": "O novo sistema sugere uma escala para os atendentes. Só reduzir o tempo de espera pode esconder sobrecarga ou excluir pessoas que precisam conversar. Um teste responsável inclui quem realiza o trabalho, um modo de contestar a escala e mais de uma medida.",
-                  "titulo": "O que muda no turno?",
+                  "historia": "O primo do Dedé faz entregas de bicicleta. O aplicativo ganhou um sistema que monta a rota e a escala para tudo chegar mais rápido, e o tempo médio caiu de 40 para 30 minutos. Só que o sistema cortou as pausas, e não existe botão para contestar a escala. Quem mede só a velocidade não enxerga o cansaço. Um teste responsável de uma mudança assim olha mais de uma medida, inclui quem faz o trabalho e deixa um jeito de contestar e revisar. Se só o tempo de entrega for medido, o aplicativo vê que o primo do Dedé não parou para almoçar? Responda com o polegar. Não vê. Que outra medida você poria ao lado do tempo de entrega? E quem participa da revisão? Agora é a sua vez: programe o painel de avisos da feira e, depois, escolha uma escala de atendentes que reduza a fila sem piorar o turno.",
+                  "titulo": "Mais de uma medida",
                   "quadro": "Antes • 12 min de fila e 4 pausas. Plano A • 6 min e 1 pausa. Plano B • 8 min e 4 pausas.",
                   "grupos": [
                     {
@@ -97,7 +98,8 @@
                       "nome": "Monitorar",
                       "opcoes": ["Só velocidade", "Fila e pausas"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 1, 0]
                 },
                 "solution": {
                   "mechanic": "aula_aq_computacao",
@@ -117,7 +119,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "O painel da estação",
+      "title": "Energia e voz",
       "objective": "Comparar efeitos ambientais, culturais e trabalhistas de uma mudança técnica e planejar sua revisão coletiva.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
@@ -131,7 +133,7 @@
     },
     {
       "key": "parte-2",
-      "title": "O que muda no turno?",
+      "title": "Mais de uma medida",
       "objective": "Comparar efeitos ambientais, culturais e trabalhistas de uma mudança técnica e planejar sua revisão coletiva.",
       "intent": "explanation",
       "blockKeys": ["video-2"],

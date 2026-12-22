@@ -10,7 +10,7 @@
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Uma conexão caiu\n\nTraçar uma solicitação entre redes e avaliar quando uma cópia local ou um serviço alternativo ajuda.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a07-p02"
+      "plannedVideo": "Título: Qual cópia abrir?\n\nTraçar uma solicitação entre redes e avaliar quando uma cópia local ou um serviço alternativo ajuda.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a07-p02"
     },
     {
       "key": "faca-voce",
@@ -26,21 +26,21 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No modelo, o celular usa a rede da feira e o provedor para chegar ao serviço remoto.",
+              "rever": "A internet é uma rede de redes: o pedido sai do aparelho, passa pela rede local, pelo provedor e por outras redes até o servidor, e a resposta volta, nem sempre pelo mesmo caminho, como o vídeo que o Dedé abriu em casa.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Monte o caminho do pedido até o serviço.",
                 "hints": [
-                  "Qual dispositivo fez o pedido?",
-                  "A rede local vem antes da rede do provedor."
+                  "Quem começa o pedido? E onde ele precisa chegar?",
+                  "Depois do teste, olhe onde a ligação caiu. A rede do pavilhão alcança o serviço sozinha?"
                 ],
                 "config": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "rede",
-                  "historia": "Um visitante abre o mapa no celular. A rede local liga o aparelho ao provedor, que encaminha o pedido até outra rede onde está o serviço. Na internet, muitas redes se conectam. Se uma ligação falhar, uma rota alternativa pode existir, mas não é garantida.",
+                  "historia": "Quando o Dedé abre um vídeo no celular, parece que o vídeo está dentro do aparelho, mas ele mora num computador de uma empresa, bem longe, chamado servidor. O pedido sai do celular, passa pelo roteador do wi-fi de casa, que é a rede local, chega ao provedor, a empresa que leva a internet até a casa, e atravessa outras redes até o servidor. A internet é isso: muitas redes ligadas umas às outras, uma rede de redes. A resposta faz o caminho de volta, nem sempre pelas mesmas ligações. Depois de sair do celular, por onde o pedido passa primeiro? Aponte. Pelo roteador de casa. Se uma ligação entre duas redes do meio cair, por que às vezes o vídeo continua e às vezes trava? Guarde essa ideia, porque daqui a pouco é você quem vai montar o caminho de um pedido na feira.",
                   "titulo": "A viagem do pedido",
-                  "quadro": "No modelo, o celular usa a rede da feira e o provedor para chegar ao serviço remoto.",
+                  "quadro": "Celular • quem pede o mapa. Rede da feira • o wi-fi do pavilhão. Provedor • a empresa de internet. Serviço • onde o mapa fica.",
                   "grupos": [
                     {
                       "nome": "Posição 1",
@@ -58,7 +58,8 @@
                       "nome": "Posição 4",
                       "opcoes": ["Provedor", "Serviço", "Celular", "Rede da feira"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 1, 2, 3]
                 },
                 "solution": {
                   "mechanic": "aula_aq_computacao",
@@ -73,20 +74,20 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Direta • fora do ar. Via alternativa • ativa. Cópia local • ontem. Réplica • hoje.",
+              "rever": "A cópia local abre sem rede, mas pode estar velha; a réplica fica em outro servidor e só chega por uma ligação que funcione, como o horário do ônibus da Debinha: o print era de ontem, e o de hoje veio pelos dados móveis.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Mostre a mudança de hoje apesar da falha.",
                 "hints": [
-                  "Qual arquivo contém uma sala que mudou hoje?",
-                  "Para a réplica, escolha uma ligação em funcionamento."
+                  "Qual cópia tem a sala que mudou hoje?",
+                  "Ter uma cópia não basta. Por onde o pedido chega até ela?"
                 ],
                 "config": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "replica",
-                  "historia": "A conexão direta com o serviço principal caiu. O aparelho ainda abre uma cópia de ontem. Por outra rede há um servidor com uma réplica atualizada do mapa. Para orientar uma mudança de sala de hoje, observe a data da cópia e o estado de cada ligação.",
-                  "titulo": "Uma conexão caiu",
+                  "historia": "A Debinha guarda um print com o horário do ônibus, porque print abre até sem internet. Só que hoje a empresa mudou o horário, e o print é de ontem. Na saída da escola, o wi-fi caiu. Ela tem duas cópias do horário. A do celular, a cópia local, abre na hora, mas pode estar velha. A do aplicativo da empresa fica em outro servidor, uma réplica atualizada, e só chega pela rede. O caminho do wi-fi caiu; o dos dados móveis, não. O print abre sem internet? Responda com o polegar. Abre, só que com o horário de ontem. Antes de confiar numa cópia, o que você confere nela? E o que precisa estar funcionando para chegar à de hoje? Agora é a sua vez: monte o caminho do pedido do mapa e, depois, mostre a mudança de hoje mesmo com uma conexão fora do ar.",
+                  "titulo": "Qual cópia abrir?",
                   "quadro": "Direta • fora do ar. Via alternativa • ativa. Cópia local • ontem. Réplica • hoje.",
                   "grupos": [
                     {
@@ -97,7 +98,8 @@
                       "nome": "Conexão",
                       "opcoes": ["Direta", "Alternativa"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 0]
                 },
                 "solution": {
                   "mechanic": "aula_aq_computacao",
@@ -131,7 +133,7 @@
     },
     {
       "key": "parte-2",
-      "title": "Uma conexão caiu",
+      "title": "Qual cópia abrir?",
       "objective": "Traçar uma solicitação entre redes e avaliar quando uma cópia local ou um serviço alternativo ajuda.",
       "intent": "explanation",
       "blockKeys": ["video-2"],

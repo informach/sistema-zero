@@ -1,6 +1,6 @@
 # Arquiteto(a) de Mundos
 
-[Computação · Estação Aberta](computacao/roteiros/README.md) reúne quinze aulas e trinta práticas de programação, redes e cultura digital para 13 e 14 anos. [Matriz da BNCC](computacao/roteiros/BNCC.md).
+[Computação · Estação Aberta](computacao/roteiros/README.md) reúne quinze aulas e trinta práticas de programação, redes e cultura digital para 13 e 14 anos. [Matriz da BNCC](computacao/roteiros/BNCC.md). [Produção dos vídeos em flat 2D](computacao/producao-flat2d/README.md).
 
 [Festival em Código](computacao/bibliotecas/README.md) é a biblioteca básica de Computação. São seis atividades e 18 rodadas para testar hipóteses e explicar decisões.
 

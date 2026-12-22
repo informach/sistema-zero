@@ -6,6 +6,7 @@ import {
   acionar,
   catracaInicial,
   partida,
+  quadrosDoExemplo,
   simularEstacao,
 } from '../src/components/activity-library/games/explorador/estacao-simulador'
 
@@ -103,4 +104,17 @@ test('O painel distingue salto do caso base, repetição e término da recursão
   expect(simularEstacao(c, [1, 2]).at(-1)?.nota).toContain('salto')
   expect(simularEstacao(c, [1, 0]).at(-1)?.nota).toContain('não diminuiu')
   expect(simularEstacao(c, [0, 2]).at(-1)?.texto).toBe('Parada no nível 1')
+})
+test('O exemplo monta o plano da cena, uma escolha por quadro, e para antes do resultado', () => {
+  for (let n = 1; n <= 15; n++)
+    for (const j of [0, 1]) {
+      const c = cena(n, j)
+      const exemplo = c.exemplo ?? []
+      expect(exemplo).toHaveLength(c.grupos.length)
+      const quadros = quadrosDoExemplo(c)
+      expect(quadros).toHaveLength(c.grupos.length + 1)
+      expect(quadros.at(-1)?.texto).toBe('Exemplo montado')
+      const resultado = simularEstacao(c, exemplo).at(-1)?.texto
+      expect(quadros.map((q) => q.texto)).not.toContain(resultado)
+    }
 })
