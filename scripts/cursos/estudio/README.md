@@ -1,6 +1,66 @@
 # Estúdio de aulas do Sistema Zero
 
-A partir da pasta Vídeos, abra **Sistema Zero - Estudio SVG** e use **1 - Abrir Estudio**. O painel funciona neste computador em http://127.0.0.1:48726/. Os atalhos EdiSVG e EdiAula apontam para as compilações Windows de teste que leem os projetos da revisão 9. Preserve os repositórios e o cache de trabalho enquanto usar esses atalhos.
+**A entrega entre computadores é o ZIP editável do EdiAula.** Ele leva `aula.ediaula`, um projeto `.edisvg` por trecho, a imagem provisória de cada cena e uma faixa de áudio com as falas e efeitos sincronizados. O ensaio sem voz leva apenas os projetos e as imagens. Só a pessoa que fecha a revisão exporta o vídeo final.
+
+## Recebi uma aula para revisar
+
+1. Baixe a revisão combinada em [editaveis no acervo privado](https://github.com/informach/sistema-zero-aulas-producao/tree/main/editaveis). Com o EdiAula e o EdiSVG atualizados, dá para revisar sem instalar o Estúdio, configurar o ElevenLabs ou baixar o acervo inteiro.
+2. No EdiAula, use **Abrir aula empacotada** e escolha o ZIP intacto. Salve a aula na pasta de trabalho. O aplicativo cria caminhos locais e refaz os vínculos. Extrair pelo Explorador e abrir só o JSON perde essa etapa.
+3. Na faixa **Animações do EdiSVG**, use **Editar no EdiSVG** em cada clipe. A imagem inicial é provisória. Confira desenho, gestos, câmera e movimento da boca. Salve cada projeto, mesmo se a cena já estiver boa, e aguarde a atualização do clipe no EdiAula. A prévia de reprodução é gerada pelo EdiSVG ao salvar. O original continua editável.
+4. Faça os cortes finos no EdiAula **depois** dessa primeira atualização, que ajusta o clipe à duração da animação. A faixa **Vozes e efeitos** já traz a mixagem. Se mudar a duração, confira os cortes e os áudios seguintes. Se mudar o texto falado, volte à receita e à gravação. Alterar a animação não troca o WAV da aula.
+5. Confira a transição entre trechos, mãos, cabelo, sincronia da fala, pausas e som. Para passar adiante, use **Empacotar para outra pessoa (com as mídias)** com um nome de revisão novo. Verifique se os originais continuam presentes. Para finalizar, exporte no EdiAula em 1920 × 1080, 30 fps. Um ensaio silencioso não serve como versão final.
+
+Para abrir pelo chat numa máquina com o Estúdio preparado, use o leitor nativo abaixo. Trabalhe na cópia indicada pelo comando. Preserve os IDs de prancheta e animação e os vínculos. Valide as mudanças com os leitores dos dois aplicativos. Abra e salve no EdiSVG depois de uma edição externa para atualizar a prévia. Continue pela revisão recebida em vez de gerar novamente a aula da receita.
+
+```powershell
+bun scripts/cursos/estudio/editavel.ts abrir "C:\Aulas\recebida.zip" "C:\Aulas\Revisao"
+```
+
+## Vou gerar aulas em outro computador
+
+Use Windows 10 ou 11, Git com acesso à organização, Node 24.15.0, pnpm 9.15.0, Bun 1.3.11, Python 3.11 ou posterior, FFmpeg e ffprobe no PATH. O leitor nativo usa tar.exe do Windows. Os repositórios são irmãos na mesma pasta. Use um caminho curto. Com SSH configurado, execute uma vez em uma pasta de trabalho nova.
+
+```powershell
+git clone -b staging --single-branch git@github.com:informach/sistema-zero.git
+Set-Location sistema-zero
+.\scripts\cursos\estudio\preparar.ps1
+.\scripts\cursos\estudio\abrir.ps1
+```
+
+O preparador clona os dois irmãos ausentes na main, instala as dependências, verifica o SHA-256 dos insumos, copia o que falta e reconstrói a fila. Preserva arquivos locais divergentes e interrompe a importação. Com HTTPS, clone os irmãos manualmente antes. O painel abre em http://127.0.0.1:48726/. No computador original também há um atalho em Vídeos → Sistema Zero - Estudio SVG.
+
+| Local | O que se mantém ali |
+| --- | --- |
+| [sistema-zero / staging](https://github.com/informach/sistema-zero/tree/staging) | Este guia, scripts, roteiros, identidades visuais, avatares, artes e receitas |
+| [informach-apps / main](https://github.com/informach/informach-apps/tree/main) | Motores, editores, leitor e gravador nativo de pacotes. Referência testada em `fd792919` |
+| [sistema-zero-aulas-producao / main](https://github.com/informach/sistema-zero-aulas-producao) | Acervo privado de vozes, alinhamentos, modelos de português e ZIPs de revisão |
+| `.cache/estudio-aulas` | Trabalho local. O cache não é um backup das edições manuais |
+
+Se os aplicativos de desktop ainda não estiverem instalados, com as dependências preparadas, use o código atualizado em `informach-apps`. Em dois terminais nessa pasta, rode `pnpm --filter @informach/edisvg dev` e `pnpm --filter @informach/ediaula dev`. O ambiente de desenvolvimento do EdiAula requer as ferramentas de compilação do auxiliar nativo indicadas no README do app. A compilação de teste não é uma distribuição instalada.
+
+- **Sem acesso ao acervo**, use `-SemAcervo` para ensaios silenciosos. Para só atualizar insumos e catálogo, use `-SemInstalar`.
+- **Para gravar novas falas**, instale micromamba.exe no PATH e execute o preparador com `-ComAlinhador`. Ele cria o ambiente pt se precisar. Confira a versão 3.3.7 do MFA. Autentique o MCP do ElevenLabs em cada computador. Nunca transfira tokens pelo Git. Os pacotes existentes e as tomadas alinhadas dispensam nova cobrança.
+- Na primeira conferência, a fila de referência tem 182 trechos, seis receitas, quatro trechos gravados e zero erros. A contagem muda conforme a equipe avança. Confira sempre a fila atual.
+
+## Primeiros minutos de cada sessão
+
+1. Confira branch, estado e atualizações nos três repositórios. Use `git pull --ff-only` em cópias limpas. Combine curso, aula, trecho e responsável pela revisão. Divida o trabalho por aula. Evite gravar a mesma fala ou editar o mesmo ZIP em paralelo.
+2. Rode `bun scripts/cursos/estudio/unidade.ts diagnostico`. Procure o ID em `.cache/estudio-aulas/producao/diagnostico.json`. Confira roteiro em `docs/aulas-interativas`, direção em `art/aulas/direcao`, receita em `art/aulas/receitas` e desenhos em `art/aulas`. Se já há uma revisão manual, comece por ela.
+3. No painel, use **Reler roteiros** e **Ensaiar aula**. Resolva pendências e confira as cenas antes de gravar. Use **ZIP editável do trecho** para uma parte, ou **Aula → ZIP editável da aula** para a unidade completa. Use **ZIP de ensaio sem voz** quando ainda faltar a locução.
+4. O resultado aparece em **Vídeos → Sistema Zero - Estudio SVG → Editaveis → curso**. Copie o ZIP para `editaveis/<curso>/` no repositório privado, confira o arquivo e faça commit e push na main desse repositório. Avise qual é o nome exato da revisão. O Estúdio nunca publica sozinho.
+5. Salve as receitas e artes no Sistema Zero. Para disponibilizar uma tomada nova, rode `python -B scripts/cursos/estudio/insumos.py --separar CODIGO` com o nome de base `voz-…` ou `fala-…` da tomada alinhada. Confira e versione a pasta criada em `tomadas/` apenas no acervo privado. No outro computador atualize o acervo e rode o preparador com `-SemInstalar`. Guarde no Git privado os pacotes que contêm edições manuais.
+
+### Comandos de autoria na raiz do Sistema Zero
+
+```powershell
+bun scripts/cursos/estudio/editavel.ts aula computacao-faisca 1
+bun scripts/cursos/estudio/editavel.ts trecho educacao-financeira-arquiteto/olitef-arquiteto-fundamentos-a01-p01
+bun scripts/cursos/estudio/editavel.ts trecho pensar-tambem-se-treina/video-a1-abertura
+bun scripts/cursos/estudio/editavel.ts ensaio matematica-olimpica-faisca 1
+bun test scripts/cursos/estudio/editavel.test.ts
+```
+
+O primeiro exemplo entrega as duas partes de Computação. Os dois seguintes são aberturas. O último pacote é um ensaio silencioso. Os comandos de autoria não geram MP4 nem solicitam voz. O teste usa as tomadas da primeira aula do Faísca e verifica a ida e volta com edições nos dois projetos.
 
 ## Produzir um trecho
 
@@ -8,8 +68,8 @@ A partir da pasta Vídeos, abra **Sistema Zero - Estudio SVG** e use **1 - Abrir
 2. Defina as peças e os movimentos. Em **Ilustrações**, relacione cada situação à arte que mostra a ação. Vale em todas as faixas. Uma fala sobre figurinhas pede cartas entrando num álbum. Uma conta pede objetos, quantidades ou uma transformação que o aluno acompanhe. Use títulos e valores como apoio.
 3. Em **Gestos**, escolha o ator, a pose e o alvo. Em **Sons**, ajuste os volumes. Em **Falas**, marque as citações diretas. Use **Salvar direção** e **Gerar prévia**. A prévia é silenciosa e tem duração estimada. Mude as posições e a câmera até que rosto, mãos, objeto e legenda possam ser vistos juntos.
 4. Para uma fala nova, use o pedido de estimativa no MCP do ElevenLabs. Importe o MP3 e o identificador da geração. O painel calcula os tempos localmente. O painel não compra vozes. Uma intervenção pede a gravação isolada das palavras exatas do personagem. Preserve a gravação integral da narração. Se trocar o texto ou a voz de uma intervenção, escolha um novo nome de tomada iniciado por fala-.
-5. Use **Montar com voz**. Em **Conferir trecho**, escolha até 30 segundos. Confira cortes, respirações, visemas e gestos em velocidade normal e lenta. O botão **Renderizar MP4** gera o filme completo do clipe com uma faixa de áudio.
-6. Use **Copiar para Projetos**. Cada cópia ganha uma pasta própria. Mantenha o arquivo .ediaula ao lado do aula.mp4. O arquivo .edisvg guarda a cena e o áudio. O arquivo voz.mp3 reúne as falas, narracao.mp3 contém o áudio usado pelo filme e sons.json registra os efeitos por quadro. Não sobreponha outra cópia da voz ao vídeo.
+5. Use **Montar com voz**. Em **Conferir trecho**, escolha até 30 segundos. Confira cortes, respirações, visemas e gestos em velocidade normal e lenta. Para uma conferência opcional, **MP4 para conferência** gera um filme do clipe.
+6. Entregue o ZIP editável. **Copiar para Projetos** também guarda uma cópia local com arquivos de apoio. O kit de design contém ilustrações, personagens e paleta. Ele não contém a montagem da aula.
 
 ## Revisão 9
 
@@ -19,7 +79,7 @@ Na sala de pilotos, abra **Conferir os gestos dos 13 avatares**. O recorte mostr
 - **Sincronia** abre a mixagem da cena montada, com o falante, a palavra, o quadro e o formato da boca. Use a onda sonora, a velocidade e os botões de avanço para selecionar a sílaba. Clique em **Ver quadro** e depois na região que deseja ampliar. A edição começa no primeiro quadro selecionado e termina antes do limite final. Use **Desfazer correção** para restaurar a revisão anterior. Renderize a nova versão depois de conferir.
 - **Histórico** compara posições, tempos, arte e movimentos de peças das direções salvas. Recuperar traz a peça ao rascunho. Para recuperar uma peça do desenho use os comandos de fragmento abaixo.
 - **Aula** lista as partes em ordem editorial, com pendências de direção, ilustração, gravação e filme. **Exportar kit deste trecho** guarda o ZIP em Kits. O novo leitor EdiSVG valida o manifesto, os arquivos SVG e a paleta. A tipografia usa fontes do acervo do aplicativo. O atalho de teste anterior pode ignorar o manifesto até a atualização do executável.
-- Use **Ensaiar aula** antes de gastar créditos. Use **Renderizar lote** para aproveitar vozes e filmes existentes. **Montar aula completa** exige todas as partes válidas. Em Projetos, cada montagem tem pasta própria com aula.mp4, legendas.vtt, unidade.json, o projeto EdiAula e os originais de cada trecho. A gravação do Faísca tem 2.989 quadros. A versão mais recente aparece na pasta com a data e hora mais altas.
+- Use **Ensaiar aula** antes de gastar créditos. **Prévia MP4 em lote** e **Unir prévias MP4** são opcionais para conferência. O ZIP editável independe dessas prévias. A gravação do Faísca tem 2.989 quadros. A versão mais recente aparece na pasta com a data e hora mais altas.
 - No **Registro deste trecho**, informe os minutos adicionais de acervo, autoria ou revisão. A aprovação é local e vale para aquele MP4. O diagnóstico contabiliza apenas os filmes aprovados que continuam atuais. Nenhuma ação do diário publica a aula.
 
 ## Direção que acompanha cada receita
@@ -47,7 +107,7 @@ O catálogo desta rodada tem 182 trechos, incluindo 28 do Arquiteto. Quatro têm
 
 Depois de renderizar os quatro trechos dos pilotos, execute `python -B scripts/cursos/estudio/atualizar-pilotos.py`. Esse comando empacota os vídeos em área temporária, guarda uma cópia da entrega anterior em .cache/estudio-aulas/revisoes, confere os arquivos e atualiza a pasta que a equipe já usa. Se um arquivo tiver sido modificado à mão, ele será preservado e a atualização será interrompida. Feche o player se o Windows bloquear o arquivo em uso. O botão Copiar para Projetos é para o trecho individual.
 
-## Comandos na raiz do Sistema Zero
+## Comandos auxiliares para diagnóstico, arte e prévias
 
 Usar Bun, FFmpeg, ffprobe, Python com fontTools e o repositório irmão informach-apps com o motor de aulas. Roteiros ficam em docs/aulas-interativas. As receitas ficam em art/aulas/receitas. Os projetos de trabalho ficam em .cache/estudio-aulas/producao. O painel abre por scripts/cursos/estudio/abrir.ps1.
 
@@ -66,7 +126,7 @@ bun scripts/cursos/estudio/pacote.ts
 bun scripts/cursos/estudio/gestos.ts
 python -B scripts/cursos/estudio/elenco.py
 python -B art/aulas/flat-2d/pecas.py arquivar todos
-bun test scripts/cursos/estudio/producao.test.ts scripts/cursos/estudio/gestos.test.ts scripts/cursos/estudio/unidade.test.ts scripts/cursos/estudio/modelos.test.ts --timeout 45000
+bun test scripts/cursos/estudio/editavel.test.ts scripts/cursos/estudio/producao.test.ts scripts/cursos/estudio/gestos.test.ts scripts/cursos/estudio/unidade.test.ts scripts/cursos/estudio/modelos.test.ts --timeout 45000
 ```
 
 O diagnóstico fica em .cache/estudio-aulas/producao/diagnostico.json. Os registros de tempo ficam na pasta tempo ao lado dele. O comando elenco recria as versões de apresentação com nomes, sem nomes e sem fundo na pasta Elenco. As comparações de desenho ficam em .cache/estudio-aulas/pecas. Para avaliar uma troca, use `python -B art/aulas/flat-2d/pecas.py comparar helena d0b24efa0a8c palma-d` com o código da versão arquivada. Troque comparar por fixar somente depois de conferir. A fixação cria a regra local em pecas-fixas e o gerador de protótipos a aplica sem modificar outras peças. Preserve a pasta de versões ao trocar de computador.

@@ -7,7 +7,6 @@ work=root/'.cache/estudio-aulas'
 out=Path(sys.argv[1]).resolve()
 
 tools=Path(__file__).parent
-importer=root.parent/'informach-apps/apps/ediaula/scripts/aula-automatica/importar-vetorial.ts'
 def ff(*args):
  subprocess.run(['ffmpeg','-nostdin','-v','error','-n',*map(str,args)],check=True)
 def load(file):
@@ -47,6 +46,7 @@ def validate(file,length):
 parts={}
 lookup="""import {catalog} from './scripts/cursos/estudio/receita'
 import {published} from './scripts/cursos/estudio/producao'
+import {editable} from './scripts/cursos/estudio/editavel'
 const entries=catalog()
 const ids={'faisca-1':'computacao-faisca-a01-p01','faisca-2':'computacao-faisca-a01-p02','arquiteto-1':'olitef-arquiteto-fundamentos-a01-p01','pais':'video-a1-abertura'}
 const media={}
@@ -54,10 +54,11 @@ for(const [id,clip] of Object.entries(ids)){
  const e=entries.find(x=>x.c.clipe===clip)
  const dir=published(e)
  if(!dir)throw Error('Render pendente '+clip)
- media[id]={dir,file:e.file}
+ media[id]={dir,file:e.file,zip:await editable([e],false,process.argv.at(-1))}
 }
+media['faisca-1'].aula=await editable(entries.filter(e=>e.curso==='computacao-faisca' && e.c.aula===1),false,process.argv.at(-1))
 console.log(JSON.stringify(media))"""
-media=json.loads(subprocess.check_output(['bun','-e',lookup],cwd=root))
+media=json.loads(subprocess.check_output(['bun','-e',lookup,str(work/'revisoes/editaveis')],cwd=root))
 out.mkdir(parents=True,exist_ok=False)
 for key,entry in media.items():
  src=Path(entry['dir'])
@@ -72,8 +73,8 @@ for key,entry in media.items():
   for ext in ['.mp3','.txt','.json']:shutil.copy2(work/(turn['tomada']+ext),dest/(turn['tomada']+ext))
  duration=validate(dest/'aula.mp4',spec['duration'])
  write(dest/'legendas.vtt',vtt(captions(src/'legendas.vtt')))
- subprocess.run(['bun',importer,dest,'--portable'],check=True)
- assert load(dest/(clip+'.ediaula'))['assets'][0]['path']=='./aula.mp4'
+ shutil.copy2(entry['zip'],dest/(clip+'.zip'))
+ if 'aula' in entry:shutil.copy2(entry['aula'],out/'projetos/faisca-aula-1.zip')
  parts[key]=dict(folder=dest.relative_to(out).as_posix(),clip=clip,duration=duration)
 
 pilots=[
@@ -101,7 +102,7 @@ proof.mkdir()
 subprocess.run(['bun',tools/'figurino.ts',proof],check=True,cwd=root)
 for folder,name in [('prototipos','vivi.svg'),('edisvg','vivi.edisvg')]:
  shutil.copy2(root/'art/aulas/flat-2d'/folder/name,proof/name)
-shutil.copy2(root/'docs/propostas/aulas-animadas-2026-12-21/evidencias/vivi-voz.mp4',proof/'vivi-voz.mp4')
+shutil.copy2(work/'vivi-voz.mp4',proof/'vivi-voz.mp4')
 # Gere a prancha a partir dos quadros de prova do mesmo motor.
 roster=[row for row in load(root/'art/aulas/flat-2d/prototipos.json')['assets'] if row['id']!='zappy']
 qa=work/'gestos-revisao'

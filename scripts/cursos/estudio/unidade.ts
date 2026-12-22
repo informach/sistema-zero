@@ -9,8 +9,6 @@ import {
 } from 'node:fs'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
-import { pathToFileURL } from 'node:url'
-import { EDISVG_APP } from '../lib/edisvg'
 import { read, save, sha, work } from './kit'
 import { summary } from './medidas'
 import { build, film, paths, published, refresh, report, root } from './producao'
@@ -212,7 +210,6 @@ export async function assemble(entries: Entry[], key: Entry) {
       'sons.json',
       'producao.json',
       'aula.mp4',
-      r.parte + '.ediaula',
       'verificado.json',
     ])
       copyFileSync(join(r.filme, f), join(part, f))
@@ -292,10 +289,8 @@ export async function assemble(entries: Entry[], key: Entry) {
     fps: 30,
     media: { kind: 'full', video: 'aula.mp4', voice: 'embedded' },
   })
-  const { importar } = await import(
-    pathToFileURL(join(EDISVG_APP, '../ediaula/scripts/aula-automatica/importar-vetorial.ts')).href
-  )
-  importar(stage, true)
+  const { editable } = await import('./editavel')
+  const zip = await editable(groupRows, false, stage)
   for (const [i, e] of groupRows.entries()) {
     if (
       published(e) !== rows[i]!.filme ||
@@ -310,6 +305,7 @@ export async function assemble(entries: Entry[], key: Entry) {
     fps: 30,
     duracao: frames / 30,
     partes: parts.map(({ vtt, ...p }) => p),
+    editavel: { arquivo: zip.slice(stage.length + 1), sha256: fileHash(zip) },
     video: fileHash(video),
     tempoMontagemMs: Math.round(performance.now() - start),
   }

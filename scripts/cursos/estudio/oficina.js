@@ -149,9 +149,18 @@ async function oficina(area, tabName) {
       onclick: () => action('kit'),
     })
     el(bar, 'button', 'Ensaiar aula', { onclick: () => action('ensaio-aula') })
-    el(bar, 'button', 'Renderizar lote', { onclick: () => action('lote-aula') })
-    el(bar, 'button', 'Montar aula completa', {
+    el(bar, 'button', 'ZIP de ensaio sem voz', {
+      disabled: rows.some((r) => !r.receita),
+      onclick: () => action('editavel-ensaio'),
+    })
+    el(bar, 'button', 'ZIP editável da aula', {
       className: 'primary',
+      disabled: rows.some((r) => !r.receita || !r.gravado),
+      onclick: () => action('editavel-aula'),
+    })
+    el(area, 'p', 'Passe o ZIP para a revisão. No EdiAula, abra o pacote e use Editar no EdiSVG em cada cena. Salve e aguarde a animação substituir a imagem provisória antes de exportar.')
+    el(bar, 'button', 'Prévia MP4 em lote', { onclick: () => action('lote-aula') })
+    el(bar, 'button', 'Unir prévias MP4', {
       disabled: rows.some((r) => !r.filme || r.pendencias.length),
       onclick: () => action('unir'),
     })
