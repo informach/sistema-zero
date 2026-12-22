@@ -171,6 +171,7 @@ describe('Ver exemplo dos jogos de finanças', () => {
 
   test('os casos próprios não repetem a mesa de nenhuma rodada', () => {
     const iguais: string[] = []
+    const fichas = new Set<string>(CASO_DO_BILHETE.rows.map((row) => row[1]))
     for (const [nome, jogos] of colecoes)
       jogos.forEach((g, gi) => {
         g.rounds.forEach((m, ri) => {
@@ -178,7 +179,6 @@ describe('Ver exemplo dos jogos de finanças', () => {
           const visual = (m.visual ?? {}) as Record<string, unknown>
           const igual = (caso: Record<string, unknown>) =>
             Object.entries(caso).every(([k, v]) => JSON.stringify(visual[k]) === JSON.stringify(v))
-          const fichas = new Set(CASO_DO_BILHETE.rows.map((row) => row[1]))
           if (
             m.kind === 'link' &&
             (m.rows ?? []).some((row) => fichas.has((row as string[])[1] ?? ''))
