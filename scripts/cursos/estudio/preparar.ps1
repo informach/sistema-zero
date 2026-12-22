@@ -47,7 +47,10 @@ try {
     if (-not (Test-Path -LiteralPath (Join-Path $env:MAMBA_ROOT_PREFIX 'envs/pt'))) {
       Invoke-EstudioCommand $mamba @('create','-y','-n','pt','-c','conda-forge','montreal-forced-aligner=3.3.7')
     }
-    Invoke-EstudioCommand $mamba @('run','-n','pt','mfa','version')
+    $python = Join-Path $env:MAMBA_ROOT_PREFIX 'envs/pt/python.exe'
+    $version = & $python -c "from importlib.metadata import version;print(version('montreal-forced-aligner'))"
+    if ($LASTEXITCODE -ne 0 -or $version -ne '3.3.7') { throw 'Confira o ambiente pt e o MFA 3.3.7.' }
+    Write-Host "Montreal Forced Aligner $version"
   }
   Invoke-EstudioCommand bun @('scripts/cursos/estudio/producao.ts','fila')
   Write-Host 'Para iniciar, execute .\scripts\cursos\estudio\abrir.ps1'
