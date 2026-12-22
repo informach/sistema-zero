@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'c59af3cb6f88d18606eb3972f4c28bd86185aeab'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'c90cda90e2a4d3d54034e18a2a580229fbbc8b16'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -92,4 +92,5 @@ jobs:
             return JSON.parse(result.slice(12))
            }finally{ssh.dispose()}
           }
+          // Nova conferência imediatamente antes da integração.
           NODE
