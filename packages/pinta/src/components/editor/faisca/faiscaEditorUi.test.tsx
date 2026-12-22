@@ -20,6 +20,7 @@ import {
 } from '../../../core/project'
 import type { PintaHostAdapter, PintaHostChrome } from '../../../core/types'
 import { galleryToPintaJson } from '../../../export/projectJson'
+import { PintaLesson } from '../../../lesson/PintaLesson'
 import { createMemoryPersistence } from '../../../state/memoryPersistence'
 import { clearIdbMock } from '../../../testing/idbMock'
 import { PintaHostChromeProvider } from '../../hostChrome'
@@ -200,7 +201,7 @@ describe('o trilho e as cartas', () => {
       within(grupo(COPY.faisca.shapes) as HTMLElement)
         .getAllByRole('button')
         .map((b) => b.getAttribute('aria-label')),
-    ).toEqual(['Bola', 'Quadrado', 'Triângulo', 'Estrela', 'Coração', 'Nuvem'])
+    ).toEqual(['Linha', 'Bola', 'Quadrado', 'Triângulo', 'Estrela', 'Coração', 'Nuvem'])
     fireEvent.click(instrumento('Peças'))
     expect(
       within(grupo(COPY.faisca.pieces) as HTMLElement)
@@ -248,6 +249,104 @@ describe('o trilho e as cartas', () => {
 })
 
 describe('formas, peças e o Mexer', () => {
+  test('Linha mostra a prévia na cor e grossura escolhidas e guarda o desenho ao soltar', async () => {
+    const persistence = await abrir()
+    fireEvent.click(screen.getByRole('button', { name: COPY.faisca.thick }))
+    fireEvent.click(screen.getByRole('button', { name: COPY.faisca.color.vermelho }))
+    fireEvent.click(instrumento(COPY.faisca.tool.formas))
+    const linha = within(screen.getByRole('group', { name: COPY.faisca.shapes })).getByRole(
+      'button',
+      { name: COPY.tools.line },
+    )
+    fireEvent.click(linha)
+    expect(linha.getAttribute('aria-pressed')).toBe('true')
+    expect(fala()).toBe(COPY.explorador.fala.linha)
+    // A cor também pode mudar com a Linha ativa.
+    fireEvent.click(screen.getByRole('button', { name: COPY.faisca.color.azul }))
+
+    const svg = medirPalco()
+    fireEvent.pointerDown(svg, {
+      isPrimary: true,
+      pointerId: 1,
+      pointerType: 'touch',
+      clientX: 40,
+      clientY: 50,
+    })
+    fireEvent.pointerMove(svg, { pointerId: 1, clientX: 180, clientY: 100 })
+    expect(svg.querySelector('line')?.getAttribute('x2')).toBe('180')
+    fireEvent.pointerMove(svg, { pointerId: 1, clientX: 200, clientY: 120 })
+    const previa = svg.querySelector('line')
+    expect(previa?.getAttribute('x1')).toBe('40')
+    expect(previa?.getAttribute('x2')).toBe('200')
+    expect(previa?.getAttribute('y2')).toBe('120')
+    expect(previa?.getAttribute('stroke')?.toLowerCase()).toBe('#1b5cf3')
+    expect(previa?.getAttribute('stroke-width')).toBe('16')
+    expect(desfazer().disabled).toBe(true)
+
+    // A soltura capturada no document também precisa usar a posição final do ponteiro.
+    fireEvent.pointerUp(document, { pointerId: 1, clientX: 225, clientY: 155 })
+    expect(desfazer().disabled).toBe(false)
+    expect(svg.querySelectorAll('line')).toHaveLength(1)
+    fireEvent.click(screen.getByRole('button', { name: COPY.faisca.back }))
+    await screen.findByRole('button', { name: 'Desenhar' })
+    const [salvo] = await persistence.listAllAssets()
+    expect(salvo?.kind === 'vector-background' && salvo.shapes).toEqual([
+      expect.objectContaining({
+        type: 'line',
+        x1: 40,
+        y1: 50,
+        x2: 225,
+        y2: 155,
+        stroke: { color: '#1B5CF3', width: 16 },
+      }),
+    ])
+  })
+
+  test.each([
+    'toque cancelado',
+    'troca de ferramenta',
+  ])('Linha descarta a prévia: %s', async (interrupcao) => {
+    await abrir()
+    fireEvent.click(instrumento(COPY.faisca.tool.formas))
+    fireEvent.click(screen.getByRole('button', { name: COPY.tools.line }))
+    const svg = medirPalco()
+
+    fireEvent.pointerDown(svg, {
+      isPrimary: true,
+      pointerId: 1,
+      pointerType: 'touch',
+      clientX: 40,
+      clientY: 50,
+    })
+    fireEvent.pointerMove(svg, { pointerId: 1, clientX: 180, clientY: 100 })
+    expect(svg.querySelector('line')?.getAttribute('x2')).toBe('180')
+    if (interrupcao === 'toque cancelado')
+      fireEvent.pointerCancel(svg, { pointerId: 1, pointerType: 'touch' })
+    else fireEvent.click(instrumento(COPY.faisca.tool.lapis))
+
+    expect(svg.querySelectorAll('line')).toHaveLength(0)
+    fireEvent.pointerUp(svg, { pointerId: 1, clientX: 180, clientY: 100 })
+    expect(svg.querySelectorAll('line')).toHaveLength(0)
+    expect(desfazer().disabled).toBe(true)
+  })
+
+  test.each([
+    { allowTools: ['line'], opcoes: ['Linha'] },
+    { allowTools: ['select', 'ellipse'], opcoes: ['Bola', 'Coração', 'Nuvem'] },
+  ])('Formas respeita a curadoria da aula ($allowTools)', async ({ allowTools, opcoes }) => {
+    render(
+      <PintaLesson
+        initialAsset={desenho()}
+        presentation={creatorPedagogicalPresentation('pinta', 'faisca')}
+        allowTools={allowTools}
+      />,
+    )
+    const formas = await screen.findByRole('group', { name: COPY.faisca.shapes })
+    const botoes = within(formas).getAllByRole('button')
+    expect(botoes.map((botao) => botao.getAttribute('aria-label'))).toEqual(opcoes)
+    if (allowTools.includes('line')) expect(botoes[0]?.getAttribute('aria-pressed')).toBe('true')
+  })
+
   test('Levar muda a posição por toque e um desfazer devolve a figura', async () => {
     await abrir()
     fireEvent.click(instrumento('Formas'))

@@ -269,6 +269,8 @@ interface StagePointer {
   pointerType?: string
 }
 
+type StagePointerEnd = { pointerId: number; type?: undefined } | (StagePointer & { type: string })
+
 /** Um laço mais fino que isto, em px de TELA, é toque parado (limpa), não laço. */
 const MARQUEE_MIN_SCREEN_PX = 3
 
@@ -484,9 +486,7 @@ export function VectorStage({
   // O solto no `document` (para o gesto acabar mesmo FORA do palco) e a versão mais
   // recente do `endGesture`: o listener nasce num render, e o laço/a prévia mudam depois.
   const dragCleanupRef = useRef<(() => void) | null>(null)
-  const endGestureRef = useRef<(event?: { pointerId: number; type?: string }) => void>(
-    () => undefined,
-  )
+  const endGestureRef = useRef<(event?: StagePointerEnd) => void>(() => undefined)
   // A versão mais recente do movimento, para o `document` alimentar o gesto quando
   // o capture do ponteiro não existe (mesmo motivo do `endGestureRef`).
   const pointerMoveRef = useRef<(event: StagePointer) => void>(() => undefined)
@@ -531,6 +531,12 @@ export function VectorStage({
   useLayoutEffect(() => {
     if (gestureRef.current) endGestureRef.current()
   }, [zoom])
+
+  useLayoutEffect(() => {
+    const gesture = gestureRef.current
+    if (tool !== 'line' && gesture?.kind === 'draw' && gesture.shape?.type === 'line')
+      endGestureRef.current()
+  }, [tool])
 
   useLayoutEffect(() => {
     if (!gradientAdjustShapeId && gestureRef.current?.kind === 'gradient') endGestureRef.current()
@@ -730,7 +736,7 @@ export function VectorStage({
             if (svgRef.current?.contains(event.target as Node | null)) return
             pointerMoveRef.current(event)
           },
-      onEnd: (event) => endGestureRef.current({ pointerId: event.pointerId, type: event.type }),
+      onEnd: (event) => endGestureRef.current(event),
     })
   }
 
@@ -1736,10 +1742,18 @@ export function VectorStage({
     }
   }
 
-  function endGesture(event?: { pointerId: number; type?: string }): void {
+  function endGesture(event?: StagePointerEnd): void {
     const gesture = gestureRef.current
     if (!gesture) return
     if (event && event.pointerId !== gesture.pointerId) return
+    // Em gestos rápidos, o ponto do solto pode vir depois do último movimento recebido.
+    if (
+      gesture.kind === 'draw' &&
+      gesture.shape?.type === 'line' &&
+      tool === 'line' &&
+      event?.type === 'pointerup'
+    )
+      handlePointerMove(event)
     gestureRef.current = null
     dragCleanupRef.current?.()
     dragCleanupRef.current = null
@@ -1812,6 +1826,8 @@ export function VectorStage({
       const shape = gesture.shape
       setPreview(null)
       if (!shape) return
+      // Cancelamento do navegador e perda de captura descartam a prévia da linha.
+      if (shape.type === 'line' && (event?.type !== 'pointerup' || tool !== 'line')) return
       // Toque sem arrasto em ferramenta de forma: nada a criar (pincel pode). A régua
       // é a distância que a MÃO andou, em px de tela (ver `DRAW_MIN_SCREEN_PX`).
       if (shape.type !== 'path' && drawDragDistance(gesture) < DRAW_MIN_SCREEN_PX) return

@@ -99,6 +99,7 @@ export const FAISCA_TOOLS: readonly FaiscaToolInfo[] = [
 /** O instrumento que corresponde a uma ferramenta do escopo (atalho de teclado, inserir). */
 export function faiscaToolFor(tool: VectorTool, current: FaiscaTool): FaiscaTool | null {
   if (tool === 'brush') return 'lapis'
+  if (tool === 'line' && current === 'formas') return 'formas'
   if (tool === 'fill') return 'balde'
   if (tool === 'eraser') return 'apagar'
   if (tool === 'select') return current === 'formas' || current === 'pecas' ? current : 'mexer'
@@ -354,6 +355,7 @@ export function formaLiberada(forma: FaiscaForma, liberada: (toolId: string) => 
  * `brush`, `line`, `fill`, `eraser`, `select`, `picker`, `pan`). Os que dependem de outras:
  * - Formas: alguma ferramenta de forma; na Faísca e no Explorador a forma entra pronta e o trilho
  *   vai para o Mexer/Escolher, então pede também o `select`;
+ * - Linha da Faísca: fica em Formas e só precisa do `line`.
  * - Peças (Faísca): entram prontas e se mexem pelo Mexer (`select`).
  * Instrumento não liberado SOME do trilho (decisão de 17/12/2026: nada de cadeado na aula).
  */
@@ -363,6 +365,7 @@ export function instrumentoLiberado(
   liberada: (toolId: string) => boolean,
 ): boolean {
   if (info.id === 'formas') {
+    if (band === 'faisca' && liberada('line')) return true
     const algumaForma = FERRAMENTAS_DE_FORMA.some((id) => liberada(id))
     const pronta = band === 'faisca' || band === 'explorador'
     return algumaForma && (!pronta || liberada('select'))
