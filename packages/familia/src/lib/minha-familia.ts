@@ -80,6 +80,11 @@ export interface VisaoGeral {
   adultos: Read<readonly AdultoDaCasa[]> | null
   /** O tempo livre do Arquipélago vale para a família toda (só o plano de antes, como antes). */
   arquipelago: boolean
+  /**
+   * O Multiplayer aberto para as famílias (`MULTIPLAYER_FAMILY_CONTROLS=on`): mostra "Convidados
+   * para jogar". Ausente = desligado.
+   */
+  multiplayer?: boolean
   /** A aula do link que trouxe o responsável (`?aluno=`): segue até a página da criança. */
   aluno?: string
 }
