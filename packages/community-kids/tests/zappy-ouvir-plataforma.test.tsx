@@ -268,6 +268,20 @@ test('contingência lê a fila inteira em português, e a próxima tentativa vol
   }
 })
 
+test('a saudação mantém a leitura inteira quando um trecho não cabe na rota', async () => {
+  const fetchMock = espiarRota()
+  const trecho = 'a'.repeat(301)
+  try {
+    montar({ textos: ['Olá, Lia!', trecho], saudacao: { saudacao: 'Olá', nome: 'Lia' } })
+    fireEvent.click(await screen.findByRole('button', { name: 'Ouvir' }))
+    await waitFor(() => expect(sintese.falas.join(' ')).toBe(`Olá, Lia! ${trecho}`))
+    expect(pedidos).toEqual([])
+    expect(audio.falas()).toEqual([])
+  } finally {
+    fetchMock.mockRestore()
+  }
+})
+
 test('cancelar durante a espera não dispara a contingência e o suporte continua sem narração', async () => {
   const fetchMock = espiarRota()
   try {
