@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Ofertas, pressão e proteção dos dados\n\nReconhecer custos ocultos, pressão comercial e pedidos de dados e comparar ofertas em simulação.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a14-p01"
+      "plannedVideo": "Título: Ofertas, pressão e proteção dos dados\n\nCalcular o custo mínimo de uma oferta com assinatura obrigatória, reconhecer o pedido de código como golpe e procurar a instituição pelo canal oficial, inclusive se o código já foi enviado.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a14-p01"
     },
     {
       "key": "ponte-1",
@@ -18,7 +18,7 @@
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Como pensar e conferir suas respostas\n\nIdentificar o que se pede, selecionar dados, verificar alternativas e planejar a revisão da prova.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a14-p02"
+      "plannedVideo": "Título: Como pensar e conferir suas respostas\n\nIdentificar a unidade da resposta, calcular a taxa composta por período pelo fator, evitar os enganos da taxa acumulada e da divisão simples e conferir reconstruindo o saldo.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a14-p02"
     },
     {
       "key": "ponte-2",
@@ -99,7 +99,7 @@
     {
       "key": "parte-1",
       "title": "Ofertas, pressão e proteção dos dados",
-      "objective": "Reconhecer custos ocultos, pressão comercial e pedidos de dados e comparar ofertas em simulação.",
+      "objective": "Calcular o custo mínimo de uma oferta com assinatura obrigatória, reconhecer o pedido de código como golpe e procurar a instituição pelo canal oficial, inclusive se o código já foi enviado.",
       "intent": "explanation",
       "blockKeys": ["video-1", "ponte-1"],
       "workspaceKey": null,
@@ -113,7 +113,7 @@
     {
       "key": "parte-2",
       "title": "Como pensar e conferir suas respostas",
-      "objective": "Identificar o que se pede, selecionar dados, verificar alternativas e planejar a revisão da prova.",
+      "objective": "Identificar a unidade da resposta, calcular a taxa composta por período pelo fator, evitar os enganos da taxa acumulada e da divisão simples e conferir reconstruindo o saldo.",
       "intent": "explanation",
       "blockKeys": ["video-2", "ponte-2"],
       "workspaceKey": null,

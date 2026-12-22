@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Ganhar reais e ganhar poder de compra\n\nCalcular resultado bruto, líquido e real em um modelo explícito e reconhecer suas hipóteses.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a13-p01"
+      "plannedVideo": "Título: Ganhar reais e ganhar poder de compra\n\nDistinguir saldo bruto, líquido e real, reconhecer o imposto de renda sobre o rendimento e calcular o ganho real dividindo os fatores, com a diferença de taxas como aproximação.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a13-p01"
     },
     {
       "key": "ponte-1",
@@ -18,7 +18,7 @@
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Comparar valores em datas diferentes\n\nOrganizar fluxos em linha do tempo e aplicar uma regra consistente para comparar datas.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a13-p02"
+      "plannedVideo": "Título: Comparar valores em datas diferentes\n\nLevar valores de datas diferentes a uma data comum com uma taxa de comparação, multiplicando para avançar e dividindo para voltar, e comparar propostas pelo valor presente.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a13-p02"
     },
     {
       "key": "ponte-2",
@@ -99,7 +99,7 @@
     {
       "key": "parte-1",
       "title": "Ganhar reais e ganhar poder de compra",
-      "objective": "Calcular resultado bruto, líquido e real em um modelo explícito e reconhecer suas hipóteses.",
+      "objective": "Distinguir saldo bruto, líquido e real, reconhecer o imposto de renda sobre o rendimento e calcular o ganho real dividindo os fatores, com a diferença de taxas como aproximação.",
       "intent": "explanation",
       "blockKeys": ["video-1", "ponte-1"],
       "workspaceKey": null,
@@ -113,7 +113,7 @@
     {
       "key": "parte-2",
       "title": "Comparar valores em datas diferentes",
-      "objective": "Organizar fluxos em linha do tempo e aplicar uma regra consistente para comparar datas.",
+      "objective": "Levar valores de datas diferentes a uma data comum com uma taxa de comparação, multiplicando para avançar e dividindo para voltar, e comparar propostas pelo valor presente.",
       "intent": "explanation",
       "blockKeys": ["video-2", "ponte-2"],
       "workspaceKey": null,

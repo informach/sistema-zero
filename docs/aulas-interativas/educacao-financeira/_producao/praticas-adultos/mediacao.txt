@@ -1,5 +1,5 @@
 # Em cada linha: convite à família | evidência para o educador
-Peça ao jovem que conte quem recebe e quem paga em cada etapa da troca.|Observe se o estudante distingue saldo, meio de pagamento e instituição no caso novo.
+Peça ao jovem que conte quem recebe e quem paga em cada etapa da troca.|Observe se o estudante distingue saldo, limite e meio de pagamento no caso novo.
 Peça que ele mostre qual gasto precisa vir primeiro e onde anotaria a sobra.|Peça um registro em que seja possível separar prioridade escolhida de operação calculada.
 Use rótulos fictícios e pergunte como comparar quantidades do mesmo tamanho.|Verifique se a justificativa usa uma unidade comum e se a meta considera semanas inteiras.
 Pergunte de qual etiqueta sai o valor usado para calcular cada mudança.|Peça que o estudante identifique explicitamente a base em cada linha antes de calcular.

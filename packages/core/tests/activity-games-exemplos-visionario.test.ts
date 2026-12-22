@@ -231,3 +231,29 @@ test('O retorno do laboratório do Visionário fala o dinheiro na escala dele', 
   expect(texto).toContain('R$ 200')
   expect(texto).not.toContain('R$ 20,')
 })
+
+// Achado na auditoria do básico do Realizador (22/12/2026): nestes laboratórios do básico, a previsão ou a
+// lâmpada da justificativa dizia, antes da montagem, o valor que a montagem ou a justificativa pede.
+test('Os laboratórios 18.2, 26.2, 40.2, 45.2, 46.2 e 47.1 não dizem o valor da montagem antes da hora', () => {
+  const antes = (g: number, r: number) => {
+    const rodada = visionarioGames[g - 1]?.rounds[r - 1] as Round & { cue?: string }
+    return [rodada.q, rodada.goal, rodada.h, rodada.cue ?? '', ...(rodada.forecast ?? [])].join(
+      ' | ',
+    )
+  }
+  const proibidos: [number, number, RegExp][] = [
+    [18, 2, /8,8%|110%|1,10|Subtraia/],
+    [26, 2, /R\$ 2\.205/],
+    [40, 2, /R\$ 50(?![\d.])|R\$ 10 a menos|R\$ 150(?![\d.])/],
+    [45, 2, /R\$ 1\.080|8%[^.]*renda/],
+    [46, 2, /última carência|4 meses/],
+    [47, 1, /R\$ 80(?![\d.])|R\$ 60 por 0,75|dois pacotes custam/],
+  ]
+  for (const [g, r, padrao] of proibidos) expect(`${g}.${r} ${antes(g, r)}`).not.toMatch(padrao)
+  // A previsão guardada no gabarito continua entre as opções que a tela mostra.
+  for (const [g, r] of proibidos) {
+    const forecast = visionarioGames[g - 1]?.rounds[r - 1]?.forecast
+    const prediction = (basicAnswers[g - 1]?.rounds[r - 1] as { prediction?: string }).prediction
+    if (forecast) expect(forecast.slice(1)).toContain(prediction as string)
+  }
+})

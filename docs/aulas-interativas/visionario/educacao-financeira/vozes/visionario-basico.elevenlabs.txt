@@ -926,15 +926,15 @@
 
 [warm, curious voice] Saldo bruto · R$ 2.128
 
-[warm, curious voice] Em um período com CDI de 8%, qual taxa corresponde a 110% da referência no modelo proporcional?
+[warm, curious voice] Com CDI de 8% no período, um CDB a 100% do CDI renderia mais ou menos que R$ 176 sobre R$ 2.000?
 
-[warm, curious voice] 8,8%
+[warm, curious voice] Mais
 
-[warm, curious voice] 18%
+[warm, curious voice] Menos
 
 [warm, curious voice] 110% de uma taxa de 8% dão 8,8% no modelo.
 
-[warm, curious voice] Subtraia 8% de 8,8%. Na prática, confira a regra de capitalização do contrato.
+[warm, curious voice] Ponto percentual mede a distância entre duas taxas. Ponha a taxa do contrato ao lado da do CDI.
 
 [warm, curious voice] O CDI é uma terceira cesta de consumo.
 
@@ -1340,11 +1340,11 @@
 
 [warm, curious voice] Prazo · 2 meses   /   Taxa · 5% ao mês
 
-[warm, curious voice] Em dois meses a 5% compostos, quanto valerão R$ 2.000?
+[warm, curious voice] A 5% ao mês compostos, o valor equivalente a R$ 2.000 no mês 2 fica acima ou abaixo de R$ 2.200?
 
-[warm, curious voice] R$ 2.205
+[warm, curious voice] Acima
 
-[warm, curious voice] R$ 2.200
+[warm, curious voice] Abaixo
 
 [warm, curious voice] O valor equivalente é R$ 2.205 no mês 2.
 
@@ -2098,15 +2098,15 @@
 
 [warm, curious voice] Resultado líquido · -R$ 160
 
-[warm, curious voice] Uma cota caiu R$ 20. Cinco cotas pagaram R$ 50 cada. Antes dos custos, quanto sobra após descontar a queda das cinco?
+[warm, curious voice] Uma cota caiu R$ 20. Cinco cotas pagaram R$ 40 cada. Antes dos custos, quanto sobra após descontar a queda das cinco?
 
-[warm, curious voice] R$ 150
+[warm, curious voice] R$ 100
 
-[warm, curious voice] R$ 230
+[warm, curious voice] R$ 180
 
 [warm, curious voice] As cinco cotas pagaram R$ 250 ao todo. A venda perdeu R$ 100 e os custos somaram R$ 60.
 
-[warm, curious voice] Com R$ 10 a menos por cota, quanto muda o total das cinco cotas? Refaça o ganho líquido.
+[warm, curious voice] A distribuição menor se repete em todas as cotas do pedido. Refaça o total recebido e o ganho.
 
 [warm, curious voice] O lucro líquido foi R$ 7.
 
@@ -2322,7 +2322,7 @@
 
 [warm, curious voice] O gasto com alimentos subiu R$ 120 e o transporte caiu R$ 40.
 
-[warm, curious voice] O custo sobe de R$ 1.000 para R$ 1.080. A renda precisa acompanhar essa variação.
+[warm, curious voice] Calcule quanto a cesta inteira variou. A renda precisa subir na mesma proporção.
 
 [warm, curious voice] A média simples dos percentuais dá a variação da cesta.
 
@@ -2362,11 +2362,11 @@
 
 [warm, curious voice] Crédito · fim do mês 1
 
-[warm, curious voice] O uso é no fim do mês 5. Se o crédito levar mais um mês, qual a última carência possível?
+[warm, curious voice] O uso é no fim do mês 5, e o crédito chega um mês depois da carência. Uma carência de 5 meses dá tempo?
 
-[warm, curious voice] 5 meses
+[warm, curious voice] Dá tempo
 
-[warm, curious voice] 4 meses
+[warm, curious voice] Não dá tempo
 
 [warm, curious voice] O crédito ocorre no fim do mês 5.
 
@@ -2396,7 +2396,7 @@
 
 [warm, curious voice] A traz 750 g por R$ 60. B traz 1 kg por R$ 75. Os dois pedidos atendem à meta de 1.500 g.
 
-[warm, curious voice] Divida R$ 60 por 0,75 kg. A custa mais por kg, mas dois pacotes custam menos que dois B.
+[warm, curious voice] Um pacote de A tem três quartos de quilo. Que preço teria um quilo inteiro de A?
 
 [warm, curious voice] Peso útil por pacote · A 675 g  /  B 800 g
 
@@ -3018,6 +3018,8 @@
 
 [warm, curious voice] Ajuste o percentual do CDI para gerar R$ 176 de juros.
 
+[warm, curious voice] Subtraia 8% de 8,8%. Na prática, confira a regra de capitalização do contrato.
+
 [warm, curious voice] Qual é a diferença em pontos percentuais para o CDI?
 
 [warm, curious voice] 10 pontos.
@@ -3026,7 +3028,7 @@
 
 [warm, curious voice] 8 pontos.
 
-[warm, curious voice] O multiplicador é 1,10. Multiplique a referência de 8% por ele.
+[warm, curious voice] A 100% do CDI, o modelo rende R$ 160. Para chegar a R$ 176, o percentual precisa passar de 100%.
 
 [warm, curious voice] O jornal compara IPCA e IGP-M no mesmo ano. Os índices usam cestas e métodos distintos e mostram variações diferentes.
 
@@ -3638,7 +3640,7 @@
 
 [warm, curious voice] Se cada cota distribuísse R$ 10 a menos, quanto sobraria de ganho líquido no pedido?
 
-[warm, curious voice] A queda totalizou R$ 100. Os pagamentos somaram R$ 250.
+[warm, curious voice] A queda totalizou R$ 100. Os pagamentos somaram R$ 200.
 
 [warm, curious voice] Uma cota custou R$ 80 e foi vendida por R$ 75. Houve R$ 7 distribuídos e R$ 1 de custos.
 
@@ -3772,6 +3774,8 @@
 
 [warm, curious voice] Descubra qual peso dos alimentos deixa a alta da cesta em 8%.
 
+[warm, curious voice] O custo sobe de R$ 1.000 para R$ 1.080. A renda precisa acompanhar essa variação.
+
 [warm, curious voice] Que aumento de renda preservaria o poder de compra dessa cesta?
 
 [warm, curious voice] 8%.
@@ -3819,6 +3823,8 @@
 [warm, curious voice] Para a semana de provas, as castanhas A têm 750 g por R$ 60 e as B, 1 kg por R$ 75. Sem frete nem perdas.
 
 [warm, curious voice] Em cada oferta, use o mínimo de pacotes inteiros para obter 1.500 g.
+
+[warm, curious voice] Divida R$ 60 por 0,75 kg. A custa mais por kg, mas dois pacotes custam menos que dois B.
 
 [warm, curious voice] Quanto custa 1 kg na oferta A, sem frete nem perdas?
 

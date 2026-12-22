@@ -509,8 +509,8 @@
         "reason": 1,
         "explanation": "Montagem conferida.",
         "lesson": "Subtraia 8% de 8,8%. Na prática, confira a regra de capitalização do contrato.",
-        "prediction": "8,8%",
-        "detail": "O multiplicador é 1,10. Multiplique a referência de 8% por ele."
+        "prediction": "Menos",
+        "detail": "A 100% do CDI, o modelo rende R$ 160. Para chegar a R$ 176, o percentual precisa passar de 100%."
       },
       {
         "mechanic": "fin_visionario",
@@ -741,7 +741,7 @@
         "reason": 2,
         "explanation": "Montagem conferida.",
         "lesson": "Converta para a mesma data antes de subtrair os dois valores.",
-        "prediction": "R$ 2.205",
+        "prediction": "Acima",
         "detail": "Os juros do segundo mês incidem sobre R$ 2.100."
       },
       {
@@ -1147,8 +1147,8 @@
         "reason": 0,
         "explanation": "Montagem conferida.",
         "lesson": "A diferença de R$ 10 se repete cinco vezes. O ganho de R$ 90 cai para R$ 40.",
-        "prediction": "R$ 150",
-        "detail": "A queda totalizou R$ 100. Os pagamentos somaram R$ 250."
+        "prediction": "R$ 100",
+        "detail": "A queda totalizou R$ 100. Os pagamentos somaram R$ 200."
       },
       {
         "mechanic": "fin_visionario",
@@ -1321,7 +1321,7 @@
         "reason": 0,
         "explanation": "Montagem conferida.",
         "lesson": "Confira a ordem dos eventos dentro do mês.",
-        "prediction": "4 meses",
+        "prediction": "Não dá tempo",
         "detail": "O mês de espera para o crédito também conta no prazo."
       },
       {

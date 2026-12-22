@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Quem recebe o empréstimo?\n\nDistinguir títulos de bancos, cooperativas e empresas e separar dívida de participação societária.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a11-p01"
+      "plannedVideo": "Título: Quem recebe o empréstimo?\n\nSeguir o dinheiro até o emissor de cada título, separar o distribuidor do emissor e o credor do sócio e calcular a exposição da carteira a um emissor.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a11-p01"
     },
     {
       "key": "ponte-1",
@@ -18,7 +18,7 @@
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Proteção tem cobertura e limite\n\nReconhecer o papel e os limites de garantias sem concluir risco zero.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a11-p02"
+      "plannedVideo": "Título: Proteção tem cobertura e limite\n\nReconhecer o que o FGC cobre e o que fica fora, aplicar o limite por titular e conglomerado somando os valores do mesmo grupo e reconhecer o teto total por pessoa.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a11-p02"
     },
     {
       "key": "ponte-2",
@@ -99,7 +99,7 @@
     {
       "key": "parte-1",
       "title": "Quem recebe o empréstimo?",
-      "objective": "Distinguir títulos de bancos, cooperativas e empresas e separar dívida de participação societária.",
+      "objective": "Seguir o dinheiro até o emissor de cada título, separar o distribuidor do emissor e o credor do sócio e calcular a exposição da carteira a um emissor.",
       "intent": "explanation",
       "blockKeys": ["video-1", "ponte-1"],
       "workspaceKey": null,
@@ -113,7 +113,7 @@
     {
       "key": "parte-2",
       "title": "Proteção tem cobertura e limite",
-      "objective": "Reconhecer o papel e os limites de garantias sem concluir risco zero.",
+      "objective": "Reconhecer o que o FGC cobre e o que fica fora, aplicar o limite por titular e conglomerado somando os valores do mesmo grupo e reconhecer o teto total por pessoa.",
       "intent": "explanation",
       "blockKeys": ["video-2", "ponte-2"],
       "workspaceKey": null,

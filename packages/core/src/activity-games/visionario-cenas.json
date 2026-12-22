@@ -2321,11 +2321,11 @@
         "ask": "Qual é a diferença em pontos percentuais para o CDI?",
         "proof": ["10 pontos.", "0,8 ponto.", "8 pontos."],
         "evidence": "110% de uma taxa de 8% dão 8,8% no modelo.",
-        "cue": "Subtraia 8% de 8,8%. Na prática, confira a regra de capitalização do contrato.",
+        "cue": "Ponto percentual mede a distância entre duas taxas. Ponha a taxa do contrato ao lado da do CDI.",
         "forecast": [
-          "Em um período com CDI de 8%, qual taxa corresponde a 110% da referência no modelo proporcional?",
-          "8,8%",
-          "18%"
+          "Com CDI de 8% no período, um CDB a 100% do CDI renderia mais ou menos que R$ 176 sobre R$ 2.000?",
+          "Mais",
+          "Menos"
         ],
         "speech": ["Percentual do CDI. 80%.", "Taxa do contrato · 6,4%", "Saldo bruto · R$ 2.128"]
       },
@@ -3406,9 +3406,9 @@
         "evidence": "O valor equivalente é R$ 2.205 no mês 2.",
         "cue": "Converta para a mesma data antes de subtrair os dois valores.",
         "forecast": [
-          "Em dois meses a 5% compostos, quanto valerão R$ 2.000?",
-          "R$ 2.205",
-          "R$ 2.200"
+          "A 5% ao mês compostos, o valor equivalente a R$ 2.000 no mês 2 fica acima ou abaixo de R$ 2.200?",
+          "Acima",
+          "Abaixo"
         ],
         "speech": [
           "Proposta futura. R$ 1.900.",
@@ -5235,11 +5235,11 @@
         "ask": "Se cada cota distribuísse R$ 10 a menos, quanto sobraria de ganho líquido no pedido?",
         "proof": ["R$ 40.", "R$ 80.", "R$ 50."],
         "evidence": "As cinco cotas pagaram R$ 250 ao todo. A venda perdeu R$ 100 e os custos somaram R$ 60.",
-        "cue": "Com R$ 10 a menos por cota, quanto muda o total das cinco cotas? Refaça o ganho líquido.",
+        "cue": "A distribuição menor se repete em todas as cotas do pedido. Refaça o total recebido e o ganho.",
         "forecast": [
-          "Uma cota caiu R$ 20. Cinco cotas pagaram R$ 50 cada. Antes dos custos, quanto sobra após descontar a queda das cinco?",
-          "R$ 150",
-          "R$ 230"
+          "Uma cota caiu R$ 20. Cinco cotas pagaram R$ 40 cada. Antes dos custos, quanto sobra após descontar a queda das cinco?",
+          "R$ 100",
+          "R$ 180"
         ],
         "speech": [
           "Distribuição por cota. R$ 0.",
@@ -5932,7 +5932,7 @@
         "ask": "Que aumento de renda preservaria o poder de compra dessa cesta?",
         "proof": ["20%.", "8%.", "10%."],
         "evidence": "O gasto com alimentos subiu R$ 120 e o transporte caiu R$ 40.",
-        "cue": "O custo sobe de R$ 1.000 para R$ 1.080. A renda precisa acompanhar essa variação.",
+        "cue": "Calcule quanto a cesta inteira variou. A renda precisa subir na mesma proporção.",
         "forecast": [
           "Com comida subindo 20% e transporte caindo 10%, qual a variação da cesta se os pesos forem iguais?",
           "Alta de 5%",
@@ -6052,9 +6052,9 @@
         "evidence": "O crédito ocorre no fim do mês 5.",
         "cue": "Confira a ordem dos eventos dentro do mês.",
         "forecast": [
-          "O uso é no fim do mês 5. Se o crédito levar mais um mês, qual a última carência possível?",
-          "5 meses",
-          "4 meses"
+          "O uso é no fim do mês 5, e o crédito chega um mês depois da carência. Uma carência de 5 meses dá tempo?",
+          "Dá tempo",
+          "Não dá tempo"
         ],
         "speech": ["Carência em meses. 0.", "Crédito · fim do mês 1", "Antes da data"]
       },
@@ -6144,7 +6144,7 @@
         "ask": "Quanto custa 1 kg na oferta A, sem frete nem perdas?",
         "proof": ["R$ 45.", "R$ 80.", "R$ 60."],
         "evidence": "A traz 750 g por R$ 60. B traz 1 kg por R$ 75. Os dois pedidos atendem à meta de 1.500 g.",
-        "cue": "Divida R$ 60 por 0,75 kg. A custa mais por kg, mas dois pacotes custam menos que dois B.",
+        "cue": "Um pacote de A tem três quartos de quilo. Que preço teria um quilo inteiro de A?",
         "speech": [
           "Pacotes A. 0.",
           "Pacotes B. 0.",

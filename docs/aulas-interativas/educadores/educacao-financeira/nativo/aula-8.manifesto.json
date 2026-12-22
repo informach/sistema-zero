@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Guardar, investir e ter um objetivo\n\nDistinguir aportes, rendimento e risco e relacionar objetivo, prazo e recurso disponível.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a08-p01"
+      "plannedVideo": "Título: Rendimento ou dinheiro novo?\n\nSeparar, num extrato, o resultado da aplicação dos aportes e saques da própria pessoa e calcular a taxa líquida sobre o dinheiro que estava aplicado.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a08-p01"
     },
     {
       "key": "ponte-1",
@@ -18,7 +18,7 @@
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Risco, retorno, prazo e liquidez\n\nDistinguir riscos de crédito, mercado e liquidez e comparar opções segundo uma finalidade.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a08-p02"
+      "plannedVideo": "Título: Risco, retorno, prazo e liquidez\n\nDistinguir risco de crédito, de mercado e de liquidez e escolher, para uma conta com data marcada, a opção que chega a tempo antes de olhar o rendimento.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a08-p02"
     },
     {
       "key": "ponte-2",
@@ -98,8 +98,8 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Guardar, investir e ter um objetivo",
-      "objective": "Distinguir aportes, rendimento e risco e relacionar objetivo, prazo e recurso disponível.",
+      "title": "Rendimento ou dinheiro novo?",
+      "objective": "Separar, num extrato, o resultado da aplicação dos aportes e saques da própria pessoa e calcular a taxa líquida sobre o dinheiro que estava aplicado.",
       "intent": "explanation",
       "blockKeys": ["video-1", "ponte-1"],
       "workspaceKey": null,
@@ -113,7 +113,7 @@
     {
       "key": "parte-2",
       "title": "Risco, retorno, prazo e liquidez",
-      "objective": "Distinguir riscos de crédito, mercado e liquidez e comparar opções segundo uma finalidade.",
+      "objective": "Distinguir risco de crédito, de mercado e de liquidez e escolher, para uma conta com data marcada, a opção que chega a tempo antes de olhar o rendimento.",
       "intent": "explanation",
       "blockKeys": ["video-2", "ponte-2"],
       "workspaceKey": null,

@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Poupar é uma ação; poupança é um produto\n\nDistinguir o hábito de poupar da aplicação poupança e compreender sua regra de remuneração.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a10-p01"
+      "plannedVideo": "Título: Poupar é uma ação; poupança é um produto\n\nDistinguir poupar de poupança, aplicar a regra da poupança ligada à Selic e localizar o aniversário de cada depósito antes de somar rendimentos.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a10-p01"
     },
     {
       "key": "ponte-1",
@@ -18,7 +18,7 @@
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Os títulos do Tesouro e seus objetivos\n\nRelacionar emissão pública, regra de rendimento e fluxo de pagamentos dos principais títulos.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a10-p02"
+      "plannedVideo": "Título: Os títulos do Tesouro e seus objetivos\n\nReconhecer o Tesouro Nacional como emissor dos títulos públicos, o preço do dia na venda antes do vencimento e o calendário do Educa mais e do Renda mais, e distinguir a soma das parcelas do valor no tempo.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a10-p02"
     },
     {
       "key": "ponte-2",
@@ -99,7 +99,7 @@
     {
       "key": "parte-1",
       "title": "Poupar é uma ação; poupança é um produto",
-      "objective": "Distinguir o hábito de poupar da aplicação poupança e compreender sua regra de remuneração.",
+      "objective": "Distinguir poupar de poupança, aplicar a regra da poupança ligada à Selic e localizar o aniversário de cada depósito antes de somar rendimentos.",
       "intent": "explanation",
       "blockKeys": ["video-1", "ponte-1"],
       "workspaceKey": null,
@@ -113,7 +113,7 @@
     {
       "key": "parte-2",
       "title": "Os títulos do Tesouro e seus objetivos",
-      "objective": "Relacionar emissão pública, regra de rendimento e fluxo de pagamentos dos principais títulos.",
+      "objective": "Reconhecer o Tesouro Nacional como emissor dos títulos públicos, o preço do dia na venda antes do vencimento e o calendário do Educa mais e do Renda mais, e distinguir a soma das parcelas do valor no tempo.",
       "intent": "explanation",
       "blockKeys": ["video-2", "ponte-2"],
       "workspaceKey": null,

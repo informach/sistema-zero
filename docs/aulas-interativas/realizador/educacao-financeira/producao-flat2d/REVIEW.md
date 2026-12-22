@@ -103,7 +103,9 @@ Os três níveis (básico, intermediário e avançado, 48 jogos com 3 rodadas ca
 
 **O que só o navegador confirma.** Os testes cobrem todo texto que sai das calculadoras; os desenhos montados só pelo player (o painel "Ver cálculo", os gráficos, a investigação da terceira rodada, os eixos) precisam ser vistos na tela, para confirmar que valores maiores, como "R$ 13.310" e "R$ 12.612,12", cabem no layout e que nenhum valor em reais escapou da escala. Os rótulos fixos de algumas calculadoras comuns ao Arquiteto ("Livro", "Venda de gibis") continuam iguais, e os enunciados do Realizador foram escritos para combinar com eles.
 
-**Observação para o Visionário.** A auditoria do básico achou, nos laboratórios 18.2, 26.2, 40.2, 45.2, 46.2 e 47.1 do Visionário, as mesmas previsões e lâmpadas que dizem o valor da montagem, corrigidas aqui no Realizador. O Visionário não foi mexido nesta revisão.
+**O mesmo defeito no Visionário.** A auditoria do básico achou, nos laboratórios 18.2, 26.2, 40.2, 45.2, 46.2 e 47.1 do Visionário, as mesmas previsões e lâmpadas que dizem o valor da montagem. Elas foram corrigidas no registro do Visionário (`jogos_laboratorios_textos_20261222.ts`), com teste próprio (ver o REVIEW do Visionário, seção 9).
+
+**Pais e educadores.** As formações de Educação financeira para pais (`realizador-responsaveis`) e para educadores (`realizador-educadores`) reaproveitam as 14 aulas do Realizador como fundação. Os manifestos das aulas 1 a 14 delas, o `modulos.md` e as entradas delas no `catalogo-nativo.json` foram regerados pelo gerador oficial (`regerar_pais_educadores.py`: `nativo.courses()` só para as duas formações e, depois, `praticas-adultos/gerar.ts`), com os títulos, objetivos e vídeos novos; as aulas 15 a 20, próprias de cada formação, não mudaram. A evidência da aula 1 para educadores (`praticas-adultos/mediacao.txt`) passou de "saldo, meio de pagamento e instituição" para "saldo, limite e meio de pagamento", como o vídeo novo.
 
 ## Aula por aula
 
