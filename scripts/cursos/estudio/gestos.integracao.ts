@@ -54,7 +54,11 @@ test('O cotovelo e o punho levantados ficam fora dos cachos dos dois lados', () 
     }
   }
 })
-for (const e of catalog().filter((e) => e.curso === 'computacao-faisca' && e.c.aula === 1)) {
+for (const e of catalog().filter(
+  (e) =>
+    e.curso === 'computacao-faisca' &&
+    (e.c.aula === 1 || e.c.clipe === 'computacao-faisca-a09-p02'),
+)) {
   const folder = paths(e, false).folder
   test.skipIf(!folder)(e.id + ' · mãos ao alto na área do quadro, inclusive nas transições', () => {
     const spec = JSON.parse(read(e.file))

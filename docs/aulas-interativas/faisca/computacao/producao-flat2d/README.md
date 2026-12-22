@@ -35,7 +35,7 @@ Regras de cena que valem para todos os clipes: quadro 1920 × 1080 a 30 FPS, ár
 | Id | Quem | Clipes | No acervo | Figurino |
 | --- | --- | --- | --- | --- |
 | `helena` | Professora, voz de todos os clipes | 18 | Sim, [prototipos/helena.svg](../../../../../art/aulas/flat-2d/prototipos/helena.svg), importada no EdiSVG | Figurino de professora do acervo, definido em `art/aulas/flat-2d` (chave `helena`). Igual em todo o curso. |
-| `debinha-crianca` | Debinha, 5–6 anos; fala em a06-p01 e a07-p01 | a01-p01, a03-p01, a05-p01, a06-p01, a07-p01, a08-p01, a09-p01, a09-p02 | Sim, [prototipos/debinha-crianca.svg](../../../../../art/aulas/flat-2d/prototipos/debinha-crianca.svg) | Vestido rosa com legging. **Falta desenhar:** pijama (a07-p01, hora de dormir). |
+| `debinha-crianca` | Debinha, 5–6 anos; fala em a06-p01, a07-p01 e a09-p02 | a01-p01, a03-p01, a05-p01, a06-p01, a07-p01, a08-p01, a09-p02 | Sim, [prototipos/debinha-crianca.svg](../../../../../art/aulas/flat-2d/prototipos/debinha-crianca.svg) | Vestido rosa com legging. **Falta desenhar:** pijama (a07-p01, hora de dormir). |
 | `dede-crianca` | Dedé, 5–6 anos; fala em a03-p02, a08-p02 e a09-p01 | a01-p02, a03-p02, a06-p02, a07-p02, a08-p02, a09-p01 | Sim, [prototipos/dede-crianca.svg](../../../../../art/aulas/flat-2d/prototipos/dede-crianca.svg) | Camiseta azul-marinho com estrela, calça escura e tênis vermelho. **Falta desenhar:** bermuda e boné para o piquenique (a06-p02). |
 | `zappy` | Zappy, vaga-lume, arte oficial | a01-p01, a01-p02, a02-p02, a03-p01, a04-p02, a05-p01, a06-p02, a07-p02, a08-p01, a09-p02 | Sim, [prototipos/zappy.svg](../../../../../art/aulas/flat-2d/prototipos/zappy.svg) | Sem figurino. Poses oficiais. O Estúdio de aulas move a boca e as asas quando ele fala; o voo pede edição no EdiSVG. |
 
@@ -62,8 +62,8 @@ O acervo já tem, nos três personagens: mão em repouso, mão de apresentar e m
 | `bracos-abertos`, `telhado` | Helena | a06-p02, sol e chuva | desenhar (braços abertos; mãos unidas sobre a cabeça) |
 | `apertar-no-ar` | Helena | a07, interruptor e botão no ar | desenhar indicador empurrando para a frente |
 | `joinha-cima`, `joinha-baixo` | Helena | a05-p02, previsão | desenhar as duas mãos de polegar |
-| `balancar-cabeca-nao` | Debinha | a09-p01, recusa | montar no rig: rotação curta da cabeça, três vezes |
-| `esticar` | Helena, Debinha | a09-p02, pausa | desenhar braços esticados acima, com dedos entrelaçados |
+| `mao-pare` | Dedé e Helena | a09-p01 e a09-p02 | O Dedé pode recusar. A Helena pede para parar diante do aviso. |
+| `maos-ao-alto` | Helena e Debinha | a09-p02, pausa | Conferir subida e descida dos braços, cabelo e pontas dos dedos. |
 
 Expressões (`neutra`, `curiosa`, `duvida`, `descoberta`, `atencao`, `satisfeita`): as peças existem (sobrancelhas, pálpebras, bocas); falta salvar cada combinação como predefinição no EdiSVG, para que a expressão não mude sozinha durante a fala.
 
@@ -83,8 +83,8 @@ Expressões (`neutra`, `curiosa`, `duvida`, `descoberta`, `atencao`, `satisfeita
 | `quarto-da-debinha` | a07-p01 | desenhar: quarto com cama, interruptor e lâmpada de teto, em dois estados (escuro e aceso) |
 | `sala-do-dede` | a07-p02 | ventilador sobre a mesa e fita na grade |
 | `mesa-de-desenho` | a08-p01 e a08-p02 | cenário `faisca-guarde-atelie` com tablet ou caixas |
-| `sala-de-brincar` | a09-p01 | desenhar: sala com porta ao fundo |
-| `sala-com-janela` | a09-p02 | desenhar: sala com mesa e janela grande |
+| `sala-de-brincar` | a09-p01 | Sala do Dedé com mesa, desenho da flor e pasta amarela. |
+| `sala-com-janela` | a09-p02 | Ateliê com tablet, janela e pipa ao longe. |
 
 ## Objetos e diagramas
 
@@ -99,12 +99,12 @@ Os objetos que também aparecem na atividade seguem a forma das figuras dela (`p
 | Condições | `sinal-de-pedestre`, `bonequinho-parado`, `bonequinho-andando`, `cabide`, `guarda-chuva-fechado`, `chapeu`, `sol`, `nuvem`, `gotas`, `gramado-com-arvore`, `casinha-com-telhado`, `toalha`, `cesta`, `quadro-do-combinado` | a06 |
 | Aparelhos | `interruptor`, `lampada-apagada`, `lampada-acesa`, `linha-de-ligacao`, `ursinho`, `cama`, `botao-ligar`, `botao-mais`, `ventilador`, `helices`, `fita` | a07 |
 | Guardar e marcar | peças `faisca-guarde-*` do Estúdio, incluindo tablet, álbum, flor, abelha, caixas, cartões, lua e estrela | a08 |
-| Convivência e segurança | `folha-desenho-debinha`, `folha-desenho-dede`, `balao-pergunta`, `pasta`, `primos-ao-longe`, `tablet`, `aviso-desenhado-camera`, `janela`, `mesa` | a09 |
+| Convivência e segurança | Peças `faisca-licenca-*` do Estúdio, incluindo folha, balão, avião, pasta, tablet, aviso e janela. | a09 |
 
 Cuidados de desenho que vêm da pedagogia:
 
 - O `tabuleiro-2x3` é vista superior desenhada para isso, com casinhas grandes e a abelha e a borboleta vistas de cima. As setas ficam sempre fora do tabuleiro, numa fila embaixo, como na atividade; nenhum trajeto da resposta é desenhado nos clipes da aula 4 e da aula 5.
 - O `sinal-de-pedestre` tem o bonequinho parado no quadro de cima e o andando no de baixo: a forma e a posição dizem o estado, não só a cor.
-- O `aviso-desenhado-camera` é inerte: uma câmera com ponto de interrogação, sem texto, sem campo e sem botão de enviar. Nada na cena tira foto.
+- A câmera em `faisca-licenca-aviso` é uma ilustração sem botão ou campo para enviar dados. O Zappy acompanha a pausa sem falar.
 - Guardar e reabrir a mesma flor. A abelha ocupa a segunda página. Mantenha as duas miniaturas na mesma escala durante a pergunta.
 - A lua e a estrela trocam de lado com as caixas. Na chamada final, mostrar ambas na ordem inicial e deixar a criança escolher livremente.

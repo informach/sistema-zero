@@ -3224,344 +3224,511 @@
     {
       "clipe": "computacao-faisca-a09-p01",
       "aula": 9,
-      "titulo": "O desenho da Debinha",
-      "duracaoEstimadaS": 55,
-      "elenco": ["helena", "debinha-crianca", "dede-crianca"],
+      "titulo": "O desenho do Dedé",
+      "duracaoEstimadaS": 62,
+      "elenco": ["helena", "dede-crianca"],
       "cenario": "sala-de-brincar",
-      "objetos": [
-        "folha-desenho-debinha",
-        "folha-desenho-dede",
-        "balao-pergunta",
-        "pasta",
-        "primos-ao-longe"
-      ],
+      "objetos": ["folha", "pergunta", "escolhas", "pasta", "aviao"],
       "planos": [
         {
-          "ancora": "A Debinha fez um desenho de que gostou muito,",
-          "plano": "conjunto"
+          "ancora": "Olha a flor azul que o Dedé desenhou!",
+          "plano": "conjunto",
+          "alvo": "folha"
         },
         {
-          "ancora": "quer mostrar para os primos.",
-          "plano": "conjunto"
+          "ancora": "essas pintinhas nas pétalas.",
+          "plano": "detalhe",
+          "alvo": "folha"
         },
         {
-          "ancora": "Mas o desenho não é dele, é da Debinha.",
+          "ancora": "Quero mostrar o desenho pra Debinha.",
+          "plano": "medio-da-professora",
+          "alvo": "folha"
+        },
+        {
+          "ancora": "Quem fez o desenho foi o Dedé.",
+          "plano": "conjunto",
+          "alvo": "folha"
+        },
+        {
+          "ancora": "O que eu preciso fazer antes de mostrar?",
+          "plano": "conjunto",
+          "alvo": "folha"
+        },
+        {
+          "ancora": "Perguntar ao Dedé.",
+          "plano": "conjunto",
+          "alvo": "pergunta"
+        },
+        {
+          "ancora": "Dedé, posso mostrar o seu desenho pra Debinha?",
+          "plano": "proximo",
+          "alvo": "pergunta"
+        },
+        {
+          "ancora": "Não, eu quero guardar só pra mim.",
           "plano": "proximo",
           "alvo": "folha"
         },
         {
-          "ancora": "Debinha, posso mostrar o seu desenho?",
-          "plano": "conjunto"
+          "ancora": "Tudo bem, Dedé.",
+          "plano": "conjunto",
+          "alvo": "folha"
         },
         {
-          "ancora": "E ela balança a cabeça assim: não.",
-          "plano": "proximo",
-          "alvo": "debinha"
+          "ancora": "Eu mostro o desenho ou guardo na pasta?",
+          "plano": "comparacao",
+          "alvo": "escolhas"
         },
         {
-          "ancora": "O Dedé respeita a resposta e devolve o desenho.",
-          "plano": "conjunto"
+          "ancora": "Guardo na pasta.",
+          "plano": "detalhe",
+          "alvo": "pasta"
         },
         {
-          "ancora": "se o desenho fosse do Dedé,",
-          "plano": "conjunto"
+          "ancora": "eu respeito a escolha dele.",
+          "plano": "conjunto",
+          "alvo": "pasta"
         },
         {
-          "ancora": "Responda com um gesto ou com a sua voz.",
-          "plano": "conjunto"
+          "ancora": "Como você pediria permissão ao Dedé?",
+          "plano": "medio-da-professora",
+          "alvo": "pasta"
         },
         {
-          "ancora": "Daqui a pouco é você quem vai decidir",
-          "plano": "medio-da-professora"
+          "ancora": "Dedé, posso mostrar?",
+          "plano": "conjunto",
+          "alvo": "pergunta"
         }
       ],
       "eventos": [
         {
-          "ancora": "A Debinha fez um desenho de que gostou muito,",
-          "alvo": "folha-desenho-debinha",
-          "mecanismo": "aparecer",
-          "detalhe": "Debinha mostra a folha com um desenho de casa e sol."
+          "ancora": "Olha a flor azul que o Dedé desenhou!",
+          "alvo": "folha",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O Dedé apresenta o desenho sobre a mesa ao lado da Helena."
         },
         {
-          "ancora": "A Debinha fez um desenho de que gostou muito,",
-          "alvo": "debinha-crianca",
-          "pose": "apresentar",
-          "expressao": "satisfeita"
-        },
-        {
-          "ancora": "quer mostrar para os primos.",
-          "alvo": "primos-ao-longe",
-          "mecanismo": "aparecer",
-          "detalhe": "Dedé olha a folha e aponta para a porta; os primos aparecem de longe, sem rosto detalhado."
-        },
-        {
-          "ancora": "quer mostrar para os primos.",
+          "ancora": "Olha a flor azul que o Dedé desenhou!",
           "alvo": "dede-crianca",
-          "pose": "apontar-d",
-          "expressao": "satisfeita"
-        },
-        {
-          "ancora": "Mas o desenho não é dele, é da Debinha.",
-          "alvo": "folha-desenho-debinha",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "Contorno na folha e uma seta curta ligando a folha a Debinha."
-        },
-        {
-          "ancora": "Mas o desenho não é dele, é da Debinha.",
-          "alvo": "helena",
-          "pose": "apontar-d",
+          "pose": "apresentar",
           "expressao": "atencao"
         },
         {
-          "ancora": "Debinha, posso mostrar o seu desenho?",
-          "alvo": "balao-pergunta",
-          "mecanismo": "aparecer",
-          "detalhe": "Balão com ponto de interrogação sobre Dedé, virado para Debinha."
-        },
-        {
-          "ancora": "Debinha, posso mostrar o seu desenho?",
-          "alvo": "dede-crianca",
-          "pose": "falando",
-          "expressao": "curiosa"
-        },
-        {
-          "ancora": "E ela balança a cabeça assim: não.",
-          "alvo": "debinha-crianca",
+          "ancora": "essas pintinhas nas pétalas.",
+          "alvo": "folha",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Debinha balança a cabeça; o balão some."
+          "detalhe": "A câmera mostra as pétalas azuis pintadas com bolinhas claras."
         },
         {
-          "ancora": "E ela balança a cabeça assim: não.",
-          "alvo": "debinha-crianca",
-          "pose": "balancar-cabeca-nao",
-          "expressao": "neutra"
+          "ancora": "essas pintinhas nas pétalas.",
+          "alvo": "helena",
+          "pose": "olhar",
+          "expressao": "atencao"
         },
         {
-          "ancora": "O Dedé respeita a resposta e devolve o desenho.",
-          "alvo": "folha-desenho-debinha",
-          "mecanismo": "mover",
-          "detalhe": "Dedé devolve a folha; Debinha guarda na pasta dela, que fecha."
+          "ancora": "Quero mostrar o desenho pra Debinha.",
+          "alvo": "folha",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A Helena olha para a folha. A Debinha ainda está fora da cena."
         },
         {
-          "ancora": "O Dedé respeita a resposta e devolve o desenho.",
-          "alvo": "dede-crianca",
-          "pose": "repouso",
-          "expressao": "satisfeita"
+          "ancora": "Quero mostrar o desenho pra Debinha.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
         },
         {
-          "ancora": "O Dedé respeita a resposta e devolve o desenho.",
-          "alvo": "debinha-crianca",
-          "pose": "repouso",
-          "expressao": "satisfeita"
+          "ancora": "Quem fez o desenho foi o Dedé.",
+          "alvo": "folha",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O Dedé e a folha reaparecem juntos."
         },
         {
-          "ancora": "se o desenho fosse do Dedé,",
-          "alvo": "folha-desenho-dede",
-          "mecanismo": "aparecer",
-          "detalhe": "Dedé aparece com uma folha dele (um foguete); Debinha ao lado; nenhum balão."
+          "ancora": "Quem fez o desenho foi o Dedé.",
+          "alvo": "helena",
+          "pose": "olhar",
+          "expressao": "atencao"
         },
         {
-          "ancora": "se o desenho fosse do Dedé,",
-          "alvo": "debinha-crianca",
-          "pose": "pensar",
-          "expressao": "curiosa"
+          "ancora": "O que eu preciso fazer antes de mostrar?",
+          "alvo": "folha",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A folha fica imóvel. A Helena espera uma ideia sem mostrar o balão."
         },
         {
-          "ancora": "Responda com um gesto ou com a sua voz.",
-          "alvo": "folha-desenho-dede",
-          "mecanismo": "lugar-vazio-pulsando",
-          "detalhe": "Nada se move."
-        },
-        {
-          "ancora": "Responda com um gesto ou com a sua voz.",
+          "ancora": "O que eu preciso fazer antes de mostrar?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         },
         {
-          "ancora": "Daqui a pouco é você quem vai decidir",
-          "alvo": "helena",
-          "mecanismo": "aparecer",
-          "detalhe": "Helena volta ao primeiro plano."
+          "ancora": "Perguntar ao Dedé.",
+          "alvo": "pergunta",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Surge um balão com ponto de interrogação do lado da Helena."
         },
         {
-          "ancora": "Daqui a pouco é você quem vai decidir",
+          "ancora": "Perguntar ao Dedé.",
           "alvo": "helena",
           "pose": "apresentar",
-          "expressao": "satisfeita"
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Dedé, posso mostrar o seu desenho pra Debinha?",
+          "alvo": "pergunta",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A Helena olha para o Dedé e espera a resposta."
+        },
+        {
+          "ancora": "Dedé, posso mostrar o seu desenho pra Debinha?",
+          "alvo": "helena",
+          "pose": "olhar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Não, eu quero guardar só pra mim.",
+          "alvo": "folha",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O Dedé responde com a própria voz. O desenho continua sobre a mesa."
+        },
+        {
+          "ancora": "Não, eu quero guardar só pra mim.",
+          "alvo": "dede-crianca",
+          "pose": "falando",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Tudo bem, Dedé.",
+          "alvo": "folha",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A Helena acolhe a resposta. A folha permanece com o Dedé."
+        },
+        {
+          "ancora": "Tudo bem, Dedé.",
+          "alvo": "helena",
+          "pose": "olhar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Eu mostro o desenho ou guardo na pasta?",
+          "alvo": "escolhas",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Um avião de papel representa mostrar. Uma pasta representa guardar. As duas opções ficam sem destaque."
+        },
+        {
+          "ancora": "Eu mostro o desenho ou guardo na pasta?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3
+        },
+        {
+          "ancora": "Guardo na pasta.",
+          "alvo": "pasta",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O avião desaparece. A folha desliza para dentro da pasta e fica guardada."
+        },
+        {
+          "ancora": "Guardo na pasta.",
+          "alvo": "helena",
+          "pose": "olhar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "eu respeito a escolha dele.",
+          "alvo": "pasta",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Os dois ficam ao lado da pasta fechada."
+        },
+        {
+          "ancora": "eu respeito a escolha dele.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Como você pediria permissão ao Dedé?",
+          "alvo": "pasta",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A Helena espera. O Dedé escuta. A pasta continua fechada."
+        },
+        {
+          "ancora": "Como você pediria permissão ao Dedé?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Dedé, posso mostrar?",
+          "alvo": "pergunta",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O balão da Helena reaparece. Os dois aguardam sem reabrir a pasta."
+        },
+        {
+          "ancora": "Dedé, posso mostrar?",
+          "alvo": "helena",
+          "pose": "olhar",
+          "expressao": "atencao"
         }
       ],
-      "terminaEm": "Dedé segurando a folha dele, Debinha ao lado, nenhum balão; Helena em escuta"
+      "terminaEm": "A pasta do Dedé continua fechada enquanto a Helena espera a resposta"
     },
     {
       "clipe": "computacao-faisca-a09-p02",
       "aula": 9,
       "titulo": "Hora de pedir ajuda",
-      "duracaoEstimadaS": 72,
+      "duracaoEstimadaS": 67,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "sala-com-janela",
-      "objetos": ["tablet", "aviso-desenhado-camera", "folha-desenho-debinha", "janela", "mesa"],
+      "objetos": ["pasta", "tablet", "aviso", "janela", "pipa"],
       "planos": [
         {
-          "ancora": "Às vezes a tela mostra uma coisa que a gente não esperava,",
-          "plano": "conjunto"
+          "ancora": "O desenho do Dedé ficou guardado",
+          "plano": "medio-da-professora",
+          "alvo": "pasta"
         },
         {
-          "ancora": "E a sua foto é só sua,",
+          "ancora": "a Debinha desenhando no tablet.",
+          "plano": "conjunto",
+          "alvo": "tablet"
+        },
+        {
+          "ancora": "apareceu um aviso",
+          "plano": "detalhe",
+          "alvo": "aviso"
+        },
+        {
+          "ancora": "A Debinha parou.",
+          "plano": "conjunto",
+          "alvo": "aviso"
+        },
+        {
+          "ancora": "Helena, você vem me ajudar?",
           "plano": "proximo",
-          "alvo": "debinha"
+          "alvo": "aviso"
         },
         {
-          "ancora": "Você para e chama um adulto de confiança,",
-          "plano": "conjunto"
+          "ancora": "Claro, Debinha.",
+          "plano": "conjunto",
+          "alvo": "aviso"
         },
         {
-          "ancora": "Aponte para a pessoa que você chamaria.",
-          "plano": "medio-da-professora"
+          "ancora": "pare e chame um adulto de confiança",
+          "plano": "medio-da-professora",
+          "alvo": "aviso"
         },
         {
-          "ancora": "E parar também é bom em outras horas,",
-          "plano": "conjunto"
+          "ancora": "Pense em quem você chamaria.",
+          "plano": "medio-da-professora",
+          "alvo": "aviso"
         },
         {
-          "ancora": "olhar bem longe, pela janela,",
-          "plano": "conjunto"
+          "ancora": "Vem me ajudar?",
+          "plano": "proximo",
+          "alvo": "aviso"
         },
         {
-          "ancora": "Estique comigo e com o Zappy!",
-          "plano": "conjunto"
+          "ancora": "vamos descansar um pouco da tela.",
+          "plano": "conjunto",
+          "alvo": "tablet"
         },
         {
-          "ancora": "Agora é a sua vez:",
-          "plano": "medio-da-professora"
+          "ancora": "olhar lá longe pela janela",
+          "plano": "detalhe",
+          "alvo": "janela"
+        },
+        {
+          "ancora": "se espreguiçar com o Zappy.",
+          "plano": "conjunto",
+          "alvo": "janela"
+        },
+        {
+          "ancora": "faça uma pausa com a gente.",
+          "plano": "conjunto",
+          "alvo": "janela"
+        },
+        {
+          "ancora": "Agora é a sua vez!",
+          "plano": "medio-da-professora",
+          "alvo": "pasta"
         }
       ],
       "eventos": [
         {
-          "ancora": "Às vezes a tela mostra uma coisa que a gente não esperava,",
-          "alvo": "aviso-desenhado-camera",
-          "mecanismo": "aparecer",
-          "detalhe": "Debinha com o tablet; no tablet surge um aviso desenhado: câmera com ponto de interrogação, sem texto, sem botão de enviar."
+          "ancora": "O desenho do Dedé ficou guardado",
+          "alvo": "pasta",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A Helena retoma o combinado ao lado da pasta fechada."
         },
         {
-          "ancora": "Às vezes a tela mostra uma coisa que a gente não esperava,",
-          "alvo": "debinha-crianca",
-          "pose": "surpresa",
-          "expressao": "duvida"
-        },
-        {
-          "ancora": "E a sua foto é só sua,",
-          "alvo": "folha-desenho-debinha",
-          "mecanismo": "aparecer",
-          "detalhe": "Ao lado da Debinha aparece, pequeno, o desenho dela da parte anterior; o aviso continua parado na tela."
-        },
-        {
-          "ancora": "E a sua foto é só sua,",
+          "ancora": "O desenho do Dedé ficou guardado",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "atencao"
         },
         {
-          "ancora": "Você para e chama um adulto de confiança,",
-          "alvo": "helena",
-          "mecanismo": "mover",
-          "detalhe": "Debinha afasta as mãos do tablet e olha para o lado; Helena entra e fica ao lado dela, olhando o aviso."
-        },
-        {
-          "ancora": "Você para e chama um adulto de confiança,",
-          "alvo": "debinha-crianca",
-          "pose": "repouso",
-          "expressao": "atencao"
-        },
-        {
-          "ancora": "Você para e chama um adulto de confiança,",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "atencao"
-        },
-        {
-          "ancora": "Aponte para a pessoa que você chamaria.",
-          "alvo": "helena",
-          "mecanismo": "lugar-vazio-pulsando",
-          "detalhe": "Helena se vira para a câmera; a cena fica parada."
-        },
-        {
-          "ancora": "Aponte para a pessoa que você chamaria.",
-          "alvo": "helena",
-          "pose": "escuta",
-          "expressao": "satisfeita",
-          "pausaS": 3
-        },
-        {
-          "ancora": "E parar também é bom em outras horas,",
+          "ancora": "a Debinha desenhando no tablet.",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Helena desliga o tablet e o deixa na mesa."
+          "detalhe": "A Debinha acompanha o desenho de uma borboleta no tablet."
         },
         {
-          "ancora": "E parar também é bom em outras horas,",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "satisfeita"
+          "ancora": "a Debinha desenhando no tablet.",
+          "alvo": "debinha-crianca",
+          "pose": "olhar",
+          "expressao": "atencao"
         },
         {
-          "ancora": "olhar bem longe, pela janela,",
-          "alvo": "janela",
-          "mecanismo": "aparecer",
-          "detalhe": "Debinha olha pela janela; árvores e céu ao longe."
+          "ancora": "apareceu um aviso",
+          "alvo": "aviso",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O desenho dá lugar a uma câmera com uma interrogação. Não há botão para enviar."
         },
         {
-          "ancora": "olhar bem longe, pela janela,",
+          "ancora": "apareceu um aviso",
+          "alvo": "debinha-crianca",
+          "pose": "surpresa",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "A Debinha parou.",
+          "alvo": "aviso",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A Debinha mantém as mãos longe do tablet. O aviso fica parado."
+        },
+        {
+          "ancora": "A Debinha parou.",
           "alvo": "debinha-crianca",
           "pose": "repouso",
-          "expressao": "satisfeita"
+          "expressao": "atencao"
         },
         {
-          "ancora": "Estique comigo e com o Zappy!",
-          "alvo": "helena",
+          "ancora": "Helena, você vem me ajudar?",
+          "alvo": "aviso",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Helena e Debinha esticam os braços bem alto; o Zappy, perto da janela, abre as asas e fica parado."
+          "detalhe": "A Debinha chama a Helena com a própria voz."
         },
         {
-          "ancora": "Estique comigo e com o Zappy!",
-          "alvo": "zappy",
-          "pose": "alivio",
-          "expressao": "satisfeita"
-        },
-        {
-          "ancora": "Estique comigo e com o Zappy!",
-          "alvo": "helena",
-          "pose": "esticar",
-          "expressao": "satisfeita"
-        },
-        {
-          "ancora": "Estique comigo e com o Zappy!",
+          "ancora": "Helena, você vem me ajudar?",
           "alvo": "debinha-crianca",
-          "pose": "esticar",
-          "expressao": "satisfeita"
+          "pose": "falando",
+          "expressao": "curiosa"
         },
         {
-          "ancora": "Estique comigo e com o Zappy!",
-          "alvo": "cena",
-          "mecanismo": "pausa",
-          "pausaS": 3,
-          "detalhe": "gesto parado à espera da criança; boca em repouso"
+          "ancora": "Claro, Debinha.",
+          "alvo": "aviso",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A Helena aparece ao lado da Debinha. As duas olham o aviso."
         },
         {
-          "ancora": "Agora é a sua vez:",
+          "ancora": "Claro, Debinha.",
           "alvo": "helena",
-          "mecanismo": "aparecer",
-          "detalhe": "Helena baixa os braços e convida; o tablet continua desligado."
+          "pose": "olhar",
+          "expressao": "atencao"
         },
         {
-          "ancora": "Agora é a sua vez:",
+          "ancora": "pare e chame um adulto de confiança",
+          "alvo": "aviso",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A Helena faz um gesto de parar e explica quem pode ajudar."
+        },
+        {
+          "ancora": "pare e chame um adulto de confiança",
+          "alvo": "helena",
+          "pose": "mao-pare",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Pense em quem você chamaria.",
+          "alvo": "aviso",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A Helena espera em silêncio. A criança pode pensar em alguém sem dizer o nome."
+        },
+        {
+          "ancora": "Pense em quem você chamaria.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Vem me ajudar?",
+          "alvo": "aviso",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A Helena mostra uma frase curta que a criança pode usar."
+        },
+        {
+          "ancora": "Vem me ajudar?",
           "alvo": "helena",
           "pose": "apresentar",
-          "expressao": "satisfeita"
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "vamos descansar um pouco da tela.",
+          "alvo": "tablet",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O aviso desaparece. O tablet fica desligado sobre a mesa."
+        },
+        {
+          "ancora": "vamos descansar um pouco da tela.",
+          "alvo": "debinha-crianca",
+          "pose": "olhar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "olhar lá longe pela janela",
+          "alvo": "janela",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A câmera se aproxima da paisagem com uma pipa ao longe."
+        },
+        {
+          "ancora": "olhar lá longe pela janela",
+          "alvo": "helena",
+          "pose": "olhar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "se espreguiçar com o Zappy.",
+          "alvo": "janela",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O Zappy aparece com as asas abertas. A Helena e a Debinha levantam os braços."
+        },
+        {
+          "ancora": "se espreguiçar com o Zappy.",
+          "alvo": "zappy",
+          "pose": "celebrando",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "faça uma pausa com a gente.",
+          "alvo": "janela",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A cena repousa com os braços no alto e a janela visível. A criança escolhe como descansar."
+        },
+        {
+          "ancora": "faça uma pausa com a gente.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 5
+        },
+        {
+          "ancora": "Agora é a sua vez!",
+          "alvo": "pasta",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A Helena encerra com a pasta e o tablet como lembretes das duas situações."
+        },
+        {
+          "ancora": "Agora é a sua vez!",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
         }
       ],
-      "terminaEm": "tablet desligado na mesa, Helena e Debinha com os braços esticados, janela ao fundo"
+      "terminaEm": "A Helena convida a criança a decidir diante do desenho e do pedido de foto"
     }
   ]
 }
