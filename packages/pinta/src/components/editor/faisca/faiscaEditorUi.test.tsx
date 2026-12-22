@@ -265,17 +265,21 @@ describe('formas, peças e o Mexer', () => {
     const formas = within(screen.getByRole('group', { name: COPY.faisca.shapes }))
     const linha = formas.getByRole('button', { name: COPY.tools.line })
     const bola = formas.getByRole('button', { name: COPY.faisca.shape.bola })
-    const corDoIcone = (botao: HTMLElement) =>
-      botao.querySelector('[stroke]')?.getAttribute('stroke')
-    expect(corDoIcone(linha)).toBe('#1B5CF3')
-    expect(corDoIcone(linha)).toBe(corDoIcone(bola))
+    const contornos = (botao: HTMLElement) =>
+      Array.from(botao.querySelectorAll('[stroke]'), (traco) => traco.getAttribute('stroke'))
+    expect(contornos(linha)).toEqual(['#1B5CF3'])
+    expect(contornos(linha)).toEqual(contornos(bola))
 
     fireEvent.click(screen.getByRole('button', { name: COPY.faisca.color.vermelho }))
-    expect(corDoIcone(linha)).toBe(corDoIcone(bola))
+    expect(contornos(linha)).toEqual(['#FF5A4E'])
+    expect(contornos(linha)).toEqual(contornos(bola))
     fireEvent.click(linha)
     expect(linha.getAttribute('aria-pressed')).toBe('true')
     expect(fala()).toBe(COPY.explorador.fala.linha)
-    // A cor também pode mudar com a Linha ativa.
+    // Como nas formas, o contorno escuro mantém o ícone branco visível.
+    fireEvent.click(screen.getByRole('button', { name: COPY.faisca.color.branco }))
+    expect(contornos(linha)).toEqual(['#0F1A33', '#FFFFFF'])
+    expect(contornos(linha)).toEqual(contornos(bola))
     fireEvent.click(screen.getByRole('button', { name: COPY.faisca.color.azul }))
 
     const svg = medirPalco()
