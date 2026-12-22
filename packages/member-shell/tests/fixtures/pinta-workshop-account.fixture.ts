@@ -156,7 +156,7 @@ test('reader A guarda pela conta os mapas projetados e o pull os decodifica com 
   }
 })
 
-for (const race of ['upload', 'other-tab'] as const) {
+for (const race of ['upload', 'before-stage', 'other-tab'] as const) {
   test(`nova versão enquanto a fila avança: ${race}`, async () => {
     const db = createWorkshopPintaPersistence({
       namespace: crypto.randomUUID(),
@@ -170,32 +170,35 @@ for (const race of ['upload', 'other-tab'] as const) {
     const saved = (await db.loadAssetById(asset.id))!
     const options = { signal, catalog: [saved] }
     let attempts = 0
+    const upload = async (opId: string) => {
+      attempts++
+      const { puts, blobs } = (await local.retained(opId))!
+      const intent = {
+        protocol: 1 as const,
+        reader: 8,
+        opId,
+        baseEpoch: '1',
+        readSet: [],
+        members: [
+          {
+            ...puts[0]!,
+            action: 'put' as const,
+            baseRevision: 0,
+            operation: { type: 'create' as const },
+          },
+        ],
+      }
+      expect(await local.seal(pending.preparation, intent, 'a'.repeat(64), blobs)).toBe(true)
+    }
     const write = stagePintaCausalWrite({
       ...options,
       assets: [{ ...saved, name: 'gato-de-bigode' }],
       local: {
         ...local,
         prepare: async (opId) => {
-          attempts++
-          if (race === 'upload') {
-            const { puts, blobs } = (await local.retained(opId))!
-            const intent = {
-              protocol: 1 as const,
-              reader: 8,
-              opId,
-              baseEpoch: '1',
-              readSet: [],
-              members: [
-                {
-                  ...puts[0]!,
-                  action: 'put' as const,
-                  baseRevision: 0,
-                  operation: { type: 'create' as const },
-                },
-              ],
-            }
-            expect(await local.seal(pending.preparation, intent, 'a'.repeat(64), blobs)).toBe(true)
-          } else {
+          if (race === 'upload') await upload(opId)
+          if (race === 'other-tab') {
+            attempts++
             await stagePintaCausalWrite({
               ...options,
               local,
@@ -204,9 +207,13 @@ for (const race of ['upload', 'other-tab'] as const) {
           }
           return local.prepare(opId)
         },
+        stage: async (draft) => {
+          if (race === 'before-stage' && !attempts) await upload(pending.opId)
+          return local.stage(draft)
+        },
       },
     })
-    if (race === 'upload') {
+    if (race !== 'other-tab') {
       const next = await write
       expect(next.pending.follows).toBe(pending.opId)
       expect(next.pending.opId).not.toBe(pending.opId)
