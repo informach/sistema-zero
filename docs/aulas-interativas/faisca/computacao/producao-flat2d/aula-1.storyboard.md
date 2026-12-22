@@ -6,22 +6,30 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-1.md). V
 
 ## Clipe computacao-faisca-a01-p01 · Duas figuras, um ritmo
 
-Duração estimada: 48 s (pela fala) · Elenco: Helena, Debinha criança · Cenário: `jardim-cordao`
+Duração estimada: 78 s (pela fala) · Elenco: Helena, Debinha criança, Zappy · Cenário: `jardim-cordao`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Oi! Eu sou a Helena.” | médio da professora | Helena entra pela esquerda e acena; jardim claro, cordão ainda vazio à direita. | Helena `apresentar`, olha para a câmera | jardim e cordão | vínculo |
-| 2 | “a Debinha enfeitou o jardim com um cordão.” | conjunto | Debinha aparece segurando a ponta do cordão; seis lugares marcados, os dois últimos tracejados. | Helena `apontar-d` para o cordão; Debinha `apresentar` | lugares vazios | situar |
-| 3 | “Tem uma flor, uma abelha,” | próximo | Flor, abelha, flor e abelha entram no cordão, cada uma no instante em que é nomeada. | o dedo de Helena acompanha da esquerda para a direita | lugares vazios e Debinha | observar |
-| 4 | “Percebeu o pedacinho que volta?” | detalhe | Um arco envolve o primeiro par e depois o segundo; os arcos ficam. **Pausa de 2 s.** | Helena `escuta`, boca em repouso | figuras e câmera | perceber o padrão |
-| 5 | “Faz comigo!” | conjunto | Sobre cada figura aparece o ícone do gesto (duas mãos juntas na flor, braços para cima na abelha); a figura pulsa quando Helena faz o gesto dela. | Helena alterna `palma` e `maos-ao-alto` no ritmo da fala; Debinha imita | fila e arcos | representar com o corpo |
-| 6 | “no final ficaram dois lugares vazios.” | detalhe | Os dois lugares tracejados pulsam. | Helena volta ao repouso | as quatro figuras | abrir a lacuna |
-| 7 | “Que gesto você acha que vem agora?” | conjunto | Nada é preenchido; só os lugares continuam pulsando. **Pausa de 3 s.** | Helena `escuta` olhando para a câmera; Debinha `pensar` | tudo | prever |
-| 8 | “Guarde essa ideia,” | médio da professora | Helena se aproxima da câmera; a fila fica ao fundo com os dois lugares vazios. | Helena `apresentar` para a câmera | fila | passar a vez |
+| 1 | “Oi! Eu sou a Helena,” | médio da professora | Helena entra pela esquerda e acena; jardim claro ao fundo, ainda sem o cordão. | Helena `apresentar`, olha para a câmera | jardim | vínculo |
+| 2 | “Comigo está o Zappy, o vaga-lume.” | conjunto | O Zappy entra voando, aceso, e pousa ao lado de Helena. | Helena mostra o Zappy; ele acena | jardim | apresentar o companheiro |
+| 3 | “Sabe os jogos do tablet?” | próximo | Um tablet aparece ao lado; na tela, um bichinho anda três casinhas, uma por vez, e cada seta acende antes do passo. | Helena `apresentar` o tablet | fundo | ligar o curso ao que a criança conhece |
+| 4 | “Eu também quero aprender a dar instruções!” | conjunto | O Zappy dá um pulinho ao lado do tablet e fala. | Zappy fala; Helena olha para ele e sorri | tablet parado | convite |
+| 5 | “você vai descobrir o que vem depois,” | conjunto | Três quadrinhos do curso entram um por um, cada um na sua frase: a fila com um lugar vazio, a semente que vira flor e a abelha com as setas. | Helena aponta cada quadrinho | quadrinhos que já entraram | mostrar o que ela vai fazer |
+| 6 | “depois é você quem brinca.” | próximo | Uma mão de criança toca no quadrinho da abelha, e a abelha anda uma casinha. | Helena `apresentar` para a câmera | os outros quadrinhos | explicar como é a aula |
+| 7 | “Vamos começar?” | médio da professora | Os quadrinhos saem, o Zappy acena e voa para fora; o jardim fica limpo, com o cordão vazio à direita. | Helena `comemorar` curto | jardim | abrir a primeira brincadeira |
+| 8 | “a Debinha enfeitou o jardim com um cordão.” | conjunto | Debinha aparece segurando a ponta do cordão; seis lugares marcados, os dois últimos tracejados. | Helena `apontar-d` para o cordão; Debinha `apresentar` | lugares vazios | situar |
+| 9 | “Tem uma flor, uma abelha,” | próximo | Flor, abelha, flor e abelha entram no cordão, cada uma no instante em que é nomeada. | o dedo de Helena acompanha da esquerda para a direita | lugares vazios e Debinha | observar |
+| 10 | “Percebeu o pedacinho que volta?” | detalhe | Um arco envolve o primeiro par e depois o segundo; os arcos ficam. **Pausa de 2 s.** | Helena `escuta`, boca em repouso | figuras e câmera | perceber o padrão |
+| 11 | “Faz comigo!” | conjunto | Sobre cada figura aparece o ícone do gesto (duas mãos juntas na flor, braços para cima na abelha); a figura pulsa quando Helena faz o gesto dela. | Helena alterna `palma` e `maos-ao-alto` no ritmo da fala; Debinha imita | fila e arcos | representar com o corpo |
+| 12 | “no final ficaram dois lugares vazios.” | detalhe | Os dois lugares tracejados pulsam. | Helena volta ao repouso | as quatro figuras | abrir a lacuna |
+| 13 | “Que gesto você acha que vem agora?” | conjunto | Nada é preenchido; só os lugares continuam pulsando. **Pausa de 3 s.** | Helena `escuta` olhando para a câmera; Debinha `pensar` | tudo | prever |
+| 14 | “Guarde essa ideia,” | médio da professora | Helena se aproxima da câmera; a fila fica ao fundo com os dois lugares vazios. | Helena `apresentar` para a câmera | fila | passar a vez |
+
+**Voz do Zappy:** “Eu também quero aprender a dar instruções!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Termina em:** fila com quatro figuras e dois lugares vazios pulsando de leve; Helena em escuta olhando para a câmera.
 
-**Acervo usado:** `helena`, `debinha-crianca`; cenário `jardim-cordao`; objetos `cordao-seis-lugares`, `flor`, `abelha`, `arco-do-par`, `lugar-vazio`, `icone-palma`, `icone-maos-ao-alto`.
+**Acervo usado:** `helena`, `debinha-crianca`, `zappy`; cenário `jardim-cordao`; objetos `tablet`, `quadrinho-fila`, `quadrinho-semente-flor`, `quadrinho-abelha-setas`, `mao-crianca`, `cordao-seis-lugares`, `flor`, `abelha`, `arco-do-par`, `lugar-vazio`, `icone-palma`, `icone-maos-ao-alto`.
 
 ## Clipe computacao-faisca-a01-p02 · Quando escurece
 

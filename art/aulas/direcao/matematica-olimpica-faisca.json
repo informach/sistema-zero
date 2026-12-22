@@ -9,18 +9,46 @@
       "clipe": "video-1-ideia",
       "aula": 1,
       "titulo": "Um ursinho em cada cadeira",
-      "duracaoEstimadaS": 57,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 75,
+      "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "dede-crianca": "dede-casa"
       },
       "cenario": "sala-tapete",
-      "objetos": ["cadeirinha", "ursinho", "linha-de-par", "analogia-danca-das-cadeiras"],
+      "objetos": [
+        "balao-continha",
+        "quadrinho-brinquedos",
+        "quadrinho-figura",
+        "quadrinho-lupa",
+        "mao-crianca",
+        "cadeirinha",
+        "ursinho",
+        "linha-de-par",
+        "analogia-danca-das-cadeiras"
+      ],
       "planos": [
         {
           "ancora": "Oi! Eu sou a Helena,",
           "plano": "medio-da-professora",
           "alvo": "helena",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Comigo está o Zappy, o vaga-lume.",
+          "plano": "conjunto",
+          "alvo": "zappy",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "depois é você quem brinca.",
+          "plano": "proximo",
+          "alvo": "quadrinho-figura",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Vamos começar?",
+          "plano": "medio-da-professora",
+          "alvo": "quadrinhos-do-curso",
           "transicao": "continuidade"
         },
         {
@@ -59,6 +87,87 @@
           "ancora": "Oi! Eu sou a Helena,",
           "alvo": "helena",
           "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Comigo está o Zappy, o vaga-lume.",
+          "alvo": "zappy",
+          "mecanismo": "mover",
+          "detalhe": "O Zappy entra voando, aceso, e pousa ao lado de Helena.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Comigo está o Zappy, o vaga-lume.",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Comigo está o Zappy, o vaga-lume.",
+          "alvo": "zappy",
+          "pose": "saudacao",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Matemática é só fazer conta?",
+          "alvo": "balao-continha",
+          "mecanismo": "aparecer",
+          "detalhe": "O Zappy fala; um balão com uma continha de bolinhas aparece em cima dele."
+        },
+        {
+          "ancora": "Matemática é só fazer conta?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Matemática é só fazer conta?",
+          "alvo": "zappy",
+          "pose": "falando",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "você vai contar, montar figuras e seguir pistas",
+          "alvo": "quadrinhos-do-curso",
+          "mecanismo": "aparecer",
+          "detalhe": "O balão sai. Três quadrinhos do curso entram um por um, cada um na sua palavra: brinquedos em fila, duas peças formando um quadrado e uma lupa com uma pista."
+        },
+        {
+          "ancora": "você vai contar, montar figuras e seguir pistas",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "depois é você quem brinca.",
+          "alvo": "quadrinho-figura",
+          "mecanismo": "mover",
+          "detalhe": "Uma mão de criança encaixa a peça que falta no quadrinho do quadrado.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "depois é você quem brinca.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Vamos começar?",
+          "alvo": "quadrinhos-do-curso",
+          "mecanismo": "mover",
+          "detalhe": "Os quadrinhos saem e o Zappy acena e voa para fora; fica o tapete da sala.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Vamos começar?",
+          "alvo": "helena",
+          "pose": "comemorar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Vamos começar?",
+          "alvo": "zappy",
+          "pose": "saudacao",
           "expressao": "satisfeita"
         },
         {
@@ -190,7 +299,7 @@
       "clipe": "video-1-exemplo",
       "aula": 1,
       "titulo": "Contar cada um uma vez",
-      "duracaoEstimadaS": 52,
+      "duracaoEstimadaS": 49,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "dede-crianca": "dede-casa"
@@ -249,25 +358,13 @@
           "pose": "sentado"
         },
         {
-          "ancora": "O Zappy olhou aquele monte espalhado",
+          "ancora": "Ih, será que ficaram mais ursinhos?",
           "alvo": "zappy",
           "mecanismo": "aparecer",
-          "detalhe": "O Zappy aparece na beira do tapete, longe dos ursinhos."
+          "detalhe": "O Zappy fala na beira do tapete, longe dos ursinhos; nada mais se mexe. pausa de 3 s"
         },
         {
-          "ancora": "O Zappy olhou aquele monte espalhado",
-          "alvo": "helena",
-          "pose": "repouso",
-          "expressao": "curiosa"
-        },
-        {
-          "ancora": "O Zappy olhou aquele monte espalhado",
-          "alvo": "zappy",
-          "pose": "pensando",
-          "expressao": "duvida"
-        },
-        {
-          "ancora": "será que ficaram mais ursinhos?",
+          "ancora": "Ih, será que ficaram mais ursinhos?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -281,9 +378,15 @@
           }
         },
         {
-          "ancora": "será que ficaram mais ursinhos?",
+          "ancora": "Ih, será que ficaram mais ursinhos?",
           "alvo": "dede-crianca",
           "pose": "pensar"
+        },
+        {
+          "ancora": "Ih, será que ficaram mais ursinhos?",
+          "alvo": "zappy",
+          "pose": "falando",
+          "expressao": "duvida"
         },
         {
           "ancora": "o ursinho que eu já contei vai para o lado",
@@ -698,7 +801,7 @@
       "clipe": "video-3-ideia",
       "aula": 3,
       "titulo": "Quem sobra sem par",
-      "duracaoEstimadaS": 41,
+      "duracaoEstimadaS": 42,
       "elenco": ["helena", "dede-crianca", "debinha-crianca", "zappy"],
       "figurino": {
         "dede-crianca": "dede-casa",
@@ -820,7 +923,7 @@
           "ancora": "É como dançar em pares",
           "alvo": "quadro-analogia",
           "mecanismo": "analogia",
-          "detalhe": "Desenho de 2 a 3 s: Dedé e Debinha dançam de mãos dadas; o Zappy fica ao lado, sem par, batendo as asas no ritmo."
+          "detalhe": "Desenho de 2 a 3 s: Dedé e Debinha dançam de mãos dadas; o Zappy fica ao lado, sem par."
         },
         {
           "ancora": "É como dançar em pares",
@@ -839,9 +942,21 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "É como dançar em pares",
+          "ancora": "E eu fiquei sem par!",
           "alvo": "zappy",
-          "pose": "celebrando",
+          "mecanismo": "troca-estado",
+          "detalhe": "Dedé e Debinha param; o Zappy fala e bate as asas no ritmo."
+        },
+        {
+          "ancora": "E eu fiquei sem par!",
+          "alvo": "helena",
+          "pose": "repouso",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "E eu fiquei sem par!",
+          "alvo": "zappy",
+          "pose": "falando",
           "expressao": "satisfeita"
         },
         {
@@ -1491,7 +1606,7 @@
       "clipe": "video-5-exemplo",
       "aula": 5,
       "titulo": "Girou e continua quadrado",
-      "duracaoEstimadaS": 42,
+      "duracaoEstimadaS": 41,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "dede-crianca": "dede-casa"
@@ -1555,25 +1670,25 @@
           "pose": "surpresa"
         },
         {
-          "ancora": "o Zappy achou que tinha virado outra forma",
+          "ancora": "Olha, virou outra forma!",
           "alvo": "zappy",
           "mecanismo": "aparecer",
-          "detalhe": "O Zappy, no canto da mesa, inclina a cabeça; o quadrado girado fica parado."
+          "detalhe": "O Zappy, no canto da mesa, inclina a cabeça e fala; o quadrado girado fica parado."
         },
         {
-          "ancora": "o Zappy achou que tinha virado outra forma",
+          "ancora": "Olha, virou outra forma!",
           "alvo": "helena",
-          "pose": "repouso",
+          "pose": "escuta",
           "expressao": "curiosa"
         },
         {
-          "ancora": "o Zappy achou que tinha virado outra forma",
+          "ancora": "Olha, virou outra forma!",
           "alvo": "zappy",
-          "pose": "pensando",
-          "expressao": "duvida"
+          "pose": "falando",
+          "expressao": "descoberta"
         },
         {
-          "ancora": "Será que virou mesmo?",
+          "ancora": "será que virou mesmo?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "duvida",
@@ -1587,7 +1702,7 @@
           }
         },
         {
-          "ancora": "Será que virou mesmo?",
+          "ancora": "será que virou mesmo?",
           "alvo": "dede-crianca",
           "pose": "pensar"
         },
@@ -1664,7 +1779,7 @@
       "clipe": "video-6-ideia",
       "aula": 6,
       "titulo": "A casa do começo não é passo",
-      "duracaoEstimadaS": 47,
+      "duracaoEstimadaS": 46,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "debinha-crianca": "debinha-casa"
@@ -1735,21 +1850,21 @@
           }
         },
         {
-          "ancora": "O Zappy perguntou:",
+          "ancora": "Posso contar a casa do começo?",
           "alvo": "zappy",
           "mecanismo": "aparecer",
-          "detalhe": "O Zappy aparece fora do tabuleiro, no canto."
+          "detalhe": "O Zappy aparece fora do tabuleiro, no canto, e fala."
         },
         {
-          "ancora": "O Zappy perguntou:",
+          "ancora": "Posso contar a casa do começo?",
           "alvo": "helena",
-          "pose": "apresentar",
+          "pose": "escuta",
           "expressao": "curiosa"
         },
         {
-          "ancora": "O Zappy perguntou:",
+          "ancora": "Posso contar a casa do começo?",
           "alvo": "zappy",
-          "pose": "pensando",
+          "pose": "falando",
           "expressao": "curiosa"
         },
         {
@@ -1936,7 +2051,7 @@
       "clipe": "video-7-ideia",
       "aula": 7,
       "titulo": "Sem buraco e sem peça em cima",
-      "duracaoEstimadaS": 46,
+      "duracaoEstimadaS": 45,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "dede-crianca": "dede-pijama"
@@ -2033,22 +2148,34 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "e se uma peça ficar em cima da outra?",
-          "alvo": "peca",
-          "mecanismo": "troca-estado",
-          "detalhe": "O Zappy, na beira do quadro e longe do vão, faz a pergunta. Uma peça sobe em cima da outra, aparece um pedaço vazio do contorno e a peça volta."
+          "ancora": "E se uma peça ficar em cima da outra?",
+          "alvo": "zappy",
+          "mecanismo": "aparecer",
+          "detalhe": "O Zappy fala na beira do quadro, longe do vão; as peças ficam paradas."
         },
         {
-          "ancora": "e se uma peça ficar em cima da outra?",
+          "ancora": "E se uma peça ficar em cima da outra?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "E se uma peça ficar em cima da outra?",
+          "alvo": "zappy",
+          "pose": "falando",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Também não vale, Zappy,",
+          "alvo": "peca",
+          "mecanismo": "troca-estado",
+          "detalhe": "Uma peça sobe em cima da outra, aparece um pedaço vazio do contorno e a peça volta."
+        },
+        {
+          "ancora": "Também não vale, Zappy,",
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "duvida"
-        },
-        {
-          "ancora": "e se uma peça ficar em cima da outra?",
-          "alvo": "zappy",
-          "pose": "pensando",
-          "expressao": "curiosa"
         },
         {
           "ancora": "Pronto: o cantinho ficou todo coberto.",
@@ -2599,7 +2726,7 @@
       "clipe": "video-9-ideia",
       "aula": 9,
       "titulo": "Primeiro o sabão, depois a água",
-      "duracaoEstimadaS": 38,
+      "duracaoEstimadaS": 37,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "dede-crianca": "dede-casa"
@@ -2657,13 +2784,13 @@
           "pose": "repouso"
         },
         {
-          "ancora": "e se a gente usar a toalha primeiro e a água depois?",
+          "ancora": "E se a gente usar a toalha primeiro e a água depois?",
           "alvo": "zappy",
           "mecanismo": "aparecer",
-          "detalhe": "O Zappy aparece ao lado da toalha; nada mais se mexe. pausa de 3 s"
+          "detalhe": "O Zappy fala ao lado da toalha; nada mais se mexe. pausa de 3 s"
         },
         {
-          "ancora": "e se a gente usar a toalha primeiro e a água depois?",
+          "ancora": "E se a gente usar a toalha primeiro e a água depois?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -2677,14 +2804,14 @@
           }
         },
         {
-          "ancora": "e se a gente usar a toalha primeiro e a água depois?",
+          "ancora": "E se a gente usar a toalha primeiro e a água depois?",
           "alvo": "dede-crianca",
           "pose": "pensar"
         },
         {
-          "ancora": "e se a gente usar a toalha primeiro e a água depois?",
+          "ancora": "E se a gente usar a toalha primeiro e a água depois?",
           "alvo": "zappy",
-          "pose": "pensando",
+          "pose": "falando",
           "expressao": "curiosa"
         },
         {
@@ -3229,31 +3356,31 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "O Zappy perguntou:",
+          "ancora": "E o dado, não serve?",
           "alvo": "zappy",
           "mecanismo": "aparecer",
-          "detalhe": "O Zappy aparece do lado oposto à bola listrada e olha o dado."
+          "detalhe": "O Zappy aparece do lado oposto à bola listrada, olha o dado e fala."
         },
         {
-          "ancora": "O Zappy perguntou:",
+          "ancora": "E o dado, não serve?",
           "alvo": "helena",
-          "pose": "apresentar",
+          "pose": "escuta",
           "expressao": "curiosa"
         },
         {
-          "ancora": "O Zappy perguntou:",
+          "ancora": "E o dado, não serve?",
           "alvo": "zappy",
-          "pose": "pensando",
+          "pose": "falando",
           "expressao": "duvida"
         },
         {
-          "ancora": "O dado tem listras, mas não é redondo.",
+          "ancora": "o dado tem listras, mas não é redondo.",
           "alvo": "dado-listrado",
           "mecanismo": "troca-estado",
           "detalhe": "O dado acende só com o cartão das listras e apaga."
         },
         {
-          "ancora": "O dado tem listras, mas não é redondo.",
+          "ancora": "o dado tem listras, mas não é redondo.",
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "duvida"
@@ -3306,7 +3433,7 @@
       "clipe": "video-11-ideia",
       "aula": 11,
       "titulo": "O que está lá dentro",
-      "duracaoEstimadaS": 43,
+      "duracaoEstimadaS": 42,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "dede-crianca": "dede-casa"
@@ -3414,13 +3541,13 @@
           "expressao": "descoberta"
         },
         {
-          "ancora": "e uma boneca, pode sair?",
+          "ancora": "E uma boneca, pode sair?",
           "alvo": "cartao-boneca",
           "mecanismo": "aparecer",
-          "detalhe": "O Zappy aparece junto de um cartão de boneca, ao lado da caixa. pausa de 3 s"
+          "detalhe": "O Zappy aparece junto de um cartão de boneca, ao lado da caixa, e fala. pausa de 3 s"
         },
         {
-          "ancora": "e uma boneca, pode sair?",
+          "ancora": "E uma boneca, pode sair?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -3434,19 +3561,19 @@
           }
         },
         {
-          "ancora": "e uma boneca, pode sair?",
+          "ancora": "E uma boneca, pode sair?",
           "alvo": "zappy",
-          "pose": "pensando",
+          "pose": "falando",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Não pode: não tem nenhuma boneca lá dentro.",
+          "ancora": "Não pode, Zappy: não tem nenhuma boneca lá dentro.",
           "alvo": "cartao-boneca",
           "mecanismo": "troca-estado",
           "detalhe": "O cartão da boneca ganha contorno tracejado e fica de fora (forma e posição, não só cor)."
         },
         {
-          "ancora": "Não pode: não tem nenhuma boneca lá dentro.",
+          "ancora": "Não pode, Zappy: não tem nenhuma boneca lá dentro.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "atencao"

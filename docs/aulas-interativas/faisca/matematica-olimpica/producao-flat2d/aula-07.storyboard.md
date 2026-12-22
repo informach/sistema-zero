@@ -8,7 +8,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/07-montagem.roteiro.md). As 
 
 ## Clipe video-7-ideia · Sem buraco e sem peça em cima
 
-Duração estimada: 46 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `quarto-do-dede` · Figurino: Dedé criança `dede-pijama`
+Duração estimada: 45 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `quarto-do-dede` · Figurino: Dedé criança `dede-pijama`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -17,9 +17,12 @@ Duração estimada: 46 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 3 | “Ficou bom?” | superior | O vão visível, parado. **pausa de 3 s** | Helena `escuta` (duvida); Dedé `pensar` | tudo | prever |
 | 4 | “ficou um buraco no meio” | superior | O vão ganha contorno pulsante. | Helena `apontar-d` (descoberta) | peças | mostrar o problema |
 | 5 | “Então ele empurra a peça até encostar.” | superior | A peça desliza e fecha o vão. | Helena `apresentar` (atencao) | a outra peça | corrigir |
-| 6 | “e se uma peça ficar em cima da outra?” | superior | O Zappy, na beira do quadro e longe do vão, faz a pergunta. Uma peça sobe em cima da outra, aparece um pedaço vazio do contorno e a peça volta. | Helena `apontar-d` (duvida); Zappy `pensando` (curiosa) | contorno | mostrar o outro erro |
-| 7 | “Pronto: o cantinho ficou todo coberto.” | superior | O tapete coberto, sem vão. | Helena `apresentar` (satisfeita); Dedé `comemorar` | tudo | mostrar o resultado |
-| 8 | “Aponte onde estava o buraco.” | superior | Marca leve onde era o vão. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `apontar-d` | tudo | passar a vez |
+| 6 | “E se uma peça ficar em cima da outra?” | superior | O Zappy fala na beira do quadro, longe do vão; as peças ficam paradas. | Helena `escuta` (curiosa); Zappy `falando` (curiosa) | contorno | dúvida curta do Zappy |
+| 7 | “Também não vale, Zappy,” | superior | Uma peça sobe em cima da outra, aparece um pedaço vazio do contorno e a peça volta. | Helena `apontar-d` (duvida) | contorno | mostrar o outro erro |
+| 8 | “Pronto: o cantinho ficou todo coberto.” | superior | O tapete coberto, sem vão. | Helena `apresentar` (satisfeita); Dedé `comemorar` | tudo | mostrar o resultado |
+| 9 | “Aponte onde estava o buraco.” | superior | Marca leve onde era o vão. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `apontar-d` | tudo | passar a vez |
+
+**Voz do Zappy:** “E se uma peça ficar em cima da outra?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** o tapete coberto com a marca leve de onde estava o buraco.
 

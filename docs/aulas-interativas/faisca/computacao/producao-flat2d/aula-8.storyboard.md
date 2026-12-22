@@ -6,17 +6,19 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-8.md). V
 
 ## Clipe computacao-faisca-a08-p01 · Meu desenho
 
-Duração estimada: 49 s (pela fala) · Elenco: Helena, Debinha criança, Zappy · Cenário: `mesa-de-desenho`
+Duração estimada: 48 s (pela fala) · Elenco: Helena, Debinha criança, Zappy · Cenário: `mesa-de-desenho`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “A Debinha fez dois desenhos no tablet,” | conjunto | Debinha à mesa com o tablet; na tela, o desenho da flor e o da abelha. | Debinha mostra a tela | mesa | situar |
 | 2 | “ela guarda a flor no álbum” | próximo | O desenho da flor entra no álbum da tela e encolhe até uma miniatura, que fica na primeira casa do álbum; o desenho da abelha fica fora dele. | Debinha toca o álbum | desenho da abelha | guardar |
-| 3 | “O Zappy estranhou:” | conjunto | O Zappy aparece do outro lado da mesa e olha a miniatura de longe, sem cobrir a tela. | Zappy `pensando`, cabeça de lado | tablet | engano que a criança resolve |
-| 4 | “É a mesma flor, só que menor,” | comparação | A flor grande volta ao lado da miniatura, na mesma posição e cores; um contorno liga as duas. | Helena aponta a grande e a pequena | álbum | representar |
+| 3 | “Ué, essa é outra flor?” | conjunto | O Zappy aparece do outro lado da mesa e olha a miniatura de longe e fala, sem cobrir a tela. | Zappy fala, cabeça de lado; Helena escuta | tablet | engano que a criança resolve |
+| 4 | “É a mesma flor, Zappy, só que menor,” | comparação | A flor grande volta ao lado da miniatura, na mesma posição e cores; um contorno liga as duas. | Helena aponta a grande e a pequena | álbum | representar |
 | 5 | “o álbum está cheio de miniaturas.” | próximo | Fusão: o álbum se enche de miniaturas (casa, carro, sol, peixe, a flor no meio). | Debinha `pensar` | álbum | abrir a busca |
 | 6 | “Aponte a flor.” | próximo | Nenhuma miniatura se destaca. **Pausa de 3 s.** | Helena `escuta` | tudo | reencontrar |
 | 7 | “Daqui a pouco é você quem vai escolher” | médio da professora | Helena volta ao primeiro plano; o álbum ao fundo. | Helena `apresentar` para a câmera | álbum | passar a vez |
+
+**Voz do Zappy:** “Ué, essa é outra flor?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Termina em:** álbum aberto na tela, cheio de miniaturas, a flor entre elas, nenhuma destacada; Helena em escuta.
 

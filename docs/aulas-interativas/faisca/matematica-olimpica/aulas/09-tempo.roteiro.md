@@ -6,7 +6,7 @@
 
 **Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-09.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; toda criança ilustrada é um dos dois. O Zappy entra só nos clipes que o storyboard indica, com uma dúvida curta citada pela Helena, e nunca dá a resposta; na página, ele acompanha o Faça você.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; toda criança ilustrada é um dos dois. O Zappy entra só nos clipes que o storyboard indica, com uma dúvida curta dita com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.
 
 **Pausas:** cada `[short pause]` depois de uma pergunta ou de um pedido de gesto é a vez da criança. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
@@ -28,12 +28,12 @@
 
 **Clipe:** `video-9-ideia`
 
-**Na tela:** No "O Dedé vai lanchar", Dedé diante da pia, com o sabão, a torneira e a toalha à vista. No "O Zappy perguntou", o Zappy aparece ao lado da toalha; pausa depois da pergunta. No "A mão fica molhada no fim!", desenho de 2 a 3 segundos: Dedé com a toalha no ombro e as mãos pingando, com cara de espanto. No "Primeiro o sabão.", três quadros aparecem em fila, um a cada frase: o sabão, a água, a toalha. No "Mostre nos dedos", Helena conta nos dedos; pausa com os três quadros parados.
+**Na tela:** No "O Dedé vai lanchar", Dedé diante da pia, com o sabão, a torneira e a toalha à vista. No "E se a gente usar a toalha primeiro", o Zappy, ao lado da toalha, faz a pergunta; pausa depois dela. No "A mão fica molhada no fim!", desenho de 2 a 3 segundos: Dedé com a toalha no ombro e as mãos pingando, com cara de espanto. No "Primeiro o sabão.", três quadros aparecem em fila, um a cada frase: o sabão, a água, a toalha. No "Mostre nos dedos", Helena conta nos dedos; pausa com os três quadros parados.
 
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] O Dedé vai lanchar e precisa lavar as mãos. [curious] O Zappy perguntou: e se a gente usar a toalha primeiro e a água depois? [short pause] [engaging, energetic, conversational voice] Não dá certo, né? A mão fica molhada no fim! Algumas coisas têm uma ordem certa: o que vem antes e o que vem depois. [confident, clear, unhurried voice] Primeiro o sabão. Depois a água. Por último, a toalha. [upbeat, encouraging voice] Mostre nos dedos: um, o sabão. Dois, a água. Três, a toalha. [short pause] Agora toque em Próxima parte.
+[upbeat, welcoming voice] O Dedé vai lanchar e precisa lavar as mãos. [curious] E se a gente usar a toalha primeiro e a água depois? [short pause] [engaging, energetic, conversational voice] Não dá certo, né, Zappy? A mão fica molhada no fim! Algumas coisas têm uma ordem certa: o que vem antes e o que vem depois. [confident, clear, unhurried voice] Primeiro o sabão. Depois a água. Por último, a toalha. [upbeat, encouraging voice] Mostre nos dedos: um, o sabão. Dois, a água. Três, a toalha. [short pause] Agora toque em Próxima parte.
 ```
 
 ## Parte 2 · Os dias que passaram
@@ -53,7 +53,7 @@
 Depois do vídeo 2, o jogo da Faísca, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois.
 
 1. **Como no vídeo:** Coloque na ordem: o que acontece primeiro? Rever: “No vídeo: algumas coisas têm uma ordem certa: o que vem antes e o que vem depois.”
-2. **Agora outro caso:** A semente foi plantada no dia um. O broto saiu no dia quatro. Marque os dias que passaram até o broto. Rever: “No vídeo: o dia do começo ainda não passou.”
+2. **Agora outro caso:** Quantos dias passaram até o broto sair? Toque em cada um. Rever: “No vídeo: o dia do começo ainda não passou.”
 
 **Na apostila (Sua vez de descobrir):** Mostre: primeiro a semente, depois o broto, por último a planta. O que ajuda a ordenar? Referência para quem acompanha: Ordenar os três estados pelo crescimento observado e apontar uma mudança.
 

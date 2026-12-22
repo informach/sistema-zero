@@ -7,7 +7,7 @@
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Sem texto escrito na cena: números, objetos e símbolos fazem o trabalho.
 
 ## Clipe olitef-faisca-fundamentos-a05-p01 · Conhecer o combinado
-Duração estimada: 53 s (pela fala, com 6 s de pausas) · Elenco: Helena, Debinha criança, Dedé criança, Zappy · Cenário: barraca de suco
+Duração estimada: 52 s (pela fala, com 6 s de pausas) · Elenco: Helena, Debinha criança, Dedé criança, Zappy · Cenário: barraca de suco
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -18,11 +18,13 @@ Duração estimada: 53 s (pela fala, com 6 s de pausas) · Elenco: Helena, Debin
 | 5 | “Hoje, Debinha entrega a ficha” | conjunto | A ficha vai da mão de Debinha até a mão de Dedé. | Helena sai do quadro | resto da cena | emprestar |
 | 6 | “Com quem a ficha ficou agora?” | conjunto | Imagem parada. **Pausa de 3 s.** | Helena volta, `escuta` | tudo | participação: apontar |
 | 7 | “Com Dedé!” | detalhe | Contorno na ficha na mão de Dedé. | Dedé `comemorar` curto | tudo | confirmar |
-| 8 | “O Zappy perguntou: então ela é dele para sempre?” | conjunto | O Zappy aparece atrás da barraca, longe da ficha. | Zappy `pensando`; Helena `repouso` | personagens e ficha | dúvida curta do Zappy |
+| 8 | “Então ela é dele para sempre?” | conjunto | O Zappy aparece atrás da barraca, longe da ficha. | Zappy fala; Helena `repouso` | personagens e ficha | dúvida curta do Zappy |
 | 9 | “emprestar não é dar de presente” | comparação | Meme vetorial de 2 s: um laço de presente aparece sobre a ficha e é riscado com um X desenhado. | Helena `apresentar` | personagens | distinguir de presente |
 | 10 | “Agora o sol se põe e nasce de novo” | conjunto | O céu escurece e clareia; um segundo sol aparece no calendário. | personagens em `repouso` | personagens e ficha | passagem do tempo |
 | 11 | “O que você acha: a ficha fica com Dedé ou volta para Debinha?” | conjunto | Imagem parada, a ficha na mão de Dedé. | Helena `pensar` | tudo | pergunta |
 | 12 | “Mostre com o dedo para onde ela vai” | conjunto | Nada se move e nenhuma seta aparece. **Pausa de 3 s.** | Helena `escuta` | tudo | passar a vez |
+
+**Voz do Zappy:** “Então ela é dele para sempre?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 2, somando 6 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 

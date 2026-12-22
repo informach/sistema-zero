@@ -6,6 +6,7 @@ import { AULAS_INVENTOR } from '@sistemazero/core/activity-games/aulas-inventor'
 import { AULAS_REALIZADOR } from '@sistemazero/core/activity-games/aulas-realizador'
 import { AULAS_VISIONARIO } from '@sistemazero/core/activity-games/aulas-visionario'
 import {
+  type FaiscaGameActivity,
   type InteractiveBlock,
   type LearningAnswers,
   type LearningResult,
@@ -26,6 +27,9 @@ import { createRoot } from 'react-dom/client'
  * `?aula=1…12`; Explorador: `?curso=explorador&aula=1…18`; Construtor: `?curso=construtor&aula=1…25`;
  * Inventor: `?curso=inventor&aula=1…32`; Arquiteto: `?curso=arquiteto&aula=1…38`;
  * Visionário: `?curso=visionario&aula=1…42`; Realizador: `?curso=realizador&aula=1…68`.
+ * Computação e Educação financeira da Faísca vêm do manifesto da aula:
+ * `?manifesto=computacao/1` (1…9) e `?manifesto=educacao-financeira/1` (1…6).
+ * `&momento=2` abre a aula pelo segundo momento, para conferir a tela dele.
  */
 const params = new URLSearchParams(location.search)
 const aula = Number(params.get('aula') ?? '1')
@@ -48,8 +52,28 @@ const faixa: keyof typeof CURSOS =
   curso === 'realizador'
     ? curso
     : 'faisca'
-const momentos = CURSOS[faixa][aula]
-if (!momentos) throw new Error(`Aula ${aula} sem "Faça você"`)
+const manifesto = params.get('manifesto')
+type Momento = Pick<FaiscaGameActivity['momentos'][number], 'rever'> & {
+  prompt: string
+  hints: readonly string[]
+  config: unknown
+  solution: unknown
+}
+async function doManifesto(caminho: string): Promise<readonly Momento[]> {
+  const lido = (await (await fetch(`/manifesto/${caminho}`)).json()) as {
+    blocks: { content?: { activity?: FaiscaGameActivity } }[]
+  }
+  const atividade = lido.blocks
+    .map((b) => b.content?.activity)
+    .find((a) => a?.type === 'faisca-game')
+  if (!atividade) throw new Error(`Manifesto ${caminho} sem "Faça você"`)
+  return atividade.momentos.map((m) => ({ ...m.interaction, rever: m.rever }) as Momento)
+}
+const todos: readonly Momento[] | undefined = manifesto
+  ? await doManifesto(manifesto)
+  : CURSOS[faixa][aula]
+if (!todos) throw new Error(`Aula ${aula} sem "Faça você"`)
+const momentos = params.get('momento') === '2' ? [...todos].reverse() : todos
 const content: InteractiveBlock = {
   kind: 'interactive',
   title: 'Faça você',

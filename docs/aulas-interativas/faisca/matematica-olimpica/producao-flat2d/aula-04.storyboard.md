@@ -1,6 +1,6 @@
 # Aula 4 · A parte que recomeça
 
-Encontrar a parte que recomeça numa sequência e dizer o que vem depois. · Faça você: Palma, toque na mesa, palma, toque na mesa... Qual é o quinto gesto? Leve para o lugar vazio. Depois, outro caso: Sol, lua, sol, lua, sol... Qual vem agora?
+Encontrar a parte que recomeça numa sequência e dizer o que vem depois. · Faça você: Palma, mesa, palma, mesa... Qual gesto vem agora? Depois, outro caso: Sol, lua, sol, lua, sol... Qual vem agora?
 
 BNCC: EF01MA10 · Base para as olimpíadas (OBMEP Mirim e Canguru): achar a regra de uma sequência · [Alinhamento da faixa](../../ALINHAMENTO.md)
 

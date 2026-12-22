@@ -56,11 +56,13 @@ test('Legenda deslocada pelo quadro inicial acumulado, sem prolongar o último s
   expect(captions([clip, clip, clip, clip])).toContain('00:00:00.100 --> 00:00:00.133')
   expect(() => captions([{ ...clip, vtt: clip.vtt.replace('.034', '.120') }])).toThrow()
 })
-test.skipIf(!paths(entry, false).folder)(
+// A parte 2 é a que tem narração do texto atual.
+const narrada = all.find((e) => e.id === 'computacao-faisca/computacao-faisca-a01-p02')!
+test.skipIf(!paths(narrada, false).folder)(
   'Corrigir uma sílaba e desfazer sem tocar nos originais',
   async () => {
-    const source = paths(entry, false)
-    const e = { ...entry, curso: 'teste-' + crypto.randomUUID() }
+    const source = paths(narrada, false)
+    const e = { ...narrada, curso: 'teste-' + crypto.randomUUID() }
     const target = paths(e, false)
     mkdirSync(target.dir, { recursive: true })
     cpSync(source.record, target.record)
@@ -85,7 +87,7 @@ test.skipIf(!paths(entry, false).folder)(
     expect(timeline(e).version).toBe(before.version)
     expect(hash(await previewFrame(e, 6, before.version))).not.toBe(corrected)
     expect(hash(await previewFrame(e, 7, before.version))).toBe(unchanged)
-    expect(timeline(entry).version).toBe(before.version)
+    expect(timeline(narrada).version).toBe(before.version)
   },
   45000,
 )

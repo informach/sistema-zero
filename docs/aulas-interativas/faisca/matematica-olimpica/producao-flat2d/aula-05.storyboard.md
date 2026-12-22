@@ -25,18 +25,20 @@ Duração estimada: 37 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-5-exemplo · Girou e continua quadrado
 
-Duração estimada: 42 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `mesa-da-cozinha` · Figurino: Dedé criança `dede-casa`
+Duração estimada: 41 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `mesa-da-cozinha` · Figurino: Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Aí o Dedé girou o papel” | detalhe | O quadrado gira devagar em torno do centro até ficar com a ponta para baixo. | Helena `repouso` (curiosa); Dedé `surpresa` | mesa | mostrar a mudança |
-| 2 | “o Zappy achou que tinha virado outra forma” | detalhe | O Zappy, no canto da mesa, inclina a cabeça; o quadrado girado fica parado. | Helena `repouso` (curiosa); Zappy `pensando` (duvida) | quadrado | engano que a criança desfaz |
-| 3 | “Será que virou mesmo?” | detalhe | O quadrado girado parado. **pausa de 3 s** | Helena `escuta` (duvida); Dedé `pensar` | tudo | prever |
+| 2 | “Olha, virou outra forma!” | detalhe | O Zappy, no canto da mesa, inclina a cabeça e fala; o quadrado girado fica parado. | Helena `escuta` (curiosa); Zappy `falando` (descoberta) | quadrado | engano que a criança desfaz |
+| 3 | “será que virou mesmo?” | detalhe | O quadrado girado parado. **pausa de 3 s** | Helena `escuta` (duvida); Dedé `pensar` | tudo | prever |
 | 4 | “Vamos contar de novo: um, dois, três, quatro lados” | detalhe | Os lados acendem de novo, um a cada número. | Helena `contar-dedos` (atencao) | lados já contados | conferir |
 | 5 | “A ponta mudou de lugar, mas a forma continua a mesma” | comparacao | Lado a lado, no mesmo tamanho: o quadrado deitado e o girado. | Helena `apresentar` (descoberta) | os dois quadrados | nomear a ideia |
 | 6 | “É como você dando uma cambalhota” | proximo (corte) | Desenho de 2 a 3 s: Dedé de cabeça para baixo na cambalhota, sorrindo. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
 | 7 | “Agora é a sua vez, com um triângulo.” | medio (fusao) | Fusão para o palco do jogo da aula 5: um triângulo grande, sem números. | Helena `apresentar` (curiosa) | triângulo | ponte |
 | 8 | “Quantos lados ele tem? E se ele girar?” | conjunto | O triângulo parado, nenhum lado aceso. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+
+**Voz do Zappy:** “Olha, virou outra forma!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** o triângulo do jogo parado, sem lados acesos nem números.
 

@@ -1,6 +1,6 @@
 # Aula 12 · Mostre como você descobriu
 
-Conferir com pares que dois grupos têm o mesmo tanto e mostrar como descobriu. · Faça você: A fila comprida tem mais? Faça pares para descobrir: toque uma de cima e uma de baixo. Depois, outro caso: Ponha peças nas duas bandejas: uma em fila, outra espalhada. Deixe as duas iguais e toque em Conferir.
+Conferir com pares que dois grupos têm o mesmo tanto e mostrar como descobriu. · Faça você: A fila comprida tem mais? Toque uma de cima e uma de baixo. Depois, outro caso: Ponha o mesmo tanto nas duas bandejas. Depois toque em Conferir.
 
 BNCC: EI03EO04, EF01MA03 · Base para as olimpíadas (OBMEP Mirim e Canguru): conferir e mostrar como descobriu · [Alinhamento da faixa](../../ALINHAMENTO.md)
 

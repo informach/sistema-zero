@@ -42,7 +42,7 @@ export const A1_AULAS: AulasFaiscaDoGrupo = {
   // A02 · O que chegou e o que saiu
   2: [
     {
-      prompt: 'Quatro pedras no lago. Chegaram duas no carrinho. Leve as duas para o lago.',
+      prompt: 'O carrinho trouxe duas pedras. Leve as duas para o lago.',
       hints: [
         'Primeiro leve as pedras do carrinho para o lago. Depois conte todas.',
         'Conte todas as pedras do lago, uma por uma.',
@@ -71,7 +71,7 @@ export const A1_AULAS: AulasFaiscaDoGrupo = {
       },
     },
     {
-      prompt: 'Cinco pedras no lago. Chegaram mais duas. Leve para o lago.',
+      prompt: 'Chegaram mais duas pedras. Leve as duas para o lago.',
       hints: [
         'Junte as que chegaram. Depois conte todas as pedras do lago.',
         'Conte todas, uma por uma: as cinco e as duas.',
@@ -99,7 +99,7 @@ export const A1_AULAS: AulasFaiscaDoGrupo = {
   // A03 · Como deixar os grupos iguais
   3: [
     {
-      prompt: 'Um prato tem cinco, o outro tem três. Passe morango para deixar os dois iguais.',
+      prompt: 'Um prato tem mais. Passe morango até os dois ficarem iguais.',
       hints: [
         'Leve um morango do prato que tem mais para o que tem menos.',
         'Toque num morango e depois no outro prato.',
@@ -113,7 +113,7 @@ export const A1_AULAS: AulasFaiscaDoGrupo = {
       },
     },
     {
-      prompt: 'Sete e cinco. Deixe os dois pratos iguais.',
+      prompt: 'Agora estes pratos. Deixe os dois iguais.',
       hints: [
         'Quantos passar? Passe um e confira os dois pratos.',
         'Um prato perde e o outro ganha: passe só um.',
@@ -130,8 +130,7 @@ export const A1_AULAS: AulasFaiscaDoGrupo = {
   // A04 · A parte que recomeça
   4: [
     {
-      prompt:
-        'Palma, toque na mesa, palma, toque na mesa... Qual é o quinto gesto? Leve para o lugar vazio.',
+      prompt: 'Palma, mesa, palma, mesa... Qual gesto vem agora?',
       hints: [
         'Fale junto: palma, toque, palma, toque... e agora?',
         'Depois, toque nas duas figuras que recomeçam: palma e toque.',

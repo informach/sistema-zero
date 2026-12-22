@@ -7,7 +7,7 @@
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Sem texto escrito na cena: números, objetos e símbolos fazem o trabalho.
 
 ## Clipe olitef-faisca-fundamentos-a02-p01 · O que ajuda agora?
-Duração estimada: 53 s (pela fala, com 6 s de pausas) · Elenco: Helena, Debinha criança, Dedé criança, Zappy · Cenário: mesa de desenho
+Duração estimada: 56 s (pela fala, com 6 s de pausas) · Elenco: Helena, Debinha criança, Dedé criança, Zappy · Cenário: mesa de desenho
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -17,10 +17,12 @@ Duração estimada: 53 s (pela fala, com 6 s de pausas) · Elenco: Helena, Debin
 | 4 | “Então não dá para levar os dois” | comparação | As três fichas de Debinha vão até os contornos e só cobrem os de um item; os três do outro item ficam vazios. | Debinha `pensar`, expressão `duvida` | lápis e bola | restrição |
 | 5 | “O que ajuda Debinha a terminar a casa agora?” | comparação | À esquerda, a casa sem telhado em miniatura; à direita, lápis e bola. **Pausa de 3 s.** | Helena volta em plano médio, `escuta` | tudo | participação: apontar |
 | 6 | “É o lápis!” | conjunto | As três fichas vão para o balcão e o lápis para Debinha; um contorno progressivo traça o telhado da casa. | Debinha `comemorar`, expressão `satisfeita` | bola | confirmar e mostrar o efeito |
-| 7 | “O Zappy até tentou, mas bola não desenha!” | detalhe | Quadro de humor de 2 s: o Zappy empurra a bola por cima de um papel em branco e nenhum traço aparece. | Zappy `alivio`, sem graça; Helena `apresentar`, sorrindo | casa | contraste com humor |
+| 7 | “Ué, com a bola eu não consigo desenhar!” | detalhe | Quadro de humor de 2 s: o Zappy empurra a bola por cima de um papel em branco nenhum traço aparece e ele fala. | Zappy fala, sem graça; Helena `apresentar`, sorrindo | casa | contraste com humor |
 | 8 | “No outro dia, Debinha volta à loja” | conjunto | Íris para o quintal: Dedé espera com os braços abertos; Debinha chega com três fichas novas. | Dedé `maos-ao-alto` chamando; Debinha `apresentar` | quintal | nova situação |
 | 9 | “Repare: o que ela quer fazer mudou” | comparação | A casa pronta em miniatura à esquerda e o quintal com Dedé à direita. | Helena `apontar-e` para a casa e depois `apontar-d` para o quintal | fichas | nomear a ideia |
 | 10 | “E agora, o que ajuda mais, o lápis ou a bola?” | comparação | Lápis e bola de novo lado a lado no balcão, nenhum escolhido. **Pausa de 3 s.** | Helena `escuta` | tudo | passar a vez |
+
+**Voz do Zappy:** “Ué, com a bola eu não consigo desenhar!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 2, somando 6 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 

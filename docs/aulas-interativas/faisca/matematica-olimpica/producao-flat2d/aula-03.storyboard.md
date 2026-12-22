@@ -1,6 +1,6 @@
 # Aula 3 · Como deixar os grupos iguais
 
-Comparar dois grupos fazendo pares e deixá-los iguais passando uma peça de um lado para o outro. · Faça você: Um prato tem cinco, o outro tem três. Passe morango para deixar os dois iguais. Depois, outro caso: Sete e cinco. Deixe os dois pratos iguais.
+Comparar dois grupos fazendo pares e deixá-los iguais passando uma peça de um lado para o outro. · Faça você: Um prato tem mais. Passe morango até os dois ficarem iguais. Depois, outro caso: Agora estes pratos. Deixe os dois iguais.
 
 BNCC: EF01MA03, EF01MA08 · Base para as olimpíadas (OBMEP Mirim e Canguru): comparar grupos e deixar iguais · [Alinhamento da faixa](../../ALINHAMENTO.md)
 
@@ -8,7 +8,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/03-igual-diferente.roteiro.m
 
 ## Clipe video-3-ideia · Quem sobra sem par
 
-Duração estimada: 41 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança, Zappy · Cenário: `sala-tapete` · Figurino: Dedé criança `dede-casa`, Debinha criança `debinha-casa`
+Duração estimada: 42 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança, Zappy · Cenário: `sala-tapete` · Figurino: Dedé criança `dede-casa`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -17,8 +17,11 @@ Duração estimada: 41 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 3 | “Um par, mais um par.” | detalhe | Os carrinhos saem em pares, um de cada garagem, e uma linha liga cada par. | Helena `apontar-d` (atencao) | carrinhos sem par | fazer pares |
 | 4 | “dois carrinhos ficaram sem par” | detalhe | Os dois carrinhos da garagem azul sem par ganham contorno. | Helena `apontar-e` (descoberta); Dedé `surpresa` | pares | mostrar o resultado |
 | 5 | “Quem sobra sem par mostra o lado que tem mais.” | conjunto | Pares ligados e os dois sem par. | Helena `apresentar` (satisfeita) | tudo | nomear a ideia |
-| 6 | “É como dançar em pares” | proximo (corte) | Desenho de 2 a 3 s: Dedé e Debinha dançam de mãos dadas; o Zappy fica ao lado, sem par, batendo as asas no ritmo. | Helena `repouso` (satisfeita); Dedé `comemorar`; Debinha `comemorar`; Zappy `celebrando` (satisfeita) | nada da cena principal | analogia |
-| 7 | “Aponte para os carrinhos que ficaram sem par.” | conjunto (corte) | Volta à cena; os dois sem par pulsam. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `apontar-e` | tudo | passar a vez |
+| 6 | “É como dançar em pares” | proximo (corte) | Desenho de 2 a 3 s: Dedé e Debinha dançam de mãos dadas; o Zappy fica ao lado, sem par. | Helena `repouso` (satisfeita); Dedé `comemorar`; Debinha `comemorar` | nada da cena principal | analogia |
+| 7 | “E eu fiquei sem par!” | proximo | Dedé e Debinha param; o Zappy fala e bate as asas no ritmo. | Helena `repouso` (satisfeita); Zappy `falando` (satisfeita) | par de dançarinos | mostrar quem sobra |
+| 8 | “Aponte para os carrinhos que ficaram sem par.” | conjunto (corte) | Volta à cena; os dois sem par pulsam. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `apontar-e` | tudo | passar a vez |
+
+**Voz do Zappy:** “E eu fiquei sem par!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** os dois carrinhos sem par pulsando, à espera do dedo da criança.
 

@@ -6,18 +6,21 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-3.md). V
 
 ## Clipe computacao-faisca-a03-p01 · Uma flor no vaso
 
-Duração estimada: 54 s (pela fala) · Elenco: Helena, Debinha criança, Zappy · Cenário: `varanda-vaso`
+Duração estimada: 55 s (pela fala) · Elenco: Helena, Debinha criança, Zappy · Cenário: `varanda-vaso`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “O Zappy perguntou:” | conjunto | O Zappy ao lado de um pé descalço, um tênis e uma meia. | Zappy `pensando`; Helena olha para ele | pé, tênis e meia | pergunta curta do Zappy |
-| 2 | “Ih, a meia ficou por cima do tênis!” | detalhe | O pé calça o tênis e a meia vem por cima, esticada e desajeitada. | Helena, pequena no canto, faz cara de espanto; o Zappy sai do quadro | pé | humor e situação |
-| 3 | “primeiro a meia, depois o tênis.” | detalhe | A meia sai de cima do tênis; o pé aparece descalço, depois de meia, depois de tênis. | Helena aponta cada passo | fundo | nomear a ideia de ordem |
-| 4 | “Faz comigo, de mentirinha:” | médio da professora | Helena mostra o gesto de vestir a meia e depois o de calçar o tênis. **Pausa de 2 s.** | Helena faz `vestir-meia` e depois `calcar-tenis`, esperando entre os dois | pé ao lado | representar com o corpo |
-| 5 | “Agora olha o vaso da Debinha.” | conjunto | Corte para a varanda: Debinha ao lado do vaso com uma flor. | Debinha `apresentar` o vaso | varanda | situar |
-| 6 | “só terra.” | comparação | À esquerda surge o mesmo vaso só com terra, menor e mais claro; um ponto de interrogação entre os dois. | Debinha `pensar` | vaso com flor | abrir a lacuna |
-| 7 | “Mostre com as mãos como tudo começou.” | comparação | Nada aparece entre os vasos. **Pausa de 3 s.** | Helena `escuta` | tudo | prever |
-| 8 | “Pense nisso,” | médio da professora | Helena volta ao primeiro plano; os dois vasos e a interrogação ao fundo. | Helena `apresentar` para a câmera | vasos | passar a vez |
+| 1 | “Hora de calçar o tênis!” | conjunto | Um pé descalço, um tênis e uma meia. O Zappy ao lado, com a mão no queixo. | Helena mostra o pé; Zappy `pensando` | pé | situar |
+| 2 | “E se a gente calçar o tênis primeiro e a meia depois?” | conjunto | O Zappy fala; o pé, o tênis e a meia ficam parados. | Zappy fala; Helena olha para ele, de boca parada | pé, tênis e meia | pergunta curta do Zappy |
+| 3 | “Ih, Zappy, a meia ficou por cima do tênis!” | detalhe | O pé calça o tênis e a meia vem por cima, esticada e desajeitada. | Helena, pequena no canto, faz cara de espanto; o Zappy sai do quadro | pé | humor e situação |
+| 4 | “primeiro a meia, depois o tênis.” | detalhe | A meia sai de cima do tênis; o pé aparece descalço, depois de meia, depois de tênis. | Helena aponta cada passo | fundo | nomear a ideia de ordem |
+| 5 | “Faz comigo, de mentirinha:” | médio da professora | Helena mostra o gesto de vestir a meia e depois o de calçar o tênis. **Pausa de 2 s.** | Helena faz `vestir-meia` e depois `calcar-tenis`, esperando entre os dois | pé ao lado | representar com o corpo |
+| 6 | “Agora olha o vaso da Debinha.” | conjunto | Corte para a varanda: Debinha ao lado do vaso com uma flor. | Debinha `apresentar` o vaso | varanda | situar |
+| 7 | “só terra.” | comparação | À esquerda surge o mesmo vaso só com terra, menor e mais claro; um ponto de interrogação entre os dois. | Debinha `pensar` | vaso com flor | abrir a lacuna |
+| 8 | “Mostre com as mãos como tudo começou.” | comparação | Nada aparece entre os vasos. **Pausa de 3 s.** | Helena `escuta` | tudo | prever |
+| 9 | “Pense nisso,” | médio da professora | Helena volta ao primeiro plano; os dois vasos e a interrogação ao fundo. | Helena `apresentar` para a câmera | vasos | passar a vez |
+
+**Voz do Zappy:** “E se a gente calçar o tênis primeiro e a meia depois?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Termina em:** vaso só com terra à esquerda, vaso com flor à direita e um ponto de interrogação entre eles; Helena em escuta.
 

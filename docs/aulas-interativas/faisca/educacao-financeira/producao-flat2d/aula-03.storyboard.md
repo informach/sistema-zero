@@ -29,7 +29,7 @@ Duração estimada: 55 s (pela fala, com 5 s de pausas) · Elenco: Helena, Debin
 **Acervo usado:** elenco `helena`, `debinha-crianca`; cenário `pracinha-barracas`; objetos `barraca-sol`, `barraca-lua`, `lapis`, `ficha`, `arco-par`, `placa-preco`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-faisca-fundamentos-a03-p02 · Um pouco de cada vez
-Duração estimada: 56 s (pela fala, com 4 s de pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: mesa com a trilha de seis lugares (vista de cima)
+Duração estimada: 55 s (pela fala, com 4 s de pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: mesa com a trilha de seis lugares (vista de cima)
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -39,9 +39,11 @@ Duração estimada: 56 s (pela fala, com 4 s de pausas) · Elenco: Helena, Debin
 | 4 | “Hoje chegaram mais duas fichas para Debinha” | superior | Duas fichas novas entram pela borda da mesa e param fora da trilha. | mão de Debinha | trilha | chegada |
 | 5 | “Ela guarda uma no próximo lugar da trilha” | superior | A primeira ficha nova vai para o terceiro lugar; em “e a outra também”, a segunda vai para o quarto. | mão de Debinha | resto da trilha | guardar |
 | 6 | “Vamos contar juntos” | superior | As quatro fichas acendem, uma por número falado. | sem personagem no quadro | lugares vazios | contar junto |
-| 7 | “O Zappy perguntou: já dá para levar a bola?” | conjunto | O Zappy aparece no canto da mesa, longe da trilha. Os lugares vazios continuam à vista, sem destaque. | Zappy `pensando`, olhando a bola; Helena volta em plano médio | trilha | pressa do Zappy |
+| 7 | “Já dá para levar a bola?” | conjunto | O Zappy aparece no canto da mesa, longe da trilha. Os lugares vazios continuam à vista, sem destaque. | Zappy fala, olhando a bola; Helena volta em plano médio | trilha | pressa do Zappy |
 | 8 | “Guardar um pouco de cada vez” | conjunto | A bola no fim da trilha brilha de leve; nenhum lugar é preenchido. | Helena `apresentar` | trilha | nomear a ideia |
 | 9 | “Então, quantos lugares ainda estão vazios até a bola?” | superior | Os dois lugares vazios pulsam devagar, sem número escrito. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | trilha | participação: apontar e passar a vez |
+
+**Voz do Zappy:** “Já dá para levar a bola?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 1, somando 4 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 

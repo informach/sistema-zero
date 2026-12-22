@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "O cartão valia cinco. Em que caminho passou a valer menos?",
+                "prompt": "O cartão valia cinco. Onde ele passou a valer menos?",
                 "hints": [
                   "Compare cada grupo com as cinco fichas do começo.",
                   "Procure o grupo com uma ficha a mais que cinco."
@@ -38,7 +38,7 @@
                 "config": {
                   "mechanic": "aula_financas",
                   "cena": "valor",
-                  "depois": "E em que caminho o cartão passou a valer mais?"
+                  "depois": "E onde o cartão passou a valer mais?"
                 },
                 "solution": {
                   "mechanic": "aula_financas",

@@ -1,6 +1,6 @@
 # Aula 11 · Pode, não pode, vai acontecer
 
-Dizer o que pode sair, o que não pode e o que vai sair, olhando o que tem dentro. · Faça você: A sacola tem três estrelas. Leve cada cartão para o cesto certo: pode sair, ou não pode sair. Depois, outro caso: Leve cada caixa para o cesto certo: vai acontecer, pode acontecer, ou não pode acontecer.
+Dizer o que pode sair, o que não pode e o que vai sair, olhando o que tem dentro. · Faça você: Pode sair da sacola ou não pode? Leve cada cartão para um cesto. Depois, outro caso: Vai acontecer, pode acontecer ou não pode? Leve cada caixa para um cesto.
 
 BNCC: EF01MA20 · Base para as olimpíadas (OBMEP Mirim e Canguru): separar o possível, o impossível e o certo · [Alinhamento da faixa](../../ALINHAMENTO.md)
 
@@ -8,7 +8,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/11-chance.roteiro.md). As â
 
 ## Clipe video-11-ideia · O que está lá dentro
 
-Duração estimada: 43 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `sala-tapete` · Figurino: Dedé criança `dede-casa`
+Duração estimada: 42 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `sala-tapete` · Figurino: Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -16,10 +16,12 @@ Duração estimada: 43 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 2 | “Ele vai pegar um brinquedo sem olhar.” | medio | Dedé de olhos fechados com a mão em cima da caixa. | Helena `repouso` (curiosa); Dedé `olhos-fechados` | caixa | situar |
 | 3 | “Pode sair um carrinho?” | detalhe | Um cartão de carrinho ao lado da caixa. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | prever |
 | 4 | “Pode, porque tem carrinho na caixa.” | detalhe | Os carrinhos dentro da caixa ganham contorno, ligados ao cartão. | Helena `apontar-d` (descoberta) | bolas | conferir dentro |
-| 5 | “e uma boneca, pode sair?” | detalhe | O Zappy aparece junto de um cartão de boneca, ao lado da caixa. **pausa de 3 s** | Helena `escuta` (curiosa); Zappy `pensando` (curiosa) | tudo | prever |
-| 6 | “Não pode: não tem nenhuma boneca lá dentro.” | detalhe | O cartão da boneca ganha contorno tracejado e fica de fora (forma e posição, não só cor). | Helena `apresentar` (atencao) | caixa | mostrar o resultado |
+| 5 | “E uma boneca, pode sair?” | detalhe | O Zappy aparece junto de um cartão de boneca, ao lado da caixa, e fala. **pausa de 3 s** | Helena `escuta` (curiosa); Zappy `falando` (curiosa) | tudo | prever |
+| 6 | “Não pode, Zappy: não tem nenhuma boneca lá dentro.” | detalhe | O cartão da boneca ganha contorno tracejado e fica de fora (forma e posição, não só cor). | Helena `apresentar` (atencao) | caixa | mostrar o resultado |
 | 7 | “O que não está lá dentro não pode sair.” | conjunto | Caixa e os dois cartões parados. | Helena `apresentar` (satisfeita) | tudo | nomear a ideia |
 | 8 | “Responda com a cabeça, sim ou não: pode sair uma bola?” | detalhe | Um cartão de bola; Helena faz sim e não com a cabeça, devagar, sem responder. **pausa de 3 s** | Helena `escuta` (atencao) | tudo | passar a vez |
+
+**Voz do Zappy:** “E uma boneca, pode sair?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** a caixa em corte e o cartão da bola esperando a resposta da criança.
 

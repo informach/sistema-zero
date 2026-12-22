@@ -26,14 +26,14 @@ Fonte de produção. Depois dos dois vídeos, a criança participa da seção Fa
 
 **Clipe:** `olitef-faisca-fundamentos-a03-p02`
 
-**Na tela:** No "Debinha quer comprar uma bola que custa seis fichas", mostrar a trilha de seis lugares fixos com a bola no fim e duas fichas nos dois primeiros lugares. No "Hoje chegaram mais duas fichas para Debinha", trazer duas fichas de fora da trilha e colocar uma por vez nos lugares seguintes. No "Vamos contar juntos", acender as quatro fichas, uma por número falado. No "O Zappy perguntou", o Zappy aparece no canto da mesa, longe dos lugares vazios. No "Guardar um pouco de cada vez", a bola no fim da trilha brilha de leve, sem preencher nenhum lugar. No "Então, quantos lugares ainda estão vazios até a bola?", fazer os lugares vazios pulsarem e pausar quatro segundos para a criança apontar, sem número escrito e sem preencher nada.
+**Na tela:** No "Debinha quer comprar uma bola que custa seis fichas", mostrar a trilha de seis lugares fixos com a bola no fim e duas fichas nos dois primeiros lugares. No "Hoje chegaram mais duas fichas para Debinha", trazer duas fichas de fora da trilha e colocar uma por vez nos lugares seguintes. No "Vamos contar juntos", acender as quatro fichas, uma por número falado. No "Já dá para levar a bola?", o Zappy faz a pergunta no canto da mesa, longe dos lugares vazios. No "Guardar um pouco de cada vez", a bola no fim da trilha brilha de leve, sem preencher nenhum lugar. No "Então, quantos lugares ainda estão vazios até a bola?", fazer os lugares vazios pulsarem e pausar quatro segundos para a criança apontar, sem número escrito e sem preencher nada.
 
 **Fala para ElevenLabs:**
 
 ```text
 [upbeat, welcoming voice] Debinha quer comprar uma bola que custa seis fichas, mas só tem duas. Então ela desenhou uma trilha com seis lugares e a bola no fim. As duas fichas que ela já guardou estão nos primeiros lugares.
 
-[engaging, energetic, conversational voice] Hoje chegaram mais duas fichas para Debinha. Ela guarda uma no próximo lugar da trilha, e a outra também. Vamos contar juntos quantas fichas já estão na trilha? Uma, duas, três, quatro. O Zappy perguntou: já dá para levar a bola? Ainda não, porque a trilha não encheu.
+[engaging, energetic, conversational voice] Hoje chegaram mais duas fichas para Debinha. Ela guarda uma no próximo lugar da trilha, e a outra também. Vamos contar juntos quantas fichas já estão na trilha? Uma, duas, três, quatro. Já dá para levar a bola? Ainda não, Zappy, porque a trilha não encheu.
 
 [curious] Guardar um pouco de cada vez é um jeito de chegar lá, e quando a trilha encher, a bola vai ser dela. Então, quantos lugares ainda estão vazios até a bola? Aponte cada um.
 ```

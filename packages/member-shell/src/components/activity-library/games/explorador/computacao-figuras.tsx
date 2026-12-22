@@ -9,12 +9,9 @@ import {
   Fan,
   Flower2,
   FolderClosed,
-  House,
-  Image as Imagem,
   LampDesk,
   MessageCircleQuestion,
   Moon,
-  PackageOpen,
   PersonStanding,
   Plus,
   Power,
@@ -22,7 +19,6 @@ import {
   Star,
   Sun,
   TreeDeciduous,
-  Umbrella,
 } from 'lucide-react'
 import type { ReactNode } from 'react'
 
@@ -75,13 +71,10 @@ const icones = {
   sol: Sun,
   lua: Moon,
   estrela: Star,
-  guarda: Umbrella,
   ligar: Power,
   mais: Plus,
   lampada: LampDesk,
   vento: Fan,
-  casa: House,
-  grama: TreeDeciduous,
   arvore: TreeDeciduous,
   perguntar: MessageCircleQuestion,
   enviar: Send,
@@ -89,8 +82,6 @@ const icones = {
   foto: Camera,
   longe: Eye,
   esticar: PersonStanding,
-  album: Imagem,
-  caixa: PackageOpen,
   planta: Flower2,
 }
 const coral = '#ff7581',
@@ -231,6 +222,54 @@ function desenho(f: Figura): ReactNode {
           <ellipse cx="50" cy="65" rx="46" ry="15" fill={mel} />
         </>
       )
+    case 'guarda':
+      return (
+        <>
+          <path d="M50 16V82q0 11 11 11t11-11" strokeWidth="6" />
+          <path
+            d="M6 54Q10 14 50 12q40 2 44 42-11-9-22 0-11-9-22 0-11-9-22 0-11-9-22 0Z"
+            fill={coral}
+          />
+          <path d="M28 54q2-32 22-42 20 10 22 42" />
+        </>
+      )
+    case 'casa':
+      return (
+        <>
+          <path d="M18 46h64v46H18Z" fill="#fff0cc" />
+          <path d="M50 10 6 48h88Z" fill={coral} />
+          <path d="M42 92V68q0-9 8-9t8 9v24Z" fill="#c98a55" />
+          <rect x="64" y="58" width="11" height="12" rx="2" fill={azul} />
+        </>
+      )
+    case 'grama':
+      return (
+        <>
+          <path d="M4 88Q14 50 50 50t46 38Z" fill={verde} />
+          <path d="M22 80 34 62h34l12 18Z" fill="#fff" />
+          <path d="M45 62 40 80m17-18 5 18M29 71h44" stroke={coral} />
+          <path d="M36 46h30l-4 20H40Z" fill="#e0a35f" />
+          <path d="M38 46q13-26 26 0" />
+        </>
+      )
+    case 'caixa':
+      return (
+        <>
+          <path d="M12 38h76v48q0 6-6 6H18q-6 0-6-6Z" fill="#ffbd63" />
+          <rect x="6" y="20" width="88" height="22" rx="7" fill="#ffd894" />
+          <path d="M42 42h16v14H42Z" fill="#fff3d6" />
+        </>
+      )
+    case 'album':
+      return (
+        <>
+          <path d="M8 22q22-10 42 2 20-12 42-2v58q-22-9-42 3-20-12-42-3Z" fill="#fff" />
+          <path d="M50 24v59" />
+          <rect x="17" y="34" width="23" height="28" rx="4" fill={azul} />
+          <path d="m18 58 8-11 6 7 4-4 4 6" fill={verde} />
+          <rect x="60" y="34" width="23" height="28" rx="4" fill="none" strokeDasharray="5 6" />
+        </>
+      )
     case 'pedra':
       return <path d="M6 77 18 43 47 23 80 36 94 76 75 85H22Z" fill="#9daabe" />
   }
@@ -239,9 +278,9 @@ export function Arte({ f }: { f: Figura }) {
   const Icon = f in icones ? icones[f as keyof typeof icones] : null
   const cor = ['sol', 'lua', 'estrela', 'guardar', 'lampada'].includes(f)
     ? mel
-    : ['arvore', 'grama', 'casa', 'adulto', 'planta'].includes(f)
+    : ['arvore', 'planta'].includes(f)
       ? verde
-      : ['guarda', 'foto', 'esticar'].includes(f)
+      : ['foto', 'esticar'].includes(f)
         ? coral
         : ['ligar', 'mais', 'direita', 'esquerda', 'cima'].includes(f)
           ? 'none'

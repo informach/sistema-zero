@@ -26,7 +26,7 @@ Duração estimada: 44 s (pela fala) · Elenco: Helena, Debinha criança · Cen�
 
 ## Clipe computacao-faisca-a07-p02 · A caixinha de música
 
-Duração estimada: 59 s (pela fala) · Elenco: Helena, Dedé criança, Zappy · Cenário: `sala-caixinha-de-musica`
+Duração estimada: 58 s (pela fala) · Elenco: Helena, Dedé criança, Zappy · Cenário: `sala-caixinha-de-musica`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -38,9 +38,11 @@ Duração estimada: 59 s (pela fala) · Elenco: Helena, Dedé criança, Zappy ·
 | 6 | “E este outro é o sinal de mais,” | detalhe | O botão de mais recebe contorno. | Helena aponta | notinhas | ler o símbolo |
 | 7 | “Toque nele no ar comigo!” | médio da professora | Helena toca no ar. **Pausa de 2 s.** | Helena `apertar-no-ar`; Dedé toca o botão de mais | caixinha | participar com o corpo |
 | 8 | “Repare nas notinhas crescendo!” | conjunto | As notinhas ficam maiores e passam de três para cinco. | Dedé `comemorar` curto | botões | efeito |
-| 9 | “O Zappy ficou pensando:” | conjunto | O Zappy aparece no canto, com a mão no queixo, longe dos botões. | Zappy `pensando` | caixinha e botões | pergunta curta do Zappy |
-| 10 | “se a caixinha estivesse desligada,” | comparação | Ao lado aparece a mesma caixinha apagada, sem notinhas; um ponto de interrogação sobre o sinal de mais dela. Nada é tocado. **Pausa de 3 s.** | Helena `escuta` | tudo | prever |
+| 9 | “E se a caixinha estivesse desligada, o sinal de mais ia funcionar?” | conjunto | O Zappy aparece no canto, longe dos botões, e fala. | Zappy fala; Helena olha para ele, de boca parada | caixinha e botões | pergunta curta do Zappy |
+| 10 | “O que você acha?” | comparação | Ao lado aparece a mesma caixinha apagada, sem notinhas; um ponto de interrogação sobre o sinal de mais dela. Nada é tocado. **Pausa de 3 s.** | Helena `escuta` | tudo | prever |
 | 11 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; as duas caixinhas ao fundo. | Helena `apresentar` para a câmera | caixinhas | passar a vez |
+
+**Voz do Zappy:** “E se a caixinha estivesse desligada, o sinal de mais ia funcionar?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Termina em:** caixinha tocando com notinhas grandes e, ao lado, a mesma caixinha apagada com um ponto de interrogação sobre o sinal de mais; Helena convidando.
 

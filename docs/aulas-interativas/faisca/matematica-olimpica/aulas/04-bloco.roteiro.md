@@ -6,7 +6,7 @@
 
 **Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-04.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; toda criança ilustrada é um dos dois. O Zappy entra só nos clipes que o storyboard indica, com uma dúvida curta citada pela Helena, e nunca dá a resposta; na página, ele acompanha o Faça você.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; toda criança ilustrada é um dos dois. O Zappy entra só nos clipes que o storyboard indica, com uma dúvida curta dita com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.
 
 **Pausas:** cada `[short pause]` depois de uma pergunta ou de um pedido de gesto é a vez da criança. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
@@ -52,7 +52,7 @@
 
 Depois do vídeo 2, o jogo da Faísca, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois.
 
-1. **Como no vídeo:** Palma, toque na mesa, palma, toque na mesa... Qual é o quinto gesto? Leve para o lugar vazio. Rever: “No vídeo: falar e fazer junto ajuda a sentir o pedacinho que volta.”
+1. **Como no vídeo:** Palma, mesa, palma, mesa... Qual gesto vem agora? Rever: “No vídeo: falar e fazer junto ajuda a sentir o pedacinho que volta.”
 2. **Agora outro caso:** Sol, lua, sol, lua, sol... Qual vem agora? Rever: “No vídeo: a parte que recomeça é o pedacinho que volta sempre igual, na mesma ordem.”
 
 **Na apostila (Sua vez de descobrir):** A regra é repetir sol, lua. Quantas posições tem o bloco que se repete? Referência para quem acompanha: O bloco tem sol e lua: duas posições.

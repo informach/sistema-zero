@@ -7,7 +7,7 @@
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Sem texto escrito na cena: números, objetos e símbolos fazem o trabalho.
 
 ## Clipe olitef-faisca-fundamentos-a06-p01 · Um valor que pode mudar
-Duração estimada: 59 s (pela fala, com 6 s de pausas) · Elenco: Helena, Debinha criança, Dedé criança, Zappy · Cenário: barraca de limonada
+Duração estimada: 57 s (pela fala, com 6 s de pausas) · Elenco: Helena, Debinha criança, Dedé criança, Zappy · Cenário: barraca de limonada
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -19,9 +19,11 @@ Duração estimada: 59 s (pela fala, com 6 s de pausas) · Elenco: Helena, Debin
 | 6 | “Num dia de sol” | comparação | Caminho de cima: sol, fila de clientes na barraca e seis fichas na mesma escala das cinco. | sem personagem no quadro | caminho de baixo | possibilidade de subir |
 | 7 | “Num dia de chuva” | comparação | Caminho de baixo: nuvem de chuva, barraca vazia e quatro fichas na mesma escala. | sem personagem no quadro | caminho de cima | possibilidade de descer |
 | 8 | “Mostre o caminho em que o cartão vale menos” | comparação | Os dois caminhos parados. **Pausa de 3 s.** | Helena volta, `escuta` | tudo | participação: apontar |
-| 9 | “e amanhã, vai fazer sol ou vai chover?” | comparação | Volta à bifurcação com um ponto de interrogação no céu. O Zappy olha para o alto, do lado de fora dos dois caminhos. | Helena `pensar`; Zappy `pensando` | caminhos | incerteza |
+| 9 | “E amanhã, vai fazer sol ou vai chover?” | comparação | Volta à bifurcação com um ponto de interrogação no céu. O Zappy olha para o alto, do lado de fora dos dois caminhos. | Zappy fala; Helena `pensar`, de boca parada | caminhos | incerteza |
 | 10 | “talvez suba, talvez desça” | comparação | Os dois caminhos piscam juntos, com o mesmo destaque. | Helena `apresentar` com uma mão para cima e outra para baixo | tudo | nomear a ideia |
 | 11 | “E aí, dá para prometer que amanhã o cartão vai valer mais?” | comparação | Imagem parada, nenhum caminho marcado. **Pausa de 3 s.** | Helena `escuta` | tudo | passar a vez |
+
+**Voz do Zappy:** “E amanhã, vai fazer sol ou vai chover?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 2, somando 6 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 

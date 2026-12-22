@@ -1,5 +1,19 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## O Faça você das aulas da Faísca (22/12/2026)
+
+- `faisca-game-lesson.tsx`: as mecânicas de `DA_FAISCA` não mostram "Ouvir a história" (era a fala do
+  vídeo inteira em texto, atrás de um segundo toque). O Rever abre o resumo e já fala
+  (`falarAoAbrir` do `zappy-ouvir-button.tsx`). O campo `historia` continua no manifesto e tem teto de
+  800 caracteres (`xexplanation`): acima disso a config é recusada e a resposta certa volta
+  "Mexa no jogo e tente de novo.". O `conferir.py` de Computação cobre esse caso.
+- `faisca-games.css`: com 900 px ou mais, dica e recomeçar ficam numa coluna fixa ao lado do palco;
+  no jogo com Conferir (três controles) eles seguem embaixo e o palco encolhe.
+- `faisca-game-stage.tsx`: `avancou` põe borda verde e o Zappy falando quando só a primeira parte
+  está certa (`aula_computacao` e `aula_financas`).
+- Para ver as 27 aulas: `e2e-scenes/fixtures/serve.ts` do community-kids, `/faca-voce?aula=N`
+  (Matemática) ou `?manifesto=computacao/N` e `?manifesto=educacao-financeira/N`, com `&momento=2`.
+
 ## A casca do Realizador no player de prova (19/12/2026)
 
 - `SimuladoDoExplorador({faixa: 'realizador', resumo?, enderecoDoResumo?, questaoAberta?,

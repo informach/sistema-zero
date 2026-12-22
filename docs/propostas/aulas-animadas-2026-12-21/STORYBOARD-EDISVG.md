@@ -102,7 +102,7 @@ O Zappy é o vaga-lume que descobre junto. Ele entra **quando a cena precisa del
 
 **O que ele pode fazer**
 
-- Fazer a pergunta que a criança faria ("O Zappy perguntou: posso contar a casa do começo?").
+- Fazer, com a própria voz, a pergunta que a criança faria ("Posso contar a pedra do começo?").
 - Tentar o engano comum da aula, para a cena mostrar por que não funciona.
 - Reagir, sem falar, a uma surpresa que já aconteceu.
 - Fazer junto um gesto pedido pela Helena.
@@ -117,10 +117,24 @@ O Zappy é o vaga-lume que descobre junto. Ele entra **quando a cena precisa del
 **Regras de produção**
 
 - No máximo uma intervenção por clipe e, em geral, uma vez por aula. Há clipes e aulas sem ele.
-- A fala dele é citada pela Helena ("O Zappy perguntou: …"). A edição kids pode trocar a frase citada pela voz dele.
+- **O Zappy fala com a própria voz.** A Helena não cita nem repete a fala dele: ele diz a frase, e ela responde pelo nome ("Boa pergunta, Zappy!").
+- A fala dele é uma frase só, de até 14 palavras, com ponto no fim. No `cenas.json`, a âncora do evento é a frase inteira, com `pose: falando`.
+- A voz da Helena grava o clipe completo, para dar o tempo. No Estúdio, `dialogos` troca só aquele trecho pela tomada `fala-…` com a voz do Zappy, e a boca que mexe é a dele. As falas para gravar estão em `vozes/zappy-videos.elevenlabs.txt` de cada curso.
 - Arte oficial, sem redesenho. Poses: `saudacao`, `pensando`, `celebrando`, `dormindo`, `alivio`, `falando`. Asas, voo e fala usam os controles do projeto oficial.
 - No `cenas.json` ele aparece em `elenco` como `zappy` e tem ao menos um evento com pose. As regras que dá para conferir por programa estão em [zappy_no_video.py](zappy_no_video.py), usado pelo `conferir.py` de cada curso.
 - O Zappy do vídeo não substitui o da página, que orienta a atividade.
+
+## A abertura do curso
+
+O primeiro clipe da primeira aula apresenta o curso antes de entrar no assunto, em 25 a 30 segundos:
+
+1. A Helena se apresenta e diz do que é o curso, com uma coisa que a criança já conhece.
+2. O Zappy aparece e fala uma frase.
+3. A Helena conta três coisas que a criança vai fazer. Cada uma aparece em desenho quando é falada.
+4. Ela diz como as aulas funcionam: "Primeiro a gente assiste, e depois é você quem brinca."
+5. "Vamos começar?" A abertura sai da tela, e a história da aula 1 começa.
+
+Os desenhos da abertura não mostram a resposta de nenhuma atividade. Nas outras aulas, a Helena entra direto na história. A história do Faça você não repete a abertura.
 
 ## Vocabulário
 
@@ -170,10 +184,10 @@ A âncora é o trecho exato da fala em que o evento começa. O tempo vem do áud
       "objetos": ["borboleta", "flor", "lugar-vazio"],
       "planos": [
         {"ancora": "A borboleta quer chegar à flor.", "plano": "conjunto"},
-        {"ancora": "será que só tem um caminho até lá?", "plano": "superior", "alvo": "tabuleiro"}
+        {"ancora": "Será que só tem um caminho até lá?", "plano": "superior", "alvo": "tabuleiro"}
       ],
       "eventos": [
-        {"ancora": "será que só tem um caminho até lá?", "alvo": "zappy", "pose": "pensando"},
+        {"ancora": "Será que só tem um caminho até lá?", "alvo": "zappy", "pose": "falando"},
         {"ancora": "Mostre no ar.", "alvo": "helena", "pose": "escuta", "pausaS": 3}
       ],
       "terminaEm": "borboleta na partida e a fila de setas vazia"
@@ -191,6 +205,7 @@ A âncora é o trecho exato da fala em que o evento começa. O tempo vem do áud
 - [ ] Nenhuma resposta do Faça você aparece ou é dita.
 - [ ] Cada pausa tem um pedido claro antes dela.
 - [ ] A BNCC declarada corresponde ao que a criança faz. A olimpíada está ligada com honestidade.
-- [ ] O Zappy, se entrou, tem função e está longe do resultado.
+- [ ] O Zappy, se entrou, tem função, fala com a própria voz e está longe do resultado.
+- [ ] A primeira aula do curso abre com a apresentação do curso.
 - [ ] Segurança (rua, tela, foto, dinheiro) tem um adulto na cena ou na fala.
 - [ ] O `conferir.py` do curso passa.

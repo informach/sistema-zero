@@ -26,7 +26,7 @@ Duração estimada: 56 s (pela fala) · Elenco: Helena, Debinha criança · Cen�
 
 ## Clipe computacao-faisca-a06-p02 · Piquenique no jardim
 
-Duração estimada: 63 s (pela fala) · Elenco: Helena, Dedé criança, Zappy · Cenário: `jardim-piquenique`
+Duração estimada: 61 s (pela fala) · Elenco: Helena, Dedé criança, Zappy · Cenário: `jardim-piquenique`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -35,10 +35,12 @@ Duração estimada: 63 s (pela fala) · Elenco: Helena, Dedé criança, Zappy ·
 | 3 | “e se chover, a cesta vai para dentro da casinha.” | conjunto | Ao lado, outro quadrinho: nuvem e cesta na casinha. Os dois ficam no alto até o fim. | Helena aponta a casinha | cena | mostrar o combinado |
 | 4 | “abra os braços bem grandes.” | médio da professora | Helena abre os braços. **Pausa de 2 s.** | Helena `bracos-abertos` e espera | quadro do combinado | participar com o corpo |
 | 5 | “faça um telhado com as mãos em cima da cabeça.” | médio da professora | Helena junta as mãos sobre a cabeça. **Pausa de 2 s.** | Helena `telhado` e espera | quadro do combinado | participar com o corpo |
-| 6 | “O Zappy perguntou:” | conjunto | O Zappy aparece ao lado da cesta, olhando para cima; o céu continua de sol. | Zappy `pensando`; Helena olha para ele | céu e lugares | pergunta curta do Zappy |
+| 6 | “Eu já olhei o céu uma vez. Preciso olhar de novo?” | conjunto | O Zappy aparece ao lado da cesta, olha para cima e fala; o céu continua de sol. | Zappy fala; Helena olha para ele, de boca parada | céu e lugares | pergunta curta do Zappy |
 | 7 | “ele olha o céu de novo cada vez que precisa escolher.” | conjunto | O céu passa de sol para nuvens e volta para sol; Dedé olha para cima a cada troca. Gramado e casinha não mudam de lugar. | Dedé olha para cima a cada troca | lugares | nomear a ideia |
 | 8 | “E se as gotas voltarem bem na hora do lanche?” | conjunto | Nuvens e gotas; Dedé fica parado no meio com a cesta. **Pausa de 3 s.** | Dedé `surpresa`; Helena `escuta` | Dedé e cesta | prever |
 | 9 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; a cena com chuva ao fundo. | Helena `apresentar` para a câmera | cena | passar a vez |
+
+**Voz do Zappy:** “Eu já olhei o céu uma vez. Preciso olhar de novo?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Termina em:** Dedé parado no meio com a cesta, gotas caindo, gramado e casinha nos mesmos lugares, quadro do combinado no alto; Helena convidando.
 

@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "A sacola tem três estrelas. Leve cada cartão para o cesto certo: pode sair, ou não pode sair.",
+                "prompt": "Pode sair da sacola ou não pode? Leve cada cartão para um cesto.",
                 "hints": [
                   "Olhe dentro da sacola. O que tem lá?",
                   "Toque num cartão e depois num cesto."
@@ -76,7 +76,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Leve cada caixa para o cesto certo: vai acontecer, pode acontecer, ou não pode acontecer.",
+                "prompt": "Vai acontecer, pode acontecer ou não pode? Leve cada caixa para um cesto.",
                 "hints": [
                   "Olhe dentro de cada caixa. Tem só uma coisa, tem as duas, ou não tem?",
                   "Toque numa caixa e depois num cesto."

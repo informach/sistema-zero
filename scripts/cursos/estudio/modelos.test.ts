@@ -2,7 +2,8 @@ import { expect, test } from 'bun:test'
 import { template, templates } from './modelos'
 import { catalog, inspect, recipe } from './receita'
 
-const e = catalog().find((e) => e.curso === 'computacao-faisca')!
+// Um clipe sem fala do Zappy: com ela, a receita também precisa de `dialogos`.
+const e = catalog().find((e) => e.curso === 'computacao-faisca' && !e.c.elenco.includes('zappy'))!
 const input = { ator: 'helena', a: 'flor', b: 'abelha', n: 5, valor: 2, inicio: 1, fim: 7 }
 for (const tipo of templates)
   test('Bloco editável · ' + tipo, () => {

@@ -1,6 +1,6 @@
 # Aula 10 · O que as pistas deixam escolher
 
-Escolher o que combina com uma pista e depois com duas pistas ao mesmo tempo. · Faça você: A pista diz: tem três lados. Toque na peça que combina. Depois, outro caso: Duas pistas: está dentro da caixa, e tem três lados. Toque na peça que combina com as duas.
+Escolher o que combina com uma pista e depois com duas pistas ao mesmo tempo. · Faça você: A pista diz: tem três lados. Qual peça é? Depois, outro caso: Está dentro da caixa e tem três lados. Qual peça é?
 
 BNCC: EI03ET05, EF01MA09 · Base para as olimpíadas (OBMEP Mirim e Canguru): usar pistas e eliminar opções · [Alinhamento da faixa](../../ALINHAMENTO.md)
 
@@ -36,11 +36,13 @@ Duração estimada: 46 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 | 4 | “Redondo: as duas bolas servem.” | detalhe | O cartão do círculo acende e as duas bolas ganham contorno. | Helena `apontar-d` (atencao) | cartão das listras | conferir a primeira pista |
 | 5 | “Tem listras: dessas duas, só uma.” | detalhe | O cartão das listras acende e a bola lisa apaga. | Helena `apontar-d` (atencao) | bolas | conferir a segunda pista |
 | 6 | “A bola listrada combina com as duas pistas!” | detalhe | A bola listrada fica com contorno forte, ligada aos dois cartões. | Helena `apresentar` (satisfeita); Debinha `comemorar` | tudo | mostrar o resultado |
-| 7 | “O Zappy perguntou:” | detalhe | O Zappy aparece do lado oposto à bola listrada e olha o dado. | Helena `apresentar` (curiosa); Zappy `pensando` (duvida) | bola listrada | dúvida curta do Zappy |
-| 8 | “O dado tem listras, mas não é redondo.” | detalhe | O dado acende só com o cartão das listras e apaga. | Helena `apontar-d` (duvida) | bola listrada | mostrar o erro comum |
+| 7 | “E o dado, não serve?” | detalhe | O Zappy aparece do lado oposto à bola listrada, olha o dado e fala. | Helena `escuta` (curiosa); Zappy `falando` (duvida) | bola listrada | dúvida curta do Zappy |
+| 8 | “o dado tem listras, mas não é redondo.” | detalhe | O dado acende só com o cartão das listras e apaga. | Helena `apontar-d` (duvida) | bola listrada | mostrar o erro comum |
 | 9 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 10. | Helena `apresentar` (curiosa) | palco | ponte |
 | 10 | “A pista diz: tem três lados.” | conjunto | O cartão da pista e as três peças do jogo: círculo, quadrado e triângulo. | Helena `apontar-d` (atencao) | peças | apresentar o caso |
 | 11 | “Qual peça combina?” | conjunto | Nada acende. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+
+**Voz do Zappy:** “E o dado, não serve?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** o cartão "três lados" e as três peças, nenhuma em destaque.
 

@@ -7,6 +7,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from dados import AULAS, PISTAS, REVER  # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[6] / 'docs/propostas/aulas-animadas-2026-12-21'))
+from zappy_no_video import falas_do_zappy, linha_da_voz, lote_de_voz  # noqa: E402
+
 CURSO = Path(__file__).resolve().parents[2]
 ROT = CURSO / 'roteiros'
 NAT = CURSO / 'nativo'
@@ -26,6 +29,15 @@ def slug(t):
 
 def limpa(fala):
     return re.sub(r'\s+', ' ', re.sub(r'\[[^\]]*\]', ' ', fala)).strip()
+
+
+def historia(c):
+    """A história da página é texto corrido: a fala do Zappy vai entre aspas para se ver quem falou."""
+    texto = limpa(c['fala'])
+    for f in falas_do_zappy(c['linhas'], lambda l: l['a'], lambda l: l['poses'].get('zappy', ('',))[0]):
+        texto = texto.replace(f, f'“{f}”')
+    # A apresentação do curso (aula 1) não faz parte da situação da atividade.
+    return texto.split('Vamos começar? ', 1)[-1]
 
 
 def duracao(c):
@@ -58,7 +70,7 @@ for a in AULAS:
         cfg = mo['interaction']['config']
 
         pares = [
-            (json.dumps(cfg['historia'], ensure_ascii=False), json.dumps(limpa(c['fala']), ensure_ascii=False)),
+            (json.dumps(cfg['historia'], ensure_ascii=False), json.dumps(historia(c), ensure_ascii=False)),
         ]
         if cfg['titulo'] != c['titulo']:
             pares.append(('"titulo": ' + json.dumps(cfg['titulo'], ensure_ascii=False), '"titulo": ' + json.dumps(c['titulo'], ensure_ascii=False)))
@@ -125,6 +137,7 @@ for a in AULAS:
                 eventos.append(ev)
             if l.get('pausa') and not any(p == 'escuta' for p, _ in l['poses'].values()):
                 eventos.append({'ancora': l['a'], 'alvo': 'cena', 'mecanismo': 'pausa', 'pausaS': l['pausa'], 'detalhe': 'gesto parado à espera da criança; boca em repouso'})
+        out += linha_da_voz(eventos)
         out += ['', f"**Termina em:** {c['termina']}.", '',
                 f"**Acervo usado:** {', '.join('`' + e + '`' for e in c['elenco'])}; cenário `{c['cenario']}`; objetos {', '.join('`' + o + '`' for o in c['objetos'])}.", '']
         clipes_json.append({'clipe': c['id'], 'aula': a['n'], 'titulo': c['titulo'], 'duracaoEstimadaS': d,
@@ -133,4 +146,5 @@ for a in AULAS:
     w(PROD / f"aula-{a['n']}.storyboard.md", '\n'.join(out))
 
 w(PROD / 'cenas.json', json.dumps({'curso': 'computacao-faisca', 'versao': 1, 'clipes': clipes_json}, ensure_ascii=False, indent=2) + '\n')
+w(VOZ / 'zappy-videos.elevenlabs.txt', lote_de_voz(clipes_json))
 print('ok', len(clipes_json), 'clipes')

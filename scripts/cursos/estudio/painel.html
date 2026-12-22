@@ -166,7 +166,7 @@ function editor(){
   el(edit,'button','Nova situação',{onclick:()=>{spec.situacoes.push({acao:'',ilustracao:spec.pecas[0]?.id});change();editor()}})
  }
  if(tab==='Falas'){
-  const guests=d.elenco.filter(id=>id!==d.locutor&&id!=='zappy')
+  const guests=d.elenco.filter(id=>id!==d.locutor)
   el(edit,'p','Para uma fala direta, copie a citação exata e escolha quem fala. A nova gravação substitui o trecho da voz principal. Salve antes de importar o áudio.',{className:'sub'})
   spec.dialogos??=[]
   spec.dialogos.forEach((o,i)=>{

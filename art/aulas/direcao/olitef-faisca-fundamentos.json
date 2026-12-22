@@ -8,13 +8,40 @@
     {
       "clipe": "olitef-faisca-fundamentos-a01-p01",
       "aula": 1,
-      "duracaoEstimadaS": 56,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 80,
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "loja-brincadeira",
-      "objetos": ["ficha", "carteira", "lapis", "balcao-lugares", "seta-troca", "moeda-um-real"],
+      "objetos": [
+        "quadrinho-pagar",
+        "quadrinho-escolher",
+        "quadrinho-guardar",
+        "mao-crianca",
+        "ficha",
+        "carteira",
+        "lapis",
+        "balcao-lugares",
+        "seta-troca",
+        "moeda-um-real"
+      ],
       "planos": [
         {
-          "ancora": "Oi! Eu sou a Helena.",
+          "ancora": "Oi! Eu sou a Helena,",
+          "plano": "medio-da-professora",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Comigo está o Zappy, o vaga-lume.",
+          "plano": "conjunto",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "depois é você quem brinca.",
+          "plano": "proximo",
+          "alvo": "quadrinhos do curso",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Vamos começar?",
           "plano": "medio-da-professora",
           "transicao": "continuidade"
         },
@@ -70,9 +97,82 @@
       ],
       "eventos": [
         {
-          "ancora": "Oi! Eu sou a Helena.",
+          "ancora": "Oi! Eu sou a Helena,",
           "alvo": "helena",
           "pose": "apresentar"
+        },
+        {
+          "ancora": "Comigo está o Zappy, o vaga-lume.",
+          "alvo": "zappy",
+          "mecanismo": "mover",
+          "detalhe": "O Zappy entra voando, aceso, e pousa ao lado de Helena.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Comigo está o Zappy, o vaga-lume.",
+          "alvo": "zappy",
+          "pose": "saudacao"
+        },
+        {
+          "ancora": "Comigo está o Zappy, o vaga-lume.",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "Para que serve o dinheiro?",
+          "alvo": "fichas",
+          "mecanismo": "aparecer",
+          "detalhe": "Uma ficha grande aparece ao lado do Zappy, e ele fala olhando para ela."
+        },
+        {
+          "ancora": "Para que serve o dinheiro?",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Para que serve o dinheiro?",
+          "alvo": "helena",
+          "pose": "escuta"
+        },
+        {
+          "ancora": "você vai pagar com fichas,",
+          "alvo": "quadrinhos-do-curso",
+          "mecanismo": "aparecer",
+          "detalhe": "Três quadrinhos do curso entram um por um, cada um na sua frase: fichas no balcão, lápis e bola lado a lado e uma caixa de guardar."
+        },
+        {
+          "ancora": "você vai pagar com fichas,",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "depois é você quem brinca.",
+          "alvo": "quadrinho-pagar",
+          "mecanismo": "mover",
+          "detalhe": "Uma mão de criança leva uma ficha até o balcão do primeiro quadrinho.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "depois é você quem brinca.",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Vamos começar?",
+          "alvo": "quadrinhos-do-curso",
+          "mecanismo": "mover",
+          "detalhe": "Os quadrinhos saem e o Zappy acena e voa para fora; fica a loja.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Vamos começar?",
+          "alvo": "zappy",
+          "pose": "saudacao"
+        },
+        {
+          "ancora": "Vamos começar?",
+          "alvo": "helena",
+          "pose": "comemorar"
         },
         {
           "ancora": "Debinha quer um lápis novo para desenhar",
@@ -194,7 +294,7 @@
     {
       "clipe": "olitef-faisca-fundamentos-a01-p02",
       "aula": 1,
-      "duracaoEstimadaS": 58,
+      "duracaoEstimadaS": 57,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "loja-brincadeira",
       "objetos": [
@@ -221,7 +321,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "O Zappy perguntou: é mágica?",
+          "ancora": "Isso é mágica?",
           "plano": "medio-da-professora",
           "transicao": "continuidade"
         },
@@ -277,18 +377,18 @@
           "detalhe": "Inserto desenhado: uma mão adulta encosta um celular numa maquininha, sem marca, sem aplicativo e sem números."
         },
         {
-          "ancora": "O Zappy perguntou: é mágica?",
+          "ancora": "Isso é mágica?",
           "alvo": "cartola",
           "mecanismo": "troca de estado",
-          "detalhe": "O Zappy aparece do lado oposto ao celular com uma cartola de mágico. Em “Não é, não!”, a cartola cai e some."
+          "detalhe": "O Zappy aparece do lado oposto ao celular com uma cartola de mágico e fala. Em “Não é, não, Zappy!”, a cartola cai e some."
         },
         {
-          "ancora": "O Zappy perguntou: é mágica?",
+          "ancora": "Isso é mágica?",
           "alvo": "zappy",
-          "pose": "pensando"
+          "pose": "falando"
         },
         {
-          "ancora": "O Zappy perguntou: é mágica?",
+          "ancora": "Isso é mágica?",
           "alvo": "helena",
           "pose": "repouso"
         },
@@ -364,7 +464,7 @@
     {
       "clipe": "olitef-faisca-fundamentos-a02-p01",
       "aula": 2,
-      "duracaoEstimadaS": 53,
+      "duracaoEstimadaS": 56,
       "elenco": ["helena", "debinha-crianca", "dede-crianca", "zappy"],
       "cenario": "mesa-desenho",
       "objetos": [
@@ -399,7 +499,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "O Zappy até tentou, mas bola não desenha!",
+          "ancora": "Ué, com a bola eu não consigo desenhar!",
           "plano": "detalhe",
           "transicao": "continuidade"
         },
@@ -464,19 +564,19 @@
           "detalhe": "As três fichas vão para o balcão e o lápis para Debinha; um contorno progressivo traça o telhado da casa."
         },
         {
-          "ancora": "O Zappy até tentou, mas bola não desenha!",
+          "ancora": "Ué, com a bola eu não consigo desenhar!",
           "alvo": "meme-bola-sem-traco",
           "mecanismo": "trajeto",
-          "detalhe": "Quadro de humor de 2 s: o Zappy empurra a bola por cima de um papel em branco e nenhum traço aparece.",
+          "detalhe": "Quadro de humor de 2 s: o Zappy empurra a bola por cima de um papel em branco nenhum traço aparece e ele fala.",
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "O Zappy até tentou, mas bola não desenha!",
+          "ancora": "Ué, com a bola eu não consigo desenhar!",
           "alvo": "zappy",
-          "pose": "alivio"
+          "pose": "falando"
         },
         {
-          "ancora": "O Zappy até tentou, mas bola não desenha!",
+          "ancora": "Ué, com a bola eu não consigo desenhar!",
           "alvo": "helena",
           "pose": "apresentar"
         },
@@ -807,7 +907,7 @@
     {
       "clipe": "olitef-faisca-fundamentos-a03-p02",
       "aula": 3,
-      "duracaoEstimadaS": 56,
+      "duracaoEstimadaS": 55,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "mesa-trilha",
       "objetos": ["bola", "ficha", "trilha-seis", "lugar-vazio"],
@@ -824,7 +924,7 @@
           "transicao": "corte"
         },
         {
-          "ancora": "O Zappy perguntou: já dá para levar a bola?",
+          "ancora": "Já dá para levar a bola?",
           "plano": "conjunto",
           "transicao": "continuidade"
         },
@@ -881,18 +981,18 @@
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "O Zappy perguntou: já dá para levar a bola?",
+          "ancora": "Já dá para levar a bola?",
           "alvo": "trilha-seis",
           "mecanismo": "aparecer",
           "detalhe": "O Zappy aparece no canto da mesa, longe da trilha. Os lugares vazios continuam à vista, sem destaque."
         },
         {
-          "ancora": "O Zappy perguntou: já dá para levar a bola?",
+          "ancora": "Já dá para levar a bola?",
           "alvo": "zappy",
-          "pose": "pensando"
+          "pose": "falando"
         },
         {
-          "ancora": "O Zappy perguntou: já dá para levar a bola?",
+          "ancora": "Já dá para levar a bola?",
           "alvo": "helena",
           "pose": "repouso"
         },
@@ -936,7 +1036,7 @@
     {
       "clipe": "olitef-faisca-fundamentos-a04-p01",
       "aula": 4,
-      "duracaoEstimadaS": 57,
+      "duracaoEstimadaS": 56,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "mesa-caixa",
       "objetos": ["caixa-guardar", "ficha", "trajeto-pontilhado"],
@@ -1006,18 +1106,18 @@
           "detalhe": "A tampa fecha."
         },
         {
-          "ancora": "O Zappy perguntou: quando abrir",
+          "ancora": "Quando abrir, vai ter mais fichas?",
           "alvo": "caixa-guardar",
           "mecanismo": "aparecer",
           "detalhe": "O Zappy aparece ao lado da mesa, olhando a caixa fechada."
         },
         {
-          "ancora": "O Zappy perguntou: quando abrir",
+          "ancora": "Quando abrir, vai ter mais fichas?",
           "alvo": "zappy",
-          "pose": "pensando"
+          "pose": "falando"
         },
         {
-          "ancora": "O Zappy perguntou: quando abrir",
+          "ancora": "Quando abrir, vai ter mais fichas?",
           "alvo": "helena",
           "pose": "repouso"
         },
@@ -1299,7 +1399,7 @@
     {
       "clipe": "olitef-faisca-fundamentos-a05-p01",
       "aula": 5,
-      "duracaoEstimadaS": 53,
+      "duracaoEstimadaS": 52,
       "elenco": ["helena", "debinha-crianca", "dede-crianca", "zappy"],
       "cenario": "barraca-suco",
       "objetos": ["ficha", "copo-suco", "calendario-sois", "meme-laco-presente"],
@@ -1328,7 +1428,7 @@
           "ocorrencia": 1
         },
         {
-          "ancora": "O Zappy perguntou: então ela é dele para sempre?",
+          "ancora": "Então ela é dele para sempre?",
           "plano": "conjunto",
           "transicao": "continuidade"
         },
@@ -1401,18 +1501,18 @@
           "ocorrencia": 1
         },
         {
-          "ancora": "O Zappy perguntou: então ela é dele para sempre?",
+          "ancora": "Então ela é dele para sempre?",
           "alvo": "ficha",
           "mecanismo": "aparecer",
           "detalhe": "O Zappy aparece atrás da barraca, longe da ficha."
         },
         {
-          "ancora": "O Zappy perguntou: então ela é dele para sempre?",
+          "ancora": "Então ela é dele para sempre?",
           "alvo": "zappy",
-          "pose": "pensando"
+          "pose": "falando"
         },
         {
-          "ancora": "O Zappy perguntou: então ela é dele para sempre?",
+          "ancora": "Então ela é dele para sempre?",
           "alvo": "helena",
           "pose": "repouso"
         },
@@ -1634,7 +1734,7 @@
     {
       "clipe": "olitef-faisca-fundamentos-a06-p01",
       "aula": 6,
-      "duracaoEstimadaS": 59,
+      "duracaoEstimadaS": 57,
       "elenco": ["helena", "debinha-crianca", "dede-crianca", "zappy"],
       "cenario": "barraca-limonada",
       "objetos": [
@@ -1733,18 +1833,18 @@
           }
         },
         {
-          "ancora": "e amanhã, vai fazer sol ou vai chover?",
+          "ancora": "E amanhã, vai fazer sol ou vai chover?",
           "alvo": "interrogacao",
           "mecanismo": "aparecer",
           "detalhe": "Volta à bifurcação com um ponto de interrogação no céu. O Zappy olha para o alto, do lado de fora dos dois caminhos."
         },
         {
-          "ancora": "e amanhã, vai fazer sol ou vai chover?",
+          "ancora": "E amanhã, vai fazer sol ou vai chover?",
           "alvo": "zappy",
-          "pose": "pensando"
+          "pose": "falando"
         },
         {
-          "ancora": "e amanhã, vai fazer sol ou vai chover?",
+          "ancora": "E amanhã, vai fazer sol ou vai chover?",
           "alvo": "helena",
           "pose": "pensar"
         },

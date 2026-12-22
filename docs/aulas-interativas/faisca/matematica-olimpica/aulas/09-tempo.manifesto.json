@@ -54,7 +54,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "A semente foi plantada no dia um. O broto saiu no dia quatro. Marque os dias que passaram até o broto.",
+                "prompt": "Quantos dias passaram até o broto sair? Toque em cada um.",
                 "hints": [
                   "Comece no dia depois de plantar. Marque até o dia do broto.",
                   "O dia de plantar é o começo: ele ainda não passou."

@@ -218,7 +218,13 @@ function finalize(
     )
       j++
     const who = speaker(i)
-    const label = who?.startsWith('dede-') ? 'Dedé' : who?.startsWith('debinha-') ? 'Debinha' : who
+    const label = who?.startsWith('dede-')
+      ? 'Dedé'
+      : who?.startsWith('debinha-')
+        ? 'Debinha'
+        : who === 'zappy'
+          ? 'Zappy'
+          : who
     let line = clean.slice(tokens[i]!.index, tokens[j + 1]?.index ?? clean.length).trim()
     if (quotes.length) line = line.replace(/\s*“$/, '').replace(/”/g, '')
     if (label) line = '[' + label + '] ' + line

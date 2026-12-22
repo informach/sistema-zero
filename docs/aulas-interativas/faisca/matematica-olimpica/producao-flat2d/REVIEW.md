@@ -101,3 +101,10 @@ O curso não dizia qual habilidade da BNCC cada aula trabalha nem o que ela prep
 | Todas | O convite do fim diz "toque em Próxima parte", porque a faixa usa tablet |
 
 O Zappy entrou em oito clipes. As aulas 2, 4, 8 e 12 ficaram sem ele porque a cena não precisava.
+
+## Terceira revisão (22/12/2026): voz do Zappy, abertura e Faça você
+
+- **Zappy.** Ele fala com a própria voz, e a Helena responde pelo nome. Antes, ela citava a fala dele.
+- **Abertura do curso.** O primeiro clipe conta o que é o curso e o que a criança vai fazer nele, antes da história da aula 1. A regra está no [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md).
+- **Faça você.** Os pedidos ficaram mais curtos, uma ação por vez, e a tela foi ajustada para o tablet deitado, com a dica e o recomeço ao lado do jogo.
+- **Triângulo da aula 5.** Fica no meio enquanto a criança conta os lados e abre lugar para o Girar depois.

@@ -8,14 +8,14 @@ Fonte de produção. Depois dos dois vídeos, a criança participa da seção Fa
 
 **Clipe:** `olitef-faisca-fundamentos-a02-p01`
 
-**Na tela:** No "Debinha está desenhando uma casa", mostrar a folha com a casa sem telhado e o lápis com a ponta quebrada. No "Ela tem três fichas", acender as três fichas de Debinha e mostrar no balcão o lápis e a bola, cada um com três fichas desenhadas ao lado. No "O que ajuda Debinha a terminar a casa agora?", fazer pausa de três segundos para a criança apontar; depois o lápis novo vai para a mão de Debinha e o telhado é traçado. No "O Zappy até tentou", o Zappy empurra a bola por cima de um papel e nenhum traço aparece. No "No outro dia, Debinha volta à loja", fazer fusão para o quintal com Dedé esperando e terminar com o lápis e a bola lado a lado no balcão, sem escolher nenhum.
+**Na tela:** No "Debinha está desenhando uma casa", mostrar a folha com a casa sem telhado e o lápis com a ponta quebrada. No "Ela tem três fichas", acender as três fichas de Debinha e mostrar no balcão o lápis e a bola, cada um com três fichas desenhadas ao lado. No "O que ajuda Debinha a terminar a casa agora?", fazer pausa de três segundos para a criança apontar; depois o lápis novo vai para a mão de Debinha e o telhado é traçado. No "Ué, com a bola eu não consigo desenhar!", o Zappy empurra a bola por cima de um papel, nenhum traço aparece e ele fala. No "No outro dia, Debinha volta à loja", fazer fusão para o quintal com Dedé esperando e terminar com o lápis e a bola lado a lado no balcão, sem escolher nenhum.
 
 **Fala para ElevenLabs:**
 
 ```text
 [curious] Debinha está desenhando uma casa, mas, ih, a ponta do lápis quebrou! Ela tem três fichas. Na loja tem um lápis por três fichas e uma bola, também por três. Então não dá para levar os dois.
 
-[engaging, energetic, conversational voice] O que ajuda Debinha a terminar a casa agora? Mostre com o dedo. É o lápis! Com ele, Debinha faz o telhado, e o desenho fica pronto. O Zappy até tentou, mas bola não desenha!
+[engaging, energetic, conversational voice] O que ajuda Debinha a terminar a casa agora? Mostre com o dedo. É o lápis! Com ele, Debinha faz o telhado, e o desenho fica pronto. Ué, com a bola eu não consigo desenhar! É, Zappy, bola não desenha!
 
 [upbeat, encouraging voice] No outro dia, Debinha volta à loja com mais três fichas. Hoje ela quer brincar no quintal com Dedé. Repare: o que ela quer fazer mudou. E agora, o que ajuda mais, o lápis ou a bola?
 ```

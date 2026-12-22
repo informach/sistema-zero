@@ -161,6 +161,36 @@ export const pathSVG = (id: string, actor = false) => {
   const file = join(art, actor ? 'prototipos' : '../estudio', id + '.svg')
   return actor || existsSync(file) ? file : join(art, 'ilustracoes', id + '.svg')
 }
+// A boca oficial do Zappy (três peças) em dez aberturas, uma por visema. O desenho não muda: só a
+// escala em torno do centro da boca, como na animação "Boca falando" do projeto oficial.
+const zappyMouths: Record<string, [number, number]> = {
+  rest: [1, 0.15],
+  MBP: [0.92, 0.12],
+  A: [1, 1],
+  E: [1.04, 0.7],
+  I: [1.08, 0.5],
+  O: [0.72, 0.95],
+  U: [0.55, 0.65],
+  FV: [0.9, 0.32],
+  L: [0.95, 0.62],
+  SZ: [1.02, 0.38],
+}
+export function zappyArt(source: string) {
+  const at = (id: string) => source.indexOf('<g data-edi-object="node-' + id)
+  const [mouth, teeth, arm] = [at('ec50a863'), at('62c1048b'), at('db571583')] as const
+  if (mouth < 0 || teeth < mouth || arm < teeth) throw Error('Zappy sem a boca oficial')
+  const poses = Object.entries(zappyMouths).map(
+    ([pose, [sx, sy]]) =>
+      `<g id="zappy-boca-${pose}"${pose === 'rest' ? '' : ' opacity="0"'}><g transform="translate(250.5 276.8) scale(${sx} ${sy}) translate(-250.5 -276.8)">` +
+      source.slice(mouth, sy < 0.2 ? teeth : arm) +
+      '</g></g>',
+  )
+  const xml = (source.slice(0, mouth) + poses.join('') + source.slice(arm))
+    .replace('data-edi-object="node-f2046240', 'id="zappy-asa-d" data-edi-object="node-f2046240')
+    .replace('data-edi-object="node-bd2fad76', 'id="zappy-asa-e" data-edi-object="node-bd2fad76')
+  // Os data-* do acervo não existem no leitor do EdiSVG.
+  return xml.replace(/ data-[a-z-]+="[^"]*"/g, '')
+}
 export function inspect(e: Entry, r: Recipe) {
   if (
     ![
@@ -217,8 +247,15 @@ export function inspect(e: Entry, r: Recipe) {
   )
     throw Error('Alvo de atuação ausente')
   for (const d of r.dialogos)
-    if (!cast.includes(d.ator) || d.ator === e.c.locutor || d.ator === 'zappy')
+    if (!cast.includes(d.ator) || d.ator === e.c.locutor)
       throw Error('Locutor convidado ausente ou inválido')
+  for (const v of e.c.eventos)
+    if (
+      v.alvo === 'zappy' &&
+      v.pose === 'falando' &&
+      !r.dialogos.some((d) => d.ator === 'zappy' && d.fala === v.ancora)
+    )
+      throw Error('Falta a fala do Zappy em dialogos: ' + v.ancora)
   if (r.camera.some((c) => !names.includes(c.alvo))) throw Error('Alvo da câmera ausente')
   const assets = Object.fromEntries(
     [
@@ -258,6 +295,7 @@ type Hands = {
     seconds?: number,
   ) => void
   key: (id: string, prop: string, points: Key[]) => void
+  wings: (from: number, to: number) => void
   shots: [number, number, number, number, number][]
 }
 export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
@@ -337,10 +375,9 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
       if (start > 0) check(start, start + 0.38, obj.id)
       if (end < duration) check(end - 0.18, end, obj.id)
       const actor = !('arte' in obj)
-      // O Zappy entra como desenho pronto. Os data-* do acervo não existem no leitor do EdiSVG.
       const xml =
         obj.id === 'zappy'
-          ? svg('zappy', true).replace(/ data-[a-z-]+="[^"]*"/g, '')
+          ? zappyArt(svg('zappy', true))
           : actor
             ? svg(obj.id, true)
             : svg(obj.arte)
@@ -410,7 +447,16 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
         continue
       }
       const node = api.draw(obj.id, xml, b.x, b.y, obj.escala, start, end)
-      if (actor) continue
+      if (actor) {
+        // Só o Zappy chega aqui. As asas batem enquanto ele fala e param no fim da frase.
+        for (const g of guests.filter((g) => g.actor === obj.id)) {
+          const from = g.from / 30,
+            to = g.to / 30
+          if (from < start || to > end) throw Error('Fala fora de cena ' + obj.id)
+          api.wings(from, to)
+        }
+        continue
+      }
       if (obj.arte === 'abelha') cue('abelha', start, r.som.abelha)
       if (b.x < 0 || b.y < 0 || b.x + b.width > 1920 || b.y + b.height > 950)
         warnings.push(obj.id + ': fora da área protegida')

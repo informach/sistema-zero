@@ -1,6 +1,6 @@
 # Educação financeira · Faísca · produção em flat 2D
 
-Doze clipes em seis aulas, animados no EdiSVG e montados no EdiAula, seguindo o contrato de [STORYBOARD-EDISVG.md](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). Duração estimada pela fala: 656 s no total, de 48 a 59 s por clipe, já com 3 a 8 s de pausas de participação em cada um.
+Doze clipes em seis aulas, animados no EdiSVG e montados no EdiAula, seguindo o contrato de [STORYBOARD-EDISVG.md](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). Duração estimada pela fala: 677 s no total, de 48 a 80 s por clipe (o de 80 s traz a apresentação do curso), já com 3 a 8 s de pausas de participação em cada um.
 
 | Arquivo | Para que serve |
 | --- | --- |
@@ -22,7 +22,7 @@ A família vem do acervo canônico ([`art/aulas/flat-2d/prototipos.json`](../../
 | Dedé criança | `dede-crianca` | Camiseta azul-marinho com estrela, calça escura, tênis vermelho e óculos pretos, como no acervo. Figurinos de cena: meio avental amarelo-claro de vendedor na barraca de limonada (aula 6, a estrela da camiseta continua à vista) e bolsos da calça virados para fora quando está sem fichas (aula 5). | Brinca no quintal, pede emprestado, devolve, vende limonada, quer comprar o cartão. Sem voz própria. |
 | Figurantes | `figurante-pipoqueiro`, `figurantes-fila`, `figurantes-feira` | Adultos e crianças de fundo no mesmo traço, sem rosto detalhado: pipoqueiro de boné e avental, fila de clientes, feirante e cliente com sacola. Não são da família. | Só ambientam; nunca recebem destaque nem gesto que concorra com o conteúdo. |
 
-O Zappy entra em seis clipes, um por aula, com uma dúvida curta citada pela Helena ou um engano que a criança desfaz (arte oficial; regras em `zappy_no_video.py`). Ele fica longe das fichas e nunca dá a resposta. Na página, continua orientando o Faça você. O alinhamento com a BNCC e a OLITEF está em [ALINHAMENTO.md](../../ALINHAMENTO.md).
+O Zappy entra em sete clipes (dois na aula 1 e um em cada uma das outras), com uma dúvida curta ou um engano que a criança desfaz. Ele fala com a própria voz ([zappy-videos.elevenlabs.txt](../vozes/zappy-videos.elevenlabs.txt)), e a Helena responde pelo nome (arte oficial; regras em `zappy_no_video.py`). Ele fica longe das fichas e nunca dá a resposta. Na página, continua orientando o Faça você. O alinhamento com a BNCC e a OLITEF está em [ALINHAMENTO.md](../../ALINHAMENTO.md).
 
 ### Poses e expressões
 
@@ -117,7 +117,7 @@ O momento Como no vídeo refaz o gesto que o primeiro clipe modela; o momento Ag
 | 5 | Emprestar não é dar; a pergunta sobre a volta da ficha fica aberta | Quem recebeu as fichas e quem combinou devolver | `devolver` e `governo` |
 | 6 | O valor do cartão pode subir ou descer; ninguém sabe o de amanhã | O que está à venda e qual é o lugar | `valor` e `feira` |
 
-Dois detalhes da tela da atividade ainda não acompanham o vídeo e ficam para a equipe do código, sem mudar os roteiros: o botão "Ver como" da cena `celular` diz "Veja uma marca." (o vídeo e a voz do Zappy dizem bolinha), e a meta da cena `caminho` não mostra a bola no fim da trilha.
+A tela da atividade acompanha o vídeo: o "Ver como" da cena `celular` diz bolinha, e a cena `caminho` mostra a bola no fim da trilha.
 
 ## Ordem de produção
 

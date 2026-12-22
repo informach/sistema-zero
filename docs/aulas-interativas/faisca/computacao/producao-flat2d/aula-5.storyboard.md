@@ -6,7 +6,7 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-5.md). V
 
 ## Clipe computacao-faisca-a05-p01 · Uma pedra no caminho
 
-Duração estimada: 48 s (pela fala) · Elenco: Helena, Debinha criança, Zappy · Cenário: `jardim-tabuleiro-superior`
+Duração estimada: 51 s (pela fala) · Elenco: Helena, Debinha criança, Zappy · Cenário: `jardim-tabuleiro-superior`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -15,9 +15,12 @@ Duração estimada: 48 s (pela fala) · Elenco: Helena, Debinha criança, Zappy 
 | 3 | “A abelha tem um plano pronto:” | superior | Tabuleiro com abelha embaixo à esquerda, pedra logo ao lado dela e flor em cima no meio; embaixo, a fila com seta para o lado e seta para cima. | Helena pequena no canto aponta a fila de setas | tabuleiro | situar |
 | 4 | “Vamos testar?” | superior | A fila de setas ganha um contorno de começo. | Helena `apresentar` | abelha | testar |
 | 5 | “Ela tenta voar para o lado e... ih, parou!” | superior | A primeira seta acende; a abelha avança um pouco, esbarra na pedra e volta à partida com um sinal de exclamação. A segunda seta não acende. No canto oposto à pedra, o Zappy leva um susto e para. | Helena `surpresa`; Zappy recua um pouco e fica `pensando`, sem apontar a pedra | flor e segunda seta | mostrar onde parou |
-| 6 | “Aponte onde o voo parou.” | superior | O sinal de exclamação fica parado. **Pausa de 2 s.** | Helena `escuta` | tudo | localizar |
-| 7 | “O que você mudaria?” | médio da professora | Helena volta ao primeiro plano; o tabuleiro e a fila de setas ao fundo, sem mudança. **Pausa de 3 s.** | Helena `escuta` | plano na mesma ordem | propor a correção |
-| 8 | “Fica com essa ideia,” | médio da professora | Nada no plano muda. | Helena `apresentar` para a câmera | tabuleiro | passar a vez |
+| 6 | “Ué, por que ela parou?” | superior | O Zappy fala no canto oposto; a abelha, a pedra e o sinal de exclamação ficam parados. | Zappy fala, sem apontar a pedra; Helena escuta | tabuleiro | pergunta curta do Zappy |
+| 7 | “Aponte onde o voo parou.” | superior | O sinal de exclamação fica parado. **Pausa de 2 s.** | Helena `escuta` | tudo | localizar |
+| 8 | “O que você mudaria?” | médio da professora | Helena volta ao primeiro plano; o tabuleiro e a fila de setas ao fundo, sem mudança. **Pausa de 3 s.** | Helena `escuta` | plano na mesma ordem | propor a correção |
+| 9 | “Fica com essa ideia,” | médio da professora | Nada no plano muda. | Helena `apresentar` para a câmera | tabuleiro | passar a vez |
+
+**Voz do Zappy:** “Ué, por que ela parou?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Termina em:** abelha parada na partida com o sinal de exclamação, pedra ao lado, as duas setas do plano na mesma ordem; Helena em escuta.
 

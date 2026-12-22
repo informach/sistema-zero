@@ -148,13 +148,16 @@ function Girar({ config, play, disabled, marks, onPlay, onDecide, onSay }: Props
       <div
         className="absolute"
         style={{
-          left: 126,
+          // Sozinho na contagem, fica no meio; depois abre lugar para o Girar e as cartas.
+          left: fase === 'contar' ? 366 : 126,
           top: 24,
           width: 420,
           height: 420,
           zIndex: 6,
           transform: `rotate(${vivo}deg)`,
-          transition: drag.arrasto ? 'none' : 'transform .9s cubic-bezier(.4,1.4,.6,1)',
+          transition: drag.arrasto
+            ? 'none'
+            : 'transform .9s cubic-bezier(.4,1.4,.6,1), left .5s ease-out',
         }}
       >
         <button

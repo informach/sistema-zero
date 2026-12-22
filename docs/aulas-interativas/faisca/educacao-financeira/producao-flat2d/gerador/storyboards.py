@@ -1,10 +1,13 @@
 """Gera producao-flat2d/aula-NN.storyboard.md e cenas.json a partir de um só conjunto de dados."""
 import json
 import re
+import sys
 from pathlib import Path
 
 PASTA = Path(__file__).resolve().parents[2]
 SAIDA = PASTA / 'producao-flat2d'
+sys.path.insert(0, str(PASTA.parents[3] / 'docs/propostas/aulas-animadas-2026-12-21'))
+from zappy_no_video import linha_da_voz, lote_de_voz  # noqa: E402
 curso = json.loads((PASTA / 'roteiros/curso.json').read_text(encoding='utf-8'))
 partes = {p['key']: (li, p) for li, l in enumerate(curso['lessons'], 1) for p in l['parts']}
 
@@ -38,10 +41,15 @@ AULAS = {
     faca='Como no vídeo: pagar o lápis com três fichas e mostrar quantas ficaram. Agora outro caso: pagar o picolé com duas bolinhas do celular e mostrar quantas ficaram na tela.',
     clipes={
     'olitef-faisca-fundamentos-a01-p01': dict(
-        elenco=['helena', 'debinha-crianca'], cenario='loja-brincadeira',
-        objetos=['ficha', 'carteira', 'lapis', 'balcao-lugares', 'seta-troca', 'moeda-um-real'],
+        elenco=['helena', 'debinha-crianca', 'zappy'], cenario='loja-brincadeira',
+        objetos=['quadrinho-pagar', 'quadrinho-escolher', 'quadrinho-guardar', 'mao-crianca', 'ficha', 'carteira', 'lapis', 'balcao-lugares', 'seta-troca', 'moeda-um-real'],
         linhas=[
-            L('Oi! Eu sou a Helena.', 'médio', 'Helena acena; a loja de brincadeira ao fundo.', 'Helena `apresentar`, sorrindo', 'fundo', 'vínculo', 'helena', 'aparecer', pose='apresentar'),
+            L('Oi! Eu sou a Helena,', 'médio', 'Helena acena; a loja de brincadeira ao fundo.', 'Helena `apresentar`, sorrindo', 'fundo', 'vínculo', 'helena', 'aparecer', pose='apresentar'),
+            L('Comigo está o Zappy, o vaga-lume.', 'conjunto', 'O Zappy entra voando, aceso, e pousa ao lado de Helena.', 'Helena `apontar-d` para ele; Zappy acena', 'fundo', 'apresentar o companheiro', 'zappy', 'mover', pose='apontar-d', zappy='saudacao'),
+            L('Para que serve o dinheiro?', 'conjunto', 'Uma ficha grande aparece ao lado do Zappy, e ele fala olhando para ela.', 'Zappy fala; Helena `escuta`, sorrindo', 'fundo', 'abrir a curiosidade', 'fichas', 'aparecer', pose='escuta', zappy='falando'),
+            L('você vai pagar com fichas,', 'conjunto', 'Três quadrinhos do curso entram um por um, cada um na sua frase: fichas no balcão, lápis e bola lado a lado e uma caixa de guardar.', 'Helena `apontar-d` para cada quadrinho', 'quadrinhos que já entraram', 'mostrar o que ela vai fazer', 'quadrinhos-do-curso', 'aparecer', pose='apontar-d'),
+            L('depois é você quem brinca.', 'próximo', 'Uma mão de criança leva uma ficha até o balcão do primeiro quadrinho.', 'Helena `apresentar` para a câmera', 'os outros quadrinhos', 'explicar como é a aula', 'quadrinho-pagar', 'mover', pose='apresentar', plano_alvo='quadrinhos do curso'),
+            L('Vamos começar?', 'médio', 'Os quadrinhos saem e o Zappy acena e voa para fora; fica a loja.', 'Helena `comemorar` curto', 'fundo', 'abrir a primeira brincadeira', 'quadrinhos-do-curso', 'mover', pose='comemorar', zappy='saudacao'),
             L('Debinha quer um lápis novo para desenhar', 'conjunto', 'Loja de brincadeira: balcão à direita com o lápis na prateleira e três lugares vazios marcados no tampo; Debinha à esquerda com a carteira aberta. Helena entra pela esquerda.', 'Helena `apresentar`, olha o lápis; Debinha `apontar-d` para o lápis, expressão `curiosa`', 'loja e lápis', 'situar', 'cena', 'aparecer', pose='apresentar'),
             L('Sabe a moeda de um real?', 'detalhe', 'Desenho simplificado de uma moeda de um real, grande, com o numeral 1. Em “cada ficha”, a ficha amarela com estrela aparece ao lado, do mesmo tamanho.', 'Helena sai do quadro', 'moeda', 'ligar a ficha ao dinheiro de verdade', 'moeda-um-real', 'comparar lado a lado', plano_alvo='moeda e ficha'),
             L('Olha a carteira dela', 'próximo', 'Aproximar a carteira: cinco fichas grandes em fila, todas com a mesma arte de moeda amarela com estrela.', 'Helena sai do quadro; a voz continua', 'fichas', 'localizar', 'carteira', 'aparecer', plano_alvo='carteira'),
@@ -62,7 +70,7 @@ AULAS = {
         linhas=[
             L('A gente pode pagar com moeda', 'próximo', 'Uma moeda de um real e uma nota de dois reais, em desenho simplificado, aparecem uma de cada vez; depois o celular.', 'Helena `apresentar`', 'fundo', 'reconhecer moeda e nota', 'moeda-um-real', 'aparecer', pose='apresentar', plano_alvo='moeda e nota'),
             L('Sabe quando um adulto encosta o celular na maquininha?', 'próximo', 'Inserto desenhado: uma mão adulta encosta um celular numa maquininha, sem marca, sem aplicativo e sem números.', 'Helena em plano médio ao lado do inserto, `apresentar`, expressão `curiosa`', 'fundo', 'situação do dia a dia', 'maquininha', 'aparecer', plano_alvo='maquininha'),
-            L('O Zappy perguntou: é mágica?', 'médio', 'O Zappy aparece do lado oposto ao celular com uma cartola de mágico. Em “Não é, não!”, a cartola cai e some.', 'Zappy `pensando`; Helena `repouso`, sorrindo para ele', 'inserto', 'dúvida curta do Zappy', 'cartola', 'troca de estado', pose='repouso', zappy='pensando'),
+            L('Isso é mágica?', 'médio', 'O Zappy aparece do lado oposto ao celular com uma cartola de mágico e fala. Em “Não é, não, Zappy!”, a cartola cai e some.', 'Zappy fala; Helena `repouso`, sorrindo para ele', 'inserto', 'dúvida curta do Zappy', 'cartola', 'troca de estado', pose='repouso', zappy='falando'),
             L('Debinha tem um celular de faz de conta', 'conjunto', 'Corte para a loja: Debinha segura o celular de brinquedo; aproximar a tela com cinco bolinhas azuis grandes.', 'Debinha `apresentar` com o celular; Helena sai do quadro', 'loja', 'localizar', 'celular-brincadeira', 'aparecer'),
             L('Conte comigo', 'detalhe', 'Cada bolinha acende no número falado.', 'sem personagem no quadro', 'tela', 'contar junto', 'bolinha-azul', 'contar', plano_alvo='tela do celular'),
             L('O picolé custa duas fichas', 'conjunto', 'Picolé no balcão com dois contornos de ficha ao lado e dois lugares vazios no tampo.', 'Debinha `apontar-d` para o picolé', 'celular', 'preço', 'picole', 'aparecer'),
@@ -90,7 +98,7 @@ AULAS = {
             L('Então não dá para levar os dois', 'comparação', 'As três fichas de Debinha vão até os contornos e só cobrem os de um item; os três do outro item ficam vazios.', 'Debinha `pensar`, expressão `duvida`', 'lápis e bola', 'restrição', 'fichas', 'comparar lado a lado'),
             L('O que ajuda Debinha a terminar a casa agora?', 'comparação', 'À esquerda, a casa sem telhado em miniatura; à direita, lápis e bola. **Pausa de 3 s.**', 'Helena volta em plano médio, `escuta`', 'tudo', 'participação: apontar', 'balcao-lugares', 'lugar vazio pulsando', pose='escuta', pausa=3),
             L('É o lápis!', 'conjunto', 'As três fichas vão para o balcão e o lápis para Debinha; um contorno progressivo traça o telhado da casa.', 'Debinha `comemorar`, expressão `satisfeita`', 'bola', 'confirmar e mostrar o efeito', 'folha-casa', 'contorno progressivo'),
-            L('O Zappy até tentou, mas bola não desenha!', 'detalhe', 'Quadro de humor de 2 s: o Zappy empurra a bola por cima de um papel em branco e nenhum traço aparece.', 'Zappy `alivio`, sem graça; Helena `apresentar`, sorrindo', 'casa', 'contraste com humor', 'meme-bola-sem-traco', 'trajeto', pose='apresentar', zappy='alivio'),
+            L('Ué, com a bola eu não consigo desenhar!', 'detalhe', 'Quadro de humor de 2 s: o Zappy empurra a bola por cima de um papel em branco nenhum traço aparece e ele fala.', 'Zappy fala, sem graça; Helena `apresentar`, sorrindo', 'casa', 'contraste com humor', 'meme-bola-sem-traco', 'trajeto', pose='apresentar', zappy='falando'),
             L('No outro dia, Debinha volta à loja', 'conjunto', 'Íris para o quintal: Dedé espera com os braços abertos; Debinha chega com três fichas novas.', 'Dedé `maos-ao-alto` chamando; Debinha `apresentar`', 'quintal', 'nova situação', 'quintal', 'aparecer'),
             L('Repare: o que ela quer fazer mudou', 'comparação', 'A casa pronta em miniatura à esquerda e o quintal com Dedé à direita.', 'Helena `apontar-e` para a casa e depois `apontar-d` para o quintal', 'fichas', 'nomear a ideia', 'helena', 'comparar lado a lado', pose='apontar-d'),
             L('E agora, o que ajuda mais, o lápis ou a bola?', 'comparação', 'Lápis e bola de novo lado a lado no balcão, nenhum escolhido. **Pausa de 3 s.**', 'Helena `escuta`', 'tudo', 'passar a vez', 'balcao-lugares', 'lugar vazio pulsando', pose='escuta', pausa=3),
@@ -145,7 +153,7 @@ AULAS = {
             L('Hoje chegaram mais duas fichas para Debinha', 'superior', 'Duas fichas novas entram pela borda da mesa e param fora da trilha.', 'mão de Debinha', 'trilha', 'chegada', 'fichas', 'aparecer', plano_alvo='trilha'),
             L('Ela guarda uma no próximo lugar da trilha', 'superior', 'A primeira ficha nova vai para o terceiro lugar; em “e a outra também”, a segunda vai para o quarto.', 'mão de Debinha', 'resto da trilha', 'guardar', 'fichas', 'mover', plano_alvo='trilha'),
             L('Vamos contar juntos', 'superior', 'As quatro fichas acendem, uma por número falado.', 'sem personagem no quadro', 'lugares vazios', 'contar junto', 'fichas', 'contar', plano_alvo='trilha'),
-            L('O Zappy perguntou: já dá para levar a bola?', 'conjunto', 'O Zappy aparece no canto da mesa, longe da trilha. Os lugares vazios continuam à vista, sem destaque.', 'Zappy `pensando`, olhando a bola; Helena volta em plano médio', 'trilha', 'pressa do Zappy', 'trilha-seis', 'aparecer', pose='repouso', zappy='pensando'),
+            L('Já dá para levar a bola?', 'conjunto', 'O Zappy aparece no canto da mesa, longe da trilha. Os lugares vazios continuam à vista, sem destaque.', 'Zappy fala, olhando a bola; Helena volta em plano médio', 'trilha', 'pressa do Zappy', 'trilha-seis', 'aparecer', pose='repouso', zappy='falando'),
             L('Guardar um pouco de cada vez', 'conjunto', 'A bola no fim da trilha brilha de leve; nenhum lugar é preenchido.', 'Helena `apresentar`', 'trilha', 'nomear a ideia', 'bola', 'troca de estado', pose='apresentar'),
             L('Então, quantos lugares ainda estão vazios até a bola?', 'superior', 'Os dois lugares vazios pulsam devagar, sem número escrito. **Pausa de 4 s.**', 'Helena `escuta`, boca em repouso', 'trilha', 'participação: apontar e passar a vez', 'lugar-vazio', 'lugar vazio pulsando', pose='escuta', pausa=4, plano_alvo='trilha'),
         ],
@@ -164,7 +172,7 @@ AULAS = {
             L('Debinha tem uma caixa de guardar fichas', 'conjunto', 'Debinha ao lado de uma caixa de madeira com tampa, sobre a mesa.', 'Debinha `apresentar`; Helena `apresentar`', 'mesa', 'situar', 'caixa-guardar', 'aparecer', pose='apresentar'),
             L('Espie lá dentro', 'detalhe', 'A tampa abre; as duas fichas lá dentro acendem uma de cada vez.', 'Helena sai do quadro', 'caixa', 'estado inicial', 'fichas', 'contar', plano_alvo='caixa'),
             L('Agora ela fecha a tampa', 'conjunto', 'A tampa fecha.', 'Debinha `repouso`', 'caixa', 'esperar', 'caixa-guardar', 'troca de estado'),
-            L('O Zappy perguntou: quando abrir', 'conjunto', 'O Zappy aparece ao lado da mesa, olhando a caixa fechada.', 'Zappy `pensando`; Helena volta em plano médio', 'caixa', 'dúvida curta do Zappy', 'caixa-guardar', 'aparecer', pose='repouso', zappy='pensando'),
+            L('Quando abrir, vai ter mais fichas?', 'conjunto', 'O Zappy aparece ao lado da mesa, olhando a caixa fechada.', 'Zappy fala; Helena volta em plano médio', 'caixa', 'dúvida curta do Zappy', 'caixa-guardar', 'aparecer', pose='repouso', zappy='falando'),
             L('O que você acha?', 'conjunto', 'Caixa fechada, parada, sem som e sem brilho. **Pausa de 3 s.**', 'Helena `escuta`, expressão `curiosa`; Zappy parado', 'tudo', 'participação: prever', 'caixa-guardar', 'lugar vazio pulsando', pose='escuta', pausa=3),
             L('Vamos abrir a caixa', 'detalhe', 'A tampa abre; as mesmas duas fichas, nos mesmos lugares, acendem em “Uma, duas”.', 'Helena `contar-dedos`', 'caixa', 'conferir a previsão', 'fichas', 'contar', pose='contar-dedos', plano_alvo='caixa'),
             L('Continuam duas!', 'detalhe', 'Nada novo aparece na caixa.', 'Helena expressão `descoberta`', 'caixa', 'descoberta', 'caixa-guardar', 'troca de estado', plano_alvo='caixa'),
@@ -210,7 +218,7 @@ AULAS = {
             L('Hoje, Debinha entrega a ficha', 'conjunto', 'A ficha vai da mão de Debinha até a mão de Dedé.', 'Helena sai do quadro', 'resto da cena', 'emprestar', 'ficha', 'mover'),
             L('Com quem a ficha ficou agora?', 'conjunto', 'Imagem parada. **Pausa de 3 s.**', 'Helena volta, `escuta`', 'tudo', 'participação: apontar', 'ficha', 'lugar vazio pulsando', pose='escuta', pausa=3),
             L('Com Dedé!', 'detalhe', 'Contorno na ficha na mão de Dedé.', 'Dedé `comemorar` curto', 'tudo', 'confirmar', 'ficha', 'contorno progressivo', plano_alvo='mão de Dedé'),
-            L('O Zappy perguntou: então ela é dele para sempre?', 'conjunto', 'O Zappy aparece atrás da barraca, longe da ficha.', 'Zappy `pensando`; Helena `repouso`', 'personagens e ficha', 'dúvida curta do Zappy', 'ficha', 'aparecer', pose='repouso', zappy='pensando'),
+            L('Então ela é dele para sempre?', 'conjunto', 'O Zappy aparece atrás da barraca, longe da ficha.', 'Zappy fala; Helena `repouso`', 'personagens e ficha', 'dúvida curta do Zappy', 'ficha', 'aparecer', pose='repouso', zappy='falando'),
             L('emprestar não é dar de presente', 'comparação', 'Meme vetorial de 2 s: um laço de presente aparece sobre a ficha e é riscado com um X desenhado.', 'Helena `apresentar`', 'personagens', 'distinguir de presente', 'meme-laco-presente', 'troca de estado', pose='apresentar'),
             L('Agora o sol se põe e nasce de novo', 'conjunto', 'O céu escurece e clareia; um segundo sol aparece no calendário.', 'personagens em `repouso`', 'personagens e ficha', 'passagem do tempo', 'calendario-sois', 'troca de estado'),
             L('O que você acha: a ficha fica com Dedé ou volta para Debinha?', 'conjunto', 'Imagem parada, a ficha na mão de Dedé.', 'Helena `pensar`', 'tudo', 'pergunta', 'ficha', 'aparecer', pose='pensar'),
@@ -253,7 +261,7 @@ AULAS = {
             L('Num dia de sol', 'comparação', 'Caminho de cima: sol, fila de clientes na barraca e seis fichas na mesma escala das cinco.', 'sem personagem no quadro', 'caminho de baixo', 'possibilidade de subir', 'sol', 'aparecer'),
             L('Num dia de chuva', 'comparação', 'Caminho de baixo: nuvem de chuva, barraca vazia e quatro fichas na mesma escala.', 'sem personagem no quadro', 'caminho de cima', 'possibilidade de descer', 'nuvem-chuva', 'aparecer'),
             L('Mostre o caminho em que o cartão vale menos', 'comparação', 'Os dois caminhos parados. **Pausa de 3 s.**', 'Helena volta, `escuta`', 'tudo', 'participação: apontar', 'bifurcacao', 'lugar vazio pulsando', pose='escuta', pausa=3),
-            L('e amanhã, vai fazer sol ou vai chover?', 'comparação', 'Volta à bifurcação com um ponto de interrogação no céu. O Zappy olha para o alto, do lado de fora dos dois caminhos.', 'Helena `pensar`; Zappy `pensando`', 'caminhos', 'incerteza', 'interrogacao', 'aparecer', pose='pensar', zappy='pensando'),
+            L('E amanhã, vai fazer sol ou vai chover?', 'comparação', 'Volta à bifurcação com um ponto de interrogação no céu. O Zappy olha para o alto, do lado de fora dos dois caminhos.', 'Zappy fala; Helena `pensar`, de boca parada', 'caminhos', 'incerteza', 'interrogacao', 'aparecer', pose='pensar', zappy='falando'),
             L('talvez suba, talvez desça', 'comparação', 'Os dois caminhos piscam juntos, com o mesmo destaque.', 'Helena `apresentar` com uma mão para cima e outra para baixo', 'tudo', 'nomear a ideia', 'bifurcacao', 'troca de estado', pose='apresentar'),
             L('E aí, dá para prometer que amanhã o cartão vai valer mais?', 'comparação', 'Imagem parada, nenhum caminho marcado. **Pausa de 3 s.**', 'Helena `escuta`', 'tudo', 'passar a vez', 'bifurcacao', 'lugar vazio pulsando', pose='escuta', pausa=3),
         ],
@@ -307,6 +315,7 @@ for n, aula in AULAS.items():
                '| --- | --- | --- | --- | --- | --- | --- |']
         for i, l in enumerate(linhas, 1):
             md.append(f'| {i} | “{l["ancora"]}” | {l["plano"]} | {l["imagem"]} | {l["atuacao"]} | {l["fica"]} | {l["funcao"]} |')
+        md += linha_da_voz([dict(alvo='zappy', pose=l['zappy'], ancora=l['ancora']) for l in linhas if l['zappy']])
         md += ['', f'**Pausas de participação:** {len(pausas)}, somando {sum(pausas)} s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.',
                '', f'**Último quadro:** {clipe["termina"]}', '',
                f'**Acervo usado:** elenco ' + ', '.join('`' + e + '`' for e in clipe['elenco']) + f'; cenário `{clipe["cenario"]}`; objetos {objetos_md(clipe["objetos"])}. O que ainda falta desenhar está no [README](README.md).', '']
@@ -331,6 +340,7 @@ for n, aula in AULAS.items():
         cenas['clipes'].append(dict(clipe=chave, aula=n, duracaoEstimadaS=seg, elenco=clipe['elenco'], cenario=clipe['cenario'], objetos=clipe['objetos'], planos=planos, eventos=eventos, terminaEm=clipe['termina']))
     (SAIDA / f'aula-{n:02d}.storyboard.md').write_bytes(('\n'.join(md)).encode('utf-8'))
 (SAIDA / 'cenas.json').write_bytes((json.dumps(cenas, ensure_ascii=False, indent=2) + '\n').encode('utf-8'))
+(SAIDA.parent / 'vozes/zappy-videos.elevenlabs.txt').write_bytes(lote_de_voz(cenas['clipes']).encode('utf-8'))
 total = sum(c['duracaoEstimadaS'] for c in cenas['clipes'])
 print('clipes', len(cenas['clipes']), 'duração total estimada', total, 's')
 for c in cenas['clipes']:

@@ -29,7 +29,7 @@ O `--so-faisca` regera só a Faísca (curso-editorial, roteiros, falas e manifes
 - **Pausa de participação**: cada `[short pause]` da fala é uma pausa de 3 s na edição. A imagem fica parada, a Helena fica em `escuta` com a boca em repouso, e nada se revela antes do fim. Na geração do ElevenLabs a tag marca o lugar; o silêncio de 3 s é ajustado na montagem (contrato de voz, "Pausas e cortes"). Entre os dois clipes, `[long pause]`, com uns 3 s para o corte.
 - **Professora**: Helena em todos os clipes. Entra no começo, sai do quadro quando o conteúdo precisa da tela (planos `detalhe`, `superior` e `comparacao`, em que só a voz conduz) e volta para o convite final.
 - **Crianças**: Dedé e Debinha criança atuam sem voz própria. Nenhuma frase da fala é dita por eles; quando a Helena conta o que um deles pensou ("achou que tinha virado outra forma"), a criança da cena reage com a expressão.
-- **Zappy**: entra em 8 dos 24 clipes, com uma dúvida curta ou um engano que a criança desfaz. A Helena cita a fala dele, e ele nunca dá a resposta (regras em `zappy_no_video.py`). Na página, continua acompanhando o Faça você.
+- **Zappy**: entra em 9 dos 24 clipes, com uma dúvida curta ou um engano que a criança desfaz. Ele fala com a própria voz ([zappy-videos.elevenlabs.txt](../vozes/zappy-videos.elevenlabs.txt)), a Helena responde pelo nome, e ele nunca dá a resposta (regras em `zappy_no_video.py`). Na página, continua acompanhando o Faça você.
 - **Alinhamento**: cada storyboard declara a BNCC e o que a aula prepara para a OBMEP Mirim e o Canguru ([ALINHAMENTO.md](../../ALINHAMENTO.md)).
 - **Texto na cena**: só numerais grandes (56 px ou mais, quando um número é contado) e os cartões de pista desenhados. Nenhuma palavra escrita é necessária para entender a cena.
 

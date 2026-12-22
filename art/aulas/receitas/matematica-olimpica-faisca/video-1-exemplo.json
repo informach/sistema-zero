@@ -19,7 +19,7 @@
       "x": 960,
       "y": 0,
       "escala": 0.56,
-      "de": "O Zappy olhou",
+      "de": "pelo tapete",
       "ate": "Agora é a sua vez"
     }
   ],
@@ -194,6 +194,13 @@
     {
       "acao": "Distribuir os ursos um a um",
       "ilustracao": "canela"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Ih, será que ficaram mais ursinhos?",
+      "tomada": "fala-zappy-matematica-1-exemplo"
     }
   ]
 }

@@ -64,7 +64,7 @@
                 "config": {
                   "mechanic": "aula_computacao",
                   "cena": "sol",
-                  "historia": "O Dedé vai fazer um piquenique e combinou assim: se tiver sol, a toalha vai para o gramado, e se chover, a cesta vai para dentro da casinha. Vamos fazer o combinado com o corpo? Sol: abra os braços bem grandes. Chuva: faça um telhado com as mãos em cima da cabeça. O Zappy perguntou: se eu já olhei o céu uma vez, preciso olhar de novo? Precisa, porque o céu pode mudar no meio do piquenique. Por isso o Dedé não olha uma vez só: ele olha o céu de novo cada vez que precisa escolher. E se as gotas voltarem bem na hora do lanche? Agora é a sua vez: olhe o céu da Debinha e o do Dedé, e escolha de novo cada vez que o céu mudar.",
+                  "historia": "O Dedé vai fazer um piquenique e combinou assim: se tiver sol, a toalha vai para o gramado, e se chover, a cesta vai para dentro da casinha. Vamos fazer o combinado com o corpo? Sol: abra os braços bem grandes. Chuva: faça um telhado com as mãos em cima da cabeça. “Eu já olhei o céu uma vez. Preciso olhar de novo?” Precisa, Zappy, porque o céu pode mudar no meio do piquenique. Por isso o Dedé não olha uma vez só: ele olha o céu de novo cada vez que precisa escolher. E se as gotas voltarem bem na hora do lanche? Agora é a sua vez: olhe o céu da Debinha e o do Dedé, e escolha de novo cada vez que o céu mudar.",
                   "titulo": "Piquenique no jardim",
                   "depois": "Começou a chover. Onde há um teto?"
                 },

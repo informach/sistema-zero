@@ -24,8 +24,22 @@
         {
           "key": "ideia",
           "titulo": "Um ursinho em cada cadeira",
-          "fala": "[upbeat, welcoming voice] Oi! Eu sou a Helena, e a gente vai descobrir muita coisa brincando. O Dedé está arrumando um lanche de faz de conta. Ele colocou três cadeirinhas e trouxe os ursinhos. [curious] Será que tem uma cadeira para cada ursinho? [short pause] [engaging, energetic, conversational voice] Para descobrir, nem precisa contar. É só pôr um ursinho em cada cadeira, um de cada vez. [confident, clear, unhurried voice] Um ursinho aqui, outro aqui e mais um aqui. [pleased, lively voice] Olha só: as cadeiras ficaram cheias, mas sobrou um ursinho em pé. [engaging, energetic, conversational voice] Então tem mais ursinhos do que cadeiras. É igual à dança das cadeiras: quem fica sem lugar mostra que faltou cadeira. Um em cada lugar mostra se sobra ou se falta. [upbeat, encouraging voice] Aponte para o ursinho que ficou sem cadeira. [short pause] Achou? Então toque em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] Oi! Eu sou a Helena, e este é o nosso curso de matemática. Comigo está o Zappy, o vaga-lume. [curious] Matemática é só fazer conta? [engaging, energetic, conversational voice] É muito mais, Zappy! É brincar de pensar. Aqui, você vai contar, montar figuras e seguir pistas, como um detetive. Primeiro a gente assiste, e depois é você quem brinca. [upbeat, encouraging voice] Vamos começar? O Dedé está arrumando um lanche de faz de conta. Ele colocou três cadeirinhas e trouxe os ursinhos. [curious] Será que tem uma cadeira para cada ursinho? [short pause] [engaging, energetic, conversational voice] Para descobrir, nem precisa contar. É só pôr um ursinho em cada cadeira, um de cada vez. [confident, clear, unhurried voice] Um ursinho aqui, outro aqui e mais um aqui. [pleased, lively voice] Olha só: as cadeiras ficaram cheias, mas sobrou um ursinho em pé. [engaging, energetic, conversational voice] Então tem mais ursinhos do que cadeiras. É igual à dança das cadeiras: quem fica sem lugar mostra que faltou cadeira. Um em cada lugar mostra se sobra ou se falta. [upbeat, encouraging voice] Aponte para o ursinho que ficou sem cadeira. [short pause] Achou? Então toque em Próxima parte.",
           "naTela": [
+            ["Comigo está o Zappy", "o Zappy entra voando e pousa ao lado de Helena"],
+            [
+              "Matemática é só fazer conta?",
+              "o Zappy pergunta, com uma continha simples num balão"
+            ],
+            [
+              "você vai contar, montar figuras e seguir pistas",
+              "três quadrinhos do curso entram um por um: brinquedos em fila, duas peças formando um quadrado e uma lupa com uma pista"
+            ],
+            [
+              "depois é você quem brinca",
+              "uma mão de criança encaixa a peça que falta no quadrinho do quadrado"
+            ],
+            ["Vamos começar?", "os quadrinhos e o Zappy saem; fica o tapete da sala"],
             [
               "O Dedé está arrumando um lanche",
               "Dedé no tapete, com três cadeirinhas em fila e quatro ursinhos num montinho; Helena à esquerda"
@@ -46,14 +60,13 @@
         {
           "key": "exemplo",
           "titulo": "Contar cada um uma vez",
-          "fala": "[engaging, energetic, conversational voice] Depois do lanche, o Dedé espalhou os ursinhos pelo tapete. [curious] O Zappy olhou aquele monte espalhado e perguntou: será que ficaram mais ursinhos? [short pause] [engaging, energetic, conversational voice] Vamos contar juntos, tocando em cada ursinho uma vez só. Repare: o ursinho que eu já contei vai para o lado, assim eu não conto de novo. [confident, clear, unhurried voice] Conte comigo: um, dois, três, quatro. [engaging, energetic, conversational voice] O último número que eu falo diz quantos ursinhos tem: quatro, os mesmos de antes. Espalhar não traz ursinho novo e não leva nenhum embora. [upbeat, encouraging voice] Agora é a sua vez, com as peças coloridas. Tem quatro lugares e três peças. Será que dá uma peça para cada lugar? [short pause] Para descobrir, toque em Próxima parte.",
+          "fala": "[engaging, energetic, conversational voice] Depois do lanche, o Dedé espalhou os ursinhos pelo tapete. [curious] Ih, será que ficaram mais ursinhos? [short pause] [engaging, energetic, conversational voice] Vamos contar juntos, Zappy, tocando em cada ursinho uma vez só. Repare: o ursinho que eu já contei vai para o lado, assim eu não conto de novo. [confident, clear, unhurried voice] Conte comigo: um, dois, três, quatro. [engaging, energetic, conversational voice] O último número que eu falo diz quantos ursinhos tem: quatro, os mesmos de antes. Espalhar não traz ursinho novo e não leva nenhum embora. [upbeat, encouraging voice] Agora é a sua vez, com as peças coloridas. Tem quatro lugares e três peças. Será que dá uma peça para cada lugar? [short pause] Para descobrir, toque em Próxima parte.",
           "naTela": [
             ["espalhou os ursinhos pelo tapete", "os quatro ursinhos se espalham pelo tapete"],
             [
-              "O Zappy olhou",
-              "o Zappy aparece na beira do tapete, longe dos ursinhos, com a mão no queixo"
+              "Ih, será que ficaram mais ursinhos?",
+              "o Zappy, na beira do tapete e longe dos ursinhos, faz a pergunta; pausa com os ursinhos espalhados"
             ],
-            ["será que ficaram mais ursinhos?", "pausa com os ursinhos espalhados"],
             [
               "o ursinho que eu já contei vai para o lado",
               "o dedo de Helena toca um ursinho e ele vai para uma fileira ao lado"
@@ -198,7 +211,7 @@
         {
           "key": "ideia",
           "titulo": "Quem sobra sem par",
-          "fala": "[upbeat, welcoming voice] O Dedé guardou os carrinhos em duas garagens. [curious] Qual garagem tem mais carrinhos? [short pause] [engaging, energetic, conversational voice] Dá para descobrir fazendo pares: um carrinho de cada garagem, lado a lado. [confident, clear, unhurried voice] Um par, mais um par. [pleased, lively voice] Olha só: dois carrinhos ficaram sem par, e os dois são da garagem azul. [engaging, energetic, conversational voice] Quem sobra sem par mostra o lado que tem mais. É como dançar em pares: a Debinha dança com o Dedé, e o Zappy sobrou, sem par. [upbeat, encouraging voice] Aponte para os carrinhos que ficaram sem par. [short pause] Agora toque em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] O Dedé guardou os carrinhos em duas garagens. [curious] Qual garagem tem mais carrinhos? [short pause] [engaging, energetic, conversational voice] Dá para descobrir fazendo pares: um carrinho de cada garagem, lado a lado. [confident, clear, unhurried voice] Um par, mais um par. [pleased, lively voice] Olha só: dois carrinhos ficaram sem par, e os dois são da garagem azul. [engaging, energetic, conversational voice] Quem sobra sem par mostra o lado que tem mais. É como dançar em pares: a Debinha dança com o Dedé. [pleased, lively voice] E eu fiquei sem par! [upbeat, encouraging voice] É isso, Zappy! Aponte para os carrinhos que ficaram sem par. [short pause] Agora toque em Próxima parte.",
           "naTela": [
             [
               "O Dedé guardou os carrinhos em duas garagens",
@@ -215,8 +228,9 @@
             ],
             [
               "É como dançar em pares",
-              "desenho de 2 a 3 segundos: Dedé e Debinha dançam de mãos dadas e o Zappy fica ao lado, sem par, batendo as asas no ritmo"
+              "desenho de 2 a 3 segundos: Dedé e Debinha dançam de mãos dadas e o Zappy fica ao lado, sem par"
             ],
+            ["E eu fiquei sem par!", "o Zappy fala e bate as asas no ritmo"],
             [
               "Aponte para os carrinhos que ficaram sem par.",
               "pausa com os carrinhos sem par em destaque"
@@ -382,17 +396,17 @@
         {
           "key": "exemplo",
           "titulo": "Girou e continua quadrado",
-          "fala": "[engaging, energetic, conversational voice] Aí o Dedé girou o papel, com a ponta para baixo, e o Zappy achou que tinha virado outra forma. [curious] Será que virou mesmo? [short pause] [confident, clear, unhurried voice] Vamos contar de novo: um, dois, três, quatro lados, todos do mesmo tamanho. [pleased, lively voice] A ponta mudou de lugar, mas a forma continua a mesma: ainda é um quadrado. [engaging, energetic, conversational voice] É como você dando uma cambalhota: de cabeça para baixo, continua sendo você. [upbeat, encouraging voice] Agora é a sua vez, com um triângulo. Quantos lados ele tem? E se ele girar? [short pause] Para descobrir, toque em Próxima parte.",
+          "fala": "[engaging, energetic, conversational voice] Aí o Dedé girou o papel, com a ponta para baixo. [curious] Olha, virou outra forma! [engaging, energetic, conversational voice] Hum, Zappy, será que virou mesmo? [short pause] [confident, clear, unhurried voice] Vamos contar de novo: um, dois, três, quatro lados, todos do mesmo tamanho. [pleased, lively voice] A ponta mudou de lugar, mas a forma continua a mesma: ainda é um quadrado. [engaging, energetic, conversational voice] É como você dando uma cambalhota: de cabeça para baixo, continua sendo você. [upbeat, encouraging voice] Agora é a sua vez, com um triângulo. Quantos lados ele tem? E se ele girar? [short pause] Para descobrir, toque em Próxima parte.",
           "naTela": [
             [
               "Aí o Dedé girou o papel",
               "o quadrado gira devagar até ficar com a ponta para baixo; Dedé faz cara de surpresa"
             ],
             [
-              "o Zappy achou que tinha virado outra forma",
-              "o Zappy, no canto da mesa, inclina a cabeça e olha o papel"
+              "Olha, virou outra forma!",
+              "o Zappy, no canto da mesa, inclina a cabeça, olha o papel e fala"
             ],
-            ["Será que virou mesmo?", "pausa com o quadrado girado"],
+            ["será que virou mesmo?", "pausa com o quadrado girado"],
             ["Vamos contar de novo", "os lados acendem de novo, um de cada vez"],
             [
               "A ponta mudou de lugar",
@@ -449,7 +463,7 @@
         {
           "key": "ideia",
           "titulo": "A casa do começo não é passo",
-          "fala": "[upbeat, welcoming voice] A Debinha está jogando um jogo de trilha. O pino dela está na casa do começo, e ela tirou três no dado. [curious] Até onde o pino vai? [short pause] [curious] O Zappy perguntou: posso contar a casa do começo? [engaging, energetic, conversational voice] Repare: a casa onde o pino está não conta. Ela é o começo, e ali ainda não teve nenhum passo. Cada pulo para a casa vizinha é um passo. [confident, clear, unhurried voice] Um, dois, três. [pleased, lively voice] Olha só onde o pino parou: três pulos, três passos. [upbeat, encouraging voice] Mostre com o dedo: pule de casa em casa e conte junto, um, dois, três. [short pause] Agora toque em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] A Debinha está jogando um jogo de trilha. O pino dela está na casa do começo, e ela tirou três no dado. [curious] Até onde o pino vai? [short pause] [curious] Posso contar a casa do começo? [engaging, energetic, conversational voice] Repare, Zappy: a casa onde o pino está não conta. Ela é o começo, e ali ainda não teve nenhum passo. Cada pulo para a casa vizinha é um passo. [confident, clear, unhurried voice] Um, dois, três. [pleased, lively voice] Olha só onde o pino parou: três pulos, três passos. [upbeat, encouraging voice] Mostre com o dedo: pule de casa em casa e conte junto, um, dois, três. [short pause] Agora toque em Próxima parte.",
           "naTela": [
             [
               "A Debinha está jogando um jogo de trilha.",
@@ -457,7 +471,10 @@
             ],
             ["ela tirou três no dado", "o dado mostra três pintas"],
             ["Até onde o pino vai?", "pausa com o pino parado na casa do começo"],
-            ["O Zappy perguntou", "o Zappy aparece fora do tabuleiro, com a mão no queixo"],
+            [
+              "Posso contar a casa do começo?",
+              "o Zappy aparece fora do tabuleiro e faz a pergunta"
+            ],
             ["a casa onde o pino está não conta", "a casa do começo fica cinza e não ganha número"],
             [
               "Um, dois, três.",
@@ -525,7 +542,7 @@
         {
           "key": "ideia",
           "titulo": "Sem buraco e sem peça em cima",
-          "fala": "[upbeat, welcoming voice] O Dedé está montando o tapete de encaixe do quarto. Ele quer cobrir o cantinho todo com as peças. [engaging, energetic, conversational voice] Ele encaixou uma peça aqui e outra ali. [curious] Ficou bom? [short pause] [engaging, energetic, conversational voice] Repare: ficou um buraco no meio, dá para ver o chão. Então ele empurra a peça até encostar. [curious] O Zappy perguntou: e se uma peça ficar em cima da outra? [engaging, energetic, conversational voice] Também não vale, porque sobra um pedaço sem cobrir. [pleased, lively voice] Pronto: o cantinho ficou todo coberto. Para cobrir direitinho: nenhum buraco e nenhuma peça em cima da outra. [upbeat, encouraging voice] Aponte onde estava o buraco. [short pause] Agora toque em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] O Dedé está montando o tapete de encaixe do quarto. Ele quer cobrir o cantinho todo com as peças. [engaging, energetic, conversational voice] Ele encaixou uma peça aqui e outra ali. [curious] Ficou bom? [short pause] [engaging, energetic, conversational voice] Repare: ficou um buraco no meio, dá para ver o chão. Então ele empurra a peça até encostar. [curious] E se uma peça ficar em cima da outra? [engaging, energetic, conversational voice] Também não vale, Zappy, porque sobra um pedaço sem cobrir. [pleased, lively voice] Pronto: o cantinho ficou todo coberto. Para cobrir direitinho: nenhum buraco e nenhuma peça em cima da outra. [upbeat, encouraging voice] Aponte onde estava o buraco. [short pause] Agora toque em Próxima parte.",
           "naTela": [
             [
               "O Dedé está montando o tapete de encaixe",
@@ -536,7 +553,7 @@
             ["ficou um buraco no meio", "o vão ganha contorno pulsante"],
             ["ele empurra a peça até encostar", "a peça desliza e fecha o vão"],
             [
-              "e se uma peça ficar em cima da outra?",
+              "E se uma peça ficar em cima da outra?",
               "o Zappy, na beira do quadro, faz a pergunta; uma peça sobe em cima da outra, aparece um pedaço vazio e a peça volta"
             ],
             [
@@ -695,13 +712,16 @@
         {
           "key": "ideia",
           "titulo": "Primeiro o sabão, depois a água",
-          "fala": "[upbeat, welcoming voice] O Dedé vai lanchar e precisa lavar as mãos. [curious] O Zappy perguntou: e se a gente usar a toalha primeiro e a água depois? [short pause] [engaging, energetic, conversational voice] Não dá certo, né? A mão fica molhada no fim! Algumas coisas têm uma ordem certa: o que vem antes e o que vem depois. [confident, clear, unhurried voice] Primeiro o sabão. Depois a água. Por último, a toalha. [upbeat, encouraging voice] Mostre nos dedos: um, o sabão. Dois, a água. Três, a toalha. [short pause] Agora toque em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] O Dedé vai lanchar e precisa lavar as mãos. [curious] E se a gente usar a toalha primeiro e a água depois? [short pause] [engaging, energetic, conversational voice] Não dá certo, né, Zappy? A mão fica molhada no fim! Algumas coisas têm uma ordem certa: o que vem antes e o que vem depois. [confident, clear, unhurried voice] Primeiro o sabão. Depois a água. Por último, a toalha. [upbeat, encouraging voice] Mostre nos dedos: um, o sabão. Dois, a água. Três, a toalha. [short pause] Agora toque em Próxima parte.",
           "naTela": [
             [
               "O Dedé vai lanchar",
               "Dedé diante da pia, com o sabão, a torneira e a toalha à vista"
             ],
-            ["O Zappy perguntou", "o Zappy aparece ao lado da toalha; pausa depois da pergunta"],
+            [
+              "E se a gente usar a toalha primeiro",
+              "o Zappy, ao lado da toalha, faz a pergunta; pausa depois dela"
+            ],
             [
               "A mão fica molhada no fim!",
               "desenho de 2 a 3 segundos: Dedé com a toalha no ombro e as mãos pingando, com cara de espanto"
@@ -795,7 +815,7 @@
         {
           "key": "exemplo",
           "titulo": "Duas pistas, as duas valem",
-          "fala": "[engaging, energetic, conversational voice] Agora ficou mais difícil. Na mesa tem uma bola lisa, uma bola listrada e um dado listrado. A Debinha deu duas pistas: é redondo e tem listras. [curious] Qual é? [short pause] [engaging, energetic, conversational voice] Confira uma pista, depois a outra. Redondo: as duas bolas servem. Tem listras: dessas duas, só uma. [pleased, lively voice] A bola listrada combina com as duas pistas! [curious] O Zappy perguntou: e o dado, não serve? [engaging, energetic, conversational voice] O dado tem listras, mas não é redondo. Combinar com uma pista só não basta. [upbeat, encouraging voice] Agora é a sua vez. A pista diz: tem três lados. Qual peça combina? [short pause] Para descobrir, toque em Próxima parte.",
+          "fala": "[engaging, energetic, conversational voice] Agora ficou mais difícil. Na mesa tem uma bola lisa, uma bola listrada e um dado listrado. A Debinha deu duas pistas: é redondo e tem listras. [curious] Qual é? [short pause] [engaging, energetic, conversational voice] Confira uma pista, depois a outra. Redondo: as duas bolas servem. Tem listras: dessas duas, só uma. [pleased, lively voice] A bola listrada combina com as duas pistas! [curious] E o dado, não serve? [engaging, energetic, conversational voice] Olhe bem, Zappy: o dado tem listras, mas não é redondo. Combinar com uma pista só não basta. [upbeat, encouraging voice] Agora é a sua vez. A pista diz: tem três lados. Qual peça combina? [short pause] Para descobrir, toque em Próxima parte.",
           "naTela": [
             ["uma bola lisa, uma bola listrada e um dado listrado", "a nova fila entra na mesa"],
             [
@@ -811,9 +831,12 @@
               "Tem listras: dessas duas, só uma.",
               "o cartão das listras acende e a bola lisa apaga"
             ],
-            ["O Zappy perguntou", "o Zappy aparece do lado oposto à bola listrada e olha o dado"],
             [
-              "O dado tem listras, mas não é redondo.",
+              "E o dado, não serve?",
+              "o Zappy, do lado oposto à bola listrada, olha o dado e faz a pergunta"
+            ],
+            [
+              "o dado tem listras, mas não é redondo.",
               "o dado ganha um contorno tracejado e apaga"
             ],
             [
@@ -863,16 +886,19 @@
         {
           "key": "ideia",
           "titulo": "O que está lá dentro",
-          "fala": "[upbeat, welcoming voice] O Dedé tem uma caixa com carrinhos e bolas. Ele vai pegar um brinquedo sem olhar. [curious] Pode sair um carrinho? [short pause] [engaging, energetic, conversational voice] Pode, porque tem carrinho na caixa. [curious] O Zappy perguntou: e uma boneca, pode sair? [short pause] [engaging, energetic, conversational voice] Não pode: não tem nenhuma boneca lá dentro. Antes de dizer o que pode sair, a gente olha o que tem dentro. O que não está lá dentro não pode sair. [upbeat, encouraging voice] Responda com a cabeça, sim ou não: pode sair uma bola? [short pause] Agora toque em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] O Dedé tem uma caixa com carrinhos e bolas. Ele vai pegar um brinquedo sem olhar. [curious] Pode sair um carrinho? [short pause] [engaging, energetic, conversational voice] Pode, porque tem carrinho na caixa. [curious] E uma boneca, pode sair? [short pause] [engaging, energetic, conversational voice] Não pode, Zappy: não tem nenhuma boneca lá dentro. Antes de dizer o que pode sair, a gente olha o que tem dentro. O que não está lá dentro não pode sair. [upbeat, encouraging voice] Responda com a cabeça, sim ou não: pode sair uma bola? [short pause] Agora toque em Próxima parte.",
           "naTela": [
             [
               "O Dedé tem uma caixa com carrinhos e bolas.",
               "a caixa aberta, em corte, mostra os carrinhos e as bolas; Dedé de olhos fechados com a mão em cima"
             ],
             ["Pode sair um carrinho?", "pausa com um cartão de carrinho ao lado da caixa"],
-            ["e uma boneca, pode sair?", "o Zappy aparece ao lado do cartão de boneca; pausa"],
             [
-              "Não pode: não tem nenhuma boneca lá dentro.",
+              "E uma boneca, pode sair?",
+              "o Zappy, ao lado do cartão de boneca, faz a pergunta; pausa"
+            ],
+            [
+              "Não pode, Zappy: não tem nenhuma boneca lá dentro.",
               "o cartão da boneca ganha um contorno tracejado e fica de fora"
             ],
             [

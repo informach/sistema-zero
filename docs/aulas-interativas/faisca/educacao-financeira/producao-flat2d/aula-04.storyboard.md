@@ -7,14 +7,14 @@
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Sem texto escrito na cena: números, objetos e símbolos fazem o trabalho.
 
 ## Clipe olitef-faisca-fundamentos-a04-p01 · Guardar para depois
-Duração estimada: 57 s (pela fala, com 6 s de pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: mesa com a caixa de guardar
+Duração estimada: 56 s (pela fala, com 6 s de pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: mesa com a caixa de guardar
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Debinha tem uma caixa de guardar fichas” | conjunto | Debinha ao lado de uma caixa de madeira com tampa, sobre a mesa. | Debinha `apresentar`; Helena `apresentar` | mesa | situar |
 | 2 | “Espie lá dentro” | detalhe | A tampa abre; as duas fichas lá dentro acendem uma de cada vez. | Helena sai do quadro | caixa | estado inicial |
 | 3 | “Agora ela fecha a tampa” | conjunto | A tampa fecha. | Debinha `repouso` | caixa | esperar |
-| 4 | “O Zappy perguntou: quando abrir” | conjunto | O Zappy aparece ao lado da mesa, olhando a caixa fechada. | Zappy `pensando`; Helena volta em plano médio | caixa | dúvida curta do Zappy |
+| 4 | “Quando abrir, vai ter mais fichas?” | conjunto | O Zappy aparece ao lado da mesa, olhando a caixa fechada. | Zappy fala; Helena volta em plano médio | caixa | dúvida curta do Zappy |
 | 5 | “O que você acha?” | conjunto | Caixa fechada, parada, sem som e sem brilho. **Pausa de 3 s.** | Helena `escuta`, expressão `curiosa`; Zappy parado | tudo | participação: prever |
 | 6 | “Vamos abrir a caixa” | detalhe | A tampa abre; as mesmas duas fichas, nos mesmos lugares, acendem em “Uma, duas”. | Helena `contar-dedos` | caixa | conferir a previsão |
 | 7 | “Continuam duas!” | detalhe | Nada novo aparece na caixa. | Helena expressão `descoberta` | caixa | descoberta |
@@ -24,6 +24,8 @@ Duração estimada: 57 s (pela fala, com 6 s de pausas) · Elenco: Helena, Debin
 | 11 | “De onde veio a ficha nova?” | conjunto | Trajeto pontilhado à vista e a mão de Debinha vazia. **Pausa de 3 s.** | Helena `escuta` | tudo | participação: apontar a origem |
 | 12 | “A caixa guarda as fichas para depois” | conjunto | A tampa fecha; o trajeto continua desenhado. | Helena `apresentar` | tudo | nomear a ideia |
 | 13 | “Agora é a sua vez de guardar uma ficha” | conjunto | A cena volta ao começo: duas fichas na caixa aberta e a terceira na mão de Debinha. | Helena termina em `escuta` | tudo | passar a vez |
+
+**Voz do Zappy:** “Quando abrir, vai ter mais fichas?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 2, somando 6 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 

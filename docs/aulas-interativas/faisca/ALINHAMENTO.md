@@ -74,11 +74,11 @@ A BNCC não tem Educação financeira como matéria. Ela é um tema contemporân
 
 | Curso | Clipes | Para quê |
 | --- | --- | --- |
-| Computação | 1.2, 2.2, 3.1, 4.2, 5.1, 6.2, 7.2, 8.1, 9.2 | Dúvida curta, engano, susto, gesto junto; na 1.2 e na 5.1 ele não é citado |
-| Matemática | 1.2, 3.1, 5.2, 6.1, 7.1, 9.1, 10.2, 11.1 | Dúvida curta, engano; na 3.1 ele é quem sobra sem par |
-| Educação financeira | 1.2, 2.1, 3.2, 4.1, 5.1, 6.1 | Dúvida curta; na 2.1 ele tenta desenhar com a bola |
+| Computação | 1.1, 1.2, 2.2, 3.1, 4.2, 5.1, 6.2, 7.2, 8.1, 9.2 | Apresentação do curso, dúvida curta, engano, gesto junto; na 1.2 e na 9.2 ele não fala |
+| Matemática | 1.1, 1.2, 3.1, 5.2, 6.1, 7.1, 9.1, 10.2, 11.1 | Apresentação do curso, dúvida curta, engano; na 3.1 ele é quem sobra sem par |
+| Educação financeira | 1.1, 1.2, 2.1, 3.2, 4.1, 5.1, 6.1 | Apresentação do curso, dúvida curta; na 2.1 ele tenta desenhar com a bola |
 
-São 23 dos 54 clipes. As aulas 2, 4, 8 e 12 de Matemática ficaram sem ele porque a cena não precisava.
+São 26 dos 54 clipes, e ele fala em 24, com a própria voz. As aulas 2, 4, 8 e 12 de Matemática ficaram sem ele porque a cena não precisava.
 
 ## Fontes
 

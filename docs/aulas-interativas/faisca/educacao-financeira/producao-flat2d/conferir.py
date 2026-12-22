@@ -32,7 +32,7 @@ TRACOS = (chr(0x2014), chr(0x2013))
 TAG = re.compile(r'\[[^\]]+\]')
 
 sys.path.insert(0, str(RAIZ / 'docs/propostas/aulas-animadas-2026-12-21'))
-from zappy_no_video import conferir_zappy  # noqa: E402
+from zappy_no_video import conferir_zappy, lote_de_voz  # noqa: E402
 
 erros = []
 
@@ -71,6 +71,8 @@ for n, aula in enumerate(curso['lessons'], 1):
 
 # cenas.json
 cenas = json.loads((AQUI / 'cenas.json').read_text(encoding='utf-8'))
+if (CURSO / 'vozes/zappy-videos.elevenlabs.txt').read_text(encoding='utf-8') != lote_de_voz(cenas['clipes']):
+    falha('vozes/zappy-videos.elevenlabs.txt difere das falas do Zappy no cenas.json (rode storyboards.py).')
 vistos = {}
 for clipe in cenas['clipes']:
     chave = clipe['clipe']
