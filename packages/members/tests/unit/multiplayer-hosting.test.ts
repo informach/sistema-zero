@@ -51,7 +51,10 @@ const auth = {
   answers: [] as boolean[],
   holds: true,
   down: false,
-  asked: [] as { kind: 'regular' | 'study' | 'standing'; input: Record<string, string> }[],
+  asked: [] as {
+    kind: 'regular' | 'study' | 'guest' | 'standing'
+    input: Record<string, string>
+  }[],
   slept: [] as number[],
 }
 const answer = () => auth.answers.shift() ?? auth.holds
@@ -106,6 +109,11 @@ function setup(outcome: { coverageEnd: Date | null } | Error = { coverageEnd: nu
       },
       async study(input) {
         auth.asked.push({ kind: 'study', input })
+        if (auth.down) throw new Error('Auth fora do ar')
+        return answer()
+      },
+      async guest(input) {
+        auth.asked.push({ kind: 'guest', input })
         if (auth.down) throw new Error('Auth fora do ar')
         return answer()
       },
@@ -480,6 +488,112 @@ describe('chaves dos pais e limite do dia (5.2)', () => {
       recheckAt: new Date(NOW.getTime() + HOSTING_RECHECK_INTERVAL_MS).toISOString(),
     })
     expect(family.reads).toBe(0)
+  })
+})
+
+describe('convidado gratuito (5.4)', () => {
+  const GUEST = '66666666-6666-4666-a666-666666666666'
+  const guest = { accountId: ACCOUNT, profileId: GUEST, audience: 'guest' } as const
+  const guestSession = { kind: 'guest', sessionId: SESSION, accountId: ACCOUNT } as const
+  const guestEdge = {
+    'x-auth-user-id': GUEST,
+    'x-auth-account-id': ACCOUNT,
+    'x-auth-user-role': 'customer',
+    'x-auth-user-status': 'active',
+    'x-auth-profile-name': 'Raposa Roxa 14',
+    'x-auth-guest-session-id': SESSION,
+  }
+  const participate = (overrides: Record<string, unknown> = {}) => ({
+    purpose: 'participate',
+    participant: guest,
+    edge: guestEdge,
+    ...overrides,
+  })
+
+  test('o convidado nunca hospeda: nem pela sessão dele, nem como autor', async () => {
+    const { service, calls } = setup()
+    expect(await service.decide(ask({ edge: guestEdge }))).toEqual({
+      allowed: false,
+      reason: 'session',
+    })
+    await expect(service.decide(ask({ author: guest, edge: null }))).rejects.toThrow()
+    expect(calls).toEqual([])
+    expect(auth.asked).toEqual([])
+  })
+
+  test('participa sem licença nem chave dos pais, enquanto existe; reconfere como a criança', async () => {
+    const { service, calls } = setup()
+    expect(await service.decide(participate())).toEqual({
+      allowed: true,
+      accessEnd: new Date(NOW.getTime() + CHILD_PROOF_TTL_MS).toISOString(),
+      recheckAt: new Date(NOW.getTime() + CHILD_RECHECK_INTERVAL_MS).toISOString(),
+      policyVersion: 2,
+      rightsEpoch: 0,
+    })
+    expect(calls).toEqual([])
+    expect(family.reads).toBe(0)
+    expect(auth.asked).toEqual([
+      { kind: 'standing', input: { accountId: ACCOUNT, profileId: GUEST, audience: 'guest' } },
+    ])
+  })
+
+  test('convidado apagado (ou de outra conta) não participa nem continua no lugar', async () => {
+    const { service } = setup()
+    auth.holds = false
+    expect(await service.decide(participate())).toEqual({ allowed: false, reason: 'session' })
+    // Na reconferência, a sessão revogada pelo apagar nega (confirmada uma segunda vez).
+    auth.asked = []
+    expect(await service.decide(participate({ edge: null, session: guestSession }))).toEqual({
+      allowed: false,
+      reason: 'session',
+    })
+    expect(auth.asked.map((item) => item.kind)).toEqual(['guest', 'guest'])
+    expect(auth.slept).toEqual([CONFIRM_DENIAL_MS])
+  })
+
+  test('a reconferência exige a sessão de convidado da mesma conta', async () => {
+    const { service } = setup()
+    for (const session of [
+      null,
+      undefined,
+      studySession,
+      regularSession,
+      { ...guestSession, accountId: OTHER },
+    ])
+      expect(await service.decide(participate({ edge: null, session }))).toEqual({
+        allowed: false,
+        reason: 'session',
+      })
+    expect(auth.asked).toEqual([])
+    expect((await service.decide(participate({ edge: null, session: guestSession }))).allowed).toBe(
+      true,
+    )
+  })
+
+  test('a sessão de convidado não fala por outra pessoa nem se mistura com outro contexto', async () => {
+    const { service } = setup()
+    for (const edge of [
+      { ...guestEdge, 'x-auth-user-id': OTHER },
+      { ...guestEdge, 'x-auth-account-id': OTHER },
+      { ...guestEdge, 'x-auth-kids-context': 'student' },
+      { ...guestEdge, 'x-auth-impersonator-id': OTHER },
+      { ...guestEdge, 'x-auth-desktop-device-id': OTHER },
+      { ...guestEdge, 'x-auth-user-status': 'disabled' },
+    ])
+      expect(await service.decide(participate({ edge }))).toEqual({
+        allowed: false,
+        reason: 'session',
+      })
+    // A sessão de convidado pedindo como criança ou adulto: recusada.
+    expect(await service.decide(participate({ participant: kidsAuthor, edge: guestEdge }))).toEqual(
+      { allowed: false, reason: 'session' },
+    )
+    // O convidado sem a sessão de convidado (outro contexto): recusado.
+    expect(await service.decide(participate({ edge: studentEdge }))).toEqual({
+      allowed: false,
+      reason: 'session',
+    })
+    expect(auth.asked).toEqual([])
   })
 })
 

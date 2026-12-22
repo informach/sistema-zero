@@ -68,3 +68,35 @@ describe('a condição do autor da sala no Auth (Multiplayer 5.5)', () => {
     ).rejects.toThrow()
   })
 })
+
+describe('a sessão do convidado gratuito no Auth (Multiplayer 5.4)', () => {
+  const GUEST = '66666666-6666-4666-a666-666666666666'
+  const SESSION = '55555555-5555-4555-a555-555555555555'
+  const ask = { accountId: ACCOUNT, guestId: GUEST, sessionId: SESSION }
+
+  test('pergunta pela rota privada da prova e lê válida ou não', async () => {
+    for (const valid of [true, false]) {
+      const { proof, seen } = auth((request) => ({
+        status: 200,
+        body: { request, valid, checkedAt: NOW.toISOString() },
+      }))
+      expect(await proof.guestSession(ask)).toBe(valid)
+      expect(seen[0]?.url).toBe('http://auth.internal/auth/internal/multiplayer/guest-session')
+      expect(seen[0]?.headers.get('x-internal-token')).toBe(TOKEN)
+    }
+  })
+
+  test('resposta de outro pedido, fora do formato ou com erro lança (nunca vira válida)', async () => {
+    for (const reply of [
+      () => ({
+        status: 200,
+        body: { request: { ...ask, guestId: ACCOUNT }, valid: true, checkedAt: NOW.toISOString() },
+      }),
+      (request: unknown) => ({ status: 200, body: { request, valid: 'sim' } }),
+      () => ({ status: 503, body: {} }),
+    ]) {
+      const { proof } = auth(reply)
+      await expect(proof.guestSession(ask)).rejects.toThrow()
+    }
+  })
+})

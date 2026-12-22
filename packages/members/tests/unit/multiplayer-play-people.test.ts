@@ -58,10 +58,35 @@ describe('pessoas de outra família no Members (Multiplayer 5.3b)', () => {
     expect(
       await people.answer({ op: 'guardianship', accountId: GUARDIAN, profileId: GUARDIAN }),
     ).toMatchObject({ guardian: false })
+    // Sem ser criança desta conta, o Members pergunta se é convidado dela (5.4).
     expect(asked).toEqual([
       { accountId: GUARDIAN, profileId: CHILD, audience: 'kids' },
       { accountId: OTHER, profileId: CHILD, audience: 'kids' },
+      { accountId: OTHER, profileId: CHILD, audience: 'guest' },
     ])
+  })
+
+  test('5.4: o convidado gratuito tem por responsável só a conta que o criou', async () => {
+    const GUEST = '66666666-6666-4666-a666-666666666666'
+    const asked: SubjectStandingRequest[] = []
+    const people = new MultiplayerPlayPeopleService({
+      publicNicknames: async (ids) => new Map(ids.map((id) => [id, null])),
+      standing: async (input) => {
+        asked.push(input)
+        // O Auth só reconhece o convidado como convidado (nunca como criança) e só desta conta.
+        return (
+          input.audience === 'guest' && input.accountId === GUARDIAN && input.profileId === GUEST
+        )
+      },
+    })
+    expect(
+      await people.answer({ op: 'guardianship', accountId: GUARDIAN, profileId: GUEST }),
+    ).toMatchObject({ guardian: true })
+    // Responsável de outra conta não decide pelo convidado alheio.
+    expect(
+      await people.answer({ op: 'guardianship', accountId: OTHER, profileId: GUEST }),
+    ).toMatchObject({ guardian: false })
+    expect(asked.map((item) => item.audience)).toEqual(['kids', 'guest', 'kids', 'guest'])
   })
 
   test('pedido fora do contrato é recusado', async () => {

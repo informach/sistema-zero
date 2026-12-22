@@ -1,4 +1,9 @@
 import {
+  GUEST_SESSION_PROOF_PATH,
+  GuestSessionProofRequestSchema,
+  GuestSessionProofSchema,
+} from '@sistemazero/core/family-identity/sponsored-play'
+import {
   SUBJECT_STANDING_PATH,
   type SubjectStandingRequest,
   SubjectStandingRequestSchema,
@@ -32,7 +37,8 @@ const ProfilesBatchSchema = z.object({
  * - `standing`: a condição do autor da sala, sem sessão (conta, perfil e guarda); na 5.3b, também
  *   se uma conta é responsável vigente de uma criança de outra família;
  * - `publicNicknames` (5.3b): só o apelido público dos perfis (a rota interna dos perfis do Auth,
- *   que também traz o nome real: ele nunca sai daqui).
+ *   que também traz o nome real: ele nunca sai daqui);
+ * - `sessions.guest` (5.4): a sessão do convidado gratuito guardada no lugar ainda vale.
  * `false` = deixou de valer; sem o Auth configurado ou fora do ar, lançam e a sala segue só até o
  * prazo que já tem.
  */
@@ -102,6 +108,33 @@ export function multiplayerSessionProof(env: Env, clock: () => Date, fetchImpl?:
         if (out.has(id)) out.set(id, profile.publicNickname?.trim() || null)
       }
       return out
+    },
+    async guestSession(input: {
+      accountId: string
+      guestId: string
+      sessionId: string
+    }): Promise<boolean> {
+      const request = GuestSessionProofRequestSchema.parse(input)
+      if (!env.AUTH_BASE_URL || !env.AUTH_INTERNAL_TOKEN?.trim())
+        throw new Error('Auth não configurado para a prova da sessão de convidado.')
+      const url = new URL(GUEST_SESSION_PROOF_PATH, env.AUTH_BASE_URL)
+      if (!['http:', 'https:'].includes(url.protocol)) throw new Error('URL do Auth inválida.')
+      const response = await (fetchImpl ?? fetch)(url, {
+        method: 'POST',
+        cache: 'no-store',
+        redirect: 'error',
+        headers: {
+          'content-type': 'application/json',
+          'x-internal-token': env.AUTH_INTERNAL_TOKEN,
+        },
+        body: JSON.stringify(request),
+        signal: AbortSignal.timeout(PROOF_TIMEOUT_MS),
+      })
+      if (response.status !== 200) throw new Error(`Auth respondeu ${response.status}.`)
+      const proof = GuestSessionProofSchema.parse(await response.json())
+      if (JSON.stringify(proof.request) !== JSON.stringify(request))
+        throw new Error('Resposta do Auth fora do pedido.')
+      return proof.valid
     },
     async standing(input: SubjectStandingRequest): Promise<boolean> {
       const request = SubjectStandingRequestSchema.parse(input)
