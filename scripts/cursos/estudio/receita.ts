@@ -31,6 +31,8 @@ const motion = z.strictObject({
   y: z.number(),
   duracao: z.number().positive().default(0.55),
   arco: z.number().default(0),
+  // Proporção do desenho original ao fim do trecho. O destino continua sendo o canto superior esquerdo.
+  proporcao: z.number().positive().max(1).optional(),
   graus: z.number().min(-360).max(360).optional(),
   encaixarCom: z.strictObject({ ator: id, x: z.number(), y: z.number() }).optional(),
 })
@@ -43,6 +45,10 @@ const artItem = z.strictObject({
   pulsar: z.array(time).default([]),
   frente: z.boolean().default(false),
   fundoIntegral: z.literal(true).optional(),
+  giro: z
+    .array(z.strictObject({ de: time, ate: time, voltasPorSegundo: z.number().positive().max(3) }))
+    .min(1)
+    .optional(),
   entradaX: z.number().optional(),
   entrada: z.enum(['fixa', 'crescer']).optional(),
   tracarS: z.number().positive().optional(),
@@ -89,6 +95,7 @@ export const recipe = z.strictObject({
               'chuva',
               'clique',
               'caixinha',
+              'vento',
             ]),
             volume: z.number().min(0).max(1),
           }),
@@ -400,7 +407,7 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
       string,
       { x: number; y: number; width: number; height: number; start: number; end: number }
     >()
-    const positions = new Map<string, { t: number; x: number; y: number }[]>()
+    const positions = new Map<string, { t: number; x: number; y: number; ratio: number }[]>()
     const svg = (name: string, actor = false) =>
       read(pathSVG(name, actor)).replaceAll(
         '#1b5cf3',
@@ -452,7 +459,7 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
         end,
       }
       boxes.set(obj.id, b)
-      positions.set(obj.id, [{ t: start, x: b.x, y: b.y }])
+      positions.set(obj.id, [{ t: start, x: b.x, y: b.y, ratio: 1 }])
       if (actor && obj.id !== 'zappy') {
         const actorNode = api.actor(obj.id, obj.x, obj.y, obj.escala, start, end)
         let lastExit = end
@@ -579,6 +586,32 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
         continue
       }
       if (obj.arte === 'abelha' && !obj.silenciosa) cue('abelha', start, r.som.abelha)
+      if (obj.giro) {
+        if (
+          obj.entrada !== 'fixa' ||
+          obj.mover.length ||
+          obj.oscilar ||
+          obj.fundoIntegral ||
+          obj.pegada
+        )
+          throw Error('Separe o rotor da base e fixe sua posição em ' + obj.id)
+        let angle = 0
+        let last = start
+        for (const faixa of obj.giro) {
+          const a = time(faixa.de)
+          const z = time(faixa.ate)
+          if (a < last || z > end) throw Error('Giro fora de cena ou sobreposto em ' + obj.id)
+          check(a, z, obj.id)
+          const next = angle + (z - a) * 360 * faixa.voltasPorSegundo
+          if (next > 10000) throw Error('Divida o giro em trechos menores')
+          api.key(node, 'rotation', [
+            [a, angle],
+            [z, next],
+          ])
+          last = z
+          angle = next
+        }
+      }
       if (obj.entrada === 'crescer') {
         if (
           obj.mover.length ||
@@ -691,6 +724,16 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
           [t + 0.32, 0],
         ])
       }
+      let ratio = 1
+      if (
+        obj.mover.some((m) => m.proporcao !== undefined) &&
+        (obj.pegada ||
+          obj.oscilar ||
+          obj.giro ||
+          obj.entradaX !== undefined ||
+          obj.mover.some((m) => m.encaixarCom || m.graus !== undefined))
+      )
+        throw Error('Use a redução de imagem sem giro ou pegada em ' + obj.id)
       let last = start,
         angle = 0,
         dx = 0,
@@ -704,8 +747,8 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
         if (
           m.x < 0 ||
           m.y < 0 ||
-          m.x + b.width > 1920 ||
-          m.y + b.height > 950 ||
+          m.x + b.width * (m.proporcao ?? ratio) > 1920 ||
+          m.y + b.height * (m.proporcao ?? ratio) > 950 ||
           Math.min(obj.y + dy, m.y) - m.arco < 0
         )
           throw Error('Trajeto fora da área segura ' + obj.id)
@@ -762,7 +805,15 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
           ])
           angle = m.graus
         }
-        positions.get(obj.id)!.push({ t: z, x: m.x, y: m.y })
+        if (m.proporcao !== undefined) {
+          for (const key of ['sx', 'sy'] as const)
+            api.key(node, key, [
+              [a, ratio],
+              [z, m.proporcao],
+            ])
+          ratio = m.proporcao
+        }
+        positions.get(obj.id)!.push({ t: z, x: m.x, y: m.y, ratio })
         last = z
         dx = nx
         dy = ny
@@ -824,9 +875,13 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
         // A ponta fica junto da borda para não cobrir o rosto ou o preço do objeto.
         const press = pose === 'pressionar'
         if (pose === 'apresentar' || press)
-          pose = pos.x + b.width / 2 > box.x + box.width / 2 ? 'apontar-d' : 'apontar-e'
+          pose =
+            pos.x + (b.width * pos.ratio) / 2 > box.x + box.width / 2 ? 'apontar-d' : 'apontar-e'
         const offset = press ? 0.5 : pose === 'apontar-d' ? 0.16 : pose === 'apontar-e' ? 0.84 : 0.5
-        aim = { x: pos.x + b.width * offset, y: pos.y + b.height * (offset === 0.5 ? 0.5 : 0.63) }
+        aim = {
+          x: pos.x + b.width * pos.ratio * offset,
+          y: pos.y + b.height * pos.ratio * (offset === 0.5 ? 0.5 : 0.63),
+        }
       }
       api.gesture(t, pose, g.ator, aim, g.segundos)
       if (g.segundos && !['piscar', 'olhar', 'pensar', 'surpresa'].includes(g.pose)) {
@@ -857,7 +912,16 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
         .at(-1)!
       const view =
         c.centroY === undefined
-          ? focusBox({ ...b, x: pos.x, y: pos.y }, c.zoom)
+          ? focusBox(
+              {
+                ...b,
+                x: pos.x,
+                y: pos.y,
+                width: b.width * pos.ratio,
+                height: b.height * pos.ratio,
+              },
+              c.zoom,
+            )
           : { x: 0, y: 0, scale: c.zoom, captionOverlap: false }
       if (c.centroY === undefined && view.captionOverlap)
         warnings.push(c.alvo + ': enquadramento na área de legenda')
@@ -868,9 +932,9 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
       const s = group?.escala ?? 1
       const actor = r.atores.find((a) => a.id === c.alvo)
       const left = (actor ? actor.x - 100 * actor.escala : pos.x) * s + (group?.dx ?? 0)
-      const right = left + (actor ? 200 * actor.escala : b.width) * s
+      const right = left + (actor ? 200 * actor.escala : b.width * pos.ratio) * s
       const top = (actor ? actor.y + 45 * actor.escala : pos.y) * s + (group?.dy ?? 0)
-      const bottom = top + (actor ? 190 * actor.escala : b.height) * s
+      const bottom = top + (actor ? 190 * actor.escala : b.height * pos.ratio) * s
       if (
         center < 960 / zoom - 0.001 ||
         center > 1920 - 960 / zoom + 0.001 ||

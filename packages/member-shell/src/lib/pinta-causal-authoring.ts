@@ -330,7 +330,7 @@ function sheetOperation(
 }
 
 /** Uses the displayed revision stamps and carries every overlapped queued member forward. */
-export async function stagePintaCausalWrite(options: {
+type AuthoringOptions = {
   local: PintaCausalLocalPort
   signal: AbortSignal
   catalog: readonly PintaWorkshopAsset[]
@@ -343,7 +343,16 @@ export async function stagePintaCausalWrite(options: {
   queuedSlots?: PintaQueuedSlots
   inverseOf?: string
   independent?: true
-}): Promise<{ pending: Unit; slots?: PintaQueuedSlots }> {
+}
+
+export function stagePintaCausalWrite(options: AuthoringOptions) {
+  return stageFromQueue(options, true)
+}
+
+async function stageFromQueue(
+  options: AuthoringOptions,
+  canRefresh: boolean,
+): Promise<{ pending: Unit; slots?: PintaQueuedSlots }> {
   const { local, context, remapBase, queuedSlots, deletion } = options
   const state = await local.inspect()
   const epoch = remapBase?.epoch ?? state.writeEpoch ?? state.epoch
@@ -377,6 +386,20 @@ export async function stagePintaCausalWrite(options: {
     if (group.baseEpoch !== epoch)
       throw Error('Há uma versão anterior para conferir antes desta mudança.')
     const previous = await local.prepare(group.opId)
+    // The uploader can seal this exact draft between inspect() and prepare().
+    // Rebuild the plan once from the new queue, retaining the editor's original
+    // revisions and read set. A replacement (even with the same opId) is a conflict.
+    if (!previous && canRefresh) {
+      options.signal.throwIfAborted()
+      const current = await local.inspect()
+      const sealed = current.sealed?.local
+      const sameDraft = sealed?.opId === group.opId && sealed.preparation === group.preparation
+      const committed = group.members.every(({ itemId, localRevision }) => {
+        const receipt = current.confirmed.get(itemId)
+        return receipt?.opId === group.opId && receipt.localRevision === localRevision
+      })
+      if (sameDraft || committed) return stageFromQueue(options, false)
+    }
     if (!previous || previous.pending.preparation !== group.preparation)
       throw Error('Uma das mudanças guardadas foi atualizada em outra janela.')
     for (const member of group.members) held.set(member.itemId, member)

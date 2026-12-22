@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url'
 import { Cena, EDISVG_APP } from '../lib/edisvg'
 import { cameraKeys, type Shot } from './camera'
 import { art, read, save, sha, work } from './kit'
-import { catalog, type Plan, prepare, recipe } from './receita'
+import { catalog, type Plan, pathSVG, prepare, recipe } from './receita'
 import { reconcile } from './reconciliar'
 import { mix } from './som'
 
@@ -201,6 +201,18 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
     const n = nodes.get(name)
     if (!n) throw Error('Sem peça ' + name)
     return n
+  }
+  const rotors = new Set<string>()
+  for (const part of plan?.r.pecas ?? []) {
+    if (!part.giro) continue
+    const rotor = node(part.id)
+    const dims = read(pathSVG(part.arte))
+      .match(/viewBox="([^"]+)"/)![1]!
+      .split(/[ ,]+/)
+      .map(Number)
+    rotor.transform.px = part.x + (part.escala * dims[2]!) / 2
+    rotor.transform.py = part.y + (part.escala * dims[3]!) / 2
+    rotors.add(rotor.id)
   }
   // Segmentos em ordem de desenho. Cada um continua editável na linha do tempo.
   for (const { name, start, span } of tracados) {
@@ -682,9 +694,11 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
         frame,
         value,
         easing:
-          property === 'opacity' && handNodes.has(targetId)
-            ? 'hold'
-            : { kind: 'cubic-bezier', points: [0.32, 0, 0.2, 1] },
+          property === 'rotation' && rotors.has(targetId)
+            ? 'linear'
+            : property === 'opacity' && handNodes.has(targetId)
+              ? 'hold'
+              : { kind: 'cubic-bezier', points: [0.32, 0, 0.2, 1] },
       }))
     anim.tracks.push({ id: 'track-' + i, targetId, property, keys })
   }

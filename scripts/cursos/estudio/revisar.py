@@ -1,5 +1,5 @@
 """Direção complementar por ID. O texto, as respostas e as chaves de origem permanecem na pasta editorial."""
-import hashlib,json,re,unicodedata
+import hashlib,json,re,unicodedata,os
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from time import sleep
@@ -61,6 +61,7 @@ def write(clips,course,role):
  publish_json(dest/(course+'.json'),doc)
  print(course,len(clips),sum(len(c['planos']) for c in clips),'planos')
 def source(p):return str(p.relative_to(root)).replace(chr(92),'/')
+somente_faisca=os.environ.get('EDISVG_SOMENTE_FAISCA')=='1'
 for folder,edits in infantil.items():
  path=base/'faisca'/folder/'producao-flat2d/cenas.json'
  doc=json.loads(read(path))
@@ -89,6 +90,11 @@ for folder,edits in infantil.items():
    if e.get('mecanismo') in ('trajeto','copiar','mover','contar'):
     e['manterOrigemVisivel']=True
  write(doc['clipes'],doc['curso'],'aluno')
+if somente_faisca:
+ cache=root/'.cache/estudio-aulas'
+ cache.mkdir(parents=True,exist_ok=True)
+ publish_json(cache/'catalogo-faisca.json',catalog)
+ raise SystemExit(0)
 def segments(t):
  # Cortes em frases completas. Ocor­rências repetidas ganham uma âncora mais longa.
  sentences=list(re.finditer(r'[^.!?]+[.!?]*',t))

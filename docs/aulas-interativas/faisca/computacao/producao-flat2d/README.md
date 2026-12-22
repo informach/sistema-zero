@@ -81,9 +81,8 @@ Expressões (`neutra`, `curiosa`, `duvida`, `descoberta`, `atencao`, `satisfeita
 | `porta-do-quintal` | a06-p01 | adaptar [porta-do-jardim.svg](../../../../../art/aulas/flat-2d/ilustracoes/porta-do-jardim.svg) com cabide e céu trocável; a calçada com o sinal de pedestre é um quadro à parte |
 | `jardim-piquenique` | a06-p02 | desenhar: gramado com árvore à esquerda, casinha com telhado à direita, céu trocável (sol, nuvem, gotas) |
 | `quarto-da-debinha` | a07-p01 | desenhar: quarto com cama, interruptor e lâmpada de teto, em dois estados (escuro e aceso) |
-| `sala-caixinha-de-musica` | a07-p02 | desenhar: sala simples com mesinha |
-| `mesa-de-desenho` | a08-p01 | desenhar: mesa com o tablet e o álbum aberto na tela |
-| `corredor-da-escola` | a08-p02 | desenhar: cabides com mochilas e prateleira com caixas |
+| `sala-do-dede` | a07-p02 | ventilador sobre a mesa e fita na grade |
+| `mesa-de-desenho` | a08-p01 e a08-p02 | cenário `faisca-guarde-atelie` com tablet ou caixas |
 | `sala-de-brincar` | a09-p01 | desenhar: sala com porta ao fundo |
 | `sala-com-janela` | a09-p02 | desenhar: sala com mesa e janela grande |
 
@@ -98,8 +97,8 @@ Os objetos que também aparecem na atividade seguem a forma das figuras dela (`p
 | Sequências | `pe-meia-tenis`, `meia`, `tenis`, `vaso-com-flor`, `vaso-so-terra`, `interrogacao`, `copo-de-suco`, `bigode-de-suco`, `laranja-inteira`, `espremedor`, `bancada` | a03 |
 | Caminhos | `tabuleiro-2x3`, `abelha-vista-de-cima`, `borboleta-vista-de-cima`, `flor-vista-de-cima`, `seta-lado`, `seta-cima`, `seta-outro-lado`, `fila-de-setas`, `pedra`, `sinal-de-parada`, `mapa-do-parque`, `balanco`, `torre-de-blocos`, `icone-joinha` | a04, a05 |
 | Condições | `sinal-de-pedestre`, `bonequinho-parado`, `bonequinho-andando`, `cabide`, `guarda-chuva-fechado`, `chapeu`, `sol`, `nuvem`, `gotas`, `gramado-com-arvore`, `casinha-com-telhado`, `toalha`, `cesta`, `quadro-do-combinado` | a06 |
-| Aparelhos | `interruptor`, `lampada-apagada`, `lampada-acesa`, `linha-de-ligacao`, `ursinho`, `cama`, `caixinha-de-musica`, `botao-ligar`, `botao-mais`, `notas-musicais`, `televisao-pequena`, `ventilador-pequeno`, `computador-pequeno` | a07 |
-| Guardar e marcar | `tablet`, `desenho-flor`, `desenho-abelha`, `album`, `miniatura`, `miniaturas-variadas`, `cabides-com-mochilas`, `marca-sol`, `marca-peixe`, `marca-barquinho`, `prateleira`, `caixa-de-cartoes`, `caixas-marcadas` | a08 |
+| Aparelhos | `interruptor`, `lampada-apagada`, `lampada-acesa`, `linha-de-ligacao`, `ursinho`, `cama`, `botao-ligar`, `botao-mais`, `ventilador`, `helices`, `fita` | a07 |
+| Guardar e marcar | peças `faisca-guarde-*` do Estúdio, incluindo tablet, álbum, flor, abelha, caixas, cartões, lua e estrela | a08 |
 | Convivência e segurança | `folha-desenho-debinha`, `folha-desenho-dede`, `balao-pergunta`, `pasta`, `primos-ao-longe`, `tablet`, `aviso-desenhado-camera`, `janela`, `mesa` | a09 |
 
 Cuidados de desenho que vêm da pedagogia:
@@ -107,5 +106,5 @@ Cuidados de desenho que vêm da pedagogia:
 - O `tabuleiro-2x3` é vista superior desenhada para isso, com casinhas grandes e a abelha e a borboleta vistas de cima. As setas ficam sempre fora do tabuleiro, numa fila embaixo, como na atividade; nenhum trajeto da resposta é desenhado nos clipes da aula 4 e da aula 5.
 - O `sinal-de-pedestre` tem o bonequinho parado no quadro de cima e o andando no de baixo: a forma e a posição dizem o estado, não só a cor.
 - O `aviso-desenhado-camera` é inerte: uma câmera com ponto de interrogação, sem texto, sem campo e sem botão de enviar. Nada na cena tira foto.
-- `miniaturas-variadas` mistura desenhos de formas bem diferentes (casa, carro, sol, peixe) com a flor no meio, para que achar a flor seja possível só pelo desenho.
-- As marcas das caixas no vídeo (barquinho, nuvem, bola) são diferentes das da atividade (lua, estrela): a criança escolhe a dela sem copiar a do Dedé.
+- Guardar e reabrir a mesma flor. A abelha ocupa a segunda página. Mantenha as duas miniaturas na mesma escala durante a pergunta.
+- A lua e a estrela trocam de lado com as caixas. Na chamada final, mostrar ambas na ordem inicial e deixar a criança escolher livremente.

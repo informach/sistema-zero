@@ -712,6 +712,38 @@ describe('createCreationsCloud', () => {
     cloudWithViewer.dispose()
   })
 
+  test('a primeira gravação antecipa o envio e conserva a edição mais recente', async () => {
+    const cloud = createCreationsCloud({
+      tool: 'studio',
+      fetch: fakeServer().fetchImpl,
+      idleMs: 60_000,
+      wait: noWait,
+    })
+    const calls: string[] = []
+    try {
+      cloud.enqueueUpload(
+        'p-1',
+        async () => {
+          calls.push('primeira')
+          return null
+        },
+        undefined,
+        undefined,
+        'immediate',
+      )
+      const produced = new Promise<void>((done) => {
+        cloud.enqueueUpload('p-1', async () => {
+          calls.push('atual')
+          done()
+          return null
+        })
+      })
+      await produced
+      expect(calls).toEqual(['atual'])
+    } finally {
+      cloud.dispose()
+    }
+  })
   test('a fila sobe só o SNAPSHOT MAIS RECENTE do item e o estado vai a "saved"', async () => {
     const server = fakeServer()
     const cloud = createCreationsCloud({

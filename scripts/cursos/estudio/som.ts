@@ -19,6 +19,7 @@ export const lengths = {
   chuva: 1.82,
   clique: 0.15,
   caixinha: 2.48,
+  vento: 2.25,
 }
 export type Sound = { efeito: keyof typeof lengths; quadro: number; volume: number }
 const hz = 48000
@@ -57,6 +58,14 @@ export function samples(event: Sound) {
       a += 0.13 * Math.sin(tau * t * 890 * tone) * Math.exp(-115 * t)
       if (i > 1250) a += 0.17 * out[i - 1251]!
       if (i > 2030) a += 0.08 * out[i - 2031]!
+    } else if (efeito === 'vento') {
+      low += 0.055 * (n - low)
+      mid += 0.22 * (n - mid)
+      phase += (tau * (78 + 42 * Math.min(1, t * 2))) / hz
+      a =
+        (low + 0.3 * mid + 0.14 * Math.sin(phase)) *
+        (0.84 + 0.16 * Math.sin(phase / 10)) *
+        Math.sin(Math.PI * u)
     } else if (efeito === 'clique') {
       const s = t < 0.038 ? t : t - 0.038
       low += 0.32 * (n - low)
@@ -160,6 +169,7 @@ export function samples(event: Sound) {
       chuva: 0.042,
       clique: 0.12,
       caixinha: 0.073,
+      vento: 0.081,
     }[efeito] *
       volume) /
     Math.max(0.001, peak)
