@@ -1,13 +1,13 @@
-[curious] A mochila custa oitenta reais à vista. O cartaz também oferece quatro parcelas de vinte e cinco. Qual seria o gasto se a família escolhesse o pagamento parcelado? Monte uma fila com todos os vencimentos.
+[upbeat, welcoming voice] Debinha precisa de uma mochila nova para o ano que vem. Na loja, o cartaz diz: oitenta reais à vista, ou quatro parcelas de vinte e cinco. A parcela parece pequena, não parece? Mas quanto a família pagaria, ao todo, se escolhesse as parcelas?
 
-[engaging, conversational voice] Duas parcelas dão cinquenta reais. Quatro dão cem. Comparando os totais, o plano parcelado custa vinte reais a mais. A parcela pequena precisa caber no orçamento de cada mês, inclusive depois de levar a mochila.
+[confident, clear, unhurried voice] Para saber, a gente põe todos os pagamentos numa fila, um em cada mês. Duas parcelas dão cinquenta, e quatro dão cem reais. E cada parcela é um compromisso: a família leva a mochila hoje e precisa ter vinte e cinco reais livres em cada um dos quatro meses, mesmo quando a mochila já estiver nas costas de Debinha.
 
-[engaging, conversational voice] Em um financiamento, a parte que reduz a dívida original se chama amortização. Outra parte pode pagar juros. Para descobrir a taxa mensal, precisamos conhecer os valores financiados e as datas. A diferença de vinte reais sozinha não revela essa taxa.
+[thoughtful] Agora compare os cem do parcelado com os oitenta à vista. Com só esses dois preços na mão, o que dá para afirmar com certeza, e o que ainda não dá para saber?
 
 [long pause]
 
-[curious] A turma reservou cem reais para uma cesta. No mês anterior, esse valor cobria a compra inteira. Agora os mesmos produtos e quantidades custam cento e dez. Qual parte do preço ficou descoberta?
+[curious] Dedé leva vinte reais à banca para comprar pacotes de figurinhas. Cada pacote custa quatro reais, então ele separa quatro reais para cada um: quatro, oito, doze, dezesseis, vinte. Cabem cinco pacotes.
 
-[engaging, conversational voice] Faltam dez reais. O dinheiro reservado ficou igual, mas compra menos daquela cesta. Essa perda de poder de compra pode acontecer mesmo que alguns itens tenham ficado mais baratos.
+[engaging, energetic, conversational voice] Meses depois, ele volta com os mesmos vinte reais, mas o pacote agora custa cinco. Com cinco reais por pacote, cabem só quatro. O dinheiro é o mesmo, mas compra menos, e a gente diz que ele perdeu poder de compra. Quando os preços de muitas coisas sobem ao longo do tempo, isso tem um nome: inflação. Para medir a inflação, não basta olhar um produto, é preciso acompanhar muitos preços.
 
-[engaging, conversational voice] Para acompanhar a inflação, um índice considera muitos produtos e serviços ao longo do tempo. Cada grupo tem um peso. Duas famílias com compras diferentes podem sentir aumentos diferentes. Que outras etiquetas você consultaria antes de tirar uma conclusão?
+[thoughtful] Agora pense na família de Debinha. Ela separou cem reais para a cesta de compras do mês, e no mês passado esse dinheiro dava certinho. Neste mês, a mesma cesta custa cento e dez. Com os mesmos cem reais, o que acontece agora?

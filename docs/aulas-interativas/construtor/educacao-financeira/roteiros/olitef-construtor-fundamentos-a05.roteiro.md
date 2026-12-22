@@ -2,38 +2,38 @@
 
 Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
 
-## Parte 1. O valor inicial como referência
+## Parte 1. Juros sobre o valor do começo
 
-**Objetivo:** Distinguir capital, juros e montante e calcular crescimento simples com taxa e prazo compatíveis.
+**Objetivo:** Distinguir capital, juros e montante e calcular juros simples de dois períodos sobre o valor inicial.
 
 **Clipe:** `olitef-construtor-fundamentos-a05-p01`
 
-**Na tela:** No "Na simulação, o capital inicial é de oitenta reais", decompor oitenta em dez segmentos de oito. Destacar um segmento sem retirar nada do capital. No "Cada período acrescenta oito reais", usar duas setas que saem da mesma base inicial. Inserir duas barras de oito em cores diferentes. No "O nome do total é montante", mostrar a conta de diferença e a soma de oito mais oito ao lado das barras. Identificar o caso como hipotético.
+**Na tela:** No "Sabe quando alguém empresta uma coisa", Helena em plano médio, com a praça ao fundo. No "Dedé pegou oitenta reais emprestados", no balcão do banco de brincadeira, uma barra azul de oitenta passa para a mão de Dedé; a atendente, figurante, atrás do balcão. No "tem um nome: capital", a barra azul ganha o rótulo capital. No "A décima parte de oitenta é oito", a barra de oitenta aparece em dez segmentos de oito, sem tirar nenhum. No "esse acréscimo se chama juros", uma barrinha dourada de oito encosta na barra azul, com o rótulo juros. No "No segundo, a conta volta aos oitenta do começo", uma seta sai da barra azul, e não do total, e outra barrinha dourada de oito encosta. No "a gente chama de juros simples", as duas barrinhas douradas ganham o mesmo contorno. No "também tem nome: montante", uma chave junta a barra azul e as douradas, com o rótulo montante e o número 96. No "quanto é só de juros?", pausa final de quatro segundos, sem número somado nas barrinhas douradas.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Na simulação, o capital inicial é de oitenta reais. A regra prevê juros simples de dez por cento por período. Vamos representar o capital com dez partes iguais. Quanto vale uma dessas partes?
+[curious] Sabe quando alguém empresta uma coisa e, na hora de devolver, combina dar um pouquinho a mais pelo tempo que ficou com ela? Com dinheiro é assim também. Na simulação da feira, Dedé pegou oitenta reais emprestados no banco de brincadeira. Esse valor do começo tem um nome: capital.
 
-[engaging, conversational voice] Cada período acrescenta oito reais. No primeiro, o total chega a oitenta e oito. Para o segundo cálculo, voltamos aos oitenta iniciais. Somamos mais oito e chegamos a noventa e seis reais.
+[engaging, energetic, conversational voice] O combinado é de dez por cento por período. A décima parte de oitenta é oito, então cada período acrescenta oito reais, e esse acréscimo se chama juros. Depois do primeiro período, o total vai a oitenta e oito. No segundo, a conta volta aos oitenta do começo: mais oito, e o total chega a noventa e seis. Quando os juros são sempre calculados sobre o valor do começo, a gente chama de juros simples.
 
-[engaging, conversational voice] O nome do total é montante. Quanto desse montante corresponde só aos juros? Uma forma de conferir é retirar mentalmente a parte inicial e apontar os dois acréscimos. Outra é comparar noventa e seis com oitenta.
+[thoughtful] O total do fim, com o capital e os juros juntos, também tem nome: montante. Então olhe as barras com calma. Desses noventa e seis reais do montante, quanto é só de juros?
 ```
 
-## Parte 2. Quando os juros entram na base
+## Parte 2. A bola de neve dos juros
 
-**Objetivo:** Acompanhar crescimento composto por períodos e explicar a mudança da base.
+**Objetivo:** Comparar juros simples e compostos período a período e explicar que, nos compostos, os juros de antes entram na base do período seguinte.
 
 **Clipe:** `olitef-construtor-fundamentos-a05-p02`
 
-**Na tela:** No "Dois planos imaginários começam com cem reais", alinhar as linhas de uma tabela com cem e cento e dez em cada uma. No "Na segunda rodada, os juros simples usam os cem iniciais", ligar cada base ao respectivo acréscimo. Revelar cento e vinte e cento e vinte e um depois da previsão. No "A diferença é um real", abrir o segundo exemplo com dez, onze e doze reais e dez centavos. Marcar os dez centavos sem exigir cálculo mental.
+**Na tela:** No "Sabe a bola de neve que desce o morro", meme vetorial de dois a três segundos: uma bola de neve rola morro abaixo e cresce. No "Imagine dois planos de brincadeira", um quadro com duas linhas, simples em cima e compostos embaixo, e as colunas começo, primeiro período e segundo período. No "os dois ganham dez de juros e chegam a cento e dez", as duas linhas preenchem a coluna do primeiro período com 110, uma de cada vez. No "No plano de juros simples, a conta sempre volta aos cem do começo", uma seta sai do 100 da linha de cima até a coluna do segundo período. No "No plano de juros compostos", uma seta sai do 110 da linha de baixo até a mesma coluna, e a bola de neve pequena aparece no canto por um instante. No "Esses planos são de brincadeira", um selo de brincadeira no canto do quadro. No "qual dos dois termina maior?", a coluna do segundo período vazia e pulsando nas duas linhas; pausa final de quatro segundos.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Dois planos imaginários começam com cem reais. A taxa é de dez por cento por período. O primeiro usa juros simples e o segundo usa juros compostos. Na primeira rodada, os dois acrescentam dez reais.
+[curious] Sabe a bola de neve que desce o morro e vai ficando maior? Ela cresce porque a neve nova gruda em tudo o que ela já juntou. Com os juros pode acontecer uma coisa parecida.
 
-[engaging, conversational voice] Na segunda rodada, os juros simples usam os cem iniciais. Nos compostos, usamos os cento e dez já acumulados. Dez por cento de cento e dez são onze. Qual total fica maior e por quanto?
+[engaging, energetic, conversational voice] Imagine dois planos de brincadeira, os dois começando com cem reais, a dez por cento por período. No primeiro período, os dois ganham dez de juros e chegam a cento e dez. Daí para a frente, as regras se separam. No plano de juros simples, a conta sempre volta aos cem do começo. No plano de juros compostos, a conta usa tudo o que já se juntou, inclusive os juros de antes, como a bola de neve.
 
-[engaging, conversational voice] A diferença é um real. Ele veio dos juros calculados sobre os dez de juros anteriores. Com dez reais no começo, a mesma regra composta leva a onze e depois a doze reais e dez centavos.
+[upbeat, encouraging voice] Esses planos são de brincadeira, e nenhum deles é promessa de ganho. Agora pense: no segundo período, sobre quanto cada plano calcula os juros, e qual dos dois termina maior?
 ```

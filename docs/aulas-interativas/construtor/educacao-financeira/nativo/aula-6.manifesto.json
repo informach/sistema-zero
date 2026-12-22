@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Uma parcela faz parte de um compromisso\n\nComparar total, prazo e condições de crédito e distinguir juros de amortização.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a06-p01"
+      "plannedVideo": "Título: Uma parcela faz parte de um compromisso\n\nSomar as parcelas de uma compra, comparar o total com o preço à vista e reconhecer que cada parcela precisa caber no orçamento de cada mês.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a06-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: O mesmo dinheiro compra a mesma coisa?\n\nRelacionar aumento geral de preços e poder de compra, distinguindo preço isolado e índice.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a06-p02"
+      "plannedVideo": "Título: O mesmo dinheiro compra a mesma coisa?\n\nReconhecer a perda de poder de compra quando os preços sobem e distinguir o preço de um produto da inflação, que acompanha muitos preços.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a06-p02"
     },
     {
       "key": "faca-voce",
@@ -71,7 +71,7 @@
                 "prompt": "Mostre a diferença entre o dinheiro e o preço em cada mês.",
                 "hints": [
                   "Antes, o dinheiro cobria o preço exato.",
-                  "Um índice considera muitos produtos e serviços."
+                  "Pense nos outros preços que existem além dessa cesta."
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
@@ -113,7 +113,7 @@
     {
       "key": "parte-1",
       "title": "Uma parcela faz parte de um compromisso",
-      "objective": "Comparar total, prazo e condições de crédito e distinguir juros de amortização.",
+      "objective": "Somar as parcelas de uma compra, comparar o total com o preço à vista e reconhecer que cada parcela precisa caber no orçamento de cada mês.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -127,7 +127,7 @@
     {
       "key": "parte-2",
       "title": "O mesmo dinheiro compra a mesma coisa?",
-      "objective": "Relacionar aumento geral de preços e poder de compra, distinguindo preço isolado e índice.",
+      "objective": "Reconhecer a perda de poder de compra quando os preços sobem e distinguir o preço de um produto da inflação, que acompanha muitos preços.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

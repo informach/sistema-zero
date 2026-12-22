@@ -2,38 +2,38 @@
 
 Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
 
-## Parte 1. Guardar, investir e ter um objetivo
+## Parte 1. De onde veio o aumento?
 
-**Objetivo:** Distinguir aportes, rendimento e risco e relacionar objetivo, prazo e recurso disponível.
+**Objetivo:** Separar o saldo de hoje das previsões, reconhecer o aporte como origem do aumento e distinguir aporte de rendimento.
 
 **Clipe:** `olitef-construtor-fundamentos-a08-p01`
 
-**Na tela:** No "O cofrinho da turma começou com vinte reais", separar uma entrada confirmada de uma previsão com data futura. Manter o saldo inicial visível. No "O saldo de hoje é de trinta e cinco reais", mover quinze reais para a barra de saldo. Manter os dois reais previstos fora dela. No "No mês seguinte, o extrato mostra trinta e sete reais", avançar o mês. Exibir o crédito de dois e conferir vinte mais quinze mais dois.
+**Na tela:** No "Debinha está juntando dinheiro para a excursão", Debinha em casa, de roupa de casa, com o extrato de brincadeira na mesa. No "já tinha vinte reais guardados", a barra de saldo com vinte preenchidos. No "Hoje a avó depositou mais quinze", um bloco de quinze entra na barra, com o calendário marcando hoje. No "rendimento previsto de dois reais", uma etiqueta tracejada de dois fica fora da barra, presa à folha do mês que vem. No "Quanto ela tem hoje, de verdade?", pausa de três segundos com a etiqueta fora da barra. No "Hoje são trinta e cinco", contorno na barra com vinte e quinze e o número 35. No "repare que todo o aumento de hoje veio do aporte", o bloco de quinze pisca uma vez. No "O aviso fala de outra coisa, o rendimento", a etiqueta tracejada ganha o rótulo rendimento e continua fora. No "Um mês depois, o extrato mostra trinta e sete reais", a folha do calendário vira e o extrato mostra 37, sem nenhuma linha nova de depósito. No "De onde veio essa diferença", pausa final de quatro segundos, sem destacar nenhum bloco.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] O cofrinho da turma começou com vinte reais. Hoje chegaram quinze reais para o projeto. No extrato também aparece uma previsão de dois reais de rendimento para o mês seguinte. Quais valores já estão disponíveis?
+[upbeat, welcoming voice] Debinha está juntando dinheiro para a excursão do fim do ano, e já tinha vinte reais guardados numa conta de brincadeira. Hoje a avó depositou mais quinze. No extrato também aparece um aviso: rendimento previsto de dois reais, só para o mês que vem. Quanto ela tem hoje, de verdade?
 
-[engaging, conversational voice] O saldo de hoje é de trinta e cinco reais. Todo o aumento veio do depósito, que também chamamos de aporte. Poupar é reservar para depois. Um rendimento tem outra origem e depende das regras da aplicação.
+[confident, clear, unhurried voice] Hoje são trinta e cinco: os vinte de antes e os quinze do depósito, que também é um aporte. Guardar uma parte para usar depois se chama poupar, e repare que todo o aumento de hoje veio do aporte. O aviso fala de outra coisa, o rendimento: o que uma aplicação acrescenta pelas regras dela. E ele só conta quando entra de verdade.
 
-[engaging, conversational voice] No mês seguinte, o extrato mostra trinta e sete reais. Não houve novos aportes nem saídas. O que explica a mudança? Confira o lançamento de rendimento e compare com a previsão inicial. Em situações reais, é preciso observar também os riscos.
+[curious] Um mês depois, o extrato mostra trinta e sete reais, e ninguém depositou nem tirou nada nesse tempo. De onde veio essa diferença, e de quanto ela é?
 ```
 
-## Parte 2. Risco, retorno, prazo e liquidez
+## Parte 2. Dá para usar a tempo?
 
-**Objetivo:** Distinguir riscos de crédito, mercado e liquidez e comparar opções segundo uma finalidade.
+**Objetivo:** Reconhecer a liquidez como a possibilidade de usar o dinheiro na hora em que ele é necessário e comparar duas opções pela data da necessidade.
 
 **Clipe:** `olitef-construtor-fundamentos-a08-p02`
 
-**Na tela:** No "A feira será amanhã e a turma precisa pagar o transporte", colocar as duas datas de acesso no mesmo calendário que a data de pagamento. No "Conseguir usar o dinheiro a tempo sem uma grande perda de valor tem a ver com liquidez", marcar a janela de acesso antes da feira e deixar o outro valor depois do evento. No "Agora mude a pergunta", organizar data, emissor e etiqueta em linhas independentes. Voltar à data da feira para justificar a prioridade.
+**Na tela:** No "O passeio da escola é na sexta", Dedé, de mochila azul, diante de um calendário da semana com a sexta marcada por um ônibus desenhado. No "Ele pode guardar esse dinheiro em dois lugares", duas caixas na mesa: a primeira aberta e a segunda com um cadeado e um calendário pendurado. No "só pode sair no fim do mês", o calendário da segunda caixa mostra o último dia do mês marcado, depois da sexta. No "Qual dos dois serve para o passeio?", pausa de três segundos com as duas caixas paradas. No "o dinheiro ainda estaria preso na sexta", uma linha vertical na sexta passa pelas duas caixas: a primeira aberta, a segunda ainda trancada. No "tem um nome: liquidez", a primeira caixa ganha um contorno e o rótulo liquidez. No "a data não é a única coisa que pode dar errado", as duas caixas se afastam, e aparecem dois lugares vazios ao lado do calendário. No "o que mais pode acontecer com ele?", pausa final de quatro segundos, com os dois lugares vazios pulsando.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] A feira será amanhã e a turma precisa pagar o transporte. Uma alternativa permite retirar o dinheiro hoje. Outra oferece um valor maior, mas só libera o dinheiro no fim do mês. Qual consegue atender ao prazo?
+[curious] O passeio da escola é na sexta, e Dedé precisa de vinte reais até lá. Ele pode guardar esse dinheiro em dois lugares. No primeiro, dá para tirar quando quiser. No segundo, o dinheiro rende um pouco mais, mas só pode sair no fim do mês. Qual dos dois serve para o passeio?
 
-[engaging, conversational voice] Conseguir usar o dinheiro a tempo sem uma grande perda de valor tem a ver com liquidez. Quando o recurso está preso além da data necessária, há um problema de liquidez para esse plano.
+[engaging, energetic, conversational voice] O primeiro, porque, no segundo, o dinheiro ainda estaria preso na sexta. Render mais não ajuda se o dinheiro só chega depois do passeio. Conseguir usar o dinheiro na hora em que precisa, sem perder valor, tem um nome: liquidez. O primeiro lugar tem mais liquidez.
 
-[engaging, conversational voice] Agora mude a pergunta. Quem deve pode deixar de pagar? Esse é o risco de crédito. O preço pode cair antes da venda? Esse é o risco de mercado. Explique qual das três pistas você olharia primeiro para pagar o transporte.
+[thoughtful] Só que a data não é a única coisa que pode dar errado quando alguém guarda dinheiro num lugar. Pense comigo: além de o dinheiro ficar preso, o que mais pode acontecer com ele?
 ```

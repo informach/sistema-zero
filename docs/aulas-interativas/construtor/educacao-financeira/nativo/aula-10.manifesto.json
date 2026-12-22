@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Poupar é uma ação; poupança é um produto\n\nDistinguir o hábito de poupar da aplicação poupança e compreender sua regra de remuneração.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a10-p01"
+      "plannedVideo": "Título: Poupar e poupança\n\nDistinguir o hábito de poupar da poupança e comparar, no calendário, a data em que o dinheiro pode sair com a data do rendimento.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a10-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Os títulos do Tesouro e seus objetivos\n\nRelacionar emissão pública, regra de rendimento e fluxo de pagamentos dos principais títulos.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a10-p02"
+      "plannedVideo": "Título: Emprestar ao governo\n\nReconhecer o título público como um empréstimo ao governo federal, com regras e objetivos diferentes e o mesmo devedor.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a10-p02"
     },
     {
       "key": "faca-voce",
@@ -32,7 +32,7 @@
                 "kind": "faisca_game",
                 "prompt": "Posicione as datas de dois caminhos possíveis.",
                 "hints": [
-                  "O dia vinte fica entre os dois dias cinco.",
+                  "Comece pelo dia em que o dinheiro entrou.",
                   "Separe poder retirar de já ter recebido rendimento."
                 ],
                 "config": {
@@ -115,8 +115,8 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Poupar é uma ação; poupança é um produto",
-      "objective": "Distinguir o hábito de poupar da aplicação poupança e compreender sua regra de remuneração.",
+      "title": "Poupar e poupança",
+      "objective": "Distinguir o hábito de poupar da poupança e comparar, no calendário, a data em que o dinheiro pode sair com a data do rendimento.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -129,8 +129,8 @@
     },
     {
       "key": "parte-2",
-      "title": "Os títulos do Tesouro e seus objetivos",
-      "objective": "Relacionar emissão pública, regra de rendimento e fluxo de pagamentos dos principais títulos.",
+      "title": "Emprestar ao governo",
+      "objective": "Reconhecer o título público como um empréstimo ao governo federal, com regras e objetivos diferentes e o mesmo devedor.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

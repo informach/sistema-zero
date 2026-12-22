@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: O que fica combinado na renda fixa?\n\nReconhecer regras prefixadas, pós-fixadas e híbridas sem concluir risco zero.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a09-p01"
+      "plannedVideo": "Título: O que fica combinado na renda fixa?\n\nClassificar regras de renda fixa em prefixada, pós-fixada e híbrida e reconhecer que conhecer a regra não garante receber.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a09-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: CDI, IPCA e comparações de rendimento\n\nInterpretar indicadores e percentuais de uma referência; distinguir aproximação de cálculo exato.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a09-p02"
+      "plannedVideo": "Título: Juros de um lado, preços do outro\n\nSeparar as referências de juros das referências de preços e reconhecer que cada contrato pede o dado da sua própria referência.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a09-p02"
     },
     {
       "key": "faca-voce",
@@ -33,7 +33,7 @@
                 "prompt": "Classifique as três regras usando o quadro.",
                 "hints": [
                   "Procure primeiro a regra que soma duas partes.",
-                  "Procure o índice de preços e o sinal de mais."
+                  "Lembre qual pedaço da regra foi travado no começo."
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
@@ -72,7 +72,7 @@
                 "kind": "faisca_game",
                 "prompt": "Use as descrições para montar a legenda.",
                 "hints": [
-                  "A taxa básica é a Selic. O índice amplo é o IPCA.",
+                  "Leia cada descrição e procure a sigla que mede aquilo.",
                   "Qual referência foi combinada?"
                 ],
                 "config": {
@@ -116,7 +116,7 @@
     {
       "key": "parte-1",
       "title": "O que fica combinado na renda fixa?",
-      "objective": "Reconhecer regras prefixadas, pós-fixadas e híbridas sem concluir risco zero.",
+      "objective": "Classificar regras de renda fixa em prefixada, pós-fixada e híbrida e reconhecer que conhecer a regra não garante receber.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -129,8 +129,8 @@
     },
     {
       "key": "parte-2",
-      "title": "CDI, IPCA e comparações de rendimento",
-      "objective": "Interpretar indicadores e percentuais de uma referência; distinguir aproximação de cálculo exato.",
+      "title": "Juros de um lado, preços do outro",
+      "objective": "Separar as referências de juros das referências de preços e reconhecer que cada contrato pede o dado da sua própria referência.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

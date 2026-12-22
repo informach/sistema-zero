@@ -59,7 +59,7 @@
       "Saldo e Pix",
       "Saldo é quanto está na conta. O Pix transfere dinheiro de uma conta para outra.",
       "Já o seguro é um acordo para proteger contra riscos descritos no contrato.",
-      "Procure no contrato quais imprevistos estão incluídos."
+      "O seguro cobre roubo. Isso diz algo sobre outros danos?"
     ],
     "rounds": [
       {
@@ -79,7 +79,7 @@
         "ids": [2, 1, 0],
         "lines": [
           "Leia o bilhete. Conferir o saldo de ontem.",
-          "Escolhi esta ficha. Conta. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ]
@@ -114,7 +114,7 @@
         "ids": [1, 0, 2],
         "lines": [
           "Leia o bilhete. Ver o extrato do mês.",
-          "Escolhi esta ficha. Conta. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ],
@@ -155,7 +155,7 @@
         "ids": [1, 2, 0],
         "lines": [
           "Leia o bilhete. É o único jeito de chegar à escola.",
-          "Escolhi esta ficha. Necessidade. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ]
@@ -191,7 +191,7 @@
         "ids": [0, 1, 2],
         "lines": [
           "Leia o bilhete. Sem a bike, não há como ir à aula.",
-          "Escolhi esta ficha. Necessidade. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ],
@@ -296,7 +296,7 @@
       "Frete",
       "É o preço de levar um produto até você. Confira se é cobrado por pedido ou por pacote.",
       "Uma compra de R$ 12 com R$ 4 de frete custa R$ 16.",
-      "Os primeiros R$ 2 de aumento acabam com a vantagem de A. Quanto ainda aumenta?"
+      "Compare o aumento da entrega com a vantagem que A tinha."
     ],
     "rounds": [
       {
@@ -404,7 +404,7 @@
       {
         "kind": "fraction",
         "q": "Separe metade das 80 figurinhas.",
-        "h": "Cada parte é um quarto do todo. Dois quartos formam a metade, ou 50%.",
+        "h": "Cada parte é um quarto do todo. Quantos quartos formam a parte pedida?",
         "goal": "Toque em partes iguais. Veja como a fração e a porcentagem mudam.",
         "init": [0, 0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1], [0, 1]],
@@ -414,7 +414,7 @@
       {
         "kind": "fraction",
         "q": "Agora são 120 figurinhas. Separe 0,5 do total.",
-        "h": "Cada parte é um quarto do todo. Dois quartos formam a metade, ou 50%.",
+        "h": "Cada parte é um quarto do todo. Quantos quartos formam a parte pedida?",
         "goal": "Toque em partes iguais. Veja como a fração e a porcentagem mudam.",
         "init": [0, 0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1], [0, 1]],
@@ -424,7 +424,7 @@
       {
         "kind": "fraction",
         "q": "Das 160 figurinhas, reserve 75% para a troca.",
-        "h": "Cada parte é um quarto do todo. Dois quartos formam a metade, ou 50%.",
+        "h": "Cada parte é um quarto do todo. Quantos quartos formam a parte pedida?",
         "goal": "Toque em partes iguais. Veja como a fração e a porcentagem mudam.",
         "init": [0, 0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1], [0, 1]],
@@ -762,7 +762,7 @@
         "ids": [0, 1, 2],
         "lines": [
           "Leia o bilhete. Como acompanhar a inflação?",
-          "Escolhi esta ficha. IPCA. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ]
@@ -809,7 +809,7 @@
         "ids": [0, 2, 1],
         "lines": [
           "Leia o bilhete. O índice mediu a variação da cesta.",
-          "Escolhi esta ficha. IPCA. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ],
@@ -850,7 +850,7 @@
         "ids": [2, 1, 0],
         "lines": [
           "Leia o bilhete. Há mais casas com água limpa.",
-          "Escolhi esta ficha. Bem-estar. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ]
@@ -886,7 +886,7 @@
         "ids": [1, 0, 2],
         "lines": [
           "Leia o bilhete. Todas as ruas têm saneamento?",
-          "Escolhi esta ficha. Bem-estar. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ],
@@ -907,7 +907,7 @@
       "Depósito e rendimento",
       "Depósito é o valor colocado na conta. Rendimento é o ganho gerado pela aplicação.",
       "Se entram R$ 5 de depósito e R$ 2 de juros, o saldo sobe R$ 7. Só R$ 2 são juros.",
-      "Procure no extrato uma entrada que venha da aplicação."
+      "Sem depósito nem saque, o que mais pode mudar o saldo?"
     ],
     "rounds": [
       {
@@ -1024,7 +1024,7 @@
         "kind": "time",
         "speech": ["O plano A libera na data 7. O plano B libera na data 15."],
         "q": "O dinheiro é para o dia 10. Marque todos os planos que chegam a tempo.",
-        "h": "Confira a data de acesso e o risco de quem deve não pagar.",
+        "h": "Veja o dia de acesso de cada plano e compare com o prazo.",
         "goal": "Marque cada plano que libera até o prazo. Pode haver duas respostas.",
         "init": [0, 0],
         "bounds": [[0, 1], [0, 1]],
@@ -1067,7 +1067,7 @@
         "ids": [0, 2, 1],
         "lines": [
           "Leia o bilhete. Taxa de 8% ao ano até o fim.",
-          "Escolhi esta ficha. Prefixada. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ]
@@ -1114,7 +1114,7 @@
         "ids": [1, 2, 0],
         "lines": [
           "Leia o bilhete. A taxa já está escrita em número fixo.",
-          "Escolhi esta ficha. Prefixada. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ],
@@ -1151,7 +1151,7 @@
         "ids": [1, 0, 2],
         "lines": [
           "Leia o bilhete. O CDB segue 95% desta taxa.",
-          "Escolhi esta ficha. CDI. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ]
@@ -1186,7 +1186,7 @@
         "ids": [2, 0, 1],
         "lines": [
           "Leia o bilhete. Referência usada na oferta de um banco.",
-          "Escolhi esta ficha. CDI. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ],
@@ -1279,7 +1279,7 @@
         "ids": [2, 1, 0],
         "lines": [
           "Leia o bilhete. Título ligado à taxa básica.",
-          "Escolhi esta ficha. Tesouro Selic. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ]
@@ -1315,7 +1315,7 @@
         "ids": [1, 0, 2],
         "lines": [
           "Leia o bilhete. O rendimento segue os juros básicos.",
-          "Escolhi esta ficha. Tesouro Selic. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ],
@@ -1356,7 +1356,7 @@
         "ids": [1, 2, 0],
         "lines": [
           "Leia o bilhete. O banco emitiu um certificado.",
-          "Escolhi esta ficha. CDB. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ]
@@ -1403,7 +1403,7 @@
         "ids": [0, 1, 2],
         "lines": [
           "Leia o bilhete. Dívida de uma instituição bancária.",
-          "Escolhi esta ficha. CDB. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ],
@@ -1444,7 +1444,7 @@
         "ids": [2, 0, 1],
         "lines": [
           "Leia o bilhete. Depósito em banco associado.",
-          "Escolhi esta ficha. CDB elegível. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ]
@@ -1458,7 +1458,7 @@
           "Ficha técnica. Produto, emissor e valor aplicado."
         ],
         "q": "O anúncio diz “tudo tem FGC”. O que permite avaliar a oferta?",
-        "h": "A garantia depende do produto, da instituição associada e dos limites. Comprar no mesmo lugar não basta.",
+        "h": "Abra as duas pistas. Qual delas traz dados que mudam a garantia?",
         "goal": "Abra as duas pistas e escolha a que atende ao pedido.",
         "init": [0, -1],
         "bounds": [[0, 3], [-1, 1]],
@@ -1491,7 +1491,7 @@
         "ids": [2, 1, 0],
         "lines": [
           "Leia o bilhete. Certificado bancário elegível.",
-          "Escolhi esta ficha. CDB elegível. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ],
@@ -1592,7 +1592,7 @@
         "ids": [1, 0, 2],
         "lines": [
           "Leia o bilhete. Cotas que seguem uma referência.",
-          "Escolhi esta ficha. ETF. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ]
@@ -1627,7 +1627,7 @@
         "ids": [2, 0, 1],
         "lines": [
           "Leia o bilhete. Fundo de índice negociado em bolsa.",
-          "Escolhi esta ficha. ETF. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ],
@@ -1648,7 +1648,7 @@
       "Custo total",
       "É tudo que precisa ser pago para ficar com a oferta pelo período escolhido.",
       "Um brinde opcional pode ficar de fora. Uma assinatura obrigatória entra na conta.",
-      "Uma mensagem urgente pede um segredo. Quem pode ajudar você a conferir a oferta com segurança?"
+      "Releia as opções. Qual delas não entrega nada da sua senha?"
     ],
     "rounds": [
       {
@@ -1844,7 +1844,7 @@
         "ids": [1, 2, 0],
         "lines": [
           "Leia o bilhete. Uma questão sobre um banco.",
-          "Escolhi esta ficha. Banco Central. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ]
@@ -1891,7 +1891,7 @@
         "ids": [0, 1, 2],
         "lines": [
           "Leia o bilhete. Instituição bancária sob supervisão.",
-          "Escolhi esta ficha. Banco Central. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ],
@@ -1932,7 +1932,7 @@
         "ids": [2, 0, 1],
         "lines": [
           "Leia o bilhete. O banco paga 90% desta taxa.",
-          "Escolhi esta ficha. CDI. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ]
@@ -1968,7 +1968,7 @@
         "ids": [2, 1, 0],
         "lines": [
           "Leia o bilhete. Percentual de uma taxa entre bancos.",
-          "Escolhi esta ficha. CDI. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ],
@@ -1996,7 +1996,7 @@
         "kind": "date",
         "speech": ["O aniversário da poupança é no dia 15."],
         "q": "O saque será na véspera do aniversário. O ganho do ciclo já entrou na conta?",
-        "h": "O dinheiro pode ser retirado antes do crédito. Na poupança, o valor sacado antes do aniversário perde o rendimento desse ciclo.",
+        "h": "Compare o dia escolhido com a data do aniversário. Depois decida se o rendimento já entrou.",
         "goal": "Ajuste o dia. Depois escolha se o rendimento já entrou.",
         "init": [13, -1],
         "bounds": [[13, 18], [-1, 1]],
@@ -2007,7 +2007,7 @@
         "kind": "date",
         "speech": ["O aniversário da poupança é no dia 15."],
         "q": "Descubra o primeiro dia em que o crédito já entrou. O ganho do ciclo já entrou na conta?",
-        "h": "O dinheiro pode ser retirado antes do crédito. Na poupança, o valor sacado antes do aniversário perde o rendimento desse ciclo.",
+        "h": "Compare o dia escolhido com a data do aniversário. Depois decida se o rendimento já entrou.",
         "goal": "Ajuste o dia. Depois escolha se o rendimento já entrou.",
         "init": [13, -1],
         "bounds": [[13, 18], [-1, 1]],
@@ -2018,7 +2018,7 @@
         "kind": "date",
         "speech": ["O aniversário da poupança é no dia 15."],
         "q": "Confira o saldo um dia depois do crédito. O ganho do ciclo já entrou na conta?",
-        "h": "O dinheiro pode ser retirado antes do crédito. Na poupança, o valor sacado antes do aniversário perde o rendimento desse ciclo.",
+        "h": "Compare o dia escolhido com a data do aniversário. Depois decida se o rendimento já entrou.",
         "goal": "Ajuste o dia. Depois escolha se o rendimento já entrou.",
         "init": [13, -1],
         "bounds": [[13, 18], [-1, 1]],
@@ -2061,7 +2061,7 @@
         "ids": [1, 0, 2],
         "lines": [
           "Leia o bilhete. Uma parte acompanha preços.",
-          "Escolhi esta ficha. IPCA+. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ]
@@ -2079,7 +2079,7 @@
       {
         "kind": "link",
         "q": "Leia a regra antes de prever o valor final.",
-        "h": "Compare os títulos na data de vencimento. Vender antes pode mudar o resultado.",
+        "h": "Leia o combinado de cada título. O que fica definido e o que pode variar?",
         "goal": "Ligue as três fichas aos bilhetes. Depois, explique a mudança.",
         "init": [-1, -1, -1],
         "bounds": [[-1, 2], [-1, 2], [-1, 2]],
@@ -2097,7 +2097,7 @@
         "ids": [2, 0, 1],
         "lines": [
           "Leia o bilhete. O valor depende do IPCA futuro.",
-          "Escolhi esta ficha. IPCA+. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ],
@@ -2166,7 +2166,7 @@
       "Resgate",
       "É a retirada de dinheiro de uma aplicação. A disponibilidade depende das regras do produto e do horário.",
       "O Tesouro Reserva e o Tesouro Selic podem ter condições de acesso diferentes.",
-      "Compare o novo horário da pausa com o momento em que você precisa pagar."
+      "A pausa mudou de horário. O plano antigo ainda serve?"
     ],
     "rounds": [
       {
@@ -2186,7 +2186,7 @@
         "ids": [2, 1, 0],
         "lines": [
           "Leia o bilhete. Reservar tempo antes da conta.",
-          "Escolhi esta ficha. Planejamento. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ]
@@ -2221,7 +2221,7 @@
         "ids": [1, 0, 2],
         "lines": [
           "Leia o bilhete. Ter o valor disponível antes da pausa.",
-          "Escolhi esta ficha. Planejamento. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ],
@@ -2262,7 +2262,7 @@
         "ids": [1, 2, 0],
         "lines": [
           "Leia o bilhete. Letra de crédito imobiliário.",
-          "Escolhi esta ficha. LCI. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ]
@@ -2276,7 +2276,7 @@
           "Documento B. Título com direito a receber do emissor."
         ],
         "q": "O banco emitiu uma LCI. Que documento descreve o que a pessoa recebeu?",
-        "h": "LCI e LCA são títulos de crédito. Nenhuma das duas entrega a posse de uma casa ou fazenda.",
+        "h": "Lembre o que a LCI é. Depois abra os dois documentos e compare.",
         "goal": "Abra as duas pistas e escolha a que atende ao pedido.",
         "init": [0, -1],
         "bounds": [[0, 3], [-1, 1]],
@@ -2309,7 +2309,7 @@
         "ids": [0, 1, 2],
         "lines": [
           "Leia o bilhete. Financiamentos do setor imobiliário.",
-          "Escolhi esta ficha. LCI. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ],
@@ -2350,7 +2350,7 @@
         "ids": [2, 0, 1],
         "lines": [
           "Leia o bilhete. Recibo de depósito cooperativo.",
-          "Escolhi esta ficha. RDC. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ]
@@ -2397,7 +2397,7 @@
         "ids": [2, 1, 0],
         "lines": [
           "Leia o bilhete. Depósito de um cooperado.",
-          "Escolhi esta ficha. RDC. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ],
@@ -2434,7 +2434,7 @@
         "ids": [0, 2, 1],
         "lines": [
           "Leia o bilhete. Depósito em banco associado.",
-          "Escolhi esta ficha. CDB elegível. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ]
@@ -2472,7 +2472,7 @@
         "ids": [1, 2, 0],
         "lines": [
           "Leia o bilhete. Certificado elegível do banco.",
-          "Escolhi esta ficha. CDB elegível. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ],
@@ -2493,7 +2493,7 @@
       "FII e Fiagro",
       "Um fundo reúne recursos de várias pessoas. Cada uma tem uma parte chamada cota. Um FII investe no setor imobiliário.",
       "Um Fiagro investe no agronegócio. O regulamento de cada fundo diz o que ele pode comprar.",
-      "Pense em um mês em que ninguém alugou o prédio."
+      "O que pode mudar no prédio de um mês para o outro?"
     ],
     "rounds": [
       {
@@ -2513,7 +2513,7 @@
         "ids": [1, 0, 2],
         "lines": [
           "Leia o bilhete. Onde ler a política do fundo?",
-          "Escolhi esta ficha. Regulamento. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ]
@@ -2548,7 +2548,7 @@
         "ids": [2, 0, 1],
         "lines": [
           "Leia o bilhete. Quais ativos ele pode comprar?",
-          "Escolhi esta ficha. Regulamento. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ],
@@ -2589,7 +2589,7 @@
         "ids": [0, 1, 2],
         "lines": [
           "Leia o bilhete. Recibo ligado a uma ação estrangeira.",
-          "Escolhi esta ficha. BDR. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ]
@@ -2636,7 +2636,7 @@
         "ids": [0, 2, 1],
         "lines": [
           "Leia o bilhete. Certificado brasileiro com ativo no exterior.",
-          "Escolhi esta ficha. BDR. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ],
@@ -2745,7 +2745,7 @@
       "Dinheiro livre",
       "É a parte que ainda está disponível depois de separar os gastos e o valor que se quer guardar.",
       "Uma moeda no cofrinho só pode pagar o lanche se sair do cofrinho.",
-      "Procure moedas que ainda estejam fora dos dois destinos."
+      "Sem mexer na meta, que moedas ainda podem mudar de destino?"
     ],
     "rounds": [
       {
@@ -2892,7 +2892,7 @@
       "Prazo de acesso",
       "O dinheiro precisa estar disponível na hora de pagar. Um ganho maior não muda a data de liberação.",
       "Se o resgate só chegar amanhã, ele não paga uma conta que vence hoje.",
-      "As duas datas coincidem. O dinheiro já estará disponível na hora do pagamento?"
+      "As duas datas coincidem. Abrir no próprio dia do prazo é tarde demais?"
     ],
     "rounds": [
       {

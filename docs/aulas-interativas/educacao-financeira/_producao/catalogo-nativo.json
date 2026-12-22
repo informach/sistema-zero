@@ -382,7 +382,7 @@
           "lessonSlug": "educacao-financeira-construtor-aula-1",
           "videoKey": "video-1",
           "partKey": "olitef-construtor-fundamentos-a01-p01",
-          "title": "Para que existe dinheiro?",
+          "title": "Para que serve o dinheiro?",
           "topic": "dinheiro",
           "plannedPoster": "capas-das-aulas/aula-01-parte-01.png"
         },
@@ -390,7 +390,7 @@
           "lessonSlug": "educacao-financeira-construtor-aula-1",
           "videoKey": "video-2",
           "partKey": "olitef-construtor-fundamentos-a01-p02",
-          "title": "Dinheiro, conta, Pix e instituições",
+          "title": "O que está na conta hoje?",
           "topic": "pagamentos",
           "plannedPoster": "capas-das-aulas/aula-01-parte-02.png"
         },
@@ -414,7 +414,7 @@
           "lessonSlug": "educacao-financeira-construtor-aula-3",
           "videoKey": "video-1",
           "partKey": "olitef-construtor-fundamentos-a03-p01",
-          "title": "Comparar o que realmente se compra",
+          "title": "O preço com tudo junto",
           "topic": "precos",
           "plannedPoster": "capas-das-aulas/aula-03-parte-01.png"
         },
@@ -438,7 +438,7 @@
           "lessonSlug": "educacao-financeira-construtor-aula-4",
           "videoKey": "video-2",
           "partKey": "olitef-construtor-fundamentos-a04-p02",
-          "title": "Desconto, aumento e nova base",
+          "title": "Desconto sobre a etiqueta nova",
           "topic": "descontos",
           "plannedPoster": "capas-das-aulas/aula-04-parte-02.png"
         },
@@ -446,7 +446,7 @@
           "lessonSlug": "educacao-financeira-construtor-aula-5",
           "videoKey": "video-1",
           "partKey": "olitef-construtor-fundamentos-a05-p01",
-          "title": "O valor inicial como referência",
+          "title": "Juros sobre o valor do começo",
           "topic": "juros-simples",
           "plannedPoster": "capas-das-aulas/aula-05-parte-01.png"
         },
@@ -454,7 +454,7 @@
           "lessonSlug": "educacao-financeira-construtor-aula-5",
           "videoKey": "video-2",
           "partKey": "olitef-construtor-fundamentos-a05-p02",
-          "title": "Quando os juros entram na base",
+          "title": "A bola de neve dos juros",
           "topic": "juros-compostos",
           "plannedPoster": "capas-das-aulas/aula-05-parte-02.png"
         },
@@ -478,7 +478,7 @@
           "lessonSlug": "educacao-financeira-construtor-aula-7",
           "videoKey": "video-1",
           "partKey": "olitef-construtor-fundamentos-a07-p01",
-          "title": "A taxa de referência e o Copom",
+          "title": "Quem decide a Selic?",
           "topic": "selic",
           "plannedPoster": "capas-das-aulas/aula-07-parte-01.png"
         },
@@ -486,7 +486,7 @@
           "lessonSlug": "educacao-financeira-construtor-aula-7",
           "videoKey": "video-2",
           "partKey": "olitef-construtor-fundamentos-a07-p02",
-          "title": "Produção não conta toda a história",
+          "title": "O que a cidade produziu",
           "topic": "pib",
           "plannedPoster": "capas-das-aulas/aula-07-parte-02.png"
         },
@@ -494,7 +494,7 @@
           "lessonSlug": "educacao-financeira-construtor-aula-8",
           "videoKey": "video-1",
           "partKey": "olitef-construtor-fundamentos-a08-p01",
-          "title": "Guardar, investir e ter um objetivo",
+          "title": "De onde veio o aumento?",
           "topic": "poupar",
           "plannedPoster": "capas-das-aulas/aula-08-parte-01.png"
         },
@@ -502,7 +502,7 @@
           "lessonSlug": "educacao-financeira-construtor-aula-8",
           "videoKey": "video-2",
           "partKey": "olitef-construtor-fundamentos-a08-p02",
-          "title": "Risco, retorno, prazo e liquidez",
+          "title": "Dá para usar a tempo?",
           "topic": "risco",
           "plannedPoster": "capas-das-aulas/aula-08-parte-02.png"
         },
@@ -518,7 +518,7 @@
           "lessonSlug": "educacao-financeira-construtor-aula-9",
           "videoKey": "video-2",
           "partKey": "olitef-construtor-fundamentos-a09-p02",
-          "title": "CDI, IPCA e comparações de rendimento",
+          "title": "Juros de um lado, preços do outro",
           "topic": "indexadores",
           "plannedPoster": "capas-das-aulas/aula-09-parte-02.png"
         },
@@ -526,7 +526,7 @@
           "lessonSlug": "educacao-financeira-construtor-aula-10",
           "videoKey": "video-1",
           "partKey": "olitef-construtor-fundamentos-a10-p01",
-          "title": "Poupar é uma ação; poupança é um produto",
+          "title": "Poupar e poupança",
           "topic": "poupanca",
           "plannedPoster": "capas-das-aulas/aula-10-parte-01.png"
         },
@@ -534,7 +534,7 @@
           "lessonSlug": "educacao-financeira-construtor-aula-10",
           "videoKey": "video-2",
           "partKey": "olitef-construtor-fundamentos-a10-p02",
-          "title": "Os títulos do Tesouro e seus objetivos",
+          "title": "Emprestar ao governo",
           "topic": "titulos-publicos",
           "plannedPoster": "capas-das-aulas/aula-10-parte-02.png"
         },
@@ -550,7 +550,7 @@
           "lessonSlug": "educacao-financeira-construtor-aula-11",
           "videoKey": "video-2",
           "partKey": "olitef-construtor-fundamentos-a11-p02",
-          "title": "Proteção tem cobertura e limite",
+          "title": "Um escudo com limite",
           "topic": "garantias",
           "plannedPoster": "capas-das-aulas/aula-11-parte-02.png"
         },
@@ -558,7 +558,7 @@
           "lessonSlug": "educacao-financeira-construtor-aula-12",
           "videoKey": "video-1",
           "partKey": "olitef-construtor-fundamentos-a12-p01",
-          "title": "Emprestar e ser sócio são papéis diferentes",
+          "title": "O resultado de uma ação",
           "topic": "acoes",
           "plannedPoster": "capas-das-aulas/aula-12-parte-01.png"
         },
@@ -566,7 +566,7 @@
           "lessonSlug": "educacao-financeira-construtor-aula-12",
           "videoKey": "video-2",
           "partKey": "olitef-construtor-fundamentos-a12-p02",
-          "title": "Bolsa, índices e diferentes fundos",
+          "title": "A bolsa e o placar",
           "topic": "bolsa",
           "plannedPoster": "capas-das-aulas/aula-12-parte-02.png"
         },
@@ -574,7 +574,7 @@
           "lessonSlug": "educacao-financeira-construtor-aula-13",
           "videoKey": "video-1",
           "partKey": "olitef-construtor-fundamentos-a13-p01",
-          "title": "Ofertas, pressão e proteção dos dados",
+          "title": "Frete, desconto e senha",
           "topic": "digital",
           "plannedPoster": "capas-das-aulas/aula-13-parte-01.png"
         },
@@ -582,7 +582,7 @@
           "lessonSlug": "educacao-financeira-construtor-aula-13",
           "videoKey": "video-2",
           "partKey": "olitef-construtor-fundamentos-a13-p02",
-          "title": "Como pensar e conferir suas respostas",
+          "title": "O que a pergunta pede?",
           "topic": "prova",
           "plannedPoster": "capas-das-aulas/aula-13-parte-02.png"
         }

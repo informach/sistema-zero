@@ -1,13 +1,13 @@
-[curious] Na simulação, o capital inicial é de oitenta reais. A regra prevê juros simples de dez por cento por período. Vamos representar o capital com dez partes iguais. Quanto vale uma dessas partes?
+[curious] Sabe quando alguém empresta uma coisa e, na hora de devolver, combina dar um pouquinho a mais pelo tempo que ficou com ela? Com dinheiro é assim também. Na simulação da feira, Dedé pegou oitenta reais emprestados no banco de brincadeira. Esse valor do começo tem um nome: capital.
 
-[engaging, conversational voice] Cada período acrescenta oito reais. No primeiro, o total chega a oitenta e oito. Para o segundo cálculo, voltamos aos oitenta iniciais. Somamos mais oito e chegamos a noventa e seis reais.
+[engaging, energetic, conversational voice] O combinado é de dez por cento por período. A décima parte de oitenta é oito, então cada período acrescenta oito reais, e esse acréscimo se chama juros. Depois do primeiro período, o total vai a oitenta e oito. No segundo, a conta volta aos oitenta do começo: mais oito, e o total chega a noventa e seis. Quando os juros são sempre calculados sobre o valor do começo, a gente chama de juros simples.
 
-[engaging, conversational voice] O nome do total é montante. Quanto desse montante corresponde só aos juros? Uma forma de conferir é retirar mentalmente a parte inicial e apontar os dois acréscimos. Outra é comparar noventa e seis com oitenta.
+[thoughtful] O total do fim, com o capital e os juros juntos, também tem nome: montante. Então olhe as barras com calma. Desses noventa e seis reais do montante, quanto é só de juros?
 
 [long pause]
 
-[curious] Dois planos imaginários começam com cem reais. A taxa é de dez por cento por período. O primeiro usa juros simples e o segundo usa juros compostos. Na primeira rodada, os dois acrescentam dez reais.
+[curious] Sabe a bola de neve que desce o morro e vai ficando maior? Ela cresce porque a neve nova gruda em tudo o que ela já juntou. Com os juros pode acontecer uma coisa parecida.
 
-[engaging, conversational voice] Na segunda rodada, os juros simples usam os cem iniciais. Nos compostos, usamos os cento e dez já acumulados. Dez por cento de cento e dez são onze. Qual total fica maior e por quanto?
+[engaging, energetic, conversational voice] Imagine dois planos de brincadeira, os dois começando com cem reais, a dez por cento por período. No primeiro período, os dois ganham dez de juros e chegam a cento e dez. Daí para a frente, as regras se separam. No plano de juros simples, a conta sempre volta aos cem do começo. No plano de juros compostos, a conta usa tudo o que já se juntou, inclusive os juros de antes, como a bola de neve.
 
-[engaging, conversational voice] A diferença é um real. Ele veio dos juros calculados sobre os dez de juros anteriores. Com dez reais no começo, a mesma regra composta leva a onze e depois a doze reais e dez centavos.
+[upbeat, encouraging voice] Esses planos são de brincadeira, e nenhum deles é promessa de ganho. Agora pense: no segundo período, sobre quanto cada plano calcula os juros, e qual dos dois termina maior?

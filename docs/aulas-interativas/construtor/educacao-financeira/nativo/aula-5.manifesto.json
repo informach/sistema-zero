@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: O valor inicial como referência\n\nDistinguir capital, juros e montante e calcular crescimento simples com taxa e prazo compatíveis.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a05-p01"
+      "plannedVideo": "Título: Juros sobre o valor do começo\n\nDistinguir capital, juros e montante e calcular juros simples de dois períodos sobre o valor inicial.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a05-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Quando os juros entram na base\n\nAcompanhar crescimento composto por períodos e explicar a mudança da base.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a05-p02"
+      "plannedVideo": "Título: A bola de neve dos juros\n\nComparar juros simples e compostos período a período e explicar que, nos compostos, os juros de antes entram na base do período seguinte.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a05-p02"
     },
     {
       "key": "faca-voce",
@@ -70,7 +70,7 @@
                 "kind": "faisca_game",
                 "prompt": "Escolha o total de cada caminho após o segundo período.",
                 "hints": [
-                  "Acrescente dez em um caminho e onze no outro.",
+                  "Em cada caminho, ache a base do segundo período antes de somar.",
                   "A taxa foi igual. Observe a diferença entre as bases."
                 ],
                 "config": {
@@ -113,8 +113,8 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "O valor inicial como referência",
-      "objective": "Distinguir capital, juros e montante e calcular crescimento simples com taxa e prazo compatíveis.",
+      "title": "Juros sobre o valor do começo",
+      "objective": "Distinguir capital, juros e montante e calcular juros simples de dois períodos sobre o valor inicial.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -127,8 +127,8 @@
     },
     {
       "key": "parte-2",
-      "title": "Quando os juros entram na base",
-      "objective": "Acompanhar crescimento composto por períodos e explicar a mudança da base.",
+      "title": "A bola de neve dos juros",
+      "objective": "Comparar juros simples e compostos período a período e explicar que, nos compostos, os juros de antes entram na base do período seguinte.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

@@ -1,13 +1,13 @@
-[curious] Poupar é reservar dinheiro para o futuro. A poupança é uma aplicação com regras próprias. Imagine um único depósito feito em cinco de março. Marque no calendário o dia cinco de abril, aniversário desse depósito.
+[upbeat, welcoming voice] Poupar é guardar uma parte do dinheiro para depois, num cofrinho, numa gaveta ou num banco. Já a poupança é um lugar do banco, com regras próprias. As duas palavras parecem iguais, mas uma é o que você faz, e a outra é onde o dinheiro fica.
 
-[engaging, conversational voice] No dia vinte de março surge uma necessidade. Se a pessoa retirar tudo nesse dia, terá acesso ao dinheiro. O depósito ainda não completou o ciclo para receber o rendimento. Quando poderia ocorrer o crédito se o dinheiro ficasse aplicado?
+[confident, clear, unhurried voice] Uma das regras da poupança é o aniversário do depósito. A avó de Debinha guardou dinheiro na poupança no dia cinco de março. O aniversário desse depósito é no mesmo dia do mês seguinte, cinco de abril, e é nesse dia que entra o rendimento do mês. No calendário, uma linha liga um dia cinco ao outro.
 
-[engaging, conversational voice] No outro caminho chegamos a cinco de abril. A regra de remuneração da poupança leva em conta a Selic e a Taxa Referencial. Usando as duas linhas, explique a diferença entre data de acesso e data de rendimento.
+[thoughtful] Só que, no dia vinte de março, a família precisou do dinheiro. Ela pode tirar tudo nesse dia, porque o dinheiro da poupança fica à mão. Mas o depósito ainda não fez aniversário. Então, quem tirou tudo no dia vinte leva o quê para casa?
 
 [long pause]
 
-[curious] Comprar um título público federal é emprestar dinheiro ao governo federal. O Tesouro Nacional define as condições de pagamento. Vamos consultar três exemplos para descobrir o que pode mudar de um título para outro.
+[curious] Sabe a escola pública, o posto de saúde e a pracinha? Quem cuida deles é o governo. E, às vezes, o governo precisa de dinheiro emprestado para pagar as contas do país.
 
-[engaging, conversational voice] O Tesouro Selic acompanha uma referência de juros. O Prefixado define a taxa no começo. O Tesouro IPCA mais combina inflação e taxa. Vender antes do vencimento pode mudar o resultado, porque o preço de venda pode variar.
+[engaging, energetic, conversational voice] Um jeito de emprestar para o governo é comprar um título público, do Tesouro Nacional. Siga a seta: o dinheiro sai da família e vai até o governo, e o combinado diz quando ele volta e com quais juros. Os títulos podem ter regras diferentes, como as dos contratos da mesa, e alguns têm um objetivo no próprio nome, como juntar para os estudos ou garantir uma renda por muitos anos.
 
-[engaging, conversational voice] No Educa mais, o período de renda para estudos dura cinco anos. No Renda mais, a renda complementar dura vinte anos. Os pagamentos começam em uma data futura. O que muda entre os dois planos e quem continua sendo o devedor?
+[thoughtful] A avó de Debinha comprou um título pensando nos estudos da neta. Um vizinho comprou outro, pensando numa renda para quando parar de trabalhar. Os objetivos são diferentes. E quem pegou o dinheiro emprestado, também muda de um título para o outro?

@@ -1,39 +1,39 @@
-# O dinheiro e as instituições
+# Dinheiro, reserva e saldo
 
 Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
 
-## Parte 1. Para que existe dinheiro?
+## Parte 1. Para que serve o dinheiro?
 
-**Objetivo:** Explicar como uma unidade de valor facilita trocas e reconhecer que o dinheiro disponível é limitado.
+**Objetivo:** Reconhecer o dinheiro como uma medida comum para comparar e somar preços, separar a reserva antes de escolher e somar valores com centavos.
 
 **Clipe:** `olitef-construtor-fundamentos-a01-p01`
 
-**Na tela:** No "A turma vai preparar cartazes para uma feira", mostrar dois produtos com preços em reais e a carteira do grupo. No "Há oitenta reais na caixa da turma", dividir a barra de oitenta em duas metades. Travar visualmente a reserva. No "O papel custa vinte e dois reais e cinquenta centavos", mostrar o transporte de cem centavos para um real. Somar o kit, mostrar a sobra e abrir a etiqueta do giz a doze reais e cinquenta.
+**Na tela:** No "A turma de Debinha e Dedé vai fazer cartazes", Debinha e Dedé diante de uma mesa com cartolinas, na sala da turma. No "levar um bolo", meme vetorial de dois segundos: o dono da papelaria olha um bolo no balcão com cara de dúvida. No "todos os preços ficam na mesma medida", as etiquetas de papel, canetas e giz aparecem em reais, lado a lado. No "Na caixa da turma tem oitenta reais", uma barra de oitenta em oito blocos de dez. No "esse dinheiro separado tem um nome: reserva", quatro blocos da barra ganham um cadeado. No "quanto a turma pode gastar hoje?", pausa de três segundos com a barra parada. No "O papel custa vinte e dois reais e cinquenta centavos", as etiquetas do papel e das canetas em destaque. No "Junte primeiro os centavos", as duas moedas de cinquenta centavos se juntam numa moeda de um real. No "Depois os reais", a conta trinta e nove mais um dá quarenta, ao lado da parte livre da barra. No "quanto volta de troco?", uma nota de cinquenta ao lado do kit, sem troco desenhado; pausa final de quatro segundos.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] A turma vai preparar cartazes para uma feira. A papelaria aceita dinheiro, então o grupo consegue comparar os materiais em reais, mesmo sem ter um objeto para trocar com a loja.
+[upbeat, welcoming voice] A turma de Debinha e Dedé vai fazer cartazes para a feira de ciências. Imagine se, para comprar o papel, a turma tivesse que levar um bolo e torcer para o dono da papelaria querer bolo justo hoje. Ainda bem que existe dinheiro: com ele, todos os preços ficam na mesma medida, em reais, e dá para comparar e somar.
 
-[engaging, conversational voice] Há oitenta reais na caixa da turma. Quarenta precisam ficar para a próxima oficina. Quanto podemos gastar hoje? Vamos reservar quarenta de um lado e abrir a lista de preços do outro.
+[curious] Na caixa da turma tem oitenta reais. Só que quarenta precisam ficar guardados para a oficina do mês que vem, e esse dinheiro separado tem um nome: reserva. Então, sem mexer na reserva, quanto a turma pode gastar hoje?
 
-[engaging, conversational voice] O papel custa vinte e dois reais e cinquenta centavos. As canetas custam dezessete reais e cinquenta. Junte os centavos primeiro. Eles formam um real. O kit inteiro custa quarenta reais. E se escolhermos giz no lugar das canetas?
+[confident, clear, unhurried voice] Pode gastar quarenta. O papel custa vinte e dois reais e cinquenta centavos, e as canetas, dezessete e cinquenta. Junte primeiro os centavos: cinquenta mais cinquenta formam um real. Depois os reais: vinte e dois mais dezessete dão trinta e nove, e com aquele real, quarenta. O kit cabe, e a reserva continua lá. E se a turma pagar esse kit com uma nota de cinquenta, quanto volta de troco?
 ```
 
-## Parte 2. Dinheiro, conta, Pix e instituições
+## Parte 2. O que está na conta hoje?
 
-**Objetivo:** Distinguir saldo, meio de pagamento e instituição; relacionar serviços a seus responsáveis.
+**Objetivo:** Acompanhar um Pix como dinheiro que muda de conta, reconhecer o saldo e separar o limite do cartão do dinheiro que já está na conta.
 
 **Clipe:** `olitef-construtor-fundamentos-a01-p02`
 
-**Na tela:** No "O extrato da feira começa em zero", lançar o depósito e o Pix em duas linhas de um extrato fictício. Mostrar a conta de destino. No "Apareceu um limite de cinquenta reais", separar o limite do saldo. Deixar a cobrança de quinze reais em amanhã e avançar um dia até o saldo de vinte e cinco. No "Para descobrir a quem recorrer, consulte o quadro", conectar cada serviço ao desenho. Incluir legenda de supervisão com Banco Central, CVM, Susep e Previc e suas áreas. Não usar dados de pessoas.
+**Na tela:** No "Sabe quando um adulto paga a padaria pelo celular", a avó, figurante, no balcão da padaria com um celular desenhado, sem marca nem tela real de banco. No "parece que o dinheiro sumiu no ar", meme vetorial de dois segundos: notas com asinhas saem do celular e um risco cruza o desenho. No "esses vinte saíram da conta dela", duas caixas de conta ligadas por uma seta; duas notas de dez percorrem a seta. No "O celular só levou a ordem", o celular pequeno com uma setinha até o prédio do banco, sem logotipo. No "se chama saldo", contorno nos trinta reais que ficaram na conta da avó. No "limite do cartão, cem reais", uma etiqueta tracejada de cem aparece fora da caixa da conta. No "Dá para somar esse limite ao saldo?", pausa de três segundos com a etiqueta parada fora da caixa. No "vira uma conta para pagar depois", a etiqueta ganha uma seta tracejada até um calendário. No "olhe o extrato da caixa da turma", um extrato com quatro linhas desenhadas, sem valores: depósito, Pix, limite e conta de amanhã. No "Quais desses movimentos já mudaram o saldo de hoje", pausa final de quatro segundos, sem nenhuma linha marcada.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] O extrato da feira começa em zero. Entram oitenta reais e saem quarenta por Pix. Qual é o saldo? O Pix é o meio de pagamento. O banco registra o movimento e o celular mostra os quarenta reais que ficaram.
+[curious] Sabe quando um adulto paga a padaria pelo celular e parece que o dinheiro sumiu no ar? Ele não sumiu. A avó de Debinha tinha cinquenta reais na conta e pagou vinte por Pix: esses vinte saíram da conta dela e entraram na conta da padaria. O celular só levou a ordem, e o banco anotou a mudança. O que ficou na conta, trinta reais, se chama saldo.
 
-[engaging, conversational voice] Apareceu um limite de cinquenta reais. Dá para somar esse valor ao saldo? O crédito gera uma obrigação de pagar depois. Já o débito usa o saldo da conta. Confira também a data de um pagamento agendado antes de descontá-lo.
+[thoughtful] Só que, na tela, aparece outro número: limite do cartão, cem reais. Dá para somar esse limite ao saldo? Não dá, porque esse dinheiro não é da avó. É um valor que o banco pode emprestar, e tudo o que ela usar dele vira uma conta para pagar depois. Isso é crédito.
 
-[engaging, conversational voice] Para descobrir a quem recorrer, consulte o quadro. Bancos oferecem contas. Corretoras fazem a intermediação de investimentos. Na bolsa acontecem negociações. Seguradoras oferecem seguros. Se uma operação parecer estranha, pare e procure um adulto de confiança.
+[upbeat, encouraging voice] Agora olhe o extrato da caixa da turma: hoje entrou um depósito, saiu um Pix, aparece um limite e tem uma conta marcada para amanhã. Quais desses movimentos já mudaram o saldo de hoje, e quais ainda não?
 ```

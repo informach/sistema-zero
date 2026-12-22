@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: O que importa nesta escolha?\n\nComparar necessidades, desejos, contexto e influência da publicidade sem moralizar o consumo.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a02-p01"
+      "plannedVideo": "Título: O que importa nesta escolha?\n\nSeparar o que já se tem, o que faz falta e o que só cria pressa numa escolha de compra, e rever o plano quando a situação muda.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a02-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Entradas, saídas e saldo\n\nOrganizar receitas e despesas do mesmo período e calcular ou representar o saldo.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a02-p02"
+      "plannedVideo": "Título: Entradas, saídas e saldo\n\nOrganizar o que entrou e o que saiu num período, calcular o saldo e deixar no plano o que ainda não foi pago.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a02-p02"
     },
     {
       "key": "faca-voce",
@@ -33,7 +33,7 @@
                 "prompt": "Ligue cada pista ao seu papel na decisão.",
                 "hints": [
                   "Separe a frase do anúncio dos dois materiais.",
-                  "O objetivo da compra já foi atendido."
+                  "Pense no que a exposição ainda precisa hoje."
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
@@ -73,7 +73,7 @@
                 "prompt": "Registre só as despesas desta semana.",
                 "hints": [
                   "A entrada já está no saldo inicial.",
-                  "Quando um gasto diminui, o saldo cresce."
+                  "Veja para onde vão os quatro reais do recibo."
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
@@ -113,7 +113,7 @@
     {
       "key": "parte-1",
       "title": "O que importa nesta escolha?",
-      "objective": "Comparar necessidades, desejos, contexto e influência da publicidade sem moralizar o consumo.",
+      "objective": "Separar o que já se tem, o que faz falta e o que só cria pressa numa escolha de compra, e rever o plano quando a situação muda.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -127,7 +127,7 @@
     {
       "key": "parte-2",
       "title": "Entradas, saídas e saldo",
-      "objective": "Organizar receitas e despesas do mesmo período e calcular ou representar o saldo.",
+      "objective": "Organizar o que entrou e o que saiu num período, calcular o saldo e deixar no plano o que ainda não foi pago.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

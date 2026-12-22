@@ -63,7 +63,7 @@ def derivatives():
                 anchors=[p.split('. ')[0].rstrip('.') for p in paragraphs]
                 if c['profile'] not in ('faisca', 'explorador', 'construtor', 'inventor', 'arquiteto', 'visionario', 'realizador'):
                     part['screenDirection']=' '.join('No "'+a+'", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].' for a in anchors)
-                # voiceTags (opcional, hoje na Faísca e no Explorador): uma direção de voz por parágrafo da fala.
+                # voiceTags (opcional, hoje na Faísca, no Explorador e no Construtor): uma direção de voz por parágrafo da fala.
                 tags=part.get('voiceTags')
                 if tags is not None and len(tags)!=len(paragraphs):raise ValueError('voiceTags fora do número de parágrafos: '+part['key'])
                 part['audioScript']='\n\n'.join(((tags[n]+' ') if tags else ('[curious] ' if n==0 else '[engaging, conversational voice] '))+p for n,p in enumerate(paragraphs))

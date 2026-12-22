@@ -1,13 +1,13 @@
-[curious] Um jornal fictício traz duas informações. O pão continua a dois reais e a meta da Selic passou de dez para doze por cento ao ano. Uma informação é um preço. A outra é uma referência de juros.
+[curious] O jornal da cidade chegou com duas notícias lado a lado. Na primeira, o pão da padaria continua custando dois reais. Na segunda, a Selic passou de dez para doze por cento ao ano. Que nome estranho, né? A Selic é uma taxa de juros que serve de referência para o país, como um ponteiro que outros juros acompanham.
 
-[engaging, conversational voice] Quem decide a meta da Selic é o Copom, um grupo do Banco Central. Na escala, caminhe de dez até doze. A diferença é de dois pontos percentuais. Qual unidade acompanha o número dois na outra notícia?
+[engaging, energetic, conversational voice] Quem decide a Selic é o Copom, um grupo do Banco Central que se reúne de tempos em tempos. Repare nas unidades: o pão está em reais, e a Selic, em por cento ao ano. Na escala, de dez até doze são dois passos, e cada passo se chama ponto percentual. A Selic subiu dois pontos percentuais, e esse dois não é dinheiro: não são dois reais.
 
-[engaging, conversational voice] O preço do pão ficou igual neste exemplo. Mudanças nos juros podem influenciar crédito, consumo e preços ao longo do tempo. Uma nova meta não determina quanto cada padaria precisa cobrar amanhã.
+[thoughtful] Com o tempo, juros mais altos deixam mais caro pegar dinheiro emprestado, e isso pode mexer com as compras e com os preços. Então pense comigo: no dia seguinte à notícia, a padaria é obrigada a aumentar o pão?
 
 [long pause]
 
-[curious] Vamos montar um retrato da produção da cidade. A padaria vendeu cinquenta reais em pães às famílias. Vinte reais de farinha já entraram no custo desses pães. Se somarmos a farinha de novo, o que acontecerá?
+[upbeat, welcoming voice] Hoje a cidade acordou cedo. A padaria vendeu cinquenta reais de pão para as famílias, e para fazer esses pães usou vinte reais de farinha. Se a gente quiser medir o que a cidade produziu, soma os cinquenta do pão e mais os vinte da farinha?
 
-[engaging, conversational voice] O PIB considera o valor dos bens e serviços finais produzidos num lugar durante um período. Aos pães podemos somar trinta reais de consertos. A revenda de uma bicicleta usada entre vizinhos não produz outra bicicleta.
+[engaging, energetic, conversational voice] Não, porque a farinha já está dentro do pão: o preço do pão já paga a farinha. Somar de novo seria contar a mesma coisa duas vezes. Por isso, a conta usa só o que chega pronto para quem vai usar, os produtos finais, e também os serviços, como um conserto de bicicleta. Somando o valor de tudo o que foi produzido de novo num lugar, durante um tempo, a gente chega a um número chamado PIB.
 
-[engaging, conversational voice] Se a cidade produzir mais no próximo ano, todas as famílias receberão mais? O total da produção não revela como a renda foi distribuída. Para conhecer o bem-estar precisamos investigar outras informações.
+[curious] Agora imagine que este ano a cidade produziu mais do que no ano passado, e o PIB cresceu. Só com esse número, dá para saber se cada família da cidade passou a ganhar mais?

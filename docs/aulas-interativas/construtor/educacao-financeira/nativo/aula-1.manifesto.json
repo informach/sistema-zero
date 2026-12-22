@@ -2,15 +2,15 @@
   "version": 5,
   "courseSlug": "educacao-financeira-construtor",
   "lessonSlug": "educacao-financeira-construtor-aula-1",
-  "title": "O dinheiro e as instituições",
+  "title": "Dinheiro, reserva e saldo",
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Para que existe dinheiro?\n\nExplicar como uma unidade de valor facilita trocas e reconhecer que o dinheiro disponível é limitado.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a01-p01"
+      "plannedVideo": "Título: Para que serve o dinheiro?\n\nReconhecer o dinheiro como uma medida comum para comparar e somar preços, separar a reserva antes de escolher e somar valores com centavos.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a01-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Dinheiro, conta, Pix e instituições\n\nDistinguir saldo, meio de pagamento e instituição; relacionar serviços a seus responsáveis.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a01-p02"
+      "plannedVideo": "Título: O que está na conta hoje?\n\nAcompanhar um Pix como dinheiro que muda de conta, reconhecer o saldo e separar o limite do cartão do dinheiro que já está na conta.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a01-p02"
     },
     {
       "key": "consulta",
@@ -122,8 +122,8 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Para que existe dinheiro?",
-      "objective": "Explicar como uma unidade de valor facilita trocas e reconhecer que o dinheiro disponível é limitado.",
+      "title": "Para que serve o dinheiro?",
+      "objective": "Reconhecer o dinheiro como uma medida comum para comparar e somar preços, separar a reserva antes de escolher e somar valores com centavos.",
       "intent": "explanation",
       "blockKeys": ["video-1", "consulta"],
       "workspaceKey": null,
@@ -136,8 +136,8 @@
     },
     {
       "key": "parte-2",
-      "title": "Dinheiro, conta, Pix e instituições",
-      "objective": "Distinguir saldo, meio de pagamento e instituição; relacionar serviços a seus responsáveis.",
+      "title": "O que está na conta hoje?",
+      "objective": "Acompanhar um Pix como dinheiro que muda de conta, reconhecer o saldo e separar o limite do cartão do dinheiro que já está na conta.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

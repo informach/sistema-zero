@@ -364,7 +364,7 @@
 
 [warm, playful voice] O dinheiro que você acrescenta é um aporte. Rendimento é o que a aplicação gera.
 
-[warm, playful voice] O cofrinho passou de R$ 8 para R$ 13 só com o seu depósito. Houve rendimento?
+[warm, playful voice] O cofrinho passou de R$ 8 para R$ 13 na semana em que você depositou R$ 5. Houve rendimento?
 
 [warm, playful voice] Sim. Toda entrada é rendimento.
 
@@ -604,9 +604,9 @@
 
 [warm, playful voice] O que entra no PIB da vila neste ano? O pão e o corte de cabelo foram feitos aqui hoje.
 
-[warm, playful voice] Marque só a produção final deste ano. A bicicleta é de outro ano.
+[warm, playful voice] Marque só a produção final deste ano. Toque de novo para retirar.
 
-[warm, playful voice] O valor do pão já inclui a farinha. A revenda do objeto usado não é produção nova.
+[warm, playful voice] Para cada item, pergunte: ele é produção final deste ano ou já foi contado em outro?
 
 [warm, playful voice] R$ 12 de pão e R$ 15 de serviço formam R$ 27 de produção final.
 
@@ -820,6 +820,8 @@
 
 [warm, playful voice] Empresa. Pode emitir uma debênture.
 
+[warm, playful voice] Para cada caso, procure quem emitiu a dívida.
+
 [warm, playful voice] Confira quem emitiu o título e quando ele prevê pagamentos.
 
 [warm, playful voice] Um banco vendeu um título público federal à família. Quem deve pagar o título?
@@ -896,7 +898,7 @@
 
 [warm, playful voice] Toque para marcar. Toque novamente para rever uma escolha.
 
-[warm, playful voice] Procure dados sobre o produto, a instituição e o valor.
+[warm, playful voice] Para cada pista, pergunte: ela muda a regra de cobertura?
 
 [warm, playful voice] As três pistas permitem consultar as regras de cobertura. Ainda é preciso conferir os limites em vigor.
 
@@ -1014,7 +1016,7 @@
 
 [warm, playful voice] O anúncio pede pressa e uma senha. Quais duas ações mantêm seus dados seguros?
 
-[warm, playful voice] Antes de comparar preços, proteja seus dados e procure ajuda.
+[warm, playful voice] Leia cada ação. Quais protegem seus dados e quais os entregam?
 
 [warm, playful voice] Você interrompeu o pedido de dados e buscou ajuda. Preço baixo não é motivo para compartilhar uma senha.
 
@@ -1079,6 +1081,8 @@
 [warm, playful voice] Quem acompanha o funcionamento dos bancos?
 
 [warm, playful voice] B3. Opera a bolsa brasileira.
+
+[warm, playful voice] Para cada caso, leia qual é a atividade. Depois procure quem cuida dela.
 
 [warm, playful voice] A supervisão depende da atividade. A CVM acompanha o mercado de valores mobiliários.
 
@@ -1154,9 +1158,9 @@
 
 [warm, playful voice] O depósito faz aniversário no dia 12. Procure o primeiro dia em que o rendimento do ciclo já foi creditado.
 
-[warm, playful voice] Avance um dia por vez. Neste exemplo, o crédito entra no início do dia 12.
+[warm, playful voice] Avance um dia por vez. Neste exemplo, o crédito entra logo no início do dia do aniversário.
 
-[warm, playful voice] Antes do aniversário, a retirada pode perder o rendimento daquele mês.
+[warm, playful voice] Compare cada dia com a data do aniversário.
 
 [warm, playful voice] No dia 12 o ciclo se completa. Retirar tudo no dia 11 teria deixado esse ciclo sem rendimento.
 
@@ -1189,6 +1193,8 @@
 [warm, playful voice] Preços ao consumidor mais 4% ao ano.
 
 [warm, playful voice] Tesouro IPCA+. Inflação mais uma taxa fixa.
+
+[warm, playful voice] Leia o combinado de cada título. O que fica definido e o que pode variar?
 
 [warm, playful voice] A regra para o vencimento e o preço de venda antes dele podem dar resultados diferentes.
 
@@ -1230,7 +1236,7 @@
 
 [warm, playful voice] Avance anos completos e compare o tempo que falta em cada plano.
 
-[warm, playful voice] O Educa+ paga por 5 anos e o RendA+ por 20. Conte a partir do início da renda.
+[warm, playful voice] Lembre quanto tempo dura cada renda. Conte a partir do início dos pagamentos.
 
 [warm, playful voice] Depois de 5 anos, termina o Educa+ e o RendA+ ainda paga por mais 15 anos.
 
@@ -1334,6 +1340,8 @@
 
 [warm, playful voice] FGCoop. Fundo garantidor do cooperativismo.
 
+[warm, playful voice] Neste exemplo, o RDC é da cooperativa e o RDB é do banco. Cada fundo garantidor tem regras próprias.
+
 [warm, playful voice] FGCoop e FGC têm regras próprias. Identifique a instituição primeiro.
 
 [warm, playful voice] A cooperativa é associada ao FGCoop. Como verificar a proteção?
@@ -1372,7 +1380,7 @@
 
 [warm, playful voice] Na mesma tela, marque os dois produtos que podem ter cobertura do FGC. Considere bancos associados e valores dentro dos limites.
 
-[warm, playful voice] Procure os depósitos bancários elegíveis. O aplicativo é só o canal de venda.
+[warm, playful voice] Leia o tipo de cada produto. Depois lembre o que o FGC pode cobrir.
 
 [warm, playful voice] O CDB e o RDB podem ser cobertos nessas condições. As cotas do fundo e as ações ficam fora.
 
@@ -1414,6 +1422,8 @@
 
 [warm, playful voice] Cotista. Quem tem uma parte do fundo.
 
+[warm, playful voice] FII e Fiagro são fundos de setores diferentes. O cotista tem uma parte do fundo.
+
 [warm, playful voice] Renda recebida e preço da cota podem seguir caminhos diferentes.
 
 [warm, playful voice] Um FII recebeu aluguel. Isso garante que a cota suba?
@@ -1449,6 +1459,8 @@
 [warm, playful voice] Um certificado no Brasil ligado a uma ação estrangeira.
 
 [warm, playful voice] Índice. Medida de desempenho.
+
+[warm, playful voice] Para cada caso, separe o que é fundo, o que é certificado e o que é medida.
 
 [warm, playful voice] Um BDR é um certificado que representa um ativo do exterior. Um ETF busca acompanhar um índice.
 
@@ -1522,7 +1534,7 @@
 
 [warm, playful voice] Avance uma rodada por vez. Compare a conta simples com a composta.
 
-[warm, playful voice] Na primeira rodada, as bases são iguais. Na seguinte, só uma das contas inclui os juros na base.
+[warm, playful voice] Avance uma rodada por vez e compare a base de cada conta.
 
 [warm, playful voice] No fim da segunda rodada, a conta simples tem R$ 120 e a composta tem R$ 121.
 
@@ -1584,7 +1596,7 @@
 
 [warm, playful voice] O prazo de acesso precisa combinar com o dia do pagamento.
 
-[warm, playful voice] O outro plano rende mais, mas libera um dia depois do prazo. Ele serve?
+[warm, playful voice] O outro plano rende mais e libera o dinheiro no dia 4. Ele serve?
 
 [warm, playful voice] Sim. O rendimento antecipa a data.
 

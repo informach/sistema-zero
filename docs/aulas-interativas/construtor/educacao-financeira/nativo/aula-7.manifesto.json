@@ -2,15 +2,15 @@
   "version": 5,
   "courseSlug": "educacao-financeira-construtor",
   "lessonSlug": "educacao-financeira-construtor-aula-7",
-  "title": "Entender a economia",
+  "title": "Notícias da economia",
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: A taxa de referência e o Copom\n\nDistinguir Selic, inflação e CDI e explicar a influência dos juros sem relações automáticas.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a07-p01"
+      "plannedVideo": "Título: Quem decide a Selic?\n\nLer uma notícia que separa um preço em reais de uma taxa de juros em por cento ao ano, reconhecer o Copom e calcular a mudança em pontos percentuais.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a07-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Produção não conta toda a história\n\nExplicar o que o PIB mede e reconhecer limites de interpretações sobre bem-estar e distribuição.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a07-p02"
+      "plannedVideo": "Título: O que a cidade produziu\n\nExplicar que o PIB soma os produtos finais e os serviços produzidos num lugar e num período, sem contar duas vezes, e que ele não mostra quanto cada família recebeu.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a07-p02"
     },
     {
       "key": "faca-voce",
@@ -72,8 +72,8 @@
                 "kind": "faisca_game",
                 "prompt": "Monte o valor da produção final do exemplo.",
                 "hints": [
-                  "A farinha já está no pão. O conserto é um serviço novo.",
-                  "O total da produção não mostra as parcelas das famílias."
+                  "Pergunte de cada linha: foi feito neste ano? Já está dentro de outro produto?",
+                  "Volte à pergunta: o que você precisaria saber sobre cada família?"
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
@@ -121,8 +121,8 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "A taxa de referência e o Copom",
-      "objective": "Distinguir Selic, inflação e CDI e explicar a influência dos juros sem relações automáticas.",
+      "title": "Quem decide a Selic?",
+      "objective": "Ler uma notícia que separa um preço em reais de uma taxa de juros em por cento ao ano, reconhecer o Copom e calcular a mudança em pontos percentuais.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -135,8 +135,8 @@
     },
     {
       "key": "parte-2",
-      "title": "Produção não conta toda a história",
-      "objective": "Explicar o que o PIB mede e reconhecer limites de interpretações sobre bem-estar e distribuição.",
+      "title": "O que a cidade produziu",
+      "objective": "Explicar que o PIB soma os produtos finais e os serviços produzidos num lugar e num período, sem contar duas vezes, e que ele não mostra quanto cada família recebeu.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

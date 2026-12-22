@@ -278,7 +278,7 @@
         "bounds": [[0, 8]],
         "example": [["inc", 0, 1], ["inc", 0, 1], ["inc", 0, -1]],
         "visual": { "a": 25, "b": 8, "d": 5 },
-        "ask": "O cofrinho passou de R$ 8 para R$ 13 só com o seu depósito. Houve rendimento?",
+        "ask": "O cofrinho passou de R$ 8 para R$ 13 na semana em que você depositou R$ 5. Houve rendimento?",
         "proof": [
           "Sim. Toda entrada é rendimento.",
           "Sim. O cofrinho ganhou R$ 13.",
@@ -663,8 +663,8 @@
       {
         "kind": "pack",
         "q": "O que entra no PIB da vila neste ano? O pão e o corte de cabelo foram feitos aqui hoje.",
-        "h": "O valor do pão já inclui a farinha. A revenda do objeto usado não é produção nova.",
-        "goal": "Marque só a produção final deste ano. A bicicleta é de outro ano.",
+        "h": "Para cada item, pergunte: ele é produção final deste ano ou já foi contado em outro?",
+        "goal": "Marque só a produção final deste ano. Toque de novo para retirar.",
         "init": [0, 0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1], [0, 1]],
         "example": [["flip", 0], ["flip", 1], ["flip", 0]],
@@ -991,7 +991,7 @@
       {
         "kind": "link",
         "q": "Descubra quem deve devolver o dinheiro.",
-        "h": "Num título público federal, você empresta ao governo federal. O Tesouro Nacional assume a dívida.",
+        "h": "Para cada caso, procure quem emitiu a dívida.",
         "goal": "Agora resolva os três casos. Depois, explique sua escolha.",
         "init": [-1, -1, -1],
         "bounds": [[-1, 2], [-1, 2], [-1, 2]],
@@ -1119,7 +1119,7 @@
       {
         "kind": "audit",
         "q": "A família quer verificar a proteção do FGC. Separe as três pistas que realmente importam.",
-        "h": "Procure dados sobre o produto, a instituição e o valor.",
+        "h": "Para cada pista, pergunte: ela muda a regra de cobertura?",
         "goal": "Toque para marcar. Toque novamente para rever uma escolha.",
         "init": [0, 0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1], [0, 1]],
@@ -1297,7 +1297,7 @@
       {
         "kind": "audit",
         "q": "O anúncio pede pressa e uma senha. Quais duas ações mantêm seus dados seguros?",
-        "h": "Antes de comparar preços, proteja seus dados e procure ajuda.",
+        "h": "Leia cada ação. Quais protegem seus dados e quais os entregam?",
         "goal": "Toque para marcar. Toque novamente para rever uma escolha.",
         "init": [0, 0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1], [0, 1]],
@@ -1410,7 +1410,7 @@
       {
         "kind": "link",
         "q": "Encaminhe cada assunto à instituição certa.",
-        "h": "A CVM supervisiona o mercado de valores mobiliários. O Banco Central supervisiona bancos. A bolsa organiza negociações.",
+        "h": "Para cada caso, leia qual é a atividade. Depois procure quem cuida dela.",
         "goal": "Agora resolva os três casos. Depois, explique sua escolha.",
         "init": [-1, -1, -1],
         "bounds": [[-1, 2], [-1, 2], [-1, 2]],
@@ -1541,8 +1541,8 @@
       {
         "kind": "date",
         "q": "O depósito faz aniversário no dia 12. Procure o primeiro dia em que o rendimento do ciclo já foi creditado.",
-        "h": "Antes do aniversário, a retirada pode perder o rendimento daquele mês.",
-        "goal": "Avance um dia por vez. Neste exemplo, o crédito entra no início do dia 12.",
+        "h": "Compare cada dia com a data do aniversário.",
+        "goal": "Avance um dia por vez. Neste exemplo, o crédito entra logo no início do dia do aniversário.",
         "init": [10],
         "bounds": [[10, 15]],
         "example": [["inc", 0, 1], ["inc", 0, 1], ["inc", 0, -1]],
@@ -1595,7 +1595,7 @@
       {
         "kind": "link",
         "q": "Associe cada título à sua regra de rendimento.",
-        "h": "Leia o combinado para o vencimento. Vender antes pode mudar o resultado.",
+        "h": "Leia o combinado de cada título. O que fica definido e o que pode variar?",
         "goal": "Agora resolva os três casos. Depois, explique sua escolha.",
         "init": [-1, -1, -1],
         "bounds": [[-1, 2], [-1, 2], [-1, 2]],
@@ -1662,7 +1662,7 @@
       {
         "kind": "date",
         "q": "As duas rendas começaram juntas. Quando termina o Educa+ e ainda há 15 anos de RendA+?",
-        "h": "O Educa+ paga por 5 anos e o RendA+ por 20. Conte a partir do início da renda.",
+        "h": "Lembre quanto tempo dura cada renda. Conte a partir do início dos pagamentos.",
         "goal": "Avance anos completos e compare o tempo que falta em cada plano.",
         "init": [0],
         "bounds": [[0, 20]],
@@ -1836,7 +1836,7 @@
       {
         "kind": "link",
         "q": "Separe os recibos e identifique a proteção.",
-        "h": "Neste exemplo, o RDC é da cooperativa e o RDB é do banco. O FGCoop protege depósitos elegíveis em cooperativas associadas, com limites.",
+        "h": "Neste exemplo, o RDC é da cooperativa e o RDB é do banco. Cada fundo garantidor tem regras próprias.",
         "goal": "Agora resolva os três casos. Depois, explique sua escolha.",
         "init": [-1, -1, -1],
         "bounds": [[-1, 2], [-1, 2], [-1, 2]],
@@ -1900,7 +1900,7 @@
       {
         "kind": "audit",
         "q": "Na mesma tela, marque os dois produtos que podem ter cobertura do FGC. Considere bancos associados e valores dentro dos limites.",
-        "h": "Procure os depósitos bancários elegíveis. O aplicativo é só o canal de venda.",
+        "h": "Leia o tipo de cada produto. Depois lembre o que o FGC pode cobrir.",
         "goal": "Toque para marcar. Toque novamente para rever uma escolha.",
         "init": [0, 0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1], [0, 1]],
@@ -1961,7 +1961,7 @@
       {
         "kind": "link",
         "q": "Encontre o fundo ligado a cada setor.",
-        "h": "FII e Fiagro são fundos. Suas cotas podem variar de preço e o rendimento não é garantido.",
+        "h": "FII e Fiagro são fundos de setores diferentes. O cotista tem uma parte do fundo.",
         "goal": "Agora resolva os três casos. Depois, explique sua escolha.",
         "init": [-1, -1, -1],
         "bounds": [[-1, 2], [-1, 2], [-1, 2]],
@@ -2028,7 +2028,7 @@
       {
         "kind": "link",
         "q": "Abra as fichas da bolsa e siga o que elas representam.",
-        "h": "O ETF busca acompanhar um índice. Um BDR é um certificado negociado no Brasil que representa um ativo do exterior.",
+        "h": "Para cada caso, separe o que é fundo, o que é certificado e o que é medida.",
         "goal": "Agora resolva os três casos. Depois, explique sua escolha.",
         "init": [-1, -1, -1],
         "bounds": [[-1, 2], [-1, 2], [-1, 2]],
@@ -2169,7 +2169,7 @@
       {
         "kind": "race",
         "q": "Duas contas começaram com R$ 100 e rendem 10% por rodada. Quando os saldos ficam diferentes pela primeira vez?",
-        "h": "Na primeira rodada, as bases são iguais. Na seguinte, só uma das contas inclui os juros na base.",
+        "h": "Avance uma rodada por vez e compare a base de cada conta.",
         "goal": "Avance uma rodada por vez. Compare a conta simples com a composta.",
         "init": [1],
         "bounds": [[1, 4]],
@@ -2262,7 +2262,7 @@
         "bounds": [[-1, 1]],
         "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 0]],
         "visual": { "day": 3, "start": [4, 3] },
-        "ask": "O outro plano rende mais, mas libera um dia depois do prazo. Ele serve?",
+        "ask": "O outro plano rende mais e libera o dinheiro no dia 4. Ele serve?",
         "proof": [
           "Sim. O rendimento antecipa a data.",
           "Sim. O dinheiro bloqueado já pode ser usado.",

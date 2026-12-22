@@ -148,7 +148,7 @@ def scene(key,band):
     elif key in ['juros-simples','juros-compostos']:
         if young or band=='construtor':
             for i,label in enumerate(['Começo','Rodada 1','Rodada 2']):s+=text(280+i*270,95,label,29)
-            rows=[('Simples',[10,11,12])] if key=='juros-simples' else [('Somar 2',[2,4,6]),('Dobrar',[2,4,8])] if band=='explorador' else [('Simples',[100,110,120]),('Composto',[100,110,121])]
+            rows=[('Simples',[10,11,12])] if key=='juros-simples' else [('Somar 2',[2,4,6]),('Dobrar',[2,4,8])] if band=='explorador' else [('Simples',[200,220,240]),('Composto',[200,220,242])]
             for row,(label,values) in enumerate(rows):
                 y=145+row*210;s+=text(88,y+90,label,28)
                 for i,n in enumerate(values):
@@ -156,7 +156,7 @@ def scene(key,band):
                     if band=='explorador' and key=='juros-compostos':s+=counted(f'growth-{row}-{i}',cx-60,y+40,n,4,12)+text(cx,y+143,str(n),27)
                     else:s+=text(cx,y+103,str(n),53,color='#0B7A54' if row else '#1B5CF3')
                     if i<2:s+=arrow(cx+116,y+80,37)
-            s+=text(480,580,'Acréscimo de uma ficha a cada rodada' if key=='juros-simples' else 'Modelo de brincadeira: regras para comparar.' if band=='explorador' else 'Modelo hipotético: 100 fichas • 10% por rodada',26)
+            s+=text(480,580,'Acréscimo de uma ficha a cada rodada' if key=='juros-simples' else 'Modelo de brincadeira: regras para comparar.' if band=='explorador' else 'Modelo hipotético: 200 fichas • 10% por rodada',26)
         else:
             s+=graph(110,125,720,280)
             for i in range(4):s+=text(110+i*240,455,str(i),25)
@@ -216,7 +216,8 @@ def captions(key,profile,part):
     if band=='explorador' and key=='juros-compostos':
         return dict(main='Duas trilhas começam com 2 fichas cada uma.',example='Em cima, entram sempre 2: 2, 4, 6. Embaixo, o grupo dobra, como uma bola de neve: 2, 4, 8. As regras servem para comparar o que entra.',question='Em qual trilha a quantidade que entra também mudou?',adult='Modelo com poucas peças, sem exigir porcentagem ou fórmula. As regras de brincadeira não descrevem rendimentos reais.',maxWords=85)
     if band=='construtor' and key=='juros-compostos':
-        return dict(main='Neste exemplo da apostila, comparamos 100 fichas e uma taxa hipotética de 10% por rodada, sem novos depósitos.',example='Nos dois casos, a primeira rodada termina em 110. Depois, são 120 no simples e 121 no composto. Observe a base de cada acréscimo.',question='Qual foi a base do segundo acréscimo em cada regra?',adult='Exibir um período de cada vez; distinguir os dados deste modelo do exemplo inicial de dez fichas no vídeo.',maxWords=130)
+        # Números diferentes dos do vídeo e do Faça você (100, 110, 120 e 121), para a apostila não dar a resposta.
+        return dict(main='Neste exemplo da apostila, comparamos 200 fichas e uma taxa hipotética de 10% por rodada, sem novos depósitos.',example='Nos dois casos, a primeira rodada termina em 220. Depois, são 240 no simples e 242 no composto, como uma bola de neve. Observe a base de cada acréscimo.',question='Qual foi a base do segundo acréscimo em cada regra?',adult='Exibir um período de cada vez; este modelo usa outros números, diferentes dos do vídeo e da atividade.',maxWords=130)
     # Frases completas curtas preservam relações; o vídeo contém a explicação integral.
     sentence=lambda s: __import__('re').split(r'(?<=[.!?])\s+',s)[0]
     if band=='explorador':

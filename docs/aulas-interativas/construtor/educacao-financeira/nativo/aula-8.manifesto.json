@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Guardar, investir e ter um objetivo\n\nDistinguir aportes, rendimento e risco e relacionar objetivo, prazo e recurso disponível.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a08-p01"
+      "plannedVideo": "Título: De onde veio o aumento?\n\nSeparar o saldo de hoje das previsões, reconhecer o aporte como origem do aumento e distinguir aporte de rendimento.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a08-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Risco, retorno, prazo e liquidez\n\nDistinguir riscos de crédito, mercado e liquidez e comparar opções segundo uma finalidade.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a08-p02"
+      "plannedVideo": "Título: Dá para usar a tempo?\n\nReconhecer a liquidez como a possibilidade de usar o dinheiro na hora em que ele é necessário e comparar duas opções pela data da necessidade.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a08-p02"
     },
     {
       "key": "faca-voce",
@@ -112,8 +112,8 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Guardar, investir e ter um objetivo",
-      "objective": "Distinguir aportes, rendimento e risco e relacionar objetivo, prazo e recurso disponível.",
+      "title": "De onde veio o aumento?",
+      "objective": "Separar o saldo de hoje das previsões, reconhecer o aporte como origem do aumento e distinguir aporte de rendimento.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -126,8 +126,8 @@
     },
     {
       "key": "parte-2",
-      "title": "Risco, retorno, prazo e liquidez",
-      "objective": "Distinguir riscos de crédito, mercado e liquidez e comparar opções segundo uma finalidade.",
+      "title": "Dá para usar a tempo?",
+      "objective": "Reconhecer a liquidez como a possibilidade de usar o dinheiro na hora em que ele é necessário e comparar duas opções pela data da necessidade.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

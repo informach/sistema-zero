@@ -1,39 +1,39 @@
-# Emissores e proteções
+# Quem deve e quem protege
 
 Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
 
 ## Parte 1. Quem recebe o empréstimo?
 
-**Objetivo:** Distinguir títulos de bancos, cooperativas e empresas e separar dívida de participação societária.
+**Objetivo:** Seguir o dinheiro até quem assumiu a dívida no CDB, no RDC e na debênture e separar a dívida da ação, que é participação na empresa.
 
 **Clipe:** `olitef-construtor-fundamentos-a11-p01`
 
-**Na tela:** No "Para entender um papel de dívida, siga o dinheiro até quem assumiu o compromisso de devolver", mostrar cada sigla junto ao respectivo emissor. Deixar o RDB identificado como recibo de depósito bancário. No "Uma empresa pode tomar recursos emprestados por meio de uma debênture", contrapor o contrato de dívida a uma parte da empresa e deixar a seta de devolução apenas no contrato. No "A LCI se relaciona ao crédito imobiliário e a LCA ao crédito para o agronegócio", usar ícones de casa e lavoura como referência de setor. Destacar o emissor e evitar mostrar a compra de uma propriedade.
+**Na tela:** No "quem ficou com o dinheiro e prometeu devolver?", três cartões na mesa, com selo de exemplo, e uma seta que espera. No "Num CDB, a pessoa empresta para um banco", a seta sai do cartão CDB até um prédio de banco sem logotipo. No "Num RDC, empresta para uma cooperativa de crédito", outra seta sai do cartão RDC até uma casa com várias pessoas lado a lado, a cooperativa. No "um papel chamado debênture", a terceira seta sai do cartão debênture até a fábrica de bicicletas. No "quem empresta é credor", as três setas ganham uma seta tracejada de volta. No "Já a ação é diferente", um quarto cartão, ação, aparece sem seta. No "como uma fatia de pizza", meme vetorial de dois segundos: uma pizza com o desenho da fábrica, e uma fatia sai. No "Quem tem uma ação é sócio", a fatia vai para o cartão ação. No "o papel dela muda como?", o cartão debênture e o cartão ação lado a lado, sem seta entre eles; pausa final de quatro segundos.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Para entender um papel de dívida, siga o dinheiro até quem assumiu o compromisso de devolver. Num CDB, a pessoa empresta ao banco. Num RDC, o depósito é feito numa cooperativa de crédito. Você pode usar a legenda.
+[upbeat, welcoming voice] Quando alguém aplica dinheiro num papel de dívida, vale uma pergunta: quem ficou com o dinheiro e prometeu devolver? É só seguir a seta. Num CDB, a pessoa empresta para um banco. Num RDC, empresta para uma cooperativa de crédito, que funciona como um banco dos próprios associados.
 
-[engaging, conversational voice] Uma empresa pode tomar recursos emprestados por meio de uma debênture. Quem empresta é credor. Uma ação indica participação na empresa. Nesse caso, o dono da ação é sócio. Que diferença isso faz na hora de falar em devolução?
+[engaging, energetic, conversational voice] Uma empresa também pode pegar dinheiro emprestado, com um papel chamado debênture, como a fábrica de bicicletas da cidade. Em todos esses casos, quem empresta é credor: tem o direito de receber de volta, com juros. Já a ação é diferente. Ela não é um empréstimo, é um pedacinho da empresa, como uma fatia de pizza. Quem tem uma ação é sócio, um dos donos.
 
-[engaging, conversational voice] A LCI se relaciona ao crédito imobiliário e a LCA ao crédito para o agronegócio. São títulos emitidos por instituições financeiras. O setor ajuda a entender a finalidade, mas ainda precisamos identificar quem emitiu o papel.
+[thoughtful] Agora pense na fábrica de bicicletas. Se uma pessoa trocar a debênture dela por uma ação da mesma fábrica, o papel dela muda como?
 ```
 
-## Parte 2. Proteção tem cobertura e limite
+## Parte 2. Um escudo com limite
 
-**Objetivo:** Reconhecer o papel e os limites de garantias sem concluir risco zero.
+**Objetivo:** Reconhecer o FGC como uma proteção com regras e limite, que não cobre todo produto, e conferir que o limite vale por pessoa em cada grupo de bancos.
 
 **Clipe:** `olitef-construtor-fundamentos-a11-p02`
 
-**Na tela:** No "Uma pessoa tem dois depósitos elegíveis no mesmo conglomerado financeiro", abrir os dois registros abaixo de um mesmo cabeçalho de grupo. Identificar os valores como exemplos pequenos, sem indicar o limite legal. No "Nesse caso, somamos os valores cobertos da mesma pessoa no grupo", selecionar os dois recibos do grupo. Deixar o produto sem cobertura e o outro conglomerado em áreas diferentes. No "O Fundo Garantidor de Créditos tem condições e limites", manter a lista de verificação disponível. Mostrar que trocar o nome do produto não cria um novo limite no mesmo grupo.
+**Na tela:** No "Lembra do CDB", o cartão CDB com a seta de volta tracejada do banco. No "E se o banco quebrar e não conseguir devolver?", a seta de volta se apaga. No "existe uma proteção chamada FGC", um escudo com as letras FGC cobre o cartão CDB. No "até um limite", o escudo ganha uma marca de altura, como uma régua. No "Só que o escudo tem regras escritas", uma folha de regras com três ícones em linha (produto, pessoa e limite), sem texto miúdo. No "a ação, por exemplo, fica de fora", o cartão ação aparece ao lado, fora do escudo. No "Um grupo é como uma família de bancos com o mesmo dono", três prédios de banco com toldos de cores diferentes, ligados por uma faixa com o mesmo desenho. No "Imagine um escudo que cobre até dez fichas", doze fichas atrás de um escudo da altura de dez; duas ficam acima da borda. No "ou os dois contam juntos?", dois cartões, CDB e RDB, dentro da faixa do mesmo grupo, e o escudo parado acima, sem cobrir nenhum; pausa final de quatro segundos.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Uma pessoa tem dois depósitos elegíveis no mesmo conglomerado financeiro. Um CDB de cento e vinte reais e um RDB de oitenta reais. Para verificar o limite ordinário do FGC, você usaria dois limites separados?
+[curious] Lembra do CDB, em que a pessoa empresta para o banco? E se o banco quebrar e não conseguir devolver? Para alguns produtos, como o CDB, existe uma proteção chamada FGC. Ela funciona como um escudo: se o banco não pagar, o FGC devolve o dinheiro, até um limite.
 
-[engaging, conversational voice] Nesse caso, somamos os valores cobertos da mesma pessoa no grupo. São duzentos reais para comparar com o limite aplicável. Uma ação não entra nessa conta. Um depósito em outro grupo precisa de uma conferência separada.
+[engaging, energetic, conversational voice] Só que o escudo tem regras escritas. Ele não cobre tudo: a ação, por exemplo, fica de fora, porque ação não é empréstimo. E o limite vale por pessoa, em cada grupo de bancos. Um grupo é como uma família de bancos com o mesmo dono. Imagine um escudo que cobre até dez fichas: se alguém perder doze, duas ficam de fora.
 
-[engaging, conversational voice] O Fundo Garantidor de Créditos tem condições e limites. Ações, fundos de investimento e debêntures ficam fora dessa garantia. Nas cooperativas, o FGCoop tem regras próprias. Antes de confiar em uma proteção, confira a instituição e o produto.
+[thoughtful] Agora a avó de Debinha tem dois depósitos com nomes diferentes, um CDB e um RDB, num mesmo grupo de bancos. Para conferir o limite do escudo, cada depósito ganha um escudo só dele, ou os dois contam juntos?
 ```

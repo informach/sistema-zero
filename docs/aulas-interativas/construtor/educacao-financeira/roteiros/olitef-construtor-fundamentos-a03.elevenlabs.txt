@@ -1,13 +1,13 @@
-[curious] Uma caixa com dois tubos de tinta custa doze reais. Outra traz três por quinze. Se os tubos forem iguais, qual sai mais barato por unidade? Dividindo o preço pela quantidade, encontramos seis reais e cinco reais por tubo.
+[curious] Dedé precisa de uma caixa de tintas para a feira e achou a mesma caixa em duas lojas pela internet. Na loja A, ela custa quarenta reais. Na loja B, quarenta e quatro. Olhando só as etiquetas, qual parece mais barata?
 
-[engaging, conversational voice] A caixa maior custa mais no total. Se só precisamos de dois tubos, vale gastar mais três reais? A quantidade necessária também entra na decisão.
+[engaging, energetic, conversational voice] Parece ser a A, mas tem uma letrinha embaixo do preço: a loja A cobra mais seis reais de frete, que é o preço da entrega, e a loja B já entrega sem cobrar a mais. Então, para comparar de verdade, a gente junta tudo o que vai sair do caixa. Quarenta mais seis dão quarenta e seis. Com tudo junto, a loja B sai dois reais mais barata, e é essa conta que explica a escolha.
 
-[engaging, conversational voice] Agora compare duas caixas iguais com entrega. A primeira custa quarenta reais mais seis de frete. A segunda custa quarenta e quatro com entrega incluída. Qual vence por dois reais? Quanto o frete da primeira teria de cair para empatar?
+[thoughtful] Repare que a menor etiqueta nem sempre é o menor total. E se, amanhã, a loja A baixar o frete, o que pode mudar nessa comparação?
 
 [long pause]
 
-[curious] A próxima meta da turma custa noventa e cinco reais. Já temos vinte guardados. Antes de contar semanas, vamos descobrir o que falta. De vinte até noventa e cinco há uma diferença de setenta e cinco reais.
+[upbeat, welcoming voice] Debinha quer um jogo de tabuleiro que custa quarenta reais, e ela já tem dez guardados no cofrinho. Antes de contar semanas, vale descobrir quanto falta. De dez até quarenta, faltam trinta reais.
 
-[engaging, conversational voice] O grupo planeja acrescentar quinze reais por semana. Cada depósito é um aporte. Acompanhe o saldo depois de cada um. Trinta e cinco, cinquenta, sessenta e cinco, oitenta e noventa e cinco. Chegamos em cinco semanas.
+[confident, clear, unhurried voice] O plano dela é guardar dez reais por semana. Cada depósito que faz parte do plano tem um nome: aporte. Então, acompanhe o cofrinho depois de cada aporte: vinte na primeira semana, trinta na segunda e quarenta na terceira. Em três semanas, o jogo cabe. Neste plano o preço não muda e o cofrinho não rende nada: tudo o que cresce vem dos aportes.
 
-[engaging, conversational voice] Neste plano o preço fica igual e não há rendimento. Se em uma semana entrarem só dez reais, que parte do plano muda? Compare o depósito feito com o previsto e marque a diferença no desenho.
+[curious] Agora a turma tem uma meta maior, de noventa e cinco reais. Já tem vinte guardados e planeja aportes de quinze por semana. Em que semana a turma chega lá?

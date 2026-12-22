@@ -4,36 +4,36 @@ Fonte de produção. Depois dos dois vídeos, a criança participa da seção Fa
 
 ## Parte 1. O que importa nesta escolha?
 
-**Objetivo:** Comparar necessidades, desejos, contexto e influência da publicidade sem moralizar o consumo.
+**Objetivo:** Separar o que já se tem, o que faz falta e o que só cria pressa numa escolha de compra, e rever o plano quando a situação muda.
 
 **Clipe:** `olitef-construtor-fundamentos-a02-p01`
 
-**Na tela:** No "Falta uma hora para acabar a promoção de lápis", colocar lado a lado o aviso da loja e a lista do projeto. Pausar. No "O anúncio tenta acelerar a escolha", riscar lápis da lista de faltas e destacar a cartolina. Deixar a verba visível. No "A escola acaba de doar uma cartolina", levar a doação ao painel da feira. Mudar o estado do material sem reduzir o dinheiro disponível.
+**Na tela:** No "A exposição da turma é amanhã", Dedé na calçada, com a mochila nas costas, diante da vitrine da papelaria. No "um cartaz pisca", o cartaz com um relógio de contagem pisca uma única vez. No "a turma já tem lápis para todo mundo", um balão de pensamento com a caixa de lápis cheia. No "O que ainda falta mesmo é uma cartolina", no mesmo balão, o lugar da cartolina vazio e pulsando. No "o que tem pressa de verdade aqui", pausa de três segundos com o cartaz e o balão parados. No "vale separar três coisas", três colunas desenhadas com um ícone em cada, sem palavras: caixa cheia, lugar vazio e relógio. No "Os lápis já estão na caixa", os lápis, a cartolina e o relógio vão, um por vez, para a sua coluna. No "Querer aproveitar uma promoção é natural", Helena sorri, de volta ao quadro. No "a escola doou uma cartolina", uma cartolina chega à mesa da turma; a verba continua à vista, do mesmo tamanho. No "o que você faria primeiro?", pausa final de quatro segundos com a cartolina e a verba paradas.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Falta uma hora para acabar a promoção de lápis. A turma já tem lápis para todos, mas ainda precisa de uma cartolina para montar a exposição. O que tem prazo aqui, a tarefa ou o anúncio?
+[upbeat, welcoming voice] A exposição da turma é amanhã, e Dedé passa na frente da papelaria. Na vitrine, um cartaz pisca: promoção de lápis, só até o fim da hora! Só que a turma já tem lápis para todo mundo. O que ainda falta mesmo é uma cartolina para montar o painel. Então, o que tem pressa de verdade aqui: a exposição ou a promoção?
 
-[engaging, conversational voice] O anúncio tenta acelerar a escolha. Vamos verificar o que já temos, o que falta e quanto podemos gastar. Um desconto pode ajudar quando o produto atende ao plano. Também podemos escolher esperar.
+[engaging, energetic, conversational voice] A pressa é do anúncio. O relógio piscando existe para a gente decidir rápido, antes de pensar. Por isso, vale separar três coisas: o que a turma já tem, o que faz falta hoje e o que só está criando pressa. Os lápis já estão na caixa, a cartolina faz falta, e o relógio é só pressão. Querer aproveitar uma promoção é natural, e ela até ajuda quando o produto já estava no plano.
 
-[engaging, conversational voice] A escola acaba de doar uma cartolina. O que você mudaria na lista? A necessidade foi atendida de outro jeito. Podemos consultar a turma antes de destinar a sobra a uma nova compra.
+[curious] Agora imagine que, à tarde, a escola doou uma cartolina para a turma. Antes de gastar o dinheiro que estava separado para ela, o que você faria primeiro?
 ```
 
 ## Parte 2. Entradas, saídas e saldo
 
-**Objetivo:** Organizar receitas e despesas do mesmo período e calcular ou representar o saldo.
+**Objetivo:** Organizar o que entrou e o que saiu num período, calcular o saldo e deixar no plano o que ainda não foi pago.
 
 **Clipe:** `olitef-construtor-fundamentos-a02-p02`
 
-**Na tela:** No "A caixa da feira recebeu oitenta reais nesta semana", mostrar a entrada e os três registros em ordem de data. Marcar o limite da semana. No "Vamos separar as despesas pagas das previstas", mover somente as duas despesas pagas ao extrato. Conferir a soma dos gastos com a sobra. No "Chegou uma correção no recibo do transporte", reduzir o transporte de vinte e quatro para vinte. Pausar e atualizar o saldo para vinte e oito com as duas versões lado a lado.
+**Na tela:** No "Debinha cuida do dinheiro do lanche", Debinha à mesa de casa com uma carteira e uma folha. No "ganhou vinte reais da avó", duas notas de dez entram na coluna da seta que entra. No "gastou seis no suco", seis reais passam para a coluna da seta que sai, com um copo de suco desenhado ao lado. No "cinco no sanduíche", mais cinco reais vão para a mesma coluna, separados por um pequeno espaço. No "Seis mais cinco dão onze reais de saídas", as saídas se juntam e o número 11 aparece embaixo da coluna. No "ficam nove", contorno no que ficou na carteira e o número 9. No "Ele já entra na coluna do que saiu?", o bilhete do passeio aparece fora das colunas; pausa de três segundos. No "Ele fica anotado no plano", o bilhete vai para um quadrinho de plano, ao lado da folha. No "Agora olhe o caixa da feira da turma", uma folha nova com a entrada de oitenta e três cartões sem valor: materiais, transporte e lanche da semana que vem. No "Quais dessas despesas entram no saldo desta semana", pausa final de quatro segundos com os três cartões fora das colunas.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] A caixa da feira recebeu oitenta reais nesta semana. Foram pagos trinta e dois em materiais e vinte e quatro em transporte. O lanche da próxima semana já aparece no planejamento. Ele entra nas despesas de hoje?
+[upbeat, welcoming voice] Debinha cuida do dinheiro do lanche dela durante a semana. Na segunda, ganhou vinte reais da avó. Na terça, gastou seis no suco, e na quarta, cinco no sanduíche. Para não se perder, ela anota tudo numa folha com duas colunas: o que entrou de um lado e o que saiu do outro.
 
-[engaging, conversational voice] Vamos separar as despesas pagas das previstas. Trinta e dois mais vinte e quatro dão cinquenta e seis. Dos oitenta, ficam vinte e quatro reais. Esse saldo ajuda a planejar o lanche.
+[engaging, energetic, conversational voice] Seis mais cinco dão onze reais de saídas. Tirando onze dos vinte que entraram, ficam nove, e esse é o saldo da semana. Só que no sábado tem um passeio que vai custar quatro reais. Ele já entra na coluna do que saiu? Ainda não, porque ainda não foi pago. Ele fica anotado no plano, mas não sai do saldo de hoje.
 
-[engaging, conversational voice] Chegou uma correção no recibo do transporte. O grupo vai receber quatro reais de volta. O saldo deve aumentar ou diminuir? Antes de trocar a etiqueta, explique sua previsão usando o recibo.
+[curious] Agora olhe o caixa da feira da turma nesta semana: entraram oitenta reais, foram pagos os materiais e o transporte, e o lanche da semana que vem já aparece no plano. Quais dessas despesas entram no saldo desta semana, e quais ficam só no plano?
 ```
