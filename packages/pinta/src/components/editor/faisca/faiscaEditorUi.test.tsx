@@ -261,12 +261,17 @@ describe('formas, peças e o Mexer', () => {
   test('Linha mostra a prévia na cor e grossura escolhidas e guarda o desenho ao soltar', async () => {
     const persistence = await abrir()
     fireEvent.click(screen.getByRole('button', { name: COPY.faisca.thick }))
-    fireEvent.click(screen.getByRole('button', { name: COPY.faisca.color.vermelho }))
     fireEvent.click(instrumento(COPY.faisca.tool.formas))
-    const linha = within(screen.getByRole('group', { name: COPY.faisca.shapes })).getByRole(
-      'button',
-      { name: COPY.tools.line },
-    )
+    const formas = within(screen.getByRole('group', { name: COPY.faisca.shapes }))
+    const linha = formas.getByRole('button', { name: COPY.tools.line })
+    const bola = formas.getByRole('button', { name: COPY.faisca.shape.bola })
+    const corDoIcone = (botao: HTMLElement) =>
+      botao.querySelector('[stroke]')?.getAttribute('stroke')
+    expect(corDoIcone(linha)).toBe('#1B5CF3')
+    expect(corDoIcone(linha)).toBe(corDoIcone(bola))
+
+    fireEvent.click(screen.getByRole('button', { name: COPY.faisca.color.vermelho }))
+    expect(corDoIcone(linha)).toBe(corDoIcone(bola))
     fireEvent.click(linha)
     expect(linha.getAttribute('aria-pressed')).toBe('true')
     expect(fala()).toBe(COPY.explorador.fala.linha)
