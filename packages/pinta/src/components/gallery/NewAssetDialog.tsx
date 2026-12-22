@@ -28,6 +28,7 @@ import {
 } from '../../core/project'
 import { paintBitmap } from '../../pixel/render'
 import type { NewAssetInput } from '../../state/galleryStore'
+import { uniqueName } from '../../state/importPlan'
 import { REGION_WORLD_START } from '../../tiles/regionMap'
 import { VectorFrameSvg } from '../../vector/VectorFrameSvg'
 import { Button } from '../ui/Button'
@@ -42,16 +43,6 @@ import {
   seedCustomValues,
 } from './customSize'
 import { TemplatePicker } from './TemplatePicker'
-
-/** Primeiro nome livre por sufixo (`heroi` → `heroi-2`) para o passo de nome. */
-function firstFreeName(base: string, taken: ReadonlySet<string>): string {
-  if (!taken.has(base)) return base
-  for (let n = 2; n <= taken.size + 1; n += 1) {
-    const candidate = `${base}-${n}`
-    if (!taken.has(candidate)) return candidate
-  }
-  return base
-}
 
 const TILEMAP_SIZES = [
   { cols: 12, rows: 9 },
@@ -323,11 +314,14 @@ export function NewAssetDialog({
    * Cria o "Mundo gigante" (mapa por regiões). Ausente = o armazenamento não guarda esse formato
    * (aula, persistência antiga) e o cartão não aparece.
    */
-  onCreateRegionMap?: (input: {
-    name: string
-    tilesetId: string
-    projection?: 'isometric' | 'hexagonal'
-  }) => void
+  onCreateRegionMap?: (
+    input: {
+      name: string
+      tilesetId: string
+      projection?: 'isometric' | 'hexagonal'
+    },
+    autoName: boolean,
+  ) => void
   nativeWriterVersion?: number
   /**
    * Só os modelos prontos (o bloco "Começar de um modelo" da Faísca, 12/12/2026): a janela abre
@@ -349,7 +343,7 @@ export function NewAssetDialog({
   const [editedName, setName] = useState<string | null>(null)
   const suggestedBase =
     editedName === null && suggestName && kind ? ROLE_NAME_BASE[assetRole(kind)] : null
-  const name = editedName ?? (suggestedBase ? firstFreeName(suggestedBase, takenNames) : '')
+  const name = editedName ?? (suggestedBase ? uniqueName(suggestedBase, takenNames) : '')
 
   // Tamanho personalizado: `sizeKey` fica na sentinela 'custom' e a chave REAL
   // ("300x200"/"96"/"50x40") é derivada dos campos — inválida ⇒ null ⇒ o
@@ -500,7 +494,7 @@ export function NewAssetDialog({
           style={templateStyle}
           onPick={(template) => {
             setTemplateId(template.id)
-            setName(firstFreeName(template.suggestedName, takenNames))
+            setName(uniqueName(template.suggestedName, takenNames))
             setStep('name')
           }}
           onBack={() => (onlyTemplates ? close() : setStep('style'))}
@@ -738,13 +732,16 @@ export function NewAssetDialog({
               [REGION_WORLD_KEY, 'isometric', 'hexagonal'].includes(sizeKey) &&
               onCreateRegionMap
             )
-              onCreateRegionMap({
-                name: normalized,
-                tilesetId,
-                ...(sizeKey === 'isometric' || sizeKey === 'hexagonal'
-                  ? { projection: sizeKey }
-                  : {}),
-              })
+              onCreateRegionMap(
+                {
+                  name: suggestedBase ?? normalized,
+                  tilesetId,
+                  ...(sizeKey === 'isometric' || sizeKey === 'hexagonal'
+                    ? { projection: sizeKey }
+                    : {}),
+                },
+                suggestedBase !== null,
+              )
             else if (kind && effectiveSizeKey)
               onCreate(
                 buildInput(kind, effectiveSizeKey, suggestedBase ?? normalized, tilesetId),
