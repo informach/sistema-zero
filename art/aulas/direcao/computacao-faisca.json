@@ -338,7 +338,7 @@
       "clipe": "computacao-faisca-a01-p02",
       "aula": 1,
       "titulo": "Quando escurece",
-      "duracaoEstimadaS": 56,
+      "duracaoEstimadaS": 63,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "cenario": "ceu-noturno-cordao",
       "objetos": [
@@ -353,6 +353,11 @@
         "abelha"
       ],
       "planos": [
+        {
+          "ancora": "Olha o cordão da Debinha",
+          "plano": "conjunto",
+          "transicao": "continuidade"
+        },
         {
           "ancora": "E quando escurece?",
           "plano": "conjunto",
@@ -393,10 +398,22 @@
       ],
       "eventos": [
         {
+          "ancora": "Olha o cordão da Debinha",
+          "alvo": "cordao-jardim",
+          "mecanismo": "aparecer",
+          "detalhe": "Os dois pares ficam visíveis, com um arco embaixo de cada par."
+        },
+        {
+          "ancora": "Olha o cordão da Debinha",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
           "ancora": "E quando escurece?",
           "alvo": "ceu",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Fusão de 1 s: o céu do jardim escurece, aparecem lua e estrelas no fundo. O Zappy, vaga-lume, aparece aceso no canto de baixo, longe do cordão, e fica ali até o fim."
+          "detalhe": "Durante a fala de Helena, mostrar os dois pares de flor e abelha no cordão. Na pergunta, em uma fusão de 1 s, o céu do jardim escurece, aparecem lua e estrelas no fundo. O Zappy, vaga-lume, aparece aceso no canto de baixo, longe do cordão, e fica ali até o fim."
         },
         {
           "ancora": "E quando escurece?",
@@ -687,7 +704,7 @@
       "clipe": "computacao-faisca-a02-p02",
       "aula": 2,
       "titulo": "A regra mudou",
-      "duracaoEstimadaS": 60,
+      "duracaoEstimadaS": 62,
       "elenco": ["helena", "zappy"],
       "cenario": "jardim-casinhas-alto-e-chao",
       "objetos": [
@@ -702,7 +719,7 @@
       ],
       "planos": [
         {
-          "ancora": "E se a gente mudar a pergunta?",
+          "ancora": "A gente separou as plantas de um lado",
           "plano": "medio-da-professora",
           "transicao": "continuidade"
         },
@@ -764,14 +781,14 @@
       ],
       "eventos": [
         {
-          "ancora": "E se a gente mudar a pergunta?",
+          "ancora": "A gente separou as plantas de um lado",
           "alvo": "casinhas-antigas",
           "mecanismo": "mover",
           "detalhe": "As casinhas de plantas e bichos deslizam para fora; o jardim fica limpo.",
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "E se a gente mudar a pergunta?",
+          "ancora": "A gente separou as plantas de um lado",
           "alvo": "helena",
           "pose": "pensar",
           "expressao": "curiosa"
@@ -1166,7 +1183,7 @@
       "clipe": "computacao-faisca-a03-p02",
       "aula": 3,
       "titulo": "Um copo de suco",
-      "duracaoEstimadaS": 47,
+      "duracaoEstimadaS": 53,
       "elenco": ["helena", "dede-crianca"],
       "cenario": "cozinha-bancada",
       "objetos": ["copo-de-suco", "bigode-de-suco", "laranja-inteira", "espremedor", "bancada"],
@@ -1538,7 +1555,7 @@
       "clipe": "computacao-faisca-a04-p02",
       "aula": 4,
       "titulo": "A flor mais distante",
-      "duracaoEstimadaS": 56,
+      "duracaoEstimadaS": 59,
       "elenco": ["helena", "zappy"],
       "cenario": "jardim-tabuleiro-superior",
       "objetos": [
@@ -1552,7 +1569,7 @@
       ],
       "planos": [
         {
-          "ancora": "A borboleta também quer uma flor,",
+          "ancora": "A borboleta quer chegar até uma flor,",
           "plano": "superior",
           "alvo": "tabuleiro",
           "transicao": "corte"
@@ -1601,13 +1618,13 @@
       ],
       "eventos": [
         {
-          "ancora": "A borboleta também quer uma flor,",
+          "ancora": "A borboleta quer chegar até uma flor,",
           "alvo": "tabuleiro",
           "mecanismo": "aparecer",
           "detalhe": "Tabuleiro espelhado: borboleta embaixo à direita, flor em cima à esquerda."
         },
         {
-          "ancora": "A borboleta também quer uma flor,",
+          "ancora": "A borboleta quer chegar até uma flor,",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
@@ -1942,7 +1959,7 @@
       "clipe": "computacao-faisca-a05-p02",
       "aula": 5,
       "titulo": "Outro lugar para a pedra",
-      "duracaoEstimadaS": 52,
+      "duracaoEstimadaS": 57,
       "elenco": ["helena"],
       "cenario": "jardim-tabuleiro-superior",
       "objetos": [
@@ -1957,7 +1974,7 @@
       ],
       "planos": [
         {
-          "ancora": "A borboleta também tem um plano,",
+          "ancora": "A borboleta fez um plano para chegar à flor,",
           "plano": "superior",
           "alvo": "tabuleiro",
           "transicao": "corte"
@@ -1998,13 +2015,13 @@
       ],
       "eventos": [
         {
-          "ancora": "A borboleta também tem um plano,",
+          "ancora": "A borboleta fez um plano para chegar à flor,",
           "alvo": "tabuleiro",
           "mecanismo": "aparecer",
           "detalhe": "Tabuleiro da borboleta com a fila de três setas embaixo: para cima, para o outro lado, para o outro lado."
         },
         {
-          "ancora": "A borboleta também tem um plano,",
+          "ancora": "A borboleta fez um plano para chegar à flor,",
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "curiosa"
@@ -2376,7 +2393,7 @@
       "clipe": "computacao-faisca-a06-p02",
       "aula": 6,
       "titulo": "Piquenique no jardim",
-      "duracaoEstimadaS": 61,
+      "duracaoEstimadaS": 70,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "cenario": "jardim-piquenique",
       "objetos": [
@@ -2821,7 +2838,7 @@
       "clipe": "computacao-faisca-a07-p02",
       "aula": 7,
       "titulo": "A caixinha de música",
-      "duracaoEstimadaS": 58,
+      "duracaoEstimadaS": 65,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "cenario": "sala-caixinha-de-musica",
       "objetos": [
@@ -3233,7 +3250,7 @@
       "clipe": "computacao-faisca-a08-p02",
       "aula": 8,
       "titulo": "Uma marca para a caixa",
-      "duracaoEstimadaS": 54,
+      "duracaoEstimadaS": 62,
       "elenco": ["helena", "dede-crianca"],
       "cenario": "corredor-da-escola",
       "objetos": [
@@ -3598,7 +3615,7 @@
       "clipe": "computacao-faisca-a09-p02",
       "aula": 9,
       "titulo": "Hora de pedir ajuda",
-      "duracaoEstimadaS": 64,
+      "duracaoEstimadaS": 72,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "sala-com-janela",
       "objetos": ["tablet", "aviso-desenhado-camera", "folha-desenho-debinha", "janela", "mesa"],

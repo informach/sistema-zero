@@ -33,21 +33,22 @@ Duração estimada: 52 s (pela fala, com 6 s de pausas) · Elenco: Helena, Debin
 **Acervo usado:** elenco `helena`, `debinha-crianca`, `dede-crianca`, `zappy`; cenário `barraca-suco`; objetos `ficha`, `copo-suco`, `calendario-sois`, `meme-laco-presente`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-faisca-fundamentos-a05-p02 · Quem recebeu o empréstimo?
-Duração estimada: 55 s (pela fala, com 8 s de pausas) · Elenco: Helena, Debinha criança · Cenário: praça com o prédio do governo e o parquinho
+Duração estimada: 58 s (pela fala, com 8 s de pausas) · Elenco: Helena, Debinha criança · Cenário: praça com o prédio do governo e o parquinho
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Lembra da caixa de guardar?” | médio | Helena ao lado da caixa da aula anterior, parada num canto. | Helena `apontar-d` para a caixa | caixa | retomar |
-| 2 | “A caixa só guarda” | detalhe | A caixa parada; nenhuma ação acontece. | Helena `repouso` | caixa | contraste |
-| 3 | “Emprestar é diferente” | comparação | Miniatura da cena anterior ao lado da caixa: Dedé e Debinha de mãos dadas no combinado. | Helena `apresentar` | caixa | lembrar o combinado |
-| 4 | “Agora olha este prédio” | conjunto | Corte para a praça: prédio do governo com escadaria e colunas, uma escola e uma rua ao fundo e o parquinho com o escorregador quebrado ao lado. | Helena `apontar-d` para o prédio | praça | situar |
-| 5 | “O governo quer consertar o parquinho da praça” | detalhe | O escorregador quebrado em detalhe, com cones de obra. | Helena sai do quadro | prédio | motivo |
-| 6 | “Eu empresto duas fichas!” | conjunto | Debinha fala, com duas fichas na mão; uma seta é desenhada da mão dela até a porta do prédio. | Debinha fala e mostra as fichas | prédio | emprestar |
-| 7 | “Siga a seta com o dedo” | conjunto | As duas fichas percorrem a seta devagar até a porta do prédio. | Debinha acompanha com o olhar | resto da cena | trajeto |
-| 8 | “Onde as fichas chegaram?” | conjunto | Imagem parada. **Pausa de 3 s.** | Helena volta, `escuta` | tudo | participação: apontar |
-| 9 | “quem recebeu as fichas emprestadas” | comparação | A caixa à esquerda e o prédio à direita, lado a lado; a seta à vista e as fichas paradas na porta do prédio. **Pausa de 2 s.** | Helena `pensar` e depois `escuta` | tudo | participação: escolher |
-| 10 | “E quem combinou devolver?” | comparação | Nada muda e nenhum símbolo de combinado aparece. **Pausa de 3 s.** | Helena `escuta` | tudo | participação: escolher |
-| 11 | “Pense na seta” | comparação | A seta pulsa uma vez; nada mais muda. | Helena `apresentar` e termina em `escuta` | tudo | passar a vez |
+| 1 | “O Dedé pegou uma ficha emprestada” | conjunto | Retomar a ficha emprestada e a seta de volta. | Helena `apresentar` | fundo | retomar a ideia |
+| 2 | “Já a caixa de guardar” | médio | Helena ao lado da caixa da aula anterior, parada num canto. | Helena `apontar-d` para a caixa | caixa | retomar |
+| 3 | “Ela só guarda as fichas” | detalhe | A caixa parada; nenhuma ação acontece. | Helena `repouso` | caixa | contraste |
+| 4 | “Emprestar é diferente” | comparação | Miniatura da cena anterior ao lado da caixa: Dedé e Debinha de mãos dadas no combinado. | Helena `apresentar` | caixa | lembrar o combinado |
+| 5 | “Agora olha este prédio” | conjunto | Corte para a praça: prédio do governo com escadaria e colunas, uma escola e uma rua ao fundo e o parquinho com o escorregador quebrado ao lado. | Helena `apontar-d` para o prédio | praça | situar |
+| 6 | “O governo quer consertar o parquinho da praça” | detalhe | O escorregador quebrado em detalhe, com cones de obra. | Helena sai do quadro | prédio | motivo |
+| 7 | “Eu empresto duas fichas!” | conjunto | Debinha fala, com duas fichas na mão; uma seta é desenhada da mão dela até a porta do prédio. | Debinha fala e mostra as fichas | prédio | emprestar |
+| 8 | “Siga a seta com o dedo” | conjunto | As duas fichas percorrem a seta devagar até a porta do prédio. | Debinha acompanha com o olhar | resto da cena | trajeto |
+| 9 | “Onde as fichas chegaram?” | conjunto | Imagem parada. **Pausa de 3 s.** | Helena volta, `escuta` | tudo | participação: apontar |
+| 10 | “quem recebeu as fichas emprestadas” | comparação | A caixa à esquerda e o prédio à direita, lado a lado; a seta à vista e as fichas paradas na porta do prédio. **Pausa de 2 s.** | Helena `pensar` e depois `escuta` | tudo | participação: escolher |
+| 11 | “E quem combinou devolver?” | comparação | Nada muda e nenhum símbolo de combinado aparece. **Pausa de 3 s.** | Helena `escuta` | tudo | participação: escolher |
+| 12 | “Pense na seta” | comparação | A seta pulsa uma vez; nada mais muda. | Helena `apresentar` e termina em `escuta` | tudo | passar a vez |
 
 **Voz da Debinha:** “Eu empresto duas fichas!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 

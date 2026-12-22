@@ -2,6 +2,7 @@ import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { Cena, EDISVG_APP } from '../lib/edisvg'
+import { cameraKeys, type Shot } from './camera'
 import { art, read, save, sha, work } from './kit'
 import { catalog, type Plan, prepare, recipe } from './receita'
 import { reconcile } from './reconciliar'
@@ -99,7 +100,7 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
     show(node, start, end)
     return node
   }
-  const shots: [number, number, number, number, number][] = []
+  const shots: Shot[] = []
   type Alvo = { x: number; y: number }
   const gestures: { at: number; pose: string; actor: string; aim?: Alvo; seconds?: number }[] = []
   const gesture = (t: number, pose: string, actor = speaker, aim?: Alvo, seconds?: number) =>
@@ -135,21 +136,23 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
         children: board.scene.nodes,
       },
     ]
-    for (const [t, end, scale, x, y] of shots) {
-      for (const [prop, base, value] of [
-        ['sx', 1, scale],
-        ['sy', 1, scale],
-        ['x', 0, (960 - x) * scale],
-        ['y', 0, (540 - y) * scale],
-      ] as const) {
-        key(world, prop, [
-          [t - 0.5, base],
-          [t, value],
-          [end, value],
-          [end + 0.38, base],
-        ])
+    for (const [prop, points] of cameraKeys(shots, fps, frames)) key(world, prop, points)
+    const framed = new Set(shots.flatMap((s) => s.compor.flatMap((v) => v.ids)))
+    const root = board.scene.nodes[0]
+    root.children = root.children.map((child: any) => {
+      if (!framed.has(child.name)) return child
+      const id = 'node-enquadramento-' + child.name
+      for (const [prop, points] of cameraKeys(shots, fps, frames, child.name)) key(id, prop, points)
+      return {
+        id,
+        name: 'Plano · ' + child.name,
+        tag: 'g',
+        attrs: {},
+        transform: { x: 0, y: 0, rotation: 0, sx: 1, sy: 1, px: 0, py: 0, opacity: 100 },
+        children: [child],
       }
-    }
+    })
+    save(join(out, 'camera.json'), shots)
   }
   const nodes = new Map<string, any>()
   function walk(n: any) {
@@ -199,6 +202,8 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
     }
   }
   const targets = mouthNodes(speaker)
+  const quiet = (t: number, span: number) =>
+    plan.pauses.some((p) => t + span >= p.start && t - span <= p.end)
   const guestLines = plan.guests
   const guests = [...new Set(guestLines.map((g) => g.actor))].map((actor) => ({
     actor,
@@ -208,21 +213,25 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
   for (const who of cast) {
     const eyes = node(who + '-olhos')
     eyes.transform.py = 0
-    for (let s = 2.2 + cast.indexOf(who) * 0.57; s < duration; s += 3.7 + Math.sin(s))
+    for (let s = 2.2 + cast.indexOf(who) * 0.57; s < duration; s += 3.7 + Math.sin(s)) {
+      if (quiet(s, 0.12)) continue
       key(eyes.id, 'sy', [
         [s - 0.08, 1],
         [s, 0.07],
         [s + 0.1, 1],
       ])
+    }
     for (const part of ['cabeca', 'cabelo-tras']) {
       const head = node(who + '-' + part)
       Object.assign(head.transform, { px: 240, py: 170 })
-      for (let t = 1; t < duration; t += 5.4)
+      for (let t = 1; t < duration; t += 5.4) {
+        if (quiet(t, 0.55)) continue
         key(head.id, 'rotation', [
           [t - 0.5, 0],
           [t, 1.8],
           [t + 0.5, 0],
         ])
+      }
     }
   }
   for (const event of gestures) {
@@ -287,6 +296,27 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
       for (const event of gestures.filter((e) => e.actor === person).sort((a, b) => a.at - b.at)) {
         const t = event.at
         if (['olhar', 'piscar', 'surpresa', 'pensar'].includes(event.pose)) continue
+        if (event.pose === 'bater-asas') {
+          // Ombros abrem juntos. O antebraço acompanha com pequeno atraso.
+          const span = event.seconds! - 0.27
+          const beats = Math.max(1, Math.round(span / 0.81))
+          const sign = side === 'd' ? 1 : -1
+          for (const [i, part] of [arm, fore].entries()) {
+            const wave: Key[] = [[t - 0.22, prev[i]!]]
+            for (let j = 0; j <= 2 * beats; j++) {
+              const angle = i ? (j % 2 ? -6 : -20) : j % 2 ? -37 : -87
+              wave.push([t + (j * span) / (2 * beats) + i * 0.04, sign * angle])
+            }
+            key(part.id, 'rotation', wave)
+            prev[i] = sign * (i ? -20 : -87)
+          }
+          for (const shape of ['point', 'present', 'alto', 'palma', 'open'])
+            key(node(person + '-' + shape + '-' + side).id, 'opacity', [
+              [t - 0.21, shape === 'open' ? 100 : 0],
+            ])
+          fromClap = fromLift = false
+          continue
+        }
         const pose = armPose(
           event.pose === 'comemorar' ? 'maos-ao-alto' : event.pose,
           side,
@@ -316,6 +346,10 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
         const lift = pointAt(240 + sign * 56 - arm.transform.px, 48, 89, 84, sign)
         const ready = pointAt(240 + sign * 31 - arm.transform.px, 30, 89, 84, sign)
         const lifted = -(lift.shoulder + lift.elbow) * sign - 9
+        // O som marca o quadro de contato. Use o mesmo quadro como origem
+        // para a aproximação e a abertura, mesmo com a fala entre quadros.
+        const clapFrame = Math.round(t * fps)
+        const clapTime = (offset: number) => (clapFrame + offset) / fps
         if (fromClap && hand === 'open') {
           key(node(person + '-palma-' + side).id, 'rotation', [
             [t - 0.23, -(ready.shoulder + ready.elbow) * sign],
@@ -331,12 +365,12 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
           const angle = (r: number) => spread * (1 - r) + pose.palmRotation * r
           key(palm.id, 'rotation', [
             [t - 0.27, lifted],
-            [t - 0.15, spread],
-            [t - 0.067, angle(0.46)],
-            [t - 1 / 30, angle(0.76)],
+            [clapTime(-4), spread],
+            [clapTime(-2), angle(0.46)],
+            [clapTime(-1), angle(0.76)],
             [t, pose.palmRotation],
             [t + 0.13, pose.palmRotation],
-            [t + 0.23, spread],
+            [clapTime(7), spread],
           ])
         } else if (hand === 'alto') {
           const palm = node(person + '-alto-' + side)
@@ -359,12 +393,12 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
             key(part.id, 'rotation', [
               [t - 0.41, prev[i]!],
               [t - 0.27, i ? lift.elbow - 5 * sign : lift.shoulder + 10 * sign],
-              [t - 0.15, wide],
-              [t - 0.067, wide * 0.54 + target * 0.46],
-              [t - 1 / 30, wide * 0.24 + target * 0.76],
+              [clapTime(-4), wide],
+              [clapTime(-2), wide * 0.54 + target * 0.46],
+              [clapTime(-1), wide * 0.24 + target * 0.76],
               [t, target],
               [t + 0.13, target],
-              [t + 0.23, wide],
+              [clapTime(7), wide],
             ])
             if (i) elbow = wide
             else shoulder = wide

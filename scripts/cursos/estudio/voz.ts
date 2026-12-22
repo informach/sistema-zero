@@ -116,15 +116,24 @@ export function narrar(
   stops: Stop[],
   estimate?: number,
   lines: Line[] = [],
+  estimateIncludesPauses = false,
+  margin = 0,
 ) {
   if (estimate === undefined) {
     const take = part(name)
     if (take.text !== text.trim()) throw Error('Voz e roteiro divergentes')
     replaceLines(take, lines)
-    return finalize(take, text, stops, out, lines)
+    return finalize(take, text, stops, out, lines, margin)
   }
   const tokens = spoken(text)
   if (!tokens.length || estimate <= 0 || estimate > 480) throw Error('Tempo estimado inválido')
+  // Os três geradores do Faísca já somam as pausas ao tempo estimado. finalize
+  // completa a pausa descontando o intervalo natural entre palavras (7% de dt).
+  if (estimateIncludesPauses) {
+    const spokenSeconds = estimate - stops.reduce((n, s) => n + s.pausaS, 0)
+    if (spokenSeconds <= 0) throw Error('Estimativa menor que as pausas da cena')
+    estimate = spokenSeconds / (1 - (0.07 * stops.length) / tokens.length)
+  }
   const dt = estimate / tokens.length
   const words = tokens.map((text: string, i: number) => ({
     start: i * dt,
@@ -137,7 +146,7 @@ export function narrar(
     words,
     phones: [{ start: 0, end: estimate, text: 'sil' }],
   }
-  return finalize(v, text, stops, out, lines)
+  return finalize(v, text, stops, out, lines, margin)
 }
 function finalize(
   v: ReturnType<typeof part>,
@@ -145,6 +154,7 @@ function finalize(
   stops: Stop[],
   out: string,
   turns: Line[],
+  margin: number,
 ) {
   const pauses: { start: number; end: number }[] = []
   const ordered = stops
@@ -169,6 +179,21 @@ function finalize(
         t.start += add
         t.end += add
       }
+  }
+  // O espaço de corte pertence ao próprio clipe. Áudio, visemas, legendas
+  // e âncoras avançam juntos, mesmo quando o clipe é aberto sozinho.
+  if (margin) {
+    const pad = Buffer.alloc(Math.round(margin * 48000) * 2)
+    v.raw = Buffer.concat([pad, v.raw, pad])
+    for (const t of [...v.words, ...v.phones, ...pauses]) {
+      t.start += margin
+      t.end += margin
+    }
+    if (v.phones.length === 1 && v.phones[0]?.text === 'sil') v.phones[0].start = 0
+    else {
+      v.phones.unshift({ start: 0, end: margin, text: 'sil' })
+      v.phones.push({ start: v.raw.length / hz - margin, end: v.raw.length / hz, text: 'sil' })
+    }
   }
   const duration = v.raw.length / hz
   if (v.phones[0]?.text === 'sil' && v.phones.length === 1) v.phones[0].end = duration

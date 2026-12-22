@@ -1,0 +1,203 @@
+{
+  "versao": 1,
+  "cenario": "faisca-lagoa",
+  "atores": [
+    {
+      "id": "helena",
+      "x": 196,
+      "y": 134,
+      "escala": 1.12
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1718,
+      "y": 303,
+      "escala": 0.91
+    }
+  ],
+  "pecas": [
+    {
+      "id": "pato-0",
+      "arte": "faisca-pato",
+      "x": 380,
+      "y": 495,
+      "escala": 0.83,
+      "mover": [
+        {
+          "em": "um, dois",
+          "x": 380,
+          "y": 495,
+          "arco": 34,
+          "duracao": 0.38
+        },
+        {
+          "em": {
+            "fala": "Quando chega alguém",
+            "offset": 0.0,
+            "vez": 1
+          },
+          "x": 427,
+          "y": 497,
+          "arco": 22,
+          "duracao": 0.61
+        }
+      ]
+    },
+    {
+      "id": "pato-1",
+      "arte": "faisca-pato",
+      "x": 558,
+      "y": 523,
+      "escala": 0.83,
+      "mover": [
+        {
+          "em": "dois, três",
+          "x": 558,
+          "y": 523,
+          "arco": 34,
+          "duracao": 0.38
+        },
+        {
+          "em": {
+            "fala": "Quando chega alguém",
+            "offset": 0.06,
+            "vez": 1
+          },
+          "x": 635,
+          "y": 497,
+          "arco": 22,
+          "duracao": 0.61
+        }
+      ]
+    },
+    {
+      "id": "pato-2",
+      "arte": "faisca-pato",
+      "x": 736,
+      "y": 495,
+      "escala": 0.83,
+      "mover": [
+        {
+          "em": "três, quatro",
+          "x": 736,
+          "y": 495,
+          "arco": 34,
+          "duracao": 0.38
+        },
+        {
+          "em": {
+            "fala": "Quando chega alguém",
+            "offset": 0.12,
+            "vez": 1
+          },
+          "x": 843,
+          "y": 497,
+          "arco": 22,
+          "duracao": 0.61
+        }
+      ]
+    },
+    {
+      "id": "pato-3",
+      "arte": "faisca-pato",
+      "x": 1070,
+      "y": 523,
+      "escala": 0.83,
+      "de": {
+        "fala": "estão chegando",
+        "offset": 0.0,
+        "vez": 1
+      },
+      "mover": [
+        {
+          "em": "quatro, cinco",
+          "x": 1070,
+          "y": 523,
+          "arco": 34,
+          "duracao": 0.38
+        },
+        {
+          "em": {
+            "fala": "Quando chega alguém",
+            "offset": 0.18,
+            "vez": 1
+          },
+          "x": 1051,
+          "y": 497,
+          "arco": 22,
+          "duracao": 0.61
+        }
+      ]
+    },
+    {
+      "id": "pato-4",
+      "arte": "faisca-pato",
+      "x": 1248,
+      "y": 495,
+      "escala": 0.83,
+      "de": {
+        "fala": "estão chegando",
+        "offset": 0.39,
+        "vez": 1
+      },
+      "mover": [
+        {
+          "em": "cinco. Cinco",
+          "x": 1248,
+          "y": 495,
+          "arco": 34,
+          "duracao": 0.38
+        },
+        {
+          "em": {
+            "fala": "Quando chega alguém",
+            "offset": 0.24,
+            "vez": 1
+          },
+          "x": 1259,
+          "y": 497,
+          "arco": 22,
+          "duracao": 0.61
+        }
+      ]
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "debinha-crianca",
+      "fala": "Olha, estão chegando mais dois!",
+      "tomada": "fala-debinha-patos"
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.36,
+      "pose": "apresentar",
+      "segundos": 1.58
+    },
+    {
+      "ator": "helena",
+      "em": "Quantos patinhos tem",
+      "pose": "escuta"
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "Olha, estão chegando",
+      "pose": "apontar-e",
+      "alvo": "pato-2",
+      "segundos": 1.7
+    },
+    {
+      "ator": "helena",
+      "em": "Mostre com os dedos",
+      "pose": "escuta"
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Dois patinhos chegam",
+      "ilustracao": "pato-3"
+    }
+  ]
+}

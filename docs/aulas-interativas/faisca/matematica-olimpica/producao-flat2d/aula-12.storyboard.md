@@ -29,7 +29,7 @@ Duração estimada: 41 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-12-exemplo · Mostrar como descobriu
 
-Duração estimada: 43 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `sala-tapete` · Figurino: Debinha criança `debinha-casa`
+Duração estimada: 48 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `sala-tapete` · Figurino: Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

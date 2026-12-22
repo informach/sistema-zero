@@ -34,11 +34,11 @@ Duração estimada: 75 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-1-exemplo · Contar cada um uma vez
 
-Duração estimada: 49 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `sala-tapete` · Figurino: Dedé criança `dede-casa`
+Duração estimada: 51 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `sala-tapete` · Figurino: Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Depois do lanche, o Dedé espalhou os ursinhos pelo tapete.” | conjunto | Os quatro ursinhos se espalham pelo tapete, longe uns dos outros. | Helena `repouso` (curiosa); Dedé `sentado` | tapete | situar |
+| 1 | “O Dedé tinha quatro ursinhos na mesa do lanche. Ele espalhou os ursinhos pelo tapete.” | conjunto | Primeiro os quatro ursinhos juntos na mesa. Em “espalhou”, eles se afastam pelo tapete. | Helena `repouso` (curiosa); Dedé `sentado` | tapete | situar |
 | 2 | “Ih, será que ficaram mais ursinhos?” | conjunto | O Zappy fala na beira do tapete, longe dos ursinhos; nada mais se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Zappy `falando` (duvida) | tudo | prever |
 | 3 | “o ursinho que eu já contei vai para o lado” | detalhe | O dedo de Helena toca um ursinho e ele vai para uma fileira à direita. | Helena `apontar-d` (atencao) | os ursinhos que faltam contar | mostrar a estratégia |
 | 4 | “Conte comigo: um, dois, três, quatro.” | detalhe | A cada número falado, um ursinho vai para a fileira, acende e ganha o numeral grande (56 px ou mais). | Helena `contar-dedos` (atencao) | fileira já contada | contar junto |

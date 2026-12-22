@@ -92,7 +92,8 @@ function display(data){
  }
  $('dest').textContent=d.entrega||d.filme||d.folder||''
  $('copy').hidden=!$('dest').textContent
- $('package').disabled=!d.folder
+ $('package').disabled=!d.folder||!d.receita||!!d.erro
+ $('preview').textContent=d.margem&&!d.receita?'Ensaiar esboço':'Gerar prévia'
  $('cut').style.display=d.voz?'flex':'none'
  $('editable').disabled=!d.receita||!d.voz
  $('mount').disabled=$('film').disabled=!d.voz
@@ -146,7 +147,19 @@ function editor(){
   return
  }
  el(edit,'p','Use segundos ou uma frase exata da fala. Em uma repetição, informe a ocorrência, como {"fala":"palma","vez":2}.',{className:'sub'})
+ if(d.margem)el(edit,'p','Os segundos são contados desde o início da narração. O Estúdio acrescenta 1,5 s em cada ponta para o corte. Confira se a segunda parte se entende sozinha.',{className:'sub'})
  if(tab==='Peças'){
+  if(d.margem){
+   const a=row()
+   if(spec.retomada){
+    el(a,'b','Retomada visual')
+    field(a,spec.retomada,'arte','Fundo inicial',d.artes)
+    field(a,spec.retomada,'em','Início da fusão','time')
+    field(a,spec.retomada,'duracao','Duração em segundos','number')
+    el(a,'button','Retirar retomada',{onclick:()=>{delete spec.retomada;change();editor()}})
+   }else el(a,'button','Adicionar retomada visual',{onclick:()=>{spec.retomada={arte:spec.cenario,em:0,duracao:1};change();editor()}})
+  }
+  if(d.objetos?.length)el(edit,'p','Confira as peças previstas no roteiro · '+d.objetos.join(', '),{className:'sub'})
   el(edit,'p','Reserve a tela para a explicação. A logo e a identificação do curso, da aula e da parte ficam fora do vídeo.',{className:'sub'})
   const r=row();field(r,spec,'cenario','Cenário',d.artes)
   el(r,'button','Adicionar da biblioteca',{onclick:()=>{tab='Biblioteca';editor()}})
@@ -171,7 +184,7 @@ function editor(){
   spec.dialogos??=[]
   spec.dialogos.forEach((o,i)=>{
    const r=row();field(r,o,'ator','Quem fala',guests);field(r,o,'fala','Citação');field(r,o,'vez','Ocorrência','number');field(r,o,'tomada','Tomada');remove(r,spec.dialogos,i)
-   if(dirty)return
+   if(dirty||!d.receita)return
    if(d.gravacoes[i]?.pronta){el(edit,'audio','',{src:uri('ouvir-fala')+'&i='+i,controls:true,preload:'none'});return}
    el(edit,'a','Baixar pedido MCP',{href:uri('pedido-fala')+'&i='+i,download:o.tomada+'.json'})
    const form=el(edit,'form','',{className:'line'})
@@ -193,8 +206,9 @@ function editor(){
  }
  if(tab==='Gestos'){
   el(edit,'p','Escolha o alvo do apontar. Com alvo, “apresentar” também usa o indicador do lado do objeto. Na palma, marque o instante em que as mãos devem se tocar.',{className:'sub'})
+  if(d.adaptar?.length)el(edit,'p','O esboço usa gestos aproximados. Confira no EdiSVG antes de finalizar · '+d.adaptar.join(' · '),{className:'sub'})
   spec.gestos??=[];const gs=spec.gestos
-  gs.forEach((g,i)=>{const r=row();field(r,g,'ator','Ator',d.elenco);field(r,g,'pose','Gesto',gestures);field(r,g,'alvo','Alvo',['',...spec.pecas.map(p=>p.id),...d.elenco]);field(r,g,'em','Quando','time');field(r,g,'segundos','Duração','number');remove(r,gs,i)})
+  gs.forEach((g,i)=>{const r=row();field(r,g,'ator','Ator',d.elenco.filter(id=>id!=='zappy'));field(r,g,'pose','Gesto',gestures);field(r,g,'alvo','Alvo',['',...spec.pecas.map(p=>p.id),...d.elenco]);field(r,g,'em','Quando','time');field(r,g,'segundos','Duração','number');remove(r,gs,i)})
   el(edit,'button','Novo gesto',{onclick:()=>{gs.push({ator:d.locutor,pose:'apresentar',em:1,segundos:2});change();editor()}})
  }
  if(tab==='Câmera'){

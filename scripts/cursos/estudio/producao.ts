@@ -10,7 +10,8 @@ import {
 import { join } from 'node:path'
 import { EDISVG_APP } from '../lib/edisvg'
 import { refresh } from './catalogo'
-import { art, read, save, sha, work } from './kit'
+import { isSpark, sparkModel } from './faisca'
+import { read, save, sha, work } from './kit'
 import { remote, request, reuse } from './mcp'
 import { montar } from './montar'
 import { available, type Entry, inspect, prepare, recipe } from './receita'
@@ -19,6 +20,7 @@ export const root = join(work, 'producao')
 const hash = (path: string) => sha(readFileSync(path))
 const revisions = [
   'montar.ts',
+  'camera.ts',
   'receita.ts',
   'voz.ts',
   'som.ts',
@@ -61,6 +63,10 @@ function current(e: Entry, draft: boolean) {
   }
   return { r, deps, key: sha(JSON.stringify(deps)) }
 }
+export function matchesBuild(e: Entry, draft: boolean, folder: string) {
+  const saved = paths(e, draft)
+  return saved.folder === folder && saved.state.hash === current(e, draft).key
+}
 export function report(e: Entry) {
   const preset = existsSync(e.file)
   const legacy = archive.get(e.c.clipe)
@@ -96,7 +102,7 @@ export function report(e: Entry) {
     receita: preset,
     voz: available(e),
     piloto: prior,
-    projeto: folder,
+    projeto: available(e) ? folder : undefined,
     ensaio: draft.folder,
     erro,
   }
@@ -190,6 +196,7 @@ export async function film(e: Entry) {
     'pausas.json',
     'voz.mp3',
     'sons.json',
+    'camera.json',
     'gestos.json',
   ])
     copyFileSync(join(folder, name), join(temp, name), constants.COPYFILE_EXCL)
@@ -209,27 +216,34 @@ export function model(e: Entry) {
     y: i === 0 ? 135 : 274,
     escala: i === 0 ? 1.14 : 0.97,
   }))
-  const template = {
-    versao: 1,
-    som: { palma: 1, abelha: 1, ambiente: 'nenhum', volume: 0.8 },
-    cenario: e.papel === 'pais' ? 'sala' : e.faixa === 'faisca' ? 'tapete' : 'bancada',
-    atores: actors,
-    pecas: (e.c.objetos ?? ['exemplo']).map((name: string, i: number) => ({
-      id: 'objeto-' + i,
-      arte: name,
-      x: 500 + (i % 4) * 250,
-      y: 265 + Math.floor(i / 4) * 200,
-    })),
-    situacoes: [],
-    dialogos: [],
-    gestos: e.c.eventos
-      .filter((v: any) => v.pose && e.c.elenco.includes(v.alvo))
-      .map((v: any) => ({ ator: v.alvo, em: { fala: v.ancora, vez: v.ocorrencia }, pose: v.pose })),
-    camera: [],
-  }
+  const template = isSpark(e)
+    ? sparkModel(e)
+    : {
+        versao: 1,
+        som: { palma: 1, abelha: 1, ambiente: 'nenhum', volume: 0.8 },
+        cenario: e.papel === 'pais' ? 'sala' : e.faixa === 'faisca' ? 'tapete' : 'bancada',
+        atores: actors,
+        pecas: (e.c.objetos ?? ['exemplo']).map((name: string, i: number) => ({
+          id: 'objeto-' + i,
+          arte: name,
+          x: 500 + (i % 4) * 250,
+          y: 265 + Math.floor(i / 4) * 200,
+        })),
+        situacoes: [],
+        dialogos: [],
+        gestos: e.c.eventos
+          .filter((v: any) => v.pose && e.c.elenco.includes(v.alvo))
+          .map((v: any) => ({
+            ator: v.alvo,
+            em: { fala: v.ancora, vez: v.ocorrencia },
+            pose: v.pose,
+          })),
+        camera: [],
+      }
   const dir = join(root, 'modelos', e.curso)
   mkdirSync(dir, { recursive: true })
-  const file = join(dir, e.c.clipe + '.json')
+  const version = isSpark(e) ? '-' + sha(JSON.stringify([e.hash, template])).slice(0, 12) : ''
+  const file = join(dir, e.c.clipe + version + '.json')
   if (!existsSync(file)) writeFileSync(file, JSON.stringify(template, null, 2), { flag: 'wx' })
   return file
 }

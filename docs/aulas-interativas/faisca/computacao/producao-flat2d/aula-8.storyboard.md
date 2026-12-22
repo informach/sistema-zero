@@ -26,7 +26,7 @@ Duração estimada: 48 s (pela fala) · Elenco: Helena, Debinha criança, Zappy 
 
 ## Clipe computacao-faisca-a08-p02 · Uma marca para a caixa
 
-Duração estimada: 54 s (pela fala) · Elenco: Helena, Dedé criança · Cenário: `corredor-da-escola`
+Duração estimada: 62 s (pela fala) · Elenco: Helena, Dedé criança · Cenário: `corredor-da-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

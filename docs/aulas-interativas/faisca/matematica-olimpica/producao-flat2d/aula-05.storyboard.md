@@ -28,11 +28,11 @@ Duração estimada: 39 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-5-exemplo · Girou e continua quadrado
 
-Duração estimada: 41 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `mesa-da-cozinha` · Figurino: Dedé criança `dede-casa`
+Duração estimada: 43 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `mesa-da-cozinha` · Figurino: Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Aí o Dedé girou o papel” | detalhe | O quadrado gira devagar em torno do centro até ficar com a ponta para baixo. | Helena `repouso` (curiosa); Dedé `surpresa` | mesa | mostrar a mudança |
+| 1 | “O Dedé recortou um quadrado de papel e girou o quadrado” | detalhe | O quadrado aparece com a base na horizontal e só em “girou” roda devagar até ficar com a ponta para baixo. | Helena `repouso` (curiosa); Dedé `surpresa` | mesa | mostrar a mudança |
 | 2 | “Olha, virou outra forma!” | detalhe | O Zappy, no canto da mesa, inclina a cabeça e fala; o quadrado girado fica parado. | Helena `escuta` (curiosa); Zappy `falando` (descoberta) | quadrado | engano que a criança desfaz |
 | 3 | “será que virou mesmo?” | detalhe | O quadrado girado parado. **pausa de 3 s** | Helena `escuta` (duvida); Dedé `pensar` | tudo | prever |
 | 4 | “Vamos contar de novo: um, dois, três, quatro lados” | detalhe | Os lados acendem de novo, um a cada número. | Helena `contar-dedos` (atencao) | lados já contados | conferir |

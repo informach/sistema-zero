@@ -28,11 +28,11 @@ Duração estimada: 45 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-2-exemplo · Saíram dois patinhos
 
-Duração estimada: 39 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `lagoa-da-praca` · Figurino: Debinha criança `debinha-praca`
+Duração estimada: 41 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `lagoa-da-praca` · Figurino: Debinha criança `debinha-praca`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Ficou tarde, e dois patinhos voltaram para o ninho.” | conjunto | Luz de fim de tarde (paleta mais quente, sem escurecer o conteúdo); dois patinhos nadam até o ninho na margem, com a origem marcada por um pontilhado. | Helena `repouso` (curiosa); Debinha `apontar-d` | os patinhos que ficam | mostrar o que saiu |
+| 1 | “Cinco patinhos nadavam na lagoa. Ficou tarde, e dois patinhos voltaram para o ninho.” | conjunto | Mostrar os cinco juntos. Em “Ficou tarde”, luz mais quente e dois patinhos nadam até o ninho na margem, com a origem marcada por um pontilhado. | Helena `repouso` (curiosa); Debinha `apontar-d` | os patinhos que ficam | mostrar o que saiu |
 | 2 | “Quantos ficaram na lagoa?” | conjunto | Três patinhos na lagoa e dois no ninho, parados. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar` | tudo | prever |
 | 3 | “Repare: saíram dois” | detalhe | Os três patinhos da lagoa acendem um de cada vez, sem numerais. | Helena `apontar-d` (atencao) | ninho | conferir |
 | 4 | “Quando alguém sai, a turma fica menor.” | comparacao | Lado a lado, na mesma escala: a lagoa com cinco (apagada) e a lagoa com três. | Helena `apresentar` (satisfeita) | os dois quadros | nomear a ideia |

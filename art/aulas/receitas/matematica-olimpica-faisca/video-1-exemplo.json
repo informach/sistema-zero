@@ -29,7 +29,7 @@
       "arte": "mesa-brincar",
       "x": 0,
       "y": 34,
-      "ate": "Agora é a sua vez"
+      "ate": "Ele espalhou"
     },
     {
       "id": "canela",
@@ -40,11 +40,33 @@
       "ate": "Agora é a sua vez",
       "mover": [
         {
+          "em": {
+            "fala": "Ele espalhou",
+            "offset": 0.0,
+            "vez": 1
+          },
+          "x": 405,
+          "y": 531,
+          "arco": 60,
+          "duracao": 0.69
+        },
+        {
           "em": "um dois três quatro",
           "x": 465,
           "y": 649,
           "duracao": 0.4,
           "arco": 15
+        },
+        {
+          "em": {
+            "fala": "Espalhar não traz",
+            "offset": 0.0,
+            "vez": 1
+          },
+          "x": 405,
+          "y": 531,
+          "arco": 38,
+          "duracao": 0.66
         }
       ]
     },
@@ -57,11 +79,33 @@
       "ate": "Agora é a sua vez",
       "mover": [
         {
+          "em": {
+            "fala": "Ele espalhou",
+            "offset": 0.09,
+            "vez": 1
+          },
+          "x": 744,
+          "y": 320,
+          "arco": 60,
+          "duracao": 0.69
+        },
+        {
           "em": "dois três quatro",
           "x": 725,
           "y": 649,
           "duracao": 0.4,
           "arco": 15
+        },
+        {
+          "em": {
+            "fala": "Espalhar não traz",
+            "offset": 0.07,
+            "vez": 1
+          },
+          "x": 744,
+          "y": 320,
+          "arco": 38,
+          "duracao": 0.66
         }
       ]
     },
@@ -74,11 +118,33 @@
       "ate": "Agora é a sua vez",
       "mover": [
         {
+          "em": {
+            "fala": "Ele espalhou",
+            "offset": 0.18,
+            "vez": 1
+          },
+          "x": 954,
+          "y": 567,
+          "arco": 60,
+          "duracao": 0.69
+        },
+        {
           "em": "três quatro",
           "x": 985,
           "y": 649,
           "duracao": 0.4,
           "arco": 15
+        },
+        {
+          "em": {
+            "fala": "Espalhar não traz",
+            "offset": 0.14,
+            "vez": 1
+          },
+          "x": 954,
+          "y": 567,
+          "arco": 38,
+          "duracao": 0.66
         }
       ]
     },
@@ -91,11 +157,33 @@
       "ate": "Agora é a sua vez",
       "mover": [
         {
+          "em": {
+            "fala": "Ele espalhou",
+            "offset": 0.27,
+            "vez": 1
+          },
+          "x": 1296,
+          "y": 355,
+          "arco": 60,
+          "duracao": 0.69
+        },
+        {
           "em": "quatro o último",
           "x": 1245,
           "y": 649,
           "duracao": 0.4,
           "arco": 15
+        },
+        {
+          "em": {
+            "fala": "Espalhar não traz",
+            "offset": 0.21000000000000002,
+            "vez": 1
+          },
+          "x": 1296,
+          "y": 355,
+          "arco": 38,
+          "duracao": 0.66
         }
       ]
     },

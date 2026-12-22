@@ -28,11 +28,11 @@ Duração estimada: 51 s (pela fala) · Elenco: Helena, Debinha criança, Zappy 
 
 ## Clipe computacao-faisca-a05-p02 · Outro lugar para a pedra
 
-Duração estimada: 52 s (pela fala) · Elenco: Helena · Cenário: `jardim-tabuleiro-superior`
+Duração estimada: 57 s (pela fala) · Elenco: Helena · Cenário: `jardim-tabuleiro-superior`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “A borboleta também tem um plano,” | superior | Tabuleiro da borboleta com a fila de três setas embaixo: para cima, para o outro lado, para o outro lado. | Helena pequena no canto aponta a primeira seta | flor | situar |
+| 1 | “A borboleta fez um plano para chegar à flor,” | superior | Tabuleiro da borboleta com a fila de três setas embaixo: para cima, para o outro lado, para o outro lado. | Helena pequena no canto aponta a primeira seta | flor | situar |
 | 2 | “bem em cima da borboleta.” | superior | A pedra cai na casinha acima da borboleta. | Helena `surpresa` | plano | mudar o caso |
 | 3 | “vamos prever:” | médio da professora | Helena mostra os dois gestos, um de cada vez; o tabuleiro fica ao fundo, sem teste. | Helena faz `joinha-cima` e depois `joinha-baixo` | tabuleiro | prever |
 | 4 | “faça um joinha para baixo.” | médio da professora | Os dois gestos ficam desenhados ao lado de Helena como ícones. **Pausa de 3 s.** | Helena `escuta` | tudo | prever |

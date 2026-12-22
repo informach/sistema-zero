@@ -32,19 +32,20 @@ Duração estimada: 57 s (pela fala, com 6 s de pausas) · Elenco: Helena, Debin
 **Acervo usado:** elenco `helena`, `debinha-crianca`, `dede-crianca`, `zappy`; cenário `barraca-limonada`; objetos `cartao-estrela`, `barraca-miniatura`, `ficha`, `sol`, `nuvem-chuva`, `figurantes-fila`, `bifurcacao`, `interrogacao`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-faisca-fundamentos-a06-p02 · O lugar da negociação
-Duração estimada: 56 s (pela fala, com 6 s de pausas) · Elenco: Helena, Debinha criança, Dedé criança · Cenário: feira de rua
+Duração estimada: 65 s (pela fala, com 6 s de pausas) · Elenco: Helena, Debinha criança, Dedé criança · Cenário: feira de rua
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Você já foi a uma feira” | conjunto | Feira de rua com barracas de fruta e de pastel; uma pessoa compra laranjas. | Helena `apresentar` | feira | situação conhecida |
-| 2 | “As laranjas são o que se vende” | detalhe | Um contorno de traço contínuo envolve as laranjas. | Helena `apontar-d` | feira | o que se vende |
-| 3 | “E a feira é o lugar” | conjunto | Um contorno tracejado envolve a feira inteira; os dois contornos ficam um instante. | Helena `apresentar` com os braços abertos | laranjas | o lugar |
-| 4 | “Uma coisa é o que se vende” | comparação | Os dois contornos piscam alternados: primeiro o das laranjas, depois o da feira. | Helena `apontar-d` e depois `apresentar` | tudo | distinguir |
-| 5 | “Agora imagine uma feira diferente” | conjunto | Fusão para a feira dos cartões com estrela: Debinha de um lado com o cartão e Dedé chegando do outro. | Debinha `apresentar` o cartão; Dedé `apontar-e` para o cartão; Helena sai do quadro | feira | transferir a ideia |
-| 6 | “Os dois se encontram ali” | conjunto | Debinha e Dedé param frente a frente no meio da feira. | Debinha e Dedé em três quartos, frente a frente | feira | encontro |
-| 7 | “o que está à venda?” | conjunto | Imagem parada, sem contorno nenhum. **Pausa de 3 s.** | Helena volta, `escuta` | tudo | participação: apontar |
-| 8 | “qual é o lugar onde os dois se encontraram?” | conjunto | Imagem parada, ainda sem contorno. **Pausa de 3 s.** | Helena `escuta` | tudo | participação: apontar |
-| 9 | “Depois é a sua vez de mostrar” | conjunto | Nada muda. | Helena `apresentar` e termina em `escuta` | tudo | passar a vez |
+| 1 | “Na barraca do Dedé” | conjunto | Retomar a barraca de limonada e o cartão com a estrela. | Helena `apresentar` | fundo | retomar a ideia |
+| 2 | “Você já foi a uma feira” | conjunto | Feira de rua com barracas de fruta e de pastel; uma pessoa compra laranjas. | Helena `apresentar` | feira | situação conhecida |
+| 3 | “As laranjas são o que se vende” | detalhe | Um contorno de traço contínuo envolve as laranjas. | Helena `apontar-d` | feira | o que se vende |
+| 4 | “E a feira é o lugar” | conjunto | Um contorno tracejado envolve a feira inteira; os dois contornos ficam um instante. | Helena `apresentar` com os braços abertos | laranjas | o lugar |
+| 5 | “Uma coisa é o que se vende” | comparação | Os dois contornos piscam alternados: primeiro o das laranjas, depois o da feira. | Helena `apontar-d` e depois `apresentar` | tudo | distinguir |
+| 6 | “Agora imagine uma feira diferente” | conjunto | Fusão para a feira dos cartões com estrela: Debinha de um lado com o cartão e Dedé chegando do outro. | Debinha `apresentar` o cartão; Dedé `apontar-e` para o cartão; Helena sai do quadro | feira | transferir a ideia |
+| 7 | “Os dois se encontram ali” | conjunto | Debinha e Dedé param frente a frente no meio da feira. | Debinha e Dedé em três quartos, frente a frente | feira | encontro |
+| 8 | “o que está à venda?” | conjunto | Imagem parada, sem contorno nenhum. **Pausa de 3 s.** | Helena volta, `escuta` | tudo | participação: apontar |
+| 9 | “qual é o lugar onde os dois se encontraram?” | conjunto | Imagem parada, ainda sem contorno. **Pausa de 3 s.** | Helena `escuta` | tudo | participação: apontar |
+| 10 | “Depois é a sua vez de mostrar” | conjunto | Nada muda. | Helena `apresentar` e termina em `escuta` | tudo | passar a vez |
 
 **Pausas de participação:** 2, somando 6 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 

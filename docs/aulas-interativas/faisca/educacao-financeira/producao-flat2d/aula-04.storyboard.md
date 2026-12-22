@@ -34,21 +34,22 @@ Duração estimada: 56 s (pela fala, com 6 s de pausas) · Elenco: Helena, Debin
 **Acervo usado:** elenco `helena`, `debinha-crianca`, `zappy`; cenário `mesa-caixa`; objetos `caixa-guardar`, `ficha`, `trajeto-pontilhado`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-faisca-fundamentos-a04-p02 · Quando vou precisar?
-Duração estimada: 50 s (pela fala, com 5 s de pausas) · Elenco: Helena, Debinha criança · Cenário: calçada com o carrinho de pipoca
+Duração estimada: 58 s (pela fala, com 5 s de pausas) · Elenco: Helena, Debinha criança · Cenário: calçada com o carrinho de pipoca
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Debinha guardou uma ficha em cada caixa” | comparação | Duas caixas iguais, cada uma com uma ficha: a da esquerda com a tampa solta e a da direita com um cadeado fechado. | Debinha `apresentar`; Helena `apresentar` | caixas | situar |
-| 2 | “Esta caixa abre hoje mesmo” | detalhe | A tampa da esquerda levanta um pouco e volta. | Helena `apontar-e` | caixa do cadeado | estado da primeira caixa |
-| 3 | “Esta outra tem um cadeado” | detalhe | Aproximar o cadeado fechado. | Helena `apontar-d` | caixa da esquerda | estado da segunda caixa |
-| 4 | “Olha os três sóis no calendário” | detalhe | Uma faixa de calendário acima da caixa do cadeado; três sóis acendem um por vez. | Helena sai do quadro | caixas | tempo concreto |
-| 5 | “Agora passou o carrinho de pipoca” | conjunto | O pipoqueiro empurra o carrinho de pipoca pela direita e para. | Debinha `apontar-d` para o carrinho, expressão `curiosa` | caixas | necessidade |
-| 6 | “Eu quero uma pipoca hoje!” | conjunto | Debinha fala, olhando o carrinho. | Debinha fala | caixas | mostrar o que ela quer |
-| 7 | “Qual caixa ajuda agora?” | comparação | As duas caixas lado a lado. **Pausa de 3 s.** | Helena volta, `escuta` | tudo | participação: apontar |
-| 8 | “A caixa que abre hoje!” | conjunto | Debinha abre a caixa da esquerda, pega a ficha e troca pela pipoca; o cadeado continua fechado. | Debinha `comemorar` | caixa do cadeado | confirmar |
-| 9 | “A do cadeado ainda está fechada” | detalhe | O cadeado em detalhe, com os três sóis acima. | sem personagem no quadro | tudo | consequência |
-| 10 | “Então, para escolher a caixa” | comparação | As duas caixas e o calendário de volta ao quadro. | Helena `apresentar` | tudo | nomear a ideia |
-| 11 | “E quando os três dias passarem” | detalhe | Cadeado fechado em detalhe com os três sóis; um ponto de interrogação aparece ao lado. | Helena `pensar` e termina em `escuta` | tudo | pergunta e passar a vez |
+| 1 | “Fechar a caixa não faz aparecer mais fichas” | conjunto | Mostrar a caixa fechada e as duas fichas que continuam dentro. | Helena `apresentar` | fundo | retomar a ideia |
+| 2 | “Debinha guardou uma ficha em cada caixa” | comparação | Duas caixas iguais, cada uma com uma ficha: a da esquerda com a tampa solta e a da direita com um cadeado fechado. | Debinha `apresentar`; Helena `apresentar` | caixas | situar |
+| 3 | “Esta caixa abre hoje mesmo” | detalhe | A tampa da esquerda levanta um pouco e volta. | Helena `apontar-e` | caixa do cadeado | estado da primeira caixa |
+| 4 | “Esta outra tem um cadeado” | detalhe | Aproximar o cadeado fechado. | Helena `apontar-d` | caixa da esquerda | estado da segunda caixa |
+| 5 | “Olha os três sóis no calendário” | detalhe | Uma faixa de calendário acima da caixa do cadeado; três sóis acendem um por vez. | Helena sai do quadro | caixas | tempo concreto |
+| 6 | “Agora passou o carrinho de pipoca” | conjunto | O pipoqueiro empurra o carrinho de pipoca pela direita e para. | Debinha `apontar-d` para o carrinho, expressão `curiosa` | caixas | necessidade |
+| 7 | “Eu quero uma pipoca hoje!” | conjunto | Debinha fala, olhando o carrinho. | Debinha fala | caixas | mostrar o que ela quer |
+| 8 | “Qual caixa ajuda agora?” | comparação | As duas caixas lado a lado. **Pausa de 3 s.** | Helena volta, `escuta` | tudo | participação: apontar |
+| 9 | “A caixa que abre hoje!” | conjunto | Debinha abre a caixa da esquerda, pega a ficha e troca pela pipoca; o cadeado continua fechado. | Debinha `comemorar` | caixa do cadeado | confirmar |
+| 10 | “A do cadeado ainda está fechada” | detalhe | O cadeado em detalhe, com os três sóis acima. | sem personagem no quadro | tudo | consequência |
+| 11 | “Então, para escolher a caixa” | comparação | As duas caixas e o calendário de volta ao quadro. | Helena `apresentar` | tudo | nomear a ideia |
+| 12 | “E quando os três dias passarem” | detalhe | Cadeado fechado em detalhe com os três sóis; um ponto de interrogação aparece ao lado. | Helena `pensar` e termina em `escuta` | tudo | pergunta e passar a vez |
 
 **Voz da Debinha:** “Eu quero uma pipoca hoje!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 

@@ -69,6 +69,7 @@ AULAS = {
         elenco=['helena', 'debinha-crianca', 'zappy'], cenario='loja-brincadeira',
         objetos=['maquininha', 'celular-brincadeira', 'bolinha-azul', 'picole', 'balcao-lugares', 'cartola', 'moeda-um-real', 'nota-dois-reais'],
         linhas=[
+            L('Na lojinha, a Debinha entregou três fichas', 'conjunto', 'Abrir com o lápis e as três fichas no balcão.', 'Helena `apresentar`', 'fundo', 'retomar a ideia', 'retomada', 'aparecer', pose='apresentar'),
             L('A gente pode pagar com moeda', 'próximo', 'Uma moeda de um real e uma nota de dois reais, em desenho simplificado, aparecem uma de cada vez; depois o celular.', 'Helena `apresentar`', 'fundo', 'reconhecer moeda e nota', 'moeda-um-real', 'aparecer', pose='apresentar', plano_alvo='moeda e nota'),
             L('Sabe quando um adulto encosta o celular na maquininha?', 'próximo', 'Inserto desenhado: uma mão adulta encosta um celular numa maquininha, sem marca, sem aplicativo e sem números.', 'Helena em plano médio ao lado do inserto, `apresentar`, expressão `curiosa`', 'fundo', 'situação do dia a dia', 'maquininha', 'aparecer', plano_alvo='maquininha'),
             L('Isso é mágica?', 'médio', 'O Zappy aparece do lado oposto ao celular com uma cartola de mágico e fala. Em “Não é, não, Zappy!”, a cartola cai e some.', 'Zappy fala; Helena `repouso`, sorrindo para ele', 'inserto', 'dúvida curta do Zappy', 'cartola', 'troca de estado', pose='repouso', zappy='falando'),
@@ -109,7 +110,8 @@ AULAS = {
         elenco=['helena', 'debinha-crianca'], cenario='loja-brincadeira',
         objetos=['carteira', 'ficha', 'lapis', 'picole', 'foto-moldura', 'interrogacao', 'icone-mao-cima', 'icone-mao-baixo'],
         linhas=[
-            L('Lembra do lápis?', 'conjunto', 'O último estado da aula 1: carteira com duas fichas e balcão com três.', 'Helena `apresentar`', 'tudo', 'retomar', 'carteira', 'aparecer', pose='apresentar'),
+            L('A Debinha precisou escolher', 'conjunto', 'Mostrar o lápis e a bola ao lado da carteira fechada.', 'Helena `apresentar`', 'fundo', 'retomar a ideia', 'retomada', 'aparecer', pose='apresentar'),
+            L('Para comprar o lápis', 'conjunto', 'O último estado da aula 1: carteira com duas fichas e balcão com três.', 'Helena `apresentar`', 'tudo', 'retomar', 'carteira', 'aparecer', pose='apresentar'),
             L('Vou guardar uma foto dessa carteira', 'conjunto', 'A carteira com duas fichas encolhe para uma moldura de foto no canto superior esquerdo, onde fica até o fim do clipe.', 'Helena `apontar-e` para a foto', 'resto da cena', 'guardar a referência', 'foto-moldura', 'copiar', pose='apontar-e'),
             L('Hoje Debinha começa de novo com cinco fichas', 'conjunto', 'Carteira nova com cinco fichas; o picolé no balcão.', 'Debinha `apresentar` a carteira; Helena sai do quadro', 'foto', 'nova rodada', 'carteira', 'aparecer'),
             L('Eu quero um picolé!', 'conjunto', 'Debinha fala, olhando o picolé no balcão.', 'Debinha fala', 'carteira', 'mostrar o que ela quer', 'debinha-crianca', 'troca de estado', voz='debinha-crianca'),
@@ -149,6 +151,7 @@ AULAS = {
         elenco=['helena', 'debinha-crianca', 'zappy'], cenario='mesa-trilha',
         objetos=['bola', 'ficha', 'trilha-seis', 'lugar-vazio'],
         linhas=[
+            L('Nas barracas, a gente olhou o preço', 'conjunto', 'Mostrar as barracas e as duas etiquetas de preço.', 'Helena `apresentar`', 'fundo', 'retomar a ideia', 'retomada', 'aparecer', pose='apresentar'),
             L('Debinha quer comprar uma bola que custa seis fichas', 'conjunto', 'Debinha olha uma bola na vitrine; seis contornos de ficha embaixo da bola. Debinha tem duas fichas na mão.', 'Debinha `apontar-d` para a bola, expressão `curiosa`; Helena `apresentar`', 'vitrine', 'situação e meta', 'bola', 'aparecer', pose='apresentar'),
             L('Então ela desenhou uma trilha com seis lugares', 'superior', 'Vista de cima da mesa: a trilha é desenhada lugar por lugar, seis círculos tracejados, com a bola no fim.', 'Helena sai do quadro', 'mesa', 'representar a meta', 'trilha-seis', 'contorno progressivo', plano_alvo='trilha'),
             L('As duas fichas que ela já guardou', 'superior', 'As duas fichas entram nos dois primeiros lugares.', 'mão de Debinha entra pela borda', 'lugares vazios', 'ponto de partida', 'fichas', 'mover', plano_alvo='trilha'),
@@ -190,6 +193,7 @@ AULAS = {
         elenco=['helena', 'debinha-crianca'], cenario='calcada-pipoca',
         objetos=['caixa-guardar', 'cadeado', 'calendario-sois', 'ficha', 'carrinho-pipoca', 'figurante-pipoqueiro', 'pipoca', 'interrogacao'],
         linhas=[
+            L('Fechar a caixa não faz aparecer mais fichas', 'conjunto', 'Mostrar a caixa fechada e as duas fichas que continuam dentro.', 'Helena `apresentar`', 'fundo', 'retomar a ideia', 'retomada', 'aparecer', pose='apresentar'),
             L('Debinha guardou uma ficha em cada caixa', 'comparação', 'Duas caixas iguais, cada uma com uma ficha: a da esquerda com a tampa solta e a da direita com um cadeado fechado.', 'Debinha `apresentar`; Helena `apresentar`', 'caixas', 'situar', 'caixa-guardar', 'comparar lado a lado', pose='apresentar'),
             L('Esta caixa abre hoje mesmo', 'detalhe', 'A tampa da esquerda levanta um pouco e volta.', 'Helena `apontar-e`', 'caixa do cadeado', 'estado da primeira caixa', 'caixa-guardar', 'troca de estado', pose='apontar-e', plano_alvo='caixa da esquerda'),
             L('Esta outra tem um cadeado', 'detalhe', 'Aproximar o cadeado fechado.', 'Helena `apontar-d`', 'caixa da esquerda', 'estado da segunda caixa', 'cadeado', 'aparecer', pose='apontar-d', plano_alvo='cadeado'),
@@ -232,8 +236,9 @@ AULAS = {
         elenco=['helena', 'debinha-crianca'], cenario='praca-governo',
         objetos=['caixa-guardar', 'predio-governo', 'parquinho', 'ficha', 'seta'],
         linhas=[
-            L('Lembra da caixa de guardar?', 'médio', 'Helena ao lado da caixa da aula anterior, parada num canto.', 'Helena `apontar-d` para a caixa', 'caixa', 'retomar', 'caixa-guardar', 'aparecer', pose='apontar-d'),
-            L('A caixa só guarda', 'detalhe', 'A caixa parada; nenhuma ação acontece.', 'Helena `repouso`', 'caixa', 'contraste', 'caixa-guardar', 'aparecer', pose='repouso', plano_alvo='caixa'),
+            L('O Dedé pegou uma ficha emprestada', 'conjunto', 'Retomar a ficha emprestada e a seta de volta.', 'Helena `apresentar`', 'fundo', 'retomar a ideia', 'retomada', 'aparecer', pose='apresentar'),
+            L('Já a caixa de guardar', 'médio', 'Helena ao lado da caixa da aula anterior, parada num canto.', 'Helena `apontar-d` para a caixa', 'caixa', 'retomar', 'caixa-guardar', 'aparecer', pose='apontar-d'),
+            L('Ela só guarda as fichas', 'detalhe', 'A caixa parada; nenhuma ação acontece.', 'Helena `repouso`', 'caixa', 'contraste', 'caixa-guardar', 'aparecer', pose='repouso', plano_alvo='caixa'),
             L('Emprestar é diferente', 'comparação', 'Miniatura da cena anterior ao lado da caixa: Dedé e Debinha de mãos dadas no combinado.', 'Helena `apresentar`', 'caixa', 'lembrar o combinado', 'helena', 'comparar lado a lado', pose='apresentar'),
             L('Agora olha este prédio', 'conjunto', 'Corte para a praça: prédio do governo com escadaria e colunas, uma escola e uma rua ao fundo e o parquinho com o escorregador quebrado ao lado.', 'Helena `apontar-d` para o prédio', 'praça', 'situar', 'predio-governo', 'aparecer', pose='apontar-d'),
             L('O governo quer consertar o parquinho da praça', 'detalhe', 'O escorregador quebrado em detalhe, com cones de obra.', 'Helena sai do quadro', 'prédio', 'motivo', 'parquinho', 'aparecer', plano_alvo='parquinho'),
@@ -273,6 +278,7 @@ AULAS = {
         elenco=['helena', 'debinha-crianca', 'dede-crianca'], cenario='feira-rua',
         objetos=['barraca-feira', 'laranjas', 'figurantes-feira', 'contorno-continuo', 'contorno-tracejado', 'cartao-estrela'],
         linhas=[
+            L('Na barraca do Dedé', 'conjunto', 'Retomar a barraca de limonada e o cartão com a estrela.', 'Helena `apresentar`', 'fundo', 'retomar a ideia', 'retomada', 'aparecer', pose='apresentar'),
             L('Você já foi a uma feira', 'conjunto', 'Feira de rua com barracas de fruta e de pastel; uma pessoa compra laranjas.', 'Helena `apresentar`', 'feira', 'situação conhecida', 'cena', 'aparecer', pose='apresentar'),
             L('As laranjas são o que se vende', 'detalhe', 'Um contorno de traço contínuo envolve as laranjas.', 'Helena `apontar-d`', 'feira', 'o que se vende', 'laranjas', 'contorno progressivo', pose='apontar-d', plano_alvo='laranjas'),
             L('E a feira é o lugar', 'conjunto', 'Um contorno tracejado envolve a feira inteira; os dois contornos ficam um instante.', 'Helena `apresentar` com os braços abertos', 'laranjas', 'o lugar', 'feira-rua', 'contorno progressivo', pose='apresentar'),

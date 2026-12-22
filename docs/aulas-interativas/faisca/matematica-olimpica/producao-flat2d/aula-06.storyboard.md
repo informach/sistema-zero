@@ -30,7 +30,7 @@ Duração estimada: 46 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-6-exemplo · Pedra por pedra
 
-Duração estimada: 34 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `palco-do-jogo` · Figurino: Debinha criança `debinha-jardim`
+Duração estimada: 42 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `palco-do-jogo` · Figurino: Debinha criança `debinha-jardim`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

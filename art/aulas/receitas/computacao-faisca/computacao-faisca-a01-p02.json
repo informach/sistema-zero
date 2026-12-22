@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "cenario": "ceu",
+  "cenario": "faisca-noite",
   "marca": false,
   "atores": [
     {
@@ -25,11 +25,25 @@
   ],
   "pecas": [
     {
+      "id": "varal",
+      "arte": "faisca-cordao-noite",
+      "x": 350,
+      "y": 182,
+      "de": {
+        "fala": "e quando escurece",
+        "offset": 0.52,
+        "vez": 1
+      }
+    },
+    {
       "id": "casa-0",
       "arte": "lua",
       "x": 415,
       "y": 300,
-      "de": 2.5,
+      "de": {
+        "fala": "O Dedé também fez",
+        "offset": 0.55
+      },
       "pulsar": [
         {
           "fala": "palma",
@@ -43,7 +57,10 @@
       "arte": "estrela",
       "x": 601,
       "y": 300,
-      "de": 2.7,
+      "de": {
+        "fala": "O Dedé também fez",
+        "offset": 0.7000000000000001
+      },
       "pulsar": [
         {
           "fala": "mãos",
@@ -57,7 +74,10 @@
       "arte": "lua",
       "x": 787,
       "y": 300,
-      "de": 2.9,
+      "de": {
+        "fala": "O Dedé também fez",
+        "offset": 0.8500000000000001
+      },
       "pulsar": [
         {
           "fala": "palma",
@@ -71,7 +91,10 @@
       "arte": "estrela",
       "x": 973,
       "y": 300,
-      "de": 3.1,
+      "de": {
+        "fala": "O Dedé também fez",
+        "offset": 1
+      },
       "pulsar": [
         {
           "fala": "mãos",
@@ -85,34 +108,48 @@
       "arte": "vazio",
       "x": 1159,
       "y": 300,
-      "de": 3.35
+      "de": {
+        "fala": "O Dedé também fez",
+        "offset": 1.15
+      },
+      "pulsar": [
+        {
+          "fala": "agora continue",
+          "offset": 0.76,
+          "vez": 1
+        }
+      ]
     },
     {
       "id": "casa-5",
       "arte": "vazio",
       "x": 1345,
       "y": 300,
-      "de": 3.35
+      "de": {
+        "fala": "O Dedé também fez",
+        "offset": 1.3
+      },
+      "pulsar": [
+        {
+          "fala": "agora continue",
+          "offset": 1.09,
+          "vez": 1
+        }
+      ]
     },
     {
       "id": "par-0",
       "arte": "arco",
       "x": 423,
       "y": 474,
-      "de": {
-        "fala": "duas figuras",
-        "offset": 0
-      }
+      "de": "primeiro uma lua"
     },
     {
       "id": "par-1",
       "arte": "arco",
       "x": 795,
       "y": 474,
-      "de": {
-        "fala": "duas figuras",
-        "offset": 0.54
-      }
+      "de": "depois outra lua"
     },
     {
       "id": "lembranca-0",
@@ -120,8 +157,9 @@
       "x": 439,
       "y": 64,
       "de": {
-        "fala": "o jeito de repetir",
-        "offset": 0.0
+        "fala": "as figuras são outras",
+        "offset": 0,
+        "vez": 1
       },
       "escala": 0.7
     },
@@ -131,10 +169,12 @@
       "x": 625,
       "y": 64,
       "de": {
-        "fala": "o jeito de repetir",
-        "offset": 0.18
+        "fala": "as figuras são outras",
+        "offset": 0.13,
+        "vez": 1
       },
-      "escala": 0.7
+      "escala": 0.7,
+      "silenciosa": true
     },
     {
       "id": "lembranca-2",
@@ -142,8 +182,9 @@
       "x": 811,
       "y": 64,
       "de": {
-        "fala": "o jeito de repetir",
-        "offset": 0.36
+        "fala": "as figuras são outras",
+        "offset": 0.26,
+        "vez": 1
       },
       "escala": 0.7
     },
@@ -153,22 +194,147 @@
       "x": 997,
       "y": 64,
       "de": {
-        "fala": "o jeito de repetir",
-        "offset": 0.54
+        "fala": "as figuras são outras",
+        "offset": 0.39,
+        "vez": 1
       },
-      "escala": 0.7
+      "escala": 0.7,
+      "silenciosa": true
+    },
+    {
+      "id": "gesto-0",
+      "arte": "faisca-gesto-palma",
+      "x": 444,
+      "y": 112,
+      "escala": 0.91,
+      "de": "na lua",
+      "ate": "agora continue",
+      "pulsar": [
+        {
+          "fala": "palma",
+          "vez": 2,
+          "offset": 0.02
+        }
+      ]
+    },
+    {
+      "id": "gesto-1",
+      "arte": "faisca-gesto-alto",
+      "x": 630,
+      "y": 112,
+      "escala": 0.91,
+      "de": "na estrela",
+      "ate": "agora continue",
+      "pulsar": [
+        {
+          "fala": "mãos",
+          "vez": 2,
+          "offset": 0.02
+        }
+      ]
+    },
+    {
+      "id": "gesto-2",
+      "arte": "faisca-gesto-palma",
+      "x": 816,
+      "y": 112,
+      "escala": 0.91,
+      "de": {
+        "fala": "vamos lá",
+        "offset": 0,
+        "vez": 1
+      },
+      "ate": "agora continue",
+      "pulsar": [
+        {
+          "fala": "palma",
+          "vez": 3,
+          "offset": 0.02
+        }
+      ]
+    },
+    {
+      "id": "gesto-3",
+      "arte": "faisca-gesto-alto",
+      "x": 1002,
+      "y": 112,
+      "escala": 0.91,
+      "de": {
+        "fala": "vamos lá",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": "agora continue",
+      "pulsar": [
+        {
+          "fala": "mãos",
+          "vez": 3,
+          "offset": 0.02
+        }
+      ]
+    },
+    {
+      "id": "lembranca-4",
+      "arte": "vazio",
+      "x": 1183,
+      "y": 64,
+      "escala": 0.7,
+      "de": {
+        "fala": "as figuras são outras",
+        "offset": 0.52,
+        "vez": 1
+      }
+    },
+    {
+      "id": "lembranca-5",
+      "arte": "vazio",
+      "x": 1369,
+      "y": 64,
+      "escala": 0.7,
+      "de": {
+        "fala": "as figuras são outras",
+        "offset": 0.65,
+        "vez": 1
+      }
+    },
+    {
+      "id": "eco-0",
+      "arte": "arco",
+      "x": 437,
+      "y": 174,
+      "escala": 0.9,
+      "de": {
+        "fala": "o jeito de repetir",
+        "offset": 0,
+        "vez": 1
+      }
+    },
+    {
+      "id": "eco-1",
+      "arte": "arco",
+      "x": 809,
+      "y": 174,
+      "escala": 0.9,
+      "de": {
+        "fala": "o jeito de repetir",
+        "offset": 0.25,
+        "vez": 1
+      }
     }
   ],
   "gestos": [
     {
       "ator": "helena",
       "em": 0.3,
-      "pose": "aceno",
+      "pose": "apresentar",
       "segundos": 1.1
     },
     {
       "ator": "helena",
-      "em": 2.5,
+      "em": {
+        "fala": "O Dedé também fez",
+        "offset": 0.92
+      },
       "pose": "apontar-d",
       "segundos": 2.2,
       "alvo": "casa-0"
@@ -272,21 +438,247 @@
       },
       "pose": "maos-ao-alto",
       "segundos": 0.56
+    },
+    {
+      "ator": "dede-crianca",
+      "pose": "apontar-e",
+      "alvo": "casa-5",
+      "em": {
+        "fala": "o Dedé também fez",
+        "offset": 1.45,
+        "vez": 1
+      },
+      "segundos": 1.72
+    },
+    {
+      "ator": "helena",
+      "pose": "apresentar",
+      "em": {
+        "fala": "agora é a sua vez",
+        "offset": 0.42,
+        "vez": 1
+      },
+      "segundos": 2.14
     }
   ],
   "camera": [
     {
+      "plano": "proximo",
+      "alvo": "zappy",
       "de": {
-        "fala": "duas figuras",
-        "offset": -0.25
+        "fala": "flor",
+        "offset": -0.04,
+        "vez": 1
       },
       "ate": {
-        "fala": "as figuras mudaram",
-        "offset": -0.05
+        "fala": "e quando escurece",
+        "offset": -0.65,
+        "vez": 1
       },
+      "zoom": 1.54,
+      "centroX": 960,
+      "centroY": 395,
+      "entradaS": 0.4,
+      "saidaS": 0.48,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        },
+        {
+          "ids": ["zappy"],
+          "dx": 982,
+          "dy": 113,
+          "escala": 0.615
+        }
+      ]
+    },
+    {
+      "plano": "detalhe",
       "alvo": "casa-2",
-      "zoom": 1.65,
-      "centroX": 965
+      "de": {
+        "fala": "duas figuras",
+        "offset": -0.18,
+        "vez": 1
+      },
+      "ate": "as figuras mudaram",
+      "zoom": 1.53,
+      "centroX": 960,
+      "centroY": 395,
+      "entradaS": 0.48,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "zappy"],
+          "ocultar": true
+        }
+      ]
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "de": "as figuras mudaram",
+      "ate": "vamos lá",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 62,
+          "dy": -197,
+          "escala": 1.78
+        },
+        {
+          "ids": [
+            "varal",
+            "casa-0",
+            "casa-1",
+            "casa-2",
+            "casa-3",
+            "casa-4",
+            "casa-5",
+            "par-0",
+            "par-1",
+            "lembranca-0",
+            "lembranca-1",
+            "lembranca-2",
+            "lembranca-3",
+            "gesto-0",
+            "gesto-1",
+            "gesto-2",
+            "gesto-3"
+          ],
+          "dx": 535,
+          "dy": 135,
+          "escala": 0.84
+        },
+        {
+          "ids": ["dede-crianca", "zappy"],
+          "ocultar": true
+        }
+      ]
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "casa-2",
+      "de": {
+        "fala": "repare",
+        "offset": 0.33,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é a sua vez",
+        "offset": -0.12,
+        "vez": 1
+      },
+      "zoom": 1.49,
+      "centroX": 960,
+      "centroY": 366,
+      "entradaS": 0.3,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "zappy"],
+          "ocultar": true
+        },
+        {
+          "ids": [
+            "lembranca-0",
+            "lembranca-1",
+            "lembranca-2",
+            "lembranca-3",
+            "lembranca-4",
+            "lembranca-5",
+            "eco-0",
+            "eco-1"
+          ],
+          "dx": 0,
+          "dy": 5,
+          "escala": 1
+        },
+        {
+          "ids": [
+            "varal",
+            "casa-0",
+            "casa-1",
+            "casa-2",
+            "casa-3",
+            "casa-4",
+            "casa-5",
+            "par-0",
+            "par-1"
+          ],
+          "dx": 0,
+          "dy": 66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "de": {
+        "fala": "agora é a sua vez",
+        "offset": -0.12,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": -46,
+          "dy": -229,
+          "escala": 1.94
+        },
+        {
+          "ids": [
+            "varal",
+            "casa-0",
+            "casa-1",
+            "casa-2",
+            "casa-3",
+            "casa-4",
+            "casa-5",
+            "par-0",
+            "par-1"
+          ],
+          "dx": 495,
+          "dy": 203,
+          "escala": 0.86
+        },
+        {
+          "ids": ["dede-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["zappy"],
+          "dx": 650,
+          "dy": 55,
+          "escala": 1
+        },
+        {
+          "ids": [
+            "lembranca-0",
+            "lembranca-1",
+            "lembranca-2",
+            "lembranca-3",
+            "lembranca-4",
+            "lembranca-5",
+            "eco-0",
+            "eco-1"
+          ],
+          "dx": 495,
+          "dy": 98,
+          "escala": 0.86
+        }
+      ]
     }
   ],
   "som": {
@@ -304,5 +696,10 @@
       "acao": "Representar a segunda figura com um gesto",
       "ilustracao": "casa-1"
     }
-  ]
+  ],
+  "retomada": {
+    "arte": "faisca-retomada-jardim",
+    "em": "E quando escurece",
+    "duracao": 1
+  }
 }

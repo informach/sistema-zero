@@ -40,12 +40,12 @@
 
 **Clipe:** `video-5-exemplo`
 
-**Na tela:** No "Aí o Dedé girou o papel", o quadrado gira devagar até ficar com a ponta para baixo; Dedé faz cara de surpresa. No "Olha, virou outra forma!", o Zappy, no canto da mesa, inclina a cabeça, olha o papel e fala. No "será que virou mesmo?", pausa com o quadrado girado. No "Vamos contar de novo", os lados acendem de novo, um de cada vez. No "A ponta mudou de lugar", comparação: o quadrado deitado e o girado lado a lado, do mesmo tamanho. No "É como você dando uma cambalhota", desenho de 2 a 3 segundos: Dedé de cabeça para baixo, sorrindo. No "Agora é a sua vez, com um triângulo.", troca para o visual do jogo: um triângulo grande, parado, sem números.
+**Na tela:** No "O Dedé recortou um quadrado de papel e girou o quadrado", o quadrado gira devagar até ficar com a ponta para baixo; Dedé faz cara de surpresa. No "Olha, virou outra forma!", o Zappy, no canto da mesa, inclina a cabeça, olha o papel e fala. No "será que virou mesmo?", pausa com o quadrado girado. No "Vamos contar de novo", os lados acendem de novo, um de cada vez. No "A ponta mudou de lugar", comparação: o quadrado deitado e o girado lado a lado, do mesmo tamanho. No "É como você dando uma cambalhota", desenho de 2 a 3 segundos: Dedé de cabeça para baixo, sorrindo. No "Agora é a sua vez, com um triângulo.", troca para o visual do jogo: um triângulo grande, parado, sem números.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Aí o Dedé girou o papel, com a ponta para baixo. [curious] Olha, virou outra forma! [engaging, energetic, conversational voice] Hum, Zappy, será que virou mesmo? [short pause] [confident, clear, unhurried voice] Vamos contar de novo: um, dois, três, quatro lados, todos do mesmo tamanho. [pleased, lively voice] A ponta mudou de lugar, mas a forma continua a mesma: ainda é um quadrado. [engaging, energetic, conversational voice] É como você dando uma cambalhota: de cabeça para baixo, continua sendo você. [upbeat, encouraging voice] Agora é a sua vez, com um triângulo. Quantos lados ele tem? E se ele girar? [short pause] Para descobrir, toque em Próxima parte.
+[engaging, energetic, conversational voice] O Dedé recortou um quadrado de papel e girou o quadrado, com a ponta para baixo. [curious] Olha, virou outra forma! [engaging, energetic, conversational voice] Hum, Zappy, será que virou mesmo? [short pause] [confident, clear, unhurried voice] Vamos contar de novo: um, dois, três, quatro lados, todos do mesmo tamanho. [pleased, lively voice] A ponta mudou de lugar, mas a forma continua a mesma: ainda é um quadrado. [engaging, energetic, conversational voice] É como você dando uma cambalhota: de cabeça para baixo, continua sendo você. [upbeat, encouraging voice] Agora é a sua vez, com um triângulo. Quantos lados ele tem? E se ele girar? [short pause] Para descobrir, toque em Próxima parte.
 ```
 
 ## Faça você

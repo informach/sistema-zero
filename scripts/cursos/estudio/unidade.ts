@@ -214,6 +214,8 @@ export async function assemble(entries: Entry[], key: Entry) {
     ])
       copyFileSync(join(r.filme, f), join(part, f))
     copyFileSync(groupRows[i]!.file, join(part, 'direcao.json'))
+    const camera = join(r.filme, 'camera.json')
+    if (existsSync(camera)) copyFileSync(camera, join(part, 'camera.json'))
     args.push('-i', join(part, 'aula.mp4'))
     // Quantidade exata de amostras por trecho. Não acumular padding de AAC nos cortes.
     filters.push(

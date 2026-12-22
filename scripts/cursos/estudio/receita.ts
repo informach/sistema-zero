@@ -3,7 +3,9 @@ import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { z } from 'zod'
 import { EDISVG_APP } from '../lib/edisvg'
+import { composicao, type Shot, tipos } from './camera'
 import { type Entry, clipId as id } from './catalogo'
+import { isSpark } from './faisca'
 import { art, kit, read, sha, work } from './kit'
 import { lengths, type Sound } from './som'
 import { narrar } from './voz'
@@ -40,16 +42,35 @@ const artItem = z.strictObject({
   frente: z.boolean().default(false),
   entradaX: z.number().optional(),
   textoPx: z.number().positive().optional(),
+  silenciosa: z.boolean().optional(),
+  oscilar: z
+    .strictObject({
+      em: time,
+      ciclos: z.int().positive().max(24),
+      periodo: z.number().min(0.14).max(2),
+      graus: z.number().min(-120).max(120),
+    })
+    .optional(),
 })
 export const recipe = z.strictObject({
   versao: z.literal(1),
   cenario: id,
+  retomada: z.strictObject({ arte: id, em: time, duracao: z.number().min(0.2).max(2) }).optional(),
   som: z
     .strictObject({
       palma: z.number().min(0).max(1).default(1),
       abelha: z.number().min(0).max(1).default(1),
       ambiente: z.enum(['jardim', 'noite', 'nenhum']).default('nenhum'),
       volume: z.number().min(0).max(1).default(0.8),
+      efeitos: z
+        .array(
+          z.strictObject({
+            em: time,
+            efeito: z.enum(['passarinho', 'madeira', 'passo', 'jardim', 'abelha']),
+            volume: z.number().min(0).max(1),
+          }),
+        )
+        .optional(),
     })
     .prefault({}),
   // Compatibilidade com as receitas que já vinham sem assinatura visual.
@@ -94,7 +115,7 @@ export const recipe = z.strictObject({
           .refine(
             (v) =>
               gestures.includes(v) ||
-              ['olhar', 'piscar', 'pensar', 'surpresa', 'comemorar'].includes(v),
+              ['olhar', 'piscar', 'pensar', 'surpresa', 'comemorar', 'bater-asas'].includes(v),
             'Pose não cadastrada',
           ),
         alvo: id.optional(),
@@ -105,10 +126,14 @@ export const recipe = z.strictObject({
   camera: z
     .array(
       z.strictObject({
-        de: time,
-        ate: time,
+        ...span,
         alvo: id,
+        plano: z.enum(tipos).optional(),
+        compor: z.array(composicao).optional(),
+        entradaS: z.number().min(0).max(2).optional(),
+        saidaS: z.number().min(0).max(2).optional(),
         centroX: z.number().min(0).max(1920).optional(),
+        centroY: z.number().min(0).max(1080).optional(),
         zoom: z.number().min(1).max(4),
       }),
     )
@@ -178,6 +203,7 @@ export function inspect(e: Entry, r: Recipe) {
     /^(?:situar|marca|logo|logotipo|cabecalho|rodape|numero-aula|numero-parte|titulo-aula|sistema-zero)$/
   if (
     editorial.test(r.cenario) ||
+    (r.retomada && editorial.test(r.retomada.arte)) ||
     r.pecas.some((p) => editorial.test(p.arte) || editorial.test(p.id))
   )
     throw Error('Mantenha a identificação da aula e da plataforma fora do vídeo')
@@ -186,7 +212,7 @@ export function inspect(e: Entry, r: Recipe) {
     names = [...cast, ...r.pecas.map((p) => p.id)]
   if (
     names.length !== new Set(names).size ||
-    names.some((n) => ['camera', 'marca', 'cenario'].includes(n))
+    names.some((n) => ['camera', 'marca', 'cenario', 'retomada'].includes(n))
   )
     throw Error('Identificador repetido ou reservado')
   if (
@@ -216,10 +242,18 @@ export function inspect(e: Entry, r: Recipe) {
     )
       throw Error(`Falta a fala de ${v.alvo} em dialogos: ${v.ancora}`)
   if (r.camera.some((c) => !names.includes(c.alvo))) throw Error('Alvo da câmera ausente')
+  for (const shot of r.camera) {
+    const ids = shot.compor?.flatMap((v) => v.ids) ?? []
+    if (ids.some((id) => !names.includes(id)) || new Set(ids).size !== ids.length)
+      throw Error('Peça ausente ou duplicada na composição de ' + shot.alvo)
+    if (shot.compor?.some((v) => v.ocultar && v.ids.includes(shot.alvo)))
+      throw Error('A câmera não pode esconder o próprio alvo')
+  }
   const assets = Object.fromEntries(
     [
       ...new Set([
         pathSVG(r.cenario),
+        ...(r.retomada ? [pathSVG(r.retomada.arte)] : []),
         ...r.pecas.map((p) => pathSVG(p.arte)),
         ...cast.map((a) => pathSVG(a, true)),
       ]),
@@ -255,11 +289,12 @@ type Hands = {
   ) => void
   key: (id: string, prop: string, points: Key[]) => void
   wings: (from: number, to: number) => void
-  shots: [number, number, number, number, number][]
+  shots: Shot[]
 }
 export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
   const meta = inspect(e, r)
   const stops = e.c.eventos.filter((v: any) => v.pausaS)
+  const margin = isSpark(e) ? 1.5 : 0
   const voice = narrar(
     e.take,
     out,
@@ -267,6 +302,8 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
     stops,
     draft ? (e.c.duracaoEstimadaS ?? Math.max(5, e.texto.split(/\s+/).length / 2.5)) : undefined,
     r.dialogos,
+    isSpark(e) && !!e.c.duracaoEstimadaS,
+    margin,
   )
   const { at, duration } = voice
   const pauses = JSON.parse(read(join(out, 'pausas.json'))) as { start: number; end: number }[]
@@ -275,7 +312,7 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
       v === undefined
         ? fallback
         : typeof v === 'number'
-          ? v
+          ? v + margin
           : typeof v === 'string'
             ? at(v)
             : at(v.fala, v.vez, v.fim) + v.offset
@@ -311,7 +348,8 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
     sounds.push({ efeito, quadro, volume })
   }
   function compose(api: Hands) {
-    if (r.som.ambiente !== 'nenhum') cue(r.som.ambiente, 0.24, r.som.volume)
+    if (r.som.ambiente !== 'nenhum') cue(r.som.ambiente, margin + 0.24, r.som.volume)
+    for (const fx of r.som.efeitos ?? []) cue(fx.efeito, time(fx.em), fx.volume)
     const boxes = new Map<
       string,
       { x: number; y: number; width: number; height: number; start: number; end: number }
@@ -323,6 +361,18 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
         actor ? '#1b5cf3' : meta.profile.colors.action,
       )
     api.draw('cenario', svg(r.cenario), 0, 0, 1, 0, duration)
+    if (r.retomada) {
+      const from = time(r.retomada.em)
+      const to = from + r.retomada.duracao
+      if (to > duration - margin) throw Error('Retomada fora do clipe')
+      check(from, to, 'retomada')
+      const layer = api.draw('retomada', svg(r.retomada.arte), 0, 0, 1, 0, duration)
+      api.key(layer, 'opacity', [
+        [0, 100],
+        [from, 100],
+        [to, 0],
+      ])
+    }
     for (const obj of [
       ...r.pecas.filter((p) => !p.frente),
       ...r.atores,
@@ -407,16 +457,59 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
       }
       const node = api.draw(obj.id, xml, b.x, b.y, obj.escala, start, end)
       if (actor) {
-        // Só o Zappy chega aqui. As asas batem enquanto ele fala e param no fim da frase.
+        // Entrada curta, com desaceleração, pouso e asas independentes da boca.
+        if (
+          start > 0 &&
+          end - start > 0.9 &&
+          !pauses.some((p) => p.start < start + 0.82 && p.end > start)
+        ) {
+          const sign = obj.x > 960 ? 1 : -1
+          api.key(node, 'x', [
+            [start, sign * 300],
+            [start + 0.38, sign * 64],
+            [start + 0.76, 0],
+          ])
+          api.key(node, 'y', [
+            [start, 75],
+            [start + 0.38, -16],
+            [start + 0.76, 0],
+          ])
+          api.wings(start, start + 0.76)
+        }
         for (const g of guests.filter((g) => g.actor === obj.id)) {
           const from = g.from / 30,
             to = g.to / 30
           if (from < start || to > end) throw Error('Fala fora de cena ' + obj.id)
           api.wings(from, to)
+          if (
+            from > start + 0.82 &&
+            to - from > 0.45 &&
+            !pauses.some((p) => p.start < to && p.end > from)
+          )
+            api.key(node, 'y', [
+              [from, 0],
+              [from + 0.18, -Math.min(26, obj.y)],
+              [from + 0.44, 0],
+            ])
         }
         continue
       }
-      if (obj.arte === 'abelha') cue('abelha', start, r.som.abelha)
+      if (obj.arte === 'abelha' && !obj.silenciosa) cue('abelha', start, r.som.abelha)
+      if (obj.oscilar) {
+        const { ciclos, periodo, graus } = obj.oscilar
+        const t = time(obj.oscilar.em),
+          finish = t + ciclos * periodo
+        if (t < start || finish > end) throw Error('Oscilação fora de cena em ' + obj.id)
+        check(t, finish, obj.id)
+        api.key(
+          node,
+          'rotation',
+          Array.from({ length: 2 * ciclos + 1 }, (_, i) => [
+            t + (i * periodo) / 2,
+            i % 2 ? graus : 0,
+          ]),
+        )
+      }
       if (b.x < 0 || b.y < 0 || b.x + b.width > 1920 || b.y + b.height > 950)
         warnings.push(obj.id + ': fora da área protegida')
       if (obj.textoPx && (obj.textoPx * obj.escala * 360) / 1920 < 12)
@@ -482,6 +575,11 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
         throw Error('Gesto fora de cena ' + g.ator)
       check(t - 0.22, t, g.ator)
       if (g.pose === 'palma') cue('palma', t, r.som.palma)
+      if (g.pose === 'bater-asas') {
+        if (!g.segundos || g.segundos < 1)
+          throw Error('Reserve ao menos um segundo para bater asas')
+        check(t - 0.22, t + g.segundos, g.ator)
+      }
       let pose = g.pose
       let aim: { x: number; y: number } | undefined
       if (g.alvo) {
@@ -506,31 +604,67 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
     let until = 0
     for (const c of r.camera) {
       const start = time(c.de),
-        end = time(c.ate),
+        end = time(c.ate, duration),
+        entrada = c.entradaS ?? (start === 0 ? 0 : 0.5),
+        saida = c.saidaS ?? (end === duration ? 0 : 0.38),
         b = boxes.get(c.alvo)!
-      if (start < until || start >= end || start < b.start || end > b.end)
+      if (
+        start - entrada < until - 0.001 ||
+        end + saida > duration + 0.001 ||
+        start >= end ||
+        start < b.start ||
+        end > b.end
+      )
         throw Error('Plano inválido ' + c.alvo)
-      check(start - 0.5, start, c.alvo)
-      check(end, end + 0.38, c.alvo)
+      check(start - entrada, start + 1 / 30, c.alvo)
+      check(end, end + Math.max(1 / 30, saida), c.alvo)
       const pos = positions
         .get(c.alvo)!
         .filter((v) => v.t <= start)
         .at(-1)!
-      const view = focusBox({ ...b, x: pos.x, y: pos.y }, c.zoom)
-      if (view.captionOverlap) warnings.push(c.alvo + ': enquadramento na área de legenda')
+      const view =
+        c.centroY === undefined
+          ? focusBox({ ...b, x: pos.x, y: pos.y }, c.zoom)
+          : { x: 0, y: 0, scale: c.zoom, captionOverlap: false }
+      if (c.centroY === undefined && view.captionOverlap)
+        warnings.push(c.alvo + ': enquadramento na área de legenda')
+      const zoom = c.centroY === undefined ? view.scale : c.zoom
       const center = c.centroX ?? 960 - view.x / view.scale
+      const y = c.centroY ?? 540 - view.y / view.scale
+      const group = c.compor?.find((v) => v.ids.includes(c.alvo))
+      const s = group?.escala ?? 1
+      const actor = r.atores.find((a) => a.id === c.alvo)
+      const left = (actor ? actor.x - 100 * actor.escala : pos.x) * s + (group?.dx ?? 0)
+      const right = left + (actor ? 200 * actor.escala : b.width) * s
+      const top = (actor ? actor.y + 45 * actor.escala : pos.y) * s + (group?.dy ?? 0)
+      const bottom = top + (actor ? 190 * actor.escala : b.height) * s
       if (
-        center < 960 / view.scale ||
-        center > 1920 - 960 / view.scale ||
-        pos.x < center - 960 / view.scale ||
-        pos.x + b.width > center + 960 / view.scale
+        center < 960 / zoom - 0.001 ||
+        center > 1920 - 960 / zoom + 0.001 ||
+        y < 540 / zoom - 0.001 ||
+        y > 1080 - 540 / zoom + 0.001 ||
+        left < center - 960 / zoom ||
+        right > center + 960 / zoom ||
+        top < y - 540 / zoom ||
+        bottom > y + 540 / zoom
       )
         throw Error('Câmera corta o alvo ' + c.alvo)
-      api.shots.push([start, end, view.scale, center, 540 - view.y / view.scale])
-      until = end + 0.88
+      api.shots.push({
+        de: start,
+        ate: end,
+        entrada,
+        saida,
+        zoom,
+        x: center,
+        y,
+        alvo: c.alvo,
+        plano: c.plano ?? 'detalhe',
+        compor: c.compor ?? [],
+      })
+      until = end + saida
     }
   }
-  return { e, r, out, draft, voice, compose, sounds, guests, warnings, ...meta }
+  return { e, r, out, draft, voice, compose, sounds, guests, warnings, pauses, ...meta }
 }
 export type Plan = ReturnType<typeof prepare>
 export function available(e: Entry) {

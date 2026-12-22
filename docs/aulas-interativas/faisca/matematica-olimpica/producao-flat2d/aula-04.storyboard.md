@@ -28,7 +28,7 @@ Duração estimada: 47 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-4-exemplo · Um ritmo com o corpo
 
-Duração estimada: 31 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `mesa-da-cozinha` · Figurino: Debinha criança `debinha-casa`
+Duração estimada: 39 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `mesa-da-cozinha` · Figurino: Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

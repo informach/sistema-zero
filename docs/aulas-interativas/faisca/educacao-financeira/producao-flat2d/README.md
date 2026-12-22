@@ -1,6 +1,6 @@
 # Educação financeira · Faísca · produção em flat 2D
 
-Doze clipes em seis aulas, animados no EdiSVG e montados no EdiAula, seguindo o contrato de [STORYBOARD-EDISVG.md](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). Duração estimada pela fala: 676 s no total, de 48 a 80 s por clipe (o de 80 s traz a apresentação do curso), já com 3 a 8 s de pausas de participação em cada um.
+Doze clipes em seis aulas, animados no EdiSVG e montados no EdiAula, seguindo o contrato de [STORYBOARD-EDISVG.md](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). Duração estimada pela fala: 723 s no total, de 52 a 80 s por clipe (o de 80 s traz a apresentação do curso), já com 3 a 8 s de pausas de participação em cada um.
 
 | Arquivo | Para que serve |
 | --- | --- |

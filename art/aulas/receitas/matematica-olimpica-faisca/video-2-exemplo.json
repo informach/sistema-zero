@@ -1,0 +1,195 @@
+{
+  "versao": 1,
+  "cenario": "faisca-lagoa",
+  "atores": [
+    {
+      "id": "helena",
+      "x": 196,
+      "y": 134,
+      "escala": 1.12
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1718,
+      "y": 303,
+      "escala": 0.91
+    }
+  ],
+  "pecas": [
+    {
+      "id": "pato-0",
+      "arte": "faisca-pato",
+      "x": 380,
+      "y": 495,
+      "escala": 0.83,
+      "ate": "Agora é a sua vez",
+      "mover": [],
+      "pulsar": ["Um, dois, três"]
+    },
+    {
+      "id": "pato-1",
+      "arte": "faisca-pato",
+      "x": 558,
+      "y": 523,
+      "escala": 0.83,
+      "ate": "Agora é a sua vez",
+      "mover": [],
+      "pulsar": ["dois, três"]
+    },
+    {
+      "id": "pato-2",
+      "arte": "faisca-pato",
+      "x": 736,
+      "y": 495,
+      "escala": 0.83,
+      "ate": "Agora é a sua vez",
+      "mover": [],
+      "pulsar": ["três! Ficaram"]
+    },
+    {
+      "id": "pato-3",
+      "arte": "faisca-pato",
+      "x": 1070,
+      "y": 523,
+      "escala": 0.83,
+      "ate": "Agora é a sua vez",
+      "mover": [
+        {
+          "em": {
+            "fala": "dois patinhos voltaram",
+            "offset": 0.0,
+            "vez": 1
+          },
+          "x": 1080,
+          "y": 161,
+          "arco": 55,
+          "duracao": 0.89
+        }
+      ]
+    },
+    {
+      "id": "pato-4",
+      "arte": "faisca-pato",
+      "x": 1248,
+      "y": 495,
+      "escala": 0.83,
+      "ate": "Agora é a sua vez",
+      "mover": [
+        {
+          "em": {
+            "fala": "dois patinhos voltaram",
+            "offset": 0.26,
+            "vez": 1
+          },
+          "x": 1258,
+          "y": 161,
+          "arco": 55,
+          "duracao": 0.89
+        }
+      ]
+    },
+    {
+      "id": "ninho",
+      "arte": "faisca-cesto",
+      "x": 1060,
+      "y": 242,
+      "escala": 1.62,
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "id": "pedra-0",
+      "arte": "faisca-pedra",
+      "x": 457,
+      "y": 472,
+      "escala": 0.76,
+      "de": "Agora é a sua vez"
+    },
+    {
+      "id": "pedra-1",
+      "arte": "faisca-pedra",
+      "x": 626,
+      "y": 472,
+      "escala": 0.76,
+      "de": "Agora é a sua vez"
+    },
+    {
+      "id": "pedra-2",
+      "arte": "faisca-pedra",
+      "x": 795,
+      "y": 472,
+      "escala": 0.76,
+      "de": "Agora é a sua vez"
+    },
+    {
+      "id": "pedra-3",
+      "arte": "faisca-pedra",
+      "x": 964,
+      "y": 472,
+      "escala": 0.76,
+      "de": "Agora é a sua vez"
+    },
+    {
+      "id": "carro",
+      "arte": "faisca-carretinha",
+      "x": 1160,
+      "y": 750,
+      "escala": 1,
+      "de": "o carrinho trouxe",
+      "entradaX": 1310
+    },
+    {
+      "id": "carga-0",
+      "arte": "faisca-pedra",
+      "x": 1187,
+      "y": 694,
+      "escala": 0.68,
+      "de": "o carrinho trouxe",
+      "entradaX": 1337
+    },
+    {
+      "id": "carga-1",
+      "arte": "faisca-pedra",
+      "x": 1327,
+      "y": 694,
+      "escala": 0.68,
+      "de": "o carrinho trouxe",
+      "entradaX": 1477
+    }
+  ],
+  "dialogos": [],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.36,
+      "pose": "apresentar",
+      "segundos": 1.58
+    },
+    {
+      "ator": "helena",
+      "em": "Quantos ficaram",
+      "pose": "escuta"
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Repare",
+        "offset": 0.31,
+        "vez": 1
+      },
+      "pose": "apontar-d",
+      "alvo": "pato-0",
+      "segundos": 1.8
+    },
+    {
+      "ator": "helena",
+      "em": "Quantas pedras",
+      "pose": "escuta"
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Dois patinhos saem da lagoa",
+      "ilustracao": "pato-3"
+    }
+  ]
+}

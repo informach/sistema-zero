@@ -17,7 +17,7 @@ import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { EDISVG_APP } from '../lib/edisvg'
 import { read, sha, work } from './kit'
-import { build, paths, refresh, report } from './producao'
+import { build, matchesBuild, paths, refresh } from './producao'
 import type { Entry } from './receita'
 import { render } from './render'
 import { group } from './unidade'
@@ -130,7 +130,7 @@ export async function editable(entries: Entry[], draft = false, output = exports
     }
     frames += anim.frames
     checks.push(() => {
-      if (digest(file) !== before || paths(e, draft).folder !== dir || report(e).erro)
+      if (digest(file) !== before || !matchesBuild(e, draft, dir))
         throw Error('A cena mudou durante a transferência. Confira ' + e.id)
     })
   }

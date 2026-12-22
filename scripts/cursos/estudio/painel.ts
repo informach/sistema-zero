@@ -9,18 +9,29 @@ import {
 import { homedir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { editable } from './editavel'
+import { isSpark, reviewPoses } from './faisca'
 import { art, read, sha, work } from './kit'
 import { receive, request } from './mcp'
 import { register } from './medidas'
 import { template, templates } from './modelos'
 import { kitFor } from './pacote'
-import { build, film, model, paths, published, refresh, report, root } from './producao'
+import {
+  build,
+  film,
+  matchesBuild,
+  model,
+  paths,
+  published,
+  refresh,
+  report,
+  root,
+} from './producao'
 import { type Entry, inspect, pathSVG, recipe } from './receita'
 import { render } from './render'
 import { adjust, mixedAudio, previewFrame, timeline } from './revisao'
 import { assemble, batch, diagnosis, group } from './unidade'
 
-const port = 48726
+const port = process.argv.includes('--porta-alternativa') ? 48727 : 48726
 const origin = 'http://127.0.0.1:' + port
 const session = crypto.randomUUID()
 const sources = join(art, '../estudio')
@@ -92,7 +103,17 @@ export function deliver(e: Entry) {
 function detail(e: Entry, draft = false) {
   const stats = report(e)
   const preset = existsSync(e.file) ? read(e.file) : ''
-  const file = draft ? stats.ensaio : stats.projeto || stats.ensaio
+  const source = !preset && isSpark(e) ? { ...e, file: model(e) } : e
+  const fresh = (path: string | undefined, silent: boolean) => {
+    if (!path) return
+    try {
+      if (matchesBuild(source, silent, path)) return path
+    } catch {
+      return
+    }
+  }
+  const file = (!draft && fresh(stats.projeto, false)) || fresh(stats.ensaio, true)
+  if (file && file === stats.ensaio) draft = true
   let movie: string | undefined
   try {
     if (!draft) movie = published(e)
@@ -101,8 +122,11 @@ function detail(e: Entry, draft = false) {
   return {
     ...stats,
     folder: file,
+    margem: isSpark(e) ? 1.5 : 0,
     edicao: preset ? sha(preset) : '',
     spec: JSON.parse(preset || read(model(e))),
+    adaptar: isSpark(e) ? reviewPoses(e) : [],
+    objetos: e.c.objetos ?? [],
     gravacoes: preset
       ? recipe.parse(JSON.parse(preset)).dialogos.map((d) => ({
           tomada: d.tomada,
@@ -154,6 +178,7 @@ const server = Bun.serve({
         (req.headers.has('origin') && req.headers.get('origin') !== origin)
       )
         return json('Acesso local apenas', 403)
+      if (req.method === 'GET' && u.pathname === '/versao') return json({ camera: 2 })
       if (req.method === 'GET' && u.pathname === '/')
         return new Response(
           read(join(import.meta.dir, 'painel.html'))
@@ -247,13 +272,13 @@ const server = Bun.serve({
         ) {
           const rows = u.pathname === '/editavel' ? [e] : group(entries, e)
           const entrega = await editable(rows, u.pathname === '/editavel-ensaio')
-          return json({ ...detail(e), entrega, editavel: true })
+          return json({ ...detail(e, u.pathname === '/editavel-ensaio'), entrega, editavel: true })
         }
         if (u.pathname === '/unir')
           return json({ ...detail(e), entrega: (await assemble(entries, e)).pasta })
         if (u.pathname === '/lote-aula' || u.pathname === '/ensaio-aula') {
           const lote = await batch(entries, e, u.pathname === '/lote-aula' ? 'lote' : 'ensaio')
-          return json({ ...detail(e), lote })
+          return json({ ...detail(e, u.pathname === '/ensaio-aula'), lote })
         }
         if (u.pathname === '/boca') {
           await adjust(e, await req.json())
@@ -305,7 +330,9 @@ const server = Bun.serve({
           if (!(f instanceof File)) throw Error('Selecione a voz do clipe')
           receive(e, Buffer.from(await f.arrayBuffer()), String(form.get('geracao') || ''))
         } else if (['/ensaio', '/montar', '/render'].includes(u.pathname)) {
-          const dir = await build(e, u.pathname === '/ensaio')
+          const silent = u.pathname === '/ensaio'
+          const source = silent && isSpark(e) && !existsSync(e.file) ? { ...e, file: model(e) } : e
+          const dir = await build(source, silent)
           if (u.pathname === '/render') await film(e)
           else if (u.pathname === '/montar') await render(e.key, false, dir)
         } else if (u.pathname === '/atualizar') entries = refresh()

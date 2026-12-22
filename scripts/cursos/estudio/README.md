@@ -40,7 +40,7 @@ Se os aplicativos de desktop ainda não estiverem instalados, com as dependênci
 
 - **Sem acesso ao acervo**, use `-SemAcervo` para ensaios silenciosos. Para só atualizar insumos e catálogo, use `-SemInstalar`.
 - **Para gravar novas falas**, instale micromamba.exe no PATH e execute o preparador com `-ComAlinhador`. Ele cria o ambiente pt se precisar. Confira a versão 3.3.7 do MFA. Autentique o MCP do ElevenLabs em cada computador. Nunca transfira tokens pelo Git. Os pacotes existentes e as tomadas alinhadas dispensam nova cobrança.
-- Na primeira conferência, a fila de referência tem 182 trechos, seis receitas, quatro trechos gravados e zero erros. A contagem muda conforme a equipe avança. Confira sempre a fila atual.
+- Confira o catálogo atual com `bun scripts/cursos/estudio/producao.ts fila`. Os números dependem das receitas salvas e das tomadas disponíveis no computador.
 
 ## Primeiros minutos de cada sessão
 
@@ -53,14 +53,41 @@ Se os aplicativos de desktop ainda não estiverem instalados, com as dependênci
 ### Comandos de autoria na raiz do Sistema Zero
 
 ```powershell
-bun scripts/cursos/estudio/editavel.ts aula computacao-faisca 1
+bun scripts/cursos/estudio/editavel.ts ensaio computacao-faisca 1
 bun scripts/cursos/estudio/editavel.ts trecho educacao-financeira-arquiteto/olitef-arquiteto-fundamentos-a01-p01
 bun scripts/cursos/estudio/editavel.ts trecho pensar-tambem-se-treina/video-a1-abertura
 bun scripts/cursos/estudio/editavel.ts ensaio matematica-olimpica-faisca 1
 bun test scripts/cursos/estudio/editavel.test.ts
 ```
 
-O primeiro exemplo entrega as duas partes de Computação. Os dois seguintes são aberturas. O último pacote é um ensaio silencioso. Os comandos de autoria não geram MP4 nem solicitam voz. O teste usa as tomadas da primeira aula do Faísca e verifica a ida e volta com edições nos dois projetos.
+O primeiro e o último exemplos geram ensaios silenciosos das duas partes. Os dois exemplos de trecho com voz exigem as gravações do roteiro atual. Para entregar uma aula com voz, troque `ensaio` por `aula` quando todas as tomadas estiverem alinhadas. Os comandos de autoria não geram MP4 nem solicitam voz. O teste com voz depende das tomadas da primeira aula do Faísca. Ele verifica a ida e volta com edições nos dois projetos.
+
+## Faísca · assistir junto ou em dias diferentes
+
+Cada aula tem duas partes. Abra a segunda sozinha antes de aprovar. Uma criança que perdeu o começo deve entender quem está ali, o que mudou e o que observar. Em seguida, assista às duas em sequência. Uma situação nova que já se explica dispensa recapitulação. Quando a resposta depende de um dado anterior, mostre e diga esse dado sem revelar a solução. Na lagoa, mostre os cinco patinhos antes de dois saírem. Na troca de cenário de Computação, reapresente os pares do jardim e só então passe para o céu.
+
+- **Edição**. Nos três cursos do Faísca, cada projeto reserva 45 quadros antes da narração e 45 depois, a 30 fps. Entre dois trechos há 3 s de margem, além das respirações. A borda entre clipes é o corte. A imagem continua visível. Evite inserir uma segunda pausa ou quadro preto. As pausas para a criança responder são independentes.
+- **Sincronia**. Na receita, indique o tempo em segundos desde o início da tomada ou prefira a frase exata. O Estúdio desloca as ações, legendas e bocas com a fala. Os tempos do projeto aberto no EdiSVG já incluem as margens. Na edição final confira a primeira e a última sílaba de cada parte e deixe a imagem em repouso antes de cortar.
+- **Transição opcional**. Em Peças, use Adicionar retomada visual para escolher um fundo inicial de 1920 × 1080, a frase em que começa a fusão e a duração de 0,2 a 2 s. O fundo aparece atrás dos objetos e personagens. Na segunda parte de Computação, o jardim é substituído pelo céu em 1 s quando a Helena pergunta “E quando escurece?”. Mantenha a pergunta e a pausa de resposta livres de pistas novas.
+- **Esboço**. Onde ainda falta receita, use Ensaiar esboço. Confira o storyboard, a lista de peças, quantidades, posições, alvos, enquadramentos e gestos aproximados. Ajuste os movimentos, relacione as situações às ilustrações e salve a direção. Uma fala de personagem vai para Falas e precisa de uma tomada própria. O ZIP exige uma direção salva sem avisos.
+- **Revisão de roteiro**. Atualize as fontes dos geradores, rode o `conferir.py` de cada curso e use Reler roteiros. Compare a fala com a gravação antes de reutilizá-la. Pilotos antigos e pacotes já enviados conservam o texto e o tempo da época.
+
+As cinco aulas com direção própria nesta revisão são Computação 1 e 2, Matemática 1 e 2 e Educação Financeira 1. As outras 22 têm esboços de partida. Cada uma das 27 segundas partes começa com uma fala de retomada. Confira a correspondência entre o áudio e o roteiro vigente antes de gravar.
+
+### Referências para a próxima aula de Computação
+
+Trabalhe em uma aula por vez enquanto a equipe valida o fluxo. Leia o [guia de câmera](CAMERA.md) e o storyboard da aula escolhida. Use as [receitas das duas primeiras aulas](../../../art/aulas/receitas/computacao-faisca) como exemplos de enquadramento, duração e gestos. Preserve o avatar oficial e adapte os planos à ação de cada cena. Mantenha a tela livre de marca, número de aula e cabeçalhos.
+
+- [Aula 1, versão de câmera aprovada](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/computacao-faisca/computacao-faisca-aula-1-2026-12-22T18-06-27-366Z-b7d77f.zip). A Helena abre perto e ao centro. A segunda parte retoma o cordão no jardim antes da passagem para o céu.
+- [Aula 2, versão para validação](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/computacao-faisca/computacao-faisca-aula-2-2026-12-22T19-09-03-582Z-1bf14e.zip). A Helena mostra o gesto de corpo inteiro. O Zappy responde com voz própria. O voo só começa depois da espera. Consulte as [notas por fala](../../../docs/aulas-interativas/faisca/computacao/producao-flat2d/aula-2.camera.json).
+
+Para conferir a instalação depois de importar o acervo, execute `bun scripts/cursos/estudio/producao.ts montar computacao-faisca 2`. O resultado esperado para esta revisão é de 1.336 e 1.816 quadros a 30 fps. Esse comando usa as tomadas existentes e não gera MP4. Para continuar uma revisão, abra o ZIP indicado acima. Para testar outras aulas sem gravações, use os ensaios abaixo.
+
+```powershell
+bun scripts/cursos/estudio/editavel.ts ensaio computacao-faisca 1
+bun scripts/cursos/estudio/editavel.ts ensaio matematica-olimpica-faisca 2
+bun scripts/cursos/estudio/editavel.ts ensaio olitef-faisca-fundamentos 1
+```
 
 ## Produzir um trecho
 
@@ -79,13 +106,15 @@ Na sala de pilotos, abra **Conferir os gestos dos 13 avatares**. O recorte mostr
 - **Sincronia** abre a mixagem da cena montada, com o falante, a palavra, o quadro e o formato da boca. Use a onda sonora, a velocidade e os botões de avanço para selecionar a sílaba. Clique em **Ver quadro** e depois na região que deseja ampliar. A edição começa no primeiro quadro selecionado e termina antes do limite final. Use **Desfazer correção** para restaurar a revisão anterior. Renderize a nova versão depois de conferir.
 - **Histórico** compara posições, tempos, arte e movimentos de peças das direções salvas. Recuperar traz a peça ao rascunho. Para recuperar uma peça do desenho use os comandos de fragmento abaixo.
 - **Aula** lista as partes em ordem editorial, com pendências de direção, ilustração, gravação e filme. **Exportar kit deste trecho** guarda o ZIP em Kits. O novo leitor EdiSVG valida o manifesto, os arquivos SVG e a paleta. A tipografia usa fontes do acervo do aplicativo. O atalho de teste anterior pode ignorar o manifesto até a atualização do executável.
-- Use **Ensaiar aula** antes de gastar créditos. **Prévia MP4 em lote** e **Unir prévias MP4** são opcionais para conferência. O ZIP editável independe dessas prévias. A gravação do Faísca tem 2.989 quadros. A versão mais recente aparece na pasta com a data e hora mais altas.
+- Use **Ensaiar aula** antes de gastar créditos. **Prévia MP4 em lote** e **Unir prévias MP4** são opcionais para conferência. O ZIP editável independe dessas prévias. A contagem de quadros de um piloto antigo pode diferir da edição atual. A versão mais recente aparece na pasta com a data e hora mais altas.
 - No **Registro deste trecho**, informe os minutos adicionais de acervo, autoria ou revisão. A aprovação é local e vale para aquele MP4. O diagnóstico contabiliza apenas os filmes aprovados que continuam atuais. Nenhuma ação do diário publica a aula.
 
 ## Direção que acompanha cada receita
 
+Antes da gravação, abra o [guia de câmera e revisão por fala](CAMERA.md). Confira cada plano do storyboard no ensaio. Depois da montagem, gere a comparação com o MP4 e confira os cortes em movimento. Uma câmera fixa é adequada para ler, contar e comparar. Na apresentação, aproxime a pessoa e dê espaço ao gesto.
+
 - Em todas as faixas, use o quadro inteiro para a explicação. Deixe logo, curso, faixa, nome e número da aula, parte e progresso na interface do player e no catálogo. A identidade vem da paleta, tipografia, cenários e personagens. Mantenha no vídeo as perguntas, exemplos, valores e demais textos que ajudem a resolver a atividade. Confira abertura, cortes, capturas de tela e encerramento, inclusive quando importar material de terceiros.
-- Nos vídeos de família atual, Helena narra como mãe, Júlio participa da cena, Debinha tem oito anos e Dedé tem doze. Usar debinha-crianca e dede-inventor. Para histórias dos cursos por faixa, escolher as versões próprias daquela idade. O Zappy vem do SVG oficial. Ele entra em `atores` com `de` e `ate`, e aparece e some nesses tempos. Quando ele fala, a frase entra em `dialogos` com uma tomada `fala-…`: o Estúdio troca o trecho da narração pela voz dele e move a boca e as asas. O voo é animado depois, no EdiSVG.
+- Nos vídeos de família atual, Helena narra como mãe, Júlio participa da cena, Debinha tem oito anos e Dedé tem doze. Usar debinha-crianca e dede-inventor. Para histórias dos cursos por faixa, escolher as versões próprias daquela idade. O Zappy vem do SVG oficial. Ele entra em `atores` com `de` e `ate`, e aparece e some nesses tempos. Quando ele fala, a frase entra em `dialogos` com uma tomada `fala-…`: o Estúdio troca o trecho da narração pela voz dele e move a boca e as asas. O Estúdio anima a entrada curta do Zappy quando há espaço antes da pausa. Ajuste os demais voos no EdiSVG.
 - Quando a fala é indireta, mostrar o acontecimento e a reação. Na fala direta, usar a tomada do personagem. Dedé usa AndrePro e Debinha usa DeboraPro. No quadro da fala, só a boca de quem fala recebe visemas. Conferir o começo e o fim de cada palavra. O campo opcional retiming relaciona instantes do alinhador aos instantes conferidos na gravação.
 - Salvar a pose em gestos. Uma indicação visual precisa de alvo, lado correto e indicador estendido. Apresentar sem alvo abre a mão. Apresentar com alvo seleciona o apontar para o lado da peça. O alcance do braço é limitado para manter as proporções. Um alvo distante recebe a indicação na sua direção.
 - Ao revisar o figurino, conferir os 12 modelos em repouso e os atores em movimento. A gola acompanha o pescoço sem frestas. As duas pontas do colar de Helena chegam às laterais do pescoço. Nos casacos abertos, a blusa interna chega ao cós sem uma faixa do casaco no meio. Nas camisas por dentro da calça, a barra termina sob o cinto. Verificar também com os braços erguidos.
@@ -101,7 +130,7 @@ Vivianne Lima, a Vivi, é psicóloga convidada. No treinamento que ela conduz pa
 
 Em Vídeos, abra **Sistema Zero - Pilotos SVG 2026-12-22 / index.html**. Há três filmes Full HD a 30 quadros por segundo. Computação do Faísca reúne as duas partes da aula 1. Educação financeira do Arquiteto é a parte 1 de 2 da aula 1 de 14. A parte seguinte trata de conta, Pix e instituições. Pensar também se treina é a parte 1 de 3 da primeira aula.
 
-O catálogo desta rodada tem 182 trechos, incluindo 28 do Arquiteto. Quatro têm projetos com voz e filme. Dois de matemática do Faísca têm ensaios silenciosos. As demais 176 entradas ainda precisam de direção, arte e gravação. Uma ficha de roteiro não equivale a uma receita final. Não publicar automaticamente. Existem rascunhos divergentes e mídia provisória compartilhada no ambiente de revisão.
+Confirme no diagnóstico quais trechos já têm direção, arte e gravação compatíveis com a revisão atual. Uma ficha de roteiro não equivale a uma receita final. Não publicar automaticamente. Existem rascunhos divergentes e mídia provisória compartilhada no ambiente de revisão.
 
 ## Atualizar a mesma pasta de revisão
 

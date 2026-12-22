@@ -27,7 +27,7 @@ Duração estimada: 37 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-9-exemplo · Os dias que passaram
 
-Duração estimada: 41 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `jardim` · Figurino: Dedé criança `dede-sair`
+Duração estimada: 48 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `jardim` · Figurino: Dedé criança `dede-sair`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

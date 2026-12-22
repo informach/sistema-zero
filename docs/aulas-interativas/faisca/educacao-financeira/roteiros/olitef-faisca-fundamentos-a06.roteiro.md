@@ -26,12 +26,12 @@ Fonte de produção. Depois dos dois vídeos, a criança participa da seção Fa
 
 **Clipe:** `olitef-faisca-fundamentos-a06-p02`
 
-**Na tela:** No "Você já foi a uma feira", mostrar uma feira de rua com três barracas e uma pessoa comprando laranjas. No "As laranjas são o que se vende", contornar as laranjas. No "E a feira é o lugar", contornar a feira inteira com outro traço e manter os dois contornos por um instante. No "Agora imagine uma feira diferente", fazer fusão para uma feira de cartões com estrela, com Debinha segurando o cartão de um lado e Dedé chegando do outro. No "Os dois se encontram ali", Debinha e Dedé param frente a frente no meio da feira. No "o que está à venda?", pausar três segundos sem contorno nenhum. No "qual é o lugar onde os dois se encontraram?", pausar outros três segundos, ainda sem contorno.
+**Na tela:** Retomar a barraca de limonada e o cartão com a estrela. No "Você já foi a uma feira", mostrar uma feira de rua com três barracas e uma pessoa comprando laranjas. No "As laranjas são o que se vende", contornar as laranjas. No "E a feira é o lugar", contornar a feira inteira com outro traço e manter os dois contornos por um instante. No "Agora imagine uma feira diferente", fazer fusão para uma feira de cartões com estrela, com Debinha segurando o cartão de um lado e Dedé chegando do outro. No "Os dois se encontram ali", Debinha e Dedé param frente a frente no meio da feira. No "o que está à venda?", pausar três segundos sem contorno nenhum. No "qual é o lugar onde os dois se encontraram?", pausar outros três segundos, ainda sem contorno.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Você já foi a uma feira, com barraca de fruta e de pastel? As laranjas são o que se vende. E a feira é o lugar onde quem vende encontra quem compra. Uma coisa é o que se vende, e outra coisa é o lugar.
+[curious] Na barraca do Dedé, a Debinha ganhou um cartão com uma estrela. Onde será que dá para trocar esse cartão? Você já foi a uma feira, com barraca de fruta e de pastel? As laranjas são o que se vende. E a feira é o lugar onde quem vende encontra quem compra. Uma coisa é o que se vende, e outra coisa é o lugar.
 
 [engaging, energetic, conversational voice] Agora imagine uma feira diferente, onde as pessoas vendem e compram cartões com estrela, como o de Debinha. Debinha leva o cartão dela para vender, e Dedé chega querendo comprar. Os dois se encontram ali, no meio da feira.
 
