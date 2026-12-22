@@ -23,6 +23,12 @@ const SERVED: readonly (readonly ['GET' | 'POST', string])[] = [
   ['POST', '/v1/invitations/resolve'],
   ['POST', '/v1/invitations/request'],
   ['GET', `/v1/admissions/${ID}`],
+  // 5.3b: o responsável da criança de outra família.
+  ['GET', `/v1/guardian/children/${ID}/admissions`],
+  ['GET', `/v1/guardian/children/${ID}/trusted-links`],
+  ['POST', `/v1/guardian/admissions/${ID}/approve`],
+  ['POST', `/v1/guardian/admissions/${ID}/deny`],
+  ['POST', `/v1/guardian/trusted-links/${ID}/revoke`],
   ['POST', '/internal/v1/socket-route'],
   ['GET', '/internal/v1/node'],
   ['POST', '/internal/v1/drain'],
