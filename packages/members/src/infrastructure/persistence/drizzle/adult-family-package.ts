@@ -1,21 +1,53 @@
 import { sql } from 'drizzle-orm'
+import { TRIAL_POLICY, trialSourceId } from '../../../domain/access-rights/family-trial'
 import { PURCHASE_FULFILLMENT_POLICY } from '../../../domain/commerce/purchase-delivery'
 import type { Database } from './db'
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
 
-/** Mesma base paga para a comunidade e as oficinas. Na reserva, a vigência é
- * conferida de novo sob os locks da transação, sem chamada à Auth. */
+/** O adulto usa o pacote familiar vigente sem consumir uma vaga de criança. */
 export async function adultFamilyPackageUntilOn(
   tx: Tx,
   familyIds: readonly string[],
   at: string,
   lock = false,
 ) {
+  return familyPackageUntilOn(tx, familyIds, at, lock, 'purchase_or_trial')
+}
+
+/** O convite só é ocultado por uma compra. O próprio teste deve continuar visível. */
+export function paidFamilyPackageUntilOn(tx: Tx, familyId: string, at: string) {
+  return familyPackageUntilOn(tx, [familyId], at, false, 'purchase')
+}
+
+async function familyPackageUntilOn(
+  tx: Tx,
+  familyIds: readonly string[],
+  at: string,
+  lock: boolean,
+  sources: 'purchase' | 'purchase_or_trial',
+) {
   if (!familyIds.length) return null
-  // O contrato do pacote completo exige globalCommunity e digitalCatalog juntos.
-  // A vigência da concessão já inclui a tolerância mensal. Exige a base paga,
-  // sem usar a vaga de uma criança, o comprador histórico ou o adicional.
+  const purchase = sql`s.kind='purchase' and g.policy_version=${PURCHASE_FULFILLMENT_POLICY}
+      and exists (select 1 from members.purchase_source_periods p
+        where p.source_kind=s.kind and p.source_id=s.id and p.base_source_id is null
+          and p.period_starts_at<=${at}::timestamptz and p.period_ends_at>g.starts_at
+          ${lock ? sql`for share of p` : sql``})`
+  // Exige a ativação gravada para a mesma família e a mesma janela de sete dias.
+  // Uma concessão manual avulsa não equivale à experiência gratuita.
+  const trial =
+    sources === 'purchase'
+      ? sql``
+      : sql`or (
+    s.kind='manual' and g.policy_version=${TRIAL_POLICY}
+    and (s.beneficiary_id, s.id) in (${sql.join(
+      familyIds.map((id) => sql`(${id}::uuid, ${trialSourceId(id)}::uuid)`),
+      sql`,`,
+    )})
+    and exists (select 1 from members.family_trials t
+      where t.family_id=s.beneficiary_id and t.started_at=g.starts_at and t.ends_at=g.ends_at
+      ${lock ? sql`for share of t` : sql``})
+  )`
   const [row] = await tx.execute<{ until: string | null }>(sql`
     select floor(extract(epoch from g.ends_at)*1000)::text as until
     from members.access_grant_sources s
@@ -26,16 +58,12 @@ export async function adultFamilyPackageUntilOn(
       familyIds.map((id) => sql`${id}::uuid`),
       sql`,`,
     )})
-      and s.kind='purchase' and s.state='confirmed'
+      and s.state='confirmed'
       and g.status='active' and g.revoked_at is null
-      and g.policy_version=${PURCHASE_FULFILLMENT_POLICY}
       and g.resource='{"kind":"digital_catalog","audience":"family"}'::jsonb
       and g.actions @> '["read","start"]'::jsonb
       and g.starts_at<=${at}::timestamptz and g.ends_at>${at}::timestamptz
-      and exists (select 1 from members.purchase_source_periods p
-        where p.source_kind=s.kind and p.source_id=s.id and p.base_source_id is null
-          and p.period_starts_at<=${at}::timestamptz and p.period_ends_at>g.starts_at
-          ${lock ? sql`for share of p` : sql``})
+      and ((${purchase}) ${trial})
       order by g.ends_at desc, g.id
       limit 1
       ${lock ? sql`for share of s, g` : sql``}

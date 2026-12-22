@@ -68,11 +68,16 @@ test.skipIf(!accessRightsDatabaseUrl)(
         startedAt: new Date(now).toISOString(),
         endsAt: new Date(now + TRIAL_MS).toISOString(),
       })
-      expect(
-        await db.transaction((tx) =>
-          adultFamilyPackageUntilOn(tx, [familyId], new Date(now).toISOString()),
-        ),
-      ).toBeNull()
+      const adultAccess = (ids: string[], at: number, lock = false) =>
+        db.transaction((tx) => adultFamilyPackageUntilOn(tx, ids, new Date(at).toISOString(), lock))
+      expect(await trial(actor, 'read')).toEqual(a)
+      expect(await adultAccess([familyId], now - 1)).toBeNull()
+      expect(await adultAccess([randomUUID()], now)).toBeNull()
+      expect(await adultAccess([familyId], now)).toBe(now + TRIAL_MS)
+      expect(await adultAccess([randomUUID(), familyId], now + TRIAL_MS - 1, true)).toBe(
+        now + TRIAL_MS,
+      )
+      expect(await adultAccess([familyId], now + TRIAL_MS)).toBeNull()
       const rights = new DrizzleAccessRightsRepository(db)
       for (const profileId of profileIds) {
         const evidence = await rights.profileEvidence(profileId)

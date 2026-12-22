@@ -7,7 +7,7 @@ export type ParentSchoolAccess = (accountId: string) => Promise<{
   validUntil: number
 } | null>
 
-/** Só a base paga da família atual. O fim do plano não prolonga a prova curta do vínculo. */
+/** Só o pacote vigente da família atual. O fim do plano não prolonga a prova curta do vínculo. */
 export function parentSchoolAccess(
   authority: AdultCommunityAuthority | undefined,
   reader: HubAccessReadPort,

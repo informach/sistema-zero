@@ -12,7 +12,7 @@ import type { FamilyCommerceAuthorityReader } from '../../../domain/ports/family
 import type { OwnRegularSessionAuthority } from '../../../domain/ports/own-regular-session-authority.port'
 import { applyAccessSourceInTransaction } from './access-rights.repository'
 import { lockAccessOperations, lockSource } from './access-source-ledger'
-import { adultFamilyPackageUntilOn } from './adult-family-package'
+import { paidFamilyPackageUntilOn } from './adult-family-package'
 import type { Database } from './db'
 import { readActiveEntitlements } from './entitlement.repository'
 import { allocateProfileInSource, lockProfileAllocation } from './profile-allocation-state'
@@ -72,7 +72,7 @@ export function createFamilyTrial(
         .select()
         .from(familyTrials)
         .where(eq(familyTrials.familyId, familyId))
-      if (await adultFamilyPackageUntilOn(tx, [familyId], current().toISOString())) return hidden
+      if (await paidFamilyPackageUntilOn(tx, familyId, current().toISOString())) return hidden
       for (const id of new Set([actor.userId, ...legacyAccountIds])) {
         if (
           (await readActiveEntitlements(tx, id, current())).some(
