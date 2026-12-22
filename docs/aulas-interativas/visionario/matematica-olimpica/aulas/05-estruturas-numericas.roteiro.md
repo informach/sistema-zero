@@ -1,14 +1,14 @@
 # Aula 5 · Fatores, primos, representações e relações
 
-**Objetivo observável:** Explicar e aplicar fatores, primos, representações e relações, conferindo condições e resultado.
+**Objetivo observável:** Achar o primeiro encontro de dois ciclos como o mínimo múltiplo comum, calculá-lo pela decomposição em primos, justificar que todo encontro é múltiplo dele e reconhecer quando o encontro é o produto dos períodos ou o período maior.
 
 **Pré-requisitos e apoio:** Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade. Conectar casos concretos, representações e provas. Trabalhar por marcos, com autonomia progressiva e revisão de premissas.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-05.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão Visionário (15 a 17 anos) do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; todo jovem ilustrado é um dos dois. O Zappy entra só nos clipes que o storyboard indica, como parceiro de teste ou contraponto, com uma frase curta na voz dele (a Helena grava o clipe inteiro com a frase, e a montagem troca pela tomada dele); ele nunca dá a resposta. Na página, ele acompanha o Faça você.
 
-**Evolução dos personagens:** usar Dedé e Debinha em transição ou versão adolescente adequada a esta faixa. Preservar a fisionomia reconhecível dos originais; amadurecer proporções, postura, expressão e figurino. Conferir lado a lado com as referências oficiais antes de aprovar a arte.
+**Pausas:** cada `[short pause]` depois de uma pergunta, de uma previsão, de um pedido de prova, de condição ou de contraexemplo é a vez de quem assiste. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -16,106 +16,57 @@
 
 **Modelo:** Ensinar uma relação nova por vez. Conectar caso, representação e prova; explicitar domínio, hipóteses e o que precisa ser demonstrado.
 
-**Participacao:** Escolher um método e justificar sua adequação. Comparar uma alternativa, registrar passos e discutir limite ou fronteira.
+**Participação:** Escolher um método e justificar sua adequação. Comparar uma alternativa, registrar passos e discutir limite ou fronteira.
 
 **Retirada:** Propor um caso com aparência diferente e pedir que selecione o método. Manter consulta a convenções e fórmulas quando isso não for o objetivo.
 
-**Evidencia:** Demonstrar ou refutar com condições explícitas, conferir casos de fronteira e transferir para uma nova situação observada, sem presumir autonomia total.
+**Evidência:** Demonstrar ou refutar com condições explícitas, conferir casos de fronteira e transferir para uma nova situação observada, sem presumir autonomia total.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · A ideia que organiza a solução
+## Parte 1 · Os LEDs que piscam juntos
 
 **Clipe:** `video-5-ideia`
 
-**Na tela:** No "Fatorar é enxergar um número como produto", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "No projeto da feira de ciências, o Dedé ligou dois LEDs: o verde pisca a cada dez segundos, e o azul, a cada catorze.", bancada de projeto; Dedé com a placa e os dois LEDs acesos, verde e azul, e um cronômetro no notebook. Helena à esquerda. No "Listando os múltiplos, ele achou o primeiro encontro aos setenta segundos, e o seguinte aos cento e quarenta.", duas listas no notebook: 10, 20, …, 70, …, 140 e 14, 28, …, 70, …, 140; o 70 e o 140 acendem nas duas. No "Decomponha em primos: dez é dois vezes cinco, e catorze é dois vezes sete.", embaixo: 10 = 2 · 5 e 14 = 2 · 7; “t é múltiplo de 10 e de 14”, com o 2, o 5 e o 7 contornados dentro de t. No "Logo t é múltiplo de dois vezes cinco vezes sete, setenta, o mínimo múltiplo comum, o MMC.", ao lado: MMC(10, 14) = 2 · 5 · 7 = 70 e “todo encontro é múltiplo do MMC”, com contorno verde. No "Por que o primeiro encontro não é dez vezes catorze?", pausa de 3 s: o produto 10 · 14 = 140 aparece ao lado do 70, com um ponto de interrogação. No "O produto conta o dois duas vezes.", embaixo: MDC(10, 14) = 2 e 70 · 2 = 10 · 14 = 140. No "No quadro, outra afirmação: o primeiro encontro é sempre maior que os dois períodos.", o quadro de fronteira aparece com as três áreas fixas; na área Afirmação: “O primeiro encontro é sempre maior que os dois períodos.”. No "Dez e catorze dão setenta: confirma.", na área Casos: “10 e 14 → 70” com um visto; “6 e 12 → 12” com um X sobre a afirmação. No "Que condição salva a afirmação?", pausa de 3 s: a área Condição vazia, tracejada. No "Nenhum período pode ser múltiplo do outro.", na área Condição: “nenhum período é múltiplo do outro”. No "Diga em voz alta o primeiro encontro de LEDs de oito e de doze segundos, pela decomposição.", pausa de 3 s: volta ao quadro de fronteira completo, parado, com a decomposição ao lado.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Fatorar é enxergar um número como produto. Um primo tem exatamente dois divisores positivos: um e ele próprio; um não é primo. A decomposição em primos mostra como formar divisores. O máximo divisor comum reúne os fatores compartilhados com menores expoentes; o mínimo múltiplo comum reúne todos os fatores necessários com maiores expoentes. Para dois inteiros positivos, o produto do MDC pelo MMC é o produto dos números. Escrever um número por valor posicional ajuda nos problemas de algarismos: um número de duas ordens é dez vezes a dezena mais a unidade. Potências representam multiplicações repetidas, e raízes procuram números com determinada potência. Preserve as condições de sinal e de existência ao operar. Teste fatores e restos antes de usar contas extensas.
+[upbeat, welcoming voice] No projeto da feira de ciências, o Dedé ligou dois LEDs: o verde pisca a cada dez segundos, e o azul, a cada catorze. Agora piscaram juntos. [thoughtful] Listando os múltiplos, ele achou o primeiro encontro aos setenta segundos, e o seguinte aos cento e quarenta. A conjectura: todo encontro é múltiplo do primeiro. [confident, clear, unhurried voice] Decomponha em primos: dez é dois vezes cinco, e catorze é dois vezes sete. Um encontro t é múltiplo dos dois, então tem o dois, o cinco e o sete na sua decomposição. [pleased, lively voice] Logo t é múltiplo de dois vezes cinco vezes sete, setenta, o mínimo múltiplo comum, o MMC. Todo encontro é múltiplo do mínimo múltiplo comum, para quaisquer períodos inteiros positivos. [curious] Por que o primeiro encontro não é dez vezes catorze? [short pause] [confident, clear, unhurried voice] O produto conta o dois duas vezes. Por isso o MMC vezes o MDC, que é dois, dá o produto: setenta vezes dois é dez vezes catorze. [thoughtful] No quadro, outra afirmação: o primeiro encontro é sempre maior que os dois períodos. [confident, clear, unhurried voice] Dez e catorze dão setenta: confirma. Mas seis e doze piscam juntos aos doze, que não é maior que doze. [curious] Que condição salva a afirmação? [short pause] [pleased, lively voice] Nenhum período pode ser múltiplo do outro. Se um é múltiplo do outro, o encontro é o próprio período maior. [upbeat, encouraging voice] Diga em voz alta o primeiro encontro de LEDs de oito e de doze segundos, pela decomposição. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Fatorar para enxergar
+## Parte 2 · Listar ou decompor
 
 **Clipe:** `video-5-ideia-1`
 
-**Na tela:** No "Explicite domínio, dados e conclusão desejada antes de escolher um método", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Qual é o máximo divisor comum de 30 e 45? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
+**Na tela:** No "A Debinha organiza a agenda: a aula de violão é a cada oito dias, e o plantão do estágio, a cada catorze.", quarto da Debinha; ela com a agenda no notebook e o violão no suporte; Dedé sentado na cama com o caderno. Helena à esquerda. No "O Dedé lista: oito, dezesseis, vinte e quatro, até cinquenta e seis; catorze, vinte e oito, quarenta e dois, cinquenta e seis.", na metade esquerda, as listas do Dedé crescendo: 8, 16, 24, 32, 40, 48, 56 e 14, 28, 42, 56; o 56 acende nas duas. No "A Debinha decompõe: oito é dois ao cubo, e catorze é dois vezes sete.", na metade direita, na mesma altura: 8 = 2³, 14 = 2 · 7 e MMC = 2³ · 7 = 56, com o maior expoente de cada primo contornado. No "Qual dos dois métodos você usaria para períodos de oitenta e quatro e de cem dias?", pausa de 3 s: as duas metades paradas; embaixo, “84 e 100?”. No "A lista mostra cada encontro e não erra, mas cresce até o MMC.", embaixo da esquerda, o rótulo “Mostra cada encontro”; embaixo da direita, “Chega direto, se fatorar”. No "E o maior período só é o encontro quando é múltiplo do menor: catorze não é múltiplo de oito, então o encontro vem depois do catorze.", na direita, “14 é múltiplo de 8? não → o encontro vem depois”. No "Agora é a sua vez.", fusão para o palco do jogo da aula 5; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Toques de A”, “Toques de B”, “O primeiro encontro”. No "O sino A toca a cada dezoito segundos e o apito B, a cada trinta.", visual do jogo: as duas trilhas vazias, A e B, com os botões +18 s e +30 s. No "Antes de marcar, aposte: com dezoito e trinta segundos, o primeiro encontro vem antes de dois minutos?", pausa de 3 s: nenhum toque é marcado.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Explicite domínio, dados e conclusão desejada antes de escolher um método. Identifique os dados, a condição e a pergunta antes de decidir. Qual é o máximo divisor comum de 30 e 45? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 30 é igual a 2 vezes 15; 45 é igual a 3 vezes 15; como 2 e 3 são coprimos, o MDC é 15. Identifique quais transformações preservaram as condições do problema. Compare outro caso: Quantos divisores positivos tem 360? Pause para tentar. Ao continuar, confira: 360 é igual a 2 ao cubo vezes 3 ao quadrado vezes 5; (3 mais 1)(2 mais 1)(1 mais 1) é igual a 24.
+[upbeat, welcoming voice] A Debinha organiza a agenda: a aula de violão é a cada oito dias, e o plantão do estágio, a cada catorze. Hoje os dois caíram no mesmo dia. [engaging, energetic, conversational voice] O Dedé lista: oito, dezesseis, vinte e quatro, até cinquenta e seis; catorze, vinte e oito, quarenta e dois, cinquenta e seis. Coincidem no cinquenta e seis. A Debinha decompõe: oito é dois ao cubo, e catorze é dois vezes sete. O MMC leva cada primo com o maior expoente: dois ao cubo vezes sete, cinquenta e seis. [curious] Qual dos dois métodos você usaria para períodos de oitenta e quatro e de cem dias? [short pause] [pleased, lively voice] A lista mostra cada encontro e não erra, mas cresce até o MMC. A decomposição chega direto, para quaisquer inteiros positivos, desde que se saiba fatorar. [thoughtful] E o maior período só é o encontro quando é múltiplo do menor: catorze não é múltiplo de oito, então o encontro vem depois do catorze. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: toques de A, toques de B e o primeiro encontro. [engaging, energetic, conversational voice] O sino A toca a cada dezoito segundos e o apito B, a cada trinta. [curious] Antes de marcar, aposte: com dezoito e trinta segundos, o primeiro encontro vem antes de dois minutos? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Parte 3 · MDC e MMC
+## Faça você
 
-**Clipe:** `video-5-ideia-2`
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem o teste da fronteira: tocar o caso que testa de verdade uma afirmação que parece valer sempre e escolher, entre três cartões, a condição que a deixa verdadeira. Depois do jogo, o vídeo 3 (“Prova ou contraexemplo”) testa a fronteira de um argumento escrito em linhas e fecha a aula.
 
-**Na tela:** No "Escolha uma estratégia e justifique por que ela é adequada aos dados", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Quanto vale 2 elevado a 6? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
+1. **Como no vídeo:** O sino A toca a cada 18 s e o apito B a cada 30 s. Toque em +18 s para marcar A. Rever: “No vídeo: todo encontro é múltiplo do mínimo múltiplo comum.”
+2. **Agora outro caso:** Agora 15 s e 20 s, sem o registro do meio. Marque os toques de A. Rever: “No vídeo: o maior período só é o encontro quando é múltiplo do menor.”
 
-**Fala para ElevenLabs:**
+**Verificação da apostila:** Dois sinais repetem a cada 16 e 24 segundos. Tocam juntos agora. Daqui a quantos segundos voltam a coincidir? Referência para quem acompanha: MMC(16,24)=48.
 
-```text
-[engaging, energetic, conversational voice] Escolha uma estratégia e justifique por que ela é adequada aos dados. Identifique os dados, a condição e a pergunta antes de decidir. Quanto vale 2 elevado a 6? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Multiplique 6 fatores iguais a dois: 64. Compare com a resolução e examine o papel de cada hipótese.
-```
+**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
 
-## Parte 4 · Restos e congruências
-
-**Clipe:** `video-5-ideia-3`
-
-**Na tela:** No "Procure uma representação alternativa ou uma maneira de conferir o resultado", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Um número deixa resto 2 na divisão por 5. Qual resto seu triplo mais 1 deixa por 5? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Procure uma representação alternativa ou uma maneira de conferir o resultado. Identifique os dados, a condição e a pergunta antes de decidir. Um número deixa resto 2 na divisão por 5. Qual resto seu triplo mais 1 deixa por 5? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 3 vezes 2 mais 1 é igual a 7, cujo resto por 5 é 2. Compare o alcance dos métodos; uma representação numérica ou gráfica não substitui toda demonstração.
-```
-
-## Parte 5 · Dígitos e representações
-
-**Clipe:** `video-5-ideia-4`
-
-**Na tela:** No "Antes de conferir, teste uma fronteira ou uma hipótese que poderia deixar de valer", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Dois sinais repetem a cada 12 e 18 segundos. Tocam juntos agora. Daqui a quantos segundos voltam a coincidir? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Antes de conferir, teste uma fronteira ou uma hipótese que poderia deixar de valer. Identifique os dados, a condição e a pergunta antes de decidir. Dois sinais repetem a cada 12 e 18 segundos. Tocam juntos agora. Daqui a quantos segundos voltam a coincidir? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. MMC(12,18) é igual a 36. Registre o limite da conclusão e o que precisaria ser provado para ampliá-la. Compare outro caso: Um número de dois algarismos é igual a 4 vezes a soma de seus algarismos. Se o algarismo das dezenas é 1, qual é o número? Pause para tentar. Ao continuar, confira: 10 mais b é igual a 4(1 mais b) dá 10 mais b é igual a 4 mais 4b, b é igual a 2.
-```
-
-## Parte 6 · Provar com inteiros
-
-**Clipe:** `video-5-ideia-5`
-
-**Na tela:** No "Prepare uma demonstração ou uma refutação, de acordo com a pergunta", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma pessoa afirma que a raiz quadrada de (16+9) é sempre 7. Dê uma conta que teste a afirmação e explique o erro geral. Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Prepare uma demonstração ou uma refutação, de acordo com a pergunta. Identifique os dados, a condição e a pergunta antes de decidir. Uma pessoa afirma que a raiz quadrada de (16 mais 9) é sempre 7. Dê uma conta que teste a afirmação e explique o erro geral. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. (a mais b) ao quadrado é igual a a ao quadrado mais 2ab mais b ao quadrado, e 2ab>0 para estes a,b positivos. Logo a raiz de a ao quadrado mais b ao quadrado é menor que a mais b. Confira o argumento completo, inclusive domínio e casos especiais, e selecione outro contexto para aplicar a ideia.
-```
-
-## Parte 7 · Uma escolha sua
+## Parte 3 · Prova ou contraexemplo: produto, MDC e MMC com três números
 
 **Clipe:** `video-5-conferir`
 
-**Na tela:** No "Tratar um como primo, confundir algarismo e número ou aplicar regras de potências a somas", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "No treino para a OBMEP, o Dedé lembrou que, para dois números, o produto é o MDC vezes o MMC, e quis estender para três.", sala do Ensino Médio; Dedé de uniforme com a folha do simulado; Debinha ao lado. Helena à esquerda. No "Ele escreveu em linhas.", prova em linhas numeradas, uma de cada vez: 1. “a · b = MDC · MMC.” 2. “2, 3, 5: produto 30, MDC 1, MMC 30.” 3. “Logo, para três números, produto = MDC · MMC.”. No "Procure três números que derrubam a linha três.", pausa de 3 s: nada se mexe; as três linhas paradas. No "Dois, quatro e seis: o produto é quarenta e oito, o MDC é dois e o MMC é doze.", ao lado da linha 3: 2 · 4 · 6 = 48, MDC = 2, MMC = 12 e 2 · 12 = 24 ≠ 48, com um X. No "Com dois números, cada primo entra com o menor expoente no MDC e com o maior no MMC, e os dois somam os expoentes do produto.", embaixo, os expoentes do 2 em 2, 4 e 6: 1, 2 e 1; “mín + máx = 1 + 2”, mas o produto soma 1 + 2 + 1; o do meio fica contornado. No "O Dedé reescreveu a linha três: para três números primos entre si, dois a dois, o produto é o MDC vezes o MMC.", Dedé risca a linha 3 e escreve “Se forem primos entre si, dois a dois, produto = MDC · MMC.”; Debinha confere. No "Explique em voz alta, pelos expoentes de cada primo, por que com dois números a igualdade vale sempre.", pausa de 3 s: a prova reescrita parada, com os expoentes embaixo.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Tratar um como primo, confundir algarismo e número ou aplicar regras de potências a somas. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] No treino para a OBMEP, o Dedé lembrou que, para dois números, o produto é o MDC vezes o MMC, e quis estender para três. [engaging, energetic, conversational voice] Ele escreveu em linhas. Um: para dois números, a vezes b é o MDC vezes o MMC. Dois: testei com dois, três e cinco; o produto é trinta, o MDC é um e o MMC é trinta. Três: então, para três números, o produto também é o MDC vezes o MMC. [curious] Procure três números que derrubam a linha três. [short pause] [reassuring, encouraging voice] Dois, quatro e seis: o produto é quarenta e oito, o MDC é dois e o MMC é doze. Dois vezes doze dá vinte e quatro, e não quarenta e oito. [confident, clear, unhurried voice] Com dois números, cada primo entra com o menor expoente no MDC e com o maior no MMC, e os dois somam os expoentes do produto. Com três, o expoente do meio fica de fora. O teste do Dedé usou, sem dizer, números sem nenhum primo em comum. [pleased, lively voice] O Dedé reescreveu a linha três: para três números primos entre si, dois a dois, o produto é o MDC vezes o MMC. [upbeat, encouraging voice] Explique em voz alta, pelos expoentes de cada primo, por que com dois números a igualdade vale sempre. [short pause] Quando terminar, clique em Concluir aula.
 ```
-
-## Verificação formativa
-
-Dois sinais repetem a cada 16 e 24 segundos. Tocam juntos agora. Daqui a quantos segundos voltam a coincidir?
-
-**Referência para quem acompanha:** MMC(16,24)=48.
-
-## Experiência ou aplicação breve
-
-Árvores de fatores e grupos divisores; ligar a decomposição a tabelas, sem depender de memorização isolada.
-
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-9-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 09-recorrencias.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Os jeitos de subir a escada\n\nFala integral e direção visual no roteiro 09-recorrencias.roteiro.md, Parte 1."
     },
     {
       "key": "video-9-ideia-1",
-      "plannedVideo": "Título: Progressões aritméticas\n\nFala integral e direção visual no roteiro 09-recorrencias.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-9-ideia-2",
-      "plannedVideo": "Título: Somas de progressões\n\nFala integral e direção visual no roteiro 09-recorrencias.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-9-ideia-3",
-      "plannedVideo": "Título: Progressões geométricas\n\nFala integral e direção visual no roteiro 09-recorrencias.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-9-ideia-4",
-      "plannedVideo": "Título: Relações de recorrência\n\nFala integral e direção visual no roteiro 09-recorrencias.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-9-ideia-5",
-      "plannedVideo": "Título: Sequências para decidir\n\nFala integral e direção visual no roteiro 09-recorrencias.roteiro.md, Parte 6."
+      "plannedVideo": "Título: O peso de cada começo\n\nFala integral e direção visual no roteiro 09-recorrencias.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,107 +26,119 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: a₁ = 1, a₂ = 3; depois a₃ = 4, a₄ = 7 e a₅ = 11.",
+              "rever": "No vídeo: cada termo novo usa os dois termos logo antes dele.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "a₁ = 1 e a₂ = 3. Leve à máquina os dois termos que geram o próximo.",
+                "prompt": "a₁ = 2 e a₂ = 5. Leve à máquina os dois termos que geram o próximo.",
                 "hints": ["Leve à máquina os dois termos logo antes do próximo."],
                 "config": {
                   "mechanic": "aula_vis_recorrencia",
                   "momento": 1,
-                  "a1": 1,
-                  "a2": 3,
+                  "a1": 2,
+                  "a2": 5,
                   "plano": ["Gerar o a₃", "Gerar o a₄", "Gerar o a₅"],
                   "tema": "#0b7a3e",
                   "previsao": {
-                    "pergunta": "Com a₁ = 1 e a₂ = 3, o a₅ vai passar de 10?",
-                    "opcoes": ["Passa de 10", "Não passa"]
+                    "pergunta": "Com a₁ = 2 e a₂ = 5, o a₅ vai passar de 20?",
+                    "opcoes": ["Passa de 20", "Não passa"]
                   },
                   "fronteira": {
-                    "afirmacao": "Se a sequência só cresce, ela cresce sempre do mesmo tanto.",
-                    "casos": ["1, 3, 4, 7, 11", "5, 8, 11, 14", "9, 7, 5, 3"],
-                    "pergunta": "Para a diferença ser sempre a mesma, o que precisa valer?",
+                    "afirmacao": "Na regra dos dois anteriores, do a₃ em diante cada termo é maior que o anterior.",
+                    "casos": ["a₁ = 2, a₂ = 5", "a₁ = 4, a₂ = −1", "1, 2, 4, 8, 16"],
+                    "pergunta": "Para crescer do a₃ em diante, o que precisa valer?",
                     "condicoes": [
-                      "Os dois primeiros termos são ímpares.",
-                      "Cada termo é maior que o anterior.",
-                      "A regra soma sempre o mesmo número ao termo anterior."
+                      "Que a₁ e a₂ sejam positivos.",
+                      "Que a₂ seja maior que a₁.",
+                      "Que a₁ seja positivo."
                     ]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_vis_recorrencia",
-                  "termos": [1, 3, 4, 7, 11],
+                  "termos": [2, 5, 7, 12, 19],
                   "registro": [
                     {
-                      "certo": 4,
-                      "erros": [
-                        {
-                          "valor": 2,
-                          "fala": "A máquina soma, não subtrai."
-                        },
-                        {
-                          "valor": 13,
-                          "fala": "13 junta os algarismos. A máquina soma os dois."
-                        },
-                        {
-                          "valor": 31,
-                          "fala": "31 junta os algarismos. A máquina soma os dois."
-                        }
-                      ],
-                      "outro": "Some as duas entradas da máquina: 1 + 3."
-                    },
-                    {
                       "certo": 7,
-                      "erros": [
-                        {
-                          "valor": 1,
-                          "fala": "A máquina soma, não subtrai."
-                        },
-                        {
-                          "valor": 34,
-                          "fala": "34 junta os algarismos. A máquina soma os dois."
-                        },
-                        {
-                          "valor": 43,
-                          "fala": "43 junta os algarismos. A máquina soma os dois."
-                        }
-                      ],
-                      "outro": "Some as duas entradas da máquina: 3 + 4."
-                    },
-                    {
-                      "certo": 11,
                       "erros": [
                         {
                           "valor": 3,
                           "fala": "A máquina soma, não subtrai."
                         },
                         {
-                          "valor": 47,
-                          "fala": "47 junta os algarismos. A máquina soma os dois."
+                          "valor": 25,
+                          "fala": "25 junta os algarismos. A máquina soma os dois."
                         },
                         {
-                          "valor": 74,
-                          "fala": "74 junta os algarismos. A máquina soma os dois."
+                          "valor": 52,
+                          "fala": "52 junta os algarismos. A máquina soma os dois."
+                        },
+                        {
+                          "valor": 10,
+                          "fala": "10 = 5 + 5: somou o a₂ com ele mesmo. São dois termos."
                         }
                       ],
-                      "outro": "Some as duas entradas da máquina: 4 + 7."
+                      "outro": "Confira a conta da máquina: ela soma as duas entradas."
+                    },
+                    {
+                      "certo": 12,
+                      "erros": [
+                        {
+                          "valor": 2,
+                          "fala": "A máquina soma, não subtrai."
+                        },
+                        {
+                          "valor": 57,
+                          "fala": "57 junta os algarismos. A máquina soma os dois."
+                        },
+                        {
+                          "valor": 75,
+                          "fala": "75 junta os algarismos. A máquina soma os dois."
+                        },
+                        {
+                          "valor": 14,
+                          "fala": "14 = 7 + 7: somou o a₃ com ele mesmo. São dois termos."
+                        },
+                        {
+                          "valor": 9,
+                          "fala": "9 = 7 + 2: pulou o a₂. A regra usa os dois vizinhos de trás."
+                        }
+                      ],
+                      "outro": "Confira a conta da máquina: ela soma as duas entradas."
+                    },
+                    {
+                      "certo": 19,
+                      "erros": [
+                        {
+                          "valor": 5,
+                          "fala": "A máquina soma, não subtrai."
+                        },
+                        {
+                          "valor": 24,
+                          "fala": "24 = 12 + 12: somou o a₄ com ele mesmo. São dois termos."
+                        },
+                        {
+                          "valor": 17,
+                          "fala": "17 = 12 + 5: pulou o a₃. A regra usa os dois vizinhos de trás."
+                        }
+                      ],
+                      "outro": "Confira a conta da máquina: ela soma as duas entradas."
                     }
                   ],
-                  "explanation": "Isso! a₃ = 4, a₄ = 7 e a₅ = 11.",
-                  "previsao": 0,
+                  "explanation": "Isso! a₃ = 7, a₄ = 12 e a₅ = 19.",
+                  "previsao": 1,
                   "fronteira": {
-                    "caso": 0,
+                    "caso": 1,
                     "falasCasos": [
-                      "Diferenças: 2, 1, 3, 4. Cresce, mas não do mesmo tanto. A afirmação cai!",
-                      "Diferenças: 3, 3, 3. É uma PA: este caso só confirma.",
-                      "9, 7, 5, 3 diminui, não cresce: nem testa a afirmação."
+                      "7, 12, 19: cada um maior que o anterior. Este caso só confirma.",
+                      "4, −1, 3, 2, 5: o a₄ = 2 fica abaixo do a₃ = 3. A afirmação cai!",
+                      "1, 2, 4, 8, 16 dobra o termo anterior: outra regra. Nem testa a afirmação."
                     ],
-                    "certa": 2,
+                    "certa": 0,
                     "falas": [
-                      "1 e 3 são ímpares, e as diferenças foram 2, 1, 3, 4.",
-                      "1, 3, 4, 7, 11 sobe a cada passo, e as diferenças variam.",
-                      "Isso! a₃ = 4, a₄ = 7 e a₅ = 11."
+                      "Isso! a₃ = 7, a₄ = 12 e a₅ = 19.",
+                      "Com a₁ = −3 e a₂ = 1, o a₃ é −2, menor que o a₂.",
+                      "a₁ = 4 é positivo, e o a₄ = 2 fica abaixo do a₃ = 3."
                     ]
                   }
                 }
@@ -151,107 +147,103 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: cada termo é a soma dos dois anteriores.",
+              "rever": "No vídeo: os dois primeiros termos decidem a sequência inteira.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora a₁ = 1 e a₂ = 4, sem as entradas da máquina. Digite a₃, a₄ e a₅.",
-                "hints": ["Some os dois termos logo antes do próximo."],
+                "prompt": "Agora a₁ = 3 e a₂ = 5, sem as entradas da máquina. Digite a₃, a₄ e a₅.",
+                "hints": ["Cada termo novo soma os dois termos logo antes dele."],
                 "config": {
                   "mechanic": "aula_vis_recorrencia",
                   "momento": 2,
-                  "a1": 1,
-                  "a2": 4,
+                  "a1": 3,
+                  "a2": 5,
                   "plano": ["Gerar o a₃", "Gerar o a₄", "Gerar o a₅"],
                   "tema": "#0b7a3e",
                   "previsao": {
-                    "pergunta": "Agora a₂ = 4 em vez de 3. Quanto o a₅ muda?",
-                    "opcoes": ["Sobe 1", "Sobe 3", "Fica igual"]
+                    "pergunta": "Agora a₁ = 3 em vez de 2, e a₂ continua 5. Quanto o a₅ muda?",
+                    "opcoes": ["Sobe 1", "Sobe 2", "Sobe 3"]
                   },
                   "fronteira": {
-                    "afirmacao": "Com a regra e o a₁, a sequência fica toda decidida.",
-                    "casos": [
-                      "PA: a₁ = 1, soma 3",
-                      "a₁ = 1 com a₂ = 3 ou 4",
-                      "a₁ = 1, a₂ = 4 de novo"
-                    ],
-                    "pergunta": "Para a regra dos dois anteriores fixar tudo, o que é preciso?",
+                    "afirmacao": "Sabendo só o a₅ e a regra, dá para voltar ao a₁ e ao a₂.",
+                    "casos": ["a₁ = 3, a₂ = 5", "a₁ = 6, a₂ = 3", "a₄ = 13 e a₅ = 21"],
+                    "pergunta": "Para voltar ao começo pela regra, o que é preciso conhecer?",
                     "condicoes": [
-                      "Conhecer a₁ e a₂: um valor para cada termo que a regra usa.",
-                      "Conhecer o a₁ e saber que a sequência cresce.",
-                      "Conhecer o a₅."
+                      "Dois termos seguidos, como o a₄ e o a₅.",
+                      "O a₅ e que a₁ e a₂ são positivos.",
+                      "O a₅ e que o a₁ é ímpar."
                     ]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_vis_recorrencia",
-                  "termos": [1, 4, 5, 9, 14],
+                  "termos": [3, 5, 8, 13, 21],
                   "registro": [
                     {
-                      "certo": 5,
-                      "erros": [
-                        {
-                          "valor": 8,
-                          "fala": "8 = 4 + 4: somou o último com ele mesmo. A regra soma os dois anteriores."
-                        },
-                        {
-                          "valor": 3,
-                          "fala": "3 = 4 − 1: a regra soma, não subtrai."
-                        }
-                      ],
-                      "outro": "Some os dois termos logo antes do a₃."
-                    },
-                    {
-                      "certo": 9,
+                      "certo": 8,
                       "erros": [
                         {
                           "valor": 10,
                           "fala": "10 = 5 + 5: somou o último com ele mesmo. A regra soma os dois anteriores."
                         },
                         {
-                          "valor": 6,
-                          "fala": "6 = 5 + 1: pulou o a₂. Use os dois termos logo antes do a₄."
+                          "valor": 2,
+                          "fala": "2 = 5 − 3: a regra soma, não subtrai."
+                        }
+                      ],
+                      "outro": "Some os dois termos logo antes do a₃."
+                    },
+                    {
+                      "certo": 13,
+                      "erros": [
+                        {
+                          "valor": 16,
+                          "fala": "16 = 8 + 8: somou o último com ele mesmo. A regra soma os dois anteriores."
                         },
                         {
-                          "valor": 1,
-                          "fala": "1 = 5 − 4: a regra soma, não subtrai."
+                          "valor": 11,
+                          "fala": "11 = 8 + 3: pulou o a₂. Use os dois termos logo antes do a₄."
+                        },
+                        {
+                          "valor": 3,
+                          "fala": "3 = 8 − 5: a regra soma, não subtrai."
                         }
                       ],
                       "outro": "Some os dois termos logo antes do a₄."
                     },
                     {
-                      "certo": 14,
+                      "certo": 21,
                       "erros": [
                         {
+                          "valor": 26,
+                          "fala": "26 = 13 + 13: somou o último com ele mesmo. A regra soma os dois anteriores."
+                        },
+                        {
                           "valor": 18,
-                          "fala": "18 = 9 + 9: somou o último com ele mesmo. A regra soma os dois anteriores."
+                          "fala": "18 = 13 + 5: pulou o a₃. Use os dois termos logo antes do a₅."
                         },
                         {
-                          "valor": 13,
-                          "fala": "13 = 9 + 4: pulou o a₃. Use os dois termos logo antes do a₅."
-                        },
-                        {
-                          "valor": 4,
-                          "fala": "4 = 9 − 5: a regra soma, não subtrai."
+                          "valor": 5,
+                          "fala": "5 = 13 − 8: a regra soma, não subtrai."
                         }
                       ],
                       "outro": "Some os dois termos logo antes do a₅."
                     }
                   ],
-                  "explanation": "a₅ = 14: a sequência é 1, 4, 5, 9, 14.",
+                  "explanation": "a₅ = 21: a sequência é 3, 5, 8, 13, 21.",
                   "previsao": 1,
                   "fronteira": {
                     "caso": 1,
                     "falasCasos": [
-                      "A PA usa só o termo anterior: 1, 4, 7, 10… Este caso só confirma.",
-                      "Mesmo a₁, mesma regra, e o a₅ dá 11 ou 14. A afirmação cai!",
-                      "Mesmos a₁ e a₂: dá 1, 4, 5, 9, 14 de novo. Este caso só confirma."
+                      "3, 5, 8, 13, 21: chega ao a₅ = 21. Este caso só confirma.",
+                      "6, 3, 9, 12, 21: outro começo, o mesmo a₅. A afirmação cai!",
+                      "Aqui são dois termos, não só o a₅: nem testa a afirmação."
                     ],
                     "certa": 0,
                     "falas": [
-                      "a₅ = 14: a sequência é 1, 4, 5, 9, 14.",
-                      "Com a₁ = 1, as duas sequências crescem e dão a₅ = 11 e 14.",
-                      "a₅ = 14 vem de a₁ = 1, a₂ = 4 e também de a₁ = 4, a₂ = 2."
+                      "a₅ = 21: a sequência é 3, 5, 8, 13, 21.",
+                      "a₁ = 6 e a₂ = 3 são positivos e também dão a₅ = 21.",
+                      "a₁ = 9 e a₂ = 1 também têm a₁ ímpar e dão a₅ = 21."
                     ]
                   }
                 }
@@ -263,14 +255,14 @@
     },
     {
       "key": "video-9-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 09-recorrencias.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Prova ou contraexemplo: um par a cada três\n\nFala integral e direção visual no roteiro 09-recorrencias.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar sequências definidas pelo próximo passo, conferindo condições e resultado.",
+      "title": "Os jeitos de subir a escada",
+      "objective": "Gerar os termos de uma recorrência de dois termos, como aₙ₊₂ = aₙ₊₁ + aₙ, justificar a regra pelo último passo, explicar por que dois valores iniciais decidem a sequência inteira e prever, escrevendo os termos em função de a₁ e a₂, quanto um termo muda quando um valor inicial muda.",
       "intent": "explanation",
       "blockKeys": ["video-9-ideia"],
       "workspaceKey": null,
@@ -283,8 +275,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Progressões aritméticas",
-      "objective": "Explicar e aplicar sequências definidas pelo próximo passo, conferindo condições e resultado.",
+      "title": "O peso de cada começo",
+      "objective": "Gerar os termos de uma recorrência de dois termos, como aₙ₊₂ = aₙ₊₁ + aₙ, justificar a regra pelo último passo, explicar por que dois valores iniciais decidem a sequência inteira e prever, escrevendo os termos em função de a₁ e a₂, quanto um termo muda quando um valor inicial muda.",
       "intent": "explanation",
       "blockKeys": ["video-9-ideia-1"],
       "workspaceKey": null,
@@ -296,65 +288,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Somas de progressões",
-      "objective": "Explicar e aplicar sequências definidas pelo próximo passo, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-9-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-9-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Progressões geométricas",
-      "objective": "Explicar e aplicar sequências definidas pelo próximo passo, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-9-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-9-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Relações de recorrência",
-      "objective": "Explicar e aplicar sequências definidas pelo próximo passo, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-9-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-9-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Sequências para decidir",
-      "objective": "Explicar e aplicar sequências definidas pelo próximo passo, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-9-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-9-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar sequências definidas pelo próximo passo, conferindo condições e resultado.",
+      "objective": "Gerar os termos de uma recorrência de dois termos, como aₙ₊₂ = aₙ₊₁ + aₙ, justificar a regra pelo último passo, explicar por que dois valores iniciais decidem a sequência inteira e prever, escrevendo os termos em função de a₁ e a₂, quanto um termo muda quando um valor inicial muda.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -367,8 +303,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar sequências definidas pelo próximo passo, conferindo condições e resultado.",
+      "title": "Prova ou contraexemplo: um par a cada três",
+      "objective": "Gerar os termos de uma recorrência de dois termos, como aₙ₊₂ = aₙ₊₁ + aₙ, justificar a regra pelo último passo, explicar por que dois valores iniciais decidem a sequência inteira e prever, escrevendo os termos em função de a₁ e a₂, quanto um termo muda quando um valor inicial muda.",
       "intent": "explanation",
       "blockKeys": ["video-9-conferir"],
       "workspaceKey": null,
@@ -380,5 +316,11 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": [
+    "verificacao",
+    "video-9-ideia-2",
+    "video-9-ideia-3",
+    "video-9-ideia-4",
+    "video-9-ideia-5"
+  ]
 }

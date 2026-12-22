@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { AULAS_ARQUITETO_BASE } from '../src/activity-games/aulas-arquiteto'
-import { AULAS_VISIONARIO } from '../src/activity-games/aulas-visionario'
+import { AULAS_VISIONARIO_BASE } from '../src/activity-games/aulas-visionario'
 import { faiscaGameDecides, faiscaGameHasCheckButton } from '../src/activity-games/decides'
 import { evaluateFaiscaGame } from '../src/activity-games/evaluate'
 import type { AulaFaiscaMomento } from '../src/activity-games/explorador/aulas-tipos'
@@ -720,7 +720,7 @@ const CHAVES = Object.keys(PROTO)
 function todos() {
   return CHAVES.map((chave) => {
     const [aula, m] = chave.split('-').map(Number) as [number, 1 | 2]
-    const item = AULAS_VISIONARIO[aula]?.[m - 1]
+    const item = AULAS_VISIONARIO_BASE[aula]?.[m - 1]
     const proto = PROTO[chave]
     const vence = VENCE[chave]
     if (!item || !proto || !vence) throw new Error(`Momento ausente: ${chave}`)
@@ -737,7 +737,7 @@ describe('aulas do Visionário que reaproveitam o Arquiteto (wr2)', () => {
     for (const [aula, pair] of Object.entries(WR2_AULAS)) {
       const esperado = AULAS[Number(aula)]
       expect(pair).toHaveLength(2)
-      expect(AULAS_VISIONARIO[Number(aula)]).toBe(pair as never)
+      expect(AULAS_VISIONARIO_BASE[Number(aula)]).toBe(pair as never)
       expect(temaVisionario(Number(aula))).toBe(esperado?.tema as never)
       for (const [index, item] of pair.entries()) {
         const config = cfg(item)

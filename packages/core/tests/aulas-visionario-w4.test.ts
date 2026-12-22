@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { AULAS_VISIONARIO } from '../src/activity-games/aulas-visionario'
+import { AULAS_VISIONARIO_BASE } from '../src/activity-games/aulas-visionario'
 import { faiscaGameDecides, faiscaGameHasCheckButton } from '../src/activity-games/decides'
 import { evaluateFaiscaGame } from '../src/activity-games/evaluate'
 import { isAulaExploradorMechanic } from '../src/activity-games/explorador'
@@ -213,7 +213,7 @@ describe('aulas do Visionário, grupo w4 (V20 a tabela das moedas)', () => {
     expect(Object.keys(W4_AULAS).map(Number)).toEqual([20])
     const pair = W4_AULAS[20]
     expect(pair).toHaveLength(2)
-    expect(AULAS_VISIONARIO[20]).toBe(pair as never)
+    expect(AULAS_VISIONARIO_BASE[20]).toBe(pair as never)
     // A V20 saiu do grupo que reaproveita o Arquiteto (wr2): o brinquedo é novo.
     expect(WR2_AULAS[20]).toBeUndefined()
     for (const [index, item] of (pair ?? []).entries()) {

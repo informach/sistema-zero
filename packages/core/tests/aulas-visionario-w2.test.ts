@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { AULAS_VISIONARIO } from '../src/activity-games/aulas-visionario'
+import { AULAS_VISIONARIO_BASE } from '../src/activity-games/aulas-visionario'
 import { faiscaGameDecides, faiscaGameHasCheckButton } from '../src/activity-games/decides'
 import { evaluateFaiscaGame } from '../src/activity-games/evaluate'
 import { isAulaExploradorMechanic } from '../src/activity-games/explorador'
@@ -305,7 +305,7 @@ describe('aulas do Visionário, grupo w2 (V19, V24, V25)', () => {
     for (const [aula, mechanic] of Object.entries(MECANICA)) {
       const pair = W2_AULAS[Number(aula)]
       expect(pair).toHaveLength(2)
-      expect(AULAS_VISIONARIO[Number(aula)]).toBe(pair as never)
+      expect(AULAS_VISIONARIO_BASE[Number(aula)]).toBe(pair as never)
       for (const [index, item] of (pair ?? []).entries()) {
         const passo = PASSO[`${aula}-${index + 1}`]
         if (!passo) throw new Error(`${aula}-${index + 1}`)

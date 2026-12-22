@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-23-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 23-argumentacao-em.roteiro.md, Parte 1."
+      "plannedVideo": "Título: A planilha que a banca confere\n\nFala integral e direção visual no roteiro 23-argumentacao-em.roteiro.md, Parte 1."
     },
     {
       "key": "video-23-ideia-1",
-      "plannedVideo": "Título: Se, então\n\nFala integral e direção visual no roteiro 23-argumentacao-em.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-23-ideia-2",
-      "plannedVideo": "Título: Casos e absurdo\n\nFala integral e direção visual no roteiro 23-argumentacao-em.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-23-ideia-3",
-      "plannedVideo": "Título: Gavetas e invariantes\n\nFala integral e direção visual no roteiro 23-argumentacao-em.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-23-ideia-4",
-      "plannedVideo": "Título: Ler uma solução\n\nFala integral e direção visual no roteiro 23-argumentacao-em.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-23-ideia-5",
-      "plannedVideo": "Título: Escrever uma prova\n\nFala integral e direção visual no roteiro 23-argumentacao-em.roteiro.md, Parte 6."
+      "plannedVideo": "Título: O elevador de três em três: a lista ou as linhas\n\nFala integral e direção visual no roteiro 23-argumentacao-em.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,33 +26,35 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: de (3, 9), a + 1 e b − 1 conservam a soma 12; (5, 8) soma 13. (5, 7) dá.",
+              "rever": "No vídeo: escreva o que não muda e prove para uma jogada qualquer, com letras.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Dois montes: a = 3 e b = 9. Passe 1 de b para a, 3 vezes. Alvo: (5, 8).",
-                "hints": ["Some cada dupla do histórico. Essa soma muda quando você passa 1?"],
+                "prompt": "Dois montes: a = 7 e b = 12. Passe 1 de b para a, 4 vezes. Alvo: (10, 10).",
+                "hints": [
+                  "Uma prova que outra pessoa confere: a soma do começo, a do alvo e o que a jogada faz com a soma."
+                ],
                 "config": {
                   "mechanic": "aula_inv_invariante",
                   "momento": 1,
-                  "montes": [3, 9],
-                  "alvo": [5, 8],
-                  "jogadas": 3,
+                  "montes": [7, 12],
+                  "alvo": [10, 10],
+                  "jogadas": 4,
                   "lacunas": [2, 2],
                   "plano": ["Jogar", "Olhar o histórico", "Concluir"],
                   "tema": "#0b6e8a",
                   "previsao": {
-                    "pergunta": "De (3, 9), passando 1 de cada vez, dá para chegar a (5, 8)?",
+                    "pergunta": "De (7, 12), passando 1 de cada vez, dá para chegar a (10, 10)?",
                     "opcoes": ["Dá", "Não dá"]
                   },
                   "fronteira": {
-                    "afirmacao": "Toda dupla que soma 12 pode ser alcançada de (3, 9).",
-                    "casos": ["(5, 8)", "(5, 7)", "(2, 10)"],
-                    "pergunta": "Além da soma 12, o que a dupla precisa ter?",
+                    "afirmacao": "Toda dupla que soma 19 pode ser alcançada de (7, 12).",
+                    "casos": ["(10, 10)", "(9, 10)", "(5, 14)"],
+                    "pergunta": "Além da soma 19, o que a dupla precisa ter?",
                     "condicoes": [
-                      "O número a entre 3 e 12.",
+                      "O número a entre 7 e 19.",
                       "Os dois números positivos.",
-                      "Os dois números pares."
+                      "O número b maior que o a."
                     ]
                   }
                 },
@@ -76,44 +62,48 @@
                   "mechanic": "aula_inv_invariante",
                   "registro": [
                     {
-                      "certo": 12,
+                      "certo": 19,
                       "erros": [
                         {
-                          "valor": 27,
-                          "fala": "Aqui é somar, não multiplicar: 3 mais 9."
-                        }
-                      ],
-                      "outro": "Some as duas quantidades da 1ª dupla: 3 e 9."
-                    },
-                    {
-                      "certo": 13,
-                      "erros": [
-                        {
-                          "valor": 12,
-                          "fala": "5 + 8 não dá 12. Conte de novo: 5 mais 8."
+                          "valor": 84,
+                          "fala": "Aqui é somar, não multiplicar: 7 mais 12."
                         },
                         {
-                          "valor": 40,
-                          "fala": "Aqui é somar, não multiplicar: 5 mais 8."
+                          "valor": 5,
+                          "fala": "Aqui é somar, não subtrair: 7 mais 12."
                         }
                       ],
-                      "outro": "Confira: some 5 e 8."
+                      "outro": "Some as duas quantidades da 1ª dupla: 7 e 12."
+                    },
+                    {
+                      "certo": 20,
+                      "erros": [
+                        {
+                          "valor": 19,
+                          "fala": "19 é a soma do começo. Agora some o alvo: 10 mais 10."
+                        },
+                        {
+                          "valor": 0,
+                          "fala": "Aqui é somar, não subtrair: 10 mais 10."
+                        }
+                      ],
+                      "outro": "Confira: some 10 e 10."
                     }
                   ],
-                  "explanation": "Isso! A soma fica sempre 12, e (5, 8) soma 13. Não dá para chegar.",
+                  "explanation": "Isso! A soma fica sempre 19, e (10, 10) soma 20. Não dá para chegar.",
                   "previsao": 1,
                   "fronteira": {
                     "caso": 2,
                     "falasCasos": [
-                      "5 + 8 = 13, e não 12: este caso nem testa a afirmação.",
-                      "(3, 9), (4, 8), (5, 7): chegou em 2 jogadas. Este caso só confirma.",
-                      "Soma 12, mas a teria de descer de 3 para 2, e a só sobe. A afirmação cai!"
+                      "10 + 10 = 20, e não 19: este caso nem testa a afirmação.",
+                      "(7, 12), (8, 11), (9, 10): chegou em 2 jogadas. Este caso só confirma.",
+                      "Soma 19, mas a teria de descer de 7 para 5, e a só sobe. A afirmação cai!"
                     ],
                     "certa": 0,
                     "falas": [
-                      "Isso! A soma fica sempre 12, e (5, 8) soma 13. Não dá para chegar.",
-                      "(2, 10) tem os dois positivos, e a teria de descer de 3 para 2.",
-                      "2 e 10 são pares, e não dá: a nunca desce de 3."
+                      "Isso! A soma fica sempre 19, e (10, 10) soma 20. Não dá para chegar.",
+                      "(5, 14) tem os dois positivos, e a teria de descer de 7 para 5.",
+                      "(5, 14) tem b maior que a, e a teria de descer de 7 para 5."
                     ]
                   }
                 }
@@ -122,36 +112,39 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: começa com 5 e cada jogada põe ou tira 2. Todos ficam ímpares; 12 é par.",
+              "rever": "No vídeo: tentar e não chegar não prova nada. Quem prova é o que não muda.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora um monte de 5 peças. Cada jogada põe 2 ou tira 2. Jogue 4 vezes; alvo 12.",
-                "hints": ["Jogue e olhe o histórico: o que todos os números têm em comum?"],
+                "prompt": "Agora um monte de 9 peças. Cada jogada põe 2 ou tira 2. Jogue 4 vezes; alvo 16.",
+                "hints": [
+                  "Para a prova valer para qualquer jogada, olhe o que +2 e −2 fazem com a sobra, não só o histórico."
+                ],
                 "config": {
                   "mechanic": "aula_inv_invariante",
                   "momento": 2,
-                  "montes": [5],
-                  "alvo": [12],
+                  "montes": [9],
+                  "alvo": [16],
                   "jogadas": 4,
                   "lacunas": [1],
                   "plano": ["Jogar", "Olhar o histórico", "Concluir"],
                   "tema": "#0b6e8a",
                   "previsao": {
-                    "pergunta": "Agora um monte de 5 e jogadas de +2 ou −2. Dá para chegar a 12?",
+                    "pergunta": "Agora um monte de 9 e jogadas de +2 ou −2. Dá para chegar a 16?",
                     "opcoes": ["Dá", "Não dá"]
                   },
                   "sobraNoDesenho": true,
                   "fronteira": {
                     "afirmacao": "Se não chegou ao alvo em 10 jogadas, nunca vai chegar.",
-                    "casos": ["Alvo 9", "Alvo 31", "Alvo 12"],
+                    "casos": ["Alvo 13", "Alvo 35", "Alvo 16"],
                     "pergunta": "Quando \"não chegou\" prova \"nunca chega\"?",
                     "condicoes": [
                       "Depois de testar 20 jogadas.",
-                      "Quando o alvo é maior que 5.",
+                      "Quando o alvo é maior que 9.",
                       "Quando o alvo é par: o jogo só tem ímpares."
                     ]
-                  }
+                  },
+                  "semAntecipar": true
                 },
                 "solution": {
                   "mechanic": "aula_inv_invariante",
@@ -171,20 +164,20 @@
                       "outro": "A jogada mexe só em pares: a sobra continua a de antes."
                     }
                   ],
-                  "explanation": "Isso! Todo número do jogo é ímpar, e 12 é par: não dá.",
+                  "explanation": "Isso! Todo número do jogo é ímpar, e 16 é par: não dá.",
                   "previsao": 1,
                   "fronteira": {
                     "caso": 1,
                     "falasCasos": [
-                      "5, 7, 9: chegou em 2 jogadas. Este caso nem testa a afirmação.",
-                      "Em 10 jogadas, no máximo 25. Com 13 jogadas de +2: 5 + 26 = 31. A afirmação cai!",
-                      "Não chega mesmo: 12 é par, e o jogo só tem ímpares. Só confirma."
+                      "9, 11, 13: chegou em 2 jogadas. Este caso nem testa a afirmação.",
+                      "Em 10 jogadas, no máximo 29. Com 13 jogadas de +2: 9 + 26 = 35. A afirmação cai!",
+                      "Não chega mesmo: 16 é par, e o jogo só tem ímpares. Só confirma."
                     ],
                     "certa": 2,
                     "falas": [
-                      "O alvo 51 pede 23 jogadas de +2: 20 testes ainda não chegam lá.",
-                      "31 é maior que 5 e o jogo chega lá, com 13 jogadas de +2.",
-                      "Isso! Todo número do jogo é ímpar, e 12 é par: não dá."
+                      "O alvo 51 pede 21 jogadas de +2: 20 testes ainda não chegam lá.",
+                      "35 é maior que 9 e o jogo chega lá, com 13 jogadas de +2.",
+                      "Isso! Todo número do jogo é ímpar, e 16 é par: não dá."
                     ]
                   }
                 }
@@ -196,14 +189,14 @@
     },
     {
       "key": "video-23-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 23-argumentacao-em.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Prova ou contraexemplo: dois ímpares quaisquer\n\nFala integral e direção visual no roteiro 23-argumentacao-em.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar escrever para que outra pessoa possa conferir, conferindo condições e resultado.",
+      "title": "A planilha que a banca confere",
+      "objective": "Escrever, em linhas que outra pessoa confere, por que um alvo é impossível: dar nome ao que não muda, provar com letras que uma jogada qualquer o conserva, comparar começo e alvo e concluir; e reconhecer o que falta a um argumento (a soma igual não basta para chegar; não chegar nas tentativas não prova que nunca chega).",
       "intent": "explanation",
       "blockKeys": ["video-23-ideia"],
       "workspaceKey": null,
@@ -216,8 +209,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Se, então",
-      "objective": "Explicar e aplicar escrever para que outra pessoa possa conferir, conferindo condições e resultado.",
+      "title": "O elevador de três em três: a lista ou as linhas",
+      "objective": "Escrever, em linhas que outra pessoa confere, por que um alvo é impossível: dar nome ao que não muda, provar com letras que uma jogada qualquer o conserva, comparar começo e alvo e concluir; e reconhecer o que falta a um argumento (a soma igual não basta para chegar; não chegar nas tentativas não prova que nunca chega).",
       "intent": "explanation",
       "blockKeys": ["video-23-ideia-1"],
       "workspaceKey": null,
@@ -229,65 +222,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Casos e absurdo",
-      "objective": "Explicar e aplicar escrever para que outra pessoa possa conferir, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-23-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-23-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Gavetas e invariantes",
-      "objective": "Explicar e aplicar escrever para que outra pessoa possa conferir, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-23-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-23-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Ler uma solução",
-      "objective": "Explicar e aplicar escrever para que outra pessoa possa conferir, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-23-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-23-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Escrever uma prova",
-      "objective": "Explicar e aplicar escrever para que outra pessoa possa conferir, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-23-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-23-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar escrever para que outra pessoa possa conferir, conferindo condições e resultado.",
+      "objective": "Escrever, em linhas que outra pessoa confere, por que um alvo é impossível: dar nome ao que não muda, provar com letras que uma jogada qualquer o conserva, comparar começo e alvo e concluir; e reconhecer o que falta a um argumento (a soma igual não basta para chegar; não chegar nas tentativas não prova que nunca chega).",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -300,8 +237,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar escrever para que outra pessoa possa conferir, conferindo condições e resultado.",
+      "title": "Prova ou contraexemplo: dois ímpares quaisquer",
+      "objective": "Escrever, em linhas que outra pessoa confere, por que um alvo é impossível: dar nome ao que não muda, provar com letras que uma jogada qualquer o conserva, comparar começo e alvo e concluir; e reconhecer o que falta a um argumento (a soma igual não basta para chegar; não chegar nas tentativas não prova que nunca chega).",
       "intent": "explanation",
       "blockKeys": ["video-23-conferir"],
       "workspaceKey": null,
@@ -312,5 +249,11 @@
         "blockIds": ["video-23-conferir"]
       }
     }
+  ],
+  "retireBlockKeys": [
+    "video-23-ideia-2",
+    "video-23-ideia-3",
+    "video-23-ideia-4",
+    "video-23-ideia-5"
   ]
 }

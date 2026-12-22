@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-20-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 20-probabilidade-em.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Dois chutes no simulado\n\nFala integral e direção visual no roteiro 20-probabilidade-em.roteiro.md, Parte 1."
     },
     {
       "key": "video-20-ideia-1",
-      "plannedVideo": "Título: Casos favoráveis, casos possíveis\n\nFala integral e direção visual no roteiro 20-probabilidade-em.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-20-ideia-2",
-      "plannedVideo": "Título: Contar para calcular\n\nFala integral e direção visual no roteiro 20-probabilidade-em.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-20-ideia-3",
-      "plannedVideo": "Título: Ou, e, não\n\nFala integral e direção visual no roteiro 20-probabilidade-em.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-20-ideia-4",
-      "plannedVideo": "Título: Dado que...\n\nFala integral e direção visual no roteiro 20-probabilidade-em.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-20-ideia-5",
-      "plannedVideo": "Título: Decidir com probabilidade\n\nFala integral e direção visual no roteiro 20-probabilidade-em.roteiro.md, Parte 6."
+      "plannedVideo": "Título: A tabela ou a árvore do primeiro dado\n\nFala integral e direção visual no roteiro 20-probabilidade-em.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: o contrário é nenhuma cara, com chance 1/4. Logo, 1 − 1/4 = 3/4.",
+              "rever": "No vídeo: os casos com pelo menos um acerto e os casos sem nenhum acerto dividem a tabela inteira.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -77,14 +61,14 @@
                       "erros": [
                         {
                           "valor": 3,
-                          "fala": "3 conta 2 caras, 1 cara e 0 cara. Mas cara-coroa e coroa-cara são 2 casas."
+                          "fala": "Esse total conta 2 caras, 1 cara e 0 cara. Mas cara-coroa e coroa-cara são 2 casas."
                         },
                         {
                           "valor": 2,
-                          "fala": "2 são as moedas. Cada uma tem 2 faces: conte as casas, 2 linhas de 2."
+                          "fala": "2 são as moedas. Conte as casas da tabela: uma para cada par de faces."
                         }
                       ],
-                      "outro": "Conte as casas da tabela: 2 linhas de 2."
+                      "outro": "Conte as casas da tabela: cada linha é uma face da 1ª moeda."
                     },
                     {
                       "certo": 3,
@@ -102,7 +86,7 @@
                           "fala": "Ao menos uma cara vale também para as casas com uma cara só."
                         }
                       ],
-                      "outro": "Confira: 4 menos o caso sem cara."
+                      "outro": "Conte as casas que têm pelo menos uma cara."
                     }
                   ],
                   "realce": [
@@ -158,22 +142,24 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: há 6 pares com soma 7 entre os 36. 6/36 = 1/6.",
+              "rever": "No vídeo: a tabela de pares só vale quando cada casa tem a mesma chance.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Agora dois dados. Toque num número do 1º dado: a linha ganha as somas.",
-                "hints": ["Preencha a tabela e procure as casas com soma 7."],
+                "hints": [
+                  "Preencha a tabela e marque cada casa com soma 10; depois compare com as 36."
+                ],
                 "config": {
                   "mechanic": "aula_vis_tabela_casos",
                   "momento": 2,
                   "objeto": "dados",
-                  "soma": 7,
-                  "plano": ["Todos os pares", "Marcar soma 7", "A chance"],
+                  "soma": 10,
+                  "plano": ["Todos os pares", "Marcar soma 10", "A chance"],
                   "tema": "#b5470a",
                   "previsao": {
-                    "pergunta": "Agora 2 dados. A soma 7 e a soma 2 têm a mesma chance?",
-                    "opcoes": ["Mesma chance", "A 7 tem mais", "A 2 tem mais"]
+                    "pergunta": "Agora 2 dados. A soma 10 e a soma 11 têm a mesma chance?",
+                    "opcoes": ["Mesma chance", "A 10 tem mais", "A 11 tem mais"]
                   },
                   "fronteira": {
                     "afirmacao": "Resultados que dá para listar têm sempre a mesma chance.",
@@ -194,28 +180,36 @@
                   "mechanic": "aula_vis_tabela_casos",
                   "registro": [
                     {
-                      "certo": 6,
+                      "certo": 12,
                       "erros": [
                         {
-                          "valor": 11,
-                          "fala": "Há 11 somas, de 2 a 12, mas não valem igual: a 7 tem 6 casas; a 2, só 1."
+                          "valor": 18,
+                          "fala": "18 seria com 2 casas, como se 4 + 6 e 6 + 4 fossem uma só. Conte as casas marcadas."
                         },
                         {
                           "valor": 36,
-                          "fala": "36 são todos os pares. A soma 7 tem 6 deles: 6 em 36 é 1 em quantas?"
+                          "fala": "36 são todos os pares. A chance compara as casas marcadas com as 36."
                         },
                         {
-                          "valor": 7,
-                          "fala": "7 é a soma pedida. A chance vem das casas: 6 em 36."
+                          "valor": 10,
+                          "fala": "10 é a soma pedida. A chance vem das casas marcadas, entre as 36."
+                        },
+                        {
+                          "valor": 11,
+                          "fala": "Há 11 somas possíveis, mas não valem igual: cada soma ocupa um número diferente de casas."
+                        },
+                        {
+                          "valor": 3,
+                          "fala": "3 são as casas marcadas. A pergunta é outra: 3 em 36 é 1 em quantas?"
                         }
                       ],
-                      "outro": "Separe as 36 casas em grupos de 6, um para cada soma 7 marcada."
+                      "outro": "Confira: 3 casas em 36. Quantas vezes o 3 cabe no 36?"
                     }
                   ],
                   "realce": [
                     {
                       "lacuna": 0,
-                      "valor": 11,
+                      "valor": 18,
                       "marca": "soma"
                     },
                     {
@@ -225,7 +219,17 @@
                     },
                     {
                       "lacuna": 0,
-                      "valor": 7,
+                      "valor": 10,
+                      "marca": "soma"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 11,
+                      "marca": "soma"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 3,
                       "marca": "soma"
                     },
                     {
@@ -233,20 +237,20 @@
                       "marca": "soma"
                     }
                   ],
-                  "explanation": "Isso! A soma 7 ocupa 6 das 36 casas: 6/36 = 1/6.",
+                  "explanation": "Isso! A soma 10 ocupa 3 das 36 casas: 3/36 = 1/12. A soma 11 ocupa só 2.",
                   "previsao": 1,
                   "fronteira": {
                     "caso": 2,
                     "falasCasos": [
                       "Cada par é uma casa: 1/36 para cada um. Este caso só confirma.",
                       "Dado justo: 1/6 para cada face. Este caso também só confirma.",
-                      "A soma 2 tem 1 casa e a soma 7 tem 6: chances diferentes. A afirmação cai!"
+                      "A soma 2 tem 1 casa e a soma 10 tem 3: chances diferentes. A afirmação cai!"
                     ],
                     "certa": 0,
                     "falas": [
-                      "Isso! A soma 7 ocupa 6 das 36 casas: 6/36 = 1/6.",
-                      "Os dados são justos, e a soma 7 tem 6 casas contra 1 da soma 2.",
-                      "São só 11 somas, e a 7 tem 6 casas contra 1 da soma 2."
+                      "Isso! A soma 10 ocupa 3 das 36 casas: 3/36 = 1/12. A soma 11 ocupa só 2.",
+                      "Os dados são justos, e a soma 10 tem 3 casas contra 1 da soma 2.",
+                      "São só 11 somas, e a 10 tem 3 casas contra 1 da soma 2."
                     ]
                   }
                 }
@@ -258,14 +262,14 @@
     },
     {
       "key": "video-20-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 20-probabilidade-em.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Prova ou contraexemplo: o quarto da viagem\n\nFala integral e direção visual no roteiro 20-probabilidade-em.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar dependência, condicionamento e equiprobabilidade, conferindo condições e resultado.",
+      "title": "Dois chutes no simulado",
+      "objective": "Montar a tabela dos casos igualmente prováveis de duas moedas e de dois dados, calcular pela contagem a chance de ao menos uma cara (pelo contrário, nenhuma cara) e a de uma soma, e decidir quando resultados listados têm a mesma chance e quando duas chances podem ser multiplicadas.",
       "intent": "explanation",
       "blockKeys": ["video-20-ideia"],
       "workspaceKey": null,
@@ -278,8 +282,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Casos favoráveis, casos possíveis",
-      "objective": "Explicar e aplicar dependência, condicionamento e equiprobabilidade, conferindo condições e resultado.",
+      "title": "A tabela ou a árvore do primeiro dado",
+      "objective": "Montar a tabela dos casos igualmente prováveis de duas moedas e de dois dados, calcular pela contagem a chance de ao menos uma cara (pelo contrário, nenhuma cara) e a de uma soma, e decidir quando resultados listados têm a mesma chance e quando duas chances podem ser multiplicadas.",
       "intent": "explanation",
       "blockKeys": ["video-20-ideia-1"],
       "workspaceKey": null,
@@ -291,65 +295,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Contar para calcular",
-      "objective": "Explicar e aplicar dependência, condicionamento e equiprobabilidade, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-20-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-20-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Ou, e, não",
-      "objective": "Explicar e aplicar dependência, condicionamento e equiprobabilidade, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-20-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-20-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Dado que...",
-      "objective": "Explicar e aplicar dependência, condicionamento e equiprobabilidade, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-20-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-20-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Decidir com probabilidade",
-      "objective": "Explicar e aplicar dependência, condicionamento e equiprobabilidade, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-20-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-20-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar dependência, condicionamento e equiprobabilidade, conferindo condições e resultado.",
+      "objective": "Montar a tabela dos casos igualmente prováveis de duas moedas e de dois dados, calcular pela contagem a chance de ao menos uma cara (pelo contrário, nenhuma cara) e a de uma soma, e decidir quando resultados listados têm a mesma chance e quando duas chances podem ser multiplicadas.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -362,8 +310,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar dependência, condicionamento e equiprobabilidade, conferindo condições e resultado.",
+      "title": "Prova ou contraexemplo: o quarto da viagem",
+      "objective": "Montar a tabela dos casos igualmente prováveis de duas moedas e de dois dados, calcular pela contagem a chance de ao menos uma cara (pelo contrário, nenhuma cara) e a de uma soma, e decidir quando resultados listados têm a mesma chance e quando duas chances podem ser multiplicadas.",
       "intent": "explanation",
       "blockKeys": ["video-20-conferir"],
       "workspaceKey": null,
@@ -375,5 +323,11 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": [
+    "verificacao",
+    "video-20-ideia-2",
+    "video-20-ideia-3",
+    "video-20-ideia-4",
+    "video-20-ideia-5"
+  ]
 }

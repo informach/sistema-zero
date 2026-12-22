@@ -132,7 +132,7 @@
     "slug": "matematica-olimpica-visionario",
     "estado": "autoria-local",
     "pasta": "docs/aulas-interativas/visionario/matematica-olimpica",
-    "apresentador": "A definir pela direção: Helena ou Júlio. Avatar em vídeo; nenhuma voz foi atribuída.",
+    "apresentador": "Helena, desenhada em flat 2D e com a voz do ElevenLabs; Dedé e Debinha atuam sem voz própria.",
     "didaticaDoPerfil": {
       "entrada": "Interpretar a situação e verificar os fundamentos realmente necessários. Retomar frações, operações, equações e gráficos se preciso.",
       "modelo": "Ensinar uma relação nova por vez. Conectar caso, representação e prova; explicitar domínio, hipóteses e o que precisa ser demonstrado.",
@@ -141,7 +141,7 @@
       "evidencia": "Demonstrar ou refutar com condições explícitas, conferir casos de fronteira e transferir para uma nova situação observada, sem presumir autonomia total."
     },
     "aulas": 42,
-    "partes": 199
+    "partes": 107
   },
   {
     "nome": "Realizador",

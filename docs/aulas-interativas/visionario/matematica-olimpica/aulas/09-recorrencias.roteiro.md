@@ -1,14 +1,14 @@
 # Aula 9 · Sequências definidas pelo próximo passo
 
-**Objetivo observável:** Explicar e aplicar sequências definidas pelo próximo passo, conferindo condições e resultado.
+**Objetivo observável:** Gerar os termos de uma recorrência de dois termos, como aₙ₊₂ = aₙ₊₁ + aₙ, justificar a regra pelo último passo, explicar por que dois valores iniciais decidem a sequência inteira e prever, escrevendo os termos em função de a₁ e a₂, quanto um termo muda quando um valor inicial muda.
 
 **Pré-requisitos e apoio:** Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade. Conectar casos concretos, representações e provas. Trabalhar por marcos, com autonomia progressiva e revisão de premissas.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-09.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão Visionário (15 a 17 anos) do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; todo jovem ilustrado é um dos dois. O Zappy entra só nos clipes que o storyboard indica, como parceiro de teste ou contraponto, com uma frase curta na voz dele (a Helena grava o clipe inteiro com a frase, e a montagem troca pela tomada dele); ele nunca dá a resposta. Na página, ele acompanha o Faça você.
 
-**Evolução dos personagens:** usar Dedé e Debinha em transição ou versão adolescente adequada a esta faixa. Preservar a fisionomia reconhecível dos originais; amadurecer proporções, postura, expressão e figurino. Conferir lado a lado com as referências oficiais antes de aprovar a arte.
+**Pausas:** cada `[short pause]` depois de uma pergunta, de uma previsão, de um pedido de prova, de condição ou de contraexemplo é a vez de quem assiste. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -16,106 +16,57 @@
 
 **Modelo:** Ensinar uma relação nova por vez. Conectar caso, representação e prova; explicitar domínio, hipóteses e o que precisa ser demonstrado.
 
-**Participacao:** Escolher um método e justificar sua adequação. Comparar uma alternativa, registrar passos e discutir limite ou fronteira.
+**Participação:** Escolher um método e justificar sua adequação. Comparar uma alternativa, registrar passos e discutir limite ou fronteira.
 
 **Retirada:** Propor um caso com aparência diferente e pedir que selecione o método. Manter consulta a convenções e fórmulas quando isso não for o objetivo.
 
-**Evidencia:** Demonstrar ou refutar com condições explícitas, conferir casos de fronteira e transferir para uma nova situação observada, sem presumir autonomia total.
+**Evidência:** Demonstrar ou refutar com condições explícitas, conferir casos de fronteira e transferir para uma nova situação observada, sem presumir autonomia total.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · A ideia que organiza a solução
+## Parte 1 · Os jeitos de subir a escada
 
 **Clipe:** `video-9-ideia`
 
-**Na tela:** No "Uma recorrência define termos usando termos anteriores e precisa de condições iniciais suficientes", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "Na escada da escola, o Dedé sobe um ou dois degraus por passada.", a escada da escola com os degraus numerados de 1 a 6; Dedé de uniforme no pé da escada. Helena à esquerda. No "Contando à mão: um jeito para o primeiro degrau, dois para o segundo, três para o terceiro e cinco para o quarto.", ao lado da escada, os caminhos em setas curtas e longas; embaixo, a tabela com n = 1, 2, 3, 4 e os jeitos 1, 2, 3, 5. No "Quantos jeitos há para o quinto degrau, sem desenhar todos?", pausa de 3 s: a coluna n = 5 com um ponto de interrogação. No "O Dedé olhou para a última passada.", o degrau n aceso, com uma seta curta vinda de n − 1 e uma longa vinda de n − 2. No "Então a índice n é a índice n menos um mais a índice n menos dois: cada termo novo usa os dois termos logo antes dele.", aₙ = aₙ₋₁ + aₙ₋₂; embaixo do aₙ, “jeitos de chegar ao degrau n”; embaixo dos outros dois, “o de antes” e “o de dois antes”. No "O quinto degrau tem cinco mais três, oito jeitos.", na tabela, a coluna 5 recebe 8; o rótulo “n ≥ 3; começo: a₁ = 1 e a₂ = 2”. No "Com só o a um, a regra não anda: para o terceiro termo faltaria o vizinho de trás.", Helena de frente; ao lado, a₁ e a₂ contornados e uma corrente de setas saindo deles até a₆. No "Diga em voz alta por que a regra da escada precisa de dois valores para começar, e quais são eles.", pausa de 3 s: volta à tabela e à regra, paradas.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Uma recorrência define termos usando termos anteriores e precisa de condições iniciais suficientes. Numa progressão aritmética, a diferença é fixa; do primeiro ao enésimo termo existem n menos um passos. Numa geométrica, a razão multiplicativa é fixa. Para somar uma PA, emparelhe primeiro e último; a soma de cada par é constante. Para somar uma PG finita, multiplique a soma pela razão e subtraia, tratando razão igual a um separadamente. Recorrências mais gerais podem conservar uma soma, uma diferença ou um resto, e isso pode ser mais útil que encontrar fórmula explícita. Calcule os primeiros estados com cuidado, procure um ciclo completo e demonstre por que ele recomeça. Uma relação que usa dois termos anteriores precisa dos dois para determinar a sequência.
+[upbeat, welcoming voice] Na escada da escola, o Dedé sobe um ou dois degraus por passada. Ele quer saber de quantos jeitos dá para chegar ao degrau n. [engaging, energetic, conversational voice] Contando à mão: um jeito para o primeiro degrau, dois para o segundo, três para o terceiro e cinco para o quarto. [curious] Quantos jeitos há para o quinto degrau, sem desenhar todos? [short pause] [thoughtful] O Dedé olhou para a última passada. Para chegar ao degrau n, ela foi de um degrau ou de dois. Se foi de um, antes ele estava no degrau n menos um; se foi de dois, no n menos dois. [confident, clear, unhurried voice] Então a índice n é a índice n menos um mais a índice n menos dois: cada termo novo usa os dois termos logo antes dele. O a índice n conta os jeitos de chegar ao degrau n. [pleased, lively voice] O quinto degrau tem cinco mais três, oito jeitos. A regra vale para n a partir de três; para começar, ela precisa de dois valores, a um e a dois. [thoughtful] Com só o a um, a regra não anda: para o terceiro termo faltaria o vizinho de trás. Com os dois, cada termo sai do anterior: os dois primeiros termos decidem a sequência inteira. [upbeat, encouraging voice] Diga em voz alta por que a regra da escada precisa de dois valores para começar, e quais são eles. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Progressões aritméticas
+## Parte 2 · O peso de cada começo
 
 **Clipe:** `video-9-ideia-1`
 
-**Na tela:** No "Explicite domínio, dados e conclusão desejada antes de escolher um método", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma PA começa em 5 e tem razão 3. Qual é o décimo termo? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
+**Na tela:** No "No jogo do Dedé, uma fábrica de robôs segue uma regra: a próxima rodada tem os robôs da última mais o dobro dos da penúltima.", bancada de projeto; Dedé e Debinha diante do notebook com o jogo; na tela, a fábrica e a regra aₙ₊₂ = aₙ₊₁ + 2aₙ. Helena à esquerda. No "Se a primeira rodada tiver um robô a mais, quanto muda a quinta?", pausa de 3 s: a tabela de a₁ a a₅ vazia, com o a₁ contornado e “+1?”. No "A Debinha gerou os termos duas vezes: com a um e a dois iguais a um, o a cinco dá onze; com a um igual a dois, dá dezessete.", na metade esquerda: duas linhas da tabela, 1, 1, 3, 5, 11 e 2, 1, 5, 7, 17; o “+6” embaixo do a₅. No "O Dedé gerou com letras.", na metade direita, na mesma altura: a₃ = a₂ + 2a₁; a₄ = 3a₂ + 2a₁; a₅ = 5a₂ + 6a₁; o 6 de 6a₁ contornado. No "A tabela da Debinha mostra os valores, mas é refeita a cada começo.", embaixo da tabela, “Valores, um começo por vez”; embaixo das letras, “O peso de cada começo”. No "No quadro de fronteira, uma afirmação que parece natural: somar um aos dois começos soma um a todos os termos.", o quadro de fronteira com as três áreas fixas; na área Afirmação: “+1 nos dois começos ⇒ +1 em todos os termos”. No "No a um e no a dois, confirma.", na área Casos: “a₁ e a₂: +1” com um visto verde; “a₃ = a₂ + 2a₁: +3” com um x vermelho. No "Ela vale quando os pesos da regra somam um, como na média dos dois anteriores.", na área Condição: “pesos que somam 1, como aₙ₊₂ = (aₙ₊₁ + aₙ)/2”. No "Agora é a sua vez, com a regra dos dois anteriores.", fusão para o palco do jogo da aula 9; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Gerar o a₃”, “Gerar o a₄”, “Gerar o a₅”. No "Agora cada termo é a soma dos dois anteriores, com a um igual a dois e a dois igual a cinco.", visual do jogo: a tabela de estados com a₁ = 2 e a₂ = 5 e o a₃, o a₄ e o a₅ vazios, com a máquina de duas entradas. No "Antes de gerar, aposte: o a cinco vai passar de vinte?", pausa de 3 s: nenhum termo gerado.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Explicite domínio, dados e conclusão desejada antes de escolher um método. Identifique os dados, a condição e a pergunta antes de decidir. Uma PA começa em 5 e tem razão 3. Qual é o décimo termo? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. a10 é igual a 5 mais 9 vezes 3 é igual a 32. Identifique quais transformações preservaram as condições do problema. Compare outro caso: Na PA 7, 11, 15, 19, ..., qual é o 20º termo? Pause para tentar. Ao continuar, confira: a₂₀ é igual a 7 mais 19 vezes 4 é igual a 83.
+[upbeat, welcoming voice] No jogo do Dedé, uma fábrica de robôs segue uma regra: a próxima rodada tem os robôs da última mais o dobro dos da penúltima. [curious] Se a primeira rodada tiver um robô a mais, quanto muda a quinta? [short pause] [engaging, energetic, conversational voice] A Debinha gerou os termos duas vezes: com a um e a dois iguais a um, o a cinco dá onze; com a um igual a dois, dá dezessete. Subiu seis. O Dedé gerou com letras. A três é a dois mais dois a um; a quatro é três a dois mais dois a um; a cinco é cinco a dois mais seis a um. [pleased, lively voice] A tabela da Debinha mostra os valores, mas é refeita a cada começo. As letras do Dedé mostram o peso de cada começo em qualquer termo: um robô a mais no a um vira seis no a cinco, seja qual for o a dois. [thoughtful] No quadro de fronteira, uma afirmação que parece natural: somar um aos dois começos soma um a todos os termos. [confident, clear, unhurried voice] No a um e no a dois, confirma. No a três, sobe um mais duas vezes um, três: a afirmação cai. [pleased, lively voice] Ela vale quando os pesos da regra somam um, como na média dos dois anteriores. [upbeat, encouraging voice] Agora é a sua vez, com a regra dos dois anteriores. O plano tem três passos: gerar o a três, gerar o a quatro e gerar o a cinco. [engaging, energetic, conversational voice] Agora cada termo é a soma dos dois anteriores, com a um igual a dois e a dois igual a cinco. [curious] Antes de gerar, aposte: o a cinco vai passar de vinte? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Parte 3 · Somas de progressões
+## Faça você
 
-**Clipe:** `video-9-ideia-2`
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem o teste da fronteira: tocar o caso que testa de verdade uma afirmação que parece valer sempre e escolher, entre três cartões, a condição que a deixa verdadeira. Depois do jogo, o vídeo 3 (“Prova ou contraexemplo”) testa a fronteira de um argumento escrito em linhas e fecha a aula.
 
-**Na tela:** No "Escolha uma estratégia e justifique por que ela é adequada aos dados", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma PA começa em 6 e tem razão 3. Qual é o décimo termo? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
+1. **Como no vídeo:** a₁ = 2 e a₂ = 5. Leve à máquina os dois termos que geram o próximo. Rever: “No vídeo: cada termo novo usa os dois termos logo antes dele.”
+2. **Agora outro caso:** Agora a₁ = 3 e a₂ = 5, sem as entradas da máquina. Digite a₃, a₄ e a₅. Rever: “No vídeo: os dois primeiros termos decidem a sequência inteira.”
 
-**Fala para ElevenLabs:**
+**Verificação da apostila:** Uma sequência tem a1=1, a2=4; depois cada termo é a soma dos dois anteriores. Qual é a5? Referência para quem acompanha: a3=5; a4=9; a5=14.
 
-```text
-[engaging, energetic, conversational voice] Escolha uma estratégia e justifique por que ela é adequada aos dados. Identifique os dados, a condição e a pergunta antes de decidir. Uma PA começa em 6 e tem razão 3. Qual é o décimo termo? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. a10 é igual a 6 mais 9 vezes 3 é igual a 33. Compare com a resolução e examine o papel de cada hipótese. Compare outro caso: Qual é a soma 1 mais 2 mais 3 mais ... mais 100? Pause para tentar. Ao continuar, confira: 100 vezes (1 mais 100) dividido por 2 é igual a 5.050.
-```
+**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
 
-## Parte 4 · Progressões geométricas
-
-**Clipe:** `video-9-ideia-3`
-
-**Na tela:** No "Procure uma representação alternativa ou uma maneira de conferir o resultado", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma sequência tem a1=1, a2=2; depois cada termo é a soma dos dois anteriores. Qual é a5? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Procure uma representação alternativa ou uma maneira de conferir o resultado. Identifique os dados, a condição e a pergunta antes de decidir. Uma sequência tem a1 é igual a 1, a2 é igual a 2; depois cada termo é a soma dos dois anteriores. Qual é a5? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. a3 é igual a 3; a4 é igual a 5; a5 é igual a 8. Compare o alcance dos métodos; uma representação numérica ou gráfica não substitui toda demonstração. Compare outro caso: Na PG 3, 6, 12, 24, ..., qual é o 8º termo? Pause para tentar. Ao continuar, confira: 3 vezes 2⁷ é igual a 384.
-```
-
-## Parte 5 · Relações de recorrência
-
-**Clipe:** `video-9-ideia-4`
-
-**Na tela:** No "Antes de conferir, teste uma fronteira ou uma hipótese que poderia deixar de valer", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma sequência tem a1=1, a2=3; depois cada termo é a soma dos dois anteriores. Qual é a5? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Antes de conferir, teste uma fronteira ou uma hipótese que poderia deixar de valer. Identifique os dados, a condição e a pergunta antes de decidir. Uma sequência tem a1 é igual a 1, a2 é igual a 3; depois cada termo é a soma dos dois anteriores. Qual é a5? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. a3 é igual a 4; a4 é igual a 7; a5 é igual a 11. Registre o limite da conclusão e o que precisaria ser provado para ampliá-la.
-```
-
-## Parte 6 · Sequências para decidir
-
-**Clipe:** `video-9-ideia-5`
-
-**Na tela:** No "Prepare uma demonstração ou uma refutação, de acordo com a pergunta", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma sequência começa em 1 e 2. Cada novo termo é o resto da soma dos dois anteriores na divisão por 3. Encontre um ciclo e explique por que a repetição de um par determina o futuro. Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Prepare uma demonstração ou uma refutação, de acordo com a pergunta. Identifique os dados, a condição e a pergunta antes de decidir. Uma sequência começa em 1 e 2. Cada novo termo é o resto da soma dos dois anteriores na divisão por 3. Encontre um ciclo e explique por que a repetição de um par determina o futuro. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Termos: 1,2,0,2,2,1,0,1,1,2,... O par (1,2) reaparece nas posições 9 e 10. Como a regra depende só do par anterior, os oito termos se repetem. Confira o argumento completo, inclusive domínio e casos especiais, e selecione outro contexto para aplicar a ideia. Compare outro caso: Um salário sobe R$ 100 por ano; outro sobe 5% ao ano. Os dois começam em R$ 2.000. Depois de muitos anos: Pause para tentar. Ao continuar, confira: 5% de 2.000 é 100 no primeiro ano; depois o percentual incide sobre valores maiores.
-```
-
-## Parte 7 · Uma escolha sua
+## Parte 3 · Prova ou contraexemplo: um par a cada três
 
 **Clipe:** `video-9-conferir`
 
-**Na tela:** No "Usar n saltos do primeiro ao enésimo termo, ou supor que qualquer sequência com crescimento segue", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "No clube de olimpíada, a Debinha estuda a paridade das sequências em que cada termo é a soma dos dois anteriores.", sala do Ensino Médio; Debinha ao quadro branco com 1, 1, 2, 3, 5, 8 e as letras I, I, P, I, I, P embaixo; Dedé na carteira. Helena à esquerda. No "Ela escreveu a prova em linhas.", prova em linhas numeradas, uma de cada vez: 1. aₙ₊₂ = aₙ₊₁ + aₙ. 2. I + I = P; I + P = I. 3. A paridade: I, I, P, I, I, P, … 4. Logo, em toda sequência da regra, um termo a cada três é par. No "Que começo derruba a linha quatro?", pausa de 3 s: as quatro linhas paradas. No "Dois e quatro, por exemplo: dois, quatro, seis, dez, dezesseis.", ao lado das linhas: 2, 4, 6, 10, 16 com P, P, P, P, P embaixo, em vermelho. No "As linhas um e dois estão certas.", a linha 3 ganha contorno; ao lado, “começa com I e I”; embaixo, “P + P = P”. No "A Debinha reescreveu a linha três: se a um e a dois não são os dois pares, a paridade repete um bloco de três com um par só.", Debinha risca a linha 3 e escreve “3. Se a₁ e a₂ não são os dois pares, o bloco de três tem um par só; se são, todos são pares.”; Dedé confere. No "Complete em voz alta: com a um par e a dois ímpar, em que posições ficam os termos pares?", pausa de 3 s: a cena parada na prova corrigida.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Usar n saltos do primeiro ao enésimo termo, ou supor que qualquer sequência com crescimento segue uma PA. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] No clube de olimpíada, a Debinha estuda a paridade das sequências em que cada termo é a soma dos dois anteriores. [engaging, energetic, conversational voice] Ela escreveu a prova em linhas. Linha um: a índice n mais dois é a índice n mais um mais a índice n. Linha dois: ímpar mais ímpar é par, e ímpar mais par é ímpar. Linha três: a paridade segue ímpar, ímpar, par, e o bloco se repete. Linha quatro: logo, em toda sequência dessa regra, um termo a cada três é par. [curious] Que começo derruba a linha quatro? [short pause] [reassuring, encouraging voice] Dois e quatro, por exemplo: dois, quatro, seis, dez, dezesseis. Todos os termos são pares, e não um a cada três. [thoughtful] As linhas um e dois estão certas. A linha três começou, sem dizer, por dois ímpares. Par mais par dá par, e aí a sequência fica par para sempre. A conclusão vale quando a um e a dois não são os dois pares. [pleased, lively voice] A Debinha reescreveu a linha três: se a um e a dois não são os dois pares, a paridade repete um bloco de três com um par só. Se forem os dois pares, todos os termos são pares. [upbeat, encouraging voice] Complete em voz alta: com a um par e a dois ímpar, em que posições ficam os termos pares? [short pause] Quando terminar, clique em Concluir aula.
 ```
-
-## Verificação formativa
-
-Uma sequência tem a1=1, a2=4; depois cada termo é a soma dos dois anteriores. Qual é a5?
-
-**Referência para quem acompanha:** a3=5; a4=9; a5=14.
-
-## Experiência ou aplicação breve
-
-Tabela de estados, gráfico de termos e controle de regra; conservar as condições iniciais durante a comparação.
-
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

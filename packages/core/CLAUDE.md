@@ -1,5 +1,26 @@
 # CLAUDE.md — @sistemazero/core
 
+## Os jogos de Matemática do Visionário com caso próprio (22/12/2026)
+
+`activity-games/aulas-visionario.ts` tem DOIS catálogos, no molde do Arquiteto. `AULAS_VISIONARIO_BASE`
+são os protótipos de 18/12 (`wr1`–`wr4`, `w1`–`w4`), de onde o Realizador (`rr1`–`rr4`) parte: nunca
+mudam com a revisão do Visionário (os `rr*-aulas.ts` e os testes de protótipo importam o `_BASE`).
+`AULAS_VISIONARIO` (o que o curso usa) = `comCasosDoVisionario(BASE, CASOS_WV1…8, REVER_DO_VISIONARIO)`
+(`explorador/visionario-casos.ts`): o caso próprio de cada momento (`wv1-casos.ts` a `wv8-casos.ts`:
+`prompt`, `hints`, `config` e `solution` mesclados campo a campo, `prever` e `fronteira`; a fala da
+condição certa é a `explanation`) e o "No vídeo:" dos vídeos flat 2D (`rever-do-visionario.ts`,
+ESCRITO pelo `docs/aulas-interativas/matematica-olimpica/producao/visionario_video/rever_no_core.py`,
+não à mão). Conferência: `visionario_video/catalogos.ts --comparar registros/catalogos-antes.json` (só
+`visionario/` muda) e `registros/repetidos.ts --falhar`. Testes: `tests/aulas-visionario-casos-1..8`
+(o curso) e `tests/aulas-visionario-w*.test.ts` (os protótipos).
+Mecânicas mudadas na mesma revisão, só por acréscimo (as outras faixas não mudam): `semAntecipar?: true`
+também em `aula_con_casas` (`k1.ts`), `aula_inv_invariante` (`n3.ts`) e `aula_vis_entre_quadrados`
+(`w3.ts`); a tabela `aula_con_tabela` (`k2.ts`) joga até 30 casas; o polígono `aula_con_diagonais`
+(`k5.ts`) vai até 16 lados (até 13 diagonais; pentadecágono e hexadecágono); a semelhança
+`aula_arq_semelhanca` (`q1.ts`) ganhou `retangulo-5-12-13` e `escaleno-13-14-15` (`ARQ_SEMELHANCA_RETOS`,
+área do maior até 999). Os componentes `k2-tabela`, `k3-caixas`, `k5-diagonais` e `q1-semelhanca` do
+member-shell acompanham (conferir num navegador).
+
 ## Os jogos de Matemática do Arquiteto com caso próprio (22/12/2026)
 
 `activity-games/aulas-arquiteto.ts` tem DOIS catálogos. `AULAS_ARQUITETO_BASE` são os protótipos de
@@ -19,9 +40,9 @@ Mecânicas mudadas na mesma revisão, sem mudar as outras faixas: `semAntecipar?
 `aula_con_produtos` (`k4.ts`), `aula_con_divisao` (`k5.ts`), `aula_arq_candidatos`, `aula_arq_regras`
 e `aula_arq_pitagoras` (`q1.ts`): troca as falas fixas que diziam o valor de uma lacuna vazia (os
 componentes do member-shell `n1-paridade`, `k5-divisao` e `q1-pitagoras` também escondem o número
-até o registro). Ausente = como antes; só o Arquiteto liga. A barra (`aula_con_fracoes`) aceita até
+até o registro). Ausente = como antes; ligam o Arquiteto e o Visionário. A barra (`aula_con_fracoes`) aceita até
 36 peças (`CON_FRACOES_MAX_PECAS`; tesouras só até 24) e o polígono (`aula_con_diagonais`) até 14
-lados; os componentes `k1-fracoes` e `k5-diagonais` diminuem a peça e o número do triângulo acima
+lados (16 desde a revisão do Visionário); os componentes `k1-fracoes` e `k5-diagonais` diminuem a peça e o número do triângulo acima
 dos tamanhos de antes (conferir num navegador).
 
 ## As marcas valem para o Molda e o Pensa (19/12/2026)

@@ -1,5 +1,5 @@
 import { AULAS_ARQUITETO_BASE } from '../aulas-arquiteto'
-import { AULAS_VISIONARIO } from '../aulas-visionario'
+import { AULAS_VISIONARIO_BASE } from '../aulas-visionario'
 import type { AulaFaiscaMomento, AulasFaiscaDoGrupo } from './aulas-tipos'
 import { momentoDe, type PassoRea, realizador, temaRealizador } from './rr-comum'
 
@@ -31,7 +31,7 @@ const par = (
 
 export const RR4_AULAS: AulasFaiscaDoGrupo = {
   // R53 ← V30 · Os dois aros: 13, 11 e 3 nos dois → 21; 15, 12 e 5 → 22.
-  53: par(53, AULAS_VISIONARIO, 30, [
+  53: par(53, AULAS_VISIONARIO_BASE, 30, [
     {
       prever: {
         perg: 'Quem usa pelo menos um: dá 13 + 11 = 24?',
@@ -112,7 +112,7 @@ export const RR4_AULAS: AulasFaiscaDoGrupo = {
     },
   ]),
   // R54 ← V39 · O quadro das trocas: 4006 − 1756 = 2250; 3005 − 1248 = 1757.
-  54: par(54, AULAS_VISIONARIO, 39, [
+  54: par(54, AULAS_VISIONARIO_BASE, 39, [
     {
       prever: { perg: '4006 − 1756 dá mais ou menos que 2000?', ops: ['Mais', 'Menos'], certo: 0 },
       situacao: {
@@ -186,7 +186,7 @@ export const RR4_AULAS: AulasFaiscaDoGrupo = {
     },
   ]),
   // R55 ← V40 · O retângulo dos produtos: 26 × 15 = 390; 34 × 12 = 408.
-  55: par(55, AULAS_VISIONARIO, 40, [
+  55: par(55, AULAS_VISIONARIO_BASE, 40, [
     {
       prever: { perg: '26 × 15 passa de 300?', ops: ['Passa', 'Não passa'], certo: 0 },
       situacao: {
@@ -259,7 +259,7 @@ export const RR4_AULAS: AulasFaiscaDoGrupo = {
     },
   ]),
   // R56 ← V41 · Dividir em etapas: 1125 ÷ 7 → 160, resto 5; 950 ÷ 6 → resto 2.
-  56: par(56, AULAS_VISIONARIO, 41, [
+  56: par(56, AULAS_VISIONARIO_BASE, 41, [
     {
       prever: {
         perg: '1125 ÷ 7: dá mais de 100 grupos?',
@@ -425,7 +425,7 @@ export const RR4_AULAS: AulasFaiscaDoGrupo = {
     },
   ]),
   // R58 ← V28 · A medida do meio: 13, 6, 8 → mediana 8; o 13 vira 31 → mediana 8, média 15.
-  58: par(58, AULAS_VISIONARIO, 28, [
+  58: par(58, AULAS_VISIONARIO_BASE, 28, [
     {
       prever: {
         perg: 'A mediana vai ser um dos três números?',
@@ -506,7 +506,7 @@ export const RR4_AULAS: AulasFaiscaDoGrupo = {
     },
   ]),
   // R59 ← V29 · Soma e diferença: soma 11, diferença 1 → 6; soma 14, diferença 4 → 9.
-  59: par(59, AULAS_VISIONARIO, 29, [
+  59: par(59, AULAS_VISIONARIO_BASE, 29, [
     {
       prever: {
         perg: 'Soma 11, diferença 1: os dois números são quase iguais?',
@@ -590,7 +590,7 @@ export const RR4_AULAS: AulasFaiscaDoGrupo = {
     },
   ]),
   // R60 ← V42 · O quadrado mágico: 1 a 9 → cada linha 15; 2 a 10 → 18.
-  60: par(60, AULAS_VISIONARIO, 42, [
+  60: par(60, AULAS_VISIONARIO_BASE, 42, [
     {
       prever: { perg: 'A soma de cada linha passa de 10?', ops: ['Passa', 'Não passa'], certo: 0 },
       situacao: {
@@ -667,7 +667,7 @@ export const RR4_AULAS: AulasFaiscaDoGrupo = {
     },
   ]),
   // R61 ← V32 · A máquina: × 2, + 5, saiu 17 → 6; + 3, × 3, saiu 33 → 8.
-  61: par(61, AULAS_VISIONARIO, 32, [
+  61: par(61, AULAS_VISIONARIO_BASE, 32, [
     {
       prever: {
         perg: 'A máquina dobra e soma 5. Saiu 17. A entrada passa de 10?',
@@ -829,7 +829,7 @@ export const RR4_AULAS: AulasFaiscaDoGrupo = {
     },
   ]),
   // R63 ← V31 · Duas relações em barras: 28 e 17 → 11 e 6; 34 e 21 → 13 e 8.
-  63: par(63, AULAS_VISIONARIO, 31, [
+  63: par(63, AULAS_VISIONARIO_BASE, 31, [
     {
       prever: {
         perg: 'Tirando a 2ª barra da 1ª, o que sobra?',
@@ -914,7 +914,7 @@ export const RR4_AULAS: AulasFaiscaDoGrupo = {
     },
   ]),
   // R64 ← V24 · Escolhas que revelam a regra: f(1) = 6 → f(5) = 30; f(1) = 7 → f(4) = 28.
-  64: par(64, AULAS_VISIONARIO, 24, [
+  64: par(64, AULAS_VISIONARIO_BASE, 24, [
     {
       prever: {
         perg: 'f(1) = 6. Quanto você acha que vale f(5)?',
@@ -999,7 +999,7 @@ export const RR4_AULAS: AulasFaiscaDoGrupo = {
     },
   ]),
   // R65 ← V25 · A reta fura o plano: 6t = 36 → t = 6; plano 24 → t = 4.
-  65: par(65, AULAS_VISIONARIO, 25, [
+  65: par(65, AULAS_VISIONARIO_BASE, 25, [
     {
       prever: {
         perg: 'O t que leva P ao plano x + y + z = 36 é:',
@@ -1080,7 +1080,7 @@ export const RR4_AULAS: AulasFaiscaDoGrupo = {
     },
   ]),
   // R66 ← V26 · A pirâmide no prisma: base 90, altura 2 → 60; base 48, altura 2 → 32.
-  66: par(66, AULAS_VISIONARIO, 26, [
+  66: par(66, AULAS_VISIONARIO_BASE, 26, [
     {
       prever: {
         perg: 'A pirâmide cabe quantas vezes no prisma de mesma base e altura?',
@@ -1162,7 +1162,7 @@ export const RR4_AULAS: AulasFaiscaDoGrupo = {
     },
   ]),
   // R67 ← V33 · Peças iguais e separadores: 6 peças, 3 caixas → 28; 5 peças → 21.
-  67: par(67, AULAS_VISIONARIO, 33, [
+  67: par(67, AULAS_VISIONARIO_BASE, 33, [
     {
       prever: {
         perg: '6 peças iguais em 3 caixas, vazia vale. Quantas distribuições?',
@@ -1250,7 +1250,7 @@ export const RR4_AULAS: AulasFaiscaDoGrupo = {
     },
   ]),
   // R68 ← V34 · Entre dois quadrados: √37 entre 6 e 7; √90 entre 9 e 10.
-  68: par(68, AULAS_VISIONARIO, 34, [
+  68: par(68, AULAS_VISIONARIO_BASE, 34, [
     {
       prever: {
         perg: '√37 é um número inteiro?',

@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-25-ideia",
-      "plannedVideo": "Título: Retas, planos e distâncias em três dimensões\n\nFala integral e direção visual no roteiro 25-analitica-espacial.roteiro.md, Parte 1."
+      "plannedVideo": "Título: O drone e o teto de segurança\n\nFala integral e direção visual no roteiro 25-analitica-espacial.roteiro.md, Parte 1."
     },
     {
       "key": "video-25-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 25-analitica-espacial.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Mudar o número do plano\n\nFala integral e direção visual no roteiro 25-analitica-espacial.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,30 +26,32 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: t + 2t + 3t = 36, então t = 6.",
+              "rever": "No vídeo: Substituir as coordenadas da reta na equação do plano dá uma equação só em t.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "P anda na reta t(1, 2, 3). Qual t põe P no plano x + y + z = 36? Substitua primeiro.",
-                "hints": ["Troque x, y e z da equação do plano por t, 2t e 3t."],
+                "prompt": "P anda na reta t(1, 2, 3). Qual t põe P no plano x + y + z = 42? Substitua primeiro.",
+                "hints": [
+                  "Troque x, y e z da equação do plano pelas coordenadas de P: t, 2t e 3t."
+                ],
                 "config": {
                   "mechanic": "aula_vis_reta3d",
                   "momento": 1,
-                  "total": 36,
+                  "total": 42,
                   "plano": ["Substituir", "Achar t", "Conferir no desenho"],
                   "tema": "#a51957",
                   "previsao": {
-                    "pergunta": "O t que leva P ao plano x + y + z = 36 é:",
-                    "opcoes": ["t = 36", "Menor que 36", "Maior que 36"]
+                    "pergunta": "O t que leva P ao plano x + y + z = 42 fica:",
+                    "opcoes": ["Perto de 42", "Perto de 21", "Abaixo de 10"]
                   },
                   "fronteira": {
-                    "afirmacao": "Toda reta t·v encontra o plano x + y + z = 36 em um ponto.",
-                    "casos": ["v = (1, 2, 3)", "v = (0, 0, 0)", "v = (1, −1, 0)"],
-                    "pergunta": "Quando a reta t·v encontra o plano em um ponto?",
+                    "afirmacao": "Uma reta e o plano x + y + z = 42 têm no máximo um ponto em comum.",
+                    "casos": ["t(0, 0, 0)", "t(1, 2, 3)", "(42, 0, 0) + t(1, −1, 0)"],
+                    "pergunta": "Quando a reta A + t(a, b, c) tem no máximo um ponto no plano?",
                     "condicoes": [
-                      "Quando v não é o vetor nulo.",
-                      "Quando v não tem coordenada 0.",
-                      "Quando a soma das coordenadas de v não é 0."
+                      "Quando a direção não é (0, 0, 0).",
+                      "Quando o ponto A, de t = 0, já está no plano.",
+                      "Quando a + b + c não é 0."
                     ]
                   }
                 },
@@ -62,38 +64,50 @@
                         {
                           "valor": 3,
                           "fala": "Só 3t olha o z. Junte os três: t + 2t + 3t."
+                        },
+                        {
+                          "valor": 2,
+                          "fala": "Só 2t olha o y. Junte os três: t + 2t + 3t."
                         }
                       ],
                       "outro": "Junte os termos: t, 2t e 3t são quantos t ao todo?"
                     },
                     {
-                      "certo": 6,
+                      "certo": 7,
                       "erros": [
                         {
-                          "valor": 36,
-                          "fala": "36 é o lado direito. A reta dá t + 2t + 3t = 6t = 36: t é bem menor."
+                          "valor": 42,
+                          "fala": "42 é o lado direito. A reta dá 6t = 42: t é bem menor."
                         },
                         {
-                          "valor": 30,
-                          "fala": "36 − 6 tira. 6t quer dizer 6 vezes t."
+                          "valor": 36,
+                          "fala": "42 − 6 tira. 6t quer dizer 6 vezes t."
+                        },
+                        {
+                          "valor": 14,
+                          "fala": "3t = 42 olha só o z. A soma toda é 6t."
+                        },
+                        {
+                          "valor": 21,
+                          "fala": "2t = 42 olha só o y. A soma toda é 6t."
                         }
                       ]
                     }
                   ],
-                  "explanation": "Isso! t = 6: P = (6, 12, 18) e 6 + 12 + 18 = 36.",
-                  "previsao": 1,
+                  "explanation": "Isso! t = 7: P = (7, 14, 21) e 7 + 14 + 21 = 42.",
+                  "previsao": 2,
                   "fronteira": {
                     "caso": 2,
                     "falasCasos": [
-                      "t + 2t + 3t = 6t = 36 dá t = 6. É o que fizemos: só confirma.",
-                      "Com v = (0, 0, 0), P fica parado: não é reta. Nem testa a afirmação.",
-                      "t − t + 0 = 0 para todo t: nunca chega a 36. A afirmação cai!"
+                      "Direção nula não faz reta: P não sai da origem. Nem testa a afirmação.",
+                      "t(1, 2, 3) fura o plano só em t = 7. Este caso só confirma.",
+                      "Aqui x + y + z = 42 + t − t = 42 para todo t: a reta inteira está no plano. A afirmação cai!"
                     ],
                     "certa": 2,
                     "falas": [
-                      "(1, −1, 0) não é nulo, e t − t + 0 = 0 nunca chega a 36.",
-                      "(1, −2, 1) não tem zero, e t − 2t + t = 0 nunca chega a 36.",
-                      "Isso! t = 6: P = (6, 12, 18) e 6 + 12 + 18 = 36."
+                      "(1, −1, 0) não é nula, e a reta inteira fica no plano.",
+                      "(42, 0, 0) está no plano em t = 0, e a reta inteira também.",
+                      "Isso! t = 7: P = (7, 14, 21) e 7 + 14 + 21 = 42."
                     ]
                   }
                 }
@@ -102,33 +116,33 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: t + 2t + 3t = 36 deu t = 6. Agora o plano é x + y + z = 24.",
+              "rever": "No vídeo: Se o número do plano muda, o t muda na mesma proporção.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora o plano é x + y + z = 24. Qual t põe P nele?",
-                "hints": ["A reta é a mesma: x + y + z continua sendo 6t."],
+                "prompt": "Agora o plano é x + y + z = 30. Qual t põe P nele?",
+                "hints": ["A reta é a mesma: confira quanto dá x + y + z em função de t."],
                 "config": {
                   "mechanic": "aula_vis_reta3d",
                   "momento": 2,
-                  "total": 24,
+                  "total": 30,
                   "plano": ["Achar t", "Conferir no desenho"],
                   "tema": "#a51957",
                   "previsao": {
-                    "pergunta": "Agora o plano é x + y + z = 24. O t fica:",
-                    "opcoes": ["Menor que 6", "Igual a 6", "Maior que 6"]
+                    "pergunta": "Agora o plano é x + y + z = 30, abaixo do 42. O t fica:",
+                    "opcoes": ["Menor que antes", "Igual ao de antes", "Maior que antes"]
                   },
                   "fronteira": {
-                    "afirmacao": "Dobrar o número do plano (24 → 48) sempre dobra o t.",
+                    "afirmacao": "Somar 6 ao número do plano sempre soma 1 ao t.",
                     "casos": [
-                      "2x + 2y + 2z = 48",
-                      "reta (6, 0, 0) + t(1, 2, 3)",
-                      "reta t(1, 2, 3), plano 48"
+                      "reta t(1, 2, 3), plano 36",
+                      "reta t(1, 1, 1), planos 30 e 36",
+                      "plano 2x + 2y + 2z = 60"
                     ],
-                    "pergunta": "Quando dobrar o número do plano dobra o t?",
+                    "pergunta": "Quando somar 6 ao número do plano soma 1 ao t?",
                     "condicoes": [
-                      "Quando a direção é (1, 2, 3).",
-                      "Quando a reta passa pela origem (0, 0, 0).",
+                      "Quando as coordenadas da direção somam 6.",
+                      "Quando a reta passa pela origem.",
                       "Quando o t dá inteiro."
                     ]
                   }
@@ -137,41 +151,41 @@
                   "mechanic": "aula_vis_reta3d",
                   "registro": [
                     {
-                      "certo": 4,
+                      "certo": 5,
                       "erros": [
                         {
+                          "valor": 30,
+                          "fala": "30 é o lado direito. A reta dá t + 2t + 3t = 6t = 30: t é bem menor."
+                        },
+                        {
                           "valor": 24,
-                          "fala": "24 é o lado direito. A reta dá t + 2t + 3t = 6t = 24: t é bem menor."
+                          "fala": "30 − 6 tira. 6t quer dizer 6 vezes t."
                         },
                         {
-                          "valor": 18,
-                          "fala": "24 − 6 tira. 6t quer dizer 6 vezes t."
+                          "valor": 10,
+                          "fala": "3t = 30 olha só o z. A soma toda é t + 2t + 3t."
                         },
                         {
-                          "valor": 8,
-                          "fala": "3t = 24 olha só o z. A soma toda é t + 2t + 3t."
-                        },
-                        {
-                          "valor": 12,
-                          "fala": "2t = 24 olha só o y. A soma toda é t + 2t + 3t."
+                          "valor": 15,
+                          "fala": "2t = 30 olha só o y. A soma toda é t + 2t + 3t."
                         }
                       ]
                     }
                   ],
-                  "explanation": "Com t = 4, P = (4, 8, 12) e 4 + 8 + 12 = 24: P está no plano.",
+                  "explanation": "Com t = 5, P = (5, 10, 15) e 5 + 10 + 15 = 30: P está no plano.",
                   "previsao": 0,
                   "fronteira": {
                     "caso": 1,
                     "falasCasos": [
-                      "2x + 2y + 2z = 48 é o mesmo plano x + y + z = 24: nem testa.",
-                      "Aqui x + y + z = 6 + 6t: 24 dá t = 3 e 48 dá t = 7. A afirmação cai!",
-                      "6t = 48 dá t = 8, o dobro de 4. Este caso só confirma."
+                      "6t = 36 dá t = 6, um a mais que 5. Este caso só confirma.",
+                      "Aqui x + y + z = 3t: 30 dá t = 10 e 36 dá t = 12. A afirmação cai!",
+                      "2x + 2y + 2z = 60 é o mesmo plano x + y + z = 30: nem testa."
                     ],
-                    "certa": 1,
+                    "certa": 0,
                     "falas": [
-                      "(6, 0, 0) + t(1, 2, 3) tem essa direção, e t vai de 3 para 7.",
-                      "Com t = 4, P = (4, 8, 12) e 4 + 8 + 12 = 24: P está no plano.",
-                      "Em (6, 0, 0) + t(1, 2, 3), t = 3 e t = 7 são inteiros, e 7 não é o dobro."
+                      "Com t = 5, P = (5, 10, 15) e 5 + 10 + 15 = 30: P está no plano.",
+                      "t(1, 1, 1) passa pela origem, e o t foi de 10 para 12.",
+                      "Em t(1, 1, 1), 10 e 12 são inteiros, e o t cresceu 2."
                     ]
                   }
                 }
@@ -185,8 +199,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Retas, planos e distâncias em três dimensões",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "O drone e o teto de segurança",
+      "objective": "Achar o parâmetro t em que a reta t · (1, 2, 3) encontra o plano x + y + z = d substituindo as coordenadas da reta na equação do plano, conferir o ponto no desenho e explicar quando a reta encontra o plano e como o t muda com o número do plano.",
       "intent": "explanation",
       "blockKeys": ["video-25-ideia"],
       "workspaceKey": null,
@@ -199,8 +213,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Mudar o número do plano",
+      "objective": "Achar o parâmetro t em que a reta t · (1, 2, 3) encontra o plano x + y + z = d substituindo as coordenadas da reta na equação do plano, conferir o ponto no desenho e explicar quando a reta encontra o plano e como o t muda com o número do plano.",
       "intent": "explanation",
       "blockKeys": ["video-25-aplicar"],
       "workspaceKey": null,
@@ -214,7 +228,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Achar o parâmetro t em que a reta t · (1, 2, 3) encontra o plano x + y + z = d substituindo as coordenadas da reta na equação do plano, conferir o ponto no desenho e explicar quando a reta encontra o plano e como o t muda com o número do plano.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

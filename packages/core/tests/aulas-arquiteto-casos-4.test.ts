@@ -705,11 +705,9 @@ describe('Matemática do Arquiteto, módulo 4 (aulas 17 a 22): o caso próprio',
               iguais.push(`${faixa}/${a}/${i + 1}`)
           })
       if (aula === 19) {
-        // A aula 19 é do Arquiteto: o Visionário 11 e o Realizador 38 partem do protótipo dela.
-        expect(iguais, chave).toEqual([
-          `visionario/11/${chave.at(-1)}`,
-          `realizador/38/${chave.at(-1)}`,
-        ])
+        // A aula 19 é do Arquiteto: o Realizador 38 parte do protótipo dela (o Visionário 11 também
+        // partia, e ganhou caso próprio na revisão dele, `wv3-casos.ts`).
+        expect(iguais, chave).toEqual([`realizador/38/${chave.at(-1)}`])
         expect(casoDe(AULAS_ARQUITETO_BASE[19]?.[Number(chave.at(-1)) - 1]?.config)).toBe(meu)
       } else expect(iguais, chave).toEqual([])
     }

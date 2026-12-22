@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { AULAS_ARQUITETO_BASE } from '../src/activity-games/aulas-arquiteto'
-import { AULAS_VISIONARIO } from '../src/activity-games/aulas-visionario'
+import { AULAS_VISIONARIO_BASE } from '../src/activity-games/aulas-visionario'
 import { faiscaGameDecides, faiscaGameHasCheckButton } from '../src/activity-games/decides'
 import { evaluateFaiscaGame } from '../src/activity-games/evaluate'
 import type { AulaFaiscaMomento } from '../src/activity-games/explorador/aulas-tipos'
@@ -864,7 +864,7 @@ describe('aulas do Visionário, grupo wr1 (V01–V07, V11–V13)', () => {
     expect(Object.keys(WR1_AULAS).map(Number)).toEqual([1, 2, 3, 4, 5, 6, 7, 11, 12, 13])
     for (const [aula, par] of Object.entries(WR1_AULAS)) {
       expect(par).toHaveLength(2)
-      expect(AULAS_VISIONARIO[Number(aula)]).toBe(par)
+      expect(AULAS_VISIONARIO_BASE[Number(aula)]).toBe(par)
     }
     expect(todos()).toHaveLength(20)
   })

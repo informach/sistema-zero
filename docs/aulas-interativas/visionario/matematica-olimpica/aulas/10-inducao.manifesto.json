@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-10-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 10-inducao.roteiro.md, Parte 1."
+      "plannedVideo": "Título: O painel de azulejos\n\nFala integral e direção visual no roteiro 10-inducao.roteiro.md, Parte 1."
     },
     {
       "key": "video-10-ideia-1",
-      "plannedVideo": "Título: Do caso pequeno à conjectura\n\nFala integral e direção visual no roteiro 10-inducao.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-10-ideia-2",
-      "plannedVideo": "Título: O passo que puxa o próximo\n\nFala integral e direção visual no roteiro 10-inducao.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-10-ideia-3",
-      "plannedVideo": "Título: Somas e desigualdades\n\nFala integral e direção visual no roteiro 10-inducao.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-10-ideia-4",
-      "plannedVideo": "Título: Processos que se repetem\n\nFala integral e direção visual no roteiro 10-inducao.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-10-ideia-5",
-      "plannedVideo": "Título: Generalizar com cuidado\n\nFala integral e direção visual no roteiro 10-inducao.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Duas provas para a pirâmide de latas\n\nFala integral e direção visual no roteiro 10-inducao.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: a soma dos 7 primeiros ímpares é 7² = 49.",
+              "rever": "No vídeo: a camada nova abraça o quadrado com dois braços iguais e um canto.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -51,25 +35,105 @@
                 "config": {
                   "mechanic": "aula_vis_inducao",
                   "momento": 1,
-                  "cartoes": [5, 1, 11, 3, 13, 7, 9],
-                  "plano": ["Camada nova em L", "Até o lado 7", "Somar tudo"],
+                  "cartoes": [9, 3, 11, 1, 7, 5],
+                  "plano": ["Camada nova em L", "Até o lado 6", "Somar tudo"],
                   "tema": "#0b7a3e",
                   "previsao": {
-                    "pergunta": "Somando os 7 primeiros ímpares, o total passa de 40?",
+                    "pergunta": "Somando os 6 primeiros ímpares, o total passa de 40?",
                     "opcoes": ["Passa de 40", "Não passa"]
                   },
                   "fronteira": {
-                    "afirmacao": "Se vale para n = 1 até 5, então vale para todo n.",
+                    "afirmacao": "Se uma fórmula acerta muitos casos seguidos, ela vale para todo n.",
                     "casos": [
-                      "1 + 3 + … com n = 6",
-                      "Regiões no círculo, n = 6",
-                      "n² = 2n, já em n = 1"
+                      "Ímpares até n = 8: 64 = 8²",
+                      "n² + n + 41 primo, em n = 40",
+                      "3n + 1 par, em n = 2"
                     ],
-                    "pergunta": "O que faz \"vale nos primeiros\" virar \"vale para todo n\"?",
+                    "pergunta": "O que faz \"acerta muitos casos\" virar \"vale para todo n\"?",
                     "condicoes": [
-                      "Provar a base e o passo: se vale para k, vale para k + 1.",
-                      "Testar mais casos, até n = 5.",
-                      "Os primeiros valores formarem um padrão claro."
+                      "Uma prova: a base e o passo de k para k + 1.",
+                      "Conferir mais casos, até n = 39.",
+                      "A fórmula ser de grau 2."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vis_inducao",
+                  "total": 36,
+                  "registro": [
+                    {
+                      "certo": 36,
+                      "erros": [
+                        {
+                          "valor": 12,
+                          "fala": "12 = 6 + 6 só conta dois lados. Conte todos os quadradinhos."
+                        },
+                        {
+                          "valor": 11,
+                          "fala": "11 é só a última camada. Some todas, ou conte o quadrado."
+                        },
+                        {
+                          "valor": 25,
+                          "fala": "25 é o quadrado 5 × 5: falta a camada 11."
+                        },
+                        {
+                          "valor": 42,
+                          "fala": "42 = 6 × 7: confira quantas colunas o quadrado tem."
+                        }
+                      ],
+                      "outro": "Conte os quadradinhos do quadrado pronto, linha por linha."
+                    }
+                  ],
+                  "explanation": "Isso! 1 + 3 + 5 + 7 + 9 + 11 = 36 = 6².",
+                  "previsao": 1,
+                  "fronteira": {
+                    "caso": 1,
+                    "falasCasos": [
+                      "1 + 3 + … + 15 = 64 = 8²: o padrão segue. Este caso só confirma.",
+                      "Primo de n = 0 a 39; em n = 40 dá 1681 = 41 × 41. A afirmação cai!",
+                      "Em n = 2, 3 · 2 + 1 = 7 é ímpar: falha logo no começo. Nem testa a afirmação."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! 1 + 3 + 5 + 7 + 9 + 11 = 36 = 6².",
+                      "n² + n + 41 acerta de n = 0 a 39 e falha em n = 40.",
+                      "n² + n + 41 tem grau 2 e falha em n = 40."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: a base começa a corrente e o passo garante cada elo seguinte.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "O quadrado antigo tem lado k = 6. Qual camada leva ao lado k + 1?",
+                "hints": ["Conte a camada nova: dois braços de k e o canto."],
+                "config": {
+                  "mechanic": "aula_vis_inducao",
+                  "momento": 2,
+                  "k": 6,
+                  "plano": ["Camada nova", "Fechar o quadrado", "Conferir com k = 6"],
+                  "tema": "#0b7a3e",
+                  "previsao": {
+                    "pergunta": "Do 6 × 6 para o 7 × 7, a camada nova tem mais ou menos que 2 × 6 quadradinhos?",
+                    "opcoes": ["Mais", "Exatamente 2 × 6", "Menos"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Se vale em n = 1 e o passo funciona para k ≥ 3, vale para todo n.",
+                    "casos": [
+                      "Ímpares: passo para todo k ≥ 1",
+                      "2ⁿ > n²: vale em n = 1, passo k ≥ 3",
+                      "2ⁿ > n², só em n = 5"
+                    ],
+                    "pergunta": "O que a indução precisa, além da base?",
+                    "condicoes": [
+                      "O passo valer para todo k a partir da base.",
+                      "O passo valer para algum k, como k = 6.",
+                      "A base valer em mais de um n."
                     ]
                   }
                 },
@@ -81,115 +145,39 @@
                       "certo": 49,
                       "erros": [
                         {
-                          "valor": 14,
-                          "fala": "14 = 7 + 7 só conta dois lados. O quadrado tem 7 linhas de 7."
+                          "valor": 48,
+                          "fala": "36 + 12 esquece o canto: a camada tem 13."
+                        },
+                        {
+                          "valor": 37,
+                          "fala": "37 = 36 + 1: a camada nova tem 13 quadradinhos, não 1."
+                        },
+                        {
+                          "valor": 42,
+                          "fala": "42 = 36 + 6 cobre um braço só: a camada tem dois braços e o canto."
                         },
                         {
                           "valor": 13,
-                          "fala": "13 é só a última camada. Some todas, ou conte o quadrado."
-                        },
-                        {
-                          "valor": 36,
-                          "fala": "36 é o quadrado 6 × 6: falta a camada 13."
-                        },
-                        {
-                          "valor": 64,
-                          "fala": "64 é 8 × 8, mas o quadrado tem lado 7."
+                          "fala": "13 é só a camada nova. Some a parte antiga também."
                         }
                       ],
-                      "outro": "Conte os quadradinhos do quadrado: são 7 linhas iguais."
+                      "outro": "Some a parte antiga com a camada nova."
                     }
                   ],
-                  "explanation": "Isso! 1 + 3 + 5 + 7 + 9 + 11 + 13 = 49 = 7².",
+                  "explanation": "k² + 2k + 1 = (k + 1)². Com k = 6: 36 + 13 = 49 = 7².",
                   "previsao": 0,
                   "fronteira": {
                     "caso": 1,
                     "falasCasos": [
-                      "Dá 36 = 6²: o padrão segue. Este caso só confirma.",
-                      "Dobram até n = 5: 1, 2, 4, 8, 16. Com 6 pontos, 31, não 32. A afirmação cai!",
-                      "Em n = 1: 1 ≠ 2. Não vale nem no começo: nem testa a afirmação."
+                      "Base e passo para todo k ≥ 1: a corrente não quebra. Este caso só confirma.",
+                      "Vale em n = 1, mas em n = 2, 4 > 4 é falso: o passo de 1 para 2 falha. A afirmação cai!",
+                      "Um caso só, sem base nem passo: nem testa a afirmação."
                     ],
                     "certa": 0,
                     "falas": [
-                      "Isso! 1 + 3 + 5 + 7 + 9 + 11 + 13 = 49 = 7².",
-                      "As regiões passaram até n = 5 e falharam em n = 6.",
-                      "1, 2, 4, 8, 16 é um padrão claro e falha em n = 6."
-                    ]
-                  }
-                }
-              }
-            },
-            {
-              "key": "outro-caso",
-              "title": "Agora outro caso",
-              "rever": "No vídeo: o termo novo é 2k + 1, e k² + 2k + 1 = (k + 1)².",
-              "interaction": {
-                "version": 1,
-                "kind": "faisca_game",
-                "prompt": "O quadrado antigo tem lado k = 4. Qual camada leva ao lado k + 1?",
-                "hints": ["Conte a camada nova: dois braços de k e o canto."],
-                "config": {
-                  "mechanic": "aula_vis_inducao",
-                  "momento": 2,
-                  "k": 4,
-                  "plano": ["Camada nova", "Fechar o quadrado", "Conferir com k = 4"],
-                  "tema": "#0b7a3e",
-                  "previsao": {
-                    "pergunta": "Do quadrado 4 × 4 para o 5 × 5, quantos quadradinhos entram?",
-                    "opcoes": ["8", "9", "5"]
-                  },
-                  "fronteira": {
-                    "afirmacao": "Se o passo de k para k + 1 funciona, a fórmula vale.",
-                    "casos": [
-                      "Soma dos ímpares = n² + 1",
-                      "Soma dos ímpares = n²",
-                      "Só conferir n = 1: 1 = 1²"
-                    ],
-                    "pergunta": "Para a indução provar a fórmula, o que mais é preciso?",
-                    "condicoes": [
-                      "Conferir o passo com k = 4 no desenho.",
-                      "Partir de (k + 1)² e voltar até k².",
-                      "A base: a fórmula vale no primeiro caso, n = 1."
-                    ]
-                  }
-                },
-                "solution": {
-                  "mechanic": "aula_vis_inducao",
-                  "total": 25,
-                  "registro": [
-                    {
-                      "certo": 25,
-                      "erros": [
-                        {
-                          "valor": 81,
-                          "fala": "81 é (2k + 1)² = 9 × 9, não o quadrado novo."
-                        },
-                        {
-                          "valor": 17,
-                          "fala": "17 = 16 + 1: a camada nova tem 9 quadradinhos, não 1."
-                        },
-                        {
-                          "valor": 24,
-                          "fala": "16 + 8 esquece o canto: a camada tem 9."
-                        }
-                      ],
-                      "outro": "Some os 16 da parte antiga com os 9 da camada nova."
-                    }
-                  ],
-                  "explanation": "k² + 2k + 1 = (k + 1)². Com k = 4: 16 + 9 = 25 = 5².",
-                  "previsao": 1,
-                  "fronteira": {
-                    "caso": 0,
-                    "falasCasos": [
-                      "O passo fecha: k² + 1 + 2k + 1 = (k + 1)² + 1. Mas em n = 1, 1 ≠ 2. A afirmação cai!",
-                      "Aqui há o passo e a base, 1 = 1². Este caso só confirma.",
-                      "Aqui só há a base, sem o passo: nem testa a afirmação."
-                    ],
-                    "certa": 2,
-                    "falas": [
-                      "Com k = 4, o passo de n² + 1 também fecha, e a fórmula é falsa.",
-                      "Partir do que se quer provar é usar a conclusão como premissa.",
-                      "k² + 2k + 1 = (k + 1)². Com k = 4: 16 + 9 = 25 = 5²."
+                      "k² + 2k + 1 = (k + 1)². Com k = 6: 36 + 13 = 49 = 7².",
+                      "2ⁿ > n² tem o passo para k = 6 e falha em n = 3.",
+                      "2ⁿ > n² vale em n = 1 e em n = 5, e falha em n = 3."
                     ]
                   }
                 }
@@ -201,14 +189,14 @@
     },
     {
       "key": "video-10-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 10-inducao.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Prova ou contraexemplo: o passo sem a base\n\nFala integral e direção visual no roteiro 10-inducao.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar passar de exemplos para uma prova, conferindo condições e resultado.",
+      "title": "O painel de azulejos",
+      "objective": "Mostrar, pelo quadrado montado camada por camada, que 1 + 3 + … + (2n − 1) = n², escrever o passo da indução k² + (2k + 1) = (k + 1)², explicar por que conferir muitos casos não prova e comparar uma prova direta com uma prova por indução, com base e passo explícitos.",
       "intent": "explanation",
       "blockKeys": ["video-10-ideia"],
       "workspaceKey": null,
@@ -221,8 +209,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Do caso pequeno à conjectura",
-      "objective": "Explicar e aplicar passar de exemplos para uma prova, conferindo condições e resultado.",
+      "title": "Duas provas para a pirâmide de latas",
+      "objective": "Mostrar, pelo quadrado montado camada por camada, que 1 + 3 + … + (2n − 1) = n², escrever o passo da indução k² + (2k + 1) = (k + 1)², explicar por que conferir muitos casos não prova e comparar uma prova direta com uma prova por indução, com base e passo explícitos.",
       "intent": "explanation",
       "blockKeys": ["video-10-ideia-1"],
       "workspaceKey": null,
@@ -234,65 +222,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "O passo que puxa o próximo",
-      "objective": "Explicar e aplicar passar de exemplos para uma prova, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-10-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-10-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Somas e desigualdades",
-      "objective": "Explicar e aplicar passar de exemplos para uma prova, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-10-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-10-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Processos que se repetem",
-      "objective": "Explicar e aplicar passar de exemplos para uma prova, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-10-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-10-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Generalizar com cuidado",
-      "objective": "Explicar e aplicar passar de exemplos para uma prova, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-10-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-10-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar passar de exemplos para uma prova, conferindo condições e resultado.",
+      "objective": "Mostrar, pelo quadrado montado camada por camada, que 1 + 3 + … + (2n − 1) = n², escrever o passo da indução k² + (2k + 1) = (k + 1)², explicar por que conferir muitos casos não prova e comparar uma prova direta com uma prova por indução, com base e passo explícitos.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -305,8 +237,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar passar de exemplos para uma prova, conferindo condições e resultado.",
+      "title": "Prova ou contraexemplo: o passo sem a base",
+      "objective": "Mostrar, pelo quadrado montado camada por camada, que 1 + 3 + … + (2n − 1) = n², escrever o passo da indução k² + (2k + 1) = (k + 1)², explicar por que conferir muitos casos não prova e comparar uma prova direta com uma prova por indução, com base e passo explícitos.",
       "intent": "explanation",
       "blockKeys": ["video-10-conferir"],
       "workspaceKey": null,
@@ -317,5 +249,11 @@
         "blockIds": ["video-10-conferir"]
       }
     }
+  ],
+  "retireBlockKeys": [
+    "video-10-ideia-2",
+    "video-10-ideia-3",
+    "video-10-ideia-4",
+    "video-10-ideia-5"
   ]
 }

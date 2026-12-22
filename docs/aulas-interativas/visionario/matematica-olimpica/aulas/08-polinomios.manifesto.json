@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-8-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 08-polinomios.roteiro.md, Parte 1."
+      "plannedVideo": "Título: A divisão que vira substituição\n\nFala integral e direção visual no roteiro 08-polinomios.roteiro.md, Parte 1."
     },
     {
       "key": "video-8-ideia-1",
-      "plannedVideo": "Título: Grau, coeficientes e valor\n\nFala integral e direção visual no roteiro 08-polinomios.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-8-ideia-2",
-      "plannedVideo": "Título: Raízes e fatoração\n\nFala integral e direção visual no roteiro 08-polinomios.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-8-ideia-3",
-      "plannedVideo": "Título: Dividir e achar o resto\n\nFala integral e direção visual no roteiro 08-polinomios.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-8-ideia-4",
-      "plannedVideo": "Título: Coeficientes e raízes\n\nFala integral e direção visual no roteiro 08-polinomios.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-8-ideia-5",
-      "plannedVideo": "Título: Identidades para resolver\n\nFala integral e direção visual no roteiro 08-polinomios.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Parcela por parcela ou encaixado\n\nFala integral e direção visual no roteiro 08-polinomios.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,37 +26,37 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: pelo teorema do resto, P(2) = 8 + 4 + 5 = 17.",
+              "rever": "No vídeo: em x igual a a, a parcela com o quociente vale zero e sobra o resto.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Qual é o resto de x³ + 2x + 5 por x − 2? Toque o x que zera o divisor.",
+                "prompt": "Qual é o resto de x³ + 3x + 9 por x − 2? Toque o x que zera o divisor.",
                 "hints": ["Procure na tabela o x em que x − 2 vale zero."],
                 "config": {
                   "mechanic": "aula_vis_polinomio",
                   "momento": 1,
-                  "linear": 2,
-                  "constante": 5,
+                  "linear": 3,
+                  "constante": 9,
                   "plano": ["Zerar o divisor", "Somar as parcelas", "Ler o resto"],
                   "tema": "#1b5cf3",
                   "previsao": {
-                    "pergunta": "O resto por x − 2 vai ser um número ou vai ter x?",
-                    "opcoes": ["Um número", "Vai ter x"]
+                    "pergunta": "O resto de x³ + 3x + 9 por x − 2 vai passar de 20?",
+                    "opcoes": ["Passa de 20", "Não passa"]
                   },
                   "fronteira": {
-                    "afirmacao": "Para achar o resto, troque x pelo número do divisor.",
-                    "casos": ["Dividir por x − 3", "Dividir por x + 2", "Dividir 17 por 5"],
-                    "pergunta": "Quando trocar x pelo número do divisor dá o resto?",
+                    "afirmacao": "Para achar o resto por qualquer divisor, troque x pela raiz do divisor.",
+                    "casos": ["Por x − 1", "Por x² − 4", "Por x² + 1"],
+                    "pergunta": "Quando trocar x pela raiz do divisor dá o resto?",
                     "condicoes": [
-                      "Quando o divisor é x − a: aí o resto é P(a).",
-                      "Quando o número do divisor é positivo.",
-                      "Quando P tem só coeficientes positivos."
+                      "Quando o divisor tem grau 1, como x − a.",
+                      "Quando a raiz do divisor é positiva.",
+                      "Quando P tem grau 3."
                     ]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_vis_polinomio",
-                  "resto": 17,
+                  "resto": 23,
                   "registro": [
                     {
                       "certo": 8,
@@ -86,51 +70,59 @@
                           "fala": "2³ não é 2 + 3: são três fatores 2 multiplicados."
                         }
                       ],
-                      "outro": "2³ é 2 · 2 · 2."
+                      "outro": "2³ são três fatores iguais a 2, multiplicados."
                     },
                     {
-                      "certo": 4,
+                      "certo": 6,
                       "erros": [
                         {
-                          "valor": 22,
-                          "fala": "2x é 2 vezes x, não o número 22."
-                        }
-                      ],
-                      "outro": "2x com x = 2 é 2 vezes 2."
-                    },
-                    {
-                      "certo": 17,
-                      "erros": [
-                        {
-                          "valor": 13,
-                          "fala": "Faltou a parcela 2 · 2: são três parcelas."
+                          "valor": 32,
+                          "fala": "3x é 3 vezes x, não o número 32."
                         },
                         {
-                          "valor": 12,
-                          "fala": "Faltou o 5: o termo constante também entra."
+                          "valor": 5,
+                          "fala": "3x é uma multiplicação: 3 vezes x, não 3 mais x."
                         },
                         {
                           "valor": 9,
+                          "fala": "3x não é 3 elevado a x: é 3 vezes x."
+                        }
+                      ],
+                      "outro": "Na parcela 3x, multiplique o coeficiente pelo valor de x."
+                    },
+                    {
+                      "certo": 23,
+                      "erros": [
+                        {
+                          "valor": 17,
+                          "fala": "Faltou a parcela 3 · 2: são três parcelas."
+                        },
+                        {
+                          "valor": 14,
+                          "fala": "Faltou o 9: o termo constante também entra."
+                        },
+                        {
+                          "valor": 15,
                           "fala": "Faltou a parcela 2³: são três parcelas."
                         }
                       ],
-                      "outro": "Some as três parcelas do registro: 8, 4 e 5."
+                      "outro": "Some as três parcelas do registro, com o 9 do fim."
                     }
                   ],
-                  "explanation": "Isso! O resto é P(2) = 8 + 4 + 5 = 17.",
+                  "explanation": "Isso! O resto é P(2) = 8 + 6 + 9 = 23.",
                   "previsao": 0,
                   "fronteira": {
                     "caso": 1,
                     "falasCasos": [
-                      "Por x − 3: resto P(3) = 27 + 6 + 5 = 38. Este caso só confirma.",
-                      "x + 2 zera em −2: o resto é P(−2) = −7, não P(2) = 17. A afirmação cai!",
-                      "17 ÷ 5 é conta de números, sem x: nem testa a afirmação."
+                      "Por x − 1, o resto é P(1) = 1 + 3 + 9 = 13. Este caso só confirma.",
+                      "Por x² − 4, o resto é 7x + 9: tem x, não é P(2) = 23. A afirmação cai!",
+                      "x² + 1 não tem raiz real: não há o que trocar. Nem testa a afirmação."
                     ],
                     "certa": 0,
                     "falas": [
-                      "Isso! O resto é P(2) = 8 + 4 + 5 = 17.",
-                      "Em x + 2 o 2 é positivo, e o resto é P(−2) = −7, não 17.",
-                      "x³ + 2x + 5 só tem coeficientes positivos e, por x + 2, o resto é −7."
+                      "Isso! O resto é P(2) = 8 + 6 + 9 = 23.",
+                      "Em x² − 4 a raiz 2 é positiva, e o resto é 7x + 9.",
+                      "x³ + 3x + 9 tem grau 3 e, por x² − 4, o resto é 7x + 9."
                     ]
                   }
                 }
@@ -139,79 +131,79 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: dividir por x − a deixa resto igual a P(a).",
+              "rever": "No vídeo: o resto da divisão por x menos a é o valor do polinômio em a.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora x³ + 4x + 4 por x − 2, sem as parcelas. Ache o x e o resto.",
+                "prompt": "Agora x³ + 7x + 2 por x − 2, sem as parcelas. Ache o x e o resto.",
                 "hints": ["O resto por x − 2 é o valor de P onde x − 2 zera."],
                 "config": {
                   "mechanic": "aula_vis_polinomio",
                   "momento": 2,
-                  "linear": 4,
-                  "constante": 4,
+                  "linear": 7,
+                  "constante": 2,
                   "plano": ["Zerar o divisor", "Calcular P(2)", "Ler o resto"],
                   "tema": "#1b5cf3",
                   "previsao": {
-                    "pergunta": "Agora 2x vira 4x e o 5 vira 4. O resto aumenta ou diminui?",
+                    "pergunta": "Agora 3x vira 7x e o 9 vira 2. O resto aumenta ou diminui?",
                     "opcoes": ["Aumenta", "Diminui", "Fica igual"]
                   },
                   "fronteira": {
-                    "afirmacao": "Se P(2) = Q(2), então P e Q são o mesmo polinômio.",
-                    "casos": ["x + 3 e 3 + x", "x² e x³", "x³ + 4x + 4 e o número 20"],
-                    "pergunta": "Quando valores iguais garantem o mesmo polinômio?",
+                    "afirmacao": "Se P e Q valem o mesmo em x = 2 e em x = 3, então P = Q.",
+                    "casos": ["2x + 1 e 1 + 2x", "x³ + 7x + 2 e x³ + x² + 2x + 8", "x² e 4"],
+                    "pergunta": "Quando valores iguais em x = 2 e x = 3 garantem o mesmo polinômio?",
                     "condicoes": [
-                      "Quando o valor comum é o resto da divisão.",
-                      "Quando P(x) = Q(x) em todo x, não só em x = 2.",
-                      "Quando os dois têm termo constante."
+                      "Quando os dois têm grau no máximo 1.",
+                      "Quando os dois têm grau 3.",
+                      "Quando os valores comuns são positivos."
                     ]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_vis_polinomio",
-                  "resto": 20,
+                  "resto": 24,
                   "registro": [
                     {
-                      "certo": 20,
+                      "certo": 24,
                       "erros": [
                         {
-                          "valor": 9,
-                          "fala": "9 é P(1), a soma dos coeficientes. Aqui x vale 2, não 1."
+                          "valor": 10,
+                          "fala": "10 é P(1), a soma dos coeficientes. Aqui x vale 2, não 1."
                         },
                         {
-                          "valor": 17,
-                          "fala": "17 era o resto de x³ + 2x + 5. Aqui as parcelas mudaram."
+                          "valor": 23,
+                          "fala": "23 era o resto de x³ + 3x + 9. Aqui as parcelas mudaram."
                         },
                         {
-                          "valor": 18,
+                          "valor": 22,
                           "fala": "2³ não é 3 · 2: são três fatores 2 multiplicados."
                         },
                         {
                           "valor": 16,
-                          "fala": "Confira as três parcelas em x = 2: x³, 4x e o 4 do fim."
+                          "fala": "Confira as três parcelas em x = 2: x³, 7x e o 2 do fim."
                         },
                         {
-                          "valor": 12,
-                          "fala": "Confira as três parcelas em x = 2: x³, 4x e o 4 do fim."
+                          "valor": 82,
+                          "fala": "7x é 7 vezes x, não o número 72."
                         }
                       ],
-                      "outro": "Troque x por 2 em cada parcela de x³ + 4x + 4 e some."
+                      "outro": "Troque x por 2 em cada parcela de x³ + 7x + 2 e some."
                     }
                   ],
-                  "explanation": "O resto é P(2) = 8 + 8 + 4 = 20, sem fazer a divisão.",
+                  "explanation": "O resto é P(2) = 8 + 14 + 2 = 24, sem fazer a divisão.",
                   "previsao": 0,
                   "fronteira": {
-                    "caso": 2,
+                    "caso": 1,
                     "falasCasos": [
-                      "x + 3 e 3 + x são o mesmo polinômio em outra ordem. Este caso só confirma.",
-                      "Em x = 2 dão 4 e 8: os valores já diferem. Nem testa a afirmação.",
-                      "Os dois dão 20 em x = 2, mas em x = 0 dão 4 e 20. A afirmação cai!"
+                      "2x + 1 e 1 + 2x são o mesmo polinômio em outra ordem. Este caso só confirma.",
+                      "Os dois dão 24 em x = 2 e 50 em x = 3, mas em x = 0 dão 2 e 8. A afirmação cai!",
+                      "Em x = 3 dão 9 e 4: os valores já diferem. Nem testa a afirmação."
                     ],
-                    "certa": 1,
+                    "certa": 0,
                     "falas": [
-                      "20 é o resto por x − 2, e x³ + 4x + 4 não é o número 20.",
-                      "O resto é P(2) = 8 + 8 + 4 = 20, sem fazer a divisão.",
-                      "x³ + 4x + 4 e 20 têm termo constante e são diferentes."
+                      "O resto é P(2) = 8 + 14 + 2 = 24, sem fazer a divisão.",
+                      "Os dois têm grau 3, valem o mesmo em 2 e em 3, e são diferentes.",
+                      "24 e 50 são positivos, e os dois polinômios são diferentes."
                     ]
                   }
                 }
@@ -223,14 +215,14 @@
     },
     {
       "key": "video-8-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 08-polinomios.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Prova ou contraexemplo: a curva que zera em dois pontos\n\nFala integral e direção visual no roteiro 08-polinomios.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar estrutura algébrica para economizar contas, conferindo condições e resultado.",
+      "title": "A divisão que vira substituição",
+      "objective": "Achar o resto da divisão de um polinômio por x − a sem fazer a divisão, escrevendo P(x) = (x − a) · Q(x) + r e trocando x por a, explicar por que o resto é um número quando o divisor tem grau 1 e dizer quando valores iguais em alguns pontos não garantem o mesmo polinômio.",
       "intent": "explanation",
       "blockKeys": ["video-8-ideia"],
       "workspaceKey": null,
@@ -243,8 +235,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Grau, coeficientes e valor",
-      "objective": "Explicar e aplicar estrutura algébrica para economizar contas, conferindo condições e resultado.",
+      "title": "Parcela por parcela ou encaixado",
+      "objective": "Achar o resto da divisão de um polinômio por x − a sem fazer a divisão, escrevendo P(x) = (x − a) · Q(x) + r e trocando x por a, explicar por que o resto é um número quando o divisor tem grau 1 e dizer quando valores iguais em alguns pontos não garantem o mesmo polinômio.",
       "intent": "explanation",
       "blockKeys": ["video-8-ideia-1"],
       "workspaceKey": null,
@@ -256,65 +248,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Raízes e fatoração",
-      "objective": "Explicar e aplicar estrutura algébrica para economizar contas, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-8-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-8-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Dividir e achar o resto",
-      "objective": "Explicar e aplicar estrutura algébrica para economizar contas, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-8-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-8-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Coeficientes e raízes",
-      "objective": "Explicar e aplicar estrutura algébrica para economizar contas, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-8-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-8-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Identidades para resolver",
-      "objective": "Explicar e aplicar estrutura algébrica para economizar contas, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-8-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-8-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar estrutura algébrica para economizar contas, conferindo condições e resultado.",
+      "objective": "Achar o resto da divisão de um polinômio por x − a sem fazer a divisão, escrevendo P(x) = (x − a) · Q(x) + r e trocando x por a, explicar por que o resto é um número quando o divisor tem grau 1 e dizer quando valores iguais em alguns pontos não garantem o mesmo polinômio.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -327,8 +263,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar estrutura algébrica para economizar contas, conferindo condições e resultado.",
+      "title": "Prova ou contraexemplo: a curva que zera em dois pontos",
+      "objective": "Achar o resto da divisão de um polinômio por x − a sem fazer a divisão, escrevendo P(x) = (x − a) · Q(x) + r e trocando x por a, explicar por que o resto é um número quando o divisor tem grau 1 e dizer quando valores iguais em alguns pontos não garantem o mesmo polinômio.",
       "intent": "explanation",
       "blockKeys": ["video-8-conferir"],
       "workspaceKey": null,
@@ -340,5 +276,11 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": [
+    "verificacao",
+    "video-8-ideia-2",
+    "video-8-ideia-3",
+    "video-8-ideia-4",
+    "video-8-ideia-5"
+  ]
 }

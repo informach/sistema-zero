@@ -1,14 +1,14 @@
 # Aula 23 · Escrever para que outra pessoa possa conferir
 
-**Objetivo observável:** Explicar e aplicar escrever para que outra pessoa possa conferir, conferindo condições e resultado.
+**Objetivo observável:** Escrever, em linhas que outra pessoa confere, por que um alvo é impossível: dar nome ao que não muda, provar com letras que uma jogada qualquer o conserva, comparar começo e alvo e concluir; e reconhecer o que falta a um argumento (a soma igual não basta para chegar; não chegar nas tentativas não prova que nunca chega).
 
 **Pré-requisitos e apoio:** Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade. Conectar casos concretos, representações e provas. Trabalhar por marcos, com autonomia progressiva e revisão de premissas.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-23.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão Visionário (15 a 17 anos) do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; todo jovem ilustrado é um dos dois. O Zappy entra só nos clipes que o storyboard indica, como parceiro de teste ou contraponto, com uma frase curta na voz dele (a Helena grava o clipe inteiro com a frase, e a montagem troca pela tomada dele); ele nunca dá a resposta. Na página, ele acompanha o Faça você.
 
-**Evolução dos personagens:** usar Dedé e Debinha em transição ou versão adolescente adequada a esta faixa. Preservar a fisionomia reconhecível dos originais; amadurecer proporções, postura, expressão e figurino. Conferir lado a lado com as referências oficiais antes de aprovar a arte.
+**Pausas:** cada `[short pause]` depois de uma pergunta, de uma previsão, de um pedido de prova, de condição ou de contraexemplo é a vez de quem assiste. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -16,106 +16,57 @@
 
 **Modelo:** Ensinar uma relação nova por vez. Conectar caso, representação e prova; explicitar domínio, hipóteses e o que precisa ser demonstrado.
 
-**Participacao:** Escolher um método e justificar sua adequação. Comparar uma alternativa, registrar passos e discutir limite ou fronteira.
+**Participação:** Escolher um método e justificar sua adequação. Comparar uma alternativa, registrar passos e discutir limite ou fronteira.
 
 **Retirada:** Propor um caso com aparência diferente e pedir que selecione o método. Manter consulta a convenções e fórmulas quando isso não for o objetivo.
 
-**Evidencia:** Demonstrar ou refutar com condições explícitas, conferir casos de fronteira e transferir para uma nova situação observada, sem presumir autonomia total.
+**Evidência:** Demonstrar ou refutar com condições explícitas, conferir casos de fronteira e transferir para uma nova situação observada, sem presumir autonomia total.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · A ideia que organiza a solução
+## Parte 1 · A planilha que a banca confere
 
 **Clipe:** `video-23-ideia`
 
-**Na tela:** No "Uma solução começa definindo objetos e condições, não por uma fórmula solta", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "Na planilha da viagem de formatura, o caixa do transporte tem cinco mil reais, e o da hospedagem, dezesseis mil.", bancada de projeto; no notebook, a planilha com “Transporte: R$ 5 mil” e “Hospedagem: R$ 16 mil” e o botão “transferir R$ 1 mil”; Debinha e Dedé lado a lado. Helena à esquerda. No "O Dedé testou cinco transferências, não chegou e escreveu: não dá.", ao lado da planilha, a nota do Dedé: cinco transferências riscadas e “não dá”. No "O que precisa estar escrito para outra pessoa conferir que não dá?", pausa de 3 s: nada se mexe; a nota do Dedé parada. No "Primeiro, dar nome: seja t o caixa do transporte e h o da hospedagem, em milhares de reais, e S igual a t mais h, o total.", a prova em linhas cresce: “1. Seja S = t + h.” com “transporte” sob t, “hospedagem” sob h e “total” sob S; “2. Numa transferência qualquer: (t + 1) + (h − 1) = t + h.”. No "Depois, comparar o começo e o alvo: vinte e um mil contra vinte e dois mil.", as linhas 3 e 4: “3. Começo: S = 21. Alvo: S = 22.” “4. Logo, nenhuma sequência chega ao alvo.”. No "Ponha à prova no quadro: uma propriedade que não mudou nas jogadas testadas nunca muda.", o quadro de fronteira, com as três áreas fixas; na área Afirmação: “Não mudou nas jogadas testadas ⇒ nunca muda”. No "O total confirma.", na área Casos: “S = t + h” com um visto; “h > t” com cinco vistos e, na sexta transferência, (11, 10) com um X vermelho. No "A condição que salva: a prova com letras, para uma jogada qualquer, e não a lista das jogadas testadas.", na área Condição: “provada com letras, para uma jogada qualquer”, com contorno verde. No "Leia em voz alta as linhas da prova, na ordem, como se fosse para a banca da olimpíada.", pausa de 3 s: volta à prova em linhas e ao quadro, parados.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Uma solução começa definindo objetos e condições, não por uma fórmula solta. Diga o que pretende demonstrar e escolha um método: argumento direto, casos, contradição, contrapositiva, indução, invariante ou dupla contagem. Em cada passagem, explique qual relação a autoriza. Para provar um máximo, mostre um limite superior e uma construção que atinge esse limite; um exemplo grande, sozinho, não prova optimalidade. Para provar existência, uma construção válida basta; para unicidade, exclua todas as alternativas. Um desenho orienta, mas propriedades usadas precisam ser dadas ou demonstradas. Termine respondendo ao enunciado e verificando casos de fronteira. Compare uma solução correta porém longa com outra mais econômica, preservando passos necessários. Na segunda fase, o raciocínio explicitado faz parte do que é avaliado.
+[upbeat, welcoming voice] Na planilha da viagem de formatura, o caixa do transporte tem cinco mil reais, e o da hospedagem, dezesseis mil. Cada transferência passa mil reais da hospedagem para o transporte. A Debinha quer onze mil em cada um. [thoughtful] O Dedé testou cinco transferências, não chegou e escreveu: não dá. Mas quem lê a planilha não tem como conferir as que ele não testou. [curious] O que precisa estar escrito para outra pessoa conferir que não dá? [short pause] [confident, clear, unhurried voice] Primeiro, dar nome: seja t o caixa do transporte e h o da hospedagem, em milhares de reais, e S igual a t mais h, o total. Escreva o que não muda e prove para uma jogada qualquer, com letras: t mais um, mais h menos um, é t mais h. [pleased, lively voice] Depois, comparar o começo e o alvo: vinte e um mil contra vinte e dois mil. E concluir o que foi pedido: nenhuma sequência de transferências chega lá. [thoughtful] Ponha à prova no quadro: uma propriedade que não mudou nas jogadas testadas nunca muda. [engaging, energetic, conversational voice] O total confirma. Mas a frase a hospedagem tem mais que o transporte valeu nas cinco transferências testadas e cai na sexta, com onze mil no transporte e dez na hospedagem. [pleased, lively voice] A condição que salva: a prova com letras, para uma jogada qualquer, e não a lista das jogadas testadas. [upbeat, encouraging voice] Leia em voz alta as linhas da prova, na ordem, como se fosse para a banca da olimpíada. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Se, então
+## Parte 2 · O elevador de três em três: a lista ou as linhas
 
 **Clipe:** `video-23-ideia-1`
 
-**Na tela:** No "Explicite domínio, dados e conclusão desejada antes de escolher um método", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma operação retira duas peças de uma coleção. A paridade da quantidade muda? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Compare uma operação com a propriedade que ela pode preservar.].
+**Na tela:** No "O elevador do prédio da Debinha está com defeito: só sobe três andares ou desce três.", quarto da Debinha; pela janela, o prédio em corte com o elevador e o aviso “só ± 3 andares”; Debinha com a mochila, Dedé ao lado. Helena à esquerda. No "A Debinha listou os andares a que chega: segundo, quinto, oitavo, décimo primeiro, e de volta ao oitavo.", na metade esquerda, a lista da Debinha cresce: 2, 5, 8, 11, 8…, com reticências embaixo. No "O Dedé escreveu em linhas.", na metade direita, na mesma altura, a prova em linhas do Dedé: “1. n = 3q + r, r = sobra por 3.” “2. n ± 3 = 3(q ± 1) + r.” “3. Começo: r = 2; não muda.” “4. 9 = 3 × 3 + 0: r = 0. Não chega.”. No "Que linha do Dedé a lista da Debinha não consegue substituir?", pausa de 3 s: as duas metades paradas; a linha 2 do Dedé pulsa. No "Tentar e não chegar não prova nada.", embaixo da lista, “mostra os andares”; embaixo das linhas, “cobre todas as viagens; cada linha se confere”, com contorno verde. No "Agora é a sua vez.", fusão para o palco do jogo da aula 23; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Jogar”, “Olhar o histórico”, “Concluir”. No "No jogo, são dois montes: o a com sete peças e o b com doze.", visual do jogo: os montes a = 7 e b = 12, a bandeira com (10, 10) e o botão “passa 1 de b para a”. No "Antes de jogar, aposte: de sete e doze, passando uma de cada vez, dá para chegar a dez e dez?", pausa de 3 s: nenhuma jogada acontece.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Explicite domínio, dados e conclusão desejada antes de escolher um método. Compare uma operação com a propriedade que ela pode preservar. Uma operação retira duas peças de uma coleção. A paridade da quantidade muda? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Não. Subtrair dois conserva o resto na divisão por dois. Identifique quais transformações preservaram as condições do problema. Compare outro caso: A recíproca de 'se um número é múltiplo de 4, então é par' é: Pause para tentar. Ao continuar, confira: A recíproca troca hipótese e conclusão.
+[upbeat, welcoming voice] O elevador do prédio da Debinha está com defeito: só sobe três andares ou desce três. Ela está no segundo andar e quer chegar ao nono. [engaging, energetic, conversational voice] A Debinha listou os andares a que chega: segundo, quinto, oitavo, décimo primeiro, e de volta ao oitavo. Nada de nono, mas a lista não acaba. O Dedé escreveu em linhas. Um: seja n o andar, n igual a três q mais r, com r a sobra na divisão por três. Dois: numa viagem qualquer, n mais ou menos três é três vezes q mais ou menos um, mais r. Três: o r começa dois e não muda. Quatro: o nono tem r zero, então nenhuma sequência de viagens chega lá. [curious] Que linha do Dedé a lista da Debinha não consegue substituir? [short pause] [pleased, lively voice] Tentar e não chegar não prova nada. Quem prova é o que não muda. A lista mostra os andares possíveis; as linhas do Dedé cobrem todas as viagens, e cada uma pode ser conferida por outra pessoa. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: jogar, olhar o histórico e concluir. [engaging, energetic, conversational voice] No jogo, são dois montes: o a com sete peças e o b com doze. Cada jogada passa uma peça de b para a, e a bandeira está em dez e dez. [curious] Antes de jogar, aposte: de sete e doze, passando uma de cada vez, dá para chegar a dez e dez? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Parte 3 · Casos e absurdo
+## Faça você
 
-**Clipe:** `video-23-ideia-2`
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem o teste da fronteira: tocar o caso que testa de verdade uma afirmação que parece valer sempre e escolher, entre três cartões, a condição que a deixa verdadeira. Depois do jogo, o vídeo 3 (“Prova ou contraexemplo”) testa a fronteira de um argumento escrito em linhas e fecha a aula.
 
-**Na tela:** No "Escolha uma estratégia e justifique por que ela é adequada aos dados", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Todos os cartões triangulares são listrados. Um cartão é triangular. O que se pode concluir? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Confira cada pista sem trocar possível por necessário.].
+1. **Como no vídeo:** Dois montes: a = 7 e b = 12. Passe 1 de b para a, 4 vezes. Alvo: (10, 10). Rever: “No vídeo: escreva o que não muda e prove para uma jogada qualquer, com letras.”
+2. **Agora outro caso:** Agora um monte de 9 peças. Cada jogada põe 2 ou tira 2. Jogue 4 vezes; alvo 16. Rever: “No vídeo: tentar e não chegar não prova nada. Quem prova é o que não muda.”
 
-**Fala para ElevenLabs:**
+**Verificação da apostila:** Você começa com 5 peças e cada jogada acrescenta ou retira duas. Pode chegar a 12? Justifique. Referência para quem acompanha: Não. Todas as quantidades alcançadas são ímpares; 12 é par.
 
-```text
-[engaging, energetic, conversational voice] Escolha uma estratégia e justifique por que ela é adequada aos dados. Confira cada pista sem trocar possível por necessário. Todos os cartões triangulares são listrados. Um cartão é triangular. O que se pode concluir? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Ele é listrado. Compare com a resolução e examine o papel de cada hipótese. Compare outro caso: Para provar que n ao quadrado mais n é par para todo inteiro n, a divisão em casos adequada é: Pause para tentar. Ao continuar, confira: n(n mais 1) é o produto de consecutivos; em cada caso de paridade um fator é par.
-```
+**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
 
-## Parte 4 · Gavetas e invariantes
-
-**Clipe:** `video-23-ideia-3`
-
-**Na tela:** No "Procure uma representação alternativa ou uma maneira de conferir o resultado", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Você começa com 5 peças e cada jogada acrescenta ou retira duas. Pode chegar a 12? Justifique. Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Compare uma operação com a propriedade que ela pode preservar.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Procure uma representação alternativa ou uma maneira de conferir o resultado. Compare uma operação com a propriedade que ela pode preservar. Você começa com 5 peças e cada jogada acrescenta ou retira duas. Pode chegar a 12? Justifique. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Não. Todas as quantidades alcançadas são ímpares; 12 é par. Compare o alcance dos métodos; uma representação numérica ou gráfica não substitui toda demonstração. Compare outro caso: Quantas pessoas são necessárias, no mínimo, para garantir que duas façam aniversário no mesmo mês? Pause para tentar. Ao continuar, confira: 12 gavetas (meses); 13 pessoas garantem repetição.
-```
-
-## Parte 5 · Ler uma solução
-
-**Clipe:** `video-23-ideia-4`
-
-**Na tela:** No "Antes de conferir, teste uma fronteira ou uma hipótese que poderia deixar de valer", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Todos os cartões triangulares são listrados. Um cartão é listrado. Ele precisa ser triangular? Dê uma justificativa. Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Confira cada pista sem trocar possível por necessário.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Antes de conferir, teste uma fronteira ou uma hipótese que poderia deixar de valer. Confira cada pista sem trocar possível por necessário. Todos os cartões triangulares são listrados. Um cartão é listrado. Ele precisa ser triangular? Dê uma justificativa. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Não. Pode existir cartão quadrado listrado; isso respeita a regra sobre os triângulos. Registre o limite da conclusão e o que precisaria ser provado para ampliá-la. Compare outro caso: Uma solução resolve x ao quadrado é igual a 5x dividindo os dois lados por x e conclui x é igual a 5. O erro é: Pause para tentar. Ao continuar, confira: x ao quadrado menos 5x é igual a x(x menos 5) é igual a 0 dá x é igual a 0 ou x é igual a 5.
-```
-
-## Parte 6 · Escrever uma prova
-
-**Clipe:** `video-23-ideia-5`
-
-**Na tela:** No "Prepare uma demonstração ou uma refutação, de acordo com a pergunta", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Numa operação, dois inteiros a e b são trocados por a+1 e b−1. Partindo de (3,9), é possível chegar a (5,8)? Justifique. Depois descreva um objetivo alcançável. Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Compare uma operação com a propriedade que ela pode preservar.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Prepare uma demonstração ou uma refutação, de acordo com a pergunta. Compare uma operação com a propriedade que ela pode preservar. Numa operação, dois inteiros a e b são trocados por a mais 1 e b menos 1. Partindo de (3,9), é possível chegar a (5,8)? Justifique. Depois descreva um objetivo alcançável. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Não: a soma inicial é 12, o objetivo soma 13 e toda operação conserva a soma. (5,7) é alcançável em duas operações. Confira o argumento completo, inclusive domínio e casos especiais, e selecione outro contexto para aplicar a ideia.
-```
-
-## Parte 7 · Uma escolha sua
+## Parte 3 · Prova ou contraexemplo: dois ímpares quaisquer
 
 **Clipe:** `video-23-conferir`
 
-**Na tela:** No "Dar só o resultado, esconder a passagem decisiva em claramente, ou mostrar um exemplo sem justificar", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "No treino para a segunda fase da olimpíada, a Debinha escreveu uma prova para a Helena conferir: a soma de dois números ímpares é sempre múltiplo de quatro.", sala da 2ª série; Debinha de uniforme com o caderno do treino aberto; Dedé na carteira ao lado. Helena à esquerda, com a caneta de correção. No "Linha um: sejam os ímpares dois k mais um e dois k mais três.", a prova em linhas da Debinha: “1. Sejam os ímpares 2k + 1 e 2k + 3.” “2. A soma é 4k + 4.” “3. 4k + 4 = 4(k + 1).” “4. Múltiplo de 4. Vale sempre.”. No "Procure dois ímpares que derrubam a conclusão.", pausa de 3 s: nada se mexe; as quatro linhas paradas. No "Um mais cinco dá seis, que não é múltiplo de quatro.", ao lado, 1 + 5 = 6, com “6 ÷ 4?” em laranja; a linha 1 ganha um contorno laranja, com “seguidos” sobre o 2k + 3. No "Quem confere uma prova lê cada letra: para dois ímpares quaisquer, as letras precisam ser diferentes, dois k mais um e dois m mais um.", embaixo da prova: “quaisquer: 2k + 1 e 2m + 1”; sob k e m, “inteiros, podem ser diferentes”; ao lado, “seguidos: m = k + 1”. No "A Debinha reescreveu a linha um com k e m.", a linha 1 riscada e, ao lado, “1. Sejam 2k + 1 e 2m + 1.”; a soma (2k + 1) + (2m + 1) = 2(k + m + 1), com “par” embaixo. No "Complete a prova em voz alta: com dois ímpares quaisquer, quando a soma é múltiplo de quatro?", pausa de 3 s: a cena parada na prova reescrita.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Dar só o resultado, esconder a passagem decisiva em claramente, ou mostrar um exemplo sem justificar que é máximo ou único. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] No treino para a segunda fase da olimpíada, a Debinha escreveu uma prova para a Helena conferir: a soma de dois números ímpares é sempre múltiplo de quatro. [confident, clear, unhurried voice] Linha um: sejam os ímpares dois k mais um e dois k mais três. Linha dois: a soma é quatro k mais quatro. Linha três: quatro k mais quatro é quatro vezes k mais um. Linha quatro: múltiplo de quatro, vale sempre. [curious] Procure dois ímpares que derrubam a conclusão. [short pause] [reassuring, encouraging voice] Um mais cinco dá seis, que não é múltiplo de quatro. A linha um escolheu, sem dizer, dois ímpares seguidos: o segundo é o primeiro mais dois. [confident, clear, unhurried voice] Quem confere uma prova lê cada letra: para dois ímpares quaisquer, as letras precisam ser diferentes, dois k mais um e dois m mais um. A conta da Debinha vale só para ímpares seguidos. [pleased, lively voice] A Debinha reescreveu a linha um com k e m. A soma vira dois vezes k mais m mais um: par, sempre. [upbeat, encouraging voice] Complete a prova em voz alta: com dois ímpares quaisquer, quando a soma é múltiplo de quatro? [short pause] Quando terminar, clique em Concluir aula.
 ```
-
-## Verificação formativa
-
-Você começa com 5 peças e cada jogada acrescenta ou retira duas. Pode chegar a 12? Justifique.
-
-**Referência para quem acompanha:** Não. Todas as quantidades alcançadas são ímpares; 12 é par.
-
-## Experiência ou aplicação breve
-
-Editor de justificativas com rubrica privada e comparação de soluções; revisão humana para argumentos abertos, sem nota por tamanho de texto.
-
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

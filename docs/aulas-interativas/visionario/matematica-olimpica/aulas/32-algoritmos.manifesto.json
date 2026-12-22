@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-32-ideia",
-      "plannedVideo": "Título: Seguir, desfazer e explicar um procedimento\n\nFala integral e direção visual no roteiro 32-algoritmos.roteiro.md, Parte 1."
+      "plannedVideo": "Título: A pontuação do jogo do Dedé\n\nFala integral e direção visual no roteiro 32-algoritmos.roteiro.md, Parte 1."
     },
     {
       "key": "video-32-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 32-algoritmos.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Tentar entradas ou desfazer\n\nFala integral e direção visual no roteiro 32-algoritmos.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,41 +26,47 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: a máquina dobra e soma 5; saiu 17. Desfaça ao contrário: (17 − 5) ÷ 2 = 6.",
+              "rever": "No vídeo: o último passo feito é o primeiro a ser desfeito.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "A máquina dobra e depois soma 5. Saiu 17. Qual era a entrada? Desfaça um passo.",
-                "hints": ["Qual foi o último passo da máquina? Comece por ele."],
+                "prompt": "A máquina divide por 3 e depois soma 14. Saiu 39. Qual era a entrada? Desfaça um passo.",
+                "hints": [
+                  "Leia a máquina na ordem em que ela rodou. Qual operação desfaz cada passo?"
+                ],
                 "config": {
                   "mechanic": "aula_inv_maquina",
                   "momento": 1,
                   "passos": [
                     {
-                      "op": "vezes",
-                      "n": 2
+                      "op": "dividido",
+                      "n": 3
                     },
                     {
                       "op": "mais",
-                      "n": 5
+                      "n": 14
                     }
                   ],
-                  "saida": 17,
-                  "lacunas": [2, 1, 2],
+                  "saida": 39,
+                  "lacunas": [2, 2, 2],
                   "plano": ["Desfazer o último", "Desfazer o primeiro", "Conferir"],
                   "tema": "#8a5a00",
                   "previsao": {
-                    "pergunta": "Para achar a entrada, você desfaz primeiro qual passo?",
-                    "opcoes": ["O × 2", "O + 5"]
+                    "pergunta": "A entrada é maior ou menor que a saída 39?",
+                    "opcoes": ["Maior", "Menor"]
                   },
                   "fronteira": {
-                    "afirmacao": "Desfazer na mesma ordem da máquina também acha a entrada.",
-                    "casos": ["× 4 só: saída 20", "+ 5, + 3: saída 20", "+ 1, × 2: saída 10"],
-                    "pergunta": "Quando a ordem de desfazer não importa?",
+                    "afirmacao": "Trocar a ordem dos dois passos da máquina não muda a saída.",
+                    "casos": [
+                      "÷ 3 e + 14, ou + 14 e ÷ 3; entrada 75",
+                      "+ 5 e + 14, ou + 14 e + 5; entrada 75",
+                      "Só ÷ 3; entrada 75"
+                    ],
+                    "pergunta": "Quando a ordem dos dois passos não muda a saída?",
                     "condicoes": [
-                      "Quando os passos são só somas ou só multiplicações.",
-                      "Quando a saída é um número par.",
-                      "Quando a entrada é um número inteiro."
+                      "Quando a entrada é múltiplo de 3.",
+                      "Quando a saída é um número ímpar.",
+                      "Quando os passos são do mesmo tipo: + e −, ou × e ÷."
                     ]
                   }
                 },
@@ -68,54 +74,62 @@
                   "mechanic": "aula_inv_maquina",
                   "registro": [
                     {
-                      "certo": 12,
+                      "certo": 25,
+                      "erros": [
+                        {
+                          "valor": 53,
+                          "fala": "Desfazer o + 14 é tirar 14, não somar."
+                        },
+                        {
+                          "valor": 13,
+                          "fala": "O ÷ 3 foi o 1º passo. Do fim para o começo, o + 14 vem antes."
+                        }
+                      ],
+                      "outro": "Confira: 39 menos 14."
+                    },
+                    {
+                      "certo": 75,
                       "erros": [
                         {
                           "valor": 22,
-                          "fala": "Desfazer o + 5 é tirar 5, não somar."
-                        }
-                      ],
-                      "outro": "Confira: 17 menos 5."
-                    },
-                    {
-                      "certo": 6,
-                      "erros": [
-                        {
-                          "valor": 24,
-                          "fala": "Desfazer o × 2 é dividir por 2, não dobrar."
+                          "fala": "Desfazer o ÷ 3 é multiplicar por 3, não tirar 3."
                         },
                         {
-                          "valor": 10,
-                          "fala": "Desfazer o × 2 é dividir por 2, não tirar 2."
+                          "valor": 28,
+                          "fala": "Desfazer o ÷ 3 é multiplicar por 3, não somar 3."
                         }
                       ],
-                      "outro": "Reparta 12 em 2 partes iguais."
+                      "outro": "Pense: que número dividido por 3 dá 25?"
                     },
                     {
-                      "certo": 17,
+                      "certo": 39,
                       "erros": [
                         {
-                          "valor": 12,
-                          "fala": "Falta o + 5: 6 × 2 dá 12, e depois soma 5."
+                          "valor": 25,
+                          "fala": "Falta o + 14: 75 ÷ 3 dá 25, e depois soma 14."
+                        },
+                        {
+                          "valor": 11,
+                          "fala": "A máquina soma 14 no fim, não tira."
                         }
                       ],
-                      "outro": "Rode na ordem da máquina: primeiro × 2, depois + 5."
+                      "outro": "Rode na ordem da máquina: primeiro ÷ 3, depois + 14."
                     }
                   ],
-                  "explanation": "Isso! (17 − 5) ÷ 2 = 6, e 6 × 2 + 5 = 17. A entrada era 6.",
-                  "previsao": 1,
+                  "explanation": "Isso! (39 − 14) × 3 = 75, e 75 ÷ 3 + 14 = 39. Como ÷ e + não trocam de lugar, desfazer começa pelo último passo.",
+                  "previsao": 0,
                   "fronteira": {
-                    "caso": 2,
+                    "caso": 0,
                     "falasCasos": [
-                      "Com um passo só não há ordem para trocar: 20 ÷ 4 = 5. Nem testa a afirmação.",
-                      "20 − 5 − 3 = 12 e 20 − 3 − 5 = 12: com duas somas dá igual. Só confirma.",
-                      "Mesma ordem: (10 − 1) ÷ 2 = 4,5. Mas (4 + 1) × 2 = 10: era 4. A afirmação cai!"
+                      "75 ÷ 3 + 14 = 39, mas (75 + 14) ÷ 3 = 89 ÷ 3, que nem é inteiro. A afirmação cai!",
+                      "75 + 5 + 14 = 94 nas duas ordens: somas trocam de lugar. Só confirma.",
+                      "Com um passo só não há ordem para trocar: nem testa a afirmação."
                     ],
-                    "certa": 0,
+                    "certa": 2,
                     "falas": [
-                      "Isso! (17 − 5) ÷ 2 = 6, e 6 × 2 + 5 = 17. A entrada era 6.",
-                      "10 é par, e desfazer na mesma ordem deu 4,5 em vez de 4.",
-                      "A entrada 4 é inteira, e mesmo assim a mesma ordem errou."
+                      "75 é múltiplo de 3, e as duas ordens deram 39 e 89 ÷ 3.",
+                      "A saída 39 é ímpar, e trocar a ordem mudou o resultado.",
+                      "Isso! (39 − 14) × 3 = 75, e 75 ÷ 3 + 14 = 39. Como ÷ e + não trocam de lugar, desfazer começa pelo último passo."
                     ]
                   }
                 }
@@ -124,41 +138,43 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: desfaça na ordem inversa, do último passo para o primeiro.",
+              "rever": "No vídeo: depois de desfazer, rode a máquina para a frente e confira a saída.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Nova máquina: + 3 e depois × 3. Saiu 33. Desfaça os passos e ache a entrada.",
-                "hints": ["A máquina terminou com × 3. Desfaça esse primeiro."],
+                "prompt": "Nova máquina: − 6 e depois × 4. Saiu 92. Desfaça os passos e ache a entrada.",
+                "hints": [
+                  "Desfaça do fim para o começo e confira rodando a máquina para a frente."
+                ],
                 "config": {
                   "mechanic": "aula_inv_maquina",
                   "momento": 2,
                   "passos": [
                     {
-                      "op": "mais",
-                      "n": 3
+                      "op": "menos",
+                      "n": 6
                     },
                     {
                       "op": "vezes",
-                      "n": 3
+                      "n": 4
                     }
                   ],
-                  "saida": 33,
+                  "saida": 92,
                   "lacunas": [2],
                   "plano": ["Desfazer o último", "Desfazer o primeiro", "A entrada"],
                   "tema": "#8a5a00",
                   "previsao": {
-                    "pergunta": "Nova máquina: + 3 e depois × 3. Saiu 33. O primeiro a desfazer muda?",
-                    "opcoes": ["Muda: agora é o × 3", "Não: ainda é a soma"]
+                    "pergunta": "Nova máquina: − 6 e depois × 4. Saiu 92. A entrada passa de 25?",
+                    "opcoes": ["Passa", "Não passa"]
                   },
                   "fronteira": {
-                    "afirmacao": "Toda máquina de + e × pode ser desfeita a partir da saída.",
-                    "casos": ["+ 3, × 3: saída 33", "× 0, + 5: saída 5", "× 3, + 3: saída 33"],
-                    "pergunta": "Quando dá para desfazer e achar uma só entrada?",
+                    "afirmacao": "Toda saída inteira da máquina − 6, × 4 vem de uma entrada inteira.",
+                    "casos": ["Saída 92", "Saída 90", "Saída 7,5"],
+                    "pergunta": "Para qual saída inteira existe uma entrada inteira?",
                     "condicoes": [
-                      "Quando a saída é um número inteiro.",
-                      "Quando nenhum passo multiplica por 0.",
-                      "Quando a máquina tem só 2 passos."
+                      "Quando a saída é par.",
+                      "Quando a saída é múltiplo de 4.",
+                      "Quando a saída passa de 24."
                     ]
                   }
                 },
@@ -166,46 +182,42 @@
                   "mechanic": "aula_inv_maquina",
                   "registro": [
                     {
-                      "certo": 8,
+                      "certo": 29,
                       "erros": [
                         {
-                          "valor": 10,
-                          "fala": "Confira: (10 + 3) × 3 = 39. O último passo foi × 3."
+                          "valor": 23,
+                          "fala": "23 é o meio do caminho: falta desfazer o − 6."
                         },
                         {
-                          "valor": 11,
-                          "fala": "11 é o meio do caminho: falta desfazer o + 3."
+                          "valor": 17,
+                          "fala": "Desfazer o − 6 é somar 6, não tirar."
                         },
                         {
-                          "valor": 30,
-                          "fala": "33 − 3 desfaz o + 3 primeiro. O último passo foi × 3."
+                          "valor": 98,
+                          "fala": "92 + 6 desfaz o − 6 primeiro. O último passo foi × 4."
                         },
                         {
-                          "valor": 14,
-                          "fala": "Desfazer o + 3 é tirar 3, não somar."
-                        },
-                        {
-                          "valor": 36,
-                          "fala": "Desfazer o + 3 é tirar 3, não somar."
+                          "valor": 86,
+                          "fala": "92 − 6 desfaz na ordem da máquina. O último passo foi × 4."
                         }
                       ],
-                      "outro": "Desfaça os dois passos: primeiro o × 3, depois o + 3."
+                      "outro": "Desfaça os dois passos, do fim para o começo, e confira."
                     }
                   ],
-                  "explanation": "Isso! 33 ÷ 3 = 11 e 11 − 3 = 8. A entrada era 8.",
+                  "explanation": "Isso! 92 ÷ 4 = 23 e 23 + 6 = 29. A entrada era 29: 92 é múltiplo de 4, e por isso a volta dá um inteiro.",
                   "previsao": 0,
                   "fronteira": {
                     "caso": 1,
                     "falasCasos": [
-                      "33 ÷ 3 = 11 e 11 − 3 = 8: volta certinho. Este caso só confirma.",
-                      "× 0 apaga a entrada: 1, 2 ou 9 saem 5. Não há como voltar. A afirmação cai!",
-                      "33 − 3 = 30 e 30 ÷ 3 = 10: volta também. Só confirma."
+                      "92 ÷ 4 = 23 e 23 + 6 = 29: entrada inteira. Este caso só confirma.",
+                      "90 ÷ 4 = 22,5, e 22,5 + 6 = 28,5: nenhuma entrada inteira dá 90. A afirmação cai!",
+                      "7,5 nem é inteira: a afirmação não fala dela. Nem testa."
                     ],
                     "certa": 1,
                     "falas": [
-                      "Na máquina × 0, + 5 a saída 5 é inteira, e a entrada não volta.",
-                      "Isso! 33 ÷ 3 = 11 e 11 − 3 = 8. A entrada era 8.",
-                      "× 0, + 5 tem só 2 passos e mesmo assim não volta."
+                      "90 é par, e 90 ÷ 4 = 22,5: a entrada seria 28,5.",
+                      "Isso! 92 ÷ 4 = 23 e 23 + 6 = 29. A entrada era 29: 92 é múltiplo de 4, e por isso a volta dá um inteiro.",
+                      "90 passa de 24, e mesmo assim a entrada seria 28,5."
                     ]
                   }
                 }
@@ -219,8 +231,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Seguir, desfazer e explicar um procedimento",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "A pontuação do jogo do Dedé",
+      "objective": "Desfazer um procedimento de dois passos do último para o primeiro com as operações inversas, escrever o procedimento como função e a volta como a inversa na ordem contrária, conferir rodando para a frente e reconhecer quando a ordem dos passos importa e quando a volta não dá uma entrada inteira.",
       "intent": "explanation",
       "blockKeys": ["video-32-ideia"],
       "workspaceKey": null,
@@ -233,8 +245,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Tentar entradas ou desfazer",
+      "objective": "Desfazer um procedimento de dois passos do último para o primeiro com as operações inversas, escrever o procedimento como função e a volta como a inversa na ordem contrária, conferir rodando para a frente e reconhecer quando a ordem dos passos importa e quando a volta não dá uma entrada inteira.",
       "intent": "explanation",
       "blockKeys": ["video-32-aplicar"],
       "workspaceKey": null,
@@ -248,7 +260,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Desfazer um procedimento de dois passos do último para o primeiro com as operações inversas, escrever o procedimento como função e a volta como a inversa na ordem contrária, conferir rodando para a frente e reconhecer quando a ordem dos passos importa e quando a volta não dá uma entrada inteira.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

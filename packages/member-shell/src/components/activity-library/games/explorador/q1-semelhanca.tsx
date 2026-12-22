@@ -41,6 +41,8 @@ type Geo = Readonly<{
   maior: readonly [Ponto, Ponto, Ponto]
   rotMenor: Ponto
   rotMaior: Ponto
+  /** A cópia da pilha (largura e altura do canto de ângulo reto do maior); sem ela, 102 × 136. */
+  copia?: Ponto
 }>
 /**
  * Os vértices (coordenadas do quadro): o lado `i` vai do vértice `i` ao `i + 1`, e o lado `i` do
@@ -77,11 +79,43 @@ const GEO: Readonly<Record<ArqSemelhancaFigura, Geo>> = {
     rotMenor: [48, 188],
     rotMaior: [376, 88],
   },
+  // 5-12-13 (11 px por unidade); o maior 10-24-26 com o lado 24 em pé. A cópia é o canto de baixo
+  // à direita do maior: 55 × 132 (Visionário 15).
+  'retangulo-5-12-13': {
+    menor: [
+      [86, 303],
+      [86, 358],
+      [218, 358],
+    ],
+    maior: [
+      [506, 458],
+      [616, 458],
+      [616, 194],
+    ],
+    rotMenor: [68, 251],
+    rotMaior: [430, 136],
+    copia: [55, 132],
+  },
+  // 13-14-15 (10 px por unidade), base 14 deitada e altura 12; o maior 26-28-30 com a base em pé
+  // (Visionário 15, só o momento 2: sem cópia).
+  'escaleno-13-14-15': {
+    menor: [
+      [110, 238],
+      [60, 358],
+      [200, 358],
+    ],
+    maior: [
+      [376, 368],
+      [616, 468],
+      [616, 188],
+    ],
+    rotMenor: [48, 188],
+    rotMaior: [376, 130],
+  },
 }
 const MARCA = ['|', '||', '|||']
 // A cópia do menor na pilha (a forma do canto de ângulo reto do maior) e a coluna do registro.
-const PW = 102
-const PH = 136
+const COPIA: Ponto = [102, 136]
 const PILHA: Ponto = [246, 388]
 const RX = 700
 
@@ -151,6 +185,7 @@ export function ArqSemelhancaGame({
   const menor: readonly number[] = figura.menor
   const maior: readonly number[] = figura.maior
   const geo = GEO[config.figura]
+  const [PW, PH] = geo.copia ?? COPIA
   const tiles = espacos(geo.maior)
   const etqMenor = etiquetas(geo.menor)
   const etqMaior = etiquetas(geo.maior)

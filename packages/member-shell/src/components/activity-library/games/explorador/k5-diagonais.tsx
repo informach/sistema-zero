@@ -21,12 +21,13 @@ import type { ExploradorGameProps } from './tipos'
 
 /**
  * Aula 25 · Triângulos dentro do polígono (protótipo `C25-Diagonais`, nova). Um polígono de
- * `lados` lados (5 a 14) com o canto de cima escolhido (amarelo). Tocar noutro canto traça a
+ * `lados` lados (5 a 16) com o canto de cima escolhido (amarelo). Tocar noutro canto traça a
  * diagonal; o vizinho (um lado) fica vermelho e a repetida a tela recusa. Com as `lados − 3`
  * diagonais, os triângulos se pintam (numerados só com 2 lacunas). Registro com 2 lacunas:
  * “triângulos: ☐” e “t × 180 = ☐☐☐☐°”; com 1, “soma dos ângulos: ☐☐☐☐°”. Com 13 e 14 lados (o
  * Arquiteto), os cantos ficam a uns 90 px um do outro (os botões têm 60) e o número de cada
- * triângulo diminui para não encostar no vizinho.
+ * triângulo diminui para não encostar no vizinho. Com 15 e 16 lados (o Visionário), a uns 80 px, e o
+ * número diminui mais.
  */
 
 const CX = 300
@@ -119,8 +120,9 @@ export function DiagonaisGame({
   }
 
   const pisca = marks.has('triangulos')
-  // O número de cada triângulo: de 13 lados em diante os centros ficam a ~31 px, menos que 36.
-  const nTam = n > 12 ? 28 : 36
+  // O número de cada triângulo: de 13 lados em diante os centros ficam a ~31 px, menos que 36; com
+  // 15 e 16 lados (o Visionário), a ~27 px, e o número diminui de novo.
+  const nTam = n > 14 ? 24 : n > 12 ? 28 : 36
   const triangulos = pronto
     ? Array.from({ length: tri }, (_, k) => {
         const a = P[0] ?? { x: 0, y: 0 }
@@ -205,7 +207,7 @@ export function DiagonaisGame({
                 borderRadius: '50%',
                 background: '#fff',
                 boxShadow: `0 0 0 2px ${tema.deep}`,
-                fontSize: n > 12 ? 18 : 22,
+                fontSize: n > 14 ? 16 : n > 12 ? 18 : 22,
                 lineHeight: 1,
                 color: tema.deep,
                 zIndex: 4,

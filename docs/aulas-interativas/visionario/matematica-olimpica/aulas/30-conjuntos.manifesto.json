@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-30-ideia",
-      "plannedVideo": "Título: Conjuntos que se sobrepõem\n\nFala integral e direção visual no roteiro 30-conjuntos.roteiro.md, Parte 1."
+      "plannedVideo": "Título: A lista que não fechava com a soma\n\nFala integral e direção visual no roteiro 30-conjuntos.roteiro.md, Parte 1."
     },
     {
       "key": "video-30-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 30-conjuntos.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Dois jeitos de contar o simulado\n\nFala integral e direção visual no roteiro 30-conjuntos.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,37 +26,39 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: some e retire a interseção: 13 mais 11 menos 3 é igual a 21.",
+              "rever": "No vídeo: quem está nos dois grupos aparece no total de A e no total de B, por isso sai uma vez.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "13 usam A, 11 usam B e 3 usam os dois. Onde ficam os 3? Toque na região.",
-                "hints": ["Quem usa os dois fica dentro dos dois aros: no meio."],
+                "prompt": "47 usam A, 39 usam B e 14 usam os dois. Onde ficam os 14? Toque na região.",
+                "hints": [
+                  "Quem usa os dois é de A e também de B. Que região é das duas ao mesmo tempo?"
+                ],
                 "config": {
                   "mechanic": "aula_con_aros",
                   "momento": 1,
-                  "a": 13,
-                  "b": 11,
-                  "ab": 3,
-                  "lacunas": [2, 1, 2],
+                  "a": 47,
+                  "b": 39,
+                  "ab": 14,
+                  "lacunas": [2, 2, 2],
                   "plano": ["Os dois juntos", "Só A e só B", "Todos"],
                   "tema": "#8a5a00",
                   "previsao": {
-                    "pergunta": "Quem usa pelo menos um: dá 13 + 11 = 24?",
-                    "opcoes": ["Dá 24", "Dá menos"]
+                    "pergunta": "Quem usa pelo menos um: o total é 47 + 39?",
+                    "opcoes": ["É 47 + 39", "É menos"]
                   },
                   "fronteira": {
-                    "afirmacao": "Para contar quem usa pelo menos um, sempre se tira o meio.",
+                    "afirmacao": "Quem não usa nenhum é sempre a turma menos os de A menos os de B.",
                     "casos": [
-                      "A 13, B 11, os dois 3",
-                      "só A 10, só B 8, os dois 3",
-                      "A 13, B 11, os dois 0"
+                      "Turma 90; A 47, B 39, os dois 14",
+                      "Turma 90; A 47, B 39, os dois 0",
+                      "A 47, B 39, os dois 14; turma ?"
                     ],
-                    "pergunta": "Quando é preciso tirar o meio?",
+                    "pergunta": "Quando turma − A − B dá quem não usa nenhum?",
                     "condicoes": [
-                      "Quando há gente nos dois aros.",
-                      "Quando os dados são os totais de A e de B.",
-                      "Quando o total passa de 20."
+                      "Quando a turma tem mais de 86.",
+                      "Quando ninguém usa os dois: A ∩ B vazio.",
+                      "Quando A tem mais gente que B."
                     ]
                   }
                 },
@@ -64,54 +66,58 @@
                   "mechanic": "aula_con_aros",
                   "registro": [
                     {
-                      "certo": 10,
+                      "certo": 33,
                       "erros": [
                         {
-                          "valor": 13,
-                          "fala": "13 conta também os 3 do meio. Só A é sem eles."
+                          "valor": 47,
+                          "fala": "47 conta também os 14 do meio. Só A é sem eles."
                         }
                       ],
-                      "outro": "Confira: 13 usam A; tire os 3 que estão no meio."
+                      "outro": "Confira: 47 usam A; tire os 14 que estão no meio."
                     },
                     {
-                      "certo": 8,
+                      "certo": 25,
                       "erros": [
                         {
-                          "valor": 11,
-                          "fala": "11 conta também os 3 do meio. Só B é sem eles."
+                          "valor": 39,
+                          "fala": "39 conta também os 14 do meio. Só B é sem eles."
                         }
                       ],
-                      "outro": "Confira: 11 usam B; tire os 3 que estão no meio."
+                      "outro": "Confira: 39 usam B; tire os 14 que estão no meio."
                     },
                     {
-                      "certo": 21,
+                      "certo": 72,
                       "erros": [
                         {
-                          "valor": 24,
-                          "fala": "Os 3 do meio foram contados duas vezes."
+                          "valor": 86,
+                          "fala": "Os 14 do meio foram contados duas vezes."
                         },
                         {
-                          "valor": 18,
-                          "fala": "Faltou o meio: os 3 que usam os dois."
+                          "valor": 58,
+                          "fala": "Faltou o meio: os 14 que usam os dois."
+                        },
+                        {
+                          "valor": 44,
+                          "fala": "Tirou o meio duas vezes: o meio conta uma vez."
                         }
                       ],
-                      "outro": "Some as três regiões: 10, 3 e 8."
+                      "outro": "Some as três regiões: 33, 14 e 25."
                     }
                   ],
-                  "explanation": "Isso! 10 + 3 + 8 = 21. Os 3 do meio contam uma vez só.",
+                  "explanation": "Isso! 33 + 14 + 25 = 72 usam pelo menos um. Com gente nos dois, nenhum = turma − 72: turma − A − B só vale com o meio vazio.",
                   "previsao": 1,
                   "fronteira": {
-                    "caso": 1,
+                    "caso": 0,
                     "falasCasos": [
-                      "13 + 11 − 3 = 21: tirar o meio acerta. Este caso só confirma.",
-                      "Já são grupos sem o meio: 10 + 3 + 8 = 21. Tirar 3 daria 18. A afirmação cai!",
-                      "Sem ninguém no meio, tirar 0 não muda nada: nem testa a afirmação."
+                      "90 − 47 − 39 = 4, mas pelo menos um são 72: nenhum são 90 − 72 = 18. A afirmação cai!",
+                      "Sem ninguém nos dois, pelo menos um são 86, e 90 − 86 = 4: a conta acerta. Só confirma.",
+                      "Sem o tamanho da turma não há conta para fazer: nem testa a afirmação."
                     ],
                     "certa": 1,
                     "falas": [
-                      "Em só A 10, só B 8, há 3 nos dois, e tirar o meio dá 18, não 21.",
-                      "Isso! 10 + 3 + 8 = 21. Os 3 do meio contam uma vez só.",
-                      "Em só A 10, só B 8, o total é 21, e tirar o meio erra: dá 18."
+                      "A turma de 90 passa de 86, e a conta deu 4 em vez de 18.",
+                      "Isso! 33 + 14 + 25 = 72 usam pelo menos um. Com gente nos dois, nenhum = turma − 72: turma − A − B só vale com o meio vazio.",
+                      "A tem 47 e B, 39, e mesmo assim a conta deu 4 em vez de 18."
                     ]
                   }
                 }
@@ -120,37 +126,37 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: o desenho precisa distinguir só A, ambos, só B e nenhum.",
+              "rever": "No vídeo: a fórmula pede os totais de cada grupo, com o meio dentro.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora: 15 usam A, 12 usam B e 5 usam os dois. Quantos usam pelo menos um?",
-                "hints": ["Ponha o 5 no meio. Depois pense em só A e só B."],
+                "prompt": "Agora: 85 usam A, 72 usam B e 38 usam os dois. Quantos usam pelo menos um?",
+                "hints": ["Comece pela região de quem usa os dois. Depois pense em só A e só B."],
                 "config": {
                   "mechanic": "aula_con_aros",
                   "momento": 2,
-                  "a": 15,
-                  "b": 12,
-                  "ab": 5,
-                  "lacunas": [2],
+                  "a": 85,
+                  "b": 72,
+                  "ab": 38,
+                  "lacunas": [3],
                   "plano": ["Os dois juntos", "Só A e só B", "Todos"],
                   "tema": "#8a5a00",
                   "previsao": {
-                    "pergunta": "Agora 15, 12 e 5 nos dois. O total passa de 27?",
+                    "pergunta": "Agora 85, 72 e 38 nos dois. O total passa de 120?",
                     "opcoes": ["Passa", "Não passa"]
                   },
                   "fronteira": {
-                    "afirmacao": "Quem usa pelo menos um é sempre mais que o maior grupo.",
+                    "afirmacao": "Quando o meio aumenta, o total de quem usa pelo menos um aumenta.",
                     "casos": [
-                      "A 15, B 12, os dois 5",
-                      "A 15, B 12, os dois 0",
-                      "A 15, B 5, os dois 5"
+                      "A 85 e B 72; o meio vai de 38 a 41",
+                      "A vai a 95, B 72; o meio vai de 38 a 41",
+                      "A 85 e B 72; o meio fica em 38"
                     ],
-                    "pergunta": "Quando o total passa mesmo do maior grupo?",
+                    "pergunta": "Quando um meio maior vem com um total maior?",
                     "condicoes": [
-                      "Quando o menor tem gente fora do maior.",
-                      "Quando o meio é menor que o grupo A.",
-                      "Quando o grupo A tem mais de 10."
+                      "Quando o meio passa de 40.",
+                      "Quando A é maior que B.",
+                      "Quando A e B, juntos, crescem mais que o meio."
                     ]
                   }
                 },
@@ -158,34 +164,38 @@
                   "mechanic": "aula_con_aros",
                   "registro": [
                     {
-                      "certo": 22,
+                      "certo": 119,
                       "erros": [
                         {
-                          "valor": 27,
-                          "fala": "Os 5 do meio foram contados duas vezes."
+                          "valor": 157,
+                          "fala": "Os 38 do meio foram contados duas vezes."
                         },
                         {
-                          "valor": 17,
-                          "fala": "Tirou o meio duas vezes."
+                          "valor": 81,
+                          "fala": "O meio saiu duas vezes, ou ficou de fora: os 38 contam uma vez."
+                        },
+                        {
+                          "valor": 195,
+                          "fala": "Somar o meio de novo piora: os 38 já estão no 85 e no 72."
                         }
                       ],
                       "outro": "Conte cada região uma vez: só A, o meio e só B."
                     }
                   ],
-                  "explanation": "Isso! 10 + 5 + 7 = 22. O meio conta uma vez só.",
+                  "explanation": "Isso! 47 + 38 + 34 = 119: o meio conta uma vez. Pelo menos um = A + B − meio, então só cresce quando A e B, juntos, crescem mais que o meio.",
                   "previsao": 1,
                   "fronteira": {
-                    "caso": 2,
+                    "caso": 0,
                     "falasCasos": [
-                      "15 + 12 − 5 = 22, mais que 15. Este caso só confirma.",
-                      "Sem meio, 15 + 12 = 27, mais que 15. Também só confirma.",
-                      "15 + 5 − 5 = 15: os 5 de B estão todos em A. Não passa de 15. A afirmação cai!"
+                      "85 + 72 − 38 = 119 e 85 + 72 − 41 = 116: o meio cresceu e o total caiu. A afirmação cai!",
+                      "95 + 72 − 41 = 126, mais que 119: aqui o total cresceu. Só confirma.",
+                      "O meio não mudou: nem testa a afirmação."
                     ],
-                    "certa": 0,
+                    "certa": 2,
                     "falas": [
-                      "Isso! 10 + 5 + 7 = 22. O meio conta uma vez só.",
-                      "5 é menor que 15, e o total fica 15: B está todo dentro de A.",
-                      "A tem 15, e o total fica 15: os 5 de B estão dentro de A."
+                      "O meio foi a 41, e o total caiu de 119 para 116.",
+                      "A tem 85 e B, 72, e o total caiu quando o meio subiu.",
+                      "Isso! 47 + 38 + 34 = 119: o meio conta uma vez. Pelo menos um = A + B − meio, então só cresce quando A e B, juntos, crescem mais que o meio."
                     ]
                   }
                 }
@@ -199,8 +209,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Conjuntos que se sobrepõem",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "A lista que não fechava com a soma",
+      "objective": "Separar dois grupos que se sobrepõem em só A, os dois e só B, escrever n de A união B como n de A mais n de B menos n de A interseção B, justificar por que o meio sai uma vez e reconhecer quando a fórmula não se aplica: dados já exclusivos e um grupo dentro do outro.",
       "intent": "explanation",
       "blockKeys": ["video-30-ideia"],
       "workspaceKey": null,
@@ -213,8 +223,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Dois jeitos de contar o simulado",
+      "objective": "Separar dois grupos que se sobrepõem em só A, os dois e só B, escrever n de A união B como n de A mais n de B menos n de A interseção B, justificar por que o meio sai uma vez e reconhecer quando a fórmula não se aplica: dados já exclusivos e um grupo dentro do outro.",
       "intent": "explanation",
       "blockKeys": ["video-30-aplicar"],
       "workspaceKey": null,
@@ -228,7 +238,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Separar dois grupos que se sobrepõem em só A, os dois e só B, escrever n de A união B como n de A mais n de B menos n de A interseção B, justificar por que o meio sai uma vez e reconhecer quando a fórmula não se aplica: dados já exclusivos e um grupo dentro do outro.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

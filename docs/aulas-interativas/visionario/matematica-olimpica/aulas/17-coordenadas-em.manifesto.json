@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-17-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 17-coordenadas-em.roteiro.md, Parte 1."
+      "plannedVideo": "Título: A corrida em linha reta\n\nFala integral e direção visual no roteiro 17-coordenadas-em.roteiro.md, Parte 1."
     },
     {
       "key": "video-17-ideia-1",
-      "plannedVideo": "Título: Distâncias e pontos médios\n\nFala integral e direção visual no roteiro 17-coordenadas-em.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-17-ideia-2",
-      "plannedVideo": "Título: Retas no plano\n\nFala integral e direção visual no roteiro 17-coordenadas-em.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-17-ideia-3",
-      "plannedVideo": "Título: Interseções e sistemas\n\nFala integral e direção visual no roteiro 17-coordenadas-em.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-17-ideia-4",
-      "plannedVideo": "Título: Áreas e circunferências\n\nFala integral e direção visual no roteiro 17-coordenadas-em.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-17-ideia-5",
-      "plannedVideo": "Título: Coordenadas para resolver\n\nFala integral e direção visual no roteiro 17-coordenadas-em.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Recalcular ou usar a razão\n\nFala integral e direção visual no roteiro 17-coordenadas-em.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,40 +26,40 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: A = (0, 0) e B = (12, 16). 144 + 256 = 400, e 20 × 20 = 400: AB = 20.",
+              "rever": "No vídeo: a distância de A até B é a raiz de delta x ao quadrado mais delta y ao quadrado.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "A está em (0, 0). Leve o ponto até B = (12, 16). Cada quadrado vale 4.",
-                "hints": ["Primeiro x: para a direita até 12. Depois y: para cima até 16."],
+                "prompt": "A está em (0, 0). Leve o ponto até B = (36, 27). Cada quadrado vale 9.",
+                "hints": ["Primeiro x: para a direita até 36. Depois y: para cima até 27."],
                 "config": {
                   "mechanic": "aula_inv_malha",
                   "momento": 1,
-                  "unidade": 4,
-                  "alvo": [3, 4],
+                  "unidade": 9,
+                  "alvo": [4, 3],
                   "lacunas": [
                     {
-                      "caixas": 3,
-                      "max": 3
+                      "caixas": 4,
+                      "max": 4
                     },
                     {
                       "caixas": 2,
-                      "max": 3
+                      "max": 4
                     }
                   ],
                   "plano": ["Andar até B", "Os dois lados", "A reta AB"],
                   "tema": "#b5470a",
                   "previsao": {
-                    "pergunta": "A reta AB é menor que 12 + 16?",
-                    "opcoes": ["Menor", "Igual", "Maior"]
+                    "pergunta": "A reta AB fica mais perto de 36 + 27 = 63 ou de 36, o maior lado?",
+                    "opcoes": ["Mais perto de 63", "Mais perto de 36"]
                   },
                   "fronteira": {
-                    "afirmacao": "A reta AB é sempre mais curta que o caminho pela malha.",
-                    "casos": ["B = (12, 16)", "B = (12, 0)", "B = (−12, 16)"],
-                    "pergunta": "Quando a reta é mais curta de verdade?",
+                    "afirmacao": "Com B fora de A, a reta AB é sempre maior que o maior dos dois lados.",
+                    "casos": ["B = (0, 0)", "B = (36, 0)", "B = (27, 36)"],
+                    "pergunta": "Quando a reta é maior que os dois lados de verdade?",
                     "condicoes": [
-                      "Quando B está longe de A.",
-                      "Quando x e y de B são números pares.",
+                      "Quando x é maior que y.",
+                      "Quando AB é um número inteiro.",
                       "Quando x e y de B são, os dois, diferentes de 0."
                     ]
                   }
@@ -84,33 +68,37 @@
                   "mechanic": "aula_inv_malha",
                   "registro": [
                     {
-                      "certo": 400,
+                      "certo": 2025,
                       "erros": [
                         {
-                          "valor": 28,
-                          "fala": "12 + 16 soma os lados. Aqui some os quadrados: 144 + 256."
+                          "valor": 63,
+                          "fala": "36 + 27 soma os lados. Aqui some os quadrados dos lados."
                         },
                         {
-                          "valor": 144,
+                          "valor": 1296,
                           "fala": "Esse é um quadrado só. Some os dois."
                         },
                         {
-                          "valor": 256,
+                          "valor": 729,
                           "fala": "Esse é um quadrado só. Some os dois."
                         }
                       ],
-                      "outro": "Some os números dos dois quadrados: 144 e 256."
+                      "outro": "Some os números dos dois quadrados."
                     },
                     {
-                      "certo": 20,
+                      "certo": 45,
                       "erros": [
                         {
-                          "valor": 28,
-                          "fala": "Pela malha são 28. AB é a reta, mais curta."
+                          "valor": 63,
+                          "fala": "Pela malha são 63. AB é a reta, mais curta."
                         },
                         {
-                          "valor": 400,
-                          "fala": "400 é AB vezes AB."
+                          "valor": 2025,
+                          "fala": "2025 é AB vezes AB."
+                        },
+                        {
+                          "valor": 36,
+                          "fala": "36 é só o lado de baixo. AB é a reta, mais longa que cada lado."
                         }
                       ]
                     }
@@ -118,7 +106,7 @@
                   "realce": [
                     {
                       "lacuna": 0,
-                      "valor": 28,
+                      "valor": 63,
                       "marca": "malha"
                     },
                     {
@@ -127,7 +115,7 @@
                     },
                     {
                       "lacuna": 1,
-                      "valor": 28,
+                      "valor": 63,
                       "marca": "malha"
                     },
                     {
@@ -135,20 +123,20 @@
                       "marca": "quad"
                     }
                   ],
-                  "explanation": "Isso! AB = 20. A reta é mais curta que os 28 pela malha.",
-                  "previsao": 0,
+                  "explanation": "Isso! AB = 45. A reta é mais curta que os 63 pela malha.",
+                  "previsao": 1,
                   "fronteira": {
                     "caso": 1,
                     "falasCasos": [
-                      "AB = 20 e o caminho é 12 + 16 = 28. Este caso só confirma.",
-                      "AB = 12 e o caminho é 12 + 0 = 12: empatou. A afirmação cai!",
-                      "Os lados ainda medem 12 e 16: AB = 20, menos que 28. Só confirma."
+                      "B = A: a afirmação fala de B fora de A. Nem testa.",
+                      "AB = 36, igual ao maior lado: empatou. A afirmação cai!",
+                      "Os lados medem 27 e 36: AB = 45, mais que 36. Só confirma."
                     ],
                     "certa": 2,
                     "falas": [
-                      "(12, 0) está a 12 de A, e a reta empata com o caminho.",
-                      "12 e 0 são pares, e em (12, 0) a reta empata com o caminho.",
-                      "Isso! AB = 20. A reta é mais curta que os 28 pela malha."
+                      "(36, 0) tem x maior que y, e AB = 36 empata.",
+                      "Em (36, 0), AB = 36 é inteiro e empata.",
+                      "Isso! AB = 45. A reta é mais curta que os 63 pela malha."
                     ]
                   }
                 }
@@ -157,17 +145,19 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: de (1, 2) a (7, 10), os lados são 6 e 8: √(36 + 64) = 10.",
+              "rever": "No vídeo: se as duas coordenadas são multiplicadas pela mesma razão, a distância também é.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora cada quadrado vale 8. Leve o ponto até B = (24, 32) e ache AB.",
-                "hints": ["Cada quadrado vale 8. O triângulo é o de antes, ampliado."],
+                "prompt": "Agora cada quadrado vale 12. Leve o ponto até B = (48, 36) e ache AB.",
+                "hints": [
+                  "Compare com o triângulo de antes: os dois lados cresceram na mesma razão."
+                ],
                 "config": {
                   "mechanic": "aula_inv_malha",
                   "momento": 2,
-                  "unidade": 8,
-                  "alvo": [3, 4],
+                  "unidade": 12,
+                  "alvo": [4, 3],
                   "lacunas": [
                     {
                       "caixas": 2,
@@ -177,17 +167,17 @@
                   "plano": ["Andar até B", "A reta AB"],
                   "tema": "#b5470a",
                   "previsao": {
-                    "pergunta": "Os dois lados dobraram (24 e 32). E a distância?",
-                    "opcoes": ["Dobra", "Quadruplica", "Fica igual"]
+                    "pergunta": "Cada quadrado passou de 9 para 12. A distância AB muda em que razão?",
+                    "opcoes": ["12 ÷ 9, como os lados", "(12 ÷ 9)², como as áreas", "Fica igual"]
                   },
                   "fronteira": {
-                    "afirmacao": "Se AB = 40, então B tem de ser (24, 32).",
-                    "casos": ["B = (32, 24)", "B = (24, 32)", "B = (12, 16)"],
-                    "pergunta": "Que dado a mais garante que B é (24, 32)?",
+                    "afirmacao": "Se AB = 60, então B tem de ser (48, 36).",
+                    "casos": ["B = (48, 36)", "B = (36, 48)", "B = (36, 27)"],
+                    "pergunta": "Que dado a mais garante que B é (48, 36)?",
                     "condicoes": [
+                      "AB é um número inteiro.",
                       "B tem x e y positivos.",
-                      "B tem x = 24 e y positivo.",
-                      "AB é um número inteiro."
+                      "B tem x = 48 e y positivo."
                     ]
                   }
                 },
@@ -195,15 +185,27 @@
                   "mechanic": "aula_inv_malha",
                   "registro": [
                     {
-                      "certo": 40,
+                      "certo": 60,
                       "erros": [
                         {
-                          "valor": 56,
-                          "fala": "Pela malha são 56. AB é a reta."
+                          "valor": 84,
+                          "fala": "Pela malha são 84. AB é a reta."
                         },
                         {
-                          "valor": 1600,
-                          "fala": "1600 é AB vezes AB."
+                          "valor": 3600,
+                          "fala": "3600 é AB vezes AB."
+                        },
+                        {
+                          "valor": 80,
+                          "fala": "80 = 45 × 16 ÷ 9 usa o fator da área. AB é um comprimento, como os lados."
+                        },
+                        {
+                          "valor": 45,
+                          "fala": "45 é a AB de antes. Os lados agora são maiores."
+                        },
+                        {
+                          "valor": 48,
+                          "fala": "48 é só o lado de baixo. AB é a reta de A até B."
                         }
                       ]
                     }
@@ -211,7 +213,7 @@
                   "realce": [
                     {
                       "lacuna": 0,
-                      "valor": 56,
+                      "valor": 84,
                       "marca": "malha"
                     },
                     {
@@ -219,20 +221,20 @@
                       "marca": "quad"
                     }
                   ],
-                  "explanation": "AB = 40: o triângulo dobrou, e a distância também dobrou.",
+                  "explanation": "AB = 60: os lados cresceram na razão 12 ÷ 9, e a distância também, de 45 para 60.",
                   "previsao": 0,
                   "fronteira": {
-                    "caso": 0,
+                    "caso": 1,
                     "falasCasos": [
-                      "32 × 32 + 24 × 24 = 1024 + 576 = 1600 = 40 × 40. A afirmação cai!",
-                      "É o B do brinquedo: AB = 40. Este caso só confirma.",
-                      "Aqui AB = 20, e não 40: este caso nem testa a afirmação."
+                      "É o B do brinquedo: AB = 60. Este caso só confirma.",
+                      "36 × 36 + 48 × 48 = 1296 + 2304 = 3600 = 60 × 60. A afirmação cai!",
+                      "Aqui AB = 45, e não 60: este caso nem testa a afirmação."
                     ],
-                    "certa": 1,
+                    "certa": 2,
                     "falas": [
-                      "(32, 24) tem x e y positivos e também dá AB = 40.",
-                      "AB = 40: o triângulo dobrou, e a distância também dobrou.",
-                      "40 é inteiro, e (32, 24) também dá AB = 40."
+                      "60 é inteiro, e (36, 48) também dá AB = 60.",
+                      "(36, 48) tem x e y positivos e também dá AB = 60.",
+                      "AB = 60: os lados cresceram na razão 12 ÷ 9, e a distância também, de 45 para 60."
                     ]
                   }
                 }
@@ -244,14 +246,14 @@
     },
     {
       "key": "video-17-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 17-coordenadas-em.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Prova ou contraexemplo: a caixa de som no meio\n\nFala integral e direção visual no roteiro 17-coordenadas-em.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar escolher coordenadas para revelar relações, conferindo condições e resultado.",
+      "title": "A corrida em linha reta",
+      "objective": "Localizar um ponto pelo par ordenado, calcular a distância entre dois pontos pela raiz da soma dos quadrados das diferenças das coordenadas, distinguir essa distância do caminho pela malha e prever, pela razão de ampliação k, a distância nova quando as duas coordenadas são multiplicadas por k, com o ponto de partida na origem.",
       "intent": "explanation",
       "blockKeys": ["video-17-ideia"],
       "workspaceKey": null,
@@ -264,8 +266,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Distâncias e pontos médios",
-      "objective": "Explicar e aplicar escolher coordenadas para revelar relações, conferindo condições e resultado.",
+      "title": "Recalcular ou usar a razão",
+      "objective": "Localizar um ponto pelo par ordenado, calcular a distância entre dois pontos pela raiz da soma dos quadrados das diferenças das coordenadas, distinguir essa distância do caminho pela malha e prever, pela razão de ampliação k, a distância nova quando as duas coordenadas são multiplicadas por k, com o ponto de partida na origem.",
       "intent": "explanation",
       "blockKeys": ["video-17-ideia-1"],
       "workspaceKey": null,
@@ -277,65 +279,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Retas no plano",
-      "objective": "Explicar e aplicar escolher coordenadas para revelar relações, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-17-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-17-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Interseções e sistemas",
-      "objective": "Explicar e aplicar escolher coordenadas para revelar relações, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-17-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-17-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Áreas e circunferências",
-      "objective": "Explicar e aplicar escolher coordenadas para revelar relações, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-17-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-17-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Coordenadas para resolver",
-      "objective": "Explicar e aplicar escolher coordenadas para revelar relações, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-17-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-17-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar escolher coordenadas para revelar relações, conferindo condições e resultado.",
+      "objective": "Localizar um ponto pelo par ordenado, calcular a distância entre dois pontos pela raiz da soma dos quadrados das diferenças das coordenadas, distinguir essa distância do caminho pela malha e prever, pela razão de ampliação k, a distância nova quando as duas coordenadas são multiplicadas por k, com o ponto de partida na origem.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -348,8 +294,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar escolher coordenadas para revelar relações, conferindo condições e resultado.",
+      "title": "Prova ou contraexemplo: a caixa de som no meio",
+      "objective": "Localizar um ponto pelo par ordenado, calcular a distância entre dois pontos pela raiz da soma dos quadrados das diferenças das coordenadas, distinguir essa distância do caminho pela malha e prever, pela razão de ampliação k, a distância nova quando as duas coordenadas são multiplicadas por k, com o ponto de partida na origem.",
       "intent": "explanation",
       "blockKeys": ["video-17-conferir"],
       "workspaceKey": null,
@@ -361,5 +307,11 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": [
+    "verificacao",
+    "video-17-ideia-2",
+    "video-17-ideia-3",
+    "video-17-ideia-4",
+    "video-17-ideia-5"
+  ]
 }

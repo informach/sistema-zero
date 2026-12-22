@@ -168,6 +168,11 @@ const casasConfig = z
     cartas: z.tuple([algarismo, algarismo, algarismo]).readonly(),
     /** O registro do momento 1: uma lacuna, o número lido. */
     lacunas: lacunas.optional(),
+    /**
+     * Momento 2 (o Visionário liga, revisão de 22/12/2026): o número que não é o maior, com a
+     * centena certa, não diz qual cartão vai na dezena; diz o que conferir. Ausente = como antes.
+     */
+    semAntecipar: z.literal(true).optional(),
     card: card.optional(),
     ...KIT_CONFIG,
   })
@@ -292,7 +297,9 @@ const casas = defineExplorador(
             ['treme', 'volta-0', 'volta-1', 'volta-2'],
           )
         return xnotYet(
-          `${valor} não é o maior. A dezena vale mais que a unidade: o ${certo[1]} rende mais nas dezenas.`,
+          config.semAntecipar
+            ? `${valor} não é o maior. A dezena vale mais que a unidade: compare os dois cartões que sobraram.`
+            : `${valor} não é o maior. A dezena vale mais que a unidade: o ${certo[1]} rende mais nas dezenas.`,
           summary,
           ['treme', 'volta-1', 'volta-2'],
         )

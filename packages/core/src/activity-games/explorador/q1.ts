@@ -475,14 +475,26 @@ const regras = defineExplorador(
 /**
  * As figuras de A15 (públicas): os lados do menor e os do maior (o lado `i` do maior corresponde
  * ao lado `i` do menor: o dobro), e a área do menor. A razão é sempre 2: 4 cópias cobrem o maior.
+ * O Arquiteto 15 (e o Realizador 36) usam o retângulo 3-4-5 e o isósceles 5-5-6; o Visionário 15
+ * (revisão de 22/12/2026), o retângulo 5-12-13 e o escaleno 13-14-15, com a área do maior de 3
+ * algarismos.
  */
 export const ARQ_SEMELHANCA_FIGURAS = {
   /** O triângulo retângulo 3-4-5 (área 6); o maior, 6-8-10, desenhado girado. */
   retangulo: { menor: [3, 4, 5], maior: [6, 8, 10], area: 6 },
   /** O isósceles 5-5-6 (base 6, altura 4: área 12); o maior, 10-10-12, deitado de lado. */
   isosceles: { menor: [6, 5, 5], maior: [12, 10, 10], area: 12 },
+  /** O triângulo retângulo 5-12-13 (área 30, e perímetro 30); o maior, 10-24-26, girado. */
+  'retangulo-5-12-13': { menor: [5, 12, 13], maior: [10, 24, 26], area: 30 },
+  /** O escaleno 13-14-15 (base 14, altura 12: área 84); o maior, 26-28-30, com a base em pé. */
+  'escaleno-13-14-15': { menor: [13, 14, 15], maior: [26, 28, 30], area: 84 },
 } as const
 export type ArqSemelhancaFigura = keyof typeof ARQ_SEMELHANCA_FIGURAS
+/** As figuras com ângulo reto: só elas cobrem o maior com a cópia da pilha (o momento 1). */
+export const ARQ_SEMELHANCA_RETOS: readonly ArqSemelhancaFigura[] = [
+  'retangulo',
+  'retangulo-5-12-13',
+]
 /** As cópias do menor que cobrem o maior (razão 2: 2 × 2). */
 export const ARQ_SEMELHANCA_COPIAS = 4
 
@@ -496,7 +508,7 @@ const semelhancaConfig = z
   .strictObject({
     mechanic: z.literal('aula_arq_semelhanca'),
     momento,
-    figura: z.enum(['retangulo', 'isosceles']),
+    figura: z.enum(['retangulo', 'isosceles', 'retangulo-5-12-13', 'escaleno-13-14-15']),
     card: z.never().optional(),
     ...KIT_CONFIG,
   })
@@ -516,7 +528,7 @@ const semelhancaPlay = z
 const semelhancaSolution = z
   .strictObject({
     mechanic: z.literal('aula_arq_semelhanca'),
-    areaMaior: xint(1, 99),
+    areaMaior: xint(1, 999),
     registro: kregistroSolucao,
     explanation: xexplanation,
     card: z.never().optional(),
@@ -525,9 +537,13 @@ const semelhancaSolution = z
   .readonly()
 type SemelhancaBase = Readonly<{ momento: 1 | 2; figura: ArqSemelhancaFigura }>
 
-/** Quantos algarismos cabem em cada lacuna. */
-export const arqSemelhancaMaximos = (config: Readonly<{ momento: 1 | 2 }>) =>
-  config.momento === 1 ? [1, 2] : [2]
+/** Quantos algarismos cabem em cada lacuna (a área do maior: os dela, 2 nas figuras de antes). */
+export const arqSemelhancaMaximos = (
+  config: Readonly<{ momento: 1 | 2; figura: ArqSemelhancaFigura }>,
+) => {
+  const area = String(ARQ_SEMELHANCA_COPIAS * ARQ_SEMELHANCA_FIGURAS[config.figura].area).length
+  return config.momento === 1 ? [1, area] : [area]
+}
 /** O lado `b` do maior corresponde ao lado `a` do menor (é o dobro dele). */
 export const arqSemelhancaCorresponde = (
   config: Readonly<{ figura: ArqSemelhancaFigura }>,
@@ -574,7 +590,7 @@ const semelhanca = defineExplorador(
       home: 'Desenhem um triângulo 3-4-5 e outro com os lados dobrados, 6-8-10. Liguem os lados correspondentes e cubram o maior com cópias do menor: cabem 4. A área do menor é 6; a do maior, 4 × 6 = 24.',
     },
     configIssue(config) {
-      if (config.momento === 1 && config.figura !== 'retangulo')
+      if (config.momento === 1 && !ARQ_SEMELHANCA_RETOS.includes(config.figura))
         return [['figura'], 'O momento 1 cobre o maior com cópias do triângulo retângulo.']
       return null
     },

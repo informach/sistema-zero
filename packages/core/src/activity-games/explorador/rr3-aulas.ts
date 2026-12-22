@@ -1,4 +1,4 @@
-import { AULAS_VISIONARIO } from '../aulas-visionario'
+import { AULAS_VISIONARIO_BASE } from '../aulas-visionario'
 import type { AulaFaiscaMomento, AulasFaiscaDoGrupo } from './aulas-tipos'
 import { type MudaRea, momentoDe, type PassoRea, realizador, temaRealizador } from './rr-comum'
 
@@ -25,8 +25,8 @@ const par = (
   [m1, m2]: readonly [PassoRea, PassoRea],
   [muda1, muda2]: readonly [MudaRea, MudaRea] = [{}, {}],
 ): readonly [AulaFaiscaMomento, AulaFaiscaMomento] => [
-  realizador(momentoDe(AULAS_VISIONARIO, aulaVisionario, 1), temaRealizador(aula), m1, muda1),
-  realizador(momentoDe(AULAS_VISIONARIO, aulaVisionario, 2), temaRealizador(aula), m2, muda2),
+  realizador(momentoDe(AULAS_VISIONARIO_BASE, aulaVisionario, 1), temaRealizador(aula), m1, muda1),
+  realizador(momentoDe(AULAS_VISIONARIO_BASE, aulaVisionario, 2), temaRealizador(aula), m2, muda2),
 ]
 
 export const RR3_AULAS: AulasFaiscaDoGrupo = {

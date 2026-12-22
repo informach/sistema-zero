@@ -804,8 +804,11 @@ const tabelaConfig = z
 const tabelaPlay = z
   .strictObject({
     mechanic: z.literal('aula_con_tabela'),
-    /** As casas feitas, na ordem (`linha × molduras + coluna`). */
-    casas: z.array(xint(0, 19)).max(20).refine(xunique).readonly(),
+    /**
+     * As casas feitas, na ordem (`linha × molduras + coluna`). Até a tabela maior que a config
+     * aceita, 5 × 6 (o Visionário 12 usa a 5 × 5; antes o teto era 20 casas e a 5 × 5 não jogava).
+     */
+    casas: z.array(xint(0, 29)).max(30).refine(xunique).readonly(),
     registro: kregistro,
     ...KIT_JOGADA,
   })

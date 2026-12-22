@@ -1,14 +1,14 @@
 # Aula 1 · Contar, comparar e transformar quantidades
 
-**Objetivo observável:** Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado.
+**Objetivo observável:** Formar o maior número de três algarismos com três cartões, escrevê-lo como cem vezes a centena mais dez vezes a dezena mais a unidade, provar pela diferença de uma troca que nenhuma troca o aumenta e prever quanto ele muda quando um cartão aumenta em um.
 
 **Pré-requisitos e apoio:** Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade. Conectar casos concretos, representações e provas. Trabalhar por marcos, com autonomia progressiva e revisão de premissas.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-01.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão Visionário (15 a 17 anos) do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; todo jovem ilustrado é um dos dois. O Zappy entra só nos clipes que o storyboard indica, como parceiro de teste ou contraponto, com uma frase curta na voz dele (a Helena grava o clipe inteiro com a frase, e a montagem troca pela tomada dele); ele nunca dá a resposta. Na página, ele acompanha o Faça você.
 
-**Evolução dos personagens:** usar Dedé e Debinha em transição ou versão adolescente adequada a esta faixa. Preservar a fisionomia reconhecível dos originais; amadurecer proporções, postura, expressão e figurino. Conferir lado a lado com as referências oficiais antes de aprovar a arte.
+**Pausas:** cada `[short pause]` depois de uma pergunta, de uma previsão, de um pedido de prova, de condição ou de contraexemplo é a vez de quem assiste. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -16,106 +16,57 @@
 
 **Modelo:** Ensinar uma relação nova por vez. Conectar caso, representação e prova; explicitar domínio, hipóteses e o que precisa ser demonstrado.
 
-**Participacao:** Escolher um método e justificar sua adequação. Comparar uma alternativa, registrar passos e discutir limite ou fronteira.
+**Participação:** Escolher um método e justificar sua adequação. Comparar uma alternativa, registrar passos e discutir limite ou fronteira.
 
 **Retirada:** Propor um caso com aparência diferente e pedir que selecione o método. Manter consulta a convenções e fórmulas quando isso não for o objetivo.
 
-**Evidencia:** Demonstrar ou refutar com condições explícitas, conferir casos de fronteira e transferir para uma nova situação observada, sem presumir autonomia total.
+**Evidência:** Demonstrar ou refutar com condições explícitas, conferir casos de fronteira e transferir para uma nova situação observada, sem presumir autonomia total.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · A ideia que organiza a solução
+## Parte 1 · Uma regra para quaisquer cartas
 
 **Clipe:** `video-1-ideia`
 
-**Na tela:** No "Imagine duas coleções espalhadas", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "Oi, eu sou a Helena, e este é o curso Matemática para pensar longe, com a matemática das olimpíadas e do Ensino Médio.", fundo claro do curso; Helena de frente, com o título “Matemática para pensar longe” ao lado dela. No "Pensar longe é testar até o caso que ninguém testou?", o Zappy entra voando, aceso, e pousa ao lado do título. No "Isso mesmo, Zappy!", três desenhos aparecem um de cada vez, quando nomeados: uma pilha de casos que vira uma frase; uma prova em linhas com um visto; um quadro com uma afirmação riscada. No "Em cada aula, primeiro você assiste, depois põe a ideia à prova no Faça você.", os três desenhos ficam pequenos em fila; ao lado, um vídeo e, depois dele, a tela do Faça você. No "Vamos começar?", a abertura sai da tela; entra o quarto do Dedé. No "O Dedé publicou no Estúdio um jogo: cada rodada sorteia três algarismos, e vale o maior número que der para montar.", quarto do Dedé; ele sentado diante do notebook, com o jogo aberto no segundo monitor: três cartas viradas e o placar. Helena à esquerda. No "A conjectura dele, tirada de vários testes: em ordem decrescente, da casa que vale mais para a que vale menos, sai sempre o maior.", no quadro branco pequeno, três testes: 5, 2, 7 → 752; 1, 9, 4 → 941; 3, 3, 8 → 833; embaixo, “conjectura: ordem decrescente”. No "Alguns testes que deram certo bastam para dizer que vale sempre?", pausa de 3 s: os três testes parados; um ponto de interrogação ao lado da conjectura. No "Escreva o número como cem vezes a mais dez vezes b mais c: a é o algarismo da centena, b, o da dezena, e c, o da unidade.", embaixo dos testes aparece N = 100a + 10b + c; sob cada letra, o nome escrito: “centena”, “dezena”, “unidade”. No "Com mais casas, a casa de posição k vale dez elevado a k.", ao lado: x·10ⁱ + y·10ʲ antes e y·10ⁱ + x·10ʲ depois; embaixo, a diferença (x − y)(10ⁱ − 10ʲ), com “i > j” escrito sob o segundo parêntese. No "O segundo fator é sempre positivo.", o parêntese (10ⁱ − 10ʲ) ganha o rótulo “> 0”; a conjectura ganha contorno verde e vira “vale sempre”. No "A mesma conta põe à prova outra afirmação: trocar dois algarismos de lugar sempre muda o número.", o quadro de fronteira aparece com as três áreas fixas; na área Afirmação: “Trocar dois algarismos de lugar sempre muda o número.”. No "Quarenta e sete vira setenta e quatro: confirma.", na área Casos: 47 → 74 com um visto; 552 → 552 com o par de 5 destacado e um X sobre a afirmação. No "Que condição salva a afirmação?", pausa de 3 s: a área Condição vazia, tracejada. No "A diferença só é zero quando x é igual a y.", na área Condição: “x ≠ y”; o fator (x − y) da conta ganha contorno. No "Escolha três algarismos com um zero e diga em voz alta que troca leva o maior número ao segundo maior.", pausa de 3 s: volta ao quadro de fronteira completo, parado, com a conta ao lado.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Imagine duas coleções espalhadas. A posição dos objetos pode enganar: uma fileira mais comprida nem sempre tem mais peças. Encoste uma peça de uma coleção em uma da outra. Se não sobrar nenhuma, as quantidades são iguais. Para contar, escolha um percurso, toque cada objeto uma vez e mantenha o que já foi contado separado. O último número diz quantos há. Agrupar dez unidades produz uma dezena; três dezenas e duas unidades representam trinta e dois, não cinco. Juntar, retirar, comparar e completar são perguntas diferentes. Ao transferir uma peça entre duas coleções, uma perde e a outra ganha; a diferença muda em dois. Antes da conta, mostre o que a ação transforma. Depois, reconte ou faça a operação inversa para conferir.
+[upbeat, welcoming voice] Oi, eu sou a Helena, e este é o curso Matemática para pensar longe, com a matemática das olimpíadas e do Ensino Médio. [curious] Pensar longe é testar até o caso que ninguém testou? [pleased, lively voice] Isso mesmo, Zappy! Você vai transformar casos numa conjectura, provar quando ela vale sempre e achar o caso que a derruba. [engaging, energetic, conversational voice] Em cada aula, primeiro você assiste, depois põe a ideia à prova no Faça você. [curious] Vamos começar? [upbeat, welcoming voice] O Dedé publicou no Estúdio um jogo: cada rodada sorteia três algarismos, e vale o maior número que der para montar. [thoughtful] A conjectura dele, tirada de vários testes: em ordem decrescente, da casa que vale mais para a que vale menos, sai sempre o maior. [curious] Alguns testes que deram certo bastam para dizer que vale sempre? [short pause] [confident, clear, unhurried voice] Não bastam. Escreva o número como cem vezes a mais dez vezes b mais c: a é o algarismo da centena, b, o da dezena, e c, o da unidade. Com mais casas, a casa de posição k vale dez elevado a k. Troque um algarismo x, na casa i, com um algarismo y, na casa j, sendo i maior que j: o número de antes menos o de depois dá x menos y, vezes dez elevado a i menos dez elevado a j. [pleased, lively voice] O segundo fator é sempre positivo. Então a troca só aumenta o número quando o algarismo maior sobe para a casa mais alta, e na ordem decrescente nenhuma troca melhora, com qualquer número de casas. [thoughtful] A mesma conta põe à prova outra afirmação: trocar dois algarismos de lugar sempre muda o número. [confident, clear, unhurried voice] Quarenta e sete vira setenta e quatro: confirma. Mas em quinhentos e cinquenta e dois, trocar os dois cincos deixa tudo igual. [curious] Que condição salva a afirmação? [short pause] [pleased, lively voice] A diferença só é zero quando x é igual a y. A condição: os algarismos trocados são diferentes. [upbeat, encouraging voice] Escolha três algarismos com um zero e diga em voz alta que troca leva o maior número ao segundo maior. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Quantos são?
+## Parte 2 · A carta que aumenta um
 
 **Clipe:** `video-1-ideia-1`
 
-**Na tela:** No "Explicite domínio, dados e conclusão desejada antes de escolher um método", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Um número tem 5 centenas, 3 dezenas e 2 unidades. Qual é ele? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Relacione cada algarismo ao valor da posição que ocupa.].
+**Na tela:** No "Na sala, a Debinha e o Dedé testam a carta especial da nova versão do jogo: ela aumenta em um uma das três cartas da rodada.", sala do Ensino Médio; Dedé e Debinha de uniforme, sentados lado a lado, com o jogo projetado no quadro. Helena à esquerda. No "A rodada tinha dois, cinco e sete, e o maior era setecentos e cinquenta e dois.", na tela projetada: as cartas 2, 5 e 7 e o número 752; o 7 brilha e vira 8. No "O Dedé remonta tudo: oito, cinco e dois dão oitocentos e cinquenta e dois, cem a mais.", na metade esquerda do quadro, o método do Dedé: 8, 5, 2 → 852; embaixo, 852 − 752 = 100. No "A Debinha não remonta.", na metade direita, na mesma altura: 100(a + 1) + 10b + c − (100a + 10b + c) = 100, com “a = 7” ao lado. No "E se a carta especial transformar o dois em nove?", pausa de 3 s: as duas metades paradas; o 2 da tela pisca. No "Assim, não.", o 2 vira 9; na esquerda, 9, 7, 5 → 975; na direita, a conta “+100” riscada, com a etiqueta “a ordem mudou”. No "Remontar sempre funciona, mas não explica a mudança.", embaixo da esquerda, o rótulo “Sempre funciona”; embaixo da direita, “Explica e prevê, se a ordem não muda”. No "Agora é a sua vez.", fusão para o palco do jogo da aula 1; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Maior na centena”, “Depois a dezena”, “Ler o número”. No "Os cartões são zero, seis e oito.", visual do jogo: três casas vazias e os cartões 6, 0 e 8 fora delas, aparecendo quando nomeados. No "Antes de montar, aposte: com zero, seis e oito, o maior número passa de oitocentos e cinquenta?", pausa de 3 s: nenhum cartão entra nas casas.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Explicite domínio, dados e conclusão desejada antes de escolher um método. Relacione cada algarismo ao valor da posição que ocupa. Um número tem 5 centenas, 3 dezenas e 2 unidades. Qual é ele? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 5 vezes 100 mais 3 vezes 10 mais 2 é igual a 532. Identifique quais transformações preservaram as condições do problema. Compare outro caso: Lia tem 4 pacotes com 10 figurinhas e mais 3 figurinhas soltas. Quantas figurinhas ela tem? Pause para tentar. Ao continuar, confira: 4 dezenas e 3 unidades: 43.
+[upbeat, welcoming voice] Na sala, a Debinha e o Dedé testam a carta especial da nova versão do jogo: ela aumenta em um uma das três cartas da rodada. [engaging, energetic, conversational voice] A rodada tinha dois, cinco e sete, e o maior era setecentos e cinquenta e dois. A carta especial transforma o sete em oito. O Dedé remonta tudo: oito, cinco e dois dão oitocentos e cinquenta e dois, cem a mais. A Debinha não remonta. O sete estava na centena, e cada unidade a mais na centena vale cem: se a vira a mais um, o número cresce cem. [curious] E se a carta especial transformar o dois em nove? A conta da Debinha ainda vale? [short pause] [reassuring, encouraging voice] Assim, não. O nove passa a ser o maior, e as três cartas mudam de casa. Remontando, o Dedé chega a novecentos e setenta e cinco. [pleased, lively voice] Remontar sempre funciona, mas não explica a mudança. A notação explica e prevê sem remontar, com uma condição: a ordem das cartas não pode mudar. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: maior na centena, depois a dezena e ler o número. [engaging, energetic, conversational voice] Os cartões são zero, seis e oito. [curious] Antes de montar, aposte: com zero, seis e oito, o maior número passa de oitocentos e cinquenta? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Parte 3 · Mais ou menos?
+## Faça você
 
-**Clipe:** `video-1-ideia-2`
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem o teste da fronteira: tocar o caso que testa de verdade uma afirmação que parece valer sempre e escolher, entre três cartões, a condição que a deixa verdadeira. Depois do jogo, o vídeo 3 (“Prova ou contraexemplo”) testa a fronteira de um argumento escrito em linhas e fecha a aula.
 
-**Na tela:** No "Escolha uma estratégia e justifique por que ela é adequada aos dados", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: 6+□=10. Qual é o número escondido? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Mostre o que os dois lados representam e preserve a equivalência.].
+1. **Como no vídeo:** Forme o maior número com 0, 6 e 8. Siga o plano: comece pela centena. Rever: “No vídeo: a troca só aumenta o número quando o algarismo maior sobe para a casa mais alta.”
+2. **Agora outro caso:** Agora sem registro: forme o maior número com 0, 6 e 9. Rever: “No vídeo: cada unidade a mais na centena vale cem.”
 
-**Fala para ElevenLabs:**
+**Verificação da apostila:** Forme o maior número de três algarismos usando uma vez cada um: 0, 4, 5. Referência para quem acompanha: A maior ordem recebe 5, depois 4; zero fica na unidade.
 
-```text
-[engaging, energetic, conversational voice] Escolha uma estratégia e justifique por que ela é adequada aos dados. Mostre o que os dois lados representam e preserve a equivalência. 6 mais um número escondido é igual a 10. Qual é o número escondido? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 10 menos 6 é igual a 4. Compare com a resolução e examine o papel de cada hipótese. Compare outro caso: Qual número é maior: 47 ou 74? Pause para tentar. Ao continuar, confira: 74 tem 7 dezenas; 47 tem 4.
-```
+**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
 
-## Parte 4 · Juntar e separar
-
-**Clipe:** `video-1-ideia-3`
-
-**Na tela:** No "Procure uma representação alternativa ou uma maneira de conferir o resultado", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Numa fila de 12 pessoas, A está na posição 3 da esquerda e B na posição 4 da direita. Quantas pessoas há entre elas? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Procure uma representação alternativa ou uma maneira de conferir o resultado. Identifique os dados, a condição e a pergunta antes de decidir. Numa fila de 12 pessoas, A está na posição 3 da esquerda e B na posição 4 da direita. Quantas pessoas há entre elas? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. B está na posição 9 da esquerda. Entre eles: 9 menos 3 menos 1 é igual a 5. Compare o alcance dos métodos; uma representação numérica ou gráfica não substitui toda demonstração. Compare outro caso: Numa árvore havia 14 passarinhos. Chegaram mais 6. Quantos passarinhos ficaram na árvore? Pause para tentar. Ao continuar, confira: 14 mais 6 é igual a 20.
-```
-
-## Parte 5 · Dobro, metade e grupos
-
-**Clipe:** `video-1-ideia-4`
-
-**Na tela:** No "Antes de conferir, teste uma fronteira ou uma hipótese que poderia deixar de valer", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Forme o maior número de três algarismos usando uma vez cada um: 0, 3, 4. Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Relacione cada algarismo ao valor da posição que ocupa.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Antes de conferir, teste uma fronteira ou uma hipótese que poderia deixar de valer. Relacione cada algarismo ao valor da posição que ocupa. Forme o maior número de três algarismos usando uma vez cada um: 0, 3, 4. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. A maior ordem recebe 4, depois 3; zero fica na unidade. Registre o limite da conclusão e o que precisaria ser provado para ampliá-la. Compare outro caso: Qual é o dobro de 8? Pause para tentar. Ao continuar, confira: 8 mais 8 é igual a 16.
-```
-
-## Parte 6 · Pensar antes de contar
-
-**Clipe:** `video-1-ideia-5`
-
-**Na tela:** No "Prepare uma demonstração ou uma refutação, de acordo com a pergunta", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma coleção tem o triplo de outra. Ao transferir 4 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique. Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Mostre o que os dois lados representam e preserve a equivalência.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Prepare uma demonstração ou uma refutação, de acordo com a pergunta. Mostre o que os dois lados representam e preserve a equivalência. Uma coleção tem o triplo de outra. Ao transferir 4 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Na menor havia 4; na maior, 12. Se a menor é x, 3x menos 4 é igual a x mais 4, então x é igual a 4. Confira o argumento completo, inclusive domínio e casos especiais, e selecione outro contexto para aplicar a ideia.
-```
-
-## Parte 7 · Uma escolha sua
+## Parte 3 · Prova ou contraexemplo: o maior número par
 
 **Clipe:** `video-1-conferir`
 
-**Na tela:** No "Somar os números escritos sem descobrir o que cada número representa", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "Na eleição do grêmio, cada chapa escolhe o número da cédula.", bancada de projeto com cartazes da eleição; Dedé com três cartões na mão; Debinha recortando a cédula de exemplo. Helena à esquerda. No "O Dedé quer o maior número possível e escreveu em linhas.", prova em linhas numeradas, uma de cada vez: 1. “Decrescente dá o maior.” 2. “2, 5, 8 → 852, par.” 3. “2, 6, 4 → 642, par.” 4. “Logo, decrescente dá sempre o maior par.”. No "Procure três cartões que derrubam a linha quatro.", pausa de 3 s: nada se mexe; as quatro linhas paradas. No "Com três, cinco e oito, a ordem decrescente dá oitocentos e cinquenta e três, que é ímpar.", ao lado da linha 4, os cartões 3, 5 e 8 formam 853 com um X; a unidade 3 ganha contorno e o rótulo “o menor cartão”. No "Se o menor cartão é ímpar e há algum par, o maior número par põe na unidade o menor cartão par e os outros em ordem decrescente: quinhentos e trinta e oito.", embaixo, os cartões se reorganizam: 5 e 3 em ordem decrescente na frente, 8 na unidade: 538. No "O Dedé reescreveu a linha quatro: se o menor cartão é par, a ordem decrescente dá o maior número par.", Dedé risca a linha 4 e escreve “Se o menor cartão é par, decrescente dá o maior par.”; Debinha confere por cima do ombro. No "Enuncie em voz alta a regra para o maior número ímpar, com a condição que ela precisa.", pausa de 3 s: a prova reescrita parada, com o 538 embaixo.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Somar os números escritos sem descobrir o que cada número representa. Compare também a pergunta: ela pede o total, a sobra ou a diferença? Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] Na eleição do grêmio, cada chapa escolhe o número da cédula. A regra da comissão: três cartões diferentes, e o número tem de ser par. [engaging, energetic, conversational voice] O Dedé quer o maior número possível e escreveu em linhas. Um: a ordem decrescente dá o maior número. Dois: com dois, cinco e oito, sai oitocentos e cinquenta e dois, par. Três: com dois, seis e quatro, sai seiscentos e quarenta e dois, par. Quatro: então a ordem decrescente sempre dá o maior número par. [curious] Procure três cartões que derrubam a linha quatro. [short pause] [reassuring, encouraging voice] Com três, cinco e oito, a ordem decrescente dá oitocentos e cinquenta e três, que é ímpar. O argumento usou, sem dizer, que o menor cartão é par: na ordem decrescente, é ele que fica na unidade. [confident, clear, unhurried voice] Se o menor cartão é ímpar e há algum par, o maior número par põe na unidade o menor cartão par e os outros em ordem decrescente: quinhentos e trinta e oito. [pleased, lively voice] O Dedé reescreveu a linha quatro: se o menor cartão é par, a ordem decrescente dá o maior número par. [upbeat, encouraging voice] Enuncie em voz alta a regra para o maior número ímpar, com a condição que ela precisa. [short pause] Quando terminar, clique em Concluir aula.
 ```
-
-## Verificação formativa
-
-Forme o maior número de três algarismos usando uma vez cada um: 0, 4, 5.
-
-**Referência para quem acompanha:** A maior ordem recebe 5, depois 4; zero fica na unidade.
-
-## Experiência ou aplicação breve
-
-Coleções movíveis e agrupamentos: prever a quantidade, rearranjar sem acrescentar peças e explicar o que permaneceu igual.
-
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
