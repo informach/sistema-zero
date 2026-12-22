@@ -1,6 +1,11 @@
 import { expect, test } from 'bun:test'
 import { RAYLIB_2D_EXTENSION } from '../../runtime/python/raylib/contract'
-import { projectHas3DConsumer, projectHas3DMaterials } from './has3DConsumer'
+import {
+  creation3DNoteKey,
+  full3DOffer,
+  projectHas3DConsumer,
+  projectHas3DMaterials,
+} from './has3DConsumer'
 
 const python = (extensions: { id: string; version: string }[], kinds: string[]) =>
   ({
@@ -59,4 +64,20 @@ test('a Cena Viva na mesa 3D consome modelos; no palco 2D, não', () => {
   expect(projectHas3DConsumer(cena(undefined))).toBe(false)
   // A chave sozinha, sem a extensão instalada, não abre a porta.
   expect(projectHas3DConsumer(cena('3d', false))).toBe(false)
+})
+
+test('não orienta a instalar extensões ocultas na faixa ou na aula', () => {
+  expect(full3DOffer({})).toBe(true)
+  expect(full3DOffer({ allowExtensions: ['game-2d'] })).toBe(false)
+  expect(
+    full3DOffer({
+      extensionPresentation: {
+        offeredIds: ['game-2d'],
+        initialIds: ['game-2d'],
+        detail: 'initial',
+      },
+    }),
+  ).toBe(false)
+  expect(creation3DNoteKey({ raylib: false, full3DOffer: false })).toBe('moldaImport.imagesOnly')
+  expect(creation3DNoteKey({ raylib: true, full3DOffer: false })).toBe('moldaImport.needs3dRaylib')
 })

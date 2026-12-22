@@ -6,7 +6,7 @@ import { useT } from '../../../studio/i18n'
 import type { StudioMoldaCreationSummary } from '../../../studio/molda-library'
 import type { StudioPintaDrawingSummary } from '../../../studio/pinta-library'
 import type { StudioTeamArtSummary } from '../../../studio/team-library'
-import { creationBlockedFor3D } from '../has3DConsumer'
+import { creation3DNoteKey, creationBlockedFor3D } from '../has3DConsumer'
 import { useMoldaImporter } from '../importers/useMoldaImporter'
 import { usePintaImporter } from '../importers/usePintaImporter'
 import { useTeamImporter } from '../importers/useTeamImporter'
@@ -119,7 +119,7 @@ export default function TrazerMateriais({
   const [vista, setVista] = useState<TrazerVista>('grade')
   const [tipo, setTipo] = useState<TrazerTipo | null>(null)
   const [uso, setUso] = useState<TrazerUso>('qualquer')
-  const [marcados, setMarcados] = useState<ReadonlySet<string>>(() => new Set())
+  const [selecao, setMarcados] = useState<ReadonlySet<string>>(() => new Set())
   const [foco, setFoco] = useState<string | null>(null)
   const [trazendo, setTrazendo] = useState<{ i: number; n: number } | null>(null)
   const [pausa, setPausa] = useState<Pausa | null>(null)
@@ -153,6 +153,19 @@ export default function TrazerMateriais({
     assets.find((asset) => item.libId && personalIdOf(asset) === item.libId)?.name ?? item.name
   const assetDe = (item: ItemTrazer): ProjectAsset | undefined =>
     item.libId ? assets.find((asset) => personalIdOf(asset) === item.libId) : undefined
+
+  const blockedNote = (item: ItemTrazer) => {
+    if (item.tipo !== 'modelo' && item.tipo !== 'ceu') return null
+    const gate = item.fonte === 'equipe' ? equipe.gate : molda.gate
+    return creationBlockedFor3D(item.tipo === 'modelo' ? 'model' : 'sky', gate)
+      ? t(creation3DNoteKey(gate))
+      : null
+  }
+  // A galeria pode retirar um arquivo apagado em outro aparelho durante a importação.
+  // A seleção continua entre filtros e fontes, mas só conta o que ainda pode entrar.
+  const marcados = new Set(
+    todos.filter((item) => selecao.has(item.key) && !blockedNote(item)).map((item) => item.key),
+  )
 
   const marcar = (key: string) => {
     setResultado(null)
@@ -275,7 +288,7 @@ export default function TrazerMateriais({
       e.preventDefault()
       setMarcados((agora) => {
         const novo = new Set(agora)
-        for (const item of visiveis) novo.add(item.key)
+        for (const item of visiveis) if (!blockedNote(item)) novo.add(item.key)
         return novo
       })
       return
@@ -582,6 +595,7 @@ export default function TrazerMateriais({
                   const estado = estadoDoItem(item, assets)
                   const asset = assetDe(item)
                   const marcado = marcados.has(item.key)
+                  const bloqueio = blockedNote(item)
                   const detalhe = [
                     tipoComDetalhe(t, item),
                     asset ? tamanhoLegivel(bytesDoDataUrl(asset.dataUrl)) : null,
@@ -594,9 +608,11 @@ export default function TrazerMateriais({
                       <button
                         type="button"
                         aria-pressed={marcado}
+                        aria-disabled={bloqueio ? true : undefined}
+                        title={bloqueio ?? undefined}
                         aria-label={t('trazerMateriais.marcar', { nome: nomeNoProjeto(item) })}
                         onClick={() => {
-                          marcar(item.key)
+                          if (!bloqueio) marcar(item.key)
                           setFoco(item.key)
                         }}
                         onFocus={() => setFoco(item.key)}
@@ -604,7 +620,7 @@ export default function TrazerMateriais({
                         data-marcado={marcado ? '' : undefined}
                       >
                         <span aria-hidden="true" className="sz-trazer-m__caixa">
-                          {marcado ? '✓' : ''}
+                          {bloqueio ? '🔒' : marcado ? '✓' : ''}
                         </span>
                         <Miniatura item={item} />
                         <code className="sz-trazer__nome" title={nomeNoProjeto(item)}>
@@ -622,7 +638,9 @@ export default function TrazerMateriais({
                 })}
               </ul>
             ) : null}
-            <p className="sz-trazer-m__nota">{nota}</p>
+            <p className="sz-trazer-m__nota" aria-live="polite">
+              {(focado?.fonte === fonte && blockedNote(focado)) || nota}
+            </p>
 
             {focado ? (
               <section className="sz-trazer-m__detalhe" aria-label={t('trazer.previa')}>

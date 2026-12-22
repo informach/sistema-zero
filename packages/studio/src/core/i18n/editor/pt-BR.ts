@@ -93,6 +93,8 @@ export const ptBR: Record<string, string> = {
   'moldaImport.add': 'Adicionar ao projeto',
   'moldaImport.adding': 'Trazendo…',
   'moldaImport.inProject': '✓ no projeto',
+  'moldaImport.imagesOnly':
+    'Aqui você pode trazer uma textura do Molda como imagem. Use um jogo 3D para trazer modelos e céus.',
   'moldaImport.needs3d':
     'Instale o Jogo 3D, o Jogo 3D Avançado ou o Mundo 3D (painel de Extensões) para usar modelos e céus. A textura entra como imagem.',
   'moldaImport.needs3dRaylib':
