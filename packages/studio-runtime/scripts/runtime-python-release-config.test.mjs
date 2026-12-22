@@ -4,7 +4,9 @@ import test from 'node:test'
 import { pythonReleaseConfigurationTransition } from './runtime-python-release-config.mjs'
 
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex')
-function fixture() {
+const objectives = { releaseId: '2026-12-12-objectives-1' }
+const multiplayerRelease = { releaseId: '2026-12-22-multiplayer-1', multiplayer: true }
+function fixture(release = objectives) {
   const old = {
     version: 1,
     parentOrigins: ['https://kids.test'],
@@ -26,11 +28,15 @@ function fixture() {
     deployment: {
       release: {
         profileId: 'python-browser',
-        releaseId: '2026-12-12-objectives-1',
+        releaseId: release.releaseId,
         manifestSha256: 'b'.repeat(64),
         manifest: {
           programmingLanguage: 'python',
           capabilities: ['edit', 'execute', 'export-source'],
+          extensions: [
+            { id: 'python-turtle', versions: ['1.0.0'] },
+            ...(release.multiplayer ? [{ id: 'multiplayer', versions: ['1.0.0'] }] : []),
+          ],
           python: {
             features: [
               'python-source-analysis-batch-v1',
@@ -38,6 +44,7 @@ function fixture() {
               'python-public-namespace-v1',
               'python-bound-member-evidence-v1',
               'python-project-module-probes-v1',
+              ...(release.multiplayer ? ['python-multiplayer-turtle-v1'] : []),
             ],
           },
         },
@@ -51,7 +58,7 @@ function fixture() {
   }
   return { old, current, marker }
 }
-function prove(f, environment = 'production', alreadyActive = false) {
+function prove(f, environment = 'production', alreadyActive = false, release = objectives) {
   const beforeBytes = Buffer.from(JSON.stringify(f.old))
   const afterBytes = Buffer.from(JSON.stringify(f.current))
   const markerBytes = Buffer.from(JSON.stringify(f.marker))
@@ -84,6 +91,7 @@ function prove(f, environment = 'production', alreadyActive = false) {
     afterBytes,
     markerBytes,
     environment,
+    release,
   )
 }
 
@@ -114,4 +122,37 @@ test('refuses changing old source identity, parents, history, capabilities or in
     assert.throws(() => prove(f))
   }
   assert.throws(() => prove(fixture(), 'staging'))
+})
+
+test('the expected permanent identity comes from the reviewed environment entry', () => {
+  assert.deepEqual(
+    Object.keys(prove(fixture(multiplayerRelease), 'production', false, multiplayerRelease)),
+    ['STUDIO_PYTHON_DISTRIBUTIONS_SHA256'],
+  )
+  assert.throws(() => prove(fixture(), 'production', false, multiplayerRelease))
+  assert.throws(() => prove(fixture(multiplayerRelease)))
+  assert.throws(() => prove(fixture(), 'production', false, null))
+  assert.throws(() => prove(fixture(), 'production', false, { releaseId: '' }))
+})
+
+test('Multiplayer is declared exactly when the entry asks, over the Python bridge', () => {
+  for (const mutate of [
+    (f) => f.current.deployments[2].deployment.release.manifest.extensions.pop(),
+    (f) => f.current.deployments[2].deployment.release.manifest.python.features.pop(),
+    (f) =>
+      f.current.deployments[2].deployment.release.manifest.extensions.push({
+        id: 'multiplayer',
+        versions: ['1.0.0'],
+      }),
+  ]) {
+    const f = fixture(multiplayerRelease)
+    mutate(f)
+    assert.throws(() => prove(f, 'production', false, multiplayerRelease))
+  }
+  const quiet = fixture()
+  quiet.current.deployments[2].deployment.release.manifest.extensions.push({
+    id: 'multiplayer',
+    versions: ['1.0.0'],
+  })
+  assert.throws(() => prove(quiet))
 })
