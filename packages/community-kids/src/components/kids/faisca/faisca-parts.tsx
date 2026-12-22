@@ -1,4 +1,5 @@
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
+import type { ZappyGreeting } from '@sistemazero/member-shell/lib/zappy-greeting'
 import { Pointer, Star } from 'lucide-react'
 import Link from 'next/link'
 import type { CSSProperties, ReactNode } from 'react'
@@ -46,12 +47,14 @@ export function corDa(parte: FaiscaParte): CSSProperties {
 export function FaiscaCabecalho({
   titulo,
   fala,
+  saudacao,
   extra,
   compactoNoCelular = false,
 }: {
   titulo: string
   /** O que o Ouvir lê: o título e as escolhas da tela. */
   fala: readonly string[]
+  saudacao?: ZappyGreeting | null | undefined
   extra?: ReactNode
   /**
    * No celular, tudo numa linha: o título um passo menor e o Ouvir redondo (o Aprender, canvas
@@ -77,11 +80,20 @@ export function FaiscaCabecalho({
       </h1>
       {compactoNoCelular ? (
         <>
-          <ZappyOuvirButton textos={fala} compacto className="fx-ouvir sm:hidden" />
-          <ZappyOuvirButton textos={fala} className={cn(pilula, 'max-sm:hidden')} />
+          <ZappyOuvirButton
+            textos={fala}
+            saudacao={saudacao}
+            compacto
+            className="fx-ouvir sm:hidden"
+          />
+          <ZappyOuvirButton
+            textos={fala}
+            saudacao={saudacao}
+            className={cn(pilula, 'max-sm:hidden')}
+          />
         </>
       ) : (
-        <ZappyOuvirButton textos={fala} className={pilula} />
+        <ZappyOuvirButton textos={fala} saudacao={saudacao} className={pilula} />
       )}
       {extra ? <div className="ml-auto flex items-center gap-3">{extra}</div> : null}
     </header>

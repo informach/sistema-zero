@@ -1,3 +1,4 @@
+import { saudacaoDoInicio } from '@sistemazero/member-shell/lib/zappy-greeting'
 import { PageBand, PageBody } from '@/components/community/page'
 import { firstName } from '@/lib/child-school'
 import type { SchoolHomeChild } from '@/lib/home-data'
@@ -21,6 +22,7 @@ export function SchoolOnlyHome({
 }) {
   const only = items.length === 1 ? items[0] : null
   const title = queBomTeVer(apelido)
+  const voz = saudacaoDoInicio('Que bom te ver', apelido ?? null)
   const lead = only
     ? `Olha como foi a semana de ${firstName(only.name)} na escola.`
     : 'Olha como foi a semana das crianças na escola.'
@@ -30,7 +32,8 @@ export function SchoolOnlyHome({
         kicker={dataDoDia(now)}
         title={title}
         lead={lead}
-        ouvir={[queBomTeVer(null), only ? 'Olha como foi a semana da criança na escola.' : lead]}
+        ouvir={[voz.texto, only ? 'Olha como foi a semana da criança na escola.' : lead]}
+        saudacao={voz.catalogo}
         actions={<span className="sz-tag sz-tag-ok">Acesso pela escola</span>}
       />
       <PageBody className="gap-6 max-md:gap-4 max-md:pt-5">

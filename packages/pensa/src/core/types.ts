@@ -1,4 +1,5 @@
 import type {
+  PensaBoardNarrationRef,
   PensaDestination,
   PensaFaiscaStory,
   PensaNarratableRef,
@@ -64,6 +65,13 @@ export interface PensaHostAdapter {
   /** Optional AI only; existing projects and manual boards remain usable. */
   aiAllowed?: boolean
   renderListen?: (reference: PensaNarratableRef) => ReactNode
+  /** Texto de um quadro salvo, autorizado pelo host e reproduzido sob demanda. */
+  renderBoardListen?: (input: {
+    key: string
+    textos: readonly string[]
+    rotulo: string
+    prepare(): Promise<PensaBoardNarrationRef[] | null>
+  }) => ReactNode
   /**
    * O "Ouvir" da Faísca (15/12/2026): o texto que a PLATAFORMA escreveu (a pergunta do lugar, o
    * nome da figura, a frase da ação) sai na voz do Zappy (ElevenLabs, no Kids). Com `textoLivre`,

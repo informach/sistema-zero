@@ -6,6 +6,7 @@ import {
   VOZ_PLATAFORMA_MAX_CARACTERES,
   VOZ_PLATAFORMA_MAX_TEXTOS,
 } from '../lib/voz-zappy-plataforma'
+import type { ZappyGreeting } from '../lib/zappy-greeting'
 
 /** Fora dos hosts (prévia isolada), não há rota de voz. Dentro deles, false
  * desliga a narração sem trocar o narrador por uma voz do sistema. */
@@ -46,6 +47,10 @@ export function useVozDoZappyNaPlataforma(): boolean {
  * do gesto, sem esperar a rede (o Safari do iOS só libera o áudio assim).
  */
 const resolvidas = new Map<string, string>()
+export type FalaDaPlataforma = string | ZappyGreeting
+
+const chaveDaFala = (fala: FalaDaPlataforma) =>
+  typeof fala === 'string' ? `texto:${fala}` : `saudacao:${fala.saudacao}:${fala.nome}`
 /** Parágrafos de aulas são maiores que uma fala. Mantém as palavras inteiras
  * e usa o mesmo limite da rota. Não recebe texto livre nem dados da conta. */
 export function dividirRoteiros(roteiros: readonly string[]): string[] {
@@ -83,17 +88,18 @@ export function resetVozDoZappyNaPlataformaForTests(): void {
  * não tem voz; `undefined` se falta perguntar à rota.
  */
 export function vozesJaResolvidas(
-  roteiros: readonly string[],
+  roteiros: readonly FalaDaPlataforma[],
 ): readonly string[] | null | undefined {
   if (!roteiros.length) return null
   const urls: string[] = []
   let falta = false
   for (const roteiro of roteiros) {
-    if (!resolvidas.has(roteiro)) {
+    const key = chaveDaFala(roteiro)
+    if (!resolvidas.has(key)) {
       falta = true
       continue
     }
-    const url = resolvidas.get(roteiro)
+    const url = resolvidas.get(key)
     if (!url) return null
     urls.push(url)
   }
@@ -108,13 +114,15 @@ export function vozesJaResolvidas(
  * ⚠️⚠️ Tudo ou nada, como `filaDeVoz`: nunca metade Zappy, metade navegador.
  */
 export async function resolverVozesDaPlataforma(
-  roteiros: readonly string[],
+  roteiros: readonly FalaDaPlataforma[],
   signal?: AbortSignal,
 ): Promise<readonly string[] | null> {
   const ja = vozesJaResolvidas(roteiros)
   if (ja !== undefined) return ja
-  const faltam = [...new Set(roteiros.filter((roteiro) => !resolvidas.has(roteiro)))]
-  const lotes: string[][] = []
+  const faltam = [...new Map(roteiros.map((fala) => [chaveDaFala(fala), fala]))]
+    .filter(([key]) => !resolvidas.has(key))
+    .map(([, fala]) => fala)
+  const lotes: FalaDaPlataforma[][] = []
   for (let i = 0; i < faltam.length; i += VOZ_PLATAFORMA_MAX_TEXTOS)
     lotes.push(faltam.slice(i, i + VOZ_PLATAFORMA_MAX_TEXTOS))
   try {
@@ -132,9 +140,10 @@ export async function resolverVozesDaPlataforma(
       if (audios.length !== lote.length) throw new Error('VOZ_PLATAFORMA_FORMATO')
       for (const [i, roteiro] of lote.entries()) {
         const url = audios[i]
-        if (typeof url === 'string' && url.startsWith('https://')) resolvidas.set(roteiro, url)
+        if (typeof url === 'string' && url.startsWith('https://'))
+          resolvidas.set(chaveDaFala(roteiro), url)
       }
-      if (lote.some((texto) => !resolvidas.has(texto))) return null
+      if (lote.some((texto) => !resolvidas.has(chaveDaFala(texto)))) return null
     }
   } catch (erro) {
     // A criança cancelou: nada a lembrar. Qualquer outra falha pausa a rota por um tempo.

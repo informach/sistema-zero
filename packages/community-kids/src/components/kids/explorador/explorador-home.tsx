@@ -1,5 +1,6 @@
 import { kidsPlatformPresentation } from '@sistemazero/core/kids-platform'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
+import { saudacaoDoInicio } from '@sistemazero/member-shell/lib/zappy-greeting'
 import { Blocks, Play, Pointer } from 'lucide-react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
@@ -94,17 +95,21 @@ export function ExploradorHome({
   const primeiraVez = state === 'start' || !primary
   const construtor = faixa === 'construtor' || faixa === 'inventor'
   const inventor = faixa === 'inventor'
-  const greeting = construtor
-    ? `Olá${greetName ? `, ${greetName}` : ''}!`
-    : greetName
-      ? `Oi, ${greetName}!`
-      : 'Oi!'
+  const saudacao = saudacaoDoInicio(construtor ? 'Olá' : 'Oi', greetName)
   return (
     <div className="flex flex-col gap-7">
       {construtor ? (
         <header className="flex flex-wrap items-center gap-4">
           <div className="min-w-0 flex-[1_1_16rem]">
-            <h1 className="sz-display text-4xl md:text-5xl">{greeting}</h1>
+            <div className="flex flex-wrap items-center gap-3">
+              <h1 className="sz-display text-4xl md:text-5xl">{saudacao.titulo}</h1>
+              <ZappyOuvirButton
+                textos={[saudacao.texto]}
+                saudacao={saudacao.catalogo}
+                compacto
+                rotulo="Ouvir a saudação"
+              />
+            </div>
             <p className="mt-1 font-bold text-(--sz-ink-muted) text-lg">
               {inventor
                 ? primeiraVez
@@ -126,10 +131,11 @@ export function ExploradorHome({
         </header>
       ) : (
         <header className="flex flex-wrap items-center gap-4">
-          <h1 className="sz-display text-5xl">{greeting}</h1>
+          <h1 className="sz-display text-5xl">{saudacao.titulo}</h1>
           <ZappyOuvirButton
+            saudacao={saudacao.catalogo}
             textos={[
-              greeting,
+              saudacao.texto,
               primeiraVez
                 ? 'Escolha uma experiência para começar.'
                 : `Vamos continuar? ${primary?.title ?? ''}.`,

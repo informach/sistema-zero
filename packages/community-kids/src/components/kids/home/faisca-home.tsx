@@ -1,5 +1,6 @@
 import type { CreativeToolId } from '@sistemazero/core/journey'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
+import { saudacaoDoInicio } from '@sistemazero/member-shell/lib/zappy-greeting'
 import {
   Blocks,
   Box,
@@ -66,7 +67,7 @@ export function FaiscaHome({
   /** O aviso de que a família acompanha (só na sessão da criança). */
   avisoFamilia?: ReactNode
 }) {
-  const greeting = greetName ? `Oi, ${greetName}!` : 'Oi!'
+  const saudacao = saudacaoDoInicio('Oi', greetName)
   const { state, primary } = model
   const fala =
     state === 'start' || !primary
@@ -81,9 +82,10 @@ export function FaiscaHome({
   return (
     <div className="flex flex-col gap-8 md:gap-10">
       <FaiscaCabecalho
-        titulo={greeting}
+        titulo={saudacao.titulo}
+        saudacao={saudacao.catalogo}
         fala={[
-          greeting,
+          saudacao.texto,
           fala,
           'Aprender. Criar. Meu espaço.',
           ...(model.hasReadFailure ? [UMA_PARTE_NAO_VEIO] : []),

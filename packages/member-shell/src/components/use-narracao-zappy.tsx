@@ -8,6 +8,7 @@ import {
   ZAPPY_VOZ_PADRAO,
 } from '@sistemazero/core/learning/voice-synthesis'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import type { ZappyGreeting } from '../lib/zappy-greeting'
 import { trechosDaFala, useSceneVoice } from './use-scene-voice'
 import {
   dividirRoteiros,
@@ -51,7 +52,12 @@ async function arquivosDaAutoria(
 /** Narração editorial. A rota escolhe o áudio da voz atual mesmo quando o
  * dicionário da aula contém uma gravação antiga. O texto pessoal nunca entra
  * nessa rota. Uma fila incompleta não pode ser ouvida com vozes diferentes. */
-export function useNarracaoZappy(textoLivre = false, onPart?: (index: number) => void) {
+export function useNarracaoZappy(
+  textoLivre = false,
+  onPart?: (index: number) => void,
+  resolverPrivada?: (signal: AbortSignal) => Promise<readonly string[] | null>,
+  saudacao?: ZappyGreeting,
+) {
   const voz = useSceneVoice(onPart)
   const politica = usePoliticaDeVoz()
   const fallbackNavegador = useFallbackNavegador()
@@ -79,6 +85,23 @@ export function useNarracaoZappy(textoLivre = false, onPart?: (index: number) =>
       audioUrl?: string,
     ) => {
       parar()
+      if (resolverPrivada && politica === true) {
+        prepararAudio()
+        const controle = new AbortController()
+        pedido.current = controle
+        setCarregando(true)
+        void resolverPrivada(controle.signal)
+          .catch(() => null)
+          .then((urls) => {
+            if (pedido.current !== controle || controle.signal.aborted) return
+            pedido.current = null
+            setCarregando(false)
+            if (urls?.length) tocarArquivos(urls)
+            else if (voz.temVoz) falarLocal(textos)
+            else setIndisponivel(true)
+          })
+        return
+      }
       if (!hospedada) {
         falarLocal(textos, vozes, roteiros)
         return
@@ -86,12 +109,14 @@ export function useNarracaoZappy(textoLivre = false, onPart?: (index: number) =>
       if (!politica) return
       // Só antes de começar, sem dicionário antigo e sem misturar narradores.
       const semFila = () => {
-        if (fallbackNavegador && voz.temVoz) falarLocal(textos)
+        if ((fallbackNavegador || saudacao) && voz.temVoz) falarLocal(textos)
         else setIndisponivel(true)
       }
       const efetivos = trechosDaFala(textos, roteiros).roteiros
-      const partes = dividirRoteiros(efetivos)
-      const arquivos = audioUrl ? [audioUrl] : filaDeVoz(efetivos, vozes)
+      const partes = saudacao
+        ? [saudacao, ...dividirRoteiros(efetivos.slice(1))]
+        : dividirRoteiros(efetivos)
+      const arquivos = saudacao ? null : audioUrl ? [audioUrl] : filaDeVoz(efetivos, vozes)
       const prontas = vozesJaResolvidas(partes)
       if (prontas) return tocarArquivos(prontas)
       if (prontas === null && !arquivos) return semFila()
@@ -120,6 +145,8 @@ export function useNarracaoZappy(textoLivre = false, onPart?: (index: number) =>
       prepararAudio,
       tocarArquivos,
       fallbackNavegador,
+      resolverPrivada,
+      saudacao,
       voz.temVoz,
     ],
   )
@@ -130,6 +157,6 @@ export function useNarracaoZappy(textoLivre = false, onPart?: (index: number) =>
     hospedada,
     carregando,
     indisponivel,
-    temVoz: hospedada ? politica === true : voz.temVoz,
+    temVoz: hospedada || (resolverPrivada && politica === true) ? politica === true : voz.temVoz,
   }
 }

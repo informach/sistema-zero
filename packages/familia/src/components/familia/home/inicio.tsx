@@ -1,3 +1,4 @@
+import { saudacaoDoInicio } from '@sistemazero/member-shell/lib/zappy-greeting'
 import Link from 'next/link'
 import { PageBand, PageBody } from '@/components/community/page'
 import { FamilySubscribeSetup } from '@/components/familia/account/subscribe/family-setup'
@@ -16,6 +17,7 @@ import { ProximosDias } from '@/components/familia/home/proximos-dias'
 import { RecadosCard } from '@/components/familia/home/recados-card'
 import { RitmoLinha } from '@/components/familia/home/ritmo-linha'
 import { VagaParaCrianca } from '@/components/familia/home/vaga-para-crianca'
+import { greetingFor } from '@/lib/course-levels'
 import { BOAS_VINDAS_HREF, MINHA_LISTA_HREF } from '@/lib/familia-routes'
 import type { HomeData } from '@/lib/home-data'
 import { dataDoDia, homeSummary, saudacao } from '@/lib/home-summary'
@@ -60,6 +62,7 @@ export function Inicio({
   playUrl: string | null
 }) {
   const greeting = saudacao(now, apelido)
+  const voz = saudacaoDoInicio(greetingFor(now), apelido ?? null)
   const resumo = {
     decisions: home.decisions.state === 'ok' ? home.decisions.value.count : null,
     children: home.children,
@@ -81,7 +84,8 @@ export function Inicio({
         kicker={dataDoDia(now)}
         title={greeting}
         lead={summary}
-        ouvir={[saudacao(now, null), paraOuvir]}
+        ouvir={[voz.texto, paraOuvir]}
+        saudacao={voz.catalogo}
       >
         {primeiro ? (
           <p className="flex flex-wrap items-center gap-x-4 text-[0.85rem] text-muted-foreground">

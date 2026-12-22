@@ -23,6 +23,7 @@ import {
   VOZ_PLATAFORMA_MAX_CARACTERES,
   VOZ_PLATAFORMA_MAX_TEXTOS,
 } from '../lib/voz-zappy-plataforma'
+import { textoDaSaudacao, ZappyGreetingSchema } from '../lib/zappy-greeting'
 import { r2CreateObject, r2PublicObjectExists, r2PublicUrl } from '../server/r2'
 import { redactZappySensitiveText } from '../server/zappy-safety'
 
@@ -37,12 +38,11 @@ import { redactZappySensitiveText } from '../server/zappy-safety'
  * ⚠️⚠️ PRIVACIDADE (proteção do menor): o texto vem do navegador, então nada aqui confia nele.
  * 1. O nome da criança sai ANTES de tudo (`semNomeDaCrianca`, com o nome do perfil, o primeiro nome e
  *    o nome completo da sessão): "Oi, Lia!" é gerado como "Oi!". O nome nunca vai ao ElevenLabs e o
- *    MP3 público nunca diz o nome de ninguém.
+ *    MP3 público só inclui nomes nas saudações do catálogo editorial fechado.
  * 2. Depois, a régua do tutor (`redactZappySensitiveText`: e-mail, telefone, documento, "meu nome é").
  *    Se ela mudou o texto, é o texto LIMPO que é gerado (e devolvido): o original não sai daqui.
  * 3. Nenhum log leva o texto, só a contagem e o nome do erro.
- * O botão que lê texto livre (o que a criança falou, os recados) não chama esta rota (`textoLivre`
- * no `ZappyOuvirButton`); o filtro acima é a segunda barreira, não a primeira.
+ * O botão que lê texto pessoal usa a voz do aparelho ou uma referência de narração privada.
  *
  * A sessão adulta deve ser própria. Suporte e crachá escolar recebem 403. Sem chave, 503.
  */
@@ -127,7 +127,10 @@ async function sintetizarNoElevenLabs(
 
 const Corpo = z.strictObject({
   // O teto do schema só limita o corpo; o teto do que vale gerar é `VOZ_PLATAFORMA_MAX_CARACTERES`.
-  textos: z.array(z.string().max(4000)).min(1).max(VOZ_PLATAFORMA_MAX_TEXTOS),
+  textos: z
+    .array(z.union([z.string().max(4000), ZappyGreetingSchema]))
+    .min(1)
+    .max(VOZ_PLATAFORMA_MAX_TEXTOS),
 })
 
 const responder = (status: number, body: unknown) =>
@@ -209,7 +212,11 @@ export function createVozZappyPlataformaRoutes({
           voiceId: ZAPPY_VOZ_PADRAO,
         }
         const nomes = nomesDaSessao(user)
-        const roteiros = parsed.data.textos.map((texto) => roteiroLimpo(texto, nomes))
+        const roteiros = parsed.data.textos.map((texto) =>
+          typeof texto === 'string'
+            ? roteiroLimpo(texto, nomes)
+            : normalizarRoteiroDoZappy(roteiroDoZappy(textoDaSaudacao(texto))),
+        )
         // A mesma fala repetida no pedido é resolvida uma vez só.
         const porKey = new Map<string, string>()
         const keys = roteiros.map((roteiro) => {

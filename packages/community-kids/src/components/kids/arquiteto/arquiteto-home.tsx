@@ -1,6 +1,7 @@
 import type { LearnerTrackItemView, LearnerTrackView } from '@sistemazero/core/band-tracks'
 import { kidsLearningGuidance } from '@sistemazero/core/kids-platform'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
+import { saudacaoDoInicio } from '@sistemazero/member-shell/lib/zappy-greeting'
 import {
   Blocks,
   Box,
@@ -94,7 +95,7 @@ export function ArquitetoHome({
   viewerId: string | null
   jaProgramou: JaProgramouResposta | undefined
 }) {
-  const ola = greetName ? `Olá, ${greetName}!` : 'Olá!'
+  const saudacao = saudacaoDoInicio('Olá', greetName)
   const { state, primary } = model
   const primeiraVez = state === 'start' || !primary
   return (
@@ -104,7 +105,15 @@ export function ArquitetoHome({
           {primeiraVez ? (
             <span className="aq-rotulo text-(--sz-action)">Primeira vez por aqui</span>
           ) : null}
-          <h1 className="sz-display text-[2.375rem] leading-tight">{ola}</h1>
+          <div className="flex flex-wrap items-center gap-3">
+            <h1 className="sz-display text-[2.375rem] leading-tight">{saudacao.titulo}</h1>
+            <ZappyOuvirButton
+              textos={[saudacao.texto]}
+              saudacao={saudacao.catalogo}
+              compacto
+              rotulo="Ouvir a saudação"
+            />
+          </div>
           <p className="font-bold text-(--sz-ink-muted) text-[1.0625rem]">
             {primeiraVez
               ? 'Veja o que pode construir e comece por uma primeira versão possível.'
