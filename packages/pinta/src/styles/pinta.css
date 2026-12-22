@@ -1374,6 +1374,12 @@
   font-size: 1.5rem;
   box-shadow: 0 6px 0 #005639;
 }
+[data-pinta-theme] .pin-faisca-usar-no-plano {
+  padding-inline: 1.125rem;
+  background: #285aca;
+  box-shadow: 0 6px 0 #183b91;
+  font-size: 1.125rem;
+}
 
 /* A linha de baixo: trilho, centro e coluna. */
 [data-pinta-theme] .pin-faisca-linha {

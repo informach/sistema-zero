@@ -95,7 +95,11 @@ export interface PensaHostAdapter {
    */
   onOpenStudio?: (input: { story: PensaFaiscaStory; boardId: string }) => Promise<void>
   /** Leva os traços guardados de Quem? para um desenho editável no Pinta. */
-  onOpenPintaSketch?: (boardId: string) => void
+  onOpenPintaSketch?: (boardId: string, original: { nodeId: string; strokes: string }) => void
+  /** Retorno explícito do Pinta, consumido uma vez no quadro de origem. */
+  takePintaSketchReturn?: (
+    boardId: string,
+  ) => { nodeId: string; strokes: string; image: string; source: string } | null
   /**
    * O selo "No Estúdio" da galeria da Faísca (15/12/2026): dos quadros pedidos, os que já têm o
    * projeto da ideia no Estúdio deste aparelho. Sem o campo (ou falhando), nenhum cartão mostra

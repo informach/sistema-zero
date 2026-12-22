@@ -212,6 +212,8 @@ export interface PintaHostAdapter {
    * ainda não conhece); desenho apagado cai na galeria com um recado gentil.
    */
   initialAssetId?: string
+  /** A cópia aberta pelo Caprichar pode voltar ao plano em que nasceu. */
+  pensaPlanReturn?: { assetId: string; apply(signal: AbortSignal): Promise<void> }
   poseDrawingId?: string
   /** Tela com molde (Arquipélago): cria ou reabre o desenho e abre o editor, 1x no mount. */
   initialCanvas?: PintaInitialCanvas

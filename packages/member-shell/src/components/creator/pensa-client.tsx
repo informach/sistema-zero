@@ -23,7 +23,11 @@ import type { HostEditorFrameData } from '../../lib/host-chrome'
 import { pensaIdeaBoardPath, pensaIdeaStudioPath } from '../../lib/pensa-idea'
 import { navigatePensaMission, pensaMissionPath } from '../../lib/pensa-next-mission'
 import { createPensaPintaDrawings, importPensaActor } from '../../lib/pensa-pinta-drawings'
-import { pensaPolishPath } from '../../lib/pensa-pinta-sketch'
+import {
+  pensaPolishPath,
+  rememberPensaSketchOrigin,
+  takePensaSketchReturn,
+} from '../../lib/pensa-pinta-sketch'
 import { notePensaRestoreFromView, sendPensaWithSourcePause } from '../../lib/pensa-restore-pending'
 import { pintaHiddenDrawings } from '../../lib/pinta-hidden-drawings'
 import { createStudioGameMarks, PENSA_IDEA_MARKS_API } from '../../lib/studio-game-marks'
@@ -272,10 +276,12 @@ export function PensaClient({
             pintaDrawings: createPensaPintaDrawings(creatorStorageNamespace(viewerId, audience), {
               ...(hiddenPinta ? { hidden: hiddenPinta } : {}),
             }),
-            onOpenPintaSketch: (boardId: string) => {
+            onOpenPintaSketch: (boardId, original) => {
+              rememberPensaSketchOrigin(viewerId, boardId, original)
               history.replaceState(history.state, '', pensaIdeaBoardPath(boardId))
               window.location.assign(pensaPolishPath(boardId))
             },
+            takePintaSketchReturn: (boardId) => takePensaSketchReturn(viewerId, boardId),
           }
         : {}),
       ...(ideaMarks ? { ideaMarks } : {}),

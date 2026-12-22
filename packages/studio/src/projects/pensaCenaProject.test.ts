@@ -123,8 +123,9 @@ test('reabrir a ideia preserva o roteiro gravado e o palco alterado no Estúdio'
   const saved = await loadProjectById(id, scope)
   expect(saved?.name).toBe('Jogo do sapo')
   expect(saved?.blocksState).toEqual(edited.blocksState)
-  expect(saved?.files?.['script.js']).toContain('eu.pular()')
-  expect(saved?.files?.['script.js']).toContain('pronta:noite')
+  expect(saved?.files).toEqual(edited.files)
+  expect(edited.files['script.js']).toContain('eu.pular()')
+  expect(edited.files['script.js']).toContain('pronta:noite')
 })
 
 test('em outro aparelho uma ideia guardada na conta não ganha um projeto local vazio', async () => {

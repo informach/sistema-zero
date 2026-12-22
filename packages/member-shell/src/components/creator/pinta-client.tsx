@@ -27,7 +27,11 @@ import type { EmbeddedCreationControl } from '../../lib/embedded-creation-contro
 import type { HostEditorFrameData } from '../../lib/host-chrome'
 import { pensaIdeaBoardPath } from '../../lib/pensa-idea'
 import { navigatePensaMission } from '../../lib/pensa-next-mission'
-import { openPensaSketchInPinta, readPensaPolishBoardId } from '../../lib/pensa-pinta-sketch'
+import {
+  openPensaSketchInPinta,
+  pintaReturnToPensaPlan,
+  readPensaPolishBoardId,
+} from '../../lib/pensa-pinta-sketch'
 import {
   createCloudMirroredPintaPersistence,
   type PintaPersistenceLike,
@@ -265,6 +269,13 @@ export function PintaClient({
       ? requestedPensaBoard
       : null
   const initialAssetId = requestedDrawingId ?? session?.pensaDrawingId
+  const pensaPlanReturn = useMemo(
+    () =>
+      session?.pensaDrawingId && viewerId && pensaBoardId
+        ? pintaReturnToPensaPlan(viewerId, pensaBoardId, localNamespace)
+        : undefined,
+    [session?.pensaDrawingId, viewerId, pensaBoardId, localNamespace],
+  )
   useEffect(() => {
     if (requestedDrawingId && !taskId) router.replace('/pinta')
   }, [requestedDrawingId, taskId, router])
@@ -512,6 +523,7 @@ export function PintaClient({
       ...(recordImageExports ? { onImageExported: recordPintaImageExport } : {}),
       // Missão de arte do Pensa: abre a criação pré-configurada (1x no mount).
       ...(initialIntent ? { initialIntent } : {}),
+      ...(pensaPlanReturn ? { pensaPlanReturn } : {}),
       ...(initialCanvas ? { initialCanvas } : {}),
       ...(taskSession ? { taskSession } : {}),
       // Botão "Editar" do Estúdio: abre direto o desenho pedido (1x no mount).
@@ -534,6 +546,7 @@ export function PintaClient({
     router,
     handoff,
     initialAssetId,
+    pensaPlanReturn,
     poseDrawingId,
     missionSession,
     localNamespace,

@@ -1,7 +1,8 @@
 import type { PintaWorkshopAsset } from '@sistemazero/pinta/assets'
 import { z } from 'zod'
 import { uniqueCreationName } from './creation-names'
-import { loadPensaIdeaStory } from './pensa-idea'
+import { loadPensaIdeaStory, pensaIdeaBoardPath } from './pensa-idea'
+import { createPensaPintaDrawings, PENSA_BOARD_IMAGE_MAX_CHARS } from './pensa-pinta-drawings'
 import type { PintaPersistenceLike } from './pinta-cloud-persistence'
 
 /** Só o identificador do quadro viaja no endereço. O Pinta lê o quadro da sessão atual. */
@@ -12,6 +13,71 @@ export function pensaPolishPath(boardId: string): string {
 export function readPensaPolishBoardId(value: string | null): string | null {
   const result = z.uuid().safeParse(value)
   return result.success ? result.data.toLowerCase() : null
+}
+
+function pensaSketchAssetId(boardId: string) {
+  return `pensa-${boardId}`
+}
+
+const returnKey = 'sz:pensa:pinta-polish'
+const journeySchema = z.object({
+  token: z.uuid(),
+  viewerId: z.string(),
+  boardId: z.uuid(),
+  nodeId: z.uuid(),
+  strokes: z.string(),
+  image: z.string().max(PENSA_BOARD_IMAGE_MAX_CHARS).optional(),
+})
+
+function readJourney(viewerId: string, boardId: string) {
+  try {
+    const parsed = journeySchema.safeParse(JSON.parse(sessionStorage.getItem(returnKey) ?? 'null'))
+    return parsed.success && parsed.data.viewerId === viewerId && parsed.data.boardId === boardId
+      ? parsed.data
+      : null
+  } catch {
+    return null
+  }
+}
+
+export function rememberPensaSketchOrigin(
+  viewerId: string,
+  boardId: string,
+  original: { nodeId: string; strokes: string },
+) {
+  sessionStorage.setItem(
+    returnKey,
+    JSON.stringify({ token: crypto.randomUUID(), viewerId, boardId, ...original }),
+  )
+}
+
+export function takePensaSketchReturn(viewerId: string, boardId: string) {
+  const journey = readJourney(viewerId, boardId)
+  if (!journey?.image) return null
+  sessionStorage.removeItem(returnKey)
+  return {
+    nodeId: journey.nodeId,
+    strokes: journey.strokes,
+    source: pensaSketchAssetId(boardId),
+    image: journey.image,
+  }
+}
+
+export function pintaReturnToPensaPlan(viewerId: string, boardId: string, namespace: string) {
+  const original = readJourney(viewerId, boardId)
+  if (!original || original.image) return undefined
+  const assetId = pensaSketchAssetId(boardId)
+  return {
+    assetId,
+    async apply(signal: AbortSignal) {
+      const image = await createPensaPintaDrawings(namespace).image(assetId, signal, 'character')
+      signal.throwIfAborted()
+      const current = readJourney(viewerId, boardId)
+      if (current?.token !== original.token) throw new Error('A ida do Pensa mudou.')
+      sessionStorage.setItem(returnKey, JSON.stringify({ ...original, image }))
+      window.location.replace(pensaIdeaBoardPath(boardId))
+    },
+  }
 }
 
 export async function openPensaSketchInPinta(input: {
@@ -33,7 +99,7 @@ export async function openPensaSketchInPinta(input: {
 async function loadOrCreatePensaSketch(input: Parameters<typeof openPensaSketchInPinta>[0]) {
   const { boardId, viewerId, persistence, existsInAccount, signal } = input
   signal.throwIfAborted()
-  const id = `pensa-${boardId}`
+  const id = pensaSketchAssetId(boardId)
   const local = await persistence.loadAssetById(id)
   signal.throwIfAborted()
   if (local) return id

@@ -102,6 +102,7 @@ export function FaiscaBoard({
   onDelete,
   versions,
   linked = false,
+  pintaApplied = false,
   onOpenStudio,
   onOpenPinta,
   notices,
@@ -136,6 +137,8 @@ export function FaiscaBoard({
   }
   /** A ideia já tem projeto no Estúdio deste aparelho: "Abrir no Estúdio" vai direto. */
   linked?: boolean
+  /** A edição que acabou de chegar do Pinta ainda é a última do quadro. */
+  pintaApplied?: boolean
   /** Guarda o quadro e abre a ideia no Estúdio (só com o host que sabe). */
   onOpenStudio?: () => Promise<void>
   onOpenPinta?: () => Promise<void>
@@ -507,6 +510,13 @@ export function FaiscaBoard({
             onUndo()
             setToast(null)
           }}
+        />
+      ) : pintaApplied ? (
+        <FxToast
+          message="Seu desenho está em Quem?"
+          icon="figura"
+          undoDisabled={locked || !canUndo}
+          onUndo={onUndo}
         />
       ) : null}
 

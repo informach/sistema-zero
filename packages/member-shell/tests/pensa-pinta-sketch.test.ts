@@ -15,32 +15,34 @@ test('Caprichar cria um vetor editável e reencontra a mesma cópia na segunda v
     ...pensaBoardNode('group', 30, 45),
     labels: [`faisca:${slot}`],
   }))
-  globalThis.fetch = mock(async () =>
-    Response.json({
-      id: boardId,
-      revision: 1,
-      updatedAt: '2026-12-20T10:00:00.000Z',
-      document: {
-        version: 1,
-        title: 'Minha ideia',
-        nodes: [
-          ...groups,
-          {
-            ...pensaBoardNode('drawing', 30, 60),
-            groupId: groups[0]?.id,
-            strokes: [
-              [{ x: 20, y: 20 }],
-              [
-                { x: 10, y: 20 },
-                { x: 30, y: 45 },
+  globalThis.fetch = Object.assign(
+    async () =>
+      Response.json({
+        id: boardId,
+        revision: 1,
+        updatedAt: '2026-12-20T10:00:00.000Z',
+        document: {
+          version: 1,
+          title: 'Minha ideia',
+          nodes: [
+            ...groups,
+            {
+              ...pensaBoardNode('drawing', 30, 60),
+              groupId: groups[0]?.id,
+              strokes: [
+                [{ x: 20, y: 20 }],
+                [
+                  { x: 10, y: 20 },
+                  { x: 30, y: 45 },
+                ],
               ],
-            ],
-          },
-        ],
-        links: [],
-      },
-    }),
-  ) as typeof fetch
+            },
+          ],
+          links: [],
+        },
+      }),
+    originalFetch,
+  )
   const saved = new Map<string, PintaWorkshopAsset>()
   const persistAsset = mock(async (asset: PintaWorkshopAsset) => {
     saved.set(asset.id, asset)

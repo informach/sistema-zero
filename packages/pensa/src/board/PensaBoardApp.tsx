@@ -51,7 +51,7 @@ import {
   quadroDaHistoria,
 } from './faisca/historiasProntas'
 import { usePensaIdeaMarks } from './faisca/ideaMarks'
-import { faiscaSlots, upgradeFaiscaBoard } from './faisca/model'
+import { faiscaSlots, setFaiscaItem, upgradeFaiscaBoard } from './faisca/model'
 import { faiscaStarterBoard } from './faiscaStarterBoard'
 import { inventorStarterBoard } from './inventorStarterBoard'
 import { NodeEditor } from './NodeEditor'
@@ -111,6 +111,8 @@ function BoardWorkspace({
     [deleting, setDeleting] = useState(false),
     [notice, setNotice] = useState('')
   const [editing, setEditing] = useState(false)
+  const [pintaApplied, setPintaApplied] = useState(false)
+  const checkedPintaReturn = useRef<string | null>(null)
   // A tela inicial por faixa (11/12/2026): Faísca em blocos grandes com o "Nova ideia"
   // enorme, Explorador com a frase e o "Nova ideia", Construtor na tabela de projetos. `null` (sem
   // faixa, Inventor em diante) = a galeria de sempre. O botão grande é o MESMO "Nova ideia".
@@ -202,6 +204,34 @@ function BoardWorkspace({
   const faiscaOn = faiscaView !== null && freeBoard !== (state.board?.id ?? null)
   // As telas da Faísca (galeria e quadro) têm o cabeçalho e o apoio delas (canvas "Pensa Faísca").
   const faiscaScreen = (faiscaGallery && !doc) || faiscaOn
+  useEffect(() => {
+    const boardId = state.board?.id
+    if (lesson || blocked || editing || !boardId || !faiscaOn || !faiscaDoc || !faiscaView) return
+    if (checkedPintaReturn.current === boardId) return
+    checkedPintaReturn.current = boardId
+    const returned = adapter.takePintaSketchReturn?.(boardId)
+    if (!returned) return
+    const who = faiscaView.items.quem
+    if (who?.nodeId !== returned.nodeId || JSON.stringify(who.strokes) !== returned.strokes) {
+      setNotice('Quem? mudou enquanto você desenhava. Seu desenho está guardado no Pinta.')
+      return
+    }
+    const { doc: next } = setFaiscaItem(faiscaDoc, faiscaView, 'quem', {
+      image: returned.image,
+      source: returned.source,
+    })
+    if (state.change(comNomeDaHistoria(faiscaDoc, next))) setPintaApplied(true)
+  }, [
+    adapter,
+    blocked,
+    editing,
+    faiscaDoc,
+    faiscaOn,
+    faiscaView,
+    lesson,
+    state.board?.id,
+    state.change,
+  ])
   // "Fazer no Estúdio": grava o quadro ANTES de sair (o Estúdio relê a ideia do servidor) e só
   // leva a história lida do que foi gravado. Quadro com algo nos lugares já foi gravado no
   // formato dos cinco lugares (a conversão em memória grava na primeira mudança).
@@ -876,17 +906,34 @@ function BoardWorkspace({
             doc={faiscaDoc}
             view={faiscaView}
             notices={alerts}
-            onChange={(next) => state.change(comNomeDaHistoria(faiscaDoc, next))}
+            onChange={(next) => {
+              setPintaApplied(false)
+              state.change(comNomeDaHistoria(faiscaDoc, next))
+            }}
             blocked={blocked}
             readOnly={adapter.readOnly === true}
             saving={state.busy || state.dirty}
             canUndo={state.canUndo}
             canRedo={state.canRedo}
-            onUndo={() => state.travel('undo')}
-            onRedo={() => state.travel('redo')}
+            pintaApplied={pintaApplied}
+            onUndo={() => {
+              setPintaApplied(false)
+              state.travel('undo')
+            }}
+            onRedo={() => {
+              setPintaApplied(false)
+              state.travel('redo')
+            }}
             adapter={adapter}
             onDraftChange={setEditing}
-            {...(lesson ? {} : { onBack: state.back })}
+            {...(lesson
+              ? {}
+              : {
+                  onBack: () => {
+                    setPintaApplied(false)
+                    state.back()
+                  },
+                })}
             backDisabled={state.busy || state.dirty || editing}
             onOpenFree={() => setFreeBoard(state.board?.id ?? null)}
             onDownload={() => download(faiscaDoc)}
@@ -900,9 +947,14 @@ function BoardWorkspace({
               ? {
                   onOpenPinta: async () => {
                     const boardId = state.board?.id
-                    if (!boardId || !(await state.flush()))
+                    const saved = await state.flush()
+                    const who = saved && faiscaSlots(saved)?.items.quem
+                    if (!boardId || !who?.strokes?.length)
                       throw new Error('O quadro não foi guardado')
-                    adapter.onOpenPintaSketch?.(boardId)
+                    adapter.onOpenPintaSketch?.(boardId, {
+                      nodeId: who.nodeId,
+                      strokes: JSON.stringify(who.strokes),
+                    })
                   },
                 }
               : {})}
