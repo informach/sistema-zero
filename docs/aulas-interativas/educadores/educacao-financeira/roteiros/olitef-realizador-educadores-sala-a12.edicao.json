@@ -1,0 +1,23 @@
+{
+  "lessonKey": "olitef-realizador-educadores-sala-a12",
+  "clips": [
+    {
+      "clipKey": "olitef-realizador-educadores-sala-a12",
+      "interventions": [
+        {
+          "id": "K01",
+          "clipe": "olitef-realizador-educadores-sala-a12",
+          "personagem": "Dedé",
+          "falaPrincipal": "Se der lucro, eu fico com mais, a ideia foi minha.",
+          "falaPersonagem": "Se der lucro, eu fico com mais, a ideia foi minha.",
+          "ancoraAntes": "O Dedé, um dos sócios, já tinha a divisão pronta.",
+          "ancoraDepois": "A turma virou um laboratório da aula.",
+          "ocorrencia": 1,
+          "tags": ["[confident, clear, unhurried voice]"]
+        }
+      ]
+    }
+  ],
+  "characters": ["Dedé"],
+  "state": "texto-sem-audio-gerado"
+}

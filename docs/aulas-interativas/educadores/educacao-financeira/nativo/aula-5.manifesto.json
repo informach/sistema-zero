@@ -25,6 +25,18 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
+        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+      }
+    },
+    {
+      "key": "video-3",
+      "plannedVideo": "Título: Na sala: emprestado tem volta\n\nFazer a turma reconhecer os juros num combinado de empréstimo, com rodadas de fichas nos anos iniciais e uma tabela linha a linha nos anos finais e no Ensino Médio.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-educadores-sala-a05"
+    },
+    {
+      "key": "ponte-3",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
         "text": "Na seção Faça você, formule uma hipótese, explore o apoio e aplique a ideia em outro caso."
       }
     },
@@ -66,7 +78,7 @@
       "content": {
         "kind": "interactive",
         "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo. Compare as justificativas que usam o principal inicial com as que atualizam a base.",
+        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo. Na sua turma, monte um combinado de empréstimo de fichas: quanto, até quando e quanto volta.",
         "hints": [],
         "required": true,
         "activity": {
@@ -122,6 +134,20 @@
       "completion": {
         "version": 1,
         "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "parte-3",
+      "title": "Na sala: emprestado tem volta",
+      "objective": "Fazer a turma reconhecer os juros num combinado de empréstimo, com rodadas de fichas nos anos iniciais e uma tabela linha a linha nos anos finais e no Ensino Médio.",
+      "intent": "explanation",
+      "blockKeys": ["video-3", "ponte-3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3"]
       }
     },
     {

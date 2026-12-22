@@ -25,6 +25,18 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
+        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+      }
+    },
+    {
+      "key": "video-3",
+      "plannedVideo": "Título: Na sala: o que fica combinado\n\nEscrever com a turma um combinado de guardar dinheiro e, nos anos finais, ler de que número é cada por cento de um anúncio, sem recomendar produto.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-educadores-sala-a09"
+    },
+    {
+      "key": "ponte-3",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
         "text": "Na seção Faça você, formule uma hipótese, explore o apoio e aplique a ideia em outro caso."
       }
     },
@@ -66,7 +78,7 @@
       "content": {
         "kind": "interactive",
         "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo. Peça cenários comparáveis e verifique se as duas projeções terminam na mesma data.",
+        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo. Na sua turma, escrevam um combinado de guardar fichas no banco da sala: quanto, por quanto tempo e quanto volta.",
         "hints": [],
         "required": true,
         "activity": {
@@ -122,6 +134,20 @@
       "completion": {
         "version": 1,
         "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "parte-3",
+      "title": "Na sala: o que fica combinado",
+      "objective": "Escrever com a turma um combinado de guardar dinheiro e, nos anos finais, ler de que número é cada por cento de um anúncio, sem recomendar produto.",
+      "intent": "explanation",
+      "blockKeys": ["video-3", "ponte-3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3"]
       }
     },
     {

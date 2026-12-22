@@ -10,8 +10,9 @@ regeradas pelo mesmo caminho do gerador oficial, em duas etapas:
 2. _producao/praticas-adultos/fundamentos.py: a prática das aulas 1 a 14, que resolve os dois casos que os vídeos
    do Realizador deixam em aberto (os do Faça você dele, roteiros/faca-voce.json);
 3. _producao/praticas-adultos/gerar.ts: as práticas "Faça você" de cada aula e o certificado separado.
-Nos pais, cada aula de fundação tem ainda um terceiro vídeo próprio, Em casa (foundationModule.homeParts do curso.json
-dos pais, gerado por pais/educacao-financeira/producao-flat2d/gerar.py).
+Nas duas formações, cada aula de fundação tem ainda um terceiro vídeo próprio (foundationModule.homeParts do
+curso.json de cada uma): Em casa, nos pais (pais/educacao-financeira/producao-flat2d/gerar.py), e Na sala, nos
+educadores (educadores/educacao-financeira/producao-flat2d/gerar.py).
 
 Uso, na raiz do repositório:
     python docs/aulas-interativas/realizador/educacao-financeira/producao-flat2d/regerar_pais_educadores.py [--check]

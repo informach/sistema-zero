@@ -25,6 +25,18 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
+        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+      }
+    },
+    {
+      "key": "video-3",
+      "plannedVideo": "Título: Na sala: o combinado de segurança\n\nCombinar com a turma o que fazer diante de um pedido de código ou senha, com a regra de nunca mandar e de contar sem medo de castigo, e ensinar a conferir uma resposta refazendo o caminho.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-educadores-sala-a14"
+    },
+    {
+      "key": "ponte-3",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
         "text": "Na seção Faça você, formule uma hipótese, explore o apoio e aplique a ideia em outro caso."
       }
     },
@@ -66,7 +78,7 @@
       "content": {
         "kind": "interactive",
         "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo. Observe se o estudante identifica o dado omitido num anúncio e justifica o canal usado para verificar uma mensagem.",
+        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo. Na sua turma, combinem uma frase curta para pedidos de código ou senha e digam com todas as letras que contar nunca dá castigo.",
         "hints": [],
         "required": true,
         "activity": {
@@ -122,6 +134,20 @@
       "completion": {
         "version": 1,
         "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "parte-3",
+      "title": "Na sala: o combinado de segurança",
+      "objective": "Combinar com a turma o que fazer diante de um pedido de código ou senha, com a regra de nunca mandar e de contar sem medo de castigo, e ensinar a conferir uma resposta refazendo o caminho.",
+      "intent": "explanation",
+      "blockKeys": ["video-3", "ponte-3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3"]
       }
     },
     {

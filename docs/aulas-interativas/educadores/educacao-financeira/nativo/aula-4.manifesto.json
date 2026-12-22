@@ -25,6 +25,18 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
+        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+      }
+    },
+    {
+      "key": "video-3",
+      "plannedVideo": "Título: Na sala: a porcentagem de quê?\n\nLevar a turma a achar o valor de partida antes de calcular uma porcentagem, com metade e dobro nos anos iniciais e percentuais sucessivos no nono ano.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-educadores-sala-a04"
+    },
+    {
+      "key": "ponte-3",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
         "text": "Na seção Faça você, formule uma hipótese, explore o apoio e aplique a ideia em outro caso."
       }
     },
@@ -66,7 +78,7 @@
       "content": {
         "kind": "interactive",
         "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo. Peça que o estudante identifique explicitamente a base em cada linha antes de calcular.",
+        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo. Na sua turma, leve um encarte inventado e peça que os estudantes encontrem o preço de partida antes de qualquer conta; com os menores, use metade e dobro.",
         "hints": [],
         "required": true,
         "activity": {
@@ -122,6 +134,20 @@
       "completion": {
         "version": 1,
         "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "parte-3",
+      "title": "Na sala: a porcentagem de quê?",
+      "objective": "Levar a turma a achar o valor de partida antes de calcular uma porcentagem, com metade e dobro nos anos iniciais e percentuais sucessivos no nono ano.",
+      "intent": "explanation",
+      "blockKeys": ["video-3", "ponte-3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3"]
       }
     },
     {

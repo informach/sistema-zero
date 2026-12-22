@@ -25,6 +25,18 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
+        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+      }
+    },
+    {
+      "key": "video-3",
+      "plannedVideo": "Título: Na sala: a notícia entra na aula\n\nAproveitar uma notícia de economia para perguntar o que cada número mede, separar fato de opinião e, nos maiores, distinguir pontos de por cento.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-educadores-sala-a07"
+    },
+    {
+      "key": "ponte-3",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
         "text": "Na seção Faça você, formule uma hipótese, explore o apoio e aplique a ideia em outro caso."
       }
     },
@@ -66,7 +78,7 @@
       "content": {
         "kind": "interactive",
         "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo. Peça um contraexemplo para testar a alegação de que dois indicadores sempre caminham juntos.",
+        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo. Na sua turma, escolha um número do noticiário e peça que os estudantes digam primeiro o que ele mede; depois, procurem juntos a fonte.",
         "hints": [],
         "required": true,
         "activity": {
@@ -122,6 +134,20 @@
       "completion": {
         "version": 1,
         "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "parte-3",
+      "title": "Na sala: a notícia entra na aula",
+      "objective": "Aproveitar uma notícia de economia para perguntar o que cada número mede, separar fato de opinião e, nos maiores, distinguir pontos de por cento.",
+      "intent": "explanation",
+      "blockKeys": ["video-3", "ponte-3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3"]
       }
     },
     {

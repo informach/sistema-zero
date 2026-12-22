@@ -2,11 +2,11 @@
   "version": 5,
   "courseSlug": "educacao-financeira-realizador-educadores",
   "lessonSlug": "educacao-financeira-realizador-educadores-aula-19",
-  "title": "Corrigir por relações e não só por letras / Aplicar simulados e analisar o conjunto",
+  "title": "Avaliar: correção, simulado e olimpíada",
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Corrigir por relações e não só por letras\n\nUsar categorias de erro e rubricas para decidir retomadas.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-educadores-a05-p01"
+      "plannedVideo": "Título: Corrigir por relações, e não só por letras\n\nUsar categorias de erro e rubricas para decidir a retomada, sem transformar o erro numa característica da pessoa.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-educadores-a05-p01"
     },
     {
       "key": "ponte-1",
@@ -18,7 +18,7 @@
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Aplicar simulados e analisar o conjunto\n\nPreservar tentativas reservadas e interpretar limites do resultado.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-educadores-a05-p02"
+      "plannedVideo": "Título: Simulados e olimpíada, sem promessa\n\nLer o resultado de um simulado como amostra, conhecer as condições da OLITEF consultadas e preparar a turma sem prometer resultado.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-educadores-a05-p02"
     },
     {
       "key": "ponte-2",
@@ -38,26 +38,26 @@
         "required": true,
         "activity": {
           "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Duas respostas erradas aparecem num problema de desconto. Uma usa a base errada e a outra é um erro de multiplicação. Como registrar?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Registrar a hipótese sobre cada etapa e usar retomadas diferentes</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Dar a mesma devolutiva de desatenção aos dois</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Agrupar erros apenas pela alternativa escolhida</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Os resultados falham pelo mesmo critério de acerto, mas o raciocínio se desvia em pontos diferentes.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Depois do simulado, metade da turma errou um item com gráfico de inflação. Qual verificação ajuda a escolher a retomada?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Observar as justificativas e testar uma variação que separe leitura e conceito</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Reaplicar o mesmo item até a turma acertar a letra</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Tratar todo erro como falta de compreensão da inflação e retomar o tema desde o começo</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>O erro pode vir da leitura dos eixos, da ideia de inflação ou da relação entre as duas.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
         },
         "checkpoint": {
-          "prompt": "Duas respostas erradas aparecem num problema de desconto. Uma usa a base errada e a outra é um erro de multiplicação. Como registrar?",
+          "prompt": "Depois do simulado, metade da turma errou um item com gráfico de inflação. Qual verificação ajuda a escolher a retomada?",
           "choices": [
             {
               "id": "a",
-              "label": "Registrar a hipótese sobre cada etapa e usar retomadas diferentes"
+              "label": "Observar as justificativas e testar uma variação que separe leitura e conceito"
             },
             {
               "id": "b",
-              "label": "Dar a mesma devolutiva de desatenção aos dois"
+              "label": "Reaplicar o mesmo item até a turma acertar a letra"
             },
             {
               "id": "c",
-              "label": "Agrupar erros apenas pela alternativa escolhida"
+              "label": "Tratar todo erro como falta de compreensão da inflação e retomar o tema desde o começo"
             }
           ],
           "correctChoiceId": "a",
-          "explanation": "Separar escolha da base de execução da conta orienta a correção e a nova prática."
+          "explanation": "A evidência complementar indica se a retomada deve trabalhar a representação ou o conceito."
         }
       }
     },
@@ -71,26 +71,26 @@
         "required": true,
         "activity": {
           "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Depois do simulado, metade da turma errou um item com gráfico de inflação. Qual verificação ajuda a escolher a retomada?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Reaplicar o mesmo item até a turma decorar a letra</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Observar justificativas e testar uma variação que separe leitura e conceito</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Interpretar todo erro como falta de compreensão da inflação</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>O erro pode vir da leitura dos eixos, da interpretação econômica ou da relação entre as duas.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Um item do simulado foi errado por quase toda a turma, inclusive pelos estudantes que vão melhor no tema. O que verificar antes de retomar o conteúdo?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Retomar o tema inteiro com toda a turma, do primeiro conceito ao último</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Revisar o próprio item: dados, enunciado e alternativas</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Retirar o tema do plano do semestre</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>A dificuldade prevista por quem escreveu o item não foi medida com respostas reais.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
         },
         "checkpoint": {
-          "prompt": "Depois do simulado, metade da turma errou um item com gráfico de inflação. Qual verificação ajuda a escolher a retomada?",
+          "prompt": "Um item do simulado foi errado por quase toda a turma, inclusive pelos estudantes que vão melhor no tema. O que verificar antes de retomar o conteúdo?",
           "choices": [
             {
               "id": "a",
-              "label": "Reaplicar o mesmo item até a turma decorar a letra"
+              "label": "Retomar o tema inteiro com toda a turma, do primeiro conceito ao último"
             },
             {
               "id": "b",
-              "label": "Observar justificativas e testar uma variação que separe leitura e conceito"
+              "label": "Revisar o próprio item: dados, enunciado e alternativas"
             },
             {
               "id": "c",
-              "label": "Interpretar todo erro como falta de compreensão da inflação"
+              "label": "Retirar o tema do plano do semestre"
             }
           ],
           "correctChoiceId": "b",
-          "explanation": "A evidência complementar indica se o próximo passo deve trabalhar representação ou conceito."
+          "explanation": "Quando quase todos erram, o problema pode estar no item. Conferir dados, unidade e alternativas vem antes de concluir sobre a turma."
         }
       }
     }
@@ -98,8 +98,8 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Corrigir por relações e não só por letras",
-      "objective": "Usar categorias de erro e rubricas para decidir retomadas.",
+      "title": "Corrigir por relações, e não só por letras",
+      "objective": "Usar categorias de erro e rubricas para decidir a retomada, sem transformar o erro numa característica da pessoa.",
       "intent": "explanation",
       "blockKeys": ["video-1", "ponte-1"],
       "workspaceKey": null,
@@ -112,8 +112,8 @@
     },
     {
       "key": "parte-2",
-      "title": "Aplicar simulados e analisar o conjunto",
-      "objective": "Preservar tentativas reservadas e interpretar limites do resultado.",
+      "title": "Simulados e olimpíada, sem promessa",
+      "objective": "Ler o resultado de um simulado como amostra, conhecer as condições da OLITEF consultadas e preparar a turma sem prometer resultado.",
       "intent": "explanation",
       "blockKeys": ["video-2", "ponte-2"],
       "workspaceKey": null,

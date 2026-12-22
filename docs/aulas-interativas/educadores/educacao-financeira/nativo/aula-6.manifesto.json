@@ -25,6 +25,18 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
+        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+      }
+    },
+    {
+      "key": "video-3",
+      "plannedVideo": "Título: Na sala: a parcela e o preço que sobe\n\nLevar a turma a somar todas as saídas de uma compra parcelada numa linha do tempo e a perceber, com fichas ou com uma cesta inventada, que o mesmo dinheiro pode comprar menos.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-educadores-sala-a06"
+    },
+    {
+      "key": "ponte-3",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
         "text": "Na seção Faça você, formule uma hipótese, explore o apoio e aplique a ideia em outro caso."
       }
     },
@@ -66,7 +78,7 @@
       "content": {
         "kind": "interactive",
         "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo. Peça que a turma explique separadamente custo total e quantidade de bens comprados.",
+        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo. Na sua turma, peça que os estudantes desenhem a linha do tempo de uma compra parcelada inventada, com todos os pagamentos.",
         "hints": [],
         "required": true,
         "activity": {
@@ -122,6 +134,20 @@
       "completion": {
         "version": 1,
         "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "parte-3",
+      "title": "Na sala: a parcela e o preço que sobe",
+      "objective": "Levar a turma a somar todas as saídas de uma compra parcelada numa linha do tempo e a perceber, com fichas ou com uma cesta inventada, que o mesmo dinheiro pode comprar menos.",
+      "intent": "explanation",
+      "blockKeys": ["video-3", "ponte-3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3"]
       }
     },
     {

@@ -7,9 +7,21 @@
     },
     {
       "clipKey": "olitef-realizador-educadores-a01-p02",
-      "interventions": []
+      "interventions": [
+        {
+          "id": "K01",
+          "clipe": "olitef-realizador-educadores-a01-p02",
+          "personagem": "Debinha",
+          "falaPrincipal": "Eu sei fazer, só não entendi a pergunta.",
+          "falaPersonagem": "Eu sei fazer, só não entendi a pergunta.",
+          "ancoraAntes": "No papel, errou um problema que usava a palavra despesa.",
+          "ancoraDepois": "Uma resposta errada pode ter origens diferentes: uma palavra desconhecida, a leitura do enunciado, a operação ou a ideia financeira.",
+          "ocorrencia": 1,
+          "tags": ["[thoughtful]"]
+        }
+      ]
     }
   ],
-  "characters": [],
+  "characters": ["Debinha"],
   "state": "texto-sem-audio-gerado"
 }

@@ -25,6 +25,18 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
+        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+      }
+    },
+    {
+      "key": "video-3",
+      "plannedVideo": "Título: Na sala: o dinheiro que não se vê\n\nTornar visível para a turma o dinheiro que sai sem nota, com fichas nos anos iniciais e um extrato inventado nos anos finais, e observar a ideia num caso novo.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-educadores-sala-a01"
+    },
+    {
+      "key": "ponte-3",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
         "text": "Na seção Faça você, formule uma hipótese, explore o apoio e aplique a ideia em outro caso."
       }
     },
@@ -75,7 +87,7 @@
       "content": {
         "kind": "interactive",
         "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo. Observe se o estudante distingue saldo, limite e meio de pagamento no caso novo.",
+        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo. Na sua turma, leve um pote de fichas ou um extrato inventado e peça que os estudantes mostrem de onde saiu o dinheiro de uma compra, explicando cada movimento.",
         "hints": [],
         "required": true,
         "activity": {
@@ -131,6 +143,20 @@
       "completion": {
         "version": 1,
         "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "parte-3",
+      "title": "Na sala: o dinheiro que não se vê",
+      "objective": "Tornar visível para a turma o dinheiro que sai sem nota, com fichas nos anos iniciais e um extrato inventado nos anos finais, e observar a ideia num caso novo.",
+      "intent": "explanation",
+      "blockKeys": ["video-3", "ponte-3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3"]
       }
     },
     {

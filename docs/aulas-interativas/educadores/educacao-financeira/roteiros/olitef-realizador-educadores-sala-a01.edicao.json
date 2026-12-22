@@ -1,0 +1,23 @@
+{
+  "lessonKey": "olitef-realizador-educadores-sala-a01",
+  "clips": [
+    {
+      "clipKey": "olitef-realizador-educadores-sala-a01",
+      "interventions": [
+        {
+          "id": "K01",
+          "clipe": "olitef-realizador-educadores-sala-a01",
+          "personagem": "Debinha",
+          "falaPrincipal": "Professor, o dinheiro do celular nunca acaba?",
+          "falaPersonagem": "Professor, o dinheiro do celular nunca acaba?",
+          "ancoraAntes": "No meio da feira, a Debinha levantou a mão.",
+          "ancoraDepois": "Para muitas crianças, pagar com o celular não tira dinheiro de lugar nenhum.",
+          "ocorrencia": 1,
+          "tags": ["[curious]"]
+        }
+      ]
+    }
+  ],
+  "characters": ["Debinha"],
+  "state": "texto-sem-audio-gerado"
+}

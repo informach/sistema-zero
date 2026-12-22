@@ -25,6 +25,18 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
+        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+      }
+    },
+    {
+      "key": "video-3",
+      "plannedVideo": "Título: Na sala: a mesma quantidade e uma meta com três números\n\nTransformar um desejo da turma numa meta com preço, o que já tem, o que falta e um prazo, e comparar ofertas pela mesma quantidade.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-educadores-sala-a03"
+    },
+    {
+      "key": "ponte-3",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
         "text": "Na seção Faça você, formule uma hipótese, explore o apoio e aplique a ideia em outro caso."
       }
     },
@@ -66,7 +78,7 @@
       "content": {
         "kind": "interactive",
         "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo. Verifique se a justificativa usa uma unidade comum e se a meta considera semanas inteiras.",
+        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo. Na sua turma, escrevam uma meta coletiva com três números e deixem que os estudantes proponham o prazo.",
         "hints": [],
         "required": true,
         "activity": {
@@ -122,6 +134,20 @@
       "completion": {
         "version": 1,
         "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "parte-3",
+      "title": "Na sala: a mesma quantidade e uma meta com três números",
+      "objective": "Transformar um desejo da turma numa meta com preço, o que já tem, o que falta e um prazo, e comparar ofertas pela mesma quantidade.",
+      "intent": "explanation",
+      "blockKeys": ["video-3", "ponte-3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3"]
       }
     },
     {

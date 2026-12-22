@@ -1,21 +1,25 @@
-[curious] Na biblioteca básica, ofereça relações claras e verifique os fundamentos. Na intermediária, peça aplicação com dados selecionados. Na avançada, combine relações, altere uma hipótese ou exija justificar uma conclusão. Cada dificuldade é relativa ao perfil; não corresponde automaticamente ao nível oficial da olimpíada.
+[engaging, energetic, conversational voice] Para a biblioteca de exercícios do projeto, eu fiz uma versão difícil de um problema de compra trocando cem reais por mil. A turma resolveu igual, só com mais algarismos.
 
-[engaging, conversational voice] Uma família de questões pode começar reconhecendo que frete entra no custo. Em seguida, comparar duas ofertas. Depois, introduzir quantidades diferentes e uma necessidade limitada. A oferta com menor preço unitário pode deixar de ser a escolha de menor gasto para aquela necessidade. A tarefa avançada exige usar o critério certo, não apenas fazer uma divisão maior.
+[confident, clear, unhurried voice] Aumentar os números não torna a tarefa mais exigente. No básico, a relação é clara e o objetivo é verificar o fundamento. No intermediário, o estudante seleciona dados e aplica. No avançado, ele combina relações, enfrenta uma condição alterada ou justifica uma conclusão. E cada nível é relativo à faixa, e não ao nível oficial da olimpíada.
 
-[engaging, conversational voice] Antes de usar um problema, confira se há dados suficientes, unidade clara e uma resposta compatível com o que foi perguntado. Nas alternativas, use erros plausíveis, como ignorar o frete ou confundir desconto com preço final. Uma alternativa absurda pode facilitar a eliminação sem mostrar compreensão. Na justificativa, uma rubrica descreve relações observáveis; não premia tamanho do texto ou vocabulário sofisticado.
+[engaging, energetic, conversational voice] Uma família de problemas pode começar reconhecendo que o frete entra no custo. Depois, comparar duas ofertas. Depois, introduzir quantidades diferentes e uma necessidade limitada. A oferta com o menor preço por unidade pode deixar de ser a de menor gasto para aquela necessidade, e o avançado pede o critério certo, e não uma divisão maior.
 
-[engaging, conversational voice] Para comparar compra parcelada, o básico distingue parcela e total; o intermediário soma pagamentos; o avançado pode analisar datas sob uma taxa informada, depois de ensinar equivalência temporal. Sem essa hipótese, não é correto inferir uma taxa efetiva mensal apenas pela diferença entre os totais.
+[reassuring, encouraging voice] Antes de usar um problema, confira se os dados bastam, se a unidade está clara e se a resposta cabe na pergunta. Nas alternativas, use erros plausíveis, como esquecer o frete ou confundir desconto com preço final. Uma alternativa absurda deixa a turma eliminar sem pensar.
 
-[engaging, conversational voice] Para conferir a ideia: Trocar cem por mil numa questão torna a exigência necessariamente avançada? Não. A progressão deve alterar a relação ou a decisão exigida, não só a magnitude dos números.
+[curious] No último problema que você aplicou, o que mudaria para que ele pedisse uma decisão, e não só mais conta?
+
+[upbeat, encouraging voice] Na sua próxima aula, pegue um problema básico da sua turma e escreva a versão avançada mudando uma condição, e não o tamanho dos números.
 
 [long pause]
 
-[curious] Durante o estudo, a mediação pode apontar para o dado relevante sem fornecer a conclusão. Pergunte de qual valor saiu esse acréscimo ou qual prazo a história exige. Se a dúvida permanecer, explique com outro caso. Ensinar não é um problema; o que precisamos evitar é registrar a resposta construída pelo professor como demonstração independente.
+[engaging, energetic, conversational voice] No nono ano, o Dedé escolheu o título com a maior taxa para guardar o dinheiro da formatura, que seria usado antes do vencimento. Esse rende mais, então é o melhor, professor.
 
-[engaging, conversational voice] Depois da explicação, ofereça uma nova situação. A pessoa pode mostrar, falar, desenhar ou escrever a relação. Registre o tipo de apoio e observe se a ideia se conserva quando muda um dado. Um acerto acompanhado de justificativa incompatível ainda precisa de investigação; um cálculo errado com modelo correto pede uma retomada diferente.
+[confident, clear, unhurried voice] Mediar não é dar a resposta, nem deixar o estudante sozinho. A pergunta aponta para o dado que falta sem fornecer a conclusão: quando a turma vai precisar desse dinheiro? Se a dúvida continua, explique com outro caso, e depois ofereça uma situação nova para ver se a ideia ficou.
 
-[engaging, conversational voice] No simulado reservado, respeite as condições combinadas e deixe o comentário de conteúdo para a correção. Se for necessário interromper para ensinar, registre essa mudança. A avaliação pode ser retomada com outro conjunto, mas o primeiro resultado já não descreve uma tentativa sem esse apoio. Essa clareza torna os registros úteis para planejar.
+[engaging, energetic, conversational voice] Ensinar não é o problema. O que não pode acontecer é registrar como demonstração independente a resposta que o professor construiu. Por isso, registre o tipo de apoio: a pergunta, o exemplo, a leitura. Um acerto com justificativa incompatível ainda pede investigação; uma conta errada com o modelo certo pede outra retomada.
 
-[engaging, conversational voice] O estudante escolhe o título com maior taxa, embora só possa resgatar depois da data necessária. No estudo, pergunte quando ele precisa usar o recurso. Na revisão, confronte a necessidade com o prazo e ofereça outro caso. No simulado, essa pergunta já seria uma pista de conteúdo.
+[reassuring, encouraging voice] No simulado, o papel da pergunta muda. Durante o estudo, ela ensina; numa tentativa reservada, a mesma pergunta já é uma pista de conteúdo e muda o que o resultado mostra. Se precisar interromper para ensinar, registre, e retome a avaliação com outro conjunto de questões.
 
-[engaging, conversational voice] Para conferir a ideia: Uma pergunta de mediação tem o mesmo papel durante estudo e simulado? Não. Ela pode ensinar no estudo e alterar a evidência de uma tentativa reservada.
+[curious] Que pergunta você costuma fazer quando um estudante trava, e ela aponta o dado ou entrega a conclusão?
+
+[upbeat, encouraging voice] Na sua próxima aula, escreva antes duas perguntas de mediação para o erro mais provável, que apontem o dado sem dizer a conclusão.

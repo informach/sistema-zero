@@ -25,6 +25,18 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
+        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+      }
+    },
+    {
+      "key": "video-3",
+      "plannedVideo": "Título: Na sala: quem guarda e quem deve\n\nFazer com a turma o mapa de onde está o dinheiro de uma família inventada e, nos anos finais, distinguir quem distribui um produto de quem deve.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-educadores-sala-a11"
+    },
+    {
+      "key": "ponte-3",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
         "text": "Na seção Faça você, formule uma hipótese, explore o apoio e aplique a ideia em outro caso."
       }
     },
@@ -66,7 +78,7 @@
       "content": {
         "kind": "interactive",
         "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo. Verifique se o estudante localiza emissor e distribuidor em documentos fictícios e indica como conferir cobertura.",
+        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo. Na sua turma, façam o mapa de onde está o dinheiro de uma família inventada e escrevam ao lado de cada lugar quem guarda e quem deve.",
         "hints": [],
         "required": true,
         "activity": {
@@ -122,6 +134,20 @@
       "completion": {
         "version": 1,
         "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "parte-3",
+      "title": "Na sala: quem guarda e quem deve",
+      "objective": "Fazer com a turma o mapa de onde está o dinheiro de uma família inventada e, nos anos finais, distinguir quem distribui um produto de quem deve.",
+      "intent": "explanation",
+      "blockKeys": ["video-3", "ponte-3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3"]
       }
     },
     {

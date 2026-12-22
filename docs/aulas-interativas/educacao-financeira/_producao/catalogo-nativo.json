@@ -2096,6 +2096,14 @@
           "plannedPoster": "capas-das-aulas/aula-01-parte-02.png"
         },
         {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-1",
+          "videoKey": "video-3",
+          "partKey": "olitef-realizador-educadores-sala-a01",
+          "title": "Na sala: o dinheiro que não se vê",
+          "topic": "realizador-educadores-sala-1",
+          "plannedPoster": "capas-das-aulas/aula-01-parte-03.png"
+        },
+        {
           "lessonSlug": "educacao-financeira-realizador-educadores-aula-2",
           "videoKey": "video-1",
           "partKey": "olitef-realizador-fundamentos-a02-p01",
@@ -2110,6 +2118,14 @@
           "title": "Entradas, saídas e saldo",
           "topic": "orcamento",
           "plannedPoster": "capas-das-aulas/aula-02-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-2",
+          "videoKey": "video-3",
+          "partKey": "olitef-realizador-educadores-sala-a02",
+          "title": "Na sala: o que fica para trás",
+          "topic": "realizador-educadores-sala-2",
+          "plannedPoster": "capas-das-aulas/aula-02-parte-03.png"
         },
         {
           "lessonSlug": "educacao-financeira-realizador-educadores-aula-3",
@@ -2128,6 +2144,14 @@
           "plannedPoster": "capas-das-aulas/aula-03-parte-02.png"
         },
         {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-3",
+          "videoKey": "video-3",
+          "partKey": "olitef-realizador-educadores-sala-a03",
+          "title": "Na sala: a mesma quantidade e uma meta com três números",
+          "topic": "realizador-educadores-sala-3",
+          "plannedPoster": "capas-das-aulas/aula-03-parte-03.png"
+        },
+        {
           "lessonSlug": "educacao-financeira-realizador-educadores-aula-4",
           "videoKey": "video-1",
           "partKey": "olitef-realizador-fundamentos-a04-p01",
@@ -2142,6 +2166,14 @@
           "title": "Desconto, aumento e nova base",
           "topic": "descontos",
           "plannedPoster": "capas-das-aulas/aula-04-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-4",
+          "videoKey": "video-3",
+          "partKey": "olitef-realizador-educadores-sala-a04",
+          "title": "Na sala: a porcentagem de quê?",
+          "topic": "realizador-educadores-sala-4",
+          "plannedPoster": "capas-das-aulas/aula-04-parte-03.png"
         },
         {
           "lessonSlug": "educacao-financeira-realizador-educadores-aula-5",
@@ -2160,6 +2192,14 @@
           "plannedPoster": "capas-das-aulas/aula-05-parte-02.png"
         },
         {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-5",
+          "videoKey": "video-3",
+          "partKey": "olitef-realizador-educadores-sala-a05",
+          "title": "Na sala: emprestado tem volta",
+          "topic": "realizador-educadores-sala-5",
+          "plannedPoster": "capas-das-aulas/aula-05-parte-03.png"
+        },
+        {
           "lessonSlug": "educacao-financeira-realizador-educadores-aula-6",
           "videoKey": "video-1",
           "partKey": "olitef-realizador-fundamentos-a06-p01",
@@ -2174,6 +2214,14 @@
           "title": "O mesmo dinheiro compra a mesma coisa?",
           "topic": "inflacao",
           "plannedPoster": "capas-das-aulas/aula-06-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-6",
+          "videoKey": "video-3",
+          "partKey": "olitef-realizador-educadores-sala-a06",
+          "title": "Na sala: a parcela e o preço que sobe",
+          "topic": "realizador-educadores-sala-6",
+          "plannedPoster": "capas-das-aulas/aula-06-parte-03.png"
         },
         {
           "lessonSlug": "educacao-financeira-realizador-educadores-aula-7",
@@ -2192,6 +2240,14 @@
           "plannedPoster": "capas-das-aulas/aula-07-parte-02.png"
         },
         {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-7",
+          "videoKey": "video-3",
+          "partKey": "olitef-realizador-educadores-sala-a07",
+          "title": "Na sala: a notícia entra na aula",
+          "topic": "realizador-educadores-sala-7",
+          "plannedPoster": "capas-das-aulas/aula-07-parte-03.png"
+        },
+        {
           "lessonSlug": "educacao-financeira-realizador-educadores-aula-8",
           "videoKey": "video-1",
           "partKey": "olitef-realizador-fundamentos-a08-p01",
@@ -2206,6 +2262,14 @@
           "title": "Risco, retorno, prazo e liquidez",
           "topic": "risco",
           "plannedPoster": "capas-das-aulas/aula-08-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-8",
+          "videoKey": "video-3",
+          "partKey": "olitef-realizador-educadores-sala-a08",
+          "title": "Na sala: guardado, mas à mão",
+          "topic": "realizador-educadores-sala-8",
+          "plannedPoster": "capas-das-aulas/aula-08-parte-03.png"
         },
         {
           "lessonSlug": "educacao-financeira-realizador-educadores-aula-9",
@@ -2224,6 +2288,14 @@
           "plannedPoster": "capas-das-aulas/aula-09-parte-02.png"
         },
         {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-9",
+          "videoKey": "video-3",
+          "partKey": "olitef-realizador-educadores-sala-a09",
+          "title": "Na sala: o que fica combinado",
+          "topic": "realizador-educadores-sala-9",
+          "plannedPoster": "capas-das-aulas/aula-09-parte-03.png"
+        },
+        {
           "lessonSlug": "educacao-financeira-realizador-educadores-aula-10",
           "videoKey": "video-1",
           "partKey": "olitef-realizador-fundamentos-a10-p01",
@@ -2238,6 +2310,14 @@
           "title": "Os títulos do Tesouro e seus objetivos",
           "topic": "titulos-publicos",
           "plannedPoster": "capas-das-aulas/aula-10-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-10",
+          "videoKey": "video-3",
+          "partKey": "olitef-realizador-educadores-sala-a10",
+          "title": "Na sala: poupar vem antes do lugar",
+          "topic": "realizador-educadores-sala-10",
+          "plannedPoster": "capas-das-aulas/aula-10-parte-03.png"
         },
         {
           "lessonSlug": "educacao-financeira-realizador-educadores-aula-11",
@@ -2256,6 +2336,14 @@
           "plannedPoster": "capas-das-aulas/aula-11-parte-02.png"
         },
         {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-11",
+          "videoKey": "video-3",
+          "partKey": "olitef-realizador-educadores-sala-a11",
+          "title": "Na sala: quem guarda e quem deve",
+          "topic": "realizador-educadores-sala-11",
+          "plannedPoster": "capas-das-aulas/aula-11-parte-03.png"
+        },
+        {
           "lessonSlug": "educacao-financeira-realizador-educadores-aula-12",
           "videoKey": "video-1",
           "partKey": "olitef-realizador-fundamentos-a12-p01",
@@ -2270,6 +2358,14 @@
           "title": "Bolsa, índices e diferentes fundos",
           "topic": "bolsa",
           "plannedPoster": "capas-das-aulas/aula-12-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-12",
+          "videoKey": "video-3",
+          "partKey": "olitef-realizador-educadores-sala-a12",
+          "title": "Na sala: emprestar ou ser sócio",
+          "topic": "realizador-educadores-sala-12",
+          "plannedPoster": "capas-das-aulas/aula-12-parte-03.png"
         },
         {
           "lessonSlug": "educacao-financeira-realizador-educadores-aula-13",
@@ -2288,6 +2384,14 @@
           "plannedPoster": "capas-das-aulas/aula-13-parte-02.png"
         },
         {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-13",
+          "videoKey": "video-3",
+          "partKey": "olitef-realizador-educadores-sala-a13",
+          "title": "Na sala: agora ou depois",
+          "topic": "realizador-educadores-sala-13",
+          "plannedPoster": "capas-das-aulas/aula-13-parte-03.png"
+        },
+        {
           "lessonSlug": "educacao-financeira-realizador-educadores-aula-14",
           "videoKey": "video-1",
           "partKey": "olitef-realizador-fundamentos-a14-p01",
@@ -2304,10 +2408,18 @@
           "plannedPoster": "capas-das-aulas/aula-14-parte-02.png"
         },
         {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-14",
+          "videoKey": "video-3",
+          "partKey": "olitef-realizador-educadores-sala-a14",
+          "title": "Na sala: o combinado de segurança",
+          "topic": "realizador-educadores-sala-14",
+          "plannedPoster": "capas-das-aulas/aula-14-parte-03.png"
+        },
+        {
           "lessonSlug": "educacao-financeira-realizador-educadores-aula-15",
           "videoKey": "video-1",
           "partKey": "olitef-realizador-educadores-a01-p01",
-          "title": "Planejar pela matriz e pela evidência",
+          "title": "Do objetivo à evidência",
           "topic": "realizador-educadores-1",
           "plannedPoster": "capas-das-aulas/aula-15-parte-01.png"
         },
@@ -2315,7 +2427,7 @@
           "lessonSlug": "educacao-financeira-realizador-educadores-aula-15",
           "videoKey": "video-2",
           "partKey": "olitef-realizador-educadores-a01-p02",
-          "title": "Diagnosticar sem confundir barreiras",
+          "title": "Diagnosticar antes de ensinar",
           "topic": "realizador-educadores-2",
           "plannedPoster": "capas-das-aulas/aula-15-parte-02.png"
         },
@@ -2331,7 +2443,7 @@
           "lessonSlug": "educacao-financeira-realizador-educadores-aula-16",
           "videoKey": "video-2",
           "partKey": "olitef-realizador-educadores-a02-p02",
-          "title": "Adaptar a faixa sem reduzir o conceito",
+          "title": "Adaptar à faixa sem reduzir o conceito",
           "topic": "realizador-educadores-4",
           "plannedPoster": "capas-das-aulas/aula-16-parte-02.png"
         },
@@ -2339,7 +2451,7 @@
           "lessonSlug": "educacao-financeira-realizador-educadores-aula-17",
           "videoKey": "video-1",
           "partKey": "olitef-realizador-educadores-a03-p01",
-          "title": "Ensinar as contas financeiras",
+          "title": "As contas com a ideia à vista",
           "topic": "realizador-educadores-5",
           "plannedPoster": "capas-das-aulas/aula-17-parte-01.png"
         },
@@ -2347,7 +2459,7 @@
           "lessonSlug": "educacao-financeira-realizador-educadores-aula-17",
           "videoKey": "video-2",
           "partKey": "olitef-realizador-educadores-a03-p02",
-          "title": "Ensinar economia e instrumentos",
+          "title": "Economia e instrumentos, sem recomendar produto",
           "topic": "realizador-educadores-6",
           "plannedPoster": "capas-das-aulas/aula-17-parte-02.png"
         },
@@ -2355,7 +2467,7 @@
           "lessonSlug": "educacao-financeira-realizador-educadores-aula-18",
           "videoKey": "video-1",
           "partKey": "olitef-realizador-educadores-a04-p01",
-          "title": "Construir problemas por dificuldade",
+          "title": "Problemas por dificuldade",
           "topic": "realizador-educadores-7",
           "plannedPoster": "capas-das-aulas/aula-18-parte-01.png"
         },
@@ -2371,7 +2483,7 @@
           "lessonSlug": "educacao-financeira-realizador-educadores-aula-19",
           "videoKey": "video-1",
           "partKey": "olitef-realizador-educadores-a05-p01",
-          "title": "Corrigir por relações e não só por letras",
+          "title": "Corrigir por relações, e não só por letras",
           "topic": "realizador-educadores-9",
           "plannedPoster": "capas-das-aulas/aula-19-parte-01.png"
         },
@@ -2379,7 +2491,7 @@
           "lessonSlug": "educacao-financeira-realizador-educadores-aula-19",
           "videoKey": "video-2",
           "partKey": "olitef-realizador-educadores-a05-p02",
-          "title": "Aplicar simulados e analisar o conjunto",
+          "title": "Simulados e olimpíada, sem promessa",
           "topic": "realizador-educadores-10",
           "plannedPoster": "capas-das-aulas/aula-19-parte-02.png"
         },
@@ -2387,7 +2499,7 @@
           "lessonSlug": "educacao-financeira-realizador-educadores-aula-20",
           "videoKey": "video-1",
           "partKey": "olitef-realizador-educadores-a06-p01",
-          "title": "Trabalhar com famílias e com EJA",
+          "title": "Dinheiro na sala sem expor ninguém",
           "topic": "realizador-educadores-11",
           "plannedPoster": "capas-das-aulas/aula-20-parte-01.png"
         },
@@ -2395,7 +2507,7 @@
           "lessonSlug": "educacao-financeira-realizador-educadores-aula-20",
           "videoKey": "video-2",
           "partKey": "olitef-realizador-educadores-a06-p02",
-          "title": "Revisar o curso e produzir um plano de ensino",
+          "title": "O plano de ensino e a revisão",
           "topic": "realizador-educadores-12",
           "plannedPoster": "capas-das-aulas/aula-20-parte-02.png"
         }

@@ -57,13 +57,13 @@ def derivatives():
         for lesson in c['lessons']:
             md=['# '+lesson['title'],'','Fonte de produção. A aula do aluno acontece em vídeo.',''];voice=[]
             if c['profile'] in ('faisca', 'explorador', 'construtor', 'inventor', 'arquiteto', 'visionario', 'realizador'):md[2]='Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.'
-            if c['profile']=='realizador-responsaveis':md[2]='Fonte de produção. A aula combina videoaulas e prática no player.'
+            if c['profile'] in ('realizador-responsaveis', 'realizador-educadores'):md[2]='Fonte de produção. A aula combina videoaulas e prática no player.'
             if c['profile'] in ('arquiteto', 'visionario', 'realizador'):md[2]=md[2].replace('a criança', 'o estudante')
             for i,part in enumerate(lesson['parts'],1):
                 paragraphs=part['script'].split('\n\n')
                 anchors=[p.split('. ')[0].rstrip('.') for p in paragraphs]
-                # Os pais têm Na tela próprio, montado das cenas do storyboard (pais/educacao-financeira/producao-flat2d).
-                if c['profile'] not in ('faisca', 'explorador', 'construtor', 'inventor', 'arquiteto', 'visionario', 'realizador', 'realizador-responsaveis'):
+                # Os pais e os educadores têm Na tela próprio, montado das cenas do storyboard (producao-flat2d de cada formação).
+                if c['profile'] not in ('faisca', 'explorador', 'construtor', 'inventor', 'arquiteto', 'visionario', 'realizador', 'realizador-responsaveis', 'realizador-educadores'):
                     part['screenDirection']=' '.join('No "'+a+'", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].' for a in anchors)
                 # voiceTags (opcional, hoje na Faísca, no Explorador e no Construtor): uma direção de voz por parágrafo da fala.
                 tags=part.get('voiceTags')

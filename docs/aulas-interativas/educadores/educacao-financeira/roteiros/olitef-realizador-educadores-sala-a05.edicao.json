@@ -1,0 +1,23 @@
+{
+  "lessonKey": "olitef-realizador-educadores-sala-a05",
+  "clips": [
+    {
+      "clipKey": "olitef-realizador-educadores-sala-a05",
+      "interventions": [
+        {
+          "id": "K01",
+          "clipe": "olitef-realizador-educadores-sala-a05",
+          "personagem": "Debinha",
+          "falaPrincipal": "Ele tem que devolver uma ficha a mais!",
+          "falaPersonagem": "Ele tem que devolver uma ficha a mais!",
+          "ancoraAntes": "Na sexta, fez questão de cobrar.",
+          "ancoraDepois": "Sem saber, a turma inventou os juros: o preço de usar o dinheiro de outra pessoa por um tempo.",
+          "ocorrencia": 1,
+          "tags": ["[confident, clear, unhurried voice]"]
+        }
+      ]
+    }
+  ],
+  "characters": ["Debinha"],
+  "state": "texto-sem-audio-gerado"
+}
