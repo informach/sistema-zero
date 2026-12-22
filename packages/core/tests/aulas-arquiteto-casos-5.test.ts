@@ -43,7 +43,12 @@ type Cfg = Readonly<{
   momento: number
   plano: readonly string[]
   previsao: Readonly<{ pergunta: string; opcoes: readonly string[] }>
-  revisao: Readonly<{ titulo: string; linhas: readonly string[]; itens: readonly string[] }>
+  revisao: Readonly<{
+    pergunta: string
+    titulo: string
+    linhas: readonly string[]
+    itens: readonly string[]
+  }>
 }>
 type Sol = Readonly<{
   registro: readonly Lacuna[]
@@ -416,7 +421,7 @@ describe('Arquiteto, módulo 5 (aulas 23 a 30): o caso próprio de cada momento'
         s.revisao.falasLinhas[certa] as string,
       )
       const achou = { ...previu, revisaoLinha: s.revisao.errada }
-      expect(check(item, achou).feedback).toBe(item.config.revisao?.pergunta as string)
+      expect(check(item, achou).feedback).toBe(c.revisao.pergunta)
       const errado = s.revisao.certo === 0 ? 1 : 0
       expect(check(item, { ...achou, revisaoCorrecao: errado })).toMatchObject({
         result: 'not_yet',
