@@ -187,19 +187,19 @@ export const ARQUITETO_COPY = {
   placarEmpate: 'Empate. Escolha pelo critério que mais importa e anote o porquê.',
   placarJaE: 'A escolhida é a que já está no desenho.',
   placarTroca: (letra: string) =>
-    `Escolher a ${letra} troca o desenho. A outra fica em Versões, com o porquê.`,
-  placarFica: (letra: string) => `Escolher a ${letra} mantém o desenho de agora.`,
-  ficarCom: (letra: string) => `Ficar com a ${letra}`,
-  jaEDesenho: (letra: string) => `A ${letra} já é o desenho`,
+    `Escolher a versão ${letra} troca o desenho. A outra fica em Versões, com o porquê.`,
+  placarFica: (letra: string) => `Escolher a versão ${letra} mantém o desenho de agora.`,
+  ficarCom: (letra: string) => `Ficar com a versão ${letra}`,
+  jaEDesenho: (letra: string) => `A versão ${letra} já está em uso`,
   ficarComUma: 'Ficar com uma delas',
   faltaJulgar: (n: number) =>
     n === 1 ? 'Ainda falta julgar 1 critério.' : `Ainda falta julgar ${n} critérios.`,
   nadaATrocar: 'Nada a trocar agora.',
   ficouFala: (letra: string) =>
-    `A ${letra} virou o desenho. A outra ficou em Versões, e a decisão foi para o diário.`,
-  decidiFicar: (letra: string) => `Ficar com a ${letra}`,
+    `Você escolheu a versão ${letra}. A outra ficou em Versões, e a decisão foi para o diário.`,
+  decidiFicar: (letra: string) => `Ficar com a versão ${letra}`,
   viComparacao: (jogo: boolean) => `Comparação lado a lado${jogo ? ', no tamanho do jogo' : ''}.`,
-  abertoComparacao: (letra: string) => `Procurar um caso em que a ${letra} perde.`,
+  abertoComparacao: (letra: string) => `Procurar um caso em que a versão ${letra} perde.`,
   contraexemplo: 'Procurar um caso em que a escolhida perde',
   contraexemploFala:
     'Procure onde a escolhida perde: liguei a noite e a deuteranopia, os casos mais difíceis.',

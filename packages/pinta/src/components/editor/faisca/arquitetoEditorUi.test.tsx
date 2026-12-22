@@ -314,6 +314,16 @@ describe('as tarefas', () => {
     }
   })
 
+  test('Comparar sem critérios leva à criação do primeiro em vez de declarar empate', async () => {
+    await abrir(cenario([retangulo('a', AMARELO)]))
+    fireEvent.click(tarefas().getByRole('button', { name: A.tarefas.comparar }))
+    fireEvent.click(screen.getAllByRole('button', { name: A.fazerAlternativa })[0] as HTMLElement)
+    await esperar(() => expect(trabalho()?.comparacao?.b).toBe('agora'))
+    expect(screen.queryByText(A.placarEmpate)).toBeNull()
+    fireEvent.click(botao(A.novoCriterio))
+    expect(screen.getByText(A.meusCriterios)).toBeTruthy()
+  })
+
   test('Comparar: "Fazer uma alternativa", julgar e "Ficar com a A" vão para o diário', async () => {
     await abrir(
       cenario([retangulo('a', AMARELO)], {

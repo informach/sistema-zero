@@ -1359,6 +1359,7 @@ function VisionarioTela({
             </>
           ) : tarefa === 'comparar' ? (
             <ColunaComparar
+              onCriarCriterio={() => trocarTarefa('testar', 'contextos')}
               work={workComparado}
               placar={placar}
               escolhida={escolhida}
