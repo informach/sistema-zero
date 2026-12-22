@@ -1,0 +1,769 @@
+{
+  "versao": 1,
+  "marca": false,
+  "cenario": "faisca-tempo-porta",
+  "retomada": {
+    "arte": "faisca-tempo-rua",
+    "em": {
+      "fala": "e a debinha",
+      "offset": 0.43,
+      "vez": 1
+    },
+    "duracao": 0.2
+  },
+  "iris": {
+    "fala": "e a debinha",
+    "offset": 0.53,
+    "vez": 1
+  },
+  "atores": [
+    {
+      "id": "helena",
+      "x": 607,
+      "y": 126,
+      "escala": 1.16
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1044,
+      "y": 291,
+      "escala": 0.925
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "debinha-crianca",
+      "fala": "Eu quero brincar lá fora!",
+      "tomada": "fala-debinha-crianca-36467fbda026657e4b75"
+    }
+  ],
+  "pecas": [
+    {
+      "id": "poste",
+      "arte": "faisca-tempo-poste",
+      "x": 136,
+      "y": 103,
+      "escala": 1,
+      "ate": {
+        "fala": "e a debinha",
+        "offset": 0.53,
+        "vez": 1
+      }
+    },
+    {
+      "id": "parado",
+      "arte": "faisca-tempo-pare",
+      "x": 180,
+      "y": 138,
+      "escala": 1,
+      "de": {
+        "fala": "quando o bonequinho",
+        "offset": -0.14,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "quando ele está",
+        "offset": -0.06,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "andando",
+      "arte": "faisca-tempo-siga",
+      "x": 180,
+      "y": 361,
+      "escala": 1,
+      "de": {
+        "fala": "quando ele está",
+        "offset": -0.06,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "vamos brincar",
+        "offset": -0.16,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "vermelho",
+      "arte": "faisca-tempo-pare",
+      "x": 180,
+      "y": 138,
+      "escala": 1,
+      "de": {
+        "fala": "vamos brincar",
+        "offset": -0.16,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "bonequinho andando",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "verde",
+      "arte": "faisca-tempo-siga",
+      "x": 180,
+      "y": 361,
+      "escala": 1,
+      "de": {
+        "fala": "bonequinho andando",
+        "offset": 0.26,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e a debinha",
+        "offset": 0.53,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "cabide",
+      "arte": "faisca-tempo-cabide",
+      "x": 726,
+      "y": 157,
+      "escala": 1,
+      "de": {
+        "fala": "e a debinha",
+        "offset": 0.53,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "sombrinha",
+      "arte": "faisca-tempo-guarda",
+      "x": 487,
+      "y": 318,
+      "escala": 0.9,
+      "de": "pendurados o guarda",
+      "entrada": "fixa"
+    },
+    {
+      "id": "chapeu",
+      "arte": "faisca-tempo-chapeu",
+      "x": 704,
+      "y": 308,
+      "escala": 0.96,
+      "de": "e o chapéu",
+      "entrada": "fixa"
+    },
+    {
+      "id": "nublado",
+      "arte": "faisca-tempo-cinza",
+      "x": 1070,
+      "y": 79,
+      "escala": 1,
+      "de": "lá para cima",
+      "entrada": "fixa"
+    },
+    {
+      "id": "pingos",
+      "arte": "faisca-tempo-gotas",
+      "x": 1229,
+      "y": 266,
+      "escala": 1.13,
+      "de": "e vê o céu",
+      "entrada": "fixa",
+      "mover": [
+        {
+          "em": "e vê o céu",
+          "x": 1212,
+          "y": 341,
+          "duracao": 1.18,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "chuvisco",
+      "arte": "faisca-tempo-gotas",
+      "x": 1118,
+      "y": 219,
+      "escala": 0.77,
+      "de": {
+        "fala": "e vê o céu",
+        "offset": 0.19,
+        "vez": 1
+      },
+      "entrada": "fixa",
+      "mover": [
+        {
+          "em": {
+            "fala": "e vê o céu",
+            "offset": 0.19,
+            "vez": 1
+          },
+          "x": 1101,
+          "y": 305,
+          "duracao": 1.18,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "quintal",
+      "arte": "faisca-tempo-sol",
+      "x": 1467,
+      "y": 128,
+      "escala": 0.66,
+      "de": {
+        "fala": "e a debinha",
+        "offset": 0.53,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "lá para cima",
+        "offset": 0.07,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "pose": "olhar",
+      "em": "sabe o sinal",
+      "segundos": 1.58,
+      "alvo": "poste"
+    },
+    {
+      "ator": "helena",
+      "pose": "apontar-e",
+      "em": {
+        "fala": "quando o bonequinho",
+        "offset": 0.29,
+        "vez": 1
+      },
+      "segundos": 2.1,
+      "alvo": "parado"
+    },
+    {
+      "ator": "helena",
+      "pose": "dar-mao-d",
+      "em": {
+        "fala": "quando ele está",
+        "offset": 0.74,
+        "vez": 1
+      },
+      "segundos": 3.64,
+      "alvo": "andando"
+    },
+    {
+      "ator": "debinha-crianca",
+      "pose": "dar-mao-e",
+      "em": {
+        "fala": "quando ele está",
+        "offset": 0.74,
+        "vez": 1
+      },
+      "segundos": 3.64
+    },
+    {
+      "ator": "debinha-crianca",
+      "pose": "olhar",
+      "em": "aquele com",
+      "segundos": 3.7,
+      "alvo": "poste"
+    },
+    {
+      "ator": "debinha-crianca",
+      "pose": "olhar",
+      "em": "mãos dadas",
+      "segundos": 1.78,
+      "alvo": "helena"
+    },
+    {
+      "ator": "helena",
+      "pose": "apontar-e",
+      "em": "a gente olha o sinal",
+      "segundos": 1.1,
+      "alvo": "poste"
+    },
+    {
+      "ator": "helena",
+      "pose": "apresentar",
+      "em": "vamos brincar",
+      "segundos": 1.38
+    },
+    {
+      "ator": "helena",
+      "pose": "mao-pare",
+      "em": "mão parada na"
+    },
+    {
+      "ator": "helena",
+      "pose": "escuta",
+      "em": {
+        "fala": "bonequinho andando",
+        "offset": 0.38,
+        "vez": 1
+      }
+    },
+    {
+      "ator": "helena",
+      "pose": "dedos-andando",
+      "em": "dedinhos andando"
+    },
+    {
+      "ator": "helena",
+      "pose": "repouso",
+      "em": {
+        "fala": "e a debinha",
+        "offset": 0.53,
+        "vez": 1
+      }
+    },
+    {
+      "ator": "helena",
+      "pose": "olhar",
+      "em": "debinha está na",
+      "segundos": 3.5,
+      "alvo": "debinha-crianca"
+    },
+    {
+      "ator": "debinha-crianca",
+      "pose": "apontar-d",
+      "em": {
+        "fala": "eu quero brincar",
+        "offset": 0.14,
+        "vez": 1
+      },
+      "segundos": 1.54,
+      "alvo": "quintal"
+    },
+    {
+      "ator": "helena",
+      "pose": "apresentar",
+      "em": "então debinha",
+      "segundos": 1.4
+    },
+    {
+      "ator": "helena",
+      "pose": "apontar-d",
+      "em": {
+        "fala": "na porta estão",
+        "offset": 0.31,
+        "vez": 1
+      },
+      "segundos": 2,
+      "alvo": "cabide"
+    },
+    {
+      "ator": "debinha-crianca",
+      "pose": "olhar",
+      "em": {
+        "fala": "lá para cima",
+        "offset": 0.29,
+        "vez": 1
+      },
+      "segundos": 3.14,
+      "alvo": "nublado"
+    },
+    {
+      "ator": "debinha-crianca",
+      "pose": "pensar",
+      "em": "o que você acha",
+      "segundos": 4,
+      "alvo": "nublado"
+    },
+    {
+      "ator": "helena",
+      "pose": "escuta",
+      "em": "o que você acha"
+    },
+    {
+      "ator": "helena",
+      "pose": "apresentar",
+      "em": {
+        "fala": "daqui a pouco",
+        "offset": 0.63,
+        "vez": 1
+      },
+      "segundos": 1.85
+    },
+    {
+      "ator": "helena",
+      "pose": "escuta",
+      "em": "e escolher por ela"
+    }
+  ],
+  "camera": [
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "ate": {
+        "fala": "quando o bonequinho",
+        "offset": -0.14,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "dx": 310,
+          "dy": 0,
+          "escala": 1
+        },
+        {
+          "ids": ["poste", "parado", "andando", "vermelho", "verde"],
+          "dx": 254,
+          "dy": 0,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "helena",
+      "de": {
+        "fala": "quando o bonequinho",
+        "offset": -0.14,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "quando ele está",
+        "offset": -0.06,
+        "vez": 1
+      },
+      "zoom": 1.37,
+      "centroX": 705,
+      "centroY": 437,
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "dx": 125,
+          "dy": 0,
+          "escala": 1
+        },
+        {
+          "ids": ["poste", "parado", "andando", "vermelho", "verde"],
+          "dx": 73,
+          "dy": 0,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "de": {
+        "fala": "quando ele está",
+        "offset": -0.06,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "vamos brincar",
+        "offset": -0.16,
+        "vez": 1
+      },
+      "zoom": 1.12,
+      "centroX": 868,
+      "centroY": 514,
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "dx": 251,
+          "dy": 0,
+          "escala": 1
+        },
+        {
+          "ids": ["poste", "parado", "andando", "vermelho", "verde"],
+          "dx": 196,
+          "dy": 0,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "de": {
+        "fala": "vamos brincar",
+        "offset": -0.16,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e a debinha",
+        "offset": 0.53,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": -612,
+          "dy": -270,
+          "escala": 1.91
+        },
+        {
+          "ids": ["poste", "parado", "andando", "vermelho", "verde"],
+          "dx": 1010,
+          "dy": -12,
+          "escala": 1.04
+        },
+        {
+          "ids": ["debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "debinha-crianca",
+      "de": {
+        "fala": "e a debinha",
+        "offset": 0.53,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "eu quero brincar",
+        "offset": -0.15,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["cabide"],
+          "dx": -276,
+          "dy": 0,
+          "escala": 1
+        },
+        {
+          "ids": ["helena"],
+          "dx": -302,
+          "dy": 0,
+          "escala": 1
+        },
+        {
+          "ids": ["debinha-crianca"],
+          "dx": 90,
+          "dy": 0,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "proximo",
+      "alvo": "debinha-crianca",
+      "de": {
+        "fala": "eu quero brincar",
+        "offset": -0.15,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "na porta estão",
+        "offset": -0.08,
+        "vez": 1
+      },
+      "zoom": 1.2,
+      "centroX": 1120,
+      "centroY": 516,
+      "compor": [
+        {
+          "ids": ["cabide"],
+          "dx": -276,
+          "dy": 0,
+          "escala": 1
+        },
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        },
+        {
+          "ids": ["debinha-crianca"],
+          "dx": -360,
+          "dy": -247,
+          "escala": 1.41
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "debinha-crianca",
+      "de": {
+        "fala": "na porta estão",
+        "offset": -0.08,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "daqui a pouco",
+        "offset": 0.23,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["cabide"],
+          "dx": -276,
+          "dy": 0,
+          "escala": 1
+        },
+        {
+          "ids": ["helena"],
+          "dx": -302,
+          "dy": 0,
+          "escala": 1
+        },
+        {
+          "ids": ["debinha-crianca"],
+          "dx": 90,
+          "dy": 0,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "de": {
+        "fala": "daqui a pouco",
+        "offset": 0.23,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["cabide"],
+          "dx": -78,
+          "dy": 0,
+          "escala": 0.9
+        },
+        {
+          "ids": ["sombrinha", "chapeu"],
+          "dx": 170,
+          "dy": 0,
+          "escala": 0.9
+        },
+        {
+          "ids": ["helena"],
+          "dx": -678,
+          "dy": -120,
+          "escala": 1.47
+        },
+        {
+          "ids": ["debinha-crianca"],
+          "dx": 130,
+          "dy": 6,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": [
+      {
+        "efeito": "sinal",
+        "em": {
+          "fala": "quando o bonequinho",
+          "offset": -0.14,
+          "vez": 1
+        },
+        "volume": 0.53
+      },
+      {
+        "efeito": "sinal",
+        "em": {
+          "fala": "quando ele está",
+          "offset": -0.06,
+          "vez": 1
+        },
+        "volume": 0.58
+      },
+      {
+        "efeito": "passo",
+        "em": "dedinhos andando",
+        "volume": 0.45
+      },
+      {
+        "efeito": "passo",
+        "em": {
+          "fala": "dedinhos andando",
+          "offset": 0.32,
+          "vez": 1
+        },
+        "volume": 0.46
+      },
+      {
+        "efeito": "passo",
+        "em": {
+          "fala": "dedinhos andando",
+          "offset": 0.65,
+          "vez": 1
+        },
+        "volume": 0.44
+      },
+      {
+        "efeito": "jardim",
+        "em": {
+          "fala": "e a debinha",
+          "offset": 0.53,
+          "vez": 1
+        },
+        "volume": 0.56
+      },
+      {
+        "efeito": "madeira",
+        "em": "pendurados o guarda",
+        "volume": 0.44
+      },
+      {
+        "efeito": "madeira",
+        "em": "e o chapéu",
+        "volume": 0.45
+      },
+      {
+        "efeito": "chuva",
+        "em": "e vê o céu",
+        "volume": 0.8
+      }
+    ]
+  },
+  "situacoes": [
+    {
+      "acao": "Distinguir os bonequinhos do sinal",
+      "ilustracao": "poste"
+    },
+    {
+      "acao": "Comparar o que está no cabide",
+      "ilustracao": "chapeu"
+    },
+    {
+      "acao": "Observar a mudança do tempo antes de escolher",
+      "ilustracao": "pingos"
+    }
+  ]
+}

@@ -16,6 +16,7 @@ export const lengths = {
   trilha: 0.56,
   sinal: 0.33,
   pedra: 0.34,
+  chuva: 1.82,
 }
 export type Sound = { efeito: keyof typeof lengths; quadro: number; volume: number }
 const hz = 48000
@@ -53,6 +54,13 @@ export function samples(event: Sound) {
       a += 0.13 * Math.sin(tau * t * 890 * tone) * Math.exp(-115 * t)
       if (i > 1250) a += 0.17 * out[i - 1251]!
       if (i > 2030) a += 0.08 * out[i - 2031]!
+    } else if (efeito === 'chuva') {
+      low += 0.092 * (n - low)
+      mid += 0.51 * (n - mid)
+      const drop = t % 0.217
+      phase += (tau * (1260 + 420 * Math.sin(29 * t) + 470 * Math.exp(-50 * drop))) / hz
+      a =
+        ((mid - low) * 0.6 + 0.31 * Math.sin(phase) * Math.exp(-52 * drop)) * Math.sin(Math.PI * u)
     } else if (efeito === 'pedra') {
       low += 0.18 * (n - low)
       phase += (tau * (92 + 145 * Math.exp(-43 * t))) / hz
@@ -130,6 +138,7 @@ export function samples(event: Sound) {
       trilha: 0.033,
       sinal: 0.036,
       pedra: 0.105,
+      chuva: 0.042,
     }[efeito] *
       volume) /
     Math.max(0.001, peak)

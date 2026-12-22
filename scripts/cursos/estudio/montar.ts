@@ -85,6 +85,9 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
     const shapes = ['point', 'present', 'alto', 'palma', 'open']
     if (side === 'd' && plan?.r.gestos.some((g) => g.ator === who && g.pose.startsWith('joinha-')))
       shapes.push('joinha-cima', 'joinha-baixo')
+    if (side === 'd' && plan?.r.gestos.some((g) => g.ator === who && g.pose === 'dedos-andando'))
+      shapes.push('passinhos')
+    if (plan?.r.gestos.some((g) => g.ator === who && g.pose === 'telhado')) shapes.push('teto')
     return shapes
   }
   const cast: string[] = []
@@ -102,6 +105,20 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
       const thumb = (dir: string, flip: number) =>
         `<g data-hand="joinha-${dir}" style="display:none"><g transform="scale(${flip} 1)"><path d="M-8-5Q0-7 8-5C10 1 17 4 23 4C28 4 29 9 25 12C22 14 18 14 14 13L14 23Q14 29 8 28Q4 31 0 29Q-5 30-7 27Q-12 27-12 21L-12 10Q-12 6-8 2Z" fill="${skin}"/><path d="M8 28Q6 26 6 21M0 29L0 22M-7 27L-6 21M14 13Q11 13 8 12" fill="none" stroke="#a5583b" stroke-width="1.1" stroke-linecap="round" opacity=".64"/></g></g>`
       source = source.replace(anchor, '$1' + thumb('cima', 1) + thumb('baixo', -1))
+    }
+    if (handsFor(who, 'd').includes('passinhos') || handsFor(who, 'd').includes('teto')) {
+      const skin = source.match(
+        /data-hand-anatomy="d"[^>]*><g data-hand="open"><path [^>]*fill="(#[a-fA-F0-9]+)"/,
+      )?.[1]
+      if (!skin) throw Error('Sem pele de referência para as mãos de ' + who)
+      source = source.replace(/<g data-hand-anatomy="([de])"[^>]*>/g, (tag, side) => {
+        const hands = handsFor(who, side)
+        if (hands.includes('teto'))
+          tag += `<g data-hand="teto" style="display:none"><g transform="rotate(-13)"><path d="M-8-5H8L10 14L7 38Q6 43 2 43Q-1 46-4 42Q-7 42-8 37L-9 22Q-15 22-14 17L-10 8Z" fill="${skin}"/><path d="M-4 40L-4 23M2 41L2 22M-9 21L-6 14" fill="none" stroke="#ad654c" stroke-width="1.1" opacity=".7" stroke-linecap="round"/></g></g>`
+        if (hands.includes('passinhos'))
+          tag += `<g data-hand="passinhos" style="display:none"><g transform="rotate(90)"><path d="M-6-11H10Q20-11 20 1V12Q21 19 16 19H0Q-4 20-6 16L-7 11Q-18 10-14 4Z" fill="${skin}"/><g data-part="passo-a"><path d="M-5 11H4L3 35Q2 41-3 39Q-6 38-6 35Z" fill="${skin}"/></g><g data-part="passo-b"><path d="M7 10H16L18 37Q17 42 13 41Q10 41 9 37Z" fill="${skin}"/></g><path d="M-9 10Q-3 10-1 5M3 20L5 15M7 20L6 15" fill="none" stroke="#ad654c" stroke-width="1.1" opacity=".7" stroke-linecap="round"/></g></g>`
+        return tag
+      })
     }
     const svg = source
       .replace(/<g([^>]*)>/g, (a, attrs) => {
@@ -203,6 +220,27 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
     const body = node(who + '-corpo')
     const arms = body.children.filter((n: any) => n.name.startsWith(who + '-braco-'))
     body.children = body.children.filter((n: any) => !arms.includes(n))
+    if (handsFor(who, 'd').includes('teto')) {
+      // A elevação do ombro mantém as mangas na frente do cabelo.
+      for (const arm of arms) {
+        const [px, py] = arm.attrs.transform
+          .match(/translate\(([^)]+)\)/)[1]
+          .split(/[ ,]+/)
+          .map(Number)
+        const name = arm.name + '-alcance'
+        const wrapper = {
+          id: arm.id + '-alcance',
+          name,
+          tag: 'g',
+          attrs: {},
+          transform: { x: 0, y: 0, rotation: 0, sx: 1, sy: 1, px, py, opacity: 100 },
+          children: [arm],
+        }
+        body.children.push(wrapper)
+        nodes.set(name, wrapper)
+      }
+      continue
+    }
     body.children.splice(
       body.children.findIndex((n: any) => n.name === who + '-cabeca'),
       0,
@@ -326,11 +364,46 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
         n.transform.opacity = shape === 'open' ? 100 : 0
       }
       let prev = [0, 0]
+      let roof = false
       let fromClap = false,
         fromLift = false
       for (const event of gestures.filter((e) => e.actor === person).sort((a, b) => a.at - b.at)) {
         const t = event.at
         if (['olhar', 'piscar', 'surpresa', 'pensar'].includes(event.pose)) continue
+        if (event.pose === 'telhado' || roof) {
+          const raise = !roof
+          const sign = side === 'd' ? 1 : -1
+          const lift = node(person + '-braco-' + side + '-alcance')
+          const at = (s: number) => (raise ? t - 0.62 + s : t - s)
+          const path = [
+            [0, 0, 0, 1],
+            [0.19, -66, -35, 1],
+            [0.36, -116, -46, 1.1],
+            [0.5, -142, -59, 1.29],
+            [0.62, -153.45, -62.62, 1.37],
+          ] as const
+          for (const [i, part] of [arm, fore].entries()) {
+            key(
+              part.id,
+              'rotation',
+              path.map(([dt, up, low]): Key => [at(dt), sign * (i ? low : up)]),
+            )
+          }
+          key(
+            lift.id,
+            'sy',
+            path.map(([dt, , , scale]): Key => [at(dt), scale]),
+          )
+          for (const shape of shapes)
+            key(node(person + '-' + shape + '-' + side).id, 'opacity', [
+              [t - 0.62, shape === (raise ? 'open' : 'teto') ? 100 : 0],
+              [t - (raise ? 0.46 : 0.16), shape === (raise ? 'teto' : 'open') ? 100 : 0],
+            ])
+          prev = raise ? [-153.45 * sign, -62.62 * sign] : [0, 0]
+          roof = raise
+          fromClap = fromLift = false
+          continue
+        }
         if (
           event.pose === 'segurar-d' ||
           event.pose === 'soltar-d' ||
@@ -425,15 +498,49 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
           continue
         }
         const pose = armPose(
-          event.pose === 'comemorar' ? 'maos-ao-alto' : event.pose,
+          event.pose === 'comemorar'
+            ? 'maos-ao-alto'
+            : event.pose === 'dar-mao-d'
+              ? 'apontar-e'
+              : event.pose,
           side,
           arm.transform.px,
           person,
         )
         const lifting = event.pose === 'maos-ao-alto' || event.pose === 'comemorar'
         const thumb = side === 'd' && event.pose.startsWith('joinha-')
-        const hand = thumb ? event.pose : pose.hand
+        let hand = thumb ? event.pose : pose.hand
         let { shoulder, elbow } = pose
+        if (event.pose === 'bracos-abertos') {
+          hand = 'alto'
+          shoulder = side === 'd' ? -74 : 74
+          elbow = side === 'd' ? -17 : 17
+        }
+        if (event.pose === 'dar-mao-' + side) {
+          shoulder = side === 'd' ? -28 : 45
+          elbow = side === 'd' ? -17 : 50
+        }
+        if (event.pose === 'mao-pare' && side === 'd') {
+          hand = 'alto'
+          shoulder = -63
+          elbow = -112
+        }
+        if (event.pose === 'dedos-andando' && side === 'd') {
+          hand = 'passinhos'
+          shoulder = -43
+          elbow = -42
+          for (const [j, id] of ['passo-a', 'passo-b'].entries()) {
+            const digit = node(person + '-' + id)
+            Object.assign(digit.transform, { px: j ? 11 : 0, py: 13 })
+            key(
+              digit.id,
+              'rotation',
+              [0, 1, 2, 3, 4, 5, 6].map(
+                (i): Key => [t + i * 0.14, i === 6 ? 0 : (i + j) % 2 ? 20 : -17],
+              ),
+            )
+          }
+        }
         if (thumb) {
           shoulder = event.pose === 'joinha-cima' ? -44 : -34
           elbow = -85 - shoulder
