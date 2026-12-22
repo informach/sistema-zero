@@ -1,13 +1,13 @@
-[curious] Lia abre o cofrinho e encontra três fichas. Ela traz mais duas na mão. Feche os olhos por um instante. Quantas você espera encontrar quando ela abrir o cofrinho de novo?
+[curious] Debinha abre o cofrinho e encontra três fichas. Ela traz mais duas na mão e coloca lá dentro. Agora feche os olhos por um instante. Quando ela abrir o cofrinho de novo, quantas fichas você espera encontrar?
 
-[engaging, conversational voice] Agora há cinco fichas. De onde veio o aumento? Foram as duas fichas que Lia colocou. Guardar uma parte para depois é poupar. O valor que ela colocou é um depósito.
+[pleased, lively voice] Cinco! E de onde veio o aumento? Das duas fichas que Debinha colocou. O cofrinho não fabrica fichas, ele só guarda. Guardar uma parte para usar depois é poupar, e o dinheiro que a gente coloca para guardar se chama depósito.
 
-[engaging, conversational voice] Veja outro extrato. Havia seis reais, a pessoa depositou quatro e o saldo passou a dez. Nenhuma parte desse aumento foi rendimento. Quando uma aplicação rende, o ganho aparece separado do dinheiro que a pessoa colocou.
+[thoughtful] Num banco, às vezes o dinheiro guardado ganha um pouquinho a mais com o tempo, e esse ganho se chama rendimento. Ele aparece separado, numa linha só dele. No cofrinho de Debinha não tem rendimento. Então, se amanhã ela colocar mais uma ficha, de onde vai vir esse aumento?
 
 [long pause]
 
-[curious] Léo vai precisar das fichas amanhã. A caixa azul já abre hoje. A verde só vai abrir no quinto dia. Antes de espiar o calendário, em qual caixa você procuraria as fichas?
+[upbeat, welcoming voice] Dedé vai precisar de fichas amanhã, para pagar o passeio. Ele guardou fichas em duas caixas. A caixa A abre a qualquer hora. A caixa B tem um cadeado que só abre no dia cinco, e hoje ainda é dia um.
 
-[engaging, conversational voice] Hoje a azul já está aberta. Amanhã ela continua aberta. No quinto dia as duas abrem. Poder conseguir o dinheiro a tempo, sem perder muito valor, tem a ver com liquidez.
+[curious] Então, amanhã, qual caixa ajuda Dedé? A caixa A, porque ela já abre. As fichas da caixa B existem, mas ainda estão presas. Conseguir usar o dinheiro na hora em que precisa, sem perder valor, tem um nome: liquidez. A caixa A tem mais liquidez.
 
-[engaging, conversational voice] Há outros riscos também. E se quem deve não pagar? É o risco de crédito. E se o preço cair? É o risco de mercado. Para cada pergunta, procure uma pista diferente no desenho.
+[thoughtful] Agora mude uma coisa: imagine que o passeio foi adiado para o dia cinco. Se Dedé puder esperar até lá, quais caixas servem?

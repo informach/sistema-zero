@@ -1,13 +1,13 @@
-[curious] Uma faixa representa quarenta reais. Vamos dobrá-la ao meio. Cada lado representa vinte reais. Agora dobre mais uma vez e abra. Quantas partes iguais você vê? Quanto dinheiro cada uma representa?
+[upbeat, welcoming voice] Dedé tem uma faixa de papel que representa quarenta reais da caixa da turma. Ele dobra a faixa ao meio, e cada lado vale vinte. Depois dobra de novo e abre. Quantas partes iguais apareceram, e quanto vale cada uma?
 
-[engaging, conversational voice] Um quarto dos quarenta vale dez reais. Na etiqueta, vinte e cinco por cento também indica um quarto. Metade é o mesmo que cinquenta por cento. As quatro partes juntas formam cem por cento.
+[engaging, energetic, conversational voice] Apareceram quatro partes, e cada uma vale dez reais, porque quarenta dividido por quatro dá dez. Uma dessas partes é um quarto da faixa, e na etiqueta de uma loja um quarto aparece como vinte e cinco por cento. Duas partes são a metade, cinquenta por cento, ou vinte reais. E a faixa inteira, com as quatro partes, é cem por cento.
 
-[engaging, conversational voice] Agora troque o total por oitenta reais. O desenho continua dividido em quatro partes iguais. A fração de cada parte mudou? E o valor em reais? Compare os dois desenhos antes de registrar sua resposta.
+[curious] Agora imagine outra faixa do mesmo tamanho, só que valendo oitenta reais, dividida do mesmo jeito em quatro partes iguais. Um quarto continua sendo um quarto. Mas quanto vale essa parte agora?
 
 [long pause]
 
-[curious] Uma etiqueta mostra quarenta reais. Metade de desconto tira vinte. Já dez por cento tiram quatro, porque uma décima parte de quarenta é quatro. Qual seria o preço a pagar em cada caso?
+[curious] Sabe quando a loja anuncia dez por cento de desconto? Dez por cento é a décima parte do preço: é como dividir a etiqueta em dez partes iguais e tirar uma. Numa bicicleta de duzentos reais, a décima parte é vinte, então ela passa a custar cento e oitenta.
 
-[engaging, conversational voice] Vamos investigar dois descontos seguidos. Em um produto de cem reais, o primeiro desconto de dez por cento tira dez. A nova etiqueta mostra noventa. Sobre qual valor a loja calcula o próximo desconto?
+[thoughtful] Uma semana depois, a loja dá mais dez por cento de desconto na mesma bicicleta. Sobre qual preço ela calcula agora: os duzentos do começo ou os cento e oitenta da etiqueta nova? É sobre a etiqueta nova, porque é ela que está na loja. A décima parte de cento e oitenta é dezoito, e a bicicleta vai para cento e sessenta e dois.
 
-[engaging, conversational voice] É sobre os noventa reais. Agora uma décima parte vale nove. Tirando nove de noventa, chegamos a oitenta e um. Compare com tirar vinte de uma só vez. Consegue explicar por que os resultados são diferentes?
+[upbeat, encouraging voice] Repare que o segundo desconto foi menor que o primeiro, porque a base encolheu. Agora pense noutro caso: um jogo de cem reais ganhou dois descontos seguidos de dez por cento. Qual é o preço depois do segundo desconto?

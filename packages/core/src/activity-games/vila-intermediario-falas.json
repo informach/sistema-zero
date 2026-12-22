@@ -1,8 +1,8 @@
 {
   "trade": [
     "Veja o que Léo quer receber.",
-    "Léo recusou o pão. Ele quer suco.",
-    "Ele aceita as moedas. Lia recebe a maçã."
+    "Ofereça o pão e veja o que Léo responde.",
+    "Agora ofereça as moedas e compare."
   ],
   "bag": [
     "Toque na maçã para pegar.",
@@ -96,8 +96,8 @@
   ],
   "direct": [
     "Compare duas maneiras de fazer a troca.",
-    "Léo aceita o pão. A troca deu certo.",
-    "Em outra tentativa, ele aceita moedas pela mesma maçã."
+    "Primeiro teste o pão e veja o sinal.",
+    "Depois teste as moedas pela mesma maçã."
   ],
   "interest": [
     "O cofre já tinha moedas.",

@@ -1,0 +1,40 @@
+# Aula 5 · A forma continua quando gira
+
+Reconhecer uma forma pelos lados e pelos cantos, mesmo quando ela gira. · Faça você: Toque em cada lado do triângulo. Vamos contar! Depois, outro caso: Toque em todos os triângulos, até os que viraram.
+
+Fala completa e Na tela: [roteiro da aula](../aulas/05-formas.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela.
+
+## Clipe video-5-ideia · Contar os lados com o dedo
+
+Duração estimada: 37 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `mesa-da-cozinha` · Figurino: Dedé criança `dede-casa`
+
+| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | “O Dedé recortou um quadrado de papel para fazer uma pipa.” | conjunto | Dedé à mesa com a tesoura sem ponta e o quadrado de papel. | Helena `apresentar` (curiosa); Dedé `sentado` | mesa | situar |
+| 2 | “Como a gente sabe que é um quadrado?” | detalhe | O quadrado grande no centro, parado. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar` | tudo | prever |
+| 3 | “Um, dois, três, quatro lados” | detalhe | O dedo de Helena percorre a borda; cada lado acende com o numeral quando o número é falado. | Helena `apontar-d` (atencao) | lados já contados | contar os lados |
+| 4 | “E quatro cantos.” | detalhe | Os quatro cantos ganham um ponto. | Helena `apontar-d` (descoberta) | lados acesos | contar os cantos |
+| 5 | “a gente conta os lados e os cantos, passando o dedo.” | medio | Quadrado com lados e cantos marcados. | Helena `apresentar` (satisfeita) | quadrado | nomear a ideia |
+| 6 | “Passe o dedo no ar junto comigo” | medio | Helena faz o contorno no ar; os lados do quadrado acendem de novo no ritmo. **pausa de 3 s** | Helena `apontar-d` (atencao) | quadrado | passar a vez |
+
+**Último quadro:** o quadrado com os quatro lados acesos, enquanto a criança desenha no ar.
+
+**Acervo usado:** `helena`, `dede-crianca`, cenário `mesa-da-cozinha`, objetos `quadrado-de-papel`, `tesoura-sem-ponta`, `ponto-de-canto`, `numeral-grande`. O que falta desenhar está no [README](README.md).
+
+## Clipe video-5-exemplo · Girou e continua quadrado
+
+Duração estimada: 41 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `mesa-da-cozinha` · Figurino: Dedé criança `dede-casa`
+
+| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | “Aí o Dedé girou o papel” | detalhe | O quadrado gira devagar em torno do centro até ficar com a ponta para baixo. | Helena `repouso` (curiosa); Dedé `surpresa` | mesa | mostrar a mudança |
+| 2 | “Será que virou mesmo?” | detalhe | O quadrado girado parado. **pausa de 3 s** | Helena `escuta` (duvida); Dedé `pensar` | tudo | prever |
+| 3 | “Vamos contar de novo: um, dois, três, quatro lados” | detalhe | Os lados acendem de novo, um a cada número. | Helena `contar-dedos` (atencao) | lados já contados | conferir |
+| 4 | “A ponta mudou de lugar, mas a forma continua a mesma” | comparacao | Lado a lado, no mesmo tamanho: o quadrado deitado e o girado. | Helena `apresentar` (descoberta) | os dois quadrados | nomear a ideia |
+| 5 | “É como você dando uma cambalhota” | proximo (corte) | Desenho de 2 a 3 s: Dedé de cabeça para baixo na cambalhota, sorrindo. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
+| 6 | “Agora é a sua vez, com um triângulo.” | medio (fusao) | Fusão para o palco do jogo da aula 5: um triângulo grande, sem números. | Helena `apresentar` (curiosa) | triângulo | ponte |
+| 7 | “Quantos lados ele tem? E se ele girar?” | conjunto | O triângulo parado, nenhum lado aceso. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+
+**Último quadro:** o triângulo do jogo parado, sem lados acesos nem números.
+
+**Acervo usado:** `helena`, `dede-crianca`, cenário `mesa-da-cozinha`, objetos `quadrado-de-papel`, `numeral-grande`, `analogia-cambalhota`, `triangulo-do-jogo`. O que falta desenhar está no [README](README.md).

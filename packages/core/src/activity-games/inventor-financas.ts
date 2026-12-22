@@ -26,6 +26,7 @@ type InventorActivity = {
     }
     speech: string[]
     example?: (string | number)[][]
+    demoInit?: number[]
     lines?: string[]
     rows?: (string | number[])[][]
     facts?: string[]

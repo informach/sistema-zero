@@ -13,6 +13,11 @@
 import { svgDataUrl } from '@sistemazero/core/cena-art'
 import { CENA_DEFAULT_SCENE_ID, CENA_FALLBACK_ACTOR_ID } from '@sistemazero/core/cena-art/defaults'
 import {
+  FAISCA_DESCRIBED_ACTOR_ART,
+  faiscaSketchSprite,
+  strokePath,
+} from '@sistemazero/core/pensa/faisca'
+import {
   type PointerEvent,
   type ReactNode,
   type RefObject,
@@ -22,7 +27,7 @@ import {
   useState,
 } from 'react'
 import type { PensaPintaDrawing, PensaPintaDrawings } from '../../core/types'
-import { FigureArt, ItemArt, strokePath } from './FaiscaArt'
+import { FigureArt, ItemArt } from './FaiscaArt'
 import {
   DESENHO_NAO_VEIO,
   DESENHOS_NAO_VIERAM,
@@ -657,25 +662,33 @@ export function BridgeSheet({
   onStay?(): void
 }) {
   const titleId = useId()
+  if (!open) return null
   const who = view.items.quem
   const where = view.items.onde
   const place = faiscaFigure(where?.figure ?? null) ?? faiscaFigure(CENA_DEFAULT_SCENE_ID)
-  const whoFigure = faiscaFigure(who?.figure ?? null) ?? faiscaFigure(CENA_FALLBACK_ACTOR_ID)
-  const preview =
-    whoFigure && place
-      ? [
-          who?.image ? 'seu desenho' : `${whoFigure.article} ${whoFigure.name}`,
-          where?.image ? 'no seu cenário' : `n${place.article} ${place.name}`,
-        ].join(' ')
-      : 'o palco da sua ideia'
-  const hint =
-    who?.strokes || where?.strokes
-      ? hasPinta
-        ? 'Seu rascunho fica no Pensa. Para usar uma arte sua no jogo, desenhe no Pinta e escolha em Do Pinta.'
-        : 'Seu rascunho fica no Pensa. O jogo começa com as figuras que você vê aqui.'
-      : who?.image || where?.image
-        ? 'Seu desenho vai junto para o palco novo.'
-        : ''
+  const whoFigure = faiscaFigure(who ? who.figure : CENA_FALLBACK_ACTOR_ID)
+  const hasDrawing = Boolean(who?.image || who?.strokes)
+  const actorName = hasDrawing
+    ? 'seu desenho'
+    : whoFigure
+      ? `${whoFigure.article} ${whoFigure.name}`
+      : 'seu personagem'
+  const actorArt =
+    who?.image ??
+    (who?.strokes
+      ? faiscaSketchSprite(who.strokes)
+      : whoFigure
+        ? svgDataUrl(whoFigure.svg)
+        : FAISCA_DESCRIBED_ACTOR_ART)
+  const placeName = where?.image ? 'no seu cenário' : place ? `n${place.article} ${place.name}` : ''
+  const preview = `${actorName} ${placeName}`.trim()
+  const drawingHint = hasDrawing || where?.image ? 'Seu desenho vai junto para o palco novo.' : ''
+  const sceneHint = where?.strokes
+    ? hasPinta
+      ? 'O rascunho do cenário fica no Pensa. Para usar um cenário seu no jogo, escolha um em Do Pinta.'
+      : 'O rascunho do cenário fica no Pensa.'
+    : ''
+  const hint = [drawingHint, sceneHint].filter(Boolean).join(' ')
   const said =
     `${BRIDGE_TITLE} O palco começa com ${preview}. Você coloca os blocos. ${hint}`.trim()
   return (
@@ -715,13 +728,7 @@ export function BridgeSheet({
                 alt=""
               />
             ) : null}
-            {whoFigure ? (
-              <img
-                className="pz-fx-bridge__who"
-                src={who?.image ?? svgDataUrl(whoFigure.svg)}
-                alt=""
-              />
-            ) : null}
+            <img className="pz-fx-bridge__who" src={actorArt} alt="" />
           </div>
           {hint ? <p className="pz-fx-bridge__lead">{hint}</p> : null}
         </div>

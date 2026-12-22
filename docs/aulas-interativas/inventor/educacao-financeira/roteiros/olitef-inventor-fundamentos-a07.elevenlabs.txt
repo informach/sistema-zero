@@ -1,13 +1,13 @@
-[curious] O boletim traz três números diferentes. A meta da Selic saiu de nove para onze por cento ao ano. A taxa DI acumulou dez por cento e o IPCA, quatro. Antes de comparar, qual deles acompanha preços ao consumidor?
+[curious] Dedé estava rolando o celular quando apareceu a manchete: Copom sobe a Selic. Que siglas são essas? A Selic é a taxa básica de juros do país, uma referência que outros juros acompanham, como um ponteiro grande que puxa os pequenos. Quando ela sobe, pegar dinheiro emprestado tende a ficar mais caro. E quem decide a Selic é o Copom, um comitê do Banco Central que olha principalmente a inflação.
 
-[engaging, conversational voice] A Selic é a taxa básica de juros. O Copom, comitê do Banco Central, decide a meta considerando a inflação e suas perspectivas. A diferença entre onze e nove por cento é de dois pontos percentuais. Isso é diferente de calcular a variação relativa.
+[confident, clear, unhurried voice] Agora repare na unidade: a Selic vem em por cento ao ano. Se ela passa de dez para treze por cento ao ano, ela não subiu treze por cento. Na escala, foram três passos, e cada passo se chama ponto percentual: subiu três pontos percentuais. Perto dela, os boletins costumam trazer a taxa DI, o juro dos empréstimos entre os bancos, que anda perto da Selic, e o IPCA, que mede os preços.
 
-[engaging, conversational voice] A taxa DI, ligada às operações entre instituições financeiras, costuma acompanhar a Selic. Essas referências influenciam o custo do crédito. Mas cada contrato tem condições próprias. O que mais precisamos saber para prever a prestação de uma pessoa?
+[thoughtful] Agora um boletim de exemplo: a meta da Selic foi de nove para onze por cento ao ano, a taxa DI acumulou dez por cento, e o IPCA, quatro. Qual deles fala dos preços, e quanto a meta mudou?
 
 [long pause]
 
-[curious] Uma cidade vendeu pães às famílias por cento e cinquenta reais. Na produção, a padaria usou sessenta reais de farinha fabricada na mesma cidade. Somar essas duas vendas como produção final conta uma parte duas vezes. Onde está a repetição?
+[upbeat, welcoming voice] Numa cidade de exemplo, a fábrica vendeu trinta reais de tecido para uma costureira, que fez camisetas e vendeu todas por cem. Um cabeleireiro fez vinte reais de cortes, e alguém revendeu uma bicicleta usada por quarenta. Se a gente quiser medir o que essa cidade produziu, soma tudo isso?
 
-[engaging, conversational voice] O Produto Interno Bruto, ou PIB, mede o valor dos bens e serviços finais produzidos em um território durante um período. Na cidade do exemplo, houve ainda noventa reais em consertos e uma revenda direta de celular usado. Qual deles representa produção nova?
+[engaging, energetic, conversational voice] Não, porque o tecido já está dentro das camisetas: o preço delas já pagou o tecido, e somar de novo seria contar duas vezes. A bicicleta usada também fica de fora, porque foi produzida em outro ano; revender não cria nada novo. Entram as camisetas, que chegam prontas para quem vai usar, e o serviço do cabeleireiro: cem mais vinte, cento e vinte. Somar o valor de tudo o que foi produzido de novo num lugar, durante um período, dá o PIB, o Produto Interno Bruto.
 
-[engaging, conversational voice] Mesmo calculando corretamente o total, sobra uma pergunta. Quem se beneficiou? Duas cidades com a mesma produção podem ter populações, distribuição de renda e acesso à educação muito diferentes. Indique um dado que ajudaria a investigar isso.
+[curious] Agora outra cidade: sessenta reais de farinha viraram pães vendidos por cento e cinquenta, houve noventa reais de consertos e um celular usado foi revendido por oitenta. Quanto essa cidade produziu? E esse total, sozinho, conta como vive cada pessoa de lá?

@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Histórico da imagem\n\nUsar metadados para recuperar uma versão e compactar sequências sem perda.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a09-p01"
+      "plannedVideo": "Título: Cartaz final de verdade\n\nUsar metadados para recuperar uma versão e compactar sequências sem perda.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a09-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Imagem em menos símbolos\n\nUsar metadados para recuperar uma versão e compactar sequências sem perda.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a09-p02"
+      "plannedVideo": "Título: Nove bandeirinhas em três grupos\n\nUsar metadados para recuperar uma versão e compactar sequências sem perda.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a09-p02"
     },
     {
       "key": "faca-voce",
@@ -26,11 +26,11 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Dia 8 • v1 em camadas e imagem PNG. Dia 9 • v2 em camadas.",
+              "rever": "Os metadados, como a data e o formato, ajudam a achar a versão certa quando o nome não ajuda, como no cartaz final de verdade da Debinha. O formato diz se dá para editar.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Recupere a versão editável do dia 8 e trabalhe em uma cópia.",
+                "prompt": "Recupere a versão aprovada no dia 8 num formato que ainda dê para editar, sem perder o original.",
                 "hints": [
                   "Compare dia e tipo, não só a data.",
                   "Qual opção deixa a versão aprovada disponível?"
@@ -38,8 +38,8 @@
                 "config": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "versoes",
-                  "historia": "O arquivo editável conserva as camadas. A imagem pronta é útil para exibir, mas perdeu as partes separadas. Compare data, versão e formato. Essas informações sobre o arquivo são metadados. Recupere a versão aprovada de ontem e mantenha intacto o original.",
-                  "titulo": "Histórico da imagem",
+                  "historia": "A Debinha precisa mudar só o título do cartaz da feira. Na pasta, há três arquivos com quase o mesmo nome: cartaz final, cartaz final 2 e cartaz final de verdade. O nome não ajuda. O que ajuda são as informações sobre o arquivo, como a data de alteração e o formato. Elas se chamam metadados. O formato diz o que dá para fazer: o arquivo do editor guarda as camadas; a imagem pronta serve para mostrar, mas virou uma figura só. Eu aprovei o cartaz na segunda-feira, e na terça o Dedé mexeu nas cores sem avisar. Olhe as datas e aponte o arquivo alterado por último. Isso, o de terça, com as cores do Dedé. Para mudar o título sem perder o cartaz aprovado, o que ela faz antes de começar a editar? Guarde essa ideia, porque daqui a pouco é você quem vai recuperar uma versão do arquivo da missão.",
+                  "titulo": "Cartaz final de verdade",
                   "quadro": "Dia 8 • v1 em camadas e imagem PNG. Dia 9 • v2 em camadas.",
                   "grupos": [
                     {
@@ -65,7 +65,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "A é azul. B é branco. Conte grupos contínuos, da esquerda para a direita.",
+              "rever": "Compactar é escrever cada grupo seguido da mesma cor como quantidade e cor. Quem recebe monta tudo de novo sem perda, como as bandeirinhas do Dedé.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -77,8 +77,8 @@
                 "config": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "compactar",
-                  "historia": "Um sensor enviou uma faixa de oito pixels. Em vez de repetir a mesma letra muitas vezes, podemos guardar a cor e a quantidade de repetições seguidas. Ao descompactar, cada par volta a ser uma sequência. Confira se o desenho inteiro reaparece sem perda.",
-                  "titulo": "Imagem em menos símbolos",
+                  "historia": "Na festa junina, o Dedé precisa mandar por mensagem as cores de um varal: amarela, amarela, amarela, amarela, vermelha, vermelha, vermelha, amarela, amarela. Escrever uma por uma dá trabalho. Então ele escreveu cada grupo seguido da mesma cor: 4 amarelas, 3 vermelhas, 2 amarelas. As amarelas do fim são outro grupo, porque a vermelha ficou no meio. Isso é compactar: guardar a mesma informação com menos símbolos. E sem perda: quem recebe consegue montar o varal de novo. Quantas bandeirinhas tem o varal inteiro? Diga em voz alta. Nove: quatro, mais três, mais duas. E num varal em que cada bandeirinha tem uma cor diferente da vizinha, esse jeito ainda economiza símbolos? Agora é a sua vez: recupere a versão certa do arquivo da missão e, depois, compacte uma faixa de pixels sem perda.",
+                  "titulo": "Nove bandeirinhas em três grupos",
                   "quadro": "A é azul. B é branco. Conte grupos contínuos, da esquerda para a direita.",
                   "grupos": [
                     {
@@ -117,7 +117,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Histórico da imagem",
+      "title": "Cartaz final de verdade",
       "objective": "Usar metadados para recuperar uma versão e compactar sequências sem perda.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
@@ -131,7 +131,7 @@
     },
     {
       "key": "parte-2",
-      "title": "Imagem em menos símbolos",
+      "title": "Nove bandeirinhas em três grupos",
       "objective": "Usar metadados para recuperar uma versão e compactar sequências sem perda.",
       "intent": "explanation",
       "blockKeys": ["video-2"],

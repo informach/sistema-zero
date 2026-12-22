@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: A mochila muda\n\nAlterar uma lista e testar o efeito de incluir ou retirar uma ligação da rede de trilhas.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a02-p01"
+      "plannedVideo": "Título: A lista de músicas\n\nAlterar uma lista e testar o efeito de incluir ou retirar uma ligação da rede de trilhas.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a02-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: A ponte que faltava\n\nAlterar uma lista e testar o efeito de incluir ou retirar uma ligação da rede de trilhas.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a02-p02"
+      "plannedVideo": "Título: Pontes de corda\n\nAlterar uma lista e testar o efeito de incluir ou retirar uma ligação da rede de trilhas.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a02-p02"
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Ao tirar um item, os próximos mudam de posição.",
+              "rever": "Quando um item sai ou entra, os outros mudam de posição e a lista muda de tamanho, como na lista de músicas da van.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -38,8 +38,8 @@
                 "config": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "lista",
-                  "historia": "Uma lista guarda itens em sequência. A equipe colocou água, lanterna e mapa na mochila. Já é dia, e o rádio precisa ficar pronto para uso. Retire o que sobrou, acrescente o rádio e leve o primeiro item para o começo. Acompanhe como as posições mudam.",
-                  "titulo": "A mochila muda",
+                  "historia": "Na van, a caminho da reserva, a turma montou uma lista de músicas para a viagem. Uma lista guarda coisas em sequência: cada música tem a sua posição, primeira, segunda, terceira, e a lista pode crescer ou encolher. A lista começou com quatro músicas. Aí o Dedé pediu para tirar a primeira, porque já tinha enjoado dela. Repare no que aconteceu com as outras: todas subiram uma posição, e a lista ficou com três. A música que era a terceira, em que posição ela está agora? Mostre com os dedos. Isso, agora ela é a segunda. Só que a Debinha quer pôr a música dela bem no começo da lista. O que acontece com a posição de todas as outras, e com o tamanho da lista? Guarde essa ideia, porque daqui a pouco é você quem vai arrumar uma lista da expedição.",
+                  "titulo": "A lista de músicas",
                   "quadro": "Use as setas para mudar a ordem.",
                   "grupos": [
                     {
@@ -69,7 +69,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Para viajar entre dois pontos, procure uma linha ligando os dois.",
+              "rever": "Num grafo, o que conta é a ligação, e não a distância no desenho. Cada ponte vale nos dois sentidos, como as pontes de corda das plataformas.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -81,8 +81,8 @@
                 "config": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "rede",
-                  "historia": "Um mapa de ligações, ou grafo, tem pontos e caminhos. Uma linha permite ir de um ponto ao outro nos dois sentidos. A base já alcança o lago e a torre. O mirante ainda está isolado. Adicione uma ponte e escolha uma parada para testar a viagem.",
-                  "titulo": "A ponte que faltava",
+                  "historia": "Na reserva, as plataformas de observação ficam no alto das árvores, ligadas por pontes de corda. Um desenho assim, com pontos e ligações, se chama grafo. Cada ponte liga duas plataformas, e dá para atravessar nos dois sentidos. A Debinha está na plataforma do tucano e quer chegar à da coruja. No desenho, a coruja parece pertinho, mas não existe ponte entre as duas. Num grafo, o que conta não é a distância no papel: é ter uma ligação. Com o dedo, trace um caminho do tucano até a coruja, ponte por ponte. Passando pelo macaco, com uma parada no caminho. Agora imagine que a ponte entre o macaco e a coruja arrebentou. Ainda dá para chegar? Que ponte nova você faria para resolver? Agora é a sua vez: arrume a lista da mochila e, depois, ligue o mirante à rede de trilhas da reserva.",
+                  "titulo": "Pontes de corda",
                   "quadro": "Saída na base • Chegada no mirante",
                   "grupos": [
                     {
@@ -113,7 +113,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "A mochila muda",
+      "title": "A lista de músicas",
       "objective": "Alterar uma lista e testar o efeito de incluir ou retirar uma ligação da rede de trilhas.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
@@ -127,7 +127,7 @@
     },
     {
       "key": "parte-2",
-      "title": "A ponte que faltava",
+      "title": "Pontes de corda",
       "objective": "Alterar uma lista e testar o efeito de incluir ou retirar uma ligação da rede de trilhas.",
       "intent": "explanation",
       "blockKeys": ["video-2"],

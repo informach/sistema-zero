@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import { AULAS_ARQUITETO } from '../src/activity-games/aulas-arquiteto'
 import { faiscaGameDecides, faiscaGameHasCheckButton } from '../src/activity-games/decides'
 import { evaluateFaiscaGame } from '../src/activity-games/evaluate'
+import { comoAntesDoInventor } from '../src/activity-games/explorador/antes-do-inventor'
 import type {
   AulaFaiscaMomento,
   AulasFaiscaDoGrupo,
@@ -13,6 +14,7 @@ import { N3_AULAS } from '../src/activity-games/explorador/n3-aulas'
 import { NR1_AULAS } from '../src/activity-games/explorador/nr1-aulas'
 import { NR2_AULAS } from '../src/activity-games/explorador/nr2-aulas'
 import { QR2_AULAS } from '../src/activity-games/explorador/qr2-aulas'
+import { REVER_ANTES_DO_INVENTOR_FLAT2D } from '../src/activity-games/explorador/rever-antes-do-inventor'
 import {
   type ActivityFaiscaGameState,
   createFaiscaGameState,
@@ -99,7 +101,8 @@ const doInventor = (aula: number, m: number) => {
   const a = AULAS[aula]
   const base = a?.grupo[a.inventor]?.[m - 1]
   if (!base) throw new Error(`Sem base: ${aula}-${m}`)
-  return base
+  // O Inventor como o Arquiteto o conhecia: o caso do momento 1 de antes do caso próprio do Inventor.
+  return comoAntesDoInventor(base, a.inventor, m as 1 | 2)
 }
 
 // As jogadas do brinquedo que chegam ao fim (as mesmas do Inventor).
@@ -688,7 +691,11 @@ describe('aulas do Arquiteto que reaproveitam o Inventor (qr2)', () => {
       const base = doInventor(aula, m)
       expect(item.prompt).toBe(base.prompt)
       expect(item.hints).toEqual(base.hints)
-      expect(item.rever).toBe(base.rever)
+      // O "No vídeo:" é o do Inventor de antes da revisão flat 2D do Inventor (22/12/2026), que passou
+      // a citar os próprios vídeos: o Arquiteto continua com o texto de antes.
+      expect(item.rever).toBe(
+        REVER_ANTES_DO_INVENTOR_FLAT2D[AULAS[aula]?.inventor ?? 0]?.[m - 1] as never,
+      )
       const { tema, revisao, plano, ...resto } = item.config as Record<string, unknown>
       const {
         tema: _tema,

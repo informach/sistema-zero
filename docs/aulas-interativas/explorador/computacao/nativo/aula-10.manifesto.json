@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Um nome para a capa\n\nCombinar figura e texto, salvar com um nome e recuperar a versão editada.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a10-p01"
+      "plannedVideo": "Título: O nome na garrafinha\n\nCombinar figura e texto, salvar com um nome e recuperar a versão editada.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a10-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Mais uma estrela\n\nCombinar figura e texto, salvar com um nome e recuperar a versão editada.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a10-p02"
+      "plannedVideo": "Título: A cópia nova\n\nCombinar figura e texto, salvar com um nome e recuperar a versão editada.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a10-p02"
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Lembre o nome que escolheu.",
+              "rever": "Com um nome, você acha o que guardou, mesmo que tudo troque de lugar.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -38,8 +38,8 @@
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "capa",
-                  "historia": "O clube vai guardar uma capa. Você pode testar uma legenda e uma cor. Escolha uma figura e salve com o nome que aparece junto dela. Vou fechar o desenho. Agora olhe a prateleira. Os arquivos trocaram de lugar! Use o nome da sua capa para abrir de novo.",
-                  "titulo": "Um nome para a capa",
+                  "historia": "No fim da feira, todas as garrafinhas foram parar na caixa de achados e perdidos. São todas parecidas! Como a Debinha vai achar a dela? Pela etiqueta, que tem o nome dela e um desenho de borboleta. Com as criações no computador acontece a mesma coisa. Quando você salva um desenho, dá um nome para ele. Depois, mesmo que os arquivos troquem de lugar na pasta, é pelo nome que você encontra o seu. Olha: o Dedé misturou as garrafinhas de propósito. Aponte a garrafinha da Debinha. E pense: se você salvasse um desenho seu hoje, que nome você daria? Guarde essa ideia, porque daqui a pouco é você quem vai salvar a capa da feira e abrir de novo.",
+                  "titulo": "O nome na garrafinha",
                   "depois": "Abra a capa que você salvou."
                 },
                 "solution": {
@@ -55,7 +55,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "A versão nova tem uma estrela.",
+              "rever": "Para mudar sem perder, faça uma cópia: o original fica, e a mudança vai para a cópia.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -64,8 +64,8 @@
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "edicao",
-                  "historia": "Vamos editar um convite sem apagar o original. Escolha um dos desenhos. Vou colocar uma estrela nele e guardar uma cópia com a palavra nova. Agora há duas versões. Descubra qual tem a estrela e abra para ver a mudança.",
-                  "titulo": "Mais uma estrela",
+                  "historia": "A Debinha desenhou um gato para o convite da feira e gostou muito. Só que agora ela quer colocar um chapéu de festa no gato, e também quer guardar o desenho do jeito que estava. Como fazer as duas coisas? Ela faz uma cópia. O original fica guardado, quietinho, e a mudança vai só para a cópia. É como fazer uma cópia de um desenho na impressora da escola e colorir só a cópia. Agora a Debinha tem duas versões: o gato de antes e o gato com chapéu. Aponte a versão nova. E pense: se ela quiser mostrar o desenho de antes amanhã, ele ainda existe? Agora é a sua vez: salve uma capa e abra de novo pelo nome e, depois, faça uma cópia nova de um convite.",
+                  "titulo": "A cópia nova",
                   "depois": "Abra a versão nova, com a estrela."
                 },
                 "solution": {
@@ -86,7 +86,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Um nome para a capa",
+      "title": "O nome na garrafinha",
       "objective": "Combinar figura e texto, salvar com um nome e recuperar a versão editada.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
@@ -100,7 +100,7 @@
     },
     {
       "key": "parte-2",
-      "title": "Mais uma estrela",
+      "title": "A cópia nova",
       "objective": "Combinar figura e texto, salvar com um nome e recuperar a versão editada.",
       "intent": "explanation",
       "blockKeys": ["video-2"],

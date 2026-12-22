@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Uma fileira dentro da outra\n\nCombinar repetições, prever o desenho e interromper o processo ao encontrar um sinal.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a03-p01"
+      "plannedVideo": "Título: Fileiras de cadeiras\n\nCombinar repetições, prever o desenho e interromper o processo ao encontrar um sinal.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a03-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: O sensor da cerca\n\nCombinar repetições, prever o desenho e interromper o processo ao encontrar um sinal.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a03-p02"
+      "plannedVideo": "Título: Até a mesa do som\n\nCombinar repetições, prever o desenho e interromper o processo ao encontrar um sinal.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a03-p02"
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "O comando de dentro faz a fileira. O de fora começa outra.",
+              "rever": "A repetição de dentro faz uma fileira. A de fora repete a fileira inteira, como o Dedé com as cadeiras do pátio.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -38,8 +38,8 @@
                 "config": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "viveiro",
-                  "historia": "A máquina planta uma muda a cada comando. Para fazer um canteiro, ela repete esse comando em uma fileira. Depois muda de linha e repete a fileira inteira. É uma repetição dentro da outra. O total de mudas pode até ser igual em dois canteiros com desenhos diferentes.",
-                  "titulo": "Uma fileira dentro da outra",
+                  "historia": "Hoje à noite tem apresentação no pátio da estação, e o Dedé ficou de arrumar as cadeiras. Ele faz assim: põe uma cadeira, mais uma, mais uma, mais uma, até completar a fileira. Depois volta para o começo, uma fileira atrás, e repete tudo de novo. Repare que tem uma repetição dentro da outra: a de dentro põe as cadeiras de uma fileira, e a de fora começa uma fileira nova. Conte comigo: quantas fileiras ele fez, e quantas cadeiras em cada uma? Três fileiras de quatro cadeiras: doze ao todo. Agora pense: se ele fizesse quatro fileiras de três, ainda seriam doze cadeiras? E a plateia ficaria com o mesmo desenho? Guarde essa ideia, porque daqui a pouco é você quem vai programar a máquina que planta as mudas do viveiro.",
+                  "titulo": "Fileiras de cadeiras",
                   "quadro": "Observe a forma do canteiro, além do total.",
                   "grupos": [
                     {
@@ -65,7 +65,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "O sensor olha a próxima casa antes de plantar.",
+              "rever": "Uma regra que olha antes de cada passo serve para qualquer tamanho, como a Debinha com as cadeiras. Uma contagem fixa só serve quando o tamanho não muda.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -77,8 +77,8 @@
                 "config": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "limite",
-                  "historia": "Agora o comprimento muda. A máquina faz duas fileiras, mas não sabe quantas mudas cabem. Antes de plantar, ela pergunta se chegou à cerca. Se chegou, passa à próxima linha. Se ainda há terra, planta e avança. Descubra por que uma contagem fixa não funciona nas duas linhas.",
-                  "titulo": "O sensor da cerca",
+                  "historia": "Só que a mesa do som ficou ali do lado, e na terceira fileira cabem menos cadeiras. A regra de pôr sempre quatro não serve mais, porque a última cadeira ia bater na mesa. A Debinha inventou outra regra: antes de cada cadeira, olhar o próximo lugar. Se ainda tem espaço, põe a cadeira e anda; se chegou na mesa, para e começa a fileira seguinte. É como pôr livros numa prateleira: você não conta antes, vai pondo até encostar no fim. Nessa fileira, a mesa fica logo depois do terceiro lugar. Quantas cadeiras a regra da Debinha põe? Mostre com os dedos. Três, e ela para sozinha, sem ninguém contar antes. Por que essa regra serve para qualquer fileira, curta ou comprida, e a de sempre quatro não serve? Agora é a sua vez: plante o canteiro do viveiro e, depois, faça a máquina parar na cerca.",
+                  "titulo": "Até a mesa do som",
                   "quadro": "A cerca está depois de 2 espaços e depois de 4.",
                   "grupos": [
                     {
@@ -109,7 +109,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Uma fileira dentro da outra",
+      "title": "Fileiras de cadeiras",
       "objective": "Combinar repetições, prever o desenho e interromper o processo ao encontrar um sinal.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
@@ -123,7 +123,7 @@
     },
     {
       "key": "parte-2",
-      "title": "O sensor da cerca",
+      "title": "Até a mesa do som",
       "objective": "Combinar repetições, prever o desenho e interromper o processo ao encontrar um sinal.",
       "intent": "explanation",
       "blockKeys": ["video-2"],

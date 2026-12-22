@@ -1,39 +1,39 @@
-# Participação e mercado
+# Ser sócio e a bolsa
 
 Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
 
-## Parte 1. Emprestar e ser sócio são papéis diferentes
+## Parte 1. O resultado de uma ação
 
-**Objetivo:** Reconhecer participação societária, oscilação, dividendos e retorno total sem prometer ganhos.
+**Objetivo:** Reconhecer a ação como parte de uma empresa e calcular um resultado bruto com compra, dividendo e venda, sem prometer ganho.
 
 **Clipe:** `olitef-construtor-fundamentos-a12-p01`
 
-**Na tela:** No "Uma ação representa uma participação na empresa", colocar compra, dividendo e venda numa linha do tempo. Marcar o que entrou e saiu. No "Comparando só os preços, a venda ficou dois reais abaixo da compra", agrupar primeiro as entradas e comparar com o custo. Identificar o exemplo como bruto, sem taxas e impostos. No "E se a venda tivesse ocorrido por quarenta e seis? Mantenha o dividendo e refaça o registro", trocar só o valor da venda. Sobrepor os cinquenta recebidos aos cinquenta pagos para mostrar o empate.
+**Na tela:** No "Lembra da fatia de pizza?", a pizza da aula anterior aparece por um instante no canto. No "Dedé comprou uma ação da sorveteria da cidade por cinquenta reais", a fachada da sorveteria vira um quebra-cabeça e um pedacinho vai para a mão de Dedé; cinquenta reais vão para o balcão. No "No verão, a sorveteria vendeu bastante", sol e fila de figurantes na porta da sorveteria. No "Dedé recebeu quatro reais", quatro reais entram na carteira de Dedé, e uma linha do tempo com compra e dividendo aparece embaixo. No "Meses depois, Dedé vendeu a ação por quarenta e oito", a linha do tempo ganha a venda. No "Então ele perdeu dinheiro?", pausa de três segundos com a linha do tempo parada. No "junte tudo o que voltou para ele", a venda e o dividendo se juntam numa barra de 52, ao lado da barra de 50 da compra, na mesma escala. No "sobraram dois reais, sem contar taxas", o pedaço que passa da barra de 50 ganha contorno. No "o preço que a ação teve depois da venda não entra", uma etiqueta de preço mais adiante na linha do tempo fica apagada, sem número. No "como ficaria a conta?", a etiqueta da venda fica tracejada, sem número novo; pausa final de quatro segundos.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Uma ação representa uma participação na empresa. Na simulação, a compra custou cinquenta reais. Mais tarde a empresa distribuiu quatro reais em dividendos, uma parte do lucro. A venda aconteceu por quarenta e oito reais. Houve ganho ou perda?
+[upbeat, welcoming voice] Lembra da fatia de pizza? Uma ação é um pedacinho de uma empresa. Numa simulação, Dedé comprou uma ação da sorveteria da cidade por cinquenta reais. No verão, a sorveteria vendeu bastante e dividiu uma parte do lucro com os donos, e Dedé recebeu quatro reais. Essa parte do lucro se chama dividendo.
 
-[engaging, conversational voice] Comparando só os preços, a venda ficou dois reais abaixo da compra. Mas recebemos também quatro de dividendo. Quarenta e oito mais quatro dão cinquenta e dois. Descontando os cinquenta da compra, o ganho bruto foi de dois reais.
+[engaging, energetic, conversational voice] Meses depois, Dedé vendeu a ação por quarenta e oito, dois reais a menos do que pagou. Então ele perdeu dinheiro? Para saber, junte tudo o que voltou para ele: quarenta e oito da venda mais quatro do dividendo dão cinquenta e dois. Comparando com os cinquenta que pagou, sobraram dois reais, sem contar taxas. E o preço que a ação teve depois da venda não entra, porque esse dinheiro não passou pela mão dele.
 
-[engaging, conversational voice] E se a venda tivesse ocorrido por quarenta e seis? Mantenha o dividendo e refaça o registro. Os preços podem oscilar e o dividendo também não é garantido. Por isso o resultado deste exemplo não permite prever o próximo.
+[thoughtful] Os preços sobem e descem, e o dividendo não é garantido, então este resultado não ajuda a prever o próximo. Agora pense: se a venda tivesse sido por quarenta e seis, com o mesmo dividendo, como ficaria a conta?
 ```
 
-## Parte 2. Bolsa, índices e diferentes fundos
+## Parte 2. A bolsa e o placar
 
-**Objetivo:** Distinguir bolsa e índice e reconhecer FII, Fiagro, ETF e BDR por suas características.
+**Objetivo:** Distinguir a bolsa, o lugar onde se negociam ações, do Ibovespa, um número que resume um grupo de ações.
 
 **Clipe:** `olitef-construtor-fundamentos-a12-p02`
 
-**Na tela:** No "A B3 é a bolsa brasileira", mostrar uma negociação ilustrativa e um indicador separado. Usar trajetórias diferentes para duas ações sem exibir ordem de compra. No "Para localizar os outros nomes, consulte a legenda", associar imóveis e agronegócio aos fundos correspondentes sem sugerir garantia. No "O ETF busca acompanhar um índice", conectar as descrições uma de cada vez. Manter visíveis B3 e Ibovespa para separar lugar, indicador e instrumento.
+**Na tela:** No "Onde as pessoas compram e vendem pedacinhos de empresas?", pedacinhos de várias lojas da cidade flutuam ao lado de Helena. No "Num lugar parecido com uma feira", uma feira em que figurantes trocam cartões de pedacinhos, que vira um painel de computadores fictício, sem botão de compra nem número real. No "a bolsa se chama B3", o cartão B3 aparece sobre o painel, com um contorno tracejado em volta do lugar. No "Ele não é um lugar", o cartão Ibovespa aparece do outro lado, fora do contorno. No "como o placar de um time", meme vetorial de dois segundos: um placar de futebol com o time na frente. No "não conta o que cada jogador fez", os jogadores lado a lado, de costas, sem mostrar quem jogou bem. No "outros tipos de papel", três cartões virados passam pelo painel, sem nome. No "Hoje o jornal disse que o Ibovespa subiu", o cartão Ibovespa ganha uma seta para cima. No "dá para dizer que todas as ações do grupo subiram?", as ações do grupo cobertas por cartões virados; pausa final de quatro segundos.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] A B3 é a bolsa brasileira. É um ambiente organizado de negociação. O Ibovespa é um indicador que acompanha uma carteira de referência de ações. Se ele subir, será que todos os papéis negociados subiram?
+[upbeat, welcoming voice] Onde as pessoas compram e vendem pedacinhos de empresas? Num lugar parecido com uma feira, só que organizado por computadores, em que quem quer vender encontra quem quer comprar. Esse lugar é a bolsa de valores, e, no Brasil, a bolsa se chama B3.
 
-[engaging, conversational voice] Para localizar os outros nomes, consulte a legenda. O FII está ligado ao mercado imobiliário. O Fiagro se relaciona ao agronegócio. Esses dois nomes dão pistas sobre os setores envolvidos.
+[engaging, energetic, conversational voice] Nas notícias também aparece outro nome: Ibovespa. Ele não é um lugar. É um número que resume como foi um grupo grande de ações, como o placar de um time. O placar conta como o time inteiro foi no jogo, mas não conta o que cada jogador fez. Na bolsa também se negociam outros tipos de papel, e o nome de cada um costuma trazer uma pista do que ele acompanha.
 
-[engaging, conversational voice] O ETF busca acompanhar um índice. O BDR representa no Brasil um ativo do exterior. Volte aos quatro cartões e separe um exemplo de setor, um de acompanhamento de índice e um de representação de ativo estrangeiro. O que cada nome permite descobrir?
+[thoughtful] Hoje o jornal disse que o Ibovespa subiu. Então pense comigo: só com essa notícia, dá para dizer que todas as ações do grupo subiram?
 ```

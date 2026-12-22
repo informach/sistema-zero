@@ -1,0 +1,44 @@
+# Aula 14 · Missão de encerramento
+
+Objetivo observável: Integrar uma regra de seleção, a revisão do registro e a publicação responsável de um relatório. · BNCC: EF05CO04 · EF04CO02 · EF04CO07 · EF05CO09 · Faça você: Filtrar os registros reais e sem repetição; depois, montar o boletim com a contagem conferida, a imagem autorizada e o crédito.
+
+Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-14.md). Voz da professora: [aulas-construtor.elevenlabs.txt](../vozes/aulas-construtor.elevenlabs.txt). Acervo e poses: [README](README.md).
+
+## Clipe computacao-construtor-a14-p01 · As figurinhas do álbum
+
+Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé criança · Cenário: `sala-da-estacao`
+
+| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | “o Dedé abriu os pacotinhos de figurinhas” | conjunto | O Dedé na mesa da sala da estação, com o álbum da reserva aberto e pacotinhos rasgados. | Dedé `comemorar` | sala | situar |
+| 2 | “ela é deste álbum? E eu ainda não tenho?” | detalhe | Um funil desenhado com dois cartões de pergunta na boca: a capa do álbum e uma página com um espaço vazio. | Helena `apresentar` | mesa | mostrar o filtro |
+| 3 | “Só entra quem responde sim às duas.” | detalhe | Os dois cartões ganham um visto juntos, e só então uma figurinha passa pelo funil. | Helena `apresentar` | álbum | nomear a regra |
+| 4 | “São cinco figurinhas:” | superior | Cinco figurinhas em fila na mesa, cada uma aparecendo quando é dita: onça, tucano, jogador de futebol, sapo e tucano. | Helena `apontar-d` | álbum | mostrar a lista |
+| 5 | “faça o joinha para cada figurinha que entra no álbum.” | superior | A fila parada; uma setinha pequena fica sobre a primeira figurinha, e nenhuma é marcada. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | aplicar o filtro |
+| 6 | “Entram a onça e o sapo:” | superior | A onça e o sapo deslizam para os espaços vazios do álbum; o número 2 aparece grande ao lado. | Helena `comemorar` | outras figurinhas | confirmar o aquecimento |
+| 7 | “o jogador e os tucanos ficaram de fora,” | comparação | O jogador e os dois tucanos parados num canto da mesa, em dois grupinhos separados, sem nenhuma explicação. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | explicar o critério |
+| 8 | “Guarde essa ideia,” | médio da professora | Helena volta ao primeiro plano; o álbum e as figurinhas ficam ao fundo. | Helena `apresentar` | álbum | passar a vez |
+
+**Termina em:** o jogador e os dois tucanos fora do álbum, em dois grupinhos; Helena em escuta.
+
+**Acervo usado:** `helena`, `dede-crianca`; cenário `sala-da-estacao`; objetos `mesa-da-sala`, `album-da-reserva`, `pacotinhos`, `filtro-duas-perguntas`, `fila-de-figurinhas`, `numero-dois`.
+
+## Clipe computacao-construtor-a14-p02 · Antes de publicar
+
+Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `corredor-da-escola`
+
+| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | “a turma vai publicar no mural da escola” | conjunto | O mural do corredor da escola, com um espaço vazio; o Dedé e a Debinha seguram o rascunho da notícia. | Helena `apresentar`; Dedé `apresentar`; Debinha `apresentar` | corredor | situar |
+| 2 | “a manchete diz que a turma achou trinta pegadas,” | detalhe | No rascunho, a manchete com o número 30 e pegadas desenhadas; algumas pegadas aparecem duas vezes, iguais. | Helena `apontar-d` | resto do rascunho | o primeiro problema |
+| 3 | “a foto mostra o rosto de um visitante” | detalhe | No rascunho, uma foto com um visitante de boné em primeiro plano, desenhado de forma simples. | Helena `apontar-d` | manchete | o segundo problema |
+| 4 | “a ilustração do tatu não diz quem desenhou.” | detalhe | No rascunho, um tatu desenhado com uma faixa de crédito vazia embaixo. | Helena `apontar-d` | foto | o terceiro problema |
+| 5 | “o número passou pelo filtro?” | médio da professora | Ao lado da Helena aparecem três cartões, um por vez, quando cada pergunta é dita: um funil, um cadeado aberto com um rosto e uma assinatura. | Helena `contar-dedos` | rascunho | nomear as conferências |
+| 6 | “aponte um problema.” | conjunto | O rascunho inteiro, parado; nenhum problema marcado. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | revisar |
+| 7 | “qual dos três problemas pode prejudicar uma pessoa de verdade?” | comparação | Os três cartões de conferência lado a lado, parados. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | pesar as consequências |
+| 8 | “um boletim bom não é só bonito:” | médio da professora | Os três cartões se alinham embaixo de uma folha de boletim em branco. | Helena `apresentar` | rascunho | nomear a ideia |
+| 9 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, o caderno de registros das aves e o boletim da Estação da Mata em branco. | Helena `apresentar` | caderno e boletim | passar a vez |
+
+**Termina em:** o caderno de registros das aves e o boletim da estação em branco; Helena em escuta.
+
+**Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`; cenário `corredor-da-escola`; objetos `mural-da-escola`, `rascunho-da-noticia`, `pegadas-repetidas`, `foto-do-visitante`, `tatu-desenhado`, `faixa-de-credito`, `tres-conferencias`, `caderno-de-registros`, `boletim-da-estacao`.

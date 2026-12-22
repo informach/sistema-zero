@@ -1,13 +1,13 @@
-[curious] Pagar noventa e cinco reais reduz uma dívida em noventa e cinco? O empréstimo começou em trezentos reais. No primeiro mês, há cinco por cento de juros sobre esse saldo. A prestação já inclui esses juros.
+[thoughtful] A avó de Debinha pegou trezentos reais emprestados no banco para consertar a geladeira e vai pagar em prestações de noventa e cinco. Debinha fez a conta rápida: pagou noventa e cinco, a dívida cai noventa e cinco. Faz sentido?
 
-[engaging, conversational voice] Os juros são quinze reais. Separe essa parte. O restante da prestação reduz o principal, e recebe o nome de amortização. Retire da dívida apenas a amortização. Quanto ainda falta devolver?
+[confident, clear, unhurried voice] Ainda não, porque a prestação faz dois serviços ao mesmo tempo. Lembra do aluguel do dinheiro? Primeiro, ela paga os juros do mês, calculados sobre o que a avó ainda deve. Neste empréstimo, são cinco por cento ao mês sobre os trezentos. O que sobra da prestação, depois dos juros, é a parte que de fato devolve o dinheiro e diminui a dívida, e ela tem um nome: amortização. Cada prestação também é um compromisso: ela precisa caber no orçamento de todos os meses do empréstimo.
 
-[engaging, conversational voice] Para comparar duas propostas de crédito, confira o número e a data das parcelas, a entrada e o total pago. O custo efetivo total também considera tarifas, tributos e outras despesas da operação. Uma prestação menor pode durar mais tempo.
+[curious] Agora é com você: antes de calcular, dá um palpite. Dos noventa e cinco da primeira prestação, quanto vai mesmo diminuir a dívida?
 
 [long pause]
 
-[curious] Antes, duzentos reais pagavam toda a cesta. O orçamento ganhou cinco por cento. A mesma cesta ficou dez por cento mais cara. Será possível repetir a compra? Mantenha os produtos e as quantidades iguais.
+[curious] A mesada de Dedé subiu dez por cento, de cinquenta para cinquenta e cinco reais. Ele comemorou, até ver que o lanche da cantina subiu de cinco para seis. Antes, cinquenta reais pagavam dez lanches. E agora, com cinquenta e cinco?
 
-[engaging, conversational voice] Cinco por cento de duzentos são dez reais. Dez por cento são vinte. Compare o orçamento novo com o novo preço. Você pode ter mais reais e, mesmo assim, perder poder de compra.
+[engaging, energetic, conversational voice] Agora pagam nove, e ainda sobra um real. Ele tem mais reais na mão, mas compra menos lanches: o dinheiro dele perdeu poder de compra. Quando muitos preços sobem ao longo do tempo, isso tem um nome: inflação. E ela não é medida por um produto só. Um índice de preços, como o IPCA, acompanha uma cesta grande de produtos e serviços, por isso o lanche de Dedé sozinho não mede a inflação, e cada família pode sentir uma alta diferente da média.
 
-[engaging, conversational voice] Uma cesta específica não mede sozinha a inflação. Índices de preços acompanham vários bens e serviços, com pesos definidos. Para comparar uma renda com a inflação, confira o período e o índice. Uma família pode sentir uma variação diferente da média.
+[thoughtful] Agora a cesta de compras de uma família: antes, duzentos reais pagavam tudo. O orçamento cresceu cinco por cento, e a mesma cesta ficou dez por cento mais cara. Com o orçamento novo, dá para repetir a mesma compra?

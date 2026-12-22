@@ -1,12 +1,14 @@
 # Aula 6 · Localizar, girar e mudar de perspectiva
 
-**Objetivo observável:** Explicar e aplicar localizar, girar e mudar de perspectiva, conferindo condições e resultado.
+**Objetivo observável:** Contar os passos de um caminho na malha e reconhecer a direita de quem está de frente para nós.
 
 **Pré-requisitos e apoio:** Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade. Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-06.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; toda criança ilustrada é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
+
+**Pausas:** cada `[short pause]` depois de uma pergunta ou de um pedido de gesto é a vez da criança. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -14,106 +16,57 @@
 
 **Modelo:** Objeto ou desenho primeiro; explicar cada marca antes do símbolo. Mostrar uma resolução e perguntar o que cada passo representa.
 
-**Participacao:** Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.
+**Participação:** Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.
 
 **Retirada:** Mudar um dado ou uma condição e convidar a escolher o próximo passo. Retirar pistas matemáticas gradualmente, mantendo apoio de acesso.
 
-**Evidencia:** Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática.
+**Evidência:** Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · A ideia que organiza a solução
+## Parte 1 · Passo a passo até o tesouro
 
 **Clipe:** `video-6-ideia`
 
-**Na tela:** No "A peça precisa chegar à estrela", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "O Dedé escondeu um baú no quintal e desenhou um mapa no piso de quadradinhos.", quintal com piso de quadradinhos; Dedé com chapéu de explorador segura um mapa. Helena à esquerda. No "Do lugar dele até o baú, o caminho vai três quadradinhos para a direita e depois dois para cima.", vista de cima desenhada para isso: o piso, o pino do Dedé num canto e o baú; o caminho aparece tracejado. No "Quantos passos o Dedé dá até o baú?", pausa de 3 s: nada se mexe. No "Um passo é ir de um quadradinho para o vizinho.", o pino anda quadradinho por quadradinho; cada passo ganha uma seta com o numeral. No "Cinco passos, e o quadradinho de onde ele saiu não conta.", o quadradinho de partida fica cinza; o 5 aparece grande sobre o baú. No "Num caminho na malha, conte um passo por quadradinho e junte os passos de cada direção.", volta ao quintal; Dedé abre o baú. No "Faça o caminho com o dedo no ar: três para a direita e dois para cima.", pausa de 3 s: o caminho tracejado acende de novo, devagar.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] A peça precisa chegar à estrela. Eu marco onde ela começa. Agora mostro um passo de cada vez. Direita da página pode ser diferente da direita de quem está andando: precisamos combinar a referência. Antes de mover, você pode acompanhar com o dedo. Virar uma peça é diferente de mostrá-la no espelho. Vamos comparar uma parte marcada para descobrir o que muda em cada movimento.
+[upbeat, welcoming voice] O Dedé escondeu um baú no quintal e desenhou um mapa no piso de quadradinhos. [engaging, energetic, conversational voice] Do lugar dele até o baú, o caminho vai três quadradinhos para a direita e depois dois para cima. [curious] Quantos passos o Dedé dá até o baú? [short pause] [confident, clear, unhurried voice] Um passo é ir de um quadradinho para o vizinho. Para a direita: um, dois, três. Para cima: quatro, cinco. [pleased, lively voice] Cinco passos, e o quadradinho de onde ele saiu não conta. [engaging, energetic, conversational voice] Num caminho na malha, conte um passo por quadradinho e junte os passos de cada direção. [upbeat, encouraging voice] Faça o caminho com o dedo no ar: três para a direita e dois para cima. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Onde está?
+## Parte 2 · A direita de quem está de frente
 
 **Clipe:** `video-6-ideia-1`
 
-**Na tela:** No "Eu mostro uma maneira de começar", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Um trajeto tem 4 passos para a direita e 2 para cima, sem voltas. Quantos passos tem? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque partida, destino e movimentos permitidos antes de contar.].
+**Na tela:** No "A Debinha está ensaiando a dança da festa junina, de frente para nós.", Debinha de frente para a câmera, no quintal enfeitado. Helena à esquerda. No "A música diz: levanta a mão direita!", Debinha levanta a mão direita dela, que fica do lado esquerdo da tela. No "Ela errou?", pausa de 3 s: a mão levantada parada. No "Não errou, não!", Debinha sorri. No "Ela está de frente para nós, por isso a direita dela fica do lado contrário da nossa.", lado a lado: a Debinha de frente e a mesma Debinha de costas, com uma seta na mão direita das duas. No "Para achar a direita de alguém, imagine você no lugar dele, olhando para onde ele olha.", a Debinha de costas gira e volta a ficar de frente. No "Agora é a sua vez, numa malha.", fusão para o palco do jogo da aula 6: a malha com a Debinha no canto e a estrela. No "Quantos passos ela dá até a estrela?", pausa de 3 s: nenhum passo dado.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Eu mostro uma maneira de começar. Acompanhe as marcas do desenho. Marque partida, destino e movimentos permitidos antes de contar. Um trajeto tem 4 passos para a direita e 2 para cima, sem voltas. Quantos passos tem? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 4 mais 2 é igual a 6. Agora a conta precisa combinar com o que aconteceu com as peças.
+[upbeat, welcoming voice] A Debinha está ensaiando a dança da festa junina, de frente para nós. [engaging, energetic, conversational voice] A música diz: levanta a mão direita! E ela levanta esta mão aqui. [curious] Ué, a mão parece estar do nosso lado esquerdo. Ela errou? [short pause] [pleased, lively voice] Não errou, não! [engaging, energetic, conversational voice] Ela está de frente para nós, por isso a direita dela fica do lado contrário da nossa. Para achar a direita de alguém, imagine você no lugar dele, olhando para onde ele olha. [upbeat, encouraging voice] Agora é a sua vez, numa malha. A Debinha precisa chegar até a estrela, um passo de cada vez. [curious] Quantos passos ela dá até a estrela? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Parte 3 · Passos na malha
+## Faça você
 
-**Clipe:** `video-6-ideia-2`
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
-**Na tela:** No "Vamos completar uma parte juntos", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma seta aponta para cima. Quantos quartos de volta no mesmo sentido a trazem à direção inicial? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
+1. **Como no vídeo:** Leve a Debinha até a estrela. Um passo de cada vez. Rever: “No vídeo: um passo é ir de um quadradinho para o vizinho.”
+2. **Agora outro caso:** O Dedé está de frente para nós. Ele vai virar para a direita DELE. Para onde ele vai? Rever: “No vídeo: para achar a direita de alguém, imagine você no lugar dele, olhando para onde ele olha.”
 
-**Fala para ElevenLabs:**
+**Verificação da apostila:** Numa malha sem obstáculos, quantos caminhos usam exatamente 4 passos para a direita e 2 para cima, em qualquer ordem? Referência para quem acompanha: Escolha as 2 posições dos passos para cima entre 6: C(6,2)=15.
 
-```text
-[engaging, energetic, conversational voice] Vamos completar uma parte juntos. Antes de ouvir a resposta, mostre o próximo passo. Identifique os dados, a condição e a pergunta antes de decidir. Uma seta aponta para cima. Quantos quartos de volta no mesmo sentido a trazem à direção inicial? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Quatro quartos de volta completam uma volta. Compare esse passo com a sua escolha. Mostre o que ele representa.
-```
+**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
 
-## Parte 4 · Giros e voltas
-
-**Clipe:** `video-6-ideia-3`
-
-**Na tela:** No "A pergunta mudou", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Um trajeto tem 3 passos para a direita e 2 para cima, sem voltas. Quantos passos tem? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque partida, destino e movimentos permitidos antes de contar.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] A pergunta mudou. Diga o que ficou igual e escolha onde começar. Marque partida, destino e movimentos permitidos antes de contar. Um trajeto tem 3 passos para a direita e 2 para cima, sem voltas. Quantos passos tem? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 3 mais 2 é igual a 5. Volte à pergunta e confira se a resposta fala da quantidade pedida.
-```
-
-## Parte 5 · De que lado se vê
-
-**Clipe:** `video-6-ideia-4`
-
-**Na tela:** No "Use o modelo se precisar", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma seta aponta para cima. Quantos quartos de volta no mesmo sentido a trazem à direção inicial? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Use o modelo se precisar. Faça uma previsão e teste sua ideia antes de continuar. Identifique os dados, a condição e a pergunta antes de decidir. Uma seta aponta para cima. Quantos quartos de volta no mesmo sentido a trazem à direção inicial? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Quatro quartos de volta completam uma volta. Se sua ideia foi diferente, compare as duas com as mesmas peças ou marcas.
-```
-
-## Parte 6 · Mapas e instruções
-
-**Clipe:** `video-6-ideia-5`
-
-**Na tela:** No "Tente mostrar sua estratégia neste novo caso", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Um trajeto tem 2 passos para a direita e 2 para cima, sem voltas. Quantos passos tem? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque partida, destino e movimentos permitidos antes de contar.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Tente mostrar sua estratégia neste novo caso. Você pode falar, desenhar ou apontar. Marque partida, destino e movimentos permitidos antes de contar. Um trajeto tem 2 passos para a direita e 2 para cima, sem voltas. Quantos passos tem? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 2 mais 2 é igual a 4. Explique o que ajudou a decidir. Depois tente outro caso na biblioteca.
-```
-
-## Parte 7 · Uma escolha sua
+## Parte 3 · Olho no engano: a direita de quem?
 
 **Clipe:** `video-6-conferir`
 
-**Na tela:** No "Trocar direita da página por direita do personagem ou confundir um espelho com um giro", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "Na praça, o Dedé está explicando o caminho para a Debinha, que vem andando na direção dele.", praça com uma árvore e um escorregador; Dedé de costas para a câmera, Debinha de frente para ele. Helena à esquerda. No "Ele diz: vira para a direita!", a Debinha vira para o lado da árvore; o Dedé fica surpreso. No "Por que a Debinha foi para o outro lado?", pausa de 3 s: nada se mexe. No "O Dedé falou a direita dele.", vista de cima: os dois frente a frente, com uma seta saindo da direita de cada um, em sentidos contrários. No "Então, quando a direita importa, combine de quem é a direita.", volta à praça; os dois riem. No "Fique em pé, vire de costas para a tela e levante a sua mão direita.", pausa de 3 s: a cena parada, com as setas acesas.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Trocar direita da página por direita do personagem ou confundir um espelho com um giro. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] Na praça, o Dedé está explicando o caminho para a Debinha, que vem andando na direção dele. [thoughtful] Ele diz: vira para a direita! E aponta para o escorregador. Mas a Debinha vira para o lado da árvore. [curious] Por que a Debinha foi para o outro lado? [short pause] [reassuring, encouraging voice] O Dedé falou a direita dele. A Debinha virou para a direita dela. Como os dois estão de frente um para o outro, essas direitas ficam em lados contrários. [engaging, energetic, conversational voice] Então, quando a direita importa, combine de quem é a direita. [upbeat, encouraging voice] Fique em pé, vire de costas para a tela e levante a sua mão direita. [short pause] Quando terminar, clique em Concluir aula.
 ```
-
-## Verificação formativa
-
-Numa malha sem obstáculos, quantos caminhos usam exatamente 4 passos para a direita e 2 para cima, em qualquer ordem?
-
-**Referência para quem acompanha:** Escolha as 2 posições dos passos para cima entre 6: C(6,2)=15.
-
-## Experiência ou aplicação breve
-
-Malha com passos e referências estáveis; vistas discretas em 3D e comparação entre estado inicial e final.
-
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

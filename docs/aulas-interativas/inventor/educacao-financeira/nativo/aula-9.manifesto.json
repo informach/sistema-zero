@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: O que fica combinado na renda fixa?\n\nReconhecer regras prefixadas, pós-fixadas e híbridas sem concluir risco zero.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a09-p01"
+      "plannedVideo": "Título: O que fica combinado na renda fixa?\n\nClassificar regras de renda fixa em prefixada, pós-fixada e híbrida e explicar que o que fica fixo é a regra de cálculo, não o resultado nem a garantia de receber.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a09-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: CDI, IPCA e comparações de rendimento\n\nInterpretar indicadores e percentuais de uma referência; distinguir aproximação de cálculo exato.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a09-p02"
+      "plannedVideo": "Título: Cento e dez por cento de quê?\n\nCalcular a porcentagem de uma taxa de referência, aplicando-a à taxa e não ao dinheiro aplicado, e manter separado o índice de preços.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a09-p02"
     },
     {
       "key": "faca-voce",
@@ -81,7 +81,7 @@
                 "kind": "faisca_game",
                 "prompt": "Relacione cada contrato à estimativa do período.",
                 "hints": [
-                  "Use 0,9 e 1,1 vezes a taxa de referência. Deixe o IPCA separado.",
+                  "Comece pela taxa de referência do período. O IPCA mede outra coisa.",
                   "Pergunte de qual grandeza se tomaram 110%."
                 ],
                 "config": {
@@ -115,7 +115,7 @@
                   "inicio": [[3, 2, 0]],
                   "fim": 1,
                   "previsao": 0,
-                  "ajuste": "Revise o registro. Use 0,9 e 1,1 vezes a taxa de referência. Deixe o IPCA separado.",
+                  "ajuste": "Revise o registro. Comece pela taxa de referência do período. O IPCA mede outra coisa.",
                   "tente": "Teste a explicação. Pergunte de qual grandeza se tomaram 110%.",
                   "explanation": "A base é a taxa de 10%. Nesta estimativa, 1,1 vezes 10% dá 11%. Um contrato real pode acumular fatores diários e ter custos."
                 }
@@ -130,7 +130,7 @@
     {
       "key": "parte-1",
       "title": "O que fica combinado na renda fixa?",
-      "objective": "Reconhecer regras prefixadas, pós-fixadas e híbridas sem concluir risco zero.",
+      "objective": "Classificar regras de renda fixa em prefixada, pós-fixada e híbrida e explicar que o que fica fixo é a regra de cálculo, não o resultado nem a garantia de receber.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -143,8 +143,8 @@
     },
     {
       "key": "parte-2",
-      "title": "CDI, IPCA e comparações de rendimento",
-      "objective": "Interpretar indicadores e percentuais de uma referência; distinguir aproximação de cálculo exato.",
+      "title": "Cento e dez por cento de quê?",
+      "objective": "Calcular a porcentagem de uma taxa de referência, aplicando-a à taxa e não ao dinheiro aplicado, e manter separado o índice de preços.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

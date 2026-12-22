@@ -1,6 +1,7 @@
 import { AULAS_ARQUITETO } from '../aulas-arquiteto'
 import { AULAS_INVENTOR } from '../aulas-inventor'
 import { AULAS_VISIONARIO } from '../aulas-visionario'
+import { inventorComoAntes } from './antes-do-inventor'
 import type { AulaFaiscaMomento, AulasFaiscaDoGrupo } from './aulas-tipos'
 import { type MudaRea, momentoDe, type PassoRea, realizador, temaRealizador } from './rr-comum'
 
@@ -25,6 +26,9 @@ import { type MudaRea, momentoDe, type PassoRea, realizador, temaRealizador } fr
  * - R11, R20, R22, R23, R25, R28, R29, R31, R32, R33 e R35: brinquedo, números e falas sem mudança.
  *   Na R23 e na R32, como na base, o M1 já é a verificação do Realizador.
  */
+
+/** As aulas do Inventor como o Realizador as conhecia: o "No vídeo:" e o caso do momento 1 de antes (`antes-do-inventor.ts`). */
+const INVENTOR = inventorComoAntes(AULAS_INVENTOR)
 
 const par = (
   aula: number,
@@ -1335,9 +1339,9 @@ const R34_MUDA_M1: MudaRea = {
 
 export const RR2_AULAS: AulasFaiscaDoGrupo = {
   // R11 · Compor sem perder a geometria (base I12)
-  11: par(11, AULAS_INVENTOR, 12, [R11_M1, R11_M2]),
+  11: par(11, INVENTOR, 12, [R11_M1, R11_M2]),
   // R17 · Área e perímetro são perguntas diferentes (base I12; o M1 mede o contorno)
-  17: par(17, AULAS_INVENTOR, 12, [R17_M1, R17_M2], { m1: R17_MUDA_M1 }),
+  17: par(17, INVENTOR, 12, [R17_M1, R17_M2], { m1: R17_MUDA_M1 }),
   // R20 · A porcentagem precisa de uma base (base A11)
   20: par(20, AULAS_ARQUITETO, 11, [R20_M1, R20_M2]),
   // R22 · Divisibilidade e o que sobra (base A07)

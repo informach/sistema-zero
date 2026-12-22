@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-12-ideia",
-      "plannedVideo": "Título: Uma descoberta para observar\n\nFala integral e direção visual no roteiro 12-mostrar.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Fila comprida engana\n\nFala integral e direção visual no roteiro 12-mostrar.roteiro.md, Parte 1."
     },
     {
       "key": "video-12-exemplo",
-      "plannedVideo": "Título: Veja uma possibilidade\n\nFala integral e direção visual no roteiro 12-mostrar.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Mostrar como descobriu\n\nFala integral e direção visual no roteiro 12-mostrar.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: para conferir, faça pares. Se nenhuma sobra, os grupos são iguais, mesmo com a fila comprida.",
+              "rever": "No vídeo: fila comprida não quer dizer mais.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -50,7 +50,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: monte dois grupos iguais de maneiras diferentes e mostre os pares para conferir.",
+              "rever": "No vídeo: o mesmo tanto pode ficar de muitos jeitos.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -80,8 +80,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Uma descoberta para observar",
-      "objective": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "title": "Fila comprida engana",
+      "objective": "Conferir com pares que dois grupos têm o mesmo tanto e mostrar como descobriu.",
       "intent": "explanation",
       "blockKeys": ["video-12-ideia"],
       "workspaceKey": null,
@@ -94,8 +94,8 @@
     },
     {
       "key": "exemplo",
-      "title": "Veja uma possibilidade",
-      "objective": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "title": "Mostrar como descobriu",
+      "objective": "Conferir com pares que dois grupos têm o mesmo tanto e mostrar como descobriu.",
       "intent": "explanation",
       "blockKeys": ["video-12-exemplo"],
       "workspaceKey": null,
@@ -109,7 +109,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "objective": "Conferir com pares que dois grupos têm o mesmo tanto e mostrar como descobriu.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

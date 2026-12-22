@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Comparar o que realmente se compra\n\nComparar quantidades equivalentes, preço por unidade e custo completo.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a03-p01"
+      "plannedVideo": "Título: O preço com tudo junto\n\nComparar duas ofertas pelo total com a entrega e justificar a escolha com a conta.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a03-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Quanto falta e em quanto tempo?\n\nRelacionar valor inicial, objetivo, aporte e prazo sem confundir poupar e obter rendimento.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a03-p02"
+      "plannedVideo": "Título: Quanto falta e em quanto tempo?\n\nCalcular quanto falta para uma meta e prever em quanto tempo ela fica pronta com aportes iguais, sem confundir aporte com rendimento.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a03-p02"
     },
     {
       "key": "faca-voce",
@@ -33,7 +33,7 @@
                 "prompt": "Monte dois totais com entrega. Deixe uma etiqueta de fora.",
                 "hints": [
                   "Só uma loja ainda precisa somar o frete.",
-                  "Compare quarenta mais três com quarenta e quatro."
+                  "Troque só o frete de A e refaça o total."
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
@@ -101,7 +101,7 @@
                   "cena": 6,
                   "inicio": [[2, 0, 1]],
                   "fim": 0,
-                  "ajuste": "Comece em vinte. Passe por trinta e cinco, cinquenta e sessenta e cinco. Continue até a quinta semana.",
+                  "ajuste": "Comece em vinte e dê um salto de quinze a cada semana, até a quinta.",
                   "tente": "Os outros quatro depósitos continuam iguais. Só mudou a diferença entre quinze e dez.",
                   "explanation": "Um aporte cinco reais menor deixa noventa reais guardados. Faltam cinco para a meta."
                 }
@@ -115,8 +115,8 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Comparar o que realmente se compra",
-      "objective": "Comparar quantidades equivalentes, preço por unidade e custo completo.",
+      "title": "O preço com tudo junto",
+      "objective": "Comparar duas ofertas pelo total com a entrega e justificar a escolha com a conta.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -130,7 +130,7 @@
     {
       "key": "parte-2",
       "title": "Quanto falta e em quanto tempo?",
-      "objective": "Relacionar valor inicial, objetivo, aporte e prazo sem confundir poupar e obter rendimento.",
+      "objective": "Calcular quanto falta para uma meta e prever em quanto tempo ela fica pronta com aportes iguais, sem confundir aporte com rendimento.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

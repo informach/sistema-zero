@@ -8,9 +8,9 @@ EF01CO04 · EF01CO05 · EF01CO06
 
 computacao-faisca-a08-p01
 
-Fiz um desenho de uma flor e outro de uma abelha. Vou escolher um para guardar no meu álbum. Olhe, ele ficou pequenininho. É a mesma figura! Posso abrir de novo procurando essa imagem. Agora você pode escolher o desenho de que gostar.
+[upbeat, welcoming voice] A Debinha fez dois desenhos, uma flor e uma abelha, e gostou tanto da flor que quer ver de novo amanhã. [engaging, energetic, conversational voice] Então ela guarda a flor no álbum e, olha só, o desenho fica pequenininho, como uma figurinha. Essa figurinha se chama miniatura: é a mesma flor, só que menor, para caber junto com os outros desenhos. [curious] No outro dia, o álbum está cheio de miniaturas. Como a Debinha vai achar a flor dela no meio de tantas? Aponte a flor. [short pause] [upbeat, encouraging voice] Daqui a pouco é você quem vai escolher um desenho para guardar e encontrar de novo.
 
-**Na tela.** Guardar uma figura no álbum. Reabrir a miniatura e ampliar. Não solicitar arquivo ou fotografia.
+**Na tela.** No "A Debinha fez dois desenhos", aparecem a folha da flor e a folha da abelha na mesa. No "ela guarda a flor no álbum", a folha da flor entra no álbum e encolhe até virar uma miniatura. No "é a mesma flor, só que menor", a flor grande e a miniatura aparecem lado a lado. No "o álbum está cheio de miniaturas", o álbum se enche de miniaturas de vários desenhos, com a flor no meio delas. No "Aponte a flor", nada se move e nenhuma miniatura é aberta. Plano a plano em [aula-8.storyboard.md](../producao-flat2d/aula-8.storyboard.md).
 
 **Faça você.** Toque no desenho que quer guardar.
 
@@ -20,9 +20,9 @@ Fiz um desenho de uma flor e outro de uma abelha. Vou escolher um para guardar n
 
 computacao-faisca-a08-p02
 
-Para lembrar onde guardei os cartões, vou marcar uma caixa. Posso usar a lua ou a estrela. Veja a marca que escolhi. Se as caixas trocarem de lugar, minha marca vai junto. Como posso achar os cartões?
+[upbeat, welcoming voice] Sabe o cabide da escola, onde fica a mochila? Muitas vezes, cada um da turma tem ali um desenho só seu: um sol, um peixe, um barquinho. [engaging, energetic, conversational voice] Esse desenho é uma marca, e ela diz de quem é a mochila sem precisar escrever nome nenhum. [curious] O Dedé guardou os cartões dele numa caixa e colou nela a marca do barquinho. Mas olha o que aconteceu: alguém trocou as caixas de lugar! [thoughtful] Ainda dá para saber qual é a caixa do Dedé? Aponte. [short pause] [pleased, lively voice] Isso, a marca foi junto com a caixa. [upbeat, encouraging voice] Agora é a sua vez: guarde um desenho no álbum, escolha uma marca para a sua caixa e encontre de novo o que é seu.
 
-**Na tela.** Marcar a caixa. Trocar as caixas de lugar, preservando as marcas. Mostrar a referência pequena no alto.
+**Na tela.** No "Sabe o cabide da escola", aparece a fila de cabides com mochilas, cada um com um desenho: sol, peixe, barquinho. No "Esse desenho é uma marca", os desenhos dos cabides recebem contorno. No "colou nela a marca do barquinho", Dedé cola o barquinho na caixa dele, numa prateleira com outras caixas marcadas. No "alguém trocou as caixas de lugar", as caixas trocam de posição e cada marca vai junto. No "Aponte.", nada se move. No "Isso, a marca foi junto com a caixa", a caixa do barquinho recebe contorno. Plano a plano em [aula-8.storyboard.md](../producao-flat2d/aula-8.storyboard.md).
 
 **Faça você.** Escolha a marca da sua caixa.
 

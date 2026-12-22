@@ -4,13 +4,13 @@ Ensaiar pedir permissão, respeitar uma recusa, procurar ajuda e combinar uma pa
 
 EI03CO10 · EI03CO11 · EF01CO07
 
-## O desenho de Dedé
+## O desenho da Debinha
 
 computacao-faisca-a09-p01
 
-Debinha quer mostrar a outra pessoa o desenho de Dedé. De quem é o desenho? Antes de mostrar, ela pergunta: Dedé, posso mostrar? Ele prefere que fique guardado. Tudo bem. Debinha respeita a escolha dele e guarda o desenho.
+[upbeat, welcoming voice] A Debinha fez um desenho de que gostou muito, e o Dedé achou tão bonito que quer mostrar para os primos. [engaging, energetic, conversational voice] Mas o desenho não é dele, é da Debinha. Por isso, antes de mostrar, ele pergunta para ela: posso mostrar o seu desenho? [curious] E ela balança a cabeça assim: não. Ela prefere guardar só para ela. [reassuring, encouraging voice] E tudo bem dizer não, porque o desenho é dela. O Dedé respeita a resposta e devolve o desenho. [curious] Agora pense no contrário: se o desenho fosse do Dedé, o que a Debinha faria antes de mostrar? Responda com um gesto ou com a sua voz. [short pause] [upbeat, encouraging voice] Daqui a pouco é você quem vai decidir o que fazer com um desenho que não é seu.
 
-**Na tela.** Apontar o autor. Mostrar gesto de perguntar, sinal de não e pasta fechada. Nunca enviar arquivos.
+**Na tela.** No "A Debinha fez um desenho", Debinha mostra a folha com o desenho dela. No "quer mostrar para os primos", Dedé aponta para a porta, onde se veem os primos de longe. No "ele pergunta para ela", aparece um balão com um ponto de interrogação sobre Dedé. No "ela balança a cabeça assim: não", Debinha balança a cabeça. No "O Dedé respeita a resposta", Dedé devolve a folha e Debinha guarda na pasta dela. No "se o desenho fosse do Dedé", Dedé aparece com uma folha dele e Debinha ao lado, sem balão. Plano a plano em [aula-9.storyboard.md](../producao-flat2d/aula-9.storyboard.md).
 
 **Faça você.** Quer mostrar o desenho de Dedé? Pergunte a ele primeiro.
 
@@ -20,9 +20,9 @@ Debinha quer mostrar a outra pessoa o desenho de Dedé. De quem é o desenho? An
 
 computacao-faisca-a09-p02
 
-Apareceu um pedido de foto na tela. Eu não preciso resolver isso. Paro e chamo um adulto de confiança. Você pode apontar quem chamaria. Já combinamos uma pausa. Posso olhar para longe ou esticar os braços. Escolha o que for confortável para você.
+[thoughtful] Às vezes a tela mostra uma coisa que a gente não esperava, como um aviso pedindo uma foto sua. [reassuring, encouraging voice] Quando isso acontece, você não precisa resolver por conta própria. Você para e chama um adulto de confiança, alguém da sua casa ou da escola. Aponte para a pessoa que você chamaria. [short pause] [engaging, energetic, conversational voice] E parar também é bom em outras horas, porque, depois de um tempo olhando a tela, os olhos e o corpo gostam de uma pausa. Dá para olhar bem longe, pela janela, ou esticar os braços bem alto. Estique comigo! [short pause] [upbeat, encouraging voice] Agora é a sua vez: decida o que fazer com o desenho do Dedé, chame um adulto quando a tela pedir uma foto e escolha a sua pausa.
 
-**Na tela.** Usar aviso desenhado e inerte. Mostrar adulto ao lado. Encerrar com gesto de pausa, sem câmera nem contagem de tempo.
+**Na tela.** No "Às vezes a tela mostra", Debinha está com o tablet e aparece nele um aviso desenhado, com uma câmera e um ponto de interrogação, sem texto e sem botão de enviar. No "Você para e chama", Debinha afasta as mãos do tablet e olha para o lado. No "um adulto de confiança", Helena chega ao lado dela e olha o aviso junto. No "Aponte para a pessoa", a cena fica parada. No "olhar bem longe, pela janela", a janela da sala aparece com o céu ao longe. No "Estique comigo!", Helena e Debinha esticam os braços para cima, com o tablet na mesa, desligado. Plano a plano em [aula-9.storyboard.md](../producao-flat2d/aula-9.storyboard.md).
 
 **Faça você.** A tela pediu uma foto. Chame um adulto.
 

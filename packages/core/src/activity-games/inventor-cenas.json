@@ -7,7 +7,7 @@
       "Para que existe dinheiro?",
       "O dinheiro facilita trocas e comparação de preços.",
       "Com R$ 25 e uma reserva de R$ 8, sobram R$ 17 para o projeto.",
-      "Em reais, dá para comparar peças diferentes e conferir quanto sobra para o próximo passo."
+      "Imagine a troca do livro pelo ingresso. Como você saberia se ela é justa?"
     ],
     "rounds": [
       {
@@ -70,12 +70,12 @@
           ],
           "units": ["R$", "R$"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso trocar. Vou marcar outra no mesmo quadro.",
+          "E a terceira. Só vale a que estiver marcada quando você conferir.",
+          "O segundo quadro continua vazio. Faça as contas e escolha nos dois quadros."
         ],
         "ask": "O que o preço em reais ajuda a comparar se alguém oferecer um livro pelo ingresso?",
         "proof": [
@@ -104,7 +104,7 @@
       "Dinheiro, conta, Pix e instituições",
       "Um Pix movimenta valores entre contas.",
       "Depois de um Pix de R$ 15, qual registro mantém o total das duas contas? A caiu de 60 para 45. B subiu de 20 para 35.",
-      "Separe o que passou de uma conta à outra do que foi para o banco."
+      "A tarifa fica em alguma das duas contas? Refaça a soma depois do pagamento."
     ],
     "rounds": [
       {
@@ -118,7 +118,7 @@
         "example": [["pick", 0], ["place", 0], ["place", 0]],
         "lines": [
           "Leia o bilhete. Passou de R$ 60 a R$ 45.",
-          "Escolhi esta ficha. Saldo. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ],
@@ -157,7 +157,7 @@
         "kind": "review",
         "q": "Uma conta tem R$ 90 e a outra R$ 10. A primeira envia R$ 25 para a segunda, sem tarifa.",
         "goal": "Selecione as duas evidências confiáveis para o relatório.",
-        "h": "Procure uma saída igual à entrada. Sem tarifa, a soma continua em R$ 100.",
+        "h": "Calcule cada conta depois do envio. Antes, as duas somavam R$ 100. E depois?",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
         "visual": {
@@ -168,12 +168,12 @@
             "A segunda termina com R$ 35."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou marcar uma evidência.",
-          "Agora vou acrescentar outra.",
-          "Há duas marcas. Posso trocar uma delas.",
-          "Retirei a primeira. A outra continua no relatório."
+          "A marca entrou. Vou tocar de novo para retirar.",
+          "A marca saiu. Agora vou marcar outra frase.",
+          "Uma marca sozinha não basta. Na sua vez, marque as que o caso sustenta."
         ],
         "ask": "E se a primeira conta pagasse também R$ 2 de tarifa ao banco?",
         "proof": [
@@ -196,7 +196,7 @@
     "words": [
       "O que importa nesta escolha?",
       "A necessidade depende da situação e da finalidade.",
-      "A câmera já funciona. O evento é ao ar livre e pode chover. Que compra protege a gravação? Capa impermeável compatível, R$ 18.",
+      "A lanterna já funciona, mas as pilhas acabaram e o passeio é à noite. O que vem primeiro: pilhas novas ou um adesivo para enfeitar?",
       "Confira o que ainda falta para a gravação."
     ],
     "rounds": [
@@ -211,7 +211,7 @@
         "example": [["pick", 0], ["place", 0], ["place", 0]],
         "lines": [
           "Leia o bilhete. Microfone que substitui o quebrado.",
-          "Escolhi esta ficha. Essencial. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ],
@@ -248,14 +248,14 @@
             ["umbrella", "Proteção", "Capa impermeável compatível, R$ 18."]
           ]
         },
-        "example": [["see", 1], ["see", 2], ["set", 1, 0]],
+        "example": [["see", 1], ["see", 2]],
         "speech": ["Estilo", "Proteção"]
       },
       {
         "kind": "review",
         "q": "Um grupo tem R$ 45 para gravar. Já tem câmera, mas falta um cabo de R$ 30. A loja oferece uma capa de R$ 20.",
         "goal": "Selecione as duas evidências confiáveis para o relatório.",
-        "h": "Use a finalidade do projeto para decidir o que vem primeiro.",
+        "h": "Para cada frase, confira com os números e com o que ainda falta para gravar.",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
         "visual": {
@@ -266,12 +266,12 @@
             "Comprar os dois passaria do limite em R$ 5."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou marcar uma evidência.",
-          "Agora vou acrescentar outra.",
-          "Há duas marcas. Posso trocar uma delas.",
-          "Retirei a primeira. A outra continua no relatório."
+          "A marca entrou. Vou tocar de novo para retirar.",
+          "A marca saiu. Agora vou marcar outra frase.",
+          "Uma marca sozinha não basta. Na sua vez, marque as que o caso sustenta."
         ],
         "ask": "Uma escola emprestou o cabo. O que mudou?",
         "proof": [
@@ -295,7 +295,7 @@
       "Entradas, saídas e saldo",
       "O saldo compara entradas e saídas do mesmo período.",
       "Com R$ 30 e uma conta de R$ 12, sobram R$ 18 livres.",
-      "Separe o resultado do período do dinheiro já comprometido."
+      "Pense em duas coisas: o resultado de abril e a reserva para maio. Qual delas a conta nova muda?"
     ],
     "rounds": [
       {
@@ -313,7 +313,7 @@
             [-50, "Luz em março", "dial"]
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "speech": [
           "Entradas de março. Mais R$ 350.",
           "Palco em março. Menos R$ 180.",
@@ -336,7 +336,7 @@
             [-60, "Reserva", "jar"]
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "speech": [
           "Venda de hoje. Mais R$ 270.",
           "Som. Menos R$ 95.",
@@ -358,12 +358,12 @@
           ],
           "units": ["R$", "R$"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso trocar. Vou marcar outra no mesmo quadro.",
+          "E a terceira. Só vale a que estiver marcada quando você conferir.",
+          "O segundo quadro continua vazio. Faça as contas e escolha nos dois quadros."
         ],
         "ask": "E se a conta de maio subir R$ 10?",
         "proof": [
@@ -439,12 +439,12 @@
           ],
           "units": ["R$", "R$"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso trocar. Vou marcar outra no mesmo quadro.",
+          "E a terceira. Só vale a que estiver marcada quando você conferir.",
+          "O segundo quadro continua vazio. Faça as contas e escolha nos dois quadros."
         ],
         "ask": "E para comprar quatro canetas?",
         "proof": [
@@ -522,12 +522,12 @@
           ],
           "units": ["R$", "semanas"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso trocar. Vou marcar outra no mesmo quadro.",
+          "E a terceira. Só vale a que estiver marcada quando você conferir.",
+          "O segundo quadro continua vazio. Faça as contas e escolha nos dois quadros."
         ],
         "ask": "E se o clube começar com R$ 90 em vez de R$ 60?",
         "proof": [
@@ -556,7 +556,7 @@
       "Uma parte de qual total?",
       "Metade corresponde a 50% de um total.",
       "A metade de 10 vale 5. A metade de 20 vale 10.",
-      "A fração depende do total de cada turma."
+      "Calcule 50% de cada turma. Qual número fica maior?"
     ],
     "rounds": [
       {
@@ -570,7 +570,7 @@
           "a": 80,
           "t": 20
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "speech": ["Cada parte tem 20 figurinhas."]
       },
       {
@@ -584,7 +584,7 @@
           "a": 120,
           "t": 30
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "speech": ["Cada parte tem 30 figurinhas."]
       },
       {
@@ -601,12 +601,12 @@
           ],
           "units": ["fichas", "fichas"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso trocar. Vou marcar outra no mesmo quadro.",
+          "E a terceira. Só vale a que estiver marcada quando você conferir.",
+          "O segundo quadro continua vazio. Faça as contas e escolha nos dois quadros."
         ],
         "ask": "E se as duas turmas usarem 50%?",
         "proof": [
@@ -635,14 +635,14 @@
       "Desconto, aumento e nova base",
       "O preço final é o preço inicial menos o desconto.",
       "10% de R$ 50 são R$ 5. Se o preço mudar para R$ 60, os mesmos 10% passam a valer R$ 6.",
-      "O segundo percentual usa o preço já alterado."
+      "Sobre qual preço o aumento foi calculado? Confira nos seus quadros."
     ],
     "rounds": [
       {
         "kind": "discount",
         "q": "O preço de R$ 100 sobe 10%. Depois há 10% de desconto. O que acontece?",
         "goal": "Aplique o aumento. Escolha a base do desconto.",
-        "h": "Use o preço da etiqueta depois da primeira mudança.",
+        "h": "Teste as duas bases. Na hora da segunda mudança, qual preço está na etiqueta?",
         "init": [0, -1],
         "bounds": [[0, 1], [-1, 1]],
         "visual": {
@@ -651,14 +651,14 @@
           "inc": 10,
           "reverse": false
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 1, 1]],
+        "example": [["set", 0, 1]],
         "speech": []
       },
       {
         "kind": "discount",
         "q": "O preço de R$ 100 cai 10% e depois sobe 10%. Volta a R$ 100?",
         "goal": "Aplique o desconto. Escolha a base do aumento.",
-        "h": "Use o preço da etiqueta depois da primeira mudança.",
+        "h": "Teste as duas bases. Na hora da segunda mudança, qual preço está na etiqueta?",
         "init": [0, -1],
         "bounds": [[0, 1], [-1, 1]],
         "visual": {
@@ -667,12 +667,10 @@
           "inc": 10,
           "reverse": true
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 1, 1]],
+        "example": [["set", 0, 1]],
         "lines": [
           "Vou aplicar o desconto.",
-          "O preço caiu. Vou testar o aumento sobre o valor inicial.",
-          "E se eu usar a nova etiqueta?",
-          "Veja como a escolha da base muda o resultado."
+          "O preço caiu. Agora escolha sobre qual preço calcular o aumento."
         ],
         "speech": []
       },
@@ -690,12 +688,12 @@
           ],
           "units": ["R$", "R$"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso trocar. Vou marcar outra no mesmo quadro.",
+          "E a terceira. Só vale a que estiver marcada quando você conferir.",
+          "O segundo quadro continua vazio. Faça as contas e escolha nos dois quadros."
         ],
         "ask": "Por que o aumento não é de R$ 15?",
         "proof": [
@@ -724,7 +722,7 @@
       "O valor inicial como referência",
       "No regime simples, a taxa incide sobre o capital inicial.",
       "Nos juros simples, a taxa de cada rodada é aplicada sobre o capital inicial.",
-      "No regime simples, cada ganho usa o valor inicial."
+      "Pense no mês que vem. A base dos juros muda ou fica igual?"
     ],
     "rounds": [
       {
@@ -787,7 +785,7 @@
         "kind": "compare",
         "q": "Um capital de R$ 400 rende juros simples de 2% ao mês por três meses.",
         "goal": "Resolva os dois quadros. Depois, confira a conclusão.",
-        "h": "No regime simples, cada ganho usa o valor inicial.",
+        "h": "Confira no caderno a regra dos juros simples. Que base ela usa em cada mês?",
         "init": [-1, -1],
         "bounds": [[-1, 2], [-1, 2]],
         "visual": {
@@ -797,12 +795,12 @@
           ],
           "units": ["R$", "R$"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso trocar. Vou marcar outra no mesmo quadro.",
+          "E a terceira. Só vale a que estiver marcada quando você conferir.",
+          "O segundo quadro continua vazio. Faça as contas e escolha nos dois quadros."
         ],
         "ask": "Quanto se soma em mais um mês nas mesmas condições?",
         "proof": [
@@ -831,7 +829,7 @@
       "Quando os juros entram na base",
       "O saldo atualizado vira base do período seguinte.",
       "Com R$ 50 no início e R$ 5 de ganho, a nova base é R$ 55 se tudo ficar na conta.",
-      "No segundo mês, inclua os juros anteriores na base."
+      "Lembre a regra dos juros simples. Que base ela usaria no segundo mês?"
     ],
     "rounds": [
       {
@@ -874,7 +872,7 @@
         "kind": "compare",
         "q": "R$ 200 rendem 10% por mês no regime composto. Não há novos depósitos.",
         "goal": "Resolva os dois quadros. Depois, confira a conclusão.",
-        "h": "No segundo mês, inclua os juros anteriores na base.",
+        "h": "Confira no caderno a regra dos juros compostos. Que base ela usa no segundo mês?",
         "init": [-1, -1],
         "bounds": [[-1, 2], [-1, 2]],
         "visual": {
@@ -884,12 +882,12 @@
           ],
           "units": ["R$", "R$"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso trocar. Vou marcar outra no mesmo quadro.",
+          "E a terceira. Só vale a que estiver marcada quando você conferir.",
+          "O segundo quadro continua vazio. Faça as contas e escolha nos dois quadros."
         ],
         "ask": "Como ficaria o segundo mês com juros simples?",
         "proof": [
@@ -967,12 +965,12 @@
           ],
           "units": ["R$", "R$"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso trocar. Vou marcar outra no mesmo quadro.",
+          "E a terceira. Só vale a que estiver marcada quando você conferir.",
+          "O segundo quadro continua vazio. Faça as contas e escolha nos dois quadros."
         ],
         "ask": "Em uma parcela de R$ 70, R$ 12 são juros. Quanto reduz a dívida principal, sem outras taxas?",
         "proof": [
@@ -1050,12 +1048,12 @@
           ],
           "units": ["cestas", "cestas"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso trocar. Vou marcar outra no mesmo quadro.",
+          "E a terceira. Só vale a que estiver marcada quando você conferir.",
+          "O segundo quadro continua vazio. Faça as contas e escolha nos dois quadros."
         ],
         "ask": "A alta de um único produto basta para medir a inflação de uma cidade?",
         "proof": [
@@ -1083,8 +1081,8 @@
     "words": [
       "A taxa de referência e o Copom",
       "O Copom define a meta da Selic no Banco Central.",
-      "O Copom baixou a meta da Selic. Qual manchete evita prometer um resultado automático? O crédito pode ficar mais barato. Cada contrato tem condições próprias.",
-      "Quem definiu as condições daquela parcela?"
+      "A meta da Selic é decidida em reuniões do Copom e serve de referência para outras taxas.",
+      "Pense em quem decide cada coisa: a meta, a taxa de um banco e a parcela já combinada."
     ],
     "rounds": [
       {
@@ -1098,7 +1096,7 @@
         "example": [["pick", 0], ["place", 0], ["place", 0]],
         "lines": [
           "Leia o bilhete. O Copom fixou a meta.",
-          "Escolhi esta ficha. Selic. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ],
@@ -1126,7 +1124,7 @@
         "kind": "inspect",
         "q": "O Copom baixou a meta da Selic. Qual manchete evita prometer um resultado automático?",
         "goal": "Abra os dois cartões e escolha a resposta sustentada pelos dados.",
-        "h": "A taxa de referência influencia o crédito. Verifique também contrato, prazo e risco.",
+        "h": "Leia as duas manchetes. Alguma promete o que só cada contrato pode dizer?",
         "init": [0, -1],
         "bounds": [[0, 3], [-1, 1]],
         "visual": {
@@ -1143,14 +1141,14 @@
             ]
           ]
         },
-        "example": [["see", 1], ["see", 2], ["set", 1, 0]],
+        "example": [["see", 1], ["see", 2]],
         "speech": ["Jornal local", "Canal de ofertas"]
       },
       {
         "kind": "review",
         "q": "A meta da Selic caiu. Um banco manteve a taxa de um empréstimo. O IPCA do mês foi positivo.",
         "goal": "Selecione as duas evidências confiáveis para o relatório.",
-        "h": "A taxa de referência influencia o crédito. Verifique também contrato, prazo e risco.",
+        "h": "Para cada frase, pergunte: ela é um fato do caso ou uma promessa?",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
         "visual": {
@@ -1161,12 +1159,12 @@
             "O banco considera também o risco do contrato."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou marcar uma evidência.",
-          "Agora vou acrescentar outra.",
-          "Há duas marcas. Posso trocar uma delas.",
-          "Retirei a primeira. A outra continua no relatório."
+          "A marca entrou. Vou tocar de novo para retirar.",
+          "A marca saiu. Agora vou marcar outra frase.",
+          "Uma marca sozinha não basta. Na sua vez, marque as que o caso sustenta."
         ],
         "ask": "Uma colega quer saber se a parcela fixa dela vai cair. O que consultar?",
         "proof": [
@@ -1190,7 +1188,7 @@
       "Produção não conta toda a história",
       "O PIB se refere à produção de bens e serviços finais num território e período.",
       "Um preço maior pode elevar o total vendido sem mudar a quantidade.",
-      "Separe o efeito do preço do efeito da quantidade."
+      "Releia o caso. O que mudou de um ano para o outro? E o que o caso não conta?"
     ],
     "rounds": [
       {
@@ -1207,7 +1205,7 @@
             [80, "Cortes de cabelo", "people"]
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "speech": [
           "Farinha usada. Mais R$ 120.",
           "Pão vendido. Mais R$ 300.",
@@ -1218,7 +1216,7 @@
         "kind": "review",
         "q": "A produção final da vila cresceu 8% em reais. Não há dados de quantidade, preços nem distribuição.",
         "goal": "Marque as duas conclusões sustentadas pelo caso.",
-        "h": "Separe o indicador agregado da situação de cada família.",
+        "h": "Para cada frase, pergunte: o caso traz esse dado?",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
         "visual": {
@@ -1229,12 +1227,12 @@
             "A renda de cada pessoa cresceu 8%."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou marcar uma evidência.",
-          "Agora vou acrescentar outra.",
-          "Há duas marcas. Posso trocar uma delas.",
-          "Retirei a primeira. A outra continua no relatório."
+          "A marca entrou. Vou tocar de novo para retirar.",
+          "A marca saiu. Agora vou marcar outra frase.",
+          "Uma marca sozinha não basta. Na sua vez, marque as que o caso sustenta."
         ],
         "speech": [
           "Pode ter ocorrido um aumento de preços.",
@@ -1256,12 +1254,12 @@
           ],
           "units": ["R$", "R$"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso trocar. Vou marcar outra no mesmo quadro.",
+          "E a terceira. Só vale a que estiver marcada quando você conferir.",
+          "O segundo quadro continua vazio. Faça as contas e escolha nos dois quadros."
         ],
         "ask": "O valor produzido cresceu. Isso prova maior bem-estar?",
         "proof": [
@@ -1289,7 +1287,7 @@
     "words": [
       "Guardar, investir e ter um objetivo",
       "Poupar é separar recursos para outro momento.",
-      "O grupo vai pagar o material em 15 dias. Onde os recursos ficam acessíveis a tempo? Liberação em 7 dias. Ganho previsto de R$ 1.",
+      "Separar R$ 5 por semana para um passeio é poupar, mesmo sem nenhuma aplicação.",
       "Desconte do saldo o valor inicial e tudo que a equipe colocou."
     ],
     "rounds": [
@@ -1304,7 +1302,7 @@
         "example": [["pick", 2], ["place", 0], ["place", 0]],
         "lines": [
           "Leia o bilhete. O extrato registrou juros de R$ 2.",
-          "Escolhi esta ficha. Rendimento. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ],
@@ -1342,12 +1340,11 @@
           ],
           "rows": ["Maior ganho para o projeto", "Acesso para a feira"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso mudar de ideia. Vou marcar a outra.",
+          "O segundo quadro continua vazio. Confira as pistas e escolha nos dois."
         ],
         "speech": [
           "Brisa. 7 dias · ganho de R$ 1",
@@ -1360,7 +1357,7 @@
         "kind": "review",
         "q": "O projeto começou com R$ 70, recebeu R$ 30 da equipe e ganhou R$ 5 de juros.",
         "goal": "Selecione as duas evidências confiáveis para o relatório.",
-        "h": "A data do pagamento vem antes da comparação de ganhos.",
+        "h": "Confira de onde veio cada parte do saldo: o início, a equipe e os juros.",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
         "visual": {
@@ -1371,12 +1368,12 @@
             "O investimento rendeu R$ 35."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou marcar uma evidência.",
-          "Agora vou acrescentar outra.",
-          "Há duas marcas. Posso trocar uma delas.",
-          "Retirei a primeira. A outra continua no relatório."
+          "A marca entrou. Vou tocar de novo para retirar.",
+          "A marca saiu. Agora vou marcar outra frase.",
+          "Uma marca sozinha não basta. Na sua vez, marque as que o caso sustenta."
         ],
         "ask": "E se os mesmos R$ 105 viessem de R$ 70 iniciais e R$ 35 da equipe?",
         "proof": [
@@ -1399,7 +1396,7 @@
     "words": [
       "Risco, retorno, prazo e liquidez",
       "Liquidez indica com que facilidade e em quanto tempo você consegue transformar um ativo em dinheiro.",
-      "O emissor pagará como combinado. Lia precisa vender o título hoje e o preço caiu. Qual risco se realizou? A cotação de venda está abaixo do custo.",
+      "Uma aplicação que só libera o dinheiro em 30 dias tem pouca liquidez para quem precisa pagar amanhã.",
       "O que conta é o dia em que dá para usar o dinheiro."
     ],
     "rounds": [
@@ -1414,7 +1411,7 @@
         "example": [["pick", 1], ["place", 0], ["place", 0]],
         "lines": [
           "Leia o bilhete. A venda antecipada rendeu menos.",
-          "Escolhi esta ficha. Mercado. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ],
@@ -1451,14 +1448,14 @@
             ["bank", "Crédito", "O emissor deixou de pagar a dívida."]
           ]
         },
-        "example": [["see", 1], ["see", 2], ["set", 1, 0]],
+        "example": [["see", 1], ["see", 2]],
         "speech": ["Mercado", "Crédito"]
       },
       {
         "kind": "review",
         "q": "O saldo é R$ 500. Hoje é dia 10. A conta vence dia 12 e o resgate só chega dia 15.",
         "goal": "Selecione as duas evidências confiáveis para o relatório.",
-        "h": "Separe o preço de venda do cumprimento do contrato.",
+        "h": "Compare as datas do caso. O que elas mostram e o que não mostram?",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
         "visual": {
@@ -1469,12 +1466,12 @@
             "A liberação ocorre três dias após o prazo."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou marcar uma evidência.",
-          "Agora vou acrescentar outra.",
-          "Há duas marcas. Posso trocar uma delas.",
-          "Retirei a primeira. A outra continua no relatório."
+          "A marca entrou. Vou tocar de novo para retirar.",
+          "A marca saiu. Agora vou marcar outra frase.",
+          "Uma marca sozinha não basta. Na sua vez, marque as que o caso sustenta."
         ],
         "ask": "Qual mudança resolveria o problema de data?",
         "proof": [
@@ -1497,7 +1494,7 @@
     "words": [
       "O que fica combinado na renda fixa?",
       "Na renda fixa, a regra da remuneração é conhecida na contratação.",
-      "O IPCA variou. Qual dos dois contratos incorpora diretamente essa mudança? IPCA mais 3% ao ano no vencimento.",
+      "Um contrato de 8% ao ano é prefixado. Um de 100% do CDI segue uma referência que pode variar.",
       "Receber 100% do CDI significa acompanhar o CDI inteiro."
     ],
     "rounds": [
@@ -1512,7 +1509,7 @@
         "example": [["pick", 2], ["place", 0], ["place", 0]],
         "lines": [
           "Leia o bilhete. IPCA mais 4% ao ano.",
-          "Escolhi esta ficha. Híbrida. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ],
@@ -1550,12 +1547,11 @@
           ],
           "rows": ["Taxa nominal conhecida", "Acompanha a inflação"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso mudar de ideia. Vou marcar a outra.",
+          "O segundo quadro continua vazio. Confira as pistas e escolha nos dois."
         ],
         "speech": [
           "Mar. 9% ao ano até o vencimento",
@@ -1568,7 +1564,7 @@
         "kind": "review",
         "q": "Um contrato rende 100% do CDI. Outro rende uma taxa fixa de 9% ao ano. Ambos vão até o vencimento.",
         "goal": "Selecione as duas evidências confiáveis para o relatório.",
-        "h": "Na renda fixa, a regra é combinada. O resultado e o risco dependem das condições.",
+        "h": "Para cada frase, procure no caso o que está combinado e o que pode variar.",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
         "visual": {
@@ -1579,12 +1575,12 @@
             "O resultado do primeiro depende do CDI."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou marcar uma evidência.",
-          "Agora vou acrescentar outra.",
-          "Há duas marcas. Posso trocar uma delas.",
-          "Retirei a primeira. A outra continua no relatório."
+          "A marca entrou. Vou tocar de novo para retirar.",
+          "A marca saiu. Agora vou marcar outra frase.",
+          "Uma marca sozinha não basta. Na sua vez, marque as que o caso sustenta."
         ],
         "ask": "O CDI fechou o ano em 8%. Qual foi a diferença bruta, no mesmo ano?",
         "proof": [
@@ -1607,7 +1603,7 @@
     "words": [
       "CDI, IPCA e comparações de rendimento",
       "IPCA e IGP-M são índices de inflação com métodos diferentes.",
-      "Uma oferta paga 110% do CDI. No modelo, o CDI do período foi 10%. Qual leitura faz sentido? Usar 1,1 vez a taxa. No exemplo simplificado, dá 11%.",
+      "No mesmo mês, o IPCA e o IGP-M podem subir valores diferentes, porque olham para preços diferentes.",
       "Aplique cada índice separadamente aos R$ 100 iniciais."
     ],
     "rounds": [
@@ -1622,7 +1618,7 @@
         "example": [["pick", 2], ["place", 0], ["place", 0]],
         "lines": [
           "Leia o bilhete. Base da remuneração de um CDB.",
-          "Escolhi esta ficha. CDI. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ],
@@ -1650,7 +1646,7 @@
         "kind": "inspect",
         "q": "Uma oferta paga 110% do CDI. No modelo, o CDI do período foi 10%. Qual leitura faz sentido?",
         "goal": "Abra os dois cartões e escolha a resposta sustentada pelos dados.",
-        "h": "O percentual incide na referência. Em contratos reais, confira a forma de acumular a taxa.",
+        "h": "110% de quê? Teste cada leitura com os números do caso.",
         "init": [0, -1],
         "bounds": [[0, 3], [-1, 1]],
         "visual": {
@@ -1659,7 +1655,7 @@
             ["wallet", "Capital", "Somar 110% do dinheiro aplicado em qualquer período."]
           ]
         },
-        "example": [["see", 1], ["see", 2], ["set", 1, 0]],
+        "example": [["see", 1], ["see", 2]],
         "speech": ["Referência", "Capital"]
       },
       {
@@ -1677,12 +1673,12 @@
             "Os índices usam métodos diferentes."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou marcar uma evidência.",
-          "Agora vou acrescentar outra.",
-          "Há duas marcas. Posso trocar uma delas.",
-          "Retirei a primeira. A outra continua no relatório."
+          "A marca entrou. Vou tocar de novo para retirar.",
+          "A marca saiu. Agora vou marcar outra frase.",
+          "Uma marca sozinha não basta. Na sua vez, marque as que o caso sustenta."
         ],
         "ask": "Se o contrato usasse o IGP-M, quanto a mais seria pago?",
         "proof": [
@@ -1705,7 +1701,7 @@
     "words": [
       "Poupar é uma ação; poupança é um produto",
       "Poupar é uma ação. Caderneta de poupança é um produto.",
-      "Um aluno guardou R$ 15 em um envelope. Qual registro descreve a ação? Poupou R$ 15 sem contratar uma aplicação.",
+      "Separar R$ 10 da mesada para o mês que vem é uma ação. Abrir uma caderneta é contratar um produto.",
       "Considere também o dinheiro guardado em casa."
     ],
     "rounds": [
@@ -1720,7 +1716,7 @@
         "example": [["pick", 1], ["place", 0], ["place", 0]],
         "lines": [
           "Leia o bilhete. Os R$ 20 foram para a caderneta.",
-          "Escolhi esta ficha. Poupança. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ],
@@ -1748,7 +1744,7 @@
         "kind": "inspect",
         "q": "Um aluno guardou R$ 15 em um envelope. Qual registro descreve a ação?",
         "goal": "Abra os dois cartões e escolha a resposta sustentada pelos dados.",
-        "h": "O hábito pode existir sem a contratação de um produto.",
+        "h": "Compare cada diário com o que o aluno fez de fato. Algum conta algo que não aconteceu?",
         "init": [0, -1],
         "bounds": [[0, 3], [-1, 1]],
         "visual": {
@@ -1757,14 +1753,14 @@
             ["wallet", "Diário A", "Poupou R$ 15 sem contratar uma aplicação."]
           ]
         },
-        "example": [["see", 1], ["see", 2], ["set", 1, 0]],
+        "example": [["see", 1], ["see", 2]],
         "speech": ["Diário B", "Diário A"]
       },
       {
         "kind": "review",
         "q": "Lu guardou R$ 12 em casa. Beto colocou R$ 12 na caderneta.",
         "goal": "Selecione as duas evidências confiáveis para o relatório.",
-        "h": "O hábito pode existir sem a contratação de um produto.",
+        "h": "Para cada frase, confira o que Lu e Beto fizeram de fato.",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
         "visual": {
@@ -1775,12 +1771,12 @@
             "Os dois receberão juros por guardar."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou marcar uma evidência.",
-          "Agora vou acrescentar outra.",
-          "Há duas marcas. Posso trocar uma delas.",
-          "Retirei a primeira. A outra continua no relatório."
+          "A marca entrou. Vou tocar de novo para retirar.",
+          "A marca saiu. Agora vou marcar outra frase.",
+          "Uma marca sozinha não basta. Na sua vez, marque as que o caso sustenta."
         ],
         "ask": "Lu usou R$ 5 do envelope. Quanto continua separado pelos dois, sem juros?",
         "proof": [
@@ -1803,7 +1799,7 @@
     "words": [
       "Os títulos do Tesouro e seus objetivos",
       "Em títulos públicos federais, o devedor é o Tesouro Nacional.",
-      "O título foi comprado pelo aplicativo de um banco. Quem deve pagar conforme o contrato público? É o emissor do título federal.",
+      "Um título público pode ser comprado por aplicativos diferentes. O contrato do título continua o mesmo.",
       "Identifique quem tomou o dinheiro emprestado."
     ],
     "rounds": [
@@ -1818,7 +1814,7 @@
         "example": [["pick", 1], ["place", 0], ["place", 0]],
         "lines": [
           "Leia o bilhete. Empresta ao comprar o título.",
-          "Escolhi esta ficha. Investidor. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ],
@@ -1846,7 +1842,7 @@
         "kind": "inspect",
         "q": "O título foi comprado pelo aplicativo de um banco. Quem deve pagar conforme o contrato público?",
         "goal": "Abra os dois cartões e escolha a resposta sustentada pelos dados.",
-        "h": "O canal de compra pode mudar sem alterar o emissor.",
+        "h": "Pense no papel de cada um: quem mostra a oferta e quem pegou o dinheiro emprestado?",
         "init": [0, -1],
         "bounds": [[0, 3], [-1, 1]],
         "visual": {
@@ -1855,14 +1851,14 @@
             ["treasury", "Tesouro Nacional", "É o emissor do título federal."]
           ]
         },
-        "example": [["see", 1], ["see", 2], ["set", 1, 0]],
+        "example": [["see", 1], ["see", 2]],
         "speech": ["Aplicativo", "Tesouro Nacional"]
       },
       {
         "kind": "review",
         "q": "Uma pessoa comprou um título federal pelo aplicativo de uma corretora e vai mantê-lo até o vencimento.",
         "goal": "Selecione as duas evidências confiáveis para o relatório.",
-        "h": "O canal de compra pode mudar sem alterar o emissor.",
+        "h": "Pense no papel de cada um: quem comprou, quem vendeu e quem emitiu.",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
         "visual": {
@@ -1873,12 +1869,12 @@
             "A corretora intermediou a compra."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou marcar uma evidência.",
-          "Agora vou acrescentar outra.",
-          "Há duas marcas. Posso trocar uma delas.",
-          "Retirei a primeira. A outra continua no relatório."
+          "A marca entrou. Vou tocar de novo para retirar.",
+          "A marca saiu. Agora vou marcar outra frase.",
+          "Uma marca sozinha não basta. Na sua vez, marque as que o caso sustenta."
         ],
         "ask": "A corretora mudou de nome. Quem continua devendo o valor do título?",
         "proof": [
@@ -1901,7 +1897,7 @@
     "words": [
       "Quem recebe o empréstimo?",
       "CDB representa um empréstimo ao banco emissor.",
-      "Uma empresa quer captar dinheiro sem admitir novos sócios. Qual emissão representa dívida? Define pagamentos ao credor sob condições contratadas.",
+      "Ao comprar um CDB, você empresta ao banco, e ele promete devolver com juros na data combinada.",
       "Separe os emissores das duas aplicações."
     ],
     "rounds": [
@@ -1916,7 +1912,7 @@
         "example": [["pick", 0], ["place", 0], ["place", 0]],
         "lines": [
           "Leia o bilhete. O banco recebe um empréstimo.",
-          "Escolhi esta ficha. CDB. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ],
@@ -1954,12 +1950,11 @@
           ],
           "rows": ["Admitir novos sócios", "Manter o quadro de sócios"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso mudar de ideia. Vou marcar a outra.",
+          "O segundo quadro continua vazio. Confira as pistas e escolha nos dois."
         ],
         "speech": [
           "Debênture. Credor recebe segundo o contrato",
@@ -1983,12 +1978,12 @@
             "Lia tem participação na fábrica."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou marcar uma evidência.",
-          "Agora vou acrescentar outra.",
-          "Há duas marcas. Posso trocar uma delas.",
-          "Retirei a primeira. A outra continua no relatório."
+          "A marca entrou. Vou tocar de novo para retirar.",
+          "A marca saiu. Agora vou marcar outra frase.",
+          "Uma marca sozinha não basta. Na sua vez, marque as que o caso sustenta."
         ],
         "ask": "A fábrica teve prejuízo. Isso muda o contrato do CDB de Lia?",
         "proof": [
@@ -2011,8 +2006,8 @@
     "words": [
       "Proteção tem cobertura e limite",
       "Cobertura depende de produto, instituição e regras.",
-      "Dois ativos estão no mesmo aplicativo. Qual pode ter garantia ordinária do FGC, atendidas as demais condições? Depósito elegível de banco associado.",
-      "Segurança de acesso e proteção de depósitos são coisas diferentes."
+      "Antes de confiar numa garantia, confira três coisas: o tipo de produto, quem emitiu e o valor.",
+      "O selo muda o produto ou quem o emitiu?"
     ],
     "rounds": [
       {
@@ -2026,7 +2021,7 @@
         "example": [["pick", 0], ["place", 0], ["place", 0]],
         "lines": [
           "Leia o bilhete. O CDB está entre os instrumentos elegíveis?",
-          "Escolhi esta ficha. Produto. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ],
@@ -2063,14 +2058,14 @@
             ["bank", "CDB", "Depósito elegível de banco associado."]
           ]
         },
-        "example": [["see", 1], ["see", 2], ["set", 1, 0]],
+        "example": [["see", 1], ["see", 2]],
         "speech": ["Ação", "CDB"]
       },
       {
         "kind": "review",
         "q": "Um CDB elegível e uma cota de fundo estão no mesmo aplicativo. O banco emissor é associado ao FGC.",
         "goal": "Selecione as duas evidências confiáveis para o relatório.",
-        "h": "A cobertura depende do emissor e do produto. Ela não evita perdas de mercado.",
+        "h": "Para cada frase, pergunte: o FGC cobre esse produto? E esse tipo de perda?",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
         "visual": {
@@ -2081,12 +2076,12 @@
             "A cota não ganha garantia por estar no aplicativo."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou marcar uma evidência.",
-          "Agora vou acrescentar outra.",
-          "Há duas marcas. Posso trocar uma delas.",
-          "Retirei a primeira. A outra continua no relatório."
+          "A marca entrou. Vou tocar de novo para retirar.",
+          "A marca saiu. Agora vou marcar outra frase.",
+          "Uma marca sozinha não basta. Na sua vez, marque as que o caso sustenta."
         ],
         "ask": "O aplicativo passa a exibir um selo de segurança. Isso muda a cobertura da cota?",
         "proof": [
@@ -2127,12 +2122,11 @@
           ],
           "rows": ["Pode receber dividendos", "Tem direito de crédito"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso mudar de ideia. Vou marcar a outra.",
+          "O segundo quadro continua vazio. Confira as pistas e escolha nos dois."
         ],
         "speech": [
           "Ação. Participação no negócio",
@@ -2173,12 +2167,12 @@
           ],
           "units": ["R$", "R$"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso trocar. Vou marcar outra no mesmo quadro.",
+          "E a terceira. Só vale a que estiver marcada quando você conferir.",
+          "O segundo quadro continua vazio. Faça as contas e escolha nos dois quadros."
         ],
         "ask": "E se a venda fosse por R$ 70?",
         "proof": [
@@ -2206,8 +2200,8 @@
     "words": [
       "Bolsa, índices e diferentes fundos",
       "B3 é a instituição. Ibovespa é um índice.",
-      "A turma quer observar como um grupo de ações variou, sem comprar nada. O que consultar? Série de valores do Ibovespa no período.",
-      "O índice resume um conjunto. Procure o dado individual."
+      "Um índice funciona como a média da turma: resume muitos números num só.",
+      "O índice caiu e algumas ações subiram. O que isso diz sobre olhar só o índice?"
     ],
     "rounds": [
       {
@@ -2221,7 +2215,7 @@
         "example": [["pick", 0], ["place", 0], ["place", 0]],
         "lines": [
           "Leia o bilhete. Organiza a negociação de ativos.",
-          "Escolhi esta ficha. B3. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ],
@@ -2249,7 +2243,7 @@
         "kind": "pair",
         "q": "Escolha onde buscar cada informação do mercado.",
         "goal": "Decida qual opção atende melhor a cada pedido.",
-        "h": "Uma instituição organiza o mercado. Um índice mede a evolução de uma carteira.",
+        "h": "Leia cada pedido. Ele pede um lugar ou uma medida?",
         "init": [-1, -1],
         "bounds": [[-1, 1], [-1, 1]],
         "visual": {
@@ -2259,12 +2253,11 @@
           ],
           "rows": ["Variação da carteira", "Local de negociação"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso mudar de ideia. Vou marcar a outra.",
+          "O segundo quadro continua vazio. Confira as pistas e escolha nos dois."
         ],
         "speech": [
           "B3. Ambiente de negociação",
@@ -2288,12 +2281,12 @@
             "Toda ação tem que acompanhar o índice."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou marcar uma evidência.",
-          "Agora vou acrescentar outra.",
-          "Há duas marcas. Posso trocar uma delas.",
-          "Retirei a primeira. A outra continua no relatório."
+          "A marca entrou. Vou tocar de novo para retirar.",
+          "A marca saiu. Agora vou marcar outra frase.",
+          "Uma marca sozinha não basta. Na sua vez, marque as que o caso sustenta."
         ],
         "ask": "Dá para descobrir o resultado de uma ação olhando só o Ibovespa?",
         "proof": [
@@ -2316,7 +2309,7 @@
     "words": [
       "Ofertas, pressão e proteção dos dados",
       "Custo completo inclui condições como frete e recorrência.",
-      "Chegou um pedido de confirmação por link. Qual caminho preserva seus dados? Pare, chame um adulto e abra o site oficial por conta própria.",
+      "Antes de assinar, some o preço, a entrega e o que vai se repetir nos próximos meses.",
       "Quantas vezes o frete apareceu no caso?"
     ],
     "rounds": [
@@ -2331,7 +2324,7 @@
         "example": [["pick", 2], ["place", 0], ["place", 0]],
         "lines": [
           "Leia o bilhete. “Após o teste, R$ 18 por mês.”",
-          "Escolhi esta ficha. Recorrência. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ],
@@ -2359,7 +2352,7 @@
         "kind": "inspect",
         "q": "Chegou um pedido de confirmação por link. Qual caminho preserva seus dados?",
         "goal": "Abra os dois cartões e escolha a resposta sustentada pelos dados.",
-        "h": "Desconfie da pressa. Nunca envie o código recebido para outra pessoa.",
+        "h": "Leia cada caminho. Ele protege seus dados ou os entrega a alguém?",
         "init": [0, -1],
         "bounds": [[0, 3], [-1, 1]],
         "visual": {
@@ -2372,14 +2365,14 @@
             ]
           ]
         },
-        "example": [["see", 1], ["see", 2], ["set", 1, 0]],
+        "example": [["see", 1], ["see", 2]],
         "speech": ["Resposta rápida", "Canal oficial"]
       },
       {
         "kind": "review",
         "q": "Uma oferta anuncia R$ 12, mais R$ 8 de frete e renovação de R$ 12 no mês seguinte. Um link pede um código.",
         "goal": "Selecione as duas evidências confiáveis para o relatório.",
-        "h": "Desconfie da pressa. Nunca envie o código recebido para outra pessoa.",
+        "h": "Confira cada frase com os números do caso e com o que é seguro fazer.",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
         "visual": {
@@ -2390,12 +2383,12 @@
             "É preciso conferir a renovação por canal oficial."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou marcar uma evidência.",
-          "Agora vou acrescentar outra.",
-          "Há duas marcas. Posso trocar uma delas.",
-          "Retirei a primeira. A outra continua no relatório."
+          "A marca entrou. Vou tocar de novo para retirar.",
+          "A marca saiu. Agora vou marcar outra frase.",
+          "Uma marca sozinha não basta. Na sua vez, marque as que o caso sustenta."
         ],
         "ask": "A assinatura renovou uma vez, sem novo frete. Quanto foi cobrado ao todo?",
         "proof": [
@@ -2419,14 +2412,14 @@
       "Como pensar e conferir suas respostas",
       "A operação deve responder ao que a pergunta pede.",
       "Se dois cadernos iguais custam R$ 14 ao todo, quatro custam R$ 28 quando não há desconto.",
-      "Leia a pergunta primeiro. Confira somando troco e pedido."
+      "Pense numa conta que desfaz a subtração. A que valor ela leva de volta?"
     ],
     "rounds": [
       {
         "kind": "ledger",
         "q": "A equipe guardou os recibos da compra e um cupom para a próxima visita.",
         "goal": "Calcule só o gasto com material, sem entrega.",
-        "h": "Veja se o pedido inclui o frete. O cupom ainda não vale.",
+        "h": "Releia a pergunta. Quais recibos são de material comprado hoje?",
         "init": [0, 0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1], [0, 1]],
         "visual": {
@@ -2437,7 +2430,7 @@
             [-5, "Cupom futuro", "tag"]
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "speech": [
           "Papel. Mais R$ 32.",
           "Canetas. Mais R$ 12.",
@@ -2449,7 +2442,7 @@
         "kind": "ledger",
         "q": "A equipe guardou os recibos da compra e um cupom para a próxima visita.",
         "goal": "Qual o custo total de hoje com entrega?",
-        "h": "Veja se o pedido inclui o frete. O cupom ainda não vale.",
+        "h": "Releia a pergunta. O que entra no custo de hoje e o que fica para outra compra?",
         "init": [0, 0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1], [0, 1]],
         "visual": {
@@ -2460,7 +2453,7 @@
             [-5, "Cupom futuro", "tag"]
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "speech": [
           "Papel. Mais R$ 32.",
           "Canetas. Mais R$ 12.",
@@ -2472,7 +2465,7 @@
         "kind": "compare",
         "q": "Dois livros custam R$ 24 cada. A entrega é R$ 7. Há R$ 80 na carteira.",
         "goal": "Resolva os dois quadros. Depois, confira a conclusão.",
-        "h": "Leia a pergunta primeiro. Confira somando troco e pedido.",
+        "h": "Primeiro calcule o pedido com a entrega. Depois descubra o troco.",
         "init": [-1, -1],
         "bounds": [[-1, 2], [-1, 2]],
         "visual": {
@@ -2482,12 +2475,12 @@
           ],
           "units": ["R$", "R$"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso trocar. Vou marcar outra no mesmo quadro.",
+          "E a terceira. Só vale a que estiver marcada quando você conferir.",
+          "O segundo quadro continua vazio. Faça as contas e escolha nos dois quadros."
         ],
         "ask": "Como conferir a resposta sem repetir a subtração?",
         "proof": [
@@ -2515,7 +2508,7 @@
     "words": [
       "Instituições e supervisão",
       "CVM acompanha o mercado de valores mobiliários. Banco Central e outros supervisores têm campos próprios.",
-      "Um fundo de pensão de empregados é uma entidade fechada de previdência complementar. Quem o supervisiona? Entidades fechadas de previdência complementar.",
+      "Cada setor tem seu supervisor. Para achar o certo, descubra primeiro que tipo de instituição está no caso.",
       "Separe seguros privados de fundos de pensão fechados."
     ],
     "rounds": [
@@ -2530,7 +2523,7 @@
         "example": [["pick", 1], ["place", 0], ["place", 0]],
         "lines": [
           "Leia o bilhete. Oferta pública de ações.",
-          "Escolhi esta ficha. CVM. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ],
@@ -2567,7 +2560,7 @@
             ["people", "Previc", "Entidades fechadas de previdência complementar."]
           ]
         },
-        "example": [["see", 1], ["see", 2], ["set", 1, 0]],
+        "example": [["see", 1], ["see", 2]],
         "speech": ["Susep", "Previc"]
       },
       {
@@ -2585,12 +2578,12 @@
             "A CVM acompanha o mercado de valores mobiliários."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou marcar uma evidência.",
-          "Agora vou acrescentar outra.",
-          "Há duas marcas. Posso trocar uma delas.",
-          "Retirei a primeira. A outra continua no relatório."
+          "A marca entrou. Vou tocar de novo para retirar.",
+          "A marca saiu. Agora vou marcar outra frase.",
+          "Uma marca sozinha não basta. Na sua vez, marque as que o caso sustenta."
         ],
         "ask": "Para completar a matéria sobre seguros privados, qual fonte procurar?",
         "proof": [
@@ -2613,7 +2606,7 @@
     "words": [
       "A referência de uma regra",
       "TR significa Taxa Referencial. CDI e IPCA têm outras funções.",
-      "Um contrato paga 90% do CDI. Se o IPCA variar sozinho, qual parte do contrato muda diretamente? Nenhuma. O contrato usa o CDI.",
+      "Cada contrato diz qual referência segue. Para saber o que pode mudá-lo, procure essa referência escrita nele.",
       "Siga a referência escrita em cada contrato."
     ],
     "rounds": [
@@ -2628,7 +2621,7 @@
         "example": [["pick", 2], ["place", 0], ["place", 0]],
         "lines": [
           "Leia o bilhete. Corrige o título pela inflação ao consumidor.",
-          "Escolhi esta ficha. IPCA. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ],
@@ -2665,7 +2658,7 @@
             ["paper", "Leitura A", "Nenhuma. O contrato usa o CDI."]
           ]
         },
-        "example": [["see", 1], ["see", 2], ["set", 1, 0]],
+        "example": [["see", 1], ["see", 2]],
         "speech": ["Leitura B", "Leitura A"]
       },
       {
@@ -2683,12 +2676,12 @@
             "O contrato B paga o valor total aplicado em juros."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou marcar uma evidência.",
-          "Agora vou acrescentar outra.",
-          "Há duas marcas. Posso trocar uma delas.",
-          "Retirei a primeira. A outra continua no relatório."
+          "A marca entrou. Vou tocar de novo para retirar.",
+          "A marca saiu. Agora vou marcar outra frase.",
+          "Uma marca sozinha não basta. Na sua vez, marque as que o caso sustenta."
         ],
         "ask": "Se apenas o IPCA mudar, qual contrato acompanha a mudança diretamente?",
         "proof": [
@@ -2711,7 +2704,7 @@
     "words": [
       "Acesso e crédito do rendimento",
       "Poder retirar não significa receber integralmente um ciclo ainda não encerrado.",
-      "A pessoa sacou todo o depósito no dia 25 de abril. Como fica aquele ciclo? O dinheiro saiu antes do dia 10 de maio. Não completou o ciclo.",
+      "Quem deposita no dia 5 tem aniversário no dia 5 de cada mês. O rendimento entra nessa data.",
       "Localize o saque em relação à data de aniversário."
     ],
     "rounds": [
@@ -2726,7 +2719,7 @@
         "example": [["pick", 2], ["place", 0], ["place", 0]],
         "lines": [
           "Leia o bilhete. O primeiro crédito seria em 10 de maio.",
-          "Escolhi esta ficha. Aniversário. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ],
@@ -2754,7 +2747,7 @@
         "kind": "inspect",
         "q": "A pessoa sacou todo o depósito no dia 25 de abril. Como fica aquele ciclo?",
         "goal": "Abra os dois cartões e escolha a resposta sustentada pelos dados.",
-        "h": "Poder sacar hoje e completar o ciclo de remuneração são condições diferentes.",
+        "h": "Marque no calendário o dia do saque e a data de aniversário. Qual vem primeiro?",
         "init": [0, -1],
         "bounds": [[0, 3], [-1, 1]],
         "visual": {
@@ -2767,14 +2760,14 @@
             ["plant", "Ciclo pago", "Qualquer dia de saque dá direito ao mês inteiro."]
           ]
         },
-        "example": [["see", 1], ["see", 2], ["set", 1, 0]],
+        "example": [["see", 1], ["see", 2]],
         "speech": ["Ciclo aberto", "Ciclo pago"]
       },
       {
         "kind": "review",
         "q": "Uma pessoa deposita R$ 200 no dia 8 de junho e saca tudo em 7 de julho. A conta não tem outros depósitos.",
         "goal": "Selecione as duas evidências confiáveis para o relatório.",
-        "h": "Poder sacar hoje e completar o ciclo de remuneração são condições diferentes.",
+        "h": "Conte os dias entre o depósito e o saque. O ciclo chegou a fechar?",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
         "visual": {
@@ -2785,12 +2778,12 @@
             "O depósito não completou o ciclo mensal."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou marcar uma evidência.",
-          "Agora vou acrescentar outra.",
-          "Há duas marcas. Posso trocar uma delas.",
-          "Retirei a primeira. A outra continua no relatório."
+          "A marca entrou. Vou tocar de novo para retirar.",
+          "A marca saiu. Agora vou marcar outra frase.",
+          "Uma marca sozinha não basta. Na sua vez, marque as que o caso sustenta."
         ],
         "ask": "Se o saque total ocorrer após o primeiro crédito mensal, o que muda?",
         "proof": [
@@ -2813,7 +2806,7 @@
     "words": [
       "Selic, Prefixado e IPCA+",
       "Selic acompanha uma referência de juros. Prefixado tem taxa definida. IPCA+ combina inflação e taxa.",
-      "O título promete uma taxa no vencimento. E se for vendido antes? Vale a cotação atual, que pode ser menor que o valor pago.",
+      "O Tesouro Selic, o Prefixado e o IPCA+ têm regras diferentes para chegar ao valor do vencimento.",
       "Qual é a condição para receber a taxa contratada até o fim?"
     ],
     "rounds": [
@@ -2828,7 +2821,7 @@
         "example": [["pick", 0], ["place", 0], ["place", 0]],
         "lines": [
           "Leia o bilhete. Acompanha a taxa básica.",
-          "Escolhi esta ficha. Selic. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ],
@@ -2856,7 +2849,7 @@
         "kind": "inspect",
         "q": "O título promete uma taxa no vencimento. E se for vendido antes?",
         "goal": "Abra os dois cartões e escolha a resposta sustentada pelos dados.",
-        "h": "O preço antes do vencimento depende do mercado.",
+        "h": "A taxa prometida vale em que data? Pense no que acontece antes dela.",
         "init": [0, -1],
         "bounds": [[0, 3], [-1, 1]],
         "visual": {
@@ -2865,14 +2858,14 @@
             ["graph", "Venda hoje", "Vale a cotação atual, que pode ser menor que o valor pago."]
           ]
         },
-        "example": [["see", 1], ["see", 2], ["set", 1, 0]],
+        "example": [["see", 1], ["see", 2]],
         "speech": ["Venda hoje", "Venda hoje"]
       },
       {
         "kind": "review",
         "q": "O painel mostra Tesouro Selic, Tesouro Prefixado e Tesouro IPCA+.",
         "goal": "Selecione as duas evidências confiáveis para o relatório.",
-        "h": "O preço antes do vencimento depende do mercado.",
+        "h": "Para cada frase, confira com a regra de cada título.",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
         "visual": {
@@ -2883,12 +2876,12 @@
             "O IPCA+ combina índice de preços e taxa fixa."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou marcar uma evidência.",
-          "Agora vou acrescentar outra.",
-          "Há duas marcas. Posso trocar uma delas.",
-          "Retirei a primeira. A outra continua no relatório."
+          "A marca entrou. Vou tocar de novo para retirar.",
+          "A marca saiu. Agora vou marcar outra frase.",
+          "Uma marca sozinha não basta. Na sua vez, marque as que o caso sustenta."
         ],
         "ask": "Um colega precisa vender o Prefixado antes do vencimento. O que conferir?",
         "proof": [
@@ -2926,7 +2919,7 @@
         "example": [["pick", 1], ["place", 0], ["place", 0]],
         "lines": [
           "Leia o bilhete. 240 pagamentos mensais.",
-          "Escolhi esta ficha. RendA+. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ],
@@ -2999,12 +2992,12 @@
             "Vinte anos equivalem a 240 pagamentos."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou marcar uma evidência.",
-          "Agora vou acrescentar outra.",
-          "Há duas marcas. Posso trocar uma delas.",
-          "Retirei a primeira. A outra continua no relatório."
+          "A marca entrou. Vou tocar de novo para retirar.",
+          "A marca saiu. Agora vou marcar outra frase.",
+          "Uma marca sozinha não basta. Na sua vez, marque as que o caso sustenta."
         ],
         "ask": "Após 60 pagamentos mensais, quantos ainda faltam no RendA+ de 20 anos?",
         "proof": [
@@ -3027,8 +3020,8 @@
     "words": [
       "Tesouro Reserva e condições próprias",
       "Confira as regras de cada título. O prazo para pedir um resgate pode ser diferente do prazo para receber o dinheiro.",
-      "Há uma pausa fictícia das 13h às 15h. O pedido precisa ser enviado antes das 14h. Que horário funciona? Serviço aberto antes da manutenção.",
-      "Distingua a hora do pedido da hora do crédito."
+      "Uma loja fecha para almoço das 12h às 13h. Quem chega às 12h15 precisa esperar a reabertura.",
+      "Pense em tudo o que precisa acontecer até a conta ser paga às 15h30."
     ],
     "rounds": [
       {
@@ -3042,7 +3035,7 @@
         "example": [["pick", 0], ["place", 0], ["place", 0]],
         "lines": [
           "Leia o bilhete. É possível enviar um pedido agora?",
-          "Escolhi esta ficha. Disponibilidade. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ],
@@ -3070,7 +3063,7 @@
         "kind": "test",
         "q": "A janela de manutenção simulada vai das 13h até antes das 15h. O pedido precisa sair antes das 14h.",
         "goal": "Encontre o último horário aberto antes do prazo, em passos de meia hora.",
-        "h": "A última meia hora antes da pausa ainda serve.",
+        "h": "Teste os horários e leia o aviso de cada um. Qual é o último que ainda dá certo?",
         "init": [0],
         "bounds": [[0, 10]],
         "visual": {
@@ -3106,7 +3099,7 @@
         "kind": "review",
         "q": "Uma tela do Tesouro Reserva indica pausa até as 15h. Outra tela mostra o Tesouro Selic sem informar horários.",
         "goal": "Selecione as duas evidências confiáveis para o relatório.",
-        "h": "Os horários são do exercício. Consulte as condições próprias de cada título.",
+        "h": "Para cada frase, pergunte: o que as duas telas mostram de verdade?",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
         "visual": {
@@ -3117,12 +3110,12 @@
             "A pausa vale automaticamente para todos os títulos."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou marcar uma evidência.",
-          "Agora vou acrescentar outra.",
-          "Há duas marcas. Posso trocar uma delas.",
-          "Retirei a primeira. A outra continua no relatório."
+          "A marca entrou. Vou tocar de novo para retirar.",
+          "A marca saiu. Agora vou marcar outra frase.",
+          "Uma marca sozinha não basta. Na sua vez, marque as que o caso sustenta."
         ],
         "ask": "A conta vence às 15h30. Basta saber que a pausa termina às 15h?",
         "proof": [
@@ -3145,8 +3138,8 @@
     "words": [
       "LCI e LCA",
       "LCI se liga ao setor imobiliário. LCA, ao agronegócio, como títulos de instituições financeiras.",
-      "Lia adquiriu uma LCA. Qual registro deve constar na carteira simulada? Crédito perante a instituição emissora.",
-      "Financiar uma atividade e comprar o bem são ações diferentes."
+      "LCI e LCA têm nomes parecidos, mas ajudam a financiar setores diferentes: imóveis e agronegócio.",
+      "Pense no que a LCI dá a quem a comprou. Esse direito muda com a venda do imóvel?"
     ],
     "rounds": [
       {
@@ -3160,7 +3153,7 @@
         "example": [["pick", 0], ["place", 0], ["place", 0]],
         "lines": [
           "Leia o bilhete. Letra ligada a financiamentos imobiliários.",
-          "Escolhi esta ficha. LCI. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ],
@@ -3188,7 +3181,7 @@
         "kind": "inspect",
         "q": "Lia adquiriu uma LCA. Qual registro deve constar na carteira simulada?",
         "goal": "Abra os dois cartões e escolha a resposta sustentada pelos dados.",
-        "h": "O setor de referência não transfere a propriedade do imóvel ou da produção.",
+        "h": "Pense no que Lia comprou: um título ou um bem? Releia os dois cartões.",
         "init": [0, -1],
         "bounds": [[0, 3], [-1, 1]],
         "visual": {
@@ -3197,14 +3190,14 @@
             ["paper", "Título", "Crédito perante a instituição emissora."]
           ]
         },
-        "example": [["see", 1], ["see", 2], ["set", 1, 0]],
+        "example": [["see", 1], ["see", 2]],
         "speech": ["Propriedade", "Título"]
       },
       {
         "kind": "review",
         "q": "O banco captou dinheiro emitindo uma LCI e uma LCA.",
         "goal": "Selecione as duas evidências confiáveis para o relatório.",
-        "h": "O setor de referência não transfere a propriedade do imóvel ou da produção.",
+        "h": "Para cada frase, pergunte: ela descreve o título ou um bem?",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
         "visual": {
@@ -3215,12 +3208,12 @@
             "Quem comprou LCI se tornou dono de uma casa."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou marcar uma evidência.",
-          "Agora vou acrescentar outra.",
-          "Há duas marcas. Posso trocar uma delas.",
-          "Retirei a primeira. A outra continua no relatório."
+          "A marca entrou. Vou tocar de novo para retirar.",
+          "A marca saiu. Agora vou marcar outra frase.",
+          "Uma marca sozinha não basta. Na sua vez, marque as que o caso sustenta."
         ],
         "ask": "Se o imóvel ligado ao crédito for vendido, quem comprou a LCI recebe a chave?",
         "proof": [
@@ -3243,7 +3236,7 @@
     "words": [
       "RDC, RDB e mecanismos de proteção",
       "RDC é depósito cooperativo. RDB é depósito bancário. Cooperativas têm mecanismo próprio, o FGCoop.",
-      "O RDC é de uma cooperativa associada. Em qual mecanismo você verificaria a elegibilidade? Fundo garantidor do cooperativismo de crédito.",
+      "Antes de confiar numa garantia, descubra quem recebeu o depósito: um banco ou uma cooperativa.",
       "Identifique primeiro quem recebeu o depósito cooperativo."
     ],
     "rounds": [
@@ -3258,7 +3251,7 @@
         "example": [["pick", 1], ["place", 0], ["place", 0]],
         "lines": [
           "Leia o bilhete. Recibo de depósito bancário do exemplo.",
-          "Escolhi esta ficha. RDB. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ],
@@ -3295,14 +3288,14 @@
             ["bank", "FGC", "Fundo que cobre certos depósitos bancários elegíveis."]
           ]
         },
-        "example": [["see", 1], ["see", 2], ["set", 1, 0]],
+        "example": [["see", 1], ["see", 2]],
         "speech": ["FGCoop", "FGC"]
       },
       {
         "kind": "review",
         "q": "O cooperado recebeu um RDC e uma pessoa recebeu um RDB do banco. Ambas querem conferir as garantias.",
         "goal": "Selecione as duas evidências confiáveis para o relatório.",
-        "h": "Use o tipo de instituição e verifique a associação ao fundo correto.",
+        "h": "Para cada frase, pergunte: o caso mostra isso ou é uma suposição?",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
         "visual": {
@@ -3313,12 +3306,12 @@
             "É preciso verificar o emissor e as condições."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou marcar uma evidência.",
-          "Agora vou acrescentar outra.",
-          "Há duas marcas. Posso trocar uma delas.",
-          "Retirei a primeira. A outra continua no relatório."
+          "A marca entrou. Vou tocar de novo para retirar.",
+          "A marca saiu. Agora vou marcar outra frase.",
+          "Uma marca sozinha não basta. Na sua vez, marque as que o caso sustenta."
         ],
         "ask": "Por onde começar a conferir a proteção do RDC desse caso?",
         "proof": [
@@ -3341,8 +3334,8 @@
     "words": [
       "Cobertura por produto e instituição",
       "O canal de venda não transforma toda aplicação em produto coberto pelo FGC.",
-      "Qual documento ajuda a verificar a cobertura de um CDB? Produto, banco, grupo e associação ao fundo.",
-      "Uma ação é uma participação na empresa. Confira o que a garantia cobre."
+      "Um aplicativo pode vender CDB, ações e fundos. Cada produto tem a própria regra de proteção.",
+      "Releia o que caiu. Esse produto está entre os que o FGC cobre?"
     ],
     "rounds": [
       {
@@ -3356,7 +3349,7 @@
         "example": [["pick", 1], ["place", 0], ["place", 0]],
         "lines": [
           "Leia o bilhete. Oscila com o mercado e não tem FGC.",
-          "Escolhi esta ficha. Ação. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ],
@@ -3393,14 +3386,14 @@
             ["paper", "Ficha do emissor", "Produto, banco, grupo e associação ao fundo."]
           ]
         },
-        "example": [["see", 1], ["see", 2], ["set", 1, 0]],
+        "example": [["see", 1], ["see", 2]],
         "speech": ["Tela inicial", "Ficha do emissor"]
       },
       {
         "kind": "review",
         "q": "Lia vê no celular um CDB de um banco associado e uma ação desse mesmo banco.",
         "goal": "Selecione as duas evidências confiáveis para o relatório.",
-        "h": "O mesmo canal pode distribuir ativos com proteções diferentes.",
+        "h": "Para cada frase, pense no que é cada ativo e no que o FGC cobre.",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
         "visual": {
@@ -3411,12 +3404,12 @@
             "A ação representa participação societária."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou marcar uma evidência.",
-          "Agora vou acrescentar outra.",
-          "Há duas marcas. Posso trocar uma delas.",
-          "Retirei a primeira. A outra continua no relatório."
+          "A marca entrou. Vou tocar de novo para retirar.",
+          "A marca saiu. Agora vou marcar outra frase.",
+          "Uma marca sozinha não basta. Na sua vez, marque as que o caso sustenta."
         ],
         "ask": "O preço da ação caiu. O FGC repõe a perda de Lia?",
         "proof": [
@@ -3440,7 +3433,7 @@
       "FII e Fiagro",
       "FII se liga a ativos imobiliários. Fiagro, às cadeias do agronegócio.",
       "Duas carteiras informam o mesmo rendimento passado. Qual se enquadra em um FII? Carteira de imóveis e recebíveis imobiliários.",
-      "Procure a receita que pode deixar de entrar."
+      "Pense no caminho do dinheiro, do imóvel até o fundo. Que dado mostra esse caminho?"
     ],
     "rounds": [
       {
@@ -3454,7 +3447,7 @@
         "example": [["pick", 2], ["place", 0], ["place", 0]],
         "lines": [
           "Leia o bilhete. Representa a participação do investidor.",
-          "Escolhi esta ficha. Cota. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ],
@@ -3489,7 +3482,7 @@
         "example": [["flip", 0], ["flip", 1], ["flip", 0]],
         "lines": [
           "Vou liberar uma sala.",
-          "A renda caiu. Vou liberar outra sala.",
+          "Observe a renda. Vou liberar outra sala.",
           "Agora vou ocupar a primeira de novo.",
           "O aluguel voltou a entrar no total."
         ],
@@ -3499,7 +3492,7 @@
         "kind": "review",
         "q": "Um fundo tem ativos imobiliários. Outro investe nas cadeias do agro. Ambos fizeram uma distribuição em maio.",
         "goal": "Selecione as duas evidências confiáveis para o relatório.",
-        "h": "A política e os ativos distinguem os fundos. O último rendimento não garante o próximo.",
+        "h": "Para cada frase, pergunte: o caso sustenta isso ou é um palpite?",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
         "visual": {
@@ -3510,12 +3503,12 @@
             "O mês anterior não garante renda futura."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou marcar uma evidência.",
-          "Agora vou acrescentar outra.",
-          "Há duas marcas. Posso trocar uma delas.",
-          "Retirei a primeira. A outra continua no relatório."
+          "A marca entrou. Vou tocar de novo para retirar.",
+          "A marca saiu. Agora vou marcar outra frase.",
+          "Uma marca sozinha não basta. Na sua vez, marque as que o caso sustenta."
         ],
         "ask": "Um imóvel do primeiro fundo ficou vazio. Que dado ajuda a prever o efeito?",
         "proof": [
@@ -3538,8 +3531,8 @@
     "words": [
       "ETF, BDR e ativo representado",
       "ETF busca acompanhar um índice. BDR representa ativo do exterior negociado por certificado no Brasil.",
-      "Um ETF acompanha um índice de títulos públicos. O que a sigla permite concluir? O índice seguido pode ser de renda fixa.",
-      "Siga a referência específica desse fundo."
+      "Um BDR é negociado no Brasil, mas representa algo de fora, como a ação de uma empresa estrangeira.",
+      "O que há dentro desse ETF? Pense no que faz isso mudar de preço."
     ],
     "rounds": [
       {
@@ -3553,7 +3546,7 @@
         "example": [["pick", 2], ["place", 0], ["place", 0]],
         "lines": [
           "Leia o bilhete. Representa um ativo do exterior.",
-          "Escolhi esta ficha. BDR. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ],
@@ -3590,14 +3583,14 @@
             ["share", "Registro B", "Todo ETF acompanha necessariamente ações."]
           ]
         },
-        "example": [["see", 1], ["see", 2], ["set", 1, 0]],
+        "example": [["see", 1], ["see", 2]],
         "speech": ["Registro A", "Registro B"]
       },
       {
         "kind": "review",
         "q": "Uma tela mostra um ETF de títulos públicos e um BDR de empresa estrangeira.",
         "goal": "Selecione as duas evidências confiáveis para o relatório.",
-        "h": "Leia qual índice o fundo segue. Um BDR, por sua vez, representa outro ativo.",
+        "h": "Para cada frase, confira com o que a tela mostra.",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
         "visual": {
@@ -3608,12 +3601,12 @@
             "Todo ETF precisa seguir o Ibovespa."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou marcar uma evidência.",
-          "Agora vou acrescentar outra.",
-          "Há duas marcas. Posso trocar uma delas.",
-          "Retirei a primeira. A outra continua no relatório."
+          "A marca entrou. Vou tocar de novo para retirar.",
+          "A marca saiu. Agora vou marcar outra frase.",
+          "Uma marca sozinha não basta. Na sua vez, marque as que o caso sustenta."
         ],
         "ask": "Para descobrir o que pode mudar o preço desse ETF, o que investigar?",
         "proof": [
@@ -3690,12 +3683,12 @@
           ],
           "units": ["R$", "R$"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso trocar. Vou marcar outra no mesmo quadro.",
+          "E a terceira. Só vale a que estiver marcada quando você conferir.",
+          "O segundo quadro continua vazio. Faça as contas e escolha nos dois quadros."
         ],
         "ask": "E se os custos fossem R$ 5?",
         "proof": [
@@ -3738,7 +3731,7 @@
         "example": [["pick", 2], ["place", 0], ["place", 0]],
         "lines": [
           "Leia o bilhete. Remuneração básica combinada com a adicional.",
-          "Escolhi esta ficha. TR. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ],
@@ -3766,7 +3759,7 @@
         "kind": "inspect",
         "q": "Se a meta anual é exatamente 8,5%, qual regra adicional se aplica?",
         "goal": "Abra os dois cartões e escolha a resposta sustentada pelos dados.",
-        "h": "Na igualdade vale a faixa de até 8,5%. A TR também entra na remuneração.",
+        "h": "Leia com atenção as palavras “até” e “acima de”. Onde fica exatamente 8,5%?",
         "init": [0, -1],
         "bounds": [[0, 3], [-1, 1]],
         "visual": {
@@ -3775,7 +3768,7 @@
             ["dial", "Faixa superior", "0,5% ao mês porque atingiu 8,5%."]
           ]
         },
-        "example": [["see", 1], ["see", 2], ["set", 1, 0]],
+        "example": [["see", 1], ["see", 2]],
         "speech": ["Faixa inferior", "Faixa superior"]
       },
       {
@@ -3793,12 +3786,12 @@
             "Em B, 70% da meta anual precisam ser mensalizados."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou marcar uma evidência.",
-          "Agora vou acrescentar outra.",
-          "Há duas marcas. Posso trocar uma delas.",
-          "Retirei a primeira. A outra continua no relatório."
+          "A marca entrou. Vou tocar de novo para retirar.",
+          "A marca saiu. Agora vou marcar outra frase.",
+          "Uma marca sozinha não basta. Na sua vez, marque as que o caso sustenta."
         ],
         "ask": "Qual combinação está certa antes de incluir a TR?",
         "proof": [
@@ -3913,12 +3906,12 @@
           ],
           "units": ["mil reais", "mil reais"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso trocar. Vou marcar outra no mesmo quadro.",
+          "E a terceira. Só vale a que estiver marcada quando você conferir.",
+          "O segundo quadro continua vazio. Faça as contas e escolha nos dois quadros."
         ],
         "ask": "Se já foram pagos R$ 900 mil no mesmo período global de quatro anos, quanto resta até R$ 1 milhão no exercício?",
         "proof": [
@@ -3954,7 +3947,7 @@
         "kind": "ledger",
         "q": "O orçamento usa quatro semanas de R$ 120. Para uma despesa anual de R$ 1.200, guarde um mês de cada vez.",
         "goal": "Monte o custo mensal desses dois itens sem duplicar gastos.",
-        "h": "Multiplique o gasto semanal por quatro. Divida a despesa anual por doze.",
+        "h": "Transforme cada gasto em um valor por mês. Cuidado para não contar o mesmo gasto duas vezes.",
         "init": [0, 0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1], [0, 1]],
         "visual": {
@@ -3965,7 +3958,7 @@
             [-1200, "Ano inteiro", "paper"]
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "speech": [
           "Quatro semanas. Menos R$ 480.",
           "Uma semana. Menos R$ 120.",
@@ -4023,12 +4016,12 @@
           ],
           "units": ["R$", "R$"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso trocar. Vou marcar outra no mesmo quadro.",
+          "E a terceira. Só vale a que estiver marcada quando você conferir.",
+          "O segundo quadro continua vazio. Faça as contas e escolha nos dois quadros."
         ],
         "ask": "O saldo mensal de R$ 295 comporta esse ajuste?",
         "proof": [
@@ -4134,12 +4127,12 @@
           ],
           "units": ["R$", "R$"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso trocar. Vou marcar outra no mesmo quadro.",
+          "E a terceira. Só vale a que estiver marcada quando você conferir.",
+          "O segundo quadro continua vazio. Faça as contas e escolha nos dois quadros."
         ],
         "ask": "Em juros compostos, por que o segundo ganho seria diferente?",
         "proof": [
@@ -4262,12 +4255,12 @@
           ],
           "units": ["R$", "R$"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso trocar. Vou marcar outra no mesmo quadro.",
+          "E a terceira. Só vale a que estiver marcada quando você conferir.",
+          "O segundo quadro continua vazio. Faça as contas e escolha nos dois quadros."
         ],
         "ask": "Qual é a variação da cesta inteira?",
         "proof": [
@@ -4343,12 +4336,12 @@
           ],
           "units": ["meses", "meses"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso trocar. Vou marcar outra no mesmo quadro.",
+          "E a terceira. Só vale a que estiver marcada quando você conferir.",
+          "O segundo quadro continua vazio. Faça as contas e escolha nos dois quadros."
         ],
         "ask": "Se o pagamento passar ao fim do mês 7, ganhar mais no mês 8 resolve?",
         "proof": [
@@ -4462,12 +4455,12 @@
           ],
           "units": ["R$", "R$"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso trocar. Vou marcar outra no mesmo quadro.",
+          "E a terceira. Só vale a que estiver marcada quando você conferir.",
+          "O segundo quadro continua vazio. Faça as contas e escolha nos dois quadros."
         ],
         "ask": "B cobra R$ 8 de frete e perde 20% do quilo. Qual o custo por quilo útil em um pacote?",
         "proof": [
@@ -4495,8 +4488,8 @@
     "words": [
       "Emprestar ou participar?",
       "Um credor tem um direito de receber. Um sócio participa dos resultados da empresa.",
-      "Verifique quem promete pagar, o que está coberto, o limite restante e o prazo do ressarcimento.",
-      "Compare o responsável e as condições da garantia. A projeção sozinha é insuficiente."
+      "Duas ofertas com a mesma taxa podem ter emissores e garantias diferentes.",
+      "A taxa mudou. O que mais pode ser diferente entre as duas ofertas?"
     ],
     "rounds": [
       {
@@ -4510,7 +4503,7 @@
         "example": [["pick", 1], ["place", 0], ["place", 0]],
         "lines": [
           "Leia o bilhete. Qual produto e qual limite são elegíveis?",
-          "Escolhi esta ficha. Cobertura. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ],
@@ -4549,12 +4542,12 @@
             "Ter ações garante o pagamento de juros fixos."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou marcar uma evidência.",
-          "Agora vou acrescentar outra.",
-          "Há duas marcas. Posso trocar uma delas.",
-          "Retirei a primeira. A outra continua no relatório."
+          "A marca entrou. Vou tocar de novo para retirar.",
+          "A marca saiu. Agora vou marcar outra frase.",
+          "Uma marca sozinha não basta. Na sua vez, marque as que o caso sustenta."
         ],
         "speech": [
           "Uma debênture coloca o investidor na posição de credor.",
@@ -4566,7 +4559,7 @@
         "kind": "review",
         "q": "Dois emissores projetam 9% ao ano. Uma oferta informa cobertura limitada. A outra só informa a taxa.",
         "goal": "Selecione as duas evidências confiáveis para o relatório.",
-        "h": "Compare o responsável e as condições da garantia. A projeção sozinha é insuficiente.",
+        "h": "Para cada frase, pergunte: o caso mostra isso ou só supõe?",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
         "visual": {
@@ -4577,12 +4570,12 @@
             "O mesmo ganho projetado garante o mesmo risco."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou marcar uma evidência.",
-          "Agora vou acrescentar outra.",
-          "Há duas marcas. Posso trocar uma delas.",
-          "Retirei a primeira. A outra continua no relatório."
+          "A marca entrou. Vou tocar de novo para retirar.",
+          "A marca saiu. Agora vou marcar outra frase.",
+          "Uma marca sozinha não basta. Na sua vez, marque as que o caso sustenta."
         ],
         "ask": "Se a taxa prevista aumentar, o que ainda precisa ser verificado?",
         "proof": [

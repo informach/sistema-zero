@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: O que fica combinado na renda fixa?\n\nReconhecer regras prefixadas, pós-fixadas e híbridas sem concluir risco zero.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a09-p01"
+      "plannedVideo": "Título: O que fica combinado na renda fixa?\n\nReconhecer, com a legenda, três regras de renda fixa: número já fixado, número que acompanha uma referência e a mistura dos dois.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a09-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: CDI, IPCA e comparações de rendimento\n\nRelacionar CDI e Selic a juros, e IPCA e IGP-M a inflação, com quadro de consulta.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a09-p02"
+      "plannedVideo": "Título: Cartões de preços e de juros\n\nSeparar, com a legenda, os nomes que acompanham preços dos que acompanham juros e escolher qual serve para acompanhar a cesta de compras.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a09-p02"
     },
     {
       "key": "faca-voce",
@@ -109,7 +109,7 @@
     {
       "key": "parte-1",
       "title": "O que fica combinado na renda fixa?",
-      "objective": "Reconhecer regras prefixadas, pós-fixadas e híbridas sem concluir risco zero.",
+      "objective": "Reconhecer, com a legenda, três regras de renda fixa: número já fixado, número que acompanha uma referência e a mistura dos dois.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -122,8 +122,8 @@
     },
     {
       "key": "parte-2",
-      "title": "CDI, IPCA e comparações de rendimento",
-      "objective": "Relacionar CDI e Selic a juros, e IPCA e IGP-M a inflação, com quadro de consulta.",
+      "title": "Cartões de preços e de juros",
+      "objective": "Separar, com a legenda, os nomes que acompanham preços dos que acompanham juros e escolher qual serve para acompanhar a cesta de compras.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

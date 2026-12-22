@@ -1,0 +1,470 @@
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { Cena, EDISVG_APP } from '../lib/edisvg'
+import { art, read, save, sha, work } from './kit'
+import { catalog, type Plan, prepare, recipe } from './receita'
+import { reconcile } from './reconciliar'
+import { mix } from './som'
+
+const load = (s: string) => import(pathToFileURL(join(EDISVG_APP, s + '.ts')).href)
+const { parseProject } = await load('src/shared/project')
+const { serializeProject } = await load('src/shared/projectPolicy')
+const { speakingTracks } = await load('src/shared/production')
+const { mouths, armPose, pointAt, liftPath } = await load('../../packages/edi-motion/src/acting')
+const { compileArtboard, renderEditorComposition } = await load('src/shared/components')
+type Key = [number, number]
+export async function montar(id: string, plan?: Plan, previousDir?: string) {
+  if (!plan) {
+    const e = catalog().find(
+      (e) =>
+        e.id === id ||
+        e.c.clipe ===
+          (
+            {
+              pais: 'video-a1-abertura',
+              'faisca-1': 'computacao-faisca-a01-p01',
+              'faisca-2': 'computacao-faisca-a01-p02',
+              'arquiteto-1': 'olitef-arquiteto-fundamentos-a01-p01',
+            } as Record<string, string>
+          )[id],
+    )
+    if (!e) throw Error('Clipe fora do catálogo')
+    const dest = join(work, id, 'filme')
+    mkdirSync(dest, { recursive: true })
+    plan = prepare(e, recipe.parse(JSON.parse(read(e.file))), dest, false)
+  }
+  const { out, profile } = plan
+  const { at: _at, pcm, ...speech } = plan.voice
+  const { duration } = speech
+  const {
+    curso: course,
+    c: { clipe: clip, locutor: speaker },
+  } = plan.e
+  const title = (plan.draft ? 'Prévia · ' : '') + plan.e.c.titulo
+  const fps = 30,
+    frames = Math.round(duration * fps)
+  const scene = new Cena({
+    chave: clip,
+    titulo: title,
+    largura: 1920,
+    altura: 1080,
+    quadros: frames,
+    fps,
+  })
+  const tracks = new Map<string, { id: string; prop: string; points: Map<number, number> }>()
+  function key(target: string, prop: string, points: Key[]) {
+    const ref = target + '.' + prop
+    if (!tracks.has(ref)) tracks.set(ref, { id: target, prop, points: new Map() })
+    for (const [s, n] of points)
+      tracks.get(ref)!.points.set(Math.max(0, Math.min(frames, Math.round(fps * s))), n)
+  }
+  function show(target: string, start: number, end = duration, move = true) {
+    if (start > 0) {
+      key(target, 'opacity', [
+        [0, 0],
+        [start, 0],
+        [start + 0.24, 100],
+      ])
+      if (move)
+        key(target, 'y', [
+          [0, 36],
+          [start, 36],
+          [start + 0.38, 0],
+        ])
+    }
+    if (end < duration)
+      key(target, 'opacity', [
+        [end - 0.18, 100],
+        [end, 0],
+      ])
+  }
+  const handNodes = new Set<string>()
+  const cast: string[] = []
+  function actor(who: string, x: number, y: number, s: number, start = 0, end = duration) {
+    cast.push(who)
+    let side = 'e'
+    const svg = read(join(art, 'prototipos', who + '.svg'))
+      .replace(/<g([^>]*)>/g, (a, attrs) => {
+        const role = attrs.match(/data-part="([^"]+)"/)?.[1]
+        const hand = attrs.match(/data-hand="([^"]+)"/)?.[1]
+        if (role?.startsWith('braco-')) side = role.at(-1)
+        const pupil = attrs.match(/data-pupil="([de])"/)?.[1]
+        const name = role || (hand && hand + '-' + side) || (pupil && 'pupila-' + pupil)
+        return name ? '<g id="' + who + '-' + name + '"' + attrs + '>' : a
+      })
+      .replace(/\sdata-[a-z0-9-]+="[^"]*"/g, '')
+      .replaceAll(' style="display:none"', ' opacity="0"')
+    const node = scene.svg(who, svg, { x, y, escala: s, ancora: [240, 0] })
+    show(node, start, end)
+    return node
+  }
+  const shots: [number, number, number, number, number][] = []
+  type Alvo = { x: number; y: number }
+  const gestures: { at: number; pose: string; actor: string; aim?: Alvo; seconds?: number }[] = []
+  const gesture = (t: number, pose: string, actor = speaker, aim?: Alvo, seconds?: number) =>
+    gestures.push({ at: t, pose, actor, aim, seconds })
+  if (plan) {
+    plan.compose({
+      actor,
+      gesture,
+      key,
+      shots,
+      draw(name, xml, x, y, s, start, end) {
+        const id = scene.svg(name, xml, { x, y, escala: s, ancora: [0, 0] })
+        show(id, start, end)
+        return id
+      },
+    })
+  }
+  const project = JSON.parse(await scene.projeto())
+  const anim = project.motion.animations[0],
+    board = project.artboards[0]
+  anim.mode = 'once'
+  if (shots.length || plan) {
+    const world = 'node-camera'
+    board.scene.nodes = [
+      {
+        id: world,
+        name: 'Câmera',
+        tag: 'g',
+        attrs: {},
+        transform: { x: 0, y: 0, rotation: 0, sx: 1, sy: 1, px: 960, py: 540, opacity: 100 },
+        children: board.scene.nodes,
+      },
+    ]
+    for (const [t, end, scale, x, y] of shots) {
+      for (const [prop, base, value] of [
+        ['sx', 1, scale],
+        ['sy', 1, scale],
+        ['x', 0, (960 - x) * scale],
+        ['y', 0, (540 - y) * scale],
+      ] as const) {
+        key(world, prop, [
+          [t - 0.5, base],
+          [t, value],
+          [end, value],
+          [end + 0.38, base],
+        ])
+      }
+    }
+  }
+  const nodes = new Map<string, any>()
+  function walk(n: any) {
+    nodes.set(n.name, n)
+    n.children?.forEach(walk)
+  }
+  board.scene.nodes.forEach(walk)
+  const node = (name: string) => {
+    const n = nodes.get(name)
+    if (!n) throw Error('Sem peça ' + name)
+    return n
+  }
+  for (const who of cast) {
+    const body = node(who + '-corpo')
+    const arms = body.children.filter((n: any) => n.name.startsWith(who + '-braco-'))
+    body.children = body.children.filter((n: any) => !arms.includes(n))
+    body.children.splice(
+      body.children.findIndex((n: any) => n.name === who + '-cabeca'),
+      0,
+      ...arms,
+    )
+  }
+  const mouthNodes = (actor: string) =>
+    Object.fromEntries(
+      mouths.map((p: string) => {
+        const n = node(actor + '-boca-' + p)
+        delete n.attrs.display
+        delete n.attrs.opacity
+        n.transform.opacity = p === 'rest' ? 100 : 0
+        return [p, n.id]
+      }),
+    )
+  const targets = mouthNodes(speaker)
+  const guestLines = plan.guests
+  const guests = [...new Set(guestLines.map((g) => g.actor))].map((actor) => ({
+    actor,
+    targets: mouthNodes(actor),
+    lines: guestLines.filter((g) => g.actor === actor).map(({ from, to }) => ({ from, to })),
+  }))
+  for (const who of cast) {
+    const eyes = node(who + '-olhos')
+    eyes.transform.py = 0
+    for (let s = 2.2 + cast.indexOf(who) * 0.57; s < duration; s += 3.7 + Math.sin(s))
+      key(eyes.id, 'sy', [
+        [s - 0.08, 1],
+        [s, 0.07],
+        [s + 0.1, 1],
+      ])
+    for (const part of ['cabeca', 'cabelo-tras']) {
+      const head = node(who + '-' + part)
+      Object.assign(head.transform, { px: 240, py: 170 })
+      for (let t = 1; t < duration; t += 5.4)
+        key(head.id, 'rotation', [
+          [t - 0.5, 0],
+          [t, 1.8],
+          [t + 0.5, 0],
+        ])
+    }
+  }
+  for (const event of gestures) {
+    const t = event.at,
+      who = event.actor,
+      actorInfo = plan?.r.atores.find((a) => a.id === who)
+    const end = Math.min(duration, t + (event.seconds ?? 1.3))
+    if (!actorInfo) continue
+    if (event.pose === 'piscar')
+      key(node(who + '-olhos').id, 'sy', [
+        [t - 0.09, 1],
+        [t, 0.05],
+        [t + 0.115, 1],
+      ])
+    for (const side of ['d', 'e']) {
+      const animate = (id: string, prop: string, value: number) =>
+        key(id, prop, [
+          [t - 0.13, 0],
+          [t, value],
+          [Math.max(t, end - 0.15), value],
+          [end, 0],
+        ])
+      if (event.aim) {
+        const bearing = Math.atan2(
+          event.aim.y - actorInfo.y - 135 * actorInfo.escala,
+          event.aim.x - actorInfo.x,
+        )
+        const pupil = node(who + '-pupila-' + side)
+        animate(pupil.id, 'x', Math.cos(bearing) * 4.2)
+        animate(pupil.id, 'y', Math.sin(bearing) * 2.8)
+      }
+      const expression = (
+        { surpresa: -6, pensar: side === 'e' ? -4 : 1.5, comemorar: -4, escuta: -2 } as Record<
+          string,
+          number
+        >
+      )[event.pose]
+      if (expression) animate(node(who + '-sobrancelha-' + side).id, 'y', expression)
+    }
+  }
+  for (const person of cast)
+    for (const side of ['d', 'e']) {
+      const arm = node(person + '-braco-' + side),
+        fore = node(person + '-antebraco-' + side)
+      for (const part of [arm, fore]) {
+        const xy = part.attrs.transform
+          .match(/translate\(([^)]+)\)/)[1]
+          .split(/[ ,]+/)
+          .map(Number)
+        Object.assign(part.transform, { px: xy[0], py: xy[1] })
+      }
+      for (const shape of ['point', 'present', 'alto', 'palma', 'open']) {
+        const n = node(person + '-' + shape + '-' + side)
+        handNodes.add(n.id)
+        delete n.attrs.display
+        delete n.attrs.opacity
+        n.transform.opacity = shape === 'open' ? 100 : 0
+      }
+      let prev = [0, 0]
+      let fromClap = false,
+        fromLift = false
+      for (const event of gestures.filter((e) => e.actor === person).sort((a, b) => a.at - b.at)) {
+        const t = event.at
+        if (['olhar', 'piscar', 'surpresa', 'pensar'].includes(event.pose)) continue
+        const pose = armPose(
+          event.pose === 'comemorar' ? 'maos-ao-alto' : event.pose,
+          side,
+          arm.transform.px,
+          person,
+        )
+        const lifting = event.pose === 'maos-ao-alto' || event.pose === 'comemorar'
+        const hand = pose.hand
+        let { shoulder, elbow } = pose
+        if (event.aim && hand === 'point' && plan) {
+          const a = plan.r.atores.find((a) => a.id === person)!
+          const dx = (event.aim.x - a.x) / a.escala + 240 - arm.transform.px
+          const dy = (event.aim.y - a.y) / a.escala - arm.transform.py
+          const sign = side === 'd' ? 1 : -1
+          if (dx * sign <= 0) throw Error('Troque o lado do apontar para ' + person)
+          const wrist = node(person + '-mao-' + side)
+          const s = Number(wrist.attrs.transform.match(/scale\(([^)]+)\)/)?.[1] ?? 1)
+          const lower = Number(wrist.attrs.transform.match(/translate\(0 ([^)]+)\)/)[1]) + 44 * s
+          const tip = 8 * s * sign
+          const angles = pointAt(dx, dy, fore.transform.py, Math.hypot(lower, tip), -sign)
+          const rotation = (target: any) =>
+            Number(target.attrs.transform.match(/rotate\(([^)]+)\)/)?.[1] ?? 0)
+          shoulder = angles.shoulder - rotation(arm)
+          elbow = angles.elbow - rotation(fore) + (Math.atan2(tip, lower) * 180) / Math.PI
+        }
+        const sign = side === 'd' ? 1 : -1
+        const lift = pointAt(240 + sign * 56 - arm.transform.px, 48, 89, 84, sign)
+        const ready = pointAt(240 + sign * 31 - arm.transform.px, 30, 89, 84, sign)
+        const lifted = -(lift.shoulder + lift.elbow) * sign - 9
+        if (fromClap && hand === 'open') {
+          key(node(person + '-palma-' + side).id, 'rotation', [
+            [t - 0.23, -(ready.shoulder + ready.elbow) * sign],
+            [t - 0.12, lifted],
+          ])
+        }
+        if (hand === 'palma') {
+          const palm = node(person + '-palma-' + side)
+          Object.assign(palm.transform, { px: 0, py: 0, rotation: pose.palmRotation })
+          // A mão conserva a mesma orientação no espaço durante todo o arco.
+          // A interpolação usa os mesmos quadros e pesos que os dois ossos.
+          const spread = -(ready.shoulder + ready.elbow) * sign
+          const angle = (r: number) => spread * (1 - r) + pose.palmRotation * r
+          key(palm.id, 'rotation', [
+            [t - 0.27, lifted],
+            [t - 0.15, spread],
+            [t - 0.067, angle(0.46)],
+            [t - 1 / 30, angle(0.76)],
+            [t, pose.palmRotation],
+            [t + 0.13, pose.palmRotation],
+            [t + 0.23, spread],
+          ])
+        } else if (hand === 'alto') {
+          const palm = node(person + '-alto-' + side)
+          Object.assign(palm.transform, { px: 0, py: 0 })
+          key(palm.id, 'rotation', [
+            [t - 0.18, 0],
+            [t - 0.17, lifting ? 10 : sign * 24],
+            [t, 0],
+          ])
+          key(palm.id, 'sx', [
+            [t - 0.19, 1],
+            [t - 0.17, 0.52],
+            [t, 1],
+          ])
+        }
+        for (const [i, part] of [arm, fore].entries()) {
+          const target = i ? elbow : shoulder
+          if (hand === 'palma') {
+            const wide = i ? ready.elbow - 5 * sign : ready.shoulder + 10 * sign
+            key(part.id, 'rotation', [
+              [t - 0.41, prev[i]!],
+              [t - 0.27, i ? lift.elbow - 5 * sign : lift.shoulder + 10 * sign],
+              [t - 0.15, wide],
+              [t - 0.067, wide * 0.54 + target * 0.46],
+              [t - 1 / 30, wide * 0.24 + target * 0.76],
+              [t, target],
+              [t + 0.13, target],
+              [t + 0.23, wide],
+            ])
+            if (i) elbow = wide
+            else shoulder = wide
+          } else if (fromClap && hand === 'open') {
+            key(part.id, 'rotation', [
+              [t - 0.23, prev[i]!],
+              [t - 0.12, i ? lift.elbow - 5 * sign : lift.shoulder + 10 * sign],
+              [t, target],
+            ])
+          } else if ((lifting && prev.every((n) => n === 0)) || (fromLift && hand === 'open')) {
+            const path: Key[] = liftPath(person).map(
+              ([upper, lower]: [number, number], idx: number) => [
+                t - (lifting ? 7 - idx : idx) / fps,
+                sign * (i ? upper - lower - 5 : 10 - upper),
+              ],
+            )
+            path.push([lifting ? t : t - 7 / fps, lifting ? target : prev[i]!])
+            key(part.id, 'rotation', path)
+          } else
+            key(part.id, 'rotation', [
+              [t - 0.22, prev[i]!],
+              [t, target],
+            ])
+        }
+        prev = [shoulder, elbow]
+        for (const shape of ['point', 'present', 'alto', 'palma', 'open']) {
+          const n = node(person + '-' + shape + '-' + side)
+          delete n.attrs.display
+          delete n.attrs.opacity
+          if (!tracks.has(n.id + '.opacity'))
+            key(n.id, 'opacity', [[0, shape === 'open' ? 100 : 0]])
+          key(n.id, 'opacity', [
+            [
+              t -
+                (hand === 'palma'
+                  ? 0.27
+                  : fromClap && hand === 'open'
+                    ? 0.12
+                    : hand === 'alto'
+                      ? 0.16
+                      : 0.06),
+              shape === hand ? 100 : 0,
+            ],
+          ])
+        }
+        fromClap = hand === 'palma'
+        fromLift = lifting
+      }
+    }
+  for (const { id: targetId, prop: property, points } of tracks.values()) {
+    const i = plan ? sha(targetId + '.' + property).slice(0, 16) : anim.tracks.length
+    const keys = [...points]
+      .sort(([a], [b]) => a - b)
+      .map(([frame, value], j) => ({
+        id: 'key-' + i + '-' + (plan ? frame : j),
+        frame,
+        value,
+        easing:
+          property === 'opacity' && handNodes.has(targetId)
+            ? 'hold'
+            : { kind: 'cubic-bezier', points: [0.32, 0, 0.2, 1] },
+      }))
+    anim.tracks.push({ id: 'track-' + i, targetId, property, keys })
+  }
+  const file = join(out, clip + '.edisvg')
+  const previous = existsSync(file) ? JSON.parse(read(file)).artboards[0].production : null
+  const overrides = previous?.source === speech.source ? previous.overrides : []
+  if (plan) {
+    const cues = plan.sounds.sort((a, b) => a.quadro - b.quadro)
+    save(join(out, 'sons.json'), cues)
+    save(
+      join(out, 'gestos.json'),
+      gestures.map((g) => ({ ...g, quadro: Math.round(g.at * fps) })),
+    )
+    if (!plan.draft && cues.length) speech.audio = mix(pcm, cues, out)
+  }
+  board.production = {
+    version: 1,
+    profile,
+    clip,
+    speaker,
+    course,
+    animationId: anim.id,
+    targets,
+    ...(guests.length ? { guests } : {}),
+    overrides,
+    ...speech,
+  }
+  anim.tracks.push(...speakingTracks(board.production, fps, frames))
+  let checked = parseProject(project)
+  if (plan) {
+    const baseline = serializeProject(checked)
+    if (previousDir) {
+      const base = JSON.parse(read(join(previousDir, 'base.json')))
+      const current = parseProject(JSON.parse(read(join(previousDir, clip + '.edisvg'))))
+      checked = parseProject(reconcile(base, current, checked))
+    }
+    writeFileSync(join(out, 'base.json'), baseline)
+  }
+  const xml = renderEditorComposition(compileArtboard(checked, board.id))
+  const result = serializeProject(checked)
+  if (existsSync(file) && read(file).trim() !== result.trim()) {
+    const previousFile = join(out, clip + '-' + sha(read(file)).slice(0, 12) + '.anterior.edisvg')
+    if (!existsSync(previousFile)) writeFileSync(previousFile, read(file), { flag: 'wx' })
+  }
+  writeFileSync(file, result)
+  writeFileSync(join(out, 'cena.svg'), xml)
+  save(join(out, 'origem.json'), {
+    version: 1,
+    source: 'edisvg',
+    course,
+    clip,
+    duration,
+    width: 1920,
+    height: 1080,
+    fps,
+    media: { kind: 'full', video: 'aula.mp4', voice: 'embedded' },
+  })
+  console.log(clip, frames, 'quadros', anim.tracks.length, 'trilhas', result.length)
+}
+if (import.meta.main) for (const id of process.argv.slice(2)) await montar(id)

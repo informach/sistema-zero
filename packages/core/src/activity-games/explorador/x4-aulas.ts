@@ -15,7 +15,7 @@ export const X4_AULAS: AulasFaiscaDoGrupo = {
         'Toque num cubinho de um lado e depois num do outro. A balança fica reta.',
         'Depois reparta o que sobrou nas duas peças.',
       ],
-      rever: 'No vídeo: duas peças e mais 6 dão 16. Retire 6: sobram 10. Divida por duas peças: 5.',
+      rever: 'No vídeo: primeiro eu tiro o dois dos dois lados.',
       config: { mechanic: 'aula_exp_codigo', momento: 1, soltas: 6, total: 16, cartas: [4, 5, 10] },
       solution: {
         mechanic: 'aula_exp_codigo',
@@ -33,8 +33,7 @@ export const X4_AULAS: AulasFaiscaDoGrupo = {
         'Na pista 1 só há estrelas: duas iguais que dão 12.',
         'Um símbolo vale o mesmo nas duas pistas. Depois, a lua.',
       ],
-      rever:
-        'No vídeo: estrela mais estrela vale 14, cada estrela 7. Estrela mais lua vale 11: a lua vale 4.',
+      rever: 'No vídeo: comece pela pista mais simples e leve o que descobriu para as outras.',
       config: { mechanic: 'aula_exp_codigo', momento: 2, pistas: [12, 10], fichas: [4, 5, 6, 7] },
       solution: {
         mechanic: 'aula_exp_codigo',
@@ -49,8 +48,7 @@ export const X4_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'Guarde as 31 peças. Cabem 5 em cada caixa. Toque numa caixa para encher.',
       hints: ['Toque numa caixa vazia: ela enche com 5.', 'A sobra também precisa de caixa.'],
-      rever:
-        'No vídeo: 31 peças, caixas de 5. 6 caixas guardam 30, mas sobra uma: é preciso a caixa 7.',
+      rever: 'No vídeo: sobraram dois carrinhos. Eles também precisam ficar guardados.',
       config: {
         mechanic: 'aula_exp_guardar',
         momento: 1,
@@ -76,7 +74,7 @@ export const X4_AULAS: AulasFaiscaDoGrupo = {
         'Depois conte as caixas usadas, com a da sobra.',
       ],
       rever:
-        'No vídeo: 6 caixas guardavam 30 e sobrava uma peça. A sobra também precisou de caixa.',
+        'No vídeo: com os carrinhos, a sobra pediu mais uma garagem. Quem decide é a pergunta.',
       config: {
         mechanic: 'aula_exp_guardar',
         momento: 2,
@@ -105,7 +103,7 @@ export const X4_AULAS: AulasFaiscaDoGrupo = {
         'Ponha pesos até o ponteiro chegar na linha vermelha.',
         'Some só os pesos que você pôs.',
       ],
-      rever: 'No vídeo: a caixa aguenta 6 kg e já tem 5650 g. O limite é 6000 g: sobram 350 g.',
+      rever: 'No vídeo: um quilo são mil gramas.',
       config: {
         mechanic: 'aula_exp_unidade',
         momento: 1,
@@ -137,7 +135,7 @@ export const X4_AULAS: AulasFaiscaDoGrupo = {
         'Depois ponha pesos até a linha.',
         'Some só os pesos que você pôs.',
       ],
-      rever: 'No vídeo: 6 kg viraram 6000 g. Depois, 6000 menos o que já estava na caixa.',
+      rever: 'No vídeo: troque tudo para gramas e complete o que falta até o limite.',
       config: {
         mechanic: 'aula_exp_unidade',
         momento: 2,
@@ -168,7 +166,7 @@ export const X4_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'O evento começa às 9h45 e dura 90 minutos. Toque em +15 min para andar.',
       hints: ['Ande de 15 em 15 minutos.', 'Olhe a linha das 10h: conte só o que vem depois.'],
-      rever: 'No vídeo: começa às 9h45 e dura 90 minutos. Faltam 15 para as dez. 90 menos 15: 75.',
+      rever: 'No vídeo: primeiro eu ando até a hora cheia.',
       config: {
         mechanic: 'aula_exp_tempo',
         momento: 1,
@@ -191,7 +189,7 @@ export const X4_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'Hoje é segunda, dia 3. A festa é no dia 12. Ande uma casa por toque até a festa.',
       hints: ['Ande uma casa por toque.', 'Conte só os movimentos: a casa de partida não conta.'],
-      rever: 'No vídeo: uma casa por dia. Não conte a casa de partida como movimento.',
+      rever: 'No vídeo: a casa de hoje não conta, porque a Debinha já está nela.',
       config: {
         mechanic: 'aula_exp_tempo',
         momento: 2,
@@ -218,7 +216,7 @@ export const X4_AULAS: AulasFaiscaDoGrupo = {
         'Guarde cada retângulo novo.',
         'Compare os números do contorno.',
       ],
-      rever: 'No vídeo: com 12 quadradinhos, 1 × 12, 2 × 6 e 3 × 4. Contornos 26, 16 e 14.',
+      rever: 'No vídeo: eu testo todas as formas de juntar as seis placas num retângulo.',
       config: { mechanic: 'aula_exp_retangulos', momento: 1, quadradinhos: 12, linhasMax: 6 },
       solution: {
         mechanic: 'aula_exp_retangulos',
@@ -233,8 +231,7 @@ export const X4_AULAS: AulasFaiscaDoGrupo = {
         'Só guarde os que fecham retângulo.',
         'Compare os números do contorno.',
       ],
-      rever:
-        'No vídeo: compare todas as escolhas e guarde numa tabela. Depois confira se existe outra melhor.',
+      rever: 'No vídeo: eu guardo cada escolha numa tabela e só paro quando testei todas.',
       config: { mechanic: 'aula_exp_retangulos', momento: 2, quadradinhos: 16, linhasMax: 8 },
       solution: {
         mechanic: 'aula_exp_retangulos',

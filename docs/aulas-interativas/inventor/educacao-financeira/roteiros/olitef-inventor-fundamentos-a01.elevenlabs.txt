@@ -1,13 +1,13 @@
-[curious] O clube vai imprimir uma revista independente, um fanzine. Imagine tentar trocar uma ilustração por tinta. E se a papelaria não quiser a ilustração? O dinheiro facilita essa troca e oferece uma unidade para comparar preços.
+[upbeat, welcoming voice] O clube de criação da escola resolveu lançar um fanzine, uma revista feita à mão. Na papelaria, Dedé teve uma ideia ousada: pagar o papel com uma ilustração dele. Será que o dono aceitou? Ele achou o desenho bonito, mas explicou que precisava de dinheiro para pagar quem fornece o papel. É para isso que o dinheiro existe: em vez de procurar alguém que queira exatamente o que você tem, todo mundo aceita a mesma medida, o real, e aí dá para comparar e somar qualquer preço.
 
-[engaging, conversational voice] O clube tem cento e vinte reais. Precisa guardar vinte e cinco. Papel e tinta custam trinta e oito reais e cinquenta e trinta e seis reais e cinquenta. Junte os centavos. Quanto resta para encadernar, depois de proteger a reserva?
+[confident, clear, unhurried voice] O caixa do clube tem cento e vinte reais, e vinte e cinco ficam guardados como reserva, para um imprevisto. O papel custa trinta e oito reais e cinquenta centavos, e a tinta, trinta e seis e cinquenta. Então junte primeiro os centavos: cinquenta mais cinquenta formam um real. Depois os reais: trinta e oito mais trinta e seis dão setenta e quatro, e com aquele real, setenta e cinco.
 
-[engaging, conversational voice] Escrevi vinte reais no meu plano. A espiral custa dezoito e o grampo, doze. Qual opção funciona? Teste uma, desfaça e experimente a outra. Guardar a sobra permite usá-la depois, mesmo que os preços mudem.
+[curious] Ainda falta a encadernação, e há duas opções: espiral, por dezoito reais, ou grampo, por doze. Guarde o seu palpite antes de fazer a conta: sem mexer na reserva, as duas cabem no caixa, uma de cada vez?
 
 [long pause]
 
-[curious] Uma notificação chegou ao clube. Um Pix de noventa reais entrou na conta que já tinha cinquenta. Depois, o clube pagou sessenta e cinco no débito. Sem usar o limite, quanto daria para gastar agora?
+[curious] Sabe quando o celular avisa que o Pix caiu e parece que o dinheiro chegou voando? Ele só mudou de conta. Debinha tinha quarenta reais na conta digital dela. A avó mandou um Pix de trinta, e esses trinta saíram da conta da avó e entraram na dela. Depois, Debinha pagou dezoito no débito, na cantina. Quarenta mais trinta dão setenta, e tirando dezoito ficam cinquenta e dois. O celular só leva as ordens; quem anota cada movimento é o banco, e o que ficou na conta é o saldo de hoje.
 
-[engaging, conversational voice] Na tela também há um limite de cem reais. Se eu somar esse limite, vou confundir crédito com dinheiro disponível. Crédito é um compromisso de pagar depois. A cobrança de vinte reais agendada para amanhã também merece uma linha própria.
+[thoughtful] Só que o aplicativo mostra mais um número: limite, cem reais. Dá para somar esse limite ao saldo? Não dá, porque esse dinheiro não é de Debinha. É um valor que o banco aceita emprestar, e o que for usado vira uma conta para pagar depois. Isso é crédito. E um pagamento agendado para amanhã também não sai do saldo de hoje: ele está no plano, mas o dinheiro ainda não se mexeu.
 
-[engaging, conversational voice] Pix é o meio de transferir. O banco ou a instituição de pagamento mantém a conta. No sistema financeiro, o Banco Central supervisiona instituições sob sua responsabilidade e opera o sistema do Pix. Com essas funções separadas, confira o saldo de hoje e projete o de amanhã.
+[upbeat, encouraging voice] Agora o extrato do clube: começou o dia com cinquenta, entrou um Pix de noventa, saiu um débito de sessenta e cinco, aparece um limite de cem e tem uma cobrança de vinte marcada para amanhã. Antes de calcular, dá um palpite: o saldo de hoje passa de cem reais?

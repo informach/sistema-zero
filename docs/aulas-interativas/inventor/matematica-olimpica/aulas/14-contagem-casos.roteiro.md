@@ -1,14 +1,14 @@
 # Aula 14 · Contagem em etapas e por casos
 
-**Objetivo observável:** Explicar e aplicar contagem em etapas e por casos, conferindo condições e resultado.
+**Objetivo observável:** Contar todos os pares de duas listas como as casas de uma tabela, linhas vezes colunas, tirar só o par proibido e explicar por que a tabela não repete nem esquece nenhum par.
 
 **Pré-requisitos e apoio:** Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade. Exemplos numéricos antes da generalização. Diagrama, tabela e expressão conectados explicitamente. Planejar em etapas.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-14.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão Inventor (11 e 12 anos) do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; todo jovem ilustrado é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
 
-**Evolução dos personagens:** usar Dedé e Debinha em transição ou versão adolescente adequada a esta faixa. Preservar a fisionomia reconhecível dos originais; amadurecer proporções, postura, expressão e figurino. Conferir lado a lado com as referências oficiais antes de aprovar a arte.
+**Pausas:** cada `[short pause]` depois de uma pergunta, de uma aposta ou de um pedido de explicação é a vez de quem assiste. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -16,106 +16,57 @@
 
 **Modelo:** Relacionar caso pequeno, diagrama ou tabela e símbolo. Explicar o que permanece e o que muda em cada registro.
 
-**Participacao:** Registrar previsão e testar uma mudança por vez. Separar resultado observado e interpretação; oferecer modelo de registro.
+**Participação:** Registrar previsão e testar uma mudança por vez. Separar resultado observado e interpretação; oferecer modelo de registro.
 
 **Retirada:** Pedir alteração de um exemplo e discussão do limite da hipótese. Oferecer pistas por necessidade, sem pressupor autonomia por idade.
 
-**Evidencia:** Justificativa curta com condições claras e aplicação em outro caso. Vários testes favoráveis não bastam para provar afirmação universal.
+**Evidência:** Justificativa curta com condições claras e aplicação em outro caso. Vários testes favoráveis não bastam para provar afirmação universal.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · A ideia que organiza a solução
+## Parte 1 · Uniformes numa tabela
 
 **Clipe:** `video-14-ideia`
 
-**Na tela:** No "Separe a decisão que organiza o problema", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "O time de vôlei da Debinha tem três camisetas, rosa, branca e azul, e quatro shorts de cores diferentes.", quadra da escola; Debinha de roupa de time ao lado de um cabideiro com 3 camisetas e 4 shorts. Helena à esquerda. No "Só que o regulamento proíbe uma combinação: a camiseta azul com o short azul, porque é o uniforme do outro time.", a camiseta azul e o short azul lado a lado com um cadeado entre eles. No "Quantos uniformes diferentes o time pode usar?", pausa de 3 s: nada se mexe; a área Hipótese do quadro de investigação pulsa. No "Monte uma tabela: as camisetas nas linhas, os shorts nas colunas.", uma tabela com 3 linhas (as camisetas) e 4 colunas (os shorts); as casas se acendem uma linha de cada vez. No "Cada camiseta vai com quatro shorts, e são três camisetas: três vezes quatro, doze casas.", cada linha ganha o rótulo 4; ao lado, 3 × 4 = 12, com “linhas” embaixo do 3 e “colunas” embaixo do 4. No "Conte todos os pares numa tabela e depois tire o proibido: ele é uma casa só, a do cadeado.", a casa camiseta azul com short azul ganha o cadeado e fica cinza; 12 − 1 = 11 aparece embaixo. No "A tabela também é uma prova: cada uniforme tem uma casa só, então nenhum é contado duas vezes, e nenhum fica de fora.", Helena de volta; atrás dela, a tabela inteira com o cadeado. No "Aponte na tela a linha da camiseta rosa e conte em voz alta quantos uniformes ela faz.", pausa de 3 s: a tabela parada, com o cadeado.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Separe a decisão que organiza o problema. Se os casos não se sobrepõem, suas contagens podem ser somadas. Se toda escolha tem uma quantidade fixa de continuações, use o produto. Quando algumas escolhas bloqueiam outras, faça uma árvore ou separe em casos com regras explícitas. Para contar caminhos mínimos com a movimentos horizontais e b verticais, escolha as posições de um dos tipos de passo entre a mais b posições. Essa contagem pressupõe ausência de obstáculos e movimentos monotônicos. Nas colorações, pergunte se as posições estão identificadas e se rotações são consideradas iguais. Teste um caso pequeno enumerando tudo. A justificativa de uma contagem deve explicar tanto a cobertura quanto a ausência de repetição.
+[upbeat, welcoming voice] O time de vôlei da Debinha tem três camisetas, rosa, branca e azul, e quatro shorts de cores diferentes. [engaging, energetic, conversational voice] Só que o regulamento proíbe uma combinação: a camiseta azul com o short azul, porque é o uniforme do outro time. [curious] Quantos uniformes diferentes o time pode usar? [short pause] [confident, clear, unhurried voice] Monte uma tabela: as camisetas nas linhas, os shorts nas colunas. Cada casa é o encontro de uma camiseta com um short, ou seja, um uniforme. Cada camiseta vai com quatro shorts, e são três camisetas: três vezes quatro, doze casas. O vezes aqui quer dizer três linhas de quatro. [pleased, lively voice] Conte todos os pares numa tabela e depois tire o proibido: ele é uma casa só, a do cadeado. Tirando ela, sobram onze uniformes. [engaging, energetic, conversational voice] A tabela também é uma prova: cada uniforme tem uma casa só, então nenhum é contado duas vezes, e nenhum fica de fora. [upbeat, encouraging voice] Aponte na tela a linha da camiseta rosa e conte em voz alta quantos uniformes ela faz. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Multiplicar possibilidades
+## Parte 2 · A lista e a tabela
 
 **Clipe:** `video-14-ideia-1`
 
-**Na tela:** No "Vamos começar por um caso concreto e dar significado a cada símbolo usado", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Há 5 símbolos e 3 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Defina o que distingue dois resultados e organize os casos sem repetição.].
+**Na tela:** No "Na lanchonete da escola, o combo é um sanduíche com um suco.", lanchonete da escola; Dedé e Debinha de uniforme diante do cardápio de combos, 6 sanduíches numa coluna e 3 sucos na outra; um cadeado no par cachorro-quente e uva. Helena à esquerda. No "A Debinha foi listando os combos um por um numa folha, e a lista foi ficando comprida.", na metade esquerda, a folha da Debinha: os combos aparecem um por linha, em ordem bagunçada; dois parecem iguais e piscam. No "O Dedé fez a tabela: seis linhas de três casas, dezoito combos, e tirou a casa do cadeado.", na metade direita, na mesma altura, a tabela do Dedé, 6 linhas e 3 colunas; a casa do cadeado fica cinza; embaixo, 6 × 3 = 18 e 18 − 1 = 17. No "Qual das duas dá mais segurança de que nenhum combo foi esquecido nem repetido?", pausa de 3 s: as duas metades paradas. No "A tabela, porque cada combo tem uma casa só.", a lista da Debinha se reorganiza em grupos de três e se encaixa nas linhas da tabela do Dedé. No "E repare no proibido: só um par é proibido, então só uma casa sai da tabela, e não uma de cada linha.", o cadeado pulsa na única casa cinza; as outras linhas continuam inteiras. No "Agora é a sua vez, com símbolos e molduras.", fusão para o palco do jogo da aula 14; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Todos os pares”, “Tirar o proibido”, “Contar”. No "São cinco símbolos e quatro molduras, e a casa do cadeado é proibida.", visual do jogo: a tabela vazia com a estrela, a lua, o coração, a gota e o raio nas linhas, as quatro molduras nas colunas e o cadeado numa casa. No "Antes de testar, aposte: dá mais de nove pares ou até nove?", pausa de 3 s: nenhuma casa se preenche.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Vamos começar por um caso concreto e dar significado a cada símbolo usado. Defina o que distingue dois resultados e organize os casos sem repetição. Há 5 símbolos e 3 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Para cada símbolo há 3 molduras; 5 vezes 3 é igual a 15. Relacione o resultado ao desenho ou à tabela antes de generalizar. Compare outro caso: Um lanche tem 3 opções de pão e 4 de recheio. Quantos lanches diferentes podem ser montados com um pão e um recheio? Pause para tentar. Ao continuar, confira: 3 vezes 4 é igual a 12.
+[upbeat, welcoming voice] Na lanchonete da escola, o combo é um sanduíche com um suco. São seis sanduíches e três sucos, e o cachorro-quente com suco de uva saiu do cardápio. [engaging, energetic, conversational voice] A Debinha foi listando os combos um por um numa folha, e a lista foi ficando comprida. O Dedé fez a tabela: seis linhas de três casas, dezoito combos, e tirou a casa do cadeado. [curious] Qual das duas dá mais segurança de que nenhum combo foi esquecido nem repetido? [short pause] [pleased, lively voice] A tabela, porque cada combo tem uma casa só. A lista também funciona, mas precisa de uma ordem, um sanduíche de cada vez com os três sucos, e no fim ela vira a própria tabela. [thoughtful] E repare no proibido: só um par é proibido, então só uma casa sai da tabela, e não uma de cada linha. [upbeat, encouraging voice] Agora é a sua vez, com símbolos e molduras. O plano tem três passos: todos os pares, tirar o proibido e contar. [engaging, energetic, conversational voice] São cinco símbolos e quatro molduras, e a casa do cadeado é proibida. [curious] Antes de testar, aposte: dá mais de nove pares ou até nove? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Parte 3 · Separar em casos
+## Faça você
 
-**Clipe:** `video-14-ideia-2`
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e terminam no “Por quê?”, a escolha da razão certa entre três cartões. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
-**Na tela:** No "Formule uma previsão para este segundo caso e registre por que a espera", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Um trajeto tem 2 passos para a direita e 2 para cima, sem voltas. Quantos passos tem? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque partida, destino e movimentos permitidos antes de contar.].
+1. **Como no vídeo:** Toque num símbolo para testar cada moldura. A casa do cadeado é proibida. Rever: “No vídeo: conte todos os pares numa tabela e depois tire o proibido.”
+2. **Agora outro caso:** Agora 3 símbolos e 5 molduras. Um par é proibido. Faça a tabela. Rever: “No vídeo: só um par é proibido, então só uma casa sai da tabela.”
 
-**Fala para ElevenLabs:**
+**Verificação da apostila:** Há 4 símbolos e 4 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos? Referência para quem acompanha: 16 pares totais menos um proibido: 15.
 
-```text
-[engaging, energetic, conversational voice] Formule uma previsão para este segundo caso e registre por que a espera. Marque partida, destino e movimentos permitidos antes de contar. Um trajeto tem 2 passos para a direita e 2 para cima, sem voltas. Quantos passos tem? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 2 mais 2 é igual a 4. Compare previsão e resultado. Separe o que observou da explicação que propôs. Compare outro caso: Quantos números de 1 a 100 têm o algarismo 7? Pause para tentar. Ao continuar, confira: Com 7 nas unidades: 10 números; com 7 nas dezenas: 10; o 77 está nos dois grupos: 10 mais 10 menos 1 é igual a 19.
-```
+**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
 
-## Parte 4 · Arranjos e ordem
-
-**Clipe:** `video-14-ideia-3`
-
-**Na tela:** No "Acompanhe a mesma relação numa representação diferente", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Há 2 símbolos e 5 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Defina o que distingue dois resultados e organize os casos sem repetição.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Acompanhe a mesma relação numa representação diferente. Defina o que distingue dois resultados e organize os casos sem repetição. Há 2 símbolos e 5 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 10 pares totais menos um proibido: 9. Indique o que cada parte do registro representa e onde as duas leituras concordam. Compare outro caso: De quantas maneiras 5 livros diferentes podem ser colocados em fila em uma prateleira? Pause para tentar. Ao continuar, confira: 5 vezes 4 vezes 3 vezes 2 vezes 1 é igual a 120.
-```
-
-## Parte 5 · Escolher sem ordem
-
-**Clipe:** `video-14-ideia-4`
-
-**Na tela:** No "Teste uma mudança por vez e observe quais condições continuam necessárias", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Numa malha sem obstáculos, quantos caminhos usam exatamente 4 passos para a direita e 2 para cima, em qualquer ordem? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque partida, destino e movimentos permitidos antes de contar.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Teste uma mudança por vez e observe quais condições continuam necessárias. Marque partida, destino e movimentos permitidos antes de contar. Numa malha sem obstáculos, quantos caminhos usam exatamente 4 passos para a direita e 2 para cima, em qualquer ordem? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Escolha as 2 posições dos passos para cima entre 6: C(6,2) é igual a 15. Um caso favorável pode apoiar uma hipótese, mas sozinho não prova que ela vale sempre. Compare outro caso: Em uma reunião com 8 pessoas, cada uma cumprimenta todas as outras exatamente uma vez. Quantos cumprimentos acontecem? Pause para tentar. Ao continuar, confira: 8 vezes 7 dividido por 2 é igual a 28: cada cumprimento envolve duas pessoas e não pode ser contado duas vezes.
-```
-
-## Parte 6 · Contagem para argumentar
-
-**Clipe:** `video-14-ideia-5`
-
-**Na tela:** No "Agora a tarefa pede explicar ou justificar", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Forme códigos de duas letras distintas usando 6 letras. Trocar a ordem muda o código. Depois explique como a resposta muda se a ordem deixar de importar. Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Defina o que distingue dois resultados e organize os casos sem repetição.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Agora a tarefa pede explicar ou justificar. Prepare um argumento antes de conferir. Defina o que distingue dois resultados e organize os casos sem repetição. Forme códigos de duas letras distintas usando 6 letras. Trocar a ordem muda o código. Depois explique como a resposta muda se a ordem deixar de importar. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Com ordem: 30. Sem ordem: 15. Cada par não ordenado aparece em duas ordens, e as letras são distintas. Confira se o argumento atende a todos os casos declarados. Uma fala ou um esquema pode preparar a escrita. Compare outro caso: Em uma malha quadriculada, para ir de um ponto A a um ponto B andando só para a direita ou para cima, são necessários 3 passos para a direita e 2 para cima. Quantos caminhos diferentes existem? Pause para tentar. Ao continuar, confira: Basta escolher em quais 2 dos 5 passos vamos para cima: 5 vezes 4 dividido por 2 é igual a 10.
-```
-
-## Parte 7 · Uma escolha sua
+## Parte 3 · Olho no raciocínio: somar não faz pares
 
 **Clipe:** `video-14-conferir`
 
-**Na tela:** No "Somar casos com interseção ou dividir por simetrias sem verificar se todas as configurações têm a", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "No jogo do Dedé, o avatar escolhe um boné e uma jaqueta.", quarto do Dedé; no notebook, um avatar com 3 bonés de um lado e 4 jaquetas do outro; Debinha sentada ao lado. Helena à esquerda. No "Ele anunciou no grupo da turma: três mais quatro, sete visuais diferentes para o avatar.", um balão de pensamento sobre o Dedé com 3 + 4 = 7. No "O que a conta do Dedé está contando?", pausa de 3 s: nada se mexe. No "Três mais quatro conta as peças que ele desenhou, e não os visuais.", as 7 peças soltas aparecem enfileiradas; depois uma linha liga um boné a uma jaqueta e forma um avatar. No "Cada boné vai com as quatro jaquetas: são três linhas de quatro, doze visuais.", uma tabela de 3 linhas e 4 colunas se enche de avatares, uma linha de cada vez; embaixo, 3 × 4 = 12. No "A Debinha gostou: com doze visuais, quase ninguém da turma vai ficar igual.", o balão do Dedé some; ele corrige a mensagem no grupo; Debinha faz sinal de positivo. No "Explique em voz alta, como se fosse para o Dedé, por que juntar boné com jaqueta é multiplicar, e não somar.", pausa de 3 s: a cena parada na tabela de avatares.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Somar casos com interseção ou dividir por simetrias sem verificar se todas as configurações têm a mesma quantidade de representações. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] No jogo do Dedé, o avatar escolhe um boné e uma jaqueta. Ele desenhou três bonés e quatro jaquetas. [thoughtful] Ele anunciou no grupo da turma: três mais quatro, sete visuais diferentes para o avatar. [curious] O que a conta do Dedé está contando? [short pause] [reassuring, encouraging voice] Três mais quatro conta as peças que ele desenhou, e não os visuais. Um visual é um par, um boné com uma jaqueta. [confident, clear, unhurried voice] Cada boné vai com as quatro jaquetas: são três linhas de quatro, doze visuais. [pleased, lively voice] A Debinha gostou: com doze visuais, quase ninguém da turma vai ficar igual. [upbeat, encouraging voice] Explique em voz alta, como se fosse para o Dedé, por que juntar boné com jaqueta é multiplicar, e não somar. [short pause] Quando terminar, clique em Concluir aula.
 ```
-
-## Verificação formativa
-
-Há 4 símbolos e 4 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos?
-
-**Referência para quem acompanha:** 16 pares totais menos um proibido: 15.
-
-## Experiência ou aplicação breve
-
-Árvore de decisões e tabela de estados; destacar restrições antes da execução e comparar dois métodos de contagem.
-
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

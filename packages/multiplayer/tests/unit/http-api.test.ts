@@ -374,6 +374,11 @@ describe('HTTP das salas', () => {
       ['/v1/invitations/resolve', 'POST'],
       ['/v1/invitations/request', 'POST'],
       ['/v1/admissions/:requestId', 'GET'],
+      // 5.3b: o responsável da criança de outra família.
+      ['/v1/guardian/children/:profileId/admissions', 'GET'],
+      ['/v1/guardian/children/:profileId/trusted-links', 'GET'],
+      ['/v1/guardian/admissions/:requestId/:verdict', 'POST'],
+      ['/v1/guardian/trusted-links/:linkId/revoke', 'POST'],
       ['/internal/v1/socket-route', 'POST'],
       ['/internal/v1/node', 'GET'],
       ['/internal/v1/drain', 'POST'],
@@ -655,6 +660,103 @@ describe('HTTP dos convites (5.3a)', () => {
     expect(calls).toEqual([])
     const off = api({})
     expect((await send(off, 'POST', '/v1/invitations/resolve', { code: 'abc' })).status).toBe(503)
+  })
+})
+
+describe('HTTP do responsável da criança de outra família (5.3b)', () => {
+  const CHILD = '5c4b3a29-1817-4615-a413-121110090807'
+  const REQUEST = '9df1b493-4cea-4b36-bec8-7299f054c17d'
+  const LINK = 'b1a2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d'
+  function guardian(calls: unknown[]) {
+    return {
+      guardianPending: async (actor: { subjectId: string }, profileId: string) => {
+        calls.push(['pending', actor.subjectId, profileId])
+        return { requests: [] }
+      },
+      trustedLinks: async (actor: { subjectId: string }, profileId: string) => {
+        calls.push(['links', actor.subjectId, profileId])
+        return { links: [] }
+      },
+      guardianDecide: async (
+        actor: { subjectId: string },
+        id: string,
+        verdict: string,
+        options: unknown,
+      ) => {
+        calls.push(['decide', actor.subjectId, id, verdict, options])
+        return { request: { id, status: 'pending', room: null } }
+      },
+      untrust: async (actor: { subjectId: string }, id: string) => {
+        calls.push(['untrust', actor.subjectId, id])
+        return { revoked: true }
+      },
+      request: async () => {
+        throw new RoomRefusal('SPACE_FORBIDDEN', 'public_nickname_required')
+      },
+    } as unknown as NonNullable<HttpApiDeps['invitations']>
+  }
+  const send = (handle: ReturnType<typeof api>, method: string, path: string, body?: unknown) =>
+    handle(
+      new Request(`http://mp${path}`, {
+        method,
+        headers: gateway(),
+        ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+      }),
+    )
+
+  test('cada rota chama a operação certa, com a identidade da borda e só o "confiar" do corpo', async () => {
+    const calls: unknown[] = []
+    const handle = api({}, { invitations: guardian(calls) })
+    expect((await send(handle, 'GET', `/v1/guardian/children/${CHILD}/admissions`)).status).toBe(
+      200,
+    )
+    expect((await send(handle, 'GET', `/v1/guardian/children/${CHILD}/trusted-links`)).status).toBe(
+      200,
+    )
+    expect(
+      (await send(handle, 'POST', `/v1/guardian/admissions/${REQUEST}/approve`, { trust: true }))
+        .status,
+    ).toBe(200)
+    expect((await send(handle, 'POST', `/v1/guardian/admissions/${REQUEST}/deny`)).status).toBe(200)
+    expect(
+      (await send(handle, 'POST', `/v1/guardian/trusted-links/${LINK}/revoke`, {})).status,
+    ).toBe(200)
+    expect(calls).toEqual([
+      ['pending', USER, CHILD],
+      ['links', USER, CHILD],
+      ['decide', USER, REQUEST, 'approve', { trust: true }],
+      ['decide', USER, REQUEST, 'deny', {}],
+      ['untrust', USER, LINK],
+    ])
+  })
+
+  test('identidade no corpo, outro verbo ou outro método não decidem nada', async () => {
+    const calls: unknown[] = []
+    const handle = api({}, { invitations: guardian(calls) })
+    for (const body of [{ trust: 'sim' }, { guardianAccountId: USER }, { profileId: CHILD }])
+      expect(
+        (await send(handle, 'POST', `/v1/guardian/admissions/${REQUEST}/approve`, body)).status,
+      ).toBe(422)
+    for (const verb of ['Approve', 'aprovar', 'trust'])
+      expect(
+        (await send(handle, 'POST', `/v1/guardian/admissions/${REQUEST}/${verb}`, {})).status,
+      ).toBe(404)
+    expect(
+      (await send(handle, 'POST', `/v1/guardian/children/${CHILD}/admissions`, {})).status,
+    ).toBe(405)
+    expect((await send(handle, 'GET', `/v1/guardian/trusted-links/${LINK}/revoke`)).status).toBe(
+      405,
+    )
+    expect(calls).toEqual([])
+  })
+
+  test('a recusa do pedido de outra família diz o motivo para a tela', async () => {
+    const handle = api({}, { invitations: guardian([]) })
+    const response = await send(handle, 'POST', '/v1/invitations/request', { code: 'abc' })
+    expect(response.status).toBe(403)
+    expect(await response.json()).toEqual({
+      error: { code: 'SPACE_FORBIDDEN', reason: 'public_nickname_required' },
+    })
   })
 })
 

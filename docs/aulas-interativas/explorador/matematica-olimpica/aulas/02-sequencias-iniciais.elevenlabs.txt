@@ -1,25 +1,9 @@
-[engaging, energetic, conversational voice] Olhe para a parte que recomeça: estrela, bola, bola. Depois vem outra estrela e mais duas bolas. Eu marco cada grupo para acompanhar a regra. Três lugares não significam três figuras diferentes: aqui há dois tipos de figura. Para descobrir uma figura escondida, acompanhe sua posição no grupo. Se a sequência cresce, mostre quais peças chegaram de uma figura para a seguinte. A regra precisa estar combinada para a gente saber o que procurar.
+[upbeat, welcoming voice] A Debinha sobe a escada do prédio de dois em dois degraus. [confident, clear, unhurried voice] Ela começa no degrau um, depois pisa no três, no cinco e no sete. [curious] Do primeiro número até o quarto, quantos pulos ela deu? [short pause] [engaging, energetic, conversational voice] Muita gente responde quatro. Mas olha só: o um é onde ela já estava, não é pulo. [confident, clear, unhurried voice] Um pulo até o três, outro até o cinco, outro até o sete: três pulos. [pleased, lively voice] Entre quatro números cabem três pulos, sempre um a menos. [engaging, energetic, conversational voice] É igual aos dedos da mão: são cinco dedos e quatro espacinhos entre eles. [upbeat, encouraging voice] Abra a sua mão e conte os espacinhos entre os dedos. [short pause] Agora clique em Próxima parte.
 
 [long pause]
 
-[engaging, energetic, conversational voice] Eu mostro uma maneira de começar. Acompanhe as marcas do desenho. Marque o bloco declarado e relacione a posição ao lugar dentro dele. A sequência começa em 5 e aumenta sempre de 3 em 3. Qual é o quarto termo? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Existem três saltos: 5 mais 3 vezes 3 é igual a 14. Agora a conta precisa combinar com o que aconteceu com as peças.
+[upbeat, welcoming voice] O Dedé está pendurando bandeirinhas para a festa junina: vermelha, amarela, azul, vermelha, amarela, azul. [engaging, energetic, conversational voice] Repare no pedacinho que volta: vermelha, amarela, azul. É um bloco de três. [curious] A fila vai crescer muito. Qual vai ser a cor da bandeirinha número doze? [short pause] [engaging, energetic, conversational voice] Dá para descobrir sem pendurar todas. Olha onde fica a azul: no três, no seis, no nove. Ela fecha cada bloco. [confident, clear, unhurried voice] Contando de três em três: três, seis, nove, doze. O doze também fecha um bloco. [pleased, lively voice] Então a bandeirinha doze é azul. [upbeat, encouraging voice] Agora é a sua vez, com o sapo. Ele está no cinco e pula de três em três. [curious] Em que número ele chega no quarto número da sequência? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 
 [long pause]
 
-[engaging, energetic, conversational voice] Vamos completar uma parte juntos. Antes de ouvir a resposta, mostre o próximo passo. Marque o bloco declarado e relacione a posição ao lugar dentro dele. A sequência começa em 6 e aumenta sempre de 3 em 3. Qual é o quarto termo? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Existem três saltos: 6 mais 3 vezes 3 é igual a 15. Compare esse passo com a sua escolha. Mostre o que ele representa.
-
-[long pause]
-
-[engaging, energetic, conversational voice] A pergunta mudou. Diga o que ficou igual e escolha onde começar. Marque o bloco declarado e relacione a posição ao lugar dentro dele. A sequência começa em 2 e aumenta sempre de 3 em 3. Qual é o quarto termo? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Existem três saltos: 2 mais 3 vezes 3 é igual a 11. Volte à pergunta e confira se a resposta fala da quantidade pedida.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Use o modelo se precisar. Faça uma previsão e teste sua ideia antes de continuar. Marque o bloco declarado e relacione a posição ao lugar dentro dele. A sequência começa em 3 e aumenta sempre de 3 em 3. Qual é o quarto termo? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Existem três saltos: 3 mais 3 vezes 3 é igual a 12. Se sua ideia foi diferente, compare as duas com as mesmas peças ou marcas.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Tente mostrar sua estratégia neste novo caso. Você pode falar, desenhar ou apontar. Marque o bloco declarado e relacione a posição ao lugar dentro dele. A sequência começa em 4 e aumenta sempre de 3 em 3. Qual é o quarto termo? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Existem três saltos: 4 mais 3 vezes 3 é igual a 13. Explique o que ajudou a decidir. Depois tente outro caso na biblioteca.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Confundir a quantidade de figuras diferentes com o comprimento do bloco ou tratar uma continuação possível como obrigatória. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] A Debinha fez um colar: estrela, bola, bola, estrela, bola, bola. [thoughtful] O Dedé olhou e disse: o bloco tem duas contas, porque só tem estrela e bola. [curious] O Dedé tem razão? [short pause] [reassuring, encouraging voice] Tem dois tipos de conta, é verdade. Mas o pedaço que volta tem três: estrela, bola, bola. [engaging, energetic, conversational voice] Então, para achar o bloco, procure onde a fila recomeça igual, e não quantos tipos de figura aparecem. [upbeat, encouraging voice] Bata palmas no ritmo do colar: uma palma para cada conta, e uma pausa quando o bloco recomeça. [short pause] Quando terminar, clique em Concluir aula.

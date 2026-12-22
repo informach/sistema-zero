@@ -1,12 +1,14 @@
 # Aula 5 · Igualdades que se mantêm
 
-**Objetivo observável:** Explicar e aplicar igualdades que se mantêm, conferindo condições e resultado.
+**Objetivo observável:** Descobrir o valor de uma peça escondida numa balança tirando o mesmo dos dois lados, repartindo o que sobra e conferindo na balança do começo.
 
 **Pré-requisitos e apoio:** Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade. Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-05.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; toda criança ilustrada é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
+
+**Pausas:** cada `[short pause]` depois de uma pergunta ou de um pedido de gesto é a vez da criança. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -14,106 +16,57 @@
 
 **Modelo:** Conectar desenho, tabela e conta. Apresentar cada condição isolada e depois mostrar como elas atuam juntas.
 
-**Participacao:** Oferecer um registro parcial para completar e um plano curto consultável. Pedir que mostre como um dado aparece no modelo.
+**Participação:** Oferecer um registro parcial para completar e um plano curto consultável. Pedir que mostre como um dado aparece no modelo.
 
 **Retirada:** Apresentar outro problema com a mesma relação e retirar uma etapa do modelo. Conservar a consulta às convenções.
 
-**Evidencia:** Relacionar duas condições, conferir e explicar o que mudou no novo caso. Dificuldade de cálculo não é automaticamente dificuldade conceitual.
+**Evidência:** Relacionar duas condições, conferir e explicar o que mudou no novo caso. Dificuldade de cálculo não é automaticamente dificuldade conceitual.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · A ideia que organiza a solução
+## Parte 1 · Tirar o mesmo dos dois lados
 
 **Clipe:** `video-5-ideia`
 
-**Na tela:** No "Uma balança em equilíbrio representa duas quantidades iguais", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "Na feira de ciências da escola, a Debinha montou uma balança de dois pratos.", sala de aula com mesas da feira de ciências; Debinha de uniforme ao lado de uma balança de pratos reta. Helena à esquerda. No "Num prato, ela pôs três latinhas iguais e dois pesinhos.", prato da esquerda: 3 latinhas e 2 pesinhos; prato da direita: 20 pesinhos em quatro fileiras de 5; o fiel no meio, reto. No "Se ela tirar os dois pesinhos só do prato das latinhas, o que acontece com a balança?", pausa de 3 s: nada se mexe. No "Ela entorta: o prato dos vinte pesinhos desce, porque ficou mais pesado que o outro.", os 2 pesinhos saem da esquerda; a balança inclina para a direita. No "Mas, se ela tirar dois pesinhos de cada lado, a balança continua reta.", os 2 pesinhos voltam e a balança se endireita; depois saem 2 da esquerda e 2 da direita, juntos, e ela continua reta: 3 latinhas contra 18 pesinhos. No "É como um cabo de guerra empatado: se sai uma pessoa de cada lado, continua empatado.", desenho de 2 a 3 s: dois times de adultos, de camiseta azul e de camiseta laranja, puxando uma corda; sai uma pessoa de cada lado e a fita do meio da corda não se mexe. No "Quanto pesa cada latinha?", pausa de 3 s: volta à balança reta: 3 latinhas contra 18 pesinhos, parada.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Uma balança em equilíbrio representa duas quantidades iguais. Retirar o mesmo peso dos dois lados conserva a igualdade; retirar de um lado apenas pode desfazê-la. Se dois blocos iguais pesam o mesmo que seis peças pequenas, cada bloco equivale a três dessas peças. Explique primeiro a troca com objetos, depois registre-a com símbolos. Em comparações, maior quantidade de objetos não significa maior massa: é preciso conhecer o valor de cada tipo. Se uma balança mostra somente mais pesado, ela produz uma desigualdade, não uma igualdade. Combine relações usando uma unidade comum. Para conferir um valor escondido, recoloque-o em todas as balanças. Uma resposta que funciona em uma só relação ainda pode estar errada.
+[upbeat, welcoming voice] Na feira de ciências da escola, a Debinha montou uma balança de dois pratos. [engaging, energetic, conversational voice] Num prato, ela pôs três latinhas iguais e dois pesinhos. No outro, vinte pesinhos. E a balança ficou reta. [curious] Se ela tirar os dois pesinhos só do prato das latinhas, o que acontece com a balança? [short pause] [engaging, energetic, conversational voice] Ela entorta: o prato dos vinte pesinhos desce, porque ficou mais pesado que o outro. [pleased, lively voice] Mas, se ela tirar dois pesinhos de cada lado, a balança continua reta. Tirar o mesmo dos dois lados mantém o equilíbrio. [engaging, energetic, conversational voice] É como um cabo de guerra empatado: se sai uma pessoa de cada lado, continua empatado. [curious] Agora sobraram três latinhas de um lado e dezoito pesinhos do outro. Quanto pesa cada latinha? [short pause] [upbeat, encouraging voice] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Pratos em equilíbrio
+## Parte 2 · Repartir e conferir
 
 **Clipe:** `video-5-ideia-1`
 
-**Na tela:** No "Vou mostrar como uma informação do enunciado aparece na representação", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: 5+□=8. Qual é o número escondido? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Mostre o que os dois lados representam e preserve a equivalência.].
+**Na tela:** No "Lembra das três latinhas da Debinha, que pesam o mesmo que dezoito pesinhos?", a balança reta, 3 latinhas contra 18 pesinhos; Debinha e Dedé ao lado. Helena à esquerda. No "O Dedé foi chutando: se cada latinha pesasse cinco pesinhos, as três pesariam quinze, e isso é pouco.", um quadro ao lado do Dedé ganha duas linhas: 5 dá 15, pouco; 7 dá 21, muito. No "A Debinha repartiu: dezoito pesinhos em três grupos iguais dão seis em cada grupo.", os 18 pesinhos se separam em três grupos de 6, cada grupo embaixo de uma latinha. No "Como dá para ter certeza de que seis está certo?", pausa de 3 s: nada se mexe. No "Conferindo na balança do começo: três latinhas de seis são dezoito, e mais os dois pesinhos, vinte.", cada latinha vira 6 pesinhos no prato da esquerda; com os 2, são 20 contra 20, e a balança fica reta. No "O chute do Dedé também chega lá, mas demora.", lado a lado: o quadro de chutes do Dedé e os três grupos de 6 da Debinha. No "Agora é a sua vez, com caixas.", fusão para o palco do jogo da aula 5; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Tirar dos dois lados”, “Repartir”, “Conferir”. No "Duas caixas iguais e duas peças pequenas pesam o mesmo que doze peças pequenas.", visual do jogo: a balança reta com 2 caixas e 2 pequenas à esquerda e 12 pequenas à direita, aparecendo quando nomeadas. No "Quanto vale cada caixa?", pausa de 3 s: nenhuma peça sai dos pratos.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Vou mostrar como uma informação do enunciado aparece na representação. Mostre o que os dois lados representam e preserve a equivalência. 5 mais um número escondido é igual a 8. Qual é o número escondido? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 8 menos 5 é igual a 3. Confira a unidade e ligue cada passo à situação.
+[upbeat, welcoming voice] Lembra das três latinhas da Debinha, que pesam o mesmo que dezoito pesinhos? [engaging, energetic, conversational voice] O Dedé foi chutando: se cada latinha pesasse cinco pesinhos, as três pesariam quinze, e isso é pouco. Se pesasse sete, seriam vinte e um, e isso é muito. A Debinha repartiu: dezoito pesinhos em três grupos iguais dão seis em cada grupo. Então cada latinha pesa seis pesinhos. [curious] Como dá para ter certeza de que seis está certo? [short pause] [pleased, lively voice] Conferindo na balança do começo: três latinhas de seis são dezoito, e mais os dois pesinhos, vinte. É igual ao outro prato! [engaging, energetic, conversational voice] O chute do Dedé também chega lá, mas demora. Repartir é mais rápido, e conferir no começo mostra que a resposta vale. [upbeat, encouraging voice] Agora é a sua vez, com caixas. O plano tem três passos: tirar dos dois lados, repartir e conferir. [engaging, energetic, conversational voice] Duas caixas iguais e duas peças pequenas pesam o mesmo que doze peças pequenas. [curious] Quanto vale cada caixa? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Parte 3 · Trocas justas
+## Faça você
 
-**Clipe:** `video-5-ideia-2`
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta; o momento 1 traz um registro parcial para completar, e o momento 2 tem uma etapa de apoio a menos. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
-**Na tela:** No "Observe uma condição de cada vez", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: 6+□=10. Qual é o número escondido? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Mostre o que os dois lados representam e preserve a equivalência.].
+1. **Como no vídeo:** Duas caixas iguais e 2 pequenas pesam o mesmo que 12 pequenas. Tire o mesmo dos dois lados. Rever: “No vídeo: tirar o mesmo dos dois lados mantém o equilíbrio.”
+2. **Agora outro caso:** Agora 2 caixas e 4 pequenas contra 12. Tire dos dois lados e digite quanto vale cada caixa. Rever: “No vídeo: repartir é mais rápido, e conferir no começo mostra que a resposta vale.”
 
-**Fala para ElevenLabs:**
+**Verificação da apostila:** Duas peças iguais e mais 4 unidades somam 12. Quanto vale cada peça? Referência para quem acompanha: Retire 4: sobram 8; divida por duas peças: 4.
 
-```text
-[engaging, energetic, conversational voice] Observe uma condição de cada vez. Depois vamos usá-las juntas. Mostre o que os dois lados representam e preserve a equivalência. 6 mais um número escondido é igual a 10. Qual é o número escondido? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 10 menos 6 é igual a 4. Mostre onde as duas condições foram respeitadas. Compare outro caso: 1 pera pesa o mesmo que 2 ameixas. 1 maçã pesa o mesmo que 3 ameixas. Quantas ameixas pesam o mesmo que 2 peras e 1 maçã? Pause para tentar. Ao continuar, confira: 2 peras é igual a 4 ameixas; mais 3 da maçã: 7.
-```
+**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
 
-## Parte 4 · Quem é mais pesado?
-
-**Clipe:** `video-5-ideia-3`
-
-**Na tela:** No "Complete um registro parcial antes de conferir a resolução", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Duas peças iguais e mais 2 unidades somam 12. Quanto vale cada peça? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Mostre o que os dois lados representam e preserve a equivalência.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Complete um registro parcial antes de conferir a resolução. Mostre o que os dois lados representam e preserve a equivalência. Duas peças iguais e mais 2 unidades somam 12. Quanto vale cada peça? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Retire 2: sobram 10; divida por duas peças: 5. Compare o passo completado e explique a relação usada. Compare outro caso: O gato é mais pesado que o coelho. O coelho é mais pesado que o hamster. Qual é o mais leve dos três? Pause para tentar. Ao continuar, confira: Gato > coelho > hamster.
-```
-
-## Parte 5 · O peso escondido
-
-**Clipe:** `video-5-ideia-4`
-
-**Na tela:** No "Neste caso, escolha uma representação", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Duas peças iguais e mais 3 unidades somam 15. Quanto vale cada peça? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Mostre o que os dois lados representam e preserve a equivalência.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Neste caso, escolha uma representação. Faça uma previsão antes da conta. Mostre o que os dois lados representam e preserve a equivalência. Duas peças iguais e mais 3 unidades somam 15. Quanto vale cada peça? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Retire 3: sobram 12; divida por duas peças: 6. Confira o resultado por outra leitura do modelo ou pela operação inversa. Compare outro caso: Uma balança equilibrada tem, de um lado, um saco e um peso de 300 gramas; do outro, pesos de 500 e 200 gramas. Quanto pesa o saco, em gramas? Pause para tentar. Ao continuar, confira: 500 mais 200 é igual a 700; 700 menos 300 é igual a 400.
-```
-
-## Parte 6 · Balanças com números
-
-**Clipe:** `video-5-ideia-5`
-
-**Na tela:** No "Resolva com uma etapa a menos de apoio", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Duas peças iguais e mais 4 unidades somam 10. Quanto vale cada peça? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Mostre o que os dois lados representam e preserve a equivalência.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Resolva com uma etapa a menos de apoio. As convenções podem continuar visíveis. Mostre o que os dois lados representam e preserve a equivalência. Duas peças iguais e mais 4 unidades somam 10. Quanto vale cada peça? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Retire 4: sobram 6; divida por duas peças: 3. Diga o que você precisou retomar e mostre como usaria a ideia em outro caso. Compare outro caso: Na balança de números, um lado tem o número escondido mais 7 e o outro tem 15. Qual é o número escondido? Pause para tentar. Ao continuar, confira: 15 menos 7 é igual a 8.
-```
-
-## Parte 7 · Uma escolha sua
+## Parte 3 · Olho no engano: tirar de um lado só
 
 **Clipe:** `video-5-conferir`
 
-**Na tela:** No "Transformar um prato inclinado em igualdade ou trocar objetos diferentes como se tivessem o mesmo peso", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "Na feira, o Dedé está ajudando a pesar abóboras numa balança de dois pratos.", banca da feira; Dedé de avental de feirante ao lado da balança. Helena à esquerda. No "Num prato estão duas abóboras iguais e três pesos de um quilo.", prato da esquerda: 2 abóboras e 3 pesos de 1 kg; prato da direita: 17 pesos de 1 kg; o fiel reto. No "O Dedé tirou os três pesos só do prato das abóboras e disse: duas abóboras pesam dezessete quilos.", os 3 pesos saem da esquerda e a balança inclina para a direita; um balão sobre o Dedé mostra 2 abóboras e 17 kg. No "O que o Dedé esqueceu?", pausa de 3 s: nada se mexe; a balança continua inclinada. No "Ele tirou peso de um lado só, e a balança entortou: o que era igual deixou de ser.", três pesos saem da direita; a balança volta a ficar reta: 2 abóboras contra 14 pesos. No "Assim, duas abóboras pesam catorze quilos, e cada uma pesa sete.", os 14 pesos se separam em dois grupos de 7, um embaixo de cada abóbora. No "Então, antes de tirar, olhe para os dois pratos: o que sai de um tem que sair do outro.", o balão do Dedé some; ele faz cara de descoberta. No "Com os braços abertos, faça a balança: tire um peso de uma mão só e mostre para que lado ela entorta.", pausa de 3 s: a cena parada na balança reta.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Transformar um prato inclinado em igualdade ou trocar objetos diferentes como se tivessem o mesmo peso. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] Na feira, o Dedé está ajudando a pesar abóboras numa balança de dois pratos. [engaging, energetic, conversational voice] Num prato estão duas abóboras iguais e três pesos de um quilo. No outro, dezessete pesos de um quilo. E a balança está reta. [thoughtful] O Dedé tirou os três pesos só do prato das abóboras e disse: duas abóboras pesam dezessete quilos. [curious] O que o Dedé esqueceu? [short pause] [reassuring, encouraging voice] Ele tirou peso de um lado só, e a balança entortou: o que era igual deixou de ser. Para continuar igual, ele precisa tirar três pesos do outro prato também. [confident, clear, unhurried voice] Assim, duas abóboras pesam catorze quilos, e cada uma pesa sete. [engaging, energetic, conversational voice] Então, antes de tirar, olhe para os dois pratos: o que sai de um tem que sair do outro. [upbeat, encouraging voice] Com os braços abertos, faça a balança: tire um peso de uma mão só e mostre para que lado ela entorta. [short pause] Quando terminar, clique em Concluir aula.
 ```
-
-## Verificação formativa
-
-Duas peças iguais e mais 4 unidades somam 12. Quanto vale cada peça?
-
-**Referência para quem acompanha:** Retire 4: sobram 8; divida por duas peças: 4.
-
-## Experiência ou aplicação breve
-
-Balanças com peças equivalentes, registro das trocas e segundo caso com outra quantidade, sem mostrar a solução antecipadamente.
-
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

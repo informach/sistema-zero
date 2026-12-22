@@ -1,12 +1,14 @@
 # Aula 8 · Comparar com o mesmo começo
 
-**Objetivo observável:** Mostrar a relação por uma escolha, construção ou previsão.
+**Objetivo observável:** Comparar comprimentos com o mesmo começo e medir com blocos iguais.
 
 **Pré-requisitos e apoio:** Observar o repertório antes de apresentar números, formas e instruções novos. Fala, gesto, objetos grandes e apontamento. Uma relação por vez; leitura pelo adulto. A manipulação faz parte da explicação.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-08.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; toda criança ilustrada é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
+
+**Pausas:** cada `[short pause]` depois de uma pergunta ou de um pedido de gesto é a vez da criança. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -14,46 +16,45 @@
 
 **Modelo:** Demonstrar uma ação e deixar o efeito visível. Relacionar a palavra falada ao objeto; não exigir que leia o comando.
 
-**Participacao:** A criança escolhe, monta, aponta ou fala. O adulto pode operar o aparelho enquanto ela toma a decisão.
+**Participação:** A criança escolhe, monta, aponta ou fala. O adulto pode operar o aparelho enquanto ela toma a decisão.
 
 **Retirada:** Repetir com uma pequena mudança, mantendo o modelo visível se necessário. A ajuda operacional continua disponível.
 
-**Evidencia:** Mostrar a relação e aplicá-la em outro caso pequeno. Não exigir escrita, rapidez, arrasto fino ou explicação formal.
+**Evidência:** Mostrar a relação e aplicá-la em outro caso pequeno. Não exigir escrita, rapidez, arrasto fino ou explicação formal.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · Uma descoberta para observar
+## Parte 1 · Começar na mesma linha
 
 **Clipe:** `video-8-ideia`
 
-**Na tela:** No "Vamos descobrir qual fita é mais comprida", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "fizeram cobrinhas de massinha", vista de cima da mesa: a cobrinha rosa da Debinha começa mais à direita que a azul do Dedé. No "Mas será que é mesmo?", pausa com as cobrinhas paradas. No "começa mais para a frente", os dois começos ganham uma marca, em lugares diferentes. No "É como numa corrida", desenho de 2 a 3 segundos: Dedé e Debinha lado a lado na linha de largada. No "eu encosto as duas cobrinhas na beirada da mesa", as cobrinhas deslizam até a beirada, que vira uma linha forte. No "agora a do Dedé vai mais longe", a ponta da cobrinha azul ganha contorno. No "Aponte para a cobrinha mais comprida.", pausa com as cobrinhas alinhadas.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Vamos descobrir qual fita é mais comprida. Coloque as duas começando na mesma linha. Agora compare até onde cada uma chega. Se uma fita estiver mais para a frente, ela pode parecer maior sem ser. Também podemos medir com blocos iguais, colocando um depois do outro sem espaços e sem sobrepor. A unidade precisa ser a mesma para comparar as contagens. Medir com a mão de pessoas diferentes pode produzir números diferentes para a mesma mesa.
+[upbeat, welcoming voice] A Debinha e o Dedé fizeram cobrinhas de massinha. A da Debinha parece mais comprida. [curious] Mas será que é mesmo? [short pause] [engaging, energetic, conversational voice] Repare: a cobrinha dela começa mais para a frente. Assim não dá para comparar. É como numa corrida: todo mundo sai da mesma linha. [confident, clear, unhurried voice] Então eu encosto as duas cobrinhas na beirada da mesa. [pleased, lively voice] Olha só: agora a do Dedé vai mais longe. [engaging, energetic, conversational voice] Para comparar, as duas começam na mesma linha. Aí é só olhar qual vai mais longe. [upbeat, encouraging voice] Aponte para a cobrinha mais comprida. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Veja uma possibilidade
+## Parte 2 · Medir com blocos iguais
 
 **Clipe:** `video-8-exemplo`
 
-**Na tela:** No "Uma fita cobre quatro blocos iguais e outra cobre seis: a segunda é mais comprida", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "Ela mede com blocos de montar", blocos iguais aparecem ao lado das cobrinhas alinhadas. No "um do lado do outro", os blocos se encaixam embaixo da cobrinha rosa, sem vão. No "A cobrinha da Debinha cobre três blocos.", os três blocos da rosa acendem um de cada vez. No "E a do Dedé?", pausa com os blocos da azul ainda apagados. No "Um, dois, três, quatro.", os blocos da azul acendem quando o número é falado. No "a do Dedé tem um bloco a mais", o quarto bloco ganha contorno. No "Tem duas fitas, cada uma começando num lugar.", troca para o visual do jogo: duas fitas com começos diferentes e a linha de partida. No "Qual é a mais comprida?", pausa final; as fitas não se mexem.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Uma fita cobre quatro blocos iguais e outra cobre seis: a segunda é mais comprida. Vou alinhar os começos. As duas fitas serão medidas com blocos do mesmo tamanho. Você pode mostrar sua ideia com peças, desenho ou apontamento. Quando terminar, clique em Próxima parte.
+[engaging, energetic, conversational voice] Agora a Debinha quer saber quanto uma cobrinha é maior que a outra. Ela mede com blocos de montar, todos do mesmo tamanho. [confident, clear, unhurried voice] Os blocos vão um do lado do outro, sem espaço e sem ficar um em cima do outro. [engaging, energetic, conversational voice] A cobrinha da Debinha cobre três blocos. [curious] E a do Dedé? [short pause] [confident, clear, unhurried voice] Um, dois, três, quatro. [pleased, lively voice] Quatro blocos: a do Dedé tem um bloco a mais. [engaging, energetic, conversational voice] Blocos iguais, um do lado do outro, sem espaço: assim a medida fica justa. [upbeat, encouraging voice] Agora é a sua vez. Tem duas fitas, cada uma começando num lugar. Qual é a mais comprida? [short pause] Para descobrir, clique em Próxima parte.
 ```
 
-## Verificação formativa
+## Faça você
 
-Uma fita cobre 5 blocos iguais e outra cobre 7. Quantos blocos a segunda cobre a mais?
+Depois do vídeo 2, o jogo da Faísca, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois.
 
-**Referência para quem acompanha:** 7−5=2, usando a mesma unidade.
+1. **Como no vídeo:** Encoste as duas fitas na linha de partida. Rever: “No vídeo: para comparar, as duas começam na mesma linha.”
+2. **Agora outro caso:** Meça as fitas: ponha blocos debaixo de cada uma. Rever: “No vídeo: blocos iguais, um do lado do outro, sem espaço.”
 
-## Experiência ou aplicação breve
-
-Manipulação breve com peças e representação grande; o adulto lê sem escolher a resposta.
+**Na apostila (Sua vez de descobrir):** Uma fita cobre 5 blocos iguais e outra cobre 7. Quantos blocos a segunda cobre a mais? Referência para quem acompanha: 7−5=2, usando a mesma unidade.
 
 **Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

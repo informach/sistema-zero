@@ -1,0 +1,87 @@
+# Review pedagógico · Matemática da Faísca
+
+Curso **Um mundo de descobertas matemáticas** (Faísca, 5 e 6 anos), 12 aulas, 24 clipes, revisado em 22/12/2026 contra as [Diretrizes pedagógicas](../../../../aulas-interativas-tecnico/DIRETRIZES-PEDAGOGICAS.md), a [Descoberta guiada](../../../../aulas-interativas-tecnico/DESCOBERTA-GUIADA.md), o [contrato de voz](../../../../aulas-interativas-tecnico/DIRETRIZES-VOZ-ELEVENLABS.md), a [especificação do roteiro](../../../../aulas-interativas-tecnico/ESPEC-ROTEIRO.md), o Guia de Perfis Pedagógicos (Faísca e parte comum) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). Cada achado traz a evidência e a correção feita. A correção está na fonte: `FAISCA_VIDEO` em [`pedagogia.py`](../../../matematica-olimpica/producao/pedagogia.py), o gerador [`gerar_conteudo.py`](../../../matematica-olimpica/producao/gerar_conteudo.py) e o Rever do jogo em `packages/core/src/activity-games/explorador/a1-aulas.ts`, `a2-aulas.ts` e `a3-aulas.ts`.
+
+## O curso inteiro
+
+### 1. Os vídeos não tinham situação, personagem nem criança participando
+
+**Evidência.** Nenhuma das 24 falas citava Dedé ou Debinha. 21 das 24 não tinham uma pergunta. Os clipes abriam com uma ordem de manipulação de peças que quem assiste não tem na mão: “Coloque uma peça em cada lugar.”, “Monte quatro lugares e três peças.”, “Pegue um triângulo e vire a ponta para outro lado.”, “Gire um quadrado.”. A frase “Você pode mostrar sua ideia com peças, desenho ou apontamento.” fechava os 12 clipes 2 sem nada para mostrar. O Guia pede, para a Faísca, personagens e objetos conhecidos, uma ação demonstrada e a vez entregue com espera (“Mostre uma ação, entregue a vez e espere a resposta, sem preencher imediatamente o silêncio”).
+
+**Correção.** Todo clipe abre numa situação de casa ou de brincadeira com Dedé ou Debinha (um lanche de ursinhos, a lagoa da praça, as garagens de carrinhos, o colar, a pipa, o jogo de trilha, o tapete de encaixe, as cobrinhas de massinha, a hora de calçar o tênis, a adivinha, a caixa de brinquedos, as filas no tapete). A pergunta vem antes da resposta, com uma pausa de participação de 3 s, e cada clipe 1 termina num gesto da criança (apontar, mostrar nos dedos, passar o dedo no ar, responder com a cabeça). São 48 pausas no curso, todas marcadas no storyboard e conferidas pelo `conferir.py`.
+
+### 2. Várias ideias empilhadas no mesmo clipe
+
+**Evidência.** O clipe 1 da aula 1 juntava correspondência um a um, não recontar, o último número como quantidade e a conservação. O da aula 5 juntava o giro, a comparação de quatro formas, a definição de quadrado e retângulo e “Não é preciso decorar essas palavras”. O da aula 9 juntava a ordem dos acontecimentos, o calendário, as semanas e a duração de duas ações. O Guia lista como limite da faixa “memorizar comandos ou várias instruções ao mesmo tempo” e o próprio curso promete “Uma relação por vez”.
+
+**Correção.** Uma ideia por clipe, e cada ideia é a que um momento do Faça você pede: o clipe 1 ensina a ideia do momento 1 e o clipe 2 a do momento 2. O que nenhum dos dois momentos usa saiu do vídeo (semanas e duração na aula 9, a comparação de quatro formas na aula 5, a sequência inventada na aula 4).
+
+### 3. O vídeo dava a resposta do Faça você
+
+**Evidência.** O momento 1 do jogo repete o caso do vídeo, e o vídeo já dizia a resposta: “Falta uma peça para que cada lugar receba uma” (aula 1), “chegaram duas: agora são seis” (aula 2), “deixa quatro em cada grupo” (aula 3), “O quinto gesto, mantendo essa regra, é palma” (aula 4), “Você chega ao terceiro lugar” (aula 6), “a pista tem três lados escolhe o triângulo” (aula 10), “Sair uma lua é impossível” (aula 11). O botão Rever do jogo repetia as mesmas respostas. O contrato de produção diz: “Nunca mostrar a resposta do Faça você”.
+
+**Correção.** A ideia é ensinada e respondida numa situação diferente do jogo; o clipe 2 termina mostrando o caso do momento 1 no visual do próprio jogo e para na pergunta, sem resposta (“Tem quatro lugares e três peças. Será que dá uma peça para cada lugar?”). O momento 2 é um caso novo que o vídeo não mostra. Os 24 Rever passaram a citar a frase da ideia dita no vídeo (“um em cada lugar mostra se sobra ou se falta”), nunca o resultado, e o `conferir.py` confere que cada frase do Rever é dita na aula.
+
+### 4. O Na tela era o mesmo texto nas 24 partes
+
+**Evidência.** Todas as partes tinham “No "‹as primeiras 16 palavras da fala›", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.]”. Nada dizia o que aparece, quando, nem onde a imagem para.
+
+**Correção.** O Na tela de cada parte tem de 4 a 8 citações literais da fala, cada uma com o que aparece naquele momento (o ursinho que sobra pulsando, os patinhos novos separados, o arco no pedacinho que volta, a casa do começo cinza). O gerador recusa uma citação que não está na fala. O storyboard de cada aula detalha plano, atuação, o que fica parado e as pausas, e o `cenas.json` leva o mesmo para o EdiSVG.
+
+### 5. Tom de instrução e uma voz só
+
+**Evidência.** As 24 falas tinham uma única tag, `[engaging, energetic, conversational voice]`, no começo. As frases eram definições soltas (“Uma coleção pode mudar. Juntar traz peças para ela; retirar leva peças embora.”, “Uma previsão pode ser certa, possível ou impossível.”), com vocabulário de adulto (coleção, previsão, possível, impossível, unidade, referências).
+
+**Correção.** Conversa com conectores (então, por isso, mas, e aí), o porquê junto de cada resultado, chamados de atenção pontuais (“Olha só”, “Repare”) e a direção de voz por intenção: `[upbeat, welcoming voice]` na abertura, `[curious]` nas perguntas, `[confident, clear, unhurried voice]` nas contagens, `[pleased, lively voice]` no resultado e `[upbeat, encouraging voice]` no convite. As palavras difíceis viraram as da criança: “pode sair”, “não pode sair”, “com certeza”, “o mesmo tanto”, “o pedacinho que volta”, “blocos iguais”. Cada analogia vem de casa ou da brincadeira: dança das cadeiras, dar as mãos para atravessar a rua, refrão de música, cambalhota, linha de largada, calçar o tênis antes da meia.
+
+### 6. O roteiro não descrevia a aula que existe na plataforma
+
+**Evidência.** O roteiro terminava em “Verificação formativa” e “Experiência ou aplicação breve: Manipulação breve com peças e representação grande”, mas a aula real tem o jogo Faça você do catálogo `AULAS_FAISCA`, com dois momentos. O objetivo “Mostrar a relação por uma escolha, construção ou previsão.” era igual nas 12 aulas e nas 36 seções dos manifestos, e as partes se chamavam “Uma descoberta para observar” e “Veja uma possibilidade” em todas as aulas. O apresentador estava “A definir pela direção: Helena ou Júlio”, e o contrato fixa Helena na Faísca.
+
+**Correção.** Cada roteiro tem a seção Faça você com o pedido e o Rever dos dois momentos, lidos do manifesto, e a página “Sua vez de descobrir” da apostila como referência. Cada aula tem um objetivo observável próprio e cada parte um título próprio (são os que aparecem em Partes da aula). O cabeçalho diz quem conduz (Helena), que Dedé e Debinha atuam sem voz e que o Zappy não entra no vídeo, e liga o storyboard da aula. O catálogo comum registra Helena.
+
+### 7. A aula 12 falava com o adulto
+
+**Evidência.** A fala era “Eu vou pedir que você mostre o que ajudou a decidir. (…) Você pode pedir ajuda para ouvir a pergunta ou mover uma peça. Esse apoio não tira de você a descoberta.”, e o erro comum era “Julgar compreensão pela rapidez, pela escrita ou por ficar quieto”, um cuidado de quem acompanha. O Faça você da aula é outro: “A fila comprida tem mais? Faça pares para descobrir”.
+
+**Correção.** A aula fecha o curso com o que a criança faz no jogo: Dedé acha que a fila comprida de carrinhos tem mais, os pares mostram que é o mesmo tanto, e o clipe 2 mostra os jeitos de explicar como descobriu (apontar os pares, contar nos dedos, falar). O título da aula ficou.
+
+### Coesão, eficácia e eficiência
+
+A progressão do curso continua boa e não mudou: quantidade (aulas 1 a 3), padrão (4), forma e posição (5 a 7), medida e tempo (8 e 9), lógica e chance (10 e 11), e o fecho com pares (12), que retoma a aula 1. O vídeo agora prepara exatamente o que o jogo pede, na mesma ordem, e o “Como no vídeo” é de fato o caso em que o vídeo parou. Os clipes ficaram mais longos em palavras (64 a 109, antes 43 a 86) porque ganharam situação, porquê e conversa; com as pausas, a média é de 41 s por clipe e cerca de 17 minutos no curso. Os números dos casos do vídeo ficam dentro do repertório da faixa (até cinco na contagem falada).
+
+O que fica como estava, de propósito: os jogos do Faça você (mecânicas, números e respostas), a apostila e as bibliotecas. A apostila não usa a fala dos vídeos (usa as legendas curtas e a pergunta da página “Sua vez”), então continua coerente sem ser regerada.
+
+## Aula a aula
+
+**Aula 1 · Um lugar para cada peça.** Problema: quatro ideias no clipe 1; o clipe 2 mandava montar peças e dizia que falta uma. Correção: clipe 1, Dedé põe um ursinho em cada cadeira e sobra um em pé (um em cada lugar mostra se sobra ou se falta); clipe 2, Dedé espalha os ursinhos, a Helena conta tocando cada um uma vez (o último número diz quantos são, espalhar não muda) e a cena para nos quatro lugares e três peças do jogo.
+
+**Aula 2 · O que chegou e o que saiu.** Problema: definição abstrata de juntar e retirar, e o vídeo dava o “seis”. Correção: clipe 1, chegam dois patinhos à lagoa da Debinha, separados um instante antes de contar todos; clipe 2, dois voltam para o ninho e a lagoa volta a ser como era; a cena para no lago com quatro pedras e o carrinho com duas.
+
+**Aula 3 · Como deixar os grupos iguais.** Problema: a regra vinha pronta (“passar uma deixa quatro em cada grupo”), com os números do jogo. Correção: clipe 1, as garagens de carrinhos do Dedé comparadas por pares, quem sobra sem par mostra o lado que tem mais; clipe 2, passar um carrinho mexe nos dois lados, e a cena para nos pratos de cinco e três morangos.
+
+**Aula 4 · A parte que recomeça.** Problema: bloco, peça escondida, sequência inventada e regra combinada no mesmo clipe; o vídeo dizia que o quinto gesto é palma. Correção: clipe 1, o colar da Debinha com o pedacinho de três contas que volta (o refrão da música); clipe 2, o ritmo palma e toque feito junto, parado no quinto gesto.
+
+**Aula 5 · A forma continua quando gira.** Problema: quatro ideias e o vocabulário das definições. Correção: clipe 1, contar lados e cantos passando o dedo no quadrado de papel do Dedé; clipe 2, o papel gira, a contagem é a mesma (a cambalhota) e a cena para no triângulo do jogo.
+
+**Aula 6 · Do começo até o destino.** Problema: começo, destino, referências, direita e esquerda no mesmo clipe; o vídeo dava o terceiro lugar. Correção: clipe 1, a trilha da Debinha, a casa do começo não conta e cada pulo é um passo; clipe 2, contar os pulos com o dedo, parado na Debinha na pedra do começo, antes de avançar dois espaços.
+
+**Aula 7 · Peças que formam outra figura.** Problema: lista de conferências sem situação. Correção: clipe 1, o tapete de encaixe do Dedé com o buraco e a peça em cima da outra; clipe 2, a peça que só cabe em pé (girar e testar), parada no quadrado tracejado com as duas peças fora.
+
+**Aula 8 · Comparar com o mesmo começo.** Problema: duas ideias (alinhar e medir com unidade) e a resposta da comparação. Correção: clipe 1, as cobrinhas de massinha alinhadas na beirada da mesa (a linha de largada); clipe 2, medir com blocos iguais, um do lado do outro, parado nas duas fitas do jogo com começos diferentes.
+
+**Aula 9 · Antes, depois e o que se repete no dia.** Problema: ordem, calendário, semanas e duração numa fala só, com “Vamos procurar um dia conhecido (…) sem exigir que você leia os nomes sozinho”. Correção: clipe 1, a ordem de calçar meia, tênis e cadarço (o tênis antes da meia como desenho de humor); clipe 2, o casulo e a borboleta na fileira de dias, o dia do começo ainda não passou, parado nas figuras da sementinha embaralhadas. O título ficou (a apostila usa).
+
+**Aula 10 · O que as pistas deixam escolher.** Problema: as duas pistas do momento 2 viravam a frase de abertura, e o vídeo escolhia o triângulo do momento 1. Correção: clipe 1, a adivinha com uma pista (é redondo); clipe 2, duas pistas (redondo e com listras) conferidas uma de cada vez, com o dado listrado que combina só com uma; a cena para no cartão “três lados” e nas três peças.
+
+**Aula 11 · Pode, não pode, vai acontecer.** Problema: certo, possível e impossível em linguagem de adulto, e a resposta da lua. Correção: clipe 1, a caixa de carrinhos e bolas do Dedé, o que não está lá dentro não pode sair; clipe 2, o saco só de bolas (vai sair com certeza) comparado com a caixa misturada (pode, mas não é certeza), parado na sacola de três estrelas e nos cestos vazios.
+
+**Aula 12 · Mostre como você descobriu.** Problema: fala dirigida ao adulto, sem relação com o jogo da aula. Correção: clipe 1, a fila comprida de carrinhos do Dedé contra as bonecas juntinhas da Debinha, conferidas por pares; clipe 2, o mesmo tanto de muitos jeitos e os jeitos de mostrar como descobriu, parado nas duas filas de cinco peças.
+
+## O que fica para depois desta revisão
+
+- **Staging.** O curso publicado em staging ainda tem os títulos de parte, os objetivos e o Rever antigos. Valem depois de reimportar os 12 manifestos no Admin (os ids de clipe e de seção não mudaram) e de o core com o Rever novo subir no deploy.
+- **Voz e pausas.** Gerar a voz da Helena com o `.elevenlabs.txt` de cada aula, ouvir, e conferir na montagem as pausas de 3 s e o tempo das contagens (o storyboard estima pela fala).
+- **Acervo.** Desenhar o que o [README](README.md) lista como faltando (poses `escuta`, `contar-dedos`, `palma`, `pensar`, `comemorar`, `sentado`, `agachado`, os cenários, os objetos e os figurinos de cena) e montar a aula 1 como piloto.
+- **Ensaio.** Acompanhar a aula piloto com três crianças da faixa, como pede a proposta: o que já sabem, as pausas, para onde vai a atenção, o Faça você e uma pergunta de transferência. Teste automatizado não comprova compreensão infantil.
+- **Coluna de experiência da matriz.** A `matriz-de-cobertura.csv` e o campo `experiencia` do `curso-editorial.json` continuam com a descrição genérica (“Manipulação breve com peças…”); a regeneração completa (`gerar_conteudo.py` sem opção) é a que reescreve a matriz de todas as faixas.

@@ -10,19 +10,19 @@
 
 **Resumo:** Conhecer as relações, observar exemplos e preparar a aplicação em situações novas.
 
-### Aula 1. O dinheiro e as instituições
+### Aula 1. Dinheiro, troca e Pix
 
-### Aula 2. Escolhas e organização
+### Aula 2. Escolher e anotar
 
 ### Aula 3. Comparar e planejar
 
-### Aula 4. Partes e mudanças de preço
+### Aula 4. Metade e desconto
 
 ### Aula 5. O tempo e os juros
 
 ### Aula 6. Compromissos e preços
 
-### Aula 7. Entender a economia
+### Aula 7. Notícias da economia
 
 ### Aula 8. Poupar com uma finalidade
 
@@ -30,8 +30,8 @@
 
 ### Aula 10. Poupança e títulos públicos
 
-### Aula 11. Emissores e proteções
+### Aula 11. Quem deve e quem protege
 
-### Aula 12. Participação e mercado
+### Aula 12. Ser dono de um pedacinho
 
-### Aula 13. Ler situações e continuar a preparação
+### Aula 13. Ler com calma e conferir

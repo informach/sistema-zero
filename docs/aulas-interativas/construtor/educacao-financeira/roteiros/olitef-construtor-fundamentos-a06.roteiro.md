@@ -4,36 +4,36 @@ Fonte de produção. Depois dos dois vídeos, a criança participa da seção Fa
 
 ## Parte 1. Uma parcela faz parte de um compromisso
 
-**Objetivo:** Comparar total, prazo e condições de crédito e distinguir juros de amortização.
+**Objetivo:** Somar as parcelas de uma compra, comparar o total com o preço à vista e reconhecer que cada parcela precisa caber no orçamento de cada mês.
 
 **Clipe:** `olitef-construtor-fundamentos-a06-p01`
 
-**Na tela:** No "A mochila custa oitenta reais à vista", mostrar quatro recibos distintos de vinte e cinco e manter a etiqueta à vista fora da fila. No "Duas parcelas dão cinquenta reais", agrupar os recibos em pares e comparar cem com oitenta. Marcar os meses ocupados no calendário. No "Em um financiamento, a parte que reduz a dívida original se chama amortização", separar uma parcela ilustrativa em amortização e juros sem atribuir valores ao contrato da mochila. Não converter a diferença em taxa.
+**Na tela:** No "Debinha precisa de uma mochila nova", Debinha e a avó diante da vitrine da loja, com a mochila exposta. No "oitenta reais à vista, ou quatro parcelas de vinte e cinco", o cartaz com a etiqueta 80 de um lado e quatro recibos de 25 do outro. No "quanto a família pagaria, ao todo", pausa de três segundos com os recibos parados. No "a gente põe todos os pagamentos numa fila", os quatro recibos vão para uma fila sobre um calendário de quatro meses, um por mês; a etiqueta 80 fica fora da fila. No "Duas parcelas dão cinquenta", os recibos se agrupam em pares: 50 e depois 100. No "cada parcela é um compromisso", cada mês do calendário ganha um cadeado pequeno. No "mesmo quando a mochila já estiver nas costas de Debinha", Debinha anda com a mochila enquanto as folhas do calendário viram. No "Agora compare os cem do parcelado com os oitenta à vista", o total 100 e a etiqueta 80 lado a lado, na mesma escala. No "o que ainda não dá para saber?", pausa final de quatro segundos, sem marcar a diferença.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] A mochila custa oitenta reais à vista. O cartaz também oferece quatro parcelas de vinte e cinco. Qual seria o gasto se a família escolhesse o pagamento parcelado? Monte uma fila com todos os vencimentos.
+[upbeat, welcoming voice] Debinha precisa de uma mochila nova para o ano que vem. Na loja, o cartaz diz: oitenta reais à vista, ou quatro parcelas de vinte e cinco. A parcela parece pequena, não parece? Mas quanto a família pagaria, ao todo, se escolhesse as parcelas?
 
-[engaging, conversational voice] Duas parcelas dão cinquenta reais. Quatro dão cem. Comparando os totais, o plano parcelado custa vinte reais a mais. A parcela pequena precisa caber no orçamento de cada mês, inclusive depois de levar a mochila.
+[confident, clear, unhurried voice] Para saber, a gente põe todos os pagamentos numa fila, um em cada mês. Duas parcelas dão cinquenta, e quatro dão cem reais. E cada parcela é um compromisso: a família leva a mochila hoje e precisa ter vinte e cinco reais livres em cada um dos quatro meses, mesmo quando a mochila já estiver nas costas de Debinha.
 
-[engaging, conversational voice] Em um financiamento, a parte que reduz a dívida original se chama amortização. Outra parte pode pagar juros. Para descobrir a taxa mensal, precisamos conhecer os valores financiados e as datas. A diferença de vinte reais sozinha não revela essa taxa.
+[thoughtful] Agora compare os cem do parcelado com os oitenta à vista. Com só esses dois preços na mão, o que dá para afirmar com certeza, e o que ainda não dá para saber?
 ```
 
 ## Parte 2. O mesmo dinheiro compra a mesma coisa?
 
-**Objetivo:** Relacionar aumento geral de preços e poder de compra, distinguindo preço isolado e índice.
+**Objetivo:** Reconhecer a perda de poder de compra quando os preços sobem e distinguir o preço de um produto da inflação, que acompanha muitos preços.
 
 **Clipe:** `olitef-construtor-fundamentos-a06-p02`
 
-**Na tela:** No "A turma reservou cem reais para uma cesta", sobrepor duas listas idênticas e alinhar as barras de cem e cento e dez. No "Faltam dez reais", mostrar uma etiqueta menor e duas maiores. Manter o total coerente com os valores apresentados. No "Para acompanhar a inflação, um índice considera muitos produtos e serviços ao longo do tempo", ampliar para alimentação, transporte e outros serviços e comparar duas listas de consumo. Não generalizar a taxa da cesta.
+**Na tela:** No "Dedé leva vinte reais à banca", Dedé diante da banca, com vinte reais em notas e moedas na mão; o jornaleiro, figurante, atrás do balcão. No "quatro, oito, doze, dezesseis, vinte", grupos de quatro reais se formam, um por número falado, cada um ao lado de um pacote. No "o pacote agora custa cinco", a foto da compra de antes fica pequena no canto, e os vinte reais se reagrupam em grupos de cinco. No "cabem só quatro", quatro pacotes na mão de Dedé, ao lado da foto com cinco. No "perdeu poder de compra", a foto e a cena de agora lado a lado. No "isso tem um nome: inflação", várias etiquetas da cidade sobem um pouco ao mesmo tempo. No "é preciso acompanhar muitos preços", uma lupa passa por várias etiquetas, uma por vez. No "Ela separou cem reais para a cesta de compras do mês", a cesta da família e uma barra de cem. No "a mesma cesta custa cento e dez", uma barra de cento e dez alinhada embaixo da de cem, na mesma escala. No "o que acontece agora?", pausa final de quatro segundos, sem marcar o trecho que passa.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] A turma reservou cem reais para uma cesta. No mês anterior, esse valor cobria a compra inteira. Agora os mesmos produtos e quantidades custam cento e dez. Qual parte do preço ficou descoberta?
+[curious] Dedé leva vinte reais à banca para comprar pacotes de figurinhas. Cada pacote custa quatro reais, então ele separa quatro reais para cada um: quatro, oito, doze, dezesseis, vinte. Cabem cinco pacotes.
 
-[engaging, conversational voice] Faltam dez reais. O dinheiro reservado ficou igual, mas compra menos daquela cesta. Essa perda de poder de compra pode acontecer mesmo que alguns itens tenham ficado mais baratos.
+[engaging, energetic, conversational voice] Meses depois, ele volta com os mesmos vinte reais, mas o pacote agora custa cinco. Com cinco reais por pacote, cabem só quatro. O dinheiro é o mesmo, mas compra menos, e a gente diz que ele perdeu poder de compra. Quando os preços de muitas coisas sobem ao longo do tempo, isso tem um nome: inflação. Para medir a inflação, não basta olhar um produto, é preciso acompanhar muitos preços.
 
-[engaging, conversational voice] Para acompanhar a inflação, um índice considera muitos produtos e serviços ao longo do tempo. Cada grupo tem um peso. Duas famílias com compras diferentes podem sentir aumentos diferentes. Que outras etiquetas você consultaria antes de tirar uma conclusão?
+[thoughtful] Agora pense na família de Debinha. Ela separou cem reais para a cesta de compras do mês, e no mês passado esse dinheiro dava certinho. Neste mês, a mesma cesta custa cento e dez. Com os mesmos cem reais, o que acontece agora?
 ```

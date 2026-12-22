@@ -1,14 +1,14 @@
 # Aula 29 · Escolher e conferir as quatro operações
 
-**Objetivo observável:** Aplicar e justificar a relação apresentada no complemento.
+**Objetivo observável:** Decidir quantos grupos guardam todas as peças fazendo grupos cheios e olhando a sobra, e explicar por que uma sobra, mesmo pequena, pede mais um grupo.
 
 **Pré-requisitos e apoio:** Conferir o domínio dos fundamentos indicados no mapa do curso. Exemplos numéricos antes da generalização. Diagrama, tabela e expressão conectados explicitamente. Planejar em etapas.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-29.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão Inventor (11 e 12 anos) do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; todo jovem ilustrado é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
 
-**Evolução dos personagens:** usar Dedé e Debinha em transição ou versão adolescente adequada a esta faixa. Preservar a fisionomia reconhecível dos originais; amadurecer proporções, postura, expressão e figurino. Conferir lado a lado com as referências oficiais antes de aprovar a arte.
+**Pausas:** cada `[short pause]` depois de uma pergunta, de uma aposta ou de um pedido de explicação é a vez de quem assiste. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -16,46 +16,45 @@
 
 **Modelo:** Relacionar caso pequeno, diagrama ou tabela e símbolo. Explicar o que permanece e o que muda em cada registro.
 
-**Participacao:** Registrar previsão e testar uma mudança por vez. Separar resultado observado e interpretação; oferecer modelo de registro.
+**Participação:** Registrar previsão e testar uma mudança por vez. Separar resultado observado e interpretação; oferecer modelo de registro.
 
 **Retirada:** Pedir alteração de um exemplo e discussão do limite da hipótese. Oferecer pistas por necessidade, sem pressupor autonomia por idade.
 
-**Evidencia:** Justificativa curta com condições claras e aplicação em outro caso. Vários testes favoráveis não bastam para provar afirmação universal.
+**Evidência:** Justificativa curta com condições claras e aplicação em outro caso. Vários testes favoráveis não bastam para provar afirmação universal.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · Escolher e conferir as quatro operações
+## Parte 1 · A sobra também viaja
 
 **Clipe:** `video-29-ideia`
 
-**Na tela:** No "Uma operação representa uma ação", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "A Debinha ajuda a organizar a excursão do sexto ano: são trinta e oito pessoas, e cada van leva oito.", estacionamento da escola; Debinha de uniforme com a prancheta da lista, diante das vans enfileiradas. Helena à esquerda. No "Quantas vans a escola precisa contratar?", pausa de 3 s: nada se mexe; a área Hipótese do quadro de investigação, ao lado da prancheta, pulsa. No "Encha as vans de oito em oito: quatro vans levam trinta e duas pessoas, e a quinta já passaria do total.", vista de cima: as vans se enchem uma de cada vez com oito bolinhas; depois de quatro, seis bolinhas ficam fora, na calçada. No "Dá para escrever isso numa linha: trinta e oito é igual a quatro vezes oito, mais seis.", aparece 38 = 4 × 8 + 6, e cada número ganha o rótulo: total, grupos cheios, tamanho do grupo, sobra. No "E as seis pessoas que sobraram ficam na escola?", pausa de 3 s: nada se mexe; as seis bolinhas da calçada pulsam. No "Claro que não: elas pedem mais uma van, mesmo que vá com lugar vazio.", uma quinta van chega; as seis bolinhas entram nela, com dois bancos vazios. No "Mas a pergunta manda.", Helena de volta; atrás dela, quatro vans com o selo “lotada” e a quinta sem selo. No "Diga em voz alta uma situação em que a sobra pede mais um grupo e outra em que ela fica de fora.", pausa de 3 s: volta à vista de cima das cinco vans, parada.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Uma operação representa uma ação. Juntar 27 e 18 peças dá 45: primeiro juntamos 20 com 10, depois 7 com 8, e trocamos dez unidades por uma dezena. Retirar 18 de 45 reconstrói 27. Na comparação, 45 menos 27 encontra a diferença de 18. Multiplicar conta grupos iguais: quatro bandejas com seis peças têm 6 mais 6 mais 6 mais 6, ou 4 vezes 6 é igual a 24. A divisão pode repartir ou formar grupos. Repartir 24 peças entre quatro bandejas dá seis em cada; formar grupos de quatro dá seis grupos. A conta é parecida, mas a unidade da resposta muda. Em 23 dividido por quatro, cabem cinco grupos e sobram três: 23 é igual a 4 vezes 5 mais 3. O resto deve ser menor que quatro; se sobrassem quatro, ainda caberia outro grupo. Para conferir, multiplique o quociente pelo divisor e junte o resto. Quando todos precisam viajar, 23 pessoas em carros de quatro lugares exigem seis carros, embora a divisão tenha quociente cinco. Pergunte sempre o que o resto significa. Antes de armar uma conta, desenhe a ação; depois confira por agrupamentos ou operação inversa.
+[upbeat, welcoming voice] A Debinha ajuda a organizar a excursão do sexto ano: são trinta e oito pessoas, e cada van leva oito. [curious] Quantas vans a escola precisa contratar? [short pause] [confident, clear, unhurried voice] Encha as vans de oito em oito: quatro vans levam trinta e duas pessoas, e a quinta já passaria do total. Sobram seis pessoas na calçada. Dá para escrever isso numa linha: trinta e oito é igual a quatro vezes oito, mais seis. O trinta e oito é o total, o oito é o tamanho do grupo, o quatro conta os grupos cheios e o seis é a sobra. [curious] E as seis pessoas que sobraram ficam na escola? [short pause] [pleased, lively voice] Claro que não: elas pedem mais uma van, mesmo que vá com lugar vazio. São cinco vans. O quociente conta só os grupos cheios, e a sobra também precisa de lugar. [thoughtful] Mas a pergunta manda. Se alguém perguntasse quantas vans saem lotadas, a resposta seria quatro: a mesma conta, com outra pergunta, dá outra resposta. [upbeat, encouraging voice] Diga em voz alta uma situação em que a sobra pede mais um grupo e outra em que ela fica de fora. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Um exemplo para conferir
+## Parte 2 · De seis em seis ou pela tabuada
 
 **Clipe:** `video-29-aplicar`
 
-**Na tela:** No "Formule uma previsão para este segundo caso e registre por que a espera", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "No churrasco de fim de ano da turma, vieram cinquenta e três pessoas, e cada mesa tem seis lugares.", salão de festas; Dedé e Debinha carregando cadeiras, com as mesas quadradas ao fundo. Helena à esquerda. No "A Debinha foi enchendo de seis em seis numa reta: seis, doze, dezoito, e assim por diante, até que mais uma mesa cheia passaria de cinquenta e três.", na metade esquerda, uma reta numerada com pulos de seis em seis acendendo um de cada vez; o nono pulo, tracejado, passa do 53 e some. No "O Dedé foi pela tabuada: seis vezes nove dá cinquenta e quatro, passa; seis vezes oito dá quarenta e oito, cabe.", na metade direita, na mesma altura, duas linhas da tabuada: 6 × 9 = 54, riscada, e 6 × 8 = 48, com contorno. No "O que cada estratégia mostra melhor?", pausa de 3 s: as duas metades paradas. No "A reta da Debinha mostra cada mesa enchendo; a tabuada do Dedé chega mais rápido quando o número é grande.", embaixo da reta, o rótulo “Cada mesa”; embaixo da tabuada, “Mais rápido”; nas duas metades, cinco bolinhas soltas acendem. No "Sobraram cinco pessoas.", as cinco bolinhas soltas vão para uma nona mesa, com um lugar vazio. No "Agora é a sua vez.", fusão para o palco do jogo da aula 29; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Encher caixas”, “Ver a sobra”, “Contar caixas”. No "São vinte e seis peças, e cabem cinco em cada caixa.", visual do jogo: as 26 peças num montinho e as caixas vazias ao lado, aparecendo quando nomeadas. No "Antes de guardar, aposte: cinco caixas bastam, ou precisa de mais?", pausa de 3 s: nenhuma peça entra nas caixas.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Formule uma previsão para este segundo caso e registre por que a espera. Identifique as condições e a pergunta antes de decidir. Guarde 31 peças em caixas que comportam no máximo 5. Qual é a menor quantidade de caixas para guardar todas? Pause para preparar sua ideia. Depois continue para conferir. 6 caixas guardam 30, mas sobra uma peça. É necessária a caixa 7. Compare previsão e resultado. Separe o que observou da explicação que propôs. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] No churrasco de fim de ano da turma, vieram cinquenta e três pessoas, e cada mesa tem seis lugares. O Dedé e a Debinha arrumam as mesas. [engaging, energetic, conversational voice] A Debinha foi enchendo de seis em seis numa reta: seis, doze, dezoito, e assim por diante, até que mais uma mesa cheia passaria de cinquenta e três. O Dedé foi pela tabuada: seis vezes nove dá cinquenta e quatro, passa; seis vezes oito dá quarenta e oito, cabe. [curious] Os dois acharam oito mesas cheias. O que cada estratégia mostra melhor? [short pause] [pleased, lively voice] A reta da Debinha mostra cada mesa enchendo; a tabuada do Dedé chega mais rápido quando o número é grande. Nas duas, o caminho é o mesmo: encha os grupos até não caber mais nenhum cheio. Depois, olhe o que sobrou. [confident, clear, unhurried voice] Sobraram cinco pessoas. E repare: cinco são pessoas, e não mesas. Elas pedem só uma mesa a mais. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: encher caixas, ver a sobra e contar as caixas. [engaging, energetic, conversational voice] São vinte e seis peças, e cabem cinco em cada caixa. [curious] Antes de guardar, aposte: cinco caixas bastam, ou precisa de mais? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Verificação formativa
+## Faça você
 
-Guarde 31 peças em caixas que comportam no máximo 5. Qual é a menor quantidade de caixas para guardar todas?
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e terminam no “Por quê?”, a escolha da razão certa entre três cartões.
 
-**Referência para quem acompanha:** 6 caixas guardam 30, mas sobra uma peça. É necessária a caixa 7.
+1. **Como no vídeo:** Guarde as 26 peças. Cabem 5 em cada caixa. Toque numa caixa para encher. Rever: “No vídeo: o quociente conta só os grupos cheios, e a sobra também precisa de lugar.”
+2. **Agora outro caso:** Agora são 38 peças e cabem 6 em cada caixa. Guarde todas. Rever: “No vídeo: encha os grupos até não caber mais nenhum cheio. Depois, olhe o que sobrou.”
 
-## Experiência ou aplicação breve
-
-Bandejas e peças agrupáveis: alternar repartir e medir, registrando a unidade da resposta.
+**Verificação da apostila:** Guarde 31 peças em caixas que comportam no máximo 5. Qual é a menor quantidade de caixas para guardar todas? Referência para quem acompanha: 6 caixas guardam 30, mas sobra uma peça. É necessária a caixa 7.
 
 **Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

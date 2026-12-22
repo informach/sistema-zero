@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "O primeiro plano esbarrou na pedra. Podemos trocar a ordem.",
+              "rever": "O plano parou na pedra. Ele só precisa de um ajuste.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -38,7 +38,7 @@
                 "config": {
                   "mechanic": "aula_computacao",
                   "cena": "pedra",
-                  "historia": "Ih, apareceu uma pedra! Meu plano manda a abelha para o lado e depois para cima. Vou testar. Ela parou na pedra. Posso mudar o plano. E se eu subir primeiro? Vou tirar as setas e experimentar outra ordem.",
+                  "historia": "Sabe quando você monta uma torre de blocos e ela cai? Ninguém joga a torre inteira fora: a gente olha onde ela balançou e arruma ali. Com um plano é igual. A abelha tem um plano pronto: uma seta para o lado e uma seta para cima. Vamos testar? Ela tenta voar para o lado e... ih, parou! Tem uma pedra bem no caminho. Aponte onde o voo parou. O plano não está todo errado, ele só precisa de um ajuste. O que você mudaria? Fica com essa ideia, porque daqui a pouco é você quem vai consertar o plano.",
                   "titulo": "Uma pedra no caminho"
                 },
                 "solution": {
@@ -54,7 +54,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Quando a pedra muda, muda também o começo do voo.",
+              "rever": "A pedra mudou de lugar. O plano também pode precisar mudar.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -66,7 +66,7 @@
                 "config": {
                   "mechanic": "aula_computacao",
                   "cena": "desvio",
-                  "historia": "A borboleta encontrou a pedra em outro lugar. Será que o plano da abelha serve? Vamos fazer só o primeiro movimento. Parou? Então guarde os passos que ajudam e troque os outros. Você pode testar de novo quantas vezes quiser.",
+                  "historia": "A borboleta também tem um plano, e o dela começa com uma seta para cima. Só que aqui a pedra está em outro lugar, bem em cima da borboleta. Antes de testar, vamos prever: se você acha que esse plano chega à flor, faça um joinha para cima, e se acha que não chega, faça um joinha para baixo. E, se não chegar, onde você acha que o voo vai parar? Aponte. Quando a pedra muda de lugar, o plano também pode precisar mudar. Agora é a sua vez: teste o plano da abelha e o da borboleta, veja onde cada voo para e mude o que precisar, quantas vezes quiser.",
                   "titulo": "Outro lugar para a pedra"
                 },
                 "solution": {

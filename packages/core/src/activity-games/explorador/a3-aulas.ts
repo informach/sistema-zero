@@ -13,8 +13,7 @@ export const A3_AULAS: AulasFaiscaDoGrupo = {
         'O que acontece primeiro: plantar a semente ou o broto aparecer?',
         'Toque numa figura e depois num lugar: primeiro, depois, por último.',
       ],
-      rever:
-        'No vídeo: primeiro plantar a semente, depois regar, e por último o broto sai da terra.',
+      rever: 'No vídeo: algumas coisas têm uma ordem certa: o que vem antes e o que vem depois.',
       config: { mechanic: 'aula_semente', momento: 1, figuras: ['broto', 'plantar', 'regar'] },
       solution: {
         mechanic: 'aula_semente',
@@ -29,7 +28,7 @@ export const A3_AULAS: AulasFaiscaDoGrupo = {
         'Comece no dia depois de plantar. Marque até o dia do broto.',
         'O dia de plantar é o começo: ele ainda não passou.',
       ],
-      rever: 'No vídeo: para saber quantos dias passaram, a gente marca os dias.',
+      rever: 'No vídeo: o dia do começo ainda não passou.',
       config: {
         mechanic: 'aula_semente',
         momento: 2,
@@ -52,8 +51,7 @@ export const A3_AULAS: AulasFaiscaDoGrupo = {
         'Toque na pista para ouvir. Depois conte os lados de cada peça.',
         'Passe o dedo pelos lados de cada peça: um, dois, três.',
       ],
-      rever:
-        'No vídeo: entre círculo, quadrado e triângulo, a pista tem três lados escolhe o triângulo.',
+      rever: 'No vídeo: a gente olha cada coisa e vê se combina com a pista.',
       config: {
         mechanic: 'aula_pistas',
         momento: 1,
@@ -77,8 +75,7 @@ export const A3_AULAS: AulasFaiscaDoGrupo = {
         'Confira uma pista. Agora confira a outra. A peça precisa combinar com as duas.',
         'Olhe só as peças dentro da caixa. Qual delas tem três lados?',
       ],
-      rever:
-        'No vídeo: confira esta pista. Agora confira a outra. A peça precisa combinar com as duas.',
+      rever: 'No vídeo: confira uma pista, depois a outra.',
       config: {
         mechanic: 'aula_pistas',
         momento: 2,
@@ -102,7 +99,7 @@ export const A3_AULAS: AulasFaiscaDoGrupo = {
       prompt:
         'A sacola tem três estrelas. Leve cada cartão para o cesto certo: pode sair, ou não pode sair.',
       hints: ['Olhe dentro da sacola. O que tem lá?', 'Toque num cartão e depois num cesto.'],
-      rever: 'No vídeo: a sacola tem três estrelas e nenhuma lua. Sair uma lua é impossível.',
+      rever: 'No vídeo: o que não está lá dentro não pode sair.',
       config: {
         mechanic: 'aula_sacola',
         momento: 1,
@@ -131,7 +128,7 @@ export const A3_AULAS: AulasFaiscaDoGrupo = {
         'Olhe dentro de cada caixa. Tem só uma coisa, tem as duas, ou não tem?',
         'Toque numa caixa e depois num cesto.',
       ],
-      rever: 'No vídeo: olhe o que tem dentro. Sair uma lua é impossível quando não tem lua.',
+      rever: 'No vídeo: quando só tem um tipo, vai sair esse tipo, com certeza.',
       config: {
         mechanic: 'aula_sacola',
         momento: 2,
@@ -174,8 +171,7 @@ export const A3_AULAS: AulasFaiscaDoGrupo = {
         'Toque numa peça de cima e numa de baixo. Uma linha liga o par.',
         'Se nenhuma sobrar, os dois grupos são iguais.',
       ],
-      rever:
-        'No vídeo: para conferir, faça pares. Se nenhuma sobra, os grupos são iguais, mesmo com a fila comprida.',
+      rever: 'No vídeo: fila comprida não quer dizer mais.',
       config: { mechanic: 'aula_pares', momento: 1, cima: 5, baixo: 5 },
       solution: {
         mechanic: 'aula_pares',
@@ -189,8 +185,7 @@ export const A3_AULAS: AulasFaiscaDoGrupo = {
         'Ponha peças nas duas bandejas. Depois toque em Conferir: os pares vão conferir.',
         'Duas, três ou quatro em cada bandeja: o mesmo tanto nas duas.',
       ],
-      rever:
-        'No vídeo: monte dois grupos iguais de maneiras diferentes e mostre os pares para conferir.',
+      rever: 'No vídeo: o mesmo tanto pode ficar de muitos jeitos.',
       config: { mechanic: 'aula_pares', momento: 2, monte: 8, casas: 4, minimo: 2 },
       solution: { mechanic: 'aula_pares', explanation: 'Nenhuma sobrou. São iguais!' },
     },

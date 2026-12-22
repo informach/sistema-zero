@@ -3,11 +3,15 @@ import {
   STUDIO_SEALED_STORAGE_READER,
   StudioSealedReceiptSchema,
 } from '@sistemazero/core/creations/studio-sealed-storage'
-import { RoomReportSchema } from '@sistemazero/core/multiplayer/invitation'
+import {
+  GuardianAdmissionDecisionSchema,
+  RoomReportSchema,
+} from '@sistemazero/core/multiplayer/invitation'
 import type { SavedProjectRoomRequest } from '@sistemazero/multiplayer-client/room-protocol'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { learningDeliveryActor } from '../lib/learning-delivery-actor'
+import { documentMatchesParentSession, readParentSession } from '../lib/parent-session'
 import { isPrivilegedRole } from '../lib/studio-tier'
 import type { CreationDownloadTicketView, SessionUser } from '../lib/types'
 import { StudioStorageDownloadError, signCreationDownload } from '../server/creation-download'
@@ -103,6 +107,9 @@ type DecisionContext = {
 }
 type RequestContext = { params: Promise<{ requestId: string }> }
 type KickContext = { params: Promise<{ roomId: string; profileId: string }> }
+type ChildContext = { params: Promise<{ id: string }> }
+type GuardianDecisionContext = { params: Promise<{ requestId: string; decision: string }> }
+type LinkContext = { params: Promise<{ linkId: string }> }
 /** Convites (5.3a): o código só segue para a borda, nunca é guardado aqui. */
 const CodeInput = z.strictObject({ code: z.string().regex(/^[A-Za-z0-9_-]{43}$/) })
 /** Os verbos da tela em português viram os da borda; outro valor não decide nada. */
@@ -415,6 +422,25 @@ export function createMultiplayerRoutes(deps: MultiplayerRoutesDeps) {
     if (!actor) return json({ error: { code: 'FORBIDDEN' } }, 403)
     return { user, actor }
   }
+  /**
+   * O responsável da criança de outra família (5.3b): só a conta adulta na própria sessão regular
+   * do Família (a régua única `readParentSession`: perfil, criança, suporte e crachá nunca). Fora
+   * da equipe, 404, como as outras rotas da sala, enquanto durar a trava da construção. As
+   * escritas exigem que o documento prove a mesma sessão (`x-sz-session`). A guarda de cada
+   * criança quem confere é o serviço (pelo Members e o Auth).
+   */
+  async function guardianSession(write?: Request): Promise<true | Response> {
+    const user = await deps.session.getSession()
+    if (!user || !isPrivilegedRole(user.role)) return notFound()
+    const verdict = readParentSession(user)
+    if (!verdict.ok)
+      return verdict.reason === 'unauthorized'
+        ? json({ error: { code: 'UNAUTHORIZED' } }, 401)
+        : json({ error: { code: 'FORBIDDEN' } }, 403)
+    if (write && !documentMatchesParentSession(write, verdict.parent))
+      return conflict('SESSION_CHANGED', 'A sessão mudou. Abra a página novamente.')
+    return true
+  }
   async function roomOf(context: RoomContext): Promise<string | null> {
     const { roomId } = await context.params
     const parsed = RoomId.safeParse(roomId)
@@ -640,6 +666,75 @@ export function createMultiplayerRoutes(deps: MultiplayerRoutesDeps) {
           await deps.gateway.gatewayFetch(
             `/multiplayer/v1/admissions/${parsed.data.toLowerCase()}`,
             { method: 'GET' },
+          ),
+        )
+      },
+    },
+    /** Os pedidos da criança que esperam o responsável (5.3b). */
+    guardianAdmissions: {
+      async GET(_request: Request, context: ChildContext) {
+        const session = await guardianSession()
+        if (session !== true) return session
+        const child = RoomId.safeParse((await context.params).id)
+        if (!child.success) return invalid()
+        return passthrough(
+          await deps.gateway.gatewayFetch(
+            `/multiplayer/v1/guardian/children/${child.data.toLowerCase()}/admissions`,
+            { method: 'GET' },
+          ),
+        )
+      },
+    },
+    /** Os vínculos de confiança da criança (5.3b): só o apelido da criança amiga. */
+    guardianTrustedLinks: {
+      async GET(_request: Request, context: ChildContext) {
+        const session = await guardianSession()
+        if (session !== true) return session
+        const child = RoomId.safeParse((await context.params).id)
+        if (!child.success) return invalid()
+        return passthrough(
+          await deps.gateway.gatewayFetch(
+            `/multiplayer/v1/guardian/children/${child.data.toLowerCase()}/trusted-links`,
+            { method: 'GET' },
+          ),
+        )
+      },
+    },
+    /**
+     * O responsável aprova (`{trust: true}` marca quem convidou como criança amiga) ou recusa o
+     * pedido da criança. O corpo só leva o "confiar": nada de identidade.
+     */
+    guardianDecideAdmission: {
+      async POST(request: Request, context: GuardianDecisionContext) {
+        const { requestId, decision } = await context.params
+        const asked = RoomId.safeParse(requestId)
+        const verdict = Object.hasOwn(VERDICT, decision)
+          ? VERDICT[decision as keyof typeof VERDICT]
+          : null
+        if (!asked.success || !verdict) return invalid()
+        const session = await guardianSession(request)
+        if (session !== true) return session
+        const body = GuardianAdmissionDecisionSchema.safeParse(await readJson(request))
+        if (!body.success) return invalid()
+        return passthrough(
+          await deps.gateway.gatewayFetch(
+            `/multiplayer/v1/guardian/admissions/${asked.data.toLowerCase()}/${verdict}`,
+            { method: 'POST', body: body.data },
+          ),
+        )
+      },
+    },
+    /** Desfaz um vínculo de confiança: vale na hora, e quem entrou por ele sai da sala. */
+    guardianRevokeTrustedLink: {
+      async POST(request: Request, context: LinkContext) {
+        const link = RoomId.safeParse((await context.params).linkId)
+        if (!link.success) return invalid()
+        const session = await guardianSession(request)
+        if (session !== true) return session
+        return passthrough(
+          await deps.gateway.gatewayFetch(
+            `/multiplayer/v1/guardian/trusted-links/${link.data.toLowerCase()}/revoke`,
+            { method: 'POST', body: {} },
           ),
         )
       },

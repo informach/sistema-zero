@@ -59,7 +59,7 @@
           }
         ],
         "explanation": "Duas escolhas diferentes podem deixar dinheiro para a volta.",
-        "hint": "Gaste no máximo seis. A carteira começou com oito."
+        "hint": "A carteira começou com oito. Separe as duas da volta antes de escolher."
       }
     ]
   },
@@ -80,7 +80,7 @@
           }
         ],
         "explanation": "As duas placas conferem! Pix. Faz o pagamento. Seguro. Cobre os riscos combinados.",
-        "hint": "Pix. Faz o pagamento. Seguro. Cobre os riscos combinados."
+        "hint": "Faz o pagamento. Cobre os riscos combinados."
       },
       {
         "mechanic": "vila",
@@ -134,7 +134,7 @@
           }
         ],
         "explanation": "As duas placas conferem! Prioridade. Sem ela, não chega à escola. Desejo. Tem uma boa e quer outra cor.",
-        "hint": "Prioridade. Sem ela, não chega à escola. Desejo. Tem uma boa e quer outra cor."
+        "hint": "Sem ela, não chega à escola. Tem uma boa e quer outra cor."
       },
       {
         "mechanic": "vila",
@@ -242,7 +242,7 @@
           }
         ],
         "explanation": "Cinco mais um dá seis. A diferença até oito é dois.",
-        "hint": "Conte de seis até oito."
+        "hint": "Some a entrega ao preço de A. Depois compare com B."
       },
       {
         "mechanic": "vila",
@@ -312,7 +312,7 @@
           }
         ],
         "explanation": "Com três por semana, duas semanas bastam.",
-        "hint": "Separe as seis que faltam em grupos de três."
+        "hint": "Descubra quanto falta. Depois separe em grupos de três."
       },
       {
         "mechanic": "vila",
@@ -383,7 +383,7 @@
           }
         ],
         "explanation": "Duas fichas novas aumentaram cada metade em uma ficha.",
-        "hint": "Compare cinco em cada pote com quatro em cada pote."
+        "hint": "Compare a metade de hoje com a metade de ontem."
       }
     ]
   },
@@ -420,7 +420,7 @@
           }
         ],
         "explanation": "O preço caiu para oito e subiu para nove.",
-        "hint": "Comece a segunda conta no oito."
+        "hint": "Comece a segunda conta no preço que ficou."
       },
       {
         "mechanic": "vila",
@@ -437,7 +437,7 @@
           }
         ],
         "explanation": "A segunda metade vale duas moedas. O preço chega a seis.",
-        "hint": "Metade de oito é quatro. Quanto é metade de quatro?"
+        "hint": "Ache a metade de oito. Depois, a metade do preço que ficou."
       }
     ]
   },
@@ -458,7 +458,7 @@
           }
         ],
         "explanation": "O ganho foi sempre um. O saldo chegou a doze.",
-        "hint": "Compare o passo de dez para onze e o de onze para doze."
+        "hint": "Compare o que entrou na primeira rodada e na segunda."
       },
       {
         "mechanic": "vila",
@@ -512,7 +512,7 @@
           }
         ],
         "explanation": "O verde dobrou quatro e chegou a oito. O azul chegou a seis.",
-        "hint": "Na segunda vez, dobre o grupo de quatro."
+        "hint": "Na segunda vez, dobre o saldo que o verde já tem."
       },
       {
         "mechanic": "vila",
@@ -528,7 +528,7 @@
           }
         ],
         "explanation": "O verde ganhou quatro. O azul ganhou duas. A diferença foi duas.",
-        "hint": "Um ganhou quatro e o outro ganhou duas."
+        "hint": "Veja quanto entrou em cada grupo na segunda rodada."
       },
       {
         "mechanic": "vila",
@@ -566,7 +566,7 @@
           }
         ],
         "explanation": "As parcelas somam nove. São três moedas a mais do que seis.",
-        "hint": "Descubra quanto nove passa de seis."
+        "hint": "Some as parcelas. Depois veja quanto passa de seis."
       },
       {
         "mechanic": "vila",
@@ -620,7 +620,7 @@
           }
         ],
         "explanation": "Com as mesmas dez moedas, a sacola perdeu três pães.",
-        "hint": "Compare cinco pães antes e dois agora."
+        "hint": "Conte os pães de antes e os de agora. Depois compare."
       },
       {
         "mechanic": "vila",
@@ -674,7 +674,7 @@
           }
         ],
         "explanation": "As duas placas conferem! Selic. Meta de juros definida pelo Copom. IPCA. Mede a variação de preços.",
-        "hint": "Selic. Meta de juros definida pelo Copom. IPCA. Mede a variação de preços."
+        "hint": "Meta de juros definida pelo Copom. Mede a variação de preços."
       },
       {
         "mechanic": "vila",
@@ -728,7 +728,7 @@
           }
         ],
         "explanation": "As duas placas conferem! Produção. Pães feitos na vila. Renda. Dinheiro recebido pela família.",
-        "hint": "Produção. Pães feitos na vila. Renda. Dinheiro recebido pela família."
+        "hint": "Pães feitos na vila. Dinheiro recebido pela família."
       },
       {
         "mechanic": "vila",
@@ -782,7 +782,7 @@
           }
         ],
         "explanation": "As duas placas conferem! Depósito. Alguém coloca dinheiro. Rendimento. Ganho pela regra da aplicação.",
-        "hint": "Depósito. Alguém coloca dinheiro. Rendimento. Ganho pela regra da aplicação."
+        "hint": "Alguém coloca dinheiro. Ganho pela regra da aplicação."
       },
       {
         "mechanic": "vila",
@@ -836,7 +836,7 @@
           }
         ],
         "explanation": "A abre no dia um. O valor de B chega tarde para o conserto.",
-        "hint": "A caixa maior só abre no dia noventa."
+        "hint": "Compare o dia de abrir de cada caixa com o dia 1."
       },
       {
         "mechanic": "vila",
@@ -869,7 +869,7 @@
           }
         ],
         "explanation": "B libera seis no dia um. O valor maior chegaria tarde.",
-        "hint": "As dez moedas chegam no dia três."
+        "hint": "Confira o valor e o dia de abrir de cada caixa. O prazo é o dia 2."
       }
     ]
   },
@@ -890,7 +890,7 @@
           }
         ],
         "explanation": "As duas placas conferem! Regra. Como calcular o ganho. Indicador. Número que pode variar.",
-        "hint": "Regra. Como calcular o ganho. Indicador. Número que pode variar."
+        "hint": "Como calcular o ganho. Número que pode variar."
       },
       {
         "mechanic": "vila",
@@ -944,7 +944,7 @@
           }
         ],
         "explanation": "As duas placas conferem! IPCA. Inflação de uma cesta de consumo. Selic. Referência de juros da economia.",
-        "hint": "IPCA. Inflação de uma cesta de consumo. Selic. Referência de juros da economia."
+        "hint": "Inflação de uma cesta de consumo. Referência de juros da economia."
       },
       {
         "mechanic": "vila",
@@ -998,7 +998,7 @@
           }
         ],
         "explanation": "As duas placas conferem! Saque. Retirada do dinheiro. Aniversário. Dia de receber o rendimento.",
-        "hint": "Saque. Retirada do dinheiro. Aniversário. Dia de receber o rendimento."
+        "hint": "Retirada do dinheiro. Dia de receber o rendimento."
       },
       {
         "mechanic": "vila",
@@ -1052,7 +1052,7 @@
           }
         ],
         "explanation": "As duas placas conferem! Educa+. Pagamentos mensais por 5 anos. RendA+. Pagamentos mensais por 20 anos.",
-        "hint": "Educa+. Pagamentos mensais por 5 anos. RendA+. Pagamentos mensais por 20 anos."
+        "hint": "Pagamentos mensais por 5 anos. Pagamentos mensais por 20 anos."
       },
       {
         "mechanic": "vila",
@@ -1106,7 +1106,7 @@
           }
         ],
         "explanation": "As duas placas conferem! Debênture. Dívida da empresa. Ação. Participação na empresa.",
-        "hint": "Debênture. Dívida da empresa. Ação. Participação na empresa."
+        "hint": "Dívida da empresa. Participação na empresa."
       },
       {
         "mechanic": "vila",
@@ -1160,7 +1160,7 @@
           }
         ],
         "explanation": "As duas placas conferem! Corretora. Onde os papéis são oferecidos. FGC. Protege certos créditos com limites.",
-        "hint": "Corretora. Onde os papéis são oferecidos. FGC. Protege certos créditos com limites."
+        "hint": "Onde os papéis são oferecidos. Protege certos créditos com limites."
       },
       {
         "mechanic": "vila",
@@ -1268,7 +1268,7 @@
           }
         ],
         "explanation": "As duas placas conferem! Índice. Referência que mede um conjunto. ETF. Fundo que busca seguir um índice.",
-        "hint": "Índice. Referência que mede um conjunto. ETF. Fundo que busca seguir um índice."
+        "hint": "Referência que mede um conjunto. Fundo que busca seguir um índice."
       },
       {
         "mechanic": "vila",
@@ -1430,7 +1430,7 @@
           }
         ],
         "explanation": "As duas placas conferem! Banco Central. Supervisiona bancos. CVM. Supervisiona o mercado de ações.",
-        "hint": "Banco Central. Supervisiona bancos. CVM. Supervisiona o mercado de ações."
+        "hint": "Supervisiona bancos. Supervisiona o mercado de ações."
       },
       {
         "mechanic": "vila",
@@ -1484,7 +1484,7 @@
           }
         ],
         "explanation": "As duas placas conferem! CDI. Referência de juros. IPCA. Medida de inflação.",
-        "hint": "CDI. Referência de juros. IPCA. Medida de inflação."
+        "hint": "Referência de juros. Medida de inflação."
       },
       {
         "mechanic": "vila",
@@ -1538,7 +1538,7 @@
           }
         ],
         "explanation": "As duas placas conferem! Disponível. Já pode sacar. Agendado. Crédito previsto para outra data.",
-        "hint": "Disponível. Já pode sacar. Agendado. Crédito previsto para outra data."
+        "hint": "Já pode sacar. Crédito previsto para outra data."
       },
       {
         "mechanic": "vila",
@@ -1592,7 +1592,7 @@
           }
         ],
         "explanation": "As duas placas conferem! Prefixado. Taxa definida na compra. Tesouro Selic. Segue a Selic.",
-        "hint": "Prefixado. Taxa definida na compra. Tesouro Selic. Segue a Selic."
+        "hint": "Taxa definida na compra. Segue a Selic."
       },
       {
         "mechanic": "vila",
@@ -1646,7 +1646,7 @@
           }
         ],
         "explanation": "As duas placas conferem! Educa+. 5 anos de renda mensal. RendA+. 20 anos de renda mensal.",
-        "hint": "Educa+. 5 anos de renda mensal. RendA+. 20 anos de renda mensal."
+        "hint": "5 anos de renda mensal. 20 anos de renda mensal."
       },
       {
         "mechanic": "vila",
@@ -1700,7 +1700,7 @@
           }
         ],
         "explanation": "As duas placas conferem! Operação. Serviço em funcionamento. Manutenção. Interrupção temporária.",
-        "hint": "Operação. Serviço em funcionamento. Manutenção. Interrupção temporária."
+        "hint": "Serviço em funcionamento. Interrupção temporária."
       },
       {
         "mechanic": "vila",
@@ -1754,7 +1754,7 @@
           }
         ],
         "explanation": "As duas placas conferem! LCI. Crédito imobiliário. LCA. Crédito do agronegócio.",
-        "hint": "LCI. Crédito imobiliário. LCA. Crédito do agronegócio."
+        "hint": "Crédito imobiliário. Crédito do agronegócio."
       },
       {
         "mechanic": "vila",
@@ -1808,7 +1808,7 @@
           }
         ],
         "explanation": "As duas placas conferem! RDC. Depósito na cooperativa. RDB. Depósito bancário neste caso.",
-        "hint": "RDC. Depósito na cooperativa. RDB. Depósito bancário neste caso."
+        "hint": "Depósito na cooperativa. Depósito bancário neste caso."
       },
       {
         "mechanic": "vila",
@@ -1862,7 +1862,7 @@
           }
         ],
         "explanation": "As duas placas conferem! CDB. Dinheiro emprestado ao banco. Ação. Parte de uma empresa.",
-        "hint": "CDB. Dinheiro emprestado ao banco. Ação. Parte de uma empresa."
+        "hint": "Dinheiro emprestado ao banco. Parte de uma empresa."
       },
       {
         "mechanic": "vila",
@@ -1916,7 +1916,7 @@
           }
         ],
         "explanation": "As duas placas conferem! FII. Ativos imobiliários. Fiagro. Negócios ligados ao campo.",
-        "hint": "FII. Ativos imobiliários. Fiagro. Negócios ligados ao campo."
+        "hint": "Ativos imobiliários. Negócios ligados ao campo."
       },
       {
         "mechanic": "vila",
@@ -1970,7 +1970,7 @@
           }
         ],
         "explanation": "As duas placas conferem! ETF. Fundo que segue um índice. BDR. Certificado de ativo do exterior.",
-        "hint": "ETF. Fundo que segue um índice. BDR. Certificado de ativo do exterior."
+        "hint": "Fundo que segue um índice. Certificado de ativo do exterior."
       },
       {
         "mechanic": "vila",
@@ -2040,7 +2040,7 @@
           }
         ],
         "explanation": "A distribuição compensou a queda de uma moeda.",
-        "hint": "Compare seis pagos e seis recebidos."
+        "hint": "Some o que recebeu. Depois compare com os seis pagos."
       },
       {
         "mechanic": "vila",
@@ -2168,7 +2168,7 @@
           }
         ],
         "explanation": "O azul chegou a nove e o verde a doze. A diferença é três.",
-        "hint": "Conte de nove até doze."
+        "hint": "Ache os dois saldos finais. Depois conte a distância."
       },
       {
         "mechanic": "vila",
@@ -2185,7 +2185,7 @@
           }
         ],
         "explanation": "O azul termina com oito e o verde com dezesseis.",
-        "hint": "Compare o saldo oito com o saldo dezesseis."
+        "hint": "Ache o saldo final de cada trilha e compare os dois."
       }
     ]
   },
@@ -2222,7 +2222,7 @@
           }
         ],
         "explanation": "Com o preço igual, as quatro moedas a mais compram dois pães.",
-        "hint": "Compare doze com dez."
+        "hint": "Conte os pães de cada compra. Depois compare."
       },
       {
         "mechanic": "vila",
@@ -2276,7 +2276,7 @@
           }
         ],
         "explanation": "Com a festa no dia cinco, as duas caixas já abriram.",
-        "hint": "O dia quatro vem antes do cinco."
+        "hint": "Compare o dia de abrir de cada caixa com o dia cinco."
       },
       {
         "mechanic": "vila",
@@ -2293,7 +2293,7 @@
           }
         ],
         "explanation": "A abre a tempo com pouco dinheiro. B tem o valor, mas chega tarde.",
-        "hint": "A tem seis. B tem nove, mas abre no dia quatro."
+        "hint": "Confira o valor e o dia de cada caixa. As duas coisas precisam dar certo."
       }
     ]
   },
@@ -2347,7 +2347,7 @@
           }
         ],
         "explanation": "Dois pacotes em A custam doze mais duas de entrega. B custa dezesseis.",
-        "hint": "Compare quatorze com dezesseis."
+        "hint": "Calcule o total de cada banca, com uma entrega só."
       }
     ]
   },
@@ -2368,7 +2368,7 @@
           }
         ],
         "explanation": "Em B a ação subiu para seis. Em A caiu para quatro.",
-        "hint": "Procure o seis."
+        "hint": "Compare o fim de cada caminho com o cinco."
       },
       {
         "mechanic": "vila",

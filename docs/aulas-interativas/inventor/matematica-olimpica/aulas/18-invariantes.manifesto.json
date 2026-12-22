@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-18-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 18-invariantes.roteiro.md, Parte 1."
+      "plannedVideo": "Título: O que nenhuma jogada muda\n\nFala integral e direção visual no roteiro 18-invariantes.roteiro.md, Parte 1."
     },
     {
       "key": "video-18-ideia-1",
-      "plannedVideo": "Título: O que não muda\n\nFala integral e direção visual no roteiro 18-invariantes.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-18-ideia-2",
-      "plannedVideo": "Título: Colorir para provar\n\nFala integral e direção visual no roteiro 18-invariantes.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-18-ideia-3",
-      "plannedVideo": "Título: Casos extremos\n\nFala integral e direção visual no roteiro 18-invariantes.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-18-ideia-4",
-      "plannedVideo": "Título: Contar de dois jeitos\n\nFala integral e direção visual no roteiro 18-invariantes.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-18-ideia-5",
-      "plannedVideo": "Título: Invariantes para provar\n\nFala integral e direção visual no roteiro 18-invariantes.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Tentar muito ou achar o que não muda\n\nFala integral e direção visual no roteiro 18-invariantes.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: começa com 5 e cada jogada põe ou tira 2. Todos ficam ímpares; 12 é par.",
+              "rever": "No vídeo: procure o que nenhuma jogada consegue mudar.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -122,7 +106,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: de (3, 9), a + 1 e b − 1 conservam a soma 12; (5, 8) soma 13.",
+              "rever": "No vídeo: o que sai de um monte entra no outro, então a soma dos dois nunca muda.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -197,14 +181,14 @@
     },
     {
       "key": "video-18-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 18-invariantes.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Olho no raciocínio: o invariante errado\n\nFala integral e direção visual no roteiro 18-invariantes.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar o que uma transformação não consegue mudar, conferindo condições e resultado.",
+      "title": "O que nenhuma jogada muda",
+      "objective": "Mostrar que um alvo é impossível achando o que nenhuma jogada consegue mudar, como a paridade ou uma soma, e explicar por que muitas tentativas sem sucesso não provam a impossibilidade.",
       "intent": "explanation",
       "blockKeys": ["video-18-ideia"],
       "workspaceKey": null,
@@ -217,8 +201,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "O que não muda",
-      "objective": "Explicar e aplicar o que uma transformação não consegue mudar, conferindo condições e resultado.",
+      "title": "Tentar muito ou achar o que não muda",
+      "objective": "Mostrar que um alvo é impossível achando o que nenhuma jogada consegue mudar, como a paridade ou uma soma, e explicar por que muitas tentativas sem sucesso não provam a impossibilidade.",
       "intent": "explanation",
       "blockKeys": ["video-18-ideia-1"],
       "workspaceKey": null,
@@ -230,65 +214,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Colorir para provar",
-      "objective": "Explicar e aplicar o que uma transformação não consegue mudar, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-18-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-18-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Casos extremos",
-      "objective": "Explicar e aplicar o que uma transformação não consegue mudar, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-18-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-18-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Contar de dois jeitos",
-      "objective": "Explicar e aplicar o que uma transformação não consegue mudar, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-18-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-18-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Invariantes para provar",
-      "objective": "Explicar e aplicar o que uma transformação não consegue mudar, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-18-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-18-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar o que uma transformação não consegue mudar, conferindo condições e resultado.",
+      "objective": "Mostrar que um alvo é impossível achando o que nenhuma jogada consegue mudar, como a paridade ou uma soma, e explicar por que muitas tentativas sem sucesso não provam a impossibilidade.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -301,8 +229,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar o que uma transformação não consegue mudar, conferindo condições e resultado.",
+      "title": "Olho no raciocínio: o invariante errado",
+      "objective": "Mostrar que um alvo é impossível achando o que nenhuma jogada consegue mudar, como a paridade ou uma soma, e explicar por que muitas tentativas sem sucesso não provam a impossibilidade.",
       "intent": "explanation",
       "blockKeys": ["video-18-conferir"],
       "workspaceKey": null,
@@ -313,5 +241,11 @@
         "blockIds": ["video-18-conferir"]
       }
     }
+  ],
+  "retireBlockKeys": [
+    "video-18-ideia-2",
+    "video-18-ideia-3",
+    "video-18-ideia-4",
+    "video-18-ideia-5"
   ]
 }

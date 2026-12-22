@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: A foto da turma\n\nPedir permissão, respeitar a recusa e buscar um adulto diante de um pedido de dado pessoal.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a12-p01"
+      "plannedVideo": "Título: A foto do Dedé\n\nPedir permissão, respeitar a recusa e buscar um adulto diante de um pedido de dado pessoal.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a12-p01"
     },
     {
       "key": "video-2",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Pergunte antes de usar a foto de outra pessoa.",
+              "rever": "A foto de alguém é um pouco dessa pessoa: pergunte antes e respeite o não.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -38,8 +38,8 @@
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "mural",
-                  "historia": "Queremos colocar uma foto no mural da feira. Minha colega também aparece. A foto é de todos que estão nela. Antes de mostrar, vamos perguntar se ela quer participar e conversar com um adulto. Se ela disser que não, podemos usar o desenho do clube.",
-                  "titulo": "A foto da turma",
+                  "historia": "Lembra da festa do Dedé? A Debinha tirou uma foto dele com a cara toda suja de bolo, e achou tão engraçada que quis mandar para o grupo da turma. Só que a foto mostra o Dedé. Então ela é um pouco dele também, e ele tem o direito de decidir. Por isso a Debinha perguntou antes: posso mandar? E o Dedé balançou a cabeça: não. E tudo bem dizer não. A Debinha respeitou, e a foto ficou guardada só com ela. Se fosse uma foto sua, você ia querer que perguntassem antes? Faça joinha para cima ou para baixo. E se a Debinha ainda quiser mostrar como foi a festa, o que ela pode fazer sem expor o Dedé? Guarde essa ideia, porque daqui a pouco é você quem vai decidir o que vai para o mural da feira.",
+                  "titulo": "A foto do Dedé",
                   "depois": "Ela disse que não quer. O que vai para o mural?"
                 },
                 "solution": {
@@ -55,7 +55,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Você pode parar sem responder.",
+              "rever": "Senha e endereço são segredo. Pare e chame um adulto de confiança.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -64,7 +64,7 @@
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "segredo",
-                  "historia": "Uma mensagem pede a senha para ganhar uma surpresa. É só uma encenação. Não precisamos abrir o prêmio nem responder. Vamos parar e chamar um adulto de confiança. Conte o que apareceu na tela, sem contar sua senha.",
+                  "historia": "Agora o Dedé está jogando no tablet, e de repente aparece uma mensagem: mande o seu endereço e ganhe cem moedas! Esse é um combinado importante, então vou falar com todas as letras. Endereço, senha, foto e o nome da sua escola são informações pessoais, e a gente não manda para ninguém que pede numa tela. Quando aparecer um pedido assim, você não precisa resolver por conta própria: você para, não responde e chama um adulto de confiança. O Dedé fez isso: parou, deixou o tablet na mesa e me chamou. Mostre comigo a mão de pare. E pense: quem é um adulto de confiança que você pode chamar? Fale o nome baixinho. Agora é a sua vez: decida o que vai para o mural da feira e, depois, o que fazer quando uma mensagem pedir a sua senha.",
                   "titulo": "Pedido inesperado",
                   "depois": "Quem pode ajudar a cuidar desse pedido?"
                 },
@@ -86,7 +86,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "A foto da turma",
+      "title": "A foto do Dedé",
       "objective": "Pedir permissão, respeitar a recusa e buscar um adulto diante de um pedido de dado pessoal.",
       "intent": "explanation",
       "blockKeys": ["video-1"],

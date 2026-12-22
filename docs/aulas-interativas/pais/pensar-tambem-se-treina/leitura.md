@@ -22,19 +22,19 @@ Oito aulas para ler no seu ritmo. Você pode fazer uma pausa antes de cada solu�
 
 ## Aula 1 · Por que treinar o pensamento
 
-### Boas-vindas: uma semana na casa da Paula
+### Boas-vindas: uma semana na nossa casa
 
 Oi! Seja bem-vindo, seja bem-vinda ao curso Pensar também se treina. Eu vou te acompanhar nas próximas oito aulas. Que bom ter você aqui!
 
-Vou te apresentar uma família inventada que vai acompanhar a gente. A Paula tem dois filhos, a Bia, de oito anos, e o Theo, de treze. Olha como foram os últimos dias na casa deles.
+Eu sou a Helena. Neste curso, eu vou conversar com você como mãe. Imagine uma semana aqui em casa, comigo, com o Júlio, com a Debinha, de oito anos, e com o Dedé, de doze. Vamos começar por uma quinta à noite?
 
-Na quinta à noite, o Theo lembrou que o trabalho de ciências era para sexta. Um trabalho grande, sobre o Sistema Solar. Ele abriu o caderno, olhou para a folha em branco e disse “Mãe, eu não sei nem por onde começar”. No mesmo dia, a Bia estava fazendo a lição de matemática. Tinha um problema um pouco diferente dos que a professora passou na aula. Ela leu uma vez, fechou o caderno e disse “Esse eu não aprendi”.
+O Júlio estava recolhendo os pratos quando o Dedé lembrou que o trabalho de ciências era para sexta. Um trabalho grande, sobre o Sistema Solar. Ele abriu o caderno, olhou para a folha em branco e disse “Mãe, eu não sei nem por onde começar”. No mesmo dia, a Debinha estava fazendo a lição de matemática. Tinha um problema um pouco diferente dos que a professora passou na aula. Ela leu uma vez, fechou o caderno e disse “Esse eu não aprendi”.
 
-E no sábado a Bia ganhou a mesada. Na mesma tarde, gastou tudo em figurinhas. Na quarta, viu um brinquedo que queria muito e chorou, porque o dinheiro tinha acabado.
+E no sábado a Debinha ganhou a mesada. Na mesma tarde, gastou tudo em figurinhas. Na quarta, viu um brinquedo que queria muito e chorou, porque o dinheiro tinha acabado.
 
-Talvez você tenha reconhecido alguma dessas cenas na sua casa. Quase toda família reconhece. E a Paula ficou pensando: "Será que é preguiça? Será que os meus filhos simplesmente não são bons nisso?"
+Talvez você tenha reconhecido alguma dessas cenas na sua casa. Quase toda família reconhece. E eu me peguei pensando assim. "Será que é preguiça? Será que os meus filhos simplesmente não são bons nisso?"
 
-Se você pudesse voltar a uma dessas cenas, que pergunta faria? A Paula tentou uma bem simples. “Theo, me mostra onde ficou difícil?” Ele apontou para a folha com o pedido da professora. Tinha cinco coisas ali, todas parecendo urgentes. Quando ela cobriu quatro linhas com um papel, o Theo conseguiu ler a primeira com calma.
+Se você pudesse voltar a uma dessas cenas, que pergunta faria? O Júlio puxou uma cadeira e eu perguntei “Dedé, me mostra onde ficou difícil?” Ele apontou para a folha com o pedido da professora. Tinha cinco coisas ali, todas parecendo urgentes. Quando eu cobri quatro linhas com um papel, o Dedé conseguiu ler a primeira com calma.
 
 Quando eu falar em treino cognitivo, é disso que estou falando. Escolher uma ação, tentar, ver o que aconteceu e ajustar o jeito de fazer. Começar uma tarefa, testar uma ideia e esperar antes de agir são exemplos. Às vezes também pedem uma explicação melhor, descanso ou uma ajuda como aquela folha. Ao longo das oito aulas, vamos experimentar estratégias em jogos, problemas, projetos e escolhas. No fim, você vai montar um plano com o seu filho.
 
@@ -48,7 +48,7 @@ Na Nova Zelândia, um grupo de pesquisadores acompanhou cerca de mil crianças, 
 
 Na vida adulta, quem tinha mostrado mais autocontrole na infância teve, em média, melhores indicadores de saúde e de organização financeira. A relação continuou aparecendo mesmo quando os pesquisadores levaram em conta as diferenças de inteligência e de condição social.
 
-Agora olha a diferença. Os pesquisadores acompanharam a vida dessas pessoas. Eles não sortearam quem faria um curso de autocontrole. Esse estudo, sozinho, não diz que um treino vai mudar a saúde ou a renda do seu filho. E uma tarde de compras da Bia diz muito pouco sobre o futuro dela.
+Agora olha a diferença. Os pesquisadores acompanharam a vida dessas pessoas. Eles não sortearam quem faria um curso de autocontrole. Esse estudo, sozinho, não diz que um treino vai mudar a saúde ou a renda do seu filho. E uma tarde de compras da Debinha diz muito pouco sobre o futuro dela.
 
 O que dá para observar hoje está bem mais perto. Se eu disser que um pacote com quatro lápis custa oito reais e outro com seis custa doze, qual sai mais barato por lápis? Nos dois, cada lápis custa dois reais. A parte interessante foi perceber que dava para comparar o preço de um só.
 
@@ -62,13 +62,13 @@ Na próxima parte, vamos ver o que melhora com a prática e onde vale ter cautel
 
 Pensa numa criança que faz aula de futebol. Ela vai ao treino duas vezes por semana, corre, faz passe, chuta a gol. Alguém acha estranho ela precisar treinar? Ninguém. E alguém acha que o treino garante que ela vai jogar na seleção? Também ninguém.
 
-Um passe é uma boa razão para treinar, mesmo sem promessa de gol. Agora pensa na ficha do trabalho do Theo. Aprender a encontrar uma primeira ação já seria uma conquista útil. Como a gente pode ajudar?
+Um passe é uma boa razão para treinar, mesmo sem promessa de gol. Agora pensa na ficha do trabalho do Dedé. Aprender a encontrar uma primeira ação já seria uma conquista útil. Como a gente pode ajudar?
 
 Pesquisadores reuniram estudos de programas feitos em escolas, em famílias e em outros ambientes. Em parte deles, as crianças melhoraram em tarefas de controlar ações e manter uma meta em mente. Os resultados variaram. E ainda há dúvida sobre quanto tempo alguns ganhos duram depois que o programa acaba.
 
 Em estudos de treino de memória, por exemplo, as pessoas melhoraram em tarefas parecidas com as que praticaram. Quando a comparação foi com pessoas que fizeram outra atividade, não apareceu uma melhora convincente em leitura ou aritmética só por causa daquele treino. Se queremos ajudar na leitura, também precisamos ler com a criança.
 
-Quando alguém oferecer um treino, pergunte o que melhorou, em comparação com o quê e se alguém conferiu depois. Aqui em casa, a pergunta da Paula foi mais simples. “Na próxima tarefa, o Theo vai conseguir escolher por onde começar?” Na aula sete vamos praticar essa passagem de uma situação para outra.
+Quando alguém oferecer um treino, pergunte o que melhorou, em comparação com o quê e se alguém conferiu depois. Aqui em casa, a pergunta que eu fiz foi mais simples. “Na próxima tarefa, o Dedé vai conseguir escolher por onde começar?” Na aula sete vamos praticar essa passagem de uma situação para outra.
 
 Esta semana, peça licença para observar uma coisa que vocês fazem juntos. Anote até três momentos, incluindo um que correu bem. O que ele queria fazer? O que você viu ou ouviu? Que ajuda estava disponível? Se só lembrar de uma cena, já dá para começar.
 
@@ -86,7 +86,7 @@ Na próxima aula, vamos rever essas cenas com um mapa das habilidades do pensame
 
 **Um exemplo de registro**
 
-Ao ouvir três pedidos, Bia trouxe o caderno e perguntou o que faltava. Com duas figuras à vista, buscou os outros objetos. Ainda não sabemos o que fez a diferença.
+Ao ouvir três pedidos, Debinha trouxe o caderno e perguntou o que faltava. Com duas figuras à vista, buscou os outros objetos. Ainda não sabemos o que fez a diferença.
 
 ### Outras idades, outras escolhas
 
@@ -110,11 +110,11 @@ Pergunte se pode ouvir como foi organizar uma entrega. Combine o que pode ser an
 
 ### A base
 
-Pegue uma cena da semana. Pode ser um momento que deu certo ou uma dificuldade. Se preferir, use a história do Theo e da folha em branco.
+Pegue uma cena da semana. Pode ser um momento que deu certo ou uma dificuldade. Se preferir, use a história do Dedé e da folha em branco.
 
 Há vários jeitos de organizar o que a gente sabe sobre o pensamento. Vamos usar um mapa descrito pela pesquisadora Adele Diamond. Ele começa com três funções executivas, que usamos para dirigir nossas ações em direção a um objetivo.
 
-A primeira é o controle inibitório. É poder fazer uma pausa antes de seguir o primeiro impulso. A Bia está doida para responder à pergunta da professora, mas espera a colega terminar. Em outra ocasião, a Bia interrompe. O que será que mudou? Estava mais animada? Não ouviu a colega começar? Uma cena dá pistas, e a gente precisa ouvir a Bia também.
+A primeira é o controle inibitório. É poder fazer uma pausa antes de seguir o primeiro impulso. A Debinha está doida para responder à pergunta da professora, mas espera a colega terminar. Em outra ocasião, a Debinha interrompe. O que será que mudou? Estava mais animada? Não ouviu a colega começar? Uma cena dá pistas, e a gente precisa ouvir a Debinha também.
 
 A segunda é guardar uma informação enquanto usa outra. Os pesquisadores chamam de memória de trabalho. É o que a gente usa numa conta de cabeça, quando precisa lembrar o vai um enquanto soma a próxima coluna. Ou quando o professor dá três instruções seguidas e a criança precisa lembrar das três. Quando essa memória fica sobrecarregada, a criança se perde no meio do caminho. E muitas vezes isso parece desatenção.
 
@@ -128,7 +128,7 @@ As três funções costumam trabalhar juntas. Essa brincadeira não mede a capac
 
 Em cima dessa base, a gente constrói as habilidades maiores do pensamento. Raciocinar, que é tirar uma conclusão a partir do que a gente já sabe. Resolver problemas, inclusive os que a gente nunca viu. E planejar, que é decidir o que fazer, e em que ordem, antes de sair fazendo.
 
-Para fazer o trabalho, o Theo precisa saber o que a professora pediu, entender o assunto e coordenar as etapas. Se ele ainda não entendeu o que é uma órbita, vale ensinar. Se entendeu, mas perde o fio da pesquisa, uma lista à vista pode liberar espaço para pensar no conteúdo.
+Para fazer o trabalho, o Dedé precisa saber o que a professora pediu, entender o assunto e coordenar as etapas. Se ele ainda não entendeu o que é uma órbita, vale ensinar. Se entendeu, mas perde o fio da pesquisa, uma lista à vista pode liberar espaço para pensar no conteúdo.
 
 Pensa nas peças de Lego. Com o manual, a criança compara o desenho com a peça, confere a posição e volta uma etapa quando algo não encaixa. Sem o manual, se quiser montar uma fazenda, ela decide o que precisa ter ali e o que pode virar um cavalo. Dá até para combinar os dois jeitos. Monte uma ponte pelo manual e pergunte como fariam para um caminhão maior passar.
 
@@ -140,7 +140,7 @@ Agora fica uma pergunta: se essas habilidades se constroem, quando é que essa c
 
 ### Um cérebro em obra
 
-O cérebro muda ao longo da infância e da adolescência. Em um estudo que reuniu dados de mais de dez mil pessoas, o desempenho médio em várias tarefas de funções executivas mudou bastante da infância até a adolescência. Mas uma curva que reúne tanta gente não é um calendário para o Theo.
+O cérebro muda ao longo da infância e da adolescência. Em um estudo que reuniu dados de mais de dez mil pessoas, o desempenho médio em várias tarefas de funções executivas mudou bastante da infância até a adolescência. Mas uma curva que reúne tanta gente não é um calendário para o Dedé.
 
 Ele pode organizar uma partida com os amigos sem ajuda e precisar de um roteiro para fazer o primeiro seminário. O assunto, o barulho da sala, o sono da noite anterior e a quantidade de coisas novas mudam o esforço necessário.
 
@@ -150,7 +150,7 @@ Comece por algo possível. Se ele se perde, mostre um passo e façam o seguinte 
 
 Agora olhe para as anotações. Em cada cena, pergunte o que a tarefa pedia. Escolha duas explicações possíveis antes de decidir o que tentar.
 
-Por exemplo, a Bia fechou o caderno. Talvez não tenha entendido uma palavra ou precise ver um exemplo. A Paula pergunta “Qual parte você quer que eu leia com você?” Se a dificuldade se repete, traz sofrimento ou atrapalha a rotina, conversem com a escola e com um profissional de saúde que acompanha a criança. Esse mapa é uma ajuda para conversar, não um diagnóstico.
+Por exemplo, a Debinha fechou o caderno. Talvez não tenha entendido uma palavra ou precise ver um exemplo. Eu pergunto “Qual parte você quer que eu leia com você?” Se a dificuldade se repete, traz sofrimento ou atrapalha a rotina, conversem com a escola e com um profissional de saúde que acompanha a criança. Esse mapa é uma ajuda para conversar, não um diagnóstico.
 
 Na próxima aula, vamos brincar de descobrir padrões e de testar regras.
 
@@ -183,7 +183,7 @@ Compare dois dias de estudo. Que diferença fizeram o horário, o barulho, as in
 
 ### Desafio rápido opcional
 
-**Theo esqueceu a terceira instrução. O que testar primeiro?**
+**Dedé esqueceu a terceira instrução. O que testar primeiro?**
 
 - A. Repetir tudo mais rápido.
 - B. Deixar os passos à vista e perguntar qual precisa de explicação.
@@ -219,9 +219,9 @@ Compare dois dias de estudo. Que diferença fizeram o horário, o barulho, as in
 
 Que bom te ver de novo! Agora que você conhece o mapa do pensamento, a gente começa os campos de treino. O primeiro é o raciocínio lógico: descobrir padrões, entender regras e pensar em passos.
 
-Na lição da Bia, o enunciado dizia que um grupo de três figuras sempre se repetia na mesma ordem. Círculo, quadrado, quadrado. Círculo, quadrado, quadrado. Círculo. E agora? A Bia disse quadrado. Acertou. Como será que descobriu?
+Na lição da Debinha, o enunciado dizia que um grupo de três figuras sempre se repetia na mesma ordem. Círculo, quadrado, quadrado. Círculo, quadrado, quadrado. Círculo. E agora? A Debinha disse quadrado. Acertou. Como será que descobriu?
 
-Para responder, a Bia fez três coisas. Olhou os exemplos. Percebeu um grupo que se repetia. E usou esse grupo para prever o que vinha depois. É isso que a gente chama de descobrir a regra. E esse tipo de raciocínio aparece em todo lugar: na tabuada, no calendário, na música, até no jeito como o ônibus passa no ponto.
+Para responder, a Debinha fez três coisas. Olhou os exemplos. Percebeu um grupo que se repetia. E usou esse grupo para prever o que vinha depois. É isso que a gente chama de descobrir a regra. E esse tipo de raciocínio aparece em todo lugar: na tabuada, no calendário, na música, até no jeito como o ônibus passa no ponto.
 
 Agora olha estes números sem enunciado. Um, dois, quatro. Qual é o próximo? Muita gente diz oito, porque vai dobrando. Mas também pode ser sete, somando um, depois dois, depois três. Com esses três números, as duas regras servem. O próximo número pode separar essas duas hipóteses, embora ainda dê para inventar outras.
 
@@ -233,15 +233,15 @@ Descobrir a regra é o primeiro passo. Na próxima parte, a gente vê o que acon
 
 ### Se, então
 
-Em um jogo da Bia, o personagem precisa pegar a chave do farol e chegar até a porta. Será que só pegar a chave já abre a porta? Nesse jogo, a porta só confere a chave quando o personagem chega até ela. Se chegou com a chave, abre. Se chegou sem ela, avisa que falta a chave.
+Em um jogo da Debinha, o personagem precisa pegar a chave do farol e chegar até a porta. Será que só pegar a chave já abre a porta? Nesse jogo, a porta só confere a chave quando o personagem chega até ela. Se chegou com a chave, abre. Se chegou sem ela, avisa que falta a chave.
 
 Repara na forma dessa regra. Se acontece uma coisa, então acontece outra. É o famoso se, então. Ele está em quase todo jogo, em quase todo aplicativo e em muitas decisões do dia a dia.
 
-A Bia previu três resultados. Longe da porta, mesmo com a chave, nada acontece. Na porta, sem a chave, aparece o aviso. Na porta, com a chave, dá para entrar. Mas na hora de testar, ela passou direto sem a chave. Aí voltou aos blocos para conferir a condição que faltava.
+A Debinha previu três resultados. Longe da porta, mesmo com a chave, nada acontece. Na porta, sem a chave, aparece o aviso. Na porta, com a chave, dá para entrar. Mas na hora de testar, ela passou direto sem a chave. Aí voltou aos blocos para conferir a condição que faltava.
 
 Se ela só tivesse jogado com a chave na mão, talvez nem percebesse o problema. Quem testa uma regra também precisa escolher um caso em que o resultado deveria ser diferente.
 
-E se o combinado for “Se a lição terminar antes das seis, dá tempo de jogar”? O Theo terminou às seis em ponto. Antes das seis inclui seis em ponto? Não. E a frase, sozinha, diz o que acontece às seis? Também não. A Paula percebeu que precisava combinar com ele como ficava esse caso.
+E se o combinado for “Se a lição terminar antes das seis, dá tempo de jogar”? O Dedé terminou às seis em ponto. Antes das seis inclui seis em ponto? Não. E a frase, sozinha, diz o que acontece às seis? Também não. Eu percebi que precisava combinar com ele como ficava esse caso.
 
 Com os maiores, dá para ir além. Se chove forte numa rua descoberta, a rua fica molhada. Cheguei e vi a rua molhada. Então choveu? Talvez alguém tenha lavado a calçada. O se, então funciona num sentido e nem sempre funciona no sentido contrário.
 
@@ -319,31 +319,31 @@ Uma mensagem diz que quem entregou a ficha no prazo receberá um convite. Quem r
 
 ### "Não aprendi isso"
 
-Lembra da Bia fechando o caderno e dizendo “Esse eu não aprendi”? A Paula propôs que as duas lessem juntas. Quando chegaram ao fim, a Bia perguntou “Mas qual é a conta?” Vamos descobrir por onde começar quando a conta ainda não está clara.
+Lembra da Debinha fechando o caderno e dizendo “Esse eu não aprendi”? Propus que a gente lesse juntas. Quando chegamos ao fim, a Debinha perguntou “Mas qual é a conta?” Vamos descobrir por onde começar quando a conta ainda não está clara.
 
-Numa fazenda só tem galinhas e vacas. São cinco cabeças e catorze patas. Quantas são as vacas? Antes de ouvir o jeito da Bia, separe cinco tampinhas ou faça cinco bolinhas num papel. Como você usaria isso para descobrir? Se quiser, pare um instante.
+Numa fazenda só tem galinhas e vacas. São cinco cabeças e catorze patas. Quantas são as vacas? Antes de ouvir o jeito da Debinha, separe cinco tampinhas ou faça cinco bolinhas num papel. Como você usaria isso para descobrir? Se quiser, pare um instante.
 
-A Bia fez de conta que todos os bichos eram galinhas. Desenhou duas patas em cada bolinha. Já tinha dez patas. Para chegar a catorze faltavam quatro. Cada vez que uma galinha vira vaca, entram mais duas patas. Quantas trocas ela fez? Duas. Ficou com duas vacas e três galinhas.
+A Debinha fez de conta que todos os bichos eram galinhas. Desenhou duas patas em cada bolinha. Já tinha dez patas. Para chegar a catorze faltavam quatro. Cada vez que uma galinha vira vaca, entram mais duas patas. Quantas trocas ela fez? Duas. Ficou com duas vacas e três galinhas.
 
-Vamos conferir? Duas vacas dão oito patas. Três galinhas dão seis. Oito mais seis, catorze. E continuamos com cinco cabeças. Além de conferir a soma, a Bia lembrou de conferir a outra pista.
+Vamos conferir? Duas vacas dão oito patas. Três galinhas dão seis. Oito mais seis, catorze. E continuamos com cinco cabeças. Além de conferir a soma, a Debinha lembrou de conferir a outra pista.
 
 Aqui ajudou desenhar, começar por um caso fácil de contar e procurar o que mudava a cada troca. Se a criança ainda está aprendendo a contar de dois em dois, dá para colocar os palitos aos pares em vez de fazer a conta de cabeça.
 
 Em problemas de olimpíadas de matemática, às vezes a gente conhece as contas, mas precisa descobrir como usá-las. Se o seu filho encontrou um jeito diferente, comparem os dois desenhos. Onde aparecem as mesmas quatro patas que faltavam?
 
-E repara no que mudou na frase da Bia. Esse eu não aprendi pode ser verdade. Mas não quer dizer esse eu não consigo. Na próxima parte, a gente fala do momento em que a tentativa dá errado.
+E repara no que mudou na frase da Debinha. Esse eu não aprendi pode ser verdade. Mas não quer dizer esse eu não consigo. Na próxima parte, a gente fala do momento em que a tentativa dá errado.
 
 ### Testar e corrigir
 
-Agora vamos para a casa do Theo. Ele estava montando um jogo de pegar moedas, e o placar não subia: o personagem pegava a moeda e o placar continuava no zero. Ele ficou bravo, e fez o que muita gente faz quando fica brava. Mudou três coisas de uma vez. Testou. E aí o personagem parou de andar.
+Agora olha o que aconteceu com o Dedé. Ele estava montando um jogo de pegar moedas, e o placar não subia: o personagem pegava a moeda e o placar continuava no zero. Ele ficou bravo, e fez o que muita gente faz quando fica brava. Mudou três coisas de uma vez. Testou. E aí o personagem parou de andar.
 
-Agora ficou difícil descobrir o efeito de cada mudança. O Theo decidiu voltar à última versão em que conseguia andar. Antes de mexer no placar, escreveu o que esperava ver. “Quando eu pegar uma moeda, quero que o zero vire um.”
+Agora ficou difícil descobrir o efeito de cada mudança. O Dedé decidiu voltar à última versão em que conseguia andar. Antes de mexer no placar, escreveu o que esperava ver. “Quando eu pegar uma moeda, quero que o zero vire um.”
 
-Isso tem nome na plataforma: testar e corrigir. E criar jogos é um treino ótimo para essa habilidade, porque o jogo responde na hora. Rodou, o personagem fez alguma coisa. E essa coisa é uma pista. O Theo desfez as três mudanças, mexeu só no bloco do placar, testou, e funcionou.
+Isso tem nome na plataforma: testar e corrigir. E criar jogos é um treino ótimo para essa habilidade, porque o jogo responde na hora. Rodou, o personagem fez alguma coisa. E essa coisa é uma pista. O Dedé desfez as três mudanças, mexeu só no bloco do placar, testou, e funcionou.
 
 Funcionou mesmo? Ele pegou outra moeda. Agora o placar tinha que ir para dois. Se voltasse para um, o jogo estaria escrevendo o número um em vez de somar um ponto. Um segundo teste pode mudar a conclusão.
 
-Isso vale também para a lição de casa. Às vezes a conta está toda certinha e a resposta diz que a Bia vai levar quarenta anos para juntar o dinheiro de um brinquedo. Isso faz sentido? Conferir se a resposta faz sentido também é testar e corrigir. É olhar para o resultado com olhos de detetive antes de entregar.
+Isso vale também para a lição de casa. Às vezes a conta está toda certinha e a resposta diz que a Debinha vai levar quarenta anos para juntar o dinheiro de um brinquedo. Isso faz sentido? Conferir se a resposta faz sentido também é testar e corrigir. É olhar para o resultado com olhos de detetive antes de entregar.
 
 Quando o seu filho tentar de novo, experimente a pergunta que a plataforma sugere às famílias. “O que mudou entre uma tentativa e a outra?” Espere a resposta. Pode ser uma palavra ou o dedo em cima do desenho.
 
@@ -351,9 +351,9 @@ Testar e corrigir pede uma coisa que nem sempre é fácil: continuar depois de e
 
 ### Persistir sem se diminuir
 
-Teve uma noite em que o Theo largou o caderno e disse: eu não sou bom em matemática. Repara como essa frase é diferente da frase da Bia. Esse eu não aprendi fala de um problema. Eu não sou bom fala da pessoa. E, quando a criança acredita que o problema é ela, desistir parece a única saída.
+Teve uma noite em que o Dedé largou o caderno e disse: eu não sou bom em matemática. Repara como essa frase é diferente da frase da Debinha. Esse eu não aprendi fala de um problema. Eu não sou bom fala da pessoa. E, quando a criança acredita que o problema é ela, desistir parece a única saída.
 
-A Paula sentou perto. “Isso foi bem frustrante. Quer que eu fique aqui ou prefere parar um pouco?” O Theo escolheu parar. Quando voltou, ela perguntou o que ele já tinha entendido. Falar em “ainda não” só fez sentido quando ele viu uma próxima ação possível.
+Sentei perto dele. “Isso foi bem frustrante. Quer que eu fique aqui ou prefere parar um pouco?” O Dedé escolheu parar. Quando ele voltou, perguntei o que ele já tinha entendido. Falar em “ainda não” só fez sentido quando ele viu uma próxima ação possível.
 
 Se a criança não sabe começar, uma pergunta pode ajudar. “O que você já sabe?” Se ela continuar perdida, mostre um passo pensando em voz alta. “Vou desenhar uma cabeça para cada bicho, assim não perco a conta.” Façam o segundo passo juntos. Depois convide a criança a escolher o terceiro. Ensinar também faz parte.
 
@@ -425,15 +425,15 @@ Uma prova vale o dobro da outra. Com notas 6 e 9, qual é a média se a segunda 
 
 ### Dividir o grande em partes
 
-Lembra do Theo, na primeira aula, com o trabalho de ciências para o dia seguinte? Cobrir quatro linhas ajudou a ler a primeira. Só que ainda tinha o resto da folha. E o relógio andando. O que dava para fazer naquela noite?
+Lembra do Dedé, na primeira aula, com o trabalho de ciências para o dia seguinte? Cobrir quatro linhas ajudou a ler a primeira. Só que ainda tinha o resto da folha. E o relógio andando. O que dava para fazer naquela noite?
 
-A Paula não sentou para fazer o trabalho por ele. Ela fez uma pergunta: o que esse trabalho precisa ter? O Theo foi respondendo, e a lista foi nascendo. Uma capa. Os oito planetas. Uma curiosidade de cada um. Um cartaz. A apresentação na sala.
+Sentei ao lado dele e perguntei “O que esse trabalho precisa ter?” O Dedé foi respondendo, e a lista foi nascendo. Uma capa. Os oito planetas. Uma curiosidade de cada um. Um cartaz. A apresentação na sala.
 
-O Theo conferiu o pedido e viu que o cartaz era para sexta, mas a apresentação seria na segunda. Primeiro, desenhou oito espaços no papel e escreveu os nomes dos planetas. Foi buscar no livro uma curiosidade para cada um. A capa elaborada que ele tinha imaginado ficou para outra vez.
+O Dedé conferiu o pedido e viu que o cartaz era para sexta, mas a apresentação seria na segunda. Primeiro, desenhou oito espaços no papel e escreveu os nomes dos planetas. Foi buscar no livro uma curiosidade para cada um. A capa elaborada que ele tinha imaginado ficou para outra vez.
 
-Quando o prazo aperta, a gente precisa saber o que é essencial e o que pode esperar. O Theo decidiu parar no horário de dormir. Se faltasse uma parte, ia explicar à professora e perguntar como completar. Planejar também é reconhecer o que não cabe no tempo disponível.
+Quando o prazo aperta, a gente precisa saber o que é essencial e o que pode esperar. O Dedé decidiu parar no horário de dormir. Se faltasse uma parte, ia explicar à professora e perguntar como completar. Planejar também é reconhecer o que não cabe no tempo disponível.
 
-Onde mais aparece isso? No Pensa, uma ferramenta da plataforma, o Theo responde às perguntas do Zappy sobre o jogo que quer criar. O plano vira uma lista de missões. Primeiro, fazer o personagem andar. Depois, colocar a moeda. Depois, testar o placar. Se ele não conseguir fazer tudo hoje, qual dessas partes já dá para experimentar?
+Onde mais aparece isso? No Pensa, uma ferramenta da plataforma, o Dedé responde às perguntas do Zappy sobre o jogo que quer criar. O plano vira uma lista de missões. Primeiro, fazer o personagem andar. Depois, colocar a moeda. Depois, testar o placar. Se ele não conseguir fazer tudo hoje, qual dessas partes já dá para experimentar?
 
 E tem um detalhe que eu adoro. Quando aparece uma ideia boa que não cabe agora, ela fica guardada nas ideias para depois. A ideia não se perde, e o projeto não explode. Isso vale ouro num trabalho da escola também.
 
@@ -445,13 +445,13 @@ Quando a gente assiste a um filme, pode imaginar o desfecho. Quando joga, escolh
 
 Lembra do Lego com manual e sem manual? Para criar, dá para começar das duas maneiras. Seguir um exemplo e depois mudar uma regra também é criar.
 
-Teve um fim de semana em que a Bia resolveu fazer um jogo com a gata da vizinha. Ela desenhou a gata no Pinta, a ferramenta de desenho da plataforma. Escolheu o cenário: um telhado. E inventou a regra: se a gata pegar três estrelas, então a porta do sótão abre.
+Teve um fim de semana em que a Debinha resolveu fazer um jogo com a gata da vizinha. Ela desenhou a gata no Pinta, a ferramenta de desenho da plataforma. Escolheu o cenário: um telhado. E inventou a regra: se a gata pegar três estrelas, então a porta do sótão abre.
 
-Na primeira vez que testou, a gata pulava alto demais e sumia pelo alto da tela. A Bia mudou o pulo, uma coisa de cada vez, até a gata cair no telhado de novo. Depois percebeu que pegar três estrelas era fácil demais, e espalhou as estrelas mais longe.
+Na primeira vez que testou, a gata pulava alto demais e sumia pelo alto da tela. A Debinha mudou o pulo, uma coisa de cada vez, até a gata cair no telhado de novo. Depois percebeu que pegar três estrelas era fácil demais, e espalhou as estrelas mais longe.
 
-A Bia precisou pensar no que vinha primeiro e conferir se a mudança deu certo. E o que a pesquisa diz sobre programação? Em vários estudos, quem aprendeu a programar também teve ganhos em algumas tarefas de raciocínio. Eles variaram com a tarefa e com a atividade feita pelo grupo de comparação. Não dá para prever a nota de matemática da Bia pelo jogo da gata.
+A Debinha precisou pensar no que vinha primeiro e conferir se a mudança deu certo. E o que a pesquisa diz sobre programação? Em vários estudos, quem aprendeu a programar também teve ganhos em algumas tarefas de raciocínio. Eles variaram com a tarefa e com a atividade feita pelo grupo de comparação. Não dá para prever a nota de matemática da Debinha pelo jogo da gata.
 
-Para a Bia, o que deu vontade de continuar foi reconhecer a gata da vizinha na tela. Qual seria o tema do seu filho? Deixe que ele escolha. Pode ser o caminho do ônibus ou uma aventura no fundo do mar.
+Para a Debinha, o que deu vontade de continuar foi reconhecer a gata da vizinha na tela. Qual seria o tema do seu filho? Deixe que ele escolha. Pode ser o caminho do ônibus ou uma aventura no fundo do mar.
 
 E, se ele não for muito de jogos, tudo bem. Criar também pode ser um desenho, uma história, uma cena animada. O que conta é que as decisões sejam dele, e que ele veja a consequência de cada uma.
 
@@ -459,15 +459,15 @@ Criou? Agora vem a parte que muita família esquece: mostrar.
 
 ### Mostrar e explicar
 
-No domingo, a Bia chamou todo mundo para jogar o jogo da gata. E agora vem um momento que parece pequeno, mas não é: o que a gente fala depois de jogar?
+No domingo, a Debinha chamou todo mundo para jogar o jogo da gata. E agora vem um momento que parece pequeno, mas não é: o que a gente fala depois de jogar?
 
 Dá vontade de dizer “Que lindo!” ou sugerir logo que a gata pule mais alto. Dá para ir além. “Gostei de como você fez a gata cair no telhado. Quer ouvir onde eu me perdi ou prefere me mostrar outra coisa primeiro?”
 
-A Bia quis saber onde a mãe tinha travado. A Paula contou que não tinha percebido para que serviam as estrelas. “Quer testar se uma pista na porta ajuda?” A Bia teve outra ideia. Desenhou três estrelas vazias na porta. Pediu para o irmão jogar e esperou para ver se ele entendia.
+A Debinha quis saber onde eu tinha travado. Contei que não tinha percebido para que serviam as estrelas. “Quer testar se uma pista na porta ajuda?” A Debinha teve outra ideia. Desenhou três estrelas vazias na porta. Pediu para o irmão jogar e esperou para ver se ele entendia.
 
 Na plataforma, essa habilidade se chama criar e mostrar. Contar o que fez e por que mudou ajuda a organizar o pensamento, do mesmo jeito que apresentar um trabalho na escola. E a dica que a plataforma dá às famílias é simples: jogue o jogo do seu filho e ouça a ideia que está por trás dele. Perca, peça dica, pergunte como ganha. Por alguns minutos, ele é o especialista da casa.
 
-A Bia pode encerrar a apresentação ali mesmo, na sala de casa. Se a família tiver acesso ao Mural dos Criadores e ela quiser publicar, na idade dela um responsável precisa avaliar o pedido. Confiram juntos se o jogo ficou sem sobrenome, nome da escola, endereço ou foto de outra pessoa. Dá para praticar mostrar uma criação sem publicar nada.
+A Debinha pode encerrar a apresentação ali mesmo, na sala de casa. Se a família tiver acesso ao Mural dos Criadores e ela quiser publicar, na idade dela um responsável precisa avaliar o pedido. Confiram juntos se o jogo ficou sem sobrenome, nome da escola, endereço ou foto de outra pessoa. Dá para praticar mostrar uma criação sem publicar nada.
 
 Agora, que tal um projeto de família? Pode ser inventar um jogo de tabuleiro com papel e tampinhas. Escolham a primeira regra, façam um caminho curto e combinem quem vai testar. Guardem o que não couber numa lista de ideias para depois. No fim, quem criou pode mostrar uma mudança e contar por que decidiu fazê-la.
 
@@ -506,7 +506,7 @@ Escolha um projeto que tenha público, como um vídeo para a feira da escola. An
 
 </details>
 
-**Bia quer mostrar o jogo só em casa. Como treinar a apresentação?**
+**Debinha quer mostrar o jogo só em casa. Como treinar a apresentação?**
 
 - A. Convidá-la a explicar uma escolha a alguém que ela escolher.
 - B. Exigir uma publicação para fechar o projeto.
@@ -527,43 +527,43 @@ Escolha um projeto que tenha público, como um vídeo para a feira da escola. An
 
 ## Aula 6 · Escolher e esperar
 
-### A mesada da Bia
+### A mesada da Debinha
 
-Chegamos ao quarto e último campo de treino: o dinheiro. Lembra da Bia, que ganhou a mesada no sábado e gastou tudo em figurinhas na mesma tarde? E que, na quarta, chorou por causa do brinquedo que queria?
+Chegamos ao quarto e último campo de treino: o dinheiro. Lembra da Debinha, que ganhou a mesada no sábado e gastou tudo em figurinhas na mesma tarde? E que, na quarta, chorou por causa do brinquedo que queria?
 
-A gente sabe o que ela escolheu. Mas a Bia sabia, no sábado, que ia querer o brinquedo na quarta? E sabia quanto ele custava? Antes de falar em impulso, pergunte o que ela sabia na hora. Pode ser que, naquele dia, as figurinhas fossem mesmo a escolha preferida.
+A gente sabe o que ela escolheu. Mas a Debinha sabia, no sábado, que ia querer o brinquedo na quarta? E sabia quanto ele custava? Antes de falar em impulso, pergunte o que ela sabia na hora. Pode ser que, naquele dia, as figurinhas fossem mesmo a escolha preferida.
 
-Agora que a Bia tem uma meta, como facilitar a espera? Pensa no celular que apita enquanto você lê. É mais fácil ignorar cada aviso ou silenciar as notificações por um tempo? Mudar o ambiente é uma das maneiras de cuidar de uma decisão.
+Agora que a Debinha tem uma meta, como facilitar a espera? Pensa no celular que apita enquanto você lê. É mais fácil ignorar cada aviso ou silenciar as notificações por um tempo? Mudar o ambiente é uma das maneiras de cuidar de uma decisão.
 
 Com a criança é igual, e tem três jeitos simples de ajudar. O primeiro é tirar da vista: o dinheiro guardado num lugar que não fica à mão. O segundo é usar dois potes, um para usar agora e outro para guardar, assim a criança vê as duas escolhas ao mesmo tempo. O terceiro é a lista de desejos: quando ela quer muito uma coisa, anota na lista, com a data, e espera uma semana. Se depois de uma semana ainda quiser, vocês conversam.
 
-Lembra do se, então? Aqui ele vira um plano. A própria Bia propôs “Se eu vir uma coisa que quero muito, então vou anotar na lista e esperar até domingo”. Pesquisas com crianças encontraram, em média, uma ajuda com planos assim, mas os resultados variaram. Vale perguntar qual situação costuma atrapalhar e ensaiar o que fazer quando ela aparecer.
+Lembra do se, então? Aqui ele vira um plano. A própria Debinha propôs “Se eu vir uma coisa que quero muito, então vou anotar na lista e esperar até domingo”. Pesquisas com crianças encontraram, em média, uma ajuda com planos assim, mas os resultados variaram. Vale perguntar qual situação costuma atrapalhar e ensaiar o que fazer quando ela aparecer.
 
-Sem mesada também dá para brincar. Separem seis fichas de papel e inventem uma loja. Um adesivo custa duas fichas e uma bola custa cinco. Se eu pegar o adesivo, sobram quatro. Dá para pegar os dois? Com fichas, dá para desfazer a compra e experimentar outra escolha. Na próxima parte, vamos comparar ofertas com o Theo.
+Sem mesada também dá para brincar. Separem seis fichas de papel e inventem uma loja. Um adesivo custa duas fichas e uma bola custa cinco. Se eu pegar o adesivo, sobram quatro. Dá para pegar os dois? Com fichas, dá para desfazer a compra e experimentar outra escolha. Na próxima parte, vamos comparar ofertas com o Dedé.
 
 ### Comparar e decidir
 
-O Theo quer um fone. Uma loja mostra um relógio contando os minutos até o fim da oferta. O que a gente pode conferir antes de decidir, mesmo com a contagem correndo?
+O Dedé quer um fone. Uma loja mostra um relógio contando os minutos até o fim da oferta. O que a gente pode conferir antes de decidir, mesmo com a contagem correndo?
 
-A Paula escreveu dois preços do mesmo modelo. Na primeira loja, setenta reais e quinze de frete. Na outra, oitenta com frete grátis. Qual é o menor total? Setenta mais quinze dá oitenta e cinco. Com frete, a oferta que parecia menor sai cinco reais mais cara. Ainda vale conferir a loja, a garantia e se o produto é mesmo o que ele procura.
+O Júlio escreveu dois preços do mesmo modelo. Na primeira loja, setenta reais e quinze de frete. Na outra, oitenta com frete grátis. Qual é o menor total? Setenta mais quinze dá oitenta e cinco. Com frete, a oferta que parecia menor sai cinco reais mais cara. Ainda vale conferir a loja, a garantia e se o produto é mesmo o que ele procura.
 
-Colocar os valores lado a lado no papel deixou a comparação mais fácil. O Theo pôde voltar aos números sem ter que guardar tudo na cabeça. Mas ainda faltava uma pergunta.
+Colocar os valores lado a lado no papel deixou a comparação mais fácil. O Dedé pôde voltar aos números sem ter que guardar tudo na cabeça. Mas ainda faltava uma pergunta.
 
-Ele tinha cem reais para o fone e o passeio do fim de semana. Precisava reservar trinta para o passeio. Se gastasse oitenta, sobravam vinte. Faltavam dez. Dava para escolher o fone e adiar o passeio, procurar outro modelo ou esperar. Qual seria a sua escolha? O Theo preferiu esperar.
+Ele tinha cem reais para o fone e o passeio do fim de semana. Precisava reservar trinta para o passeio. Se gastasse oitenta, sobravam vinte. Faltavam dez. Dava para escolher o fone e adiar o passeio, procurar outro modelo ou esperar. Qual seria a sua escolha? O Dedé preferiu esperar.
 
-Com adolescentes, os amigos podem pesar na decisão, às vezes até ajudando a esperar. A Paula perguntou “Se ninguém fosse ver o fone amanhã, você escolheria o mesmo?” O Theo respondeu que sim, porque o dele machucava a orelha. Olha como ouvir a resposta muda a conversa.
+Com adolescentes, os amigos podem pesar na decisão, às vezes até ajudando a esperar. Eu perguntei “Se ninguém fosse ver o fone amanhã, você escolheria o mesmo?” O Dedé respondeu que sim, porque o dele machucava a orelha. Olha como ouvir a resposta muda a conversa.
 
-Se vocês encontrarem uma atividade de educação financeira entre as opções do perfil, escolham uma comparação para fazer juntos. Uma etiqueta e um preço de entrega também servem. Na próxima parte vamos acompanhar a meta da Bia.
+Se vocês encontrarem uma atividade de educação financeira entre as opções do perfil, escolham uma comparação para fazer juntos. Uma etiqueta e um preço de entrega também servem. Na próxima parte vamos acompanhar a meta da Debinha.
 
 ### Uma meta para juntar
 
-O brinquedo da Bia custava trinta reais. A Paula perguntou se ela ainda queria guardar para isso. A Bia quis. Naquela família, elas combinaram separar seis reais por semana do dinheiro que a Bia já recebia. Seis, doze, dezoito, vinte e quatro, trinta. Cinco depósitos. Quanto tempo levaria?
+O brinquedo da Debinha custava trinta reais. Eu perguntei se ela ainda queria guardar para isso. A Debinha quis. Nós duas combinamos separar seis reais por semana do dinheiro que a Debinha já recebia. Seis, doze, dezoito, vinte e quatro, trinta. Cinco depósitos. Quanto tempo levaria?
 
-Terceiro, a meta fica à vista. A Bia desenhou o brinquedo numa folha, dividiu o desenho em cinco partes e colou na geladeira. A cada semana, pinta uma parte. Ela vê o progresso, e o depois fica um pouco mais perto do agora.
+Terceiro, a meta fica à vista. A Debinha desenhou o brinquedo numa folha, dividiu o desenho em cinco partes e colou na geladeira. A cada semana, pinta uma parte. Ela vê o progresso, e o depois fica um pouco mais perto do agora.
 
-Na terceira semana, a Bia gastou os seis reais em figurinhas. Tinha doze guardados, faltavam dezoito. A Paula perguntou o que ela queria fazer agora. A Bia escolheu manter a meta, guardar o pote numa gaveta com a mãe e marcar outra semana no desenho. Lembra da aula quatro? Uma tentativa que sai diferente pode dar uma pista para a próxima.
+Na terceira semana, a Debinha gastou os seis reais em figurinhas. Tinha doze guardados, faltavam dezoito. Eu perguntei o que ela queria fazer agora. A Debinha escolheu manter a meta, guardar o pote numa gaveta comigo e marcar outra semana no desenho. Lembra da aula quatro? Uma tentativa que sai diferente pode dar uma pista para a próxima.
 
-Na sexta semana, com os cinco depósitos, a Bia chegou aos trinta reais. Em outra família, seis reais podem fazer falta. Necessidades da casa ficam com os adultos. Para testar um plano, basta usar fichas ou combinar uma meta sem dinheiro, como reservar três tardes para terminar uma história.
+Na sexta semana, com os cinco depósitos, a Debinha chegou aos trinta reais. Em outra família, seis reais podem fazer falta. Necessidades da casa ficam com os adultos. Para testar um plano, basta usar fichas ou combinar uma meta sem dinheiro, como reservar três tardes para terminar uma história.
 
 Escolham uma meta que caiba na rotina de vocês. Marquem uma ação possível para a semana e façam um combinado que comece com se. Se a semana mudar, revisem a meta juntos. Esperar só faz sentido quando o combinado é possível e os adultos também cumprem a parte deles.
 
@@ -633,9 +633,9 @@ Vamos experimentar? Pense numa festa em que muita gente quer ajudar na cozinha. 
 
 Nos dois casos, dá para dividir tarefas que podem acontecer ao mesmo tempo e combinar a ordem do que depende do único espaço livre. A ideia que viaja é a organização. Às vezes a semelhança salta aos olhos. Outras vezes, a gente só enxerga depois de uma pista.
 
-A Bia queria apagar uma conta inteira. A Paula perguntou “Lembra da gata que pulava alto demais? O que você fez?” A Bia respondeu “Mudei uma coisa de cada vez”. Na conta, ela comparou cada linha com a anterior e achou um número copiado errado. Com um detalhe importante. Quando o número mudou, ela precisou refazer as contas que dependiam dele.
+A Debinha queria apagar uma conta inteira. Eu perguntei “Lembra da gata que pulava alto demais? O que você fez?” A Debinha respondeu “Mudei uma coisa de cada vez”. Na conta, ela comparou cada linha com a anterior e achou um número copiado errado. Com um detalhe importante. Quando o número mudou, ela precisou refazer as contas que dependiam dele.
 
-A Paula fez três perguntas, em momentos diferentes. “Como você fez?” “Onde mais dá para tentar?” “O que precisa mudar aqui?” Essa última é importante. No jogo dá para testar um pulo quantas vezes quiser. Numa apresentação de escola, vale ensaiar antes.
+Eu fiz três perguntas, em momentos diferentes. “Como você fez?” “Onde mais dá para tentar?” “O que precisa mudar aqui?” Essa última é importante. No jogo dá para testar um pulo quantas vezes quiser. Numa apresentação de escola, vale ensaiar antes.
 
 Na próxima parte, a gente vê como transformar essas perguntas numa conversa curta, toda semana.
 
@@ -643,15 +643,15 @@ Na próxima parte, a gente vê como transformar essas perguntas numa conversa cu
 
 Escolha uma hora tranquila. Uma conversa pode durar dois minutos. Se a criança preferir mostrar o que fez a contar, olhem juntos para o desenho. Você pode dizer “Aqui eu vi duas versões. Qual delas você quer me mostrar?”
 
-Cada campo de treino do curso tem uma ponte natural. O plano do jogo, dividido em missões, liga com o trabalho da escola. Foi o próprio Theo quem disse, numa dessas conversas: é igual ao plano do jogo. A regra do jogo, o se, então, liga com os combinados de casa. A meta da geladeira liga com a mesada do mês. E mostrar o jogo para a família liga com apresentar um trabalho na sala.
+Cada campo de treino do curso tem uma ponte natural. O plano do jogo, dividido em missões, liga com o trabalho da escola. Foi o próprio Dedé quem disse, numa dessas conversas: é igual ao plano do jogo. A regra do jogo, o se, então, liga com os combinados de casa. A meta da geladeira liga com a mesada do mês. E mostrar o jogo para a família liga com apresentar um trabalho na sala.
 
 Quando a ligação não aparece, você pode mostrar como pensou. “Na cozinha, eu separo o que pode ser feito junto. Será que isso ajuda com o cartaz?” Se a resposta for que não, procure saber o motivo. Talvez o grupo precise primeiro decidir o tema.
 
-Agora vem um passo que a conversa sozinha não resolve. Façam uma tentativa no lugar novo. O grupo do Theo dividiu a pesquisa, mas repetiu a mesma curiosidade sobre Marte. Então eles combinaram um planeta por pessoa. A primeira ideia precisou de ajuste.
+Agora vem um passo que a conversa sozinha não resolve. Façam uma tentativa no lugar novo. O grupo do Dedé dividiu a pesquisa, mas repetiu a mesma curiosidade sobre Marte. Então eles combinaram um planeta por pessoa. A primeira ideia precisou de ajuste.
 
 Se estiver disponível, o registro do mês na área da família traz uma dica de como apoiar cada habilidade. Escolha uma dica para experimentar. Se não houver registro, use uma situação de casa. Quando foi que vocês precisaram mudar de plano?
 
-Com o Theo, a Paula pediu licença. “Posso te contar o que eu faço no trabalho quando duas pessoas pegam a mesma tarefa?” Ele respondeu “Depois do jantar”. Ela esperou. Uma conversa pode começar respeitando o momento em que o outro quer conversar.
+Com o Dedé, eu pedi licença. “Posso te contar o que eu faço no trabalho quando duas pessoas pegam a mesma tarefa?” Ele respondeu “Depois do jantar”. Ela esperou. Uma conversa pode começar respeitando o momento em que o outro quer conversar.
 
 Escolham uma oportunidade por semana, por até um mês. Anotem o que vocês tentaram em outra situação e se alguém deu uma pista. Dias depois, perguntem como foi. Se a estratégia não ajudou, registrem o que mudou. Isso já dá assunto para escolher a próxima tentativa.
 
@@ -679,7 +679,7 @@ O que ajuda a distribuir tarefas na feira da escola também serviria para organi
 
 ### Desafio rápido opcional
 
-**Theo dividiu o trabalho com uma dica. Como registrar?**
+**Dedé dividiu o trabalho com uma dica. Como registrar?**
 
 - A. Usou a estratégia com ajuda.
 - B. Agora fará isso sozinho em qualquer matéria.
@@ -715,11 +715,11 @@ O que ajuda a distribuir tarefas na feira da escola também serviria para organi
 
 Chegamos à última aula. Se o seu plano começa com “a partir de amanhã vamos fazer tudo diferente”, vamos experimentar uma versão menor? Pegue uma folha ou abra a última página da apostila. Vamos montar uma semana juntos.
 
-Comece perguntando ao seu filho “O que você gostaria que ficasse um pouco mais fácil?” A Bia quer brincar de manhã antes de ir para a escola. A Paula quer parar de procurar a garrafinha no último minuto. As duas escolheram preparar a mochila na noite anterior.
+Comece perguntando ao seu filho “O que você gostaria que ficasse um pouco mais fácil?” A Debinha quer brincar de manhã antes de ir para a escola. Eu quero parar de procurar a garrafinha no último minuto. Nós duas escolhemos preparar a mochila na noite anterior.
 
-Como elas vão saber se ajudou? A Bia sugeriu desenhar três coisas que costuma esquecer. O caderno, a garrafinha e o estojo. Com o desenho ao lado da mochila, ela vai conferir o que já está lá e apontar o que falta. É uma ação que as duas conseguem ver.
+Como a gente vai saber se ajudou? A Debinha sugeriu desenhar três coisas que costuma esquecer. O caderno, a garrafinha e o estojo. Com o desenho ao lado da mochila, ela vai conferir o que já está lá e apontar o que falta. É uma ação que nós duas conseguimos ver.
 
-Na segunda, a Paula vai mostrar como faz. “Olho a figura do estojo, vejo se ele está dentro e passo para a próxima.” Na quarta, a Bia quer fazer a conferência e chamar a mãe só no fim. Na sexta, vão conversar. “O que ajudou? O que continua difícil?” Se a quarta ficar corrida, cabe mudar o dia.
+Na segunda, vou mostrar como faço. “Olho a figura do estojo, vejo se ele está dentro e passo para a próxima.” Na quarta, a Debinha quer fazer a conferência e me chamar só no fim. Na sexta, vamos conversar. “O que ajudou? O que continua difícil?” Se a quarta ficar corrida, cabe mudar o dia.
 
 Esse calendário é um exemplo. Não existe um número de minutos que sirva para todas as crianças. Se vocês têm uma tarde livre e nenhuma noite, comecem pela tarde. Se em casa a semana muda muito, liguem o plano a uma coisa que acontece, como guardar o prato depois do jantar.
 
@@ -729,7 +729,7 @@ Uma criança de cinco anos pode experimentar com dois objetos de verdade. Um ado
 
 E se quiserem usar a plataforma? Abram as opções do perfil e procurem com o mesmo objetivo em mente. Dá para planejar a primeira cena de um jogo, desenhar um problema de matemática ou comparar preços numa atividade de educação financeira, conforme o que estiver disponível. Escolham uma só coisa. O resto pode esperar.
 
-Quer ver o que aconteceu com os planos da Paula?
+Quer ver o que aconteceu com os nossos planos?
 
 ### Para fazer em casa
 
@@ -757,17 +757,17 @@ Escolham duas figuras para lembrar o que levar ao sair. Combinem onde vão coloc
 
 Quem estuda escolhe a meta, o lembrete e se quer compartilhar o plano. O adulto combina em que momento estará disponível e pergunta antes de interferir.
 
-### A família da Paula, um mês depois
+### Nossa família, um mês depois
 
-Um mês depois, a garrafinha ainda deu trabalho. A Bia conferia a mochila à noite, mas a garrafa ficava na cozinha para usar no café da manhã. Na hora de sair, ela esquecia. Será que a lista não funcionou?
+Um mês depois, a garrafinha ainda deu trabalho. A Debinha conferia a mochila à noite, mas a garrafa ficava na cozinha para usar no café da manhã. Na hora de sair, ela esquecia. Será que a lista não funcionou?
 
-A Paula perguntou “Em que momento você pega a garrafa pela última vez?” A Bia apontou para a mesa do café. Elas tiraram a figura da garrafinha da lista da noite e colocaram perto da porta. A Bia sugeriu conferir quando fosse calçar o tênis. Mudou a pista, mudou a hora.
+Eu perguntei “Em que momento você pega a garrafa pela última vez?” A Debinha apontou para a mesa do café. Nós duas tiramos a figura da garrafinha da lista da noite e colocamos perto da porta. A Debinha sugeriu conferir quando fosse calçar o tênis. Mudou a pista, mudou a hora.
 
-No fim de semana, a Bia quis levar um livro e os lápis para a casa da avó. A Paula perguntou se o desenho da mochila podia ajudar. A Bia fez outro desenho. Essa tentativa precisou de uma dica. Dá para anotar exatamente assim, sem transformar em nota.
+No fim de semana, a Debinha quis levar um livro e os lápis para a casa da avó. Eu perguntei se o desenho da mochila podia ajudar. A Debinha fez outro desenho. Essa tentativa precisou de uma dica. Dá para anotar exatamente assim, sem transformar em nota.
 
-E o Theo? Ele escolheu começar o trabalho seguinte no dia em que recebeu o pedido. Na primeira semana, só abriu o arquivo e deu um nome. Falou que tinha começado. A mãe achou pouco. Antes de discutir, ele mostrou a parte que estava difícil. Não sabia se podia escolher o tema.
+E o Dedé? Ele escolheu começar o trabalho seguinte no dia em que recebeu o pedido. Na primeira semana, só abriu o arquivo e deu um nome. Falou que tinha começado. Eu achei pouco. Antes de discutir, ele mostrou a parte que estava difícil. Não sabia se podia escolher o tema.
 
-Eles decidiram que o primeiro passo seria mandar uma pergunta ao professor. Dias depois, o Theo separou a pesquisa em três partes e pediu à mãe para ouvir o ensaio. Na outra semana, esqueceu uma entrega. Quis experimentar um alarme. São duas coisas diferentes, começar e lembrar do prazo.
+Nós combinamos que o primeiro passo seria mandar uma pergunta ao professor. Dias depois, o Dedé separou a pesquisa em três partes e me pediu para ouvir o ensaio. Na outra semana, esqueceu uma entrega. Quis experimentar um alarme. São duas coisas diferentes, começar e lembrar do prazo.
 
 Para rever o seu plano, procure uma cena concreta. O que seu filho fez? Com que apoio? Vocês querem manter, mudar ou parar? Se o esforço está trazendo sofrimento ou a dificuldade atrapalha o cotidiano, vale levar exemplos para a escola e para a equipe de saúde. Não é preciso esperar um mês para pedir ajuda.
 

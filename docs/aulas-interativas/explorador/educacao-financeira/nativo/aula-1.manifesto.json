@@ -2,15 +2,15 @@
   "version": 5,
   "courseSlug": "educacao-financeira-explorador",
   "lessonSlug": "educacao-financeira-explorador-aula-1",
-  "title": "O dinheiro e as instituições",
+  "title": "Dinheiro, troca e Pix",
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Para que existe dinheiro?\n\nExplicar como uma unidade de valor facilita trocas e reconhecer que o dinheiro disponível é limitado.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a01-p01"
+      "plannedVideo": "Título: Para que existe dinheiro?\n\nPerceber que a troca direta pode travar, pagar com fichas e mostrar o que ficou na carteira.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a01-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Dinheiro, conta, Pix e instituições\n\nDistinguir saldo, meio de pagamento e instituição; relacionar serviços a seus responsáveis.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a01-p02"
+      "plannedVideo": "Título: Pix: o dinheiro muda de conta\n\nMostrar que o Pix tira dinheiro de uma conta e põe em outra, que o celular só leva a ordem e que o banco guarda o registro.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a01-p02"
     },
     {
       "key": "consulta",
@@ -35,7 +35,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Toque numa ficha para mudar de lado. Toque de novo para devolver. Livro por 3 fichas. Lia trouxe 5.",
+              "rever": "Toque numa ficha para mudar de lado. Toque de novo para devolver. Livro por 3 fichas. Debinha trouxe 5.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -47,13 +47,13 @@
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 1,
-                  "depois": "Agora Lia quer um jogo de 3 fichas. E aí?",
+                  "depois": "Agora Debinha quer o jogo de cartas, de 3 fichas. Dá para levar?",
                   "leituras": [
-                    "Livro por 3 fichas. Lia trouxe 5. De um lado, Carteira. Do outro, Livraria.",
+                    "Livro por 3 fichas. Debinha trouxe 5. De um lado, Carteira. Do outro, Livraria.",
                     "Dá para comprar ou Falta 1 ficha ou Faltam 3 fichas."
                   ],
                   "figura": "book",
-                  "consulta": "Livro por 3 fichas. Lia trouxe 5.",
+                  "consulta": "Livro por 3 fichas. Debinha trouxe 5.",
                   "painel": {
                     "tipo": "moedas",
                     "total": 5,
@@ -68,7 +68,7 @@
                   "fim": 1,
                   "ajuste": "Compare o número na livraria com o preço do livro. Toque para devolver ou levar mais.",
                   "tente": "As três do livro já estão com a loja. Compare a carteira com três.",
-                  "explanation": "As cinco fichas continuam na cena. Três foram para a loja e duas ficaram com Lia. Falta uma para o jogo."
+                  "explanation": "As cinco fichas continuam na cena. Três foram para a loja e duas ficaram com Debinha. Falta uma para o jogo."
                 }
               }
             },
@@ -118,7 +118,7 @@
     {
       "key": "parte-1",
       "title": "Para que existe dinheiro?",
-      "objective": "Explicar como uma unidade de valor facilita trocas e reconhecer que o dinheiro disponível é limitado.",
+      "objective": "Perceber que a troca direta pode travar, pagar com fichas e mostrar o que ficou na carteira.",
       "intent": "explanation",
       "blockKeys": ["video-1", "consulta"],
       "workspaceKey": null,
@@ -131,8 +131,8 @@
     },
     {
       "key": "parte-2",
-      "title": "Dinheiro, conta, Pix e instituições",
-      "objective": "Distinguir saldo, meio de pagamento e instituição; relacionar serviços a seus responsáveis.",
+      "title": "Pix: o dinheiro muda de conta",
+      "objective": "Mostrar que o Pix tira dinheiro de uma conta e põe em outra, que o celular só leva a ordem e que o banco guarda o registro.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

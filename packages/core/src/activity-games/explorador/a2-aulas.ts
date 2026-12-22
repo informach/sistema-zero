@@ -16,8 +16,7 @@ export const A2_AULAS: AulasFaiscaDoGrupo = {
         'Depois de contar, aperte Girar.',
         'Girar não muda os lados. Se quiser, conte de novo.',
       ],
-      rever:
-        'No vídeo: vire a ponta do triângulo para outro lado. Ele continua com três lados retos e três cantos.',
+      rever: 'No vídeo: a gente conta os lados e os cantos, passando o dedo.',
       config: {
         mechanic: 'aula_gira',
         momento: 1,
@@ -40,8 +39,7 @@ export const A2_AULAS: AulasFaiscaDoGrupo = {
         'Conte os lados de cada figura. Triângulo tem três.',
         'Ponta para cima, para baixo ou deitado: todos têm três lados.',
       ],
-      rever:
-        'No vídeo: gire um quadrado e passe o dedo pelos quatro lados. Girar não muda os lados.',
+      rever: 'No vídeo: a ponta mudou de lugar, mas a forma continua a mesma.',
       config: {
         mechanic: 'aula_gira',
         momento: 2,
@@ -116,8 +114,7 @@ export const A2_AULAS: AulasFaiscaDoGrupo = {
         'A Debinha está no começo. Pule uma pedra de cada vez: um passo, dois passos.',
         'A pedra do começo não é passo.',
       ],
-      rever:
-        'No vídeo: este é o começo, ainda não dei nenhum passo. Avancei dois espaços e cheguei ao terceiro lugar.',
+      rever: 'No vídeo: cada pulo para a casa vizinha é um passo.',
       config: { mechanic: 'aula_passos', momento: 1, pedras: 6, inicio: 0, passos: 2 },
       solution: {
         mechanic: 'aula_passos',
@@ -131,7 +128,7 @@ export const A2_AULAS: AulasFaiscaDoGrupo = {
         'Comece a contar no primeiro pulo, não na pedra do começo.',
         'Cada pulo para a pedra vizinha é um passo.',
       ],
-      rever: 'No vídeo: a pedra do começo não conta. Cada pulo para a pedra vizinha é um passo.',
+      rever: 'No vídeo: a casa onde o pino está não conta.',
       config: { mechanic: 'aula_passos', momento: 2, pedras: 7, inicio: 0, passos: 5 },
       solution: {
         mechanic: 'aula_passos',
@@ -148,7 +145,7 @@ export const A2_AULAS: AulasFaiscaDoGrupo = {
         'Arraste as peças para o lugar tracejado, uma do lado da outra.',
         'Toque na peça e depois no lugar onde ela vai.',
       ],
-      rever: 'No vídeo: duas peças iguais, lado a lado, formam uma figura maior sem buraco.',
+      rever: 'No vídeo: nenhum buraco e nenhuma peça em cima da outra.',
       config: {
         mechanic: 'aula_montar',
         momento: 1,
@@ -170,7 +167,7 @@ export const A2_AULAS: AulasFaiscaDoGrupo = {
         'Uma peça precisa ficar em pé. Toque na peça duas vezes para girar.',
         'Sem buraco e sem ficar uma em cima da outra.',
       ],
-      rever: 'No vídeo: ficou algum buraco? Uma peça ficou em cima da outra?',
+      rever: 'No vídeo: quando a peça não cabe deitada, dá para girar e testar em pé.',
       config: {
         mechanic: 'aula_montar',
         momento: 2,
@@ -196,8 +193,7 @@ export const A2_AULAS: AulasFaiscaDoGrupo = {
         'Arraste cada fita até encostar na linha. Depois compare as pontas.',
         'Com o mesmo começo, a mais comprida vai mais longe.',
       ],
-      rever:
-        'No vídeo: coloque as duas fitas começando na mesma linha. A de seis blocos é mais comprida que a de quatro.',
+      rever: 'No vídeo: para comparar, as duas começam na mesma linha.',
       config: {
         mechanic: 'aula_fitas',
         momento: 1,
@@ -218,7 +214,7 @@ export const A2_AULAS: AulasFaiscaDoGrupo = {
         'Ponha blocos debaixo de cada fita, sem deixar espaço.',
         'Depois conte só os blocos que passam da primeira fita.',
       ],
-      rever: 'No vídeo: alinhe os começos e cubra cada fita com blocos iguais.',
+      rever: 'No vídeo: blocos iguais, um do lado do outro, sem espaço.',
       config: {
         mechanic: 'aula_fitas',
         momento: 2,

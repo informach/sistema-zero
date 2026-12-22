@@ -58,9 +58,7 @@
 
 [warm, playful voice] Abra o segundo cenário.
 
-[warm, playful voice] Experimente marcar o primeiro título.
-
-[warm, playful voice] Compare os dois valores de cada coluna.
+[warm, playful voice] Compare os dois valores de cada coluna e marque o título.
 
 [warm, playful voice] Avance uma hora.
 
@@ -96,27 +94,21 @@
 
 [warm, playful voice] Toque na banca para vender a pipa.
 
-[warm, playful voice] O dinheiro entrou na carteira. Agora compre a bola.
+[warm, playful voice] O dinheiro entrou na carteira. Veja como desfazer a venda.
 
-[warm, playful voice] A bola veio para Lia. Veja a devolução.
+[warm, playful voice] A pipa voltou. Venda de novo.
 
-[warm, playful voice] A bola voltou a Leo e o dinheiro voltou à carteira.
+[warm, playful voice] O que falta para Lia ficar com a bola?
 
 [warm, playful voice] Abra a primeira pista.
 
 [warm, playful voice] Abra a segunda para comparar.
 
-[warm, playful voice] Experimente marcar a primeira.
-
-[warm, playful voice] A marca mostra a escolha. Você pode mudar antes de conferir.
+[warm, playful voice] As duas pistas estão abertas. Compare e marque a sua escolha.
 
 [warm, playful voice] Aplique o aumento primeiro.
 
-[warm, playful voice] Experimente usar o preço antigo.
-
-[warm, playful voice] Teste o desconto sobre o novo preço.
-
-[warm, playful voice] O preço final mudou quando a base mudou.
+[warm, playful voice] O preço subiu. Agora escolha sobre qual preço calcular o desconto.
 
 [warm, playful voice] Avance um passo no tempo.
 
@@ -184,9 +176,9 @@
 
 [warm, playful voice] Marque uma parte.
 
-[warm, playful voice] Junte mais uma parte igual.
+[warm, playful voice] Toque de novo para desmarcar.
 
-[warm, playful voice] Desmarque a primeira.
+[warm, playful voice] Agora marque outra parte.
 
 [warm, playful voice] Observe quanto ficou marcado.
 
@@ -214,6 +206,26 @@
 
 [warm, playful voice] Confira quanto ainda pode gastar.
 
+[warm, playful voice] Exemplo com um bilhete de treino. Ele não faz parte do caso.
+
+[warm, playful voice] Este bilhete é só de treino: a conta de luz vence no dia 10.
+
+[warm, playful voice] O bilhete fala de quando. Escolhi a ficha Quando e vou tocar no bilhete.
+
+[warm, playful voice] A ficha entrou no bilhete. Para retirar, toque nele de novo.
+
+[warm, playful voice] A ficha voltou. Agora é sua vez, com os bilhetes do caso.
+
+[warm, playful voice] No exemplo, R$ 80 rendem 5% na primeira rodada e viram R$ 84.
+
+[warm, playful voice] No exemplo, o pagamento vence no dia 6.
+
+[warm, playful voice] No exemplo, o todo é R$ 12, em quatro partes iguais.
+
+[warm, playful voice] No exemplo, há uma venda de picolés e um gasto com palitos.
+
+[warm, playful voice] No exemplo, o saldo foi de R$ 70 para R$ 45 e depois para R$ 65.
+
 [warm, playful voice] Troca direta
 
 [warm, playful voice] Duas pessoas podem trocar objetos se cada uma quiser o que a outra oferece.
@@ -223,6 +235,12 @@
 [warm, playful voice] Leo mudou de ideia. Ainda falta encontrar alguém que queira a pipa?
 
 [warm, playful voice] A banca oferece R$ 7. A bola custa R$ 6.
+
+[warm, playful voice] Toque numa proposta para vender a pipa.
+
+[warm, playful voice] Agora teste a outra proposta.
+
+[warm, playful voice] Compare a carteira nas duas vendas com o preço da bola.
 
 [warm, playful voice] A banca oferece R$ 6. A bola custa R$ 8.
 
@@ -234,11 +252,11 @@
 
 [warm, playful voice] Já o seguro é um acordo para proteger contra riscos descritos no contrato.
 
-[warm, playful voice] Procure no contrato quais imprevistos estão incluídos.
+[warm, playful voice] O seguro cobre roubo. Isso diz algo sobre outros danos?
 
 [warm, playful voice] Leia o bilhete. Conferir o saldo de ontem.
 
-[warm, playful voice] Escolhi esta ficha. Conta. Vou colocá-la no bilhete.
+[warm, playful voice] Escolhi uma ficha para testar. Vou colocá-la no bilhete.
 
 [warm, playful voice] A ficha entrou. Agora veja como retirá-la.
 
@@ -255,8 +273,6 @@
 [warm, playful voice] Que outras maneiras de ir à escola já estão disponíveis?
 
 [warm, playful voice] Leia o bilhete. É o único jeito de chegar à escola.
-
-[warm, playful voice] Escolhi esta ficha. Necessidade. Vou colocá-la no bilhete.
 
 [warm, playful voice] Pneu, R$ 35. Pintura, R$ 30. Adesivo, R$ 5.
 
@@ -298,7 +314,7 @@
 
 [warm, playful voice] Uma compra de R$ 12 com R$ 4 de frete custa R$ 16.
 
-[warm, playful voice] Os primeiros R$ 2 de aumento acabam com a vantagem de A. Quanto ainda aumenta?
+[warm, playful voice] Compare o aumento da entrega com a vantagem que A tinha.
 
 [warm, playful voice] Loja A. 1 por R$ 35. Entrega de R$ 9.
 
@@ -378,6 +394,10 @@
 
 [warm, playful voice] Será que sabemos o que aconteceu com os outros preços?
 
+[warm, playful voice] Retire o livro e veja o total voltar.
+
+[warm, playful voice] Acrescente um livro de novo.
+
 [warm, playful voice] Selic
 
 [warm, playful voice] É a taxa básica de juros do Brasil. O Copom, um grupo do Banco Central, decide a meta da Selic.
@@ -387,8 +407,6 @@
 [warm, playful voice] A notícia conta uma decisão sobre juros. Quando saberemos como os preços reagiram?
 
 [warm, playful voice] Leia o bilhete. Como acompanhar a inflação?
-
-[warm, playful voice] Escolhi esta ficha. IPCA. Vou colocá-la no bilhete.
 
 [warm, playful voice] Jornal da vila
 
@@ -410,8 +428,6 @@
 
 [warm, playful voice] Leia o bilhete. Há mais casas com água limpa.
 
-[warm, playful voice] Escolhi esta ficha. Bem-estar. Vou colocá-la no bilhete.
-
 [warm, playful voice] Cada casa começa com R$ 6.
 
 [warm, playful voice] Leia o bilhete. Todas as ruas têm saneamento?
@@ -422,7 +438,7 @@
 
 [warm, playful voice] Se entram R$ 5 de depósito e R$ 2 de juros, o saldo sobe R$ 7. Só R$ 2 são juros.
 
-[warm, playful voice] Procure no extrato uma entrada que venha da aplicação.
+[warm, playful voice] Sem depósito nem saque, o que mais pode mudar o saldo?
 
 [warm, playful voice] Rendimento. Mais R$ 2.
 
@@ -456,8 +472,6 @@
 
 [warm, playful voice] Leia o bilhete. Taxa de 8% ao ano até o fim.
 
-[warm, playful voice] Escolhi esta ficha. Prefixada. Vou colocá-la no bilhete.
-
 [warm, playful voice] Previsão
 
 [warm, playful voice] Contrato
@@ -477,8 +491,6 @@
 [warm, playful voice] O que teríamos que observar nas lojas para conhecer a inflação?
 
 [warm, playful voice] Leia o bilhete. O CDB segue 95% desta taxa.
-
-[warm, playful voice] Escolhi esta ficha. CDI. Vou colocá-la no bilhete.
 
 [warm, playful voice] Leia o bilhete. Referência usada na oferta de um banco.
 
@@ -506,8 +518,6 @@
 
 [warm, playful voice] Leia o bilhete. Título ligado à taxa básica.
 
-[warm, playful voice] Escolhi esta ficha. Tesouro Selic. Vou colocá-la no bilhete.
-
 [warm, playful voice] Educa+ por cinco anos. RendA+ por vinte anos.
 
 [warm, playful voice] Leia o bilhete. O rendimento segue os juros básicos.
@@ -521,8 +531,6 @@
 [warm, playful voice] Que direito vem com uma ação, cobrar uma dívida ou participar do negócio?
 
 [warm, playful voice] Leia o bilhete. O banco emitiu um certificado.
-
-[warm, playful voice] Escolhi esta ficha. CDB. Vou colocá-la no bilhete.
 
 [warm, playful voice] Registro A
 
@@ -543,8 +551,6 @@
 [warm, playful voice] Confira o nome de quem deve pagar os títulos nos dois aplicativos.
 
 [warm, playful voice] Leia o bilhete. Depósito em banco associado.
-
-[warm, playful voice] Escolhi esta ficha. CDB elegível. Vou colocá-la no bilhete.
 
 [warm, playful voice] Tela inicial
 
@@ -592,8 +598,6 @@
 
 [warm, playful voice] Leia o bilhete. Cotas que seguem uma referência.
 
-[warm, playful voice] Escolhi esta ficha. ETF. Vou colocá-la no bilhete.
-
 [warm, playful voice] Leia o bilhete. Fundo de índice negociado em bolsa.
 
 [warm, playful voice] Custo total
@@ -602,7 +606,7 @@
 
 [warm, playful voice] Um brinde opcional pode ficar de fora. Uma assinatura obrigatória entra na conta.
 
-[warm, playful voice] Uma mensagem urgente pede um segredo. Quem pode ajudar você a conferir a oferta com segurança?
+[warm, playful voice] Releia as opções. Qual delas não entrega nada da sua senha?
 
 [warm, playful voice] 1 mensalidade. Mais R$ 15.
 
@@ -652,8 +656,6 @@
 
 [warm, playful voice] Leia o bilhete. Uma questão sobre um banco.
 
-[warm, playful voice] Escolhi esta ficha. Banco Central. Vou colocá-la no bilhete.
-
 [warm, playful voice] Seguro
 
 [warm, playful voice] Fundo de pensão
@@ -698,8 +700,6 @@
 
 [warm, playful voice] Leia o bilhete. Uma parte acompanha preços.
 
-[warm, playful voice] Escolhi esta ficha. IPCA+. Vou colocá-la no bilhete.
-
 [warm, playful voice] O prefixado paga 8% ao ano. O outro título paga IPCA mais 4% ao ano.
 
 [warm, playful voice] Leia o bilhete. O valor depende do IPCA futuro.
@@ -718,11 +718,9 @@
 
 [warm, playful voice] O Tesouro Reserva e o Tesouro Selic podem ter condições de acesso diferentes.
 
-[warm, playful voice] Compare o novo horário da pausa com o momento em que você precisa pagar.
+[warm, playful voice] A pausa mudou de horário. O plano antigo ainda serve?
 
 [warm, playful voice] Leia o bilhete. Reservar tempo antes da conta.
-
-[warm, playful voice] Escolhi esta ficha. Planejamento. Vou colocá-la no bilhete.
 
 [warm, playful voice] Leia o bilhete. Ter o valor disponível antes da pausa.
 
@@ -735,8 +733,6 @@
 [warm, playful voice] Compare o significado da última letra de cada sigla.
 
 [warm, playful voice] Leia o bilhete. Letra de crédito imobiliário.
-
-[warm, playful voice] Escolhi esta ficha. LCI. Vou colocá-la no bilhete.
 
 [warm, playful voice] Documento A
 
@@ -757,8 +753,6 @@
 [warm, playful voice] Comece pela instituição que emitiu o novo recibo.
 
 [warm, playful voice] Leia o bilhete. Recibo de depósito cooperativo.
-
-[warm, playful voice] Escolhi esta ficha. RDC. Vou colocá-la no bilhete.
 
 [warm, playful voice] Consulta A
 
@@ -788,11 +782,9 @@
 
 [warm, playful voice] Um Fiagro investe no agronegócio. O regulamento de cada fundo diz o que ele pode comprar.
 
-[warm, playful voice] Pense em um mês em que ninguém alugou o prédio.
+[warm, playful voice] O que pode mudar no prédio de um mês para o outro?
 
 [warm, playful voice] Leia o bilhete. Onde ler a política do fundo?
-
-[warm, playful voice] Escolhi esta ficha. Regulamento. Vou colocá-la no bilhete.
 
 [warm, playful voice] Leia o bilhete. Quais ativos ele pode comprar?
 
@@ -805,8 +797,6 @@
 [warm, playful voice] O preço do certificado tem relação com o ativo que ele representa?
 
 [warm, playful voice] Leia o bilhete. Recibo ligado a uma ação estrangeira.
-
-[warm, playful voice] Escolhi esta ficha. BDR. Vou colocá-la no bilhete.
 
 [warm, playful voice] Pesquisa A
 
@@ -842,7 +832,7 @@
 
 [warm, playful voice] Uma moeda no cofrinho só pode pagar o lanche se sair do cofrinho.
 
-[warm, playful voice] Procure moedas que ainda estejam fora dos dois destinos.
+[warm, playful voice] Sem mexer na meta, que moedas ainda podem mudar de destino?
 
 [warm, playful voice] Dois tipos de juros
 
@@ -866,7 +856,7 @@
 
 [warm, playful voice] Se o resgate só chegar amanhã, ele não paga uma conta que vence hoje.
 
-[warm, playful voice] As duas datas coincidem. O dinheiro já estará disponível na hora do pagamento?
+[warm, playful voice] As duas datas coincidem. Abrir no próprio dia do prazo é tarde demais?
 
 [warm, playful voice] O plano A libera na data 1. O plano B libera na data 4.
 
@@ -1084,9 +1074,11 @@
 
 [warm, playful voice] Toque em partes iguais. Veja como a fração e a porcentagem mudam.
 
-[warm, playful voice] Cada parte é um quarto do todo. Dois quartos formam a metade, ou 50%.
+[warm, playful voice] Cada parte é um quarto do todo. Quantos quartos formam a parte pedida?
 
 [warm, playful voice] 2 de 4 partes equivalem a 50% da coleção. São 40 figurinhas.
+
+[warm, playful voice] Cada parte é um quarto do todo. Dois quartos formam a metade, ou 50%.
 
 [warm, playful voice] Agora são 120 figurinhas. Separe 0,5 do total.
 
@@ -1332,7 +1324,7 @@
 
 [warm, playful voice] O dinheiro é para o dia 10. Marque todos os planos que chegam a tempo.
 
-[warm, playful voice] Confira a data de acesso e o risco de quem deve não pagar.
+[warm, playful voice] Veja o dia de acesso de cada plano e compare com o prazo.
 
 [warm, playful voice] É risco de crédito. Quem devia não pagou.
 
@@ -1525,6 +1517,8 @@
 [warm, playful voice] Debênture. Dívida de empresa, sem FGC.
 
 [warm, playful voice] O anúncio diz “tudo tem FGC”. O que permite avaliar a oferta?
+
+[warm, playful voice] Abra as duas pistas. Qual delas traz dados que mudam a garantia?
 
 [warm, playful voice] Uma mesma corretora pode oferecer produtos com e sem cobertura.
 
@@ -1722,9 +1716,11 @@
 
 [warm, playful voice] Ajuste o dia. Depois escolha se o rendimento já entrou.
 
-[warm, playful voice] O dinheiro pode ser retirado antes do crédito. Na poupança, o valor sacado antes do aniversário perde o rendimento desse ciclo.
+[warm, playful voice] Compare o dia escolhido com a data do aniversário. Depois decida se o rendimento já entrou.
 
 [warm, playful voice] Na véspera você pode sacar, mas o valor retirado não rende neste ciclo.
+
+[warm, playful voice] O dinheiro pode ser retirado antes do crédito. Na poupança, o valor sacado antes do aniversário perde o rendimento desse ciclo.
 
 [warm, playful voice] Descubra o primeiro dia em que o crédito já entrou. O ganho do ciclo já entrou na conta?
 
@@ -1763,6 +1759,8 @@
 [warm, playful voice] O prefixado usa 8% ao ano. O IPCA+ combina inflação com 4% ao ano. Suponha o pagamento combinado.
 
 [warm, playful voice] O prefixado paga R$ 108 no vencimento deste exemplo. O outro total acompanha a inflação.
+
+[warm, playful voice] Leia o combinado de cada título. O que fica definido e o que pode variar?
 
 [warm, playful voice] O preço de mercado pode mudar o resultado.
 
@@ -1857,6 +1855,8 @@
 [warm, playful voice] Propriedade. O imóvel pertence ao dono.
 
 [warm, playful voice] O banco emitiu uma LCI. Que documento descreve o que a pessoa recebeu?
+
+[warm, playful voice] Lembre o que a LCI é. Depois abra os dois documentos e compare.
 
 [warm, playful voice] Uma LCI tem relação com crédito imobiliário. Quem a compra é credor do emissor.
 

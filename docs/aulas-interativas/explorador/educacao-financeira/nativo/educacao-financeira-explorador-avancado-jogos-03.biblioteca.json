@@ -322,7 +322,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Dinheiro, conta, Pix e instituições” do curso de educação financeira."
+              "Assista à parte de vídeo “Pix: o dinheiro muda de conta” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -339,7 +339,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Escolha uma placa e encaixe no desenho.",
-                    "hints": ["Banco. Oferece um CDB."],
+                    "hints": ["Oferece um CDB. Decide a meta da Selic."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "tier": "avancado", "game": 2, "round": 1 },
                     "solution": {
@@ -356,7 +356,7 @@
                         }
                       ],
                       "explanation": "Banco. Oferece um CDB. Copom. Decide a meta da Selic.",
-                      "hint": "Banco. Oferece um CDB."
+                      "hint": "Oferece um CDB. Decide a meta da Selic."
                     }
                   }
                 },
@@ -798,7 +798,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Entradas, saídas e saldo” do curso de educação financeira."
+              "Assista à parte de vídeo “O que entrou e o que saiu” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -1042,7 +1042,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Comparar o que realmente se compra” do curso de educação financeira."
+              "Assista à parte de vídeo “O preço com tudo junto” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -1516,7 +1516,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Uma parte de qual total?” do curso de educação financeira."
+              "Assista à parte de vídeo “Metade de um grupo” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -1754,7 +1754,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Desconto, aumento e nova base” do curso de educação financeira."
+              "Assista à parte de vídeo “O que a loja tirou do preço” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -1963,7 +1963,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Comece com 3 e ganhe 2 a cada vez.",
+        "startingInstructions": "Comece com 3. Veja quanto entra a cada vez.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1990,7 +1990,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “O valor inicial como referência” do curso de educação financeira."
+              "Assista à parte de vídeo “O juro de cada rodada” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -2228,7 +2228,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Quando os juros entram na base” do curso de educação financeira."
+              "Assista à parte de vídeo “A bola de neve dos juros” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -2439,13 +2439,13 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "À vista custa 7. Duas parcelas de 4 dão 8.",
+        "startingInstructions": "À vista custa 7. A prazo são duas parcelas de 4.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
           "Compare o preço à vista com o que sobra depois de reservar. O pagamento à vista só é possível se couber no valor livre. Confira também as próximas parcelas.",
-          "Se sobrar só 3 para amanhã, o que você mudaria?"
+          "Se a reserva de amanhã ficar menor que 4, o que você mudaria?"
         ],
         "professionalGuidance": [
           "Comparar total, prazo e condições de crédito e distinguir juros de amortização.",
@@ -2466,7 +2466,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Uma parcela faz parte de um compromisso” do curso de educação financeira."
+              "Assista à parte de vídeo “Parcelas são um compromisso” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -2942,7 +2942,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “A taxa de referência e o Copom” do curso de educação financeira."
+              "Assista à parte de vídeo “Quem decide a Selic?” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -2959,7 +2959,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Escolha uma placa e encaixe no desenho.",
-                    "hints": ["Selic. Referência para os juros."],
+                    "hints": ["Referência para os juros. Mostra a taxa combinada."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "tier": "avancado", "game": 13, "round": 1 },
                     "solution": {
@@ -2976,7 +2976,7 @@
                         }
                       ],
                       "explanation": "Selic. Referência para os juros. Contrato. Mostra a taxa combinada.",
-                      "hint": "Selic. Referência para os juros."
+                      "hint": "Referência para os juros. Mostra a taxa combinada."
                     }
                   }
                 },
@@ -2999,7 +2999,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Abra as duas pistas e compare.",
-                    "hints": ["Compare 8 com 12."],
+                    "hints": ["Leia a taxa de cada pista antes de responder."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "tier": "avancado", "game": 13, "round": 2 },
                     "solution": {
@@ -3016,7 +3016,7 @@
                         }
                       ],
                       "explanation": "A Selic é uma referência. O empréstimo pode ter outra taxa.",
-                      "hint": "Compare 8 com 12."
+                      "hint": "Leia a taxa de cada pista antes de responder."
                     }
                   }
                 },
@@ -3039,7 +3039,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Investigue o novo caso com a lupa.",
-                    "hints": ["Lembre do primeiro contrato, que cobrava 12%."],
+                    "hints": ["Lembre da taxa do primeiro contrato da loja."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "tier": "avancado", "game": 13, "round": 3 },
                     "solution": {
@@ -3057,7 +3057,7 @@
                         }
                       ],
                       "explanation": "As taxas coincidiram agora. Outro contrato pode ter condições diferentes.",
-                      "hint": "Lembre do primeiro contrato, que cobrava 12%."
+                      "hint": "Lembre da taxa do primeiro contrato da loja."
                     }
                   }
                 },
@@ -3180,7 +3180,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Produção não conta toda a história” do curso de educação financeira."
+              "Assista à parte de vídeo “O que a Vila produziu” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -3418,7 +3418,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Guardar, investir e ter um objetivo” do curso de educação financeira."
+              "Assista à parte de vídeo “De onde veio o aumento?” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -3656,7 +3656,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Risco, retorno, prazo e liquidez” do curso de educação financeira."
+              "Assista à parte de vídeo “Dá para usar a tempo?” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -3673,7 +3673,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Escolha uma placa e encaixe no desenho.",
-                    "hints": ["Crédito. Risco de não receber."],
+                    "hints": ["Risco de não receber. Risco de queda do preço."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "tier": "avancado", "game": 16, "round": 1 },
                     "solution": {
@@ -3690,7 +3690,7 @@
                         }
                       ],
                       "explanation": "Crédito. Risco de não receber. Mercado. Risco de queda do preço.",
-                      "hint": "Crédito. Risco de não receber."
+                      "hint": "Risco de não receber. Risco de queda do preço."
                     }
                   }
                 },
@@ -3911,7 +3911,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Escolha uma placa e encaixe no desenho.",
-                    "hints": ["Vencimento. Data final combinada."],
+                    "hints": ["Data final combinada. Usa o preço do dia."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "tier": "avancado", "game": 17, "round": 1 },
                     "solution": {
@@ -3928,7 +3928,7 @@
                         }
                       ],
                       "explanation": "Vencimento. Data final combinada. Venda antes. Usa o preço do dia.",
-                      "hint": "Vencimento. Data final combinada."
+                      "hint": "Data final combinada. Usa o preço do dia."
                     }
                   }
                 },
@@ -4132,7 +4132,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “CDI, IPCA e comparações de rendimento” do curso de educação financeira."
+              "Assista à parte de vídeo “Cartões de preços e de juros” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -4149,7 +4149,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Escolha uma placa e encaixe no desenho.",
-                    "hints": ["CDI. Referência de juros."],
+                    "hints": ["Referência de juros. Índice de preços."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "tier": "avancado", "game": 18, "round": 1 },
                     "solution": {
@@ -4166,7 +4166,7 @@
                         }
                       ],
                       "explanation": "CDI. Referência de juros. IPCA. Índice de preços.",
-                      "hint": "CDI. Referência de juros."
+                      "hint": "Referência de juros. Índice de preços."
                     }
                   }
                 },
@@ -4189,7 +4189,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Abra as duas pistas e compare.",
-                    "hints": ["Um mês dura tanto quanto dois?"],
+                    "hints": ["Leia quanto tempo durou cada plano."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "tier": "avancado", "game": 18, "round": 2 },
                     "solution": {
@@ -4206,7 +4206,7 @@
                         }
                       ],
                       "explanation": "Para comparar, escolha o mesmo período e o mesmo valor inicial.",
-                      "hint": "Um mês dura tanto quanto dois?"
+                      "hint": "Leia quanto tempo durou cada plano."
                     }
                   }
                 },
@@ -4370,7 +4370,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Poupar é uma ação; poupança é um produto” do curso de educação financeira."
+              "Assista à parte de vídeo “Poupar e poupança” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -4387,7 +4387,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Escolha uma placa e encaixe no desenho.",
-                    "hints": ["Meta da Selic. Ajuda a definir a regra."],
+                    "hints": ["Ajuda a definir a regra. Tem regra de rendimento."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "tier": "avancado", "game": 19, "round": 1 },
                     "solution": {
@@ -4404,7 +4404,7 @@
                         }
                       ],
                       "explanation": "Na poupança, a faixa da meta da Selic ajuda a definir a regra de rendimento.",
-                      "hint": "Meta da Selic. Ajuda a definir a regra."
+                      "hint": "Ajuda a definir a regra. Tem regra de rendimento."
                     }
                   }
                 },
@@ -4467,7 +4467,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Investigue o novo caso com a lupa.",
-                    "hints": ["Consulte a regra da faixa até 8,5% em Descoberta."],
+                    "hints": [
+                      "Veja em que faixa fica a nova meta. Depois consulte a regra em Descoberta."
+                    ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "tier": "avancado", "game": 19, "round": 3 },
                     "solution": {
@@ -4485,7 +4487,7 @@
                         }
                       ],
                       "explanation": "Com meta de 8%, o adicional segue a regra ligada à Selic.",
-                      "hint": "Consulte a regra da faixa até 8,5% em Descoberta."
+                      "hint": "Veja em que faixa fica a nova meta. Depois consulte a regra em Descoberta."
                     }
                   }
                 },
@@ -4608,7 +4610,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+              "Assista à parte de vídeo “Emprestar ao Tesouro” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -4625,7 +4627,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Escolha uma placa e encaixe no desenho.",
-                    "hints": ["Tesouro. Recebe o empréstimo."],
+                    "hints": ["Recebe o empréstimo. Hora de retirar o valor."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "tier": "avancado", "game": 20, "round": 1 },
                     "solution": {
@@ -4642,7 +4644,7 @@
                         }
                       ],
                       "explanation": "Tesouro. Recebe o empréstimo. Resgate. Hora de retirar o valor.",
-                      "hint": "Tesouro. Recebe o empréstimo."
+                      "hint": "Recebe o empréstimo. Hora de retirar o valor."
                     }
                   }
                 },
@@ -4863,7 +4865,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Escolha uma placa e encaixe no desenho.",
-                    "hints": ["CDB. Emitido por um banco."],
+                    "hints": ["Emitido por um banco. Emitido por cooperativa de crédito."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "tier": "avancado", "game": 21, "round": 1 },
                     "solution": {
@@ -4880,7 +4882,7 @@
                         }
                       ],
                       "explanation": "CDB. Emitido por um banco. RDC. Emitido por cooperativa de crédito.",
-                      "hint": "CDB. Emitido por um banco."
+                      "hint": "Emitido por um banco. Emitido por cooperativa de crédito."
                     }
                   }
                 },
@@ -5084,7 +5086,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Proteção tem cobertura e limite” do curso de educação financeira."
+              "Assista à parte de vídeo “Uma proteção com regras” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -5101,7 +5103,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Escolha uma placa e encaixe no desenho.",
-                    "hints": ["CDB. Pode ter proteção do FGC."],
+                    "hints": ["Pode ter proteção do FGC. Cota sem proteção do FGC."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "tier": "avancado", "game": 22, "round": 1 },
                     "solution": {
@@ -5118,7 +5120,7 @@
                         }
                       ],
                       "explanation": "CDB. Pode ter proteção do FGC. Fundo. Cota sem proteção do FGC.",
-                      "hint": "CDB. Pode ter proteção do FGC."
+                      "hint": "Pode ter proteção do FGC. Cota sem proteção do FGC."
                     }
                   }
                 },
@@ -5181,7 +5183,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Investigue o novo caso com a lupa.",
-                    "hints": ["Debêntures e cotas de fundo ficam fora dessa garantia."],
+                    "hints": [
+                      "Leia o tipo de cada produto. Depois confira em Descoberta o que o FGC cobre."
+                    ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "tier": "avancado", "game": 22, "round": 3 },
                     "solution": {
@@ -5199,7 +5203,7 @@
                         }
                       ],
                       "explanation": "A corretora vende vários produtos. O canal de venda não dá cobertura.",
-                      "hint": "Debêntures e cotas de fundo ficam fora dessa garantia."
+                      "hint": "Leia o tipo de cada produto. Depois confira em Descoberta o que o FGC cobre."
                     }
                   }
                 },
@@ -5322,7 +5326,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Emprestar e ser sócio são papéis diferentes” do curso de educação financeira."
+              "Assista à parte de vídeo “Um pedacinho da empresa” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -5560,7 +5564,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Bolsa, índices e diferentes fundos” do curso de educação financeira."
+              "Assista à parte de vídeo “A feira e o placar” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -5577,7 +5581,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Escolha uma placa e encaixe no desenho.",
-                    "hints": ["FII. Fundo ligado a imóveis."],
+                    "hints": ["Fundo ligado a imóveis. Fundo ligado ao agronegócio."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "tier": "avancado", "game": 24, "round": 1 },
                     "solution": {
@@ -5594,7 +5598,7 @@
                         }
                       ],
                       "explanation": "FII. Fundo ligado a imóveis. Fiagro. Fundo ligado ao agronegócio.",
-                      "hint": "FII. Fundo ligado a imóveis."
+                      "hint": "Fundo ligado a imóveis. Fundo ligado ao agronegócio."
                     }
                   }
                 },
@@ -5798,7 +5802,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Ofertas, pressão e proteção dos dados” do curso de educação financeira."
+              "Assista à parte de vídeo “Pressa, frete e senha” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -5815,7 +5819,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Escolha uma placa e encaixe no desenho.",
-                    "hints": ["Alerta. Alguém pediu seu código."],
+                    "hints": ["Alguém pediu seu código. Chamar um adulto de confiança."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "tier": "avancado", "game": 25, "round": 1 },
                     "solution": {
@@ -5832,7 +5836,7 @@
                         }
                       ],
                       "explanation": "Alerta. Alguém pediu seu código. Proteção. Chamar um adulto de confiança.",
-                      "hint": "Alerta. Alguém pediu seu código."
+                      "hint": "Alguém pediu seu código. Chamar um adulto de confiança."
                     }
                   }
                 },
@@ -5855,7 +5859,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Abra as duas pistas e compare.",
-                    "hints": ["Pare antes de responder. Mostre a mensagem a um adulto."],
+                    "hints": ["Pare antes de responder. Veja os sinais de alerta nas pistas."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "tier": "avancado", "game": 25, "round": 2 },
                     "solution": {
@@ -5872,7 +5876,7 @@
                         }
                       ],
                       "explanation": "Segredo, pressa e pedido de código são sinais de alerta.",
-                      "hint": "Pare antes de responder. Mostre a mensagem a um adulto."
+                      "hint": "Pare antes de responder. Veja os sinais de alerta nas pistas."
                     }
                   }
                 },
@@ -5895,7 +5899,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Investigue o novo caso com a lupa.",
-                    "hints": ["Uma foto pode ser copiada. Não compartilhe códigos."],
+                    "hints": ["Leia o novo pedido com calma. Quem pode ter mandado essa foto?"],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "tier": "avancado", "game": 25, "round": 3 },
                     "solution": {
@@ -5913,7 +5917,7 @@
                         }
                       ],
                       "explanation": "Guarde o código e procure um adulto por outro canal seguro.",
-                      "hint": "Uma foto pode ser copiada. Não compartilhe códigos."
+                      "hint": "Leia o novo pedido com calma. Quem pode ter mandado essa foto?"
                     }
                   }
                 },
@@ -6036,7 +6040,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Como pensar e conferir suas respostas” do curso de educação financeira."
+              "Assista à parte de vídeo “O que a pergunta pede?” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -6053,7 +6057,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Escolha uma placa e encaixe no desenho.",
-                    "hints": ["Pergunta. Mostra o que descobrir."],
+                    "hints": ["Mostra o que descobrir. Testa a resposta."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "tier": "avancado", "game": 26, "round": 1 },
                     "solution": {
@@ -6070,7 +6074,7 @@
                         }
                       ],
                       "explanation": "Pergunta. Mostra o que descobrir. Conferência. Testa a resposta.",
-                      "hint": "Pergunta. Mostra o que descobrir."
+                      "hint": "Mostra o que descobrir. Testa a resposta."
                     }
                   }
                 },
@@ -6274,7 +6278,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Dinheiro, conta, Pix e instituições” do curso de educação financeira."
+              "Assista à parte de vídeo “Pix: o dinheiro muda de conta” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -6291,7 +6295,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Escolha uma placa e encaixe no desenho.",
-                    "hints": ["Banco. Oferece contas e depósitos."],
+                    "hints": ["Oferece contas e depósitos. Supervisiona os bancos."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "tier": "avancado", "game": 27, "round": 1 },
                     "solution": {
@@ -6308,7 +6312,7 @@
                         }
                       ],
                       "explanation": "Banco. Oferece contas e depósitos. Banco Central. Supervisiona os bancos.",
-                      "hint": "Banco. Oferece contas e depósitos."
+                      "hint": "Oferece contas e depósitos. Supervisiona os bancos."
                     }
                   }
                 },
@@ -6510,7 +6514,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “CDI, IPCA e comparações de rendimento” do curso de educação financeira."
+              "Assista à parte de vídeo “Cartões de preços e de juros” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -6527,7 +6531,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Escolha uma placa e encaixe no desenho.",
-                    "hints": ["CDI. Serve de referência."],
+                    "hints": ["Serve de referência. Usa o CDI como base."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "tier": "avancado", "game": 28, "round": 1 },
                     "solution": {
@@ -6544,7 +6548,7 @@
                         }
                       ],
                       "explanation": "O anúncio usa o CDI como base. Os 110% se referem ao CDI.",
-                      "hint": "CDI. Serve de referência."
+                      "hint": "Serve de referência. Usa o CDI como base."
                     }
                   }
                 },
@@ -6746,7 +6750,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Poupar é uma ação; poupança é um produto” do curso de educação financeira."
+              "Assista à parte de vídeo “Poupar e poupança” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -6982,7 +6986,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+              "Assista à parte de vídeo “Emprestar ao Tesouro” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -6999,7 +7003,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Escolha uma placa e encaixe no desenho.",
-                    "hints": ["IPCA. Mostra como variam os preços."],
+                    "hints": ["Mostra como variam os preços. Combina inflação e taxa fixa."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "tier": "avancado", "game": 30, "round": 1 },
                     "solution": {
@@ -7016,7 +7020,7 @@
                         }
                       ],
                       "explanation": "IPCA. Mostra como variam os preços. IPCA+. Combina inflação e taxa fixa.",
-                      "hint": "IPCA. Mostra como variam os preços."
+                      "hint": "Mostra como variam os preços. Combina inflação e taxa fixa."
                     }
                   }
                 },
@@ -7218,7 +7222,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+              "Assista à parte de vídeo “Emprestar ao Tesouro” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -7235,7 +7239,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Escolha uma placa e encaixe no desenho.",
-                    "hints": ["Educa+. Pagamentos por 5 anos."],
+                    "hints": ["Pagamentos por 5 anos. Pagamentos por 20 anos."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "tier": "avancado", "game": 31, "round": 1 },
                     "solution": {
@@ -7252,7 +7256,7 @@
                         }
                       ],
                       "explanation": "Educa+. Pagamentos por 5 anos. RendA+. Pagamentos por 20 anos.",
-                      "hint": "Educa+. Pagamentos por 5 anos."
+                      "hint": "Pagamentos por 5 anos. Pagamentos por 20 anos."
                     }
                   }
                 },
@@ -7454,7 +7458,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+              "Assista à parte de vídeo “Emprestar ao Tesouro” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -7471,7 +7475,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Escolha uma placa e encaixe no desenho.",
-                    "hints": ["100% da Selic. Regra de rendimento."],
+                    "hints": ["Regra de rendimento. Quando é possível retirar."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "tier": "avancado", "game": 32, "round": 1 },
                     "solution": {
@@ -7488,7 +7492,7 @@
                         }
                       ],
                       "explanation": "100% da Selic. Regra de rendimento. Disponibilidade. Quando é possível retirar.",
-                      "hint": "100% da Selic. Regra de rendimento."
+                      "hint": "Regra de rendimento. Quando é possível retirar."
                     }
                   }
                 },
@@ -7707,7 +7711,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Escolha uma placa e encaixe no desenho.",
-                    "hints": ["LCI. Crédito imobiliário."],
+                    "hints": ["Crédito imobiliário. Crédito do agronegócio."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "tier": "avancado", "game": 33, "round": 1 },
                     "solution": {
@@ -7724,7 +7728,7 @@
                         }
                       ],
                       "explanation": "LCI. Crédito imobiliário. LCA. Crédito do agronegócio.",
-                      "hint": "LCI. Crédito imobiliário."
+                      "hint": "Crédito imobiliário. Crédito do agronegócio."
                     }
                   }
                 },
@@ -7943,7 +7947,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Escolha uma placa e encaixe no desenho.",
-                    "hints": ["FGC. Pode proteger CDB de banco."],
+                    "hints": ["Pode proteger CDB de banco. Pode proteger RDC de cooperativa."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "tier": "avancado", "game": 34, "round": 1 },
                     "solution": {
@@ -7960,7 +7964,7 @@
                         }
                       ],
                       "explanation": "FGC. Pode proteger CDB de banco. FGCoop. Pode proteger RDC de cooperativa.",
-                      "hint": "FGC. Pode proteger CDB de banco."
+                      "hint": "Pode proteger CDB de banco. Pode proteger RDC de cooperativa."
                     }
                   }
                 },
@@ -8162,7 +8166,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Proteção tem cobertura e limite” do curso de educação financeira."
+              "Assista à parte de vídeo “Uma proteção com regras” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -8179,7 +8183,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Escolha uma placa e encaixe no desenho.",
-                    "hints": ["Instituição. Pode emitir um depósito."],
+                    "hints": ["Pode emitir um depósito. Grupo de instituições."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "tier": "avancado", "game": 35, "round": 1 },
                     "solution": {
@@ -8196,7 +8200,7 @@
                         }
                       ],
                       "explanation": "Instituição. Pode emitir um depósito. Conglomerado. Grupo de instituições.",
-                      "hint": "Instituição. Pode emitir um depósito."
+                      "hint": "Pode emitir um depósito. Grupo de instituições."
                     }
                   }
                 },
@@ -8259,7 +8263,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Investigue o novo caso com a lupa.",
-                    "hints": ["Compare Vila com Praia."],
+                    "hints": ["Abra as pistas e leia o grupo de cada banco."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "tier": "avancado", "game": 35, "round": 3 },
                     "solution": {
@@ -8277,7 +8281,7 @@
                         }
                       ],
                       "explanation": "São dois grupos. Ainda é preciso conhecer os demais limites da garantia.",
-                      "hint": "Compare Vila com Praia."
+                      "hint": "Abra as pistas e leia o grupo de cada banco."
                     }
                   }
                 },
@@ -8398,7 +8402,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Bolsa, índices e diferentes fundos” do curso de educação financeira."
+              "Assista à parte de vídeo “A feira e o placar” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -8415,7 +8419,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Escolha uma placa e encaixe no desenho.",
-                    "hints": ["FII. Fundo imobiliário."],
+                    "hints": ["Fundo imobiliário. Fundo do agronegócio."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "tier": "avancado", "game": 36, "round": 1 },
                     "solution": {
@@ -8432,7 +8436,7 @@
                         }
                       ],
                       "explanation": "FII. Fundo imobiliário. Fiagro. Fundo do agronegócio.",
-                      "hint": "FII. Fundo imobiliário."
+                      "hint": "Fundo imobiliário. Fundo do agronegócio."
                     }
                   }
                 },
@@ -8455,7 +8459,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Abra as duas pistas e compare.",
-                    "hints": ["O dado de um mês só conta aquele mês."],
+                    "hints": ["Procure se já existe um aviso para este mês."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "tier": "avancado", "game": 36, "round": 2 },
                     "solution": {
@@ -8472,7 +8476,7 @@
                         }
                       ],
                       "explanation": "O pagamento anterior não garante o próximo.",
-                      "hint": "O dado de um mês só conta aquele mês."
+                      "hint": "Procure se já existe um aviso para este mês."
                     }
                   }
                 },
@@ -8634,7 +8638,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Bolsa, índices e diferentes fundos” do curso de educação financeira."
+              "Assista à parte de vídeo “A feira e o placar” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -8651,7 +8655,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Escolha uma placa e encaixe no desenho.",
-                    "hints": ["ETF. Fundo que segue um índice."],
+                    "hints": ["Fundo que segue um índice. Representa um ativo do exterior."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "tier": "avancado", "game": 37, "round": 1 },
                     "solution": {
@@ -8668,7 +8672,7 @@
                         }
                       ],
                       "explanation": "ETF. Fundo que segue um índice. BDR. Representa um ativo do exterior.",
-                      "hint": "ETF. Fundo que segue um índice."
+                      "hint": "Fundo que segue um índice. Representa um ativo do exterior."
                     }
                   }
                 },
@@ -8691,7 +8695,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Abra as duas pistas e compare.",
-                    "hints": ["Compare ações com cotas de fundo."],
+                    "hints": ["Abra os dois certificados. Veja o que cada um representa."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "tier": "avancado", "game": 37, "round": 2 },
                     "solution": {
@@ -8708,7 +8712,7 @@
                         }
                       ],
                       "explanation": "A sigla sozinha não mostra todos os riscos. Confira o ativo representado.",
-                      "hint": "Compare ações com cotas de fundo."
+                      "hint": "Abra os dois certificados. Veja o que cada um representa."
                     }
                   }
                 },
@@ -8870,7 +8874,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Emprestar e ser sócio são papéis diferentes” do curso de educação financeira."
+              "Assista à parte de vídeo “Um pedacinho da empresa” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -8887,7 +8891,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Escolha uma placa e encaixe no desenho.",
-                    "hints": ["Preço. Valor da ação no dia."],
+                    "hints": ["Valor da ação no dia. Parte do lucro distribuída."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "tier": "avancado", "game": 38, "round": 1 },
                     "solution": {
@@ -8904,7 +8908,7 @@
                         }
                       ],
                       "explanation": "Preço. Valor da ação no dia. Dividendo. Parte do lucro distribuída.",
-                      "hint": "Preço. Valor da ação no dia."
+                      "hint": "Valor da ação no dia. Parte do lucro distribuída."
                     }
                   }
                 },
@@ -9106,7 +9110,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Entradas, saídas e saldo” do curso de educação financeira."
+              "Assista à parte de vídeo “O que entrou e o que saiu” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -9364,7 +9368,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Quando os juros entram na base” do curso de educação financeira."
+              "Assista à parte de vídeo “A bola de neve dos juros” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -9840,7 +9844,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Risco, retorno, prazo e liquidez” do curso de educação financeira."
+              "Assista à parte de vídeo “Dá para usar a tempo?” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -10076,7 +10080,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Comparar o que realmente se compra” do curso de educação financeira."
+              "Assista à parte de vídeo “O preço com tudo junto” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -10314,7 +10318,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Emprestar e ser sócio são papéis diferentes” do curso de educação financeira."
+              "Assista à parte de vídeo “Um pedacinho da empresa” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",

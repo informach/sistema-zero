@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "dataInspecao": "2026-12-21",
+  "raizDosCaminhos": "repositorio-sistema-zero",
+  "estado": "inventario-de-referencias-existentes; sem-novas-poses",
+  "proposta": "docs/propostas/aulas-animadas-2026-12-21/README.md",
+  "assets": [
+    {
+      "id": "dede-infantil",
+      "personagem": "Dedé",
+      "idadeRepresentada": "crianca",
+      "path": "packages/funnel/public/img/desafio-primeiro-jogo/dede-fala.webp",
+      "bytes": 39114,
+      "sha256": "fa70d2632cca4dbaeaf8fff293937749b22ba705cc628397db37d0b14897b456",
+      "uso": "Referencia infantil oficial; pose existente.",
+      "limites": "360 px de largura; nao e rig.",
+      "estado": "arquivo-existente; kit-de-aula-ainda-nao-homologado",
+      "width": 360,
+      "height": 869,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "hasFullyTransparentPixel": true
+    },
+    {
+      "id": "debinha-infantil",
+      "personagem": "Debinha",
+      "idadeRepresentada": "crianca",
+      "path": "packages/funnel/public/img/desafio-primeiro-jogo/debinha-fala.webp",
+      "bytes": 32998,
+      "sha256": "c38f352183020af6bad9e45a26db73635246c87aa96e1553db7d4ac7291d3da5",
+      "uso": "Referencia infantil oficial; pose existente.",
+      "limites": "360 px de largura; nao e rig.",
+      "estado": "arquivo-existente; kit-de-aula-ainda-nao-homologado",
+      "width": 360,
+      "height": 640,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "hasFullyTransparentPixel": true
+    },
+    {
+      "id": "par-adolescente",
+      "personagem": "Dedé e Debinha",
+      "idadeRepresentada": "adolescente",
+      "path": "docs/aulas-interativas/educacao-financeira/ilustracoes/personagens-adolescentes.png",
+      "bytes": 1786730,
+      "sha256": "4715520386797acadca6c8b40974ef2a8b994fc7677f7f444ef75822f913537a",
+      "uso": "Evolucoes ja produzidas; briefing de aproximadamente 14-16 anos.",
+      "limites": "Par em uma pose; revisar idades 11-12 e 15-17; fundo possui alpha mas nao e totalmente vazado em toda a area.",
+      "estado": "arquivo-existente; kit-de-aula-ainda-nao-homologado",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        254
+      ],
+      "hasFullyTransparentPixel": true
+    },
+    {
+      "id": "par-adulto",
+      "personagem": "André e Débora",
+      "idadeRepresentada": "adulto",
+      "path": "docs/aulas-interativas/educacao-financeira/ilustracoes/personagens-adultos.png",
+      "bytes": 848944,
+      "sha256": "c5c84c4e865c8f6b153d6162fc698f7a946da5973a810045302286e486d0d350",
+      "uso": "Evolucoes adultas ja produzidas.",
+      "limites": "Par em uma pose; idade aparente e papel dependem de revisao para o curso.",
+      "estado": "arquivo-existente; kit-de-aula-ainda-nao-homologado",
+      "width": 1535,
+      "height": 1025,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "hasFullyTransparentPixel": true
+    },
+    {
+      "id": "prancha-evolucao",
+      "personagem": "Dedé/André e Debinha/Débora",
+      "idadeRepresentada": "comparacao",
+      "path": "docs/aulas-interativas/matematica-olimpica/assets/personagens/evolucao-adolescente-adulta-v1.png",
+      "bytes": 1847656,
+      "sha256": "ac1cc8b78a476216eb3b17b4d82568983dbdf0aba91566192144c59f224654b4",
+      "uso": "Referencia lado a lado de continuidade.",
+      "limites": "Prancha com fundo; nao e sprite individual.",
+      "estado": "arquivo-existente; kit-de-aula-ainda-nao-homologado",
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        254
+      ],
+      "hasFullyTransparentPixel": true
+    },
+    {
+      "id": "docentes-avatar",
+      "personagem": "Helena e Júlio",
+      "idadeRepresentada": "adulto",
+      "path": "packages/funnel/public/img/desafio-primeiro-jogo/avatar-helena-julio.webp",
+      "bytes": 21958,
+      "sha256": "7ef5b8dadd419a5d57680e30081fee462f8f0e459cbac779caa6078ac5bd7690",
+      "uso": "Referencia conjunta estilizada dos docentes.",
+      "limites": "360x360; preparar imagens individuais maiores e poses.",
+      "estado": "arquivo-existente; kit-de-aula-ainda-nao-homologado",
+      "width": 360,
+      "height": 360,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "hasFullyTransparentPixel": true
+    },
+    {
+      "id": "docentes-composicao",
+      "personagem": "Helena e Júlio",
+      "idadeRepresentada": "adulto",
+      "path": "packages/funnel/public/img/desafio-primeiro-jogo/familia-helena-julio-kids.webp",
+      "bytes": 110360,
+      "sha256": "f16c0e52fb881842acbc28b64a1689be118d63b0ef6a44fb50a3a6f996a22bb4",
+      "uso": "Referencia conjunta com foto e personagens estilizados.",
+      "limites": "Composicao promocional; nao e camada limpa de apresentador.",
+      "estado": "arquivo-existente; kit-de-aula-ainda-nao-homologado",
+      "width": 880,
+      "height": 1019,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "hasFullyTransparentPixel": true
+    },
+    {
+      "id": "zappy-pensando",
+      "personagem": "Zappy",
+      "idadeRepresentada": "todas",
+      "path": "packages/community-kids/public/zappy/thinking.webp",
+      "bytes": 15686,
+      "sha256": "5bc8c280024257e37887472e54f2c1e43f69890cf834957f9fb2d1756a610e5c",
+      "uso": "Referencia estatica oficial.",
+      "limites": "Imagem 300x300; conferir escala e relacao visual com as fontes editaveis.",
+      "estado": "arquivo-existente; kit-de-aula-ainda-nao-homologado",
+      "width": 300,
+      "height": 300,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "hasFullyTransparentPixel": true
+    },
+    {
+      "id": "zappy-fonte-pensando",
+      "personagem": "Zappy",
+      "idadeRepresentada": "todas",
+      "path": "art/edisvg/sources/pensando.edisvg",
+      "bytes": 351178,
+      "sha256": "57987df42f07cf606378b25d916e2c549ebfeb2e7f08aace893d30ccf73eae7d",
+      "uso": "Fonte editavel existente.",
+      "limites": "Selecionar prancheta e animacao corretas no projeto.",
+      "estado": "arquivo-existente; kit-de-aula-ainda-nao-homologado"
+    },
+    {
+      "id": "zappy-fonte-fala",
+      "personagem": "Zappy",
+      "idadeRepresentada": "todas",
+      "path": "art/edisvg/derived/zappy-falando.edisvg",
+      "bytes": 100669,
+      "sha256": "ab7aba0473a5d3e40736f3f181c5a198904f6b5da46f94db1191d74d1df70aeb",
+      "uso": "Variante editavel de fala existente.",
+      "limites": "Reaproveitar controles documentados; nao confundir gesto com sincronizacao fonetica.",
+      "estado": "arquivo-existente; kit-de-aula-ainda-nao-homologado"
+    },
+    {
+      "id": "zappy-proveniencia",
+      "personagem": "Zappy",
+      "idadeRepresentada": "todas",
+      "path": "art/edisvg/derived/provenance.json",
+      "bytes": 452,
+      "sha256": "d9372559eedf1a1c118055051cba63db8a3b783eb10e63e05a5eb0af2c05d974",
+      "uso": "Registro existente das variantes editaveis.",
+      "limites": "Consultar antes de derivar nova arte.",
+      "estado": "arquivo-existente; kit-de-aula-ainda-nao-homologado"
+    }
+  ],
+  "apoios": {
+    "identidade": "docs/aulas-interativas/matematica-olimpica/IDENTIDADE-E-PERSONAGENS.md",
+    "fontes": [
+      "packages/community-kids/public/computacao-faisca/Baloo2.woff2",
+      "packages/community-kids/public/computacao-faisca/Nunito.woff2"
+    ],
+    "marca": "packages/ui/assets/marca",
+    "paleta": "packages/ui/src/tokens/palettes.ts"
+  },
+  "direcaoAtual": "flat-2d-vetorial; referencias-originais-preservadas",
+  "prototipos": "art/aulas/flat-2d/prototipos.json"
+}

@@ -6,14 +6,14 @@
         "cena": 1,
         "prompt": "Toque nas fichas para pagar o livro.",
         "hints": ["Leve uma ficha por vez até a livraria.", "Conte só as fichas da carteira."],
-        "rever": "Toque numa ficha para mudar de lado. Toque de novo para devolver. Livro por 3 fichas. Lia trouxe 5.",
+        "rever": "Toque numa ficha para mudar de lado. Toque de novo para devolver. Livro por 3 fichas. Debinha trouxe 5.",
         "config": {
           "leituras": [
-            "Livro por 3 fichas. Lia trouxe 5. De um lado, Carteira. Do outro, Livraria.",
+            "Livro por 3 fichas. Debinha trouxe 5. De um lado, Carteira. Do outro, Livraria.",
             "Dá para comprar ou Falta 1 ficha ou Faltam 3 fichas."
           ],
           "figura": "book",
-          "consulta": "Livro por 3 fichas. Lia trouxe 5.",
+          "consulta": "Livro por 3 fichas. Debinha trouxe 5.",
           "painel": {
             "tipo": "moedas",
             "total": 5,
@@ -23,10 +23,10 @@
         },
         "inicio": [3],
         "ajuste": "Compare o número na livraria com o preço do livro. Toque para devolver ou levar mais.",
-        "depois": "Agora Lia quer um jogo de 3 fichas. E aí?",
+        "depois": "Agora Debinha quer o jogo de cartas, de 3 fichas. Dá para levar?",
         "fim": 1,
         "tente": "As três do livro já estão com a loja. Compare a carteira com três.",
-        "explanation": "As cinco fichas continuam na cena. Três foram para a loja e duas ficaram com Lia. Falta uma para o jogo."
+        "explanation": "As cinco fichas continuam na cena. Três foram para a loja e duas ficaram com Debinha. Falta uma para o jogo."
       },
       {
         "cena": 2,
@@ -62,15 +62,15 @@
       {
         "cena": 3,
         "prompt": "Separe os dois objetos pensando na chuva.",
-        "hints": ["O que impede a roupa de molhar?", "A tarefa agora é jogar."],
-        "rever": "Toque num cartão e depois no grupo dele. Para mudar, escolha o cartão de novo. Lia vai sair na chuva. Já tem uma bola. A vitrine anuncia uma nova.",
+        "hints": ["O que impede a roupa de molhar?", "O time precisa de bola para treinar."],
+        "rever": "Toque num cartão e depois no grupo dele. Para mudar, escolha o cartão de novo. Debinha vai sair na chuva. Já tem uma bola. A vitrine anuncia uma nova.",
         "config": {
           "leituras": [
-            "Lia vai sair na chuva. Já tem uma bola. A vitrine anuncia uma nova. Cartões. Bola nova, Capa de chuva. Grupos. Protege da chuva, Pode esperar.",
+            "Debinha vai sair na chuva. Já tem uma bola. A vitrine anuncia uma nova. Cartões. Bola nova, Capa de chuva. Grupos. Protege da chuva, Pode esperar.",
             "Uma bola ou Uma capa."
           ],
           "figura": "liaRain",
-          "consulta": "Lia vai sair na chuva. Já tem uma bola. A vitrine anuncia uma nova.",
+          "consulta": "Debinha vai sair na chuva. Já tem uma bola. A vitrine anuncia uma nova.",
           "painel": {
             "tipo": "pares",
             "itens": ["Bola nova", "Capa de chuva"],
@@ -79,7 +79,7 @@
           "respostas": ["Uma bola", "Uma capa"]
         },
         "inicio": [1, 0],
-        "ajuste": "A promoção muda o preço. Veja se muda o que protege Lia.",
+        "ajuste": "A promoção muda o preço. Veja se muda o que protege Debinha.",
         "depois": "Saiu o sol. No treino falta uma bola. O que ajuda agora?",
         "fim": 0,
         "tente": "A capa resolveu a chuva. O que mudou no treino?",
@@ -159,34 +159,34 @@
           "Procure dois números iguais na mesma coluna.",
           "Nessa semana não entra nenhuma ficha."
         ],
-        "rever": "Avance no quadro. Compare as duas linhas antes de escolher. O livro custa 6 fichas. Já há 2 no cofrinho. Lia guarda mais 2 por semana.",
+        "rever": "Avance no quadro. Compare as duas linhas antes de escolher. O livro custa 6 fichas. Já há 2 no cofrinho. Dedé guarda mais 2 por semana.",
         "config": {
           "leituras": [
-            "O livro custa 6 fichas. Já há 2 no cofrinho. Lia guarda mais 2 por semana. Quando Lia alcança a meta? Hoje ou Na 1ª semana ou Na 2ª semana.",
+            "O livro custa 6 fichas. Já há 2 no cofrinho. Dedé guarda mais 2 por semana. Quando Dedé alcança a meta? Hoje ou Na 1ª semana ou Na 2ª semana.",
             "Termina antes ou Leva mais uma semana."
           ],
           "figura": "pig",
-          "consulta": "O livro custa 6 fichas. Já há 2 no cofrinho. Lia guarda mais 2 por semana.",
+          "consulta": "O livro custa 6 fichas. Já há 2 no cofrinho. Dedé guarda mais 2 por semana.",
           "painel": {
             "tipo": "quadro",
             "colunas": ["Hoje", "1ª semana", "2ª semana"],
             "linhas": [["Guardou", "2", "4", "6"], ["Meta", "6", "6", "6"]],
-            "pergunta": "Quando Lia alcança a meta?",
+            "pergunta": "Quando Dedé alcança a meta?",
             "opcoes": ["Hoje", "Na 1ª semana", "Na 2ª semana"],
             "narracao": [
-              "O livro custa 6 fichas. Já há 2 no cofrinho. Lia guarda mais 2 por semana. Hoje. Guardou, 2. Meta, 6.",
+              "O livro custa 6 fichas. Já há 2 no cofrinho. Dedé guarda mais 2 por semana. Hoje. Guardou, 2. Meta, 6.",
               "1ª semana. Guardou, 4. Meta, 6.",
-              "2ª semana. Guardou, 6. Meta, 6. Quando Lia alcança a meta? Hoje ou Na 1ª semana ou Na 2ª semana."
+              "2ª semana. Guardou, 6. Meta, 6. Quando Dedé alcança a meta? Hoje ou Na 1ª semana ou Na 2ª semana."
             ]
           },
           "respostas": ["Termina antes", "Leva mais uma semana"]
         },
         "inicio": [2],
         "ajuste": "Quatro ainda é menos que seis. Siga a linha de cima.",
-        "depois": "E se Lia pular uma semana e depois continuar?",
+        "depois": "E se Dedé pular uma semana e depois continuar?",
         "fim": 1,
         "tente": "O preço continua em seis. Um depósito ficou para depois.",
-        "explanation": "São dois depósitos de duas fichas. Com uma pausa, Lia chega às seis na terceira semana."
+        "explanation": "São dois depósitos de duas fichas. Com uma pausa, Dedé chega às seis na terceira semana."
       }
     ]
   },
@@ -323,7 +323,7 @@
         "depois": "Para dobrar de novo, qual grupo você juntaria às 8 fichas da segunda linha?",
         "fim": 2,
         "tente": "Na linha que dobra, use o último total como ponto de partida.",
-        "explanation": "Oito mais oito dá dezesseis. Nos juros compostos a base muda com o saldo. Dobrar foi só a regra deste jogo."
+        "explanation": "Oito mais oito dá dezesseis. Como na bola de neve, nos juros compostos o que entra depende do que já se juntou. Dobrar foi só a regra deste jogo."
       }
     ]
   },
@@ -367,14 +367,14 @@
         "cena": 12,
         "prompt": "Vire o dia e compare o que cabe na cesta.",
         "hints": ["Leia a linha de baixo.", "Pense em uma cesta com muitos produtos e serviços."],
-        "rever": "Avance no quadro. Compare as duas linhas antes de escolher. Lia tem 10 fichas nos dois dias. São as mesmas maçãs.",
+        "rever": "Avance no quadro. Compare as duas linhas antes de escolher. Dedé tem 10 fichas nos dois dias. São as mesmas maçãs.",
         "config": {
           "leituras": [
-            "Lia tem 10 fichas nos dois dias. São as mesmas maçãs. Quando as dez fichas compravam mais maçãs? Antes ou Hoje.",
+            "Dedé tem 10 fichas nos dois dias. São as mesmas maçãs. Quando as dez fichas compravam mais maçãs? Antes ou Hoje.",
             "Sim ou É preciso ver mais preços."
           ],
           "figura": "apple",
-          "consulta": "Lia tem 10 fichas nos dois dias. São as mesmas maçãs.",
+          "consulta": "Dedé tem 10 fichas nos dois dias. São as mesmas maçãs.",
           "painel": {
             "tipo": "quadro",
             "colunas": ["Antes", "Hoje"],
@@ -382,7 +382,7 @@
             "pergunta": "Quando as dez fichas compravam mais maçãs?",
             "opcoes": ["Antes", "Hoje"],
             "narracao": [
-              "Lia tem 10 fichas nos dois dias. São as mesmas maçãs. Antes. Cada maçã, 2. Pode levar, 5.",
+              "Dedé tem 10 fichas nos dois dias. São as mesmas maçãs. Antes. Cada maçã, 2. Pode levar, 5.",
               "Hoje. Cada maçã, 5. Pode levar, 2. Quando as dez fichas compravam mais maçãs? Antes ou Hoje."
             ]
           },
@@ -468,16 +468,16 @@
     "casos": [
       {
         "cena": 15,
-        "prompt": "Separe do total só o que Lia colocou hoje.",
-        "hints": ["Deixe três no primeiro lado.", "Quem trouxe a ficha nova?"],
-        "rever": "Toque numa ficha para mudar de lado. Toque de novo para devolver. Lia tinha 3 fichas e depositou mais 2. Não houve rendimento.",
+        "prompt": "Separe do total só o que Debinha colocou hoje.",
+        "hints": ["As três de antes já estavam no cofrinho.", "Quem trouxe a ficha nova?"],
+        "rever": "Toque numa ficha para mudar de lado. Toque de novo para devolver. Debinha tinha 3 fichas e depositou mais 2. Não houve rendimento.",
         "config": {
           "leituras": [
-            "Lia tinha 3 fichas e depositou mais 2. Não houve rendimento. De um lado, Saldo de antes. Do outro, Depósito novo.",
+            "Debinha tinha 3 fichas e depositou mais 2. Não houve rendimento. De um lado, Saldo de antes. Do outro, Depósito novo.",
             "De um depósito ou De um rendimento."
           ],
           "figura": "account",
-          "consulta": "Lia tinha 3 fichas e depositou mais 2. Não houve rendimento.",
+          "consulta": "Debinha tinha 3 fichas e depositou mais 2. Não houve rendimento.",
           "painel": {
             "tipo": "moedas",
             "total": 5,
@@ -487,10 +487,10 @@
         },
         "inicio": [2],
         "ajuste": "Cinco é o total. Mostre o que foi acrescentado às três de antes.",
-        "depois": "Se amanhã Lia juntar mais uma ficha, de onde vem o aumento?",
+        "depois": "Se amanhã Debinha juntar mais uma ficha, de onde vem o aumento?",
         "fim": 0,
-        "tente": "O extrato mostra o que Lia colocou. A caixa não criou fichas.",
-        "explanation": "A ficha que Lia traz é um depósito. Um rendimento apareceria em outro registro."
+        "tente": "O extrato mostra o que Debinha colocou. A caixa não criou fichas.",
+        "explanation": "A ficha que Debinha traz é um depósito. Um rendimento apareceria em outro registro."
       },
       {
         "cena": 16,
@@ -499,14 +499,14 @@
           "Volte à coluna de amanhã e veja qual abre.",
           "Leia as duas linhas da última coluna."
         ],
-        "rever": "Avance no quadro. Compare as duas linhas antes de escolher. Léo precisa das fichas amanhã. As caixas mostram quando ele pode retirar.",
+        "rever": "Avance no quadro. Compare as duas linhas antes de escolher. Dedé precisa das fichas amanhã. As caixas mostram quando ele pode retirar.",
         "config": {
           "leituras": [
-            "Léo precisa das fichas amanhã. As caixas mostram quando ele pode retirar. Qual caixa atende ao prazo de amanhã? Caixa B ou Caixa A.",
+            "Dedé precisa das fichas amanhã. As caixas mostram quando ele pode retirar. Qual caixa atende ao prazo de amanhã? Caixa B ou Caixa A.",
             "Só A ou Só B ou As duas."
           ],
           "figura": "chest",
-          "consulta": "Léo precisa das fichas amanhã. As caixas mostram quando ele pode retirar.",
+          "consulta": "Dedé precisa das fichas amanhã. As caixas mostram quando ele pode retirar.",
           "painel": {
             "tipo": "quadro",
             "colunas": ["Hoje", "Amanhã", "Dia 5"],
@@ -517,7 +517,7 @@
             "pergunta": "Qual caixa atende ao prazo de amanhã?",
             "opcoes": ["Caixa B", "Caixa A"],
             "narracao": [
-              "Léo precisa das fichas amanhã. As caixas mostram quando ele pode retirar. Hoje. Caixa A, Abre. Caixa B, Fechada.",
+              "Dedé precisa das fichas amanhã. As caixas mostram quando ele pode retirar. Hoje. Caixa A, Abre. Caixa B, Fechada.",
               "Amanhã. Caixa A, Abre. Caixa B, Fechada.",
               "Dia 5. Caixa A, Abre. Caixa B, Abre. Qual caixa atende ao prazo de amanhã? Caixa B ou Caixa A."
             ]
@@ -525,8 +525,8 @@
           "respostas": ["Só A", "Só B", "As duas"]
         },
         "inicio": [1],
-        "ajuste": "A caixa B abre só no dia cinco. Léo precisa antes.",
-        "depois": "Se Léo puder esperar até o dia 5, quais servem?",
+        "ajuste": "A caixa B abre só no dia cinco. Dedé precisa antes.",
+        "depois": "Se Dedé puder esperar até o dia 5, quais servem?",
         "fim": 2,
         "tente": "A caixa A continua aberta quando B abre.",
         "explanation": "A só precisava estar aberta amanhã. No dia cinco, as duas servem. Poder usar o dinheiro a tempo tem a ver com liquidez."
@@ -767,10 +767,7 @@
       {
         "cena": 24,
         "prompt": "Ligue cada nome ao que ele faz.",
-        "hints": [
-          "Onde acontecem os negócios?",
-          "Imagine dois preços. Um sobe muito e o outro cai um pouco."
-        ],
+        "hints": ["Onde acontecem os negócios?", "Pense no placar do time e em cada jogador."],
         "rever": "Toque num cartão e depois no grupo dele. Para mudar, escolha o cartão de novo. B3 é a bolsa do Brasil. Ibovespa acompanha o desempenho de um conjunto de ações.",
         "config": {
           "leituras": [

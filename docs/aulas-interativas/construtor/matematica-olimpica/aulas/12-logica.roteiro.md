@@ -1,12 +1,14 @@
 # Aula 12 · Pistas, certezas e contraexemplos
 
-**Objetivo observável:** Explicar e aplicar pistas, certezas e contraexemplos, conferindo condições e resultado.
+**Objetivo observável:** Tirar uma conclusão certa de uma regra que vale para todos de um tipo e mostrar, com um contraexemplo, que a regra ao contrário não vale.
 
 **Pré-requisitos e apoio:** Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade. Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-12.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; toda criança ilustrada é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
+
+**Pausas:** cada `[short pause]` depois de uma pergunta ou de um pedido de gesto é a vez da criança. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -14,106 +16,57 @@
 
 **Modelo:** Conectar desenho, tabela e conta. Apresentar cada condição isolada e depois mostrar como elas atuam juntas.
 
-**Participacao:** Oferecer um registro parcial para completar e um plano curto consultável. Pedir que mostre como um dado aparece no modelo.
+**Participação:** Oferecer um registro parcial para completar e um plano curto consultável. Pedir que mostre como um dado aparece no modelo.
 
 **Retirada:** Apresentar outro problema com a mesma relação e retirar uma etapa do modelo. Conservar a consulta às convenções.
 
-**Evidencia:** Relacionar duas condições, conferir e explicar o que mudou no novo caso. Dificuldade de cálculo não é automaticamente dificuldade conceitual.
+**Evidência:** Relacionar duas condições, conferir e explicar o que mudou no novo caso. Dificuldade de cálculo não é automaticamente dificuldade conceitual.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · A ideia que organiza a solução
+## Parte 1 · Uma regra que vale para todos
 
 **Clipe:** `video-12-ideia`
 
-**Na tela:** No "Uma pista restringe as possibilidades; uma conclusão certa precisa valer em todas as possibilidades restantes", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "Na festa de aniversário, a regra da brincadeira é esta: todo balão vermelho tem uma bala dentro.", salão de festa com balões vermelhos e amarelos presos nas cadeiras; Dedé de roupa de festa ao lado; uma placa com um balão vermelho e uma bala aparece no alto. Helena à esquerda. No "Dá para ter certeza de que tem bala dentro?", pausa de 3 s: Dedé segura um balão vermelho fechado. No "Dá, sim.", o balão estoura e uma bala aparece na mão do Dedé, que comemora. No "Tem bala ou não tem?", pausa de 3 s: Dedé segura um balão amarelo fechado; a placa da regra continua no alto. No "Aí não dá para saber.", a placa da regra ganha contorno só em volta do balão vermelho; ao lado do balão amarelo aparece um ponto de interrogação grande. No "Uma regra com todo vale para cada um daquele tipo.", desenho de 2 a 3 s: uma pilha de camisetas do uniforme, todas com o escudo; uma sai da pilha e o escudo dela acende. No "Diga em voz alta o que a regra garante sobre qualquer balão vermelho da festa.", pausa de 3 s: volta aos dois balões, o vermelho e o amarelo, fechados e parados.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Uma pista restringe as possibilidades; uma conclusão certa precisa valer em todas as possibilidades restantes. Se todos os quadrados são azuis, uma peça quadrada é azul, mas uma peça azul não precisa ser quadrada. Para encadear pistas de ordem, desenhe posições ou setas. Para refutar uma afirmação universal, basta construir um caso permitido em que ela falha. Não confunda possível com necessário: uma solução que funciona mostra existência, mas pode não mostrar unicidade. Ao usar tentativa, registre também por que uma alternativa foi eliminada. Palavras como não, exatamente, pelo menos e no máximo mudam a tarefa. Releia essas condições antes de responder e confira se sua conclusão usa apenas o que foi informado.
+[upbeat, welcoming voice] Na festa de aniversário, a regra da brincadeira é esta: todo balão vermelho tem uma bala dentro. [curious] O Dedé pegou um balão vermelho, ainda sem estourar. Dá para ter certeza de que tem bala dentro? [short pause] [pleased, lively voice] Dá, sim. A regra fala de todo balão vermelho, então vale para esse também. Ele estoura e, olha só, a bala está lá. [curious] E se ele pegar um balão amarelo? Tem bala ou não tem? [short pause] [engaging, energetic, conversational voice] Aí não dá para saber. A regra só fala dos vermelhos, e sobre os amarelos ela não diz nada: pode ter bala, pode não ter. Uma regra com todo vale para cada um daquele tipo. É como o escudo do uniforme: se toda camiseta do uniforme tem o escudo, qualquer camiseta do uniforme que você pegar vai ter o escudo. [upbeat, encouraging voice] Diga em voz alta o que a regra garante sobre qualquer balão vermelho da festa. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · O que as pistas permitem concluir
+## Parte 2 · Ao contrário não vale
 
 **Clipe:** `video-12-ideia-1`
 
-**Na tela:** No "Vou mostrar como uma informação do enunciado aparece na representação", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Todos os cartões triangulares são listrados. Um cartão é triangular. O que se pode concluir? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Confira cada pista sem trocar possível por necessário.].
+**Na tela:** No "Na biblioteca da escola, a regra é esta: todo livro de dinossauro tem etiqueta verde na lombada.", biblioteca; Debinha e Dedé diante de uma estante baixa; uma placa mostra um dinossauro e uma etiqueta verde. Helena à esquerda. No "Ele precisa ser de dinossauro?", pausa de 3 s: Debinha segura um livro de capa virada para ela, com a etiqueta verde aparecendo na lombada. No "A Debinha pensou na regra: ela só fala dos livros de dinossauro.", a placa da regra com uma seta que sai do dinossauro e vai para a etiqueta verde; uma seta tracejada no sentido contrário aparece e é riscada. No "O Dedé foi procurar na estante e achou um livro de planetas com etiqueta verde.", um livro de planetas sai da estante com a etiqueta verde na lombada, ao lado de um livro de dinossauro, também verde. No "Os dois chegaram à mesma resposta: não precisa ser de dinossauro.", Dedé ergue o livro de planetas; Debinha aponta a placa; os dois sorriem. No "Agora é a sua vez, com cartões.", fusão para o palco do jogo da aula 12; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Ler a regra”, “Olhar o cartão”, “Concluir”. No "A regra diz: todo triângulo é listrado.", visual do jogo: a placa da regra, com um triângulo e listras, e um cartão triangular sem nada desenhado por dentro. No "Como esse cartão é por dentro?", pausa de 3 s: o cartão continua vazio por dentro.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Vou mostrar como uma informação do enunciado aparece na representação. Confira cada pista sem trocar possível por necessário. Todos os cartões triangulares são listrados. Um cartão é triangular. O que se pode concluir? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Ele é listrado. Confira a unidade e ligue cada passo à situação. Compare outro caso: Todos os quadrados de uma caixa são azuis. Encontramos uma peça quadrada dessa caixa. O que sabemos? Pause para tentar. Ao continuar, confira: A regra vale para cada quadrado. Ela não afirma que só quadrados podem ser azuis nem que há uma única peça.
+[upbeat, welcoming voice] Na biblioteca da escola, a regra é esta: todo livro de dinossauro tem etiqueta verde na lombada. [curious] A Debinha achou um livro com etiqueta verde. Ele precisa ser de dinossauro? [short pause] [engaging, energetic, conversational voice] A Debinha pensou na regra: ela só fala dos livros de dinossauro. Ela não diz que só eles podem ter etiqueta verde. O Dedé foi procurar na estante e achou um livro de planetas com etiqueta verde. E a regra continua valendo, porque ela não fala de planetas. [pleased, lively voice] Os dois chegaram à mesma resposta: não precisa ser de dinossauro. Um exemplo que mostra que uma frase não vale sempre se chama contraexemplo. [upbeat, encouraging voice] Agora é a sua vez, com cartões. O plano tem três passos: primeiro, ler a regra; depois, olhar o cartão; e, por fim, concluir. [engaging, energetic, conversational voice] A regra diz: todo triângulo é listrado. E o cartão que chegou é um triângulo. [curious] Como esse cartão é por dentro? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Parte 3 · Convencer com um argumento
+## Faça você
 
-**Clipe:** `video-12-ideia-2`
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta; o momento 1 traz um registro parcial para completar, e o momento 2 tem uma etapa de apoio a menos. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
-**Na tela:** No "Observe uma condição de cada vez", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Todos os cartões triangulares são listrados. Um cartão é triangular. O que se pode concluir? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Confira cada pista sem trocar possível por necessário.].
+1. **Como no vídeo:** Comece pelo plano: toque na placa e leia a regra. Rever: “No vídeo: uma regra com todo vale para cada um daquele tipo.”
+2. **Agora outro caso:** Um cartão é listrado. Precisa ser triângulo? Monte cartões e teste a regra. Rever: “No vídeo: um exemplo que mostra que uma frase não vale sempre se chama contraexemplo.”
 
-**Fala para ElevenLabs:**
+**Verificação da apostila:** Todos os cartões triangulares são listrados. Um cartão é listrado. Ele precisa ser triangular? Dê uma justificativa. Referência para quem acompanha: Não. Pode existir cartão quadrado listrado; isso respeita a regra sobre os triângulos.
 
-```text
-[engaging, energetic, conversational voice] Observe uma condição de cada vez. Depois vamos usá-las juntas. Confira cada pista sem trocar possível por necessário. Todos os cartões triangulares são listrados. Um cartão é triangular. O que se pode concluir? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Ele é listrado. Mostre onde as duas condições foram respeitadas. Compare outro caso: Qual exemplo refuta a frase todo número ímpar é primo? Pause para tentar. Ao continuar, confira: 9 é ímpar, mas é divisível por 3. Portanto não é primo e refuta a afirmação.
-```
+**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
 
-## Parte 4 · Pistas e conclusões
-
-**Clipe:** `video-12-ideia-3`
-
-**Na tela:** No "Complete um registro parcial antes de conferir a resolução", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Todos os cartões triangulares são listrados. Um cartão é listrado. Ele precisa ser triangular? Dê uma justificativa. Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Confira cada pista sem trocar possível por necessário.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Complete um registro parcial antes de conferir a resolução. Confira cada pista sem trocar possível por necessário. Todos os cartões triangulares são listrados. Um cartão é listrado. Ele precisa ser triangular? Dê uma justificativa. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Não. Pode existir cartão quadrado listrado; isso respeita a regra sobre os triângulos. Compare o passo completado e explique a relação usada. Compare outro caso: Qual é a negação lógica de “Todos os robôs acenderam”? Pause para tentar. Ao continuar, confira: Para negar uma afirmação universal, basta afirmar a existência de pelo menos um contraexemplo.
-```
-
-## Parte 5 · Condições sem inversão
-
-**Clipe:** `video-12-ideia-4`
-
-**Na tela:** No "Neste caso, escolha uma representação", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Todos os cartões triangulares são listrados. Um cartão é listrado. Ele precisa ser triangular? Dê uma justificativa. Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Confira cada pista sem trocar possível por necessário.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Neste caso, escolha uma representação. Faça uma previsão antes da conta. Confira cada pista sem trocar possível por necessário. Todos os cartões triangulares são listrados. Um cartão é listrado. Ele precisa ser triangular? Dê uma justificativa. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Não. Pode existir cartão quadrado listrado; isso respeita a regra sobre os triângulos. Confira o resultado por outra leitura do modelo ou pela operação inversa. Compare outro caso: Qual é a negação lógica de “Todos os times pontuaram”? Pause para tentar. Ao continuar, confira: Para negar uma afirmação universal, basta afirmar a existência de pelo menos um contraexemplo.
-```
-
-## Parte 6 · Argumentos e contraexemplos
-
-**Clipe:** `video-12-ideia-5`
-
-**Na tela:** No "Resolva com uma etapa a menos de apoio", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Todos os cartões triangulares são listrados. Um cartão é listrado. Ele precisa ser triangular? Dê uma justificativa. Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Confira cada pista sem trocar possível por necessário.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Resolva com uma etapa a menos de apoio. As convenções podem continuar visíveis. Confira cada pista sem trocar possível por necessário. Todos os cartões triangulares são listrados. Um cartão é listrado. Ele precisa ser triangular? Dê uma justificativa. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Não. Pode existir cartão quadrado listrado; isso respeita a regra sobre os triângulos. Diga o que você precisou retomar e mostre como usaria a ideia em outro caso. Compare outro caso: Qual é a negação lógica de “Todos os vasos têm etiqueta”? Pause para tentar. Ao continuar, confira: Para negar uma afirmação universal, basta afirmar a existência de pelo menos um contraexemplo.
-```
-
-## Parte 7 · Uma escolha sua
+## Parte 3 · Olho no engano: a regra virada ao contrário
 
 **Clipe:** `video-12-conferir`
 
-**Na tela:** No "Inverter uma implicação ou apresentar uma possibilidade como se fosse a única conclusão", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "Na escola do Dedé tem uma regra: todo dia de chuva, a quadra fica fechada.", pátio da escola; o portão da quadra; uma placa com uma nuvem de chuva e um cadeado. Dedé de uniforme e mochila. Helena à esquerda. No "Hoje o Dedé chegou e viu a quadra fechada.", o portão com cadeado; um balão de pensamento sobre o Dedé com uma nuvem de chuva. No "O Dedé pode ter certeza de que está chovendo?", pausa de 3 s: nada se mexe. No "Não pode.", o céu fica azul e sem nuvens; atrás do portão aparecem latas de tinta e o chão da quadra pela metade pintado. No "A pintura é um contraexemplo: quadra fechada sem chuva.", o balão do Dedé some; ele faz cara de descoberta. No "Explique em voz alta, como se fosse para o Dedé, por que a quadra fechada não garante que está chovendo.", pausa de 3 s: a cena parada no portão fechado com o céu azul.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Inverter uma implicação ou apresentar uma possibilidade como se fosse a única conclusão. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] Na escola do Dedé tem uma regra: todo dia de chuva, a quadra fica fechada. [thoughtful] Hoje o Dedé chegou e viu a quadra fechada. Aí ele pensou: se a quadra está fechada, então está chovendo. [curious] O Dedé pode ter certeza de que está chovendo? [short pause] [reassuring, encouraging voice] Não pode. A regra diz o que acontece quando chove, mas não diz que a quadra só fecha quando chove. Olha o céu: está azul. A quadra está fechada porque estão pintando o chão. [engaging, energetic, conversational voice] A pintura é um contraexemplo: quadra fechada sem chuva. Então, quando ler uma regra, não vire ela ao contrário. [upbeat, encouraging voice] Explique em voz alta, como se fosse para o Dedé, por que a quadra fechada não garante que está chovendo. [short pause] Quando terminar, clique em Concluir aula.
 ```
-
-## Verificação formativa
-
-Todos os cartões triangulares são listrados. Um cartão é listrado. Ele precisa ser triangular? Dê uma justificativa.
-
-**Referência para quem acompanha:** Não. Pode existir cartão quadrado listrado; isso respeita a regra sobre os triângulos.
-
-## Experiência ou aplicação breve
-
-Tabela de pistas e tentativas: manter visíveis os casos eliminados e exigir a razão de cada eliminação.
-
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

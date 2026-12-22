@@ -1,0 +1,47 @@
+# Aula 7 · Por dentro da estação
+
+Objetivo observável: Conectar dispositivos às funções e explicar como o sistema operacional organiza os pedidos de um programa. · BNCC: EF05CO05 · EF05CO07 · Faça você: Ligar as peças do caminho do canto da ave; depois, quem organiza o pedido e a saída que leva o som à turma.
+
+Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-7.md). Voz da professora: [aulas-construtor.elevenlabs.txt](../vozes/aulas-construtor.elevenlabs.txt). Acervo e poses: [README](README.md).
+
+## Clipe computacao-construtor-a07-p01 · A viagem da foto
+
+Duração estimada: 63 s (pela fala) · Elenco: Helena, Dedé criança · Cenário: `jardim-da-estacao`
+
+| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | “O Dedé fotografou uma borboleta” | conjunto | O Dedé no jardim da estação, com o tablet apontado para uma borboleta azul numa flor. | Dedé `apresentar` | jardim | situar |
+| 2 | “fez uma viagem por dentro do aparelho.” | detalhe | O tablet fica transparente e mostra quatro peças por dentro, ligadas por uma linha pontilhada: câmera, processador, armazenamento e tela. | Helena `apresentar` | jardim | mostrar as peças |
+| 3 | “a câmera captou a imagem:” | detalhe | A imagem da borboleta entra pela lente da câmera; uma seta aponta para dentro. | Helena `apontar-d` | outras peças | entrada |
+| 4 | “o processador, que trabalha como o cérebro do tablet,” | detalhe | A borboleta passa pelo chip e vira uma fileira de quadradinhos com números. | Helena `apontar-d` | câmera | processamento |
+| 5 | “o armazenamento guardou a foto,” | detalhe | Os números entram numa gaveta desenhada, que fecha; o tablet desliga, e a gaveta continua com eles. | Helena `apontar-d` | processador | armazenamento |
+| 6 | “a tela mostrou a borboleta:” | detalhe | Os números saem da gaveta e viram a borboleta na tela; uma seta aponta para fora. | Helena `apresentar` | gaveta | saída |
+| 7 | “aponte as quatro paradas na ordem da viagem.” | superior | As quatro peças soltas, fora de ordem, sem setas e sem números. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | ordenar o caminho |
+| 8 | “a tela do tablet quebrou.” | detalhe | A tela ganha uma rachadura desenhada e fica escura; a gaveta do armazenamento continua fechada ao lado. | Dedé `surpresa` | outras peças | mudar o caso |
+| 9 | “A foto da borboleta ainda pode estar guardada?” | comparação | A tela rachada e a gaveta fechada lado a lado; nada abre. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | justificar |
+| 10 | “Guarde essa ideia,” | médio da professora | Helena volta ao primeiro plano; o tablet por dentro fica ao fundo. | Helena `apresentar` | tablet | passar a vez |
+
+**Termina em:** as quatro peças do tablet, com a tela rachada e a gaveta fechada; Helena em escuta.
+
+**Acervo usado:** `helena`, `dede-crianca`; cenário `jardim-da-estacao`; objetos `borboleta`, `tablet-da-estacao`, `tablet-por-dentro`, `camera`, `processador`, `armazenamento`, `tela-do-tablet`, `linha-pontilhada`.
+
+## Clipe computacao-construtor-a07-p02 · Quem leva o pedido
+
+Duração estimada: 67 s (pela fala) · Elenco: Helena, Debinha criança · Cenário: `sala-da-estacao`
+
+| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | “A Debinha terminou o cartaz da borboleta e clicou para imprimir.” | conjunto | A Debinha no computador da estação, com o cartaz da borboleta na tela e a mão no mouse. | Debinha `apresentar` | sala | situar |
+| 2 | “o programa de desenho não sabe nada de impressoras.” | detalhe | A janela do programa de desenho com um balão de pedido (uma folha com uma setinha) e, ao lado, um ponto de interrogação. | Helena `pensar` | computador | o problema |
+| 3 | “Quem cuida disso é o sistema operacional:” | superior | Um diagrama em três andares: em cima, os programas; no meio, uma faixa larga do sistema operacional; embaixo, as peças (tela, teclado, impressora da sala e impressora da secretaria). | Helena `apresentar` | cartaz | nomear a ideia |
+| 4 | “É como a recepção da estação,” | conjunto | Um balcão de recepção com escaninhos de cartas; uma mão pega uma carta e põe no escaninho certo. | Helena `apresentar` | diagrama | analogia |
+| 5 | “O programa pede, o sistema operacional escolhe a peça e entrega o pedido.” | superior | O pedido desce do programa, passa pela faixa do sistema operacional e segue para uma das peças. | Helena `apontar-d` | outras peças | o caminho do pedido |
+| 6 | “a folha saiu na impressora da secretaria,” | comparação | Duas impressoras lado a lado: a da sala, parada e vazia, e a da secretaria, num prédio ao longe, soltando a folha da borboleta. | Debinha `surpresa` | diagrama | mudar o caso |
+| 7 | “adianta mudar a cor da borboleta? Faça o joinha.” | comparação | As duas impressoras e o cartaz na tela, tudo parado. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | separar o conteúdo do destino |
+| 8 | “o que precisa mudar é o destino do pedido.” | superior | No diagrama, o trecho da linha do pedido entre o sistema operacional e as peças ganha um contorno; a impressora da sala pisca uma vez. | Helena `apresentar`, `joinha-baixo` | programa | nomear o destino |
+| 9 | “Pense num outro pedido do dia a dia” | médio da professora | O diagrama ao fundo com um espaço vazio pulsando na fila dos programas e outro na fila das peças. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | transferir |
+| 10 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, uma ave cantando num galho e as peças do caminho do som soltas, sem ligação. | Helena `apresentar` | peças | passar a vez |
+
+**Termina em:** a ave no galho e as peças do caminho do som soltas, sem ligação; Helena em escuta.
+
+**Acervo usado:** `helena`, `debinha-crianca`; cenário `sala-da-estacao`; objetos `computador-da-estacao`, `cartaz-da-borboleta`, `programa-de-desenho`, `camada-do-sistema`, `recepcao-da-estacao`, `impressora-da-sala`, `impressora-da-secretaria`, `ave-no-galho`, `pecas-do-som`.

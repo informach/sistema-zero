@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Estreia no mar\n\nSeparar cenário e movimento e testar a montagem das duas partes.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a06-p01"
+      "plannedVideo": "Título: O sapo na lagoa\n\nSeparar cenário e movimento e testar a montagem das duas partes.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a06-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: O balão da feira\n\nSeparar cenário e movimento e testar a montagem das duas partes.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a06-p02"
+      "plannedVideo": "Título: Uma parte muda\n\nSeparar cenário e movimento e testar a montagem das duas partes.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a06-p02"
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Escolha o lugar antes de animar o barco.",
+              "rever": "Uma parte de cada vez: primeiro o lugar, depois o movimento. No fim, junte as duas.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -35,8 +35,8 @@
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "mar",
-                  "historia": "Para a peça do clube precisamos de um lugar e um movimento. Vamos por partes. Primeiro, procure um cenário com água para o barco. Agora pense no que o barco faz. Quando juntarmos as duas partes, nossa cena vai ganhar vida.",
-                  "titulo": "Estreia no mar",
+                  "historia": "Este é o teatro de bolso do clube, e a Debinha quer montar uma cena: um sapo pulando na lagoa. Parece muita coisa para pensar de uma vez, né? Então a gente divide em partes. É como arrumar a mochila: primeiro o estojo, depois o caderno, e no fim está tudo lá. A primeira parte é o lugar. Onde esse sapo vai ficar: na lagoa ou na neve? Aponte o fundo certo. A segunda parte é o movimento. Como o sapo se mexe? Mostre com a mão. Isso, ele pula! Agora a Debinha junta as duas partes, o lugar e o movimento, e a cena ganha vida. Guarde essa ideia, porque daqui a pouco é você quem vai montar uma peça no teatro de bolso.",
+                  "titulo": "O sapo na lagoa",
                   "depois": "Monte a ação. Faça o barco atravessar o mar."
                 },
                 "solution": {
@@ -52,7 +52,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Agora queremos um balão entre as nuvens.",
+              "rever": "Quando a história muda, veja qual parte precisa trocar: o lugar, o movimento ou as duas.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -61,8 +61,8 @@
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "ceu",
-                  "historia": "Para a próxima cena, trocamos o barco por um balão. Ele vai subir entre as nuvens. O que precisamos trocar no fundo? E na ação? Monte uma parte, olhe o resultado e complete o espetáculo.",
-                  "titulo": "O balão da feira",
+                  "historia": "A cena do sapo ficou pronta, mas o Dedé teve uma ideia: e se o sapo dormisse em vez de pular? Precisa montar tudo de novo? Não, porque a cena tem partes. Qual parte muda, o lugar ou o movimento? Aponte. Isso, só o movimento. A lagoa continua lá, e o sapo agora fecha os olhos e ronca. Agora a Debinha quer o sapo patinando na neve. E aí, qual parte precisa trocar desta vez? Repare: quando a gente separa a cena em partes, dá para trocar só o que a história pede e deixar o resto como está. Agora é a sua vez: monte a peça do barco e, depois, a peça do balão, pensando em que parte precisa trocar.",
+                  "titulo": "Uma parte muda",
                   "depois": "Agora faça o balão subir."
                 },
                 "solution": {
@@ -83,7 +83,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Estreia no mar",
+      "title": "O sapo na lagoa",
       "objective": "Separar cenário e movimento e testar a montagem das duas partes.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
@@ -97,7 +97,7 @@
     },
     {
       "key": "parte-2",
-      "title": "O balão da feira",
+      "title": "Uma parte muda",
       "objective": "Separar cenário e movimento e testar a montagem das duas partes.",
       "intent": "explanation",
       "blockKeys": ["video-2"],

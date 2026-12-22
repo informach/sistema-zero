@@ -6,7 +6,7 @@ Comparar duas escolhas, calcular o que sobra e ensaiar um plano para o momento d
 
 | Parte | O que a explicação desenvolve |
 | --- | --- |
-| 1. A mesada da Bia | Construir um combinado com uma situação e uma ação possível. |
+| 1. A mesada da Debinha | Construir um combinado com uma situação e uma ação possível. |
 | 2. Comparar e decidir | Calcular o preço com frete e decidir o que cabe no orçamento fictício. |
 | 3. Uma meta para juntar | Recalcular o prazo da meta e criar uma alternativa sem dinheiro. |
 

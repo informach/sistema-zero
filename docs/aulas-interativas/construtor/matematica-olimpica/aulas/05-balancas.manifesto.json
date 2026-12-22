@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-5-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 05-balancas.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Tirar o mesmo dos dois lados\n\nFala integral e direção visual no roteiro 05-balancas.roteiro.md, Parte 1."
     },
     {
       "key": "video-5-ideia-1",
-      "plannedVideo": "Título: Pratos em equilíbrio\n\nFala integral e direção visual no roteiro 05-balancas.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-5-ideia-2",
-      "plannedVideo": "Título: Trocas justas\n\nFala integral e direção visual no roteiro 05-balancas.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-5-ideia-3",
-      "plannedVideo": "Título: Quem é mais pesado?\n\nFala integral e direção visual no roteiro 05-balancas.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-5-ideia-4",
-      "plannedVideo": "Título: O peso escondido\n\nFala integral e direção visual no roteiro 05-balancas.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-5-ideia-5",
-      "plannedVideo": "Título: Balanças com números\n\nFala integral e direção visual no roteiro 05-balancas.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Repartir e conferir\n\nFala integral e direção visual no roteiro 05-balancas.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: retire 2: sobram 10; divida por duas peças: 5.",
+              "rever": "No vídeo: tirar o mesmo dos dois lados mantém o equilíbrio.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -100,7 +84,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: mostre o que os dois lados representam e preserve a equivalência.",
+              "rever": "No vídeo: repartir é mais rápido, e conferir no começo mostra que a resposta vale.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -151,14 +135,14 @@
     },
     {
       "key": "video-5-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 05-balancas.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Olho no engano: tirar de um lado só\n\nFala integral e direção visual no roteiro 05-balancas.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar igualdades que se mantêm, conferindo condições e resultado.",
+      "title": "Tirar o mesmo dos dois lados",
+      "objective": "Descobrir o valor de uma peça escondida numa balança tirando o mesmo dos dois lados, repartindo o que sobra e conferindo na balança do começo.",
       "intent": "explanation",
       "blockKeys": ["video-5-ideia"],
       "workspaceKey": null,
@@ -171,8 +155,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Pratos em equilíbrio",
-      "objective": "Explicar e aplicar igualdades que se mantêm, conferindo condições e resultado.",
+      "title": "Repartir e conferir",
+      "objective": "Descobrir o valor de uma peça escondida numa balança tirando o mesmo dos dois lados, repartindo o que sobra e conferindo na balança do começo.",
       "intent": "explanation",
       "blockKeys": ["video-5-ideia-1"],
       "workspaceKey": null,
@@ -184,65 +168,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Trocas justas",
-      "objective": "Explicar e aplicar igualdades que se mantêm, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-5-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-5-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Quem é mais pesado?",
-      "objective": "Explicar e aplicar igualdades que se mantêm, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-5-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-5-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "O peso escondido",
-      "objective": "Explicar e aplicar igualdades que se mantêm, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-5-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-5-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Balanças com números",
-      "objective": "Explicar e aplicar igualdades que se mantêm, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-5-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-5-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar igualdades que se mantêm, conferindo condições e resultado.",
+      "objective": "Descobrir o valor de uma peça escondida numa balança tirando o mesmo dos dois lados, repartindo o que sobra e conferindo na balança do começo.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -255,8 +183,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar igualdades que se mantêm, conferindo condições e resultado.",
+      "title": "Olho no engano: tirar de um lado só",
+      "objective": "Descobrir o valor de uma peça escondida numa balança tirando o mesmo dos dois lados, repartindo o que sobra e conferindo na balança do começo.",
       "intent": "explanation",
       "blockKeys": ["video-5-conferir"],
       "workspaceKey": null,
@@ -268,5 +196,11 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": [
+    "verificacao",
+    "video-5-ideia-2",
+    "video-5-ideia-3",
+    "video-5-ideia-4",
+    "video-5-ideia-5"
+  ]
 }

@@ -5,6 +5,7 @@ import {
   PensaBoardDocumentSchema,
   pensaBoardNode,
 } from '@sistemazero/core/pensa'
+import { faiscaSketchSprite, readPensaFaiscaStory } from '@sistemazero/core/pensa/faisca'
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { useState } from 'react'
 import { type PensaHostAdapter, PensaStudioOpenError } from '../../core/types'
@@ -259,6 +260,24 @@ describe('o quadro da Faísca', () => {
     expect((strokes?.[0]?.length ?? 0) >= 2).toBe(true)
   })
 
+  test('Caprichar aparece no desenho de Quem e mantém os traços ao abrir o Pinta', async () => {
+    const start = faiscaEmptyBoard()
+    const view = faiscaSlots(start)
+    if (!view) throw Error('Faltam os lugares')
+    const strokes = [[{ x: 20, y: 30 }]]
+    const { doc } = setFaiscaItem(start, view, 'quem', { strokes })
+    const onOpenPinta = mock(async () => {})
+    render(<Harness start={doc} host={adapter()} extra={{ onOpenPinta }} />)
+    expect(screen.queryByRole('button', { name: 'Caprichar no Pinta' })).toBeNull()
+    fireEvent.click(within(slot('Quem?')).getByRole('button', { name: /Toque para mudar/ }))
+    fireEvent.click(screen.getByRole('button', { name: 'Caprichar no Pinta' }))
+    await waitFor(() => expect(onOpenPinta).toHaveBeenCalledTimes(1))
+    expect(faiscaSlots(current())?.items.quem?.strokes).toEqual(strokes)
+    figure('Onde?', 'floresta')
+    fireEvent.click(within(slot('Onde?')).getByRole('button', { name: /Toque para mudar/ }))
+    expect(screen.queryByRole('button', { name: 'Caprichar no Pinta' })).toBeNull()
+  })
+
   test('"Do Pinta" põe o desenho do Pinta no lugar; a falha avisa e deixa tentar de novo', async () => {
     const WEBP = 'data:image/webp;base64,UklGRgAAAA'
     let fail = true
@@ -403,7 +422,7 @@ describe('o quadro da Faísca', () => {
     await waitFor(() => expect(screen.queryByRole('dialog') === null).toBe(true))
   })
 
-  test('a ponte explica o rascunho e avisa se não conseguiu conferir os jogos', async () => {
+  test('a ponte mostra o desenho de Quem e o preserva se não conseguir abrir o Estúdio', async () => {
     const start = faiscaEmptyBoard()
     const view = faiscaSlots(start)
     if (!view) throw Error('Faltam os lugares')
@@ -414,21 +433,21 @@ describe('o quadro da Faísca', () => {
       ],
     ]
     const { doc } = setFaiscaItem(start, view, 'quem', { strokes })
-    const host = adapter()
-    host.pintaDrawings = { list: async () => [], image: async () => '' }
     const onOpenStudio = async () => {
       throw new PensaStudioOpenError('cloud-check')
     }
-    render(<Harness start={doc} host={host} extra={{ onOpenStudio }} />)
+    render(<Harness start={doc} host={adapter()} extra={{ onOpenStudio }} />)
     figure('Onde?', 'floresta')
     action('Primeiro', 'Andar')
     action('Depois', 'Pular')
     action('No final', 'Ganhar estrela')
     fireEvent.click(screen.getByRole('button', { name: 'Fazer no Estúdio' }))
-    expect(
-      dialog().getByRole('img', { name: 'O palco começa com o gato na floresta' }),
-    ).toBeTruthy()
-    expect(dialog().getByText(/Seu rascunho fica no Pensa.*desenhe no Pinta/)).toBeTruthy()
+    const palco = dialog().getByRole('img', { name: 'O palco começa com seu desenho na floresta' })
+    expect(palco.querySelector('.pz-fx-bridge__who')?.getAttribute('src')).toBe(
+      faiscaSketchSprite(strokes),
+    )
+    expect(readPensaFaiscaStory(current())?.tracosQuem).toEqual(strokes)
+    expect(dialog().getByText('Seu desenho vai junto para o palco novo.')).toBeTruthy()
     fireEvent.click(dialog().getByRole('button', { name: 'Abrir no Estúdio' }))
     await waitFor(() =>
       expect(dialog().getByRole('alert').textContent).toContain('conferir seus jogos'),
@@ -488,6 +507,76 @@ describe('o quadro da Faísca', () => {
 })
 
 describe('no PensaBoardApp', () => {
+  test.each([
+    'rascunho',
+    'arte que já voltou',
+  ] as const)('aplica o desenho do Pinta e restaura %s ao desfazer', async (previous) => {
+    const boardId = '00000000-0000-4000-8000-000000000009'
+    const start = faiscaEmptyBoard()
+    const view = faiscaSlots(start)
+    if (!view) throw Error('Faltam os lugares')
+    const strokes = [[{ x: 20, y: 30 }]]
+    const image = 'data:image/webp;base64,UklGRgAAAA'
+    const source = `pensa-${boardId}`
+    const previousImage = 'data:image/webp;base64,UklGRgBBBB'
+    const previousArt = previous === 'rascunho' ? { strokes } : { image: previousImage, source }
+    const original = setFaiscaItem(start, view, 'quem', { ...previousArt, caption: 'Meu amigo' })
+    const art = previous === 'rascunho' ? JSON.stringify(strokes) : previousImage
+    const host = adapter()
+    let returned = true
+    let document = original.doc
+    let revision = 1
+    const updatedAt = '2026-12-10T10:00:00.000Z'
+    host.takePintaSketchReturn = (id) => {
+      if (id !== boardId || !returned) return null
+      returned = false
+      return { nodeId: original.nodeId, art, source, image }
+    }
+    host.transport = {
+      async request<T>(
+        path: string,
+        init?: Parameters<PensaHostAdapter['transport']['request']>[1],
+      ) {
+        if (path === '/boards') return [] as T
+        if (init?.method !== 'PUT') return { id: boardId, document, revision, updatedAt } as T
+        document = (init.body as { document: PensaBoardDocument }).document
+        return {
+          board: { id: boardId, document, revision: ++revision, updatedAt },
+          conflict: false,
+        } as T
+      },
+    }
+    render(
+      <PensaBoardApp
+        adapter={host}
+        presentation={creatorPedagogicalPresentation('pensa', 'faisca')}
+        aiAllowed={false}
+        initialBoardId={boardId}
+      />,
+    )
+
+    const status = await screen.findByText('Seu desenho está em Quem?')
+    const undo = within(status.closest('[role="status"]') as HTMLElement).getByRole('button', {
+      name: 'Desfazer',
+    })
+    await waitFor(() => {
+      expect(faiscaSlots(document)?.items.quem).toMatchObject({ image, caption: 'Meu amigo' })
+      expect(document.nodes.find(({ id }) => id === original.nodeId)?.labels).toEqual([
+        `pinta:${source}`,
+      ])
+      expect(undo.hasAttribute('disabled')).toBe(false)
+    })
+    fireEvent.click(undo)
+    await waitFor(() =>
+      expect(faiscaSlots(document)?.items.quem).toMatchObject({
+        strokes: previous === 'rascunho' ? strokes : null,
+        image: previous === 'rascunho' ? null : previousImage,
+        caption: 'Meu amigo',
+      }),
+    )
+    expect(screen.queryByText('Seu desenho está em Quem?')).toBeNull()
+  })
+
   function oldStarter(): PensaBoardDocument {
     const quem = { ...pensaBoardNode('group', 40, 40), text: 'Quem?' }
     const onde = { ...pensaBoardNode('group', 520, 40), text: 'Onde?' }

@@ -1,0 +1,83 @@
+{
+  "via": "ElevenLabs MCP",
+  "tomadas": [
+    {
+      "arquivo": "helena-abertura",
+      "voz": "HelenaPro",
+      "geracao": "rWelCSAm1xPlBJJz9TuX",
+      "creditos": 203.9796,
+      "sha256Audio": "ae2c781487bfc9ec1de186db625f33ac1a42ecc18534c3194e6edfa16e0874d8",
+      "sha256Texto": "fa930b9055620a86d9f96dfb37f8c11104820afcd8086b7538592d7d2058173e"
+    },
+    {
+      "arquivo": "pais-familia",
+      "voz": "HelenaPro",
+      "geracao": "FL7xd0vdvrQ8dwiMiXGA",
+      "creditos": 1214.37855,
+      "sha256Audio": "ec1386aa35ade8fb4cb7c3909efa03d4666957da4a7e6c66b59c3e76569644f0",
+      "sha256Texto": "ac34057affea61a547f1915c93ac48e9103ff9420c77fda875ecdc5abc969c19"
+    },
+    {
+      "arquivo": "arquiteto-1",
+      "voz": "JulioPlus",
+      "geracao": "RJ2Fkrha3YY0pHgxdbFn",
+      "creditos": 358.46415,
+      "sha256Audio": "aa6d0460320c650ca6e4d6d653173b03240af347bcbb1690c7950eadd980edcd",
+      "sha256Texto": "0901d34952869fb26f8eb9838bf7564836e1044cbb81fc700be5c72ff787a6cf"
+    },
+    {
+      "arquivo": "faisca-1",
+      "voz": "HelenaPro",
+      "geracao": "JIM257a3ZHDanbERrc7J",
+      "creditos": 340.9659,
+      "sha256Audio": "42a6f8b52f17f834ba9cb6eaaa386d11ecf17db312f035a87734079fe731546a",
+      "sha256Texto": "4db3f2a6b6a6176a4ae7b72e513c588eddc7def6f564bd89a9fc12715afc461a"
+    },
+    {
+      "arquivo": "faisca-2",
+      "voz": "HelenaPro",
+      "geracao": "vP0hKISZXcaSdLriDH0Y",
+      "creditos": 388.9611,
+      "sha256Audio": "ce347175bafac5ceff8d2f8d12bbc4075d20b6590627f70146ab5a9819a665e5",
+      "sha256Texto": "8ee02f45a02f4292ebb71831b55388a03be34b43ad7900b3ec6d24d858c753a1"
+    },
+    {
+      "arquivo": "helena-dede-doze",
+      "geracao": "Rl9ut86QbGYGOX5o3iEr",
+      "voz": "HelenaPro",
+      "creditos": 131.48685,
+      "sha256Audio": "ce24daa4240d7a99e4b2519b9d7c3b5c151e53cb45a7b9db13250a551852f9ac",
+      "sha256Texto": "42208cd805f5bc3d1a524a84587cfd5e3bffe26e996550fd4e3bbe06e86c126f"
+    },
+    {
+      "arquivo": "pais-fala-dede",
+      "geracao": "7Nd0NqtTrsgllRrp5V8n",
+      "voz": "AndrePro",
+      "creditos": 28.9971,
+      "sha256Audio": "cd5bbaa0046f62b23e65f4cde67c7d618392c225e4df34a2b8fef78306cc9b6d",
+      "sha256Texto": "ff55ebe5ec1a33e49a8f3ee7a1814b9ece7f6bc7c353abfd59d2772ef07afec1"
+    },
+    {
+      "arquivo": "pais-fala-debinha",
+      "geracao": "fFVPIrtfUkgAQ6YnNuDd",
+      "voz": "DeboraPro",
+      "creditos": 20.9979,
+      "sha256Audio": "28e01add0f1a71fed4cb69d64bb9c2b92d2302948d18735c071a1e4ff1f17d5c",
+      "sha256Texto": "c61d7e64c31aea5a8eea968e11c52ad6e8f2b1a075962967af29b3bb9bcb0e53"
+    }
+  ],
+  "aberturaPais": [
+    {
+      "arquivo": "helena-abertura",
+      "fim": 10.16
+    },
+    {
+      "arquivo": "helena-dede-doze",
+      "fim": 11.7
+    },
+    {
+      "arquivo": "pais-familia",
+      "inicio": 11.95
+    }
+  ]
+}

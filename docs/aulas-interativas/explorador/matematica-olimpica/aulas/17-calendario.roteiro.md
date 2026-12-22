@@ -1,12 +1,14 @@
 # Aula 17 · Semanas, meses e intervalos de tempo
 
-**Objetivo observável:** Aplicar e justificar a relação apresentada no complemento.
+**Objetivo observável:** Andar até a hora cheia para medir um intervalo e contar os dias sem contar o dia de partida.
 
 **Pré-requisitos e apoio:** Conferir o domínio dos fundamentos indicados no mapa do curso. Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-17.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; toda criança ilustrada é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
+
+**Pausas:** cada `[short pause]` depois de uma pergunta ou de um pedido de gesto é a vez da criança. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -14,46 +16,45 @@
 
 **Modelo:** Objeto ou desenho primeiro; explicar cada marca antes do símbolo. Mostrar uma resolução e perguntar o que cada passo representa.
 
-**Participacao:** Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.
+**Participação:** Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.
 
 **Retirada:** Mudar um dado ou uma condição e convidar a escolher o próximo passo. Retirar pistas matemáticas gradualmente, mantendo apoio de acesso.
 
-**Evidencia:** Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática.
+**Evidência:** Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · Semanas, meses e intervalos de tempo
+## Parte 1 · Até a hora cheia, e depois o resto
 
 **Clipe:** `video-17-ideia`
 
-**Na tela:** No "Hoje é terça-feira", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "O desenho animado favorito do Dedé começa às duas e quarenta e cinco e dura meia hora.", Dedé sentado no tapete diante da televisão; um relógio de ponteiros na parede marca 2h45. Helena à esquerda. No "Quanto tempo do desenho passa depois das três horas?", pausa de 3 s: nada se mexe. No "Vamos pôr numa linha.", uma linha do tempo aparece com a marca das 3h; um bloco de 15 minutos vai de 2h45 até 3h. No "Meia hora são trinta minutos.", um segundo bloco de 15 minutos aparece depois da marca das 3h. No "Quinze minutos do desenho passam depois das três.", o segundo bloco ganha contorno. No "Para medir um tempo que passa da hora cheia, ande até ela e depois conte o resto.", volta ao tapete; o relógio marca 3h15 e o desenho termina. No "Faça no ar, com o dedo, a volta de quinze minutos do ponteiro grande: um quarto do relógio.", pausa de 3 s: o relógio desenhado com um quarto da volta destacado.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Hoje é terça-feira. Vamos andar no calendário uma casa por dia. Depois de sete movimentos, chegamos à terça outra vez. Não conte a casa de partida como um movimento. Uma semana tem sete dias. Um mês pode ter trinta ou trinta e um dias; fevereiro é diferente. Confira o calendário que acompanha a pergunta. No relógio, uma hora tem sessenta minutos. De nove e meia até dez horas passa meia hora, ou trinta minutos. Mostre o começo e o fim numa linha e acompanhe o intervalo com o dedo.
+[upbeat, welcoming voice] O desenho animado favorito do Dedé começa às duas e quarenta e cinco e dura meia hora. [curious] Quanto tempo do desenho passa depois das três horas? [short pause] [engaging, energetic, conversational voice] Vamos pôr numa linha. Primeiro eu ando até a hora cheia: das duas e quarenta e cinco até as três faltam quinze minutos. [confident, clear, unhurried voice] Meia hora são trinta minutos. Quinze já foram antes das três, então sobram quinze depois. [pleased, lively voice] Quinze minutos do desenho passam depois das três. [engaging, energetic, conversational voice] Para medir um tempo que passa da hora cheia, ande até ela e depois conte o resto. [upbeat, encouraging voice] Faça no ar, com o dedo, a volta de quinze minutos do ponteiro grande: um quarto do relógio. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Um exemplo para conferir
+## Parte 2 · A casa de partida não conta
 
 **Clipe:** `video-17-aplicar`
 
-**Na tela:** No "Vamos completar uma parte juntos", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "A Debinha está contando os dias para o aniversário dela.", Debinha diante do calendário de parede, com o dia 5 marcado e o dia 8 com um bolo desenhado. Helena à esquerda. No "Quantos dias faltam?", pausa de 3 s: nada se mexe. No "Vamos andar uma casa por dia: seis, sete, oito.", um pino sai do dia 5 e pula para o 6, o 7 e o 8; cada pulo ganha um arco com o numeral. No "A casa de hoje não conta, porque a Debinha já está nela.", o dia 5 fica cinza. No "Faltam três dias para o aniversário!", a Debinha comemora diante do calendário. No "Agora é a sua vez, com um relógio.", fusão para o palco do jogo da aula 17: a linha do tempo começando às 9h45, com a marca das 10h. No "Quanto tempo do evento passa depois das dez?", pausa de 3 s: nenhum bloco de 15 minutos andado.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Vamos completar uma parte juntos. Antes de ouvir a resposta, mostre o próximo passo. Identifique as condições e a pergunta antes de decidir. Um evento começa às 9h45 e dura 90 minutos. Em quantos minutos passa das 10h? Pause para preparar sua ideia. Depois continue para conferir. Faltam 15 minutos para as dez. Restam 90 menos 15 é igual a 75 minutos. Compare esse passo com a sua escolha. Mostre o que ele representa. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] A Debinha está contando os dias para o aniversário dela. Hoje é dia cinco, e o aniversário é no dia oito. [curious] Quantos dias faltam? [short pause] [confident, clear, unhurried voice] Vamos andar uma casa por dia: seis, sete, oito. Três movimentos. [engaging, energetic, conversational voice] A casa de hoje não conta, porque a Debinha já está nela. É como no jogo de tabuleiro: a casa onde o pino está não é um movimento. [pleased, lively voice] Faltam três dias para o aniversário! [upbeat, encouraging voice] Agora é a sua vez, com um relógio. O evento começa às nove e quarenta e cinco e dura noventa minutos. [curious] Quanto tempo do evento passa depois das dez? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Verificação formativa
+## Faça você
 
-Um evento começa às 9h45 e dura 90 minutos. Em quantos minutos passa das 10h?
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois.
 
-**Referência para quem acompanha:** Faltam 15 minutos para as dez. Restam 90−15=75 minutos.
+1. **Como no vídeo:** O evento começa às 9h45 e dura 90 minutos. Toque em +15 min para andar. Rever: “No vídeo: primeiro eu ando até a hora cheia.”
+2. **Agora outro caso:** Hoje é segunda, dia 3. A festa é no dia 12. Ande uma casa por toque até a festa. Rever: “No vídeo: a casa de hoje não conta, porque a Debinha já está nela.”
 
-## Experiência ou aplicação breve
-
-Calendário e linha do tempo: mover o marcador um dia por ação e comparar contagem de datas e duração.
+**Verificação da apostila:** Um evento começa às 9h45 e dura 90 minutos. Em quantos minutos passa das 10h? Referência para quem acompanha: Faltam 15 minutos para as dez. Restam 90−15=75 minutos.
 
 **Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

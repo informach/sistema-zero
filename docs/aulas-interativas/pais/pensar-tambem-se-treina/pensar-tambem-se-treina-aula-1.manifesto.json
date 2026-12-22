@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-a1-abertura",
-      "plannedVideo": "Título: Boas-vindas: uma semana na casa da Paula\n\nConhecer Paula, Bia e Theo e observar uma dificuldade sem presumir sua causa."
+      "plannedVideo": "Título: Boas-vindas: uma semana na nossa casa\n\nConhecer Helena, Júlio, Debinha e Dedé e observar uma dificuldade sem presumir sua causa."
     },
     {
       "key": "video-a1-por-que",
@@ -28,7 +28,7 @@
       "key": "atividade-a1",
       "content": {
         "kind": "rich_text",
-        "markdown": "## Para fazer em casa\n\n**Um momento que vale rever**\n\n1. Peça licença para observar uma rotina. Inclua uma ocasião que correu bem. Uma cena basta. Se quiser, registre até três.\n2. Anote o pedido, o que a criança fez ou disse e a ajuda disponível. Troque “vive distraída” por algo que outra pessoa também poderia observar.\n3. Pergunte como foi para ela. Guarde o registro em casa, sem fotografar ou publicar.\n\n**Um exemplo de registro**\n\nAo ouvir três pedidos, Bia trouxe o caderno e perguntou o que faltava. Com duas figuras à vista, buscou os outros objetos. Ainda não sabemos o que fez a diferença."
+        "markdown": "## Para fazer em casa\n\n**Um momento que vale rever**\n\n1. Peça licença para observar uma rotina. Inclua uma ocasião que correu bem. Uma cena basta. Se quiser, registre até três.\n2. Anote o pedido, o que a criança fez ou disse e a ajuda disponível. Troque “vive distraída” por algo que outra pessoa também poderia observar.\n3. Pergunte como foi para ela. Guarde o registro em casa, sem fotografar ou publicar.\n\n**Um exemplo de registro**\n\nAo ouvir três pedidos, Debinha trouxe o caderno e perguntou o que faltava. Com duas figuras à vista, buscou os outros objetos. Ainda não sabemos o que fez a diferença."
       }
     },
     {
@@ -49,8 +49,8 @@
   "sections": [
     {
       "key": "abertura",
-      "title": "Boas-vindas: uma semana na casa da Paula",
-      "objective": "Conhecer Paula, Bia e Theo e observar uma dificuldade sem presumir sua causa.",
+      "title": "Boas-vindas: uma semana na nossa casa",
+      "objective": "Conhecer Helena, Júlio, Debinha e Dedé e observar uma dificuldade sem presumir sua causa.",
       "intent": "explanation",
       "blockKeys": ["video-a1-abertura"],
       "workspaceKey": null,

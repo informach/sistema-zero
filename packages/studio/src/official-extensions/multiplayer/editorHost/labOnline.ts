@@ -137,7 +137,7 @@ export function createOnlineLabSession(deps: OnlineLabDeps): OnlineLabSession {
     artifact: Promise<OnlineRoomArtifact> | null
     presentation: { close(reason: BridgeCloseReason): Promise<void> } | null
     presentedSimulation: string | null
-    leaving: boolean
+    closing: 'idle' | 'pending' | 'ended'
   } | null = null
   let opening: AbortController | null = null
   /**
@@ -158,7 +158,6 @@ export function createOnlineLabSession(deps: OnlineLabDeps): OnlineLabSession {
     opening?.abort()
     opening = null
     if (active) {
-      active.leaving = true
       active.stopProject()
       active.stopSession()
       active.lifetime.abort()
@@ -211,6 +210,10 @@ export function createOnlineLabSession(deps: OnlineLabDeps): OnlineLabSession {
         detail: error instanceof Error ? error.message : String(error),
       })
     }
+  }
+
+  function endedDuringRequest(active: NonNullable<typeof current>) {
+    return active.closing === 'ended'
   }
 
   function observe(active: NonNullable<typeof current>) {
@@ -266,7 +269,7 @@ export function createOnlineLabSession(deps: OnlineLabDeps): OnlineLabSession {
       artifact: null,
       presentation: null,
       presentedSimulation: null,
-      leaving: false,
+      closing: 'idle',
     }
     current = active
     // Trocar de projeto ou de fontes revoga: a tela é do projeto que estava aberto ao entrar.
@@ -280,7 +283,13 @@ export function createOnlineLabSession(deps: OnlineLabDeps): OnlineLabSession {
       if (current === active) observe(active)
     })
     void session.closed.then((reason: HostCloseReason) => {
-      if (current !== active || active.leaving) return
+      if (current !== active) return
+      // O aviso de encerramento pode chegar antes da resposta HTTP. Só esse aviso
+      // aguarda a resposta. Revogações e outras perdas da sessão valem de imediato.
+      if (active.closing === 'pending' && reason === 'ended') {
+        active.closing = 'ended'
+        return
+      }
       void teardown(
         reason === 'left' ? 'closed' : 'failed',
         reason === 'left' ? null : { code: reason },
@@ -391,9 +400,9 @@ export function createOnlineLabSession(deps: OnlineLabDeps): OnlineLabSession {
     },
     async end() {
       const active = current
-      if (!active || !state.isHost) return
+      if (!active || !state.isHost || active.closing !== 'idle') return
       // O fim que o servidor manda à sessão depois do encerramento não é falha para quem encerrou.
-      active.leaving = true
+      active.closing = 'pending'
       try {
         await deps.online.close({
           roomId: active.room.roomId,
@@ -402,7 +411,8 @@ export function createOnlineLabSession(deps: OnlineLabDeps): OnlineLabSession {
         })
       } catch (error) {
         if (current !== active) return
-        active.leaving = false
+        if (endedDuringRequest(active)) return teardown('failed', { code: 'ended' })
+        active.closing = 'idle'
         set({ problem: { code: codeOf(error) } })
         return
       }

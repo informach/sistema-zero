@@ -8,14 +8,11 @@
   "inspect": [
     "Abra a primeira pista.",
     "Abra a segunda para comparar.",
-    "Experimente marcar a primeira.",
-    "A marca mostra a escolha. Você pode mudar antes de conferir."
+    "As duas pistas estão abertas. Compare e marque a sua escolha."
   ],
   "discount": [
     "Aplique o aumento primeiro.",
-    "Experimente usar o preço antigo.",
-    "Teste o desconto sobre o novo preço.",
-    "O preço final mudou quando a base mudou."
+    "O preço subiu. Agora escolha sobre qual preço calcular o desconto."
   ],
   "race": [
     "Avance uma rodada nas duas contas.",
@@ -55,9 +52,9 @@
   ],
   "ledger": [
     "Marque um recibo.",
-    "Acrescente outro movimento.",
-    "Retire o primeiro recibo.",
-    "Veja como a conta mudou."
+    "Toque de novo para retirar.",
+    "Agora marque outro movimento.",
+    "Veja como cada recibo muda a conta."
   ],
   "weeks": [
     "Avance uma semana.",

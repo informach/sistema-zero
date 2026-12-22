@@ -442,11 +442,13 @@ export function FxBackPill({ onClick }: { onClick(): void }) {
 export function FxToast({
   message,
   art,
+  icon = 'apagar',
   undoDisabled = false,
   onUndo,
 }: {
   message: string
   art?: ReactNode
+  icon?: FxIconName
   undoDisabled?: boolean
   onUndo(): void
 }) {
@@ -457,7 +459,7 @@ export function FxToast({
           {art}
         </span>
       ) : null}
-      <FxIcon name="apagar" size={24} stroke={2.4} className="pz-fx-toast__bin" />
+      <FxIcon name={icon} size={24} stroke={2.4} className="pz-fx-toast__bin" />
       <span className="pz-fx-toast__text">{message}</span>
       <button type="button" className="pz-fx-toast__undo" disabled={undoDisabled} onClick={onUndo}>
         <FxIcon name="desfazer" size={22} stroke={2.6} />

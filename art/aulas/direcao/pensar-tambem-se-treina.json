@@ -1,0 +1,1578 @@
+{
+  "versao": 1,
+  "curso": "pensar-tambem-se-treina",
+  "papel": "pais",
+  "area": "kids",
+  "faixa": "realizador",
+  "clipes": [
+    {
+      "clipe": "video-a1-abertura",
+      "aula": 1,
+      "titulo": "Boas-vindas: uma semana na nossa casa",
+      "origem": "docs/aulas-interativas/pais/pensar-tambem-se-treina/pensar-tambem-se-treina-aula-1.roteiro.md",
+      "hashFala": "337e1e55529b4e75fe388ac4b433781c7cfcfb5f974bf7e06e6c66959691332b",
+      "locutor": "helena",
+      "elenco": [
+        "helena",
+        "julio",
+        "dede-inventor",
+        "debinha-crianca"
+      ],
+      "cenario": "sala",
+      "direcao": "Passar da sala para a mesa. Cobrir quatro pedidos sem apagar a folha original e revelar o ciclo ação por ação.",
+      "planos": [
+        {
+          "ancora": "Eu vou te acompanhar",
+          "plano": "proximo",
+          "alvo": "helena",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Imagine uma semana",
+          "plano": "conjunto",
+          "alvo": "familia",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "recolhendo os pratos",
+          "plano": "detalhe",
+          "alvo": "agenda",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "No mesmo dia",
+          "plano": "medio-da-professora",
+          "alvo": "caderno",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "no sábado",
+          "plano": "medio-da-professora",
+          "alvo": "mesada",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Talvez você",
+          "plano": "medio-da-professora",
+          "alvo": "pergunta",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "me mostra onde",
+          "plano": "detalhe",
+          "alvo": "folha",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Quando eu falar",
+          "plano": "medio-da-professora",
+          "alvo": "ciclo",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Escolher uma ação",
+          "plano": "detalhe",
+          "alvo": "ciclo",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Ao longo das",
+          "plano": "medio-da-professora",
+          "alvo": "plano",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Você pode começar",
+          "plano": "medio-da-professora",
+          "alvo": "fim",
+          "transicao": "continuidade"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "que pergunta faria",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 2,
+          "apos": "fim-da-ancora"
+        },
+        {
+          "ancora": "cobri quatro",
+          "alvo": "folha",
+          "mecanismo": "cobrir",
+          "detalhe": "Passar da sala para a mesa. Cobrir quatro pedidos sem apagar a folha original e revelar o ciclo ação por ação."
+        },
+        {
+          "ancora": "primeira com calma",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "video-a1-por-que",
+      "aula": 1,
+      "titulo": "Por que vale a pena",
+      "origem": "docs/aulas-interativas/pais/pensar-tambem-se-treina/pensar-tambem-se-treina-aula-1.roteiro.md",
+      "hashFala": "7b72c16036731404d5961cacd3745ca8acd3cae92437131173f9fbdcd70a960b",
+      "locutor": "helena",
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
+      "cenario": "sala",
+      "direcao": "Separar o que o estudo observou da pergunta sobre o treino. Manter a unidade visível ao comparar os dois preços.",
+      "planos": [
+        {
+          "ancora": "Vale a pena dedicar tempo a isso?",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Eles não sortearam quem faria um curso de autocontrole.",
+          "plano": "detalhe",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Em dois mil e vinte e cinco, cerca de sete",
+          "plano": "comparacao",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Clique em Próxima parte.",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Vale a pena dedicar tempo a isso?",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Eles não sortearam quem faria um curso de autocontrole.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Eles não sortearam quem faria um curso de autocontrole.",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Separar o que o estudo observou da pergunta sobre o treino. Manter a unidade visível ao comparar os dois preços."
+        },
+        {
+          "ancora": "Em dois mil e vinte e cinco, cerca de sete",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Clique em Próxima parte.",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "video-a1-treino",
+      "aula": 1,
+      "titulo": "Treino é treino",
+      "origem": "docs/aulas-interativas/pais/pensar-tambem-se-treina/pensar-tambem-se-treina-aula-1.roteiro.md",
+      "hashFala": "7ba464fcfb8a63222f3cde3358d94bc94f0d7675da9b5a83fc9b849f6e0ef160",
+      "locutor": "helena",
+      "elenco": [
+        "helena",
+        "dede-inventor"
+      ],
+      "cenario": "sala",
+      "direcao": "Mostrar passe e partida em planos equivalentes. Parar a seta antes de sugerir transferência automática.",
+      "planos": [
+        {
+          "ancora": "Pensa numa criança que faz aula de futebol.",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Os resultados variaram.",
+          "plano": "detalhe",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Esta semana, peça licença para observar uma coisa que vocês",
+          "plano": "comparacao",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Clique em Concluir aula para continuar.",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Pensa numa criança que faz aula de futebol.",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Os resultados variaram.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Os resultados variaram.",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Mostrar passe e partida em planos equivalentes. Parar a seta antes de sugerir transferência automática."
+        },
+        {
+          "ancora": "Esta semana, peça licença para observar uma coisa que vocês",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Clique em Concluir aula para continuar.",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "video-a2-base",
+      "aula": 2,
+      "titulo": "A base",
+      "origem": "docs/aulas-interativas/pais/pensar-tambem-se-treina/pensar-tambem-se-treina-aula-2.roteiro.md",
+      "hashFala": "18e313c6d147519499ab4a4a14afb5518bcad9392b500c6aff9328202c84ed3b",
+      "locutor": "helena",
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-crianca"
+      ],
+      "cenario": "sala",
+      "direcao": "Manter o exemplo concreto na tela enquanto a função recebe nome. Tirar o nome antes da segunda tentativa.",
+      "planos": [
+        {
+          "ancora": "Pegue uma cena da semana.",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Estava mais animada?",
+          "plano": "detalhe",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Quando o caminho da escola está fechado, a gente precisa",
+          "plano": "comparacao",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Clique em Próxima parte.",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Pegue uma cena da semana.",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Estava mais animada?",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Estava mais animada?",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Manter o exemplo concreto na tela enquanto a função recebe nome. Tirar o nome antes da segunda tentativa."
+        },
+        {
+          "ancora": "Quando o caminho da escola está fechado, a gente precisa",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Clique em Próxima parte.",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "video-a2-em-cima",
+      "aula": 2,
+      "titulo": "O que se constrói em cima",
+      "origem": "docs/aulas-interativas/pais/pensar-tambem-se-treina/pensar-tambem-se-treina-aula-2.roteiro.md",
+      "hashFala": "37e98aca78e79a2baed4a2222a484915c34130cbff640e86ace6d065335968ba",
+      "locutor": "helena",
+      "elenco": [
+        "helena",
+        "dede-inventor"
+      ],
+      "cenario": "sala",
+      "direcao": "Comparar as duas larguras da ponte com a mesma peça. Deixar o apoio recebido ao lado do registro.",
+      "planos": [
+        {
+          "ancora": "Em cima dessa base, a gente constrói as habilidades maiores",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Se entendeu, mas perde o fio da pesquisa, uma lista",
+          "plano": "detalhe",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Elas vão aparecer no curso inteiro, cada uma com exemplos",
+          "plano": "comparacao",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "É o assunto da próxima parte.",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Em cima dessa base, a gente constrói as habilidades maiores",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Se entendeu, mas perde o fio da pesquisa, uma lista",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Se entendeu, mas perde o fio da pesquisa, uma lista",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Comparar as duas larguras da ponte com a mesma peça. Deixar o apoio recebido ao lado do registro."
+        },
+        {
+          "ancora": "Elas vão aparecer no curso inteiro, cada uma com exemplos",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "É o assunto da próxima parte.",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "video-a2-obra",
+      "aula": 2,
+      "titulo": "Um cérebro em obra",
+      "origem": "docs/aulas-interativas/pais/pensar-tambem-se-treina/pensar-tambem-se-treina-aula-2.roteiro.md",
+      "hashFala": "1e9baf636b9bec7f9db5d9dbd7c75abec934491dbfb8c33b31f7568e162cab72",
+      "locutor": "helena",
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-crianca"
+      ],
+      "cenario": "sala",
+      "direcao": "Substituir objetos por desenhos, um por vez. Retirar a lista só depois da escolha.",
+      "planos": [
+        {
+          "ancora": "O cérebro muda ao longo da infância e da adolescência.",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Aos dez, pode desenhar a própria lista.",
+          "plano": "detalhe",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Escolha duas explicações possíveis antes de decidir o que tentar.",
+          "plano": "comparacao",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Clique em Concluir aula para continuar.",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "O cérebro muda ao longo da infância e da adolescência.",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Aos dez, pode desenhar a própria lista.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Aos dez, pode desenhar a própria lista.",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Substituir objetos por desenhos, um por vez. Retirar a lista só depois da escolha."
+        },
+        {
+          "ancora": "Escolha duas explicações possíveis antes de decidir o que tentar.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Clique em Concluir aula para continuar.",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "video-a3-regra",
+      "aula": 3,
+      "titulo": "Descobrir a regra",
+      "origem": "docs/aulas-interativas/pais/pensar-tambem-se-treina/pensar-tambem-se-treina-aula-3.roteiro.md",
+      "hashFala": "00f37704ec395312db027fc0d8beb6d6a93a3ffe32c6f2cd1850dc2c67a17277",
+      "locutor": "helena",
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
+      "cenario": "sala",
+      "direcao": "Fixar 1, 2 e 4 em duas linhas. Aguardar a previsão antes de abrir cada continuação.",
+      "planos": [
+        {
+          "ancora": "Que bom te ver de novo!",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "É isso que a gente chama de descobrir a regra.",
+          "plano": "detalhe",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Testa a regra com mais um caso, e mais um.",
+          "plano": "comparacao",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Clique em Próxima parte.",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Que bom te ver de novo!",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "É isso que a gente chama de descobrir a regra.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "É isso que a gente chama de descobrir a regra.",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Fixar 1, 2 e 4 em duas linhas. Aguardar a previsão antes de abrir cada continuação."
+        },
+        {
+          "ancora": "Testa a regra com mais um caso, e mais um.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Clique em Próxima parte.",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "video-a3-se-entao",
+      "aula": 3,
+      "titulo": "Se, então",
+      "origem": "docs/aulas-interativas/pais/pensar-tambem-se-treina/pensar-tambem-se-treina-aula-3.roteiro.md",
+      "hashFala": "619cd974b5964f0af72fe99f39c096d95fd40b8d693755d4fdff67a80923a417",
+      "locutor": "helena",
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-crianca"
+      ],
+      "cenario": "sala",
+      "direcao": "Mudar uma condição por vez. Manter a chave e a distância visíveis na hora do teste.",
+      "planos": [
+        {
+          "ancora": "Em um jogo da Debinha, o personagem precisa pegar a",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Mas na hora de testar, ela passou direto sem a",
+          "plano": "detalhe",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Também não.",
+          "plano": "comparacao",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Clique em Próxima parte.",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Em um jogo da Debinha, o personagem precisa pegar a",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Mas na hora de testar, ela passou direto sem a",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Mas na hora de testar, ela passou direto sem a",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Mudar uma condição por vez. Manter a chave e a distância visíveis na hora do teste."
+        },
+        {
+          "ancora": "Também não.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Clique em Próxima parte.",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "video-a3-passos",
+      "aula": 3,
+      "titulo": "Pensar em passos",
+      "origem": "docs/aulas-interativas/pais/pensar-tambem-se-treina/pensar-tambem-se-treina-aula-3.roteiro.md",
+      "hashFala": "10d46ca6642b7503219ec1db1cf030fb9f3b9a2ab2585ebd21eb453bb3f36aef",
+      "locutor": "helena",
+      "elenco": [
+        "helena"
+      ],
+      "cenario": "sala",
+      "direcao": "Mostrar a interpretação literal em plano conjunto. Esperar a revisão da instrução antes de voltar ao pão.",
+      "planos": [
+        {
+          "ancora": "Tem uma brincadeira antiga que mostra muito bem o que",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Eu vou te dar um desafio.",
+          "plano": "detalhe",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Dizer que falta informação é uma ótima resposta.",
+          "plano": "comparacao",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Clique em Concluir aula para continuar.",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Tem uma brincadeira antiga que mostra muito bem o que",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Eu vou te dar um desafio.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Eu vou te dar um desafio.",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Mostrar a interpretação literal em plano conjunto. Esperar a revisão da instrução antes de voltar ao pão."
+        },
+        {
+          "ancora": "Dizer que falta informação é uma ótima resposta.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Clique em Concluir aula para continuar.",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "video-a4-nunca-viu",
+      "aula": 4,
+      "titulo": "\"Não aprendi isso\"",
+      "origem": "docs/aulas-interativas/pais/pensar-tambem-se-treina/pensar-tambem-se-treina-aula-4.roteiro.md",
+      "hashFala": "37fe7030cabaa6ca91c90815f45ca237cb6fd93828a14ae871205288f2fd3f3e",
+      "locutor": "helena",
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
+      "cenario": "sala",
+      "direcao": "Marcar duas patas por cabeça no início. Acrescentar pares sem alterar a quantidade de cabeças.",
+      "planos": [
+        {
+          "ancora": "Lembra da Debinha fechando o caderno e dizendo “Esse eu",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Desenhou duas patas em cada bolinha.",
+          "plano": "detalhe",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Se a criança ainda está aprendendo a contar de dois",
+          "plano": "comparacao",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Clique em Próxima parte.",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Lembra da Debinha fechando o caderno e dizendo “Esse eu",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Desenhou duas patas em cada bolinha.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Desenhou duas patas em cada bolinha.",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Marcar duas patas por cabeça no início. Acrescentar pares sem alterar a quantidade de cabeças."
+        },
+        {
+          "ancora": "Se a criança ainda está aprendendo a contar de dois",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Clique em Próxima parte.",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "video-a4-testar",
+      "aula": 4,
+      "titulo": "Testar e corrigir",
+      "origem": "docs/aulas-interativas/pais/pensar-tambem-se-treina/pensar-tambem-se-treina-aula-4.roteiro.md",
+      "hashFala": "f84934518f72e78a6852e1749b0a31be312721d7e57ee3fc97aae756b8263f76",
+      "locutor": "helena",
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-crianca"
+      ],
+      "cenario": "sala",
+      "direcao": "Sincronizar as duas sequências do placar. Congelar a primeira divergência e rever só a jogada correspondente.",
+      "planos": [
+        {
+          "ancora": "Agora olha o que aconteceu com o Dedé.",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "” Isso tem nome na plataforma: testar e corrigir.",
+          "plano": "detalhe",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Às vezes a conta está toda certinha e a resposta",
+          "plano": "comparacao",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "É o assunto da próxima parte.",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Agora olha o que aconteceu com o Dedé.",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "” Isso tem nome na plataforma: testar e corrigir.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "” Isso tem nome na plataforma: testar e corrigir.",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Sincronizar as duas sequências do placar. Congelar a primeira divergência e rever só a jogada correspondente."
+        },
+        {
+          "ancora": "Às vezes a conta está toda certinha e a resposta",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "É o assunto da próxima parte.",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "video-a4-persistir",
+      "aula": 4,
+      "titulo": "Persistir sem se diminuir",
+      "origem": "docs/aulas-interativas/pais/pensar-tambem-se-treina/pensar-tambem-se-treina-aula-4.roteiro.md",
+      "hashFala": "3593cae44d2d50c4ca74d2dbcb9053fbc617ac4658cb936ba7b679206ea0c326",
+      "locutor": "helena",
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-crianca"
+      ],
+      "cenario": "sala",
+      "direcao": "Interromper o movimento quando Dedé pede para parar. Voltar ao último passo que ele reconhece.",
+      "planos": [
+        {
+          "ancora": "Teve uma noite em que o Dedé largou o caderno",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Se a criança não sabe começar, uma pergunta pode ajudar.",
+          "plano": "detalhe",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "“Amanhã, depois do lanche, a gente volta a olhar o",
+          "plano": "comparacao",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Clique em Concluir aula para continuar.",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Teve uma noite em que o Dedé largou o caderno",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Se a criança não sabe começar, uma pergunta pode ajudar.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Se a criança não sabe começar, uma pergunta pode ajudar.",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Interromper o movimento quando Dedé pede para parar. Voltar ao último passo que ele reconhece."
+        },
+        {
+          "ancora": "“Amanhã, depois do lanche, a gente volta a olhar o",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Clique em Concluir aula para continuar.",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "video-a5-dividir",
+      "aula": 5,
+      "titulo": "Dividir o grande em partes",
+      "origem": "docs/aulas-interativas/pais/pensar-tambem-se-treina/pensar-tambem-se-treina-aula-5.roteiro.md",
+      "hashFala": "332261a9b5a68d8564e7094bc88576657bfd1ff11867b7301a2a7d43cdfd2979",
+      "locutor": "helena",
+      "elenco": [
+        "helena",
+        "dede-inventor"
+      ],
+      "cenario": "sala",
+      "direcao": "Manter os dois prazos na borda da folha. Revelar uma tarefa de cada vez e destacar a primeira.",
+      "planos": [
+        {
+          "ancora": "Lembra do Dedé, na primeira aula, com o trabalho de",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Foi buscar no livro uma curiosidade para cada um.",
+          "plano": "detalhe",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Se ele não conseguir fazer tudo hoje, qual dessas partes",
+          "plano": "comparacao",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Clique em Próxima parte.",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Lembra do Dedé, na primeira aula, com o trabalho de",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Foi buscar no livro uma curiosidade para cada um.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Foi buscar no livro uma curiosidade para cada um.",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Manter os dois prazos na borda da folha. Revelar uma tarefa de cada vez e destacar a primeira."
+        },
+        {
+          "ancora": "Se ele não conseguir fazer tudo hoje, qual dessas partes",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Clique em Próxima parte.",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "video-a5-criar",
+      "aula": 5,
+      "titulo": "Criar o próprio jogo",
+      "origem": "docs/aulas-interativas/pais/pensar-tambem-se-treina/pensar-tambem-se-treina-aula-5.roteiro.md",
+      "hashFala": "5cf87e1cf2a34219caab6d87227a6dee087905d91737d516773b2267aff5f7c6",
+      "locutor": "helena",
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
+      "cenario": "sala",
+      "direcao": "Fixar chão e escala do salto. Comparar as alturas com o mesmo instante do movimento.",
+      "planos": [
+        {
+          "ancora": "Quando a gente assiste a um filme, pode imaginar o",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Ela desenhou a gata no Pinta, a ferramenta de desenho",
+          "plano": "detalhe",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Não dá para prever a nota de matemática da Debinha",
+          "plano": "comparacao",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Clique em Próxima parte.",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Quando a gente assiste a um filme, pode imaginar o",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Ela desenhou a gata no Pinta, a ferramenta de desenho",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Ela desenhou a gata no Pinta, a ferramenta de desenho",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Fixar chão e escala do salto. Comparar as alturas com o mesmo instante do movimento."
+        },
+        {
+          "ancora": "Não dá para prever a nota de matemática da Debinha",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Clique em Próxima parte.",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "video-a5-mostrar",
+      "aula": 5,
+      "titulo": "Mostrar e explicar",
+      "origem": "docs/aulas-interativas/pais/pensar-tambem-se-treina/pensar-tambem-se-treina-aula-5.roteiro.md",
+      "hashFala": "e27dc5a41230665c83eb1a09648c3e1fa69d578483f6136296c887966b8bf1d6",
+      "locutor": "helena",
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
+      "cenario": "sala",
+      "direcao": "Manter as pistas na porta e esperar a reação do irmão. Não mostrar dados de uma conta real.",
+      "planos": [
+        {
+          "ancora": "No domingo, a Debinha chamou todo mundo para jogar o",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "“Quer testar se uma pista na porta ajuda?",
+          "plano": "detalhe",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Confiram juntos se o jogo ficou sem sobrenome, nome da",
+          "plano": "comparacao",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Clique em Concluir aula para continuar.",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "No domingo, a Debinha chamou todo mundo para jogar o",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "“Quer testar se uma pista na porta ajuda?",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "“Quer testar se uma pista na porta ajuda?",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Manter as pistas na porta e esperar a reação do irmão. Não mostrar dados de uma conta real."
+        },
+        {
+          "ancora": "Confiram juntos se o jogo ficou sem sobrenome, nome da",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Clique em Concluir aula para continuar.",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "video-a6-mesada",
+      "aula": 6,
+      "titulo": "A mesada da Debinha",
+      "origem": "docs/aulas-interativas/pais/pensar-tambem-se-treina/pensar-tambem-se-treina-aula-6.roteiro.md",
+      "hashFala": "d25e94413ae7adc2874d58e4f0d01c9f53d1351c811870424b431d7536a4aab0",
+      "locutor": "helena",
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-crianca"
+      ],
+      "cenario": "sala",
+      "direcao": "Mover só as fichas usadas. Voltar à disposição inicial antes de propor uma escolha diferente.",
+      "planos": [
+        {
+          "ancora": "Chegamos ao quarto e último campo de treino: o dinheiro.",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "É mais fácil ignorar cada aviso ou silenciar as notificações",
+          "plano": "detalhe",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "A própria Debinha propôs “Se eu vir uma coisa que",
+          "plano": "comparacao",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Clique em Próxima parte.",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Chegamos ao quarto e último campo de treino: o dinheiro.",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "É mais fácil ignorar cada aviso ou silenciar as notificações",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "É mais fácil ignorar cada aviso ou silenciar as notificações",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Mover só as fichas usadas. Voltar à disposição inicial antes de propor uma escolha diferente."
+        },
+        {
+          "ancora": "A própria Debinha propôs “Se eu vir uma coisa que",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Clique em Próxima parte.",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "video-a6-comparar",
+      "aula": 6,
+      "titulo": "Comparar e decidir",
+      "origem": "docs/aulas-interativas/pais/pensar-tambem-se-treina/pensar-tambem-se-treina-aula-6.roteiro.md",
+      "hashFala": "121ceaa9e5282028b7bba8608e44cc1b943aa7cf51b87237f5af1e7a88fccba8",
+      "locutor": "helena",
+      "elenco": [
+        "helena",
+        "julio",
+        "dede-inventor",
+        "debinha-crianca"
+      ],
+      "cenario": "sala",
+      "direcao": "Alinhar preço e frete em colunas. Esperar o cálculo antes de revelar cada total e separar o dinheiro do passeio.",
+      "planos": [
+        {
+          "ancora": "O Dedé quer um fone.",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Ainda vale conferir a loja, a garantia e se o",
+          "plano": "detalhe",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Com adolescentes, os amigos podem pesar na decisão, às vezes",
+          "plano": "comparacao",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Clique em Próxima parte.",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "O Dedé quer um fone.",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Ainda vale conferir a loja, a garantia e se o",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Ainda vale conferir a loja, a garantia e se o",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Alinhar preço e frete em colunas. Esperar o cálculo antes de revelar cada total e separar o dinheiro do passeio."
+        },
+        {
+          "ancora": "Com adolescentes, os amigos podem pesar na decisão, às vezes",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Eu perguntei “Se ninguém fosse ver o fone amanhã, você escolheria o mesmo?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 2,
+          "apos": "fim-da-ancora"
+        },
+        {
+          "ancora": "Clique em Próxima parte.",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "video-a6-meta",
+      "aula": 6,
+      "titulo": "Uma meta para juntar",
+      "origem": "docs/aulas-interativas/pais/pensar-tambem-se-treina/pensar-tambem-se-treina-aula-6.roteiro.md",
+      "hashFala": "0f8afc616def34f6eada5268676b541247208aff8bcd04e9ec4eae1804fa31c1",
+      "locutor": "helena",
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
+      "cenario": "sala",
+      "direcao": "Deixar a terceira semana sem depósito. Estender a linha até o quinto depósito sem apagar o intervalo.",
+      "planos": [
+        {
+          "ancora": "O brinquedo da Debinha custava trinta reais.",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Na terceira semana, a Debinha gastou os seis reais em",
+          "plano": "detalhe",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Necessidades da casa ficam com os adultos.",
+          "plano": "comparacao",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Clique em Concluir aula para continuar.",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "O brinquedo da Debinha custava trinta reais.",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Na terceira semana, a Debinha gastou os seis reais em",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Na terceira semana, a Debinha gastou os seis reais em",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Deixar a terceira semana sem depósito. Estender a linha até o quinto depósito sem apagar o intervalo."
+        },
+        {
+          "ancora": "Necessidades da casa ficam com os adultos.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Clique em Concluir aula para continuar.",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "video-a7-ponte",
+      "aula": 7,
+      "titulo": "Por que a ponte",
+      "origem": "docs/aulas-interativas/pais/pensar-tambem-se-treina/pensar-tambem-se-treina-aula-7.roteiro.md",
+      "hashFala": "de4ef752f3a2521ddc8bf3be5aec218281cd870c3bef159922b42939ce94de66",
+      "locutor": "helena",
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
+      "cenario": "sala",
+      "direcao": "Fixar a mesa como recurso comum. Só deslocar para a linha paralela as tarefas que não a usam.",
+      "planos": [
+        {
+          "ancora": "Chegamos à última parte do curso: da prática para a",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Pense numa festa em que muita gente quer ajudar na",
+          "plano": "detalhe",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Na conta, ela comparou cada linha com a anterior e",
+          "plano": "comparacao",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Clique em Próxima parte.",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Chegamos à última parte do curso: da prática para a",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Pense numa festa em que muita gente quer ajudar na",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Pense numa festa em que muita gente quer ajudar na",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Fixar a mesa como recurso comum. Só deslocar para a linha paralela as tarefas que não a usam."
+        },
+        {
+          "ancora": "Na conta, ela comparou cada linha com a anterior e",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Clique em Próxima parte.",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "video-a7-conversa",
+      "aula": 7,
+      "titulo": "A conversa de cada semana",
+      "origem": "docs/aulas-interativas/pais/pensar-tambem-se-treina/pensar-tambem-se-treina-aula-7.roteiro.md",
+      "hashFala": "e9057ccc9848f064ec091920664e69ae64a3f87ed2f9a09105b34d3ca4a0152c",
+      "locutor": "helena",
+      "elenco": [
+        "helena",
+        "dede-inventor"
+      ],
+      "cenario": "sala",
+      "direcao": "Marcar as duas ocorrências de Marte. Conservar a divisão anterior ao lado da proposta revisada.",
+      "planos": [
+        {
+          "ancora": "Escolha uma hora tranquila.",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Quando a ligação não aparece, você pode mostrar como pensou.",
+          "plano": "detalhe",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Quando foi que vocês precisaram mudar de plano?",
+          "plano": "comparacao",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Clique em Concluir aula para continuar.",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Escolha uma hora tranquila.",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Quando a ligação não aparece, você pode mostrar como pensou.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Quando a ligação não aparece, você pode mostrar como pensou.",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Marcar as duas ocorrências de Marte. Conservar a divisão anterior ao lado da proposta revisada."
+        },
+        {
+          "ancora": "Quando foi que vocês precisaram mudar de plano?",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Clique em Concluir aula para continuar.",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "video-a8-plano",
+      "aula": 8,
+      "titulo": "Uma semana que cabe na rotina",
+      "origem": "docs/aulas-interativas/pais/pensar-tambem-se-treina/pensar-tambem-se-treina-aula-8.roteiro.md",
+      "hashFala": "660426e7332afa6655cc702f5eb656875fd435c336e9ecf9997bff7aac1debc0",
+      "locutor": "helena",
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
+      "cenario": "sala",
+      "direcao": "Manter o plano curto. Mostrar a autonomia aumentando de segunda para quarta e deixar sexta para conferir.",
+      "planos": [
+        {
+          "ancora": "Chegamos à última aula.",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "“Olho a figura do estojo, vejo se ele está dentro",
+          "plano": "detalhe",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Se o seu filho não estiver junto, deixe a proposta",
+          "plano": "comparacao",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Clique em Próxima parte.",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Chegamos à última aula.",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "“Olho a figura do estojo, vejo se ele está dentro",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "“Olho a figura do estojo, vejo se ele está dentro",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Manter o plano curto. Mostrar a autonomia aumentando de segunda para quarta e deixar sexta para conferir."
+        },
+        {
+          "ancora": "Se o seu filho não estiver junto, deixe a proposta",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Clique em Próxima parte.",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "video-a8-fechamento",
+      "aula": 8,
+      "titulo": "Nossa família, um mês depois",
+      "origem": "docs/aulas-interativas/pais/pensar-tambem-se-treina/pensar-tambem-se-treina-aula-8.roteiro.md",
+      "hashFala": "9efb83618a9891556785a1cbb281b2463e6811c90a704a094c28d3c4013cfe96",
+      "locutor": "helena",
+      "elenco": [
+        "helena",
+        "dede-inventor",
+        "debinha-crianca"
+      ],
+      "cenario": "sala",
+      "direcao": "Mover a mesma figura de garrafa para perto da porta. Mostrar a diferença entre iniciar e cumprir o prazo.",
+      "planos": [
+        {
+          "ancora": "Um mês depois, a garrafinha ainda deu trabalho.",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "E o Dedé?",
+          "plano": "detalhe",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Não é preciso esperar um mês para pedir ajuda.",
+          "plano": "comparacao",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Até a próxima!",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Um mês depois, a garrafinha ainda deu trabalho.",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "E o Dedé?",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "E o Dedé?",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Mover a mesma figura de garrafa para perto da porta. Mostrar a diferença entre iniciar e cumprir o prazo."
+        },
+        {
+          "ancora": "Não é preciso esperar um mês para pedir ajuda.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Até a próxima!",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    }
+  ]
+}

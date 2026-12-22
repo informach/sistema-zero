@@ -83,7 +83,7 @@
               "Assista à parte de vídeo “Para que existe dinheiro?” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em quatro quadros, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -312,10 +312,10 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Dinheiro, conta, Pix e instituições” do curso de educação financeira."
+              "Assista à parte de vídeo “O que já está na conta hoje?” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em quatro quadros, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -545,7 +545,7 @@
               "Assista à parte de vídeo “O que importa nesta escolha?” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em quatro quadros, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -779,7 +779,7 @@
               "Assista à parte de vídeo “Entradas, saídas e saldo” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em quatro quadros, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -1009,7 +1009,7 @@
               "Assista à parte de vídeo “Comparar o que realmente se compra” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em quatro quadros, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -1237,7 +1237,7 @@
               "Assista à parte de vídeo “Quanto falta e em quanto tempo?” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em quatro quadros, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -1467,7 +1467,7 @@
               "Assista à parte de vídeo “Uma parte de qual total?” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em quatro quadros, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -1519,7 +1519,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "A coleção A tem 80 peças. B tem 160. Escolha a parte de cada uma.",
-                    "hints": ["Cada quarto de A vale 20. Cada quarto de B vale 40."],
+                    "hints": [
+                      "Descubra quantas peças vale um quarto de cada coleção. Depois junte quartos até 40."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -1697,7 +1699,7 @@
               "Assista à parte de vídeo “Desconto, aumento e nova base” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em quatro quadros, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -1927,7 +1929,7 @@
               "Assista à parte de vídeo “O valor inicial como referência” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em quatro quadros, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -2157,7 +2159,7 @@
               "Assista à parte de vídeo “Quando os juros entram na base” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em quatro quadros, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -2384,10 +2386,10 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Uma parcela faz parte de um compromisso” do curso de educação financeira."
+              "Assista à parte de vídeo “O que a prestação paga?” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em quatro quadros, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -2617,7 +2619,7 @@
               "Assista à parte de vídeo “O mesmo dinheiro compra a mesma coisa?” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em quatro quadros, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -2712,7 +2714,7 @@
                     "version": 1,
                     "prompt": "O saldo líquido passou de R$ 100 para R$ 110. A mesma cesta subiu de R$ 100 para R$ 105.",
                     "hints": [
-                      "Compare quantas cestas cabiam antes e depois. Divida 110 por 105 antes de arredondar."
+                      "Compare quantas cestas o saldo comprava antes e quantas compra depois. Cuidado ao arredondar."
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -2853,7 +2855,7 @@
               "Assista à parte de vídeo “A taxa de referência e o Copom” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em quatro quadros, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -2943,7 +2945,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "A meta Selic vale 10% ao ano no exemplo. Um banco cobra 16% ao ano num empréstimo.",
-                    "hints": ["A Selic é referência. Preço e risco do crédito também importam."],
+                    "hints": [
+                      "Leia cada frase. O que os dois números do caso mostram e o que não mostram?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -3083,7 +3087,7 @@
               "Assista à parte de vídeo “Produção não conta toda a história” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em quatro quadros, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -3310,10 +3314,10 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Guardar, investir e ter um objetivo” do curso de educação financeira."
+              "Assista à parte de vídeo “De onde veio o aumento?” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em quatro quadros, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -3540,10 +3544,10 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Risco, retorno, prazo e liquidez” do curso de educação financeira."
+              "Assista à parte de vídeo “Três riscos, três perguntas” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em quatro quadros, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -3773,7 +3777,7 @@
               "Assista à parte de vídeo “O que fica combinado na renda fixa?” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em quatro quadros, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -4006,10 +4010,10 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “CDI, IPCA e comparações de rendimento” do curso de educação financeira."
+              "Assista à parte de vídeo “Cento e dez por cento de quê?” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em quatro quadros, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -4100,7 +4104,7 @@
                     "version": 1,
                     "prompt": "Um contrato prevê 100% do CDI. O CDI do período futuro ainda é desconhecido.",
                     "hints": [
-                      "Uma proporção conhecida pode depender de uma referência que ainda vai variar."
+                      "Leia cada frase. O que o contrato já define e o que ainda depende do futuro?"
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -4241,7 +4245,7 @@
               "Assista à parte de vídeo “Poupar é uma ação; poupança é um produto” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em quatro quadros, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -4296,7 +4300,7 @@
                     "version": 1,
                     "prompt": "Depósitos após 3 de maio de 2012. Compare só a parcela adicional, além da TR.",
                     "hints": [
-                      "Nos depósitos novos, até 8,5% ao ano inclusive, vale 70% da meta anual mensalizada, além da TR."
+                      "Nos depósitos novos, com meta até 8,5% ao ano, vale 70% da meta mensalizada, além da TR. Acima disso, vale 0,5% ao mês. Onde fica exatamente 8,5%?"
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -4336,7 +4340,7 @@
                     "version": 1,
                     "prompt": "Na poupança, dois depósitos foram feitos em 2011 e 2023.",
                     "hints": [
-                      "Nos depósitos novos, até 8,5% ao ano inclusive, vale 70% da meta anual mensalizada, além da TR."
+                      "Primeiro veja a data de cada depósito. Depois procure a regra que vale para cada um."
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -4474,10 +4478,10 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+              "Assista à parte de vídeo “Emprestar ao governo” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em quatro quadros, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -4707,7 +4711,7 @@
               "Assista à parte de vídeo “Quem recebe o empréstimo?” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em quatro quadros, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -4937,7 +4941,7 @@
               "Assista à parte de vídeo “Proteção tem cobertura e limite” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em quatro quadros, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -5168,10 +5172,10 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Emprestar e ser sócio são papéis diferentes” do curso de educação financeira."
+              "Assista à parte de vídeo “O resultado de uma ação” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em quatro quadros, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -5402,10 +5406,10 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Bolsa, índices e diferentes fundos” do curso de educação financeira."
+              "Assista à parte de vídeo “A bolsa, o placar e os fundos” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em quatro quadros, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -5635,7 +5639,7 @@
               "Assista à parte de vídeo “Ofertas, pressão e proteção dos dados” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em quatro quadros, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -5862,10 +5866,10 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Como pensar e conferir suas respostas” do curso de educação financeira."
+              "Assista à parte de vídeo “O que a pergunta pede?” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em quatro quadros, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -6092,10 +6096,10 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Dinheiro, conta, Pix e instituições” do curso de educação financeira."
+              "Assista à parte de vídeo “O que já está na conta hoje?” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em quatro quadros, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -6320,10 +6324,10 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “CDI, IPCA e comparações de rendimento” do curso de educação financeira."
+              "Assista à parte de vídeo “Cento e dez por cento de quê?” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em quatro quadros, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -6414,7 +6418,7 @@
                     "version": 1,
                     "prompt": "No modelo de um período, o contrato paga 110% de um CDI de 10%.",
                     "hints": [
-                      "Multiplique a referência por 1,10. A regra não é uma promessa de ganho sobre o capital."
+                      "Calcule a taxa do contrato com o CDI do caso. Depois veja o que ela faz com R$ 100."
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -6553,7 +6557,7 @@
               "Assista à parte de vídeo “Poupar é uma ação; poupança é um produto” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em quatro quadros, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -6778,10 +6782,10 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+              "Assista à parte de vídeo “Emprestar ao governo” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em quatro quadros, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -7006,10 +7010,10 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+              "Assista à parte de vídeo “Emprestar ao governo” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em quatro quadros, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -7024,7 +7028,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Um pagamento de R$ 120 reúne capital devolvido e renda. Aqui R$ 20 são rendimento.",
-                    "hints": ["De cada R$ 120, retire R$ 20 para encontrar o capital devolvido."],
+                    "hints": [
+                      "Um pagamento junta capital devolvido e rendimento. Se você sabe o rendimento, como acha o capital?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -7061,7 +7067,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Um pagamento de R$ 120 reúne capital devolvido e renda. Aqui R$ 20 são rendimento.",
-                    "hints": ["De cada R$ 120, retire R$ 20 para encontrar o capital devolvido."],
+                    "hints": [
+                      "Um pagamento junta capital devolvido e rendimento. Se você sabe o rendimento, como acha o capital?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -7234,10 +7242,10 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+              "Assista à parte de vídeo “Emprestar ao governo” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em quatro quadros, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -7471,7 +7479,7 @@
               "Assista à parte de vídeo “Quem recebe o empréstimo?” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em quatro quadros, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -7699,7 +7707,7 @@
               "Assista à parte de vídeo “Quem recebe o empréstimo?” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em quatro quadros, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -7933,7 +7941,7 @@
               "Assista à parte de vídeo “Proteção tem cobertura e limite” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em quatro quadros, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -8027,7 +8035,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Duas marcas do mesmo grupo oferecem CDBs elegíveis do mesmo titular.",
-                    "hints": ["Marcas comerciais diferentes podem compartilhar um mesmo limite."],
+                    "hints": ["Agrupe os créditos pelo conglomerado. Depois leia cada frase."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -8162,10 +8170,10 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Bolsa, índices e diferentes fundos” do curso de educação financeira."
+              "Assista à parte de vídeo “A bolsa, o placar e os fundos” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em quatro quadros, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -8396,10 +8404,10 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Bolsa, índices e diferentes fundos” do curso de educação financeira."
+              "Assista à parte de vídeo “A bolsa, o placar e os fundos” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em quatro quadros, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -8489,7 +8497,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Um BDR representa um ativo do exterior. A ficha não informa qual ativo.",
-                    "hints": ["Investigue o ativo representado e também a moeda de referência."],
+                    "hints": ["Leia cada frase. O que a ficha informa e o que ainda falta saber?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -8624,10 +8632,10 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Emprestar e ser sócio são papéis diferentes” do curso de educação financeira."
+              "Assista à parte de vídeo “O resultado de uma ação” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em quatro quadros, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -8859,7 +8867,7 @@
               "Assista à parte de vídeo “Poupar é uma ação; poupança é um produto” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em quatro quadros, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -9091,7 +9099,7 @@
               "Assista à parte de vídeo “Proteção tem cobertura e limite” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em quatro quadros, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -9321,7 +9329,7 @@
               "Assista à parte de vídeo “Entradas, saídas e saldo” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em quatro quadros, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -9551,7 +9559,7 @@
               "Assista à parte de vídeo “Quando os juros entram na base” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em quatro quadros, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -9645,7 +9653,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "R$ 1.000 rendem 1% ao mês por dois meses. Não há aportes nem custos.",
-                    "hints": ["Só depois do primeiro período os juros acumulados mudam a base."],
+                    "hints": ["Volte à tabela. Em que mês as duas curvas começam a se separar?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -9783,7 +9791,7 @@
               "Assista à parte de vídeo “O mesmo dinheiro compra a mesma coisa?” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em quatro quadros, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -10012,10 +10020,10 @@
             "solution": null,
             "estimatedMinutes": 5,
             "prerequisites": [
-              "Assista à parte de vídeo “Risco, retorno, prazo e liquidez” do curso de educação financeira."
+              "Assista à parte de vídeo “Três riscos, três perguntas” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em quatro quadros, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -10247,7 +10255,7 @@
               "Assista à parte de vídeo “Comparar o que realmente se compra” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em quatro quadros, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -10478,10 +10486,10 @@
             "solution": null,
             "estimatedMinutes": 5,
             "prerequisites": [
-              "Assista à parte de vídeo “Emprestar e ser sócio são papéis diferentes” do curso de educação financeira."
+              "Assista à parte de vídeo “O resultado de uma ação” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em quatro quadros, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],

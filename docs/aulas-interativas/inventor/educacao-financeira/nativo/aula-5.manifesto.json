@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: O valor inicial como referência\n\nDistinguir capital, juros e montante e calcular crescimento simples com taxa e prazo compatíveis.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a05-p01"
+      "plannedVideo": "Título: O valor inicial como referência\n\nDistinguir capital, juros e montante e explicar que, nos juros simples, os juros de cada mês são calculados sobre o capital do começo, com taxa e prazo na mesma unidade.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a05-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Quando os juros entram na base\n\nAcompanhar crescimento composto por períodos e explicar a mudança da base.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a05-p02"
+      "plannedVideo": "Título: Quando os juros entram na base\n\nComparar juros simples e compostos período a período e explicar que, nos compostos, os juros de antes entram na base do período seguinte.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a05-p02"
     },
     {
       "key": "faca-voce",
@@ -32,7 +32,7 @@
                 "kind": "faisca_game",
                 "prompt": "Registre os juros e o valor final separadamente.",
                 "hints": [
-                  "Calcule 1% de R$ 300, dobre e repita a parcela três vezes.",
+                  "Comece por 1% de R$ 300. Depois pense em quanto entra em cada um dos meses.",
                   "Observe a base da taxa e a unidade do prazo."
                 ],
                 "config": {
@@ -66,7 +66,7 @@
                   "inicio": [[2, 1, 0]],
                   "fim": 0,
                   "previsao": 0,
-                  "ajuste": "Revise o registro. Calcule 1% de R$ 300, dobre e repita a parcela três vezes.",
+                  "ajuste": "Revise o registro. Comece por 1% de R$ 300. Depois pense em quanto entra em cada um dos meses.",
                   "tente": "Teste a explicação. Observe a base da taxa e a unidade do prazo.",
                   "explanation": "Cada mês soma R$ 6 porque o capital de referência permanece R$ 300. Três meses geram R$ 18 de juros e montante de R$ 318."
                 }
@@ -81,7 +81,7 @@
                 "kind": "faisca_game",
                 "prompt": "Compare os dois caminhos.",
                 "hints": [
-                  "No segundo período, use R$ 200 em um caso e R$ 220 no outro.",
+                  "Em cada caminho, ache a base do segundo período antes de somar.",
                   "Subtraia os dois acréscimos do segundo período."
                 ],
                 "config": {
@@ -115,7 +115,7 @@
                   "inicio": [[2, 0, 1]],
                   "fim": 2,
                   "previsao": 1,
-                  "ajuste": "Revise o registro. No segundo período, use R$ 200 em um caso e R$ 220 no outro.",
+                  "ajuste": "Revise o registro. Em cada caminho, ache a base do segundo período antes de somar.",
                   "tente": "Teste a explicação. Subtraia os dois acréscimos do segundo período.",
                   "explanation": "Com juros simples, entram mais R$ 20. Com capitalização, 10% de R$ 220 são R$ 22. Os R$ 2 extras vêm dos juros já acumulados."
                 }
@@ -130,7 +130,7 @@
     {
       "key": "parte-1",
       "title": "O valor inicial como referência",
-      "objective": "Distinguir capital, juros e montante e calcular crescimento simples com taxa e prazo compatíveis.",
+      "objective": "Distinguir capital, juros e montante e explicar que, nos juros simples, os juros de cada mês são calculados sobre o capital do começo, com taxa e prazo na mesma unidade.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -144,7 +144,7 @@
     {
       "key": "parte-2",
       "title": "Quando os juros entram na base",
-      "objective": "Acompanhar crescimento composto por períodos e explicar a mudança da base.",
+      "objective": "Comparar juros simples e compostos período a período e explicar que, nos compostos, os juros de antes entram na base do período seguinte.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

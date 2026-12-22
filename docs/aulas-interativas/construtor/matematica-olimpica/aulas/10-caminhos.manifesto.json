@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-10-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 10-caminhos.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Some as entradas\n\nFala integral e direção visual no roteiro 10-caminhos.roteiro.md, Parte 1."
     },
     {
       "key": "video-10-ideia-1",
-      "plannedVideo": "Título: Quantos caminhos?\n\nFala integral e direção visual no roteiro 10-caminhos.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-10-ideia-2",
-      "plannedVideo": "Título: O caminho mais curto\n\nFala integral e direção visual no roteiro 10-caminhos.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-10-ideia-3",
-      "plannedVideo": "Título: Caminhos com regras\n\nFala integral e direção visual no roteiro 10-caminhos.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-10-ideia-4",
-      "plannedVideo": "Título: Labirintos e becos\n\nFala integral e direção visual no roteiro 10-caminhos.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-10-ideia-5",
-      "plannedVideo": "Título: Escolher o caminho\n\nFala integral e direção visual no roteiro 10-caminhos.roteiro.md, Parte 6."
+      "plannedVideo": "Título: As bordas têm um\n\nFala integral e direção visual no roteiro 10-caminhos.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: ponha 1 no ponto inicial e, em cada encontro, some as contagens das entradas.",
+              "rever": "No vídeo: em cada encontro, some as entradas: a de baixo e a da esquerda.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -84,7 +68,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: em cada encontro, some as contagens das entradas possíveis.",
+              "rever": "No vídeo: pela borda só existe um jeito de andar, sempre reto, por isso as bordas têm um.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -138,14 +122,14 @@
     },
     {
       "key": "video-10-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 10-caminhos.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Olho no engano: aqui não dá para multiplicar\n\nFala integral e direção visual no roteiro 10-caminhos.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar caminhos possíveis, curtos e permitidos, conferindo condições e resultado.",
+      "title": "Some as entradas",
+      "objective": "Contar os caminhos que só andam para a direita ou para cima pondo um nas bordas e somando, em cada encontro, as entradas de baixo e da esquerda.",
       "intent": "explanation",
       "blockKeys": ["video-10-ideia"],
       "workspaceKey": null,
@@ -158,8 +142,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Quantos caminhos?",
-      "objective": "Explicar e aplicar caminhos possíveis, curtos e permitidos, conferindo condições e resultado.",
+      "title": "As bordas têm um",
+      "objective": "Contar os caminhos que só andam para a direita ou para cima pondo um nas bordas e somando, em cada encontro, as entradas de baixo e da esquerda.",
       "intent": "explanation",
       "blockKeys": ["video-10-ideia-1"],
       "workspaceKey": null,
@@ -171,65 +155,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "O caminho mais curto",
-      "objective": "Explicar e aplicar caminhos possíveis, curtos e permitidos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-10-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-10-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Caminhos com regras",
-      "objective": "Explicar e aplicar caminhos possíveis, curtos e permitidos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-10-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-10-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Labirintos e becos",
-      "objective": "Explicar e aplicar caminhos possíveis, curtos e permitidos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-10-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-10-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Escolher o caminho",
-      "objective": "Explicar e aplicar caminhos possíveis, curtos e permitidos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-10-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-10-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar caminhos possíveis, curtos e permitidos, conferindo condições e resultado.",
+      "objective": "Contar os caminhos que só andam para a direita ou para cima pondo um nas bordas e somando, em cada encontro, as entradas de baixo e da esquerda.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -242,8 +170,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar caminhos possíveis, curtos e permitidos, conferindo condições e resultado.",
+      "title": "Olho no engano: aqui não dá para multiplicar",
+      "objective": "Contar os caminhos que só andam para a direita ou para cima pondo um nas bordas e somando, em cada encontro, as entradas de baixo e da esquerda.",
       "intent": "explanation",
       "blockKeys": ["video-10-conferir"],
       "workspaceKey": null,
@@ -255,5 +183,11 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": [
+    "verificacao",
+    "video-10-ideia-2",
+    "video-10-ideia-3",
+    "video-10-ideia-4",
+    "video-10-ideia-5"
+  ]
 }

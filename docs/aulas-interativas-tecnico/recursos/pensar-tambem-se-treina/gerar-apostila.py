@@ -123,7 +123,7 @@ texto(43,728,'Para escrever, baixe o PDF, abra em um leitor de formulários e sa
 pdf.showPage()
 
 paginas = [
- ('Uma cena, dois olhares','Bia trouxe o caderno e perguntou o que faltava. “Não presta atenção” é uma interpretação. Que descrição a Bia reconheceria?',
+ ('Uma cena, dois olhares','Debinha trouxe o caderno e perguntou o que faltava. “Não presta atenção” é uma interpretação. Que descrição a Debinha reconheceria?',
   'Escolha uma rotina. Observe uma ocasião que correu bem e outra que trouxe dificuldade. Peça à criança que mostre o que percebeu. Se só tiver uma cena, comece por ela.',
   ['O que a criança queria fazer?','O que vi ou ouvi, sem adivinhar o motivo?','O que estava diferente quando foi mais fácil?'],
   'Ao ouvir uma promessa de melhora','Pergunte o que mudou, com o que foi comparado e se o resultado foi conferido depois. Um registro de prática não mede inteligência.'),
@@ -143,11 +143,11 @@ paginas = [
   'Façam uma versão pequena. Peçam a alguém de confiança para jogar uma vez. Perguntem onde houve dúvida. Quem criou escolhe uma mudança. Joguem de novo.',
   ['O que precisa funcionar na primeira versão?','Qual foi a dúvida de quem jogou?','O que mudou no novo teste? Que ideia fica para depois?'],
   'Compartilhar é uma escolha','Mostrar só em casa já permite explicar e ouvir. Antes de publicar, combinem quem pode ver e confiram se o jogo expõe dados pessoais.'),
- ('O preço que cabe','O mesmo fone custa R$ 70 mais R$ 15 de frete ou R$ 80 com entrega grátis. Theo tem R$ 100 e quer guardar R$ 30 para um passeio.',
+ ('O preço que cabe','O mesmo fone custa R$ 70 mais R$ 15 de frete ou R$ 80 com entrega grátis. Dedé tem R$ 100 e quer guardar R$ 30 para um passeio.',
   'Façam as contas lado a lado. Sem dinheiro, usem seis fichas. Um adesivo custa duas fichas e uma bola custa cinco. Experimentem as escolhas em outra ordem.',
   ['Qual é o preço total de cada opção?','Quanto sobra? A segunda escolha ainda cabe?','Se surgir uma oferta, o que vamos fazer antes de decidir?'],
   'Confiram juntos depois de tentar','Os totais são R$ 85 e R$ 80. Nenhum cabe nos R$ 70 disponíveis. Os dois itens da loja de brincadeira custam 7 fichas. Uma possibilidade é esperar.'),
- ('A estratégia em outro lugar','Dividir um jogo em missões ajudou o Theo. Na pesquisa em grupo, ele também dividiu o trabalho. Dois colegas pesquisaram o mesmo planeta.',
+ ('A estratégia em outro lugar','Dividir um jogo em missões ajudou o Dedé. Na pesquisa em grupo, ele também dividiu o trabalho. Dois colegas pesquisaram o mesmo planeta.',
   'Escolham uma ideia que já ajudou. Experimentem em outra situação. Vejam o que precisa mudar. Depois de alguns dias, voltem à experiência para saber se ainda ajuda.',
   ['Como fizemos da primeira vez?','Onde mais tentamos? Quem lembrou da ideia?','O que precisou mudar? O que aconteceu depois?'],
   'O detalhe que fez diferença','O grupo combinou um planeta por pessoa. Uma pista do adulto também vale. Anotem que ajuda foi usada para decidir se ela precisa continuar.')

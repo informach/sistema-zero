@@ -108,16 +108,15 @@ async function seatsOf(rig: MultiplayerRig, profileId: string) {
 dbTest('conhecer o convite não dá lugar: sem pedido aprovado, ninguém entra', async () => {
   const { rig, rooms, invitations, host, room } = await setup()
   const { invitation } = await invitations.issue(host, room.roomId)
-  // Um adulto de outra conta com o código: não pede (outra família é a 5.3b) e não ocupa lugar.
+  // Um adulto de outra conta com o código: não pede (5.3b: só a criança de outra família pede) e
+  // não ocupa lugar.
   const stranger: MultiplayerActor = {
     subjectId: randomUUID(),
     accountId: randomUUID(),
     role: 'customer',
     delegatedSession: false,
   }
-  expect(await refusalCode(invitations.request(stranger, invitation.code))).toBe(
-    'PARENT_PERMISSION_REQUIRED',
-  )
+  expect(await refusalCode(invitations.request(stranger, invitation.code))).toBe('SPACE_FORBIDDEN')
   expect(
     await refusalCode(
       rooms.reserveSeat(stranger, { roomId: room.roomId, generation: room.generation }),

@@ -1,0 +1,259 @@
+"""Confere a FONTE dos vídeos do Inventor contra o jogo do Faça você, sem gerar nem escrever nada.
+
+    python docs/aulas-interativas/matematica-olimpica/producao/inventor_video/checar.py             (todas as aulas)
+    python docs/aulas-interativas/matematica-olimpica/producao/inventor_video/checar.py 9-12        (só essas aulas)
+    python docs/aulas-interativas/matematica-olimpica/producao/inventor_video/checar.py --sem-core  (o rever da fonte
+        ainda não foi copiado para o core: confere o da fonte e não compara com o do jogo)
+
+Roda antes do `gerar_conteudo.py --faixa inventor`; o `conferir.py` da pasta `producao-flat2d/` confere depois
+os arquivos gerados. Aqui:
+1. cada aula tem objetivo e 3 clipes (aulas 1 a 18) ou 2 (aulas 19 a 32); o último segmento é o convite certo
+   (“Agora clique em Próxima parte.”, “Para descobrir, clique em Próxima parte.” no clipe que vem antes do jogo,
+   “Quando terminar, clique em Concluir aula.” no clipe do engano, que fecha a aula);
+2. a âncora de cada linha está no trecho, há no mínimo duas pausas por clipe e a última linha é uma pausa;
+3. elenco, figurino, cenário, poses, expressões, planos, mecanismos e transições existem no vocabulário e no
+   acervo (`FIGURINOS`, `CENARIOS`); todo clipe tem e cita o Dedé ou a Debinha (versão Inventor);
+4. a fala não tem algarismos (número se escreve por extenso, para a voz), travessão, “criança”, “aperte”,
+   “pause o vídeo”, “vamos investigar” nem o Zappy;
+5. nenhum clipe diz a resposta do Faça você (os números da tabela RESPOSTAS, de 11 para cima, por extenso),
+   a não ser um dado do próprio caso do momento 1;
+6. o clipe que vem antes do jogo compara duas estratégias (um plano `comparacao`), mostra o plano do momento 1
+   com as mesmas palavras do jogo (entre aspas) e termina no palco do jogo;
+7. o `rever` de cada momento (na fonte, `rever=(…, …)`, e no core) começa com “No vídeo: ”, cada frase dele é
+   dita nos vídeos que vêm ANTES do jogo e ele não traz a resposta; sem `--sem-core`, o do core é o da fonte.
+"""
+import json
+import re
+import subprocess
+import sys
+import unicodedata
+from pathlib import Path
+
+AQUI = Path(__file__).resolve().parent
+ROOT = AQUI.parents[4]
+sys.path.insert(0, str(AQUI.parent))
+from inventor_video import CENARIOS, FIGURINOS, H, INVENTOR_VIDEO, chaves, montar  # noqa: E402
+
+POSES = ['repouso', 'apontar-e', 'apontar-d', 'apresentar', 'palma', 'maos-ao-alto', 'escuta', 'pensar', 'contar-dedos', 'surpresa', 'comemorar', 'sentado', 'agachado', 'olhos-fechados']
+EXPRESSOES = ['neutra', 'curiosa', 'duvida', 'descoberta', 'atencao', 'satisfeita']
+PLANOS = ['conjunto', 'medio', 'proximo', 'detalhe', 'comparacao', 'superior']
+MECANISMOS = ['aparecer', 'contorno', 'contar', 'mover', 'copiar', 'separar-juntar', 'comparar', 'barra', 'trajeto', 'troca-estado', 'lugar-vazio', 'analogia', 'nenhum']
+TRANSICOES = [None, 'corte', 'fusao', 'deslocamento', 'iris']
+QUEM = {'h': 'helena', 'd': 'dede-inventor', 'b': 'debinha-inventor'}
+# Teto de um clipe, pela fala (2,4 palavras por segundo) e com as pausas.
+MAXIMO_S = 95
+
+# As respostas de cada momento do Faça você (momento 1, momento 2), lidas do catálogo AULAS_INVENTOR: o
+# resultado e os valores do registro que a pessoa completa. Os de 11 para cima não podem ser ditos nos vídeos
+# (por extenso); nenhum pode aparecer em algarismos no Rever.
+RESPOSTAS = {
+    1: ([840], [870]), 2: ([9, 3, 6], [3, 1, 2]), 3: ([160, 960, 240, 720], [180, 780, 195, 585]), 4: ([24000, 240], [3000, 30]),
+    5: ([5, 1], [7, 2]), 6: ([15, 21], [12, 25]), 7: ([36], [48]), 8: ([5, 2], [4]),
+    9: ([17, 1], [19, 0]), 10: ([20, 28, 144, 256, 400], [40, 56]), 11: ([3, 540], [4, 720]), 12: ([56, 9, 47], [60, 52]),
+    13: ([60, 20], [96, 32]), 14: ([20, 19], [15, 14]), 15: ([10, 11], [15, 16]), 16: ([21, 42], [14, 56]),
+    17: ([], []), 18: ([], [12, 13]), 19: ([8, 4], [11, 4, 19]), 20: ([8], [9, 15]),
+    21: ([6, 5], [9, 5]), 22: ([20, 12, 38], [12, 7, 28]), 23: ([3625], [4535]), 24: ([688], [351]),
+    25: ([205, 7], [122, 6]), 26: ([6, 1080], [10, 1800]), 27: ([45, 15], [54, 18]), 28: ([6, 12], [11, 8]),
+    29: ([5, 25, 6], [6, 36, 7]), 30: ([8000, 650], [9000, 625]), 31: ([30, 120], [15, 105]), 32: ([16], [18]),
+}
+
+UNIDADES = ['zero', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez', 'onze', 'doze', 'treze',
+            'catorze', 'quinze', 'dezesseis', 'dezessete', 'dezoito', 'dezenove']
+DEZENAS = ['', '', 'vinte', 'trinta', 'quarenta', 'cinquenta', 'sessenta', 'setenta', 'oitenta', 'noventa']
+CENTENAS = ['', 'cento', 'duzentos', 'trezentos', 'quatrocentos', 'quinhentos', 'seiscentos', 'setecentos', 'oitocentos', 'novecentos']
+
+
+def extenso(n):
+    if n < 20:
+        return UNIDADES[n]
+    if n < 100:
+        return DEZENAS[n // 10] + ('' if n % 10 == 0 else ' e ' + UNIDADES[n % 10])
+    if n == 100:
+        return 'cem'
+    if n < 1000:
+        return CENTENAS[n // 100] + ('' if n % 100 == 0 else ' e ' + extenso(n % 100))
+    milhar, resto = divmod(n, 1000)
+    base = 'mil' if milhar == 1 else extenso(milhar) + ' mil'
+    if resto == 0:
+        return base
+    return base + (' e ' if resto < 100 or resto % 100 == 0 else ' ') + extenso(resto)
+
+
+def formas(n):
+    """As maneiras de dizer n: masculino, feminino e “quatorze”."""
+    m = extenso(n)
+    f = re.sub(r'\bum\b', 'uma', re.sub(r'\bdois\b', 'duas', re.sub(r'entos\b', 'entas', m)))
+    return {m, f, m.replace('catorze', 'quatorze'), f.replace('catorze', 'quatorze')}
+
+
+def diz_o_numero(texto, n):
+    """O número n aparece dito por inteiro (não como pedaço de um número maior)."""
+    t = texto.lower()
+    for forma in formas(n):
+        for m in re.finditer(rf'(?<![\wà-ú]){re.escape(forma)}(?![\wà-ú])', t):
+            antes, depois = t[:m.start()], t[m.end():]
+            if re.search(r'(?:cento|centos|centas|mil|vinte|trinta|quarenta|cinquenta|sessenta|setenta|oitenta|noventa)\s+e\s+$', antes):
+                continue
+            if re.match(r'\s+(?:mil\b|e\s+(?:um|uma|dois|duas|três|quatro|cinco|seis|sete|oito|nove)\b)', depois):
+                continue
+            if re.search(r'\bmil\s+$', antes):
+                continue
+            return True
+    return False
+
+
+def normal(texto):
+    return unicodedata.normalize('NFC', re.sub(r'\s+', ' ', re.sub(r'\[[^\]]*\]', ' ', texto))).strip().lower()
+
+
+def catalogo():
+    codigo = ("import { AULAS_INVENTOR } from './packages/core/src/activity-games/aulas-inventor';"
+              "console.log(JSON.stringify(AULAS_INVENTOR))")
+    saida = subprocess.run(['bun', '-e', codigo], cwd=ROOT, capture_output=True, text=True, encoding='utf-8', check=True)
+    return {int(k): v for k, v in json.loads(saida.stdout).items()}
+
+
+def convite_esperado(numero, indice, total):
+    if indice == total - 1:
+        return 'Quando terminar, clique em Concluir aula.' if numero <= 18 else 'Para descobrir, clique em Próxima parte.'
+    if indice == 1:
+        return 'Para descobrir, clique em Próxima parte.'
+    return 'Agora clique em Próxima parte.'
+
+
+def frases_do_rever(rever):
+    return [normal(f).rstrip('.') for f in re.split(r'(?<=[.?!])\s+', rever[len('No vídeo: '):]) if f.strip()]
+
+
+def conferir(aulas, jogo, com_core=True):
+    erros = []
+    resumo = []
+    for n in aulas:
+        v = INVENTOR_VIDEO.get(n)
+        if not v:
+            erros.append(f'aula {n}: falta na fonte')
+            continue
+        if not v.get('objetivo'):
+            erros.append(f'aula {n}: sem objetivo')
+        clipes = v['clipes']
+        if len(clipes) != len(chaves(n)):
+            erros.append(f'aula {n}: {len(clipes)} clipes, esperava {len(chaves(n))}')
+        m1, m2 = jogo[n]
+        dados_m1 = {int(x) for x in re.findall(r'\d+', m1['prompt'])}
+        respostas = [x for par in RESPOSTAS[n] for x in par]
+        antes_do_jogo = ''
+        for i, c in enumerate(clipes):
+            nome = f'aula {n}, clipe {i + 1} ({c["titulo"]})'
+            try:
+                fala, linhas = montar(c)
+            except ValueError as e:
+                erros.append(f'{nome}: {e}')
+                continue
+            texto = normal(fala)
+            if i < 2:
+                antes_do_jogo += ' ' + texto
+            resumo.append((n, i + 1, len(texto.split()), sum(l['pausaS'] or 0 for l in linhas)))
+            segundos = round(len(texto.split()) / 2.4) + sum(l['pausaS'] or 0 for l in linhas)
+            if segundos > MAXIMO_S:
+                erros.append(f'{nome}: {segundos} s estimados; o máximo por clipe é {MAXIMO_S} s (uma ideia por clipe)')
+            # 1. convite
+            ultimo = c['segmentos'][-1]
+            esperado = convite_esperado(n, i, len(clipes))
+            if ultimo['linha'] is not None or ultimo['texto'] != esperado:
+                erros.append(f'{nome}: o último segmento precisa ser X(..., "{esperado}")')
+            # 2. pausas
+            pausas = [l for l in linhas if l['pausaS']]
+            if len(pausas) < 2:
+                erros.append(f'{nome}: {len(pausas)} pausa(s); o mínimo é 2')
+            if linhas and not linhas[-1]['pausaS']:
+                erros.append(f'{nome}: a última linha não é uma pausa de participação')
+            # 3. elenco e vocabulário
+            if not {'dede-inventor', 'debinha-inventor'} & set(c['elenco']):
+                erros.append(f'{nome}: sem Dedé nem Debinha no elenco')
+            if not re.search(r'\b(Dedé|Debinha)\b', fala):
+                erros.append(f'{nome}: a fala não cita o Dedé nem a Debinha')
+            if c['elenco'][0] != H:
+                erros.append(f'{nome}: a Helena conduz (primeira do elenco)')
+            for quem in c['elenco']:
+                if quem not in QUEM.values():
+                    erros.append(f'{nome}: {quem} fora do elenco do Inventor')
+            for quem in c['elenco'][1:]:
+                if quem not in c['figurino']:
+                    erros.append(f'{nome}: {quem} sem figurino')
+            for fig in c['figurino'].values():
+                if fig not in FIGURINOS:
+                    erros.append(f'{nome}: figurino {fig} sem descrição em FIGURINOS')
+            if c['cenario'] not in CENARIOS:
+                erros.append(f'{nome}: cenário {c["cenario"]} sem descrição em CENARIOS')
+            for l in linhas:
+                if l['plano'] not in PLANOS or l['transicao'] not in TRANSICOES or l['mecanismo'] not in MECANISMOS:
+                    erros.append(f'{nome}: plano, transição ou mecanismo fora do vocabulário em “{l["ancora"]}”')
+                for parte in l['atuacao'].split():
+                    quem, _, resto = parte.partition(':')
+                    pose, _, expr = resto.partition('/')
+                    if quem not in QUEM or QUEM[quem] not in c['elenco']:
+                        erros.append(f'{nome}: {parte} atua sem estar no elenco')
+                    if pose not in POSES or (expr and expr not in EXPRESSOES):
+                        erros.append(f'{nome}: pose ou expressão fora do vocabulário ({parte})')
+            # 4. linguagem
+            sem = re.sub(r'\[[^\]]*\]', ' ', fala)
+            if re.search(r'\d', sem):
+                erros.append(f'{nome}: algarismo na fala (escreva o número por extenso): {re.findall(r"[^.?!]*\d[^.?!]*", sem)[:1]}')
+            for padrao, motivo in ((r'[\u2014\u2013\u2015]', 'travessão'), (r'\bcrianças?\b', 'chama quem assiste de criança'),
+                                   (r'\baperte\b', '"aperte"'), (r'\bpause o vídeo\b', '"pause o vídeo"'), (r'Zappy', 'o Zappy'),
+                                   (r'\bvamos investigar\b', '"vamos investigar"')):
+                if re.search(padrao, sem, re.I):
+                    erros.append(f'{nome}: {motivo}')
+            # 5. respostas do jogo
+            for x in respostas:
+                if x >= 11 and x not in dados_m1 and diz_o_numero(texto, x):
+                    erros.append(f'{nome}: diz a resposta do Faça você ({extenso(x)})')
+            # 6. comparação, plano e palco no clipe antes do jogo
+            if i == 1:
+                if not any(l['plano'] == 'comparacao' for l in linhas):
+                    erros.append(f'{nome}: sem plano de comparação (duas estratégias, o mesmo estado inicial)')
+                imagens = ' '.join(l['imagem'] for l in linhas)
+                for passo in m1['config'].get('plano', []):
+                    if f'“{passo}”' not in imagens:
+                        erros.append(f'{nome}: o cartão do plano não mostra “{passo}” (o passo do jogo)')
+                if not any(l['alvo'] == 'palco-do-jogo' and l['transicao'] == 'fusao' for l in linhas):
+                    erros.append(f'{nome}: não termina no palco do jogo (linha com alvo palco-do-jogo e fusão)')
+        # 7. rever
+        fonte = v.get('rever') or ()
+        if len(fonte) != 2:
+            erros.append(f'aula {n}: a fonte precisa de rever=(momento 1, momento 2)')
+            fonte = ('', '')
+        for k, (m, rever) in enumerate(zip((m1, m2), fonte), 1):
+            if com_core and m['rever'] != rever:
+                erros.append(f'aula {n}, momento {k}: o rever do core não é o da fonte (core: “{m["rever"]}”)')
+            if not rever.startswith('No vídeo: '):
+                erros.append(f'aula {n}, momento {k}: rever sem “No vídeo: ”')
+                continue
+            for frase in frases_do_rever(rever):
+                if frase not in antes_do_jogo:
+                    erros.append(f'aula {n}, momento {k}: o rever cita “{frase}”, que os vídeos antes do jogo não dizem')
+            for x in respostas:
+                if re.search(rf'(?<!\d){x}(?!\d)', rever) or (x >= 11 and x not in dados_m1 and diz_o_numero(rever, x)):
+                    erros.append(f'aula {n}, momento {k}: o rever traz uma resposta ({x})')
+    return erros, resumo
+
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    aulas = sorted(INVENTOR_VIDEO)
+    if args:
+        a, _, b = args[0].partition('-')
+        aulas = list(range(int(a), int(b or a) + 1))
+    erros, resumo = conferir(aulas, catalogo(), com_core='--sem-core' not in sys.argv)
+    palavras = sum(r[2] for r in resumo)
+    segundos = sum(round(r[2] / 2.4) + r[3] for r in resumo)
+    if erros:
+        print('\n'.join(erros))
+        print(f'{len(erros)} problema(s).')
+        sys.exit(1)
+    print(json.dumps(dict(aulas=len(aulas), clipes=len(resumo), palavras=palavras, segundosEstimados=segundos,
+                          maisLongoS=max(round(r[2] / 2.4) + r[3] for r in resumo)), ensure_ascii=False))
+
+
+if __name__ == '__main__':
+    main()

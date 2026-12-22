@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Conserto pontual\n\nConsultar uma coleção por posição e alterar um campo sem afetar os demais registros.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a05-p01"
+      "plannedVideo": "Título: A ficha certa\n\nConsultar uma coleção por posição e alterar um campo sem afetar os demais registros.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a05-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Estação de recarga\n\nConsultar uma coleção por posição e alterar um campo sem afetar os demais registros.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a05-p02"
+      "plannedVideo": "Título: A fonte de cura\n\nConsultar uma coleção por posição e alterar um campo sem afetar os demais registros.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a05-p02"
     },
     {
       "key": "faca-voce",
@@ -26,21 +26,21 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Posições de 1 a 3. Lua está na segunda.",
+              "rever": "Para mudar uma ficha, escolha a posição na lista e o campo, e confira as outras fichas depois, como na vida da Brisa no jogo da dupla.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Atualize a carga de Lua para 5. Preserve as outras fichas.",
                 "hints": [
                   "Observe o nome na posição escolhida.",
-                  "Compare o antes e o depois na coluna da bateria."
+                  "Compare o antes e o depois na coluna da carga."
                 ],
                 "config": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "ficha",
-                  "historia": "A coleção tem três veículos. Cada ficha guarda nome e carga. O segundo chegou à oficina. Vamos atualizar só a carga dessa ficha. Localizar a posição e escolher o campo são decisões diferentes. Confira também as fichas que deveriam ficar como estavam.",
-                  "titulo": "Conserto pontual",
-                  "quadro": "Posições de 1 a 3. Lua está na segunda.",
+                  "historia": "A dupla está criando um jogo, e cada personagem tem uma ficha com dois campos: vida e velocidade. As fichas ficam numa lista, cada uma na sua posição: na primeira, o Raio; na segunda, a Brisa; na terceira, o Tora. O Dedé quer dar 8 de vida à Brisa, e para isso toma duas decisões: qual posição da lista e qual campo da ficha. Aponte onde fica a vida da Brisa. Isso: segunda posição, campo vida. Só que, na pressa, ele mudou a coluna inteira, e todo mundo ficou com 8 de vida. O jogo perdeu a graça: o Raio, que era o mais fraco, virou tão forte quanto a Brisa. Mudar um item é uma coisa; mudar a lista toda é outra. Depois de mudar uma ficha, o que você conferiria para ter certeza de que só ela mudou? Guarde essa ideia, porque daqui a pouco é você quem vai cuidar das fichas de uma frota.",
+                  "titulo": "A ficha certa",
+                  "quadro": "Cada ficha da frota ocupa uma posição da lista e tem um campo de carga.",
                   "grupos": [
                     {
                       "nome": "Selecionar ficha",
@@ -65,20 +65,20 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Cargas iniciais de Sol, Lua e Íris • 1, 4 e 2.",
+              "rever": "Percorra a lista e faça a mesma pergunta em cada ficha. Somar guarda o valor que já havia, e até 3 inclui o próprio 3, como na fonte de cura do jogo da dupla.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Some 2 só às cargas de até 2 unidades.",
                 "hints": [
-                  "A última ficha está exatamente no limite.",
-                  "Acrescentar energia preserva o que já havia."
+                  "Leia a regra escolhida com cada carga, 1, 4 e 2. Quais entram?",
+                  "Recarregar acrescenta energia ou troca o que havia? Olhe a primeira ficha depois do teste."
                 ],
                 "config": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "vetor",
-                  "historia": "Em outra lista, a estação atende quem chega com até duas unidades. Percorra cada ficha e compare o campo carga. Quando a regra valer, acrescente duas unidades. Os demais seguem sem alteração. A repetição usa a mesma decisão em posições diferentes.",
-                  "titulo": "Estação de recarga",
+                  "historia": "Agora a dupla quer uma fonte de cura no jogo: cada personagem com vida até 3 ganha mais 4. A Debinha percorre a lista e, em cada posição, faz a mesma pergunta: a vida está em até 3? Se estiver, soma 4; se não estiver, deixa como está. É a mesma decisão, repetida ficha por ficha. Repare que é somar, e não trocar. O Raio tinha 2 e fica com 6, porque o que ele já tinha continua contando. A Brisa, com 8, passa direto, sem mudar. E o Tora, que tinha exatamente 3: com quanto ele fica? Diga em voz alta. Fica com 7, porque até 3 inclui o próprio 3. Agora imagine que alguém troque a pergunta para vida menor que 3. Quem ficaria sem cura sem merecer, e por quê? Agora é a sua vez: atualize a ficha certa da frota e, depois, recarregue só os veículos que precisam de energia.",
+                  "titulo": "A fonte de cura",
                   "quadro": "Cargas iniciais de Sol, Lua e Íris • 1, 4 e 2.",
                   "grupos": [
                     {
@@ -113,7 +113,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Conserto pontual",
+      "title": "A ficha certa",
       "objective": "Consultar uma coleção por posição e alterar um campo sem afetar os demais registros.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
@@ -127,7 +127,7 @@
     },
     {
       "key": "parte-2",
-      "title": "Estação de recarga",
+      "title": "A fonte de cura",
       "objective": "Consultar uma coleção por posição e alterar um campo sem afetar os demais registros.",
       "intent": "explanation",
       "blockKeys": ["video-2"],

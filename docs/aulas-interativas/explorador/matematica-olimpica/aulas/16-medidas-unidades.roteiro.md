@@ -1,12 +1,14 @@
 # Aula 16 · Comprimento, massa e capacidade: a unidade importa
 
-**Objetivo observável:** Aplicar e justificar a relação apresentada no complemento.
+**Objetivo observável:** Trocar quilos por gramas antes de comparar e completar o que falta até o limite.
 
 **Pré-requisitos e apoio:** Conferir o domínio dos fundamentos indicados no mapa do curso. Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-16.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; toda criança ilustrada é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
+
+**Pausas:** cada `[short pause]` depois de uma pergunta ou de um pedido de gesto é a vez da criança. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -14,46 +16,45 @@
 
 **Modelo:** Objeto ou desenho primeiro; explicar cada marca antes do símbolo. Mostrar uma resolução e perguntar o que cada passo representa.
 
-**Participacao:** Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.
+**Participação:** Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.
 
 **Retirada:** Mudar um dado ou uma condição e convidar a escolher o próximo passo. Retirar pistas matemáticas gradualmente, mantendo apoio de acesso.
 
-**Evidencia:** Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática.
+**Evidência:** Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · Comprimento, massa e capacidade: a unidade importa
+## Parte 1 · Um quilo são mil gramas
 
 **Clipe:** `video-16-ideia`
 
-**Na tela:** No "Estas duas fitas começam no mesmo lugar", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "Na feira, o Dedé quer saber qual pacote pesa mais: o de feijão, que tem um quilo, ou o de arroz, que tem oitocentos gramas.", banca da feira; Dedé segura um pacote em cada mão, com etiquetas grandes: 1 kg e 800 g. Helena à esquerda. No "Qual pacote pesa mais?", pausa de 3 s: nada se mexe. No "Oitocentos parece muito mais que um.", as etiquetas lado a lado; o kg e o g ganham contorno. No "Um quilo são mil gramas.", a etiqueta de 1 kg vira 1000 g. No "Agora dá para comparar: mil gramas é mais que oitocentos.", os dois pacotes numa balança de ponteiro, um de cada vez, na mesma escala. No "É como um real e cem centavos: um número pequeno numa unidade grande pode valer muito.", desenho de 2 a 3 s: uma moeda de um real e cem moedinhas de um centavo, com um sinal de igual. No "Diga em voz alta: um quilo, mil gramas.", pausa de 3 s: volta à feira; os pacotes parados.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Estas duas fitas começam no mesmo lugar. Uma tem um metro, que corresponde a cem centímetros. A outra tem noventa centímetros. Qual passa mais longe? Primeiro compare usando a mesma unidade. Na balança, um quilograma corresponde a mil gramas. Dois pacotes de quinhentos gramas juntos têm um quilograma. Não escolha só pelo número maior: confira o que foi usado para medir. Para saber quanto cabe, use um copo sempre do mesmo tamanho. Um recipiente mais alto nem sempre guarda mais. Vamos fazer uma previsão e conferir.
+[upbeat, welcoming voice] Na feira, o Dedé quer saber qual pacote pesa mais: o de feijão, que tem um quilo, ou o de arroz, que tem oitocentos gramas. [curious] Qual pacote pesa mais? [short pause] [thoughtful] Oitocentos parece muito mais que um. Mas quilo e grama são unidades diferentes. [engaging, energetic, conversational voice] Um quilo são mil gramas. [pleased, lively voice] Agora dá para comparar: mil gramas é mais que oitocentos. O feijão pesa mais. [engaging, energetic, conversational voice] É como um real e cem centavos: um número pequeno numa unidade grande pode valer muito. [upbeat, encouraging voice] Diga em voz alta: um quilo, mil gramas. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Um exemplo para conferir
+## Parte 2 · Quanto ainda cabe
 
 **Clipe:** `video-16-aplicar`
 
-**Na tela:** No "Vamos completar uma parte juntos", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "A cestinha da bicicleta da Debinha aguenta um quilo, e ela já pôs seiscentos gramas de frutas.", Debinha ao lado da bicicleta parada, com frutas na cestinha. Helena à esquerda. No "Quantos gramas ainda cabem na cestinha?", pausa de 3 s: nada se mexe. No "Primeiro, a mesma unidade: um quilo são mil gramas.", a etiqueta da cestinha passa de 1 kg para 1000 g. No "Agora, do seiscentos até o mil, de cem em cem: setecentos, oitocentos, novecentos, mil.", uma barra de 1000 dividida em pedaços de 100; seis pedaços já cheios; os quatro que faltam acendem na contagem. No "Cabem mais quatrocentos gramas.", o 400 aparece sobre os quatro pedaços. No "Troque tudo para gramas e complete o que falta até o limite.", a barra parada. No "Agora é a sua vez.", fusão para o palco do jogo da aula 16: a caixa na balança, com a linha vermelha do limite. No "Primeiro: seis quilos são quantos gramas?", pausa de 3 s: nenhum peso entra na caixa.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Vamos completar uma parte juntos. Antes de ouvir a resposta, mostre o próximo passo. Identifique as condições e a pergunta antes de decidir. Uma caixa suporta 6 kg. Já contém 5650 g. Quantos gramas ainda pode receber? Pause para preparar sua ideia. Depois continue para conferir. O limite é 6000 g; subtraindo a massa presente, sobram 350 g. Compare esse passo com a sua escolha. Mostre o que ele representa. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] A cestinha da bicicleta da Debinha aguenta um quilo, e ela já pôs seiscentos gramas de frutas. [curious] Quantos gramas ainda cabem na cestinha? [short pause] [engaging, energetic, conversational voice] Primeiro, a mesma unidade: um quilo são mil gramas. [confident, clear, unhurried voice] Agora, do seiscentos até o mil, de cem em cem: setecentos, oitocentos, novecentos, mil. Quatro de cem. [pleased, lively voice] Cabem mais quatrocentos gramas. [engaging, energetic, conversational voice] Troque tudo para gramas e complete o que falta até o limite. [upbeat, encouraging voice] Agora é a sua vez. A caixa aguenta seis quilos e já tem cinco mil seiscentos e cinquenta gramas. [curious] Primeiro: seis quilos são quantos gramas? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Verificação formativa
+## Faça você
 
-Uma caixa suporta 6 kg. Já contém 5650 g. Quantos gramas ainda pode receber?
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois.
 
-**Referência para quem acompanha:** O limite é 6000 g; subtraindo a massa presente, sobram 350 g.
+1. **Como no vídeo:** A caixa aguenta 6 kg e já tem 5650 g. Primeiro: 6 kg são quantos gramas? Rever: “No vídeo: um quilo são mil gramas.”
+2. **Agora outro caso:** Agora a caixa aguenta 2 kg e já tem 1700 g. 2 kg são quantos gramas? Rever: “No vídeo: troque tudo para gramas e complete o que falta até o limite.”
 
-## Experiência ou aplicação breve
-
-Régua, balança e recipientes com unidade identificada; prever antes de medir.
+**Verificação da apostila:** Uma caixa suporta 6 kg. Já contém 5650 g. Quantos gramas ainda pode receber? Referência para quem acompanha: O limite é 6000 g; subtraindo a massa presente, sobram 350 g.
 
 **Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

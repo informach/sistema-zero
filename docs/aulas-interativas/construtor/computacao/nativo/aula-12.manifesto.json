@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Da caderneta à planilha\n\nExpressar uma mudança no trabalho causada pela tecnologia e reconhecer um limite ou cuidado.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a12-p01"
+      "plannedVideo": "Título: O caixa do mercado\n\nExpressar uma mudança no trabalho causada pela tecnologia e reconhecer um limite ou cuidado.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a12-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: A câmera noturna\n\nExpressar uma mudança no trabalho causada pela tecnologia e reconhecer um limite ou cuidado.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a12-p02"
+      "plannedVideo": "Título: O drone da brigada\n\nExpressar uma mudança no trabalho causada pela tecnologia e reconhecer um limite ou cuidado.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a12-p02"
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Uma soma rápida também pode repetir um dado lançado duas vezes.",
+              "rever": "Quando a tecnologia muda um trabalho, pense no que ela passou a fazer e no que ainda precisa de alguém olhando, como no caixa do mercado.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -38,8 +38,8 @@
                 "config": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "antes",
-                  "historia": "Antes da planilha, uma pesquisadora contava cada marca do caderno. Hoje a planilha soma registros para ela. A pessoa continua tendo uma tarefa importante. Conferir se cada observação entrou só uma vez. Monte uma reportagem comparando essas duas maneiras de trabalhar.",
-                  "titulo": "Da caderneta à planilha",
+                  "historia": "Quando a minha avó trabalhava no caixa do mercado, ela digitava e somava o preço de cada produto numa máquina. Hoje, o leitor lê o código de barras, e o computador soma sozinho, bem mais rápido. O trabalho mudou, mas a pessoa do caixa continua lá. Nas compras do lanche da expedição, a caixa de ovos passou certinho pelo leitor, só que um ovo estava quebrado. A máquina percebeu? Faça o joinha. Não percebeu: ela só lê o código e soma. Quem percebe é a pessoa. Numa mudança assim, vale pensar em duas coisas: o que a tecnologia passou a fazer e o que ainda precisa de alguém olhando. Diga em voz alta uma coisa que o caixa faz sozinho agora e uma que ainda é trabalho da pessoa. Guarde essa ideia, porque daqui a pouco é você quem vai contar como mudou o trabalho de quem conta as aves.",
+                  "titulo": "O caixa do mercado",
                   "quadro": "Ontem e hoje • Relato da equipe de campo",
                   "grupos": [
                     {
@@ -69,7 +69,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Uma tecnologia pode ajudar o trabalho e trazer novos cuidados.",
+              "rever": "Uma tecnologia pode ajudar o trabalho e trazer cuidados novos, como o drone da brigada. A sua opinião pode ter as duas coisas.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -81,8 +81,8 @@
                 "config": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "relato",
-                  "historia": "Câmeras automáticas ajudam a observar animais à noite. Elas registram movimentos sem uma pessoa sempre ao lado. Também podem fotografar alguém que passa pela trilha. Faça uma nota para a equipe. Escolha um benefício, um cuidado e um título que expresse sua opinião.",
-                  "titulo": "A câmera noturna",
+                  "historia": "Na reserva, a brigada de incêndio subia numa torre alta para procurar fumaça na mata. Agora eles têm um drone, um aviãozinho sem piloto que voa sobre as árvores e mostra tudo numa tela. Isso ajuda: o drone chega rápido em lugares difíceis, e ninguém corre risco lá em cima. Só que tecnologia nova traz cuidados novos. O drone filma tudo por onde passa, inclusive o quintal da casa que fica na beira da reserva. Diga uma vantagem do drone e um cuidado que a brigada precisa ter com as imagens. Dá para gostar de uma tecnologia e, mesmo assim, pedir um cuidado: a sua opinião pode ter as duas coisas. Se você fosse escrever uma notícia sobre o drone, que título daria? Agora é a sua vez: monte a reportagem sobre a contagem das aves e, depois, escreva a nota da equipe sobre a câmera noturna.",
+                  "titulo": "O drone da brigada",
                   "quadro": "Escolha um dos dois títulos e monte sua mensagem.",
                   "grupos": [
                     {
@@ -117,7 +117,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Da caderneta à planilha",
+      "title": "O caixa do mercado",
       "objective": "Expressar uma mudança no trabalho causada pela tecnologia e reconhecer um limite ou cuidado.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
@@ -131,7 +131,7 @@
     },
     {
       "key": "parte-2",
-      "title": "A câmera noturna",
+      "title": "O drone da brigada",
       "objective": "Expressar uma mudança no trabalho causada pela tecnologia e reconhecer um limite ou cuidado.",
       "intent": "explanation",
       "blockKeys": ["video-2"],

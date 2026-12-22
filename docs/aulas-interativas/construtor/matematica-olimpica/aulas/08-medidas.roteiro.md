@@ -1,12 +1,14 @@
 # Aula 8 · Área e perímetro são perguntas diferentes
 
-**Objetivo observável:** Explicar e aplicar área e perímetro são perguntas diferentes, conferindo condições e resultado.
+**Objetivo observável:** Contar a área de um retângulo por linhas iguais e achar a área que sobra tirando o pedaço que saiu, sem confundir área com a soma dos lados.
 
 **Pré-requisitos e apoio:** Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade. Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-08.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; toda criança ilustrada é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
+
+**Pausas:** cada `[short pause]` depois de uma pergunta ou de um pedido de gesto é a vez da criança. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -14,106 +16,57 @@
 
 **Modelo:** Conectar desenho, tabela e conta. Apresentar cada condição isolada e depois mostrar como elas atuam juntas.
 
-**Participacao:** Oferecer um registro parcial para completar e um plano curto consultável. Pedir que mostre como um dado aparece no modelo.
+**Participação:** Oferecer um registro parcial para completar e um plano curto consultável. Pedir que mostre como um dado aparece no modelo.
 
 **Retirada:** Apresentar outro problema com a mesma relação e retirar uma etapa do modelo. Conservar a consulta às convenções.
 
-**Evidencia:** Relacionar duas condições, conferir e explicar o que mudou no novo caso. Dificuldade de cálculo não é automaticamente dificuldade conceitual.
+**Evidência:** Relacionar duas condições, conferir e explicar o que mudou no novo caso. Dificuldade de cálculo não é automaticamente dificuldade conceitual.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · A ideia que organiza a solução
+## Parte 1 · A área conta quadradinhos
 
 **Clipe:** `video-8-ideia`
 
-**Na tela:** No "Perímetro mede o contorno; área mede a superfície coberta", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "A turma do Dedé vai cobrir o mural da sala com quadradinhos de papel colorido, sem deixar nenhum buraco.", sala de aula; Dedé de uniforme diante do mural vazio, com o contorno de uma grade de quatro linhas de seis. Helena à esquerda. No "Quantos quadradinhos de papel o Dedé precisa?", pausa de 3 s: nada se mexe. No "A área é isso: quantos quadradinhos cobrem a figura por dentro.", o mural em detalhe; a parte de dentro ganha um preenchimento leve. No "Conte uma linha: seis.", a primeira linha se enche de quadradinhos com o 6; depois cada linha se enche de uma vez, com 12, 18 e 24. No "Vinte e quatro quadradinhos: quatro linhas de seis, ou quatro vezes seis.", o 24 aparece grande ao lado do mural, com “4 linhas de 6” embaixo. No "É como uma caixa de ovos: você conta uma fileira e vê quantas fileiras ela tem.", desenho de 2 a 3 s: uma caixa de ovos de duas fileiras de seis; uma fileira acende e depois a outra. No "Com o dedo no ar, mostre uma linha do mural e depois conte quantas linhas iguais a ela existem.", pausa de 3 s: volta ao mural coberto; a primeira linha pulsa.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Perímetro mede o contorno; área mede a superfície coberta. Em um retângulo, somamos duas larguras e duas alturas para o perímetro. Para a área, contamos linhas de quadradinhos: largura vezes altura. Cortar e rearranjar peças sem perda conserva a área, mas pode alterar o contorno. Quando duas peças se encostam por um segmento, esse segmento deixa de pertencer ao contorno externo e foi contado duas vezes na soma dos perímetros. Para figuras irregulares, decomponha em regiões conhecidas ou complete um retângulo e retire as partes que sobram. Explicite as unidades: centímetro para comprimento e centímetro quadrado para área. Uma figura pode ter a mesma área e perímetro diferente de outra; construa um exemplo para conferir.
+[upbeat, welcoming voice] A turma do Dedé vai cobrir o mural da sala com quadradinhos de papel colorido, sem deixar nenhum buraco. [curious] O mural tem quatro linhas de seis quadradinhos. Quantos quadradinhos de papel o Dedé precisa? [short pause] [engaging, energetic, conversational voice] A área é isso: quantos quadradinhos cobrem a figura por dentro. E não precisa contar um por um. [confident, clear, unhurried voice] Conte uma linha: seis. Agora veja quantas linhas iguais existem e vá juntando: seis, doze, dezoito, vinte e quatro. [pleased, lively voice] Vinte e quatro quadradinhos: quatro linhas de seis, ou quatro vezes seis. [engaging, energetic, conversational voice] É como uma caixa de ovos: você conta uma fileira e vê quantas fileiras ela tem. [upbeat, encouraging voice] Com o dedo no ar, mostre uma linha do mural e depois conte quantas linhas iguais a ela existem. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Por dentro e pela borda
+## Parte 2 · Primeiro o todo, depois o pedaço
 
 **Clipe:** `video-8-ideia-1`
 
-**Na tela:** No "Vou mostrar como uma informação do enunciado aparece na representação", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Um retângulo tem 5 linhas e 3 colunas de quadradinhos unitários. Qual é a área? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque a superfície contada e explique a unidade quadrada.].
+**Na tela:** No "A Debinha e o Dedé vão pintar um muro do pátio, dividido em quadradinhos.", pátio da escola; o muro quadriculado em quatro linhas de 8, com uma janela de 2 por 2 no canto de cima; Debinha de avental de pintura e Dedé com uma lata de tinta. Helena à esquerda. No "Quantos quadradinhos eles vão pintar?", pausa de 3 s: nada se mexe. No "O Dedé contou linha por linha: as duas linhas da janela têm seis quadradinhos para pintar, e as outras duas têm oito.", as linhas acendem uma de cada vez, com 6, 6, 8 e 8 ao lado; o 28 aparece no fim. No "A Debinha fez de outro jeito: primeiro o muro todo, quatro linhas de oito, trinta e dois.", lado a lado: as linhas do Dedé e, do lado da Debinha, o muro inteiro com 32 e a janela saindo com 4; o 28 aparece. No "Os dois chegaram a vinte e oito.", Debinha e Dedé apontam para o 28 e sorriem. No "E repare: tirar diminui.", o 28 e o 32 lado a lado, o 28 menor. No "Agora é a sua vez.", fusão para o palco do jogo da aula 8; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Área toda”, “Tirar o pedaço”, “O que sobra”. No "O retângulo tem cinco linhas de sete quadradinhos, e um pedaço de três por dois vai sair do canto.", visual do jogo: o retângulo de 5 linhas de 7 com o pedaço de 3 por 2 marcado no canto de cima, ainda no lugar. No "Quantos quadradinhos tem o retângulo todo?", pausa de 3 s: nenhum número aparece.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Vou mostrar como uma informação do enunciado aparece na representação. Marque a superfície contada e explique a unidade quadrada. Um retângulo tem 5 linhas e 3 colunas de quadradinhos unitários. Qual é a área? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 5 vezes 3 é igual a 15 unidades quadradas. Confira a unidade e ligue cada passo à situação. Compare outro caso: Um retângulo mede 6 cm por 4 cm. Qual é sua área em cm ao quadrado? Pause para tentar. Ao continuar, confira: São 4 fileiras de 6 quadrados de 1 cm ao quadrado: 6 vezes 4 é igual a 24 cm ao quadrado.
+[upbeat, welcoming voice] A Debinha e o Dedé vão pintar um muro do pátio, dividido em quadradinhos. O muro tem quatro linhas de oito, mas no canto tem uma janela que ocupa dois por dois. [curious] Quantos quadradinhos eles vão pintar? [short pause] [engaging, energetic, conversational voice] O Dedé contou linha por linha: as duas linhas da janela têm seis quadradinhos para pintar, e as outras duas têm oito. Seis, mais seis, mais oito, mais oito: vinte e oito. A Debinha fez de outro jeito: primeiro o muro todo, quatro linhas de oito, trinta e dois. Depois tirou o pedaço da janela, quatro quadradinhos, e ficou com vinte e oito. [pleased, lively voice] Os dois chegaram a vinte e oito. Quando falta um pedaço, primeiro a área toda, depois tire o pedaço. [engaging, energetic, conversational voice] E repare: tirar diminui. O que sobra tem que ser menos do que o muro todo. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: a área toda, tirar o pedaço e ver o que sobra. [engaging, energetic, conversational voice] O retângulo tem cinco linhas de sete quadradinhos, e um pedaço de três por dois vai sair do canto. [curious] Quantos quadradinhos tem o retângulo todo? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Parte 3 · Tirar uma peça muda o quê?
+## Faça você
 
-**Clipe:** `video-8-ideia-2`
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta; o momento 1 traz um registro parcial para completar, e o momento 2 tem uma etapa de apoio a menos. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
-**Na tela:** No "Observe uma condição de cada vez", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Um retângulo tem lados 6 cm e 4 cm. Qual é o perímetro? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Acompanhe somente o contorno externo; observe bordas compartilhadas.].
+1. **Como no vídeo:** Quantos quadradinhos tem o retângulo todo, de 5 por 7? Complete o registro. Rever: “No vídeo: a área é isso: quantos quadradinhos cobrem a figura por dentro.”
+2. **Agora outro caso:** Agora 7 por 6, tirando um pedaço de 3 por 2. Tire o pedaço e diga quanto sobra. Rever: “No vídeo: quando falta um pedaço, primeiro a área toda, depois tire o pedaço.”
 
-**Fala para ElevenLabs:**
+**Verificação da apostila:** De um retângulo 7 por 6, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra? Referência para quem acompanha: Área total 42, menos 6: 36.
 
-```text
-[engaging, energetic, conversational voice] Observe uma condição de cada vez. Depois vamos usá-las juntas. Acompanhe somente o contorno externo; observe bordas compartilhadas. Um retângulo tem lados 6 cm e 4 cm. Qual é o perímetro? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 6 mais 4 mais 6 mais 4 é igual a 20 cm. Mostre onde as duas condições foram respeitadas. Compare outro caso: De uma placa 4 por 4 formada por quadrados unitários, retiramos um quadrado de canto. Qual é a área restante? Pause para tentar. Ao continuar, confira: A placa tinha 16 quadrados. Tirando um, restam 15 unidades de área.
-```
+**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
 
-## Parte 4 · Contorno e cobertura
-
-**Clipe:** `video-8-ideia-3`
-
-**Na tela:** No "Complete um registro parcial antes de conferir a resolução", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: De um retângulo 5 por 7, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque a superfície contada e explique a unidade quadrada.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Complete um registro parcial antes de conferir a resolução. Marque a superfície contada e explique a unidade quadrada. De um retângulo 5 por 7, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Área total 35, menos 6: 29. Compare o passo completado e explique a relação usada. Compare outro caso: Uma horta retangular mede 6 m por 4 m. Quantos metros de cerca contornam a horta? Pause para tentar. Ao continuar, confira: O perímetro soma os quatro lados: duas larguras e duas alturas.
-```
-
-## Parte 5 · Compor e recortar áreas
-
-**Clipe:** `video-8-ideia-4`
-
-**Na tela:** No "Neste caso, escolha uma representação", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Dois quadrados de lado 3 cm são unidos por um lado inteiro. Qual é o perímetro externo? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Acompanhe somente o contorno externo; observe bordas compartilhadas.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Neste caso, escolha uma representação. Faça uma previsão antes da conta. Acompanhe somente o contorno externo; observe bordas compartilhadas. Dois quadrados de lado 3 cm são unidos por um lado inteiro. Qual é o perímetro externo? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. A soma dos perímetros é 24; o lado compartilhado foi contado duas vezes: 24 menos 6 é igual a 18. Confira o resultado por outra leitura do modelo ou pela operação inversa. Compare outro caso: Uma horta retangular mede 9 m por 7 m. Quantos metros de cerca contornam a horta? Pause para tentar. Ao continuar, confira: O perímetro soma os quatro lados: duas larguras e duas alturas.
-```
-
-## Parte 6 · Medidas em representações
-
-**Clipe:** `video-8-ideia-5`
-
-**Na tela:** No "Resolva com uma etapa a menos de apoio", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: De um retângulo 7 por 5, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque a superfície contada e explique a unidade quadrada.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Resolva com uma etapa a menos de apoio. As convenções podem continuar visíveis. Marque a superfície contada e explique a unidade quadrada. De um retângulo 7 por 5, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Área total 35, menos 6: 29. Diga o que você precisou retomar e mostre como usaria a ideia em outro caso.
-```
-
-## Parte 7 · Uma escolha sua
+## Parte 3 · Olho no engano: somar os lados não dá a área
 
 **Clipe:** `video-8-conferir`
 
-**Na tela:** No "Somar os perímetros das peças incluindo bordas internas ou usar a fórmula da área quando se", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "Na horta da escola, o canteiro do Dedé é dividido em quadradinhos de um metro, e em cada quadradinho vai uma muda.", horta da escola; Dedé de chapéu de palha e luvas ao lado de um canteiro em grade de três linhas de 8. Helena à esquerda. No "O canteiro tem três linhas de oito quadradinhos.", um balão de pensamento sobre o Dedé com 3 + 8 = 11. No "Onze mudas dão para encher o canteiro?", pausa de 3 s: nada se mexe. No "Não dão.", um lado de 3 e um lado de 8 ganham contorno na borda; depois o contorno some e o dentro do canteiro ganha um preenchimento leve. No "São três linhas de oito: oito, dezesseis, vinte e quatro.", as linhas se enchem de mudas uma de cada vez, com 8, 16 e 24. No "Então, para a área, conte linhas iguais, e não some os lados.", o balão do Dedé some; ele faz cara de descoberta. No "Explique em voz alta, como se fosse para o Dedé, por que onze mudas não enchem o canteiro.", pausa de 3 s: a cena parada no canteiro cheio, com o 24.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Somar os perímetros das peças incluindo bordas internas ou usar a fórmula da área quando se pede o contorno. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] Na horta da escola, o canteiro do Dedé é dividido em quadradinhos de um metro, e em cada quadradinho vai uma muda. [thoughtful] O canteiro tem três linhas de oito quadradinhos. O Dedé somou três mais oito e disse: vou precisar de onze mudas. [curious] Onze mudas dão para encher o canteiro? [short pause] [reassuring, encouraging voice] Não dão. Três mais oito conta pedaços da borda do canteiro, e não os quadradinhos de dentro. A área pergunta quantos quadradinhos cabem por dentro. [confident, clear, unhurried voice] São três linhas de oito: oito, dezesseis, vinte e quatro. Ele vai precisar de vinte e quatro mudas. [engaging, energetic, conversational voice] Então, para a área, conte linhas iguais, e não some os lados. [upbeat, encouraging voice] Explique em voz alta, como se fosse para o Dedé, por que onze mudas não enchem o canteiro. [short pause] Quando terminar, clique em Concluir aula.
 ```
-
-## Verificação formativa
-
-De um retângulo 7 por 6, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra?
-
-**Referência para quem acompanha:** Área total 42, menos 6: 36.
-
-## Experiência ou aplicação breve
-
-Malha de recorte e recomposição: área e contorno destacados separadamente, com previsão antes da medição.
-
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

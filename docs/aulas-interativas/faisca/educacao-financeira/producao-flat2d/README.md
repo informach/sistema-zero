@@ -1,0 +1,140 @@
+# Educação financeira · Faísca · produção em flat 2D
+
+Doze clipes em seis aulas, animados no EdiSVG e montados no EdiAula, seguindo o contrato de [STORYBOARD-EDISVG.md](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). Duração estimada pela fala: 629 s no total, de 48 a 56 s por clipe, já com 3 a 8 s de pausas de participação em cada um.
+
+| Arquivo | Para que serve |
+| --- | --- |
+| [REVIEW.md](REVIEW.md) | Review pedagógico do curso e de cada aula, com o que foi corrigido na fonte |
+| [aula-01.storyboard.md](aula-01.storyboard.md) a [aula-06.storyboard.md](aula-06.storyboard.md) | Storyboard de cada aula, com os dois clipes, âncoras na fala, pausas e último quadro |
+| [cenas.json](cenas.json) | Contrato de cena dos 12 clipes, para montar no EdiSVG |
+| [conferir.py](conferir.py) | Conferência dos roteiros, do `cenas.json` e dos storyboards (só biblioteca padrão) |
+
+A fala manda e mora em [`roteiros/curso.json`](../roteiros/curso.json). O storyboard cita a fala exata e prende cada evento visual a uma frase dela; ele nunca reescreve a fala. Mudou a fala, rode o gerador da Faísca e o `conferir.py` (ver o fim deste arquivo).
+
+## Elenco e figurino
+
+A família vem do acervo canônico ([`art/aulas/flat-2d/prototipos.json`](../../../../../art/aulas/flat-2d/prototipos.json)): rosto, cabelo e óculos são a identidade; a roupa acompanha a idade, o sexo e a função, com a cor-assinatura de cada um. O figurino de cena é uma camada própria do rig, trocada sem redesenhar o personagem.
+
+| Personagem | ID | Figurino neste curso | Papel nas cenas |
+| --- | --- | --- | --- |
+| Helena | `helena` | Professora: figurino de professora do acervo, definido em `art/aulas/flat-2d` (chave `helena`). | Voz de todas as aulas. Entra no começo de cada clipe, sai quando a cena precisa da tela inteira e volta para a pergunta e o convite. Nas pausas fica em `escuta`, com a boca em repouso. |
+| Debinha criança | `debinha-crianca` | Vestido rosa de gola clara, legging, sapatilha rosa e óculos magenta, como no acervo. Na barraca de limonada, segura a jarra. | Protagonista das histórias: paga, escolhe, guarda, empresta, ganha o cartão. Sem voz própria. |
+| Dedé criança | `dede-crianca` | Camiseta azul-marinho com estrela, calça escura, tênis vermelho e óculos pretos, como no acervo. Figurinos de cena: meio avental amarelo-claro de vendedor na barraca de limonada (aula 6, a estrela da camiseta continua à vista) e bolsos da calça virados para fora quando está sem fichas (aula 5). | Brinca no quintal, pede emprestado, devolve, vende limonada, quer comprar o cartão. Sem voz própria. |
+| Figurantes | `figurante-pipoqueiro`, `figurantes-fila`, `figurantes-feira` | Adultos e crianças de fundo no mesmo traço, sem rosto detalhado: pipoqueiro de boné e avental, fila de clientes, feirante e cliente com sacola. Não são da família. | Só ambientam; nunca recebem destaque nem gesto que concorra com o conteúdo. |
+
+O Zappy não aparece nem fala nestes vídeos: ele orienta na página e no Faça você.
+
+### Poses e expressões
+
+| Pose ou expressão | Quem usa | No acervo |
+| --- | --- | --- |
+| `repouso`, `apresentar`, `apontar-d`, `apontar-e` | Helena, Debinha, Dedé | Existem as mãos de repouso, apresentar e apontar na vista frontal. Falta conferir o apontar com os dois braços. |
+| `escuta` | Helena, em todas as pausas | Falta desenhar. É a pose mais usada do curso (27 vezes). |
+| `pensar` | Helena, Debinha, Dedé | Falta desenhar (dedo no queixo, olhar para cima). |
+| `contar-dedos` | Helena (aulas 1 e 4) | Falta desenhar, com um a cinco dedos levantados. |
+| `surpresa` | Helena e Debinha (aulas 1, 2 e 3) | Falta desenhar. |
+| `comemorar` | Debinha e Dedé | Falta desenhar, em versão curta (punho para cima, meio pulo). |
+| `maos-ao-alto` | Dedé chamando para brincar (aula 2); Helena na variante de uma mão só, para "mão para cima é mais" (aula 2) | Falta desenhar, com a variante de uma mão. |
+| Segurar objeto | Debinha (carteira, celular, ficha, cartão, jarra), Dedé (ficha) | Falta a mão fechada segurando, com o objeto como peça separada. |
+| Aperto de mãos | Debinha e Dedé no combinado (aula 5) | Falta: duas poses `apresentar` com as mãos encaixadas. |
+| Três quartos | Debinha e Dedé frente a frente (aulas 5 e 6) | Falta a vista de três quartos das duas crianças; espelhar a frente não serve. |
+| Expressões `curiosa`, `duvida`, `descoberta`, `satisfeita` | Todos | Faltam os conjuntos de olhos, sobrancelhas, boca e inclinação. `neutra` existe. |
+
+## Cenários
+
+Nenhum dos cinco cenários do acervo (`art/aulas/flat-2d/ilustracoes.json`) serve a este curso; todos são novos. Para economizar, o curso usa duas peças modulares.
+
+| ID | Aulas | O que é | Construção |
+| --- | --- | --- | --- |
+| Balcão modular | 1, 2, 3, 5, 6 | Balcão de madeira com tampo, toldo trocável, prateleira e placa de preço que gira. No tampo, de três a seis lugares de ficha. | Base de `loja-brincadeira` (toldo listrado), `pracinha-barracas` (um toldo com sol e outro com lua), `barraca-suco`, `barraca-limonada` (toldo com limões) e das barracas de `feira-rua` e `feira-cartoes`. |
+| Mesa modular | 2, 3, 4 | Mesa de madeira vista de frente e de cima. | Base de `mesa-desenho` (folha e lápis), `mesa-trilha` (vista superior com a trilha de seis lugares) e `mesa-caixa` (caixa de guardar). |
+| `quintal` | 2 | Grama, muro baixo e uma árvore; espaço para Dedé esperar com a bola. | Novo. |
+| `calcada-pipoca` | 4 | Calçada com banco, as duas caixas sobre o banco e espaço para o carrinho entrar pela direita. | Novo. |
+| `praca-governo` | 5 | Praça com o prédio do governo (escadaria e colunas, sem bandeira, brasão nem texto), escola e rua ao fundo e o parquinho com o escorregador quebrado. | Novo. |
+| Céu com ciclo do dia | 5 | Céu que escurece e clareia, com o sol se pondo e nascendo. | Camada de fundo reaproveitável. |
+| `feira-rua` e `feira-cartoes` | 6 | Feira de rua com barracas de fruta e de pastel; a mesma feira com cartões com estrela nas barracas. | Balcão modular repetido, com figurantes. |
+
+## Objetos
+
+A ficha é a peça central: a mesma arte em todos os clipes e a mesma do Faça você (a moeda amarela com estrela de `FaiscaFinArt` "moeda", no member-shell), para a criança reconhecer o objeto quando passa do vídeo para a atividade. Tamanho fixo: cerca de 72 px no plano de conjunto e 120 px no detalhe, para as quantidades continuarem comparáveis.
+
+| ID | O que é | Estados | Aulas |
+| --- | --- | --- | --- |
+| `ficha` | Moeda de faz de conta, amarela com estrela | apagada, acesa (na contagem), em movimento | todas |
+| `carteira` | Carteira aberta com cinco encaixes | cheia, com duas, vazia | 1, 2 |
+| `balcao-lugares` | Lugares de ficha no tampo do balcão | vazio, cheio, pulsando | 1, 2 |
+| `lapis`, `lapis-quebrado` | Lápis grande e o mesmo lápis com a ponta quebrada | inteiro, quebrado | 1, 2, 3 |
+| `bola`, `picole`, `pipoca`, `copo-suco` | Coisas que se compram nas histórias | parado, na mão | 2 a 5 |
+| `celular-brincadeira`, `bolinha-azul` | Celular de brinquedo com tela de cinco bolinhas azuis | bolinha na tela, em trajeto, no balcão | 1 |
+| `maquininha` | Inserto de uma mão adulta encostando o celular na maquininha, sem marca, aplicativo ou número | parado | 1 |
+| `folha-casa` | Folha com a casa sem telhado e depois com telhado | sem telhado, com telhado | 2 |
+| `foto-moldura` | Moldura de foto que guarda a carteira da aula anterior | parada no canto | 2 |
+| `icone-mao-cima`, `icone-mao-baixo` | Ícones do gesto de resposta | parado | 2 |
+| `barraca-sol`, `barraca-lua`, `placa-preco`, `arco-par` | Barracas com símbolo no toldo, placa que gira e arco que liga um par de fichas | placa inteira, a meio giro | 3 |
+| `trilha-seis`, `lugar-vazio` | Trilha de seis lugares tracejados com a bola no fim | vazio, cheio, pulsando | 3 |
+| `caixa-guardar`, `trajeto-pontilhado` | Caixa de madeira com tampa e o caminho pontilhado que fica visível | aberta, fechada | 4, 5 |
+| `cadeado`, `calendario-sois` | Cadeado e faixa de calendário com um sol por dia | fechado, aberto; um a três sóis | 4, 5 |
+| `carrinho-pipoca` | Carrinho de pipoca empurrado pelo pipoqueiro | entrando, parado | 4 |
+| `predio-governo`, `parquinho`, `seta` | Prédio do governo, escorregador quebrado com cones e a seta do empréstimo | seta desenhada aos poucos | 5 |
+| `cartao-estrela`, `barraca-miniatura` | Cartão com estrela e a barraca em miniatura com uma fatia acesa | parado, em destaque | 6 |
+| `sol`, `nuvem-chuva`, `bifurcacao` | Os dois caminhos do valor do cartão, com seis e quatro fichas na mesma escala das cinco | parados, piscando juntos | 6 |
+| `laranjas`, `contorno-continuo`, `contorno-tracejado` | O que se vende e o lugar, com dois tipos de traço | contornado, sem contorno | 6 |
+| `interrogacao`, `seta-troca` | Ponto de interrogação desenhado e a seta curva de ida e volta da troca | parado, pulsando | 1, 2, 4, 6 |
+| `meme-celular-cartola`, `meme-bola-sem-traco`, `meme-laco-presente` | Memes vetoriais de 2 s, no traço da aula | só no instante da comparação | 1, 2, 5 |
+
+## Mecanismos do curso
+
+- **Contar:** cada ficha ou bolinha acende quando o número é falado, nunca antes.
+- **Mover e trajeto:** origem e chegada sempre à vista; a ficha nunca some no caminho nem se duplica.
+- **Lugar vazio pulsando:** os lugares do balcão na aula 1 e da trilha na aula 3 deixam a vez com a criança.
+- **Pares com arco:** na aula 3, um arco por par, um de cada vez; a ficha sem par fica sem arco.
+- **Comparar lado a lado:** sempre na mesma escala e com o mesmo estado inicial; só o lado em discussão se mexe.
+- **Copiar:** a foto da carteira da aula 2 fica no canto até o fim do clipe.
+- **Troca de estado:** placa a meio giro, tampa que abre e fecha, céu que escurece e clareia.
+- **Dois contornos:** na aula 6, traço contínuo para o que se vende e tracejado para o lugar; cor nunca é a única pista.
+
+## Regras de cena deste curso
+
+- Nenhum número escrito na cena: a quantidade aparece sempre em fichas, bolinhas, sóis ou lugares.
+- Nas pausas de participação a imagem para, Helena fica em `escuta` com a boca em repouso, não toca som e nada brilha antes do fim da pausa. O áudio gerado não garante esse silêncio: a edição insere o tempo marcado no storyboard.
+- O último quadro de cada clipe deixa a vez com a criança: uma pergunta, um lugar vazio ou uma escolha sem resposta. O vídeo nunca mostra a resposta do momento Agora outro caso.
+- Som só confirma uma mudança (o encaixe da ficha, o "tlim" da maquininha) e nunca indica certo ou errado.
+- Sem marca real, aplicativo, banco, cartão de crédito, logotipo, bandeira ou brasão.
+- A faixa de legenda (y de 922 a 1022) fica livre de conteúdo.
+- Helena e o conteúdo não disputam a tela: quando a cena precisa do quadro inteiro, ela sai e a voz continua.
+
+## Ligação com o Faça você
+
+O momento Como no vídeo refaz o gesto que o primeiro clipe modela; o momento Agora outro caso é a pergunta com que o segundo clipe termina, sem a resposta.
+
+| Aula | Clipe 1 modela | Clipe 2 deixa para a criança | Cena da atividade |
+| --- | --- | --- | --- |
+| 1 | Pagar o lápis com três das cinco fichas e contar as que ficaram | Quantas bolinhas ficaram na tela depois de pagar o picolé | `loja` e `celular` |
+| 2 | Escolher o lápis para terminar o desenho; a pergunta sobre o quintal fica aberta | Se, usando duas, sobra mais ou menos do que da outra vez | `desenho` e `sobrou` |
+| 3 | Comparar o mesmo lápis no Sol e na Lua por pares; a placa vira sem mostrar o preço novo | Quantos lugares ainda estão vazios na trilha | `precos` e `caminho` |
+| 4 | A caixa guarda e não cria fichas; a ficha nova veio da mão de Debinha | O que acontece com o cadeado depois dos três dias | `guardar` e `prazo` |
+| 5 | Emprestar não é dar; a pergunta sobre a volta da ficha fica aberta | Quem recebeu as fichas e quem combinou devolver | `devolver` e `governo` |
+| 6 | O valor do cartão pode subir ou descer; ninguém sabe o de amanhã | O que está à venda e qual é o lugar | `valor` e `feira` |
+
+Dois detalhes da tela da atividade ainda não acompanham o vídeo e ficam para a equipe do código, sem mudar os roteiros: o botão "Ver como" da cena `celular` diz "Veja uma marca." (o vídeo e a voz do Zappy dizem bolinha), e a meta da cena `caminho` não mostra a bola no fim da trilha.
+
+## Ordem de produção
+
+1. Ficha, carteira, balcão modular e as poses `escuta`, `pensar`, `contar-dedos` e segurar objeto: servem a todas as aulas.
+2. Aulas 1 e 2 (loja, celular, mesa, quintal), que validam o elenco infantil e a contagem.
+3. Aulas 3 e 4 (pracinha, trilha, caixa, calendário).
+4. Aulas 5 e 6 (praça do governo, céu, barraca de limonada, feira) e a vista de três quartos das crianças.
+5. Teste com três crianças da faixa, como pede a proposta, antes de fechar a gravação em lote.
+
+## Regenerar e conferir
+
+A fonte é `roteiros/curso.json` (fala em `script`, direção de voz em `voiceTags`, Na tela em `screenDirection`) e `roteiros/faca-voce.json`. Depois de editar, na raiz do repositório:
+
+```bash
+python docs/aulas-interativas/educacao-financeira/_producao/fontes-editoriais/faisca_derivados.py
+python docs/aulas-interativas/educacao-financeira/_producao/fontes-editoriais/faisca_pratica.py
+python docs/aulas-interativas/faisca/educacao-financeira/producao-flat2d/conferir.py
+bun test packages/core/tests/aulas-faisca-financas.test.ts
+```
+
+O primeiro comando refaz roteiros, falas, HTML dos roteiros, manifestos, apoio do adulto e conteúdo da apostila (com `--check`, só confere). O segundo refaz a prática e o lote de voz do Zappy. O HTML, o PDF e o Word da apostila saem no workflow `olitef-review`. Se a fala mudar, o storyboard e o `cenas.json` precisam acompanhar as âncoras: o `conferir.py` recusa âncora que não está na fala.

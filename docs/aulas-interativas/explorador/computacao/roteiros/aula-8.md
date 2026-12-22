@@ -4,25 +4,25 @@ Relacionar a entrada de uma ação à saída produzida pelo aparelho.
 
 EF03CO06
 
-## Uma letra luminosa
+## O botão do elevador
 
 computacao-explorador-a08-p01
 
-A placa do clube espera uma letra. Quando aperto uma tecla, envio um pedido. Isso é uma entrada. Quando a letra aparece, vejo a resposta. É uma saída. Precisamos ligar a entrada que manda uma letra e a saída que mostra a letra.
+[engaging, energetic, conversational voice] Para chegar à sala do clube, o Dedé pega o elevador. Ele aperta o botão do terceiro andar, e o botão acende, a porta fecha e o elevador sobe. [thoughtful] Repare no caminho: o aperto do dedo entra no elevador, e isso a gente chama de entrada. Depois o elevador responde: a luz acende, o número muda no painel e a porta abre lá em cima. A resposta é a saída. [curious] Toda máquina que conversa com a gente tem esse caminho: alguma coisa entra e alguma coisa sai. Faça com a mão: o dedo apertando é a entrada. [short pause] [interested, animated voice] Agora aponte, no painel, onde aparece a resposta do elevador. [short pause] [upbeat, encouraging voice] Guarde essa ideia, porque daqui a pouco é você quem vai ligar a entrada e a saída na placa do clube.
 
-**Na tela.** Seguir a letra com uma linha pontilhada do teclado ao aparelho. Manter o monitor desligado até conectar a saída.
+**Na tela.** No "o Dedé pega o elevador.", hall com o elevador de porta aberta; o Dedé entra. No "Ele aperta o botão do terceiro andar", painel com os botões 1, 2 e 3; o dedo do Dedé aperta o 3. No "a porta fecha e o elevador sobe.", o 3 acende com um anel; a porta fecha; o visor do andar muda de 1 para 2 e para 3. No "o aperto do dedo entra no elevador", uma linha pontilhada sai do botão e entra no elevador, com a seta para dentro. No "A resposta é a saída.", outra linha pontilhada sai do elevador e chega ao visor do andar e à porta abrindo, com a seta para fora. No "alguma coisa entra e alguma coisa sai.", diagrama simples: uma seta entrando numa caixa e outra saindo dela. No "o dedo apertando é a entrada.", Helena aperta um botão no ar e fica parada, e a cena espera. No "aponte, no painel, onde aparece a resposta do elevador.", o painel com o visor e os botões; nada acende, e a cena espera. No "Guarde essa ideia", Helena volta ao primeiro plano; ao fundo, a placa do clube, apagada. Plano a plano em [aula-8.storyboard.md](../producao-flat2d/aula-8.storyboard.md).
 
 **Faça você.** Envie a letra A para a placa.
 
 **Pistas.** Procure a tecla com a letra A. Em que parte a letra pode aparecer?
 
-## Toque para ouvir
+## Para os olhos e os ouvidos
 
 computacao-explorador-a08-p02
 
-A campainha tem outro caminho. Quero tocar um botão para ouvir um sino. Qual parte percebe meu toque? Para receber a resposta com os ouvidos, o que preciso ligar? Acompanhe o sinal do botão até o som.
+[curious] A resposta de uma máquina pode chegar de dois jeitos. Olha o micro-ondas da cozinha do clube: a Debinha aperta o botão para fazer pipoca, e isso é a entrada. [engaging, energetic, conversational voice] Lá dentro a luz acende e o relógio vai contando, e essa saída é para os olhos. Quando a pipoca fica pronta, ele apita, e essa saída é para os ouvidos. [thoughtful] Tem saída que a gente vê, como a luz e a tela, e saída que a gente escuta, como o apito e a música. [curious] Feche os olhos um instante: como você ia saber que a pipoca ficou pronta? [short pause] [interested, animated voice] Abra os olhos e aponte uma saída para os olhos no micro-ondas. [short pause] [upbeat, encouraging voice] Agora é a sua vez: mande uma letra para a placa do clube e, depois, faça a campainha tocar.
 
-**Na tela.** Animar o pulso entrando no aparelho. Na saída, oferecer som curto e ondas visuais equivalentes.
+**Na tela.** No "Olha o micro-ondas da cozinha do clube", cozinha com o micro-ondas na bancada; a Debinha segura um saquinho de pipoca. No "a Debinha aperta o botão", o dedo aperta o botão; uma linha pontilhada entra no micro-ondas. No "essa saída é para os olhos.", a luz de dentro acende e o visor conta 3, 2, 1; um ícone de olho aparece ao lado. No "essa saída é para os ouvidos.", ondas de som saem do micro-ondas; um ícone de ouvido aparece ao lado do de olho. No "Tem saída que a gente vê", duas colunas: o olho com uma lâmpada e uma tela; o ouvido com um apito e notas musicais. No "Feche os olhos um instante", a imagem escurece suavemente até sobrar só a silhueta do micro-ondas; nenhum som toca, e a cena espera. No "aponte uma saída para os olhos no micro-ondas.", o micro-ondas com a luz e o visor, sem destaque, e a cena espera. No "Agora é a sua vez", Helena volta ao primeiro plano; ao fundo, a placa do clube apagada e uma campainha. Plano a plano em [aula-8.storyboard.md](../producao-flat2d/aula-8.storyboard.md).
 
 **Faça você.** Envie o toque para a campainha.
 

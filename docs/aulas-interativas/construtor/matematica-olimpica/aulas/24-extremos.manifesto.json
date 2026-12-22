@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-24-ideia",
-      "plannedVideo": "Título: Como saber que não existe uma escolha melhor\n\nFala integral e direção visual no roteiro 24-extremos.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Olhar todas as escolhas\n\nFala integral e direção visual no roteiro 24-extremos.roteiro.md, Parte 1."
     },
     {
       "key": "video-24-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 24-extremos.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Quando a lista termina\n\nFala integral e direção visual no roteiro 24-extremos.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: com 12 quadradinhos, 1 × 12, 2 × 6 e 3 × 4. Contornos 26, 16 e 14.",
+              "rever": "No vídeo: só dá para dizer que é o menor depois de olhar todas as escolhas.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -80,7 +80,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: liste todos os pares de lados. Como todos foram vistos, 14 é o menor.",
+              "rever": "No vídeo: quando as fileiras passam do tamanho de cada fileira, os retângulos começam a se repetir virados.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -167,8 +167,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Como saber que não existe uma escolha melhor",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Olhar todas as escolhas",
+      "objective": "Listar todos os retângulos que dá para montar com uma quantidade de quadradinhos, medir o contorno de cada um e justificar qual é o menor.",
       "intent": "explanation",
       "blockKeys": ["video-24-ideia"],
       "workspaceKey": null,
@@ -181,8 +181,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Quando a lista termina",
+      "objective": "Listar todos os retângulos que dá para montar com uma quantidade de quadradinhos, medir o contorno de cada um e justificar qual é o menor.",
       "intent": "explanation",
       "blockKeys": ["video-24-aplicar"],
       "workspaceKey": null,
@@ -196,7 +196,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Listar todos os retângulos que dá para montar com uma quantidade de quadradinhos, medir o contorno de cada um e justificar qual é o menor.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

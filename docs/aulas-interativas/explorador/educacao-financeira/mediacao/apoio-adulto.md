@@ -8,49 +8,49 @@ Não presumir domínio de tabuada, divisão convencional, porcentagens gerais ou
 
 ## Para que existe dinheiro?
 
-Objetivo: Explicar como uma unidade de valor facilita trocas e reconhecer que o dinheiro disponível é limitado.
+Objetivo: Perceber que a troca direta pode travar, pagar com fichas e mostrar o que ficou na carteira.
 
 Vídeo: `olitef-explorador-fundamentos-a01-p01`.
 
-## Dinheiro, conta, Pix e instituições
+## Pix: o dinheiro muda de conta
 
-Objetivo: Distinguir saldo, meio de pagamento e instituição; relacionar serviços a seus responsáveis.
+Objetivo: Mostrar que o Pix tira dinheiro de uma conta e põe em outra, que o celular só leva a ordem e que o banco guarda o registro.
 
 Vídeo: `olitef-explorador-fundamentos-a01-p02`.
 
 ## O que importa nesta escolha?
 
-Objetivo: Comparar necessidades, desejos, contexto e influência da publicidade sem moralizar o consumo.
+Objetivo: Escolher entre o que protege agora e o que pode esperar, perceber a força de um anúncio e ver que a situação muda a prioridade.
 
 Vídeo: `olitef-explorador-fundamentos-a02-p01`.
 
-## Entradas, saídas e saldo
+## O que entrou e o que saiu
 
-Objetivo: Organizar receitas e despesas do mesmo período e calcular ou representar o saldo.
+Objetivo: Anotar o que entrou e o que saiu, juntar as saídas e reconhecer o que ficou como saldo.
 
 Vídeo: `olitef-explorador-fundamentos-a02-p02`.
 
-Apresente oito fichas grandes desenhadas e duas áreas marcadas por texto e imagem: saiu e ficou. Na história, três fichas são usadas. Convide a indicar quais saíram e quais ficaram; o adulto pode mover segundo a indicação. Ofereça outra rodada com duas fichas usadas.
+Use sete tampinhas e uma folha com duas colunas desenhadas, uma com seta entrando e outra com seta saindo. Conte que o picolé custou duas e a figurinha, mais três. A criança move cada gasto para a coluna do que saiu; o adulto pode mover segundo a indicação dela. Pergunte quantas saíram ao todo e quantas ficaram. Depois pergunte se dá para comprar um gibi de três.
 
-Devolutiva: Ficaram cinco na primeira rodada. Na segunda, com oito iniciais e duas usadas, ficaram seis. Se houver dúvida, pareie as fichas; não retire a decisão de quem aprende.
+Devolutiva: Saíram cinco e ficaram duas, então o gibi de três não cabe: falta uma. Para conferir, junte o que saiu com o que ficou; volta a dar sete. Se houver dúvida, conte de novo tocando cada tampinha. Não retire a decisão de quem aprende.
 
-Observar: Mostra que uma ficha usada não permanece disponível e repete a ideia em outra rodada.
+Observar: Junta duas saídas, reconhece o saldo e decide se uma compra cabe, numa situação diferente da do vídeo.
 
-## Comparar o que realmente se compra
+## O preço com tudo junto
 
-Objetivo: Comparar quantidades equivalentes, preço por unidade e custo completo.
+Objetivo: Comparar duas lojas pelo total, juntando a entrega ao preço, antes de escolher.
 
 Vídeo: `olitef-explorador-fundamentos-a03-p01`.
 
 ## Quanto falta e em quanto tempo?
 
-Objetivo: Relacionar valor inicial, objetivo, aporte e prazo sem confundir poupar e obter rendimento.
+Objetivo: Ver quanto falta para uma meta, guardar um pouco por semana e prever quando a meta chega.
 
 Vídeo: `olitef-explorador-fundamentos-a03-p02`.
 
-## Uma parte de qual total?
+## Metade de um grupo
 
-Objetivo: Reconhecer metade de um todo por grupos iguais e conhecer a correspondência com 50%.
+Objetivo: Repartir um grupo em duas partes iguais, reconhecer a metade e ler 50% numa etiqueta como metade.
 
 Vídeo: `olitef-explorador-fundamentos-a04-p01`.
 
@@ -60,129 +60,129 @@ Devolutiva: As duas partes da metade têm a mesma quantidade. O número muda qua
 
 Observar: Escolhe grupos iguais em dois totais; resposta oral ou por apontar é válida.
 
-## Desconto, aumento e nova base
+## O que a loja tirou do preço
 
-Objetivo: Distinguir desconto e preço final por duas quantidades visíveis.
+Objetivo: Separar o desconto do preço a pagar com fichas e prever o preço com outro desconto.
 
 Vídeo: `olitef-explorador-fundamentos-a04-p02`.
 
-## O valor inicial como referência
+## O juro de cada rodada
 
-Objetivo: Distinguir o valor inicial e os acréscimos constantes numa sequência preparada.
+Objetivo: Acompanhar um empréstimo com um juro fixo por rodada e separar o que foi emprestado do que foi acrescentado.
 
 Vídeo: `olitef-explorador-fundamentos-a05-p01`.
 
-## Quando os juros entram na base
+## A bola de neve dos juros
 
-Objetivo: Comparar duas tabelas prontas e reconhecer que o saldo atualizado pode virar a nova base.
+Objetivo: Comparar uma regra que soma sempre o mesmo com outra em que o que entra depende do que já se juntou, a ideia dos juros compostos.
 
 Vídeo: `olitef-explorador-fundamentos-a05-p02`.
 
-Use duas faixas com peças: A, 2→4→6, acrescentando sempre duas; B, 2→4→8, dobrando o grupo. Mostre um movimento por vez e compare o que entrou.
+Use duas faixas de papel com peças. Na de cima, acrescente sempre duas: 2, depois 4, depois 6. Na de baixo, junte um grupo igual ao que já está lá: 2, depois 4, depois 8. Mostre um movimento por vez e, antes de cada um, peça uma previsão de quantas peças vão entrar em cada faixa.
 
-Devolutiva: No primeiro movimento entram duas nos dois caminhos. No segundo, A recebe duas e B recebe quatro, pois a regra usa o novo grupo.
+Devolutiva: No primeiro movimento entram duas nas duas faixas. No segundo, a de cima recebe duas e a de baixo recebe quatro, porque a regra de baixo usa o grupo que já está lá, como a bola de neve.
 
-Observar: Aponta a mudança de base e compara um terceiro estado mostrado; se apenas copiou, retomar a transição.
+Observar: Aponta qual grupo serviu de base e prevê um terceiro movimento; se só copiou, retome a passagem de 4 para 8.
 
-## Uma parcela faz parte de um compromisso
+## Parcelas são um compromisso
 
-Objetivo: Comparar total, prazo e condições de crédito e distinguir juros de amortização.
+Objetivo: Juntar as parcelas, comparar o total com o preço à vista e reconhecer que parcelar é um compromisso com datas.
 
 Vídeo: `olitef-explorador-fundamentos-a06-p01`.
 
 ## O mesmo dinheiro compra a mesma coisa?
 
-Objetivo: Relacionar aumento geral de preços e poder de compra, distinguindo preço isolado e índice.
+Objetivo: Ver que, quando o preço sobe, o mesmo dinheiro compra menos e perceber que um preço sozinho não mostra a inflação.
 
 Vídeo: `olitef-explorador-fundamentos-a06-p02`.
 
-## A taxa de referência e o Copom
+## Quem decide a Selic?
 
-Objetivo: Reconhecer a Selic como referência de juros e distinguir de preços e produção.
+Objetivo: Reconhecer a Selic como um número de referência dos juros, decidido pelo Copom, e diferente do preço de cada produto.
 
 Vídeo: `olitef-explorador-fundamentos-a07-p01`.
 
-## Produção não conta toda a história
+## O que a Vila produziu
 
-Objetivo: Explicar o que o PIB mede e reconhecer limites de interpretações sobre bem-estar e distribuição.
+Objetivo: Separar o que foi produzido hoje do que já existia, conhecer o PIB como a soma do que se produz e perceber que ele não mostra como vive cada família.
 
 Vídeo: `olitef-explorador-fundamentos-a07-p02`.
 
-## Guardar, investir e ter um objetivo
+## De onde veio o aumento?
 
-Objetivo: Distinguir aportes, rendimento e risco e relacionar objetivo, prazo e recurso disponível.
+Objetivo: Mostrar que o dinheiro guardado só aumenta com depósito ou com rendimento e que o cofrinho não cria fichas.
 
 Vídeo: `olitef-explorador-fundamentos-a08-p01`.
 
-## Risco, retorno, prazo e liquidez
+## Dá para usar a tempo?
 
-Objetivo: Distinguir riscos de crédito, mercado e liquidez e comparar opções segundo uma finalidade.
+Objetivo: Escolher onde guardar pelo dia em que o dinheiro vai ser usado e conhecer a palavra liquidez.
 
 Vídeo: `olitef-explorador-fundamentos-a08-p02`.
 
-Mostre necessidade de usar o recurso amanhã. Cartão A permite retirada nas condições necessárias; B só depois de 90 dias. Pergunte qual atende ao prazo. Depois troque a necessidade para 120 dias e discuta o que ainda precisa ser verificado.
+Desenhe duas caixas com fichas e uma faixa de calendário com hoje e mais quatro dias. A caixa A abre a qualquer hora; a caixa B tem um cadeado que só abre no quarto dia. Conte que o dinheiro é para amanhã e pergunte qual caixa serve. Depois mude: o dinheiro só vai ser usado no quinto dia.
 
-Devolutiva: A atende ao primeiro prazo. No segundo, o prazo sozinho já não exclui B; outras condições precisam ser analisadas.
+Devolutiva: Para amanhã, só a caixa A serve, porque a B ainda está trancada. Para o quinto dia, as duas servem, porque o cadeado da B já abriu. Mudar o dia em que se precisa pode mudar a escolha.
 
-Observar: Usa o prazo para justificar e percebe que mudar a necessidade pode mudar a comparação.
+Observar: Usa o dia da necessidade para justificar e percebe que, quando o prazo muda, a comparação muda.
 
 ## O que fica combinado na renda fixa?
 
-Objetivo: Reconhecer regras prefixadas, pós-fixadas e híbridas sem concluir risco zero.
+Objetivo: Reconhecer, com a legenda, três regras de renda fixa: número já fixado, número que acompanha uma referência e a mistura dos dois.
 
 Vídeo: `olitef-explorador-fundamentos-a09-p01`.
 
-## CDI, IPCA e comparações de rendimento
+## Cartões de preços e de juros
 
-Objetivo: Relacionar CDI e Selic a juros, e IPCA e IGP-M a inflação, com quadro de consulta.
+Objetivo: Separar, com a legenda, os nomes que acompanham preços dos que acompanham juros e escolher qual serve para acompanhar a cesta de compras.
 
 Vídeo: `olitef-explorador-fundamentos-a09-p02`.
 
-## Poupar é uma ação; poupança é um produto
+## Poupar e poupança
 
-Objetivo: Distinguir o hábito de poupar da aplicação poupança e compreender sua regra de remuneração.
+Objetivo: Distinguir o hábito de poupar da caderneta de poupança e ler num calendário quando o rendimento chega.
 
 Vídeo: `olitef-explorador-fundamentos-a10-p01`.
 
-## Os títulos do Tesouro e seus objetivos
+## Emprestar ao Tesouro
 
-Objetivo: Reconhecer o empréstimo ao governo e a existência de objetivos e prazos diferentes.
+Objetivo: Seguir a seta de um título público até quem recebe o empréstimo e reconhecer que os títulos têm prazos e objetivos diferentes.
 
 Vídeo: `olitef-explorador-fundamentos-a10-p02`.
 
 ## Quem recebe o empréstimo?
 
-Objetivo: Relacionar, com consulta, um título à instituição que recebeu o empréstimo.
+Objetivo: Seguir a seta de cada cartão até quem recebeu o dinheiro e separar o empréstimo, que precisa ser devolvido, da participação, que é um pedacinho da empresa.
 
 Vídeo: `olitef-explorador-fundamentos-a11-p01`.
 
-## Proteção tem cobertura e limite
+## Uma proteção com regras
 
-Objetivo: Reconhecer que a proteção depende de produto e condições, sem memorizar limites.
+Objetivo: Reconhecer que a proteção do FGC vale para alguns produtos, dentro de regras e limites, e que estar na vitrine de um banco não basta.
 
 Vídeo: `olitef-explorador-fundamentos-a11-p02`.
 
-## Emprestar e ser sócio são papéis diferentes
+## Um pedacinho da empresa
 
-Objetivo: Reconhecer participação societária, oscilação, dividendos e retorno total sem prometer ganhos.
+Objetivo: Reconhecer a ação como um pedacinho de uma empresa cujo preço pode subir ou cair, sem promessa de ganho.
 
 Vídeo: `olitef-explorador-fundamentos-a12-p01`.
 
-## Bolsa, índices e diferentes fundos
+## A feira e o placar
 
-Objetivo: Distinguir ambiente e indicador e reconhecer os exemplos com apoio de imagens.
+Objetivo: Distinguir a bolsa, o lugar onde se negociam ações, do Ibovespa, um número que resume um grupo de ações.
 
 Vídeo: `olitef-explorador-fundamentos-a12-p02`.
 
-## Ofertas, pressão e proteção dos dados
+## Pressa, frete e senha
 
-Objetivo: Reconhecer custos ocultos, pressão comercial e pedidos de dados e comparar ofertas em simulação.
+Objetivo: Comparar ofertas pelo total com o frete, mesmo com pressa no anúncio, e parar diante de um pedido de senha.
 
 Vídeo: `olitef-explorador-fundamentos-a13-p01`.
 
-## Como pensar e conferir suas respostas
+## O que a pergunta pede?
 
-Objetivo: Identificar o que se pede, selecionar dados, verificar alternativas e planejar a revisão da prova.
+Objetivo: Perceber que a mesma imagem responde perguntas diferentes, achar a palavra que decide e conferir a resposta.
 
 Vídeo: `olitef-explorador-fundamentos-a13-p02`.
 

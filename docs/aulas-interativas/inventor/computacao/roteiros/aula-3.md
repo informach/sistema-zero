@@ -4,29 +4,29 @@ Construir um contador e encontrar um erro na comparação do valor de fronteira.
 
 EF06CO02 · EF07CO02
 
-## Leituras fortes
+## Contar não é somar
 
 computacao-inventor-a03-p01
 
-A antena registra dois, seis e quatro. Queremos contar quantas leituras atingem quatro ou mais. O contador começa em zero. Para cada valor que atende à regra, some uma ocorrência. Somar os valores mediria outra coisa. Compare as duas formas de atualizar o contador.
+[engaging, energetic, conversational voice] Na quadra, a turma fez um desafio de embaixadinhas, e a Debinha anotou o resultado de três colegas: 8, 15 e 12. Ela quer saber quantos chegaram a 10 ou mais. [curious] Para isso, ela usa um contador, uma informação guardada que começa em zero. Ela olha um resultado de cada vez: se chegou a 10, o contador sobe um; se não chegou, fica como está. [interested, animated voice] Repare que o contador sobe um por colega, tenha ele feito 12 ou 15. Ele conta quantas vezes a regra valeu, e não quantas embaixadinhas foram. [curious] Então, quantos colegas chegaram a 10 ou mais? Mostre com os dedos. [short pause] [pleased, lively voice] Dois: o do 15 e o do 12. [thoughtful] Só que o Dedé somou 15 com 12 e disse que a resposta era 27. Esse número responde à pergunta da Debinha? E o que ele mede? [short pause] [upbeat, encouraging voice] Guarde essa ideia, porque daqui a pouco é você quem vai contar as leituras fortes de uma antena.
 
-**Na tela.** Usar três cartões e fichas individuais para as ocorrências.
+**Na tela.** No "Na quadra", quadra da escola; um colega em silhueta faz embaixadinhas ao fundo, e a Debinha anota numa prancheta; o Dedé ao lado. No "8, 15 e 12.", na prancheta, os três números aparecem um a um, cada um ao lado de uma silhueta de colega. No "ela usa um contador", no painel de estado, um contador grande com o zero. No "se chegou a 10, o contador sobe um", o 8 ganha um x e o contador continua em zero; câmera parada nos números. No "Repare que o contador sobe um por colega", ao lado do 15, uma ficha igual a todas as outras cai num pote; o contador vai para 1. O tamanho da ficha não muda com o número. No "Mostre com os dedos.", os três resultados, o pote com uma ficha e o contador em 1; o 12 ainda sem marca; câmera parada, e a cena espera. No "Dois: o do 15 e o do 12.", o 12 ganha um visto, uma segunda ficha cai no pote e o contador vai para 2. No "o Dedé somou 15 com 12", ao lado do contador em 2, o papel do Dedé com 15 mais 12 igual a 27; os dois números ficam parados lado a lado, sem marca de certo ou errado. No "Esse número responde à pergunta da Debinha?", o 2 e o 27 lado a lado, parados; câmera parada, e a cena espera. No "Guarde essa ideia", Helena volta ao primeiro plano; ao fundo, uma antena de laboratório com um visor de leituras apagado. Plano a plano em [aula-3.storyboard.md](../producao-flat2d/aula-3.storyboard.md).
 
 **Faça você.** Conte as leituras de 4 ou mais.
 
-**Pistas.** Quatro também conta. Uma leitura forte acrescenta uma ocorrência, seja qual for seu valor.
+**Pistas.** Leia a regra escolhida com a leitura 4: ela entra na contagem? A pergunta é quantas leituras foram fortes ou quanto elas somam? Lembre do 27 do Dedé nas embaixadinhas.
 
-## O caso que faltava
+## Barrada aos 12
 
 computacao-inventor-a03-p02
 
-Uma ferramenta de inteligência artificial sugeriu uma regra. Ela passa no teste com dois e seis. Quando o sensor marca quatro, uma leitura se perde. Execute a sugestão, formule uma hipótese e mude só o bloco necessário. Teste outra vez com a mesma entrada.
+[curious] No laboratório, a equipe montou o aplicativo do cineclube da escola. O filme de sexta é para quem tem 12 anos ou mais, e uma ferramenta de inteligência artificial sugeriu a regra: libera se a idade for maior que 12. [engaging, energetic, conversational voice] O Dedé testou com 10 anos, e o aplicativo barrou. Testou com 15, e liberou. Aí a Debinha, que tem exatamente 12, tentou entrar e foi barrada. [thoughtful] Sugestão de máquina é um palpite, e palpite se testa. O jeito é reproduzir o erro, pensar numa hipótese e mudar só uma parte. [curious] Responda com o polegar: pela regra sugerida, 12 é maior que 12? [short pause] [pleased, lively voice] Não é, e por isso a Debinha ficou de fora. [thoughtful] Por que os testes com 10 e com 15 não pegaram esse erro? E que palavra da regra você trocaria? [short pause] [upbeat, encouraging voice] Agora é a sua vez: conte as leituras fortes da antena e, depois, conserte a regra que uma ferramenta sugeriu.
 
-**Na tela.** Executar a sugestão inicial sem editar e congelar no valor quatro. Comparar com uma entrada sem o limite.
+**Na tela.** No "No laboratório", a bancada com o tablet do cineclube na área do objeto, o cartaz do filme de sexta preso ao lado com o selo 12, e a dupla em volta. No "uma ferramenta de inteligência artificial sugeriu a regra", no painel de estado, um balão de sugestão com um ícone genérico de assistente e a regra: idade maior que 12. Nenhum logotipo de produto. No "O Dedé testou com 10 anos", um cartão com o 10 entra na regra e sai com um x; o Dedé confere no tablet. No "Testou com 15", um cartão com o 15 entra e sai com um visto, ao lado do teste do 10. No "tentou entrar e foi barrada.", a Debinha encosta o crachá no tablet, que mostra um x; ela olha para o crachá, onde se lê 12. No "Sugestão de máquina é um palpite", no quadro de hipótese, três passos acendem um a um, cada um com ícone: reproduzir, hipótese, mudar uma parte. No "12 é maior que 12?", o cartão com o 12 parado na entrada da regra, sem visto nem x; câmera parada, e a cena espera. No "Não é, e por isso a Debinha ficou de fora.", o cartão do 12 sai da regra com um x, igual ao que a Debinha viu. No "Por que os testes com 10 e com 15 não pegaram esse erro?", os três cartões, 10, 15 e 12, em fila ao lado da regra, parados; a palavra maior fica sem destaque, e a cena espera. No "Agora é a sua vez", Helena volta ao primeiro plano; ao fundo, o visor da antena com três leituras e o contador em zero, parados. Plano a plano em [aula-3.storyboard.md](../producao-flat2d/aula-3.storyboard.md).
 
-**Faça você.** Teste a regra com 4. Ajuste o contador para incluir o limite.
+**Faça você.** Execute a regra sugerida, descubra por que ela não chega ao resultado certo e mude só o necessário.
 
-**Pistas.** Repare na leitura do meio. Maior e maior ou igual dão o mesmo resultado para cinco. E para quatro?
+**Pistas.** Execute sem editar e compare com o resultado certo. Que leitura ficou de fora? Maior e maior ou igual dão o mesmo resultado para cinco. E para quatro?
 
 ## Para observar
 

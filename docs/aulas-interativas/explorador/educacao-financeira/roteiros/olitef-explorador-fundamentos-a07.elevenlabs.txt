@@ -1,13 +1,13 @@
-[curious] Chegou uma notícia inventada para a nossa Vila. O Copom, um grupo do Banco Central, mudou a meta da Selic. A Selic é uma referência de juros para a economia.
+[upbeat, welcoming voice] Chegou uma notícia de mentirinha no jornal da Vila: a Selic subiu. Que nome estranho, né? A Selic é um número que serve de referência para os juros, aquele dinheiro a mais que se paga quando se pega emprestado. Quando ela sobe, pegar emprestado tende a ficar mais caro.
 
-[engaging, conversational voice] Antes a meta era dez por cento ao ano. Agora aparece doze por cento ao ano. No desenho andamos duas marcas. Essa diferença recebe o nome de dois pontos percentuais.
+[engaging, energetic, conversational voice] Quem decide esse número é um grupo de pessoas do Banco Central chamado Copom. Na notícia, a meta da Selic estava em dez por cento ao ano e passou para doze. É como um ponteiro que andou duas marquinhas para cima.
 
-[engaging, conversational voice] E o pão da padaria? O preço continua em dois reais hoje. A Selic pode influenciar os juros e a economia ao longo do tempo. A notícia não manda trocar a etiqueta na mesma hora.
+[curious] Agora olhe a padaria da Vila no mesmo dia. O pão custava dois reais ontem e continua custando dois reais hoje, porque quem decide o preço do pão é a padaria. Então, nesta notícia, o que subiu: o pão, a Selic ou os dois? Só a Selic. A notícia não troca a etiqueta do pão na mesma hora.
 
 [long pause]
 
-[curious] Hoje a Vila acordou cedo. A padaria fez pão, a oficina consertou uma bicicleta e Léo revendeu uma bola usada. Qual desses objetos já estava pronto ontem?
+[upbeat, welcoming voice] Hoje a Vila acordou cedo. A padaria fez pão quentinho, a oficina consertou a bicicleta de Debinha, e Dedé vendeu para um amigo a bola que ele já tinha. Qual dessas coisas já existia ontem?
 
-[engaging, conversational voice] O PIB mede o valor dos bens e serviços finais produzidos num lugar durante um período. O pão novo conta. O conserto também conta. A bola em si já foi produzida antes. Revender a bola não produz outra.
+[engaging, energetic, conversational voice] A bola, porque ela foi feita muito antes e só trocou de dono. Já o pão e o conserto foram feitos hoje. Quando a gente soma o valor de tudo o que um lugar produz num tempo, os produtos e também os serviços, como o conserto, chega a um número chamado PIB. A bola revendida não entra de novo, porque já foi contada quando foi feita.
 
-[engaging, conversational voice] Imagine que a produção da Vila cresceu. Dá para saber se cada família recebeu mais? Precisamos de outras pistas para descobrir como a renda foi dividida e como as pessoas vivem.
+[curious] Agora imagine que este ano a Vila produziu mais do que no ano passado, e o PIB cresceu. Só com esse número, dá para saber se cada família da Vila ganhou mais?

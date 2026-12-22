@@ -4,25 +4,25 @@ Minimizar a coleta, decidir como guardar e compartilhar dados e respeitar as con
 
 EF04CO07 · EF05CO09
 
-## Só o necessário
+## Só o que a pergunta pede
 
 computacao-construtor-a11-p01
 
-A turma quer contar quantas aves foram vistas. Para isso, não precisa da foto da criança nem de seu endereço. Vamos limitar o que coletamos, guardar a ficha em lugar de acesso combinado e mostrar ao público apenas a contagem. Tudo aqui é inventado.
+[engaging, energetic, conversational voice] A turma vai escolher o sabor do sorvete da festa de encerramento, e o Dedé montou uma ficha para cada colega preencher: nome completo, endereço, foto, data de aniversário e sabor preferido. [curious] Olhe a ficha e aponte o que a votação realmente precisa saber. [short pause] [pleased, lively voice] Só o sabor. O resto mostra quem é a pessoa e onde ela mora, e não ajuda em nada a escolher o sorvete. Por isso, antes de pedir um dado, a gente pergunta: para que ele serve? [interested, animated voice] Depois que as fichas voltam preenchidas, ainda tem duas decisões: onde guardar e o que mostrar. Ficha com informação de pessoas fica num lugar que só quem cuida da votação abre. [thoughtful] E no mural, para todo mundo ver, o que você colocaria: as fichas, ou outra coisa? [short pause] [upbeat, encouraging voice] Guarde essa ideia, porque daqui a pouco é você quem vai montar a ficha de contagem das aves.
 
-**Na tela.** Exibir campos fictícios sem nomes ou imagens pessoais. Mostrar a diferença entre ficha interna e mural.
+**Na tela.** No "o Dedé montou uma ficha para cada colega preencher", o Dedé na mesa da sala da estação, com uma pilha de fichas e o cartaz da festa, com uma casquinha de sorvete desenhada. No "nome completo, endereço, foto, data de aniversário e sabor preferido.", a ficha em close, com cinco campos vazios, cada um com um ícone: crachá, casinha, câmera, bolo e casquinha. Cada campo acende quando é dito. No "aponte o que a votação realmente precisa saber.", a ficha parada, nenhum campo marcado, e a cena espera. No "Só o sabor.", o campo da casquinha ganha um visto; os outros quatro ficam cinza. No "para que ele serve?", um cartão ao lado da Helena, com um ponto de interrogação e uma lupa. No "onde guardar e o que mostrar.", uma pasta com cadeado de um lado, um mural do outro. No "só quem cuida da votação abre.", as fichas entram na pasta, e o cadeado fecha. No "o que você colocaria: as fichas, ou outra coisa?", o mural vazio pulsa de leve ao lado da pasta fechada, e a cena espera. No "Guarde essa ideia", Helena volta ao primeiro plano; a pasta fechada e o mural vazio ao fundo. Plano a plano em [aula-11.storyboard.md](../producao-flat2d/aula-11.storyboard.md).
 
 **Faça você.** Monte uma ficha de contagem segura e escolha o que vai ao mural.
 
 **Pistas.** A pergunta é sobre as aves. Confira quem pode abrir a ficha e qual parte vai ao mural.
 
-## Uma trilha sonora
+## Pode usar?
 
 computacao-construtor-a11-p02
 
-A apresentação precisa de som. A turma gravou folhas ao vento e autorizou o uso com crédito. Uma artista chamada Lia ofereceu outra faixa com a mesma condição. Um terceiro arquivo não informa quem pode usá-lo. Escolha um som autorizado e escreva o crédito de quem fez.
+[curious] Para o cartaz do tucano, a Debinha encontrou três imagens. Uma é uma foto que ela achou numa página, sem dizer de quem é. Outra é uma foto que o tio dela tirou na viagem e deixou usar, desde que apareça o nome dele. E a terceira é um desenho que a própria Debinha fez. [engaging, energetic, conversational voice] Muita gente pensa que, se está na internet, pode usar. Só que estar disponível não é a mesma coisa que ter permissão: toda foto e todo desenho têm alguém que fez, e é essa pessoa que decide. [thoughtful] Então, qual das três imagens a Debinha não deve usar? Aponte. [short pause] [pleased, lively voice] A foto sem dono conhecido, porque ninguém autorizou. [interested, animated voice] E se ela escolher a foto do tio, o que precisa aparecer embaixo da imagem no cartaz? [short pause] [upbeat, encouraging voice] Agora é a sua vez: monte a ficha de contagem das aves e, depois, escolha um som para a apresentação e dê o crédito certo.
 
-**Na tela.** Distinguir permissão de simples disponibilidade. Trocar o crédito quando mudar o áudio.
+**Na tela.** No "Para o cartaz do tucano, a Debinha encontrou três imagens.", a Debinha no computador da estação, com três imagens de tucano lado a lado na tela. No "sem dizer de quem é.", a primeira imagem: uma foto de tucano com uma etiqueta em branco e um ponto de interrogação. No "o tio dela tirou na viagem e deixou usar", a segunda imagem: a foto do tio, com um bilhete desenhado de autorização e a silhueta dele ao lado. No "um desenho que a própria Debinha fez.", a terceira imagem: um tucano desenhado a lápis de cor, com a mão da Debinha ao lado. No "toda foto e todo desenho têm alguém que fez", sobre cada imagem aparece a silhueta de quem fez: uma pessoa desconhecida com um ponto de interrogação, o tio e a Debinha. No "qual das três imagens a Debinha não deve usar? Aponte.", as três imagens lado a lado, paradas, e a cena espera. No "A foto sem dono conhecido", a primeira imagem fica cinza e sai do cartaz; as outras duas continuam. No "o que precisa aparecer embaixo da imagem no cartaz?", a foto do tio no cartaz, com uma faixa vazia embaixo, pulsando, e a cena espera. No "Agora é a sua vez", Helena volta ao primeiro plano; ao fundo, uma ficha de contagem em branco e três arquivos de som em ícones de nota musical, parados. Plano a plano em [aula-11.storyboard.md](../producao-flat2d/aula-11.storyboard.md).
 
 **Faça você.** Escolha um som permitido e assine com a autoria certa.
 

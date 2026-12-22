@@ -95,9 +95,12 @@ def enrich(c):
             text=before+' '+move+' '+q['pergunta']+' Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. '+q['resolucao']+' '+after
             if u.get('segundoExemplo'):
                 extra=u['segundoExemplo'];text+=' Compare outro caso: '+extra['pergunta']+' Pause para tentar. Ao continuar, confira: '+extra['resolucao']
+            # Aula com fala própria de vídeo (Explorador e Construtor em flat 2D, explorador_video/ e construtor_video/):
+            # o exemplo fica só na apostila.
+            if a.get('falaDoVideo'):continue
             a['partes'][i+1]['fala']=text
             a['partes'][i+1]['naTela']='Mostrar o enunciado por etapas, usando exatamente estes dados: '+q['pergunta']+' Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. '+move
-        if not units and band!='faisca':
+        if not units and band!='faisca' and not a.get('falaDoVideo'):
             before,after=PHASES[band][1];q=a['verificacao'];move=MOVES.get(q['topic'],'Identifique as condições e a pergunta antes de decidir.')
             a['partes'][1]['fala']=before+' '+move+' '+q['prompt']+' Pause para preparar sua ideia. Depois continue para conferir. '+q['solution']+' '+after+' Quando terminar, clique em Concluir aula.'
     return c

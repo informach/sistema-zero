@@ -2,15 +2,15 @@
   "version": 5,
   "courseSlug": "educacao-financeira-explorador",
   "lessonSlug": "educacao-financeira-explorador-aula-4",
-  "title": "Partes e mudanças de preço",
+  "title": "Metade e desconto",
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Uma parte de qual total?\n\nReconhecer metade de um todo por grupos iguais e conhecer a correspondência com 50%.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a04-p01"
+      "plannedVideo": "Título: Metade de um grupo\n\nRepartir um grupo em duas partes iguais, reconhecer a metade e ler 50% numa etiqueta como metade.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a04-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Desconto, aumento e nova base\n\nDistinguir desconto e preço final por duas quantidades visíveis.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a04-p02"
+      "plannedVideo": "Título: O que a loja tirou do preço\n\nSeparar o desconto do preço a pagar com fichas e prever o preço com outro desconto.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a04-p02"
     },
     {
       "key": "faca-voce",
@@ -111,8 +111,8 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Uma parte de qual total?",
-      "objective": "Reconhecer metade de um todo por grupos iguais e conhecer a correspondência com 50%.",
+      "title": "Metade de um grupo",
+      "objective": "Repartir um grupo em duas partes iguais, reconhecer a metade e ler 50% numa etiqueta como metade.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -125,8 +125,8 @@
     },
     {
       "key": "parte-2",
-      "title": "Desconto, aumento e nova base",
-      "objective": "Distinguir desconto e preço final por duas quantidades visíveis.",
+      "title": "O que a loja tirou do preço",
+      "objective": "Separar o desconto do preço a pagar com fichas e prever o preço com outro desconto.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

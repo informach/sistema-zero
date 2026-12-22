@@ -14,7 +14,7 @@
 
 Descrever uma situação sem rotular a criança e distinguir uma associação de um efeito do treino.
 
-- Boas-vindas: uma semana na casa da Paula. Conhecer Paula, Bia e Theo e observar uma dificuldade sem presumir sua causa.
+- Boas-vindas: uma semana na nossa casa. Conhecer Helena, Júlio, Debinha e Dedé e observar uma dificuldade sem presumir sua causa.
 - Por que vale a pena. Distinguir o acompanhamento de uma população, a avaliação escolar e a decisão de uma família.
 - Treino é treino. Comparar prática e transferência e escolher uma cena para observar.
 
@@ -58,7 +58,7 @@ Planejar uma versão pequena de um projeto e pedir a opinião de quem o experime
 
 Comparar duas escolhas, calcular o que sobra e ensaiar um plano para o momento da decisão.
 
-- A mesada da Bia. Construir um combinado com uma situação e uma ação possível.
+- A mesada da Debinha. Construir um combinado com uma situação e uma ação possível.
 - Comparar e decidir. Calcular o preço com frete e decidir o que cabe no orçamento fictício.
 - Uma meta para juntar. Recalcular o prazo da meta e criar uma alternativa sem dinheiro.
 
@@ -78,4 +78,4 @@ Testar uma estratégia em outra situação, identificar a ajuda recebida e verif
 Combinar uma semana de prática e decidir com a criança o que manter, mudar ou interromper.
 
 - Uma semana que cabe na rotina. Preencher um plano com uma meta escolhida em conjunto e uma data de revisão.
-- A família da Paula, um mês depois. Revisar a pista da garrafa e a primeira ação do Theo. Decidir como continuar.
+- Nossa família, um mês depois. Revisar a pista da garrafa e a primeira ação do Dedé. Decidir como continuar.

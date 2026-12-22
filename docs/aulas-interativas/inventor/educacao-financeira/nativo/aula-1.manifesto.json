@@ -2,15 +2,15 @@
   "version": 5,
   "courseSlug": "educacao-financeira-inventor",
   "lessonSlug": "educacao-financeira-inventor-aula-1",
-  "title": "O dinheiro e as instituições",
+  "title": "Dinheiro, reserva e saldo",
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Para que existe dinheiro?\n\nExplicar como uma unidade de valor facilita trocas e reconhecer que o dinheiro disponível é limitado.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a01-p01"
+      "plannedVideo": "Título: Para que existe dinheiro?\n\nReconhecer o dinheiro como uma medida comum para comparar e somar preços, proteger a reserva antes de escolher e somar valores com centavos.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a01-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Dinheiro, conta, Pix e instituições\n\nDistinguir saldo, meio de pagamento e instituição; relacionar serviços a seus responsáveis.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a01-p02"
+      "plannedVideo": "Título: O que já está na conta hoje?\n\nAcompanhar um Pix como dinheiro que muda de conta, calcular o saldo do dia e separar dele o limite, que é crédito, e o que está agendado.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a01-p02"
     },
     {
       "key": "consulta",
@@ -141,7 +141,7 @@
     {
       "key": "parte-1",
       "title": "Para que existe dinheiro?",
-      "objective": "Explicar como uma unidade de valor facilita trocas e reconhecer que o dinheiro disponível é limitado.",
+      "objective": "Reconhecer o dinheiro como uma medida comum para comparar e somar preços, proteger a reserva antes de escolher e somar valores com centavos.",
       "intent": "explanation",
       "blockKeys": ["video-1", "consulta"],
       "workspaceKey": null,
@@ -154,8 +154,8 @@
     },
     {
       "key": "parte-2",
-      "title": "Dinheiro, conta, Pix e instituições",
-      "objective": "Distinguir saldo, meio de pagamento e instituição; relacionar serviços a seus responsáveis.",
+      "title": "O que já está na conta hoje?",
+      "objective": "Acompanhar um Pix como dinheiro que muda de conta, calcular o saldo do dia e separar dele o limite, que é crédito, e o que está agendado.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

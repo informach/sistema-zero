@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Um sinal em partes\n\nRecompor uma mensagem a partir de pacotes e aplicar regras de confirmação e reenvio.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a08-p01"
+      "plannedVideo": "Título: Cachorro come pizza\n\nRecompor uma mensagem a partir de pacotes e aplicar regras de confirmação e reenvio.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a08-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: O pacote que faltou\n\nRecompor uma mensagem a partir de pacotes e aplicar regras de confirmação e reenvio.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a08-p02"
+      "plannedVideo": "Título: O cartão repetido\n\nRecompor uma mensagem a partir de pacotes e aplicar regras de confirmação e reenvio.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a08-p02"
     },
     {
       "key": "faca-voce",
@@ -26,20 +26,20 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Chegaram 3 • RA, 1 • AU e 2 • RO.",
+              "rever": "Uma mensagem viaja em pacotes numerados que podem chegar fora de ordem. Quem recebe monta pelo número, como os cartões da frase secreta da gincana.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Reconstrua o recado na ordem dos números.",
                 "hints": [
-                  "Use o número e não a ordem de chegada.",
-                  "O pacote do meio tem número dois."
+                  "Cada pacote tem duas partes: o número e o pedaço do recado. Qual delas diz a ordem?",
+                  "Teste e leia o recado montado. Ele forma uma palavra? Qual número ficou fora do lugar?"
                 ],
                 "config": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "pacotes",
-                  "historia": "A estação de origem divide uma mensagem em pedaços numerados. Os equipamentos da rede podem encaminhar cada pedaço por caminhos diferentes. Por isso nem sempre eles chegam em ordem. Observe o número de cada pacote e reconstrua a mensagem no destino.",
-                  "titulo": "Um sinal em partes",
+                  "historia": "Na última prova da gincana, a Debinha tinha de mandar ao Dedé a frase secreta da equipe: cachorro come pizza. Pela regra, cada colega levava um cartão só, então ela escreveu uma palavra em cada cartão, e três colegas saíram por corredores diferentes. O Dedé leu os cartões na ordem em que chegaram: pizza come cachorro. Coitado do cachorro. Ainda bem que os cartões tinham número. Na internet é parecido: uma mensagem sai dividida em pedaços numerados, os pacotes, que podem passar por caminhos diferentes. Quem recebe monta tudo pelo número, não pela chegada. Que cartão vem primeiro na frase? Aponte. O número um, cachorro. Por que cada pedaço precisa levar o número, se quem mandou já sabia a ordem? Guarde essa ideia, porque daqui a pouco é você quem vai remontar um recado da base lunar.",
+                  "titulo": "Cachorro come pizza",
                   "quadro": "Chegaram 3 • RA, 1 • AU e 2 • RO.",
                   "grupos": [
                     {
@@ -69,7 +69,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Recebidos 1, 3, 3. Confirme só com 1, 2 e 3.",
+              "rever": "Um protocolo é um acordo que quem manda e quem recebe seguem igual: conferir os números e pedir o que faltar, como a dupla fez com os cartões da gincana.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -81,9 +81,9 @@
                 "config": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "protocolo",
-                  "historia": "O receptor esperava três pacotes, mas recebeu um, três e outra cópia de três. Um protocolo é um acordo sobre como comunicar. Aqui, o receptor ignora duplicatas, pede só a parte ausente e confirma somente depois de reunir os três números.",
-                  "titulo": "O pacote que faltou",
-                  "quadro": "Recebidos 1, 3, 3. Confirme só com 1, 2 e 3.",
+                  "historia": "Na rodada seguinte, a frase tinha três cartões de novo, mas chegaram assim: o dois, outra cópia do dois e o três. Um colega achou que o cartão dois tinha se perdido e levou de novo, e o um ficou pelo caminho. A dupla tinha combinado um acordo: cada cartão leva um número, quem recebe confere os números e pede de volta o que faltar. Um acordo assim, seguido igual por quem manda e por quem recebe, se chama protocolo, e a internet funciona com eles. Pelo acordo, que número o Dedé precisa pedir de novo? Mostre com os dedos. O um, que nunca chegou. Agora pense: se só o Dedé conhecesse esse acordo, o que aconteceria quando ele pedisse o cartão que faltou? Por quê? Agora é a sua vez: remonte o recado pelos números e, depois, recupere a mensagem que chegou com falta e repetição.",
+                  "titulo": "O cartão repetido",
+                  "quadro": "Recebidos 1, 3, 3. O recado completo tem os pacotes 1, 2 e 3.",
                   "grupos": [
                     {
                       "nome": "Cópia de 3",
@@ -121,7 +121,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Um sinal em partes",
+      "title": "Cachorro come pizza",
       "objective": "Recompor uma mensagem a partir de pacotes e aplicar regras de confirmação e reenvio.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
@@ -135,7 +135,7 @@
     },
     {
       "key": "parte-2",
-      "title": "O pacote que faltou",
+      "title": "O cartão repetido",
       "objective": "Recompor uma mensagem a partir de pacotes e aplicar regras de confirmação e reenvio.",
       "intent": "explanation",
       "blockKeys": ["video-2"],

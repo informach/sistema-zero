@@ -39,7 +39,7 @@ Compare dois dias de estudo. Que diferença fizeram o horário, o barulho, as in
 
 ## Desafio rápido opcional
 
-**Theo esqueceu a terceira instrução. O que testar primeiro?**
+**Dedé esqueceu a terceira instrução. O que testar primeiro?**
 
 - A. Repetir tudo mais rápido.
 - B. Deixar os passos à vista e perguntar qual precisa de explicação.

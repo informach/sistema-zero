@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Poupar é uma ação; poupança é um produto\n\nDistinguir o hábito de poupar da aplicação poupança e compreender sua regra de remuneração.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a10-p01"
+      "plannedVideo": "Título: Poupar é uma ação; poupança é um produto\n\nDistinguir o hábito de poupar da caderneta de poupança e comparar, no calendário, o dia em que se pode sacar com o dia em que o rendimento é creditado.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a10-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Os títulos do Tesouro e seus objetivos\n\nRelacionar emissão pública, regra de rendimento e fluxo de pagamentos dos principais títulos.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a10-p02"
+      "plannedVideo": "Título: Emprestar ao governo\n\nReconhecer o título público federal como um empréstimo ao governo federal, separar quem emite de quem distribui e comparar a duração de rendas mensais sem concluir o valor recebido.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a10-p02"
     },
     {
       "key": "faca-voce",
@@ -130,7 +130,7 @@
     {
       "key": "parte-1",
       "title": "Poupar é uma ação; poupança é um produto",
-      "objective": "Distinguir o hábito de poupar da aplicação poupança e compreender sua regra de remuneração.",
+      "objective": "Distinguir o hábito de poupar da caderneta de poupança e comparar, no calendário, o dia em que se pode sacar com o dia em que o rendimento é creditado.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -143,8 +143,8 @@
     },
     {
       "key": "parte-2",
-      "title": "Os títulos do Tesouro e seus objetivos",
-      "objective": "Relacionar emissão pública, regra de rendimento e fluxo de pagamentos dos principais títulos.",
+      "title": "Emprestar ao governo",
+      "objective": "Reconhecer o título público federal como um empréstimo ao governo federal, separar quem emite de quem distribui e comparar a duração de rendas mensais sem concluir o valor recebido.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

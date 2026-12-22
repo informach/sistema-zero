@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Uma praça em duas pistas\n\nEscolher quais pistas precisam aparecer em um mapa.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a01-p01"
+      "plannedVideo": "Título: O bilhete do caminho\n\nEscolher quais pistas precisam aparecer em um mapa.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a01-p01"
     },
     {
       "key": "video-2",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "O bilhete precisa mostrar a travessia e a chegada.",
+              "rever": "Um mapa guarda só o que ajuda a chegar, como o bilhete do Dedé.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -38,8 +38,8 @@
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "ponte",
-                  "historia": "O clube vai montar uma feira de invenções! Para chegar, Dedé precisa atravessar a ponte e encontrar a barraca. Será que dá para desenhar a praça toda num bilhete pequeno? Vou guardar só o que ajuda a chegar. Experimente apontar o que pode ficar de fora.",
-                  "titulo": "Uma praça em duas pistas"
+                  "historia": "Oi! Eu sou a Helena, e este é o clube das invenções. Esta semana o clube vai montar uma feira na praça, e o Dedé ficou de desenhar o caminho para a Debinha, que nunca foi lá. Só que a praça tem muita coisa: árvores, bancos, um chafariz, passarinhos e um canteiro de flores. Se ele desenhar tudo, o bilhete fica cheio e a Debinha se perde. Por isso um mapa guarda só o que ajuda a chegar. É como quando você explica onde mora: você fala da padaria da esquina, e não de cada poste do caminho. Olha a praça inteira e aponte uma coisa que pode ficar fora do bilhete. Agora pense: o que não pode faltar de jeito nenhum? Guarde essa ideia, porque daqui a pouco é você quem vai montar o bilhete.",
+                  "titulo": "O bilhete do caminho"
                 },
                 "solution": {
                   "mechanic": "aula_exp_computacao",
@@ -54,7 +54,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "A flor virou o lugar da visita.",
+              "rever": "Quando o destino muda, o bilhete muda também: uma pista sai e outra entra.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -66,7 +66,7 @@
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "flor",
-                  "historia": "A praça é a mesma. Mas a visita mudou! Debinha quer levar água à flor do outro lado da ponte. Antes a flor era enfeite. E agora? Use o mapa para contar a alguém onde passar e onde parar.",
+                  "historia": "Olha este outro mapa: é a planta do clube, vista de cima. Para a Debinha chegar à estante de livros, o bilhete tinha o corredor e a estante. Só que agora ela quer levar um copo até a pia. E aí, o mesmo bilhete serve? Pois é, um mapa depende de para onde a gente vai. Quando o destino muda, uma pista pode sair e outra pode entrar, mesmo que o lugar seja o mesmo. Até uma coisa que antes era só enfeite pode virar o lugar de chegar. Aponte a pista que não ajuda mais. E qual parte do clube precisa entrar no bilhete agora? Agora é a sua vez: monte o bilhete para chegar à barraca e, depois, o bilhete de quem vai regar a flor do outro lado da ponte.",
                   "titulo": "Um novo destino"
                 },
                 "solution": {
@@ -87,7 +87,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Uma praça em duas pistas",
+      "title": "O bilhete do caminho",
       "objective": "Escolher quais pistas precisam aparecer em um mapa.",
       "intent": "explanation",
       "blockKeys": ["video-1"],

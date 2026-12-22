@@ -1,0 +1,177 @@
+"""Explorador, módulo 3: aulas 9 a 12 (balança, caminhos, área, figuras que crescem)."""
+from . import C, F, X
+
+H, D, B = 'helena', 'dede-crianca', 'debinha-crianca'
+
+AULAS = {
+ # ───────────── Aula 9 · balança (jogo: aula_exp_balanca)
+ 9: dict(
+  objetivo='Manter a balança reta tirando o mesmo dos dois pratos e descobrir quanto vale uma peça.',
+  clipes=[
+   C('Dois iguais, cada um com a sua parte', [H, D], 'feira', {D: 'dede-feira'},
+     ['balanca-de-pratos', 'melao', 'laranja', 'analogia-gangorra'],
+     'a balança reta com um melão e quatro laranjas, enquanto quem assiste faz a balança com os braços', [
+    F('w', 'Na feira, a balança do Dedé está reta: dois melões iguais de um lado e oito laranjas do outro.', 'conjunto', 'Banca da feira; uma balança de dois pratos reta, com dois melões num prato e oito laranjas no outro. Dedé atrás da banca, Helena à esquerda.', 'h:apresentar/curiosa d:repouso', 'balança', 'situar', 'aparecer', 'cena'),
+    F('e', 'Balança reta quer dizer que os dois lados pesam o mesmo.', 'detalhe', 'O fiel da balança, no meio, ganha contorno.', '', 'pratos', 'ler a balança', 'contorno', 'fiel'),
+    F('c', 'Um melão pesa o mesmo que quantas laranjas?', 'detalhe', 'Nada se mexe.', 'd:pensar', 'tudo', 'prever', alvo='balanca', pausa=3),
+    F('e', 'Se eu tiro um melão de um lado, preciso tirar a parte dele do outro lado, para a balança continuar reta.', 'detalhe', 'Um melão sai do prato e a balança começa a pender; o movimento para no meio.', '', 'laranjas', 'mostrar a estratégia', 'mover', 'melao'),
+    F('n', 'As oito laranjas se dividem igual entre os dois melões: quatro para cada um. Tiro quatro.', 'detalhe', 'As laranjas se separam em dois grupos de quatro; um grupo sai e a balança volta a ficar reta.', '', 'o melão que ficou', 'repartir', 'separar-juntar', 'laranjas'),
+    F('p', 'Um melão pesa o mesmo que quatro laranjas.', 'detalhe', 'A balança reta com um melão e quatro laranjas.', '', 'tudo', 'mostrar o resultado', 'nenhum', 'balanca'),
+    F('e', 'É como na gangorra: se um lado perde peso, o outro também precisa perder para ela ficar reta.', 'proximo', 'Desenho de 2 a 3 s: Dedé e Debinha numa gangorra reta.', 'h:repouso/satisfeita', 'nada da cena principal', 'analogia', 'analogia', 'quadro-analogia', transicao='corte'),
+    F('u', 'Faça a balança com os braços: reta, torta para um lado, e reta de novo.', 'conjunto', 'Volta à feira; a balança reta parada.', 'h:escuta/atencao d:maos-ao-alto', 'tudo', 'passar a vez', alvo='balanca', pausa=3, transicao='corte'),
+    X('u', 'Agora clique em Próxima parte.'),
+   ]),
+   C('Tirar o mesmo dos dois lados', [H, B], 'mesa-da-cozinha', {B: 'debinha-casa'},
+     ['balanca-de-pratos', 'caixinha-misteriosa', 'bolinha-de-gude', 'balanca-do-jogo'],
+     'a balança do jogo reta, com dois grandes de um lado e seis pequenas do outro, sem nada retirado', [
+    F('w', 'A Debinha montou uma balança de brinquedo: duas caixinhas iguais e uma bolinha de um lado, e sete bolinhas do outro.', 'conjunto', 'Balança de brinquedo reta na mesa; num prato duas caixinhas fechadas iguais e uma bolinha, no outro sete bolinhas. Helena à esquerda.', 'h:apresentar/curiosa b:sentado', 'balança', 'situar', 'aparecer', 'cena'),
+    F('c', 'Quantas bolinhas tem dentro de cada caixinha?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa b:pensar', 'tudo', 'prever', alvo='balanca', pausa=3),
+    F('e', 'Primeiro, eu tiro uma bolinha de cada lado. A balança continua reta, porque os dois lados perderam o mesmo.', 'detalhe', 'Uma bolinha sai de cada prato, ao mesmo tempo; a balança fica reta.', '', 'caixinhas', 'tirar o mesmo', 'mover', 'bolinhas'),
+    F('n', 'Sobram as duas caixinhas de um lado e seis bolinhas do outro. Repartindo igual: três para cada caixinha.', 'detalhe', 'As seis bolinhas se separam em dois grupos de três, um embaixo de cada caixinha.', '', 'balança reta', 'repartir', 'separar-juntar', 'bolinhas'),
+    F('p', 'Cada caixinha tem três bolinhas.', 'detalhe', 'As caixinhas se abrem e mostram três bolinhas cada.', '', 'tudo', 'mostrar o resultado', 'troca-estado', 'caixinhas'),
+    F('e', 'Se eu tiro uma peça igual de cada lado, a balança continua reta.', 'medio', 'A balança parada; a Debinha comemora.', 'h:apresentar/satisfeita b:comemorar', 'balança', 'nomear a ideia', 'nenhum', 'cena'),
+    F('u', 'Agora é a sua vez. A balança está reta: dois grandes de um lado e seis pequenas do outro.', 'medio', 'Fusão para o palco do jogo da aula 9: a balança com dois grandes e seis pequenas.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', transicao='fusao'),
+    F('c', 'Quanto vale um grande?', 'conjunto', 'Nenhuma peça sai da balança.', 'h:escuta/curiosa', 'tudo', 'passar a vez', alvo='balanca', pausa=3),
+    X('u', 'Para descobrir, clique em Próxima parte.'),
+   ]),
+   C('Olho no engano: balança torta não é igual', [H, D], 'feira', {D: 'dede-feira'},
+     ['balanca-de-pratos', 'abacaxi', 'laranja'],
+     'a balança torta, com o prato do abacaxi embaixo, enquanto quem assiste mostra a inclinação com os braços', [
+    F('w', 'O Dedé pôs um abacaxi num prato da balança e três laranjas no outro.', 'conjunto', 'Banca da feira; balança com um abacaxi num prato e três laranjas no outro. Helena à esquerda.', 'h:apresentar/curiosa d:repouso', 'balança', 'situar', 'aparecer', 'cena'),
+    F('t', 'A balança ficou torta, com o abacaxi embaixo. E o Dedé disse: pronto, o abacaxi vale três laranjas.', 'detalhe', 'A balança inclina devagar para o lado do abacaxi e para.', 'd:apontar-d', 'tudo', 'mostrar o engano', 'mover', 'balanca'),
+    F('c', 'Ele pode dizer isso?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa d:pensar', 'tudo', 'prever', alvo='cena', pausa=3),
+    F('r', 'Ainda não. O prato que desce é o mais pesado, então o abacaxi pesa mais do que três laranjas.', 'detalhe', 'O prato do abacaxi ganha contorno.', '', 'balança', 'explicar o engano', 'contorno', 'prato-abacaxi'),
+    F('e', 'Só a balança reta mostra que os dois lados pesam o mesmo.', 'medio', 'Ao lado, desenho pequeno de uma balança reta, para comparar.', 'h:apresentar/satisfeita d:surpresa', 'balança torta', 'nomear a ideia', 'comparar', 'balancas'),
+    F('u', 'Mostre com os braços para que lado a balança do Dedé ficou torta.', 'conjunto', 'A cena parada na balança torta.', 'h:escuta/atencao d:repouso', 'tudo', 'passar a vez', alvo='balanca', pausa=3),
+    X('u', 'Quando terminar, clique em Concluir aula.'),
+   ]),
+  ]),
+
+ # ───────────── Aula 10 · caminhos (jogo: aula_exp_caminhos)
+ 10: dict(
+  objetivo='Contar os passos de um caminho curto e achar todos os caminhos, guardando cada um que já testou.',
+  clipes=[
+   C('A curva não deixa mais longe', [H, D], 'mapa-do-bairro', {D: 'dede-casa'},
+     ['quarteirao', 'pino-do-dede', 'padaria', 'caminho-colorido'],
+     'os dois caminhos coloridos no mapa, cada um com três quarteirões, enquanto quem assiste desenha no ar', [
+    F('w', 'O Dedé vai da casa dele até a padaria.', 'conjunto', 'Dedé na porta de casa, com a padaria lá no fundo. Helena à esquerda.', 'h:apresentar/curiosa d:repouso', 'rua', 'situar', 'aparecer', 'cena'),
+    F('e', 'No mapa do bairro, ele pode andar dois quarteirões para a direita e um para cima, ou subir primeiro e depois ir para a direita.', 'superior', 'Vista de cima desenhada para isso: as ruas em malha, a casa num canto e a padaria no outro; um caminho azul e depois um caminho laranja.', '', 'mapa', 'mostrar os caminhos', 'trajeto', 'caminhos'),
+    F('c', 'Qual dos dois caminhos é mais curto?', 'superior', 'Os dois caminhos parados.', '', 'tudo', 'prever', alvo='caminhos', pausa=3),
+    F('n', 'Vamos contar os quarteirões. No azul: um, dois, três. No laranja: um, dois, três.', 'superior', 'Cada trecho acende no número falado, primeiro no azul, depois no laranja.', '', 'o outro caminho', 'contar junto', 'contar', 'caminhos'),
+    F('p', 'Os dois têm três quarteirões!', 'superior', 'O 3 aparece em cada caminho.', '', 'tudo', 'mostrar o resultado', 'aparecer', 'numeros'),
+    F('e', 'Fazer curva não deixa o caminho mais longo. O que conta é quantos quarteirões você anda.', 'conjunto', 'Volta à rua; Dedé chega à padaria.', 'h:apresentar/satisfeita d:comemorar', 'padaria', 'nomear a ideia', 'nenhum', 'cena', transicao='corte'),
+    F('u', 'Desenhe no ar o caminho que tem curva.', 'superior', 'O caminho laranja acende de novo, devagar.', 'h:escuta/atencao', 'tudo', 'passar a vez', 'trajeto', 'caminho-laranja', pausa=3, transicao='corte'),
+    X('u', 'Agora clique em Próxima parte.'),
+   ]),
+   C('Todos os caminhos, sem esquecer nenhum', [H, B], 'mapa-do-bairro', {B: 'debinha-jardineira'},
+     ['quarteirao', 'pino-da-debinha', 'praca-desenhada', 'caminho-colorido', 'galeria-de-caminhos', 'malha-do-jogo'],
+     'a malha do jogo com o lápis no começo e a estrela no outro canto, sem nenhum caminho feito', [
+    F('w', 'A Debinha vai até a praça, andando dois quarteirões para a direita e um para cima, em qualquer ordem.', 'superior', 'Vista de cima do bairro: a casa da Debinha num canto e a praça no outro. Helena fala em voz.', '', 'mapa', 'situar', 'aparecer', 'mapa'),
+    F('c', 'Quantos caminhos diferentes ela pode fazer?', 'superior', 'Nada se mexe.', '', 'tudo', 'prever', alvo='mapa', pausa=3),
+    F('e', 'Para não esquecer nenhum, eu penso em quando ela sobe: logo no começo, no meio ou no fim.', 'superior', 'Três caminhos aparecem um de cada vez, cada um de uma cor: sobe no começo, sobe no meio, sobe no fim.', '', 'caminhos já feitos', 'organizar', 'trajeto', 'caminhos'),
+    F('e', 'E cada caminho que eu já testei fica guardado aqui do lado, para eu não repetir.', 'superior', 'Cada caminho vira uma miniatura numa galeria ao lado do mapa.', '', 'mapa', 'guardar o que testou', 'copiar', 'galeria'),
+    F('p', 'São três caminhos, e todos têm três quarteirões.', 'superior', 'As três miniaturas lado a lado, com o 3 em cada uma.', '', 'tudo', 'mostrar o resultado', 'comparar', 'galeria'),
+    F('u', 'Agora é a sua vez. Leve o lápis até a estrela, só para a direita ou para cima.', 'medio', 'Fusão para o palco do jogo da aula 10: a malha de pontos com o lápis num canto e a estrela no outro.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', transicao='fusao'),
+    F('c', 'Quantos passos tem o seu caminho?', 'conjunto', 'Nenhum risco desenhado.', 'h:escuta/curiosa', 'tudo', 'passar a vez', alvo='malha', pausa=3),
+    X('u', 'Para descobrir, clique em Próxima parte.'),
+   ]),
+   C('Olho no engano: bolinhas ou riscos?', [H, D], 'sala-mesa', {D: 'dede-casa'},
+     ['malha-de-pontos', 'lapis', 'numeral-grande'],
+     'o caminho na malha com os quatro riscos acesos e as bolinhas apagadas, enquanto quem assiste conta os riscos', [
+    F('w', 'O Dedé desenhou um caminho na malha de pontos e contou os passos.', 'conjunto', 'Dedé à mesa com uma folha de malha de pontos e um caminho desenhado. Helena à esquerda.', 'h:apresentar/curiosa d:sentado', 'folha', 'situar', 'aparecer', 'cena'),
+    F('t', 'Ele contou um, dois, três, quatro, cinco, tocando em cada bolinha do caminho, e disse: cinco passos.', 'detalhe', 'As cinco bolinhas do caminho acendem, uma a cada número.', '', 'riscos', 'mostrar o engano', 'contar', 'bolinhas'),
+    F('c', 'O que o Dedé contou?', 'detalhe', 'Nada se mexe.', 'd:pensar', 'tudo', 'prever', alvo='caminho', pausa=3),
+    F('r', 'Ele contou as bolinhas, até a bolinha de onde saiu. Um passo é o risco entre duas bolinhas.', 'detalhe', 'As bolinhas apagam e os riscos entre elas ganham contorno.', '', 'bolinhas', 'explicar o engano', 'contorno', 'riscos'),
+    F('n', 'Um, dois, três, quatro: quatro passos.', 'detalhe', 'Cada risco acende com o numeral.', '', 'riscos já contados', 'contar junto', 'contar', 'riscos'),
+    F('e', 'Então, num caminho, conte os riscos, e não as bolinhas.', 'medio', 'A folha parada; o Dedé sorri.', 'h:apresentar/satisfeita d:comemorar', 'folha', 'nomear a ideia', 'nenhum', 'cena'),
+    F('u', 'Conte em voz alta os riscos do caminho do Dedé.', 'detalhe', 'Os quatro riscos pulsam.', 'h:escuta/atencao', 'tudo', 'passar a vez', 'contorno', 'riscos', pausa=3),
+    X('u', 'Quando terminar, clique em Concluir aula.'),
+   ]),
+  ]),
+
+ # ───────────── Aula 11 · cobrir e contar quadradinhos (jogo: aula_exp_area)
+ 11: dict(
+  objetivo='Cobrir uma figura sem buraco e sem passar da borda e contar os quadradinhos por linhas.',
+  clipes=[
+   C('Girar a peça para caber', [H, B], 'quarto-da-debinha', {B: 'debinha-casa'},
+     ['casa-de-bonecas', 'piso-quadriculado', 'peca-de-piso', 'numeral-grande'],
+     'o piso coberto, com a peça girada pulsando, enquanto quem assiste mostra o giro com as mãos', [
+    F('w', 'A Debinha está pondo piso no quarto da casa de bonecas: um chão de duas linhas de quatro quadradinhos.', 'conjunto', 'Debinha ajoelhada diante da casa de bonecas; ao lado, peças de piso. Helena à esquerda.', 'h:apresentar/curiosa b:agachado', 'casa de bonecas', 'situar', 'aparecer', 'cena'),
+    F('e', 'Ela já pôs uma peça quadrada de quatro. Falta encaixar uma peça comprida, de dois quadradinhos, e outra igual.', 'superior', 'Vista de cima do chão: a peça quadrada à esquerda e o espaço vazio à direita; as duas peças compridas fora, deitadas.', '', 'peça quadrada', 'apresentar o encaixe', 'aparecer', 'chao'),
+    F('c', 'Deitada, a peça comprida cabe no espaço que sobrou?', 'superior', 'Uma peça comprida, deitada, para sobre o espaço e passa da borda.', '', 'tudo', 'prever', 'mover', 'peca-comprida', pausa=3),
+    F('e', 'Deitada não cabe: ela passa da borda. Mas, se eu giro a peça, ela entra certinha.', 'superior', 'A peça gira e encaixa em pé; a segunda peça entra do mesmo jeito.', '', 'peça quadrada', 'mostrar o giro', 'mover', 'peca-comprida'),
+    F('e', 'Para conferir, olhe três coisas: não ficou buraco, nada passou da borda e nenhuma peça ficou em cima da outra.', 'superior', 'Três marcas de conferido aparecem, uma a cada coisa falada: os cantos, a borda e as emendas.', '', 'piso', 'conferir', 'aparecer', 'conferencia'),
+    F('n', 'E o chão tem quantos quadradinhos? Duas linhas de quatro: quatro, oito.', 'superior', 'As duas linhas acendem; o 8 aparece grande.', '', 'linhas', 'contar junto', 'contar', 'linhas'),
+    F('u', 'Mostre com as mãos como a Debinha girou a peça.', 'conjunto', 'Volta à casa de bonecas; a peça girada pulsa.', 'h:escuta/atencao b:comemorar', 'tudo', 'passar a vez', 'contorno', 'peca-comprida', pausa=3, transicao='corte'),
+    X('u', 'Agora clique em Próxima parte.'),
+   ]),
+   C('Linha por linha', [H, D], 'mesa-da-cozinha', {D: 'dede-casa'},
+     ['barra-de-chocolate', 'numeral-grande', 'retangulo-do-jogo', 'peca-de-cobrir'],
+     'o retângulo do jogo vazio, com as três peças fora dele, nenhuma encaixada', [
+    F('w', 'O Dedé ganhou uma barra de chocolate de quadradinhos: duas linhas de cinco.', 'conjunto', 'Dedé à mesa com a barra de chocolate na embalagem aberta. Helena à esquerda.', 'h:apresentar/curiosa d:sentado', 'chocolate', 'situar', 'aparecer', 'cena'),
+    F('c', 'Quantos quadradinhos tem a barra?', 'detalhe', 'A barra vista de cima, parada.', 'd:pensar', 'tudo', 'prever', alvo='chocolate', pausa=3),
+    F('n', 'Conte uma linha: cinco. São duas linhas de cinco: cinco, dez.', 'detalhe', 'A primeira linha acende quadradinho por quadradinho; depois a segunda acende inteira no dez.', '', 'linha já contada', 'contar junto', 'contar', 'linhas'),
+    F('e', 'Agora o Dedé comeu três quadradinhos. A barra ficou com um buraco.', 'detalhe', 'Três quadradinhos de um canto somem, deixando o contorno tracejado.', '', 'o resto da barra', 'mostrar a mudança', 'troca-estado', 'buraco'),
+    F('c', 'Quantos quadradinhos sobraram?', 'detalhe', 'Nada se mexe.', '', 'tudo', 'prever', alvo='chocolate', pausa=3),
+    F('p', 'Dez menos três: sete. Tirar um pedaço diminui o que sobra.', 'detalhe', 'Os sete que ficaram acendem; o 7 aparece grande.', 'd:comemorar', 'buraco', 'mostrar o resultado', 'contar', 'resto'),
+    F('u', 'Agora é a sua vez. Cubra o retângulo com as três peças, sem buraco e sem passar da borda.', 'medio', 'Fusão para o palco do jogo da aula 11: o retângulo de quatro linhas de três e as três peças coloridas fora.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', transicao='fusao'),
+    F('c', 'Quantos quadradinhos o retângulo tem?', 'conjunto', 'Nenhuma peça entra.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'retangulo', pausa=3),
+    X('u', 'Para descobrir, clique em Próxima parte.'),
+   ]),
+   C('Olho no engano: mesmo tanto, outra forma', [H, B], 'quarto-da-debinha', {B: 'debinha-casa'},
+     ['casa-de-bonecas', 'peca-de-piso', 'buraco-comprido'],
+     'a peça quadrada parada ao lado do buraco comprido, enquanto quem assiste desenha as duas formas no ar', [
+    F('w', 'No chão da casa de bonecas sobrou um buraco comprido, de quatro quadradinhos em fila.', 'superior', 'Vista de cima: um buraco de 1 por 4 no piso.', '', 'piso', 'situar', 'aparecer', 'buraco'),
+    F('t', 'A Debinha pegou uma peça quadrada de quatro quadradinhos e pensou: tem o mesmo tanto, então cabe.', 'conjunto', 'Debinha segura a peça de 2 por 2 sobre o buraco.', 'h:apresentar/curiosa b:pensar', 'buraco', 'mostrar o engano', 'nenhum', 'cena'),
+    F('c', 'A peça quadrada cabe no buraco comprido?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa b:pensar', 'tudo', 'prever', alvo='cena', pausa=3),
+    F('r', 'Não cabe. As duas têm quatro quadradinhos, mas a forma é diferente: uma é quadrada e a outra é comprida.', 'superior', 'A peça quadrada pousa sobre o buraco, sobra dos lados e deixa buraco no fim.', '', 'buraco', 'explicar o engano', 'mover', 'peca-quadrada'),
+    F('e', 'Ter o mesmo tanto de quadradinhos não quer dizer que encaixa. Confira a forma.', 'medio', 'Lado a lado: a peça quadrada e uma peça comprida que encaixa.', 'h:apresentar/satisfeita b:surpresa', 'peças', 'nomear a ideia', 'comparar', 'pecas'),
+    F('u', 'Desenhe no ar as duas formas: a quadrada e a comprida.', 'medio', 'As duas peças paradas, lado a lado.', 'h:escuta/atencao b:repouso', 'tudo', 'passar a vez', alvo='pecas', pausa=3),
+    X('u', 'Quando terminar, clique em Concluir aula.'),
+   ]),
+  ]),
+
+ # ───────────── Aula 12 · figuras que crescem (jogo: aula_exp_crescer)
+ 12: dict(
+  objetivo='Ver o que chega de uma figura para a seguinte e contar os saltos até uma figura distante.',
+  clipes=[
+   C('O que chega a cada figura', [H, B], 'quarto-da-debinha', {B: 'debinha-casa'},
+     ['trem-de-bloquinhos', 'vagao', 'numeral-grande', 'analogia-trem'],
+     'as três figuras do trem com as peças novas em laranja, enquanto quem assiste mostra nos dedos', [
+    F('w', 'A Debinha está montando um trem que cresce.', 'conjunto', 'Debinha no chão do quarto com bloquinhos. Helena à esquerda.', 'h:apresentar/curiosa b:sentado', 'chão', 'situar', 'aparecer', 'cena'),
+    F('e', 'Na figura um, ele tem dois bloquinhos. Na figura dois, quatro. Na figura três, seis.', 'detalhe', 'As três figuras aparecem lado a lado, cada uma com o seu número embaixo.', '', 'figuras', 'apresentar a sequência', 'aparecer', 'figuras'),
+    F('c', 'O que chega de uma figura para a outra?', 'detalhe', 'Nada se mexe.', 'b:pensar', 'tudo', 'prever', alvo='figuras', pausa=3),
+    F('e', 'Eu pinto de laranja só os bloquinhos novos. Olha só: chegam sempre dois, e a parte antiga fica igual.', 'detalhe', 'Em cada figura, os bloquinhos que chegaram ficam laranja e os antigos continuam azuis.', '', 'parte antiga', 'separar o antigo do novo', 'troca-estado', 'novos'),
+    F('c', 'Então quantos bloquinhos vai ter a figura quatro?', 'detalhe', 'Um lugar vazio pulsa depois da figura três.', '', 'tudo', 'prever', 'lugar-vazio', 'figura-4', pausa=3),
+    F('p', 'Seis e mais dois: oito.', 'detalhe', 'A figura quatro aparece com dois bloquinhos laranja novos.', '', 'figuras', 'mostrar o resultado', 'aparecer', 'figura-4'),
+    F('e', 'É como um trem que ganha dois vagões em cada estação.', 'proximo', 'Desenho de 2 a 3 s: um trem parando numa estação e ganhando dois vagões.', 'h:repouso/satisfeita', 'nada da cena principal', 'analogia', 'analogia', 'quadro-analogia', transicao='corte'),
+    F('u', 'Mostre nos dedos quantos bloquinhos chegam de cada vez.', 'detalhe', 'Volta às figuras; os bloquinhos laranja pulsam.', 'h:escuta/atencao', 'tudo', 'passar a vez', 'contorno', 'novos', pausa=3, transicao='corte'),
+    X('u', 'Agora clique em Próxima parte.'),
+   ]),
+   C('Contar saltos sem desenhar tudo', [H, D], 'quarto-do-dede', {D: 'dede-casa'},
+     ['cofrinho', 'moeda', 'reta-de-dias', 'arco-de-salto', 'figura-do-jogo'],
+     'as figuras 1, 2 e 3 do jogo, com as peças que chegam em laranja e a figura 4 vazia', [
+    F('w', 'O Dedé começou a juntar moedas no cofrinho: no primeiro dia ele pôs duas, e todo dia põe mais duas.', 'conjunto', 'Dedé no quarto com um cofrinho de porquinho e duas moedas. Helena à esquerda.', 'h:apresentar/curiosa d:repouso', 'cofrinho', 'situar', 'aparecer', 'cena'),
+    F('c', 'Do primeiro dia até o sexto dia, quantos saltos de duas moedas acontecem?', 'detalhe', 'Uma fila de seis dias numerados; nenhum arco ainda.', 'd:pensar', 'tudo', 'prever', alvo='dias', pausa=3, ancora='Do primeiro dia até o sexto dia, quantos saltos de duas moedas acontecem?'),
+    F('e', 'Do dia um para o dia dois é um salto. Do dois para o três, outro. Até o dia seis são cinco saltos, um a menos que os dias.', 'detalhe', 'Os arcos entre os dias aparecem um de cada vez; o dia 1 fica marcado como o começo.', '', 'dias', 'contar os saltos', 'trajeto', 'arcos'),
+    F('n', 'Começa com duas e cada salto traz mais duas: quatro, seis, oito, dez, doze.', 'detalhe', 'Cada arco acende com o total novo; o 12 fica grande sobre o dia 6.', '', 'arcos já contados', 'contar junto', 'contar', 'arcos'),
+    F('p', 'No dia seis, o cofrinho tem doze moedas, e eu não precisei desenhar todos os dias de moedas.', 'conjunto', 'O cofrinho cheio; Dedé comemora.', 'h:apresentar/satisfeita d:comemorar', 'cofrinho', 'mostrar o resultado', 'nenhum', 'cena'),
+    F('e', 'Para uma figura distante, conte os saltos e o que cada salto traz.', 'detalhe', 'Os arcos e os totais parados.', '', 'tudo', 'nomear a ideia', 'contorno', 'arcos'),
+    F('u', 'Agora é a sua vez. A figura cresce, e chegam peças novas em cada figura. Você vai montar a figura quatro.', 'medio', 'Fusão para o palco do jogo da aula 12: as figuras 1, 2 e 3 com as peças novas em laranja e as casas tracejadas da figura 4.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', transicao='fusao'),
+    F('c', 'Quantas peças chegam de uma figura para a outra?', 'conjunto', 'A figura 4 vazia.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'figura-4', pausa=3),
+    X('u', 'Para descobrir, clique em Próxima parte.'),
+   ]),
+   C('Olho no engano: número da figura não é quantidade', [H, D, B], 'quarto-da-debinha', {D: 'dede-casa', B: 'debinha-casa'},
+     ['trem-de-bloquinhos', 'numeral-grande'],
+     'a figura cinco com o número 5 embaixo e os dez bloquinhos contados, enquanto quem assiste explica', [
+    F('w', 'O trem da Debinha continuou crescendo, de dois em dois.', 'conjunto', 'As figuras do trem em fila no chão; Debinha e Dedé olhando. Helena à esquerda.', 'h:apresentar/curiosa b:sentado d:sentado', 'figuras', 'situar', 'aparecer', 'cena'),
+    F('t', 'O Dedé apontou para a figura cinco e disse: essa tem cinco bloquinhos, porque é a figura cinco.', 'detalhe', 'A figura cinco ganha contorno; um balão de pensamento mostra o 5.', 'd:apontar-d', 'figuras', 'mostrar o engano', 'contorno', 'figura-5'),
+    F('c', 'O Dedé acertou?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa d:pensar b:pensar', 'tudo', 'prever', alvo='cena', pausa=3),
+    F('r', 'O número da figura diz o lugar dela na fila. A quantidade de bloquinhos é outra coisa: precisa contar ou seguir a regra.', 'detalhe', 'O 5 embaixo da figura acende separado dos bloquinhos.', '', 'bloquinhos', 'explicar o engano', 'contorno', 'numero-da-figura'),
+    F('n', 'Dois, quatro, seis, oito, dez: a figura cinco tem dez bloquinhos.', 'detalhe', 'Os bloquinhos acendem de dois em dois; o 10 aparece grande.', '', 'figura', 'contar junto', 'contar', 'figura-5'),
+    F('e', 'O lugar da figura e a quantidade de peças são duas coisas diferentes.', 'medio', 'O balão do 5 some; o Dedé sorri.', 'h:apresentar/satisfeita d:comemorar', 'figuras', 'nomear a ideia', 'troca-estado', 'balao'),
+    F('u', 'Diga em voz alta: qual é o lugar da figura, e quantos bloquinhos ela tem?', 'detalhe', 'A figura cinco parada, com o 5 e o 10.', 'h:escuta/atencao', 'tudo', 'passar a vez', alvo='figura-5', pausa=3),
+    X('u', 'Quando terminar, clique em Concluir aula.'),
+   ]),
+  ]),
+}

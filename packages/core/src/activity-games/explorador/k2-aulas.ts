@@ -14,7 +14,7 @@ export const K2_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'Um bloco de 6, por 2, por 2. Quantos cubinhos tem uma camada? Use as vistas.',
       hints: ['Toque em "de cima" para ver uma camada. Depois veja de frente.'],
-      rever: 'No vídeo: um bloco de 6, por 2, por 2. São duas camadas com 12 cubos: 24.',
+      rever: 'No vídeo: conte uma camada e depois quantas camadas iguais o bloco tem.',
       config: {
         mechanic: 'aula_con_montar',
         momento: 1,
@@ -51,7 +51,7 @@ export const K2_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'Cubra o tabuleiro 4 por 6 com dominós. Toque numa casa para pôr uma peça.',
       hints: ['Toque numa casa para pôr um dominó. Use girar para pôr em pé.'],
-      rever: 'No vídeo: 4 vezes 6 é igual a 24 quadradinhos; 24 dividido por 2 é igual a 12 peças.',
+      rever: 'No vídeo: deitada ou em pé, a peça cobre dois quadradinhos.',
       config: {
         mechanic: 'aula_con_montar',
         momento: 2,
@@ -78,8 +78,7 @@ export const K2_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'A roda gira um quarto a cada passo. Dê 12 passos com o botão +1 quarto.',
       hints: ['Gire de quarto em quarto. A cada 4 passos, a seta volta para cima.'],
-      rever:
-        'No vídeo: a cada passo, a roda avança um quarto de volta. Depois de 12 passos, tire as voltas de 4.',
+      rever: 'No vídeo: quatro quartos de volta completam uma volta.',
       config: {
         mechanic: 'aula_con_giros',
         momento: 1,
@@ -119,7 +118,8 @@ export const K2_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'Agora são 14 passos. Gire a roda. Pode usar +1 volta.',
       hints: ['Tire as voltas de 4. Quantos passos ficam fora delas?'],
-      rever: 'No vídeo: quatro quartos de volta completam uma volta.',
+      rever:
+        'No vídeo: as voltas inteiras trazem a seta de volta, e só o que sobra muda a direção.',
       config: {
         mechanic: 'aula_con_giros',
         momento: 2,
@@ -150,7 +150,7 @@ export const K2_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'Quantos quadradinhos tem o retângulo todo, de 5 por 7? Complete o registro.',
       hints: ['Conte uma linha: 7. Quantas linhas de 7 há?'],
-      rever: 'No vídeo: de um retângulo 5 por 7, tira-se um 3 por 2. Área total, menos o pedaço.',
+      rever: 'No vídeo: a área é isso: quantos quadradinhos cobrem a figura por dentro.',
       config: {
         mechanic: 'aula_con_area',
         momento: 1,
@@ -184,7 +184,7 @@ export const K2_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'Agora 7 por 6, tirando um pedaço de 3 por 2. Tire o pedaço e diga quanto sobra.',
       hints: ['Primeiro a área toda, depois tire o pedaço.'],
-      rever: 'No vídeo: área total, menos a área do pedaço que saiu.',
+      rever: 'No vídeo: quando falta um pedaço, primeiro a área toda, depois tire o pedaço.',
       config: {
         mechanic: 'aula_con_area',
         momento: 2,
@@ -219,7 +219,7 @@ export const K2_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'Toque num símbolo para testar cada moldura. A casa do cadeado é proibida.',
       hints: ['Toque num símbolo: ele testa cada moldura. Depois troque o símbolo.'],
-      rever: 'No vídeo: 2 símbolos e 5 molduras. Conte todos os pares e tire o proibido.',
+      rever: 'No vídeo: cada linha da tabela tem uma casa para cada coluna.',
       config: {
         mechanic: 'aula_con_tabela',
         momento: 1,
@@ -264,7 +264,7 @@ export const K2_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'Agora 4 símbolos e 4 molduras. Um par é proibido. Faça a tabela.',
       hints: ['Conte a tabela toda e tire só o proibido.'],
-      rever: 'No vídeo: conte todos os pares e retire só o proibido.',
+      rever: 'No vídeo: é mais fácil contar todos os pares e tirar só o proibido.',
       config: {
         mechanic: 'aula_con_tabela',
         momento: 2,
@@ -298,8 +298,7 @@ export const K2_AULAS: AulasFaiscaDoGrupo = {
       prompt:
         'Primeiro um caminho: leve o lápis até a estrela. Só vale para a direita ou para cima.',
       hints: ['Some o número de baixo com o da esquerda.'],
-      rever:
-        'No vídeo: ponha 1 no ponto inicial e, em cada encontro, some as contagens das entradas.',
+      rever: 'No vídeo: em cada encontro, some as entradas: a de baixo e a da esquerda.',
       config: {
         mechanic: 'aula_con_caminhos',
         momento: 1,
@@ -335,7 +334,8 @@ export const K2_AULAS: AulasFaiscaDoGrupo = {
       prompt:
         'Agora 4 para a direita e 2 para cima. Só as bordas têm 1. Toque nos pontos da linha 1 para somar.',
       hints: ['Some o número de baixo com o da esquerda.'],
-      rever: 'No vídeo: em cada encontro, some as contagens das entradas possíveis.',
+      rever:
+        'No vídeo: pela borda só existe um jeito de andar, sempre reto, por isso as bordas têm um.',
       config: {
         mechanic: 'aula_con_caminhos',
         momento: 2,

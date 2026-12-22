@@ -281,6 +281,60 @@ describe('laboratório online no editor (só a equipe): abrir, entrar, jogar e r
     expect(session.state).toMatchObject({ phase: 'closed', problem: { code: 'ended-by-you' } })
   })
 
+  test('dois cliques fazem um pedido e a resposta perdida não revive a sala já encerrada', async () => {
+    let requests = 0
+    let rejectClose: () => void = () => {}
+    const r = rig({
+      online: {
+        ...rig().deps.online,
+        async close() {
+          requests++
+          await new Promise<void>((_, reject) => {
+            rejectClose = () => reject(new OnlineRoomRefusal('SERVICE_UNAVAILABLE'))
+          })
+        },
+      },
+    })
+    const session = createOnlineLabSession(r.deps)
+    await session.open()
+    const fake = r.sessions[0]!
+    fake.room({})
+    const first = session.end()
+    const second = session.end()
+    expect(requests).toBe(1)
+    fake.end('ended')
+    await settle()
+    rejectClose()
+    await Promise.all([first, second])
+    expect(session.state).toMatchObject({ phase: 'failed', room: null, problem: { code: 'ended' } })
+    expect(fake.closes).toBe(1)
+  })
+
+  test('revogação durante o pedido de encerramento desmonta a sala e preserva o aviso', async () => {
+    const r = rig({
+      online: {
+        ...rig().deps.online,
+        async close() {
+          await settle()
+        },
+      },
+    })
+    const session = createOnlineLabSession(r.deps)
+    await session.open()
+    const fake = r.sessions[0]!
+    fake.room({})
+    const request = session.end()
+    fake.end('access-ended')
+    await request
+    await settle()
+    expect(session.state).toMatchObject({
+      phase: 'failed',
+      room: null,
+      problem: { code: 'access-ended' },
+    })
+    expect(fake.closes).toBe(1)
+  })
+
   test('encerrar recusado pelo servidor mantém a pessoa na sala com o motivo', async () => {
     const r = rig({
       online: {

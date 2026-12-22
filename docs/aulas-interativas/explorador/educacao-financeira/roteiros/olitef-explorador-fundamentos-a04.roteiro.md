@@ -1,39 +1,39 @@
-# Partes e mudanças de preço
+# Metade e desconto
 
 Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
 
-## Parte 1. Uma parte de qual total?
+## Parte 1. Metade de um grupo
 
-**Objetivo:** Reconhecer metade de um todo por grupos iguais e conhecer a correspondência com 50%.
+**Objetivo:** Repartir um grupo em duas partes iguais, reconhecer a metade e ler 50% numa etiqueta como metade.
 
 **Clipe:** `olitef-explorador-fundamentos-a04-p01`
 
-**Na tela:** No "Temos oito fichas para duas equipes", alternar fichas entre dois grupos e alinhar os pares até chegar a quatro de cada lado. No "Cada grupo ficou com quatro", contornar uma metade e só então exibir 50% junto ao grupo. Conservar as oito fichas. No "Chegaram mais duas fichas", acrescentar uma por lado. Pausar. Repetir para obter dois grupos de seis, mantendo a correspondência entre os pares.
+**Na tela:** No "vão dividir oito fichas da gincana da Vila", oito fichas em fila no meio da mesa; à esquerda um cartão azul com um círculo e à direita um cartão verde com um triângulo, para a cor não ser a única pista. No "Como dá para dividir sem errar?", pausa de três segundos com as fichas no meio. No "dar uma ficha para cada lado", as fichas vão uma para cada lado, alternando, e as de lados opostos ficam alinhadas em pares. No "Pronto, quatro de cada lado", cada grupo acende ficha por ficha. No "cada parte é a metade", um contorno envolve um dos grupos. No "cinquenta por cento", uma etiqueta 50% aparece ao lado do grupo contornado. No "Aí chegaram mais duas fichas", duas fichas entram no meio da mesa e param. No "Como você faria", pausa final de quatro segundos com as duas fichas paradas no meio.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Temos oito fichas para duas equipes. Cada equipe precisa receber a mesma quantidade. Que tal dar uma para cada lado até acabar? Conte o grupo azul e depois o verde.
+[upbeat, welcoming voice] Debinha e Dedé vão dividir oito fichas da gincana da Vila entre duas equipes, a azul e a verde. Para ser justo, cada equipe precisa receber a mesma quantidade. Como dá para dividir sem errar?
 
-[engaging, conversational voice] Cada grupo ficou com quatro. Os dois grupos juntos formam o todo. Quando dividimos em duas partes iguais, cada uma é metade. Numa etiqueta, cinquenta por cento também quer dizer metade.
+[engaging, energetic, conversational voice] Um jeito bom é dar uma ficha para cada lado, de novo e de novo, até acabar: uma para a azul, uma para a verde, e assim por diante. Pronto, quatro de cada lado. Quando a gente reparte um todo em duas partes iguais, cada parte é a metade. E se uma etiqueta disser cinquenta por cento, ela também quer dizer metade.
 
-[engaging, conversational voice] Chegaram mais duas fichas. Passe uma para cada equipe. Agora temos dez no total e cinco em cada metade. E se fossem doze? Aponte onde colocar as próximas duas.
+[curious] Aí chegaram mais duas fichas. Se uma equipe ficar com as duas, as partes continuam iguais? Como você faria para as duas equipes continuarem com a metade?
 ```
 
-## Parte 2. Desconto, aumento e nova base
+## Parte 2. O que a loja tirou do preço
 
-**Objetivo:** Distinguir desconto e preço final por duas quantidades visíveis.
+**Objetivo:** Separar o desconto do preço a pagar com fichas e prever o preço com outro desconto.
 
 **Clipe:** `olitef-explorador-fundamentos-a04-p02`
 
-**Na tela:** No "O brinquedo custava dez fichas", alinhar dez fichas e mostrar as duas etiquetas com os nomes antes e agora. No "Vamos separar duas fichas", mover duas para a área de desconto e esperar a indicação antes de realçar o grupo de duas. No "Imagine outra promoção sobre o preço antigo", reunir as dez antes de dividir. Destacar alternadamente as legendas de desconto e pagamento.
+**Na tela:** No "Dedé quer um carrinho que custava dez fichas", Dedé diante da vitrine; ao lado do carrinho, dez fichas em duas fileiras de cinco. No "desconto!", o cartaz aparece uma vez, sem piscar sem parar. No "Agora o carrinho custa oito", a etiqueta 10 ganha um risco e a etiqueta 8 aparece ao lado. No "quanto a loja tirou do preço?", pausa de três segundos. No "a gente separa oito de um lado", oito fichas deslizam para a área do que Dedé paga, uma fileira por vez; as outras ficam na área do desconto, marcada com uma tesourinha. No "um é o que sai do preço e o outro é o que você paga", as duas áreas acendem uma depois da outra. No "metade de desconto!", as dez fichas voltam a ficar juntas e um cartaz novo aparece. No "quanto Dedé vai pagar?", pausa final de quatro segundos com as dez fichas juntas, sem separar.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] O brinquedo custava dez fichas. Na vitrine de hoje ele custa oito. O cartaz anuncia um desconto. Você consegue mostrar quantas fichas saíram do preço?
+[curious] Dedé quer um carrinho que custava dez fichas. Hoje a vitrine tem um cartaz: desconto! Agora o carrinho custa oito. Mas, afinal, quanto a loja tirou do preço?
 
-[engaging, conversational voice] Vamos separar duas fichas. Essas duas mostram o desconto. As oito que ficaram mostram o preço a pagar. Se eu perguntar quanto a loja tirou, para onde você aponta?
+[engaging, energetic, conversational voice] Vamos ver com as fichas. As dez fichas são o preço de antes. Se Dedé vai pagar oito, a gente separa oito de um lado, e as que sobram do outro lado mostram o desconto, o que a loja tirou. Repare que são dois grupos diferentes: um é o que sai do preço e o outro é o que você paga.
 
-[engaging, conversational voice] Imagine outra promoção sobre o preço antigo. Desta vez a loja tira metade de dez. Cinco saem e cinco ficam. Mesmo quando os números são iguais, um conta o que saiu e o outro conta o que pagamos.
+[upbeat, encouraging voice] No mês seguinte, a loja anuncia outra promoção, de novo sobre as dez fichas: metade de desconto! Se a loja tira metade de dez, quanto Dedé vai pagar?
 ```

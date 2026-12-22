@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-25-ideia",
-      "plannedVideo": "Título: Dividir em etapas e interpretar o resto\n\nFala integral e direção visual no roteiro 25-divisao-euclidiana.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Grupos grandes primeiro\n\nFala integral e direção visual no roteiro 25-divisao-euclidiana.roteiro.md, Parte 1."
     },
     {
       "key": "video-25-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 25-divisao-euclidiana.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Um resto grande demais\n\nFala integral e direção visual no roteiro 25-divisao-euclidiana.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,11 +26,11 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: 1125 é igual a 7 vezes 160 mais 5.",
+              "rever": "No vídeo: tire primeiro os grupos grandes e depois os menores.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Qual é o resto de 1125 dividido por 7? Tire grupos de 7 do estoque.",
+                "prompt": "Qual é o resto de 1647 dividido por 8? Tire grupos de 8 do estoque.",
                 "hints": [
                   "Comece pelos grupos grandes.",
                   "Quando não couber, passe para os menores."
@@ -38,8 +38,8 @@
                 "config": {
                   "mechanic": "aula_con_divisao",
                   "momento": 1,
-                  "dividendo": 1125,
-                  "divisor": 7,
+                  "dividendo": 1647,
+                  "divisor": 8,
                   "lacunas": [
                     {
                       "caixas": 3,
@@ -53,15 +53,15 @@
                   "plano": ["Grupos grandes", "Grupos menores", "O que sobra"],
                   "tema": "#8a5a00",
                   "previsao": {
-                    "pergunta": "1125 ÷ 7: dá mais de 100 grupos?",
-                    "opcoes": ["Mais de 100", "Menos de 100"]
+                    "pergunta": "1647 ÷ 8: dá mais de 200 grupos?",
+                    "opcoes": ["Mais de 200", "Menos de 200"]
                   },
                   "porque": {
-                    "pergunta": "Por que o resto é 5?",
+                    "pergunta": "Por que o resto é 7?",
                     "itens": [
-                      "Depois de 160 grupos sobram 5, e 5 é menos que 7.",
-                      "Porque 1125 termina em 5.",
-                      "Porque são 160 grupos."
+                      "Depois de 205 grupos sobram 7, e 7 é menos que 8.",
+                      "Porque 1647 termina em 7.",
+                      "Porque são 205 grupos."
                     ]
                   }
                 },
@@ -69,44 +69,40 @@
                   "mechanic": "aula_con_divisao",
                   "registro": [
                     {
-                      "certo": 160,
+                      "certo": 205,
                       "erros": [
                         {
-                          "valor": 1120,
-                          "fala": "1120 é o que os grupos usaram. Aqui vai quantos grupos."
+                          "valor": 1640,
+                          "fala": "1640 é o que os grupos usaram. Aqui vai quantos grupos."
                         },
                         {
-                          "valor": 106,
-                          "fala": "Cada toque do meio são 10 grupos. Veja o contador de grupos."
+                          "valor": 25,
+                          "fala": "Os 2 toques de 100 grupos valem 200. Veja o contador de grupos."
+                        },
+                        {
+                          "valor": 8,
+                          "fala": "8 é o tamanho do grupo. Aqui vai quantos grupos."
                         },
                         {
                           "valor": 7,
-                          "fala": "Cada toque do meio são 10 grupos. Veja o contador de grupos."
-                        },
-                        {
-                          "valor": 16,
-                          "fala": "Cada toque do meio são 10 grupos. Veja o contador de grupos."
-                        },
-                        {
-                          "valor": 5,
-                          "fala": "5 é o que sobrou. Aqui vai quantos grupos."
+                          "fala": "7 é o que sobrou. Aqui vai quantos grupos."
                         }
                       ],
                       "outro": "Confira: some os grupos de cada etapa."
                     },
                     {
-                      "certo": 5,
+                      "certo": 7,
                       "outro": "Confira: o resto é o que fica no estoque no fim."
                     }
                   ],
-                  "explanation": "Isso! 1125 = 7 × 160 + 5. Sobram 5: o resto é 5.",
+                  "explanation": "Isso! 1647 = 8 × 205 + 7. Sobram 7: o resto é 7.",
                   "previsao": 0,
                   "porque": {
                     "certo": 0,
                     "falas": [
-                      "Isso! 1125 = 7 × 160 + 5. Sobram 5: o resto é 5.",
-                      "1135 também termina em 5 e sobra 1.",
-                      "160 são os grupos. O resto é o que não forma grupo."
+                      "Isso! 1647 = 8 × 205 + 7. Sobram 7: o resto é 7.",
+                      "1657 também termina em 7 e sobra 1.",
+                      "205 são os grupos. O resto é o que não forma grupo."
                     ]
                   }
                 }
@@ -115,17 +111,17 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: cem grupos de 7 usam 700 e deixam 534. Depois, grupos menores.",
+              "rever": "No vídeo: o resto é sempre menor que o tamanho do grupo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora 950 dividido por 6. Tire os grupos e digite só o resto.",
-                "hints": ["Tire 100 grupos de 6, depois grupos de 10, depois de 1. O que sobra?"],
+                "prompt": "Agora 860 dividido por 7. Tire os grupos e digite só o resto.",
+                "hints": ["Tire 100 grupos de 7, depois grupos de 10, depois de 1. O que sobra?"],
                 "config": {
                   "mechanic": "aula_con_divisao",
                   "momento": 2,
-                  "dividendo": 950,
-                  "divisor": 6,
+                  "dividendo": 860,
+                  "divisor": 7,
                   "lacunas": [
                     {
                       "caixas": 1,
@@ -135,15 +131,15 @@
                   "plano": ["Grupos grandes", "Grupos menores", "O que sobra"],
                   "tema": "#8a5a00",
                   "previsao": {
-                    "pergunta": "950 ÷ 6: o resto pode ser 6?",
+                    "pergunta": "860 ÷ 7: o resto pode ser 7?",
                     "opcoes": ["Pode", "Não pode"]
                   },
                   "porque": {
-                    "pergunta": "Por que o resto é 2?",
+                    "pergunta": "Por que o resto é 6?",
                     "itens": [
                       "O resto é o último algarismo.",
-                      "950 = 6 × 158 + 2, e 2 é menor que 6.",
-                      "Porque 9 + 5 + 0 = 14, e sobra 2."
+                      "860 = 7 × 122 + 6, e 6 é menor que 7.",
+                      "Porque 8 + 6 + 0 = 14."
                     ]
                   }
                 },
@@ -151,24 +147,24 @@
                   "mechanic": "aula_con_divisao",
                   "registro": [
                     {
-                      "certo": 2,
+                      "certo": 6,
                       "erros": [
                         {
-                          "valor": 158,
-                          "fala": "158 são os grupos. A pergunta é o resto."
+                          "valor": 122,
+                          "fala": "122 são os grupos. A pergunta é o resto."
                         }
                       ],
                       "outro": "Confira: o resto é o que fica no estoque no fim."
                     }
                   ],
-                  "explanation": "Isso! 950 = 6 × 158 + 2. O resto é 2.",
+                  "explanation": "Isso! 860 = 7 × 122 + 6. O resto é 6.",
                   "previsao": 1,
                   "porque": {
                     "certo": 1,
                     "falas": [
-                      "O último é 0, e o resto é 2.",
-                      "Isso! 950 = 6 × 158 + 2. O resto é 2.",
-                      "Somar os algarismos não dá o resto por 6. Os grupos dão."
+                      "O último é 0, e o resto é 6.",
+                      "Isso! 860 = 7 × 122 + 6. O resto é 6.",
+                      "Somar os algarismos não dá o resto por 7. Os grupos dão."
                     ]
                   }
                 }
@@ -182,8 +178,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Dividir em etapas e interpretar o resto",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Grupos grandes primeiro",
+      "objective": "Dividir uma quantidade grande tirando primeiro os grupos grandes e depois os menores, escrever o resultado como grupos vezes o tamanho do grupo mais o resto, e explicar por que o resto é sempre menor que o grupo.",
       "intent": "explanation",
       "blockKeys": ["video-25-ideia"],
       "workspaceKey": null,
@@ -196,8 +192,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Um resto grande demais",
+      "objective": "Dividir uma quantidade grande tirando primeiro os grupos grandes e depois os menores, escrever o resultado como grupos vezes o tamanho do grupo mais o resto, e explicar por que o resto é sempre menor que o grupo.",
       "intent": "explanation",
       "blockKeys": ["video-25-aplicar"],
       "workspaceKey": null,
@@ -211,7 +207,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Dividir uma quantidade grande tirando primeiro os grupos grandes e depois os menores, escrever o resultado como grupos vezes o tamanho do grupo mais o resto, e explicar por que o resto é sempre menor que o grupo.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

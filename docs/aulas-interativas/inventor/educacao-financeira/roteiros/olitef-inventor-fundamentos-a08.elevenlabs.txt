@@ -1,13 +1,13 @@
-[curious] Uma conta passou de cento e cinquenta para cento e oitenta e um reais. Parece que rendeu trinta e um. Antes de aceitar essa hipótese, abra o extrato comigo. Houve um depósito de quarenta reais e um saque de quinze.
+[upbeat, welcoming voice] Debinha está juntando dinheiro para a viagem da turma e abriu o aplicativo: a conta passou de cento e cinquenta para cento e oitenta e um reais. Uau, rendeu trinta e um em um mês? Antes de comemorar, vale abrir o extrato, porque nem todo aumento é rendimento.
 
-[engaging, conversational voice] Depositar é colocar recursos na conta. O valor depositado recebe o nome de aporte. O dinheiro colocado pela própria pessoa, descontado o saque, explica vinte e cinco reais do aumento. Qual parte ainda falta explicar?
+[confident, clear, unhurried voice] No extrato aparecem quatro linhas: um depósito de quarenta, que ela mesma fez e que se chama aporte, um saque de quinze, que ela tirou para um ingresso, um rendimento, que é o que a aplicação acrescentou pelas regras dela, e um bônus de vinte que o banco anunciou, mas ainda não pagou. O bônus fica fora da conta de hoje, porque dinheiro prometido não é dinheiro que entrou. E o aporte e o saque são dinheiro dela entrando e saindo; só o rendimento veio da aplicação.
 
-[engaging, conversational voice] Poupar é separar recursos para depois. Investir envolve uma expectativa de resultado e riscos. Para analisar um ganho, confira as datas, os custos e o que realmente entrou. Um bônus prometido ainda não pago fica fora do caixa de hoje.
+[curious] Então, antes de separar o que veio da própria Debinha, dá um palpite: o saldo cresceu mais ou menos do que o rendimento?
 
 [long pause]
 
-[curious] O clube precisa pagar o ônibus no dia doze. Uma opção promete retorno maior, mas só libera o dinheiro no dia quinze. Outra prevê acesso no dia onze. Qual informação você verificaria antes de comparar os ganhos?
+[upbeat, welcoming voice] Dedé precisa de cem reais para o ingresso do festival, no sábado, e pensa onde deixar esse dinheiro até lá. Um amigo promete devolver com cinco a mais, só que esse amigo é famoso por esquecer. Outra ideia é comprar figurinhas raras e revender na sexta, se o preço não cair. E tem uma caixinha que rende um pouco, mas só abre no fim do mês. Qual dessas ideias te deixa mais tranquilo?
 
-[engaging, conversational voice] Liquidez é a facilidade de converter um recurso em dinheiro disponível nas condições necessárias. O vencimento é a data prevista para terminar o compromisso. Às vezes dá para vender antes, mas o preço pode ter caído. Essa variação traz risco de mercado.
+[engaging, energetic, conversational voice] Cada ideia esconde uma pergunta. A caixinha: o dinheiro chega a tempo? Conseguir usar o dinheiro na hora em que precisa, sem perder valor, se chama liquidez. As figurinhas: e se o preço cair justo quando ele precisar vender? Isso é risco de mercado. O amigo: e se quem deve não pagar? Isso é risco de crédito. Render mais não adianta nada se o dinheiro só chega depois do festival.
 
-[engaging, conversational voice] O risco de crédito aparece quando quem deve pode não pagar. Compare prazo, risco e rentabilidade, que relaciona o resultado ao valor aplicado. Em uma reserva para imprevistos, conseguir acesso no momento necessário pode pesar mais que uma taxa maior.
+[thoughtful] Agora o clube precisa pagar o ônibus no dia doze. A opção A libera o dinheiro no dia onze. A opção B promete render mais, mas só libera no dia quinze. A opção C pode ser vendida antes, por um preço que ninguém sabe. Qual pergunta pesa mais aqui, e qual opção responde a ela?

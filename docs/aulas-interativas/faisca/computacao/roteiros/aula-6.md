@@ -8,9 +8,9 @@ EI03CO06
 
 computacao-faisca-a06-p01
 
-Debinha vai brincar no quintal. Está chovendo? Vejo gotas. Se está chovendo, ela abre o guarda-chuva. Quando a chuva para e o sol aparece, ela troca o guarda-chuva pelo chapéu. Vamos brincar de mudar o céu?
+[upbeat, welcoming voice] Sabe o sinal de atravessar a rua, aquele com um bonequinho? Quando o bonequinho está parado, a gente espera, e quando ele está andando, a gente atravessa. [engaging, energetic, conversational voice] Por isso, antes de escolher, a gente olha o sinal. Vamos brincar: bonequinho parado, mão parada na frente, assim. [short pause] Bonequinho andando, dedinhos andando no ar. [short pause] [curious] A Debinha também olha uma coisa antes de escolher o que levar para o quintal: o céu. Na porta estão pendurados o guarda-chuva e o chapéu. [thoughtful] Ela olha lá para cima e vê o céu assim. O que você acha que ela deve levar? [short pause] [upbeat, encouraging voice] Daqui a pouco é você quem vai olhar o céu e escolher por ela.
 
-**Na tela.** Alternar as duas condições. Fazer as gotas sumirem antes de mostrar o sol.
+**Na tela.** No "Sabe o sinal de atravessar a rua", aparece o sinal de pedestre com o bonequinho parado em cima e o bonequinho andando embaixo. No "Quando o bonequinho está parado", só o de cima acende. No "quando ele está andando", só o de baixo acende. No "mão parada na frente", Helena mostra a palma para a câmera. No "dedinhos andando no ar", os dedos dela andam no ar. No "Na porta estão pendurados", aparece a porta do quintal com Debinha, o guarda-chuva e o chapéu no cabide. No "vê o céu assim", nuvens e gotas aparecem lá fora. Plano a plano em [aula-6.storyboard.md](../producao-flat2d/aula-6.storyboard.md).
 
 **Faça você.** Está chovendo. Escolha o que Debinha abre.
 
@@ -20,9 +20,9 @@ Debinha vai brincar no quintal. Está chovendo? Vejo gotas. Se está chovendo, e
 
 computacao-faisca-a06-p02
 
-O sol apareceu. Dedé combinou fazer o piquenique no gramado se o céu estiver ensolarado. Se chover, vai levar a cesta para a casinha. Olhe o céu cada vez que for escolher. O que faria se as gotas voltassem?
+[upbeat, welcoming voice] O Dedé vai fazer um piquenique e combinou assim: se tiver sol, a toalha vai para o gramado, e se chover, a cesta vai para dentro da casinha. [engaging, energetic, conversational voice] Vamos fazer o combinado com o corpo? Sol: abra os braços bem grandes. [short pause] Chuva: faça um telhado com as mãos em cima da cabeça. [short pause] [curious] Só que o céu pode mudar no meio do piquenique. Por isso o Dedé não olha uma vez só: ele olha o céu de novo cada vez que precisa escolher. [thoughtful] E se as gotas voltarem bem na hora do lanche? [short pause] [upbeat, encouraging voice] Agora é a sua vez: olhe o céu da Debinha e o do Dedé, e escolha de novo cada vez que o céu mudar.
 
-**Na tela.** Mostrar gramado e casinha juntos e alternar o céu sem mudar a posição dos lugares.
+**Na tela.** No "O Dedé vai fazer um piquenique", aparecem o gramado com a árvore e a casinha com telhado, nos mesmos lugares até o fim. No "se tiver sol", um quadrinho com sol e toalha no gramado aparece no alto. No "se chover", outro quadrinho com nuvem e cesta na casinha aparece ao lado dele. No "abra os braços bem grandes", Helena abre os braços. No "faça um telhado com as mãos", Helena junta as mãos sobre a cabeça. No "ele olha o céu de novo", o céu passa de sol para nuvens e volta, sem mudar a posição dos lugares. No "E se as gotas voltarem", as gotas começam a cair e Dedé fica parado com a cesta. Plano a plano em [aula-6.storyboard.md](../producao-flat2d/aula-6.storyboard.md).
 
 **Faça você.** Está sol. Leve o piquenique para o gramado.
 
@@ -30,4 +30,4 @@ O sol apareceu. Dedé combinou fazer o piquenique no gramado se o céu estiver e
 
 ## Para observar
 
-Imite chuva ou sol com as mãos e deixe a criança responder com um gesto.
+Imite chuva ou sol com as mãos e deixe a criança responder com um gesto. Na rua, olhem juntos o bonequinho do sinal antes de atravessar.

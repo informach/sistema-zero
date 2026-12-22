@@ -8,33 +8,38 @@
   "format": "video-gravado-teorico",
   "learnerTextLessons": false,
   "scriptAudience": "equipe-de-producao",
-  "presenterAvatar": "a-definir-Helena-ou-Julio",
+  "presenterAvatar": "Helena",
   "activityGuide": "Zappy, com Ouvir sob demanda e voz ElevenLabs; sem áudio gerado nesta autoria",
   "lessons": [
     {
       "key": "olitef-construtor-fundamentos-a01",
-      "title": "O dinheiro e as instituições",
+      "title": "Dinheiro, reserva e saldo",
       "delivery": "video-gravado",
       "videoState": "a-gravar",
       "parts": [
         {
           "key": "olitef-construtor-fundamentos-a01-p01",
           "topic": "dinheiro",
-          "title": "Para que existe dinheiro?",
-          "objective": "Explicar como uma unidade de valor facilita trocas e reconhecer que o dinheiro disponível é limitado.",
+          "title": "Para que serve o dinheiro?",
+          "objective": "Reconhecer o dinheiro como uma medida comum para comparar e somar preços, separar a reserva antes de escolher e somar valores com centavos.",
           "macro": "MA01/MT01",
-          "script": "A turma vai preparar cartazes para uma feira. A papelaria aceita dinheiro, então o grupo consegue comparar os materiais em reais, mesmo sem ter um objeto para trocar com a loja.\n\nHá oitenta reais na caixa da turma. Quarenta precisam ficar para a próxima oficina. Quanto podemos gastar hoje? Vamos reservar quarenta de um lado e abrir a lista de preços do outro.\n\nO papel custa vinte e dois reais e cinquenta centavos. As canetas custam dezessete reais e cinquenta. Junte os centavos primeiro. Eles formam um real. O kit inteiro custa quarenta reais. E se escolhermos giz no lugar das canetas?",
-          "audioScript": "[curious] A turma vai preparar cartazes para uma feira. A papelaria aceita dinheiro, então o grupo consegue comparar os materiais em reais, mesmo sem ter um objeto para trocar com a loja.\n\n[engaging, conversational voice] Há oitenta reais na caixa da turma. Quarenta precisam ficar para a próxima oficina. Quanto podemos gastar hoje? Vamos reservar quarenta de um lado e abrir a lista de preços do outro.\n\n[engaging, conversational voice] O papel custa vinte e dois reais e cinquenta centavos. As canetas custam dezessete reais e cinquenta. Junte os centavos primeiro. Eles formam um real. O kit inteiro custa quarenta reais. E se escolhermos giz no lugar das canetas?",
-          "screenDirection": "No \"A turma vai preparar cartazes para uma feira\", mostrar dois produtos com preços em reais e a carteira do grupo. No \"Há oitenta reais na caixa da turma\", dividir a barra de oitenta em duas metades. Travar visualmente a reserva. No \"O papel custa vinte e dois reais e cinquenta centavos\", mostrar o transporte de cem centavos para um real. Somar o kit, mostrar a sobra e abrir a etiqueta do giz a doze reais e cinquenta.",
+          "voiceTags": [
+            "[upbeat, welcoming voice]",
+            "[curious]",
+            "[confident, clear, unhurried voice]"
+          ],
+          "script": "A turma de Debinha e Dedé vai fazer cartazes para a feira de ciências. Imagine se, para comprar o papel, a turma tivesse que levar um bolo e torcer para o dono da papelaria querer bolo justo hoje. Ainda bem que existe dinheiro: com ele, todos os preços ficam na mesma medida, em reais, e dá para comparar e somar.\n\nNa caixa da turma tem oitenta reais. Só que quarenta precisam ficar guardados para a oficina do mês que vem, e esse dinheiro separado tem um nome: reserva. Então, sem mexer na reserva, quanto a turma pode gastar hoje?\n\nPode gastar quarenta. O papel custa vinte e dois reais e cinquenta centavos, e as canetas, dezessete e cinquenta. Junte primeiro os centavos: cinquenta mais cinquenta formam um real. Depois os reais: vinte e dois mais dezessete dão trinta e nove, e com aquele real, quarenta. O kit cabe, e a reserva continua lá. E se a turma pagar esse kit com uma nota de cinquenta, quanto volta de troco?",
+          "audioScript": "[upbeat, welcoming voice] A turma de Debinha e Dedé vai fazer cartazes para a feira de ciências. Imagine se, para comprar o papel, a turma tivesse que levar um bolo e torcer para o dono da papelaria querer bolo justo hoje. Ainda bem que existe dinheiro: com ele, todos os preços ficam na mesma medida, em reais, e dá para comparar e somar.\n\n[curious] Na caixa da turma tem oitenta reais. Só que quarenta precisam ficar guardados para a oficina do mês que vem, e esse dinheiro separado tem um nome: reserva. Então, sem mexer na reserva, quanto a turma pode gastar hoje?\n\n[confident, clear, unhurried voice] Pode gastar quarenta. O papel custa vinte e dois reais e cinquenta centavos, e as canetas, dezessete e cinquenta. Junte primeiro os centavos: cinquenta mais cinquenta formam um real. Depois os reais: vinte e dois mais dezessete dão trinta e nove, e com aquele real, quarenta. O kit cabe, e a reserva continua lá. E se a turma pagar esse kit com uma nota de cinquenta, quanto volta de troco?",
+          "screenDirection": "No \"A turma de Debinha e Dedé vai fazer cartazes\", Debinha e Dedé diante de uma mesa com cartolinas, na sala da turma. No \"levar um bolo\", meme vetorial de dois segundos: o dono da papelaria olha um bolo no balcão com cara de dúvida. No \"todos os preços ficam na mesma medida\", as etiquetas de papel, canetas e giz aparecem em reais, lado a lado. No \"Na caixa da turma tem oitenta reais\", uma barra de oitenta em oito blocos de dez. No \"esse dinheiro separado tem um nome: reserva\", quatro blocos da barra ganham um cadeado. No \"quanto a turma pode gastar hoje?\", pausa de três segundos com a barra parada. No \"O papel custa vinte e dois reais e cinquenta centavos\", as etiquetas do papel e das canetas em destaque. No \"Junte primeiro os centavos\", as duas moedas de cinquenta centavos se juntam numa moeda de um real. No \"Depois os reais\", a conta trinta e nove mais um dá quarenta, ao lado da parte livre da barra. No \"quanto volta de troco?\", uma nota de cinquenta ao lado do kit, sem troco desenhado; pausa final de quatro segundos.",
           "optionalActivity": null,
           "source": "S13 p.28 a 30; S14 p.25 a 27; S15 p.33 a 35",
           "presentationPlan": {
             "learnerIndependentReadingRequired": false,
             "teacherGuidanceInAudio": false,
             "visualBeats": [
-              "A turma vai preparar cartazes para uma feira",
-              "Há oitenta reais na caixa da turma",
-              "O papel custa vinte e dois reais e cinquenta centavos"
+              "A turma de Debinha e Dedé vai fazer cartazes para a feira de ciências",
+              "Na caixa da turma tem oitenta reais",
+              "Pode gastar quarenta"
             ],
             "primaryRepresentation": "imagem ligada a tabela e conta",
             "writtenAnswerRequired": false
@@ -43,21 +48,22 @@
         {
           "key": "olitef-construtor-fundamentos-a01-p02",
           "topic": "pagamentos",
-          "title": "Dinheiro, conta, Pix e instituições",
-          "objective": "Distinguir saldo, meio de pagamento e instituição; relacionar serviços a seus responsáveis.",
+          "title": "O que está na conta hoje?",
+          "objective": "Acompanhar um Pix como dinheiro que muda de conta, reconhecer o saldo e separar o limite do cartão do dinheiro que já está na conta.",
           "macro": "MA01/MT01",
-          "script": "O extrato da feira começa em zero. Entram oitenta reais e saem quarenta por Pix. Qual é o saldo? O Pix é o meio de pagamento. O banco registra o movimento e o celular mostra os quarenta reais que ficaram.\n\nApareceu um limite de cinquenta reais. Dá para somar esse valor ao saldo? O crédito gera uma obrigação de pagar depois. Já o débito usa o saldo da conta. Confira também a data de um pagamento agendado antes de descontá-lo.\n\nPara descobrir a quem recorrer, consulte o quadro. Bancos oferecem contas. Corretoras fazem a intermediação de investimentos. Na bolsa acontecem negociações. Seguradoras oferecem seguros. Se uma operação parecer estranha, pare e procure um adulto de confiança.",
-          "audioScript": "[curious] O extrato da feira começa em zero. Entram oitenta reais e saem quarenta por Pix. Qual é o saldo? O Pix é o meio de pagamento. O banco registra o movimento e o celular mostra os quarenta reais que ficaram.\n\n[engaging, conversational voice] Apareceu um limite de cinquenta reais. Dá para somar esse valor ao saldo? O crédito gera uma obrigação de pagar depois. Já o débito usa o saldo da conta. Confira também a data de um pagamento agendado antes de descontá-lo.\n\n[engaging, conversational voice] Para descobrir a quem recorrer, consulte o quadro. Bancos oferecem contas. Corretoras fazem a intermediação de investimentos. Na bolsa acontecem negociações. Seguradoras oferecem seguros. Se uma operação parecer estranha, pare e procure um adulto de confiança.",
-          "screenDirection": "No \"O extrato da feira começa em zero\", lançar o depósito e o Pix em duas linhas de um extrato fictício. Mostrar a conta de destino. No \"Apareceu um limite de cinquenta reais\", separar o limite do saldo. Deixar a cobrança de quinze reais em amanhã e avançar um dia até o saldo de vinte e cinco. No \"Para descobrir a quem recorrer, consulte o quadro\", conectar cada serviço ao desenho. Incluir legenda de supervisão com Banco Central, CVM, Susep e Previc e suas áreas. Não usar dados de pessoas.",
+          "voiceTags": ["[curious]", "[thoughtful]", "[upbeat, encouraging voice]"],
+          "script": "Sabe quando um adulto paga a padaria pelo celular e parece que o dinheiro sumiu no ar? Ele não sumiu. A avó de Debinha tinha cinquenta reais na conta e pagou vinte por Pix: esses vinte saíram da conta dela e entraram na conta da padaria. O celular só levou a ordem, e o banco anotou a mudança. O que ficou na conta, trinta reais, se chama saldo.\n\nSó que, na tela, aparece outro número: limite do cartão, cem reais. Dá para somar esse limite ao saldo? Não dá, porque esse dinheiro não é da avó. É um valor que o banco pode emprestar, e tudo o que ela usar dele vira uma conta para pagar depois. Isso é crédito.\n\nAgora olhe o extrato da caixa da turma: hoje entrou um depósito, saiu um Pix, aparece um limite e tem uma conta marcada para amanhã. Quais desses movimentos já mudaram o saldo de hoje, e quais ainda não?",
+          "audioScript": "[curious] Sabe quando um adulto paga a padaria pelo celular e parece que o dinheiro sumiu no ar? Ele não sumiu. A avó de Debinha tinha cinquenta reais na conta e pagou vinte por Pix: esses vinte saíram da conta dela e entraram na conta da padaria. O celular só levou a ordem, e o banco anotou a mudança. O que ficou na conta, trinta reais, se chama saldo.\n\n[thoughtful] Só que, na tela, aparece outro número: limite do cartão, cem reais. Dá para somar esse limite ao saldo? Não dá, porque esse dinheiro não é da avó. É um valor que o banco pode emprestar, e tudo o que ela usar dele vira uma conta para pagar depois. Isso é crédito.\n\n[upbeat, encouraging voice] Agora olhe o extrato da caixa da turma: hoje entrou um depósito, saiu um Pix, aparece um limite e tem uma conta marcada para amanhã. Quais desses movimentos já mudaram o saldo de hoje, e quais ainda não?",
+          "screenDirection": "No \"Sabe quando um adulto paga a padaria pelo celular\", a avó, figurante, no balcão da padaria com um celular desenhado, sem marca nem tela real de banco. No \"parece que o dinheiro sumiu no ar\", meme vetorial de dois segundos: notas com asinhas saem do celular e um risco cruza o desenho. No \"esses vinte saíram da conta dela\", duas caixas de conta ligadas por uma seta; duas notas de dez percorrem a seta. No \"O celular só levou a ordem\", o celular pequeno com uma setinha até o prédio do banco, sem logotipo. No \"se chama saldo\", contorno nos trinta reais que ficaram na conta da avó. No \"limite do cartão, cem reais\", uma etiqueta tracejada de cem aparece fora da caixa da conta. No \"Dá para somar esse limite ao saldo?\", pausa de três segundos com a etiqueta parada fora da caixa. No \"vira uma conta para pagar depois\", a etiqueta ganha uma seta tracejada até um calendário. No \"olhe o extrato da caixa da turma\", um extrato com quatro linhas desenhadas, sem valores: depósito, Pix, limite e conta de amanhã. No \"Quais desses movimentos já mudaram o saldo de hoje\", pausa final de quatro segundos, sem nenhuma linha marcada.",
           "optionalActivity": null,
           "source": "S13 p.29 a 30; S21 p.18 a 20; prova 2025 N2 Q10",
           "presentationPlan": {
             "learnerIndependentReadingRequired": false,
             "teacherGuidanceInAudio": false,
             "visualBeats": [
-              "O extrato da feira começa em zero",
-              "Apareceu um limite de cinquenta reais",
-              "Para descobrir a quem recorrer, consulte o quadro"
+              "Sabe quando um adulto paga a padaria pelo celular e parece que o dinheiro sumiu no ar? Ele não sumiu",
+              "Só que, na tela, aparece outro número: limite do cartão, cem reais",
+              "Agora olhe o extrato da caixa da turma: hoje entrou um depósito, saiu um Pix, aparece um limite e tem uma conta marcada para amanhã"
             ],
             "primaryRepresentation": "imagem ligada a tabela e conta",
             "writtenAnswerRequired": false
@@ -75,20 +81,25 @@
           "key": "olitef-construtor-fundamentos-a02-p01",
           "topic": "necessidades",
           "title": "O que importa nesta escolha?",
-          "objective": "Comparar necessidades, desejos, contexto e influência da publicidade sem moralizar o consumo.",
+          "objective": "Separar o que já se tem, o que faz falta e o que só cria pressa numa escolha de compra, e rever o plano quando a situação muda.",
           "macro": "MA01/MT04",
-          "script": "Falta uma hora para acabar a promoção de lápis. A turma já tem lápis para todos, mas ainda precisa de uma cartolina para montar a exposição. O que tem prazo aqui, a tarefa ou o anúncio?\n\nO anúncio tenta acelerar a escolha. Vamos verificar o que já temos, o que falta e quanto podemos gastar. Um desconto pode ajudar quando o produto atende ao plano. Também podemos escolher esperar.\n\nA escola acaba de doar uma cartolina. O que você mudaria na lista? A necessidade foi atendida de outro jeito. Podemos consultar a turma antes de destinar a sobra a uma nova compra.",
-          "audioScript": "[curious] Falta uma hora para acabar a promoção de lápis. A turma já tem lápis para todos, mas ainda precisa de uma cartolina para montar a exposição. O que tem prazo aqui, a tarefa ou o anúncio?\n\n[engaging, conversational voice] O anúncio tenta acelerar a escolha. Vamos verificar o que já temos, o que falta e quanto podemos gastar. Um desconto pode ajudar quando o produto atende ao plano. Também podemos escolher esperar.\n\n[engaging, conversational voice] A escola acaba de doar uma cartolina. O que você mudaria na lista? A necessidade foi atendida de outro jeito. Podemos consultar a turma antes de destinar a sobra a uma nova compra.",
-          "screenDirection": "No \"Falta uma hora para acabar a promoção de lápis\", colocar lado a lado o aviso da loja e a lista do projeto. Pausar. No \"O anúncio tenta acelerar a escolha\", riscar lápis da lista de faltas e destacar a cartolina. Deixar a verba visível. No \"A escola acaba de doar uma cartolina\", levar a doação ao painel da feira. Mudar o estado do material sem reduzir o dinheiro disponível.",
+          "voiceTags": [
+            "[upbeat, welcoming voice]",
+            "[engaging, energetic, conversational voice]",
+            "[curious]"
+          ],
+          "script": "A exposição da turma é amanhã, e Dedé passa na frente da papelaria. Na vitrine, um cartaz pisca: promoção de lápis, só até o fim da hora! Só que a turma já tem lápis para todo mundo. O que ainda falta mesmo é uma cartolina para montar o painel. Então, o que tem pressa de verdade aqui: a exposição ou a promoção?\n\nA pressa é do anúncio. O relógio piscando existe para a gente decidir rápido, antes de pensar. Por isso, vale separar três coisas: o que a turma já tem, o que faz falta hoje e o que só está criando pressa. Os lápis já estão na caixa, a cartolina faz falta, e o relógio é só pressão. Querer aproveitar uma promoção é natural, e ela até ajuda quando o produto já estava no plano.\n\nAgora imagine que, à tarde, a escola doou uma cartolina para a turma. Antes de gastar o dinheiro que estava separado para ela, o que você faria primeiro?",
+          "audioScript": "[upbeat, welcoming voice] A exposição da turma é amanhã, e Dedé passa na frente da papelaria. Na vitrine, um cartaz pisca: promoção de lápis, só até o fim da hora! Só que a turma já tem lápis para todo mundo. O que ainda falta mesmo é uma cartolina para montar o painel. Então, o que tem pressa de verdade aqui: a exposição ou a promoção?\n\n[engaging, energetic, conversational voice] A pressa é do anúncio. O relógio piscando existe para a gente decidir rápido, antes de pensar. Por isso, vale separar três coisas: o que a turma já tem, o que faz falta hoje e o que só está criando pressa. Os lápis já estão na caixa, a cartolina faz falta, e o relógio é só pressão. Querer aproveitar uma promoção é natural, e ela até ajuda quando o produto já estava no plano.\n\n[curious] Agora imagine que, à tarde, a escola doou uma cartolina para a turma. Antes de gastar o dinheiro que estava separado para ela, o que você faria primeiro?",
+          "screenDirection": "No \"A exposição da turma é amanhã\", Dedé na calçada, com a mochila nas costas, diante da vitrine da papelaria. No \"um cartaz pisca\", o cartaz com um relógio de contagem pisca uma única vez. No \"a turma já tem lápis para todo mundo\", um balão de pensamento com a caixa de lápis cheia. No \"O que ainda falta mesmo é uma cartolina\", no mesmo balão, o lugar da cartolina vazio e pulsando. No \"o que tem pressa de verdade aqui\", pausa de três segundos com o cartaz e o balão parados. No \"vale separar três coisas\", três colunas desenhadas com um ícone em cada, sem palavras: caixa cheia, lugar vazio e relógio. No \"Os lápis já estão na caixa\", os lápis, a cartolina e o relógio vão, um por vez, para a sua coluna. No \"Querer aproveitar uma promoção é natural\", Helena sorri, de volta ao quadro. No \"a escola doou uma cartolina\", uma cartolina chega à mesa da turma; a verba continua à vista, do mesmo tamanho. No \"o que você faria primeiro?\", pausa final de quatro segundos com a cartolina e a verba paradas.",
           "optionalActivity": null,
           "source": "S13 parte1; S14 parte1; PDF complementar p.11 a 16,32 a 34,40 a 41",
           "presentationPlan": {
             "learnerIndependentReadingRequired": false,
             "teacherGuidanceInAudio": false,
             "visualBeats": [
-              "Falta uma hora para acabar a promoção de lápis",
-              "O anúncio tenta acelerar a escolha",
-              "A escola acaba de doar uma cartolina"
+              "A exposição da turma é amanhã, e Dedé passa na frente da papelaria",
+              "A pressa é do anúncio",
+              "Agora imagine que, à tarde, a escola doou uma cartolina para a turma"
             ],
             "primaryRepresentation": "imagem ligada a tabela e conta",
             "writtenAnswerRequired": false
@@ -98,20 +109,25 @@
           "key": "olitef-construtor-fundamentos-a02-p02",
           "topic": "orcamento",
           "title": "Entradas, saídas e saldo",
-          "objective": "Organizar receitas e despesas do mesmo período e calcular ou representar o saldo.",
+          "objective": "Organizar o que entrou e o que saiu num período, calcular o saldo e deixar no plano o que ainda não foi pago.",
           "macro": "MA01/MT04",
-          "script": "A caixa da feira recebeu oitenta reais nesta semana. Foram pagos trinta e dois em materiais e vinte e quatro em transporte. O lanche da próxima semana já aparece no planejamento. Ele entra nas despesas de hoje?\n\nVamos separar as despesas pagas das previstas. Trinta e dois mais vinte e quatro dão cinquenta e seis. Dos oitenta, ficam vinte e quatro reais. Esse saldo ajuda a planejar o lanche.\n\nChegou uma correção no recibo do transporte. O grupo vai receber quatro reais de volta. O saldo deve aumentar ou diminuir? Antes de trocar a etiqueta, explique sua previsão usando o recibo.",
-          "audioScript": "[curious] A caixa da feira recebeu oitenta reais nesta semana. Foram pagos trinta e dois em materiais e vinte e quatro em transporte. O lanche da próxima semana já aparece no planejamento. Ele entra nas despesas de hoje?\n\n[engaging, conversational voice] Vamos separar as despesas pagas das previstas. Trinta e dois mais vinte e quatro dão cinquenta e seis. Dos oitenta, ficam vinte e quatro reais. Esse saldo ajuda a planejar o lanche.\n\n[engaging, conversational voice] Chegou uma correção no recibo do transporte. O grupo vai receber quatro reais de volta. O saldo deve aumentar ou diminuir? Antes de trocar a etiqueta, explique sua previsão usando o recibo.",
-          "screenDirection": "No \"A caixa da feira recebeu oitenta reais nesta semana\", mostrar a entrada e os três registros em ordem de data. Marcar o limite da semana. No \"Vamos separar as despesas pagas das previstas\", mover somente as duas despesas pagas ao extrato. Conferir a soma dos gastos com a sobra. No \"Chegou uma correção no recibo do transporte\", reduzir o transporte de vinte e quatro para vinte. Pausar e atualizar o saldo para vinte e oito com as duas versões lado a lado.",
+          "voiceTags": [
+            "[upbeat, welcoming voice]",
+            "[engaging, energetic, conversational voice]",
+            "[curious]"
+          ],
+          "script": "Debinha cuida do dinheiro do lanche dela durante a semana. Na segunda, ganhou vinte reais da avó. Na terça, gastou seis no suco, e na quarta, cinco no sanduíche. Para não se perder, ela anota tudo numa folha com duas colunas: o que entrou de um lado e o que saiu do outro.\n\nSeis mais cinco dão onze reais de saídas. Tirando onze dos vinte que entraram, ficam nove, e esse é o saldo da semana. Só que no sábado tem um passeio que vai custar quatro reais. Ele já entra na coluna do que saiu? Ainda não, porque ainda não foi pago. Ele fica anotado no plano, mas não sai do saldo de hoje.\n\nAgora olhe o caixa da feira da turma nesta semana: entraram oitenta reais, foram pagos os materiais e o transporte, e o lanche da semana que vem já aparece no plano. Quais dessas despesas entram no saldo desta semana, e quais ficam só no plano?",
+          "audioScript": "[upbeat, welcoming voice] Debinha cuida do dinheiro do lanche dela durante a semana. Na segunda, ganhou vinte reais da avó. Na terça, gastou seis no suco, e na quarta, cinco no sanduíche. Para não se perder, ela anota tudo numa folha com duas colunas: o que entrou de um lado e o que saiu do outro.\n\n[engaging, energetic, conversational voice] Seis mais cinco dão onze reais de saídas. Tirando onze dos vinte que entraram, ficam nove, e esse é o saldo da semana. Só que no sábado tem um passeio que vai custar quatro reais. Ele já entra na coluna do que saiu? Ainda não, porque ainda não foi pago. Ele fica anotado no plano, mas não sai do saldo de hoje.\n\n[curious] Agora olhe o caixa da feira da turma nesta semana: entraram oitenta reais, foram pagos os materiais e o transporte, e o lanche da semana que vem já aparece no plano. Quais dessas despesas entram no saldo desta semana, e quais ficam só no plano?",
+          "screenDirection": "No \"Debinha cuida do dinheiro do lanche\", Debinha à mesa de casa com uma carteira e uma folha. No \"ganhou vinte reais da avó\", duas notas de dez entram na coluna da seta que entra. No \"gastou seis no suco\", seis reais passam para a coluna da seta que sai, com um copo de suco desenhado ao lado. No \"cinco no sanduíche\", mais cinco reais vão para a mesma coluna, separados por um pequeno espaço. No \"Seis mais cinco dão onze reais de saídas\", as saídas se juntam e o número 11 aparece embaixo da coluna. No \"ficam nove\", contorno no que ficou na carteira e o número 9. No \"Ele já entra na coluna do que saiu?\", o bilhete do passeio aparece fora das colunas; pausa de três segundos. No \"Ele fica anotado no plano\", o bilhete vai para um quadrinho de plano, ao lado da folha. No \"Agora olhe o caixa da feira da turma\", uma folha nova com a entrada de oitenta e três cartões sem valor: materiais, transporte e lanche da semana que vem. No \"Quais dessas despesas entram no saldo desta semana\", pausa final de quatro segundos com os três cartões fora das colunas.",
           "optionalActivity": null,
           "source": "S13 p.37 a 38; S14 p.34 a 35; PDF complementar p.26 a 31",
           "presentationPlan": {
             "learnerIndependentReadingRequired": false,
             "teacherGuidanceInAudio": false,
             "visualBeats": [
-              "A caixa da feira recebeu oitenta reais nesta semana",
-              "Vamos separar as despesas pagas das previstas",
-              "Chegou uma correção no recibo do transporte"
+              "Debinha cuida do dinheiro do lanche dela durante a semana",
+              "Seis mais cinco dão onze reais de saídas",
+              "Agora olhe o caixa da feira da turma nesta semana: entraram oitenta reais, foram pagos os materiais e o transporte, e o lanche da semana que vem já aparece no plano"
             ],
             "primaryRepresentation": "imagem ligada a tabela e conta",
             "writtenAnswerRequired": false
@@ -128,21 +144,22 @@
         {
           "key": "olitef-construtor-fundamentos-a03-p01",
           "topic": "precos",
-          "title": "Comparar o que realmente se compra",
-          "objective": "Comparar quantidades equivalentes, preço por unidade e custo completo.",
+          "title": "O preço com tudo junto",
+          "objective": "Comparar duas ofertas pelo total com a entrega e justificar a escolha com a conta.",
           "macro": "MA01/MT02",
-          "script": "Uma caixa com dois tubos de tinta custa doze reais. Outra traz três por quinze. Se os tubos forem iguais, qual sai mais barato por unidade? Dividindo o preço pela quantidade, encontramos seis reais e cinco reais por tubo.\n\nA caixa maior custa mais no total. Se só precisamos de dois tubos, vale gastar mais três reais? A quantidade necessária também entra na decisão.\n\nAgora compare duas caixas iguais com entrega. A primeira custa quarenta reais mais seis de frete. A segunda custa quarenta e quatro com entrega incluída. Qual vence por dois reais? Quanto o frete da primeira teria de cair para empatar?",
-          "audioScript": "[curious] Uma caixa com dois tubos de tinta custa doze reais. Outra traz três por quinze. Se os tubos forem iguais, qual sai mais barato por unidade? Dividindo o preço pela quantidade, encontramos seis reais e cinco reais por tubo.\n\n[engaging, conversational voice] A caixa maior custa mais no total. Se só precisamos de dois tubos, vale gastar mais três reais? A quantidade necessária também entra na decisão.\n\n[engaging, conversational voice] Agora compare duas caixas iguais com entrega. A primeira custa quarenta reais mais seis de frete. A segunda custa quarenta e quatro com entrega incluída. Qual vence por dois reais? Quanto o frete da primeira teria de cair para empatar?",
-          "screenDirection": "No \"Uma caixa com dois tubos de tinta custa doze reais\", alinhar dois grupos de seis e três grupos de cinco sob os tubos. Separar preço unitário e total. No \"A caixa maior custa mais no total\", reservar dois tubos de cada conjunto e mostrar o terceiro sem uso previsto. Não marcar uma escolha universal. No \"Agora compare duas caixas iguais com entrega\", abrir os totais de quarenta e seis e quarenta e quatro. Mover o frete para quatro e deixar a próxima redução para a prática.",
+          "voiceTags": ["[curious]", "[engaging, energetic, conversational voice]", "[thoughtful]"],
+          "script": "Dedé precisa de uma caixa de tintas para a feira e achou a mesma caixa em duas lojas pela internet. Na loja A, ela custa quarenta reais. Na loja B, quarenta e quatro. Olhando só as etiquetas, qual parece mais barata?\n\nParece ser a A, mas tem uma letrinha embaixo do preço: a loja A cobra mais seis reais de frete, que é o preço da entrega, e a loja B já entrega sem cobrar a mais. Então, para comparar de verdade, a gente junta tudo o que vai sair do caixa. Quarenta mais seis dão quarenta e seis. Com tudo junto, a loja B sai dois reais mais barata, e é essa conta que explica a escolha.\n\nRepare que a menor etiqueta nem sempre é o menor total. E se, amanhã, a loja A baixar o frete, o que pode mudar nessa comparação?",
+          "audioScript": "[curious] Dedé precisa de uma caixa de tintas para a feira e achou a mesma caixa em duas lojas pela internet. Na loja A, ela custa quarenta reais. Na loja B, quarenta e quatro. Olhando só as etiquetas, qual parece mais barata?\n\n[engaging, energetic, conversational voice] Parece ser a A, mas tem uma letrinha embaixo do preço: a loja A cobra mais seis reais de frete, que é o preço da entrega, e a loja B já entrega sem cobrar a mais. Então, para comparar de verdade, a gente junta tudo o que vai sair do caixa. Quarenta mais seis dão quarenta e seis. Com tudo junto, a loja B sai dois reais mais barata, e é essa conta que explica a escolha.\n\n[thoughtful] Repare que a menor etiqueta nem sempre é o menor total. E se, amanhã, a loja A baixar o frete, o que pode mudar nessa comparação?",
+          "screenDirection": "No \"Dedé precisa de uma caixa de tintas\", Dedé diante do computador de casa, com a caixa de tintas num balão. No \"Na loja A, ela custa quarenta reais\", duas páginas de loja desenhadas lado a lado, com A e B no alto e a mesma caixa nas duas. No \"qual parece mais barata?\", pausa de três segundos com as duas etiquetas. No \"tem uma letrinha embaixo do preço\", aproximar a linha do frete embaixo da etiqueta de A; em B, o selo de entrega incluída. No \"Quarenta mais seis dão quarenta e seis\", um quadro com preço, frete e total abre uma coluna por vez, só na linha A. No \"a loja B sai dois reais mais barata\", os totais 46 e 44 lado a lado, com contorno no 44. No \"o que pode mudar nessa comparação?\", o frete de A fica tracejado e pulsando, sem número novo; pausa final de quatro segundos.",
           "optionalActivity": null,
           "source": "S13 p.30 a 32; simulado2025 N1 Q01; provas2025 N1 Q06 e N2 Q02",
           "presentationPlan": {
             "learnerIndependentReadingRequired": false,
             "teacherGuidanceInAudio": false,
             "visualBeats": [
-              "Uma caixa com dois tubos de tinta custa doze reais",
-              "A caixa maior custa mais no total",
-              "Agora compare duas caixas iguais com entrega"
+              "Dedé precisa de uma caixa de tintas para a feira e achou a mesma caixa em duas lojas pela internet",
+              "Parece ser a A, mas tem uma letrinha embaixo do preço: a loja A cobra mais seis reais de frete, que é o preço da entrega, e a loja B já entrega sem cobrar a mais",
+              "Repare que a menor etiqueta nem sempre é o menor total"
             ],
             "primaryRepresentation": "imagem ligada a tabela e conta",
             "writtenAnswerRequired": false
@@ -152,20 +169,25 @@
           "key": "olitef-construtor-fundamentos-a03-p02",
           "topic": "metas",
           "title": "Quanto falta e em quanto tempo?",
-          "objective": "Relacionar valor inicial, objetivo, aporte e prazo sem confundir poupar e obter rendimento.",
+          "objective": "Calcular quanto falta para uma meta e prever em quanto tempo ela fica pronta com aportes iguais, sem confundir aporte com rendimento.",
           "macro": "MA01/MT04",
-          "script": "A próxima meta da turma custa noventa e cinco reais. Já temos vinte guardados. Antes de contar semanas, vamos descobrir o que falta. De vinte até noventa e cinco há uma diferença de setenta e cinco reais.\n\nO grupo planeja acrescentar quinze reais por semana. Cada depósito é um aporte. Acompanhe o saldo depois de cada um. Trinta e cinco, cinquenta, sessenta e cinco, oitenta e noventa e cinco. Chegamos em cinco semanas.\n\nNeste plano o preço fica igual e não há rendimento. Se em uma semana entrarem só dez reais, que parte do plano muda? Compare o depósito feito com o previsto e marque a diferença no desenho.",
-          "audioScript": "[curious] A próxima meta da turma custa noventa e cinco reais. Já temos vinte guardados. Antes de contar semanas, vamos descobrir o que falta. De vinte até noventa e cinco há uma diferença de setenta e cinco reais.\n\n[engaging, conversational voice] O grupo planeja acrescentar quinze reais por semana. Cada depósito é um aporte. Acompanhe o saldo depois de cada um. Trinta e cinco, cinquenta, sessenta e cinco, oitenta e noventa e cinco. Chegamos em cinco semanas.\n\n[engaging, conversational voice] Neste plano o preço fica igual e não há rendimento. Se em uma semana entrarem só dez reais, que parte do plano muda? Compare o depósito feito com o previsto e marque a diferença no desenho.",
-          "screenDirection": "No \"A próxima meta da turma custa noventa e cinco reais\", mostrar uma barra de noventa e cinco com os vinte iniciais destacados e o trecho que falta. No \"O grupo planeja acrescentar quinze reais por semana\", colocar cinco segmentos de quinze em sequência e registrar a data de cada depósito. No \"Neste plano o preço fica igual e não há rendimento\", reduzir só um segmento para dez. Manter o prazo e a meta. Evidenciar a lacuna de cinco após a previsão.",
+          "voiceTags": [
+            "[upbeat, welcoming voice]",
+            "[confident, clear, unhurried voice]",
+            "[curious]"
+          ],
+          "script": "Debinha quer um jogo de tabuleiro que custa quarenta reais, e ela já tem dez guardados no cofrinho. Antes de contar semanas, vale descobrir quanto falta. De dez até quarenta, faltam trinta reais.\n\nO plano dela é guardar dez reais por semana. Cada depósito que faz parte do plano tem um nome: aporte. Então, acompanhe o cofrinho depois de cada aporte: vinte na primeira semana, trinta na segunda e quarenta na terceira. Em três semanas, o jogo cabe. Neste plano o preço não muda e o cofrinho não rende nada: tudo o que cresce vem dos aportes.\n\nAgora a turma tem uma meta maior, de noventa e cinco reais. Já tem vinte guardados e planeja aportes de quinze por semana. Em que semana a turma chega lá?",
+          "audioScript": "[upbeat, welcoming voice] Debinha quer um jogo de tabuleiro que custa quarenta reais, e ela já tem dez guardados no cofrinho. Antes de contar semanas, vale descobrir quanto falta. De dez até quarenta, faltam trinta reais.\n\n[confident, clear, unhurried voice] O plano dela é guardar dez reais por semana. Cada depósito que faz parte do plano tem um nome: aporte. Então, acompanhe o cofrinho depois de cada aporte: vinte na primeira semana, trinta na segunda e quarenta na terceira. Em três semanas, o jogo cabe. Neste plano o preço não muda e o cofrinho não rende nada: tudo o que cresce vem dos aportes.\n\n[curious] Agora a turma tem uma meta maior, de noventa e cinco reais. Já tem vinte guardados e planeja aportes de quinze por semana. Em que semana a turma chega lá?",
+          "screenDirection": "No \"Debinha quer um jogo de tabuleiro\", Debinha olha o jogo na estante, com a etiqueta 40. No \"ela já tem dez guardados no cofrinho\", uma barra de quarenta com o trecho de dez preenchido. No \"faltam trinta reais\", o trecho vazio da barra ganha contorno e o número 30. No \"Cada depósito que faz parte do plano tem um nome: aporte\", um bloco de dez entra no cofrinho, com a faixa das semanas ao lado. No \"vinte na primeira semana\", cada bloco encaixa na barra quando a semana é falada, com o total embaixo: 20, 30, 40. No \"o cofrinho não rende nada\", o cofrinho de perfil, sem nada saindo dele. No \"Agora a turma tem uma meta maior\", uma barra nova de noventa e cinco com o trecho de vinte preenchido e o resto vazio. No \"Em que semana a turma chega lá?\", a faixa das semanas vazia e pulsando, sem bloco novo; pausa final de quatro segundos.",
           "optionalActivity": null,
           "source": "S13 p.37 a 38; S14 parte1; provas2024 N2 Q07 e2025 N1 Q08",
           "presentationPlan": {
             "learnerIndependentReadingRequired": false,
             "teacherGuidanceInAudio": false,
             "visualBeats": [
-              "A próxima meta da turma custa noventa e cinco reais",
-              "O grupo planeja acrescentar quinze reais por semana",
-              "Neste plano o preço fica igual e não há rendimento"
+              "Debinha quer um jogo de tabuleiro que custa quarenta reais, e ela já tem dez guardados no cofrinho",
+              "O plano dela é guardar dez reais por semana",
+              "Agora a turma tem uma meta maior, de noventa e cinco reais"
             ],
             "primaryRepresentation": "imagem ligada a tabela e conta",
             "writtenAnswerRequired": false
@@ -183,20 +205,25 @@
           "key": "olitef-construtor-fundamentos-a04-p01",
           "topic": "porcentagem",
           "title": "Uma parte de qual total?",
-          "objective": "Relacionar fração, decimal e porcentagem e identificar a base de cálculo.",
+          "objective": "Relacionar metade, um quarto e o inteiro a 50%, 25% e 100% de um valor e perceber que a parte muda quando o total muda.",
           "macro": "MA01/MT02",
-          "script": "Uma faixa representa quarenta reais. Vamos dobrá-la ao meio. Cada lado representa vinte reais. Agora dobre mais uma vez e abra. Quantas partes iguais você vê? Quanto dinheiro cada uma representa?\n\nUm quarto dos quarenta vale dez reais. Na etiqueta, vinte e cinco por cento também indica um quarto. Metade é o mesmo que cinquenta por cento. As quatro partes juntas formam cem por cento.\n\nAgora troque o total por oitenta reais. O desenho continua dividido em quatro partes iguais. A fração de cada parte mudou? E o valor em reais? Compare os dois desenhos antes de registrar sua resposta.",
-          "audioScript": "[curious] Uma faixa representa quarenta reais. Vamos dobrá-la ao meio. Cada lado representa vinte reais. Agora dobre mais uma vez e abra. Quantas partes iguais você vê? Quanto dinheiro cada uma representa?\n\n[engaging, conversational voice] Um quarto dos quarenta vale dez reais. Na etiqueta, vinte e cinco por cento também indica um quarto. Metade é o mesmo que cinquenta por cento. As quatro partes juntas formam cem por cento.\n\n[engaging, conversational voice] Agora troque o total por oitenta reais. O desenho continua dividido em quatro partes iguais. A fração de cada parte mudou? E o valor em reais? Compare os dois desenhos antes de registrar sua resposta.",
-          "screenDirection": "No \"Uma faixa representa quarenta reais\", animar duas dobras sucessivas e abrir a faixa mostrando quatro partes alinhadas. No \"Um quarto dos quarenta vale dez reais\", associar cada valor à fração e só depois ao percentual. Preservar a faixa inteira. No \"Agora troque o total por oitenta reais\", alinhar as faixas de quarenta e oitenta. Manter um quarto destacado em ambas e revelar os valores dez e vinte.",
+          "voiceTags": [
+            "[upbeat, welcoming voice]",
+            "[engaging, energetic, conversational voice]",
+            "[curious]"
+          ],
+          "script": "Dedé tem uma faixa de papel que representa quarenta reais da caixa da turma. Ele dobra a faixa ao meio, e cada lado vale vinte. Depois dobra de novo e abre. Quantas partes iguais apareceram, e quanto vale cada uma?\n\nApareceram quatro partes, e cada uma vale dez reais, porque quarenta dividido por quatro dá dez. Uma dessas partes é um quarto da faixa, e na etiqueta de uma loja um quarto aparece como vinte e cinco por cento. Duas partes são a metade, cinquenta por cento, ou vinte reais. E a faixa inteira, com as quatro partes, é cem por cento.\n\nAgora imagine outra faixa do mesmo tamanho, só que valendo oitenta reais, dividida do mesmo jeito em quatro partes iguais. Um quarto continua sendo um quarto. Mas quanto vale essa parte agora?",
+          "audioScript": "[upbeat, welcoming voice] Dedé tem uma faixa de papel que representa quarenta reais da caixa da turma. Ele dobra a faixa ao meio, e cada lado vale vinte. Depois dobra de novo e abre. Quantas partes iguais apareceram, e quanto vale cada uma?\n\n[engaging, energetic, conversational voice] Apareceram quatro partes, e cada uma vale dez reais, porque quarenta dividido por quatro dá dez. Uma dessas partes é um quarto da faixa, e na etiqueta de uma loja um quarto aparece como vinte e cinco por cento. Duas partes são a metade, cinquenta por cento, ou vinte reais. E a faixa inteira, com as quatro partes, é cem por cento.\n\n[curious] Agora imagine outra faixa do mesmo tamanho, só que valendo oitenta reais, dividida do mesmo jeito em quatro partes iguais. Um quarto continua sendo um quarto. Mas quanto vale essa parte agora?",
+          "screenDirection": "No \"Dedé tem uma faixa de papel\", Dedé segura uma faixa comprida com o número 40. No \"Ele dobra a faixa ao meio\", a faixa dobra uma vez e cada metade mostra 20. No \"Depois dobra de novo e abre\", a segunda dobra, e a faixa abre com quatro partes alinhadas, sem números. No \"quanto vale cada uma?\", pausa de três segundos com as quatro partes vazias. No \"cada uma vale dez reais\", o número 10 aparece em cada parte, uma por vez. No \"vinte e cinco por cento\", uma parte ganha contorno e a etiqueta 25%. No \"Duas partes são a metade\", duas partes ganham contorno e a etiqueta 50%. No \"é cem por cento\", a faixa inteira com 100%. No \"outra faixa do mesmo tamanho\", uma segunda faixa, igual em tamanho, com o número 80, alinhada embaixo da primeira e já dividida em quatro. No \"quanto vale essa parte agora?\", um quarto da faixa de oitenta com contorno e sem número; pausa final de quatro segundos.",
           "optionalActivity": null,
           "source": "S13 p.31 a 32; guia Construtor/Inventor Matemática",
           "presentationPlan": {
             "learnerIndependentReadingRequired": false,
             "teacherGuidanceInAudio": false,
             "visualBeats": [
-              "Uma faixa representa quarenta reais",
-              "Um quarto dos quarenta vale dez reais",
-              "Agora troque o total por oitenta reais"
+              "Dedé tem uma faixa de papel que representa quarenta reais da caixa da turma",
+              "Apareceram quatro partes, e cada uma vale dez reais, porque quarenta dividido por quatro dá dez",
+              "Agora imagine outra faixa do mesmo tamanho, só que valendo oitenta reais, dividida do mesmo jeito em quatro partes iguais"
             ],
             "primaryRepresentation": "imagem ligada a tabela e conta",
             "writtenAnswerRequired": false
@@ -205,21 +232,22 @@
         {
           "key": "olitef-construtor-fundamentos-a04-p02",
           "topic": "descontos",
-          "title": "Desconto, aumento e nova base",
-          "objective": "Calcular variações percentuais e verificar a base em mudanças sucessivas.",
+          "title": "Desconto sobre a etiqueta nova",
+          "objective": "Calcular 10% como a décima parte de um preço e perceber que um segundo desconto é calculado sobre a etiqueta nova.",
           "macro": "MA01/MT02",
-          "script": "Uma etiqueta mostra quarenta reais. Metade de desconto tira vinte. Já dez por cento tiram quatro, porque uma décima parte de quarenta é quatro. Qual seria o preço a pagar em cada caso?\n\nVamos investigar dois descontos seguidos. Em um produto de cem reais, o primeiro desconto de dez por cento tira dez. A nova etiqueta mostra noventa. Sobre qual valor a loja calcula o próximo desconto?\n\nÉ sobre os noventa reais. Agora uma décima parte vale nove. Tirando nove de noventa, chegamos a oitenta e um. Compare com tirar vinte de uma só vez. Consegue explicar por que os resultados são diferentes?",
-          "audioScript": "[curious] Uma etiqueta mostra quarenta reais. Metade de desconto tira vinte. Já dez por cento tiram quatro, porque uma décima parte de quarenta é quatro. Qual seria o preço a pagar em cada caso?\n\n[engaging, conversational voice] Vamos investigar dois descontos seguidos. Em um produto de cem reais, o primeiro desconto de dez por cento tira dez. A nova etiqueta mostra noventa. Sobre qual valor a loja calcula o próximo desconto?\n\n[engaging, conversational voice] É sobre os noventa reais. Agora uma décima parte vale nove. Tirando nove de noventa, chegamos a oitenta e um. Compare com tirar vinte de uma só vez. Consegue explicar por que os resultados são diferentes?",
-          "screenDirection": "No \"Uma etiqueta mostra quarenta reais\", usar duas cópias independentes da etiqueta e separar desconto de preço final. Revelar vinte e trinta e seis. No \"Vamos investigar dois descontos seguidos\", reunir dez segmentos de dez e retirar um. Substituir a etiqueta por noventa. No \"É sobre os noventa reais\", repartir noventa em dez segmentos de nove. Retirar um e comparar oitenta e um com oitenta, sem somar as taxas.",
+          "voiceTags": ["[curious]", "[thoughtful]", "[upbeat, encouraging voice]"],
+          "script": "Sabe quando a loja anuncia dez por cento de desconto? Dez por cento é a décima parte do preço: é como dividir a etiqueta em dez partes iguais e tirar uma. Numa bicicleta de duzentos reais, a décima parte é vinte, então ela passa a custar cento e oitenta.\n\nUma semana depois, a loja dá mais dez por cento de desconto na mesma bicicleta. Sobre qual preço ela calcula agora: os duzentos do começo ou os cento e oitenta da etiqueta nova? É sobre a etiqueta nova, porque é ela que está na loja. A décima parte de cento e oitenta é dezoito, e a bicicleta vai para cento e sessenta e dois.\n\nRepare que o segundo desconto foi menor que o primeiro, porque a base encolheu. Agora pense noutro caso: um jogo de cem reais ganhou dois descontos seguidos de dez por cento. Qual é o preço depois do segundo desconto?",
+          "audioScript": "[curious] Sabe quando a loja anuncia dez por cento de desconto? Dez por cento é a décima parte do preço: é como dividir a etiqueta em dez partes iguais e tirar uma. Numa bicicleta de duzentos reais, a décima parte é vinte, então ela passa a custar cento e oitenta.\n\n[thoughtful] Uma semana depois, a loja dá mais dez por cento de desconto na mesma bicicleta. Sobre qual preço ela calcula agora: os duzentos do começo ou os cento e oitenta da etiqueta nova? É sobre a etiqueta nova, porque é ela que está na loja. A décima parte de cento e oitenta é dezoito, e a bicicleta vai para cento e sessenta e dois.\n\n[upbeat, encouraging voice] Repare que o segundo desconto foi menor que o primeiro, porque a base encolheu. Agora pense noutro caso: um jogo de cem reais ganhou dois descontos seguidos de dez por cento. Qual é o preço depois do segundo desconto?",
+          "screenDirection": "No \"Sabe quando a loja anuncia dez por cento de desconto?\", uma vitrine com a etiqueta 10% piscando uma vez. No \"dividir a etiqueta em dez partes iguais\", a etiqueta de 200 vira uma barra de dez segmentos iguais de 20. No \"ela passa a custar cento e oitenta\", uma tesoura corta um segmento da barra; a etiqueta nova mostra 180. No \"Sobre qual preço ela calcula agora\", as duas etiquetas, 200 e 180, lado a lado; pausa de três segundos. No \"É sobre a etiqueta nova\", a etiqueta de 200 fica apagada. No \"A décima parte de cento e oitenta é dezoito\", a barra de 180 em dez segmentos de 18; um segmento sai. No \"cento e sessenta e dois\", a etiqueta 162. No \"o segundo desconto foi menor que o primeiro\", os dois segmentos cortados, 20 e 18, lado a lado na mesma escala. No \"um jogo de cem reais\", uma etiqueta 100 ao lado de duas etiquetas vazias. No \"Qual é o preço depois do segundo desconto?\", pausa final de quatro segundos, com as etiquetas vazias.",
           "optionalActivity": null,
           "source": "S13 p.32; prova2025 N2 Q06; guia Arquiteto Matemática",
           "presentationPlan": {
             "learnerIndependentReadingRequired": false,
             "teacherGuidanceInAudio": false,
             "visualBeats": [
-              "Uma etiqueta mostra quarenta reais",
-              "Vamos investigar dois descontos seguidos",
-              "É sobre os noventa reais"
+              "Sabe quando a loja anuncia dez por cento de desconto? Dez por cento é a décima parte do preço: é como dividir a etiqueta em dez partes iguais e tirar uma",
+              "Uma semana depois, a loja dá mais dez por cento de desconto na mesma bicicleta",
+              "Repare que o segundo desconto foi menor que o primeiro, porque a base encolheu"
             ],
             "primaryRepresentation": "imagem ligada a tabela e conta",
             "writtenAnswerRequired": false
@@ -236,21 +264,22 @@
         {
           "key": "olitef-construtor-fundamentos-a05-p01",
           "topic": "juros-simples",
-          "title": "O valor inicial como referência",
-          "objective": "Distinguir capital, juros e montante e calcular crescimento simples com taxa e prazo compatíveis.",
+          "title": "Juros sobre o valor do começo",
+          "objective": "Distinguir capital, juros e montante e calcular juros simples de dois períodos sobre o valor inicial.",
           "macro": "MA01/MT02",
-          "script": "Na simulação, o capital inicial é de oitenta reais. A regra prevê juros simples de dez por cento por período. Vamos representar o capital com dez partes iguais. Quanto vale uma dessas partes?\n\nCada período acrescenta oito reais. No primeiro, o total chega a oitenta e oito. Para o segundo cálculo, voltamos aos oitenta iniciais. Somamos mais oito e chegamos a noventa e seis reais.\n\nO nome do total é montante. Quanto desse montante corresponde só aos juros? Uma forma de conferir é retirar mentalmente a parte inicial e apontar os dois acréscimos. Outra é comparar noventa e seis com oitenta.",
-          "audioScript": "[curious] Na simulação, o capital inicial é de oitenta reais. A regra prevê juros simples de dez por cento por período. Vamos representar o capital com dez partes iguais. Quanto vale uma dessas partes?\n\n[engaging, conversational voice] Cada período acrescenta oito reais. No primeiro, o total chega a oitenta e oito. Para o segundo cálculo, voltamos aos oitenta iniciais. Somamos mais oito e chegamos a noventa e seis reais.\n\n[engaging, conversational voice] O nome do total é montante. Quanto desse montante corresponde só aos juros? Uma forma de conferir é retirar mentalmente a parte inicial e apontar os dois acréscimos. Outra é comparar noventa e seis com oitenta.",
-          "screenDirection": "No \"Na simulação, o capital inicial é de oitenta reais\", decompor oitenta em dez segmentos de oito. Destacar um segmento sem retirar nada do capital. No \"Cada período acrescenta oito reais\", usar duas setas que saem da mesma base inicial. Inserir duas barras de oito em cores diferentes. No \"O nome do total é montante\", mostrar a conta de diferença e a soma de oito mais oito ao lado das barras. Identificar o caso como hipotético.",
+          "voiceTags": ["[curious]", "[engaging, energetic, conversational voice]", "[thoughtful]"],
+          "script": "Sabe quando alguém empresta uma coisa e, na hora de devolver, combina dar um pouquinho a mais pelo tempo que ficou com ela? Com dinheiro é assim também. Na simulação da feira, Dedé pegou oitenta reais emprestados no banco de brincadeira. Esse valor do começo tem um nome: capital.\n\nO combinado é de dez por cento por período. A décima parte de oitenta é oito, então cada período acrescenta oito reais, e esse acréscimo se chama juros. Depois do primeiro período, o total vai a oitenta e oito. No segundo, a conta volta aos oitenta do começo: mais oito, e o total chega a noventa e seis. Quando os juros são sempre calculados sobre o valor do começo, a gente chama de juros simples.\n\nO total do fim, com o capital e os juros juntos, também tem nome: montante. Então olhe as barras com calma. Desses noventa e seis reais do montante, quanto é só de juros?",
+          "audioScript": "[curious] Sabe quando alguém empresta uma coisa e, na hora de devolver, combina dar um pouquinho a mais pelo tempo que ficou com ela? Com dinheiro é assim também. Na simulação da feira, Dedé pegou oitenta reais emprestados no banco de brincadeira. Esse valor do começo tem um nome: capital.\n\n[engaging, energetic, conversational voice] O combinado é de dez por cento por período. A décima parte de oitenta é oito, então cada período acrescenta oito reais, e esse acréscimo se chama juros. Depois do primeiro período, o total vai a oitenta e oito. No segundo, a conta volta aos oitenta do começo: mais oito, e o total chega a noventa e seis. Quando os juros são sempre calculados sobre o valor do começo, a gente chama de juros simples.\n\n[thoughtful] O total do fim, com o capital e os juros juntos, também tem nome: montante. Então olhe as barras com calma. Desses noventa e seis reais do montante, quanto é só de juros?",
+          "screenDirection": "No \"Sabe quando alguém empresta uma coisa\", Helena em plano médio, com a praça ao fundo. No \"Dedé pegou oitenta reais emprestados\", no balcão do banco de brincadeira, uma barra azul de oitenta passa para a mão de Dedé; a atendente, figurante, atrás do balcão. No \"tem um nome: capital\", a barra azul ganha o rótulo capital. No \"A décima parte de oitenta é oito\", a barra de oitenta aparece em dez segmentos de oito, sem tirar nenhum. No \"esse acréscimo se chama juros\", uma barrinha dourada de oito encosta na barra azul, com o rótulo juros. No \"No segundo, a conta volta aos oitenta do começo\", uma seta sai da barra azul, e não do total, e outra barrinha dourada de oito encosta. No \"a gente chama de juros simples\", as duas barrinhas douradas ganham o mesmo contorno. No \"também tem nome: montante\", uma chave junta a barra azul e as douradas, com o rótulo montante e o número 96. No \"quanto é só de juros?\", pausa final de quatro segundos, sem número somado nas barrinhas douradas.",
           "optionalActivity": null,
           "source": "S13 p.33 a 35; S14 p.30 a 32; S15 p.38 a 40",
           "presentationPlan": {
             "learnerIndependentReadingRequired": false,
             "teacherGuidanceInAudio": false,
             "visualBeats": [
-              "Na simulação, o capital inicial é de oitenta reais",
-              "Cada período acrescenta oito reais",
-              "O nome do total é montante"
+              "Sabe quando alguém empresta uma coisa e, na hora de devolver, combina dar um pouquinho a mais pelo tempo que ficou com ela? Com dinheiro é assim também",
+              "O combinado é de dez por cento por período",
+              "O total do fim, com o capital e os juros juntos, também tem nome: montante"
             ],
             "primaryRepresentation": "imagem ligada a tabela e conta",
             "writtenAnswerRequired": false
@@ -259,28 +288,33 @@
         {
           "key": "olitef-construtor-fundamentos-a05-p02",
           "topic": "juros-compostos",
-          "title": "Quando os juros entram na base",
-          "objective": "Acompanhar crescimento composto por períodos e explicar a mudança da base.",
+          "title": "A bola de neve dos juros",
+          "objective": "Comparar juros simples e compostos período a período e explicar que, nos compostos, os juros de antes entram na base do período seguinte.",
           "macro": "MA01/MT02",
-          "script": "Dois planos imaginários começam com cem reais. A taxa é de dez por cento por período. O primeiro usa juros simples e o segundo usa juros compostos. Na primeira rodada, os dois acrescentam dez reais.\n\nNa segunda rodada, os juros simples usam os cem iniciais. Nos compostos, usamos os cento e dez já acumulados. Dez por cento de cento e dez são onze. Qual total fica maior e por quanto?\n\nA diferença é um real. Ele veio dos juros calculados sobre os dez de juros anteriores. Com dez reais no começo, a mesma regra composta leva a onze e depois a doze reais e dez centavos.",
-          "audioScript": "[curious] Dois planos imaginários começam com cem reais. A taxa é de dez por cento por período. O primeiro usa juros simples e o segundo usa juros compostos. Na primeira rodada, os dois acrescentam dez reais.\n\n[engaging, conversational voice] Na segunda rodada, os juros simples usam os cem iniciais. Nos compostos, usamos os cento e dez já acumulados. Dez por cento de cento e dez são onze. Qual total fica maior e por quanto?\n\n[engaging, conversational voice] A diferença é um real. Ele veio dos juros calculados sobre os dez de juros anteriores. Com dez reais no começo, a mesma regra composta leva a onze e depois a doze reais e dez centavos.",
-          "screenDirection": "No \"Dois planos imaginários começam com cem reais\", alinhar as linhas de uma tabela com cem e cento e dez em cada uma. No \"Na segunda rodada, os juros simples usam os cem iniciais\", ligar cada base ao respectivo acréscimo. Revelar cento e vinte e cento e vinte e um depois da previsão. No \"A diferença é um real\", abrir o segundo exemplo com dez, onze e doze reais e dez centavos. Marcar os dez centavos sem exigir cálculo mental.",
+          "voiceTags": [
+            "[curious]",
+            "[engaging, energetic, conversational voice]",
+            "[upbeat, encouraging voice]"
+          ],
+          "script": "Sabe a bola de neve que desce o morro e vai ficando maior? Ela cresce porque a neve nova gruda em tudo o que ela já juntou. Com os juros pode acontecer uma coisa parecida.\n\nImagine dois planos de brincadeira, os dois começando com cem reais, a dez por cento por período. No primeiro período, os dois ganham dez de juros e chegam a cento e dez. Daí para a frente, as regras se separam. No plano de juros simples, a conta sempre volta aos cem do começo. No plano de juros compostos, a conta usa tudo o que já se juntou, inclusive os juros de antes, como a bola de neve.\n\nEsses planos são de brincadeira, e nenhum deles é promessa de ganho. Agora pense: no segundo período, sobre quanto cada plano calcula os juros, e qual dos dois termina maior?",
+          "audioScript": "[curious] Sabe a bola de neve que desce o morro e vai ficando maior? Ela cresce porque a neve nova gruda em tudo o que ela já juntou. Com os juros pode acontecer uma coisa parecida.\n\n[engaging, energetic, conversational voice] Imagine dois planos de brincadeira, os dois começando com cem reais, a dez por cento por período. No primeiro período, os dois ganham dez de juros e chegam a cento e dez. Daí para a frente, as regras se separam. No plano de juros simples, a conta sempre volta aos cem do começo. No plano de juros compostos, a conta usa tudo o que já se juntou, inclusive os juros de antes, como a bola de neve.\n\n[upbeat, encouraging voice] Esses planos são de brincadeira, e nenhum deles é promessa de ganho. Agora pense: no segundo período, sobre quanto cada plano calcula os juros, e qual dos dois termina maior?",
+          "screenDirection": "No \"Sabe a bola de neve que desce o morro\", meme vetorial de dois a três segundos: uma bola de neve rola morro abaixo e cresce. No \"Imagine dois planos de brincadeira\", um quadro com duas linhas, simples em cima e compostos embaixo, e as colunas começo, primeiro período e segundo período. No \"os dois ganham dez de juros e chegam a cento e dez\", as duas linhas preenchem a coluna do primeiro período com 110, uma de cada vez. No \"No plano de juros simples, a conta sempre volta aos cem do começo\", uma seta sai do 100 da linha de cima até a coluna do segundo período. No \"No plano de juros compostos\", uma seta sai do 110 da linha de baixo até a mesma coluna, e a bola de neve pequena aparece no canto por um instante. No \"Esses planos são de brincadeira\", um selo de brincadeira no canto do quadro. No \"qual dos dois termina maior?\", a coluna do segundo período vazia e pulsando nas duas linhas; pausa final de quatro segundos.",
           "optionalActivity": {
             "title": "Qual saldo serviu de base?",
             "format": "comparação de tabelas, com controle de um período por vez",
-            "reason": "Distingue regra de soma constante e atualização da base; evita decorar uma fórmula sem compreender.",
-            "instructions": "Disponibilize tabelas preparadas: simples 100→110→120; composto 100→110→121. Mostre uma transição por vez. Convide a indicar a base do segundo período e o tamanho do segundo acréscimo. Não exigir digitação nem cálculo percentual nesta experiência.",
-            "feedback": "No composto a base passa a 110 e o segundo acréscimo é 11. No simples a referência continua em 100 e o acréscimo é 10.",
-            "evidence": "Aponta a mudança de base e compara um terceiro estado mostrado; se apenas copiou, retomar a transição."
+            "reason": "Distingue a regra que soma sempre o mesmo da regra que atualiza a base; evita decorar uma fórmula sem compreender.",
+            "instructions": "Prepare duas tabelas com outros números, diferentes dos do vídeo e da atividade: simples 200, 220, 240; composto 200, 220, 242. Mostre uma passagem por vez. Peça que a criança aponte a base do segundo período em cada tabela e diga o tamanho do segundo acréscimo. Não exija digitação nem cálculo de porcentagem nesta conversa.",
+            "feedback": "No composto, a base passa a 220 e o segundo acréscimo é 22. No simples, a referência continua em 200 e o acréscimo é 20. Os dois reais a mais vêm dos juros sobre os primeiros juros.",
+            "evidence": "Aponta a mudança de base e compara um terceiro estado mostrado; se só copiou, retome a passagem de um período para o outro."
           },
           "source": "S13 p.34 a 35; prova2024 N1 Q01; prova2025 N2 Q07",
           "presentationPlan": {
             "learnerIndependentReadingRequired": false,
             "teacherGuidanceInAudio": false,
             "visualBeats": [
-              "Dois planos imaginários começam com cem reais",
-              "Na segunda rodada, os juros simples usam os cem iniciais",
-              "A diferença é um real"
+              "Sabe a bola de neve que desce o morro e vai ficando maior? Ela cresce porque a neve nova gruda em tudo o que ela já juntou",
+              "Imagine dois planos de brincadeira, os dois começando com cem reais, a dez por cento por período",
+              "Esses planos são de brincadeira, e nenhum deles é promessa de ganho"
             ],
             "primaryRepresentation": "imagem ligada a tabela e conta",
             "writtenAnswerRequired": false
@@ -298,20 +332,25 @@
           "key": "olitef-construtor-fundamentos-a06-p01",
           "topic": "credito",
           "title": "Uma parcela faz parte de um compromisso",
-          "objective": "Comparar total, prazo e condições de crédito e distinguir juros de amortização.",
+          "objective": "Somar as parcelas de uma compra, comparar o total com o preço à vista e reconhecer que cada parcela precisa caber no orçamento de cada mês.",
           "macro": "MA01/MT04",
-          "script": "A mochila custa oitenta reais à vista. O cartaz também oferece quatro parcelas de vinte e cinco. Qual seria o gasto se a família escolhesse o pagamento parcelado? Monte uma fila com todos os vencimentos.\n\nDuas parcelas dão cinquenta reais. Quatro dão cem. Comparando os totais, o plano parcelado custa vinte reais a mais. A parcela pequena precisa caber no orçamento de cada mês, inclusive depois de levar a mochila.\n\nEm um financiamento, a parte que reduz a dívida original se chama amortização. Outra parte pode pagar juros. Para descobrir a taxa mensal, precisamos conhecer os valores financiados e as datas. A diferença de vinte reais sozinha não revela essa taxa.",
-          "audioScript": "[curious] A mochila custa oitenta reais à vista. O cartaz também oferece quatro parcelas de vinte e cinco. Qual seria o gasto se a família escolhesse o pagamento parcelado? Monte uma fila com todos os vencimentos.\n\n[engaging, conversational voice] Duas parcelas dão cinquenta reais. Quatro dão cem. Comparando os totais, o plano parcelado custa vinte reais a mais. A parcela pequena precisa caber no orçamento de cada mês, inclusive depois de levar a mochila.\n\n[engaging, conversational voice] Em um financiamento, a parte que reduz a dívida original se chama amortização. Outra parte pode pagar juros. Para descobrir a taxa mensal, precisamos conhecer os valores financiados e as datas. A diferença de vinte reais sozinha não revela essa taxa.",
-          "screenDirection": "No \"A mochila custa oitenta reais à vista\", mostrar quatro recibos distintos de vinte e cinco e manter a etiqueta à vista fora da fila. No \"Duas parcelas dão cinquenta reais\", agrupar os recibos em pares e comparar cem com oitenta. Marcar os meses ocupados no calendário. No \"Em um financiamento, a parte que reduz a dívida original se chama amortização\", separar uma parcela ilustrativa em amortização e juros sem atribuir valores ao contrato da mochila. Não converter a diferença em taxa.",
+          "voiceTags": [
+            "[upbeat, welcoming voice]",
+            "[confident, clear, unhurried voice]",
+            "[thoughtful]"
+          ],
+          "script": "Debinha precisa de uma mochila nova para o ano que vem. Na loja, o cartaz diz: oitenta reais à vista, ou quatro parcelas de vinte e cinco. A parcela parece pequena, não parece? Mas quanto a família pagaria, ao todo, se escolhesse as parcelas?\n\nPara saber, a gente põe todos os pagamentos numa fila, um em cada mês. Duas parcelas dão cinquenta, e quatro dão cem reais. E cada parcela é um compromisso: a família leva a mochila hoje e precisa ter vinte e cinco reais livres em cada um dos quatro meses, mesmo quando a mochila já estiver nas costas de Debinha.\n\nAgora compare os cem do parcelado com os oitenta à vista. Com só esses dois preços na mão, o que dá para afirmar com certeza, e o que ainda não dá para saber?",
+          "audioScript": "[upbeat, welcoming voice] Debinha precisa de uma mochila nova para o ano que vem. Na loja, o cartaz diz: oitenta reais à vista, ou quatro parcelas de vinte e cinco. A parcela parece pequena, não parece? Mas quanto a família pagaria, ao todo, se escolhesse as parcelas?\n\n[confident, clear, unhurried voice] Para saber, a gente põe todos os pagamentos numa fila, um em cada mês. Duas parcelas dão cinquenta, e quatro dão cem reais. E cada parcela é um compromisso: a família leva a mochila hoje e precisa ter vinte e cinco reais livres em cada um dos quatro meses, mesmo quando a mochila já estiver nas costas de Debinha.\n\n[thoughtful] Agora compare os cem do parcelado com os oitenta à vista. Com só esses dois preços na mão, o que dá para afirmar com certeza, e o que ainda não dá para saber?",
+          "screenDirection": "No \"Debinha precisa de uma mochila nova\", Debinha e a avó diante da vitrine da loja, com a mochila exposta. No \"oitenta reais à vista, ou quatro parcelas de vinte e cinco\", o cartaz com a etiqueta 80 de um lado e quatro recibos de 25 do outro. No \"quanto a família pagaria, ao todo\", pausa de três segundos com os recibos parados. No \"a gente põe todos os pagamentos numa fila\", os quatro recibos vão para uma fila sobre um calendário de quatro meses, um por mês; a etiqueta 80 fica fora da fila. No \"Duas parcelas dão cinquenta\", os recibos se agrupam em pares: 50 e depois 100. No \"cada parcela é um compromisso\", cada mês do calendário ganha um cadeado pequeno. No \"mesmo quando a mochila já estiver nas costas de Debinha\", Debinha anda com a mochila enquanto as folhas do calendário viram. No \"Agora compare os cem do parcelado com os oitenta à vista\", o total 100 e a etiqueta 80 lado a lado, na mesma escala. No \"o que ainda não dá para saber?\", pausa final de quatro segundos, sem marcar a diferença.",
           "optionalActivity": null,
           "source": "S13 p.18 a 20,38; PDF complementar p.32 a 34; simulado2025 N1 Q06",
           "presentationPlan": {
             "learnerIndependentReadingRequired": false,
             "teacherGuidanceInAudio": false,
             "visualBeats": [
-              "A mochila custa oitenta reais à vista",
-              "Duas parcelas dão cinquenta reais",
-              "Em um financiamento, a parte que reduz a dívida original se chama amortização"
+              "Debinha precisa de uma mochila nova para o ano que vem",
+              "Para saber, a gente põe todos os pagamentos numa fila, um em cada mês",
+              "Agora compare os cem do parcelado com os oitenta à vista"
             ],
             "primaryRepresentation": "imagem ligada a tabela e conta",
             "writtenAnswerRequired": false
@@ -321,20 +360,21 @@
           "key": "olitef-construtor-fundamentos-a06-p02",
           "topic": "inflacao",
           "title": "O mesmo dinheiro compra a mesma coisa?",
-          "objective": "Relacionar aumento geral de preços e poder de compra, distinguindo preço isolado e índice.",
+          "objective": "Reconhecer a perda de poder de compra quando os preços sobem e distinguir o preço de um produto da inflação, que acompanha muitos preços.",
           "macro": "MA01/MT03",
-          "script": "A turma reservou cem reais para uma cesta. No mês anterior, esse valor cobria a compra inteira. Agora os mesmos produtos e quantidades custam cento e dez. Qual parte do preço ficou descoberta?\n\nFaltam dez reais. O dinheiro reservado ficou igual, mas compra menos daquela cesta. Essa perda de poder de compra pode acontecer mesmo que alguns itens tenham ficado mais baratos.\n\nPara acompanhar a inflação, um índice considera muitos produtos e serviços ao longo do tempo. Cada grupo tem um peso. Duas famílias com compras diferentes podem sentir aumentos diferentes. Que outras etiquetas você consultaria antes de tirar uma conclusão?",
-          "audioScript": "[curious] A turma reservou cem reais para uma cesta. No mês anterior, esse valor cobria a compra inteira. Agora os mesmos produtos e quantidades custam cento e dez. Qual parte do preço ficou descoberta?\n\n[engaging, conversational voice] Faltam dez reais. O dinheiro reservado ficou igual, mas compra menos daquela cesta. Essa perda de poder de compra pode acontecer mesmo que alguns itens tenham ficado mais baratos.\n\n[engaging, conversational voice] Para acompanhar a inflação, um índice considera muitos produtos e serviços ao longo do tempo. Cada grupo tem um peso. Duas famílias com compras diferentes podem sentir aumentos diferentes. Que outras etiquetas você consultaria antes de tirar uma conclusão?",
-          "screenDirection": "No \"A turma reservou cem reais para uma cesta\", sobrepor duas listas idênticas e alinhar as barras de cem e cento e dez. No \"Faltam dez reais\", mostrar uma etiqueta menor e duas maiores. Manter o total coerente com os valores apresentados. No \"Para acompanhar a inflação, um índice considera muitos produtos e serviços ao longo do tempo\", ampliar para alimentação, transporte e outros serviços e comparar duas listas de consumo. Não generalizar a taxa da cesta.",
+          "voiceTags": ["[curious]", "[engaging, energetic, conversational voice]", "[thoughtful]"],
+          "script": "Dedé leva vinte reais à banca para comprar pacotes de figurinhas. Cada pacote custa quatro reais, então ele separa quatro reais para cada um: quatro, oito, doze, dezesseis, vinte. Cabem cinco pacotes.\n\nMeses depois, ele volta com os mesmos vinte reais, mas o pacote agora custa cinco. Com cinco reais por pacote, cabem só quatro. O dinheiro é o mesmo, mas compra menos, e a gente diz que ele perdeu poder de compra. Quando os preços de muitas coisas sobem ao longo do tempo, isso tem um nome: inflação. Para medir a inflação, não basta olhar um produto, é preciso acompanhar muitos preços.\n\nAgora pense na família de Debinha. Ela separou cem reais para a cesta de compras do mês, e no mês passado esse dinheiro dava certinho. Neste mês, a mesma cesta custa cento e dez. Com os mesmos cem reais, o que acontece agora?",
+          "audioScript": "[curious] Dedé leva vinte reais à banca para comprar pacotes de figurinhas. Cada pacote custa quatro reais, então ele separa quatro reais para cada um: quatro, oito, doze, dezesseis, vinte. Cabem cinco pacotes.\n\n[engaging, energetic, conversational voice] Meses depois, ele volta com os mesmos vinte reais, mas o pacote agora custa cinco. Com cinco reais por pacote, cabem só quatro. O dinheiro é o mesmo, mas compra menos, e a gente diz que ele perdeu poder de compra. Quando os preços de muitas coisas sobem ao longo do tempo, isso tem um nome: inflação. Para medir a inflação, não basta olhar um produto, é preciso acompanhar muitos preços.\n\n[thoughtful] Agora pense na família de Debinha. Ela separou cem reais para a cesta de compras do mês, e no mês passado esse dinheiro dava certinho. Neste mês, a mesma cesta custa cento e dez. Com os mesmos cem reais, o que acontece agora?",
+          "screenDirection": "No \"Dedé leva vinte reais à banca\", Dedé diante da banca, com vinte reais em notas e moedas na mão; o jornaleiro, figurante, atrás do balcão. No \"quatro, oito, doze, dezesseis, vinte\", grupos de quatro reais se formam, um por número falado, cada um ao lado de um pacote. No \"o pacote agora custa cinco\", a foto da compra de antes fica pequena no canto, e os vinte reais se reagrupam em grupos de cinco. No \"cabem só quatro\", quatro pacotes na mão de Dedé, ao lado da foto com cinco. No \"perdeu poder de compra\", a foto e a cena de agora lado a lado. No \"isso tem um nome: inflação\", várias etiquetas da cidade sobem um pouco ao mesmo tempo. No \"é preciso acompanhar muitos preços\", uma lupa passa por várias etiquetas, uma por vez. No \"Ela separou cem reais para a cesta de compras do mês\", a cesta da família e uma barra de cem. No \"a mesma cesta custa cento e dez\", uma barra de cento e dez alinhada embaixo da de cem, na mesma escala. No \"o que acontece agora?\", pausa final de quatro segundos, sem marcar o trecho que passa.",
           "optionalActivity": null,
           "source": "S13 p.36; S14 p.33; S15 p.41; provas2025 N1 Q17 e N2 Q08",
           "presentationPlan": {
             "learnerIndependentReadingRequired": false,
             "teacherGuidanceInAudio": false,
             "visualBeats": [
-              "A turma reservou cem reais para uma cesta",
-              "Faltam dez reais",
-              "Para acompanhar a inflação, um índice considera muitos produtos e serviços ao longo do tempo"
+              "Dedé leva vinte reais à banca para comprar pacotes de figurinhas",
+              "Meses depois, ele volta com os mesmos vinte reais, mas o pacote agora custa cinco",
+              "Agora pense na família de Debinha"
             ],
             "primaryRepresentation": "imagem ligada a tabela e conta",
             "writtenAnswerRequired": false
@@ -344,28 +384,29 @@
     },
     {
       "key": "olitef-construtor-fundamentos-a07",
-      "title": "Entender a economia",
+      "title": "Notícias da economia",
       "delivery": "video-gravado",
       "videoState": "a-gravar",
       "parts": [
         {
           "key": "olitef-construtor-fundamentos-a07-p01",
           "topic": "selic",
-          "title": "A taxa de referência e o Copom",
-          "objective": "Distinguir Selic, inflação e CDI e explicar a influência dos juros sem relações automáticas.",
+          "title": "Quem decide a Selic?",
+          "objective": "Ler uma notícia que separa um preço em reais de uma taxa de juros em por cento ao ano, reconhecer o Copom e calcular a mudança em pontos percentuais.",
           "macro": "MA01/MT03",
-          "script": "Um jornal fictício traz duas informações. O pão continua a dois reais e a meta da Selic passou de dez para doze por cento ao ano. Uma informação é um preço. A outra é uma referência de juros.\n\nQuem decide a meta da Selic é o Copom, um grupo do Banco Central. Na escala, caminhe de dez até doze. A diferença é de dois pontos percentuais. Qual unidade acompanha o número dois na outra notícia?\n\nO preço do pão ficou igual neste exemplo. Mudanças nos juros podem influenciar crédito, consumo e preços ao longo do tempo. Uma nova meta não determina quanto cada padaria precisa cobrar amanhã.",
-          "audioScript": "[curious] Um jornal fictício traz duas informações. O pão continua a dois reais e a meta da Selic passou de dez para doze por cento ao ano. Uma informação é um preço. A outra é uma referência de juros.\n\n[engaging, conversational voice] Quem decide a meta da Selic é o Copom, um grupo do Banco Central. Na escala, caminhe de dez até doze. A diferença é de dois pontos percentuais. Qual unidade acompanha o número dois na outra notícia?\n\n[engaging, conversational voice] O preço do pão ficou igual neste exemplo. Mudanças nos juros podem influenciar crédito, consumo e preços ao longo do tempo. Uma nova meta não determina quanto cada padaria precisa cobrar amanhã.",
-          "screenDirection": "No \"Um jornal fictício traz duas informações\", recortar as duas notícias e realçar primeiro reais e depois por cento ao ano. No \"Quem decide a meta da Selic é o Copom, um grupo do Banco Central\", mover a escala de dez a doze e alinhar as duas unidades diferentes. No \"O preço do pão ficou igual neste exemplo\", mostrar um caminho com calendário entre os juros e possíveis efeitos. Manter a etiqueta do pão no mesmo valor.",
+          "voiceTags": ["[curious]", "[engaging, energetic, conversational voice]", "[thoughtful]"],
+          "script": "O jornal da cidade chegou com duas notícias lado a lado. Na primeira, o pão da padaria continua custando dois reais. Na segunda, a Selic passou de dez para doze por cento ao ano. Que nome estranho, né? A Selic é uma taxa de juros que serve de referência para o país, como um ponteiro que outros juros acompanham.\n\nQuem decide a Selic é o Copom, um grupo do Banco Central que se reúne de tempos em tempos. Repare nas unidades: o pão está em reais, e a Selic, em por cento ao ano. Na escala, de dez até doze são dois passos, e cada passo se chama ponto percentual. A Selic subiu dois pontos percentuais, e esse dois não é dinheiro: não são dois reais.\n\nCom o tempo, juros mais altos deixam mais caro pegar dinheiro emprestado, e isso pode mexer com as compras e com os preços. Então pense comigo: no dia seguinte à notícia, a padaria é obrigada a aumentar o pão?",
+          "audioScript": "[curious] O jornal da cidade chegou com duas notícias lado a lado. Na primeira, o pão da padaria continua custando dois reais. Na segunda, a Selic passou de dez para doze por cento ao ano. Que nome estranho, né? A Selic é uma taxa de juros que serve de referência para o país, como um ponteiro que outros juros acompanham.\n\n[engaging, energetic, conversational voice] Quem decide a Selic é o Copom, um grupo do Banco Central que se reúne de tempos em tempos. Repare nas unidades: o pão está em reais, e a Selic, em por cento ao ano. Na escala, de dez até doze são dois passos, e cada passo se chama ponto percentual. A Selic subiu dois pontos percentuais, e esse dois não é dinheiro: não são dois reais.\n\n[thoughtful] Com o tempo, juros mais altos deixam mais caro pegar dinheiro emprestado, e isso pode mexer com as compras e com os preços. Então pense comigo: no dia seguinte à notícia, a padaria é obrigada a aumentar o pão?",
+          "screenDirection": "No \"O jornal da cidade chegou com duas notícias\", um jornal desenhado com selo de exemplo e as duas notícias recortadas lado a lado. No \"o pão da padaria continua custando dois reais\", a etiqueta do pão com R$ 2 em destaque. No \"a Selic passou de dez para doze por cento ao ano\", a notícia da Selic com 10% e 12% ao ano. No \"Que nome estranho, né?\", Helena com a expressão de surpresa por um instante. No \"como um ponteiro\", um mostrador com ponteiro que mostradores menores acompanham. No \"Quem decide a Selic é o Copom\", uma mesa com figurantes de terno e blazer diante de um prédio de colunas sem bandeira nem brasão. No \"Repare nas unidades\", os cartões reais e por cento ao ano em destaque, um de cada vez. No \"de dez até doze são dois passos\", um marcador caminha na escala de 10 a 12 em dois passos, e cada passo acende. No \"não são dois reais\", o cartão R$ 2 fica riscado ao lado da escala. No \"a padaria é obrigada a aumentar o pão?\", a etiqueta do pão parada em R$ 2 ao lado da escala; pausa final de quatro segundos.",
           "optionalActivity": null,
           "source": "S13 p.36; provas2024 N1 Q02 e2025 N2 Q05",
           "presentationPlan": {
             "learnerIndependentReadingRequired": false,
             "teacherGuidanceInAudio": false,
             "visualBeats": [
-              "Um jornal fictício traz duas informações",
-              "Quem decide a meta da Selic é o Copom, um grupo do Banco Central",
-              "O preço do pão ficou igual neste exemplo"
+              "O jornal da cidade chegou com duas notícias lado a lado",
+              "Quem decide a Selic é o Copom, um grupo do Banco Central que se reúne de tempos em tempos",
+              "Com o tempo, juros mais altos deixam mais caro pegar dinheiro emprestado, e isso pode mexer com as compras e com os preços"
             ],
             "primaryRepresentation": "imagem ligada a tabela e conta",
             "writtenAnswerRequired": false
@@ -374,21 +415,26 @@
         {
           "key": "olitef-construtor-fundamentos-a07-p02",
           "topic": "pib",
-          "title": "Produção não conta toda a história",
-          "objective": "Explicar o que o PIB mede e reconhecer limites de interpretações sobre bem-estar e distribuição.",
+          "title": "O que a cidade produziu",
+          "objective": "Explicar que o PIB soma os produtos finais e os serviços produzidos num lugar e num período, sem contar duas vezes, e que ele não mostra quanto cada família recebeu.",
           "macro": "MA01/MT03",
-          "script": "Vamos montar um retrato da produção da cidade. A padaria vendeu cinquenta reais em pães às famílias. Vinte reais de farinha já entraram no custo desses pães. Se somarmos a farinha de novo, o que acontecerá?\n\nO PIB considera o valor dos bens e serviços finais produzidos num lugar durante um período. Aos pães podemos somar trinta reais de consertos. A revenda de uma bicicleta usada entre vizinhos não produz outra bicicleta.\n\nSe a cidade produzir mais no próximo ano, todas as famílias receberão mais? O total da produção não revela como a renda foi distribuída. Para conhecer o bem-estar precisamos investigar outras informações.",
-          "audioScript": "[curious] Vamos montar um retrato da produção da cidade. A padaria vendeu cinquenta reais em pães às famílias. Vinte reais de farinha já entraram no custo desses pães. Se somarmos a farinha de novo, o que acontecerá?\n\n[engaging, conversational voice] O PIB considera o valor dos bens e serviços finais produzidos num lugar durante um período. Aos pães podemos somar trinta reais de consertos. A revenda de uma bicicleta usada entre vizinhos não produz outra bicicleta.\n\n[engaging, conversational voice] Se a cidade produzir mais no próximo ano, todas as famílias receberão mais? O total da produção não revela como a renda foi distribuída. Para conhecer o bem-estar precisamos investigar outras informações.",
-          "screenDirection": "No \"Vamos montar um retrato da produção da cidade\", encaixar a farinha dentro da barra do pão. Mostrar a repetição antes de descartá-la. No \"O PIB considera o valor dos bens e serviços finais produzidos num lugar durante um período\", somar cinquenta e trinta. Situar a produção da bicicleta em um ano anterior e excluir seu valor da soma atual. No \"Se a cidade produzir mais no próximo ano, todas as famílias receberão mais? O total da produção não revela como a renda foi distribuída\", comparar a barra do total com duas distribuições possíveis entre famílias. Manter o mesmo total em ambas.",
+          "voiceTags": [
+            "[upbeat, welcoming voice]",
+            "[engaging, energetic, conversational voice]",
+            "[curious]"
+          ],
+          "script": "Hoje a cidade acordou cedo. A padaria vendeu cinquenta reais de pão para as famílias, e para fazer esses pães usou vinte reais de farinha. Se a gente quiser medir o que a cidade produziu, soma os cinquenta do pão e mais os vinte da farinha?\n\nNão, porque a farinha já está dentro do pão: o preço do pão já paga a farinha. Somar de novo seria contar a mesma coisa duas vezes. Por isso, a conta usa só o que chega pronto para quem vai usar, os produtos finais, e também os serviços, como um conserto de bicicleta. Somando o valor de tudo o que foi produzido de novo num lugar, durante um tempo, a gente chega a um número chamado PIB.\n\nAgora imagine que este ano a cidade produziu mais do que no ano passado, e o PIB cresceu. Só com esse número, dá para saber se cada família da cidade passou a ganhar mais?",
+          "audioScript": "[upbeat, welcoming voice] Hoje a cidade acordou cedo. A padaria vendeu cinquenta reais de pão para as famílias, e para fazer esses pães usou vinte reais de farinha. Se a gente quiser medir o que a cidade produziu, soma os cinquenta do pão e mais os vinte da farinha?\n\n[engaging, energetic, conversational voice] Não, porque a farinha já está dentro do pão: o preço do pão já paga a farinha. Somar de novo seria contar a mesma coisa duas vezes. Por isso, a conta usa só o que chega pronto para quem vai usar, os produtos finais, e também os serviços, como um conserto de bicicleta. Somando o valor de tudo o que foi produzido de novo num lugar, durante um tempo, a gente chega a um número chamado PIB.\n\n[curious] Agora imagine que este ano a cidade produziu mais do que no ano passado, e o PIB cresceu. Só com esse número, dá para saber se cada família da cidade passou a ganhar mais?",
+          "screenDirection": "No \"Hoje a cidade acordou cedo\", a rua da cidade de manhã: padaria aberta, oficina ao lado e famílias na calçada, figurantes. No \"A padaria vendeu cinquenta reais de pão\", uma barra de cinquenta ao lado dos pães. No \"usou vinte reais de farinha\", um saco de farinha com uma barra de vinte. No \"soma os cinquenta do pão e mais os vinte da farinha?\", a barra da farinha flutua ao lado da barra do pão; pausa de três segundos. No \"a farinha já está dentro do pão\", a barra da farinha encaixa dentro da barra do pão, sem aumentar o tamanho dela. No \"como um conserto de bicicleta\", o mecânico, figurante, entrega uma bicicleta consertada. No \"um número chamado PIB\", uma caixa com o rótulo PIB recebe a barra do pão e o conserto. No \"este ano a cidade produziu mais\", a caixa do PIB fica maior que a do ano passado. No \"dá para saber se cada família da cidade passou a ganhar mais?\", casinhas com pontos de interrogação ao lado da caixa; pausa final de quatro segundos.",
           "optionalActivity": null,
           "source": "S13 p.36 a 37; S14 p.33 a 34; prova2025 N3 Q07",
           "presentationPlan": {
             "learnerIndependentReadingRequired": false,
             "teacherGuidanceInAudio": false,
             "visualBeats": [
-              "Vamos montar um retrato da produção da cidade",
-              "O PIB considera o valor dos bens e serviços finais produzidos num lugar durante um período",
-              "Se a cidade produzir mais no próximo ano, todas as famílias receberão mais? O total da produção não revela como a renda foi distribuída"
+              "Hoje a cidade acordou cedo",
+              "Não, porque a farinha já está dentro do pão: o preço do pão já paga a farinha",
+              "Agora imagine que este ano a cidade produziu mais do que no ano passado, e o PIB cresceu"
             ],
             "primaryRepresentation": "imagem ligada a tabela e conta",
             "writtenAnswerRequired": false
@@ -405,21 +451,26 @@
         {
           "key": "olitef-construtor-fundamentos-a08-p01",
           "topic": "poupar",
-          "title": "Guardar, investir e ter um objetivo",
-          "objective": "Distinguir aportes, rendimento e risco e relacionar objetivo, prazo e recurso disponível.",
+          "title": "De onde veio o aumento?",
+          "objective": "Separar o saldo de hoje das previsões, reconhecer o aporte como origem do aumento e distinguir aporte de rendimento.",
           "macro": "MA02/MT01",
-          "script": "O cofrinho da turma começou com vinte reais. Hoje chegaram quinze reais para o projeto. No extrato também aparece uma previsão de dois reais de rendimento para o mês seguinte. Quais valores já estão disponíveis?\n\nO saldo de hoje é de trinta e cinco reais. Todo o aumento veio do depósito, que também chamamos de aporte. Poupar é reservar para depois. Um rendimento tem outra origem e depende das regras da aplicação.\n\nNo mês seguinte, o extrato mostra trinta e sete reais. Não houve novos aportes nem saídas. O que explica a mudança? Confira o lançamento de rendimento e compare com a previsão inicial. Em situações reais, é preciso observar também os riscos.",
-          "audioScript": "[curious] O cofrinho da turma começou com vinte reais. Hoje chegaram quinze reais para o projeto. No extrato também aparece uma previsão de dois reais de rendimento para o mês seguinte. Quais valores já estão disponíveis?\n\n[engaging, conversational voice] O saldo de hoje é de trinta e cinco reais. Todo o aumento veio do depósito, que também chamamos de aporte. Poupar é reservar para depois. Um rendimento tem outra origem e depende das regras da aplicação.\n\n[engaging, conversational voice] No mês seguinte, o extrato mostra trinta e sete reais. Não houve novos aportes nem saídas. O que explica a mudança? Confira o lançamento de rendimento e compare com a previsão inicial. Em situações reais, é preciso observar também os riscos.",
-          "screenDirection": "No \"O cofrinho da turma começou com vinte reais\", separar uma entrada confirmada de uma previsão com data futura. Manter o saldo inicial visível. No \"O saldo de hoje é de trinta e cinco reais\", mover quinze reais para a barra de saldo. Manter os dois reais previstos fora dela. No \"No mês seguinte, o extrato mostra trinta e sete reais\", avançar o mês. Exibir o crédito de dois e conferir vinte mais quinze mais dois.",
+          "voiceTags": [
+            "[upbeat, welcoming voice]",
+            "[confident, clear, unhurried voice]",
+            "[curious]"
+          ],
+          "script": "Debinha está juntando dinheiro para a excursão do fim do ano, e já tinha vinte reais guardados numa conta de brincadeira. Hoje a avó depositou mais quinze. No extrato também aparece um aviso: rendimento previsto de dois reais, só para o mês que vem. Quanto ela tem hoje, de verdade?\n\nHoje são trinta e cinco: os vinte de antes e os quinze do depósito, que também é um aporte. Guardar uma parte para usar depois se chama poupar, e repare que todo o aumento de hoje veio do aporte. O aviso fala de outra coisa, o rendimento: o que uma aplicação acrescenta pelas regras dela. E ele só conta quando entra de verdade.\n\nUm mês depois, o extrato mostra trinta e sete reais, e ninguém depositou nem tirou nada nesse tempo. De onde veio essa diferença, e de quanto ela é?",
+          "audioScript": "[upbeat, welcoming voice] Debinha está juntando dinheiro para a excursão do fim do ano, e já tinha vinte reais guardados numa conta de brincadeira. Hoje a avó depositou mais quinze. No extrato também aparece um aviso: rendimento previsto de dois reais, só para o mês que vem. Quanto ela tem hoje, de verdade?\n\n[confident, clear, unhurried voice] Hoje são trinta e cinco: os vinte de antes e os quinze do depósito, que também é um aporte. Guardar uma parte para usar depois se chama poupar, e repare que todo o aumento de hoje veio do aporte. O aviso fala de outra coisa, o rendimento: o que uma aplicação acrescenta pelas regras dela. E ele só conta quando entra de verdade.\n\n[curious] Um mês depois, o extrato mostra trinta e sete reais, e ninguém depositou nem tirou nada nesse tempo. De onde veio essa diferença, e de quanto ela é?",
+          "screenDirection": "No \"Debinha está juntando dinheiro para a excursão\", Debinha em casa, de roupa de casa, com o extrato de brincadeira na mesa. No \"já tinha vinte reais guardados\", a barra de saldo com vinte preenchidos. No \"Hoje a avó depositou mais quinze\", um bloco de quinze entra na barra, com o calendário marcando hoje. No \"rendimento previsto de dois reais\", uma etiqueta tracejada de dois fica fora da barra, presa à folha do mês que vem. No \"Quanto ela tem hoje, de verdade?\", pausa de três segundos com a etiqueta fora da barra. No \"Hoje são trinta e cinco\", contorno na barra com vinte e quinze e o número 35. No \"repare que todo o aumento de hoje veio do aporte\", o bloco de quinze pisca uma vez. No \"O aviso fala de outra coisa, o rendimento\", a etiqueta tracejada ganha o rótulo rendimento e continua fora. No \"Um mês depois, o extrato mostra trinta e sete reais\", a folha do calendário vira e o extrato mostra 37, sem nenhuma linha nova de depósito. No \"De onde veio essa diferença\", pausa final de quatro segundos, sem destacar nenhum bloco.",
           "optionalActivity": null,
           "source": "S13 p.21 a 22,39; PDF complementar p.21 a 25",
           "presentationPlan": {
             "learnerIndependentReadingRequired": false,
             "teacherGuidanceInAudio": false,
             "visualBeats": [
-              "O cofrinho da turma começou com vinte reais",
-              "O saldo de hoje é de trinta e cinco reais",
-              "No mês seguinte, o extrato mostra trinta e sete reais"
+              "Debinha está juntando dinheiro para a excursão do fim do ano, e já tinha vinte reais guardados numa conta de brincadeira",
+              "Hoje são trinta e cinco: os vinte de antes e os quinze do depósito, que também é um aporte",
+              "Um mês depois, o extrato mostra trinta e sete reais, e ninguém depositou nem tirou nada nesse tempo"
             ],
             "primaryRepresentation": "imagem ligada a tabela e conta",
             "writtenAnswerRequired": false
@@ -428,28 +479,29 @@
         {
           "key": "olitef-construtor-fundamentos-a08-p02",
           "topic": "risco",
-          "title": "Risco, retorno, prazo e liquidez",
-          "objective": "Distinguir riscos de crédito, mercado e liquidez e comparar opções segundo uma finalidade.",
+          "title": "Dá para usar a tempo?",
+          "objective": "Reconhecer a liquidez como a possibilidade de usar o dinheiro na hora em que ele é necessário e comparar duas opções pela data da necessidade.",
           "macro": "MA02/MT02",
-          "script": "A feira será amanhã e a turma precisa pagar o transporte. Uma alternativa permite retirar o dinheiro hoje. Outra oferece um valor maior, mas só libera o dinheiro no fim do mês. Qual consegue atender ao prazo?\n\nConseguir usar o dinheiro a tempo sem uma grande perda de valor tem a ver com liquidez. Quando o recurso está preso além da data necessária, há um problema de liquidez para esse plano.\n\nAgora mude a pergunta. Quem deve pode deixar de pagar? Esse é o risco de crédito. O preço pode cair antes da venda? Esse é o risco de mercado. Explique qual das três pistas você olharia primeiro para pagar o transporte.",
-          "audioScript": "[curious] A feira será amanhã e a turma precisa pagar o transporte. Uma alternativa permite retirar o dinheiro hoje. Outra oferece um valor maior, mas só libera o dinheiro no fim do mês. Qual consegue atender ao prazo?\n\n[engaging, conversational voice] Conseguir usar o dinheiro a tempo sem uma grande perda de valor tem a ver com liquidez. Quando o recurso está preso além da data necessária, há um problema de liquidez para esse plano.\n\n[engaging, conversational voice] Agora mude a pergunta. Quem deve pode deixar de pagar? Esse é o risco de crédito. O preço pode cair antes da venda? Esse é o risco de mercado. Explique qual das três pistas você olharia primeiro para pagar o transporte.",
-          "screenDirection": "No \"A feira será amanhã e a turma precisa pagar o transporte\", colocar as duas datas de acesso no mesmo calendário que a data de pagamento. No \"Conseguir usar o dinheiro a tempo sem uma grande perda de valor tem a ver com liquidez\", marcar a janela de acesso antes da feira e deixar o outro valor depois do evento. No \"Agora mude a pergunta\", organizar data, emissor e etiqueta em linhas independentes. Voltar à data da feira para justificar a prioridade.",
+          "voiceTags": ["[curious]", "[engaging, energetic, conversational voice]", "[thoughtful]"],
+          "script": "O passeio da escola é na sexta, e Dedé precisa de vinte reais até lá. Ele pode guardar esse dinheiro em dois lugares. No primeiro, dá para tirar quando quiser. No segundo, o dinheiro rende um pouco mais, mas só pode sair no fim do mês. Qual dos dois serve para o passeio?\n\nO primeiro, porque, no segundo, o dinheiro ainda estaria preso na sexta. Render mais não ajuda se o dinheiro só chega depois do passeio. Conseguir usar o dinheiro na hora em que precisa, sem perder valor, tem um nome: liquidez. O primeiro lugar tem mais liquidez.\n\nSó que a data não é a única coisa que pode dar errado quando alguém guarda dinheiro num lugar. Pense comigo: além de o dinheiro ficar preso, o que mais pode acontecer com ele?",
+          "audioScript": "[curious] O passeio da escola é na sexta, e Dedé precisa de vinte reais até lá. Ele pode guardar esse dinheiro em dois lugares. No primeiro, dá para tirar quando quiser. No segundo, o dinheiro rende um pouco mais, mas só pode sair no fim do mês. Qual dos dois serve para o passeio?\n\n[engaging, energetic, conversational voice] O primeiro, porque, no segundo, o dinheiro ainda estaria preso na sexta. Render mais não ajuda se o dinheiro só chega depois do passeio. Conseguir usar o dinheiro na hora em que precisa, sem perder valor, tem um nome: liquidez. O primeiro lugar tem mais liquidez.\n\n[thoughtful] Só que a data não é a única coisa que pode dar errado quando alguém guarda dinheiro num lugar. Pense comigo: além de o dinheiro ficar preso, o que mais pode acontecer com ele?",
+          "screenDirection": "No \"O passeio da escola é na sexta\", Dedé, de mochila azul, diante de um calendário da semana com a sexta marcada por um ônibus desenhado. No \"Ele pode guardar esse dinheiro em dois lugares\", duas caixas na mesa: a primeira aberta e a segunda com um cadeado e um calendário pendurado. No \"só pode sair no fim do mês\", o calendário da segunda caixa mostra o último dia do mês marcado, depois da sexta. No \"Qual dos dois serve para o passeio?\", pausa de três segundos com as duas caixas paradas. No \"o dinheiro ainda estaria preso na sexta\", uma linha vertical na sexta passa pelas duas caixas: a primeira aberta, a segunda ainda trancada. No \"tem um nome: liquidez\", a primeira caixa ganha um contorno e o rótulo liquidez. No \"a data não é a única coisa que pode dar errado\", as duas caixas se afastam, e aparecem dois lugares vazios ao lado do calendário. No \"o que mais pode acontecer com ele?\", pausa final de quatro segundos, com os dois lugares vazios pulsando.",
           "optionalActivity": {
             "title": "Precisa amanhã ou depois?",
-            "format": "comparação de dois cartões de prazo",
-            "reason": "Acesso ao dinheiro é uma relação temporal; uma comparação concreta esclarece liquidez.",
-            "instructions": "Mostre necessidade de usar o recurso amanhã. Cartão A permite retirada nas condições necessárias; B só depois de 90 dias. Pergunte qual atende ao prazo. Depois troque a necessidade para 120 dias e discuta o que ainda precisa ser verificado.",
-            "feedback": "A atende ao primeiro prazo. No segundo, o prazo sozinho já não exclui B; outras condições precisam ser analisadas.",
-            "evidence": "Usa o prazo para justificar e percebe que mudar a necessidade pode mudar a comparação."
+            "format": "comparação de dois cartões e uma folha de calendário do mês",
+            "reason": "Poder usar o dinheiro é uma relação de tempo; datas marcadas num calendário deixam a liquidez concreta.",
+            "instructions": "Desenhe dois cartões e uma folha de calendário do mês. O cartão A deixa tirar o dinheiro em qualquer dia; o cartão B só libera no dia 20. Marque hoje no dia 3 e conte que o dinheiro é para o dia 5. Pergunte qual cartão serve. Depois mude: o dinheiro só vai ser usado no dia 25. Pergunte o que mudou e o que ainda seria preciso conferir antes de escolher.",
+            "feedback": "Para o dia 5, só o A serve, porque o B ainda está preso. Para o dia 25, os dois servem pela data; para escolher, ainda é preciso olhar outras coisas, como quem guarda o dinheiro e se o valor pode cair.",
+            "evidence": "Usa a data da necessidade para justificar e percebe que, quando o prazo muda, a comparação muda."
           },
           "source": "S13 p.41 a 43; prova2025 N1 Q18; simulado2025 N2 Q15",
           "presentationPlan": {
             "learnerIndependentReadingRequired": false,
             "teacherGuidanceInAudio": false,
             "visualBeats": [
-              "A feira será amanhã e a turma precisa pagar o transporte",
-              "Conseguir usar o dinheiro a tempo sem uma grande perda de valor tem a ver com liquidez",
-              "Agora mude a pergunta"
+              "O passeio da escola é na sexta, e Dedé precisa de vinte reais até lá",
+              "O primeiro, porque, no segundo, o dinheiro ainda estaria preso na sexta",
+              "Só que a data não é a única coisa que pode dar errado quando alguém guarda dinheiro num lugar"
             ],
             "primaryRepresentation": "imagem ligada a tabela e conta",
             "writtenAnswerRequired": false
@@ -467,20 +519,25 @@
           "key": "olitef-construtor-fundamentos-a09-p01",
           "topic": "renda-fixa",
           "title": "O que fica combinado na renda fixa?",
-          "objective": "Reconhecer regras prefixadas, pós-fixadas e híbridas sem concluir risco zero.",
+          "objective": "Classificar regras de renda fixa em prefixada, pós-fixada e híbrida e reconhecer que conhecer a regra não garante receber.",
           "macro": "MA02/MT01",
-          "script": "Três contratos de renda fixa estão sobre a mesa. Todos têm uma regra definida no início. No primeiro, a taxa é de nove por cento ao ano. Essa regra é prefixada. O que já conseguimos identificar?\n\nO segundo acompanha cem por cento do CDI. É pós-fixado. O número cem informa quanto da referência se usa. O CDI ainda pode mudar. No terceiro, a regra combina o IPCA com uma taxa de quatro por cento ao ano.\n\nChamamos essa combinação de híbrida. Conhecer o cálculo não garante receber o valor esperado. Também precisamos conferir quem deve, a data e as condições para retirar antes do prazo. Qual cartão depende de uma medida de inflação?",
-          "audioScript": "[curious] Três contratos de renda fixa estão sobre a mesa. Todos têm uma regra definida no início. No primeiro, a taxa é de nove por cento ao ano. Essa regra é prefixada. O que já conseguimos identificar?\n\n[engaging, conversational voice] O segundo acompanha cem por cento do CDI. É pós-fixado. O número cem informa quanto da referência se usa. O CDI ainda pode mudar. No terceiro, a regra combina o IPCA com uma taxa de quatro por cento ao ano.\n\n[engaging, conversational voice] Chamamos essa combinação de híbrida. Conhecer o cálculo não garante receber o valor esperado. Também precisamos conferir quem deve, a data e as condições para retirar antes do prazo. Qual cartão depende de uma medida de inflação?",
-          "screenDirection": "No \"Três contratos de renda fixa estão sobre a mesa\", realçar a taxa do primeiro contrato e associá-la à legenda prefixada. Identificar todos os exemplos como fictícios. No \"O segundo acompanha cem por cento do CDI\", separar o percentual do nome da referência. No terceiro contrato, destacar os dois componentes com cores diferentes. No \"Chamamos essa combinação de híbrida\", voltar aos três contratos e aguardar a indicação. Manter as palavras emissor, prazo e risco ao lado da legenda.",
+          "voiceTags": [
+            "[upbeat, welcoming voice]",
+            "[engaging, energetic, conversational voice]",
+            "[thoughtful]"
+          ],
+          "script": "Lembra do empréstimo de Dedé, que ele devolveu com juros? Na renda fixa é o contrário: quem aplica o dinheiro é quem empresta, e quem pega emprestado combina desde o começo a regra dos juros. Na mesa estão três contratos de brincadeira, cada um com uma regra.\n\nO primeiro paga nove por cento ao ano: o número fica travado desde o início, como um cadeado. Essa regra é prefixada. O segundo paga cem por cento do CDI, uma taxa de juros que muda com o tempo, então o contrato acompanha esse ponteiro, que pode subir ou descer. Essa é pós-fixada. E o terceiro junta as duas coisas, IPCA mais quatro por cento ao ano: um pedaço segue um ponteiro e o outro fica travado. Essa regra se chama híbrida.\n\nConhecer a regra ajuda muito, mas não garante receber: quem pegou emprestado ainda precisa conseguir pagar. Agora olhe o terceiro contrato de novo. Se o IPCA mudar, que parte da regra continua igual?",
+          "audioScript": "[upbeat, welcoming voice] Lembra do empréstimo de Dedé, que ele devolveu com juros? Na renda fixa é o contrário: quem aplica o dinheiro é quem empresta, e quem pega emprestado combina desde o começo a regra dos juros. Na mesa estão três contratos de brincadeira, cada um com uma regra.\n\n[engaging, energetic, conversational voice] O primeiro paga nove por cento ao ano: o número fica travado desde o início, como um cadeado. Essa regra é prefixada. O segundo paga cem por cento do CDI, uma taxa de juros que muda com o tempo, então o contrato acompanha esse ponteiro, que pode subir ou descer. Essa é pós-fixada. E o terceiro junta as duas coisas, IPCA mais quatro por cento ao ano: um pedaço segue um ponteiro e o outro fica travado. Essa regra se chama híbrida.\n\n[thoughtful] Conhecer a regra ajuda muito, mas não garante receber: quem pegou emprestado ainda precisa conseguir pagar. Agora olhe o terceiro contrato de novo. Se o IPCA mudar, que parte da regra continua igual?",
+          "screenDirection": "No \"Lembra do empréstimo de Dedé\", a barra azul e as barrinhas douradas da aula de juros aparecem pequenas por um instante. No \"quem aplica o dinheiro é quem empresta\", uma seta sai da família, figurante, e vai até um prédio sem logotipo; uma seta tracejada volta. No \"Na mesa estão três contratos de brincadeira\", três cartões de contrato na mesa, com selo de exemplo, e uma legenda lateral vazia. No \"como um cadeado\", o 9% do primeiro cartão ganha um cadeado, e o cadeado vai para a legenda com a palavra prefixada. No \"O segundo paga cem por cento do CDI\", o 100% e o nome CDI aparecem separados no segundo cartão. No \"o contrato acompanha esse ponteiro\", um ponteiro balança sobre o CDI e vai para a legenda com a palavra pós-fixada. No \"E o terceiro junta as duas coisas\", o IPCA ganha um ponteiro e o 4% um cadeado, cada um com sua cor e sua forma; os dois juntos vão para a legenda com a palavra híbrida. No \"ainda precisa conseguir pagar\", a seta de volta ganha um ponto de interrogação. No \"que parte da regra continua igual?\", o terceiro cartão com os dois pedaços no mesmo destaque, sem nenhum marcado; pausa final de quatro segundos.",
           "optionalActivity": null,
           "source": "S13 p.39 a 40; S14 p.36 a 37; prova2025 N1 Q15",
           "presentationPlan": {
             "learnerIndependentReadingRequired": false,
             "teacherGuidanceInAudio": false,
             "visualBeats": [
-              "Três contratos de renda fixa estão sobre a mesa",
-              "O segundo acompanha cem por cento do CDI",
-              "Chamamos essa combinação de híbrida"
+              "Lembra do empréstimo de Dedé, que ele devolveu com juros? Na renda fixa é o contrário: quem aplica o dinheiro é quem empresta, e quem pega emprestado combina desde o começo a regra dos juros",
+              "O primeiro paga nove por cento ao ano: o número fica travado desde o início, como um cadeado",
+              "Conhecer a regra ajuda muito, mas não garante receber: quem pegou emprestado ainda precisa conseguir pagar"
             ],
             "primaryRepresentation": "imagem ligada a tabela e conta",
             "writtenAnswerRequired": false
@@ -489,21 +546,22 @@
         {
           "key": "olitef-construtor-fundamentos-a09-p02",
           "topic": "indexadores",
-          "title": "CDI, IPCA e comparações de rendimento",
-          "objective": "Interpretar indicadores e percentuais de uma referência; distinguir aproximação de cálculo exato.",
+          "title": "Juros de um lado, preços do outro",
+          "objective": "Separar as referências de juros das referências de preços e reconhecer que cada contrato pede o dado da sua própria referência.",
           "macro": "MA02/MT01",
-          "script": "Um contrato diz que acompanha o CDI. Uma notícia avisa que os preços subiram. Essa notícia basta para calcular o rendimento? Vamos abrir o guia de indicadores e separar as referências pela função.\n\nA Selic é a taxa básica de juros. O CDI aparece como referência ligada aos depósitos entre bancos. O IPCA é um índice amplo de preços ao consumidor. O IGP-M também acompanha preços, com uma composição diferente.\n\nHá ainda a Taxa Referencial, ou TR, usada em regras como a da poupança. Volte ao contrato do começo. Precisamos consultar o CDI do período. Uma notícia sobre preços, sozinha, deixa esse dado em aberto.",
-          "audioScript": "[curious] Um contrato diz que acompanha o CDI. Uma notícia avisa que os preços subiram. Essa notícia basta para calcular o rendimento? Vamos abrir o guia de indicadores e separar as referências pela função.\n\n[engaging, conversational voice] A Selic é a taxa básica de juros. O CDI aparece como referência ligada aos depósitos entre bancos. O IPCA é um índice amplo de preços ao consumidor. O IGP-M também acompanha preços, com uma composição diferente.\n\n[engaging, conversational voice] Há ainda a Taxa Referencial, ou TR, usada em regras como a da poupança. Volte ao contrato do começo. Precisamos consultar o CDI do período. Uma notícia sobre preços, sozinha, deixa esse dado em aberto.",
-          "screenDirection": "No \"Um contrato diz que acompanha o CDI\", aproximar a notícia de preços e o contrato sem ligar um ao outro. Abrir a legenda. No \"A Selic é a taxa básica de juros\", agrupar as duas referências de juros e os dois índices de preços. Realçar uma descrição por vez. No \"Há ainda a Taxa Referencial, ou TR, usada em regras como a da poupança\", incluir a TR em uma nota de consulta. Sublinhar o nome que o contrato realmente pede, sem exigir memorização.",
+          "voiceTags": ["[curious]", "[engaging, energetic, conversational voice]", "[thoughtful]"],
+          "script": "Nos contratos e nas notícias aparecem umas letras juntas: Selic, CDI, IPCA, IGP-M. Parece sopa de letrinhas, né? Mas cada sigla é o nome de um número que alguém acompanha, e esses números são de dois tipos.\n\nUns acompanham os juros, como um ponteiro. Outros acompanham os preços do que as famílias compram, como uma cesta de mercado. Lembra da Selic, da notícia do Copom? Ela é uma taxa de juros, então vai para o lado do ponteiro. Com as outras siglas, vale ler o que cada uma mede antes de escolher o lado, e ninguém precisa decorar.\n\nAgora imagine que o contrato da avó de Debinha segue o CDI, e o jornal de hoje diz que os preços subiram. Só com essa notícia, dá para saber quanto o contrato rendeu?",
+          "audioScript": "[curious] Nos contratos e nas notícias aparecem umas letras juntas: Selic, CDI, IPCA, IGP-M. Parece sopa de letrinhas, né? Mas cada sigla é o nome de um número que alguém acompanha, e esses números são de dois tipos.\n\n[engaging, energetic, conversational voice] Uns acompanham os juros, como um ponteiro. Outros acompanham os preços do que as famílias compram, como uma cesta de mercado. Lembra da Selic, da notícia do Copom? Ela é uma taxa de juros, então vai para o lado do ponteiro. Com as outras siglas, vale ler o que cada uma mede antes de escolher o lado, e ninguém precisa decorar.\n\n[thoughtful] Agora imagine que o contrato da avó de Debinha segue o CDI, e o jornal de hoje diz que os preços subiram. Só com essa notícia, dá para saber quanto o contrato rendeu?",
+          "screenDirection": "No \"Nos contratos e nas notícias aparecem umas letras juntas\", quatro cartões de sigla soltos na mesa: Selic, CDI, IPCA e IGP-M. No \"Parece sopa de letrinhas, né?\", meme vetorial de dois segundos: uma tigela de sopa com letrinhas boiando. No \"esses números são de dois tipos\", a mesa ganha dois grupos vazios, um com o desenho de um ponteiro e outro com uma cesta de mercado. No \"Uns acompanham os juros, como um ponteiro\", o grupo do ponteiro pisca uma vez. No \"como uma cesta de mercado\", o grupo da cesta pisca uma vez. No \"Lembra da Selic, da notícia do Copom?\", o recorte do jornal da aula 7 aparece pequeno no canto. No \"vai para o lado do ponteiro\", o cartão Selic desliza para o grupo do ponteiro; os outros continuam soltos. No \"o contrato da avó de Debinha segue o CDI\", um cartão de contrato com o nome CDI e, ao lado, um jornal com uma seta para cima sobre uma cesta. No \"dá para saber quanto o contrato rendeu?\", contrato e jornal lado a lado, sem ligação entre eles; pausa final de quatro segundos.",
           "optionalActivity": null,
           "source": "S13 p.40 a 41; prova2025 N3 Q12,15,17; CVM/educação financeira",
           "presentationPlan": {
             "learnerIndependentReadingRequired": false,
             "teacherGuidanceInAudio": false,
             "visualBeats": [
-              "Um contrato diz que acompanha o CDI",
-              "A Selic é a taxa básica de juros",
-              "Há ainda a Taxa Referencial, ou TR, usada em regras como a da poupança"
+              "Nos contratos e nas notícias aparecem umas letras juntas: Selic, CDI, IPCA, IGP-M",
+              "Uns acompanham os juros, como um ponteiro",
+              "Agora imagine que o contrato da avó de Debinha segue o CDI, e o jornal de hoje diz que os preços subiram"
             ],
             "primaryRepresentation": "imagem ligada a tabela e conta",
             "writtenAnswerRequired": false
@@ -520,21 +578,26 @@
         {
           "key": "olitef-construtor-fundamentos-a10-p01",
           "topic": "poupanca",
-          "title": "Poupar é uma ação; poupança é um produto",
-          "objective": "Distinguir o hábito de poupar da aplicação poupança e compreender sua regra de remuneração.",
+          "title": "Poupar e poupança",
+          "objective": "Distinguir o hábito de poupar da poupança e comparar, no calendário, a data em que o dinheiro pode sair com a data do rendimento.",
           "macro": "MA02/MT02",
-          "script": "Poupar é reservar dinheiro para o futuro. A poupança é uma aplicação com regras próprias. Imagine um único depósito feito em cinco de março. Marque no calendário o dia cinco de abril, aniversário desse depósito.\n\nNo dia vinte de março surge uma necessidade. Se a pessoa retirar tudo nesse dia, terá acesso ao dinheiro. O depósito ainda não completou o ciclo para receber o rendimento. Quando poderia ocorrer o crédito se o dinheiro ficasse aplicado?\n\nNo outro caminho chegamos a cinco de abril. A regra de remuneração da poupança leva em conta a Selic e a Taxa Referencial. Usando as duas linhas, explique a diferença entre data de acesso e data de rendimento.",
-          "audioScript": "[curious] Poupar é reservar dinheiro para o futuro. A poupança é uma aplicação com regras próprias. Imagine um único depósito feito em cinco de março. Marque no calendário o dia cinco de abril, aniversário desse depósito.\n\n[engaging, conversational voice] No dia vinte de março surge uma necessidade. Se a pessoa retirar tudo nesse dia, terá acesso ao dinheiro. O depósito ainda não completou o ciclo para receber o rendimento. Quando poderia ocorrer o crédito se o dinheiro ficasse aplicado?\n\n[engaging, conversational voice] No outro caminho chegamos a cinco de abril. A regra de remuneração da poupança leva em conta a Selic e a Taxa Referencial. Usando as duas linhas, explique a diferença entre data de acesso e data de rendimento.",
-          "screenDirection": "No \"Poupar é reservar dinheiro para o futuro\", colocar lado a lado março e abril. Ligar as duas datas com uma linha. No \"No dia vinte de março surge uma necessidade\", abrir dois caminhos em vinte de março. No primeiro, retirar o depósito e interromper a linha. No \"No outro caminho chegamos a cinco de abril\", alcançar a data de aniversário no segundo caminho. Comparar os dois sem atribuir uma taxa fixa à poupança.",
+          "voiceTags": [
+            "[upbeat, welcoming voice]",
+            "[confident, clear, unhurried voice]",
+            "[thoughtful]"
+          ],
+          "script": "Poupar é guardar uma parte do dinheiro para depois, num cofrinho, numa gaveta ou num banco. Já a poupança é um lugar do banco, com regras próprias. As duas palavras parecem iguais, mas uma é o que você faz, e a outra é onde o dinheiro fica.\n\nUma das regras da poupança é o aniversário do depósito. A avó de Debinha guardou dinheiro na poupança no dia cinco de março. O aniversário desse depósito é no mesmo dia do mês seguinte, cinco de abril, e é nesse dia que entra o rendimento do mês. No calendário, uma linha liga um dia cinco ao outro.\n\nSó que, no dia vinte de março, a família precisou do dinheiro. Ela pode tirar tudo nesse dia, porque o dinheiro da poupança fica à mão. Mas o depósito ainda não fez aniversário. Então, quem tirou tudo no dia vinte leva o quê para casa?",
+          "audioScript": "[upbeat, welcoming voice] Poupar é guardar uma parte do dinheiro para depois, num cofrinho, numa gaveta ou num banco. Já a poupança é um lugar do banco, com regras próprias. As duas palavras parecem iguais, mas uma é o que você faz, e a outra é onde o dinheiro fica.\n\n[confident, clear, unhurried voice] Uma das regras da poupança é o aniversário do depósito. A avó de Debinha guardou dinheiro na poupança no dia cinco de março. O aniversário desse depósito é no mesmo dia do mês seguinte, cinco de abril, e é nesse dia que entra o rendimento do mês. No calendário, uma linha liga um dia cinco ao outro.\n\n[thoughtful] Só que, no dia vinte de março, a família precisou do dinheiro. Ela pode tirar tudo nesse dia, porque o dinheiro da poupança fica à mão. Mas o depósito ainda não fez aniversário. Então, quem tirou tudo no dia vinte leva o quê para casa?",
+          "screenDirection": "No \"Poupar é guardar uma parte do dinheiro para depois\", um cofrinho, uma gaveta e um prédio de banco sem logotipo, lado a lado. No \"Já a poupança é um lugar do banco\", só o prédio do banco fica em destaque, com uma caderneta desenhada. No \"uma é o que você faz, e a outra é onde o dinheiro fica\", a mão de Debinha põe uma moeda no cofrinho de um lado, e a caderneta fica do outro. No \"guardou dinheiro na poupança no dia cinco de março\", um calendário de março e abril lado a lado, com o dia 5 de março marcado. No \"cinco de abril\", um bolo de aniversário pequeno no dia 5 de abril. No \"uma linha liga um dia cinco ao outro\", a linha se desenha de um dia 5 ao outro. No \"no dia vinte de março, a família precisou do dinheiro\", o dia 20 de março pisca uma vez, e a linha se divide em dois caminhos. No \"Ela pode tirar tudo nesse dia\", no caminho de cima, a caderneta abre e o dinheiro sai no dia 20. No \"leva o quê para casa?\", os dois caminhos parados, sem nada marcado no bolo; pausa final de quatro segundos.",
           "optionalActivity": null,
           "source": "S13 p.42 a 43; Banco Central: Remuneração dos Depósitos de Poupança, consulta12/12/2026",
           "presentationPlan": {
             "learnerIndependentReadingRequired": false,
             "teacherGuidanceInAudio": false,
             "visualBeats": [
-              "Poupar é reservar dinheiro para o futuro",
-              "No dia vinte de março surge uma necessidade",
-              "No outro caminho chegamos a cinco de abril"
+              "Poupar é guardar uma parte do dinheiro para depois, num cofrinho, numa gaveta ou num banco",
+              "Uma das regras da poupança é o aniversário do depósito",
+              "Só que, no dia vinte de março, a família precisou do dinheiro"
             ],
             "primaryRepresentation": "imagem ligada a tabela e conta",
             "writtenAnswerRequired": false
@@ -543,21 +606,22 @@
         {
           "key": "olitef-construtor-fundamentos-a10-p02",
           "topic": "titulos-publicos",
-          "title": "Os títulos do Tesouro e seus objetivos",
-          "objective": "Relacionar emissão pública, regra de rendimento e fluxo de pagamentos dos principais títulos.",
+          "title": "Emprestar ao governo",
+          "objective": "Reconhecer o título público como um empréstimo ao governo federal, com regras e objetivos diferentes e o mesmo devedor.",
           "macro": "MA02/MT02",
-          "script": "Comprar um título público federal é emprestar dinheiro ao governo federal. O Tesouro Nacional define as condições de pagamento. Vamos consultar três exemplos para descobrir o que pode mudar de um título para outro.\n\nO Tesouro Selic acompanha uma referência de juros. O Prefixado define a taxa no começo. O Tesouro IPCA mais combina inflação e taxa. Vender antes do vencimento pode mudar o resultado, porque o preço de venda pode variar.\n\nNo Educa mais, o período de renda para estudos dura cinco anos. No Renda mais, a renda complementar dura vinte anos. Os pagamentos começam em uma data futura. O que muda entre os dois planos e quem continua sendo o devedor?",
-          "audioScript": "[curious] Comprar um título público federal é emprestar dinheiro ao governo federal. O Tesouro Nacional define as condições de pagamento. Vamos consultar três exemplos para descobrir o que pode mudar de um título para outro.\n\n[engaging, conversational voice] O Tesouro Selic acompanha uma referência de juros. O Prefixado define a taxa no começo. O Tesouro IPCA mais combina inflação e taxa. Vender antes do vencimento pode mudar o resultado, porque o preço de venda pode variar.\n\n[engaging, conversational voice] No Educa mais, o período de renda para estudos dura cinco anos. No Renda mais, a renda complementar dura vinte anos. Os pagamentos começam em uma data futura. O que muda entre os dois planos e quem continua sendo o devedor?",
-          "screenDirection": "No \"Comprar um título público federal é emprestar dinheiro ao governo federal\", representar o empréstimo com uma seta até o governo e a devolução prevista com uma seta de outra cor. No \"O Tesouro Selic acompanha uma referência de juros\", ligar as três regras à legenda da aula anterior. Deixar o Tesouro Reserva em nota consultável com condições próprias de acesso. No \"No Educa mais, o período de renda para estudos dura cinco anos\", alinhar Educa+ e RendA+ pelo primeiro pagamento. Separar tempo de espera de tempo de recebimento e manter o governo no destino inicial.",
+          "voiceTags": ["[curious]", "[engaging, energetic, conversational voice]", "[thoughtful]"],
+          "script": "Sabe a escola pública, o posto de saúde e a pracinha? Quem cuida deles é o governo. E, às vezes, o governo precisa de dinheiro emprestado para pagar as contas do país.\n\nUm jeito de emprestar para o governo é comprar um título público, do Tesouro Nacional. Siga a seta: o dinheiro sai da família e vai até o governo, e o combinado diz quando ele volta e com quais juros. Os títulos podem ter regras diferentes, como as dos contratos da mesa, e alguns têm um objetivo no próprio nome, como juntar para os estudos ou garantir uma renda por muitos anos.\n\nA avó de Debinha comprou um título pensando nos estudos da neta. Um vizinho comprou outro, pensando numa renda para quando parar de trabalhar. Os objetivos são diferentes. E quem pegou o dinheiro emprestado, também muda de um título para o outro?",
+          "audioScript": "[curious] Sabe a escola pública, o posto de saúde e a pracinha? Quem cuida deles é o governo. E, às vezes, o governo precisa de dinheiro emprestado para pagar as contas do país.\n\n[engaging, energetic, conversational voice] Um jeito de emprestar para o governo é comprar um título público, do Tesouro Nacional. Siga a seta: o dinheiro sai da família e vai até o governo, e o combinado diz quando ele volta e com quais juros. Os títulos podem ter regras diferentes, como as dos contratos da mesa, e alguns têm um objetivo no próprio nome, como juntar para os estudos ou garantir uma renda por muitos anos.\n\n[thoughtful] A avó de Debinha comprou um título pensando nos estudos da neta. Um vizinho comprou outro, pensando numa renda para quando parar de trabalhar. Os objetivos são diferentes. E quem pegou o dinheiro emprestado, também muda de um título para o outro?",
+          "screenDirection": "No \"Sabe a escola pública, o posto de saúde e a pracinha?\", a rua da cidade com a escola, o posto de saúde e a pracinha, sem bandeira nem brasão. No \"o governo precisa de dinheiro emprestado\", um prédio de colunas sem bandeira, brasão nem texto, com um balão de contas a pagar. No \"Siga a seta\", uma seta sai da família, figurante, e chega ao prédio; uma seta tracejada de outra cor faz o caminho de volta. No \"Os títulos podem ter regras diferentes\", o cadeado e o ponteiro da legenda da aula 9 aparecem pequenos ao lado do prédio. No \"alguns têm um objetivo no próprio nome\", dois cartões de título sem nome, um com um livro e uma mochila e outro com uma cadeira de balanço. No \"A avó de Debinha comprou um título pensando nos estudos da neta\", a avó entrega um cartão de título; Debinha, de roupa de casa, ao lado. No \"Um vizinho comprou outro\", o vizinho, figurante, entrega o outro cartão. No \"também muda de um título para o outro?\", as duas setas desenhadas pela metade, sem chegar a nenhum destino; pausa final de quatro segundos.",
           "optionalActivity": null,
           "source": "S13 p.43 a 44; S14 p.40 a 41; Tesouro Direto/Reserva, consulta12/12/2026",
           "presentationPlan": {
             "learnerIndependentReadingRequired": false,
             "teacherGuidanceInAudio": false,
             "visualBeats": [
-              "Comprar um título público federal é emprestar dinheiro ao governo federal",
-              "O Tesouro Selic acompanha uma referência de juros",
-              "No Educa mais, o período de renda para estudos dura cinco anos"
+              "Sabe a escola pública, o posto de saúde e a pracinha? Quem cuida deles é o governo",
+              "Um jeito de emprestar para o governo é comprar um título público, do Tesouro Nacional",
+              "A avó de Debinha comprou um título pensando nos estudos da neta"
             ],
             "primaryRepresentation": "imagem ligada a tabela e conta",
             "writtenAnswerRequired": false
@@ -567,7 +631,7 @@
     },
     {
       "key": "olitef-construtor-fundamentos-a11",
-      "title": "Emissores e proteções",
+      "title": "Quem deve e quem protege",
       "delivery": "video-gravado",
       "videoState": "a-gravar",
       "parts": [
@@ -575,20 +639,25 @@
           "key": "olitef-construtor-fundamentos-a11-p01",
           "topic": "cdb",
           "title": "Quem recebe o empréstimo?",
-          "objective": "Distinguir títulos de bancos, cooperativas e empresas e separar dívida de participação societária.",
+          "objective": "Seguir o dinheiro até quem assumiu a dívida no CDB, no RDC e na debênture e separar a dívida da ação, que é participação na empresa.",
           "macro": "MA02/MT02",
-          "script": "Para entender um papel de dívida, siga o dinheiro até quem assumiu o compromisso de devolver. Num CDB, a pessoa empresta ao banco. Num RDC, o depósito é feito numa cooperativa de crédito. Você pode usar a legenda.\n\nUma empresa pode tomar recursos emprestados por meio de uma debênture. Quem empresta é credor. Uma ação indica participação na empresa. Nesse caso, o dono da ação é sócio. Que diferença isso faz na hora de falar em devolução?\n\nA LCI se relaciona ao crédito imobiliário e a LCA ao crédito para o agronegócio. São títulos emitidos por instituições financeiras. O setor ajuda a entender a finalidade, mas ainda precisamos identificar quem emitiu o papel.",
-          "audioScript": "[curious] Para entender um papel de dívida, siga o dinheiro até quem assumiu o compromisso de devolver. Num CDB, a pessoa empresta ao banco. Num RDC, o depósito é feito numa cooperativa de crédito. Você pode usar a legenda.\n\n[engaging, conversational voice] Uma empresa pode tomar recursos emprestados por meio de uma debênture. Quem empresta é credor. Uma ação indica participação na empresa. Nesse caso, o dono da ação é sócio. Que diferença isso faz na hora de falar em devolução?\n\n[engaging, conversational voice] A LCI se relaciona ao crédito imobiliário e a LCA ao crédito para o agronegócio. São títulos emitidos por instituições financeiras. O setor ajuda a entender a finalidade, mas ainda precisamos identificar quem emitiu o papel.",
-          "screenDirection": "No \"Para entender um papel de dívida, siga o dinheiro até quem assumiu o compromisso de devolver\", mostrar cada sigla junto ao respectivo emissor. Deixar o RDB identificado como recibo de depósito bancário. No \"Uma empresa pode tomar recursos emprestados por meio de uma debênture\", contrapor o contrato de dívida a uma parte da empresa e deixar a seta de devolução apenas no contrato. No \"A LCI se relaciona ao crédito imobiliário e a LCA ao crédito para o agronegócio\", usar ícones de casa e lavoura como referência de setor. Destacar o emissor e evitar mostrar a compra de uma propriedade.",
+          "voiceTags": [
+            "[upbeat, welcoming voice]",
+            "[engaging, energetic, conversational voice]",
+            "[thoughtful]"
+          ],
+          "script": "Quando alguém aplica dinheiro num papel de dívida, vale uma pergunta: quem ficou com o dinheiro e prometeu devolver? É só seguir a seta. Num CDB, a pessoa empresta para um banco. Num RDC, empresta para uma cooperativa de crédito, que funciona como um banco dos próprios associados.\n\nUma empresa também pode pegar dinheiro emprestado, com um papel chamado debênture, como a fábrica de bicicletas da cidade. Em todos esses casos, quem empresta é credor: tem o direito de receber de volta, com juros. Já a ação é diferente. Ela não é um empréstimo, é um pedacinho da empresa, como uma fatia de pizza. Quem tem uma ação é sócio, um dos donos.\n\nAgora pense na fábrica de bicicletas. Se uma pessoa trocar a debênture dela por uma ação da mesma fábrica, o papel dela muda como?",
+          "audioScript": "[upbeat, welcoming voice] Quando alguém aplica dinheiro num papel de dívida, vale uma pergunta: quem ficou com o dinheiro e prometeu devolver? É só seguir a seta. Num CDB, a pessoa empresta para um banco. Num RDC, empresta para uma cooperativa de crédito, que funciona como um banco dos próprios associados.\n\n[engaging, energetic, conversational voice] Uma empresa também pode pegar dinheiro emprestado, com um papel chamado debênture, como a fábrica de bicicletas da cidade. Em todos esses casos, quem empresta é credor: tem o direito de receber de volta, com juros. Já a ação é diferente. Ela não é um empréstimo, é um pedacinho da empresa, como uma fatia de pizza. Quem tem uma ação é sócio, um dos donos.\n\n[thoughtful] Agora pense na fábrica de bicicletas. Se uma pessoa trocar a debênture dela por uma ação da mesma fábrica, o papel dela muda como?",
+          "screenDirection": "No \"quem ficou com o dinheiro e prometeu devolver?\", três cartões na mesa, com selo de exemplo, e uma seta que espera. No \"Num CDB, a pessoa empresta para um banco\", a seta sai do cartão CDB até um prédio de banco sem logotipo. No \"Num RDC, empresta para uma cooperativa de crédito\", outra seta sai do cartão RDC até uma casa com várias pessoas lado a lado, a cooperativa. No \"um papel chamado debênture\", a terceira seta sai do cartão debênture até a fábrica de bicicletas. No \"quem empresta é credor\", as três setas ganham uma seta tracejada de volta. No \"Já a ação é diferente\", um quarto cartão, ação, aparece sem seta. No \"como uma fatia de pizza\", meme vetorial de dois segundos: uma pizza com o desenho da fábrica, e uma fatia sai. No \"Quem tem uma ação é sócio\", a fatia vai para o cartão ação. No \"o papel dela muda como?\", o cartão debênture e o cartão ação lado a lado, sem seta entre eles; pausa final de quatro segundos.",
           "optionalActivity": null,
           "source": "S13 p.44 a 45; provas2024 N1 Q10,2025 N3 Q18",
           "presentationPlan": {
             "learnerIndependentReadingRequired": false,
             "teacherGuidanceInAudio": false,
             "visualBeats": [
-              "Para entender um papel de dívida, siga o dinheiro até quem assumiu o compromisso de devolver",
-              "Uma empresa pode tomar recursos emprestados por meio de uma debênture",
-              "A LCI se relaciona ao crédito imobiliário e a LCA ao crédito para o agronegócio"
+              "Quando alguém aplica dinheiro num papel de dívida, vale uma pergunta: quem ficou com o dinheiro e prometeu devolver? É só seguir a seta",
+              "Uma empresa também pode pegar dinheiro emprestado, com um papel chamado debênture, como a fábrica de bicicletas da cidade",
+              "Agora pense na fábrica de bicicletas"
             ],
             "primaryRepresentation": "imagem ligada a tabela e conta",
             "writtenAnswerRequired": false
@@ -597,21 +666,22 @@
         {
           "key": "olitef-construtor-fundamentos-a11-p02",
           "topic": "garantias",
-          "title": "Proteção tem cobertura e limite",
-          "objective": "Reconhecer o papel e os limites de garantias sem concluir risco zero.",
+          "title": "Um escudo com limite",
+          "objective": "Reconhecer o FGC como uma proteção com regras e limite, que não cobre todo produto, e conferir que o limite vale por pessoa em cada grupo de bancos.",
           "macro": "MA02/MT02",
-          "script": "Uma pessoa tem dois depósitos elegíveis no mesmo conglomerado financeiro. Um CDB de cento e vinte reais e um RDB de oitenta reais. Para verificar o limite ordinário do FGC, você usaria dois limites separados?\n\nNesse caso, somamos os valores cobertos da mesma pessoa no grupo. São duzentos reais para comparar com o limite aplicável. Uma ação não entra nessa conta. Um depósito em outro grupo precisa de uma conferência separada.\n\nO Fundo Garantidor de Créditos tem condições e limites. Ações, fundos de investimento e debêntures ficam fora dessa garantia. Nas cooperativas, o FGCoop tem regras próprias. Antes de confiar em uma proteção, confira a instituição e o produto.",
-          "audioScript": "[curious] Uma pessoa tem dois depósitos elegíveis no mesmo conglomerado financeiro. Um CDB de cento e vinte reais e um RDB de oitenta reais. Para verificar o limite ordinário do FGC, você usaria dois limites separados?\n\n[engaging, conversational voice] Nesse caso, somamos os valores cobertos da mesma pessoa no grupo. São duzentos reais para comparar com o limite aplicável. Uma ação não entra nessa conta. Um depósito em outro grupo precisa de uma conferência separada.\n\n[engaging, conversational voice] O Fundo Garantidor de Créditos tem condições e limites. Ações, fundos de investimento e debêntures ficam fora dessa garantia. Nas cooperativas, o FGCoop tem regras próprias. Antes de confiar em uma proteção, confira a instituição e o produto.",
-          "screenDirection": "No \"Uma pessoa tem dois depósitos elegíveis no mesmo conglomerado financeiro\", abrir os dois registros abaixo de um mesmo cabeçalho de grupo. Identificar os valores como exemplos pequenos, sem indicar o limite legal. No \"Nesse caso, somamos os valores cobertos da mesma pessoa no grupo\", selecionar os dois recibos do grupo. Deixar o produto sem cobertura e o outro conglomerado em áreas diferentes. No \"O Fundo Garantidor de Créditos tem condições e limites\", manter a lista de verificação disponível. Mostrar que trocar o nome do produto não cria um novo limite no mesmo grupo.",
+          "voiceTags": ["[curious]", "[engaging, energetic, conversational voice]", "[thoughtful]"],
+          "script": "Lembra do CDB, em que a pessoa empresta para o banco? E se o banco quebrar e não conseguir devolver? Para alguns produtos, como o CDB, existe uma proteção chamada FGC. Ela funciona como um escudo: se o banco não pagar, o FGC devolve o dinheiro, até um limite.\n\nSó que o escudo tem regras escritas. Ele não cobre tudo: a ação, por exemplo, fica de fora, porque ação não é empréstimo. E o limite vale por pessoa, em cada grupo de bancos. Um grupo é como uma família de bancos com o mesmo dono. Imagine um escudo que cobre até dez fichas: se alguém perder doze, duas ficam de fora.\n\nAgora a avó de Debinha tem dois depósitos com nomes diferentes, um CDB e um RDB, num mesmo grupo de bancos. Para conferir o limite do escudo, cada depósito ganha um escudo só dele, ou os dois contam juntos?",
+          "audioScript": "[curious] Lembra do CDB, em que a pessoa empresta para o banco? E se o banco quebrar e não conseguir devolver? Para alguns produtos, como o CDB, existe uma proteção chamada FGC. Ela funciona como um escudo: se o banco não pagar, o FGC devolve o dinheiro, até um limite.\n\n[engaging, energetic, conversational voice] Só que o escudo tem regras escritas. Ele não cobre tudo: a ação, por exemplo, fica de fora, porque ação não é empréstimo. E o limite vale por pessoa, em cada grupo de bancos. Um grupo é como uma família de bancos com o mesmo dono. Imagine um escudo que cobre até dez fichas: se alguém perder doze, duas ficam de fora.\n\n[thoughtful] Agora a avó de Debinha tem dois depósitos com nomes diferentes, um CDB e um RDB, num mesmo grupo de bancos. Para conferir o limite do escudo, cada depósito ganha um escudo só dele, ou os dois contam juntos?",
+          "screenDirection": "No \"Lembra do CDB\", o cartão CDB com a seta de volta tracejada do banco. No \"E se o banco quebrar e não conseguir devolver?\", a seta de volta se apaga. No \"existe uma proteção chamada FGC\", um escudo com as letras FGC cobre o cartão CDB. No \"até um limite\", o escudo ganha uma marca de altura, como uma régua. No \"Só que o escudo tem regras escritas\", uma folha de regras com três ícones em linha (produto, pessoa e limite), sem texto miúdo. No \"a ação, por exemplo, fica de fora\", o cartão ação aparece ao lado, fora do escudo. No \"Um grupo é como uma família de bancos com o mesmo dono\", três prédios de banco com toldos de cores diferentes, ligados por uma faixa com o mesmo desenho. No \"Imagine um escudo que cobre até dez fichas\", doze fichas atrás de um escudo da altura de dez; duas ficam acima da borda. No \"ou os dois contam juntos?\", dois cartões, CDB e RDB, dentro da faixa do mesmo grupo, e o escudo parado acima, sem cobrir nenhum; pausa final de quatro segundos.",
           "optionalActivity": null,
           "source": "S13 p.41 a 42; FGC Sobre Garantia, consulta12/12/2026",
           "presentationPlan": {
             "learnerIndependentReadingRequired": false,
             "teacherGuidanceInAudio": false,
             "visualBeats": [
-              "Uma pessoa tem dois depósitos elegíveis no mesmo conglomerado financeiro",
-              "Nesse caso, somamos os valores cobertos da mesma pessoa no grupo",
-              "O Fundo Garantidor de Créditos tem condições e limites"
+              "Lembra do CDB, em que a pessoa empresta para o banco? E se o banco quebrar e não conseguir devolver? Para alguns produtos, como o CDB, existe uma proteção chamada FGC",
+              "Só que o escudo tem regras escritas",
+              "Agora a avó de Debinha tem dois depósitos com nomes diferentes, um CDB e um RDB, num mesmo grupo de bancos"
             ],
             "primaryRepresentation": "imagem ligada a tabela e conta",
             "writtenAnswerRequired": false
@@ -621,28 +691,33 @@
     },
     {
       "key": "olitef-construtor-fundamentos-a12",
-      "title": "Participação e mercado",
+      "title": "Ser sócio e a bolsa",
       "delivery": "video-gravado",
       "videoState": "a-gravar",
       "parts": [
         {
           "key": "olitef-construtor-fundamentos-a12-p01",
           "topic": "acoes",
-          "title": "Emprestar e ser sócio são papéis diferentes",
-          "objective": "Reconhecer participação societária, oscilação, dividendos e retorno total sem prometer ganhos.",
+          "title": "O resultado de uma ação",
+          "objective": "Reconhecer a ação como parte de uma empresa e calcular um resultado bruto com compra, dividendo e venda, sem prometer ganho.",
           "macro": "MA03/MT01",
-          "script": "Uma ação representa uma participação na empresa. Na simulação, a compra custou cinquenta reais. Mais tarde a empresa distribuiu quatro reais em dividendos, uma parte do lucro. A venda aconteceu por quarenta e oito reais. Houve ganho ou perda?\n\nComparando só os preços, a venda ficou dois reais abaixo da compra. Mas recebemos também quatro de dividendo. Quarenta e oito mais quatro dão cinquenta e dois. Descontando os cinquenta da compra, o ganho bruto foi de dois reais.\n\nE se a venda tivesse ocorrido por quarenta e seis? Mantenha o dividendo e refaça o registro. Os preços podem oscilar e o dividendo também não é garantido. Por isso o resultado deste exemplo não permite prever o próximo.",
-          "audioScript": "[curious] Uma ação representa uma participação na empresa. Na simulação, a compra custou cinquenta reais. Mais tarde a empresa distribuiu quatro reais em dividendos, uma parte do lucro. A venda aconteceu por quarenta e oito reais. Houve ganho ou perda?\n\n[engaging, conversational voice] Comparando só os preços, a venda ficou dois reais abaixo da compra. Mas recebemos também quatro de dividendo. Quarenta e oito mais quatro dão cinquenta e dois. Descontando os cinquenta da compra, o ganho bruto foi de dois reais.\n\n[engaging, conversational voice] E se a venda tivesse ocorrido por quarenta e seis? Mantenha o dividendo e refaça o registro. Os preços podem oscilar e o dividendo também não é garantido. Por isso o resultado deste exemplo não permite prever o próximo.",
-          "screenDirection": "No \"Uma ação representa uma participação na empresa\", colocar compra, dividendo e venda numa linha do tempo. Marcar o que entrou e saiu. No \"Comparando só os preços, a venda ficou dois reais abaixo da compra\", agrupar primeiro as entradas e comparar com o custo. Identificar o exemplo como bruto, sem taxas e impostos. No \"E se a venda tivesse ocorrido por quarenta e seis? Mantenha o dividendo e refaça o registro\", trocar só o valor da venda. Sobrepor os cinquenta recebidos aos cinquenta pagos para mostrar o empate.",
+          "voiceTags": [
+            "[upbeat, welcoming voice]",
+            "[engaging, energetic, conversational voice]",
+            "[thoughtful]"
+          ],
+          "script": "Lembra da fatia de pizza? Uma ação é um pedacinho de uma empresa. Numa simulação, Dedé comprou uma ação da sorveteria da cidade por cinquenta reais. No verão, a sorveteria vendeu bastante e dividiu uma parte do lucro com os donos, e Dedé recebeu quatro reais. Essa parte do lucro se chama dividendo.\n\nMeses depois, Dedé vendeu a ação por quarenta e oito, dois reais a menos do que pagou. Então ele perdeu dinheiro? Para saber, junte tudo o que voltou para ele: quarenta e oito da venda mais quatro do dividendo dão cinquenta e dois. Comparando com os cinquenta que pagou, sobraram dois reais, sem contar taxas. E o preço que a ação teve depois da venda não entra, porque esse dinheiro não passou pela mão dele.\n\nOs preços sobem e descem, e o dividendo não é garantido, então este resultado não ajuda a prever o próximo. Agora pense: se a venda tivesse sido por quarenta e seis, com o mesmo dividendo, como ficaria a conta?",
+          "audioScript": "[upbeat, welcoming voice] Lembra da fatia de pizza? Uma ação é um pedacinho de uma empresa. Numa simulação, Dedé comprou uma ação da sorveteria da cidade por cinquenta reais. No verão, a sorveteria vendeu bastante e dividiu uma parte do lucro com os donos, e Dedé recebeu quatro reais. Essa parte do lucro se chama dividendo.\n\n[engaging, energetic, conversational voice] Meses depois, Dedé vendeu a ação por quarenta e oito, dois reais a menos do que pagou. Então ele perdeu dinheiro? Para saber, junte tudo o que voltou para ele: quarenta e oito da venda mais quatro do dividendo dão cinquenta e dois. Comparando com os cinquenta que pagou, sobraram dois reais, sem contar taxas. E o preço que a ação teve depois da venda não entra, porque esse dinheiro não passou pela mão dele.\n\n[thoughtful] Os preços sobem e descem, e o dividendo não é garantido, então este resultado não ajuda a prever o próximo. Agora pense: se a venda tivesse sido por quarenta e seis, com o mesmo dividendo, como ficaria a conta?",
+          "screenDirection": "No \"Lembra da fatia de pizza?\", a pizza da aula anterior aparece por um instante no canto. No \"Dedé comprou uma ação da sorveteria da cidade por cinquenta reais\", a fachada da sorveteria vira um quebra-cabeça e um pedacinho vai para a mão de Dedé; cinquenta reais vão para o balcão. No \"No verão, a sorveteria vendeu bastante\", sol e fila de figurantes na porta da sorveteria. No \"Dedé recebeu quatro reais\", quatro reais entram na carteira de Dedé, e uma linha do tempo com compra e dividendo aparece embaixo. No \"Meses depois, Dedé vendeu a ação por quarenta e oito\", a linha do tempo ganha a venda. No \"Então ele perdeu dinheiro?\", pausa de três segundos com a linha do tempo parada. No \"junte tudo o que voltou para ele\", a venda e o dividendo se juntam numa barra de 52, ao lado da barra de 50 da compra, na mesma escala. No \"sobraram dois reais, sem contar taxas\", o pedaço que passa da barra de 50 ganha contorno. No \"o preço que a ação teve depois da venda não entra\", uma etiqueta de preço mais adiante na linha do tempo fica apagada, sem número. No \"como ficaria a conta?\", a etiqueta da venda fica tracejada, sem número novo; pausa final de quatro segundos.",
           "optionalActivity": null,
           "source": "S13 p.46 a 49; S14 p.43 a 46; simulado2025 N1 Q20",
           "presentationPlan": {
             "learnerIndependentReadingRequired": false,
             "teacherGuidanceInAudio": false,
             "visualBeats": [
-              "Uma ação representa uma participação na empresa",
-              "Comparando só os preços, a venda ficou dois reais abaixo da compra",
-              "E se a venda tivesse ocorrido por quarenta e seis? Mantenha o dividendo e refaça o registro"
+              "Lembra da fatia de pizza? Uma ação é um pedacinho de uma empresa",
+              "Meses depois, Dedé vendeu a ação por quarenta e oito, dois reais a menos do que pagou",
+              "Os preços sobem e descem, e o dividendo não é garantido, então este resultado não ajuda a prever o próximo"
             ],
             "primaryRepresentation": "imagem ligada a tabela e conta",
             "writtenAnswerRequired": false
@@ -651,21 +726,26 @@
         {
           "key": "olitef-construtor-fundamentos-a12-p02",
           "topic": "bolsa",
-          "title": "Bolsa, índices e diferentes fundos",
-          "objective": "Distinguir bolsa e índice e reconhecer FII, Fiagro, ETF e BDR por suas características.",
+          "title": "A bolsa e o placar",
+          "objective": "Distinguir a bolsa, o lugar onde se negociam ações, do Ibovespa, um número que resume um grupo de ações.",
           "macro": "MA03/MT02 a 03",
-          "script": "A B3 é a bolsa brasileira. É um ambiente organizado de negociação. O Ibovespa é um indicador que acompanha uma carteira de referência de ações. Se ele subir, será que todos os papéis negociados subiram?\n\nPara localizar os outros nomes, consulte a legenda. O FII está ligado ao mercado imobiliário. O Fiagro se relaciona ao agronegócio. Esses dois nomes dão pistas sobre os setores envolvidos.\n\nO ETF busca acompanhar um índice. O BDR representa no Brasil um ativo do exterior. Volte aos quatro cartões e separe um exemplo de setor, um de acompanhamento de índice e um de representação de ativo estrangeiro. O que cada nome permite descobrir?",
-          "audioScript": "[curious] A B3 é a bolsa brasileira. É um ambiente organizado de negociação. O Ibovespa é um indicador que acompanha uma carteira de referência de ações. Se ele subir, será que todos os papéis negociados subiram?\n\n[engaging, conversational voice] Para localizar os outros nomes, consulte a legenda. O FII está ligado ao mercado imobiliário. O Fiagro se relaciona ao agronegócio. Esses dois nomes dão pistas sobre os setores envolvidos.\n\n[engaging, conversational voice] O ETF busca acompanhar um índice. O BDR representa no Brasil um ativo do exterior. Volte aos quatro cartões e separe um exemplo de setor, um de acompanhamento de índice e um de representação de ativo estrangeiro. O que cada nome permite descobrir?",
-          "screenDirection": "No \"A B3 é a bolsa brasileira\", mostrar uma negociação ilustrativa e um indicador separado. Usar trajetórias diferentes para duas ações sem exibir ordem de compra. No \"Para localizar os outros nomes, consulte a legenda\", associar imóveis e agronegócio aos fundos correspondentes sem sugerir garantia. No \"O ETF busca acompanhar um índice\", conectar as descrições uma de cada vez. Manter visíveis B3 e Ibovespa para separar lugar, indicador e instrumento.",
+          "voiceTags": [
+            "[upbeat, welcoming voice]",
+            "[engaging, energetic, conversational voice]",
+            "[thoughtful]"
+          ],
+          "script": "Onde as pessoas compram e vendem pedacinhos de empresas? Num lugar parecido com uma feira, só que organizado por computadores, em que quem quer vender encontra quem quer comprar. Esse lugar é a bolsa de valores, e, no Brasil, a bolsa se chama B3.\n\nNas notícias também aparece outro nome: Ibovespa. Ele não é um lugar. É um número que resume como foi um grupo grande de ações, como o placar de um time. O placar conta como o time inteiro foi no jogo, mas não conta o que cada jogador fez. Na bolsa também se negociam outros tipos de papel, e o nome de cada um costuma trazer uma pista do que ele acompanha.\n\nHoje o jornal disse que o Ibovespa subiu. Então pense comigo: só com essa notícia, dá para dizer que todas as ações do grupo subiram?",
+          "audioScript": "[upbeat, welcoming voice] Onde as pessoas compram e vendem pedacinhos de empresas? Num lugar parecido com uma feira, só que organizado por computadores, em que quem quer vender encontra quem quer comprar. Esse lugar é a bolsa de valores, e, no Brasil, a bolsa se chama B3.\n\n[engaging, energetic, conversational voice] Nas notícias também aparece outro nome: Ibovespa. Ele não é um lugar. É um número que resume como foi um grupo grande de ações, como o placar de um time. O placar conta como o time inteiro foi no jogo, mas não conta o que cada jogador fez. Na bolsa também se negociam outros tipos de papel, e o nome de cada um costuma trazer uma pista do que ele acompanha.\n\n[thoughtful] Hoje o jornal disse que o Ibovespa subiu. Então pense comigo: só com essa notícia, dá para dizer que todas as ações do grupo subiram?",
+          "screenDirection": "No \"Onde as pessoas compram e vendem pedacinhos de empresas?\", pedacinhos de várias lojas da cidade flutuam ao lado de Helena. No \"Num lugar parecido com uma feira\", uma feira em que figurantes trocam cartões de pedacinhos, que vira um painel de computadores fictício, sem botão de compra nem número real. No \"a bolsa se chama B3\", o cartão B3 aparece sobre o painel, com um contorno tracejado em volta do lugar. No \"Ele não é um lugar\", o cartão Ibovespa aparece do outro lado, fora do contorno. No \"como o placar de um time\", meme vetorial de dois segundos: um placar de futebol com o time na frente. No \"não conta o que cada jogador fez\", os jogadores lado a lado, de costas, sem mostrar quem jogou bem. No \"outros tipos de papel\", três cartões virados passam pelo painel, sem nome. No \"Hoje o jornal disse que o Ibovespa subiu\", o cartão Ibovespa ganha uma seta para cima. No \"dá para dizer que todas as ações do grupo subiram?\", as ações do grupo cobertas por cartões virados; pausa final de quatro segundos.",
           "optionalActivity": null,
           "source": "S13 p.47 a 49; provas2025 N2 Q19 a 20; CVM Fundos de Índice",
           "presentationPlan": {
             "learnerIndependentReadingRequired": false,
             "teacherGuidanceInAudio": false,
             "visualBeats": [
-              "A B3 é a bolsa brasileira",
-              "Para localizar os outros nomes, consulte a legenda",
-              "O ETF busca acompanhar um índice"
+              "Onde as pessoas compram e vendem pedacinhos de empresas? Num lugar parecido com uma feira, só que organizado por computadores, em que quem quer vender encontra quem quer comprar",
+              "Nas notícias também aparece outro nome: Ibovespa",
+              "Hoje o jornal disse que o Ibovespa subiu"
             ],
             "primaryRepresentation": "imagem ligada a tabela e conta",
             "writtenAnswerRequired": false
@@ -675,28 +755,29 @@
     },
     {
       "key": "olitef-construtor-fundamentos-a13",
-      "title": "Ler situações e continuar a preparação",
+      "title": "Ler com calma e conferir",
       "delivery": "video-gravado",
       "videoState": "a-gravar",
       "parts": [
         {
           "key": "olitef-construtor-fundamentos-a13-p01",
           "topic": "digital",
-          "title": "Ofertas, pressão e proteção dos dados",
-          "objective": "Reconhecer custos ocultos, pressão comercial e pedidos de dados e comparar ofertas em simulação.",
+          "title": "Frete, desconto e senha",
+          "objective": "Comparar ofertas pelo total com frete e desconto, mesmo com pressa no anúncio, e parar diante de um pedido de senha.",
           "macro": "MA01/MT04; transversal",
-          "script": "Uma mochila custa quarenta reais na loja A e cinquenta na loja B. Parece fácil escolher. Antes de decidir, abra as condições de entrega. A cobra quinze reais de frete e B inclui a entrega no preço.\n\nAgora A custa cinquenta e cinco reais. Com um desconto confirmado de cinco reais, as lojas empatam. Como conferir? Some produto e entrega e retire o desconto uma única vez. Compare o resultado com a outra loja.\n\nSurge uma mensagem oferecendo mais desconto se você enviar sua senha em segredo. Pare e procure uma pessoa adulta de confiança. Não envie dados, nem parte da senha, nem abra o link. A urgência pode ser uma tentativa de impedir a conferência.",
-          "audioScript": "[curious] Uma mochila custa quarenta reais na loja A e cinquenta na loja B. Parece fácil escolher. Antes de decidir, abra as condições de entrega. A cobra quinze reais de frete e B inclui a entrega no preço.\n\n[engaging, conversational voice] Agora A custa cinquenta e cinco reais. Com um desconto confirmado de cinco reais, as lojas empatam. Como conferir? Some produto e entrega e retire o desconto uma única vez. Compare o resultado com a outra loja.\n\n[engaging, conversational voice] Surge uma mensagem oferecendo mais desconto se você enviar sua senha em segredo. Pare e procure uma pessoa adulta de confiança. Não envie dados, nem parte da senha, nem abra o link. A urgência pode ser uma tentativa de impedir a conferência.",
-          "screenDirection": "No \"Uma mochila custa quarenta reais na loja A e cinquenta na loja B\", exibir as duas etiquetas e revelar o frete só após a primeira comparação. No \"Agora A custa cinquenta e cinco reais\", preencher as três linhas da conta de A e manter o total de B separado. No \"Surge uma mensagem oferecendo mais desconto se você enviar sua senha em segredo\", mostrar mensagem fictícia sem link real ou campo de dados. Fechar a mensagem e indicar a conversa com um adulto.",
+          "voiceTags": ["[curious]", "[confident, clear, unhurried voice]", "[thoughtful]"],
+          "script": "Debinha e a avó estão escolhendo uma mochila pela internet. Lembra da caixa de tintas com frete? Aqui acontece a mesma coisa, só que com pressa. Na loja A, a mochila custa quarenta reais, e um anúncio pisca: só hoje! Na loja B, a mesma mochila custa cinquenta, com entrega incluída. Qual parece mais barata?\n\nAntes de correr, abra a entrega: a loja A cobra quinze de frete, e quarenta mais quinze dão cinquenta e cinco. Só que a loja A também tem um desconto confirmado de cinco reais. Então junte produto e frete e tire o desconto uma vez só: de cinquenta e cinco, volta para cinquenta. Com tudo junto, as lojas empatam, e quem mostrou isso foi a conta, não o anúncio.\n\nE, de repente, chega uma mensagem: mande sua senha e ganhe mais desconto! Senha não se manda para ninguém, nem um pedacinho dela. O certo é parar, não clicar em nada e chamar um adulto de confiança. Agora é a sua vez de conferir as lojas com calma.",
+          "audioScript": "[curious] Debinha e a avó estão escolhendo uma mochila pela internet. Lembra da caixa de tintas com frete? Aqui acontece a mesma coisa, só que com pressa. Na loja A, a mochila custa quarenta reais, e um anúncio pisca: só hoje! Na loja B, a mesma mochila custa cinquenta, com entrega incluída. Qual parece mais barata?\n\n[confident, clear, unhurried voice] Antes de correr, abra a entrega: a loja A cobra quinze de frete, e quarenta mais quinze dão cinquenta e cinco. Só que a loja A também tem um desconto confirmado de cinco reais. Então junte produto e frete e tire o desconto uma vez só: de cinquenta e cinco, volta para cinquenta. Com tudo junto, as lojas empatam, e quem mostrou isso foi a conta, não o anúncio.\n\n[thoughtful] E, de repente, chega uma mensagem: mande sua senha e ganhe mais desconto! Senha não se manda para ninguém, nem um pedacinho dela. O certo é parar, não clicar em nada e chamar um adulto de confiança. Agora é a sua vez de conferir as lojas com calma.",
+          "screenDirection": "No \"Debinha e a avó estão escolhendo uma mochila pela internet\", Debinha, de uniforme da escola, e a avó diante de um computador desenhado. No \"Lembra da caixa de tintas com frete?\", o quadro de preço, frete e total da aula 3 aparece pequeno por um instante. No \"um anúncio pisca\", a página da loja A com a mochila e um relógio de contagem, sem marca, link ou botão. No \"Na loja B, a mesma mochila custa cinquenta\", a página da loja B ao lado, com o selo de entrega incluída. No \"Qual parece mais barata?\", pausa de três segundos com as duas etiquetas. No \"a loja A cobra quinze de frete\", aproximar a linha do frete embaixo do preço de A. No \"quarenta mais quinze dão cinquenta e cinco\", um quadro com preço, frete, desconto e total abre uma coluna por vez, só na linha A. No \"tire o desconto uma vez só\", o desconto de cinco sai do total uma única vez, e o total vira 50. No \"as lojas empatam\", os totais 50 e 50 lado a lado, na mesma escala. No \"chega uma mensagem\", um balão de mensagem desenhado com um cadeado e a palavra senha, sem link, botão ou campo de dados. No \"O certo é parar\", Debinha tira as mãos do teclado e se vira para a avó, que se aproxima. No \"Agora é a sua vez\", as duas lojas de volta, sem o total.",
           "optionalActivity": null,
           "source": "PDF complementar p.40 a 49; simulado2025 N2 Q12,14; adaptação ao contexto brasileiro",
           "presentationPlan": {
             "learnerIndependentReadingRequired": false,
             "teacherGuidanceInAudio": false,
             "visualBeats": [
-              "Uma mochila custa quarenta reais na loja A e cinquenta na loja B",
-              "Agora A custa cinquenta e cinco reais",
-              "Surge uma mensagem oferecendo mais desconto se você enviar sua senha em segredo"
+              "Debinha e a avó estão escolhendo uma mochila pela internet",
+              "Antes de correr, abra a entrega: a loja A cobra quinze de frete, e quarenta mais quinze dão cinquenta e cinco",
+              "E, de repente, chega uma mensagem: mande sua senha e ganhe mais desconto! Senha não se manda para ninguém, nem um pedacinho dela"
             ],
             "primaryRepresentation": "imagem ligada a tabela e conta",
             "writtenAnswerRequired": false
@@ -705,21 +786,26 @@
         {
           "key": "olitef-construtor-fundamentos-a13-p02",
           "topic": "prova",
-          "title": "Como pensar e conferir suas respostas",
-          "objective": "Identificar o que se pede, selecionar dados, verificar alternativas e planejar a revisão da prova.",
+          "title": "O que a pergunta pede?",
+          "objective": "Achar a palavra que decide uma pergunta, separar os dados que ela pede e conferir se a resposta faz sentido.",
           "macro": "Transversal: MA01 a MA03",
-          "script": "Uma questão informa que alguém tomou oitenta reais emprestados e devolveu cem. A única cobrança adicional foi de juros. O enunciado pergunta quanto a pessoa pagou só de juros. Antes de calcular, aponte o que a pergunta procura.\n\nVamos separar os dados. Oitenta é o capital. Cem é o montante, o total devolvido. Para achar os juros, compare o montante com o capital. A diferença é de vinte reais. Como você pode conferir?\n\nOitenta mais vinte dão cem. Se a questão pedisse o montante, a resposta mudaria. Para revisar, volte ao pedido, selecione os dados e confira a unidade da alternativa. No estudo, explique sua escolha falando, apontando ou montando outro exemplo.",
-          "audioScript": "[curious] Uma questão informa que alguém tomou oitenta reais emprestados e devolveu cem. A única cobrança adicional foi de juros. O enunciado pergunta quanto a pessoa pagou só de juros. Antes de calcular, aponte o que a pergunta procura.\n\n[engaging, conversational voice] Vamos separar os dados. Oitenta é o capital. Cem é o montante, o total devolvido. Para achar os juros, compare o montante com o capital. A diferença é de vinte reais. Como você pode conferir?\n\n[engaging, conversational voice] Oitenta mais vinte dão cem. Se a questão pedisse o montante, a resposta mudaria. Para revisar, volte ao pedido, selecione os dados e confira a unidade da alternativa. No estudo, explique sua escolha falando, apontando ou montando outro exemplo.",
-          "screenDirection": "No \"Uma questão informa que alguém tomou oitenta reais emprestados e devolveu cem\", destacar a palavra juros e sublinhar os dois valores sem realçar ainda uma alternativa. No \"Vamos separar os dados\", usar duas barras alinhadas. Separar a diferença e permitir uma pausa antes de refazer a soma. No \"Oitenta mais vinte dão cem\", trocar apenas a pergunta e apontar a nova parte da barra. Encerrar com a sequência de revisão sem cronômetro.",
+          "voiceTags": [
+            "[upbeat, welcoming voice]",
+            "[engaging, energetic, conversational voice]",
+            "[curious]"
+          ],
+          "script": "Numa prova ou num jogo, às vezes a gente erra uma conta que sabia fazer, só porque respondeu outra pergunta. Olha este caso: Dedé tinha trinta figurinhas e ganhou doze de um amigo. A pergunta é: quantas figurinhas ele ganhou? Antes de calcular, qual é a palavra que decide?\n\nÉ ganhou. Então a resposta é doze, e não dá para somar com as trinta, porque quarenta e duas responderia outra pergunta: com quantas ele ficou. Por isso vale seguir quatro passos: ler a pergunta com calma, achar a palavra que decide, separar os dados que ela pede e, no fim, conferir se a resposta faz sentido.\n\nAgora uma questão de prova: alguém pegou oitenta reais emprestados e devolveu cem, e a única cobrança a mais foi de juros. A pergunta é: quanto a pessoa pagou só de juros? Qual é a palavra que decide, e quais dados você vai usar?",
+          "audioScript": "[upbeat, welcoming voice] Numa prova ou num jogo, às vezes a gente erra uma conta que sabia fazer, só porque respondeu outra pergunta. Olha este caso: Dedé tinha trinta figurinhas e ganhou doze de um amigo. A pergunta é: quantas figurinhas ele ganhou? Antes de calcular, qual é a palavra que decide?\n\n[engaging, energetic, conversational voice] É ganhou. Então a resposta é doze, e não dá para somar com as trinta, porque quarenta e duas responderia outra pergunta: com quantas ele ficou. Por isso vale seguir quatro passos: ler a pergunta com calma, achar a palavra que decide, separar os dados que ela pede e, no fim, conferir se a resposta faz sentido.\n\n[curious] Agora uma questão de prova: alguém pegou oitenta reais emprestados e devolveu cem, e a única cobrança a mais foi de juros. A pergunta é: quanto a pessoa pagou só de juros? Qual é a palavra que decide, e quais dados você vai usar?",
+          "screenDirection": "No \"Numa prova ou num jogo\", Helena em plano médio, com um balão de pergunta ao lado. No \"Dedé tinha trinta figurinhas\", Dedé à mesa com trinta figurinhas em três montes de dez; um amigo, figurante, entrega mais doze. No \"quantas figurinhas ele ganhou?\", a pergunta num balão grande, com a palavra ganhou sublinhada. No \"qual é a palavra que decide?\", pausa de três segundos com as figurinhas paradas. No \"É ganhou\", contorno só nas doze figurinhas do amigo. No \"quarenta e duas responderia outra pergunta\", um segundo balão, com quantas ficou, aparece apagado ao lado. No \"vale seguir quatro passos\", quatro ícones em fila, sem relógio nem nota: um olho lendo, um sublinhado, uma lupa nos dados e um visto de conferir. No \"Agora uma questão de prova\", um cartão de questão com duas barras alinhadas, uma de 80 e outra de 100, e a palavra juros ainda sem destaque. No \"quais dados você vai usar?\", pausa final de quatro segundos, sem destaque em nenhuma parte das barras.",
           "optionalActivity": null,
           "source": "S01 seções6 a 7; análise das provas2024 a 2025 e simulados2025",
           "presentationPlan": {
             "learnerIndependentReadingRequired": false,
             "teacherGuidanceInAudio": false,
             "visualBeats": [
-              "Uma questão informa que alguém tomou oitenta reais emprestados e devolveu cem",
-              "Vamos separar os dados",
-              "Oitenta mais vinte dão cem"
+              "Numa prova ou num jogo, às vezes a gente erra uma conta que sabia fazer, só porque respondeu outra pergunta",
+              "É ganhou",
+              "Agora uma questão de prova: alguém pegou oitenta reais emprestados e devolveu cem, e a única cobrança a mais foi de juros"
             ],
             "primaryRepresentation": "imagem ligada a tabela e conta",
             "writtenAnswerRequired": false

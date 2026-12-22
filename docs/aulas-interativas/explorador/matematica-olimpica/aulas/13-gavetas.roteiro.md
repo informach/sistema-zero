@@ -1,12 +1,14 @@
 # Aula 13 · Garantir exige olhar o pior caso
 
-**Objetivo observável:** Explicar e aplicar garantir exige olhar o pior caso, conferindo condições e resultado.
+**Objetivo observável:** Pensar no caso mais azarado para ter certeza: espalhar o máximo antes de repetir.
 
 **Pré-requisitos e apoio:** Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade. Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-13.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; toda criança ilustrada é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
+
+**Pausas:** cada `[short pause]` depois de uma pergunta ou de um pedido de gesto é a vez da criança. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -14,106 +16,57 @@
 
 **Modelo:** Objeto ou desenho primeiro; explicar cada marca antes do símbolo. Mostrar uma resolução e perguntar o que cada passo representa.
 
-**Participacao:** Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.
+**Participação:** Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.
 
 **Retirada:** Mudar um dado ou uma condição e convidar a escolher o próximo passo. Retirar pistas matemáticas gradualmente, mantendo apoio de acesso.
 
-**Evidencia:** Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática.
+**Evidência:** Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · A ideia que organiza a solução
+## Parte 1 · Mais bolas do que caixas
 
 **Clipe:** `video-13-ideia`
 
-**Na tela:** No "Você quer ter certeza de pegar uma peça com estrela sem olhar", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "O Dedé vai guardar quatro bolas em três caixas.", quarto do Dedé; três caixas abertas em fila e quatro bolas no chão. Helena à esquerda. No "Será que ele consegue guardar sem pôr duas bolas na mesma caixa?", pausa de 3 s: nada se mexe. No "Vamos tentar espalhar o máximo: uma bola nesta caixa, uma nesta e uma nesta.", uma bola vai para cada caixa, uma de cada vez, com a origem marcada. No "Agora sobrou a quarta bola, e não tem mais caixa vazia.", a quarta bola pulsa fora das caixas. No "Então alguma caixa vai ficar com duas.", a quarta bola entra numa caixa qualquer, que ganha contorno. No "É como quatro amigos querendo sentar num sofá de três lugares: alguém vai dividir o lugar.", desenho de 2 a 3 s: quatro amigos e um sofá de três lugares, dois deles apertados num lugar. No "Mostre com os dedos: três caixas, e uma bola a mais.", pausa de 3 s: volta ao quarto; as caixas paradas.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Você quer ter certeza de pegar uma peça com estrela sem olhar. Antes de pensar na sorte, imagine o que pode acontecer se todas as outras peças saírem primeiro. Se há quatro bolas sem estrela, você pode tirar quatro e ainda não conseguir. A próxima precisa ser estrela, se só restaram estrelas. Isso explica por que a garantia pede cinco retiradas. Conseguir na primeira tentativa é possível, mas não é uma certeza. Vamos montar o caso mais difícil e conferir.
+[upbeat, welcoming voice] O Dedé vai guardar quatro bolas em três caixas. [curious] Será que ele consegue guardar sem pôr duas bolas na mesma caixa? [short pause] [confident, clear, unhurried voice] Vamos tentar espalhar o máximo: uma bola nesta caixa, uma nesta e uma nesta. [engaging, energetic, conversational voice] Agora sobrou a quarta bola, e não tem mais caixa vazia. [pleased, lively voice] Então alguma caixa vai ficar com duas. Não tem como fugir. [engaging, energetic, conversational voice] É como quatro amigos querendo sentar num sofá de três lugares: alguém vai dividir o lugar. [upbeat, encouraging voice] Mostre com os dedos: três caixas, e uma bola a mais. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Quando uma repetição é certa
+## Parte 2 · O caso mais azarado
 
 **Clipe:** `video-13-ideia-1`
 
-**Na tela:** No "Eu mostro uma maneira de começar", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Você distribui 6 peças em 5 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
+**Na tela:** No "A luz do quarto da Debinha apagou, e ela precisa pegar meias na gaveta sem enxergar.", quarto à noite, em tons azulados sem escurecer o conteúdo; Debinha de pijama diante da gaveta aberta. Helena à esquerda, iluminada. No "Quantas meias ela precisa tirar para ter certeza de pegar duas da mesma cor?", pausa de 3 s: nada se mexe. No "Para ter certeza, pense no caso mais azarado.", um ponto de interrogação desenhado sobre a gaveta. No "A primeira meia sai azul.", uma meia azul e depois uma branca saem da gaveta, lado a lado. No "A terceira, seja azul ou branca, combina com uma delas.", a terceira meia sai e as duas opções aparecem lado a lado, cada uma formando par. No "Para ter certeza, pense no pior caso: espalhar o máximo antes de repetir.", a Debinha comemora com o par na mão. No "Agora é a sua vez.", fusão para o palco do jogo da aula 13: cinco caixas vazias e seis peças fora delas. No "Será que dá?", pausa de 3 s: nenhuma peça entra nas caixas.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Eu mostro uma maneira de começar. Acompanhe as marcas do desenho. Identifique os dados, a condição e a pergunta antes de decidir. Você distribui 6 peças em 5 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Se cada caixa tivesse no máximo uma, só caberiam 5 peças. Agora a conta precisa combinar com o que aconteceu com as peças.
+[upbeat, welcoming voice] A luz do quarto da Debinha apagou, e ela precisa pegar meias na gaveta sem enxergar. Na gaveta tem meias azuis e meias brancas, todas misturadas. [curious] Quantas meias ela precisa tirar para ter certeza de pegar duas da mesma cor? [short pause] [engaging, energetic, conversational voice] Para ter certeza, pense no caso mais azarado. [confident, clear, unhurried voice] A primeira meia sai azul. A segunda sai branca: ainda não tem par. [pleased, lively voice] A terceira, seja azul ou branca, combina com uma delas. Com três meias, o par está garantido. [engaging, energetic, conversational voice] Para ter certeza, pense no pior caso: espalhar o máximo antes de repetir. [upbeat, encouraging voice] Agora é a sua vez. São seis peças e cinco caixas. Tente não deixar duas peças na mesma caixa. [curious] Será que dá? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Parte 3 · Inventar os grupos certos
+## Faça você
 
-**Clipe:** `video-13-ideia-2`
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
-**Na tela:** No "Vamos completar uma parte juntos", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Você distribui 7 peças em 6 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
+1. **Como no vídeo:** Tente NÃO repetir: ponha as peças sem deixar duas na mesma caixa. Rever: “No vídeo: vamos tentar espalhar o máximo: uma bola nesta caixa, uma nesta e uma nesta.”
+2. **Agora outro caso:** Toque nas caixas para distribuir as peças. Tente colocar o máximo possível sem chegar a 4 em nenhuma caixa. Rever: “No vídeo: para ter certeza, pense no pior caso: espalhar o máximo antes de repetir.”
 
-**Fala para ElevenLabs:**
+**Verificação da apostila:** Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 4 caixas? Referência para quem acompanha: Sem quatro, cabem no máximo três por caixa: 12; mais uma garante quatro.
 
-```text
-[engaging, energetic, conversational voice] Vamos completar uma parte juntos. Antes de ouvir a resposta, mostre o próximo passo. Identifique os dados, a condição e a pergunta antes de decidir. Você distribui 7 peças em 6 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Se cada caixa tivesse no máximo uma, só caberiam 6 peças. Compare esse passo com a sua escolha. Mostre o que ele representa.
-```
+**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
 
-## Parte 4 · Quando repetir é inevitável
-
-**Clipe:** `video-13-ideia-3`
-
-**Na tela:** No "A pergunta mudou", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Você distribui 3 peças em 2 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] A pergunta mudou. Diga o que ficou igual e escolha onde começar. Identifique os dados, a condição e a pergunta antes de decidir. Você distribui 3 peças em 2 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Se cada caixa tivesse no máximo uma, só caberiam 2 peças. Volte à pergunta e confira se a resposta fala da quantidade pedida.
-```
-
-## Parte 5 · Garantias no pior caso
-
-**Clipe:** `video-13-ideia-4`
-
-**Na tela:** No "Use o modelo se precisar", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Você distribui 4 peças em 3 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Use o modelo se precisar. Faça uma previsão e teste sua ideia antes de continuar. Identifique os dados, a condição e a pergunta antes de decidir. Você distribui 4 peças em 3 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Se cada caixa tivesse no máximo uma, só caberiam 3 peças. Se sua ideia foi diferente, compare as duas com as mesmas peças ou marcas.
-```
-
-## Parte 6 · Distribuições e limites
-
-**Clipe:** `video-13-ideia-5`
-
-**Na tela:** No "Tente mostrar sua estratégia neste novo caso", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Você distribui 5 peças em 4 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Tente mostrar sua estratégia neste novo caso. Você pode falar, desenhar ou apontar. Identifique os dados, a condição e a pergunta antes de decidir. Você distribui 5 peças em 4 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Se cada caixa tivesse no máximo uma, só caberiam 4 peças. Explique o que ajudou a decidir. Depois tente outro caso na biblioteca.
-```
-
-## Parte 7 · Uma escolha sua
+## Parte 3 · Olho no engano: deu certo não é certeza
 
 **Clipe:** `video-13-conferir`
 
-**Na tela:** No "Usar a média como se todos recebessem a mesma quantidade ou confundir possibilidade com certeza", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "Agora é o Dedé que tira meias da mesma gaveta, no escuro.", o mesmo quarto à noite; Dedé de pijama diante da gaveta. Helena à esquerda, iluminada. No "Ele tirou duas, e as duas saíram azuis.", duas meias azuis saem da gaveta; o Dedé ergue as duas. No "Duas meias garantem?", pausa de 3 s: nada se mexe. No "Dessa vez deu certo, mas não é certeza.", lado a lado, na mesma escala: a jogada do Dedé com duas azuis e outra jogada possível com uma azul e uma branca. No "Ter certeza é dar certo até no caso mais azarado.", o Dedé faz cara de descoberta. No "Explique com as suas palavras a diferença entre pode dar certo e com certeza dá certo.", pausa de 3 s: as duas jogadas paradas.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Usar a média como se todos recebessem a mesma quantidade ou confundir possibilidade com certeza. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] Agora é o Dedé que tira meias da mesma gaveta, no escuro. [thoughtful] Ele tirou duas, e as duas saíram azuis. Aí ele disse: duas meias já garantem um par! [curious] Duas meias garantem? [short pause] [reassuring, encouraging voice] Dessa vez deu certo, mas não é certeza. Se a segunda saísse branca, ainda não teria par. [engaging, energetic, conversational voice] Ter certeza é dar certo até no caso mais azarado. [upbeat, encouraging voice] Explique com as suas palavras a diferença entre pode dar certo e com certeza dá certo. [short pause] Quando terminar, clique em Concluir aula.
 ```
-
-## Verificação formativa
-
-Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 4 caixas?
-
-**Referência para quem acompanha:** Sem quatro, cabem no máximo três por caixa: 12; mais uma garante quatro.
-
-## Experiência ou aplicação breve
-
-Distribuição em caixas com limite ajustável; pedir um contraexemplo abaixo do limite e uma justificativa acima dele.
-
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

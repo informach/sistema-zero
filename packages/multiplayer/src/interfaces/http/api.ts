@@ -1,4 +1,7 @@
-import { RoomReportSchema } from '@sistemazero/core/multiplayer/invitation'
+import {
+  GuardianAdmissionDecisionSchema,
+  RoomReportSchema,
+} from '@sistemazero/core/multiplayer/invitation'
 import {
   PROFILE_REVOCATION_PATH,
   PROFILE_REVOCATION_TOKEN_HEADER,
@@ -34,6 +37,14 @@ const REPORT_ROUTE = /^\/v1\/rooms\/([0-9a-f-]{36})\/reports$/i
 /** Expulsar (5.3c): quem hospeda tira uma pessoa da sala. */
 const KICK_ROUTE = /^\/v1\/rooms\/([0-9a-f-]{36})\/participants\/([0-9a-f-]{36})\/kick$/i
 const ADMISSION_ROUTE = /^\/v1\/admissions\/([0-9a-f-]{36})$/i
+/**
+ * O responsável da criança de outra família (5.3b): os pedidos que esperam por ele e os vínculos
+ * de confiança de uma criança, a decisão de um pedido e o desfazer de um vínculo.
+ */
+const GUARDIAN_CHILD_ROUTE =
+  /^\/v1\/guardian\/children\/([0-9a-f-]{36})\/(admissions|trusted-links)$/i
+const GUARDIAN_DECIDE_ROUTE = /^\/v1\/guardian\/admissions\/([0-9a-f-]{36})\/([A-Za-z]+)$/i
+const GUARDIAN_UNTRUST_ROUTE = /^\/v1\/guardian\/trusted-links\/([0-9a-f-]{36})\/revoke$/i
 const INTERNAL_ROOM_ROUTE =
   /^\/internal\/v1\/rooms\/([0-9a-f-]{36})\/(recover|shutdown|remove|recheck)$/i
 /**
@@ -46,6 +57,10 @@ const UNAVAILABLE = { error: { code: 'SERVICE_UNAVAILABLE' } }
 
 const json = (status: number, body: unknown) =>
   new Response(JSON.stringify(body), { status, headers: PRIVATE })
+/** A recusa tipada: o código e, no pedido de outra família (5.3b), o motivo para a tela. */
+const refusalBody = (error: RoomRefusal) => ({
+  error: { code: error.code, ...(error.reason ? { reason: error.reason } : {}) },
+})
 
 /**
  * Lê o corpo em pedaços e para no teto: o servidor do Colyseus aceita corpos grandes, então o
@@ -310,6 +325,35 @@ export function createHttpApi(deps: HttpApiDeps) {
       const actor = actorFromGateway(request.headers)
       const service = deps.invitations
       if (!service) throw new RoomRefusal('SERVICE_UNAVAILABLE')
+      const child = GUARDIAN_CHILD_ROUTE.exec(url.pathname)
+      if (child) {
+        if (request.method !== 'GET') return json(405, { error: { code: 'METHOD_NOT_ALLOWED' } })
+        const [, profileId, kind] = child as unknown as [string, string, string]
+        return json(
+          200,
+          kind === 'admissions'
+            ? await service.guardianPending(actor, profileId)
+            : await service.trustedLinks(actor, profileId),
+        )
+      }
+      const guardianDecision = GUARDIAN_DECIDE_ROUTE.exec(url.pathname)
+      if (guardianDecision) {
+        const [, requestId, verdict] = guardianDecision as unknown as [string, string, string]
+        // Só os dois verbos exatos: qualquer outra grafia não decide nada.
+        if (verdict !== 'approve' && verdict !== 'deny')
+          return json(404, { error: { code: 'NOT_FOUND' } })
+        if (request.method !== 'POST') return json(405, { error: { code: 'METHOD_NOT_ALLOWED' } })
+        const body = GuardianAdmissionDecisionSchema.safeParse(
+          await readBody(request, MAX_BODY_BYTES, deps.bodyDeadlineMs),
+        )
+        if (!body.success) throw new RoomRefusal('RULES_INVALID')
+        return json(200, await service.guardianDecide(actor, requestId, verdict, body.data))
+      }
+      const untrust = GUARDIAN_UNTRUST_ROUTE.exec(url.pathname)
+      if (untrust) {
+        if (request.method !== 'POST') return json(405, { error: { code: 'METHOD_NOT_ALLOWED' } })
+        return json(200, await service.untrust(actor, untrust[1] as string))
+      }
       const reported = REPORT_ROUTE.exec(url.pathname)
       if (reported) {
         if (request.method !== 'POST') return json(405, { error: { code: 'METHOD_NOT_ALLOWED' } })
@@ -368,8 +412,7 @@ export function createHttpApi(deps: HttpApiDeps) {
       if (operation === 'resolve') return json(200, await service.resolve(body.code))
       return json(201, await service.request(actor, body.code))
     } catch (error) {
-      if (error instanceof RoomRefusal)
-        return json(error.httpStatus, { error: { code: error.code } })
+      if (error instanceof RoomRefusal) return json(error.httpStatus, refusalBody(error))
       if (error instanceof HttpAuthError)
         return json(error.status, {
           error: { code: error.status === 401 ? 'UNAUTHENTICATED' : 'FORBIDDEN' },
@@ -393,7 +436,10 @@ export function createHttpApi(deps: HttpApiDeps) {
       INVITE_ROUTE.exec(url.pathname) ??
       ADMISSION_ROUTE.exec(url.pathname) ??
       KICK_ROUTE.exec(url.pathname) ??
-      REPORT_ROUTE.exec(url.pathname)
+      REPORT_ROUTE.exec(url.pathname) ??
+      GUARDIAN_CHILD_ROUTE.exec(url.pathname) ??
+      GUARDIAN_DECIDE_ROUTE.exec(url.pathname) ??
+      GUARDIAN_UNTRUST_ROUTE.exec(url.pathname)
     if (invite) return invitationRoute(request, url)
     const roomRoute = ROOM_ROUTE.exec(url.pathname)
     const isCreate = url.pathname === '/v1/rooms'

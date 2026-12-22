@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1-ideia",
-      "plannedVideo": "Título: Uma descoberta para observar\n\nFala integral e direção visual no roteiro 01-um-a-um.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Um ursinho em cada cadeira\n\nFala integral e direção visual no roteiro 01-um-a-um.roteiro.md, Parte 1."
     },
     {
       "key": "video-1-exemplo",
-      "plannedVideo": "Título: Veja uma possibilidade\n\nFala integral e direção visual no roteiro 01-um-a-um.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Contar cada um uma vez\n\nFala integral e direção visual no roteiro 01-um-a-um.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: quatro lugares e três peças. Falta uma peça para que cada lugar receba uma.",
+              "rever": "No vídeo: um em cada lugar mostra se sobra ou se falta.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -50,7 +50,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: eu separo o que já contei. O último número que falo diz quantas peças há.",
+              "rever": "No vídeo: espalhar não traz ursinho novo e não leva nenhum embora.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -90,8 +90,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Uma descoberta para observar",
-      "objective": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "title": "Um ursinho em cada cadeira",
+      "objective": "Descobrir se sobra ou se falta pondo um em cada lugar, e contar tocando cada peça uma vez.",
       "intent": "explanation",
       "blockKeys": ["video-1-ideia"],
       "workspaceKey": null,
@@ -104,8 +104,8 @@
     },
     {
       "key": "exemplo",
-      "title": "Veja uma possibilidade",
-      "objective": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "title": "Contar cada um uma vez",
+      "objective": "Descobrir se sobra ou se falta pondo um em cada lugar, e contar tocando cada peça uma vez.",
       "intent": "explanation",
       "blockKeys": ["video-1-exemplo"],
       "workspaceKey": null,
@@ -119,7 +119,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "objective": "Descobrir se sobra ou se falta pondo um em cada lugar, e contar tocando cada peça uma vez.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

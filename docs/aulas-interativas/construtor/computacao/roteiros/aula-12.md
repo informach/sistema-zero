@@ -4,25 +4,25 @@ Expressar uma mudança no trabalho causada pela tecnologia e reconhecer um limit
 
 EF05CO10 · EF05CO011
 
-## Da caderneta à planilha
+## O caixa do mercado
 
 computacao-construtor-a12-p01
 
-Antes da planilha, uma pesquisadora contava cada marca do caderno. Hoje a planilha soma registros para ela. A pessoa continua tendo uma tarefa importante. Conferir se cada observação entrou só uma vez. Monte uma reportagem comparando essas duas maneiras de trabalhar.
+[engaging, energetic, conversational voice] Quando a minha avó trabalhava no caixa do mercado, ela digitava e somava o preço de cada produto numa máquina. Hoje, o leitor lê o código de barras, e o computador soma sozinho, bem mais rápido. [curious] O trabalho mudou, mas a pessoa do caixa continua lá. Nas compras do lanche da expedição, a caixa de ovos passou certinho pelo leitor, só que um ovo estava quebrado. A máquina percebeu? Faça o joinha. [short pause] [thoughtful] Não percebeu: ela só lê o código e soma. Quem percebe é a pessoa. [interested, animated voice] Numa mudança assim, vale pensar em duas coisas: o que a tecnologia passou a fazer e o que ainda precisa de alguém olhando. [curious] Diga em voz alta uma coisa que o caixa faz sozinho agora e uma que ainda é trabalho da pessoa. [short pause] [upbeat, encouraging voice] Guarde essa ideia, porque daqui a pouco é você quem vai contar como mudou o trabalho de quem conta as aves.
 
-**Na tela.** Contrapor contagem no caderno e soma na planilha. Mostrar o mesmo registro em duplicidade.
+**Na tela.** No "Quando a minha avó trabalhava no caixa do mercado", uma lembrança em tons de sépia: uma moça de avental no caixa de um mercado antigo, digitando numa máquina de somar com uma fita de papel saindo. No "o leitor lê o código de barras", a cena ganha cor e vira o caixa de hoje: um produto passa pelo leitor, a luz vermelha pisca e o preço aparece na telinha. No "a caixa de ovos passou certinho pelo leitor", o Dedé empurra o carrinho; a caixa de ovos passa pelo leitor, e o preço soma na telinha. No "um ovo estava quebrado.", a tampa da caixa se abre e mostra um ovo rachado. No "A máquina percebeu? Faça o joinha.", a telinha do caixa com o preço somado, ao lado da caixa de ovos aberta; tudo parado, e a cena espera. No "Quem percebe é a pessoa.", a operadora do caixa, figurante sem fala, olha a caixa aberta e separa os ovos para trocar. No "o que a tecnologia passou a fazer e o que ainda precisa de alguém olhando.", um quadro com duas colunas desenhadas, a da máquina (um leitor) e a da pessoa (um olho), com espaços vazios embaixo de cada uma. No "Diga em voz alta uma coisa que o caixa faz sozinho agora", os espaços vazios das duas colunas pulsam de leve, e a cena espera. No "Guarde essa ideia", Helena volta ao primeiro plano; o quadro da máquina e da pessoa fica ao fundo. Plano a plano em [aula-12.storyboard.md](../producao-flat2d/aula-12.storyboard.md).
 
 **Faça você.** Monte uma reportagem sobre o que mudou e o que ainda precisa de revisão.
 
 **Pistas.** Pense em como se contava sem computador. Quem verifica se uma observação apareceu duas vezes?
 
-## A câmera noturna
+## O drone da brigada
 
 computacao-construtor-a12-p02
 
-Câmeras automáticas ajudam a observar animais à noite. Elas registram movimentos sem uma pessoa sempre ao lado. Também podem fotografar alguém que passa pela trilha. Faça uma nota para a equipe. Escolha um benefício, um cuidado e um título que expresse sua opinião.
+[curious] Na reserva, a brigada de incêndio subia numa torre alta para procurar fumaça na mata. Agora eles têm um drone, um aviãozinho sem piloto que voa sobre as árvores e mostra tudo numa tela. [engaging, energetic, conversational voice] Isso ajuda: o drone chega rápido em lugares difíceis, e ninguém corre risco lá em cima. Só que tecnologia nova traz cuidados novos. O drone filma tudo por onde passa, inclusive o quintal da casa que fica na beira da reserva. [thoughtful] Diga uma vantagem do drone e um cuidado que a brigada precisa ter com as imagens. [short pause] [interested, animated voice] Dá para gostar de uma tecnologia e, mesmo assim, pedir um cuidado: a sua opinião pode ter as duas coisas. [curious] Se você fosse escrever uma notícia sobre o drone, que título daria? [short pause] [upbeat, encouraging voice] Agora é a sua vez: monte a reportagem sobre a contagem das aves e, depois, escreva a nota da equipe sobre a câmera noturna.
 
-**Na tela.** Exibir apenas aves desenhadas. Mostrar duas introduções possíveis para o relato.
+**Na tela.** No "a brigada de incêndio subia numa torre alta", uma torre de vigia de madeira acima das árvores, com um brigadista de capacete lá em cima, de binóculo. No "Agora eles têm um drone", um drone de quatro hélices sobe da clareira e voa por cima das copas; embaixo, a Debinha e o brigadista olham a tela. No "o drone chega rápido em lugares difíceis", na tela, a imagem vista de cima mostra um fio de fumaça longe, num vale fundo. No "inclusive o quintal da casa que fica na beira da reserva.", na tela, o drone passa por cima de uma casinha com varal e quintal; as pessoas aparecem só como silhuetas sem rosto. No "Diga uma vantagem do drone e um cuidado", dois cartões vazios lado a lado, um com um polegar para cima e outro com um escudo, pulsando, e a cena espera. No "a sua opinião pode ter as duas coisas.", os dois cartões se encaixam num cartão maior, de opinião, ao lado da Helena. No "que título daria?", uma folha de jornal desenhada com o espaço da manchete vazio, pulsando, e a foto do drone embaixo, e a cena espera. No "Agora é a sua vez", Helena volta ao primeiro plano; ao fundo, uma caderneta de campo e uma câmera noturna presa numa árvore, paradas. Plano a plano em [aula-12.storyboard.md](../producao-flat2d/aula-12.storyboard.md).
 
 **Faça você.** Crie sua nota sobre a câmera. Compare uma vantagem e um cuidado.
 

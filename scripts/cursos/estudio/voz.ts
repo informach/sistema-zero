@@ -1,0 +1,241 @@
+import { execFileSync } from 'node:child_process'
+import { readFileSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { EDISVG_APP } from '../lib/edisvg'
+import { read, sha, work } from './kit'
+
+const { alignment, anchor, spoken } = await import(
+  pathToFileURL(join(EDISVG_APP, '../../packages/edi-speech/src/phones.ts')).href
+)
+type Interval = { start: number; end: number; text: string }
+function part(name: string) {
+  const base = join(work, name),
+    source = JSON.parse(read(base + '.json')),
+    text = read(base + '.txt').trim()
+  const audio = readFileSync(base + '.mp3')
+  if (sha(audio) !== source.voice || sha(text) !== source.script)
+    throw Error('Alinhamento desatualizado: ' + name)
+  const { phones, words } = alignment(source) as { phones: Interval[]; words: Interval[] }
+  if (words.map((t) => t.text).join(' ') !== spoken(text).join(' '))
+    throw Error('Texto e voz divergentes: ' + name)
+  const raw = execFileSync(
+    'ffmpeg',
+    ['-v', 'error', '-i', base + '.mp3', '-ar', '48000', '-ac', '1', '-f', 's16le', '-'],
+    { maxBuffer: 64e6 },
+  )
+  return { text, raw, phones, words }
+}
+const hz = 96000
+function saveTiming(out: string, pauses: { start: number; end: number }[]) {
+  writeFileSync(join(out, 'pausas.json'), JSON.stringify(pauses, null, 2))
+}
+function captionTime(t: number) {
+  return new Date(Math.round(1000 * t)).toISOString().slice(11, 23)
+}
+type Stop = { ancora: string; ocorrencia?: number; pausaS: number }
+type Line = {
+  ator: string
+  fala: string
+  tomada: string
+  vez?: number
+  retiming?: [number, number][]
+}
+function replaceLines(take: ReturnType<typeof part>, lines: Line[]) {
+  const cuts = lines
+    .map((line) => ({ ...line, ...anchor(take.words, line.fala, line.vez) }))
+    .sort((a, b) => b.start - a.start)
+  let limit = take.raw.length / hz
+  for (const cut of cuts) {
+    const guest = part(cut.tomada)
+    if (cut.retiming) {
+      const map = cut.retiming
+      if (
+        map.some(
+          ([a, b], i) =>
+            b > guest.raw.length / hz || (i > 0 && (map[i - 1]![0] >= a || map[i - 1]![1] >= b)),
+        )
+      )
+        throw Error('Tempos de fala inválidos')
+      const convert = (s: number) => {
+        const i = map.findIndex((row) => row[0] >= s)
+        if (i < 1) return s
+        const [x, y] = map[i - 1]!,
+          [z, w] = map[i]!
+        return y + ((s - x) * (w - y)) / (z - x)
+      }
+      for (const v of [...guest.words, ...guest.phones]) {
+        v.start = convert(v.start)
+        v.end = convert(v.end)
+      }
+    }
+    if (spoken(guest.text).join(' ') !== spoken(cut.fala).join(' '))
+      throw Error('A fala gravada diverge da citação de ' + cut.ator)
+    const previous = take.words.filter((w) => w.end <= cut.start).at(-1)?.end ?? 0
+    const following = take.words.find((w) => w.start >= cut.end)?.start ?? take.raw.length / hz
+    const start = Math.round(48000 * Math.max(cut.start - 0.09, (previous + cut.start) / 2)) / 48000
+    const end = Math.round(48000 * Math.min(cut.end + 0.09, (cut.end + following) / 2)) / 48000
+    if (end > limit + 0.001) throw Error('Falas sobrepostas')
+    const i = Math.round(start * 48000) * 2,
+      j = Math.round(end * 48000) * 2
+    const shift = (guest.raw.length - j + i) / hz
+    const tail = take.raw.subarray(j)
+    const head = take.raw.subarray(0, i)
+    for (let k = 0; k < 240; k++) {
+      if (head.length >= 2 * (k + 1)) {
+        const pos = head.length - 2 * (k + 1)
+        head.writeInt16LE(Math.round((head.readInt16LE(pos) * k) / 240), pos)
+      }
+      if (tail.length >= 2 * (k + 1))
+        tail.writeInt16LE(Math.round((tail.readInt16LE(2 * k) * k) / 240), 2 * k)
+    }
+    take.raw = Buffer.concat([head, guest.raw, tail])
+    for (const name of ['phones', 'words'] as const) {
+      const earlier = take[name]
+        .filter((w) => w.start < start - 0.001)
+        .map((w) => ({ ...w, end: Math.min(w.end, start) }))
+      const later = take[name]
+        .filter((w) => w.end > end + 0.001)
+        .map((w) => ({ ...w, start: Math.max(end, w.start) + shift, end: w.end + shift }))
+      const inside = guest[name].map((w) => ({
+        ...w,
+        start: start + w.start,
+        end: start + Math.min(guest.raw.length / hz, w.end),
+      }))
+      take[name] = [...earlier, ...inside, ...later]
+    }
+    limit = start
+  }
+  if (spoken(take.text).join(' ') !== take.words.map((w) => w.text).join(' '))
+    throw Error('Diálogo divergente do roteiro')
+}
+export function narrar(
+  name: string,
+  out: string,
+  text: string,
+  stops: Stop[],
+  estimate?: number,
+  lines: Line[] = [],
+) {
+  if (estimate === undefined) {
+    const take = part(name)
+    if (take.text !== text.trim()) throw Error('Voz e roteiro divergentes')
+    replaceLines(take, lines)
+    return finalize(take, text, stops, out, lines)
+  }
+  const tokens = spoken(text)
+  if (!tokens.length || estimate <= 0 || estimate > 480) throw Error('Tempo estimado inválido')
+  const dt = estimate / tokens.length
+  const words = tokens.map((text: string, i: number) => ({
+    start: i * dt,
+    end: (i + 0.93) * dt,
+    text,
+  }))
+  const v = {
+    text,
+    raw: Buffer.alloc(2 * Math.round(estimate * 48000)),
+    words,
+    phones: [{ start: 0, end: estimate, text: 'sil' }],
+  }
+  return finalize(v, text, stops, out, lines)
+}
+function finalize(
+  v: ReturnType<typeof part>,
+  text: string,
+  stops: Stop[],
+  out: string,
+  turns: Line[],
+) {
+  const pauses: { start: number; end: number }[] = []
+  const ordered = stops
+    .map((s) => ({ s, at: anchor(v.words, s.ancora, s.ocorrencia).end }))
+    .sort((a, b) => a.at - b.at)
+  for (const { s: stop } of ordered) {
+    const { end } = anchor(v.words, stop.ancora, stop.ocorrencia)
+    const next = v.words.find((t) => t.start >= end - 0.0001)
+    const gap = (next?.start ?? v.raw.length / hz) - end
+    const add = Math.max(0, Math.round((stop.pausaS - gap) * 48000)) / 48000
+    pauses.push({ start: end, end: end + stop.pausaS })
+    if (!add) continue
+    const pos = end + gap / 2,
+      i = 2 * Math.round(pos * 48000)
+    v.raw = Buffer.concat([
+      v.raw.subarray(0, i),
+      Buffer.alloc(Math.round(add * hz)),
+      v.raw.subarray(i),
+    ])
+    for (const t of [...v.words, ...v.phones])
+      if (t.start > pos - 0.0001) {
+        t.start += add
+        t.end += add
+      }
+  }
+  const duration = v.raw.length / hz
+  if (v.phones[0]?.text === 'sil' && v.phones.length === 1) v.phones[0].end = duration
+  if (duration > 440) throw Error('Divida a narração em trechos menores para o projeto portável.')
+  saveTiming(out, pauses)
+  execFileSync(
+    'ffmpeg',
+    [
+      '-v',
+      'error',
+      '-f',
+      's16le',
+      '-ar',
+      '48000',
+      '-ac',
+      '1',
+      '-i',
+      '-',
+      '-c:a',
+      'libmp3lame',
+      '-b:a',
+      '160k',
+      '-y',
+      join(out, 'voz.mp3'),
+    ],
+    { input: v.raw },
+  )
+  const lines = ['WEBVTT', '']
+  const clean = text
+    .replace(/\[[^\]]*\]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+  const quotes = turns.map((t) => ({ ...anchor(v.words, t.fala, t.vez), ator: t.ator }))
+  const speaker = (index: number) =>
+    quotes.find((q) => v.words[index]!.start >= q.start && v.words[index]!.end <= q.end)?.ator
+  const tokens = [...clean.matchAll(/[\p{L}\p{N}]+/gu)]
+  let i = 0
+  while (i < v.words.length) {
+    let j = i
+    while (
+      j + 1 < v.words.length &&
+      speaker(j + 1) === speaker(i) &&
+      v.words[j + 1]!.end - v.words[i]!.start < 4.2 &&
+      v.words[j + 1]!.start - v.words[j]!.end < 0.65 &&
+      tokens[j + 1]!.index! - tokens[i]!.index! < 44 &&
+      !/[.?!]/.test(clean.slice(tokens[j]!.index, tokens[j + 1]!.index))
+    )
+      j++
+    const who = speaker(i)
+    const label = who?.startsWith('dede-') ? 'Dedé' : who?.startsWith('debinha-') ? 'Debinha' : who
+    let line = clean.slice(tokens[i]!.index, tokens[j + 1]?.index ?? clean.length).trim()
+    if (quotes.length) line = line.replace(/\s*“$/, '').replace(/”/g, '')
+    if (label) line = '[' + label + '] ' + line
+    lines.push(captionTime(v.words[i]!.start) + ' --> ' + captionTime(v.words[j]!.end), line, '')
+    i = j + 1
+  }
+  writeFileSync(join(out, 'legendas.vtt'), lines.join('\n'))
+  return {
+    duration,
+    words: v.words,
+    phones: v.phones,
+    pcm: v.raw,
+    source: sha(v.raw),
+    format: 'mp3',
+    audio: readFileSync(join(out, 'voz.mp3')).toString('base64'),
+
+    at: (quote: string, k?: number, end = false) =>
+      anchor(v.words, quote, k)[end ? 'end' : 'start'] as number,
+  }
+}

@@ -1,13 +1,13 @@
-[curious] Léo pegou dez fichas emprestadas numa história. O combinado é devolver as dez e acrescentar uma ficha de juro por rodada. Quantas ele devolveria depois da primeira rodada?
+[upbeat, welcoming voice] Sabe quando alguém empresta uma coisa e pede um pouquinho a mais na volta? Na brincadeira da Vila, Dedé pegou dez fichas emprestadas do banco de brincadeira da praça. O combinado é devolver as dez e mais uma ficha a cada rodada que passar. Essa ficha a mais se chama juro.
 
-[engaging, conversational voice] Dez mais uma dá onze. Depois de duas rodadas são doze. Das doze, quais são os juros? Olhe as duas fichas que chegaram depois.
+[interested, animated voice] Olha só: depois da primeira rodada, Dedé teria que devolver dez e mais uma, onze. Depois da segunda rodada, chega mais uma ficha de juro: doze. Repare que as dez do começo ficam paradas, e só as fichas novas vão chegando ao lado.
 
-[engaging, conversational voice] Aqui o cálculo usa sempre as dez iniciais. Com a mesma taxa, o acréscimo fica igual em cada rodada. Chamamos isso de juros simples. Se passar mais uma rodada, que número vai aparecer?
+[curious] Então, das doze, quantas são de juro? Conte só as fichas que chegaram depois. São duas, uma de cada rodada. Quando o juro tem sempre o mesmo tamanho, porque é calculado sobre as dez do começo, ele se chama juro simples. E se passar mais uma rodada, quanto Dedé vai devolver?
 
 [long pause]
 
-[curious] Duas trilhas começam com duas fichas cada uma. Em cima, entram mais duas por rodada. Embaixo, vamos dobrar o grupo que estiver ali. Qual trilha chega a quatro primeiro?
+[curious] Sabe a bola de neve que desce o morro? Quanto maior ela fica, mais neve gruda nela, e ela cresce cada vez mais depressa. Agora imagine duas trilhas de fichas, as duas começando com duas fichas.
 
-[engaging, conversational voice] Deu empate na primeira rodada. Agora, em cima, quatro mais duas dão seis. Embaixo, dobrar quatro é juntar mais quatro. Chegamos a oito! Onde o grupo cresceu mais?
+[engaging, energetic, conversational voice] Na trilha de cima, a regra é simples: entram sempre mais duas por rodada. Na trilha de baixo, a regra é de bola de neve: entra um grupo igual ao que já está lá, ou seja, o grupo dobra. Na primeira rodada, em cima entram duas, e embaixo também entram duas, porque havia duas. Deu empate: as duas trilhas ficaram com quatro.
 
-[engaging, conversational voice] O grupo de baixo usou o novo total. Nos juros compostos, o saldo atualizado também serve de base para a próxima conta. Dobrar foi uma regra inventada para enxergar a mudança. Não é promessa de ganho.
+[thoughtful] Quando o que entra depende do que já se juntou, como na bola de neve, a gente chama de juros compostos. Essas regras são de brincadeira, só para enxergar a diferença, e não são promessa de ganho. E na próxima rodada, embaixo, quantas fichas vão entrar?

@@ -1,12 +1,14 @@
 # Aula 5 · O que uma medida realmente conta
 
-**Objetivo observável:** Explicar e aplicar o que uma medida realmente conta, conferindo condições e resultado.
+**Objetivo observável:** Medir pelos espaços entre o começo e o fim e comparar medidas usando a mesma unidade.
 
 **Pré-requisitos e apoio:** Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade. Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-05.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; toda criança ilustrada é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
+
+**Pausas:** cada `[short pause]` depois de uma pergunta ou de um pedido de gesto é a vez da criança. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -14,106 +16,57 @@
 
 **Modelo:** Objeto ou desenho primeiro; explicar cada marca antes do símbolo. Mostrar uma resolução e perguntar o que cada passo representa.
 
-**Participacao:** Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.
+**Participação:** Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.
 
 **Retirada:** Mudar um dado ou uma condição e convidar a escolher o próximo passo. Retirar pistas matemáticas gradualmente, mantendo apoio de acesso.
 
-**Evidencia:** Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática.
+**Evidência:** Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · A ideia que organiza a solução
+## Parte 1 · Conte os espaços, não o número do fim
 
 **Clipe:** `video-5-ideia`
 
-**Na tela:** No "Uma fita parece maior porque começa mais à frente", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "A régua do Dedé quebrou bem no começo e agora ela começa no dois.", Dedé à mesa com uma régua quebrada que começa no 2 e um lápis. Helena à esquerda. No "Ele pôs o lápis em cima: o lápis começa no dois e termina no sete.", o lápis sobre a régua, com a ponta de trás no 2 e a ponta de grafite no 7. No "Quanto mede o lápis?", pausa de 3 s: nada se mexe. No "O Dedé quase disse sete.", o 7 ganha um contorno e depois apaga. No "Vamos contar os espaços entre o começo e o fim: um, dois, três, quatro, cinco.", cada espaço de um centímetro acende sob o lápis, com o numeral grande. No "O lápis mede cinco centímetros.", o 5 aparece grande sobre o lápis. No "É como subir do segundo ao sétimo andar no elevador: você sobe cinco andares, e não sete.", desenho de 2 a 3 s: o painel do elevador com o 2 e o 7 acesos e cinco andares entre eles. No "Passe o dedo no ar de um tracinho a outro, contando os espaços.", pausa de 3 s: volta à régua; os espaços acesos parados.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Uma fita parece maior porque começa mais à frente. Vamos alinhar os começos e conferir. Para medir com peças, elas precisam ser iguais, sem espaços e sem ficar uma sobre a outra. Uma peça maior pode cobrir a fita com menos repetições. Isso não significa que a fita encolheu. Mudou a unidade usada para medir. Na régua, observe onde o objeto começa e onde termina; contar só a marca final pode enganar.
+[upbeat, welcoming voice] A régua do Dedé quebrou bem no começo e agora ela começa no dois. [engaging, energetic, conversational voice] Ele pôs o lápis em cima: o lápis começa no dois e termina no sete. [curious] Quanto mede o lápis? [short pause] [engaging, energetic, conversational voice] O Dedé quase disse sete. Mas sete é onde o lápis termina, não o tamanho dele. [confident, clear, unhurried voice] Vamos contar os espaços entre o começo e o fim: um, dois, três, quatro, cinco. [pleased, lively voice] O lápis mede cinco centímetros. [engaging, energetic, conversational voice] É como subir do segundo ao sétimo andar no elevador: você sobe cinco andares, e não sete. [upbeat, encouraging voice] Passe o dedo no ar de um tracinho a outro, contando os espaços. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Maior, menor, mais comprido
+## Parte 2 · Mesma unidade para comparar
 
 **Clipe:** `video-5-ideia-1`
 
-**Na tela:** No "Eu mostro uma maneira de começar", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma fita começa na marca 5 e termina na marca 8 de uma régua em centímetros. Quanto mede? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Use a mesma unidade e observe a diferença entre início e fim.].
+**Na tela:** No "Na praça, a Debinha e o Dedé estão comparando as cordas de pular.", praça com bancos ao fundo; Debinha e Dedé seguram cada um uma corda enrolada. Helena à esquerda. No "A da Debinha tem dois metros.", etiquetas grandes nas cordas: 2 m e 150 cm. No "Qual corda é mais comprida?", pausa de 3 s: nada se mexe. No "Cento e cinquenta parece muito mais que dois.", o 150 e o 2 lado a lado; as unidades cm e m ganham contorno. No "Um metro tem cem centímetros.", cada metro da corda da Debinha vira uma barra de 100 cm; o 200 aparece. No "Agora sim: duzentos é mais que cento e cinquenta.", as duas cordas esticadas lado a lado, na mesma escala, alinhadas no começo. No "Para comparar medidas, deixe as duas na mesma unidade.", as cordas paradas; Debinha comemora. No "Agora é a sua vez, com uma fita em cima da régua.", fusão para o palco do jogo da aula 5: a régua de 10 cm e a fita sobre ela, do 5 ao 8. No "Quanto mede a fita?", pausa de 3 s: nenhum espaço da régua acende.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Eu mostro uma maneira de começar. Acompanhe as marcas do desenho. Use a mesma unidade e observe a diferença entre início e fim. Uma fita começa na marca 5 e termina na marca 8 de uma régua em centímetros. Quanto mede? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 8 menos 5 é igual a 3 cm. Agora a conta precisa combinar com o que aconteceu com as peças.
+[upbeat, welcoming voice] Na praça, a Debinha e o Dedé estão comparando as cordas de pular. [engaging, energetic, conversational voice] A da Debinha tem dois metros. A do Dedé tem cento e cinquenta centímetros. [curious] Qual corda é mais comprida? [short pause] [thoughtful] Cento e cinquenta parece muito mais que dois. Só que os números estão em unidades diferentes. [engaging, energetic, conversational voice] Um metro tem cem centímetros. Então dois metros têm duzentos centímetros. [pleased, lively voice] Agora sim: duzentos é mais que cento e cinquenta. A corda da Debinha é a mais comprida. [engaging, energetic, conversational voice] Para comparar medidas, deixe as duas na mesma unidade. [upbeat, encouraging voice] Agora é a sua vez, com uma fita em cima da régua. Ela começa no cinco e termina no oito. [curious] Quanto mede a fita? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Parte 3 · Pesado e leve, cheio e vazio
+## Faça você
 
-**Clipe:** `video-5-ideia-2`
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
-**Na tela:** No "Vamos completar uma parte juntos", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma tarefa começa às 9h e dura 40 minutos. Quantos minutos depois das 9h ela termina? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
+1. **Como no vídeo:** A fita está em cima da régua. Quanto mede a fita? Rever: “No vídeo: vamos contar os espaços entre o começo e o fim.”
+2. **Agora outro caso:** A fita de cima tem 4 m. Toque em cada metro para trocar por 100 centímetros. Rever: “No vídeo: para comparar medidas, deixe as duas na mesma unidade. Um metro tem cem centímetros.”
 
-**Fala para ElevenLabs:**
+**Verificação da apostila:** Uma fita mede 4 metros e outra mede 435 centímetros. Qual é a diferença, em centímetros? Referência para quem acompanha: 4 m=400 cm; a diferença é 35 cm.
 
-```text
-[engaging, energetic, conversational voice] Vamos completar uma parte juntos. Antes de ouvir a resposta, mostre o próximo passo. Identifique os dados, a condição e a pergunta antes de decidir. Uma tarefa começa às 9h e dura 40 minutos. Quantos minutos depois das 9h ela termina? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Termina às 9h40; o intervalo é 40 minutos. Compare esse passo com a sua escolha. Mostre o que ele representa.
-```
+**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
 
-## Parte 4 · Horas e dias
-
-**Clipe:** `video-5-ideia-3`
-
-**Na tela:** No "A pergunta mudou", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma fita começa na marca 2 e termina na marca 7 de uma régua em centímetros. Quanto mede? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Use a mesma unidade e observe a diferença entre início e fim.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] A pergunta mudou. Diga o que ficou igual e escolha onde começar. Use a mesma unidade e observe a diferença entre início e fim. Uma fita começa na marca 2 e termina na marca 7 de uma régua em centímetros. Quanto mede? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 7 menos 2 é igual a 5 cm. Volte à pergunta e confira se a resposta fala da quantidade pedida.
-```
-
-## Parte 5 · Dinheiro de brincadeira
-
-**Clipe:** `video-5-ideia-4`
-
-**Na tela:** No "Use o modelo se precisar", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma tarefa começa às 9h e dura 25 minutos. Quantos minutos depois das 9h ela termina? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Use o modelo se precisar. Faça uma previsão e teste sua ideia antes de continuar. Identifique os dados, a condição e a pergunta antes de decidir. Uma tarefa começa às 9h e dura 25 minutos. Quantos minutos depois das 9h ela termina? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Termina às 9h25; o intervalo é 25 minutos. Se sua ideia foi diferente, compare as duas com as mesmas peças ou marcas.
-```
-
-## Parte 6 · Qual medida usar?
-
-**Clipe:** `video-5-ideia-5`
-
-**Na tela:** No "Tente mostrar sua estratégia neste novo caso", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma fita começa na marca 4 e termina na marca 7 de uma régua em centímetros. Quanto mede? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Use a mesma unidade e observe a diferença entre início e fim.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Tente mostrar sua estratégia neste novo caso. Você pode falar, desenhar ou apontar. Use a mesma unidade e observe a diferença entre início e fim. Uma fita começa na marca 4 e termina na marca 7 de uma régua em centímetros. Quanto mede? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 7 menos 4 é igual a 3 cm. Explique o que ajudou a decidir. Depois tente outro caso na biblioteca.
-```
-
-## Parte 7 · Uma escolha sua
+## Parte 3 · Olho no engano: a mesa não cresceu
 
 **Clipe:** `video-5-conferir`
 
-**Na tela:** No "Ler só a marca final da régua ou comparar números de medidas feitas com unidades diferentes", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "O Dedé mediu a mesa com palmos e contou seis.", a mesa da cozinha; palmos desenhados sobre a borda, uma fila pequena do Dedé (6) e uma fila grande da Helena (4). No "Aí o Dedé disse: a mesa ficou maior quando eu medi!", Dedé com cara de espanto. No "A mesa cresceu?", pausa de 3 s: nada se mexe. No "A mesa é a mesma.", as duas filas de palmos lado a lado, na mesma escala, cobrindo a mesma borda. No "Quando a unidade muda, o número da medida muda junto, mas o tamanho da mesa não.", a mesa parada; o Dedé sorri. No "Meça alguma coisa perto de você com o seu palmo e conte quantos cabem.", pausa de 3 s: a cena parada nos palmos.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Ler só a marca final da régua ou comparar números de medidas feitas com unidades diferentes. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] O Dedé mediu a mesa com palmos e contou seis. A Helena mediu a mesma mesa e contou quatro. [thoughtful] Aí o Dedé disse: a mesa ficou maior quando eu medi! [curious] A mesa cresceu? [short pause] [reassuring, encouraging voice] A mesa é a mesma. A mão do Dedé é menor, por isso cabem mais palmos dele. [engaging, energetic, conversational voice] Quando a unidade muda, o número da medida muda junto, mas o tamanho da mesa não. [upbeat, encouraging voice] Meça alguma coisa perto de você com o seu palmo e conte quantos cabem. [short pause] Quando terminar, clique em Concluir aula.
 ```
-
-## Verificação formativa
-
-Uma fita mede 4 metros e outra mede 435 centímetros. Qual é a diferença, em centímetros?
-
-**Referência para quem acompanha:** 4 m=400 cm; a diferença é 35 cm.
-
-## Experiência ou aplicação breve
-
-Régua com origem deslocada, recipientes comparáveis e relógio manipulável; a criança prevê antes de medir.
-
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

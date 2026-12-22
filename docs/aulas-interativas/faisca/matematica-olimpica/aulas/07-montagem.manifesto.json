@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-7-ideia",
-      "plannedVideo": "Título: Uma descoberta para observar\n\nFala integral e direção visual no roteiro 07-montagem.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Sem buraco e sem peça em cima\n\nFala integral e direção visual no roteiro 07-montagem.roteiro.md, Parte 1."
     },
     {
       "key": "video-7-exemplo",
-      "plannedVideo": "Título: Veja uma possibilidade\n\nFala integral e direção visual no roteiro 07-montagem.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Girar para caber\n\nFala integral e direção visual no roteiro 07-montagem.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: duas peças iguais, lado a lado, formam uma figura maior sem buraco.",
+              "rever": "No vídeo: nenhum buraco e nenhuma peça em cima da outra.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -67,7 +67,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: ficou algum buraco? Uma peça ficou em cima da outra?",
+              "rever": "No vídeo: quando a peça não cabe deitada, dá para girar e testar em pé.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -118,8 +118,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Uma descoberta para observar",
-      "objective": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "title": "Sem buraco e sem peça em cima",
+      "objective": "Cobrir uma figura com peças, sem buraco e sem uma peça em cima da outra, girando a peça quando precisar.",
       "intent": "explanation",
       "blockKeys": ["video-7-ideia"],
       "workspaceKey": null,
@@ -132,8 +132,8 @@
     },
     {
       "key": "exemplo",
-      "title": "Veja uma possibilidade",
-      "objective": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "title": "Girar para caber",
+      "objective": "Cobrir uma figura com peças, sem buraco e sem uma peça em cima da outra, girando a peça quando precisar.",
       "intent": "explanation",
       "blockKeys": ["video-7-exemplo"],
       "workspaceKey": null,
@@ -147,7 +147,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "objective": "Cobrir uma figura com peças, sem buraco e sem uma peça em cima da outra, girando a peça quando precisar.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

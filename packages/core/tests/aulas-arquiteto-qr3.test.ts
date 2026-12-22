@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import { AULAS_ARQUITETO } from '../src/activity-games/aulas-arquiteto'
 import { faiscaGameDecides, faiscaGameHasCheckButton } from '../src/activity-games/decides'
 import { evaluateFaiscaGame } from '../src/activity-games/evaluate'
+import { comoAntesDoInventor } from '../src/activity-games/explorador/antes-do-inventor'
 import type {
   AulaFaiscaMomento,
   AulasFaiscaDoGrupo,
@@ -11,6 +12,7 @@ import { K_REVISAO_PEDIDO } from '../src/activity-games/explorador/kit-aulas'
 import { N3_AULAS } from '../src/activity-games/explorador/n3-aulas'
 import { NR2_AULAS } from '../src/activity-games/explorador/nr2-aulas'
 import { QR3_AULAS } from '../src/activity-games/explorador/qr3-aulas'
+import { REVER_ANTES_DO_INVENTOR_FLAT2D } from '../src/activity-games/explorador/rever-antes-do-inventor'
 import {
   type ActivityFaiscaGameState,
   createFaiscaGameState,
@@ -887,11 +889,18 @@ describe('aulas do Arquiteto que reaproveitam o Inventor (qr3: A29–A38)', () =
   test('o brinquedo, os números e as falas são os do Inventor; mudam o tema e o passo', () => {
     for (const { aula, item, chave } of todos()) {
       const esperado = AULAS[aula]
-      const base = esperado?.grupo[esperado.inventor]?.[Number(chave.at(-1)) - 1]
-      if (!base) throw new Error(`Sem base: ${chave}`)
+      const m = Number(chave.at(-1)) as 1 | 2
+      const doInventor = esperado?.grupo[esperado.inventor]?.[m - 1]
+      if (!doInventor) throw new Error(`Sem base: ${chave}`)
+      // O Inventor como o Arquiteto o conhecia: o caso de antes do caso próprio do Inventor.
+      const base = comoAntesDoInventor(doInventor, esperado.inventor, m)
       expect(item.prompt).toBe(base.prompt)
       expect(item.hints).toEqual(base.hints)
-      expect(item.rever).toBe(base.rever)
+      // O "No vídeo:" é o do Inventor de antes da revisão flat 2D do Inventor (22/12/2026), que passou
+      // a citar os próprios vídeos: o Arquiteto continua com o texto de antes.
+      expect(item.rever).toBe(
+        REVER_ANTES_DO_INVENTOR_FLAT2D[esperado.inventor]?.[Number(chave.at(-1)) - 1] as never,
+      )
       const { tema, previsao, revisao, ...resto } = item.config as Record<string, unknown>
       const {
         tema: _temaBase,

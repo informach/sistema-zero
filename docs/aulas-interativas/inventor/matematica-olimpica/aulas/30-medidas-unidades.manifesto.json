@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-30-ideia",
-      "plannedVideo": "Título: Comprimento, massa e capacidade: a unidade importa\n\nFala integral e direção visual no roteiro 30-medidas-unidades.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Quilos e gramas na mesma conta\n\nFala integral e direção visual no roteiro 30-medidas-unidades.roteiro.md, Parte 1."
     },
     {
       "key": "video-30-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 30-medidas-unidades.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Tirar ou completar\n\nFala integral e direção visual no roteiro 30-medidas-unidades.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,11 +26,11 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: a caixa aguenta 6 kg e já tem 5650 g. O limite é 6000 g: sobram 350 g.",
+              "rever": "No vídeo: só dá para subtrair quando as duas medidas estão na mesma unidade.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "A caixa aguenta 6 kg e já tem 5650 g. Primeiro, tudo em gramas: 6 kg são quantos gramas?",
+                "prompt": "A caixa aguenta 8 kg e já tem 7350 g. Primeiro, tudo em gramas: 8 kg são quantos gramas?",
                 "hints": [
                   "1 kg são 1000 g.",
                   "Ponha pesos até o ponteiro chegar na linha vermelha."
@@ -38,9 +38,9 @@
                 "config": {
                   "mechanic": "aula_con_unidade",
                   "momento": 1,
-                  "kg": 6,
-                  "ja": 5650,
-                  "escala": 5000,
+                  "kg": 8,
+                  "ja": 7350,
+                  "escala": 7000,
                   "pesos": [100, 50],
                   "conta": true,
                   "lacunas": [
@@ -56,14 +56,14 @@
                   "plano": ["Tudo em gramas", "Completar até o limite", "Quanto falta"],
                   "tema": "#3f3fb5",
                   "previsao": {
-                    "pergunta": "A caixa aguenta 6 kg e já tem 5650 g. Ainda cabe mais de 1 kg?",
-                    "opcoes": ["Mais de 1 kg", "Menos de 1 kg"]
+                    "pergunta": "A caixa aguenta 8 kg e já tem 7350 g. Ainda cabe mais de meio quilo?",
+                    "opcoes": ["Mais de meio quilo", "Menos de meio quilo"]
                   },
                   "porque": {
-                    "pergunta": "Por que passar 6 kg para gramas?",
+                    "pergunta": "Por que passar 8 kg para gramas?",
                     "itens": [
-                      "Só dá para subtrair na mesma unidade: 6 kg = 6000 g.",
-                      "Porque 5650 − 6 = 5644.",
+                      "Só dá para subtrair na mesma unidade: 8 kg = 8000 g.",
+                      "Porque 7350 − 8 = 7342.",
                       "Porque 1 kg = 100 g."
                     ]
                   }
@@ -72,45 +72,45 @@
                   "mechanic": "aula_con_unidade",
                   "registro": [
                     {
-                      "certo": 6000,
+                      "certo": 8000,
                       "erros": [
                         {
-                          "valor": 60,
-                          "fala": "1 kg são 1000 g. 60 g não chega nem a 1 kg."
+                          "valor": 80,
+                          "fala": "1 kg são 1000 g. 80 g não chega nem a 1 kg."
                         },
                         {
-                          "valor": 600,
-                          "fala": "1 kg são 1000 g. 600 g não chega nem a 1 kg."
+                          "valor": 800,
+                          "fala": "1 kg são 1000 g. 800 g não chega nem a 1 kg."
                         },
                         {
-                          "valor": 6,
-                          "fala": "6 é em quilos. Aqui vai em gramas: 1 kg são 1000 g."
+                          "valor": 8,
+                          "fala": "8 é em quilos. Aqui vai em gramas: 1 kg são 1000 g."
                         }
                       ],
                       "outro": "Lembre: 1 kg são 1000 g."
                     },
                     {
-                      "certo": 350,
+                      "certo": 650,
                       "erros": [
                         {
-                          "valor": 5994,
-                          "fala": "6 está em quilos e 5650 em gramas."
+                          "valor": 7992,
+                          "fala": "8 está em quilos e 7350 em gramas."
                         },
                         {
-                          "valor": 5644,
-                          "fala": "6 está em quilos e 5650 em gramas."
+                          "valor": 7342,
+                          "fala": "8 está em quilos e 7350 em gramas."
                         }
                       ],
                       "outro": "Some os pesos que você pôs na caixa."
                     }
                   ],
-                  "explanation": "Isso! 6000 − 5650 = 350. A caixa ainda recebe 350 g.",
-                  "previsao": 1,
+                  "explanation": "Isso! 8000 − 7350 = 650. A caixa ainda recebe 650 g.",
+                  "previsao": 0,
                   "porque": {
                     "certo": 0,
                     "falas": [
-                      "Isso! 6000 − 5650 = 350. A caixa ainda recebe 350 g.",
-                      "O 6 está em quilos: essa conta mistura unidades.",
+                      "Isso! 8000 − 7350 = 650. A caixa ainda recebe 650 g.",
+                      "O 8 está em quilos: essa conta mistura unidades.",
                       "1 kg são 1000 g."
                     ]
                   }
@@ -120,18 +120,18 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: 6 kg viraram 6000 g. Depois, 6000 menos o que já estava na caixa.",
+              "rever": "No vídeo: complete até o limite e confira somando.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora aguenta 3 kg e já tem 2475 g. Quantos gramas ainda cabem?",
+                "prompt": "Agora aguenta 9 kg e já tem 8375 g. Quantos gramas ainda cabem?",
                 "hints": ["Primeiro passe os quilos para gramas.", "Depois complete até a linha."],
                 "config": {
                   "mechanic": "aula_con_unidade",
                   "momento": 2,
-                  "kg": 3,
-                  "ja": 2475,
-                  "escala": 2000,
+                  "kg": 9,
+                  "ja": 8375,
+                  "escala": 8000,
                   "pesos": [100, 25],
                   "conta": false,
                   "lacunas": [
@@ -147,15 +147,15 @@
                   "plano": ["Tudo em gramas", "Completar até o limite", "Quanto falta"],
                   "tema": "#3f3fb5",
                   "previsao": {
-                    "pergunta": "Agora aguenta 3 kg e já tem 2475 g. Cabe mais de 500 g?",
-                    "opcoes": ["Mais", "Menos"]
+                    "pergunta": "Agora aguenta 9 kg e já tem 8375 g. Cabe mais de 1 kg?",
+                    "opcoes": ["Mais de 1 kg", "Menos de 1 kg"]
                   },
                   "porque": {
-                    "pergunta": "Por que 525?",
+                    "pergunta": "Por que 625?",
                     "itens": [
-                      "Porque 2475 − 3 = 2472.",
-                      "3 kg = 3000 g; 3000 − 2475 = 525.",
-                      "Porque 3000 − 2475 = 625."
+                      "Porque 8375 − 9 = 8366.",
+                      "9 kg = 9000 g; 9000 − 8375 = 625.",
+                      "Porque 9000 − 8375 = 725."
                     ]
                   }
                 },
@@ -163,46 +163,46 @@
                   "mechanic": "aula_con_unidade",
                   "registro": [
                     {
-                      "certo": 3000,
+                      "certo": 9000,
                       "erros": [
                         {
-                          "valor": 30,
-                          "fala": "1 kg são 1000 g. 30 g não chega nem a 1 kg."
+                          "valor": 90,
+                          "fala": "1 kg são 1000 g. 90 g não chega nem a 1 kg."
                         },
                         {
-                          "valor": 300,
-                          "fala": "1 kg são 1000 g. 300 g não chega nem a 1 kg."
+                          "valor": 900,
+                          "fala": "1 kg são 1000 g. 900 g não chega nem a 1 kg."
                         },
                         {
-                          "valor": 3,
-                          "fala": "3 é em quilos. Aqui vai em gramas: 1 kg são 1000 g."
+                          "valor": 9,
+                          "fala": "9 é em quilos. Aqui vai em gramas: 1 kg são 1000 g."
                         }
                       ],
                       "outro": "Lembre: 1 kg são 1000 g."
                     },
                     {
-                      "certo": 525,
+                      "certo": 625,
                       "erros": [
                         {
-                          "valor": 2997,
-                          "fala": "3 está em quilos e 2475 em gramas."
+                          "valor": 8991,
+                          "fala": "9 está em quilos e 8375 em gramas."
                         },
                         {
-                          "valor": 2472,
-                          "fala": "3 está em quilos e 2475 em gramas."
+                          "valor": 8366,
+                          "fala": "9 está em quilos e 8375 em gramas."
                         }
                       ],
                       "outro": "Some os pesos que você pôs na caixa."
                     }
                   ],
-                  "explanation": "Isso! 3 kg são 3000 g. Cabem mais 525 g.",
-                  "previsao": 0,
+                  "explanation": "Isso! 9 kg são 9000 g. Cabem mais 625 g.",
+                  "previsao": 1,
                   "porque": {
                     "certo": 1,
                     "falas": [
-                      "Unidades diferentes: passe 3 kg para gramas.",
-                      "Isso! 3 kg são 3000 g. Cabem mais 525 g.",
-                      "Confira: 2475 + 625 passa de 3000."
+                      "Unidades diferentes: passe 9 kg para gramas.",
+                      "Isso! 9 kg são 9000 g. Cabem mais 625 g.",
+                      "Confira: 8375 + 725 passa de 9000."
                     ]
                   }
                 }
@@ -216,8 +216,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Comprimento, massa e capacidade: a unidade importa",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Quilos e gramas na mesma conta",
+      "objective": "Pôr as duas medidas na mesma unidade antes de subtrair, achar quanto ainda cabe até um limite completando até ele e conferir o resultado somando.",
       "intent": "explanation",
       "blockKeys": ["video-30-ideia"],
       "workspaceKey": null,
@@ -230,8 +230,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Tirar ou completar",
+      "objective": "Pôr as duas medidas na mesma unidade antes de subtrair, achar quanto ainda cabe até um limite completando até ele e conferir o resultado somando.",
       "intent": "explanation",
       "blockKeys": ["video-30-aplicar"],
       "workspaceKey": null,
@@ -245,7 +245,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Pôr as duas medidas na mesma unidade antes de subtrair, achar quanto ainda cabe até um limite completando até ele e conferir o resultado somando.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

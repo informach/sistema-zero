@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-5-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 05-restos.roteiro.md, Parte 1."
+      "plannedVideo": "Título: O resto é menor que o grupo\n\nFala integral e direção visual no roteiro 05-restos.roteiro.md, Parte 1."
     },
     {
       "key": "video-5-ideia-1",
-      "plannedVideo": "Título: O que o resto conta\n\nFala integral e direção visual no roteiro 05-restos.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-5-ideia-2",
-      "plannedVideo": "Título: Critérios que economizam contas\n\nFala integral e direção visual no roteiro 05-restos.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-5-ideia-3",
-      "plannedVideo": "Título: Restos que se somam e se multiplicam\n\nFala integral e direção visual no roteiro 05-restos.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-5-ideia-4",
-      "plannedVideo": "Título: Problemas que só o resto resolve\n\nFala integral e direção visual no roteiro 05-restos.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-5-ideia-5",
-      "plannedVideo": "Título: Restos para provar\n\nFala integral e direção visual no roteiro 05-restos.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Só o resto importa\n\nFala integral e direção visual no roteiro 05-restos.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: 16 = 3 × 5 + 1; 1 é menor que 3.",
+              "rever": "No vídeo: o resto precisa ser menor que o grupo, senão cabe mais um grupo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -129,7 +113,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: 3 × 2 + 1 = 7, cujo resto por 5 é 2.",
+              "rever": "No vídeo: os grupos inteiros continuam grupos inteiros, então só o resto importa.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -205,14 +189,14 @@
     },
     {
       "key": "video-5-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 05-restos.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Olho no raciocínio: o último algarismo\n\nFala integral e direção visual no roteiro 05-restos.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar divisibilidade e o que sobra, conferindo condições e resultado.",
+      "title": "O resto é menor que o grupo",
+      "objective": "Dividir uma quantidade em grupos iguais escrevendo o total como grupos vezes tamanho, mais o resto, conferir que o resto é menor que o grupo e explicar por que, numa conta com o número, só o resto importa.",
       "intent": "explanation",
       "blockKeys": ["video-5-ideia"],
       "workspaceKey": null,
@@ -225,8 +209,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "O que o resto conta",
-      "objective": "Explicar e aplicar divisibilidade e o que sobra, conferindo condições e resultado.",
+      "title": "Só o resto importa",
+      "objective": "Dividir uma quantidade em grupos iguais escrevendo o total como grupos vezes tamanho, mais o resto, conferir que o resto é menor que o grupo e explicar por que, numa conta com o número, só o resto importa.",
       "intent": "explanation",
       "blockKeys": ["video-5-ideia-1"],
       "workspaceKey": null,
@@ -238,65 +222,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Critérios que economizam contas",
-      "objective": "Explicar e aplicar divisibilidade e o que sobra, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-5-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-5-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Restos que se somam e se multiplicam",
-      "objective": "Explicar e aplicar divisibilidade e o que sobra, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-5-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-5-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Problemas que só o resto resolve",
-      "objective": "Explicar e aplicar divisibilidade e o que sobra, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-5-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-5-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Restos para provar",
-      "objective": "Explicar e aplicar divisibilidade e o que sobra, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-5-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-5-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar divisibilidade e o que sobra, conferindo condições e resultado.",
+      "objective": "Dividir uma quantidade em grupos iguais escrevendo o total como grupos vezes tamanho, mais o resto, conferir que o resto é menor que o grupo e explicar por que, numa conta com o número, só o resto importa.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -309,8 +237,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar divisibilidade e o que sobra, conferindo condições e resultado.",
+      "title": "Olho no raciocínio: o último algarismo",
+      "objective": "Dividir uma quantidade em grupos iguais escrevendo o total como grupos vezes tamanho, mais o resto, conferir que o resto é menor que o grupo e explicar por que, numa conta com o número, só o resto importa.",
       "intent": "explanation",
       "blockKeys": ["video-5-conferir"],
       "workspaceKey": null,
@@ -322,5 +250,11 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": [
+    "verificacao",
+    "video-5-ideia-2",
+    "video-5-ideia-3",
+    "video-5-ideia-4",
+    "video-5-ideia-5"
+  ]
 }

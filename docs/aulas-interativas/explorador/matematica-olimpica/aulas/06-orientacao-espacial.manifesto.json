@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-6-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 06-orientacao-espacial.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Passo a passo até o tesouro\n\nFala integral e direção visual no roteiro 06-orientacao-espacial.roteiro.md, Parte 1."
     },
     {
       "key": "video-6-ideia-1",
-      "plannedVideo": "Título: Onde está?\n\nFala integral e direção visual no roteiro 06-orientacao-espacial.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-6-ideia-2",
-      "plannedVideo": "Título: Passos na malha\n\nFala integral e direção visual no roteiro 06-orientacao-espacial.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-6-ideia-3",
-      "plannedVideo": "Título: Giros e voltas\n\nFala integral e direção visual no roteiro 06-orientacao-espacial.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-6-ideia-4",
-      "plannedVideo": "Título: De que lado se vê\n\nFala integral e direção visual no roteiro 06-orientacao-espacial.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-6-ideia-5",
-      "plannedVideo": "Título: Mapas e instruções\n\nFala integral e direção visual no roteiro 06-orientacao-espacial.roteiro.md, Parte 6."
+      "plannedVideo": "Título: A direita de quem está de frente\n\nFala integral e direção visual no roteiro 06-orientacao-espacial.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: 4 passos para a direita e 2 para cima. 4 mais 2 é igual a 6.",
+              "rever": "No vídeo: um passo é ir de um quadradinho para o vizinho.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -80,7 +64,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: a direita da página pode ser diferente da direita de quem está andando.",
+              "rever": "No vídeo: para achar a direita de alguém, imagine você no lugar dele, olhando para onde ele olha.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -106,14 +90,14 @@
     },
     {
       "key": "video-6-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 06-orientacao-espacial.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Olho no engano: a direita de quem?\n\nFala integral e direção visual no roteiro 06-orientacao-espacial.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar localizar, girar e mudar de perspectiva, conferindo condições e resultado.",
+      "title": "Passo a passo até o tesouro",
+      "objective": "Contar os passos de um caminho na malha e reconhecer a direita de quem está de frente para nós.",
       "intent": "explanation",
       "blockKeys": ["video-6-ideia"],
       "workspaceKey": null,
@@ -126,8 +110,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Onde está?",
-      "objective": "Explicar e aplicar localizar, girar e mudar de perspectiva, conferindo condições e resultado.",
+      "title": "A direita de quem está de frente",
+      "objective": "Contar os passos de um caminho na malha e reconhecer a direita de quem está de frente para nós.",
       "intent": "explanation",
       "blockKeys": ["video-6-ideia-1"],
       "workspaceKey": null,
@@ -139,65 +123,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Passos na malha",
-      "objective": "Explicar e aplicar localizar, girar e mudar de perspectiva, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-6-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-6-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Giros e voltas",
-      "objective": "Explicar e aplicar localizar, girar e mudar de perspectiva, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-6-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-6-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "De que lado se vê",
-      "objective": "Explicar e aplicar localizar, girar e mudar de perspectiva, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-6-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-6-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Mapas e instruções",
-      "objective": "Explicar e aplicar localizar, girar e mudar de perspectiva, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-6-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-6-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar localizar, girar e mudar de perspectiva, conferindo condições e resultado.",
+      "objective": "Contar os passos de um caminho na malha e reconhecer a direita de quem está de frente para nós.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -210,8 +138,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar localizar, girar e mudar de perspectiva, conferindo condições e resultado.",
+      "title": "Olho no engano: a direita de quem?",
+      "objective": "Contar os passos de um caminho na malha e reconhecer a direita de quem está de frente para nós.",
       "intent": "explanation",
       "blockKeys": ["video-6-conferir"],
       "workspaceKey": null,
@@ -223,5 +151,11 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": [
+    "verificacao",
+    "video-6-ideia-2",
+    "video-6-ideia-3",
+    "video-6-ideia-4",
+    "video-6-ideia-5"
+  ]
 }

@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-2-ideia",
-      "plannedVideo": "Título: Uma descoberta para observar\n\nFala integral e direção visual no roteiro 02-juntar-retirar.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Chegaram mais patinhos\n\nFala integral e direção visual no roteiro 02-juntar-retirar.roteiro.md, Parte 1."
     },
     {
       "key": "video-2-exemplo",
-      "plannedVideo": "Título: Veja uma possibilidade\n\nFala integral e direção visual no roteiro 02-juntar-retirar.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Saíram dois patinhos\n\nFala integral e direção visual no roteiro 02-juntar-retirar.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: havia quatro pedras e chegaram duas. Agora são seis.",
+              "rever": "No vídeo: quando chega alguém, a turma fica maior. Quando alguém sai, a turma fica menor.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -66,7 +66,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: primeiro mostre o que chegou. Depois conte todas.",
+              "rever": "No vídeo: a gente conta todos, os que já estavam e os que chegaram.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -108,8 +108,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Uma descoberta para observar",
-      "objective": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "title": "Chegaram mais patinhos",
+      "objective": "Mostrar o que chegou e o que saiu antes de contar quantos ficaram.",
       "intent": "explanation",
       "blockKeys": ["video-2-ideia"],
       "workspaceKey": null,
@@ -122,8 +122,8 @@
     },
     {
       "key": "exemplo",
-      "title": "Veja uma possibilidade",
-      "objective": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "title": "Saíram dois patinhos",
+      "objective": "Mostrar o que chegou e o que saiu antes de contar quantos ficaram.",
       "intent": "explanation",
       "blockKeys": ["video-2-exemplo"],
       "workspaceKey": null,
@@ -137,7 +137,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "objective": "Mostrar o que chegou e o que saiu antes de contar quantos ficaram.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

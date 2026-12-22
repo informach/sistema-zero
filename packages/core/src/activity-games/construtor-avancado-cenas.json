@@ -87,9 +87,9 @@
         "kind": "compare",
         "lines": [
           "Vou testar um valor no primeiro quadro.",
-          "Agora a barra mostra o valor escolhido. Vou completar o outro lado.",
-          "Com os dois números dá para comparar. Posso trocar o primeiro.",
-          "A barra e a conta mudaram. Agora teste seus próprios cálculos."
+          "A barra mostra o valor escolhido. Vou trocar por outro.",
+          "E pelo terceiro. A barra acompanha a escolha.",
+          "O outro quadro continua vazio. Agora teste seus próprios cálculos."
         ],
         "speech": [
           "Antes. 4 × R$ 5",
@@ -105,7 +105,7 @@
         "goal": "Monte os dois totais para verificar a troca.",
         "init": [-1, -1],
         "bounds": [[-1, 2], [-1, 2]],
-        "example": [["set", 0, 0], ["set", 1, 1], ["set", 0, 2]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "visual": {
           "rows": [
             ["Antes", "wallet", "4 × R$ 5", [25, 20, 15]],
@@ -154,7 +154,7 @@
         "ids": [2, 1, 0],
         "lines": [
           "Leia o bilhete. Enviou R$ 25 da conta.",
-          "Escolhi esta ficha. Pix. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ]
@@ -168,11 +168,11 @@
           "Registro B. O novo CDB obrigou o Copom a subir a meta."
         ],
         "q": "O Copom manteve a meta da Selic. O banco alterou o CDB. Que registro pode estar certo?",
-        "h": "Quem define a oferta não decide a meta nacional.",
+        "h": "Separe o que o banco decide do que o Copom decide. Depois leia os registros.",
         "goal": "Abra as duas pistas e escolha a que atende ao pedido.",
         "init": [0, -1],
         "bounds": [[0, 3], [-1, 1]],
-        "example": [["see", 1], ["see", 2], ["set", 1, 0]],
+        "example": [["see", 1], ["see", 2]],
         "visual": {
           "items": [
             ["bank", "Registro A", "CDB de 90% para 95% do CDI. Meta sem mudança."],
@@ -183,10 +183,10 @@
       {
         "kind": "review",
         "lines": [
-          "Vamos montar um relatório com duas frases.",
-          "O primeiro toque incluiu uma frase.",
-          "Já há duas. Ainda podemos trocar uma delas.",
-          "Toquei de novo e retirei uma frase. Agora escolha as que fazem sentido."
+          "Vamos montar um relatório com frases do caso.",
+          "O primeiro toque incluiu uma frase. Outro toque retira.",
+          "A frase saiu. Agora vou incluir outra.",
+          "Na sua vez, escolha as frases que fazem sentido."
         ],
         "speech": [
           "O banco oferece o CDB.",
@@ -194,11 +194,11 @@
           "O banco pode mudar a meta nacional."
         ],
         "q": "Um banco anuncia um CDB e diz que escolhe a meta da Selic. Revise o anúncio.",
-        "h": "Descubra quem faz a oferta e quem decide a meta nacional.",
+        "h": "Leia cada frase e confira quem tem cada papel no caso.",
         "goal": "Marque as duas frases que combinam com o caso. Depois, teste uma mudança.",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "visual": {
           "img": "phone",
           "items": [
@@ -249,7 +249,7 @@
         "ids": [1, 2, 0],
         "lines": [
           "Leia o bilhete. O lápis acabou antes da prova.",
-          "Escolhi esta ficha. Essencial. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ]
@@ -258,9 +258,8 @@
         "kind": "pair",
         "lines": [
           "Veja os dois cartões e a primeira linha.",
-          "Marquei uma opção na primeira linha.",
-          "Na outra linha também posso testar uma opção.",
-          "Troquei a primeira escolha. Cada linha tem seu próprio pedido."
+          "Marquei uma opção na primeira linha. Posso trocar.",
+          "Troquei a escolha. Cada linha tem seu próprio pedido: decida as duas."
         ],
         "speech": [
           "Avulsos. R$ 10 por lápis",
@@ -269,11 +268,11 @@
           "Pedido de 4 lápis"
         ],
         "q": "Um lápis custa R$ 10. Há um pacote fechado de quatro por R$ 34. Gaste o mínimo em cada pedido.",
-        "h": "Três avulsos custam R$ 30. Refaça a conta para quatro.",
+        "h": "Calcule os avulsos para cada pedido. Depois compare com o pacote.",
         "goal": "Compare os cartões. Para cada linha, escolha a opção que atende ao pedido.",
         "init": [-1, -1],
         "bounds": [[-1, 1], [-1, 1]],
-        "example": [["set", 0, 1], ["set", 1, 1], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1]],
         "visual": {
           "cards": [["pencil", "Avulsos", "R$ 10 por lápis"], ["tag", "Pacote", "4 por R$ 34"]],
           "rows": ["Pedido de 3 lápis", "Pedido de 4 lápis"]
@@ -283,9 +282,9 @@
         "kind": "compare",
         "lines": [
           "Vou testar um valor no primeiro quadro.",
-          "Agora a barra mostra o valor escolhido. Vou completar o outro lado.",
-          "Com os dois números dá para comparar. Posso trocar o primeiro.",
-          "A barra e a conta mudaram. Agora teste seus próprios cálculos."
+          "A barra mostra o valor escolhido. Vou trocar por outro.",
+          "E pelo terceiro. A barra acompanha a escolha.",
+          "O outro quadro continua vazio. Agora teste seus próprios cálculos."
         ],
         "speech": [
           "Sem brinde. 1 estojo",
@@ -300,7 +299,7 @@
         "goal": "Reconstrua os dois preços da vitrine.",
         "init": [-1, -1],
         "bounds": [[-1, 2], [-1, 2]],
-        "example": [["set", 0, 0], ["set", 1, 1], ["set", 0, 2]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "visual": {
           "rows": [
             ["Sem brinde", "pencil", "1 estojo", [24, 30, 6]],
@@ -336,7 +335,7 @@
         "goal": "Teste se dá para pagar tudo. Deixe a conta de amanhã no cálculo.",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "visual": {
           "arr": [[100, "Carteira", "wallet"], [-50, "Conta", "paper"], [-55, "Compra", "basket"]]
         }
@@ -349,11 +348,11 @@
           "Conta reservada. Menos R$ 60."
         ],
         "q": "O tênis custa R$ 70. Antes de comprar, descubra quanto está livre.",
-        "h": "Inclua o que está na carteira e desconte a reserva. O presente ainda não chegou.",
+        "h": "Pense no que já está com você hoje e no que já tem destino.",
         "goal": "Monte o saldo de hoje. A conta de amanhã já está reservada.",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "visual": {
           "arr": [
             [120, "Carteira", "wallet"],
@@ -366,9 +365,9 @@
         "kind": "compare",
         "lines": [
           "Vou testar um valor no primeiro quadro.",
-          "Agora a barra mostra o valor escolhido. Vou completar o outro lado.",
-          "Com os dois números dá para comparar. Posso trocar o primeiro.",
-          "A barra e a conta mudaram. Agora teste seus próprios cálculos."
+          "A barra mostra o valor escolhido. Vou trocar por outro.",
+          "E pelo terceiro. A barra acompanha a escolha.",
+          "O outro quadro continua vazio. Agora teste seus próprios cálculos."
         ],
         "speech": [
           "Disponível. R$ 120 − R$ 60",
@@ -385,7 +384,7 @@
         "goal": "Calcule o dinheiro livre. Complete a diferença para o tênis.",
         "init": [-1, -1],
         "bounds": [[-1, 2], [-1, 2]],
-        "example": [["set", 0, 0], ["set", 1, 1], ["set", 0, 2]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "visual": {
           "rows": [
             ["Disponível", "wallet", "R$ 120 − R$ 60", [60, 120, 80]],
@@ -533,7 +532,7 @@
         ],
         "q": "Separe metade de cada coleção. Qual metade tem mais peças?",
         "h": "Cada quarto de 80 tem 20. Cada quarto de 160 tem 40.",
-        "goal": "Use dois quartos de cada caixa. Compare os números obtidos.",
+        "goal": "Cada toque marca um quarto da caixa. Compare os números obtidos.",
         "init": [0, 0],
         "bounds": [[0, 4], [0, 4]],
         "example": [["inc", 0, 1], ["inc", 1, 1], ["inc", 0, -1]],
@@ -565,7 +564,7 @@
           "Caixa de 240. 4."
         ],
         "q": "Separe metade de 120 e um quarto de 240. As quantidades coincidem?",
-        "h": "Metade são dois quartos. O tamanho de um quarto depende do total.",
+        "h": "Quantos quartos formam a metade? O tamanho de um quarto depende do total.",
         "goal": "Cada toque marca um quarto da caixa.",
         "init": [0, 0],
         "bounds": [[0, 4], [0, 4]],
@@ -581,9 +580,9 @@
         "kind": "compare",
         "lines": [
           "Vou testar um valor no primeiro quadro.",
-          "Agora a barra mostra o valor escolhido. Vou completar o outro lado.",
-          "Com os dois números dá para comparar. Posso trocar o primeiro.",
-          "A barra e a conta mudaram. Agora teste seus próprios cálculos."
+          "A barra mostra o valor escolhido. Vou trocar por outro.",
+          "E pelo terceiro. A barra acompanha a escolha.",
+          "O outro quadro continua vazio. Agora teste seus próprios cálculos."
         ],
         "speech": [
           "Caixa menor. 120 ÷ 2",
@@ -598,7 +597,7 @@
         "goal": "Divida as duas coleções ao meio. Compare as partes.",
         "init": [-1, -1],
         "bounds": [[-1, 2], [-1, 2]],
-        "example": [["set", 0, 0], ["set", 1, 1], ["set", 0, 2]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "visual": {
           "rows": [
             ["Caixa menor", "cake", "120 ÷ 2", [60, 30, 120]],
@@ -633,32 +632,30 @@
         "goal": "Aplique o aumento. Escolha a base para o desconto.",
         "init": [0, -1],
         "bounds": [[0, 1], [-1, 1]],
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 1, 1]],
+        "example": [["set", 0, 1]],
         "visual": { "a": 200, "b": 220, "inc": 20, "discount": 22 }
       },
       {
         "kind": "discount",
         "lines": [
           "Primeiro, o desconto.",
-          "O preço caiu. Vou testar o aumento sobre o preço antigo.",
-          "E se eu usar o preço que está na etiqueta agora?",
-          "A base muda o aumento em reais. Confira os dois resultados."
+          "O preço caiu. Agora escolha sobre qual preço calcular o aumento."
         ],
         "q": "R$ 200 com desconto de 10%. Depois a loja aumenta 10%. O preço volta ao início?",
         "h": "O aumento usa o preço que já recebeu o desconto.",
         "goal": "Aplique o desconto. Escolha a base do aumento e observe o total.",
         "init": [0, -1],
         "bounds": [[0, 1], [-1, 1]],
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 1, 1]],
+        "example": [["set", 0, 1]],
         "visual": { "a": 200, "b": 180, "inc": 20, "reverse": true }
       },
       {
         "kind": "compare",
         "lines": [
           "Vou testar um valor no primeiro quadro.",
-          "Agora a barra mostra o valor escolhido. Vou completar o outro lado.",
-          "Com os dois números dá para comparar. Posso trocar o primeiro.",
-          "A barra e a conta mudaram. Agora teste seus próprios cálculos."
+          "A barra mostra o valor escolhido. Vou trocar por outro.",
+          "E pelo terceiro. A barra acompanha a escolha.",
+          "O outro quadro continua vazio. Agora teste seus próprios cálculos."
         ],
         "speech": [
           "Primeiro. 10% de R$ 200",
@@ -673,7 +670,7 @@
         "goal": "Descubra o aumento e o desconto em reais, nessa ordem.",
         "init": [-1, -1],
         "bounds": [[-1, 2], [-1, 2]],
-        "example": [["set", 0, 0], ["set", 1, 1], ["set", 0, 2]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "visual": {
           "rows": [
             ["Primeiro", "tag", "10% de R$ 200", [20, 10, 22]],
@@ -698,7 +695,7 @@
       "Capital e juros",
       "Capital é o dinheiro do início. Juros são o valor que se ganha ou se paga pelo uso do dinheiro.",
       "Nos juros simples, a taxa de cada rodada é aplicada sobre o capital inicial.",
-      "O ganho de cada período continua igual. Some mais um ao saldo de R$ 120."
+      "Compare os dois ganhos que você montou. O que entra na rodada seguinte?"
     ],
     "rounds": [
       {
@@ -743,9 +740,9 @@
         "kind": "compare",
         "lines": [
           "Vou testar um valor no primeiro quadro.",
-          "Agora a barra mostra o valor escolhido. Vou completar o outro lado.",
-          "Com os dois números dá para comparar. Posso trocar o primeiro.",
-          "A barra e a conta mudaram. Agora teste seus próprios cálculos."
+          "A barra mostra o valor escolhido. Vou trocar por outro.",
+          "E pelo terceiro. A barra acompanha a escolha.",
+          "O outro quadro continua vazio. Agora teste seus próprios cálculos."
         ],
         "speech": [
           "Primeiro ganho. R$ 110 − R$ 100",
@@ -759,7 +756,7 @@
         "goal": "Reconstitua os dois ganhos. Veja se são iguais.",
         "init": [-1, -1],
         "bounds": [[-1, 2], [-1, 2]],
-        "example": [["set", 0, 0], ["set", 1, 1], ["set", 0, 2]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "visual": {
           "rows": [
             ["Primeiro ganho", "coin", "R$ 110 − R$ 100", [20, 10, 11]],
@@ -784,7 +781,7 @@
       "Juros compostos",
       "Quando os juros ficam na conta, eles também podem render na próxima rodada.",
       "Com R$ 50 no início e R$ 5 de ganho, a nova base é R$ 55 se tudo ficar na conta.",
-      "Se o primeiro ganho sair, quanto do dinheiro inicial permanece?"
+      "Se o primeiro ganho sair da conta, que saldo fica para render?"
     ],
     "rounds": [
       {
@@ -829,9 +826,9 @@
         "kind": "compare",
         "lines": [
           "Vou testar um valor no primeiro quadro.",
-          "Agora a barra mostra o valor escolhido. Vou completar o outro lado.",
-          "Com os dois números dá para comparar. Posso trocar o primeiro.",
-          "A barra e a conta mudaram. Agora teste seus próprios cálculos."
+          "A barra mostra o valor escolhido. Vou trocar por outro.",
+          "E pelo terceiro. A barra acompanha a escolha.",
+          "O outro quadro continua vazio. Agora teste seus próprios cálculos."
         ],
         "speech": [
           "Primeiro ganho. R$ 110 − R$ 100",
@@ -845,7 +842,7 @@
         "goal": "Ache os dois ganhos e compare os valores.",
         "init": [-1, -1],
         "bounds": [[-1, 2], [-1, 2]],
-        "example": [["set", 0, 0], ["set", 1, 1], ["set", 0, 2]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "visual": {
           "rows": [
             ["Primeiro ganho", "coin", "R$ 110 − R$ 100", [11, 21, 10]],
@@ -870,7 +867,7 @@
       "Parcela",
       "É cada pagamento de uma compra dividida. Uma parte pode pagar juros e outra reduzir a dívida. Essa redução é a amortização.",
       "Uma entrada é paga uma vez, antes das parcelas.",
-      "Reserve a conta e olhe o dinheiro que fica livre para todos os pagamentos."
+      "Compare o dinheiro livre com o que a bike vai exigir, à vista ou em parcelas."
     ],
     "rounds": [
       {
@@ -886,7 +883,7 @@
         "goal": "Teste a compra à vista com a conta reservada. Não inclua a parcela.",
         "init": [0, 0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1], [0, 1]],
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "visual": {
           "arr": [
             [90, "Saldo", "wallet"],
@@ -905,11 +902,11 @@
           "Conta. Menos R$ 50."
         ],
         "q": "A bike custa R$ 75 ou três parcelas de R$ 30. A primeira vence hoje.",
-        "h": "Use o saldo, reserve a conta e tire uma parcela. As outras duas ainda vão vencer.",
+        "h": "Escolha uma só forma de pagar a bike. Depois confira o que vence hoje.",
         "goal": "Teste pagar em parcelas. Proteja também o dinheiro da conta.",
         "init": [0, 0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1], [0, 1]],
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "visual": {
           "arr": [
             [90, "Saldo", "wallet"],
@@ -923,9 +920,9 @@
         "kind": "compare",
         "lines": [
           "Vou testar um valor no primeiro quadro.",
-          "Agora a barra mostra o valor escolhido. Vou completar o outro lado.",
-          "Com os dois números dá para comparar. Posso trocar o primeiro.",
-          "A barra e a conta mudaram. Agora teste seus próprios cálculos."
+          "A barra mostra o valor escolhido. Vou trocar por outro.",
+          "E pelo terceiro. A barra acompanha a escolha.",
+          "O outro quadro continua vazio. Agora teste seus próprios cálculos."
         ],
         "speech": [
           "Livre hoje. R$ 90 − R$ 50",
@@ -937,11 +934,11 @@
           "R$ 75"
         ],
         "q": "Há R$ 90 e uma conta de R$ 50 amanhã. A bike custa R$ 75 ou 3 vezes de R$ 30.",
-        "h": "O valor que fica após a conta é menor que o preço à vista.",
+        "h": "Primeiro tire a conta do saldo. Depois some as parcelas.",
         "goal": "Compare o valor livre e o total das parcelas.",
         "init": [-1, -1],
         "bounds": [[-1, 2], [-1, 2]],
-        "example": [["set", 0, 0], ["set", 1, 1], ["set", 0, 2]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "visual": {
           "rows": [
             ["Livre hoje", "wallet", "R$ 90 − R$ 50", [40, 90, 50]],
@@ -976,7 +973,13 @@
         "goal": "Coloque o máximo de livros sem passar do saldo. Compare as duas cestas.",
         "init": [0],
         "bounds": [[0, 15]],
-        "example": [["inc", 0, 1], ["inc", 0, 1], ["inc", 0, -1]],
+        "example": [["inc", 0, 1], ["inc", 0, -1], ["inc", 0, 1]],
+        "lines": [
+          "Acrescente um livro.",
+          "Retire o livro e veja o total voltar.",
+          "Acrescente um livro de novo.",
+          "Confira quanto ainda pode gastar."
+        ],
         "visual": { "a": 10, "b": 5, "prior": 10, "price": 2, "old": 5 }
       },
       {
@@ -993,9 +996,9 @@
         "kind": "compare",
         "lines": [
           "Vou testar um valor no primeiro quadro.",
-          "Agora a barra mostra o valor escolhido. Vou completar o outro lado.",
-          "Com os dois números dá para comparar. Posso trocar o primeiro.",
-          "A barra e a conta mudaram. Agora teste seus próprios cálculos."
+          "A barra mostra o valor escolhido. Vou trocar por outro.",
+          "E pelo terceiro. A barra acompanha a escolha.",
+          "O outro quadro continua vazio. Agora teste seus próprios cálculos."
         ],
         "speech": [
           "Antes. 10 fichas ÷ 5",
@@ -1010,7 +1013,7 @@
         "goal": "Descubra quantas fichas custava cada suco e quanto custa agora.",
         "init": [-1, -1],
         "bounds": [[-1, 2], [-1, 2]],
-        "example": [["set", 0, 0], ["set", 1, 1], ["set", 0, 2]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "visual": {
           "rows": [
             ["Antes", "juice", "10 fichas ÷ 5", [2, 5, 1]],
@@ -1035,7 +1038,7 @@
       "Selic",
       "É a taxa básica de juros do Brasil. O Copom, um grupo do Banco Central, decide a meta da Selic.",
       "Os juros influenciam o crédito. Para acompanhar os preços, podemos olhar o IPCA.",
-      "Empréstimos podem ter custos diferentes mesmo com a mesma taxa de referência."
+      "A meta caiu. Isso já diz quanto custa cada empréstimo?"
     ],
     "rounds": [
       {
@@ -1059,7 +1062,7 @@
         "ids": [0, 1, 2],
         "lines": [
           "Leia o bilhete. Mudou o custo da cesta de famílias.",
-          "Escolhi esta ficha. IPCA. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ]
@@ -1073,11 +1076,11 @@
           "Registro B. Agora todo banco empresta a 10% ao ano."
         ],
         "q": "Uma taxa caiu de 12% para 10% ao ano. Qual manchete respeita o que sabemos?",
-        "h": "A meta influencia os juros. Cada oferta tem custos próprios.",
+        "h": "Separe a meta das ofertas de cada banco. Depois leia as manchetes.",
         "goal": "Abra as duas pistas e escolha a que atende ao pedido.",
         "init": [0, -1],
         "bounds": [[0, 3], [-1, 1]],
-        "example": [["see", 1], ["see", 2], ["set", 1, 0]],
+        "example": [["see", 1], ["see", 2]],
         "visual": {
           "items": [
             ["bank", "Registro A", "A meta caiu 2 pontos percentuais."],
@@ -1088,10 +1091,10 @@
       {
         "kind": "review",
         "lines": [
-          "Vamos montar um relatório com duas frases.",
-          "O primeiro toque incluiu uma frase.",
-          "Já há duas. Ainda podemos trocar uma delas.",
-          "Toquei de novo e retirei uma frase. Agora escolha as que fazem sentido."
+          "Vamos montar um relatório com frases do caso.",
+          "O primeiro toque incluiu uma frase. Outro toque retira.",
+          "A frase saiu. Agora vou incluir outra.",
+          "Na sua vez, escolha as frases que fazem sentido."
         ],
         "speech": [
           "A Selic serve de referência.",
@@ -1099,11 +1102,11 @@
           "Os dois números precisam ser iguais."
         ],
         "q": "Na simulação, a meta da Selic é 10% ao ano. Um empréstimo cobra 16% ao ano.",
-        "h": "Uma referência influencia a oferta sem determinar todos os custos.",
+        "h": "Leia cada frase. Ela ajuda a explicar por que os dois números são diferentes?",
         "goal": "Marque as duas frases que combinam com o caso. Depois, teste uma mudança.",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "visual": {
           "img": "bank",
           "items": [
@@ -1201,7 +1204,7 @@
           "Preço por pão. 5."
         ],
         "q": "Antes eram 10 pães a R$ 2. Faça R$ 30 com menos pães e preço de até R$ 5.",
-        "h": "Multiplique quantidade pelo preço. Tente dividir 30 em grupos de 5.",
+        "h": "Multiplique quantidade pelo preço. Teste preços até chegar a R$ 30 com menos pães.",
         "goal": "Encontre uma combinação e compare com os R$ 20 de antes.",
         "init": [0, 0],
         "bounds": [[0, 10], [0, 5]],
@@ -1217,9 +1220,9 @@
         "kind": "compare",
         "lines": [
           "Vou testar um valor no primeiro quadro.",
-          "Agora a barra mostra o valor escolhido. Vou completar o outro lado.",
-          "Com os dois números dá para comparar. Posso trocar o primeiro.",
-          "A barra e a conta mudaram. Agora teste seus próprios cálculos."
+          "A barra mostra o valor escolhido. Vou trocar por outro.",
+          "E pelo terceiro. A barra acompanha a escolha.",
+          "O outro quadro continua vazio. Agora teste seus próprios cálculos."
         ],
         "speech": [
           "Antes. 10 × R$ 2",
@@ -1235,7 +1238,7 @@
         "goal": "Reconstrua o dinheiro das vendas de cada dia.",
         "init": [-1, -1],
         "bounds": [[-1, 2], [-1, 2]],
-        "example": [["set", 0, 0], ["set", 1, 1], ["set", 0, 2]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "visual": {
           "rows": [
             ["Antes", "shop", "10 × R$ 2", [10, 12, 20]],
@@ -1256,7 +1259,7 @@
       "Prazo e liquidez",
       "O prazo indica quando você pretende usar o dinheiro. A liquidez mostra a facilidade de transformá-lo em dinheiro disponível.",
       "Se o passeio é amanhã, um resgate só na próxima semana chega tarde.",
-      "As duas pessoas precisam do dinheiro antes do fim do bloqueio."
+      "Compare o novo prazo de Bia com o fim do bloqueio."
     ],
     "rounds": [
       {
@@ -1276,7 +1279,7 @@
         "ids": [1, 2, 0],
         "lines": [
           "Leia o bilhete. Resgate só na sexta.",
-          "Escolhi esta ficha. Acesso. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ]
@@ -1285,9 +1288,8 @@
         "kind": "pair",
         "lines": [
           "Veja os dois cartões e a primeira linha.",
-          "Marquei uma opção na primeira linha.",
-          "Na outra linha também posso testar uma opção.",
-          "Troquei a primeira escolha. Cada linha tem seu próprio pedido."
+          "Marquei uma opção na primeira linha. Posso trocar.",
+          "Troquei a escolha. Cada linha tem seu próprio pedido: decida as duas."
         ],
         "speech": [
           "Plano Sol. Dia 3 · R$ 41",
@@ -1300,7 +1302,7 @@
         "goal": "Compare os cartões. Para cada linha, escolha a opção que atende ao pedido.",
         "init": [-1, -1],
         "bounds": [[-1, 1], [-1, 1]],
-        "example": [["set", 0, 1], ["set", 1, 1], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1]],
         "visual": {
           "cards": [
             ["clock", "Plano Sol", "Dia 3 · R$ 41"],
@@ -1312,10 +1314,10 @@
       {
         "kind": "review",
         "lines": [
-          "Vamos montar um relatório com duas frases.",
-          "O primeiro toque incluiu uma frase.",
-          "Já há duas. Ainda podemos trocar uma delas.",
-          "Toquei de novo e retirei uma frase. Agora escolha as que fazem sentido."
+          "Vamos montar um relatório com frases do caso.",
+          "O primeiro toque incluiu uma frase. Outro toque retira.",
+          "A frase saiu. Agora vou incluir outra.",
+          "Na sua vez, escolha as frases que fazem sentido."
         ],
         "speech": [
           "O plano não atende Lia.",
@@ -1327,7 +1329,7 @@
         "goal": "Marque as duas frases que combinam com o caso. Depois, teste uma mudança.",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "visual": {
           "img": "jar",
           "items": [
@@ -1374,7 +1376,7 @@
         "ids": [2, 0, 1],
         "lines": [
           "Leia o bilhete. O emissor não pagou.",
-          "Escolhi esta ficha. Crédito. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ]
@@ -1392,7 +1394,7 @@
         "goal": "Abra as duas pistas e escolha a que atende ao pedido.",
         "init": [0, -1],
         "bounds": [[0, 3], [-1, 1]],
-        "example": [["see", 1], ["see", 2], ["set", 1, 0]],
+        "example": [["see", 1], ["see", 2]],
         "visual": {
           "items": [
             ["paper", "Registro A", "Qual foi a oferta de mercado no dia da venda."],
@@ -1403,10 +1405,10 @@
       {
         "kind": "review",
         "lines": [
-          "Vamos montar um relatório com duas frases.",
-          "O primeiro toque incluiu uma frase.",
-          "Já há duas. Ainda podemos trocar uma delas.",
-          "Toquei de novo e retirei uma frase. Agora escolha as que fazem sentido."
+          "Vamos montar um relatório com frases do caso.",
+          "O primeiro toque incluiu uma frase. Outro toque retira.",
+          "A frase saiu. Agora vou incluir outra.",
+          "Na sua vez, escolha as frases que fazem sentido."
         ],
         "speech": [
           "A proteção sempre cobre a queda.",
@@ -1418,7 +1420,7 @@
         "goal": "Marque as duas frases que combinam com o caso. Depois, teste uma mudança.",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "visual": {
           "img": "clock",
           "items": [
@@ -1465,7 +1467,7 @@
         "ids": [0, 2, 1],
         "lines": [
           "Leia o bilhete. Taxa de 8% ao ano.",
-          "Escolhi esta ficha. Prefixado. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ]
@@ -1474,9 +1476,8 @@
         "kind": "pair",
         "lines": [
           "Veja os dois cartões e a primeira linha.",
-          "Marquei uma opção na primeira linha.",
-          "Na outra linha também posso testar uma opção.",
-          "Troquei a primeira escolha. Cada linha tem seu próprio pedido."
+          "Marquei uma opção na primeira linha. Posso trocar.",
+          "Troquei a escolha. Cada linha tem seu próprio pedido: decida as duas."
         ],
         "speech": [
           "Oferta Sol. Venda por R$ 96",
@@ -1489,7 +1490,7 @@
         "goal": "Compare os cartões. Para cada linha, escolha a opção que atende ao pedido.",
         "init": [-1, -1],
         "bounds": [[-1, 1], [-1, 1]],
-        "example": [["set", 0, 1], ["set", 1, 1], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1]],
         "visual": {
           "cards": [
             ["paper", "Oferta Sol", "Venda por R$ 96"],
@@ -1502,9 +1503,9 @@
         "kind": "compare",
         "lines": [
           "Vou testar um valor no primeiro quadro.",
-          "Agora a barra mostra o valor escolhido. Vou completar o outro lado.",
-          "Com os dois números dá para comparar. Posso trocar o primeiro.",
-          "A barra e a conta mudaram. Agora teste seus próprios cálculos."
+          "A barra mostra o valor escolhido. Vou trocar por outro.",
+          "E pelo terceiro. A barra acompanha a escolha.",
+          "O outro quadro continua vazio. Agora teste seus próprios cálculos."
         ],
         "speech": [
           "Venda hoje. Oferta atual",
@@ -1518,7 +1519,7 @@
         "goal": "Separe o preço de venda do valor contratado.",
         "init": [-1, -1],
         "bounds": [[-1, 2], [-1, 2]],
-        "example": [["set", 0, 0], ["set", 1, 1], ["set", 0, 2]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "visual": {
           "rows": [
             ["Venda hoje", "tag", "Oferta atual", [100, 96, 110]],
@@ -1567,7 +1568,7 @@
         "ids": [1, 0, 2],
         "lines": [
           "Leia o bilhete. De janeiro a junho.",
-          "Escolhi esta ficha. Período. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ]
@@ -1585,7 +1586,7 @@
         "goal": "Abra as duas pistas e escolha a que atende ao pedido.",
         "init": [0, -1],
         "bounds": [[0, 3], [-1, 1]],
-        "example": [["see", 1], ["see", 2], ["set", 1, 0]],
+        "example": [["see", 1], ["see", 2]],
         "visual": {
           "items": [
             ["bank", "Registro A", "R$ 6 em maio sobre R$ 100."],
@@ -1596,10 +1597,10 @@
       {
         "kind": "review",
         "lines": [
-          "Vamos montar um relatório com duas frases.",
-          "O primeiro toque incluiu uma frase.",
-          "Já há duas. Ainda podemos trocar uma delas.",
-          "Toquei de novo e retirei uma frase. Agora escolha as que fazem sentido."
+          "Vamos montar um relatório com frases do caso.",
+          "O primeiro toque incluiu uma frase. Outro toque retira.",
+          "A frase saiu. Agora vou incluir outra.",
+          "Na sua vez, escolha as frases que fazem sentido."
         ],
         "speech": [
           "O maior número sempre vence.",
@@ -1607,11 +1608,11 @@
           "Precisamos de dados do mesmo intervalo."
         ],
         "q": "Um anúncio mostra o ganho de um mês. Outro mostra o de um ano.",
-        "h": "Compare o mesmo período e o mesmo valor inicial.",
+        "h": "Leia cada frase. Ela ajuda a comparar os dois anúncios de forma justa?",
         "goal": "Marque as duas frases que combinam com o caso. Depois, teste uma mudança.",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "visual": {
           "img": "dial",
           "items": [
@@ -1638,7 +1639,7 @@
       "Regra da poupança",
       "Nos depósitos novos de poupança, a regra inclui a Taxa Referencial, ou TR, e uma parcela adicional ligada à meta da Selic.",
       "Confira a data do depósito e a regra válida para ele.",
-      "Uma regra pode valer só para depósitos feitos a partir de determinada data."
+      "Pense em depósitos feitos em anos diferentes. Eles seguem sempre a mesma regra?"
     ],
     "rounds": [
       {
@@ -1662,7 +1663,7 @@
         "ids": [0, 1, 2],
         "lines": [
           "Leia o bilhete. Lia tirou R$ 8 para usar.",
-          "Escolhi esta ficha. Saque. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ]
@@ -1671,9 +1672,8 @@
         "kind": "pair",
         "lines": [
           "Veja os dois cartões e a primeira linha.",
-          "Marquei uma opção na primeira linha.",
-          "Na outra linha também posso testar uma opção.",
-          "Troquei a primeira escolha. Cada linha tem seu próprio pedido."
+          "Marquei uma opção na primeira linha. Posso trocar.",
+          "Troquei a escolha. Cada linha tem seu próprio pedido: decida as duas."
         ],
         "speech": [
           "Faixa A. Até 8,5% ao ano",
@@ -1682,11 +1682,11 @@
           "Meta de 8,5%"
         ],
         "q": "Nesta simulação de poupança nova, a regra muda acima de 8,5% de meta Selic.",
-        "h": "A palavra “até” inclui o próprio limite.",
+        "h": "Leia com atenção as palavras “até” e “acima de”. Onde fica exatamente 8,5%?",
         "goal": "Compare os cartões. Para cada linha, escolha a opção que atende ao pedido.",
         "init": [-1, -1],
         "bounds": [[-1, 1], [-1, 1]],
-        "example": [["set", 0, 1], ["set", 1, 1], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1]],
         "visual": {
           "cards": [["dial", "Faixa A", "Até 8,5% ao ano"], ["bank", "Faixa B", "Acima de 8,5%"]],
           "rows": ["Meta de 9%", "Meta de 8,5%"]
@@ -1695,10 +1695,10 @@
       {
         "kind": "review",
         "lines": [
-          "Vamos montar um relatório com duas frases.",
-          "O primeiro toque incluiu uma frase.",
-          "Já há duas. Ainda podemos trocar uma delas.",
-          "Toquei de novo e retirei uma frase. Agora escolha as que fazem sentido."
+          "Vamos montar um relatório com frases do caso.",
+          "O primeiro toque incluiu uma frase. Outro toque retira.",
+          "A frase saiu. Agora vou incluir outra.",
+          "Na sua vez, escolha as frases que fazem sentido."
         ],
         "speech": [
           "A meta pode mudar de faixa.",
@@ -1710,7 +1710,7 @@
         "goal": "Marque as duas frases que combinam com o caso. Depois, teste uma mudança.",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "visual": {
           "img": "pig",
           "items": [
@@ -1737,7 +1737,7 @@
       "Título público",
       "Quem compra um título do Tesouro empresta dinheiro ao governo federal. O título diz como e quando o dinheiro será pago.",
       "Alguns títulos fazem pagamentos mensais a partir de uma data combinada.",
-      "Procure a data de uso e descubra quando cada título libera o dinheiro."
+      "Pense no que muda de um título para outro."
     ],
     "rounds": [
       {
@@ -1761,7 +1761,7 @@
         "ids": [2, 1, 0],
         "lines": [
           "Leia o bilhete. Quer preservar o poder de compra até o fim.",
-          "Escolhi esta ficha. IPCA+. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ]
@@ -1775,11 +1775,11 @@
           "Registro B. Regras de resgate de cada título."
         ],
         "q": "Um cartaz promete a todo título os horários do Tesouro Reserva. Qual fonte ajuda a corrigir?",
-        "h": "Mesmo emissor não significa mesmo acesso.",
+        "h": "Abra as duas pistas. Qual delas traz dados que mudam de um título para outro?",
         "goal": "Abra as duas pistas e escolha a que atende ao pedido.",
         "init": [0, -1],
         "bounds": [[0, 3], [-1, 1]],
-        "example": [["see", 1], ["see", 2], ["set", 1, 0]],
+        "example": [["see", 1], ["see", 2]],
         "visual": {
           "items": [
             ["clock", "Registro A", "O símbolo do Tesouro na capa."],
@@ -1790,10 +1790,10 @@
       {
         "kind": "review",
         "lines": [
-          "Vamos montar um relatório com duas frases.",
-          "O primeiro toque incluiu uma frase.",
-          "Já há duas. Ainda podemos trocar uma delas.",
-          "Toquei de novo e retirei uma frase. Agora escolha as que fazem sentido."
+          "Vamos montar um relatório com frases do caso.",
+          "O primeiro toque incluiu uma frase. Outro toque retira.",
+          "A frase saiu. Agora vou incluir outra.",
+          "Na sua vez, escolha as frases que fazem sentido."
         ],
         "speech": [
           "O acesso depende do produto.",
@@ -1801,11 +1801,11 @@
           "Ser do Tesouro torna os horários iguais."
         ],
         "q": "Um cartaz promete o mesmo acesso do Tesouro Reserva a todo título público.",
-        "h": "Leia a regra de acesso do título exato que está no cartaz.",
+        "h": "Leia cada frase e compare com o que o cartaz promete.",
         "goal": "Marque as duas frases que combinam com o caso. Depois, teste uma mudança.",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "visual": {
           "img": "treasury",
           "items": [
@@ -1856,7 +1856,7 @@
         "ids": [1, 2, 0],
         "lines": [
           "Leia o bilhete. Emissão de banco comercial.",
-          "Escolhi esta ficha. CDB. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ]
@@ -1865,9 +1865,8 @@
         "kind": "pair",
         "lines": [
           "Veja os dois cartões e a primeira linha.",
-          "Marquei uma opção na primeira linha.",
-          "Na outra linha também posso testar uma opção.",
-          "Troquei a primeira escolha. Cada linha tem seu próprio pedido."
+          "Marquei uma opção na primeira linha. Posso trocar.",
+          "Troquei a escolha. Cada linha tem seu próprio pedido: decida as duas."
         ],
         "speech": [
           "Banco Sol. Emite CDB",
@@ -1880,7 +1879,7 @@
         "goal": "Compare os cartões. Para cada linha, escolha a opção que atende ao pedido.",
         "init": [-1, -1],
         "bounds": [[-1, 1], [-1, 1]],
-        "example": [["set", 0, 1], ["set", 1, 1], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1]],
         "visual": {
           "cards": [["bank", "Banco Sol", "Emite CDB"], ["people", "Cooperativa Lua", "Emite RDC"]],
           "rows": ["Recibo de RDC", "Comprovante de CDB"]
@@ -1889,10 +1888,10 @@
       {
         "kind": "review",
         "lines": [
-          "Vamos montar um relatório com duas frases.",
-          "O primeiro toque incluiu uma frase.",
-          "Já há duas. Ainda podemos trocar uma delas.",
-          "Toquei de novo e retirei uma frase. Agora escolha as que fazem sentido."
+          "Vamos montar um relatório com frases do caso.",
+          "O primeiro toque incluiu uma frase. Outro toque retira.",
+          "A frase saiu. Agora vou incluir outra.",
+          "Na sua vez, escolha as frases que fazem sentido."
         ],
         "speech": [
           "O banco emite esse CDB.",
@@ -1904,7 +1903,7 @@
         "goal": "Marque as duas frases que combinam com o caso. Depois, teste uma mudança.",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "visual": {
           "img": "factory",
           "items": [
@@ -1931,7 +1930,7 @@
       "Garantia do FGC",
       "O Fundo Garantidor de Créditos protege alguns depósitos e investimentos de instituições associadas, dentro de condições e limites.",
       "Dois aplicativos podem vender títulos do mesmo banco. O aplicativo é o canal de compra.",
-      "Procure o tipo de investimento e a instituição que o emitiu."
+      "Trocar de loja muda o produto ou quem o emitiu?"
     ],
     "rounds": [
       {
@@ -1955,7 +1954,7 @@
         "ids": [2, 0, 1],
         "lines": [
           "Leia o bilhete. Depósito bancário dentro do limite.",
-          "Escolhi esta ficha. CDB elegível. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ]
@@ -1973,7 +1972,7 @@
         "goal": "Abra as duas pistas e escolha a que atende ao pedido.",
         "init": [0, -1],
         "bounds": [[0, 3], [-1, 1]],
-        "example": [["see", 1], ["see", 2], ["set", 1, 0]],
+        "example": [["see", 1], ["see", 2]],
         "visual": {
           "items": [
             ["branch", "Registro A", "Cota de fundo vendida por banco associado."],
@@ -1984,10 +1983,10 @@
       {
         "kind": "review",
         "lines": [
-          "Vamos montar um relatório com duas frases.",
-          "O primeiro toque incluiu uma frase.",
-          "Já há duas. Ainda podemos trocar uma delas.",
-          "Toquei de novo e retirei uma frase. Agora escolha as que fazem sentido."
+          "Vamos montar um relatório com frases do caso.",
+          "O primeiro toque incluiu uma frase. Outro toque retira.",
+          "A frase saiu. Agora vou incluir outra.",
+          "Na sua vez, escolha as frases que fazem sentido."
         ],
         "speech": [
           "O CDB pode ter cobertura dentro do limite.",
@@ -1999,7 +1998,7 @@
         "goal": "Marque as duas frases que combinam com o caso. Depois, teste uma mudança.",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "visual": {
           "img": "shield",
           "items": [
@@ -2058,10 +2057,10 @@
       {
         "kind": "review",
         "lines": [
-          "Vamos montar um relatório com duas frases.",
-          "O primeiro toque incluiu uma frase.",
-          "Já há duas. Ainda podemos trocar uma delas.",
-          "Toquei de novo e retirei uma frase. Agora escolha as que fazem sentido."
+          "Vamos montar um relatório com frases do caso.",
+          "O primeiro toque incluiu uma frase. Outro toque retira.",
+          "A frase saiu. Agora vou incluir outra.",
+          "Na sua vez, escolha as frases que fazem sentido."
         ],
         "speech": [
           "O ganho total foi exatamente R$ 6.",
@@ -2073,7 +2072,7 @@
         "goal": "Marque as duas frases que combinam com o caso. Depois, teste uma mudança.",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "visual": {
           "img": "share",
           "items": [
@@ -2120,7 +2119,7 @@
         "ids": [1, 0, 2],
         "lines": [
           "Leia o bilhete. Acompanha uma cesta de ações.",
-          "Escolhi esta ficha. ETF. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ]
@@ -2129,9 +2128,8 @@
         "kind": "pair",
         "lines": [
           "Veja os dois cartões e a primeira linha.",
-          "Marquei uma opção na primeira linha.",
-          "Na outra linha também posso testar uma opção.",
-          "Troquei a primeira escolha. Cada linha tem seu próprio pedido."
+          "Marquei uma opção na primeira linha. Posso trocar.",
+          "Troquei a escolha. Cada linha tem seu próprio pedido: decida as duas."
         ],
         "speech": [
           "Carteira Sol. Crédito para safras",
@@ -2144,7 +2142,7 @@
         "goal": "Compare os cartões. Para cada linha, escolha a opção que atende ao pedido.",
         "init": [-1, -1],
         "bounds": [[-1, 1], [-1, 1]],
-        "example": [["set", 0, 1], ["set", 1, 1], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1]],
         "visual": {
           "cards": [
             ["plant", "Carteira Sol", "Crédito para safras"],
@@ -2156,10 +2154,10 @@
       {
         "kind": "review",
         "lines": [
-          "Vamos montar um relatório com duas frases.",
-          "O primeiro toque incluiu uma frase.",
-          "Já há duas. Ainda podemos trocar uma delas.",
-          "Toquei de novo e retirei uma frase. Agora escolha as que fazem sentido."
+          "Vamos montar um relatório com frases do caso.",
+          "O primeiro toque incluiu uma frase. Outro toque retira.",
+          "A frase saiu. Agora vou incluir outra.",
+          "Na sua vez, escolha as frases que fazem sentido."
         ],
         "speech": [
           "FII é uma pista para o primeiro.",
@@ -2171,7 +2169,7 @@
         "goal": "Marque as duas frases que combinam com o caso. Depois, teste uma mudança.",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "visual": {
           "img": "graph",
           "items": [
@@ -2198,7 +2196,7 @@
       "Proteção de dados",
       "Golpes podem imitar um contato conhecido. Peça ajuda a um adulto e nunca compartilhe senhas ou códigos.",
       "Confira o pedido por outro canal conhecido, com ajuda.",
-      "Se a conta do amigo foi usada por outra pessoa, que outro caminho é seguro?"
+      "Uma foto pode ser copiada. Quem pode estar usando a conta do amigo?"
     ],
     "rounds": [
       {
@@ -2222,7 +2220,7 @@
         "ids": [0, 1, 2],
         "lines": [
           "Leia o bilhete. “Envie seu código de acesso.”",
-          "Escolhi esta ficha. Dado privado. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ]
@@ -2236,11 +2234,11 @@
           "Registro B. Parar e ligar com um adulto para o número já conhecido."
         ],
         "q": "Um colega parece pedir ajuda pelo celular. É urgente e há um link. Qual plano é seguro?",
-        "h": "Use um canal conhecido fora da conversa suspeita.",
+        "h": "Desconfie da pressa. Qual plano não depende da mensagem suspeita?",
         "goal": "Abra as duas pistas e escolha a que atende ao pedido.",
         "init": [0, -1],
         "bounds": [[0, 3], [-1, 1]],
-        "example": [["see", 1], ["see", 2], ["set", 1, 0]],
+        "example": [["see", 1], ["see", 2]],
         "visual": {
           "items": [
             ["phone", "Registro A", "Abrir o link para testar sem avisar ninguém."],
@@ -2251,7 +2249,7 @@
       {
         "kind": "link",
         "q": "Uma mensagem promete prêmio certo e pede um código em segredo.",
-        "h": "Se alguém exige segredo ou código, pare e peça ajuda.",
+        "h": "Pense no que vem primeiro quando uma mensagem parece estranha.",
         "goal": "Organize as três ações, da primeira à última.",
         "init": [-1, -1, -1],
         "bounds": [[-1, 2], [-1, 2], [-1, 2]],
@@ -2265,7 +2263,7 @@
         "ids": [2, 0, 1],
         "lines": [
           "Leia o bilhete. Ao receber a mensagem.",
-          "Escolhi esta ficha. Parar. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ],
@@ -2303,7 +2301,7 @@
         "goal": "Marque os valores cobrados pela loja.",
         "init": [0, 0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1], [0, 1]],
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "visual": {
           "arr": [
             [20, "Livro A", "book"],
@@ -2322,11 +2320,11 @@
           "Frete. Mais R$ 5."
         ],
         "q": "Agora a pergunta mudou. Quanto se gastou só com os livros?",
-        "h": "O saldo não é gasto. O frete não faz parte do preço dos livros.",
+        "h": "Releia a pergunta nova. Quais valores são o preço dos livros?",
         "goal": "Escolha só os valores que respondem à nova pergunta.",
         "init": [0, 0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1], [0, 1]],
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "visual": {
           "arr": [
             [20, "Livro A", "book"],
@@ -2353,7 +2351,7 @@
         "ids": [1, 2, 0],
         "lines": [
           "Leia o bilhete. Criar um novo exemplo.",
-          "Escolhi esta ficha. Alterar. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ],
@@ -2371,7 +2369,7 @@
       "Supervisão",
       "Supervisionar é acompanhar se as regras estão sendo cumpridas. A CVM cuida do mercado de valores mobiliários, como ações.",
       "O Banco Central supervisiona bancos. A Susep cuida de seguros e a Previc acompanha planos fechados de previdência.",
-      "A loja pode mudar sem trocar o emissor ou a autoridade que supervisiona."
+      "Quem vende mudou. O que pode continuar igual?"
     ],
     "rounds": [
       {
@@ -2395,7 +2393,7 @@
         "ids": [1, 2, 0],
         "lines": [
           "Leia o bilhete. Fiscaliza um banco comercial.",
-          "Escolhi esta ficha. Banco Central. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ]
@@ -2404,9 +2402,8 @@
         "kind": "pair",
         "lines": [
           "Veja os dois cartões e a primeira linha.",
-          "Marquei uma opção na primeira linha.",
-          "Na outra linha também posso testar uma opção.",
-          "Troquei a primeira escolha. Cada linha tem seu próprio pedido."
+          "Marquei uma opção na primeira linha. Posso trocar.",
+          "Troquei a escolha. Cada linha tem seu próprio pedido: decida as duas."
         ],
         "speech": [
           "CVM. Mercado de ações",
@@ -2419,7 +2416,7 @@
         "goal": "Compare os cartões. Para cada linha, escolha a opção que atende ao pedido.",
         "init": [-1, -1],
         "bounds": [[-1, 1], [-1, 1]],
-        "example": [["set", 0, 1], ["set", 1, 1], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1]],
         "visual": {
           "cards": [["graph", "CVM", "Mercado de ações"], ["shield", "Susep", "Setor de seguros"]],
           "rows": ["Seguro de carro", "Oferta de ações"]
@@ -2428,10 +2425,10 @@
       {
         "kind": "review",
         "lines": [
-          "Vamos montar um relatório com duas frases.",
-          "O primeiro toque incluiu uma frase.",
-          "Já há duas. Ainda podemos trocar uma delas.",
-          "Toquei de novo e retirei uma frase. Agora escolha as que fazem sentido."
+          "Vamos montar um relatório com frases do caso.",
+          "O primeiro toque incluiu uma frase. Outro toque retira.",
+          "A frase saiu. Agora vou incluir outra.",
+          "Na sua vez, escolha as frases que fazem sentido."
         ],
         "speech": [
           "A supervisão promete lucro.",
@@ -2439,11 +2436,11 @@
           "O Banco Central supervisiona bancos."
         ],
         "q": "Um banco anuncia uma aplicação e cita o Banco Central.",
-        "h": "Quem fiscaliza o serviço não é quem vende o produto.",
+        "h": "Leia cada frase e pense no papel de cada instituição do caso.",
         "goal": "Marque as duas frases que combinam com o caso. Depois, teste uma mudança.",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "visual": {
           "img": "school",
           "items": [
@@ -2541,7 +2538,7 @@
           "Parte extra. 5."
         ],
         "q": "O CDI do jogo vale 20 pontos. Mostre 110% dessa referência.",
-        "h": "Dez blocos são o total. O bloco extra vale dois pontos.",
+        "h": "Cada bloco vale um décimo da referência. Quanto vale um décimo de 20?",
         "goal": "Separe a referência inteira e mais um décimo.",
         "init": [0, 0],
         "bounds": [[0, 10], [0, 5]],
@@ -2557,9 +2554,9 @@
         "kind": "compare",
         "lines": [
           "Vou testar um valor no primeiro quadro.",
-          "Agora a barra mostra o valor escolhido. Vou completar o outro lado.",
-          "Com os dois números dá para comparar. Posso trocar o primeiro.",
-          "A barra e a conta mudaram. Agora teste seus próprios cálculos."
+          "A barra mostra o valor escolhido. Vou trocar por outro.",
+          "E pelo terceiro. A barra acompanha a escolha.",
+          "O outro quadro continua vazio. Agora teste seus próprios cálculos."
         ],
         "speech": [
           "Referência. 100% de 10",
@@ -2574,7 +2571,7 @@
         "goal": "Teste a oferta com CDI de 10 pontos. Separe o todo e a parte extra.",
         "init": [-1, -1],
         "bounds": [[-1, 2], [-1, 2]],
-        "example": [["set", 0, 0], ["set", 1, 1], ["set", 0, 2]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "visual": {
           "rows": [
             ["Referência", "dial", "100% de 10", [10, 1, 100]],
@@ -2615,7 +2612,7 @@
         "goal": "Monte o extrato de hoje. O depósito de amanhã fica fora.",
         "init": [0, 0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1], [0, 1]],
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "visual": {
           "arr": [
             [60, "Início", "account"],
@@ -2634,11 +2631,11 @@
           "Repor saque. Mais R$ 5."
         ],
         "q": "O extrato fechou em R$ 85. Começou com R$ 60, entrou um depósito de R$ 20 e houve saque de R$ 5.",
-        "h": "O saque diminuiu o saldo. Para isolar o ganho, some esse valor de volta.",
-        "goal": "Isole o rendimento. O valor retirado precisa voltar ao cálculo.",
+        "h": "O saque diminuiu o saldo final. Isso esconde parte do ganho?",
+        "goal": "Isole o rendimento. Pense no que aconteceu com o valor retirado.",
         "init": [0, 0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1], [0, 1]],
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "visual": {
           "arr": [
             [85, "Final", "account"],
@@ -2652,9 +2649,9 @@
         "kind": "compare",
         "lines": [
           "Vou testar um valor no primeiro quadro.",
-          "Agora a barra mostra o valor escolhido. Vou completar o outro lado.",
-          "Com os dois números dá para comparar. Posso trocar o primeiro.",
-          "A barra e a conta mudaram. Agora teste seus próprios cálculos."
+          "A barra mostra o valor escolhido. Vou trocar por outro.",
+          "E pelo terceiro. A barra acompanha a escolha.",
+          "O outro quadro continua vazio. Agora teste seus próprios cálculos."
         ],
         "speech": [
           "Aumento. R$ 80 − R$ 60",
@@ -2670,7 +2667,7 @@
         "goal": "Calcule o aumento e retire a parte que veio do depósito.",
         "init": [-1, -1],
         "bounds": [[-1, 2], [-1, 2]],
-        "example": [["set", 0, 0], ["set", 1, 1], ["set", 0, 2]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "visual": {
           "rows": [
             ["Aumento", "account", "R$ 80 − R$ 60", [60, 20, 80]],
@@ -2691,7 +2688,7 @@
       "Vencimento",
       "É a data combinada para o pagamento final de um título. Um prefixado tem taxa definida no início.",
       "Antes do vencimento, o preço de venda depende do mercado naquele momento.",
-      "O preço de hoje pode mudar até amanhã. Qual dado falta consultar?"
+      "Vender amanhã é antes ou no vencimento? O que isso muda?"
     ],
     "rounds": [
       {
@@ -2715,7 +2712,7 @@
         "ids": [1, 0, 2],
         "lines": [
           "Leia o bilhete. Soma uma taxa real à inflação.",
-          "Escolhi esta ficha. IPCA+. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ]
@@ -2724,9 +2721,8 @@
         "kind": "pair",
         "lines": [
           "Veja os dois cartões e a primeira linha.",
-          "Marquei uma opção na primeira linha.",
-          "Na outra linha também posso testar uma opção.",
-          "Troquei a primeira escolha. Cada linha tem seu próprio pedido."
+          "Marquei uma opção na primeira linha. Posso trocar.",
+          "Troquei a escolha. Cada linha tem seu próprio pedido: decida as duas."
         ],
         "speech": [
           "Oferta A. Receber R$ 107",
@@ -2739,7 +2735,7 @@
         "goal": "Compare os cartões. Para cada linha, escolha a opção que atende ao pedido.",
         "init": [-1, -1],
         "bounds": [[-1, 1], [-1, 1]],
-        "example": [["set", 0, 1], ["set", 1, 1], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1]],
         "visual": {
           "cards": [
             ["graph", "Oferta A", "Receber R$ 107"],
@@ -2751,10 +2747,10 @@
       {
         "kind": "review",
         "lines": [
-          "Vamos montar um relatório com duas frases.",
-          "O primeiro toque incluiu uma frase.",
-          "Já há duas. Ainda podemos trocar uma delas.",
-          "Toquei de novo e retirei uma frase. Agora escolha as que fazem sentido."
+          "Vamos montar um relatório com frases do caso.",
+          "O primeiro toque incluiu uma frase. Outro toque retira.",
+          "A frase saiu. Agora vou incluir outra.",
+          "Na sua vez, escolha as frases que fazem sentido."
         ],
         "speech": [
           "O preço pode oscilar antes do fim.",
@@ -2766,7 +2762,7 @@
         "goal": "Marque as duas frases que combinam com o caso. Depois, teste uma mudança.",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "visual": {
           "img": "treasury",
           "items": [
@@ -2800,11 +2796,11 @@
         "kind": "ledger",
         "speech": ["Devolução. Mais R$ 32.", "Ganho. Mais R$ 8.", "Outro mês. Mais R$ 40."],
         "q": "O Educa+ paga mensalmente por cinco anos. O que forma o pagamento deste mês?",
-        "h": "A parcela mistura uma parte do investimento e uma parte de ganho.",
-        "goal": "Some a devolução e o rendimento atuais.",
+        "h": "Confira de que mês é cada valor e o que ele representa.",
+        "goal": "Marque só o que forma o pagamento deste mês.",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "visual": {
           "arr": [[32, "Devolução", "pig"], [8, "Ganho", "coin"], [40, "Outro mês", "calendar"]]
         }
@@ -2817,7 +2813,7 @@
         "goal": "Parta do pagamento e retire a parte que já pertencia à pessoa.",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "visual": {
           "arr": [
             [50, "Pagamento", "account"],
@@ -2830,9 +2826,9 @@
         "kind": "compare",
         "lines": [
           "Vou testar um valor no primeiro quadro.",
-          "Agora a barra mostra o valor escolhido. Vou completar o outro lado.",
-          "Com os dois números dá para comparar. Posso trocar o primeiro.",
-          "A barra e a conta mudaram. Agora teste seus próprios cálculos."
+          "A barra mostra o valor escolhido. Vou trocar por outro.",
+          "E pelo terceiro. A barra acompanha a escolha.",
+          "O outro quadro continua vazio. Agora teste seus próprios cálculos."
         ],
         "speech": [
           "Devolução. Parte que já era sua",
@@ -2846,7 +2842,7 @@
         "goal": "Separe o dinheiro devolvido do rendimento.",
         "init": [-1, -1],
         "bounds": [[-1, 2], [-1, 2]],
-        "example": [["set", 0, 0], ["set", 1, 1], ["set", 0, 2]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "visual": {
           "rows": [
             ["Devolução", "pig", "Parte que já era sua", [32, 40, 8]],
@@ -2867,7 +2863,7 @@
       "Resgate",
       "É a retirada de dinheiro de uma aplicação. A disponibilidade depende das regras do produto e do horário.",
       "O Tesouro Reserva e o Tesouro Selic podem ter condições de acesso diferentes.",
-      "Marque o horário da pausa e veja quando o dinheiro precisa estar pronto."
+      "A pausa cai bem na hora de pagar. Esperar resolve?"
     ],
     "rounds": [
       {
@@ -2891,7 +2887,7 @@
         "ids": [2, 1, 0],
         "lines": [
           "Leia o bilhete. Deixou o dinheiro pronto antes.",
-          "Escolhi esta ficha. Planejamento. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ]
@@ -2900,9 +2896,8 @@
         "kind": "pair",
         "lines": [
           "Veja os dois cartões e a primeira linha.",
-          "Marquei uma opção na primeira linha.",
-          "Na outra linha também posso testar uma opção.",
-          "Troquei a primeira escolha. Cada linha tem seu próprio pedido."
+          "Marquei uma opção na primeira linha. Posso trocar.",
+          "Troquei a escolha. Cada linha tem seu próprio pedido: decida as duas."
         ],
         "speech": [
           "Manhã. Resgate às 12h",
@@ -2915,7 +2910,7 @@
         "goal": "Compare os cartões. Para cada linha, escolha a opção que atende ao pedido.",
         "init": [-1, -1],
         "bounds": [[-1, 1], [-1, 1]],
-        "example": [["set", 0, 1], ["set", 1, 1], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1]],
         "visual": {
           "cards": [["clock", "Manhã", "Resgate às 12h"], ["calendar", "Tarde", "Resgate às 16h"]],
           "rows": ["Conta às 14h", "Conta às 17h"]
@@ -2924,10 +2919,10 @@
       {
         "kind": "review",
         "lines": [
-          "Vamos montar um relatório com duas frases.",
-          "O primeiro toque incluiu uma frase.",
-          "Já há duas. Ainda podemos trocar uma delas.",
-          "Toquei de novo e retirei uma frase. Agora escolha as que fazem sentido."
+          "Vamos montar um relatório com frases do caso.",
+          "O primeiro toque incluiu uma frase. Outro toque retira.",
+          "A frase saiu. Agora vou incluir outra.",
+          "Na sua vez, escolha as frases que fazem sentido."
         ],
         "speech": [
           "O anúncio garante acesso em qualquer segundo.",
@@ -2935,11 +2930,11 @@
           "Confira se há pausa de manutenção."
         ],
         "q": "O anúncio do Tesouro Reserva cita 100% da Selic e acesso amplo.",
-        "h": "O percentual descreve rendimento. Onde está o horário de acesso?",
+        "h": "Leia cada frase. O que o anúncio mostra e o que ele não promete?",
         "goal": "Marque as duas frases que combinam com o caso. Depois, teste uma mudança.",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "visual": {
           "img": "paper",
           "items": [
@@ -2966,7 +2961,7 @@
       "LCI e LCA",
       "A Letra de Crédito Imobiliário se liga ao setor de imóveis. A Letra de Crédito do Agronegócio se liga à produção rural.",
       "O banco emite o título. Quem compra tem direito a receber conforme a regra combinada.",
-      "Confira em cada documento quem emite, quanto paga e quando devolve."
+      "Duas LCIs com o mesmo nome têm o mesmo documento?"
     ],
     "rounds": [
       {
@@ -2990,7 +2985,7 @@
         "ids": [1, 2, 0],
         "lines": [
           "Leia o bilhete. Ligada ao financiamento de casas.",
-          "Escolhi esta ficha. LCI. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ]
@@ -2999,9 +2994,8 @@
         "kind": "pair",
         "lines": [
           "Veja os dois cartões e a primeira linha.",
-          "Marquei uma opção na primeira linha.",
-          "Na outra linha também posso testar uma opção.",
-          "Troquei a primeira escolha. Cada linha tem seu próprio pedido."
+          "Marquei uma opção na primeira linha. Posso trocar.",
+          "Troquei a escolha. Cada linha tem seu próprio pedido: decida as duas."
         ],
         "speech": [
           "LCI Sol. R$ 105 no dia 45",
@@ -3014,7 +3008,7 @@
         "goal": "Compare os cartões. Para cada linha, escolha a opção que atende ao pedido.",
         "init": [-1, -1],
         "bounds": [[-1, 1], [-1, 1]],
-        "example": [["set", 0, 1], ["set", 1, 1], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1]],
         "visual": {
           "cards": [
             ["house", "LCI Sol", "R$ 105 no dia 45"],
@@ -3026,10 +3020,10 @@
       {
         "kind": "review",
         "lines": [
-          "Vamos montar um relatório com duas frases.",
-          "O primeiro toque incluiu uma frase.",
-          "Já há duas. Ainda podemos trocar uma delas.",
-          "Toquei de novo e retirei uma frase. Agora escolha as que fazem sentido."
+          "Vamos montar um relatório com frases do caso.",
+          "O primeiro toque incluiu uma frase. Outro toque retira.",
+          "A frase saiu. Agora vou incluir outra.",
+          "Na sua vez, escolha as frases que fazem sentido."
         ],
         "speech": [
           "Verifique o emissor e o prazo.",
@@ -3041,7 +3035,7 @@
         "goal": "Marque as duas frases que combinam com o caso. Depois, teste uma mudança.",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "visual": {
           "img": "house",
           "items": [
@@ -3092,7 +3086,7 @@
         "ids": [2, 0, 1],
         "lines": [
           "Leia o bilhete. Depósito na cooperativa.",
-          "Escolhi esta ficha. RDC. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ]
@@ -3101,9 +3095,8 @@
         "kind": "pair",
         "lines": [
           "Veja os dois cartões e a primeira linha.",
-          "Marquei uma opção na primeira linha.",
-          "Na outra linha também posso testar uma opção.",
-          "Troquei a primeira escolha. Cada linha tem seu próprio pedido."
+          "Marquei uma opção na primeira linha. Posso trocar.",
+          "Troquei a escolha. Cada linha tem seu próprio pedido: decida as duas."
         ],
         "speech": [
           "FGCoop. Cooperativas",
@@ -3116,7 +3109,7 @@
         "goal": "Compare os cartões. Para cada linha, escolha a opção que atende ao pedido.",
         "init": [-1, -1],
         "bounds": [[-1, 1], [-1, 1]],
-        "example": [["set", 0, 1], ["set", 1, 1], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1]],
         "visual": {
           "cards": [["people", "FGCoop", "Cooperativas"], ["bank", "FGC", "Bancos associados"]],
           "rows": ["RDB de banco", "RDC de cooperativa"]
@@ -3125,10 +3118,10 @@
       {
         "kind": "review",
         "lines": [
-          "Vamos montar um relatório com duas frases.",
-          "O primeiro toque incluiu uma frase.",
-          "Já há duas. Ainda podemos trocar uma delas.",
-          "Toquei de novo e retirei uma frase. Agora escolha as que fazem sentido."
+          "Vamos montar um relatório com frases do caso.",
+          "O primeiro toque incluiu uma frase. Outro toque retira.",
+          "A frase saiu. Agora vou incluir outra.",
+          "Na sua vez, escolha as frases que fazem sentido."
         ],
         "speech": [
           "Basta trocar as siglas.",
@@ -3136,11 +3129,11 @@
           "Há regras de elegibilidade em cada fundo."
         ],
         "q": "Um folheto trata FGC e FGCoop como se fossem o mesmo fundo.",
-        "h": "Confira a instituição que emitiu o produto e as condições do fundo.",
+        "h": "Leia cada frase e compare com o que o folheto diz.",
         "goal": "Marque as duas frases que combinam com o caso. Depois, teste uma mudança.",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "visual": {
           "img": "people",
           "items": [
@@ -3246,9 +3239,9 @@
         "kind": "compare",
         "lines": [
           "Vou testar um valor no primeiro quadro.",
-          "Agora a barra mostra o valor escolhido. Vou completar o outro lado.",
-          "Com os dois números dá para comparar. Posso trocar o primeiro.",
-          "A barra e a conta mudaram. Agora teste seus próprios cálculos."
+          "A barra mostra o valor escolhido. Vou trocar por outro.",
+          "E pelo terceiro. A barra acompanha a escolha.",
+          "O outro quadro continua vazio. Agora teste seus próprios cálculos."
         ],
         "speech": [
           "Mesmo grupo. 6 + 5",
@@ -3265,7 +3258,7 @@
         "goal": "Some os dois saldos e indique quantos blocos passam do limite.",
         "init": [-1, -1],
         "bounds": [[-1, 2], [-1, 2]],
-        "example": [["set", 0, 0], ["set", 1, 1], ["set", 0, 2]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "visual": {
           "rows": [
             ["Mesmo grupo", "bank", "6 + 5", [11, 6, 10]],
@@ -3314,7 +3307,7 @@
         "ids": [1, 0, 2],
         "lines": [
           "Leia o bilhete. Diz como distribuir resultados.",
-          "Escolhi esta ficha. Regulamento. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ]
@@ -3331,10 +3324,10 @@
       {
         "kind": "review",
         "lines": [
-          "Vamos montar um relatório com duas frases.",
-          "O primeiro toque incluiu uma frase.",
-          "Já há duas. Ainda podemos trocar uma delas.",
-          "Toquei de novo e retirei uma frase. Agora escolha as que fazem sentido."
+          "Vamos montar um relatório com frases do caso.",
+          "O primeiro toque incluiu uma frase. Outro toque retira.",
+          "A frase saiu. Agora vou incluir outra.",
+          "Na sua vez, escolha as frases que fazem sentido."
         ],
         "speech": [
           "Junho já garante R$ 5.",
@@ -3342,11 +3335,11 @@
           "O pagamento seguinte pode mudar."
         ],
         "q": "Um FII distribuiu R$ 5 por cota em maio. Não há notícia de junho.",
-        "h": "Confira qual mês já terminou e qual pagamento ainda é incerto.",
+        "h": "Leia cada frase. Ela fala de um mês que já terminou ou de um que ainda vai chegar?",
         "goal": "Marque as duas frases que combinam com o caso. Depois, teste uma mudança.",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "visual": {
           "img": "branch",
           "items": [
@@ -3373,7 +3366,7 @@
       "ETF e BDR",
       "Um ETF busca seguir um índice. O BDR é um certificado negociado no Brasil que representa outro ativo, como uma ação estrangeira.",
       "Para entender o risco, descubra o que existe por trás da cota ou do certificado.",
-      "Uma quantia em dólar pode corresponder a diferentes valores em reais."
+      "Lembre da ficha do câmbio. O que acontece quando o dólar sobe ou desce?"
     ],
     "rounds": [
       {
@@ -3397,7 +3390,7 @@
         "ids": [0, 1, 2],
         "lines": [
           "Leia o bilhete. O preço do dólar mudou.",
-          "Escolhi esta ficha. Câmbio. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ]
@@ -3411,11 +3404,11 @@
           "Registro B. Olhar apenas se os dois nomes têm três letras."
         ],
         "q": "Dois BDRs têm o mesmo preço. O que permite comparar os riscos?",
-        "h": "O certificado representa outro ativo. Descubra qual.",
+        "h": "Pense no que faz o preço de um BDR mudar. Qual pista ajuda a ver isso?",
         "goal": "Abra as duas pistas e escolha a que atende ao pedido.",
         "init": [0, -1],
         "bounds": [[0, 3], [-1, 1]],
-        "example": [["see", 1], ["see", 2], ["set", 1, 0]],
+        "example": [["see", 1], ["see", 2]],
         "visual": {
           "items": [
             ["graph", "Registro A", "Conferir os ativos representados e as moedas."],
@@ -3426,10 +3419,10 @@
       {
         "kind": "review",
         "lines": [
-          "Vamos montar um relatório com duas frases.",
-          "O primeiro toque incluiu uma frase.",
-          "Já há duas. Ainda podemos trocar uma delas.",
-          "Toquei de novo e retirei uma frase. Agora escolha as que fazem sentido."
+          "Vamos montar um relatório com frases do caso.",
+          "O primeiro toque incluiu uma frase. Outro toque retira.",
+          "A frase saiu. Agora vou incluir outra.",
+          "Na sua vez, escolha as frases que fazem sentido."
         ],
         "speech": [
           "Descubra qual ativo ele representa.",
@@ -3437,11 +3430,11 @@
           "Investigue os riscos e o câmbio."
         ],
         "q": "Um BDR representa um ativo do exterior. A sigla aparece no aplicativo.",
-        "h": "Veja o que o certificado representa e em qual moeda o ativo é negociado.",
+        "h": "Leia cada frase. A sigla sozinha conta toda a história?",
         "goal": "Marque as duas frases que combinam com o caso. Depois, teste uma mudança.",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "visual": {
           "img": "globe",
           "items": [
@@ -3504,10 +3497,10 @@
       {
         "kind": "review",
         "lines": [
-          "Vamos montar um relatório com duas frases.",
-          "O primeiro toque incluiu uma frase.",
-          "Já há duas. Ainda podemos trocar uma delas.",
-          "Toquei de novo e retirei uma frase. Agora escolha as que fazem sentido."
+          "Vamos montar um relatório com frases do caso.",
+          "O primeiro toque incluiu uma frase. Outro toque retira.",
+          "A frase saiu. Agora vou incluir outra.",
+          "Na sua vez, escolha as frases que fazem sentido."
         ],
         "speech": [
           "O pagamento de abril é um dado passado.",
@@ -3519,7 +3512,7 @@
         "goal": "Marque as duas frases que combinam com o caso. Depois, teste uma mudança.",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "visual": {
           "img": "graph",
           "items": [
@@ -3591,7 +3584,7 @@
       "Dois tipos de juros",
       "Nos juros simples, a base continua sendo o capital inicial. Nos compostos, o ganho que ficou na conta também rende.",
       "Se a taxa e o início são iguais, o primeiro ganho é igual nos dois caminhos.",
-      "No início da terceira rodada, use o saldo composto do final da segunda."
+      "Volte aos saldos que você calculou. Qual deles é o composto?"
     ],
     "rounds": [
       {
@@ -3618,9 +3611,9 @@
         "kind": "compare",
         "lines": [
           "Vou testar um valor no primeiro quadro.",
-          "Agora a barra mostra o valor escolhido. Vou completar o outro lado.",
-          "Com os dois números dá para comparar. Posso trocar o primeiro.",
-          "A barra e a conta mudaram. Agora teste seus próprios cálculos."
+          "A barra mostra o valor escolhido. Vou trocar por outro.",
+          "E pelo terceiro. A barra acompanha a escolha.",
+          "O outro quadro continua vazio. Agora teste seus próprios cálculos."
         ],
         "speech": [
           "Simples. R$ 110 + 10% de 100",
@@ -3635,7 +3628,7 @@
         "goal": "Calcule os saldos depois de duas rodadas.",
         "init": [-1, -1],
         "bounds": [[-1, 2], [-1, 2]],
-        "example": [["set", 0, 0], ["set", 1, 1], ["set", 0, 2]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "visual": {
           "rows": [
             ["Simples", "coin", "R$ 110 + 10% de 100", [120, 121, 110]],
@@ -3687,9 +3680,9 @@
         "kind": "compare",
         "lines": [
           "Vou testar um valor no primeiro quadro.",
-          "Agora a barra mostra o valor escolhido. Vou completar o outro lado.",
-          "Com os dois números dá para comparar. Posso trocar o primeiro.",
-          "A barra e a conta mudaram. Agora teste seus próprios cálculos."
+          "A barra mostra o valor escolhido. Vou trocar por outro.",
+          "E pelo terceiro. A barra acompanha a escolha.",
+          "O outro quadro continua vazio. Agora teste seus próprios cálculos."
         ],
         "speech": [
           "Antes. R$ 20 ÷ R$ 2",
@@ -3703,7 +3696,7 @@
         "goal": "Descubra quantas frutas cabem em cada compra.",
         "init": [-1, -1],
         "bounds": [[-1, 2], [-1, 2]],
-        "example": [["set", 0, 0], ["set", 1, 1], ["set", 0, 2]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "visual": {
           "rows": [
             ["Antes", "apple", "R$ 20 ÷ R$ 2", [8, 10, 12]],
@@ -3822,7 +3815,7 @@
       "Sócio e credor",
       "Quem empresta é credor. Quem tem uma ação é sócio e participa dos riscos da empresa.",
       "Um sócio pode ver a ação perder valor. O credor corre o risco de não receber.",
-      "Pense em dois riscos diferentes. O preço da ação pode mudar e a empresa pode atrasar a dívida."
+      "Pense em Ana e em Rui separadamente. O que o prejuízo pode causar a cada um?"
     ],
     "rounds": [
       {
@@ -3846,7 +3839,7 @@
         "ids": [2, 1, 0],
         "lines": [
           "Leia o bilhete. Lançou papéis para captar dinheiro.",
-          "Escolhi esta ficha. Emissor. Vou colocá-la no bilhete.",
+          "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ]
@@ -3855,9 +3848,8 @@
         "kind": "pair",
         "lines": [
           "Veja os dois cartões e a primeira linha.",
-          "Marquei uma opção na primeira linha.",
-          "Na outra linha também posso testar uma opção.",
-          "Troquei a primeira escolha. Cada linha tem seu próprio pedido."
+          "Marquei uma opção na primeira linha. Posso trocar.",
+          "Troquei a escolha. Cada linha tem seu próprio pedido: decida as duas."
         ],
         "speech": [
           "Lia. Sócia da empresa",
@@ -3870,7 +3862,7 @@
         "goal": "Compare os cartões. Para cada linha, escolha a opção que atende ao pedido.",
         "init": [-1, -1],
         "bounds": [[-1, 1], [-1, 1]],
-        "example": [["set", 0, 1], ["set", 1, 1], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1]],
         "visual": {
           "cards": [["share", "Lia", "Sócia da empresa"], ["paper", "João", "Credor da empresa"]],
           "rows": ["Recebe pela venda da ação", "Cobra a dívida no prazo"]
@@ -3879,10 +3871,10 @@
       {
         "kind": "review",
         "lines": [
-          "Vamos montar um relatório com duas frases.",
-          "O primeiro toque incluiu uma frase.",
-          "Já há duas. Ainda podemos trocar uma delas.",
-          "Toquei de novo e retirei uma frase. Agora escolha as que fazem sentido."
+          "Vamos montar um relatório com frases do caso.",
+          "O primeiro toque incluiu uma frase. Outro toque retira.",
+          "A frase saiu. Agora vou incluir outra.",
+          "Na sua vez, escolha as frases que fazem sentido."
         ],
         "speech": [
           "Ana tem um acordo de pagamento.",
@@ -3894,7 +3886,7 @@
         "goal": "Marque as duas frases que combinam com o caso. Depois, teste uma mudança.",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "visual": {
           "img": "share",
           "items": [

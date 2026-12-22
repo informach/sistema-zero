@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Painéis de energia\n\nUsar um parâmetro e testar a mesma regra em entradas diferentes.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a04-p01"
+      "plannedVideo": "Título: Pão de queijo para a equipe\n\nUsar um parâmetro e testar a mesma regra em entradas diferentes.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a04-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Energia para voltar\n\nUsar um parâmetro e testar a mesma regra em entradas diferentes.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a04-p02"
+      "plannedVideo": "Título: Quanto sobra no cartão\n\nUsar um parâmetro e testar a mesma regra em entradas diferentes.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a04-p02"
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Teste a regra com 2 e 4 painéis.",
+              "rever": "Separe o que muda do que fica igual: o valor que muda entra na regra como parâmetro, e a mesma conta serve para todos os casos, como os 3 pães de queijo por pessoa.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -38,8 +38,8 @@
                 "config": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "dobro",
-                  "historia": "Cada painel fornece duas unidades no nosso modelo. A primeira estação tem dois painéis e a outra tem quatro. Um programa que sempre devolve quatro parece funcionar na primeira. Precisamos de uma regra que receba a quantidade de painéis como parâmetro e sirva às duas.",
-                  "titulo": "Painéis de energia",
+                  "historia": "No lanche do laboratório, cada pessoa ganha 3 pães de queijo. O Dedé fez uma regra rápida: pedir 12. Para a equipe dele, de 4 pessoas, deu certo. Só que a equipe da Debinha tem 5 pessoas, e uma ficou olhando os outros comerem. A regra de sempre 12 só acertou por coincidência. O jeito é separar o que muda do que fica igual. Muda o tamanho da equipe; fica igual a conta, 3 por pessoa. Quando a regra recebe o valor que muda, esse valor se chama parâmetro, e a regra serve para qualquer equipe. Para a equipe de 5, quantos pães de queijo a regra pede? Diga em voz alta. São 15, cinco vezes três. Que terceiro tamanho de equipe você testaria para ter certeza de que não sobrou número fixo na regra? Guarde essa ideia, porque daqui a pouco é você quem vai calcular a energia de estações diferentes.",
+                  "titulo": "Pão de queijo para a equipe",
                   "quadro": "Teste a regra com 2 e 4 painéis.",
                   "grupos": [
                     {
@@ -69,17 +69,20 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Comece com 12. Cada trecho consome 3.",
+              "rever": "O gasto é o número de viagens vezes o preço de uma, e o saldo é o que tinha menos o gasto, como no cartão de ônibus da Debinha. Uma regra com o gasto fixo só acerta um caso.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Calcule o saldo para viagens de 1 e 3 trechos.",
-                "hints": ["Quantas vezes se gasta três?", "Gastar faz a reserva diminuir."],
+                "hints": [
+                  "Quantas vezes se gasta três?",
+                  "Depois de gastar, a reserva fica maior ou menor que 12?"
+                ],
                 "config": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "custo",
-                  "historia": "Ao sair, o veículo tem doze unidades. Cada trecho custa três. O número de trechos varia. Para prever quanto sobra, desconte o gasto de toda a viagem. Uma regra que usa apenas o custo de um trecho falha assim que o caminho aumenta.",
-                  "titulo": "Energia para voltar",
+                  "historia": "O cartão de ônibus da Debinha começa a semana com 20 reais, e cada passagem custa 4. Quanto sobra depende de quantas viagens ela faz: esse é o parâmetro. A primeira regra do Dedé foi: saldo é 20 menos 4. Com uma viagem, acertou. Com três, continuava dizendo 16, como se as outras viagens fossem de graça. O gasto da semana inteira é o número de viagens vezes o preço de uma. E o saldo é o que tinha menos esse gasto, porque gastar faz o saldo diminuir. Com duas viagens, quanto sobra no cartão? Diga em voz alta. Sobram 12, porque o gasto foi 8. Agora pense: por que a regra de tirar 4 uma vez só acertou justamente no teste com uma viagem? Agora é a sua vez: produza a energia dos painéis em qualquer estação e, depois, calcule quanto sobra numa viagem de vários trechos.",
+                  "titulo": "Quanto sobra no cartão",
                   "quadro": "Comece com 12. Cada trecho consome 3.",
                   "grupos": [
                     {
@@ -114,7 +117,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Painéis de energia",
+      "title": "Pão de queijo para a equipe",
       "objective": "Usar um parâmetro e testar a mesma regra em entradas diferentes.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
@@ -128,7 +131,7 @@
     },
     {
       "key": "parte-2",
-      "title": "Energia para voltar",
+      "title": "Quanto sobra no cartão",
       "objective": "Usar um parâmetro e testar a mesma regra em entradas diferentes.",
       "intent": "explanation",
       "blockKeys": ["video-2"],

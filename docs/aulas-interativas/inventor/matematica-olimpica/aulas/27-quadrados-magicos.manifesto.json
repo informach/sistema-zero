@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-27-ideia",
-      "plannedVideo": "Título: Somar linhas, colunas e diagonais sem tentar às cegas\n\nFala integral e direção visual no roteiro 27-quadrados-magicos.roteiro.md, Parte 1."
+      "plannedVideo": "Título: A soma de todos, repartida\n\nFala integral e direção visual no roteiro 27-quadrados-magicos.roteiro.md, Parte 1."
     },
     {
       "key": "video-27-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 27-quadrados-magicos.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Se cada número cresce\n\nFala integral e direção visual no roteiro 27-quadrados-magicos.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: a soma de todos é 45; as três linhas têm a mesma soma: 45 ÷ 3 = 15.",
+              "rever": "No vídeo: as três linhas usam todos os números, uma vez cada, então a soma de todos se reparte igualmente entre elas.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -111,7 +111,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: some todos os números e reparta pelas 3 linhas.",
+              "rever": "No vídeo: cada linha tem três números, então, se cada número cresce, a linha cresce três vezes isso.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -185,8 +185,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Somar linhas, colunas e diagonais sem tentar às cegas",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "A soma de todos, repartida",
+      "objective": "Achar a soma de cada linha de um quadrado mágico somando todos os números e repartindo pelas três linhas, explicar por que isso vale para todas as linhas e prever como a soma muda quando cada número cresce igual.",
       "intent": "explanation",
       "blockKeys": ["video-27-ideia"],
       "workspaceKey": null,
@@ -199,8 +199,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Se cada número cresce",
+      "objective": "Achar a soma de cada linha de um quadrado mágico somando todos os números e repartindo pelas três linhas, explicar por que isso vale para todas as linhas e prever como a soma muda quando cada número cresce igual.",
       "intent": "explanation",
       "blockKeys": ["video-27-aplicar"],
       "workspaceKey": null,
@@ -214,7 +214,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Achar a soma de cada linha de um quadrado mágico somando todos os números e repartindo pelas três linhas, explicar por que isso vale para todas as linhas e prever como a soma muda quando cada número cresce igual.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

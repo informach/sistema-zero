@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: A ponte de rádio\n\nExplorar vizinhança, grau de um vértice e caminhos alternativos em um grafo.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a07-p01"
+      "plannedVideo": "Título: Os rádios da gincana\n\nExplorar vizinhança, grau de um vértice e caminhos alternativos em um grafo.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a07-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Quando uma linha cai\n\nExplorar vizinhança, grau de um vértice e caminhos alternativos em um grafo.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a07-p02"
+      "plannedVideo": "Título: Quando uma ligação cai\n\nExplorar vizinhança, grau de um vértice e caminhos alternativos em um grafo.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a07-p02"
     },
     {
       "key": "faca-voce",
@@ -26,20 +26,20 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "A fala com B e C. Acrescente uma ligação.",
+              "rever": "Num grafo, cada linha liga dois vizinhos nos dois sentidos, e a mensagem pode pular de vizinho em vizinho, como nos rádios da gincana.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Ligue A a D passando por uma única estação.",
                 "hints": [
-                  "Uma das pontas da nova ligação deve alcançar D.",
-                  "Siga as linhas da estação escolhida."
+                  "Siga com o dedo as linhas que saem de A. Até onde a mensagem já chega?",
+                  "Para D entrar na rede, uma ponta da ligação nova fica em D. Onde fica a outra?"
                 ],
                 "config": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "rota",
-                  "historia": "Cada círculo representa uma estação. As linhas mostram conexões que funcionam nos dois sentidos. A base A já fala com B e C. D está isolada. Instale uma conexão e escolha por onde passar. Esse mapa de pontos e ligações é um grafo.",
-                  "titulo": "A ponte de rádio",
+                  "historia": "Na gincana, cada equipe ficou num ponto da escola com um rádio: portaria, quadra, biblioteca, cantina e laboratório. Só que, por causa das paredes, cada rádio alcança só alguns. A Debinha desenhou isso no quadro: um círculo para cada ponto e uma linha entre dois pontos quando um rádio alcança o outro, nos dois sentidos. Um desenho assim se chama grafo, e os pontos ligados diretamente são vizinhos. O Dedé, na quadra, precisa avisar o laboratório, que não é vizinho dela. Com o dedo, trace um caminho da quadra até o laboratório. Pela biblioteca: a mensagem pula de rádio em rádio. Agora repare na cantina, que não tem nenhuma linha. Que ligação nova você criaria para ela entrar na rede, e por quê? Guarde essa ideia, porque daqui a pouco é você quem vai ligar as estações de uma base lunar.",
+                  "titulo": "Os rádios da gincana",
                   "quadro": "A fala com B e C. Acrescente uma ligação.",
                   "grupos": [
                     {
@@ -65,7 +65,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "A linha tracejada está fora de serviço.",
+              "rever": "O grau de um ponto é o número de vizinhos diretos, as linhas que chegam nele. Quando uma ligação cai, procure outro caminho, como na rede de rádios da escola.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -77,8 +77,8 @@
                 "config": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "grau",
-                  "historia": "O grau de um ponto é o número de ligações que chegam a ele. Falhou a ligação de B com D. Mesmo assim, outra estação mantém contato com todas as outras. Encontre essa estação e conte os vizinhos diretos dela.",
-                  "titulo": "Quando uma linha cai",
+                  "historia": "Depois da gincana, a escola ficou com os rádios e ganhou mais um na cantina, ligado à quadra e ao laboratório. Agora a Debinha quer saber qual ponto é o mais importante da rede. Uma pista é contar os vizinhos diretos de cada ponto, ou seja, as linhas que chegam nele. Esse número se chama grau. Um ponto que você só alcança passando por outro não é vizinho direto e fica fora da conta. Conte as linhas que chegam na quadra. Mostre com os dedos. Três: portaria, biblioteca e cantina. Num dia de chuva, a ligação entre a biblioteca e o laboratório caiu. Ainda dá para a portaria avisar o laboratório? Por onde, e por que a rede não se partiu? Agora é a sua vez: ligue a base à estação isolada passando por uma só parada e, depois, ache a estação mais conectada quando uma linha cai.",
+                  "titulo": "Quando uma ligação cai",
                   "quadro": "A linha tracejada está fora de serviço.",
                   "grupos": [
                     {
@@ -113,7 +113,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "A ponte de rádio",
+      "title": "Os rádios da gincana",
       "objective": "Explorar vizinhança, grau de um vértice e caminhos alternativos em um grafo.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
@@ -127,7 +127,7 @@
     },
     {
       "key": "parte-2",
-      "title": "Quando uma linha cai",
+      "title": "Quando uma ligação cai",
       "objective": "Explorar vizinhança, grau de um vértice e caminhos alternativos em um grafo.",
       "intent": "explanation",
       "blockKeys": ["video-2"],

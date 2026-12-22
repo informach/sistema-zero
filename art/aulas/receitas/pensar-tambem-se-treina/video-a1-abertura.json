@@ -1,0 +1,505 @@
+{
+  "versao": 1,
+  "cenario": "sala",
+  "atores": [
+    {
+      "id": "helena",
+      "x": 346,
+      "y": 112,
+      "escala": 1.18
+    },
+    {
+      "id": "julio",
+      "x": 1500,
+      "y": 112,
+      "escala": 1.18,
+      "de": "com o Júlio",
+      "ate": "recolhendo os pratos"
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 765,
+      "y": 310,
+      "escala": 0.91,
+      "de": "com a Debinha",
+      "ate": "recolhendo os pratos",
+      "retornos": [
+        {
+          "de": "no mesmo dia",
+          "ate": "no sábado",
+          "x": 911,
+          "y": 246,
+          "escala": 1.01
+        }
+      ]
+    },
+    {
+      "id": "dede-inventor",
+      "x": 1115,
+      "y": 216,
+      "escala": 1.04,
+      "de": "com o Dedé",
+      "ate": "recolhendo os pratos",
+      "retornos": [
+        {
+          "de": "Ele abriu o caderno",
+          "ate": "no mesmo dia",
+          "x": 911,
+          "y": 203,
+          "escala": 1.03
+        }
+      ]
+    }
+  ],
+  "pecas": [
+    {
+      "id": "agenda",
+      "arte": "cozinha",
+      "x": 647,
+      "y": 176,
+      "de": "recolhendo os pratos",
+      "ate": "trabalho de ciências"
+    },
+    {
+      "id": "louca",
+      "arte": "julio-louca",
+      "x": 932,
+      "y": 251,
+      "de": "recolhendo os pratos",
+      "ate": "trabalho de ciências",
+      "mover": [
+        {
+          "em": "os pratos",
+          "x": 1086,
+          "y": 196,
+          "arco": 19,
+          "duracao": 1.18
+        }
+      ]
+    },
+    {
+      "id": "mesa-jantar",
+      "arte": "mesa-jantar",
+      "x": 647,
+      "y": 611,
+      "de": "recolhendo os pratos",
+      "ate": "trabalho de ciências"
+    },
+    {
+      "id": "planetas",
+      "arte": "planetas",
+      "x": 647,
+      "y": 176,
+      "de": "trabalho de ciências",
+      "ate": "ele abriu o caderno"
+    },
+    {
+      "id": "projeto",
+      "arte": "projeto",
+      "x": 647,
+      "y": 176,
+      "de": "ele abriu o caderno",
+      "ate": "no mesmo dia"
+    },
+    {
+      "id": "caderno",
+      "arte": "matematica-casa",
+      "x": 647,
+      "y": 176,
+      "de": "no mesmo dia",
+      "ate": "no sábado"
+    },
+    {
+      "id": "mesa-estudo",
+      "arte": "mesa-estudo",
+      "x": 647,
+      "y": 664,
+      "de": "ele abriu o caderno",
+      "ate": "no sábado",
+      "frente": true
+    },
+    {
+      "id": "fechar",
+      "arte": "livro-fechado",
+      "x": 776,
+      "y": 662,
+      "de": "fechou o caderno",
+      "ate": "no sábado",
+      "frente": true,
+      "entradaX": 582
+    },
+    {
+      "id": "mesada",
+      "arte": "carteira",
+      "x": 647,
+      "y": 176,
+      "de": "no sábado",
+      "ate": "na mesma tarde"
+    },
+    {
+      "id": "album",
+      "arte": "album",
+      "x": 647,
+      "y": 176,
+      "de": "na mesma tarde",
+      "ate": "na quarta"
+    },
+    {
+      "id": "figurinha-0",
+      "arte": "figurinha-0",
+      "x": 944,
+      "y": 392,
+      "de": {
+        "fala": "na mesma tarde",
+        "offset": 0.25
+      },
+      "ate": "na quarta",
+      "entradaX": 1570
+    },
+    {
+      "id": "figurinha-1",
+      "arte": "figurinha-1",
+      "x": 1110,
+      "y": 392,
+      "de": {
+        "fala": "na mesma tarde",
+        "offset": 0.62
+      },
+      "ate": "na quarta",
+      "entradaX": 1570
+    },
+    {
+      "id": "figurinha-2",
+      "arte": "figurinha-2",
+      "x": 1276,
+      "y": 392,
+      "de": {
+        "fala": "na mesma tarde",
+        "offset": 0.99
+      },
+      "ate": "na quarta",
+      "entradaX": 1570
+    },
+    {
+      "id": "brinquedo",
+      "arte": "brinquedo",
+      "x": 647,
+      "y": 176,
+      "de": "na quarta",
+      "ate": "talvez você"
+    },
+    {
+      "id": "pergunta",
+      "arte": "lembrar",
+      "x": 647,
+      "y": 176,
+      "de": "talvez você",
+      "ate": "me mostra onde"
+    },
+    {
+      "id": "folha",
+      "arte": "folha",
+      "x": 647,
+      "y": 176,
+      "de": "me mostra onde",
+      "ate": "quando eu falar"
+    },
+    {
+      "id": "ciclo",
+      "arte": "ciclo",
+      "x": 647,
+      "y": 176,
+      "de": "quando eu falar",
+      "ate": "ao longo das"
+    },
+    {
+      "id": "plano",
+      "arte": "estrategias",
+      "x": 647,
+      "y": 176,
+      "de": "ao longo das",
+      "ate": "você pode começar"
+    },
+    {
+      "id": "fim",
+      "arte": "conversar",
+      "x": 647,
+      "y": 176,
+      "de": "você pode começar"
+    },
+    {
+      "id": "papel",
+      "arte": "papel",
+      "x": 687,
+      "y": 420,
+      "de": "cobri quatro",
+      "ate": "quando eu falar",
+      "entradaX": 1987
+    },
+    {
+      "id": "etapa0",
+      "arte": "acao-0",
+      "x": 717,
+      "y": 370,
+      "de": {
+        "fala": "escolher uma ação",
+        "vez": 1
+      },
+      "ate": "ao longo das"
+    },
+    {
+      "id": "etapa1",
+      "arte": "acao-1",
+      "x": 1212,
+      "y": 370,
+      "de": {
+        "fala": "tentar",
+        "vez": 1
+      },
+      "ate": "ao longo das"
+    },
+    {
+      "id": "etapa2",
+      "arte": "acao-2",
+      "x": 717,
+      "y": 573,
+      "de": {
+        "fala": "ver o que aconteceu",
+        "vez": 1
+      },
+      "ate": "ao longo das"
+    },
+    {
+      "id": "etapa3",
+      "arte": "acao-3",
+      "x": 1212,
+      "y": 573,
+      "de": {
+        "fala": "e ajustar",
+        "vez": 1
+      },
+      "ate": "ao longo das"
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.4,
+      "pose": "aceno",
+      "segundos": 1.7
+    },
+    {
+      "ator": "helena",
+      "em": "Imagine uma semana",
+      "pose": "apresentar",
+      "segundos": 3.8
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "recolhendo os pratos",
+        "offset": 0.42
+      },
+      "pose": "apresentar",
+      "segundos": 1.9
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "no mesmo dia",
+        "offset": 0.42
+      },
+      "pose": "apresentar",
+      "segundos": 1.9
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "no sábado",
+        "offset": 0.42
+      },
+      "pose": "apresentar",
+      "segundos": 1.9
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "talvez você",
+        "offset": 0.42
+      },
+      "pose": "apresentar",
+      "segundos": 1.9
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "me mostra onde",
+        "offset": 0.42
+      },
+      "pose": "apresentar",
+      "segundos": 1.9
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "quando eu falar",
+        "offset": 0.42
+      },
+      "pose": "apresentar",
+      "segundos": 1.9
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "ao longo das",
+        "offset": 0.42
+      },
+      "pose": "apresentar",
+      "segundos": 1.9
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "você pode começar",
+        "offset": 0.42
+      },
+      "pose": "apresentar",
+      "segundos": 1.9
+    },
+    {
+      "ator": "helena",
+      "em": "primeira com calma",
+      "pose": "apontar-d",
+      "segundos": 1.2,
+      "alvo": "folha"
+    }
+  ],
+  "camera": [
+    {
+      "de": "tinha cinco",
+      "ate": {
+        "fala": "quando eu falar",
+        "offset": -0.6
+      },
+      "alvo": "folha",
+      "zoom": 1.1,
+      "centroX": 965
+    },
+    {
+      "de": "escolher uma ação",
+      "ate": {
+        "fala": "ao longo das",
+        "offset": -0.6
+      },
+      "alvo": "ciclo",
+      "zoom": 1.1,
+      "centroX": 965
+    }
+  ],
+  "abertura": {
+    "ator": "helena",
+    "ate": "Imagine uma semana",
+    "x": 924,
+    "zoom": 1.89
+  },
+  "dialogos": [
+    {
+      "ator": "dede-inventor",
+      "fala": "Mãe, eu não sei nem por onde começar",
+      "tomada": "pais-fala-dede"
+    },
+    {
+      "ator": "debinha-crianca",
+      "fala": "Esse eu não aprendi",
+      "tomada": "pais-fala-debinha",
+      "retiming": [
+        [
+          0,
+          0
+        ],
+        [
+          0.52,
+          0.52
+        ],
+        [
+          0.55,
+          0.55
+        ],
+        [
+          0.57,
+          0.65
+        ],
+        [
+          0.85,
+          0.85
+        ],
+        [
+          0.9,
+          0.93
+        ],
+        [
+          0.91,
+          1.04
+        ],
+        [
+          0.92,
+          1.1
+        ],
+        [
+          0.93,
+          1.25
+        ],
+        [
+          0.94,
+          1.47
+        ],
+        [
+          0.97,
+          1.67
+        ],
+        [
+          2.08,
+          2.08
+        ]
+      ]
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Júlio recolhe os pratos",
+      "ilustracao": "louca"
+    },
+    {
+      "acao": "Dedé lembra da tarefa",
+      "ilustracao": "planetas"
+    },
+    {
+      "acao": "Dedé fala diante da folha em branco",
+      "ilustracao": "projeto"
+    },
+    {
+      "acao": "Debinha fecha o caderno",
+      "ilustracao": "fechar"
+    },
+    {
+      "acao": "A mesada vira figurinhas",
+      "ilustracao": "figurinha-1"
+    },
+    {
+      "acao": "O dinheiro acaba antes da quarta",
+      "ilustracao": "brinquedo"
+    },
+    {
+      "acao": "Helena cobre quatro linhas",
+      "ilustracao": "papel"
+    },
+    {
+      "acao": "Escolher uma ação",
+      "ilustracao": "etapa0"
+    },
+    {
+      "acao": "Conversar em família",
+      "ilustracao": "fim"
+    }
+  ]
+}

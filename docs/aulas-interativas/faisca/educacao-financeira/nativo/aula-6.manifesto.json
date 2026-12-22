@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Um valor que pode mudar\n\nPerceber que o valor de uma participação pode aumentar ou diminuir.\n\nVídeo ainda não gravado. Fala integral: olitef-faisca-fundamentos-a06-p01"
+      "plannedVideo": "Título: Um valor que pode mudar\n\nPerceber que o valor de uma participação pode aumentar ou diminuir e que ninguém sabe com certeza como ele vai estar amanhã.\n\nVídeo ainda não gravado. Fala integral: olitef-faisca-fundamentos-a06-p01"
     },
     {
       "key": "video-2",
@@ -26,11 +26,11 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Um caminho levou de cinco a quatro. O outro, de cinco a seis.",
+              "rever": "Um caminho foi de cinco para quatro. O outro, de cinco para seis.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "O cartão valia cinco fichas. Onde passou a valer menos?",
+                "prompt": "O cartão valia cinco. Em que caminho passou a valer menos?",
                 "hints": [
                   "Compare cada grupo com as cinco fichas do começo.",
                   "Procure o grupo com uma ficha a mais que cinco."
@@ -47,18 +47,18 @@
                   "fim": [1],
                   "ajuste": "Seis é mais que cinco. Qual grupo ficou menor?",
                   "tente": "Quatro é menos que cinco. Agora procure o grupo maior.",
-                  "explanation": "Pode subir ou descer. Ninguém pode prometer que sempre vai subir."
+                  "explanation": "Talvez suba, talvez desça. Ninguém sabe com certeza o valor de amanhã."
                 }
               }
             },
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "O cartão representa uma parte do negócio. A feira organiza o encontro.",
+              "rever": "O cartão é um pedacinho da barraca. A feira é o lugar onde as pessoas se encontram.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Na feira de brincadeira, mostre o que está à venda.",
+                "prompt": "Na feira dos cartões, mostre o que está à venda.",
                 "hints": [
                   "Procure o cartão com a estrela.",
                   "Onde se encontram quem compra e quem vende?"
@@ -66,7 +66,7 @@
                 "config": {
                   "mechanic": "aula_financas",
                   "cena": "feira",
-                  "depois": "Achou o cartão! Agora mostre o lugar onde as pessoas negociam."
+                  "depois": "Achou o cartão! Agora mostre o lugar onde as pessoas se encontram."
                 },
                 "solution": {
                   "mechanic": "aula_financas",
@@ -74,8 +74,8 @@
                   "inicio": 1,
                   "fim": [2],
                   "ajuste": "A feira é o lugar. Procure o que alguém quer comprar.",
-                  "tente": "O cartão está à venda. Onde as pessoas se encontram?",
-                  "explanation": "O cartão é o que se negocia. A feira é o lugar do encontro."
+                  "tente": "O cartão é o que se vende. Onde as pessoas se encontram?",
+                  "explanation": "O cartão é o que se vende. A feira é o lugar do encontro."
                 }
               }
             }
@@ -88,7 +88,7 @@
     {
       "key": "parte-1",
       "title": "Um valor que pode mudar",
-      "objective": "Perceber que o valor de uma participação pode aumentar ou diminuir.",
+      "objective": "Perceber que o valor de uma participação pode aumentar ou diminuir e que ninguém sabe com certeza como ele vai estar amanhã.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,

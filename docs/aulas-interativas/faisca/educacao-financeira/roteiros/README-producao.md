@@ -16,13 +16,13 @@ A conclusão reúne o percurso dos vídeos e os dois momentos de prática. A cri
 
 **Roteiro:** [olitef-faisca-fundamentos-a01.roteiro.md](olitef-faisca-fundamentos-a01.roteiro.md).
 
-Dinheiro nas trocas (MA01/MT01); Como um pagamento muda o saldo (MA01/MT01).
+Dinheiro nas trocas (MA01/MT01); Pagar pelo celular (MA01/MT01).
 
 ## Aula 02. Escolhas que cabem
 
 **Roteiro:** [olitef-faisca-fundamentos-a02.roteiro.md](olitef-faisca-fundamentos-a02.roteiro.md).
 
-O que a personagem precisa? (MA01/MT04); O que saiu e o que ficou (MA01/MT04).
+O que ajuda agora? (MA01/MT04); O que saiu e o que ficou (MA01/MT04).
 
 ## Aula 03. Olhar preços e esperar
 
@@ -53,3 +53,5 @@ Um valor que pode mudar (MA03/MT01); O lugar da negociação (MA03/MT02 a 03).
 A fala integral de cada aula está no TXT correspondente. Direção visual e prática ficam fora do áudio. Não foram introduzidos personagens com frases substituídas. Os arquivos de edição registram os clipes e a ausência de intervenções. Não há áudio gerado, vídeo gravado ou publicação nestes arquivos.
 
 Conferir: exemplos numéricos; sincronia entre palavra e representação; nenhuma instrução de compra real; legendas e alternativa de acesso; números falados com clareza; uma representação nova por vez. Ensaiar com pessoas da faixa e registrar apoios e compreensão antes da gravação em lote.
+
+Os vídeos são animados em flat 2D no EdiSVG, com Helena como professora e Debinha e Dedé crianças em cena, sem voz própria. O review pedagógico, o acervo a desenhar, o storyboard de cada aula e o contrato de cena ficam em [producao-flat2d](../producao-flat2d/README.md). As pausas de participação da criança são marcadas no storyboard e entram na edição como silêncio com a imagem parada.

@@ -12,23 +12,23 @@
 
 [warm, curious voice] Leo não quer a pipa. Vou vendê-la na banca.
 
-[warm, curious voice] Entraram R$ 6 na carteira. Vou pagar a bola.
+[warm, curious voice] Entraram R$ 6 na carteira. Vou desfazer a venda.
 
-[warm, curious voice] Lia ficou com a bola. Vou desfazer a compra.
+[warm, curious voice] A pipa voltou para Lia. Vou vender de novo.
 
-[warm, curious voice] A bola voltou para Leo e os R$ 6 voltaram para Lia.
+[warm, curious voice] O dinheiro da venda está na carteira. O que falta para Lia ficar com a bola?
 
 [warm, curious voice] A banca oferece seis reais.
 
 [warm, curious voice] Na carteira · R$ 0
 
-[warm, curious voice] Há R$ 1 na carteira. Vou testar a banca que paga R$ 7.
+[warm, curious voice] Há R$ 1 na carteira. Vou testar uma das propostas.
 
-[warm, curious voice] Agora há R$ 8. Vou pagar a bola.
+[warm, curious voice] Veja a carteira. Vou desfazer a venda.
 
-[warm, curious voice] A bola passou para Lia. Vou desfazer a compra.
+[warm, curious voice] Agora vou testar a outra proposta.
 
-[warm, curious voice] Leo recebeu a bola de volta. Os R$ 8 voltaram para Lia.
+[warm, curious voice] Compare a carteira nas duas vendas com o preço da bola.
 
 [warm, curious voice] Uma banca oferece seis reais e a outra, sete reais.
 
@@ -42,11 +42,11 @@
 
 [warm, curious voice] Vou marcar a primeira frase.
 
-[warm, curious voice] Agora vou incluir a segunda no relatório.
+[warm, curious voice] Ela entrou no relatório. Vou tocar de novo para retirar.
 
-[warm, curious voice] Vou retirar a primeira frase.
+[warm, curious voice] Agora vou marcar a segunda frase.
 
-[warm, curious voice] A segunda continua marcada. Antes de conferir, procure duas frases sustentadas pelo caso.
+[warm, curious voice] Antes de conferir, procure as frases sustentadas pelo caso.
 
 [warm, curious voice] Lia pode vender a pipa para Bia.
 
@@ -64,7 +64,7 @@
 
 [warm, curious voice] Leia o bilhete. Depois da saída, restaram R$ 15.
 
-[warm, curious voice] Escolhi esta ficha. Saldo. Vou colocá-la no bilhete.
+[warm, curious voice] Escolhi uma ficha para testar. Vou colocá-la no bilhete.
 
 [warm, curious voice] A ficha entrou. Agora veja como retirá-la.
 
@@ -84,11 +84,9 @@
 
 [warm, curious voice] Vou testar uma opção no primeiro quadro.
 
-[warm, curious voice] Vou marcar outra no segundo quadro.
+[warm, curious voice] Posso mudar de ideia. Vou marcar a outra.
 
-[warm, curious voice] Agora vou mudar apenas a primeira escolha.
-
-[warm, curious voice] O outro quadro não mudou. Confira as duas escolhas antes de enviar.
+[warm, curious voice] O segundo quadro continua vazio. Confira as pistas e escolha nos dois.
 
 [warm, curious voice] Conta. Pix para a oficina
 
@@ -158,11 +156,11 @@
 
 [warm, curious voice] Identifique se o dinheiro entrou ou saiu.
 
-[warm, curious voice] Vou marcar o primeiro valor.
+[warm, curious voice] Vou marcar o primeiro valor. Observe a soma.
 
-[warm, curious voice] Agora vou incluir o segundo. Observe a soma.
+[warm, curious voice] Vou tocar de novo para retirar o valor.
 
-[warm, curious voice] Vou retirar o primeiro valor.
+[warm, curious voice] Agora vou marcar o segundo valor.
 
 [warm, curious voice] Só o segundo valor ficou na conta. Veja o sinal dele.
 
@@ -189,6 +187,12 @@
 [warm, curious voice] Reduz
 
 [warm, curious voice] Aumenta
+
+[warm, curious voice] Posso trocar. Vou marcar outra no mesmo quadro.
+
+[warm, curious voice] E a terceira. Só vale a que estiver marcada quando você conferir.
+
+[warm, curious voice] O segundo quadro continua vazio. Faça as contas e escolha nos dois quadros.
 
 [warm, curious voice] Mostra. 220 − 110 + 5
 
@@ -246,7 +250,7 @@
 
 [warm, curious voice] O pedido com entrega custa R$ 50 em A e R$ 52 em B.
 
-[warm, curious voice] Divida o total entregue de A pelo número de cadernos de A.
+[warm, curious voice] Para achar o preço por caderno, que total de A você deve usar?
 
 [warm, curious voice] Total de A. Produto + entrega
 
@@ -292,7 +296,7 @@
 
 [warm, curious voice] Depois de três semanas, há R$ 95. A meta é R$ 110.
 
-[warm, curious voice] Some o novo aporte a R$ 95 e compare com R$ 110.
+[warm, curious voice] Parta do saldo da terceira semana e acrescente só o que entrou na quarta. Chegou à meta?
 
 [warm, curious voice] Falta agora. Meta − saldo
 
@@ -316,9 +320,9 @@
 
 [warm, curious voice] Marque uma parte.
 
-[warm, curious voice] Junte mais uma parte igual.
+[warm, curious voice] Toque de novo para desmarcar.
 
-[warm, curious voice] Desmarque a primeira.
+[warm, curious voice] Agora marque outra parte.
 
 [warm, curious voice] Observe quanto ficou marcado.
 
@@ -336,7 +340,7 @@
 
 [warm, curious voice] Você separou 60 de 120 figurinhas.
 
-[warm, curious voice] Só metade das 30 novas precisa entrar na seleção.
+[warm, curious voice] Com mais figurinhas, a metade cresce. Qual é a nova metade? Quanto você já separou?
 
 [warm, curious voice] Clube A. 50% de 80
 
@@ -356,15 +360,11 @@
 
 [warm, curious voice] 10% de R$ 50 são R$ 5. Se o preço mudar para R$ 60, os mesmos 10% passam a valer R$ 6.
 
-[warm, curious voice] O desconto incide sobre o preço com aumento.
+[warm, curious voice] Pense no valor sobre o qual os 10% foram calculados em cada mudança.
 
 [warm, curious voice] Aplique o aumento primeiro.
 
-[warm, curious voice] Experimente usar o preço antigo.
-
-[warm, curious voice] Teste o desconto sobre o novo preço.
-
-[warm, curious voice] O preço final mudou quando a base mudou.
+[warm, curious voice] O preço subiu. Agora escolha sobre qual preço calcular o desconto.
 
 [warm, curious voice] Início · R$ 100
 
@@ -378,7 +378,7 @@
 
 [warm, curious voice] A peça de R$ 200 foi a R$ 220. O desconto de 10% levou o preço a R$ 198.
 
-[warm, curious voice] O cupom substitui o desconto. Retire o valor fixo do preço com aumento.
+[warm, curious voice] O cupom entra no lugar do desconto. Ele é um valor fixo ou uma porcentagem?
 
 [warm, curious voice] Peça A. 110 menos 10% de 110
 
@@ -400,7 +400,7 @@
 
 [warm, curious voice] A 10% por mês, R$ 50 geram R$ 5 por mês. Em três meses, são R$ 15 de juros simples.
 
-[warm, curious voice] No simples, calcule os dois ganhos sobre o capital inicial.
+[warm, curious voice] Lembre a regra do simples. A base muda de um período para outro?
 
 [warm, curious voice] Vou testar uma base para o segundo ganho.
 
@@ -430,7 +430,7 @@
 
 [warm, curious voice] A juros simples, R$ 200 viraram R$ 240 em dois meses.
 
-[warm, curious voice] Procure o ganho de um só mês sobre o capital inicial.
+[warm, curious voice] O regime e a taxa não mudaram. Como foi calculado cada ganho até aqui?
 
 [warm, curious voice] Juros totais. 2 × 10% de 200
 
@@ -454,7 +454,7 @@
 
 [warm, curious voice] A juros compostos, R$ 200 viraram R$ 242 em dois meses.
 
-[warm, curious voice] Na terceira rodada, use o saldo que fechou a segunda.
+[warm, curious voice] O regime não mudou. Qual saldo serve de base para o terceiro mês?
 
 [warm, curious voice] 2º ganho. 10% da nova base
 
@@ -486,7 +486,7 @@
 
 [warm, curious voice] O contrato soma quatro parcelas de R$ 60. A compra à vista custava R$ 200.
 
-[warm, curious voice] Separe os juros do valor pago. O restante reduz a dívida.
+[warm, curious voice] A parcela tem duas partes. Qual delas diminui a dívida?
 
 [warm, curious voice] Parcelado. 4 × 60
 
@@ -634,8 +634,6 @@
 
 [warm, curious voice] Leia o bilhete. Sua meta foi elevada na reunião.
 
-[warm, curious voice] Escolhi esta ficha. Selic. Vou colocá-la no bilhete.
-
 [warm, curious voice] Sua meta foi elevada na reunião.
 
 [warm, curious voice] Mostrou alta de 0,4% na cesta do mês.
@@ -652,9 +650,7 @@
 
 [warm, curious voice] Abra a segunda para comparar.
 
-[warm, curious voice] Experimente marcar a primeira.
-
-[warm, curious voice] A marca mostra a escolha. Você pode mudar antes de conferir.
+[warm, curious voice] As duas pistas estão abertas. Compare e marque a sua escolha.
 
 [warm, curious voice] Jornal A
 
@@ -674,7 +670,7 @@
 
 [warm, curious voice] Um preço maior pode elevar o total vendido sem mudar a quantidade.
 
-[warm, curious voice] Para saber quem recebeu, compare os grupos.
+[warm, curious voice] O total da vila mostra como a renda foi dividida?
 
 [warm, curious voice] Farinha. Mais R$ 80.
 
@@ -736,8 +732,6 @@
 
 [warm, curious voice] Leia o bilhete. O resgate chega depois da compra.
 
-[warm, curious voice] Escolhi esta ficha. Liquidez. Vou colocá-la no bilhete.
-
 [warm, curious voice] O resgate chega depois da compra.
 
 [warm, curious voice] O emissor deixou de pagar a dívida.
@@ -776,11 +770,9 @@
 
 [warm, curious voice] Uma taxa fixa vale até o vencimento. Se o contrato segue o IPCA, o resultado depende da inflação.
 
-[warm, curious voice] 100% de uma referência corresponde à referência inteira.
+[warm, curious voice] Releia o contrato: 100% de quê? Quanto vale esse índice no fim?
 
 [warm, curious voice] Leia o bilhete. 8% ao ano até o vencimento.
-
-[warm, curious voice] Escolhi esta ficha. Prefixada. Vou colocá-la no bilhete.
 
 [warm, curious voice] 8% ao ano até o vencimento.
 
@@ -984,8 +976,6 @@
 
 [warm, curious voice] Leia o bilhete. No dia 3 entraram R$ 150 da família.
 
-[warm, curious voice] Escolhi esta ficha. Depósito. Vou colocá-la no bilhete.
-
 [warm, curious voice] No dia 3 entraram R$ 150 da família.
 
 [warm, curious voice] No dia 20 saíram R$ 40 para a feira.
@@ -1019,8 +1009,6 @@
 [warm, curious voice] Conte 12 pagamentos por ano a partir do início da renda.
 
 [warm, curious voice] Leia o bilhete. A equipe compra partes do título ao longo do tempo.
-
-[warm, curious voice] Escolhi esta ficha. Acumulação. Vou colocá-la no bilhete.
 
 [warm, curious voice] A equipe compra partes do título ao longo do tempo.
 
@@ -1190,8 +1178,6 @@
 
 [warm, curious voice] Leia o bilhete. A empresa recebe o dinheiro e assume o compromisso.
 
-[warm, curious voice] Escolhi esta ficha. Emissora. Vou colocá-la no bilhete.
-
 [warm, curious voice] A empresa recebe o dinheiro e assume o compromisso.
 
 [warm, curious voice] O documento registra juros e vencimento.
@@ -1230,11 +1216,9 @@
 
 [warm, curious voice] Um CDB e uma cota de fundo podem aparecer lado a lado no mesmo aplicativo e ter proteções diferentes.
 
-[warm, curious voice] Leia quem emite o produto e qual regra o abrange.
+[warm, curious voice] Trocar de aplicativo muda o produto ou quem o emitiu?
 
 [warm, curious voice] Leia o bilhete. É do banco associado e pode ser elegível ao FGC.
-
-[warm, curious voice] Escolhi esta ficha. CDB. Vou colocá-la no bilhete.
 
 [warm, curious voice] É do banco associado e pode ser elegível ao FGC.
 
@@ -1286,7 +1270,7 @@
 
 [warm, curious voice] A compra custou R$ 60 e houve distribuição de R$ 8. Em A, a venda por R$ 56 gerou ganho total de R$ 4.
 
-[warm, curious voice] Some a distribuição à venda de B e subtraia a compra.
+[warm, curious voice] Faça para B o mesmo caminho que deu o ganho de A.
 
 [warm, curious voice] Resultado A. 46 + 6 − 50
 
@@ -1306,11 +1290,9 @@
 
 [warm, curious voice] O índice é o indicador. A cota é o que o investidor compra.
 
-[warm, curious voice] Acompanhar uma referência também expõe a quedas.
+[warm, curious voice] Se o fundo segue o índice, o que acontece com ele quando o índice muda?
 
 [warm, curious voice] Leia o bilhete. Registra o desempenho da carteira teórica.
-
-[warm, curious voice] Escolhi esta ficha. Índice. Vou colocá-la no bilhete.
 
 [warm, curious voice] Registra o desempenho da carteira teórica.
 
@@ -1422,8 +1404,6 @@
 
 [warm, curious voice] Leia o bilhete. Atuação de um banco comercial.
 
-[warm, curious voice] Escolhi esta ficha. Banco Central. Vou colocá-la no bilhete.
-
 [warm, curious voice] Atuação de um banco comercial.
 
 [warm, curious voice] Condições da apólice de um automóvel.
@@ -1462,8 +1442,6 @@
 
 [warm, curious voice] Leia o bilhete. O CDB segue uma proporção da taxa DI.
 
-[warm, curious voice] Escolhi esta ficha. CDI. Vou colocá-la no bilhete.
-
 [warm, curious voice] O CDB segue uma proporção da taxa DI.
 
 [warm, curious voice] O objetivo é medir a inflação ao consumidor.
@@ -1494,11 +1472,9 @@
 
 [warm, curious voice] Se a data prevista é amanhã, procure o lançamento antes de contar com o dinheiro.
 
-[warm, curious voice] Procure o lançamento, a data e a descrição.
+[warm, curious voice] Pense no que é prova e no que é só previsão.
 
 [warm, curious voice] Leia o bilhete. No dia 8 de junho entraram R$ 120.
-
-[warm, curious voice] Escolhi esta ficha. Início. Vou colocá-la no bilhete.
 
 [warm, curious voice] No dia 8 de junho entraram R$ 120.
 
@@ -1533,8 +1509,6 @@
 [warm, curious voice] Compare taxas para o mesmo período, após aplicar a regra.
 
 [warm, curious voice] Leia o bilhete. Acompanha a taxa básica conforme a regra do título.
-
-[warm, curious voice] Escolhi esta ficha. Tesouro Selic. Vou colocá-la no bilhete.
 
 [warm, curious voice] Acompanha a taxa básica conforme a regra do título.
 
@@ -1574,8 +1548,6 @@
 
 [warm, curious voice] Leia o bilhete. Marca a passagem entre guardar e receber.
 
-[warm, curious voice] Escolhi esta ficha. Conversão. Vou colocá-la no bilhete.
-
 [warm, curious voice] Marca a passagem entre guardar e receber.
 
 [warm, curious voice] Tem 60 pagamentos mensais.
@@ -1605,8 +1577,6 @@
 [warm, curious voice] Separe o horário do pedido do horário do recebimento.
 
 [warm, curious voice] Leia o bilhete. Durante a janela, o envio está suspenso.
-
-[warm, curious voice] Escolhi esta ficha. Pausa. Vou colocá-la no bilhete.
 
 [warm, curious voice] Durante a janela, o envio está suspenso.
 
@@ -1694,8 +1664,6 @@
 
 [warm, curious voice] Leia o bilhete. Título emitido pelo banco ligado a recebíveis imobiliários.
 
-[warm, curious voice] Escolhi esta ficha. LCI. Vou colocá-la no bilhete.
-
 [warm, curious voice] Título emitido pelo banco ligado a recebíveis imobiliários.
 
 [warm, curious voice] Título ligado ao financiamento da produção rural.
@@ -1724,13 +1692,11 @@
 
 [warm, curious voice] No caso estudado, o RDC é um depósito na cooperativa e o RDB, no banco. Confira sempre o emissor.
 
-[warm, curious voice] No banco associado, consulte as condições do FGC. Na cooperativa associada, verifique as regras do FGCoop.
+[warm, curious voice] Um recibo de banco e um de cooperativa podem ter fundos garantidores diferentes. Confira o emissor de cada um.
 
 [warm, curious voice] Confira se a instituição é um banco ou uma cooperativa.
 
 [warm, curious voice] Leia o bilhete. Recibo emitido por uma cooperativa de crédito.
-
-[warm, curious voice] Escolhi esta ficha. RDC. Vou colocá-la no bilhete.
 
 [warm, curious voice] Recibo emitido por uma cooperativa de crédito.
 
@@ -1766,8 +1732,6 @@
 
 [warm, curious voice] Leia o bilhete. Qual instituição recebeu o depósito?
 
-[warm, curious voice] Escolhi esta ficha. Emissor. Vou colocá-la no bilhete.
-
 [warm, curious voice] Qual instituição recebeu o depósito?
 
 [warm, curious voice] Quanto já está comprometido nesse grupo?
@@ -1801,8 +1765,6 @@
 [warm, curious voice] Investigue de onde vem a renda e onde podem ocorrer perdas.
 
 [warm, curious voice] Leia o bilhete. A carteira inclui galpões para aluguel.
-
-[warm, curious voice] Escolhi esta ficha. FII. Vou colocá-la no bilhete.
 
 [warm, curious voice] A carteira inclui galpões para aluguel.
 
@@ -1845,8 +1807,6 @@
 [warm, curious voice] Identifique o índice e os ativos que o compõem.
 
 [warm, curious voice] Leia o bilhete. Acompanha um índice de empresas listadas.
-
-[warm, curious voice] Escolhi esta ficha. ETF de ações. Vou colocá-la no bilhete.
 
 [warm, curious voice] Acompanha um índice de empresas listadas.
 
@@ -1892,7 +1852,7 @@
 
 [warm, curious voice] A cota custou R$ 40. A distribuição foi de R$ 5. A venda A por R$ 37 gerou ganho total de R$ 2.
 
-[warm, curious voice] Compra e distribuição foram iguais. Compare os dois preços de venda.
+[warm, curious voice] De A para B, o que mudou e o que ficou igual?
 
 [warm, curious voice] Recebido. Venda + distribuição
 
@@ -1910,7 +1870,7 @@
 
 [warm, curious voice] Acima de 8,5% ao ano, a parcela adicional é de 0,5% ao mês. As duas regras incluem a TR.
 
-[warm, curious voice] Sete décimos da meta anual ainda são uma referência anual.
+[warm, curious voice] Releia a regra da poupança no caderno. O que acontece depois dos 70%?
 
 [warm, curious voice] A parcela anual, antes da TR, supera 6%?
 
@@ -1962,7 +1922,7 @@
 
 [warm, curious voice] Dos R$ 270 mil do grupo, R$ 250 mil cabem no teto ordinário.
 
-[warm, curious voice] Desconte do limite global o que já foi pago nessa janela.
+[warm, curious voice] O teto global vale para toda a janela de quatro anos. Quanto dele já foi usado?
 
 [warm, curious voice] R$ 10 mil
 
@@ -2038,7 +1998,7 @@
 
 [warm, curious voice] Se há R$ 80 e você separa R$ 50 para a meta, restam R$ 30 para outros gastos.
 
-[warm, curious voice] Considere só o que falta. Se sobrarem frações de centavo, arredonde para cima.
+[warm, curious voice] Considere só o que falta. Com frações de centavo, que valor garante que nada falte?
 
 [warm, curious voice] Meta. Mais R$ 1.200.
 
@@ -2062,7 +2022,7 @@
 
 [warm, curious voice] É preciso reservar R$ 125 por mês. O saldo inicial é R$ 200 e o prazo é de oito meses.
 
-[warm, curious voice] O dinheiro separado para a meta já tem destino. Subtraia o aporte do disponível.
+[warm, curious voice] O dinheiro do aporte já tem destino. Quanto fica livre para gastar?
 
 [warm, curious voice] R$ 25
 
@@ -2158,15 +2118,15 @@
 
 [warm, curious voice] Com R$ 100 a 2% mensais, o primeiro ganho é R$ 2 em ambos os regimes.
 
-[warm, curious voice] No composto, cada saldo passa a ser a base do mês seguinte.
+[warm, curious voice] Releia a regra do composto no caderno e pense no fim do primeiro mês.
 
 [warm, curious voice] Começamos com dois saldos iguais. Vou avançar um mês.
 
-[warm, curious voice] Cada saldo ganhou R$ 10. Vou avançar mais um mês.
+[warm, curious voice] Cada saldo ganhou R$ 10. Vou voltar ao começo.
 
-[warm, curious voice] Os juros compostos renderam dez centavos a mais. Vou voltar um mês.
+[warm, curious voice] Os saldos voltaram a R$ 1.000. Vou avançar um mês de novo.
 
-[warm, curious voice] Os saldos se igualam no primeiro mês. Quando começam a se separar?
+[warm, curious voice] No primeiro mês, os saldos são iguais. Avance e descubra quando começam a se separar.
 
 [warm, curious voice] Tempo
 
@@ -2230,6 +2190,12 @@
 
 [warm, curious voice] Diferença · R$ 3,69
 
+[warm, curious voice] Cada saldo ganhou R$ 10. Vou avançar mais um mês.
+
+[warm, curious voice] Os juros compostos renderam dez centavos a mais. Vou voltar um mês.
+
+[warm, curious voice] Os saldos se igualam no primeiro mês. Quando começam a se separar?
+
 [warm, curious voice] Qual saldo será maior no sexto mês?
 
 [warm, curious voice] Composto
@@ -2238,7 +2204,7 @@
 
 [warm, curious voice] No mês 6, o saldo composto é R$ 1.061,52 e o simples é R$ 1.060.
 
-[warm, curious voice] Compare 1% de R$ 1.000 com 1% do saldo composto.
+[warm, curious voice] No mês seguinte, qual ganho será maior, o do simples ou o do composto? Por quê?
 
 [warm, curious voice] Simples. 6 ganhos de R$ 10
 
@@ -2256,13 +2222,13 @@
 
 [warm, curious voice] Com alta de 10% no saldo e de 5% nos preços, divida 1,10 por 1,05. Tire 1 e multiplique por 100. O ganho é de aproximadamente 4,76%.
 
-[warm, curious voice] Divida os fatores acumulados sem arredondar. Tire 1 e converta em porcentagem.
+[warm, curious voice] O ganho real compara quantas cestas o dinheiro compra. Como você mediu isso nas rodadas anteriores?
 
 [warm, curious voice] O saldo e a cesta começam em R$ 100. Vou avançar um mês.
 
-[warm, curious voice] O saldo foi a R$ 101 e a cesta a R$ 100,50. Vou avançar de novo.
+[warm, curious voice] O saldo foi a R$ 101 e a cesta a R$ 100,50. Vou voltar ao começo.
 
-[warm, curious voice] O saldo se afastou mais do preço da cesta. Vou voltar ao primeiro mês.
+[warm, curious voice] De volta ao mês 0. Vou avançar um mês de novo.
 
 [warm, curious voice] Compare o saldo e a cesta sempre no mesmo mês.
 
@@ -2303,6 +2269,10 @@
 [warm, curious voice] Saldo · R$ 109,37   •   Cesta · R$ 104,59
 
 [warm, curious voice] Ganho real · 4,57%
+
+[warm, curious voice] O saldo foi a R$ 101 e a cesta a R$ 100,50. Vou avançar de novo.
+
+[warm, curious voice] O saldo se afastou mais do preço da cesta. Vou voltar ao primeiro mês.
 
 [warm, curious voice] O ganho real será maior que 3%?
 
@@ -2368,9 +2338,9 @@
 
 [warm, curious voice] Vou incluir um pacote de 750 g.
 
-[warm, curious voice] Após a perda, sobraram 675 g úteis. Vou acrescentar outro pacote.
+[warm, curious voice] Após a perda, sobraram 675 g úteis. Vou retirar o pacote.
 
-[warm, curious voice] Agora há 1.350 g úteis. Vou retirar um pacote.
+[warm, curious voice] Sem pacote, não há massa útil. Vou incluir um de novo.
 
 [warm, curious voice] O frete continua em R$ 4, mesmo quando muda a quantidade.
 
@@ -2419,6 +2389,10 @@
 [warm, curious voice] 4.050 g úteis
 
 [warm, curious voice] Custo · R$ 76
+
+[warm, curious voice] Após a perda, sobraram 675 g úteis. Vou acrescentar outro pacote.
+
+[warm, curious voice] Agora há 1.350 g úteis. Vou retirar um pacote.
 
 [warm, curious voice] Dois pacotes bastam após as perdas?
 
@@ -2522,6 +2496,10 @@
 
 [warm, curious voice] Retorno · 30%
 
+[warm, curious voice] A venda por R$ 850 ainda dá perda. Vou voltar ao preço inicial.
+
+[warm, curious voice] Com a venda por R$ 800, a perda é maior. Vou subir R$ 50 de novo.
+
 [warm, curious voice] Com venda de R$ 900, qual o sinal do retorno?
 
 [warm, curious voice] Positivo
@@ -2530,13 +2508,33 @@
 
 [warm, curious voice] Uma participação de R$ 1.000 foi vendida por R$ 900, com perda de 10%.
 
-[warm, curious voice] Quem empresta pode cobrar o combinado, mas o devedor pode atrasar.
+[warm, curious voice] Compare o papel de quem empresta com o de quem é sócio.
 
 [warm, curious voice] Ganho. Venda − compra
 
 [warm, curious voice] Retorno. Ganho ÷ 1.000 × 100
 
 [warm, curious voice] 9,09 %
+
+[warm, curious voice] Exemplo com um bilhete de treino. Ele não faz parte do caso.
+
+[warm, curious voice] Este bilhete é só de treino: a conta de luz vence no dia 10.
+
+[warm, curious voice] O bilhete fala de quando. Escolhi a ficha Quando e vou tocar no bilhete.
+
+[warm, curious voice] A ficha entrou no bilhete. Para retirar, toque nele de novo.
+
+[warm, curious voice] A ficha voltou. Agora é sua vez, com os bilhetes do caso.
+
+[warm, curious voice] No exemplo, R$ 80 rendem 5% na primeira rodada e viram R$ 84.
+
+[warm, curious voice] No exemplo, o pagamento vence no dia 6.
+
+[warm, curious voice] No exemplo, o todo é R$ 12, em quatro partes iguais.
+
+[warm, curious voice] No exemplo, há uma venda de picolés e um gasto com palitos.
+
+[warm, curious voice] No exemplo, o saldo foi de R$ 70 para R$ 45 e depois para R$ 65.
 
 [warm, curious voice] Escolha uma atividade no mapa. Cada uma tem três estrelas. Você pode começar por qualquer uma.
 
@@ -2632,7 +2630,7 @@
 
 [warm, curious voice] Inclua as duas entradas e a saída de maio.
 
-[warm, curious voice] O extra aumenta o caixa. A entrega é de outro mês.
+[warm, curious voice] Leia a data de cada recibo. Depois veja se o valor entra ou sai.
 
 [warm, curious voice] R$ 220 − R$ 110 + R$ 5 = R$ 115.
 
@@ -2748,9 +2746,11 @@
 
 [warm, curious voice] Aplique o aumento e escolha a base do desconto.
 
-[warm, curious voice] Use o preço depois da primeira mudança.
+[warm, curious voice] Aplique o aumento. Depois compare o desconto calculado em cada base.
 
 [warm, curious voice] O desconto de R$ 11 deixou o preço em R$ 99.
+
+[warm, curious voice] O desconto incide sobre o preço com aumento.
 
 [warm, curious voice] Uma peça de R$ 200 sobe 10% e depois recebe desconto de 10%.
 
@@ -2774,9 +2774,11 @@
 
 [warm, curious voice] Escolha a base do segundo ganho. Confira o saldo.
 
-[warm, curious voice] No simples, retome o valor inicial.
+[warm, curious voice] Releia a regra do regime simples no caderno. Depois teste cada base.
 
 [warm, curious voice] Segundo ganho de R$ 10. Montante de R$ 120.
+
+[warm, curious voice] No simples, calcule os dois ganhos sobre o capital inicial.
 
 [warm, curious voice] R$ 200 a juros simples de 10% por mês, durante dois meses. Sem aportes.
 
@@ -2792,6 +2794,8 @@
 
 [warm, curious voice] Juros simples de 10% por período sobre R$ 200, por dois períodos, sem outros movimentos.
 
+[warm, curious voice] Releia a regra do regime simples. Qual valor serve de base em cada período?
+
 [warm, curious voice] Entram mais R$ 20, calculados sobre R$ 200.
 
 [warm, curious voice] E no terceiro período, sem mudar a regra?
@@ -2802,7 +2806,7 @@
 
 [warm, curious voice] R$ 100 a juros compostos de 10% por mês, durante dois meses. Sem aportes.
 
-[warm, curious voice] No composto, os juros anteriores também rendem.
+[warm, curious voice] Releia a regra do regime composto no caderno. Depois teste cada base.
 
 [warm, curious voice] Segundo ganho de R$ 11. Montante de R$ 121.
 
@@ -2817,6 +2821,8 @@
 [warm, curious voice] R$ 24,20
 
 [warm, curious voice] R$ 200 rendem 10% por período, no regime composto. Após um período o saldo é R$ 220.
+
+[warm, curious voice] Releia a regra do regime composto. Qual valor serve de base no segundo período?
 
 [warm, curious voice] O saldo final cairia para R$ 240, com dois ganhos de R$ 20.
 
@@ -2908,9 +2914,11 @@
 
 [warm, curious voice] Some apenas a produção final.
 
-[warm, curious voice] O preço do pão já inclui a farinha.
+[warm, curious voice] Para cada valor, pergunte: é produção final ou já foi contado em outro?
 
 [warm, curious voice] A produção final soma R$ 420.
+
+[warm, curious voice] Para saber quem recebeu, compare os grupos.
 
 [warm, curious voice] A produção local cresceu 8% em reais. O relatório não mostra a distribuição nem os preços.
 
@@ -2988,6 +2996,8 @@
 
 [warm, curious voice] Duas ofertas duram um ano. Quem sabe o valor da taxa hoje?
 
+[warm, curious voice] 100% de uma referência corresponde à referência inteira.
+
 [warm, curious voice] O índice futuro ainda pode mudar.
 
 [warm, curious voice] Um contrato paga 100% de um índice. A taxa do índice será conhecida só no fim do período.
@@ -3004,7 +3014,7 @@
 
 [warm, curious voice] Monte 100% da referência. Observe a taxa anual.
 
-[warm, curious voice] Cada bloco vale um décimo do CDI. Use dez blocos para representar 100% dele.
+[warm, curious voice] Cada bloco vale um décimo do CDI. Quantos blocos formam o CDI inteiro?
 
 [warm, curious voice] A taxa calculada é 8% ao ano.
 
@@ -3088,6 +3098,8 @@
 
 [warm, curious voice] O aplicativo oferece um CDB elegível e uma cota de fundo. Qual informação é confiável?
 
+[warm, curious voice] Leia quem emite o produto e qual regra o abrange.
+
 [warm, curious voice] Uma corretora oferece CDB elegível de banco associado ao FGC, fundo e debênture. Os limites estão livres.
 
 [warm, curious voice] É preciso conferir o mesmo emissor, o produto e os limites.
@@ -3102,7 +3114,7 @@
 
 [warm, curious voice] Abra os dois finais. Ajuste o resultado bruto do final A.
 
-[warm, curious voice] Some a distribuição à venda A e desconte a compra.
+[warm, curious voice] Pense em tudo o que entrou com a participação e no que saiu na compra.
 
 [warm, curious voice] R$ 46 + R$ 6 − R$ 50 = R$ 2.
 
@@ -3134,9 +3146,13 @@
 
 [warm, curious voice] O clube quer investir seguindo um índice.
 
+[warm, curious voice] Acompanhar uma referência também expõe a quedas.
+
 [warm, curious voice] O fundo procura acompanhar o indicador.
 
 [warm, curious voice] O clube quer acompanhar um índice sem montar ações uma a uma. O fundo E busca seguir esse índice.
+
+[warm, curious voice] Leia cada frase e pense no que o ETF tenta acompanhar.
 
 [warm, curious voice] A cota pode cair ao acompanhar a carteira.
 
@@ -3234,7 +3250,11 @@
 
 [warm, curious voice] O aniversário é amanhã. Qual registro mostra dinheiro já creditado, em vez de uma previsão?
 
+[warm, curious voice] Abra os dois cartões. Qual deles registra algo que já aconteceu?
+
 [warm, curious voice] Hoje é dia 7. A conta permite sacar e o próximo crédito do ciclo está previsto para o dia 8.
+
+[warm, curious voice] Procure o lançamento, a data e a descrição.
 
 [warm, curious voice] Um lançamento de rendimento no extrato.
 
@@ -3410,7 +3430,7 @@
 
 [warm, curious voice] A meta Selic simulada é de 8% ao ano. Primeiro represente a meta inteira.
 
-[warm, curious voice] Dez blocos representam a referência inteira, antes de aplicar a regra da poupança.
+[warm, curious voice] Quantos blocos formam a referência inteira? Ainda não aplique a regra da poupança.
 
 [warm, curious voice] Dez blocos formam os 8% anuais da meta Selic.
 
@@ -3419,6 +3439,8 @@
 [warm, curious voice] A referência do cenário é 8% ao ano. Considere a meta Selic da regra nova da poupança.
 
 [warm, curious voice] Monte 70% da referência. Observe a taxa anual.
+
+[warm, curious voice] Sete décimos da meta anual ainda são uma referência anual.
 
 [warm, curious voice] A taxa calculada é 5,6% ao ano. Ainda falta mensalizar e considerar a TR.
 
@@ -3466,6 +3488,8 @@
 
 [warm, curious voice] Calcule quanto falta. Desconte apenas o saldo atual.
 
+[warm, curious voice] Considere só o que falta. Se sobrarem frações de centavo, arredonde para cima.
+
 [warm, curious voice] Faltam R$ 1.000 para a meta.
 
 [warm, curious voice] A meta menos o saldo guardado dá o valor que ainda precisa ser reservado.
@@ -3474,7 +3498,7 @@
 
 [warm, curious voice] Encontre o menor aporte mensal que completa a meta.
 
-[warm, curious voice] Desconte o que já está guardado e divida o restante pelos oito meses.
+[warm, curious voice] Quanto ainda falta para a meta? Em quantos meses você vai juntar?
 
 [warm, curious voice] Faltam R$ 1.000. Oito aportes de R$ 125 bastam.
 
@@ -3500,6 +3524,8 @@
 
 [warm, curious voice] Diferença · R$ 0,10. O saldo composto é R$ 1.020,10.
 
+[warm, curious voice] No composto, cada saldo passa a ser a base do mês seguinte.
+
 [warm, curious voice] Avance até o mês 6 e compare as duas séries.
 
 [warm, curious voice] Diferença · R$ 1,52. O saldo composto é R$ 1.061,52.
@@ -3516,6 +3542,8 @@
 
 [warm, curious voice] R$ 1.000 a 1% ao mês, durante seis meses, sem aportes. No composto, use os centavos só para exibir o resultado.
 
+[warm, curious voice] Compare os dois regimes mês a mês. Em qual deles os juros entram na conta seguinte?
+
 [warm, curious voice] R$ 1.010, com os juros do primeiro mês.
 
 [warm, curious voice] Qual é a base do segundo mês no composto?
@@ -3529,6 +3557,8 @@
 [warm, curious voice] Compare quantas cestas o saldo compra no início e no mês pedido.
 
 [warm, curious voice] Ganho real · 1%. Compare os fatores antes de arredondar.
+
+[warm, curious voice] Divida os fatores acumulados sem arredondar. Tire 1 e converta em porcentagem.
 
 [warm, curious voice] Ganho real · 3,02%. Compare os fatores antes de arredondar.
 

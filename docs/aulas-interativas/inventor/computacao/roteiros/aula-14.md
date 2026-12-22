@@ -4,29 +4,29 @@ Programar pontuação e encerramento, jogar e revisar o comportamento de uma cor
 
 EF07CO03 · EF07CO05 · EF07CO02
 
-## Dois pontos para chegar
+## O Pega-Pipoca
 
 computacao-inventor-a14-p01
 
-Vamos construir um jogo por turnos. Em cada coluna escolha a pista de cima ou a de baixo. Uma estrela vale um ponto e uma rocha não dá pontos. O objetivo é atingir dois pontos e parar imediatamente. Monte a regra. Depois, experimente os dois caminhos e confira o placar.
+[engaging, energetic, conversational voice] A dupla programou um jogo, o Pega-Pipoca. A panela solta pipocas e milhos queimados, e você mexe o pote para pegar. A regra do jogo tem três peças: quanto vale cada coisa, onde o placar guarda os pontos e quando a partida termina. [curious] Na primeira versão, pipoca vale 1, milho queimado vale zero, e a partida termina quando o placar chega a 5. O placar é uma variável: ele começa em zero e muda a cada pipoca. [interested, animated voice] Pipoca, pipoca, milho queimado, pipoca. Quantos pontos tem o placar? Mostre com os dedos. [short pause] [pleased, lively voice] Três, porque o milho queimado não mudou nada. [thoughtful] Para testar, o Dedé só jogou partidas em que ganhava. Por que testar uma partida em que você só pega milho queimado é tão importante quanto testar a vitória? [short pause] [upbeat, encouraging voice] Guarde essa ideia, porque daqui a pouco é você quem vai programar uma corrida por turnos.
 
-**Na tela.** Mostrar o deslocamento entre as pistas, o placar e a parada na segunda estrela.
+**Na tela.** No "o Pega-Pipoca.", na tela grande do laboratório, o jogo da dupla: uma panela no alto soltando pipocas e milhos queimados, e um pote embaixo; a dupla com o controle. No "quanto vale cada coisa, onde o placar guarda os pontos e quando a partida termina.", no painel de estado, três peças de regra acendem uma a uma, cada uma com um ícone: etiqueta de valor, placar e bandeira de chegada. No "pipoca vale 1, milho queimado vale zero", a pipoca ganha a etiqueta 1 e o milho queimado, a etiqueta 0; o milho é escuro e tem outra forma. No "O placar é uma variável", o placar mostra 0 e, quando uma pipoca cai no pote, passa para 1. No "Pipoca, pipoca, milho queimado, pipoca.", quatro coisas caem no pote, uma a cada palavra; o placar fica coberto por uma mão desenhada. No "Quantos pontos tem o placar?", o pote com as quatro coisas e o placar coberto; câmera parada, e a cena espera. No "Três, porque o milho queimado não mudou nada.", a mão sai do placar; ele refaz a contagem, 1, 2, fica em 2 no milho queimado e vai para 3. No "o Dedé só jogou partidas em que ganhava.", o Dedé comemorando uma vitória atrás da outra, com o placar em 5. No "Por que testar uma partida em que você só pega milho queimado", duas partidas lado a lado com o mesmo começo: numa, o pote cheio de pipocas; na outra, só milho queimado, com o placar sem número, e a cena espera. No "Guarde essa ideia", Helena volta ao primeiro plano; ao fundo, uma pista lunar de corrida em colunas, com estrelas e rochas, sem placar. Plano a plano em [aula-14.storyboard.md](../producao-flat2d/aula-14.storyboard.md).
 
-**Faça você.** Programe a corrida. Uma estrela vale 1 e a meta é 2.
+**Faça você.** Programe a corrida pela descrição do jogo: quanto vale cada coisa e quando a partida termina.
 
-**Pistas.** Compare a mudança no placar ao pegar uma estrela. Um caminho de rochas deve terminar com zero.
+**Pistas.** Teste e olhe o placar a cada coluna: ele muda só quando deve? Imagine uma partida em que você só pega rochas. Com que placar ela deveria terminar?
 
-## Uma fase mais longa
+## A fase mais longa
 
 computacao-inventor-a14-p02
 
-A equipe quer uma fase de três pontos. Reutilize a regra do placar e mude apenas a meta. A primeira versão ainda para na segunda estrela. Reproduza a falha e confira se a nova versão também funciona quando a nave encontra uma rocha.
+[curious] A turma pediu uma fase mais difícil do Pega-Pipoca, que só termina com 8 pontos. O Dedé mudou o título para fase dois e chamou a turma. Só que a partida acabou de novo no quinto ponto. [engaging, energetic, conversational voice] Antes de mudar tudo, a Debinha seguiu um método: reproduzir o erro, jogando até o quinto ponto, pensar em qual peça da regra fez a partida acabar antes, mudar só essa peça e testar de novo. [interested, animated voice] E ela não deixou o Dedé fazer a pipoca valer 2 para chegar mais rápido, porque aí seria outro jogo. [curious] Responda com o polegar: a peça que diz quanto vale a pipoca está errada? [short pause] [pleased, lively voice] Não está: cada pipoca soma 1, como deveria. [thoughtful] Então, qual peça da regra você mudaria, e como testaria se a fase dois termina na hora certa? [short pause] [upbeat, encouraging voice] Agora é a sua vez: programe a corrida com placar e meta e, depois, ajuste a regra para uma fase mais longa.
 
-**Na tela.** Partir da fase de dois pontos. Testar outra pista na segunda coluna e repetir depois de ajustar a meta.
+**Na tela.** No "que só termina com 8 pontos.", na tela grande, o Pega-Pipoca com um 8 desenhado num balão de pedido da turma; a dupla na frente. No "O Dedé mudou o título para fase dois", o título do jogo troca para fase dois; as três peças de regra no painel não mudam. No "a partida acabou de novo no quinto ponto.", o placar chega a 5 e a tela de fim de jogo aparece; a turma em silhueta faz cara de decepção. No "reproduzir o erro, jogando até o quinto ponto", no quadro de hipótese, quatro passos acendem um a um: reproduzir, hipótese, mudar uma peça e testar de novo. No "fazer a pipoca valer 2 para chegar mais rápido", o Dedé tenta trocar a etiqueta da pipoca para 2, e a Debinha segura a mão dele; a etiqueta continua em 1. No "a peça que diz quanto vale a pipoca está errada?", as três peças da regra paradas, sem destaque; câmera parada, e a cena espera. No "Não está", a peça do valor ganha um visto; as outras duas continuam sem marca. No "qual peça da regra você mudaria", a peça do valor com o visto e as outras duas sem marca, paradas, e a cena espera. No "Agora é a sua vez", Helena volta ao primeiro plano; ao fundo, a pista lunar de corrida com estrelas e rochas e um placar em zero. Plano a plano em [aula-14.storyboard.md](../producao-flat2d/aula-14.storyboard.md).
 
-**Faça você.** Ajuste a meta para 3 sem mudar o valor dos objetos.
+**Faça você.** Execute a fase montada, descubra qual peça faz a corrida acabar antes e mude só essa.
 
-**Pistas.** Compare a meta nova com a da primeira fase. Troque apenas a condição de encerramento.
+**Pistas.** Execute a fase como está. Com quantos pontos ela termina? Das três peças da regra, qual decide quando a partida acaba? As outras já funcionavam?
 
 ## Para observar
 

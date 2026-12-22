@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Duas rotas possíveis\n\nDistinguir discordância de intimidação repetida e escolher respostas de apoio e mediação.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a11-p01"
+      "plannedVideo": "Título: Duas músicas para o vídeo\n\nDistinguir discordância de intimidação repetida e escolher respostas de apoio e mediação.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a11-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Quando a brincadeira machuca\n\nDistinguir discordância de intimidação repetida e escolher respostas de apoio e mediação.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a11-p02"
+      "plannedVideo": "Título: Quando não é discordância\n\nDistinguir discordância de intimidação repetida e escolher respostas de apoio e mediação.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a11-p02"
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Nina • “Prefiro o caminho curto para poupar energia.”",
+              "rever": "Antes de discordar, diga o motivo da outra pessoa e proponha um jeito de comparar, como na escolha das músicas do vídeo da feira.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -38,8 +38,8 @@
                 "config": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "forum",
-                  "historia": "Uma colega quer a rota curta porque gasta menos energia. Você prefere contornar a cratera. Antes de discordar, reconheça o motivo da proposta. Depois, sugira um teste que compare segurança e consumo. Assim a equipe pode discutir uma ideia sem desqualificar quem participou.",
-                  "titulo": "Duas rotas possíveis",
+                  "historia": "Na escolha da música do vídeo da feira, a equipe se dividiu. A Debinha quer uma música calma, porque o vídeo explica um passo a passo. O Dedé quer uma música rápida, para ninguém dormir. Os dois têm um motivo, e discordar de uma ideia faz parte do trabalho em equipe. O que muda tudo é o jeito de discordar. No grupo, apareceram duas respostas para o Dedé. Uma dizia: que ideia sem noção. A outra: entendi, você quer que o vídeo tenha energia; que tal a gente testar as duas músicas com três colegas? Aponte a resposta que deixa a conversa continuar. Isso, a segunda: ela repete o motivo do Dedé e propõe um teste. Por que dizer o motivo da outra pessoa antes de discordar muda a resposta dela? Guarde essa ideia, porque daqui a pouco é você quem vai responder a uma colega da equipe.",
+                  "titulo": "Duas músicas para o vídeo",
                   "quadro": "Nina • “Prefiro o caminho curto para poupar energia.”",
                   "grupos": [
                     {
@@ -69,7 +69,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Exclusão e humilhações repetidas, mesmo depois de um pedido para parar.",
+              "rever": "Discordar de uma ideia é diferente de atacar uma pessoa várias vezes, mesmo depois de ela pedir para parar. Quem vê pode ajudar sem espalhar as mensagens e não precisa resolver sozinho.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -81,8 +81,8 @@
                 "config": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "ajuda",
-                  "historia": "No grupo fictício, uma pessoa é excluída e ridicularizada repetidas vezes. Ela já pediu que parem. Isso é diferente de discordar sobre uma rota. Pode ser cyberbullying. Quem presencia pode acolher em particular, buscar ajuda de um adulto e usar o canal de denúncia sem divulgar as mensagens.",
-                  "titulo": "Quando a brincadeira machuca",
+                  "historia": "Olhe dois casos inventados, lado a lado. No primeiro, duas pessoas discordam sobre a regra de um jogo, cada uma com o seu motivo. No segundo, um colega é zoado no grupo da turma todo dia, com apelidos e deboche, e já pediu para pararem, mas continuam. A diferença está em três coisas: no segundo, o ataque é à pessoa, e não a uma ideia, se repete e continua depois do pedido para parar. Isso pode ser cyberbullying, e não vira brincadeira só porque alguém ri. Aponte o caso que pode ser cyberbullying. Isso, o segundo. Quem vê pode ajudar, e ninguém precisa resolver isso sozinho. Se você estivesse no grupo, o que faria para ajudar sem espalhar ainda mais as mensagens? Agora é a sua vez: responda a uma colega com respeito e, depois, monte uma resposta de proteção.",
+                  "titulo": "Quando não é discordância",
                   "quadro": "Exclusão e humilhações repetidas, mesmo depois de um pedido para parar.",
                   "grupos": [
                     {
@@ -117,7 +117,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Duas rotas possíveis",
+      "title": "Duas músicas para o vídeo",
       "objective": "Distinguir discordância de intimidação repetida e escolher respostas de apoio e mediação.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
@@ -131,7 +131,7 @@
     },
     {
       "key": "parte-2",
-      "title": "Quando a brincadeira machuca",
+      "title": "Quando não é discordância",
       "objective": "Distinguir discordância de intimidação repetida e escolher respostas de apoio e mediação.",
       "intent": "explanation",
       "blockKeys": ["video-2"],

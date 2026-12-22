@@ -6,9 +6,9 @@
  * Construtor: as alternativas saíam como "541.0"). Para cada aula: tira o bloco `verificacao` e a
  * seção `revisao` (se ainda existirem) e põe o bloco interativo `faca-voce` (o jogo com os dois
  * momentos do catálogo `AULAS_CONSTRUTOR` do core) com a sua seção (intenção de aplicação,
- * concluída pelo jogo). Nas aulas 1 a 15 a seção entra antes do vídeo 7 (`conferir`, o erro comum
+ * concluída pelo jogo). Nas aulas 1 a 15 a seção entra antes do vídeo 3 (`conferir`, o engano comum
  * que fecha a aula); nas aulas 16 a 25, que têm dois vídeos, depois do vídeo 2. O rascunho que já
- * tinha a pergunta a aposenta por `retireBlockKeys`.
+ * tinha a pergunta a aposenta por `retireBlockKeys`, e as outras aposentadorias do gerador continuam.
  *
  *   bun docs/aulas-interativas/matematica-olimpica/producao/faca-voce-construtor.ts          (escreve)
  *   bun docs/aulas-interativas/matematica-olimpica/producao/faca-voce-construtor.ts --check  (confere)
@@ -24,7 +24,7 @@ import { isLearningManifest } from '../../../../packages/core/src/learning'
 const AULAS = resolve(import.meta.dir, '../../construtor/matematica-olimpica/aulas')
 const BLOCO = 'faca-voce'
 const PERGUNTA_ANTIGA = 'verificacao'
-/** A seção do vídeo 7 (aulas 1 a 15): o "Faça você" vem logo antes dela. */
+/** A seção do vídeo 3 (aulas 1 a 15): o "Faça você" vem logo antes dela. */
 const FECHAMENTO = 'conferir'
 
 type Bloco = { key: string; [campo: string]: unknown }
@@ -94,12 +94,18 @@ export function comFacaVoceConstrutor(manifesto: Manifesto, numero: number): Man
   }
   const blocks = inserir(blocosAntes, bloco, (b) => Boolean(fechamento?.blockKeys.includes(b.key)))
   const sections = inserir(secoesAntes, secao, (s) => s.key === FECHAMENTO)
-  const { retireBlockKeys: _antigo, ...resto } = manifesto
+  // As outras aposentadorias (os vídeos 3 a 6 das aulas 1 a 15, que saíram na revisão de 22/12/2026)
+  // vêm do gerador e continuam, depois da pergunta antiga.
+  const { retireBlockKeys: antigas = [], ...resto } = manifesto
+  const retirar = [
+    ...(tinhaPergunta ? [PERGUNTA_ANTIGA] : []),
+    ...antigas.filter((chave) => chave !== PERGUNTA_ANTIGA),
+  ]
   return {
     ...resto,
     blocks,
     sections,
-    ...(tinhaPergunta ? { retireBlockKeys: [PERGUNTA_ANTIGA] } : {}),
+    ...(retirar.length ? { retireBlockKeys: retirar } : {}),
   }
 }
 

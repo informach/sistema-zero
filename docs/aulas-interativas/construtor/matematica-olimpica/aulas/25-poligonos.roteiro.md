@@ -1,12 +1,14 @@
 # Aula 25 · Lados, cantos e decomposições de polígonos
 
-**Objetivo observável:** Aplicar e justificar a relação apresentada no complemento.
+**Objetivo observável:** Achar a soma dos ângulos de um polígono traçando as diagonais de um só canto e contando triângulos de cento e oitenta graus.
 
 **Pré-requisitos e apoio:** Conferir o domínio dos fundamentos indicados no mapa do curso. Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-25.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; toda criança ilustrada é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
+
+**Pausas:** cada `[short pause]` depois de uma pergunta ou de um pedido de gesto é a vez da criança. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -14,46 +16,45 @@
 
 **Modelo:** Conectar desenho, tabela e conta. Apresentar cada condição isolada e depois mostrar como elas atuam juntas.
 
-**Participacao:** Oferecer um registro parcial para completar e um plano curto consultável. Pedir que mostre como um dado aparece no modelo.
+**Participação:** Oferecer um registro parcial para completar e um plano curto consultável. Pedir que mostre como um dado aparece no modelo.
 
 **Retirada:** Apresentar outro problema com a mesma relação e retirar uma etapa do modelo. Conservar a consulta às convenções.
 
-**Evidencia:** Relacionar duas condições, conferir e explicar o que mudou no novo caso. Dificuldade de cálculo não é automaticamente dificuldade conceitual.
+**Evidência:** Relacionar duas condições, conferir e explicar o que mudou no novo caso. Dificuldade de cálculo não é automaticamente dificuldade conceitual.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · Lados, cantos e decomposições de polígonos
+## Parte 1 · Três cantos, meia volta
 
 **Clipe:** `video-25-ideia`
 
-**Na tela:** No "Um polígono tem contorno fechado formado por segmentos que se encontram pelos extremos", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "A Debinha está fazendo um mosaico na aula de artes e recortou um triângulo de papel colorido.", mesa de artes; Debinha de uniforme segura um triângulo de papel laranja; na parede, o mosaico começado. Helena à esquerda. No "Cada canto do triângulo tem uma abertura, que a gente chama de ângulo.", um ponteiro desenhado dá uma volta inteira, com 360° escrito, e depois meia volta, com 180°; em seguida, os três cantos do triângulo ganham arquinhos de três cores. No "Os três cantos juntos dão mais ou menos que meia volta?", pausa de 3 s: nada se mexe. No "A Debinha rasgou as três pontas do triângulo e juntou as três, uma do lado da outra, com as pontinhas no mesmo lugar.", as três pontas, cada uma com o seu arquinho, se soltam do triângulo e deslizam até se encostar num ponto. No "Olha só: os três cantos formam uma linha reta, que é meia volta.", as três pontas formam uma linha reta e um arco de meia volta com 180° aparece por cima; depois, um triângulo comprido e outro pontudo repetem a mesma junção, rapidinho. No "É como dar meia volta no lugar: você estava de frente e fica de costas, girando cento e oitenta graus.", desenho de 2 a 3 s: uma seta no chão gira meia volta, de frente para trás. No "Quantos graus somam os quatro cantos do cartão?", pausa de 3 s: volta à mesa: um cartão quadrado com uma linha de canto a canto, dividido em dois triângulos.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Um polígono tem contorno fechado formado por segmentos que se encontram pelos extremos. Um triângulo tem três lados; um quadrilátero, quatro; um hexágono, seis. Lados e ângulos podem ser diferentes: seis lados não tornam um hexágono regular. Um quadrado tem quatro lados iguais e quatro ângulos retos. Todo quadrado também é um retângulo, porque respeita a definição de quatro ângulos retos; nem todo retângulo é quadrado. A orientação do desenho não altera essas propriedades. Uma diagonal une dois vértices não vizinhos. Num polígono convexo com n lados, trace diagonais de um vértice aos não vizinhos: aparecem n menos 2 triângulos sem sobreposição. Cada triângulo soma 180 graus nos ângulos internos, então o polígono soma (n menos 2) vezes 180 graus. Para um hexágono, são quatro triângulos e 720 graus. Dividir por seis só fornece cada ângulo se todos forem iguais. Quando o problema envolve área, procure uma decomposição em retângulos ou triângulos com alturas perpendiculares. Nas crianças menores, conte lados, compare peças e mostre a decomposição antes de introduzir a fórmula geral.
+[upbeat, welcoming voice] A Debinha está fazendo um mosaico na aula de artes e recortou um triângulo de papel colorido. [engaging, energetic, conversational voice] Cada canto do triângulo tem uma abertura, que a gente chama de ângulo. E o ângulo se mede em graus: uma volta inteira tem trezentos e sessenta graus, e meia volta tem cento e oitenta. [curious] Os três cantos juntos dão mais ou menos que meia volta? [short pause] [engaging, energetic, conversational voice] A Debinha rasgou as três pontas do triângulo e juntou as três, uma do lado da outra, com as pontinhas no mesmo lugar. [pleased, lively voice] Olha só: os três cantos formam uma linha reta, que é meia volta. Os três cantos de um triângulo juntos fazem meia volta, cento e oitenta graus, em qualquer triângulo. [engaging, energetic, conversational voice] É como dar meia volta no lugar: você estava de frente e fica de costas, girando cento e oitenta graus. [curious] E um cartão quadrado? A Debinha cortou o cartão com uma linha de um canto até o canto do outro lado. Quantos graus somam os quatro cantos do cartão? [short pause] [upbeat, encouraging voice] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Um exemplo para conferir
+## Parte 2 · De um canto só
 
 **Clipe:** `video-25-aplicar`
 
-**Na tela:** No "Observe uma condição de cada vez", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "Lembra do cartão quadrado?", quintal; o cartão dividido em dois triângulos, cada um com 180° dentro, sobre um banquinho; Debinha e Dedé ao lado. Helena à esquerda. No "Agora o Dedé achou um ladrilho de seis lados e quer saber quanto somam os ângulos dele.", Dedé mostra um ladrilho de seis lados. No "Ele traçou linhas de todos os cantos para todos os cantos, e o ladrilho virou uma estrela cheia de pedacinhos, impossível de contar.", o ladrilho se enche de linhas cruzadas, com muitos pedacinhos pequenos. No "A Debinha escolheu um canto só e traçou dali as diagonais, que são as linhas até os cantos que não são vizinhos.", ao lado do ladrilho cheio de linhas, outro ladrilho igual: de um canto amarelo saem as diagonais, uma de cada vez, e aparecem triângulos de cores diferentes. No "Quantos triângulos apareceram no ladrilho da Debinha, e quanto somam os ângulos dele?", pausa de 3 s: os triângulos coloridos parados, sem nenhum número. No "Quatro triângulos de cento e oitenta graus: setecentos e vinte graus.", cada triângulo acende com 180°, um de cada vez; embaixo, 720° grande. No "Agora é a sua vez.", fusão para o palco do jogo da aula 25; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Diagonais de um canto”, “Contar triângulos”, “180 cada”. No "O polígono tem nove lados, e o canto amarelo já está marcado.", visual do jogo: o polígono de 9 lados com um canto amarelo, sem nenhuma diagonal. No "Quanto somam os ângulos dele?", pausa de 3 s: nenhuma diagonal aparece.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Observe uma condição de cada vez. Depois vamos usá-las juntas. Identifique as condições e a pergunta antes de decidir. Qual é a soma dos ângulos internos de um polígono convexo com 9 lados? Pause para preparar sua ideia. Depois continue para conferir. São 7 triângulos de 180°: 1260°. Mostre onde as duas condições foram respeitadas. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] Lembra do cartão quadrado? A linha de canto a canto fez dois triângulos, então os cantos somam duas vezes cento e oitenta: trezentos e sessenta graus. [engaging, energetic, conversational voice] Agora o Dedé achou um ladrilho de seis lados e quer saber quanto somam os ângulos dele. Ele traçou linhas de todos os cantos para todos os cantos, e o ladrilho virou uma estrela cheia de pedacinhos, impossível de contar. A Debinha escolheu um canto só e traçou dali as diagonais, que são as linhas até os cantos que não são vizinhos. Saíram triângulos certinhos, sem nenhum cruzar o outro. [curious] Quantos triângulos apareceram no ladrilho da Debinha, e quanto somam os ângulos dele? [short pause] [pleased, lively voice] Quatro triângulos de cento e oitenta graus: setecentos e vinte graus. De um canto só, as diagonais dividem o polígono em triângulos, e cada triângulo vale meia volta. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: as diagonais de um canto, contar os triângulos e cento e oitenta para cada um. [engaging, energetic, conversational voice] O polígono tem nove lados, e o canto amarelo já está marcado. [curious] Quanto somam os ângulos dele? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Verificação formativa
+## Faça você
 
-Qual é a soma dos ângulos internos de um polígono convexo com 9 lados?
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta; o momento 1 traz um registro parcial para completar, e o momento 2 tem uma etapa de apoio a menos.
 
-**Referência para quem acompanha:** São 7 triângulos de 180°: 1260°.
+1. **Como no vídeo:** Qual é a soma dos ângulos de um polígono de 9 lados? Do canto amarelo, trace as diagonais. Rever: “No vídeo: de um canto só, as diagonais dividem o polígono em triângulos, e cada triângulo vale meia volta.”
+2. **Agora outro caso:** Agora um polígono de 7 lados. Trace as diagonais do canto amarelo e ache a soma dos ângulos. Rever: “No vídeo: os três cantos de um triângulo juntos fazem meia volta, cento e oitenta graus.”
 
-## Experiência ou aplicação breve
-
-Polígonos com vértices marcados, giro e diagonais; a medida permanece associada à mesma parte.
+**Verificação da apostila:** Qual é a soma dos ângulos internos de um polígono convexo com 9 lados? Referência para quem acompanha: São 7 triângulos de 180°: 1260°.
 
 **Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

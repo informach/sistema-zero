@@ -3,6 +3,7 @@ import { AULAS_INVENTOR } from '../src/activity-games/aulas-inventor'
 import { faiscaGameDecides, faiscaGameHasCheckButton } from '../src/activity-games/decides'
 import { evaluateFaiscaGame } from '../src/activity-games/evaluate'
 import type { AulaFaiscaMomento } from '../src/activity-games/explorador/aulas-tipos'
+import { K1_AULAS } from '../src/activity-games/explorador/k1-aulas'
 import { areaBorda, areaContorno, areaFalaTirou } from '../src/activity-games/explorador/k2'
 import { K2_AULAS } from '../src/activity-games/explorador/k2-aulas'
 import {
@@ -81,11 +82,11 @@ type Caso = Readonly<{
 const A = '#7036a7'
 const C = '#0b7a54'
 const E = '#a51957'
-const ciclo1 = { marcados: [0, 1, 2], blocos: 7, parou: true }
-const fracoes1 = { corte: 6, metade: 'direita', cortes: [2, 4], terco: 2 }
-const fracoes2 = { corte: 12, metade: 'direita', cortes: [4, 8], terco: 4 }
+const ciclo1 = { marcados: [0, 1, 2], blocos: 17, parou: true }
+const fracoes1 = { corte: 9, metade: 'direita', cortes: [3, 6], terco: 3 }
+const fracoes2 = { corte: 3, metade: 'direita', cortes: [1, 2], terco: 1 }
 const porcento1 = { novas: 2, nova: true, tirado: 2 }
-const porcento2 = { novas: 2, nova: true, tirado: 0 }
+const porcento2 = { novas: 3, nova: true, tirado: 0 }
 const escala1 = { regua: true, medida: 3, tocados: [1, 0, 2] }
 const escala2 = { regua: true, medida: 3, tocados: [0, 1, 2] }
 const cartao = (forma: string, pintura: string) => ({ forma, pintura })
@@ -97,20 +98,20 @@ const CASOS: readonly Caso[] = [
     m: 1,
     mecanica: 'aula_con_casas',
     tema: A,
-    vence: { casas: [2, 0, 1], registro: [430] },
+    vence: { casas: [2, 0, 1], registro: [840] },
     prevista: 1,
     comparacao: 'previsao-diferente',
     porques: {
-      0: 'Somar dá 7 em qualquer ordem. O que muda é a casa de cada cartão.',
-      2: 'Zero na frente nem é centena: 034 é só 34.',
+      0: 'Somar dá 12 em qualquer ordem. O que muda é a casa de cada cartão.',
+      2: 'Zero na frente nem é centena: 048 é só 48.',
     },
     erros: [
       [{ casas: [0, null, null] }, 'Para o maior número, a centena recebe o maior cartão.'],
       [
-        { casas: [2, 0, 1], registro: [7] },
-        '4 + 3 + 0 soma os algarismos. Cada um vale pela casa: 400, 30 e 0.',
+        { casas: [2, 0, 1], registro: [12] },
+        '8 + 4 + 0 soma os algarismos. Cada um vale pela casa: 800, 40 e 0.',
       ],
-      [{ casas: [2, 0, 1], registro: [403] }, 'Leia na ordem das casas: centena, dezena, unidade.'],
+      [{ casas: [2, 0, 1], registro: [804] }, 'Leia na ordem das casas: centena, dezena, unidade.'],
     ],
   },
   {
@@ -122,13 +123,13 @@ const CASOS: readonly Caso[] = [
     prevista: 0,
     comparacao: 'previsao-certa',
     porques: {
-      0: 'Os dois têm três algarismos: 5, 4 e 0.',
-      1: 'Em 540 o zero ficou na unidade, não no meio.',
+      0: 'Os dois têm três algarismos: 8, 7 e 0.',
+      1: 'Em 870 o zero ficou na unidade, não no meio.',
     },
     erros: [
       [
         { casas: [2, 1, 0] },
-        '504 não é o maior. A dezena vale mais que a unidade: o 4 rende mais nas dezenas.',
+        '807 não é o maior. A dezena vale mais que a unidade: o 7 rende mais nas dezenas.',
       ],
     ],
   },
@@ -137,16 +138,16 @@ const CASOS: readonly Caso[] = [
     m: 1,
     mecanica: 'aula_con_fracoes',
     tema: A,
-    vence: { ...fracoes1, registro: [6, 2, 4] },
+    vence: { ...fracoes1, registro: [9, 3, 6] },
     prevista: 0,
     comparacao: 'previsao-diferente',
     porques: {
-      0: 'Um terço de 12 seria 4. Aqui o terço é do resto.',
+      0: 'Um terço de 18 seria 6. Aqui o terço é do resto.',
       1: 'Não se somam denominadores. Cada fração tem o seu inteiro.',
     },
     erros: [
-      [{ ...fracoes1, registro: [6, 4] }, '4 é o terço de 12. O inteiro agora é o resto: 6.'],
-      [{ ...fracoes1, registro: [6, 2, 6] }, 'Falta tirar o terço que você usou.'],
+      [{ ...fracoes1, registro: [9, 6] }, '6 é o terço de 18. O inteiro agora é o resto: 9.'],
+      [{ ...fracoes1, registro: [9, 3, 9] }, 'Falta tirar o terço que você usou.'],
     ],
   },
   {
@@ -154,16 +155,16 @@ const CASOS: readonly Caso[] = [
     m: 2,
     mecanica: 'aula_con_fracoes',
     tema: A,
-    vence: { ...fracoes2, registro: [8] },
+    vence: { ...fracoes2, registro: [2] },
     prevista: 0,
     comparacao: 'previsao-certa',
     porques: {
-      1: 'O terço é do resto, 12, e não das 24.',
-      2: 'Não se anulam: sobra um terço das 24.',
+      1: 'O terço usado é do resto, 3 peças: é 1, não 2.',
+      2: 'Não se anulam: sobra um terço da barra.',
     },
     erros: [
-      [{ ...fracoes2, registro: [4] }, 'O terço é do resto, 12 peças, não das 24.'],
-      [{ ...fracoes2, registro: [12] }, 'Essa é a metade. Falta usar um terço do resto.'],
+      [{ ...fracoes2, registro: [4] }, 'O terço é do resto, 3 peças, não das 6.'],
+      [{ ...fracoes2, registro: [3] }, 'Essa é a metade. Falta usar um terço do resto.'],
     ],
   },
   {
@@ -171,19 +172,19 @@ const CASOS: readonly Caso[] = [
     m: 1,
     mecanica: 'aula_con_porcento',
     tema: A,
-    vence: { ...porcento1, registro: [40, 240, 60, 180] },
+    vence: { ...porcento1, registro: [160, 960, 240, 720] },
     prevista: 0,
     comparacao: 'previsao-diferente',
     porques: {
-      0: 'Se anulassem, voltaria a 200. Deu 180.',
-      2: '20% de 200 são 40: duas colunas de 20.',
+      0: 'Se anulassem, voltaria a 800. Deu 720.',
+      2: '20% de 800 são 160: duas colunas de 80.',
     },
     erros: [
       [
-        { novas: 2, registro: [20, null, null, null] },
-        '20 é 10%, uma coluna só. 20% são duas colunas.',
+        { novas: 2, registro: [80, null, null, null] },
+        '80 é 10%, uma coluna só. 20% são duas colunas.',
       ],
-      [{ ...porcento1, registro: [40, 240, 50, null] }, 'Os 25% são do novo valor, 240.'],
+      [{ ...porcento1, registro: [160, 960, 200, null] }, 'Os 25% são do novo valor, 960.'],
     ],
   },
   {
@@ -191,17 +192,17 @@ const CASOS: readonly Caso[] = [
     m: 2,
     mecanica: 'aula_con_porcento',
     tema: A,
-    vence: { ...porcento2, registro: [360] },
+    vence: { ...porcento2, registro: [585] },
     prevista: 0,
-    comparacao: 'previsao-certa',
+    comparacao: 'previsao-diferente',
     porques: {
-      0: 'Depois do aumento a base é 480, não 400.',
-      1: '20% de 400 são 80, não 20.',
+      0: 'Porcentagens de bases diferentes não se subtraem: 25% de 780 é 195.',
+      2: '25% é do novo valor, 780, não de 600.',
     },
     erros: [
-      [{ ...porcento2, registro: [380] }, 'Os 25% são do novo valor, 480, não de 400.'],
-      [{ ...porcento2, registro: [400] }, 'Aumentar 20% e tirar 25% não se anulam.'],
-      [{ ...porcento2, registro: [480] }, 'Esse é depois do aumento. Falta tirar 25%.'],
+      [{ ...porcento2, registro: [630] }, 'Não se subtraem: os 25% são de 780, não de 600.'],
+      [{ ...porcento2, registro: [600] }, 'Aumentar 30% e tirar 25% não se anulam.'],
+      [{ ...porcento2, registro: [780] }, 'Esse é depois do aumento. Falta tirar 25%.'],
     ],
   },
   {
@@ -209,17 +210,17 @@ const CASOS: readonly Caso[] = [
     m: 1,
     mecanica: 'aula_con_escala',
     tema: A,
-    vence: { ...escala1, registro: [6000, 60] },
+    vence: { ...escala1, registro: [24000, 240] },
     prevista: 1,
-    comparacao: 'previsao-certa',
+    comparacao: 'previsao-diferente',
     porques: {
       1: '1 m tem 100 cm. São 1000 m que fazem 1 km.',
       2: 'Tirar um zero divide por 10. Para metros, divida por 100.',
     },
     erros: [
       [{ regua: true, medida: 2 }, 'O segmento passa do 2. Olhe na régua onde ele termina.'],
-      [{ ...escala1, registro: [6000, 600] }, '1 m tem 100 cm, não 10.'],
-      [{ ...escala1, registro: [6000, 6] }, '1 m tem 100 cm, não 1000.'],
+      [{ ...escala1, registro: [24000, 2400] }, '1 m tem 100 cm, não 10.'],
+      [{ ...escala1, registro: [24000, 24] }, '1 m tem 100 cm, não 1000.'],
     ],
   },
   {
@@ -227,16 +228,16 @@ const CASOS: readonly Caso[] = [
     m: 2,
     mecanica: 'aula_con_escala',
     tema: A,
-    vence: { ...escala2, registro: [120] },
+    vence: { ...escala2, registro: [30] },
     prevista: 2,
-    comparacao: 'previsao-diferente',
+    comparacao: 'previsao-certa',
     porques: {
       0: 'O segmento continua com 3 cm. Mudou a escala.',
-      2: 'Não se soma: cada cm vale 4000, então multiplica por 3.',
+      2: 'Não se subtrai: cada cm vale 1000, então multiplica por 3.',
     },
     erros: [
-      [{ ...escala2, registro: [12000] }, 'Isso está em centímetros. A pergunta pede metros.'],
-      [{ ...escala2, registro: [1200] }, '1 m tem 100 cm, não 10.'],
+      [{ ...escala2, registro: [3000] }, 'Isso está em centímetros. A pergunta pede metros.'],
+      [{ ...escala2, registro: [300] }, '1 m tem 100 cm, não 10.'],
     ],
   },
   {
@@ -244,16 +245,16 @@ const CASOS: readonly Caso[] = [
     m: 1,
     mecanica: 'aula_con_ciclo',
     tema: C,
-    vence: { ...ciclo1, registro: [2], figura: 'circulo' },
+    vence: { ...ciclo1, registro: [1], figura: 'estrela' },
     prevista: 1,
-    comparacao: 'previsao-certa',
+    comparacao: 'previsao-diferente',
     porques: {
       0: 'Par ou ímpar não decide: o bloco tem 3 símbolos.',
       2: 'Olhar o começo não basta. O resto por 3 decide.',
     },
     erros: [
-      [{ ...ciclo1, registro: [3] }, 'Com 3 fecha outro bloco: chegaria ao 24.'],
-      [{ ...ciclo1, registro: [2], figura: 'estrela' }, 'Sobra 2: é o 2º do bloco.'],
+      [{ ...ciclo1, registro: [3] }, 'Com 3 fecha outro bloco: chegaria ao 54.'],
+      [{ ...ciclo1, registro: [1], figura: 'circulo' }, 'Sobra 1: é o 1º do bloco.'],
     ],
   },
   {
@@ -261,19 +262,19 @@ const CASOS: readonly Caso[] = [
     m: 2,
     mecanica: 'aula_con_ciclo',
     tema: C,
-    vence: { blocos: 10, parou: true, figura: 'quadrado' },
+    vence: { blocos: 19, parou: true, figura: 'quadrado' },
     prevista: 1,
     comparacao: 'previsao-diferente',
     porques: {
       1: 'Resto zero quer dizer bloco completo: cai no último.',
-      2: 'A posição 20 também termina em zero e cai no círculo.',
+      2: 'A posição 47 também termina em 7 e cai no círculo.',
     },
     erros: [
       [
-        { blocos: 10, parou: true, figura: 'estrela' },
-        'Sobra zero: a posição 30 fecha o 10º bloco.',
+        { blocos: 19, parou: true, figura: 'estrela' },
+        'Sobra zero: a posição 57 fecha o 19º bloco.',
       ],
-      [{ blocos: 10, parou: true, figura: 'circulo' }, 'Círculo fica no meio do bloco.'],
+      [{ blocos: 19, parou: true, figura: 'circulo' }, 'Círculo fica no meio do bloco.'],
     ],
   },
   {
@@ -331,19 +332,19 @@ const CASOS: readonly Caso[] = [
     m: 1,
     mecanica: 'aula_con_area',
     tema: C,
-    vence: { tirou: true, registro: [35, 29] },
+    vence: { tirou: true, registro: [56, 47] },
     prevista: 0,
     comparacao: 'previsao-diferente',
     porques: {
       0: 'Área conta quadradinhos; contorno mede a borda.',
-      2: '29 é a área. O contorno continuou 24.',
+      2: '47 é a área. O contorno continuou 30.',
     },
     erros: [
-      [{ registro: [12] }, '5 mais 7 não conta os quadradinhos. São 5 linhas de 7.'],
-      [{ tirou: true, registro: [35, 24] }, '24 é o contorno. A área conta os quadradinhos.'],
-      [{ tirou: true, registro: [35, 35] }, '35 era antes de tirar.'],
-      [{ tirou: true, registro: [35, 41] }, 'Tirar diminui. O pedaço saiu do retângulo.'],
-      [{ tirou: true, registro: [35, 28] }, 'Confira: 35 menos os 6 quadradinhos do pedaço.'],
+      [{ registro: [15] }, '7 mais 8 não conta os quadradinhos. São 7 linhas de 8.'],
+      [{ tirou: true, registro: [56, 30] }, '30 é o contorno. A área conta os quadradinhos.'],
+      [{ tirou: true, registro: [56, 56] }, '56 era antes de tirar.'],
+      [{ tirou: true, registro: [56, 62] }, 'Tirar diminui. O pedaço saiu do retângulo.'],
+      [{ tirou: true, registro: [56, 50] }, 'Confira: 56 menos os 9 quadradinhos do pedaço.'],
     ],
   },
   {
@@ -351,18 +352,18 @@ const CASOS: readonly Caso[] = [
     m: 2,
     mecanica: 'aula_con_area',
     tema: C,
-    vence: { tirou: true, registro: [36] },
+    vence: { tirou: true, registro: [52] },
     prevista: 0,
     comparacao: 'previsao-certa',
     porques: {
-      1: '26 é o contorno. A área conta os quadradinhos.',
-      2: 'Conta que bate por acaso não prova. 42 − 6 = 36 explica.',
+      1: '32 é o contorno. A área conta os quadradinhos.',
+      2: 'Conta que bate por acaso não prova. 60 − 8 = 52 explica.',
     },
     erros: [
-      [{ tirou: true, registro: [42] }, '42 era antes de tirar.'],
-      [{ tirou: true, registro: [26] }, '26 é o contorno. A área conta os quadradinhos.'],
-      [{ tirou: true, registro: [48] }, 'Tirar diminui.'],
-      [{ tirou: true, registro: [30] }, 'Confira: a área toda, 6 linhas de 7, menos o pedaço.'],
+      [{ tirou: true, registro: [60] }, '60 era antes de tirar.'],
+      [{ tirou: true, registro: [32] }, '32 é o contorno. A área conta os quadradinhos.'],
+      [{ tirou: true, registro: [68] }, 'Tirar diminui.'],
+      [{ tirou: true, registro: [40] }, 'Confira: a área toda, 6 linhas de 10, menos o pedaço.'],
     ],
   },
   {
@@ -370,22 +371,22 @@ const CASOS: readonly Caso[] = [
     m: 1,
     mecanica: 'aula_con_pistas',
     tema: E,
-    vence: { ...visto, conclusao: 'listrado', desenho: 'listrado' },
+    vence: { ...visto, conclusao: 'liso', desenho: 'liso' },
     prevista: 1,
     comparacao: 'previsao-certa',
     porques: {
-      1: 'Maioria não garante. A regra sobre todo triângulo garante.',
+      1: 'Maioria não garante. A regra sobre todo quadrado garante.',
       2: 'O cartão estava virado: quem garante é a regra.',
     },
     erros: [
-      [{ ...visto, conclusao: 'liso' }, 'Liso não pode: a regra vale para todo triângulo.'],
+      [{ ...visto, conclusao: 'listrado' }, 'Listrado não pode: a regra vale para todo quadrado.'],
       [
         { ...visto, conclusao: 'nao' },
-        'Dá para saber, sim. A regra garante: todo triângulo é listrado.',
+        'Dá para saber, sim. A regra garante: todo quadrado é liso.',
       ],
       [
-        { ...visto, conclusao: 'listrado', desenho: 'liso' },
-        'Liso não pode: o cartão é triângulo, e todo triângulo é listrado.',
+        { ...visto, conclusao: 'liso', desenho: 'listrado' },
+        'Listrado não pode: o cartão é quadrado, e todo quadrado é liso.',
       ],
     ],
   },
@@ -396,29 +397,29 @@ const CASOS: readonly Caso[] = [
     tema: E,
     vence: {
       cartoes: [
-        cartao('triangulo', 'liso'),
-        cartao('triangulo', 'listrado'),
         cartao('circulo', 'liso'),
-        cartao('quadrado', 'listrado'),
+        cartao('circulo', 'listrado'),
+        cartao('quadrado', 'liso'),
+        cartao('triangulo', 'listrado'),
       ],
     },
     prevista: 1,
     comparacao: 'previsao-certa',
     porques: {
-      0: 'A regra é ao contrário: todo triângulo é listrado.',
-      1: 'Testes não bastam. Um contraexemplo basta: o quadrado listrado.',
+      0: 'A regra é ao contrário: todo círculo é listrado.',
+      1: 'Testes não bastam. Um contraexemplo basta: o triângulo listrado.',
     },
     erros: [
-      [{ cartoes: [cartao('triangulo', 'liso')] }, 'Quebra a regra: todo triângulo é listrado.'],
+      [{ cartoes: [cartao('circulo', 'liso')] }, 'Quebra a regra: todo círculo é listrado.'],
       [
         {
           cartoes: [
-            cartao('triangulo', 'liso'),
-            cartao('triangulo', 'listrado'),
             cartao('circulo', 'liso'),
+            cartao('circulo', 'listrado'),
+            cartao('quadrado', 'liso'),
           ],
         },
-        'Respeita a regra: ela só fala de triângulos. Teste outras formas listradas.',
+        'Respeita a regra: ela só fala de círculos. Teste outras formas listradas.',
       ],
     ],
   },
@@ -597,6 +598,41 @@ describe('aulas do Inventor, grupo nr1 (I01–I04, I09, I11, I12, I17, I20)', ()
     }
   })
 
+  test('os dois momentos têm caso próprio do Inventor, não o do Construtor com os mesmos números', () => {
+    const construtor: Readonly<Record<number, readonly AulaFaiscaMomento[] | undefined>> = {
+      1: K1_AULAS[1],
+      2: K1_AULAS[4],
+      3: K3_AULAS[13],
+      4: K3_AULAS[14],
+      9: K1_AULAS[3],
+      12: K2_AULAS[8],
+      17: K3_AULAS[12],
+    }
+    const numeros = (config: unknown) => {
+      const {
+        tema: _t,
+        plano: _p,
+        previsao: _v,
+        porque: _q,
+        contorno: _c,
+        ...resto
+      } = config as Record<string, unknown>
+      return resto
+    }
+    for (const [aula, base] of Object.entries(construtor)) {
+      const [c1, c2] = base ?? []
+      if (!c1 || !c2) throw new Error(`Sem o Construtor: aula ${aula}`)
+      const festa = (m: AulaFaiscaMomento) => (m.solution as { explanation: string }).explanation
+      for (const m of [1, 2] as const) {
+        const item = momento(Number(aula), m)
+        expect(item.config.mechanic).toBe(c1.config.mechanic)
+        expect(numeros(item.config)).not.toEqual(numeros(c1.config))
+        expect(numeros(item.config)).not.toEqual(numeros(c2.config))
+        expect(festa(item)).not.toBe(festa(m === 1 ? c1 : c2))
+      }
+    }
+  })
+
   test('o prompt é a fala do começo, depois da previsão (onde a mecânica abre com ela)', () => {
     for (const [aula, m] of [
       [3, 1],
@@ -620,19 +656,19 @@ describe('I12 · o contorno de aula_con_area', () => {
   const construtor = K2_AULAS[8]?.[0] as AulaFaiscaMomento
   const cfg = (item: AulaFaiscaMomento) => item.config as never
 
-  test('ligado: contorno 24 antes e depois de tirar o canto; a fala mostra o contorno', () => {
-    expect(areaContorno(cfg(m1), false)).toBe(24)
-    expect(areaContorno(cfg(m1), true)).toBe(24)
-    expect(areaContorno(cfg(momento(12, 2)), true)).toBe(26)
+  test('ligado: contorno 30 antes e depois de tirar o canto; a fala mostra o contorno', () => {
+    expect(areaContorno(cfg(m1), false)).toBe(30)
+    expect(areaContorno(cfg(m1), true)).toBe(30)
+    expect(areaContorno(cfg(momento(12, 2)), true)).toBe(32)
     expect(areaFalaTirou(cfg(m1))).toBe(
-      'O pedaço saiu. Olhe o contorno: ainda 24. E a área: 35 − 6 dá quanto?',
+      'O pedaço saiu. Olhe o contorno: ainda 30. E a área: 56 − 9 dá quanto?',
     )
-    expect(check(m1, { previsao: 0, tirou: true, registro: [35] }).feedback).toBe(
-      'O pedaço saiu. Olhe o contorno: ainda 24. E a área: 35 − 6 dá quanto?',
+    expect(check(m1, { previsao: 0, tirou: true, registro: [56] }).feedback).toBe(
+      'O pedaço saiu. Olhe o contorno: ainda 30. E a área: 56 − 9 dá quanto?',
     )
     expect(areaFalaTirou(cfg(momento(12, 2)))).toBe('O pedaço saiu. Quantos quadradinhos sobram?')
     // O número do contorno digitado como área acende a borda.
-    expect(check(m1, { previsao: 0, tirou: true, registro: [35, 24] }).marks).toContain('contorno')
+    expect(check(m1, { previsao: 0, tirou: true, registro: [56, 30] }).marks).toContain('contorno')
   })
 
   test('a borda contorna o buraco; fora do canto o contorno muda', () => {
@@ -648,7 +684,7 @@ describe('I12 · o contorno de aula_con_area', () => {
       pedaco: { x: 2, y: 0, w: 3, h: 2 },
     } as never
     expect(areaFalaTirou(lado)).toBe(
-      'O pedaço saiu. Olhe o contorno: agora 28. E a área: 35 − 6 dá quanto?',
+      'O pedaço saiu. Olhe o contorno: agora 34. E a área: 56 − 6 dá quanto?',
     )
   })
 

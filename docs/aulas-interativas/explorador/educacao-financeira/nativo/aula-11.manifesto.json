@@ -2,15 +2,15 @@
   "version": 5,
   "courseSlug": "educacao-financeira-explorador",
   "lessonSlug": "educacao-financeira-explorador-aula-11",
-  "title": "Emissores e proteções",
+  "title": "Quem deve e quem protege",
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Quem recebe o empréstimo?\n\nRelacionar, com consulta, um título à instituição que recebeu o empréstimo.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a11-p01"
+      "plannedVideo": "Título: Quem recebe o empréstimo?\n\nSeguir a seta de cada cartão até quem recebeu o dinheiro e separar o empréstimo, que precisa ser devolvido, da participação, que é um pedacinho da empresa.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a11-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Proteção tem cobertura e limite\n\nReconhecer que a proteção depende de produto e condições, sem memorizar limites.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a11-p02"
+      "plannedVideo": "Título: Uma proteção com regras\n\nReconhecer que a proteção do FGC vale para alguns produtos, dentro de regras e limites, e que estar na vitrine de um banco não basta.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a11-p02"
     },
     {
       "key": "faca-voce",
@@ -112,7 +112,7 @@
     {
       "key": "parte-1",
       "title": "Quem recebe o empréstimo?",
-      "objective": "Relacionar, com consulta, um título à instituição que recebeu o empréstimo.",
+      "objective": "Seguir a seta de cada cartão até quem recebeu o dinheiro e separar o empréstimo, que precisa ser devolvido, da participação, que é um pedacinho da empresa.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -125,8 +125,8 @@
     },
     {
       "key": "parte-2",
-      "title": "Proteção tem cobertura e limite",
-      "objective": "Reconhecer que a proteção depende de produto e condições, sem memorizar limites.",
+      "title": "Uma proteção com regras",
+      "objective": "Reconhecer que a proteção do FGC vale para alguns produtos, dentro de regras e limites, e que estar na vitrine de um banco não basta.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

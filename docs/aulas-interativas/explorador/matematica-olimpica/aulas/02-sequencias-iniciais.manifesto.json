@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-2-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 02-sequencias-iniciais.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Entre os números ficam os saltos\n\nFala integral e direção visual no roteiro 02-sequencias-iniciais.roteiro.md, Parte 1."
     },
     {
       "key": "video-2-ideia-1",
-      "plannedVideo": "Título: O que se repete\n\nFala integral e direção visual no roteiro 02-sequencias-iniciais.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-2-ideia-2",
-      "plannedVideo": "Título: De 2 em 2, de 5 em 5\n\nFala integral e direção visual no roteiro 02-sequencias-iniciais.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-2-ideia-3",
-      "plannedVideo": "Título: Sequências que crescem\n\nFala integral e direção visual no roteiro 02-sequencias-iniciais.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-2-ideia-4",
-      "plannedVideo": "Título: Figuras que crescem\n\nFala integral e direção visual no roteiro 02-sequencias-iniciais.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-2-ideia-5",
-      "plannedVideo": "Título: Achar o que falta\n\nFala integral e direção visual no roteiro 02-sequencias-iniciais.roteiro.md, Parte 6."
+      "plannedVideo": "Título: O bloco que volta\n\nFala integral e direção visual no roteiro 02-sequencias-iniciais.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: começa em 5 e aumenta de 3 em 3. Três saltos: 5 mais 3 vezes 3 é 14.",
+              "rever": "No vídeo: entre quatro números cabem três pulos, sempre um a menos.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -81,7 +65,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: olhe a parte que recomeça. Eu marco cada grupo para acompanhar a regra.",
+              "rever": "No vídeo: contando de três em três: três, seis, nove, doze. O doze também fecha um bloco.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -121,14 +105,14 @@
     },
     {
       "key": "video-2-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 02-sequencias-iniciais.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Olho no engano: dois tipos, três no bloco\n\nFala integral e direção visual no roteiro 02-sequencias-iniciais.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar blocos repetidos e sequências que crescem, conferindo condições e resultado.",
+      "title": "Entre os números ficam os saltos",
+      "objective": "Contar os saltos entre dois números de uma sequência e achar uma figura distante pelo bloco que se repete.",
       "intent": "explanation",
       "blockKeys": ["video-2-ideia"],
       "workspaceKey": null,
@@ -141,8 +125,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "O que se repete",
-      "objective": "Explicar e aplicar blocos repetidos e sequências que crescem, conferindo condições e resultado.",
+      "title": "O bloco que volta",
+      "objective": "Contar os saltos entre dois números de uma sequência e achar uma figura distante pelo bloco que se repete.",
       "intent": "explanation",
       "blockKeys": ["video-2-ideia-1"],
       "workspaceKey": null,
@@ -154,65 +138,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "De 2 em 2, de 5 em 5",
-      "objective": "Explicar e aplicar blocos repetidos e sequências que crescem, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-2-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-2-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Sequências que crescem",
-      "objective": "Explicar e aplicar blocos repetidos e sequências que crescem, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-2-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-2-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Figuras que crescem",
-      "objective": "Explicar e aplicar blocos repetidos e sequências que crescem, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-2-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-2-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Achar o que falta",
-      "objective": "Explicar e aplicar blocos repetidos e sequências que crescem, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-2-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-2-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar blocos repetidos e sequências que crescem, conferindo condições e resultado.",
+      "objective": "Contar os saltos entre dois números de uma sequência e achar uma figura distante pelo bloco que se repete.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -225,8 +153,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar blocos repetidos e sequências que crescem, conferindo condições e resultado.",
+      "title": "Olho no engano: dois tipos, três no bloco",
+      "objective": "Contar os saltos entre dois números de uma sequência e achar uma figura distante pelo bloco que se repete.",
       "intent": "explanation",
       "blockKeys": ["video-2-conferir"],
       "workspaceKey": null,
@@ -237,5 +165,6 @@
         "blockIds": ["video-2-conferir"]
       }
     }
-  ]
+  ],
+  "retireBlockKeys": ["video-2-ideia-2", "video-2-ideia-3", "video-2-ideia-4", "video-2-ideia-5"]
 }

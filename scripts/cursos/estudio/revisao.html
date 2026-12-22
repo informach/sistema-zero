@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sistema Zero • Sala de revisão</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142441;background:#f5f7fb;font:16px/1.5 "Segoe UI",sans-serif}header,.row,nav,summary,.links{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header{justify-content:space-between;padding:20px 0;border-bottom:1px solid #dce3ef}main{max-width:1350px;width:92%;margin:auto;padding-bottom:5rem}
+.logo{font-weight:900;letter-spacing:-.7px;font-size:21px}.logo span,a,button[aria-pressed=true],.tag{color:#1652c7}
+a{text-underline-offset:4px}button,input,select{font:inherit;color:inherit;cursor:pointer;border:1px solid #cfdaeb;border-radius:10px;background:white;padding:9px 14px}
+button:hover,button[aria-pressed=true]{background:#eaf1ff;border-color:#4f7ee7}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,3.1vw,46px);letter-spacing:-1.5px;line-height:1.13}h2{font-size:27px;letter-spacing:-.8px}
+h3{font-size:20px}p,small{color:#526381}small{font-size:14px}.top{justify-content:space-between;margin:30px 0 22px}
+.grid{display:grid;grid-template-columns:minmax(0,2.5fr) minmax(300px,1fr);gap:24px;align-items:start}
+video{display:block;background:#101e39;width:100%;border-radius:16px;aspect-ratio:16/9;box-shadow:0 10px 30px #10245416}aside{display:grid;gap:12px}
+aside button{text-align:left;display:grid;grid-template-columns:32% 1fr;gap:14px;padding:12px;align-items:center;border-radius:14px}
+img{width:100%;display:block;border-radius:8px}aside small,aside strong{display:block}aside strong{font-size:18px}nav{margin:16px 0 20px;gap:7px}nav button{font-size:14px;padding:7px 10px}nav b{color:#2355b0;margin-right:6px}
+.tag{font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase}section{margin:28px 0;border-top:1px solid #d8e1ec;padding-top:24px}
+#info{display:grid;gap:10px}.links{font-size:15px}.box,details{background:white;border:1px solid #dde5f0;border-radius:14px;padding:18px}
+.box p{font-size:15px;margin:5px 0}summary{cursor:pointer;justify-content:space-between}summary:after{content:'+';color:#2355b0;font-weight:bold}details[open] summary:after{content:'−'}details[open] summary{margin-bottom:14px}
+#list details{margin:8px 0}#list b{flex:1;min-width:150px}#list p{max-width:86ch;margin:8px 0}li{margin:6px 0}li span{display:inline-block;min-width:185px;color:#3563a6}
+input{cursor:text;flex:1;min-width:150px}.filter{margin:18px 0}select{max-width:100%}.files{gap:18px;display:grid;grid-template-columns:1fr 1fr;padding-top:15px}.files a{margin-right:13px}.files p{margin:6px 0}
+@media(max-width:930px){.grid,.files{grid-template-columns:1fr}aside{grid-row:1;grid-template-columns:repeat(3,1fr)}aside button{display:block;padding:9px}aside img,aside small,.box{display:none}aside strong{font-size:15px}.top{margin:18px 0}aside{gap:6px}header{padding:12px 0}h2{font-size:24px}li span{display:block}}
+</style></head><body><main>
+<header><div class="logo">SISTEMA <span>ZERO</span></div><div class="row"><a href="#arquivos">Projetos editáveis</a><a href="#direcao">Direção das aulas</a></div></header>
+<div class="row top"><h1>Três pilotos de aula</h1><small>Revisão 9 &nbsp; · &nbsp; 22 dez 2026 &nbsp; · &nbsp; Full HD</small></div>
+<div class="grid"><div><video controls playsinline preload="metadata" aria-label="Piloto selecionado"><track kind="captions" srclang="pt-BR" label="Português"></video><nav aria-label="Ir para uma cena"></nav><div id="info" aria-live="polite"></div></div>
+<aside aria-label="Escolher um piloto"><div class="box"><b>Como assistir</b><p>A versão contínua do Faísca reúne duas partes. Arquiteto e Pais mostram a abertura de cada aula. Ative as legendas no player.</p><a href="projetos/provas/gestos.html">Conferir os gestos dos 13 avatares</a><br><a href="projetos/provas/bracos.mp4">Braços da Debinha e da Helena · ¼×</a><br><a href="projetos/provas/palmas.mp4">Ver as palmas em câmera lenta · ¼×</a><br><a href="projetos/provas/palmas.png">Ampliar os três momentos da palma</a><p><b>Figurino da família</b></p><a href="projetos/provas/helena.png">Helena de corpo inteiro</a><br><a href="projetos/provas/golas.png">Golas e colar</a> · <a href="projetos/provas/cinturas.png">Cinturas</a><p><b>Psicóloga convidada</b></p><a href="projetos/provas/vivi.svg">Vivianne Lima · Vivi</a> · <a href="projetos/provas/vivi.edisvg" download>EdiSVG</a><br><a href="projetos/provas/vivi-voz.mp4">Ouvir ViviPro · teste de 3 s</a></div></aside></div>
+<section id="arquivos"><details><summary><h3>Quatro projetos de vídeo e provas visuais</h3></summary>
+<p>As duas partes do Faísca ficam separadas para encaixar nas atividades da plataforma. O EdiSVG guarda os desenhos, movimentos e a voz. O EdiAula referencia o MP4 na pasta deste computador.</p>
+<div class="files"><div id="parts"></div><div><img src="projetos/provas/realizador.png" alt="André e Débora na cartela para alunos adultos"><p>Realizador · Estudo visual para alunos adultos</p><a href="projetos/provas/realizador.edisvg">Cartela editável</a><a href="projetos/provas/realizador.png">PNG</a></div></div></details></section>
+<section id="direcao"><div class="tag">Preparação editorial</div><h2>Direção dos cursos</h2>
+<p>O catálogo inclui o Faísca, os cursos para pais e a Educação financeira do Arquiteto. Os três pilotos acima demonstram quatro desses trechos. As demais fichas orientam a produção.</p>
+<div class="row filter"><select aria-label="Curso"></select><input type="search" placeholder="Buscar aula, personagem ou objeto" aria-label="Buscar no catálogo"><small id="total" aria-live="polite"></small></div><div id="list"></div></section>
+</main><script type="application/json" id="data">"__DADOS__"</script>
+<script>
+const {pilots,parts,courses}=JSON.parse(document.querySelector('#data').textContent)
+const $=s=>document.querySelector(s),video=$('video'),sidebar=$('aside'),list=$('#list')
+function el(parent,tag,txt,props={}){const node=document.createElement(tag);node.textContent=txt;Object.assign(node,props);parent.append(node);return node}
+const clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')
+let url
+function pick(i){
+ const p=pilots[i],info=$('#info'),nav=$('nav')
+ sidebar.querySelectorAll('button').forEach((b,k)=>{b.setAttribute('aria-pressed',i===k)})
+ video.pause();video.replaceChildren();if(url)URL.revokeObjectURL(url)
+ video.poster=p.file+'.jpg?v='+p.revision;video.src=p.file+'.mp4?v='+p.revision
+ url=URL.createObjectURL(new Blob([p.cc],{type:'text/vtt'}))
+ el(video,'track','',{kind:'captions',srclang:'pt-BR',label:'Português',src:url})
+ video.load();nav.replaceChildren();info.replaceChildren()
+ p.jumps.forEach(([time,label])=>{const b=el(nav,'button',label,{onclick:()=>{video.currentTime=time;video.play()}});const t=document.createElement('b');t.textContent=clock(time);b.prepend(t)})
+ el(info,'div',p.course+' · '+p.scope,{className:'tag'})
+ el(info,'h2',p.title);el(info,'p',p.summary)
+ const links=el(info,'div','',{className:'links'})
+ el(links,'a','Abrir MP4',{href:p.file+'.mp4'});el(links,'a','Baixar legendas',{href:p.file+'.vtt',download:p.file+'.vtt'})
+}
+pilots.forEach((p,i)=>{
+ const b=document.createElement('button');sidebar.insertBefore(b,$('.box'));b.onclick=()=>pick(i)
+ el(b,'img','',{src:p.file+'.jpg?v='+p.revision,alt:''});const d=el(b,'div','');el(d,'strong',p.name);el(d,'small',p.course);el(d,'small',clock(Math.round(p.duration)))
+ p.ids.forEach((k,j)=>{const {folder,clip}=parts[k];el($('#parts'),'p',p.name+' · Parte '+(j+1));const links=el($('#parts'),'div','',{className:'links'})
+ for(const [label,file] of [['EdiSVG',clip+'.edisvg'],['EdiAula',clip+'.ediaula'],['Vídeo','aula.mp4'],['Falas','voz.mp3'],['Mix','narracao.mp3'],['Receita','direcao.json']])el(links,'a',label,{href:folder+'/'+file})})
+})
+el($('#parts'),'p','Provas de 20 segundos')
+for(const [title,id] of [['Gestos do Faísca','faisca-1'],['Vozes de Dedé e Debinha','pais']])el($('#parts'),'a',title,{href:'projetos/provas/'+id+'.mp4'})
+pick(0)
+const select=$('select'),input=$('input')
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+const courseName=c=>(c.papel==='pais'?'Pais':c.faixa==='arquiteto'?'Arquiteto':'Faísca')+' · '+(c.curso.startsWith('computacao')?'Computação':c.curso.startsWith('pensar')?'Pensar também se treina':/matematica/.test(c.curso)?'Matemática':'Educação financeira')
+courses.sort((a,b)=>courseName(a).localeCompare(courseName(b)))
+el(select,'option','Todos os cursos',{value:''})
+for(const c of courses)el(select,'option',courseName(c),{value:c.curso})
+function search(){
+ list.replaceChildren()
+ for(const c of courses)if(!select.value||select.value===c.curso)for(const item of c.clipes){
+ if(!norm([item.titulo,item.aula,item.elenco,item.direcao,item.clipe,...item.planos.map(p=>p.ancora)].join(' ')).includes(norm(input.value.trim())))continue
+ const d=el(list,'details',''),s=el(d,'summary','')
+ el(s,'small',courseName(c)+' · Aula '+item.aula);el(s,'b',item.titulo)
+ el(d,'p',item.direcao);el(d,'small',item.clipe+' · '+item.elenco.join(', '))
+ const ol=el(d,'ol','')
+ for(const p of item.planos){const li=el(ol,'li','');el(li,'span',p.plano.replaceAll('-',' '));li.append('“'+p.ancora+'”')}
+ for(const e of item.eventos)if(e.pausaS)el(d,'p','Aguardar '+e.pausaS+' s após “'+e.ancora+'”.')
+ el(d,'a','Ficha do curso em JSON',{href:'projetos/'+c.curso+'.json'})
+ }
+ $('#total').textContent=list.childElementCount+' resultados'
+}
+select.onchange=input.oninput=search;search()
+</script></body></html>

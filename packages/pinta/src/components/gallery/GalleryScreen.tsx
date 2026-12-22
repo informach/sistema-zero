@@ -938,15 +938,18 @@ export function GalleryScreen(): JSX.Element {
         // de uma missão (que entrega o desenho pelo caminho de sempre).
         {...(persistence.workshopReader && !intent
           ? {
-              onCreateRegionMap: (input: {
-                name: string
-                tilesetId: string
-                projection?: 'isometric' | 'hexagonal'
-              }) => {
+              onCreateRegionMap: (
+                input: {
+                  name: string
+                  tilesetId: string
+                  projection?: 'isometric' | 'hexagonal'
+                },
+                autoName: boolean,
+              ) => {
                 setCreating(true)
                 void gallery
                   .getState()
-                  .createRegionMap(input)
+                  .createRegionMap(input, { autoName })
                   .then((asset) => {
                     setCreating(false)
                     if (asset) {

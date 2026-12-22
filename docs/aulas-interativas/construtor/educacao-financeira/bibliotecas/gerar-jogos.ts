@@ -15,6 +15,7 @@ import {
   intermediateDemos,
   intermediateGames,
 } from '../../../../../packages/core/src/activity-games/construtor-financas'
+import { FALAS_DOS_CASOS_PROPRIOS } from '../../../../../packages/core/src/activity-games/exemplos-financas'
 import { INTERACTIVE_CRITERION_RULE_REF } from '../../../../../packages/core/src/activity-library/criteria'
 import { ActivityManifestSchema } from '../../../../../packages/core/src/activity-manifests'
 
@@ -43,6 +44,8 @@ for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
   const ns = 'informach.educacao-financeira'
   const lines = new Set<string>()
   for (const line of Object.values(demos).flat()) lines.add(line)
+  // Os casos próprios do Ver exemplo (bilhete de treino, bases, prazo, partes, recibos, menor saldo).
+  for (const line of FALAS_DOS_CASOS_PROPRIOS) lines.add(line)
   if (intermediate) {
     for (const game of advanced ? advancedGames : intermediateGames) {
       for (const line of game.words) lines.add(line)
@@ -117,7 +120,7 @@ for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
             title: 'Jogar',
             authorialContribution: 'Manipular os objetos, fazer escolhas e conferir o resultado.',
             supports: [
-              'Demonstração em três passos, leitura em voz alta e pistas.',
+              'Demonstração passo a passo, leitura em voz alta e pistas.',
               ...(intermediate ? ['Caderno de palavras e exemplo com narração opcional.'] : []),
               'Toque como alternativa ao arraste.',
             ],

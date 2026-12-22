@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-18-ideia",
-      "plannedVideo": "Título: Como saber que não existe uma escolha melhor\n\nFala integral e direção visual no roteiro 18-extremos.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Testar todas antes de escolher\n\nFala integral e direção visual no roteiro 18-extremos.roteiro.md, Parte 1."
     },
     {
       "key": "video-18-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 18-extremos.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Será que existe uma melhor?\n\nFala integral e direção visual no roteiro 18-extremos.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: com 12 quadradinhos, 1 × 12, 2 × 6 e 3 × 4. Contornos 26, 16 e 14.",
+              "rever": "No vídeo: eu testo todas as formas de juntar as seis placas num retângulo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -52,7 +52,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: compare todas as escolhas e guarde numa tabela. Depois confira se existe outra melhor.",
+              "rever": "No vídeo: eu guardo cada escolha numa tabela e só paro quando testei todas.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -83,8 +83,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Como saber que não existe uma escolha melhor",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Testar todas antes de escolher",
+      "objective": "Testar todas as escolhas, guardar cada uma e só então dizer qual é a melhor.",
       "intent": "explanation",
       "blockKeys": ["video-18-ideia"],
       "workspaceKey": null,
@@ -97,8 +97,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Será que existe uma melhor?",
+      "objective": "Testar todas as escolhas, guardar cada uma e só então dizer qual é a melhor.",
       "intent": "explanation",
       "blockKeys": ["video-18-aplicar"],
       "workspaceKey": null,
@@ -112,7 +112,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Testar todas as escolhas, guardar cada uma e só então dizer qual é a melhor.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

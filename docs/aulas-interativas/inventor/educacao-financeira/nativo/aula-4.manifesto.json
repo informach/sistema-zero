@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Uma parte de qual total?\n\nRelacionar fração, decimal e porcentagem e identificar a base de cálculo.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a04-p01"
+      "plannedVideo": "Título: Uma parte de qual total?\n\nRepresentar a mesma parte de um total como fração, valor em reais, número decimal e porcentagem, uma representação por vez.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a04-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Desconto, aumento e nova base\n\nCalcular variações percentuais e verificar a base em mudanças sucessivas.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a04-p02"
+      "plannedVideo": "Título: Desconto, aumento e nova base\n\nCalcular um aumento e um desconto percentuais seguidos e explicar que a segunda porcentagem usa o preço novo como base.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a04-p02"
     },
     {
       "key": "faca-voce",
@@ -32,7 +32,7 @@
                 "kind": "faisca_game",
                 "prompt": "Converta a fração, mantendo o total de R$ 240.",
                 "hints": [
-                  "Divida por oito e junte três partes. Para obter a porcentagem, use 3 dividido por 8.",
+                  "Quanto vale uma das oito partes? Para a porcentagem, pense em quanto seria em cada cem.",
                   "Um terço depende da verba inteira, assim como três oitavos."
                 ],
                 "config": {
@@ -66,7 +66,7 @@
                   "inicio": [[1, 2, 0]],
                   "fim": 2,
                   "previsao": 0,
-                  "ajuste": "Revise o registro. Divida por oito e junte três partes. Para obter a porcentagem, use 3 dividido por 8.",
+                  "ajuste": "Revise o registro. Quanto vale uma das oito partes? Para a porcentagem, pense em quanto seria em cada cem.",
                   "tente": "Teste a explicação. Um terço depende da verba inteira, assim como três oitavos.",
                   "explanation": "Três oitavos equivalem a 0,375 ou 37,5%. Aqui são R$ 90, enquanto um terço da mesma verba são R$ 80."
                 }
@@ -130,7 +130,7 @@
     {
       "key": "parte-1",
       "title": "Uma parte de qual total?",
-      "objective": "Relacionar fração, decimal e porcentagem e identificar a base de cálculo.",
+      "objective": "Representar a mesma parte de um total como fração, valor em reais, número decimal e porcentagem, uma representação por vez.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -144,7 +144,7 @@
     {
       "key": "parte-2",
       "title": "Desconto, aumento e nova base",
-      "objective": "Calcular variações percentuais e verificar a base em mudanças sucessivas.",
+      "objective": "Calcular um aumento e um desconto percentuais seguidos e explicar que a segunda porcentagem usa o preço novo como base.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

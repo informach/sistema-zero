@@ -32,8 +32,7 @@
   "plans": [
     "Abra a primeira regra.",
     "Agora abra a segunda regra.",
-    "Marque uma para testar.",
-    "Confira a data antes de decidir."
+    "Compare a liberação de cada regra com o dia do pagamento antes de escolher."
   ],
   "race": [
     "Avance uma rodada nas duas contas.",
@@ -74,8 +73,7 @@
   "result": [
     "Abra o primeiro final.",
     "Agora abra o segundo.",
-    "Teste um resultado abaixo de zero.",
-    "O sinal de menos mostra uma perda."
+    "Use + ou − para anotar o resultado. O sinal de menos mostra uma perda."
   ],
   "time": [
     "Marque o plano A.",

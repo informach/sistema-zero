@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-8-ideia",
-      "plannedVideo": "Título: Uma descoberta para observar\n\nFala integral e direção visual no roteiro 08-comprimento.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Começar na mesma linha\n\nFala integral e direção visual no roteiro 08-comprimento.roteiro.md, Parte 1."
     },
     {
       "key": "video-8-exemplo",
-      "plannedVideo": "Título: Veja uma possibilidade\n\nFala integral e direção visual no roteiro 08-comprimento.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Medir com blocos iguais\n\nFala integral e direção visual no roteiro 08-comprimento.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: coloque as duas fitas começando na mesma linha. A de seis blocos é mais comprida que a de quatro.",
+              "rever": "No vídeo: para comparar, as duas começam na mesma linha.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -61,7 +61,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: alinhe os começos e cubra cada fita com blocos iguais.",
+              "rever": "No vídeo: blocos iguais, um do lado do outro, sem espaço.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -102,8 +102,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Uma descoberta para observar",
-      "objective": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "title": "Começar na mesma linha",
+      "objective": "Comparar comprimentos com o mesmo começo e medir com blocos iguais.",
       "intent": "explanation",
       "blockKeys": ["video-8-ideia"],
       "workspaceKey": null,
@@ -116,8 +116,8 @@
     },
     {
       "key": "exemplo",
-      "title": "Veja uma possibilidade",
-      "objective": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "title": "Medir com blocos iguais",
+      "objective": "Comparar comprimentos com o mesmo começo e medir com blocos iguais.",
       "intent": "explanation",
       "blockKeys": ["video-8-exemplo"],
       "workspaceKey": null,
@@ -131,7 +131,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "objective": "Comparar comprimentos com o mesmo começo e medir com blocos iguais.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

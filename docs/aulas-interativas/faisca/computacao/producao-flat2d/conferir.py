@@ -1,0 +1,178 @@
+"""Confere a produção flat 2D do curso de Computação da Faísca.
+
+Uso, na raiz do repositório: python docs/aulas-interativas/faisca/computacao/producao-flat2d/conferir.py
+
+Confere que:
+- todo clipe dos roteiros está em cenas.json e nos storyboards, na mesma ordem;
+- toda âncora de cenas.json e dos storyboards existe literalmente na fala do clipe (sem as tags de voz);
+- toda citação do Na tela existe na fala da mesma parte;
+- a fala dos roteiros é a do aulas-faisca.elevenlabs.txt, com as mesmas tags, separadas por [long pause];
+- a história de cada momento no manifesto é a fala do vídeo sem tags, com o mesmo título;
+- o arquivo do Zappy reúne, na ordem, os textos que a atividade lê;
+- as falas usam só as tags de voz do contrato e não têm travessão.
+Só usa a biblioteca padrão.
+"""
+
+import json
+import re
+import sys
+from pathlib import Path
+
+sys.stdout.reconfigure(encoding='utf-8')
+AQUI = Path(__file__).resolve().parent
+CURSO = AQUI.parent
+TAGS = {
+    '[upbeat, welcoming voice]',
+    '[engaging, energetic, conversational voice]',
+    '[upbeat, encouraging voice]',
+    '[curious]',
+    '[thoughtful]',
+    '[pleased, lively voice]',
+    '[interested, animated voice]',
+    '[confident, clear, unhurried voice]',
+    '[reassuring, encouraging voice]',
+    '[playful]',
+    '[short pause]',
+}
+erros: list[str] = []
+
+
+def falha(msg: str) -> None:
+    erros.append(msg)
+
+
+def limpa(fala: str) -> str:
+    return re.sub(r'\s+', ' ', re.sub(r'\[[^\]]*\]', ' ', fala)).strip()
+
+
+def ler_roteiros():
+    clipes = []
+    for n in range(1, 10):
+        texto = (CURSO / 'roteiros' / f'aula-{n}.md').read_text(encoding='utf-8')
+        partes = re.split(r'^## ', texto, flags=re.M)[1:]
+        for parte in partes:
+            linhas = parte.split('\n')
+            titulo = linhas[0].strip()
+            corpo = '\n'.join(linhas[1:])
+            m = re.search(r'^(computacao-faisca-a\d{2}-p\d{2})\n\n(.+?)\n\n\*\*Na tela\.\*\* (.+?)\n', corpo, flags=re.M | re.S)
+            if not m:
+                continue
+            clipes.append({'aula': n, 'id': m.group(1), 'titulo': titulo, 'fala': m.group(2).strip(), 'natela': m.group(3)})
+    return clipes
+
+
+clipes = ler_roteiros()
+ids = [c['id'] for c in clipes]
+esperados = [f'computacao-faisca-a{a:02d}-p{p:02d}' for a in range(1, 10) for p in (1, 2)]
+if ids != esperados:
+    falha(f'roteiros: clipes {ids} diferentes de {esperados}')
+por_id = {c['id']: c for c in clipes}
+
+# Falas: tags do contrato e sem travessão.
+for c in clipes:
+    for tag in re.findall(r'\[[^\]]*\]', c['fala']):
+        if tag not in TAGS:
+            falha(f"{c['id']}: tag fora do contrato {tag}")
+    if '—' in c['fala'] or '–' in c['fala']:
+        falha(f"{c['id']}: travessão na fala")
+    for cit in re.findall(r'(?:^|\. )No "([^"]+)"', c['natela']):
+        if cit not in limpa(c['fala']):
+            falha(f"{c['id']}: Na tela cita \"{cit}\", que não está na fala")
+
+# Voz da professora.
+voz = (CURSO / 'vozes' / 'aulas-faisca.elevenlabs.txt').read_text(encoding='utf-8')
+if re.search(r'computacao-faisca|^#|\*\*|Na tela', voz, flags=re.M):
+    falha('voz: o arquivo tem ID, título, Markdown ou nota de produção')
+blocos = [b.strip() for b in re.split(r'^\[long pause\]$', voz, flags=re.M)]
+if len(blocos) != len(clipes):
+    falha(f'voz: {len(blocos)} partes, esperadas {len(clipes)}')
+for c, b in zip(clipes, blocos):
+    if re.sub(r'\s+', ' ', b) != re.sub(r'\s+', ' ', c['fala']):
+        falha(f"voz: a parte de {c['id']} difere da fala do roteiro")
+
+# Manifestos e Zappy.
+zappy_esperado = []
+for n in range(1, 10):
+    m = json.loads((CURSO / 'nativo' / f'aula-{n}.manifesto.json').read_text(encoding='utf-8'))
+    momentos = m['blocks'][-1]['content']['activity']['momentos']
+    for j, mo in enumerate(momentos):
+        cid = f'computacao-faisca-a{n:02d}-p{j + 1:02d}'
+        c = por_id.get(cid)
+        i = mo['interaction']
+        cfg, sol = i['config'], i['solution']
+        if c:
+            if cfg['historia'] != limpa(c['fala']):
+                falha(f'{cid}: a história do manifesto difere da fala do vídeo')
+            if cfg['titulo'] != c['titulo'] or m['sections'][j]['title'] != c['titulo']:
+                falha(f'{cid}: título do manifesto difere do roteiro')
+            if f"Título: {c['titulo']}\n" not in m['blocks'][j]['plannedVideo']:
+                falha(f'{cid}: plannedVideo com outro título')
+        zappy_esperado += [cfg['historia'], i['prompt'], *i['hints'], mo['rever']]
+        if cfg.get('depois'):
+            zappy_esperado.append(cfg['depois'])
+        zappy_esperado += [sol['ajuste'], sol['tente'], sol['explanation']]
+zappy = (CURSO / 'vozes' / 'zappy-atividades.elevenlabs.txt').read_text(encoding='utf-8')
+if [t.strip() for t in zappy.strip().split('\n\n')] != zappy_esperado:
+    falha('zappy: zappy-atividades.elevenlabs.txt não corresponde aos textos dos manifestos')
+
+# cenas.json.
+cenas = json.loads((AQUI / 'cenas.json').read_text(encoding='utf-8'))
+if cenas.get('curso') != 'computacao-faisca':
+    falha('cenas.json: curso errado')
+cena_ids = [x['clipe'] for x in cenas['clipes']]
+if cena_ids != ids:
+    falha(f'cenas.json: clipes {cena_ids} diferentes dos roteiros')
+ancoras_json: dict[str, set[str]] = {}
+for x in cenas['clipes']:
+    c = por_id.get(x['clipe'])
+    if not c:
+        continue
+    fala = limpa(c['fala'])
+    ancoras_json[x['clipe']] = set()
+    for item in x['planos'] + x['eventos']:
+        a = item['ancora']
+        ancoras_json[x['clipe']].add(a)
+        if a not in fala:
+            falha(f"cenas.json {x['clipe']}: âncora \"{a}\" não está na fala")
+    if not x.get('terminaEm'):
+        falha(f"cenas.json {x['clipe']}: falta terminaEm")
+    if 'helena' not in x['elenco'] or 'zappy' in x['elenco']:
+        falha(f"cenas.json {x['clipe']}: elenco precisa de Helena e não leva o Zappy")
+    if x['aula'] != int(x['clipe'][19:21]):
+        falha(f"cenas.json {x['clipe']}: aula errada")
+    pausas = [e for e in x['eventos'] if e.get('pausaS')]
+    if not pausas:
+        falha(f"cenas.json {x['clipe']}: nenhuma pausa de participação")
+
+# Storyboards.
+for n in range(1, 10):
+    texto = (AQUI / f'aula-{n}.storyboard.md').read_text(encoding='utf-8')
+    secoes = re.split(r'^## Clipe ', texto, flags=re.M)[1:]
+    vistos = []
+    for s in secoes:
+        cid = s.split(' ', 1)[0]
+        vistos.append(cid)
+        c = por_id.get(cid)
+        if not c:
+            falha(f'aula-{n}.storyboard.md: clipe desconhecido {cid}')
+            continue
+        fala = limpa(c['fala'])
+        anc = set()
+        for linha in s.split('\n'):
+            m = re.match(r'^\| \d+ \| “(.+?)” \|', linha)
+            if m:
+                anc.add(m.group(1))
+                if m.group(1) not in fala:
+                    falha(f'{cid}: âncora do storyboard "{m.group(1)}" não está na fala')
+        if anc != ancoras_json.get(cid, set()):
+            falha(f'{cid}: âncoras do storyboard diferentes das de cenas.json')
+        if '**Pausa de' not in s:
+            falha(f'{cid}: storyboard sem pausa de participação marcada')
+    if vistos != [i for i in ids if i.startswith(f'computacao-faisca-a{n:02d}')]:
+        falha(f'aula-{n}.storyboard.md: clipes {vistos}')
+
+if erros:
+    print('\n'.join(erros))
+    print(f'{len(erros)} problema(s).')
+    sys.exit(1)
+print(f'ok: {len(clipes)} clipes, {sum(len(v) for v in ancoras_json.values())} âncoras, voz e manifestos coerentes.')

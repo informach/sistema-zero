@@ -992,7 +992,7 @@
         "ask": "Compare os dois cartões para resolver o caso.",
         "q": "Lia comprou uma ação. O que ela passou a ter?",
         "opts": ["Uma promessa de lucro", "Um empréstimo", "Uma participação"],
-        "hint": "Procure a peça que representa parte da empresa."
+        "hint": "Abra o cartão da ação e leia o que o dono tem."
       }
     ],
     "terms": ["Dívida", "Ação"],
@@ -1227,7 +1227,7 @@
     "art": ["dial", "basket"],
     "labels": ["Referência para juros.", "Índice de inflação."],
     "samples": ["Regra ligada aos juros entre bancos.", "Mudança de preços para as famílias."],
-    "fact": "TR quer dizer Taxa Referencial. Descubra que referência a regra usa antes de comparar dois rendimentos.",
+    "fact": "Cada sigla aponta uma referência. Descubra que referência a regra usa antes de comparar dois rendimentos.",
     "story": [
       "Um nome curto pode apontar uma regra diferente.",
       "Cada sigla é uma pista para entender a regra.",
@@ -1323,7 +1323,7 @@
     "art": ["paper", "dial"],
     "labels": ["Taxa definida no início.", "Acompanha a taxa Selic."],
     "samples": ["Tem taxa combinada até o fim.", "Varia com a referência de juros."],
-    "fact": "O Prefixado tem taxa definida. O Tesouro Selic acompanha a Selic. O IPCA mais combina inflação e uma taxa definida.",
+    "fact": "O Prefixado tem taxa definida. O Tesouro Selic acompanha a Selic. O IPCA mais junta duas partes. Os cartões mostram quais.",
     "story": [
       "Cada título tem uma regra. Observe o que pode mudar.",
       "Os títulos têm regras diferentes até o vencimento.",
@@ -1614,7 +1614,7 @@
     "art": ["house", "plant"],
     "labels": ["Ativos ligados a imóveis.", "Ativos das cadeias do agronegócio."],
     "samples": ["Carteira com prédios para aluguel.", "Carteira ligada à produção rural."],
-    "fact": "O FII se liga ao setor imobiliário. O Fiagro se liga às cadeias do agronegócio. A carteira mostra os ativos do fundo.",
+    "fact": "O FII se liga ao setor imobiliário. O Fiagro se liga às cadeias do agronegócio. Cada fundo escolhe onde aplicar o dinheiro.",
     "story": [
       "Um fundo junta recursos. Abra a carteira para ver os investimentos.",
       "O que os fundos têm dentro da carteira?",
@@ -1949,7 +1949,7 @@
         "hint": "Compare cada fim com o começo. Os caminhos são possibilidades."
       }
     ],
-    "fact": "Na dívida, alguém promete pagar. Na ação, você tem uma parte da empresa. Uma alta de ontem não garante outra amanhã.",
+    "fact": "Na dívida, alguém promete pagar. Na ação, você tem uma parte da empresa. Abra os dois caminhos antes de prever o preço.",
     "story": [
       "Uma participação pode ganhar ou perder valor.",
       "Um caminho sobe e o outro cai.",

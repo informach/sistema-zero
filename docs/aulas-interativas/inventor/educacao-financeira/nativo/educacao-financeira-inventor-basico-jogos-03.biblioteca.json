@@ -83,7 +83,7 @@
               "Assista à parte de vídeo “Para que existe dinheiro?” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em três passos, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -295,10 +295,10 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Dinheiro, conta, Pix e instituições” do curso de educação financeira."
+              "Assista à parte de vídeo “O que já está na conta hoje?” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em três passos, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -376,7 +376,7 @@
                     "version": 1,
                     "prompt": "Uma conta tem R$ 90 e a outra R$ 10. A primeira envia R$ 25 para a segunda, sem tarifa.",
                     "hints": [
-                      "Procure uma saída igual à entrada. Sem tarifa, a soma continua em R$ 100."
+                      "Calcule cada conta depois do envio. Antes, as duas somavam R$ 100. E depois?"
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_inventor", "game": 2, "round": 3 },
@@ -511,7 +511,7 @@
               "Assista à parte de vídeo “O que importa nesta escolha?” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em três passos, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -588,7 +588,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Um grupo tem R$ 45 para gravar. Já tem câmera, mas falta um cabo de R$ 30. A loja oferece uma capa de R$ 20.",
-                    "hints": ["Use a finalidade do projeto para decidir o que vem primeiro."],
+                    "hints": [
+                      "Para cada frase, confira com os números e com o que ainda falta para gravar."
+                    ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_inventor", "game": 3, "round": 3 },
                     "solution": {
@@ -722,7 +724,7 @@
               "Assista à parte de vídeo “Entradas, saídas e saldo” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em três passos, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -933,7 +935,7 @@
               "Assista à parte de vídeo “Comparar o que realmente se compra” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em três passos, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -1142,7 +1144,7 @@
               "Assista à parte de vídeo “Quanto falta e em quanto tempo?” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em três passos, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -1353,7 +1355,7 @@
               "Assista à parte de vídeo “Uma parte de qual total?” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em três passos, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -1571,7 +1573,7 @@
               "Assista à parte de vídeo “Desconto, aumento e nova base” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em três passos, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -1586,7 +1588,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "O preço de R$ 100 sobe 10%. Depois há 10% de desconto. O que acontece?",
-                    "hints": ["Use o preço da etiqueta depois da primeira mudança."],
+                    "hints": [
+                      "Teste as duas bases. Na hora da segunda mudança, qual preço está na etiqueta?"
+                    ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_inventor", "game": 8, "round": 1 },
                     "solution": {
@@ -1617,7 +1621,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "O preço de R$ 100 cai 10% e depois sobe 10%. Volta a R$ 100?",
-                    "hints": ["Use o preço da etiqueta depois da primeira mudança."],
+                    "hints": [
+                      "Teste as duas bases. Na hora da segunda mudança, qual preço está na etiqueta?"
+                    ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_inventor", "game": 8, "round": 2 },
                     "solution": {
@@ -1782,7 +1788,7 @@
               "Assista à parte de vídeo “O valor inicial como referência” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em três passos, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -1861,7 +1867,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Um capital de R$ 400 rende juros simples de 2% ao mês por três meses.",
-                    "hints": ["No regime simples, cada ganho usa o valor inicial."],
+                    "hints": [
+                      "Confira no caderno a regra dos juros simples. Que base ela usa em cada mês?"
+                    ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_inventor", "game": 9, "round": 3 },
                     "solution": {
@@ -1995,7 +2003,7 @@
               "Assista à parte de vídeo “Quando os juros entram na base” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em três passos, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -2072,7 +2080,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "R$ 200 rendem 10% por mês no regime composto. Não há novos depósitos.",
-                    "hints": ["No segundo mês, inclua os juros anteriores na base."],
+                    "hints": [
+                      "Confira no caderno a regra dos juros compostos. Que base ela usa no segundo mês?"
+                    ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_inventor", "game": 10, "round": 3 },
                     "solution": {
@@ -2203,10 +2213,10 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Uma parcela faz parte de um compromisso” do curso de educação financeira."
+              "Assista à parte de vídeo “O que a prestação paga?” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em três passos, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -2417,7 +2427,7 @@
               "Assista à parte de vídeo “O mesmo dinheiro compra a mesma coisa?” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em três passos, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -2628,7 +2638,7 @@
               "Assista à parte de vídeo “A taxa de referência e o Copom” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em três passos, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -2675,7 +2685,7 @@
                     "version": 1,
                     "prompt": "O Copom baixou a meta da Selic. Qual manchete evita prometer um resultado automático?",
                     "hints": [
-                      "A taxa de referência influencia o crédito. Verifique também contrato, prazo e risco."
+                      "Leia as duas manchetes. Alguma promete o que só cada contrato pode dizer?"
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_inventor", "game": 13, "round": 2 },
@@ -2707,9 +2717,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "A meta da Selic caiu. Um banco manteve a taxa de um empréstimo. O IPCA do mês foi positivo.",
-                    "hints": [
-                      "A taxa de referência influencia o crédito. Verifique também contrato, prazo e risco."
-                    ],
+                    "hints": ["Para cada frase, pergunte: ela é um fato do caso ou uma promessa?"],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_inventor", "game": 13, "round": 3 },
                     "solution": {
@@ -2843,7 +2851,7 @@
               "Assista à parte de vídeo “Produção não conta toda a história” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em três passos, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -2889,7 +2897,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "A produção final da vila cresceu 8% em reais. Não há dados de quantidade, preços nem distribuição.",
-                    "hints": ["Separe o indicador agregado da situação de cada família."],
+                    "hints": ["Para cada frase, pergunte: o caso traz esse dado?"],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_inventor", "game": 14, "round": 2 },
                     "solution": {
@@ -3051,10 +3059,10 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Guardar, investir e ter um objetivo” do curso de educação financeira."
+              "Assista à parte de vídeo “De onde veio o aumento?” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em três passos, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -3131,7 +3139,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "O projeto começou com R$ 70, recebeu R$ 30 da equipe e ganhou R$ 5 de juros.",
-                    "hints": ["A data do pagamento vem antes da comparação de ganhos."],
+                    "hints": [
+                      "Confira de onde veio cada parte do saldo: o início, a equipe e os juros."
+                    ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_inventor", "game": 15, "round": 3 },
                     "solution": {
@@ -3262,10 +3272,10 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Risco, retorno, prazo e liquidez” do curso de educação financeira."
+              "Assista à parte de vídeo “Três riscos, três perguntas” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em três passos, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -3342,7 +3352,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "O saldo é R$ 500. Hoje é dia 10. A conta vence dia 12 e o resgate só chega dia 15.",
-                    "hints": ["Separe o preço de venda do cumprimento do contrato."],
+                    "hints": ["Compare as datas do caso. O que elas mostram e o que não mostram?"],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_inventor", "game": 16, "round": 3 },
                     "solution": {
@@ -3476,7 +3486,7 @@
               "Assista à parte de vídeo “O que fica combinado na renda fixa?” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em três passos, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -3556,7 +3566,7 @@
                     "version": 1,
                     "prompt": "Um contrato rende 100% do CDI. Outro rende uma taxa fixa de 9% ao ano. Ambos vão até o vencimento.",
                     "hints": [
-                      "Na renda fixa, a regra é combinada. O resultado e o risco dependem das condições."
+                      "Para cada frase, procure no caso o que está combinado e o que pode variar."
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_inventor", "game": 17, "round": 3 },
@@ -3688,10 +3698,10 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “CDI, IPCA e comparações de rendimento” do curso de educação financeira."
+              "Assista à parte de vídeo “Cento e dez por cento de quê?” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em três passos, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -3737,9 +3747,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Uma oferta paga 110% do CDI. No modelo, o CDI do período foi 10%. Qual leitura faz sentido?",
-                    "hints": [
-                      "O percentual incide na referência. Em contratos reais, confira a forma de acumular a taxa."
-                    ],
+                    "hints": ["110% de quê? Teste cada leitura com os números do caso."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_inventor", "game": 18, "round": 2 },
                     "solution": {
@@ -3906,7 +3914,7 @@
               "Assista à parte de vídeo “Poupar é uma ação; poupança é um produto” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em três passos, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -3952,7 +3960,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Um aluno guardou R$ 15 em um envelope. Qual registro descreve a ação?",
-                    "hints": ["O hábito pode existir sem a contratação de um produto."],
+                    "hints": [
+                      "Compare cada diário com o que o aluno fez de fato. Algum conta algo que não aconteceu?"
+                    ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_inventor", "game": 19, "round": 2 },
                     "solution": {
@@ -3983,7 +3993,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Lu guardou R$ 12 em casa. Beto colocou R$ 12 na caderneta.",
-                    "hints": ["O hábito pode existir sem a contratação de um produto."],
+                    "hints": ["Para cada frase, confira o que Lu e Beto fizeram de fato."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_inventor", "game": 19, "round": 3 },
                     "solution": {
@@ -4114,10 +4124,10 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+              "Assista à parte de vídeo “Emprestar ao governo” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em três passos, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -4163,7 +4173,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "O título foi comprado pelo aplicativo de um banco. Quem deve pagar conforme o contrato público?",
-                    "hints": ["O canal de compra pode mudar sem alterar o emissor."],
+                    "hints": [
+                      "Pense no papel de cada um: quem mostra a oferta e quem pegou o dinheiro emprestado?"
+                    ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_inventor", "game": 20, "round": 2 },
                     "solution": {
@@ -4194,7 +4206,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Uma pessoa comprou um título federal pelo aplicativo de uma corretora e vai mantê-lo até o vencimento.",
-                    "hints": ["O canal de compra pode mudar sem alterar o emissor."],
+                    "hints": [
+                      "Pense no papel de cada um: quem comprou, quem vendeu e quem emitiu."
+                    ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_inventor", "game": 20, "round": 3 },
                     "solution": {
@@ -4328,7 +4342,7 @@
               "Assista à parte de vídeo “Quem recebe o empréstimo?” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em três passos, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -4543,7 +4557,7 @@
               "Assista à parte de vídeo “Proteção tem cobertura e limite” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em três passos, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -4623,7 +4637,7 @@
                     "version": 1,
                     "prompt": "Um CDB elegível e uma cota de fundo estão no mesmo aplicativo. O banco emissor é associado ao FGC.",
                     "hints": [
-                      "A cobertura depende do emissor e do produto. Ela não evita perdas de mercado."
+                      "Para cada frase, pergunte: o FGC cobre esse produto? E esse tipo de perda?"
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_inventor", "game": 22, "round": 3 },
@@ -4753,10 +4767,10 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Emprestar e ser sócio são papéis diferentes” do curso de educação financeira."
+              "Assista à parte de vídeo “O resultado de uma ação” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em três passos, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -4964,10 +4978,10 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Bolsa, índices e diferentes fundos” do curso de educação financeira."
+              "Assista à parte de vídeo “A bolsa, o placar e os fundos” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em três passos, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -5013,9 +5027,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Escolha onde buscar cada informação do mercado.",
-                    "hints": [
-                      "Uma instituição organiza o mercado. Um índice mede a evolução de uma carteira."
-                    ],
+                    "hints": ["Leia cada pedido. Ele pede um lugar ou uma medida?"],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_inventor", "game": 24, "round": 2 },
                     "solution": {
@@ -5182,7 +5194,7 @@
               "Assista à parte de vídeo “Ofertas, pressão e proteção dos dados” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em três passos, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -5228,9 +5240,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Chegou um pedido de confirmação por link. Qual caminho preserva seus dados?",
-                    "hints": [
-                      "Desconfie da pressa. Nunca envie o código recebido para outra pessoa."
-                    ],
+                    "hints": ["Leia cada caminho. Ele protege seus dados ou os entrega a alguém?"],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_inventor", "game": 25, "round": 2 },
                     "solution": {
@@ -5262,7 +5272,7 @@
                     "version": 1,
                     "prompt": "Uma oferta anuncia R$ 12, mais R$ 8 de frete e renovação de R$ 12 no mês seguinte. Um link pede um código.",
                     "hints": [
-                      "Desconfie da pressa. Nunca envie o código recebido para outra pessoa."
+                      "Confira cada frase com os números do caso e com o que é seguro fazer."
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_inventor", "game": 25, "round": 3 },
@@ -5394,10 +5404,10 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Como pensar e conferir suas respostas” do curso de educação financeira."
+              "Assista à parte de vídeo “O que a pergunta pede?” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em três passos, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -5412,7 +5422,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "A equipe guardou os recibos da compra e um cupom para a próxima visita.",
-                    "hints": ["Veja se o pedido inclui o frete. O cupom ainda não vale."],
+                    "hints": ["Releia a pergunta. Quais recibos são de material comprado hoje?"],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_inventor", "game": 26, "round": 1 },
                     "solution": {
@@ -5443,7 +5453,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "A equipe guardou os recibos da compra e um cupom para a próxima visita.",
-                    "hints": ["Veja se o pedido inclui o frete. O cupom ainda não vale."],
+                    "hints": [
+                      "Releia a pergunta. O que entra no custo de hoje e o que fica para outra compra?"
+                    ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_inventor", "game": 26, "round": 2 },
                     "solution": {
@@ -5474,7 +5486,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Dois livros custam R$ 24 cada. A entrega é R$ 7. Há R$ 80 na carteira.",
-                    "hints": ["Leia a pergunta primeiro. Confira somando troco e pedido."],
+                    "hints": ["Primeiro calcule o pedido com a entrega. Depois descubra o troco."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_inventor", "game": 26, "round": 3 },
                     "solution": {
@@ -5605,10 +5617,10 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Dinheiro, conta, Pix e instituições” do curso de educação financeira."
+              "Assista à parte de vídeo “O que já está na conta hoje?” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em três passos, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -5818,10 +5830,10 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “CDI, IPCA e comparações de rendimento” do curso de educação financeira."
+              "Assista à parte de vídeo “Cento e dez por cento de quê?” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em três passos, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -6030,7 +6042,7 @@
               "Assista à parte de vídeo “Poupar é uma ação; poupança é um produto” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em três passos, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -6077,7 +6089,7 @@
                     "version": 1,
                     "prompt": "A pessoa sacou todo o depósito no dia 25 de abril. Como fica aquele ciclo?",
                     "hints": [
-                      "Poder sacar hoje e completar o ciclo de remuneração são condições diferentes."
+                      "Marque no calendário o dia do saque e a data de aniversário. Qual vem primeiro?"
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_inventor", "game": 29, "round": 2 },
@@ -6109,9 +6121,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Uma pessoa deposita R$ 200 no dia 8 de junho e saca tudo em 7 de julho. A conta não tem outros depósitos.",
-                    "hints": [
-                      "Poder sacar hoje e completar o ciclo de remuneração são condições diferentes."
-                    ],
+                    "hints": ["Conte os dias entre o depósito e o saque. O ciclo chegou a fechar?"],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_inventor", "game": 29, "round": 3 },
                     "solution": {
@@ -6240,10 +6250,10 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+              "Assista à parte de vídeo “Emprestar ao governo” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em três passos, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -6289,7 +6299,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "O título promete uma taxa no vencimento. E se for vendido antes?",
-                    "hints": ["O preço antes do vencimento depende do mercado."],
+                    "hints": [
+                      "A taxa prometida vale em que data? Pense no que acontece antes dela."
+                    ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_inventor", "game": 30, "round": 2 },
                     "solution": {
@@ -6320,7 +6332,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "O painel mostra Tesouro Selic, Tesouro Prefixado e Tesouro IPCA+.",
-                    "hints": ["O preço antes do vencimento depende do mercado."],
+                    "hints": ["Para cada frase, confira com a regra de cada título."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_inventor", "game": 30, "round": 3 },
                     "solution": {
@@ -6449,10 +6461,10 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+              "Assista à parte de vídeo “Emprestar ao governo” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em três passos, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -6660,10 +6672,10 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+              "Assista à parte de vídeo “Emprestar ao governo” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em três passos, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -6709,7 +6721,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "A janela de manutenção simulada vai das 13h até antes das 15h. O pedido precisa sair antes das 14h.",
-                    "hints": ["A última meia hora antes da pausa ainda serve."],
+                    "hints": [
+                      "Teste os horários e leia o aviso de cada um. Qual é o último que ainda dá certo?"
+                    ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_inventor", "game": 32, "round": 2 },
                     "solution": {
@@ -6740,9 +6754,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Uma tela do Tesouro Reserva indica pausa até as 15h. Outra tela mostra o Tesouro Selic sem informar horários.",
-                    "hints": [
-                      "Os horários são do exercício. Consulte as condições próprias de cada título."
-                    ],
+                    "hints": ["Para cada frase, pergunte: o que as duas telas mostram de verdade?"],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_inventor", "game": 32, "round": 3 },
                     "solution": {
@@ -6874,7 +6886,7 @@
               "Assista à parte de vídeo “Quem recebe o empréstimo?” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em três passos, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -6921,7 +6933,7 @@
                     "version": 1,
                     "prompt": "Lia adquiriu uma LCA. Qual registro deve constar na carteira simulada?",
                     "hints": [
-                      "O setor de referência não transfere a propriedade do imóvel ou da produção."
+                      "Pense no que Lia comprou: um título ou um bem? Releia os dois cartões."
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_inventor", "game": 33, "round": 2 },
@@ -6953,9 +6965,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "O banco captou dinheiro emitindo uma LCI e uma LCA.",
-                    "hints": [
-                      "O setor de referência não transfere a propriedade do imóvel ou da produção."
-                    ],
+                    "hints": ["Para cada frase, pergunte: ela descreve o título ou um bem?"],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_inventor", "game": 33, "round": 3 },
                     "solution": {
@@ -7087,7 +7097,7 @@
               "Assista à parte de vídeo “Quem recebe o empréstimo?” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em três passos, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -7166,9 +7176,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "O cooperado recebeu um RDC e uma pessoa recebeu um RDB do banco. Ambas querem conferir as garantias.",
-                    "hints": [
-                      "Use o tipo de instituição e verifique a associação ao fundo correto."
-                    ],
+                    "hints": ["Para cada frase, pergunte: o caso mostra isso ou é uma suposição?"],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_inventor", "game": 34, "round": 3 },
                     "solution": {
@@ -7300,7 +7308,7 @@
               "Assista à parte de vídeo “Proteção tem cobertura e limite” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em três passos, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -7377,7 +7385,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Lia vê no celular um CDB de um banco associado e uma ação desse mesmo banco.",
-                    "hints": ["O mesmo canal pode distribuir ativos com proteções diferentes."],
+                    "hints": ["Para cada frase, pense no que é cada ativo e no que o FGC cobre."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_inventor", "game": 35, "round": 3 },
                     "solution": {
@@ -7506,10 +7514,10 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Bolsa, índices e diferentes fundos” do curso de educação financeira."
+              "Assista à parte de vídeo “A bolsa, o placar e os fundos” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em três passos, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -7586,9 +7594,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Um fundo tem ativos imobiliários. Outro investe nas cadeias do agro. Ambos fizeram uma distribuição em maio.",
-                    "hints": [
-                      "A política e os ativos distinguem os fundos. O último rendimento não garante o próximo."
-                    ],
+                    "hints": ["Para cada frase, pergunte: o caso sustenta isso ou é um palpite?"],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_inventor", "game": 36, "round": 3 },
                     "solution": {
@@ -7717,10 +7723,10 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Bolsa, índices e diferentes fundos” do curso de educação financeira."
+              "Assista à parte de vídeo “A bolsa, o placar e os fundos” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em três passos, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -7799,9 +7805,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Uma tela mostra um ETF de títulos públicos e um BDR de empresa estrangeira.",
-                    "hints": [
-                      "Leia qual índice o fundo segue. Um BDR, por sua vez, representa outro ativo."
-                    ],
+                    "hints": ["Para cada frase, confira com o que a tela mostra."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_inventor", "game": 37, "round": 3 },
                     "solution": {
@@ -7930,10 +7934,10 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Emprestar e ser sócio são papéis diferentes” do curso de educação financeira."
+              "Assista à parte de vídeo “O resultado de uma ação” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em três passos, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -8142,7 +8146,7 @@
               "Assista à parte de vídeo “Poupar é uma ação; poupança é um produto” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em três passos, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -8189,7 +8193,7 @@
                     "version": 1,
                     "prompt": "Se a meta anual é exatamente 8,5%, qual regra adicional se aplica?",
                     "hints": [
-                      "Na igualdade vale a faixa de até 8,5%. A TR também entra na remuneração."
+                      "Leia com atenção as palavras “até” e “acima de”. Onde fica exatamente 8,5%?"
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_inventor", "game": 39, "round": 2 },
@@ -8357,7 +8361,7 @@
               "Assista à parte de vídeo “Proteção tem cobertura e limite” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em três passos, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -8568,7 +8572,7 @@
               "Assista à parte de vídeo “Entradas, saídas e saldo” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em três passos, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -8584,7 +8588,7 @@
                     "version": 1,
                     "prompt": "O orçamento usa quatro semanas de R$ 120. Para uma despesa anual de R$ 1.200, guarde um mês de cada vez.",
                     "hints": [
-                      "Multiplique o gasto semanal por quatro. Divida a despesa anual por doze."
+                      "Transforme cada gasto em um valor por mês. Cuidado para não contar o mesmo gasto duas vezes."
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_inventor", "game": 41, "round": 1 },
@@ -8781,7 +8785,7 @@
               "Assista à parte de vídeo “Quando os juros entram na base” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em três passos, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -8994,7 +8998,7 @@
               "Assista à parte de vídeo “O mesmo dinheiro compra a mesma coisa?” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em três passos, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -9202,10 +9206,10 @@
             "solution": null,
             "estimatedMinutes": 5,
             "prerequisites": [
-              "Assista à parte de vídeo “Risco, retorno, prazo e liquidez” do curso de educação financeira."
+              "Assista à parte de vídeo “Três riscos, três perguntas” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em três passos, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -9414,7 +9418,7 @@
               "Assista à parte de vídeo “Comparar o que realmente se compra” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em três passos, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -9622,10 +9626,10 @@
             "solution": null,
             "estimatedMinutes": 5,
             "prerequisites": [
-              "Assista à parte de vídeo “Emprestar e ser sócio são papéis diferentes” do curso de educação financeira."
+              "Assista à parte de vídeo “O resultado de uma ação” do curso de educação financeira."
             ],
             "supports": [
-              "Demonstração em três passos, leitura em voz alta e pistas.",
+              "Demonstração passo a passo, leitura em voz alta e pistas.",
               "Caderno de investigação com duas tentativas para comparar.",
               "Toque como alternativa ao arraste."
             ],
@@ -9702,9 +9706,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Dois emissores projetam 9% ao ano. Uma oferta informa cobertura limitada. A outra só informa a taxa.",
-                    "hints": [
-                      "Compare o responsável e as condições da garantia. A projeção sozinha é insuficiente."
-                    ],
+                    "hints": ["Para cada frase, pergunte: o caso mostra isso ou só supõe?"],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_inventor", "game": 46, "round": 3 },
                     "solution": {

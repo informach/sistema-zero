@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Estúdio de aulas · Sistema Zero</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.52 'Segoe UI',sans-serif;background:#f4f6fb;color:#152c4e}
+header,.line,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding:15px 3vw;background:#10294e;color:white;justify-content:space-between}
+header b{font-size:19px;letter-spacing:-.6px}header i{font-style:normal;color:#8dc5ff}header span{color:#c8d8f1;font-size:14px}
+main{display:grid;grid-template-columns:302px minmax(0,1fr);max-width:1640px;margin:auto}
+aside{background:white;border-right:1px solid #d5dff0;padding:20px 14px;height:calc(100vh - 60px);position:sticky;top:0;display:flex;flex-direction:column;gap:11px}
+section{min-width:0;padding:24px 3vw 80px}article{background:white;border-radius:14px;border:1px solid #d8e1ef;padding:19px;margin-top:16px;min-width:0}
+button,select,input,textarea{font:inherit;color:inherit;background:#fff;border:1px solid #c8d6e8;border-radius:8px;padding:8px 11px;max-width:100%;min-width:0}
+button,select,summary{cursor:pointer}button{font-weight:600;font-size:14px}button:hover,button.active{background:#e8f2ff;color:#1049b7;border-color:#9abbf0}
+.primary{background:#1a56dc;color:white;border-color:#1a56dc}button:disabled{opacity:.5;cursor:default}
+#items{overflow:auto}#items button{display:block;width:100%;margin:3px 0;padding:11px;border-color:transparent;text-align:left}
+small,.sub{font-size:13px;font-weight:500;color:#526581}small{display:block;margin-bottom:5px}
+h1,h2,p{margin:0}h1{font-size:clamp(24px,2.6vw,37px);letter-spacing:-1.15px;line-height:1.15;margin:6px 0 12px}h2{font-size:18px;margin:0 0 10px}
+#stage{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(255px,1fr);gap:20px;align-items:start}#stage img,video{display:block;width:100%;border-radius:10px;background:#153560}
+#words{font-size:17px;line-height:1.68;max-height:300px;overflow:auto;white-space:pre-line}
+#direction{color:#39516e;max-width:86ch}nav{margin:20px 0 8px;gap:6px}#msg{font-weight:600;overflow-wrap:anywhere;padding:8px 0;color:#17468d}#msg.bad{color:#ac2338}
+#stage p{margin-bottom:12px}audio{width:100%;max-height:45px}.path{overflow-wrap:anywhere;font:13px/1.6 Consolas,monospace;color:#435679;user-select:all;margin-top:10px}
+.line{margin:8px 0}#edit .line input[type=number]{width:82px}#edit .line input[type=text]{flex:1;min-width:110px}label{display:flex;flex-direction:column;font-size:13px;color:#50627d;gap:2px}label input,label select{font-size:15px;color:#1d3153}
+#edit .line{padding:10px 0;border-bottom:1px solid #edf0f8;align-items:end}
+#edit img{width:64px;height:58px;object-fit:contain;background:#f3f5fa;border-radius:7px}
+#edit select{max-width:200px}textarea{width:100%;min-height:280px;font-family:Consolas,monospace}
+summary{font-weight:600;padding:10px 0}details{margin-top:12px}a{color:#1c56d2}
+#board{display:grid;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:10px}#board button{font-size:12px;overflow-wrap:anywhere}#board img{width:100%;height:65px}
+#work{display:grid;gap:9px}#work .line{margin:0}
+@media(max-width:940px){main{grid-template-columns:240px minmax(0,1fr)}#stage{grid-template-columns:1fr}}
+@media(max-width:680px){main{display:block}aside{height:auto;position:static;padding:13px}#items{display:flex;gap:5px;max-height:145px}#items button{min-width:190px}section{padding-top:14px}header span{display:none}}
+</style>
+<header><b>SISTEMA <i>ZERO</i> &nbsp; / &nbsp; Estúdio de aulas</b><span>Produção local &nbsp; · &nbsp; 1920 × 1080 &nbsp; · &nbsp; 30 fps</span></header>
+<main><aside><select id="curso" aria-label="Curso"></select><input id="busca" type="search" placeholder="Buscar aula, clipe ou personagem" aria-label="Busca"><div class="sub" id="count"></div><div id="items"></div></aside>
+<section>
+<div class="sub" id="kicker"></div><h1 id="title"></h1><p id="direction"></p>
+<nav><button type="button" class="primary" id="preview">Gerar prévia</button><button type="button" id="mount">Montar com voz</button><button type="button" id="film">Renderizar MP4</button><button type="button" id="package">Copiar para Projetos</button><button type="button" id="refresh">Reler roteiros</button></nav>
+<div id="msg" role="status"></div>
+<article id="stage"><div id="screen"></div><div id="work"><h2>Fala e direção</h2><div id="words"></div><div id="audio"></div></div></article>
+<div id="cut" class="line"><label>Início em segundos<input id="from" type="number" min="0" step="0.1" value="0"></label><label>Fim em segundos<input id="to" type="number" min="0.1" step="0.1" value="5"></label><button type="button" id="sample">Conferir trecho</button></div>
+<div id="dest" class="path"></div><button type="button" id="copy">Copiar caminho</button>
+<article><div class="line"><h2>Direção da cena</h2><button type="button" class="primary" id="save">Salvar direção</button><button type="button" id="undo">Descartar alterações</button></div>
+<div id="tabs" class="line"></div><div id="edit"></div>
+<details><summary>Marcas de fala do roteiro</summary><div id="events"></div></details>
+<details><summary>Configuração completa em JSON</summary><textarea id="raw" spellcheck="false" aria-label="Receita JSON"></textarea><button type="button" id="apply">Aplicar no editor</button></details>
+</article>
+<article><h2>Narração do ElevenLabs</h2><p id="voice"></p><form id="upload"><div class="line"><input required type="file" name="voz" accept=".mp3" aria-label="Arquivo MP3"><input required name="geracao" placeholder="ID da geração no MCP"><button type="submit">Importar e alinhar</button></div></form><div id="request"></div></article>
+</section></main>
+<script>
+const $=id=>document.getElementById(id)
+const names={'computacao-faisca':'Faísca · Computação','matematica-olimpica-faisca':'Faísca · Matemática','olitef-faisca-fundamentos':'Faísca · Finanças','educacao-financeira-arquiteto':'Arquiteto · Finanças','apoiar-a-preparacao-matematica':'Pais · Matemática','computacao-realizador-responsaveis':'Pais · Computação','educacao-financeira-realizador-responsaveis':'Pais · Finanças','pensar-tambem-se-treina':'Pais · Pensar também se treina'}
+let list=[],d,spec,dirty=false,busy=false,tab='Peças',revision=0
+function el(p,tag,text='',props={}){const e=document.createElement(tag);e.textContent=text;Object.assign(e,props);p.append(e);return e}
+function note(text,bad=false){$('msg').textContent=text;$('msg').className=bad?'bad':''}
+const uri=(route,id=d.id)=>'/'+route+'?id='+encodeURIComponent(id)
+async function get(route,body){
+ const res=await fetch(route,body?{method:'POST',headers:{'x-sessao':'__TOKEN__'},body}:{}),data=await res.json()
+ if(!res.ok)throw Error(data)
+ return data
+}
+function clean(){return !dirty||confirm('Descartar as mudanças ainda não salvas nesta cena?')}
+function change(){dirty=true;$('raw').value=JSON.stringify(spec,null,2);note('Há alterações para salvar.')}
+function options(s,vals,value){s.replaceChildren();for(const v of vals)el(s,'option',v,{value:v});s.value=value}
+function showList(){
+ const q=$('busca').value.toLowerCase()
+ const rows=list.filter(r=>r.id.startsWith($('curso').value)&&[r.titulo,r.id,r.elenco,'aula '+r.aula].join(' ').toLowerCase().includes(q))
+ $('items').replaceChildren()
+ $('count').textContent=rows.length+' de '+list.length+' trechos'
+ for(const r of rows){
+  const b=el($('items'),'button','',{className:r.id===d?.id?'active':'',onclick:()=>select(r.id)})
+  el(b,'small','Aula '+r.aula+'  ·  '+(r.erro?'Revisar':r.projeto?'Projeto com voz':r.ensaio?'Ensaio':r.receita?'Direção pronta':'Roteiro'))
+  b.append(r.titulo||r.clipe)
+ }
+}
+async function select(id){
+ if(busy||!clean())return
+ const ticket=++revision
+ try{const detail=await get(uri('detalhe',id));if(ticket===revision)display(detail)}catch(e){note(e.message,true)}
+}
+function display(data){
+ d=data;spec=structuredClone(d.spec);dirty=false
+ $('kicker').textContent=(names[d.id.split('/')[0]]||d.id.split('/')[0])+'   /   Aula '+d.aula+'   /   '+d.clipe
+ $('title').textContent=d.titulo||d.clipe
+ $('direction').textContent=d.orientacao
+ $('words').textContent=d.fala.replace(/\[[^\]]+\]/g,'').trim()
+ const screen=$('screen');screen.replaceChildren()
+ if(d.trecho)el(screen,'video','',{src:uri('trecho')+'&v='+Date.now(),controls:true})
+ else if(d.filme)el(screen,'video','',{src:uri('filme'),controls:true,preload:'metadata'})
+ else if(d.folder)el(screen,'img','',{src:uri('quadros')+'&previa='+(d.rascunho?'1':'0')+'&v='+Date.now(),alt:'Seis momentos da cena'})
+ else{
+  el(screen,'h2','Elenco do roteiro')
+  el(screen,'p',d.elenco.join('  ·  '))
+  el(screen,'p','Escolha as peças e seus movimentos abaixo. Salve a direção e gere uma prévia antes de gravar.')
+ }
+ $('dest').textContent=d.entrega||d.filme||d.folder||''
+ $('copy').hidden=!$('dest').textContent
+ $('package').disabled=!d.folder
+ $('cut').style.display=d.voz?'flex':'none'
+ $('mount').disabled=$('film').disabled=!d.voz
+ $('audio').replaceChildren()
+ if(d.voz)el($('audio'),'audio','',{src:uri('voz'),controls:true,preload:'none'})
+ $('voice').textContent=d.voz?'Tomada alinhada. A montagem reutiliza a voz disponível.':'Use uma tomada por clipe. O painel não inicia cobranças. Importe o MP3 da fala acima, com as mesmas palavras e na mesma ordem.'
+ $('upload').hidden=d.voz||d.piloto
+ $('request').replaceChildren()
+ if(!d.voz&&!d.piloto)el($('request'),'a','Baixar pedido de estimativa MCP',{href:uri('pedido'),download:d.clipe+'.json'})
+ $('events').replaceChildren()
+ for(const c of d.control)el($('events'),'p','“'+c.ancora+'”   ·   '+(c.pose||c.mecanismo||c.alvo)+(c.pausaS?'   ·   Pausa de '+c.pausaS+' s':'')+'   '+(c.detalhe||''))
+ $('raw').value=JSON.stringify(spec,null,2)
+ note(d.trecho?'Prévia de trecho. O filme completo não foi substituído.':d.kit?'Kit salvo na pasta Kits.':d.entrega?'Cópia salva na pasta Projetos.':d.erro||d.avisos.join(' · ')||(d.rascunho?'Ensaio sem voz. Os tempos são estimados.':d.filme?'MP4 e projeto EdiAula disponíveis.':d.projeto?'Projeto editável com voz.':d.receita?'Pronto para a prévia.':'Modelo inicial. Confira as peças e os gestos antes de salvar.'),!!d.erro||!!d.avisos.length)
+ showList();editor()
+}
+const tabs=['Peças','Ilustrações','Elenco','Falas','Gestos','Sons','Câmera','Biblioteca','Modelos','Sincronia','Histórico','Aula']
+const gestures=['repouso','apresentar','apontar-d','apontar-e','palma','maos-ao-alto','aceno','escuta','olhar','piscar','pensar','surpresa','comemorar']
+function editor(){
+ const edit=$('edit');edit.replaceChildren();$('tabs').replaceChildren()
+ for(const n of tabs)el($('tabs'),'button',n,{className:tab===n?'active':'',onclick:()=>{tab=n;editor()}})
+ if(['Modelos','Sincronia','Histórico','Aula'].includes(tab)){
+   const area=el(edit,'div')
+   oficina(area,tab).catch(e=>el(area,'p',e.message,{className:'bad'}))
+   return
+ }
+ const row=(p=edit)=>el(p,'div','',{className:'line'})
+ function field(p,o,k,title,mode='text',init=''){
+  const l=el(p,'label',title),v=o[k]??init
+  const sel=Array.isArray(mode)
+  const node=el(l,sel?'select':'input')
+  if(sel)options(node,[...new Set([v,...mode])],v)
+  else{node.type=mode==='number'?'number':'text';node.step='any';node.value=typeof v==='object'?JSON.stringify(v):v}
+  node.onchange=()=>{
+    try{
+     const t=node.value.trim()
+     if(!t)delete o[k]
+     else o[k]=mode==='number'?Number(t):mode==='time'?(t.startsWith('{')?JSON.parse(t):Number.isFinite(Number(t))?Number(t):t):t
+     change();if(sel)editor()
+    }catch(err){note(err.message,true)}
+  }
+ }
+ const remove=(r,items,i)=>el(r,'button','Retirar',{onclick:()=>{items.splice(i,1);change();editor()}})
+ const coord=(r,o)=>{field(r,o,'x','X','number');field(r,o,'y','Y','number');field(r,o,'escala','Escala','number',1)}
+ const span=(r,o)=>{field(r,o,'de','Início','time');field(r,o,'ate','Fim','time')}
+ if(tab==='Biblioteca'){
+  const board=el(edit,'div','',{id:'board'})
+  for(const a of d.artes){
+   const b=el(board,'button','',{onclick:()=>{spec.pecas.push({id:'item-'+crypto.randomUUID().slice(0,7),arte:a,x:850,y:400,escala:1,mover:[]});tab='Peças';change();editor()}})
+   el(b,'img','',{src:'/arte?nome='+a,alt:''});b.append(a)
+  }
+  return
+ }
+ el(edit,'p','Use segundos ou uma frase exata da fala. Em uma repetição, informe a ocorrência, como {"fala":"palma","vez":2}.',{className:'sub'})
+ if(tab==='Peças'){
+  el(edit,'p','Reserve a tela para a explicação. A logo e a identificação do curso, da aula e da parte ficam fora do vídeo.',{className:'sub'})
+  const r=row();field(r,spec,'cenario','Cenário',d.artes)
+  el(r,'button','Adicionar da biblioteca',{onclick:()=>{tab='Biblioteca';editor()}})
+  spec.pecas.forEach((o,i)=>{
+   const r=row();if(d.artes.includes(o.arte))el(r,'img','',{src:'/arte?nome='+o.arte,alt:o.arte})
+   field(r,o,'id','Nome');field(r,o,'arte','Arte',d.artes);coord(r,o);span(r,o)
+   el(r,'button','Mover',{onclick:()=>{o.mover??=[];o.mover.push({em:1,x:o.x,y:o.y,duracao:.6,arco:0});change();editor()}})
+   remove(r,spec.pecas,i)
+   o.mover?.forEach((m,j)=>{const s=row();el(s,'b','↳ '+o.id);field(s,m,'em','Quando','time');for(const k of ['x','y','duracao','arco'])field(s,m,k,k,'number');remove(s,o.mover,j)})
+  })
+ }
+ if(tab==='Elenco')for(const o of spec.atores){const r=row();el(r,'b',o.id);coord(r,o);span(r,o)}
+ if(tab==='Ilustrações'){
+  el(edit,'p','Mostre a ação em todas as idades. Relacione cada situação à peça que a demonstra. Deixe o texto para apoiar a cena.',{className:'sub'})
+  spec.situacoes??=[]
+  spec.situacoes.forEach((o,i)=>{const r=row();field(r,o,'acao','O que acontece');field(r,o,'ilustracao','Ilustração',spec.pecas.map(p=>p.id));remove(r,spec.situacoes,i)})
+  el(edit,'button','Nova situação',{onclick:()=>{spec.situacoes.push({acao:'',ilustracao:spec.pecas[0]?.id});change();editor()}})
+ }
+ if(tab==='Falas'){
+  const guests=d.elenco.filter(id=>id!==d.locutor&&id!=='zappy')
+  el(edit,'p','Para uma fala direta, copie a citação exata e escolha quem fala. A nova gravação substitui o trecho da voz principal. Salve antes de importar o áudio.',{className:'sub'})
+  spec.dialogos??=[]
+  spec.dialogos.forEach((o,i)=>{
+   const r=row();field(r,o,'ator','Quem fala',guests);field(r,o,'fala','Citação');field(r,o,'vez','Ocorrência','number');field(r,o,'tomada','Tomada');remove(r,spec.dialogos,i)
+   if(dirty)return
+   if(d.gravacoes[i]?.pronta){el(edit,'audio','',{src:uri('ouvir-fala')+'&i='+i,controls:true,preload:'none'});return}
+   el(edit,'a','Baixar pedido MCP',{href:uri('pedido-fala')+'&i='+i,download:o.tomada+'.json'})
+   const form=el(edit,'form','',{className:'line'})
+   el(form,'input','',{type:'file',required:true,name:'voz',accept:'.mp3'})
+   el(form,'input','',{required:true,name:'geracao',placeholder:'ID da geração'})
+   el(form,'button','Importar e alinhar',{type:'submit'})
+   form.onsubmit=e=>{e.preventDefault();const body=new FormData(form);body.set('i',i);body.set('edicao',d.edicao);action('importar-fala',body)}
+  })
+  if(guests.length)el(edit,'button','Nova intervenção',{onclick:()=>{spec.dialogos.push({ator:guests[0],fala:'',tomada:'fala-'+crypto.randomUUID()});change();editor()}})
+  else el(edit,'p','O roteiro deste trecho prevê só o narrador.')
+ }
+ if(tab==='Sons'){
+  spec.som??={};const r=row()
+  field(r,spec.som,'ambiente','Ambiente',['nenhum','jardim','noite'],'nenhum')
+  field(r,spec.som,'volume','Volume ambiente','number',.8)
+  field(r,spec.som,'palma','Palma','number',1)
+  field(r,spec.som,'abelha','Abelha','number',1)
+  el(edit,'p','Ajuste de 0 (mudo) a 1. A batida acompanha o contato das mãos e o zumbido acompanha a entrada de cada abelha. As pausas para responder ficam livres.',{className:'sub'})
+ }
+ if(tab==='Gestos'){
+  el(edit,'p','Escolha o alvo do apontar. Com alvo, “apresentar” também usa o indicador do lado do objeto. Na palma, marque o instante em que as mãos devem se tocar.',{className:'sub'})
+  spec.gestos??=[];const gs=spec.gestos
+  gs.forEach((g,i)=>{const r=row();field(r,g,'ator','Ator',d.elenco);field(r,g,'pose','Gesto',gestures);field(r,g,'alvo','Alvo',['',...spec.pecas.map(p=>p.id),...d.elenco]);field(r,g,'em','Quando','time');field(r,g,'segundos','Duração','number');remove(r,gs,i)})
+  el(edit,'button','Novo gesto',{onclick:()=>{gs.push({ator:d.locutor,pose:'apresentar',em:1,segundos:2});change();editor()}})
+ }
+ if(tab==='Câmera'){
+  spec.camera??=[];const cs=spec.camera
+  const targets=[...spec.pecas,...spec.atores].map(a=>a.id)
+  cs.forEach((c,i)=>{const r=row();field(r,c,'alvo','Alvo',targets);field(r,c,'zoom','Zoom','number');field(r,c,'centroX','Centro X','number');span(r,c);remove(r,cs,i)})
+  el(edit,'button','Novo plano',{onclick:()=>{cs.push({alvo:targets[0],zoom:1.2,de:2,ate:5});change();editor()}})
+ }
+}
+async function action(route,body='{}'){
+ if(busy)return
+ if(dirty&&route!=='salvar')return note('Salve a direção antes de continuar.',true)
+ busy=true;note('Processando… Esta operação pode levar alguns minutos.')
+ try{
+ const updated=await get(uri(route),body);list=await get('/fila');display(updated)
+ }catch(e){note(e.message,true)}finally{busy=false}
+}
+$('apply').onclick=()=>{try{const value=JSON.parse($('raw').value);if(!Array.isArray(value.pecas)||!Array.isArray(value.atores))throw Error('Inclua as peças e o elenco.');spec=value;change();editor()}catch(e){note(e.message,true)}}
+$('save').onclick=()=>{try{action('salvar',JSON.stringify({edicao:d.edicao,spec:JSON.parse($('raw').value)}))}catch(err){note(err.message,true)}}
+$('undo').onclick=()=>{if(clean())display(d)}
+$('upload').onsubmit=e=>{e.preventDefault();action('importar',new FormData(e.target))}
+$('preview').onclick=()=>action('ensaio');$('mount').onclick=()=>action('montar');$('film').onclick=()=>action('render')
+$('refresh').onclick=()=>action('atualizar')
+$('sample').onclick=()=>action('trecho',JSON.stringify({start:$('from').valueAsNumber,end:$('to').valueAsNumber}))
+$('package').onclick=()=>action('entregar')
+$('copy').onclick=async()=>{await navigator.clipboard.writeText($('dest').textContent);note('Caminho copiado. Cole na barra do Explorador de Arquivos.')}
+$('raw').oninput=()=>{dirty=true;note('Aplique o JSON no editor antes de salvar.')}
+
+$('curso').onchange=$('busca').oninput=showList
+window.onbeforeunload=e=>{if(dirty||busy){e.preventDefault();e.returnValue=true}}
+async function boot(){
+ list=await get('/fila')
+ el($('curso'),'option','Todos os cursos',{value:''})
+ for(const c of new Set(list.map(r=>r.id.split('/')[0])))el($('curso'),'option',names[c]||c,{value:c+'/'})
+ await select(list.find(r=>r.id==='matematica-olimpica-faisca/video-1-ideia')?.id||list[0].id)
+}
+/*OFICINA*/
+boot().catch(e=>note(e.message,true))
+</script></html>

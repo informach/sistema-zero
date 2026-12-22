@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-23-ideia",
-      "plannedVideo": "Título: Semanas, meses e intervalos de tempo\n\nFala integral e direção visual no roteiro 23-calendario.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Até o marco e depois dele\n\nFala integral e direção visual no roteiro 23-calendario.roteiro.md, Parte 1."
     },
     {
       "key": "video-23-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 23-calendario.roteiro.md, Parte 2."
+      "plannedVideo": "Título: O total menos o pedaço até o marco\n\nFala integral e direção visual no roteiro 23-calendario.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: começa às 9h45 e dura 90 minutos. Faltam 15 para as dez. 90 menos 15: 75.",
+              "rever": "No vídeo: primeiro ande até o marco, depois veja o que passa dele.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -88,7 +88,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: faltam 15 minutos para as dez. Depois, 90 menos 15.",
+              "rever": "No vídeo: o que passa do marco é o total menos o pedaço até o marco.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -141,8 +141,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Semanas, meses e intervalos de tempo",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Até o marco e depois dele",
+      "objective": "Separar um intervalo de tempo num marco: andar até o marco e descobrir quanto passa dele tirando esse pedaço do total.",
       "intent": "explanation",
       "blockKeys": ["video-23-ideia"],
       "workspaceKey": null,
@@ -155,8 +155,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "O total menos o pedaço até o marco",
+      "objective": "Separar um intervalo de tempo num marco: andar até o marco e descobrir quanto passa dele tirando esse pedaço do total.",
       "intent": "explanation",
       "blockKeys": ["video-23-aplicar"],
       "workspaceKey": null,
@@ -170,7 +170,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Separar um intervalo de tempo num marco: andar até o marco e descobrir quanto passa dele tirando esse pedaço do total.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

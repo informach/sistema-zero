@@ -1,0 +1,530 @@
+import { existsSync, statSync } from 'node:fs'
+import { join } from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { z } from 'zod'
+import { EDISVG_APP } from '../lib/edisvg'
+import { art, kit, read, sha, work } from './kit'
+import { lengths, type Sound } from './som'
+import { narrar } from './voz'
+
+const { gestures, focusBox } = await import(
+  pathToFileURL(join(EDISVG_APP, '../../packages/edi-motion/src/acting.ts')).href
+)
+const id = z.string().regex(/^[a-z0-9][a-z0-9-]{0,75}$/)
+const time = z.union([
+  z.number().nonnegative(),
+  z.string().min(1),
+  z.strictObject({
+    fala: z.string().min(1),
+    vez: z.int().positive().optional(),
+    fim: z.boolean().optional(),
+    offset: z.number().default(0),
+  }),
+])
+const span = { de: time.optional(), ate: time.optional() }
+const location = { x: z.number(), y: z.number(), escala: z.number().positive().max(8).default(1) }
+const motion = z.strictObject({
+  em: time,
+  x: z.number(),
+  y: z.number(),
+  duracao: z.number().positive().default(0.55),
+  arco: z.number().default(0),
+})
+const artItem = z.strictObject({
+  id,
+  arte: id,
+  ...span,
+  ...location,
+  mover: z.array(motion).default([]),
+  pulsar: z.array(time).default([]),
+  frente: z.boolean().default(false),
+  entradaX: z.number().optional(),
+  textoPx: z.number().positive().optional(),
+})
+export const recipe = z.strictObject({
+  versao: z.literal(1),
+  cenario: id,
+  som: z
+    .strictObject({
+      palma: z.number().min(0).max(1).default(1),
+      abelha: z.number().min(0).max(1).default(1),
+      ambiente: z.enum(['jardim', 'noite', 'nenhum']).default('nenhum'),
+      volume: z.number().min(0).max(1).default(0.8),
+    })
+    .prefault({}),
+  // Compatibilidade com as receitas que já vinham sem assinatura visual.
+  marca: z.literal(false).default(false),
+  paleta: id.default('blue'),
+  abertura: z
+    .strictObject({ ator: id, ate: time, x: z.number(), zoom: z.number().min(1).max(3) })
+    .optional(),
+  atores: z
+    .array(
+      z.strictObject({
+        id,
+        ...location,
+        ...span,
+        retornos: z.array(z.strictObject({ de: time, ate: time, ...location })).default([]),
+      }),
+    )
+    .min(1),
+  dialogos: z
+    .array(
+      z.strictObject({
+        ator: id,
+        fala: z.string().min(1),
+        vez: z.int().positive().optional(),
+        tomada: id,
+        retiming: z
+          .array(z.tuple([z.number().nonnegative(), z.number().nonnegative()]))
+          .min(2)
+          .optional(),
+      }),
+    )
+    .default([]),
+  situacoes: z.array(z.strictObject({ acao: z.string().min(4), ilustracao: id })).default([]),
+  pecas: z.array(artItem).min(1),
+  gestos: z
+    .array(
+      z.strictObject({
+        ator: id,
+        em: time,
+        pose: z
+          .string()
+          .refine(
+            (v) =>
+              gestures.includes(v) ||
+              ['olhar', 'piscar', 'pensar', 'surpresa', 'comemorar'].includes(v),
+            'Pose não cadastrada',
+          ),
+        alvo: id.optional(),
+        segundos: z.number().positive().optional(),
+      }),
+    )
+    .default([]),
+  camera: z
+    .array(
+      z.strictObject({
+        de: time,
+        ate: time,
+        alvo: id,
+        centroX: z.number().min(0).max(1920).optional(),
+        zoom: z.number().min(1).max(4),
+      }),
+    )
+    .default([]),
+})
+export type Recipe = z.output<typeof recipe>
+export type Entry = {
+  id: string
+  texto: string
+  hash: string
+  arquivo: string
+  curso: string
+  area: 'kids' | 'familia' | 'escola'
+  faixa: string
+  papel: string
+  c: any
+  key: string
+  file: string
+  take: string
+}
+export function catalog(): Entry[] {
+  const map = new Map()
+  const entries: Entry[] = []
+  for (const raw of JSON.parse(read(join(work, 'catalogo.json')))) {
+    const [curso, clip] = raw.id.split('/').map((s: string) => id.parse(s))
+    if (raw.id !== curso + '/' + clip || sha(raw.texto) !== raw.hash)
+      throw Error('Fonte inválida ' + raw.id)
+    if (!raw.extra && !map.has(curso))
+      map.set(curso, JSON.parse(read(join(art, '../direcao', curso + '.json'))))
+    const doc = raw.extra ?? map.get(curso),
+      c = doc.clipes.find((x: any) => x.clipe === clip)
+    if (!c || doc.curso !== curso || !c.elenco.includes(c.locutor))
+      throw Error('Verifique o elenco ' + raw.id)
+    const take = 'voz-' + sha(c.locutor + '\n' + raw.texto).slice(0, 24)
+    entries.push({
+      ...raw,
+      c,
+      curso,
+      area: doc.area,
+      faixa: doc.faixa,
+      papel: doc.papel,
+      key: curso + '--' + clip,
+      file: join(art, '../receitas', curso, clip + '.json'),
+      take,
+    })
+  }
+  return entries
+}
+export const pathSVG = (id: string, actor = false) => {
+  const file = join(art, actor ? 'prototipos' : '../estudio', id + '.svg')
+  return actor || existsSync(file) ? file : join(art, 'ilustracoes', id + '.svg')
+}
+export function inspect(e: Entry, r: Recipe) {
+  if (
+    ![
+      'faisca',
+      'explorador',
+      'construtor',
+      'inventor',
+      'arquiteto',
+      'visionario',
+      'realizador',
+    ].includes(e.faixa)
+  )
+    throw Error('Faixa inválida')
+  const role = e.papel === 'pais' || e.papel === 'educador'
+  if (role && e.faixa !== 'realizador') throw Error('Perfil adulto requer Realizador')
+  const youth = ['faisca', 'explorador', 'construtor'].includes(e.faixa) ? 'crianca' : e.faixa
+  if (!role)
+    for (const actor of r.atores) {
+      if (/^(dede|debinha)-/.test(actor.id) && !actor.id.endsWith('-' + youth))
+        throw Error('Idade incompatível com ' + actor.id)
+      if (['andre', 'debora'].includes(actor.id) && e.faixa !== 'realizador')
+        throw Error('Personagem adulto em perfil de aluno incompatível')
+    }
+  const { profile } = kit(e.faixa, e.papel, e.area, r.paleta as Parameters<typeof kit>[3])
+  const editorial =
+    /^(?:situar|marca|logo|logotipo|cabecalho|rodape|numero-aula|numero-parte|titulo-aula|sistema-zero)$/
+  if (
+    editorial.test(r.cenario) ||
+    r.pecas.some((p) => editorial.test(p.arte) || editorial.test(p.id))
+  )
+    throw Error('Mantenha a identificação da aula e da plataforma fora do vídeo')
+  if (!profile.colors.action) throw Error('Paleta desconhecida')
+  const cast = r.atores.map((a) => a.id),
+    names = [...cast, ...r.pecas.map((p) => p.id)]
+  if (
+    names.length !== new Set(names).size ||
+    names.some((n) => ['camera', 'marca', 'cenario'].includes(n))
+  )
+    throw Error('Identificador repetido ou reservado')
+  if (
+    !cast.includes(e.c.locutor) ||
+    cast.some((a) => !e.c.elenco.includes(a)) ||
+    e.c.elenco.some((a: string) => !cast.includes(a))
+  )
+    throw Error('Atores divergentes do roteiro')
+  if (r.gestos.some((g) => !cast.includes(g.ator) || g.ator === 'zappy'))
+    throw Error('Gesto sem rig humano')
+  if (
+    r.gestos.some(
+      (g) =>
+        (g.alvo && !names.includes(g.alvo)) ||
+        ((g.pose === 'olhar' || g.pose.startsWith('apontar-')) && !g.alvo),
+    )
+  )
+    throw Error('Alvo de atuação ausente')
+  for (const d of r.dialogos)
+    if (!cast.includes(d.ator) || d.ator === e.c.locutor || d.ator === 'zappy')
+      throw Error('Locutor convidado ausente ou inválido')
+  if (r.camera.some((c) => !names.includes(c.alvo))) throw Error('Alvo da câmera ausente')
+  const assets = Object.fromEntries(
+    [
+      ...new Set([
+        pathSVG(r.cenario),
+        ...r.pecas.map((p) => pathSVG(p.arte)),
+        ...cast.map((a) => pathSVG(a, true)),
+      ]),
+    ].map((f) => [f.split(/[\\/]/).slice(-2).join('/'), sha(read(f))]),
+  )
+  const dependencies = {
+    roteiro: e.hash,
+    direcao: sha(JSON.stringify(e.c)),
+    receita: sha(JSON.stringify(r)),
+    identidade: profile.revision,
+    assets,
+  }
+  return { profile, dependencies }
+}
+type Key = [number, number]
+type Hands = {
+  actor: (who: string, x: number, y: number, s: number, start: number, end: number) => string
+  draw: (
+    id: string,
+    xml: string,
+    x: number,
+    y: number,
+    s: number,
+    start: number,
+    end: number,
+  ) => string
+  gesture: (
+    t: number,
+    pose: string,
+    actor: string,
+    aim?: { x: number; y: number },
+    seconds?: number,
+  ) => void
+  key: (id: string, prop: string, points: Key[]) => void
+  shots: [number, number, number, number, number][]
+}
+export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
+  const meta = inspect(e, r)
+  const stops = e.c.eventos.filter((v: any) => v.pausaS)
+  const voice = narrar(
+    e.take,
+    out,
+    e.texto,
+    stops,
+    draft ? (e.c.duracaoEstimadaS ?? Math.max(5, e.texto.split(/\s+/).length / 2.5)) : undefined,
+    r.dialogos,
+  )
+  const { at, duration } = voice
+  const pauses = JSON.parse(read(join(out, 'pausas.json'))) as { start: number; end: number }[]
+  const time = (v: z.output<typeof time> | undefined, fallback = 0) => {
+    const t =
+      v === undefined
+        ? fallback
+        : typeof v === 'number'
+          ? v
+          : typeof v === 'string'
+            ? at(v)
+            : at(v.fala, v.vez, v.fim) + v.offset
+    if (!Number.isFinite(t) || t < 0 || t > duration + 0.001)
+      throw Error('Tempo inválido ' + JSON.stringify(v))
+    return t
+  }
+  const warnings: string[] = []
+  if (!r.situacoes.length) warnings.push('Indique a situação e a ilustração que a demonstra')
+  for (const s of r.situacoes) {
+    const p = r.pecas.find((o) => o.id === s.ilustracao)
+    if (!p || /^(agenda|caderno|pergunta|plano|fim|mesada|incognita|opcoes|.*-txt)$/.test(p.arte))
+      warnings.push('Falta uma ilustração para ' + s.acao)
+  }
+  const guests = r.dialogos.map((d) => ({
+    actor: d.ator,
+    from: Math.floor(at(d.fala, d.vez) * 30),
+    to: Math.ceil(at(d.fala, d.vez, true) * 30),
+  }))
+  const check = (start: number, end: number, id: string) => {
+    if (start >= end) throw Error('Intervalo vazio em ' + id)
+    if (pauses.some((p) => start < p.end - 0.02 && end > p.start + 0.02))
+      throw Error('Ação durante o tempo de resposta em ' + id)
+  }
+  const sounds: Sound[] = []
+  function cue(efeito: Sound['efeito'], t: number, volume: number) {
+    const quadro = Math.round(t * 30)
+    if (!volume || sounds.some((v) => v.efeito === efeito && v.quadro === quadro)) return
+    const start = quadro / 30,
+      end = start + lengths[efeito]
+    if (end > duration || pauses.some((p) => start < p.end && end > p.start))
+      throw Error('Som fora da cena ou na pausa de resposta: ' + efeito)
+    sounds.push({ efeito, quadro, volume })
+  }
+  function compose(api: Hands) {
+    if (r.som.ambiente !== 'nenhum') cue(r.som.ambiente, 0.24, r.som.volume)
+    const boxes = new Map<
+      string,
+      { x: number; y: number; width: number; height: number; start: number; end: number }
+    >()
+    const positions = new Map<string, { t: number; x: number; y: number }[]>()
+    const svg = (name: string, actor = false) =>
+      read(pathSVG(name, actor)).replaceAll(
+        '#1b5cf3',
+        actor ? '#1b5cf3' : meta.profile.colors.action,
+      )
+    api.draw('cenario', svg(r.cenario), 0, 0, 1, 0, duration)
+    for (const obj of [
+      ...r.pecas.filter((p) => !p.frente),
+      ...r.atores,
+      ...r.pecas.filter((p) => p.frente),
+    ]) {
+      const start = time(obj.de),
+        end = time(obj.ate, duration)
+      if (start >= end) throw Error('Duração inválida ' + obj.id)
+      if (start > 0) check(start, start + 0.38, obj.id)
+      if (end < duration) check(end - 0.18, end, obj.id)
+      const actor = !('arte' in obj)
+      const xml = actor ? svg(obj.id, true) : svg(obj.arte)
+      const box = xml
+        .match(/viewBox="([^"]+)"/)?.[1]
+        ?.split(/[ ,]+/)
+        .map(Number)
+      if (!box?.[2] || !box[3]) throw Error('SVG sem viewBox em ' + obj.id)
+      const b = {
+        x: obj.x - (actor ? 240 * obj.escala : 0),
+        y: obj.y,
+        width: box[2] * obj.escala,
+        height: box[3] * obj.escala,
+        start,
+        end,
+      }
+      boxes.set(obj.id, b)
+      positions.set(obj.id, [{ t: start, x: b.x, y: b.y }])
+      if (actor && obj.id !== 'zappy') {
+        const actorNode = api.actor(obj.id, obj.x, obj.y, obj.escala, start, end)
+        let lastExit = end
+        const spans = [[start, end]]
+        for (const appearance of obj.retornos) {
+          const i = time(appearance.de),
+            j = time(appearance.ate)
+          if (i < lastExit || j <= i + 0.42) throw Error('Retorno inválido de ' + obj.id)
+          check(i, i + 0.18, obj.id)
+          check(j - 0.18, j, obj.id)
+          api.key(actorNode, 'opacity', [
+            [i, 0],
+            [i + 0.18, 100],
+            [j - 0.18, 100],
+            [j, 0],
+          ])
+          for (const [axis, value] of [
+            ['x', appearance.x - obj.x],
+            ['y', appearance.y - obj.y],
+            ['sx', appearance.escala / obj.escala],
+            ['sy', appearance.escala / obj.escala],
+          ] as const)
+            api.key(actorNode, axis, [
+              [lastExit, axis.startsWith('s') ? 1 : 0],
+              [i, value],
+              [j, value],
+            ])
+          spans.push([i, j])
+          lastExit = j
+        }
+        for (const g of guests.filter((g) => g.actor === obj.id))
+          if (!spans.some(([i, j]) => g.from / 30 >= i! && g.to / 30 <= j!))
+            throw Error('Fala fora de cena ' + obj.id)
+        if (r.abertura?.ator === obj.id) {
+          const t = time(r.abertura.ate)
+          if (start !== 0 || t < 0.5 || t + 0.4 > end) throw Error('Ator fora da abertura')
+          check(t - 0.5, t + 0.4, obj.id)
+          for (const [prop, initial, final] of [
+            ['x', r.abertura.x - obj.x, 0],
+            ['sx', r.abertura.zoom, 1],
+            ['sy', r.abertura.zoom, 1],
+          ] as const)
+            api.key(actorNode, prop, [
+              [0, initial],
+              [t - 0.5, initial],
+              [t + 0.4, final],
+            ])
+        }
+        continue
+      }
+      const node = api.draw(obj.id, xml, b.x, b.y, obj.escala, start, end)
+      if (actor) continue
+      if (obj.arte === 'abelha') cue('abelha', start, r.som.abelha)
+      if (b.x < 0 || b.y < 0 || b.x + b.width > 1920 || b.y + b.height > 950)
+        warnings.push(obj.id + ': fora da área protegida')
+      if (obj.textoPx && (obj.textoPx * obj.escala * 360) / 1920 < 12)
+        warnings.push(obj.id + ': texto menor que 12 px no celular')
+      if (obj.entradaX !== undefined) {
+        check(start, start + 0.7, obj.id)
+        api.key(node, 'x', [
+          [start, obj.entradaX - obj.x],
+          [start + 0.7, 0],
+        ])
+      }
+      if (obj.pulsar.length && obj.mover.length)
+        throw Error('Separe o pulso do movimento em ' + obj.id)
+      for (const cue of obj.pulsar) {
+        const t = time(cue)
+        if (t - 0.12 < start || t + 0.32 > end) throw Error('Pulso fora da cena')
+        check(t - 0.12, t + 0.32, obj.id)
+        api.key(node, 'y', [
+          [t - 0.12, 0],
+          [t, -24],
+          [t + 0.32, 0],
+        ])
+      }
+      let last = start,
+        dx = 0,
+        dy = 0
+      for (const m of obj.mover) {
+        const a = time(m.em),
+          z = a + m.duracao
+        if (a < last || z > end)
+          throw Error('Movimentos sobrepostos ou fora do intervalo em ' + obj.id)
+        check(a, z, obj.id)
+        if (
+          m.x < 0 ||
+          m.y < 0 ||
+          m.x + b.width > 1920 ||
+          m.y + b.height > 950 ||
+          Math.min(obj.y + dy, m.y) - m.arco < 0
+        )
+          throw Error('Trajeto fora da área segura ' + obj.id)
+        const nx = m.x - obj.x,
+          ny = m.y - obj.y
+        const xs: Key[] = [[a, dx]],
+          ys: Key[] = [[a, dy]]
+        if (m.arco) {
+          xs.push([(a + z) / 2, (dx + nx) / 2])
+          ys.push([(a + z) / 2, (dy + ny) / 2 - m.arco])
+        }
+        xs.push([z, nx])
+        ys.push([z, ny])
+        api.key(node, 'x', xs)
+        api.key(node, 'y', ys)
+        positions.get(obj.id)!.push({ t: z, x: m.x, y: m.y })
+        last = z
+        dx = nx
+        dy = ny
+      }
+    }
+    for (const g of r.gestos) {
+      const t = time(g.em),
+        box = boxes.get(g.ator)!
+      if (t < box.start || t + (g.segundos ?? 0) > box.end)
+        throw Error('Gesto fora de cena ' + g.ator)
+      check(t - 0.22, t, g.ator)
+      if (g.pose === 'palma') cue('palma', t, r.som.palma)
+      let pose = g.pose
+      let aim: { x: number; y: number } | undefined
+      if (g.alvo) {
+        const b = boxes.get(g.alvo)!
+        const pos = positions
+          .get(g.alvo)!
+          .filter((v) => v.t <= t)
+          .at(-1)
+        if (!pos || t >= b.end) throw Error('O alvo ainda não está em cena: ' + g.alvo)
+        // A ponta fica junto da borda para não cobrir o rosto ou o preço do objeto.
+        if (pose === 'apresentar')
+          pose = pos.x + b.width / 2 > box.x + box.width / 2 ? 'apontar-d' : 'apontar-e'
+        const offset = pose === 'apontar-d' ? 0.16 : pose === 'apontar-e' ? 0.84 : 0.5
+        aim = { x: pos.x + b.width * offset, y: pos.y + b.height * (offset === 0.5 ? 0.5 : 0.63) }
+      }
+      api.gesture(t, pose, g.ator, aim, g.segundos)
+      if (g.segundos && !['piscar', 'olhar', 'pensar', 'surpresa'].includes(g.pose)) {
+        check(t + g.segundos - 0.22, t + g.segundos, g.ator)
+        api.gesture(t + g.segundos, 'repouso', g.ator)
+      }
+    }
+    let until = 0
+    for (const c of r.camera) {
+      const start = time(c.de),
+        end = time(c.ate),
+        b = boxes.get(c.alvo)!
+      if (start < until || start >= end || start < b.start || end > b.end)
+        throw Error('Plano inválido ' + c.alvo)
+      check(start - 0.5, start, c.alvo)
+      check(end, end + 0.38, c.alvo)
+      const pos = positions
+        .get(c.alvo)!
+        .filter((v) => v.t <= start)
+        .at(-1)!
+      const view = focusBox({ ...b, x: pos.x, y: pos.y }, c.zoom)
+      if (view.captionOverlap) warnings.push(c.alvo + ': enquadramento na área de legenda')
+      const center = c.centroX ?? 960 - view.x / view.scale
+      if (
+        center < 960 / view.scale ||
+        center > 1920 - 960 / view.scale ||
+        pos.x < center - 960 / view.scale ||
+        pos.x + b.width > center + 960 / view.scale
+      )
+        throw Error('Câmera corta o alvo ' + c.alvo)
+      api.shots.push([start, end, view.scale, center, 540 - view.y / view.scale])
+      until = end + 0.88
+    }
+  }
+  return { e, r, out, draft, voice, compose, sounds, guests, warnings, ...meta }
+}
+export type Plan = ReturnType<typeof prepare>
+export function available(e: Entry) {
+  return (
+    ['.txt', '.mp3', '.json'].every((ext) => existsSync(join(work, e.take + ext))) &&
+    statSync(join(work, e.take + '.mp3')).size > 0
+  )
+}

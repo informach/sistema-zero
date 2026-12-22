@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-9-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 09-balancas.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Dois iguais, cada um com a sua parte\n\nFala integral e direção visual no roteiro 09-balancas.roteiro.md, Parte 1."
     },
     {
       "key": "video-9-ideia-1",
-      "plannedVideo": "Título: Pratos em equilíbrio\n\nFala integral e direção visual no roteiro 09-balancas.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-9-ideia-2",
-      "plannedVideo": "Título: Trocas justas\n\nFala integral e direção visual no roteiro 09-balancas.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-9-ideia-3",
-      "plannedVideo": "Título: Quem é mais pesado?\n\nFala integral e direção visual no roteiro 09-balancas.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-9-ideia-4",
-      "plannedVideo": "Título: O peso escondido\n\nFala integral e direção visual no roteiro 09-balancas.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-9-ideia-5",
-      "plannedVideo": "Título: Balanças com números\n\nFala integral e direção visual no roteiro 09-balancas.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Tirar o mesmo dos dois lados\n\nFala integral e direção visual no roteiro 09-balancas.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: duas peças grandes podem valer seis pequenas. Cada grande vale três pequenas.",
+              "rever": "No vídeo: se eu tiro um melão de um lado, preciso tirar a parte dele do outro lado, para a balança continuar reta.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -80,7 +64,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: se eu retiro uma peça igual de cada lado, eles continuam iguais.",
+              "rever": "No vídeo: se eu tiro uma peça igual de cada lado, a balança continua reta.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -121,14 +105,14 @@
     },
     {
       "key": "video-9-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 09-balancas.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Olho no engano: balança torta não é igual\n\nFala integral e direção visual no roteiro 09-balancas.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar igualdades que se mantêm, conferindo condições e resultado.",
+      "title": "Dois iguais, cada um com a sua parte",
+      "objective": "Manter a balança reta tirando o mesmo dos dois pratos e descobrir quanto vale uma peça.",
       "intent": "explanation",
       "blockKeys": ["video-9-ideia"],
       "workspaceKey": null,
@@ -141,8 +125,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Pratos em equilíbrio",
-      "objective": "Explicar e aplicar igualdades que se mantêm, conferindo condições e resultado.",
+      "title": "Tirar o mesmo dos dois lados",
+      "objective": "Manter a balança reta tirando o mesmo dos dois pratos e descobrir quanto vale uma peça.",
       "intent": "explanation",
       "blockKeys": ["video-9-ideia-1"],
       "workspaceKey": null,
@@ -154,65 +138,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Trocas justas",
-      "objective": "Explicar e aplicar igualdades que se mantêm, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-9-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-9-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Quem é mais pesado?",
-      "objective": "Explicar e aplicar igualdades que se mantêm, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-9-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-9-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "O peso escondido",
-      "objective": "Explicar e aplicar igualdades que se mantêm, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-9-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-9-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Balanças com números",
-      "objective": "Explicar e aplicar igualdades que se mantêm, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-9-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-9-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar igualdades que se mantêm, conferindo condições e resultado.",
+      "objective": "Manter a balança reta tirando o mesmo dos dois pratos e descobrir quanto vale uma peça.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -225,8 +153,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar igualdades que se mantêm, conferindo condições e resultado.",
+      "title": "Olho no engano: balança torta não é igual",
+      "objective": "Manter a balança reta tirando o mesmo dos dois pratos e descobrir quanto vale uma peça.",
       "intent": "explanation",
       "blockKeys": ["video-9-conferir"],
       "workspaceKey": null,
@@ -238,5 +166,11 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": [
+    "verificacao",
+    "video-9-ideia-2",
+    "video-9-ideia-3",
+    "video-9-ideia-4",
+    "video-9-ideia-5"
+  ]
 }

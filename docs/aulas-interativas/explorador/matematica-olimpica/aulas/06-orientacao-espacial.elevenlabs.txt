@@ -1,25 +1,9 @@
-[engaging, energetic, conversational voice] A peça precisa chegar à estrela. Eu marco onde ela começa. Agora mostro um passo de cada vez. Direita da página pode ser diferente da direita de quem está andando: precisamos combinar a referência. Antes de mover, você pode acompanhar com o dedo. Virar uma peça é diferente de mostrá-la no espelho. Vamos comparar uma parte marcada para descobrir o que muda em cada movimento.
+[upbeat, welcoming voice] O Dedé escondeu um baú no quintal e desenhou um mapa no piso de quadradinhos. [engaging, energetic, conversational voice] Do lugar dele até o baú, o caminho vai três quadradinhos para a direita e depois dois para cima. [curious] Quantos passos o Dedé dá até o baú? [short pause] [confident, clear, unhurried voice] Um passo é ir de um quadradinho para o vizinho. Para a direita: um, dois, três. Para cima: quatro, cinco. [pleased, lively voice] Cinco passos, e o quadradinho de onde ele saiu não conta. [engaging, energetic, conversational voice] Num caminho na malha, conte um passo por quadradinho e junte os passos de cada direção. [upbeat, encouraging voice] Faça o caminho com o dedo no ar: três para a direita e dois para cima. [short pause] Agora clique em Próxima parte.
 
 [long pause]
 
-[engaging, energetic, conversational voice] Eu mostro uma maneira de começar. Acompanhe as marcas do desenho. Marque partida, destino e movimentos permitidos antes de contar. Um trajeto tem 4 passos para a direita e 2 para cima, sem voltas. Quantos passos tem? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 4 mais 2 é igual a 6. Agora a conta precisa combinar com o que aconteceu com as peças.
+[upbeat, welcoming voice] A Debinha está ensaiando a dança da festa junina, de frente para nós. [engaging, energetic, conversational voice] A música diz: levanta a mão direita! E ela levanta esta mão aqui. [curious] Ué, a mão parece estar do nosso lado esquerdo. Ela errou? [short pause] [pleased, lively voice] Não errou, não! [engaging, energetic, conversational voice] Ela está de frente para nós, por isso a direita dela fica do lado contrário da nossa. Para achar a direita de alguém, imagine você no lugar dele, olhando para onde ele olha. [upbeat, encouraging voice] Agora é a sua vez, numa malha. A Debinha precisa chegar até a estrela, um passo de cada vez. [curious] Quantos passos ela dá até a estrela? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 
 [long pause]
 
-[engaging, energetic, conversational voice] Vamos completar uma parte juntos. Antes de ouvir a resposta, mostre o próximo passo. Identifique os dados, a condição e a pergunta antes de decidir. Uma seta aponta para cima. Quantos quartos de volta no mesmo sentido a trazem à direção inicial? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Quatro quartos de volta completam uma volta. Compare esse passo com a sua escolha. Mostre o que ele representa.
-
-[long pause]
-
-[engaging, energetic, conversational voice] A pergunta mudou. Diga o que ficou igual e escolha onde começar. Marque partida, destino e movimentos permitidos antes de contar. Um trajeto tem 3 passos para a direita e 2 para cima, sem voltas. Quantos passos tem? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 3 mais 2 é igual a 5. Volte à pergunta e confira se a resposta fala da quantidade pedida.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Use o modelo se precisar. Faça uma previsão e teste sua ideia antes de continuar. Identifique os dados, a condição e a pergunta antes de decidir. Uma seta aponta para cima. Quantos quartos de volta no mesmo sentido a trazem à direção inicial? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Quatro quartos de volta completam uma volta. Se sua ideia foi diferente, compare as duas com as mesmas peças ou marcas.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Tente mostrar sua estratégia neste novo caso. Você pode falar, desenhar ou apontar. Marque partida, destino e movimentos permitidos antes de contar. Um trajeto tem 2 passos para a direita e 2 para cima, sem voltas. Quantos passos tem? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 2 mais 2 é igual a 4. Explique o que ajudou a decidir. Depois tente outro caso na biblioteca.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Trocar direita da página por direita do personagem ou confundir um espelho com um giro. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] Na praça, o Dedé está explicando o caminho para a Debinha, que vem andando na direção dele. [thoughtful] Ele diz: vira para a direita! E aponta para o escorregador. Mas a Debinha vira para o lado da árvore. [curious] Por que a Debinha foi para o outro lado? [short pause] [reassuring, encouraging voice] O Dedé falou a direita dele. A Debinha virou para a direita dela. Como os dois estão de frente um para o outro, essas direitas ficam em lados contrários. [engaging, energetic, conversational voice] Então, quando a direita importa, combine de quem é a direita. [upbeat, encouraging voice] Fique em pé, vire de costas para a tela e levante a sua mão direita. [short pause] Quando terminar, clique em Concluir aula.

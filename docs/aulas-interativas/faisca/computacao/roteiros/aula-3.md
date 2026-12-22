@@ -8,9 +8,9 @@ EI03CO02 · EI03CO03 · EF01CO02
 
 computacao-faisca-a03-p01
 
-Vou plantar uma semente no vaso com terra. Cubro com um pouquinho de terra e rego com cuidado. O sol ajuda. Passam muitos dias. Olhe a flor! Não foi tudo de uma vez. Mostre com a mão como começa e como termina.
+[playful] Imagina calçar o tênis e só depois colocar a meia, por cima do tênis! Não dá certo, né? [engaging, energetic, conversational voice] É que muita coisa acontece uma de cada vez, numa ordem: primeiro a meia, depois o tênis. Faz comigo, de mentirinha: primeiro a meia, [short pause] depois o tênis. [short pause] [curious] Agora olha o vaso da Debinha. Hoje ele tem uma flor bem bonita, mas lá no começo não tinha flor nenhuma, só terra. Então o que será que aconteceu antes de a flor aparecer? Mostre com as mãos como tudo começou. [short pause] [upbeat, encouraging voice] Pense nisso, porque daqui a pouco é você quem vai contar a história dessa flor, do começo ao fim.
 
-**Na tela.** Mostrar vaso, regador e flor com uma passagem de dias. Embaralhar os três cartões.
+**Na tela.** No "Imagina calçar o tênis", aparece um pé com o tênis e a meia esticada por cima dele. No "primeiro a meia, depois o tênis", o desenho se desfaz e mostra a meia e depois o tênis, nessa ordem. No "Faz comigo, de mentirinha", Helena calça a meia e depois o tênis no ar. No "olha o vaso da Debinha", o vaso aparece com a flor. No "só terra", ao lado aparece o mesmo vaso só com terra, menor e mais claro. No "Mostre com as mãos como tudo começou", nada se move. Plano a plano em [aula-3.storyboard.md](../producao-flat2d/aula-3.storyboard.md).
 
 **Faça você.** Monte a história da semente até a flor.
 
@@ -20,9 +20,9 @@ Vou plantar uma semente no vaso com terra. Cubro com um pouquinho de terra e reg
 
 computacao-faisca-a03-p02
 
-Dedé pegou uma laranja. Com ajuda de um adulto, espremeu a fruta. O suco caiu no copo. Se eu lhe mostrar primeiro o copo cheio, dá para contar como ele ficou assim? Mostre os passos sem precisar falar.
+[curious] Olha quem apareceu com um copo de suco de laranja: o Dedé! E ele ainda ganhou um bigode de suco. [engaging, energetic, conversational voice] Ele fez esse suco com a ajuda de um adulto, só que eu não vi como foi. Mas dá para descobrir olhando o fim, porque, se o copo está cheio de suco, alguma coisa aconteceu antes. [curious] Repare nestas três figuras: uma laranja inteira, um espremedor e o copo cheio. Mostre com as mãos o que você acha que o Dedé fez. [short pause] [upbeat, encouraging voice] Agora é a sua vez: conte a história da flor e descubra como o suco chegou ao copo.
 
-**Na tela.** Mostrar fruta inteira, espremedor e copo. Voltar à fruta e deixar que a criança ordene.
+**Na tela.** No "Olha quem apareceu", Dedé entra na cozinha com o copo e o bigode de suco. No "eu não vi como foi", a bancada aparece vazia. No "olhando o fim", o copo cheio vai para a direita da bancada. No "Repare nestas três figuras", a laranja e o espremedor aparecem soltos, fora de ordem, sem setas entre eles. No "Mostre com as mãos", nada se move. Plano a plano em [aula-3.storyboard.md](../producao-flat2d/aula-3.storyboard.md).
 
 **Faça você.** Coloque em ordem. Como o suco chegou ao copo?
 

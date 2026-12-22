@@ -1,14 +1,14 @@
 # Aula 16 · Contar chances sem supor igualdade indevida
 
-**Objetivo observável:** Explicar e aplicar contar chances sem supor igualdade indevida, conferindo condições e resultado.
+**Objetivo observável:** Escrever a chance de uma retirada como casos favoráveis sobre casos possíveis, contar a urna de novo depois de cada retirada sem devolução e achar a chance de duas retiradas seguidas como uma fração da chance da primeira.
 
 **Pré-requisitos e apoio:** Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade. Exemplos numéricos antes da generalização. Diagrama, tabela e expressão conectados explicitamente. Planejar em etapas.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-16.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão Inventor (11 e 12 anos) do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; todo jovem ilustrado é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
 
-**Evolução dos personagens:** usar Dedé e Debinha em transição ou versão adolescente adequada a esta faixa. Preservar a fisionomia reconhecível dos originais; amadurecer proporções, postura, expressão e figurino. Conferir lado a lado com as referências oficiais antes de aprovar a arte.
+**Pausas:** cada `[short pause]` depois de uma pergunta, de uma aposta ou de um pedido de explicação é a vez de quem assiste. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -16,106 +16,57 @@
 
 **Modelo:** Relacionar caso pequeno, diagrama ou tabela e símbolo. Explicar o que permanece e o que muda em cada registro.
 
-**Participacao:** Registrar previsão e testar uma mudança por vez. Separar resultado observado e interpretação; oferecer modelo de registro.
+**Participação:** Registrar previsão e testar uma mudança por vez. Separar resultado observado e interpretação; oferecer modelo de registro.
 
 **Retirada:** Pedir alteração de um exemplo e discussão do limite da hipótese. Oferecer pistas por necessidade, sem pressupor autonomia por idade.
 
-**Evidencia:** Justificativa curta com condições claras e aplicação em outro caso. Vários testes favoráveis não bastam para provar afirmação universal.
+**Evidência:** Justificativa curta com condições claras e aplicação em outro caso. Vários testes favoráveis não bastam para provar afirmação universal.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · A ideia que organiza a solução
+## Parte 1 · A urna muda
 
 **Clipe:** `video-16-ideia`
 
-**Na tela:** No "Probabilidade compara casos favoráveis e possíveis quando os resultados elementares têm a mesma chance", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "No sorteio de brindes do grêmio, o saco tem cinco papéis: dois premiados e três em branco.", sala do grêmio; o saco de pano na mesa e, ao lado, cinco papéis desenhados, 2 com estrela e 3 em branco. Debinha com a mão no saco; Dedé esperando. Helena à esquerda. No "Na primeira retirada, são dois papéis premiados entre cinco.", os 2 papéis com estrela acendem entre os 5; ao lado, a fração 2/5, com “favoráveis” em cima e “possíveis” embaixo. No "A Debinha tirou um premiado e ficou com ele.", um papel com estrela sai do grupo e vai para a mão da Debinha. No "E agora, qual é a chance de o Dedé tirar um premiado?", pausa de 3 s: nada se mexe; a área Hipótese do quadro de investigação pulsa. No "Conte de novo: sobraram quatro papéis, e só um é premiado.", os 4 papéis que sobraram acendem e só 1 tem estrela; a fração 1/4 aparece ao lado da 2/5, as duas na mesma escala de barra. No "Sem devolver, a urna muda: conte de novo antes da segunda retirada.", na área Teste do quadro, a urna antes (5 papéis) e a urna depois (4 papéis), lado a lado. No "Se a Debinha devolvesse o papel, a urna voltaria a ser a mesma, e a chance também.", Helena de volta; ao lado dela, o papel premiado voltando para o saco com um ponto de interrogação. No "Diga em voz alta a chance do Dedé se a Debinha tivesse devolvido o papel.", pausa de 3 s: o saco com os papéis e as duas frações, parados.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Probabilidade compara casos favoráveis e possíveis quando os resultados elementares têm a mesma chance. Uma roleta com setores de tamanhos diferentes não permite contar setores como se fossem iguais. Duas etapas pedem pares ordenados ou uma árvore; retirar uma peça sem reposição modifica a segunda escolha. O evento contrário pode simplificar a conta: chance de pelo menos um sucesso é um menos a chance de nenhum sucesso. Frequência observada em poucas tentativas pode diferir da probabilidade teórica. Uma simulação ajuda a comparar, mas não demonstra a fórmula. Antes de calcular, declare o experimento, seus resultados possíveis e por que o modelo é adequado. Confira se a resposta fica entre zero e um e se respeita casos extremos.
+[upbeat, welcoming voice] No sorteio de brindes do grêmio, o saco tem cinco papéis: dois premiados e três em branco. A Debinha tira um primeiro, e o Dedé tira outro depois, sem devolver. [confident, clear, unhurried voice] Na primeira retirada, são dois papéis premiados entre cinco. A chance é casos favoráveis sobre casos possíveis: dois em cinco, que se escreve dois quintos. [engaging, energetic, conversational voice] A Debinha tirou um premiado e ficou com ele. [curious] E agora, qual é a chance de o Dedé tirar um premiado? [short pause] [pleased, lively voice] Conte de novo: sobraram quatro papéis, e só um é premiado. A chance do Dedé é um em quatro, menor que a da Debinha. [confident, clear, unhurried voice] Sem devolver, a urna muda: conte de novo antes da segunda retirada. [thoughtful] Se a Debinha devolvesse o papel, a urna voltaria a ser a mesma, e a chance também. [upbeat, encouraging voice] Diga em voz alta a chance do Dedé se a Debinha tivesse devolvido o papel. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Medir uma chance
+## Parte 2 · Todos os casos ou uma fração da fração
 
 **Clipe:** `video-16-ideia-1`
 
-**Na tela:** No "Vamos começar por um caso concreto e dar significado a cada símbolo usado", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma urna tem 5 peças A e 3 peças B, todas com igual chance de retirada. Qual é a chance de A, como fração? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Defina os resultados possíveis e confira se têm a mesma chance.].
+**Na tela:** No "Num saquinho, há quatro fichas: duas douradas e duas cinzas.", laboratório maker; na bancada, um saquinho e 4 fichas, 2 douradas e 2 cinzas; Debinha e Dedé sentados. Helena à esquerda. No "A Debinha escreveu todos os casos numa tabela: a primeira ficha nas linhas, a segunda nas colunas, sem a mesma ficha duas vezes.", na metade esquerda, a tabela da Debinha, 4 por 4, com a diagonal riscada; 12 casas válidas; as 2 casas dourado com dourado acendem; embaixo, 2/12. No "O Dedé foi por etapas: a primeira dourada sai em metade das vezes.", na metade direita, na mesma altura, uma barra inteira; metade acende; dessa metade, um terço acende mais forte. No "Um terço da metade é a mesma coisa que dois em doze?", pausa de 3 s: as duas metades paradas. No "É: os dois dão um sexto.", o 2/12 da tabela vira 1/6; na barra, o pedaço mais forte ganha o rótulo 1/6; os dois rótulos acendem juntos. No "E por que o Dedé usou um em três, e não de novo metade?", a urna de 4 fichas vira uma urna de 3, com 1 dourada. No "Agora é a sua vez.", fusão para o palco do jogo da aula 16; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “A 1ª retirada”, “A 2ª retirada”, “As duas”. No "Na urna há duas peças A e cinco peças B.", visual do jogo: a urna com 2 peças A e 5 peças B, nenhuma retirada. No "Antes de tirar, aposte: tirar duas A seguidas é mais ou menos provável do que tirar uma A só?", pausa de 3 s: nenhuma peça sai.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Vamos começar por um caso concreto e dar significado a cada símbolo usado. Defina os resultados possíveis e confira se têm a mesma chance. Uma urna tem 5 peças A e 3 peças B, todas com igual chance de retirada. Qual é a chance de A, como fração? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Casos favoráveis é igual a 5; possíveis é igual a 8; chance é igual a 5 dividido por 8. Relacione o resultado ao desenho ou à tabela antes de generalizar. Compare outro caso: Um saco tem 3 fichas verdes e 2 amarelas, iguais ao toque. Qual é a chance de sortear uma verde? Pause para tentar. Ao continuar, confira: São 3 fichas favoráveis entre 5 no total: 3 dividido por 5.
+[upbeat, welcoming voice] Num saquinho, há quatro fichas: duas douradas e duas cinzas. Tirando duas, sem devolver, qual é a chance de as duas serem douradas? [engaging, energetic, conversational voice] A Debinha escreveu todos os casos numa tabela: a primeira ficha nas linhas, a segunda nas colunas, sem a mesma ficha duas vezes. São doze casos, e só dois têm as duas douradas. O Dedé foi por etapas: a primeira dourada sai em metade das vezes. Depois, sobram três fichas, e uma é dourada: um terço. Então as duas juntas são um terço da metade. [curious] Um terço da metade é a mesma coisa que dois em doze? [short pause] [pleased, lively voice] É: os dois dão um sexto. A tabela mostra cada caso, e a barra mostra o motivo: a chance das duas juntas é uma fração da chance da primeira. [thoughtful] E por que o Dedé usou um em três, e não de novo metade? Porque a urna mudou depois da primeira retirada. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: a primeira retirada, a segunda retirada e as duas juntas. [engaging, energetic, conversational voice] Na urna há duas peças A e cinco peças B. [curious] Antes de tirar, aposte: tirar duas A seguidas é mais ou menos provável do que tirar uma A só? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Parte 3 · Duas escolhas, novos casos
+## Faça você
 
-**Clipe:** `video-16-ideia-2`
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e terminam no “Por quê?”, a escolha da razão certa entre três cartões. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
-**Na tela:** No "Formule uma previsão para este segundo caso e registre por que a espera", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma urna tem 6 peças A e 4 peças B, todas com igual chance de retirada. Qual é a chance de A, como fração? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Defina os resultados possíveis e confira se têm a mesma chance.].
+1. **Como no vídeo:** Na urna há peças A e B. Qual é a chance de a 1ª ser A? Complete a fração. Rever: “No vídeo: a chance é casos favoráveis sobre casos possíveis. Sem devolver, a urna muda: conte de novo antes da segunda retirada.”
+2. **Agora outro caso:** Agora 4 A e 4 B. A 1ª ser A: 4/8. Tire uma A da urna. Rever: “No vídeo: a chance das duas juntas é uma fração da chance da primeira.”
 
-**Fala para ElevenLabs:**
+**Verificação da apostila:** Uma urna tem 4 peças A e 4 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A? Referência para quem acompanha: Primeira A: 4/8. Segunda A, após A: 3/7. Multiplique.
 
-```text
-[engaging, energetic, conversational voice] Formule uma previsão para este segundo caso e registre por que a espera. Defina os resultados possíveis e confira se têm a mesma chance. Uma urna tem 6 peças A e 4 peças B, todas com igual chance de retirada. Qual é a chance de A, como fração? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Casos favoráveis é igual a 6; possíveis é igual a 10; chance é igual a 6 dividido por 10. Compare previsão e resultado. Separe o que observou da explicação que propôs. Compare outro caso: Uma moeda equilibrada é lançada duas vezes. Quantas sequências de resultados são possíveis? Pause para tentar. Ao continuar, confira: As sequências são cara-cara, cara-coroa, coroa-cara e coroa-coroa: quatro.
-```
+**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
 
-## Parte 4 · Casos favoráveis e possíveis
-
-**Clipe:** `video-16-ideia-3`
-
-**Na tela:** No "Acompanhe a mesma relação numa representação diferente", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma urna tem 2 peças A e 5 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Defina os resultados possíveis e confira se têm a mesma chance.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Acompanhe a mesma relação numa representação diferente. Defina os resultados possíveis e confira se têm a mesma chance. Uma urna tem 2 peças A e 5 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Primeira A: 2 dividido por 7. Segunda A, após A: 1 dividido por 6. Multiplique. Indique o que cada parte do registro representa e onde as duas leituras concordam. Compare outro caso: Uma sacola tem 3 fichas azuis e 5 amarelas, todas com a mesma chance. Qual é a probabilidade de retirar azul? Pause para tentar. Ao continuar, confira: Em casos equiprováveis, a probabilidade é favoráveis dividido pelo total.
-```
-
-## Parte 5 · Eventos em sequência
-
-**Clipe:** `video-16-ideia-4`
-
-**Na tela:** No "Teste uma mudança por vez e observe quais condições continuam necessárias", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma urna tem 3 peças A e 6 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Defina os resultados possíveis e confira se têm a mesma chance.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Teste uma mudança por vez e observe quais condições continuam necessárias. Defina os resultados possíveis e confira se têm a mesma chance. Uma urna tem 3 peças A e 6 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Primeira A: 3 dividido por 9. Segunda A, após A: 2 dividido por 8. Multiplique. Um caso favorável pode apoiar uma hipótese, mas sozinho não prova que ela vale sempre. Compare outro caso: Uma sacola tem 5 fichas azuis e 7 amarelas, todas com a mesma chance. Qual é a probabilidade de retirar azul? Pause para tentar. Ao continuar, confira: Em casos equiprováveis, a probabilidade é favoráveis dividido pelo total.
-```
-
-## Parte 6 · Modelo e frequência
-
-**Clipe:** `video-16-ideia-5`
-
-**Na tela:** No "Agora a tarefa pede explicar ou justificar", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Dois dados justos são lançados. Um colega diz que as somas 2 a 12 têm a mesma chance. Refute calculando as chances de soma 2 e soma 7. Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Defina os resultados possíveis e confira se têm a mesma chance.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Agora a tarefa pede explicar ou justificar. Prepare um argumento antes de conferir. Defina os resultados possíveis e confira se têm a mesma chance. Dois dados justos são lançados. Um colega diz que as somas 2 a 12 têm a mesma chance. Refute calculando as chances de soma 2 e soma 7. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Há 36 pares ordenados equiprováveis. Soma 2 só tem (1,1): 1 dividido por 36. Soma 7 tem seis pares: 6 dividido por 36 é igual a 1 dividido por 6. As somas não são equiprováveis. Confira se o argumento atende a todos os casos declarados. Uma fala ou um esquema pode preparar a escrita. Compare outro caso: Uma sacola tem 7 fichas azuis e 9 amarelas, todas com a mesma chance. Qual é a probabilidade de retirar azul? Pause para tentar. Ao continuar, confira: Em casos equiprováveis, a probabilidade é favoráveis dividido pelo total.
-```
-
-## Parte 7 · Uma escolha sua
+## Parte 3 · Olho no raciocínio: metade vezes metade
 
 **Clipe:** `video-16-conferir`
 
-**Na tela:** No "Dividir pelo número de categorias quando elas têm chances diferentes, ou manter a composição inicial após", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "O Dedé tem seis figurinhas viradas para baixo: três raras e três comuns.", quarto do Dedé; 6 figurinhas viradas na escrivaninha; Dedé de mão estendida; Debinha observando. Helena à esquerda. No "Ele calculou a chance de tirar duas raras: metade são raras, então é metade vezes metade, um quarto.", um balão de pensamento sobre o Dedé com ½ × ½ = ¼. No "Em que retirada a conta do Dedé escorregou?", pausa de 3 s: nada se mexe. No "Na segunda.", uma figurinha rara sai do grupo; as 5 que sobram acendem, 2 raras e 3 comuns; a fração 2/5 aparece. No "As duas raras juntas são dois quintos da metade: um quinto, um pouco menos que o um quarto do Dedé.", uma barra inteira; metade acende; dessa metade, dois quintos acendem mais forte e ganham o rótulo 1/5; ao lado, uma marca de 1/4 um pouco maior. No "Metade vezes metade só valeria se ele devolvesse a primeira figurinha.", o balão do Dedé some; ele faz cara de descoberta; Debinha aponta a barra. No "Explique em voz alta, como se fosse para o Dedé, por que a segunda chance não é mais metade.", pausa de 3 s: a cena parada na barra com o um quinto aceso.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Dividir pelo número de categorias quando elas têm chances diferentes, ou manter a composição inicial após uma retirada sem reposição. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] O Dedé tem seis figurinhas viradas para baixo: três raras e três comuns. Ele vai tirar duas, sem devolver. [thoughtful] Ele calculou a chance de tirar duas raras: metade são raras, então é metade vezes metade, um quarto. [curious] Em que retirada a conta do Dedé escorregou? [short pause] [reassuring, encouraging voice] Na segunda. A primeira rara sai mesmo em metade das vezes. Mas, depois que ela sai, sobram cinco figurinhas, e só duas são raras: dois quintos, que é menos que metade. [confident, clear, unhurried voice] As duas raras juntas são dois quintos da metade: um quinto, um pouco menos que o um quarto do Dedé. [engaging, energetic, conversational voice] Metade vezes metade só valeria se ele devolvesse a primeira figurinha. Sem devolver, a urna muda. [upbeat, encouraging voice] Explique em voz alta, como se fosse para o Dedé, por que a segunda chance não é mais metade. [short pause] Quando terminar, clique em Concluir aula.
 ```
-
-## Verificação formativa
-
-Uma urna tem 4 peças A e 4 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?
-
-**Referência para quem acompanha:** Primeira A: 4/8. Segunda A, após A: 3/7. Multiplique.
-
-## Experiência ou aplicação breve
-
-Urna e roleta com modelo explícito; previsão, simulação em lotes e comparação entre frequência e valor teórico.
-
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

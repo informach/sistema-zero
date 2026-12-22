@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Só o necessário\n\nMinimizar a coleta, decidir como guardar e compartilhar dados e respeitar as condições de uso de uma obra.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a11-p01"
+      "plannedVideo": "Título: Só o que a pergunta pede\n\nMinimizar a coleta, decidir como guardar e compartilhar dados e respeitar as condições de uso de uma obra.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a11-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Uma trilha sonora\n\nMinimizar a coleta, decidir como guardar e compartilhar dados e respeitar as condições de uso de uma obra.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a11-p02"
+      "plannedVideo": "Título: Pode usar?\n\nMinimizar a coleta, decidir como guardar e compartilhar dados e respeitar as condições de uso de uma obra.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a11-p02"
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Antes de recolher um dado, pergunte para que ele serve.",
+              "rever": "Antes de pedir um dado, pergunte para que ele serve, como na ficha do sorvete. Depois decida onde guardar e o que mostrar.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -38,8 +38,8 @@
                 "config": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "dados",
-                  "historia": "A turma quer contar quantas aves foram vistas. Para isso, não precisa da foto da criança nem de seu endereço. Vamos limitar o que coletamos, guardar a ficha em lugar de acesso combinado e mostrar ao público apenas a contagem. Tudo aqui é inventado.",
-                  "titulo": "Só o necessário",
+                  "historia": "A turma vai escolher o sabor do sorvete da festa de encerramento, e o Dedé montou uma ficha para cada colega preencher: nome completo, endereço, foto, data de aniversário e sabor preferido. Olhe a ficha e aponte o que a votação realmente precisa saber. Só o sabor. O resto mostra quem é a pessoa e onde ela mora, e não ajuda em nada a escolher o sorvete. Por isso, antes de pedir um dado, a gente pergunta: para que ele serve? Depois que as fichas voltam preenchidas, ainda tem duas decisões: onde guardar e o que mostrar. Ficha com informação de pessoas fica num lugar que só quem cuida da votação abre. E no mural, para todo mundo ver, o que você colocaria: as fichas, ou outra coisa? Guarde essa ideia, porque daqui a pouco é você quem vai montar a ficha de contagem das aves.",
+                  "titulo": "Só o que a pergunta pede",
                   "quadro": "Objetivo • Contar aves sem identificar pessoas.",
                   "grupos": [
                     {
@@ -69,7 +69,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Dar crédito e ter autorização são dois cuidados diferentes.",
+              "rever": "Estar disponível não é ter permissão: quem fez decide, como nas imagens do tucano da Debinha. Use o que foi autorizado e mostre quem fez.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -81,8 +81,8 @@
                 "config": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "credito",
-                  "historia": "A apresentação precisa de som. A turma gravou folhas ao vento e autorizou o uso com crédito. Uma artista chamada Lia ofereceu outra faixa com a mesma condição. Um terceiro arquivo não informa quem pode usá-lo. Escolha um som autorizado e escreva o crédito de quem fez.",
-                  "titulo": "Uma trilha sonora",
+                  "historia": "Para o cartaz do tucano, a Debinha encontrou três imagens. Uma é uma foto que ela achou numa página, sem dizer de quem é. Outra é uma foto que o tio dela tirou na viagem e deixou usar, desde que apareça o nome dele. E a terceira é um desenho que a própria Debinha fez. Muita gente pensa que, se está na internet, pode usar. Só que estar disponível não é a mesma coisa que ter permissão: toda foto e todo desenho têm alguém que fez, e é essa pessoa que decide. Então, qual das três imagens a Debinha não deve usar? Aponte. A foto sem dono conhecido, porque ninguém autorizou. E se ela escolher a foto do tio, o que precisa aparecer embaixo da imagem no cartaz? Agora é a sua vez: monte a ficha de contagem das aves e, depois, escolha um som para a apresentação e dê o crédito certo.",
+                  "titulo": "Pode usar?",
                   "quadro": "Licenças simuladas para a apresentação da turma.",
                   "grupos": [
                     {
@@ -113,7 +113,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Só o necessário",
+      "title": "Só o que a pergunta pede",
       "objective": "Minimizar a coleta, decidir como guardar e compartilhar dados e respeitar as condições de uso de uma obra.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
@@ -127,7 +127,7 @@
     },
     {
       "key": "parte-2",
-      "title": "Uma trilha sonora",
+      "title": "Pode usar?",
       "objective": "Minimizar a coleta, decidir como guardar e compartilhar dados e respeitar as condições de uso de uma obra.",
       "intent": "explanation",
       "blockKeys": ["video-2"],

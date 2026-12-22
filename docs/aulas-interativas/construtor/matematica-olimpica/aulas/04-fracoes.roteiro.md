@@ -1,12 +1,14 @@
 # Aula 4 · Frações com um inteiro de referência
 
-**Objetivo observável:** Explicar e aplicar frações com um inteiro de referência, conferindo condições e resultado.
+**Objetivo observável:** Achar uma fração de uma quantidade dizendo qual é o inteiro em cada passo, inclusive quando o que sobrou vira o novo inteiro.
 
 **Pré-requisitos e apoio:** Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade. Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-04.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; toda criança ilustrada é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
+
+**Pausas:** cada `[short pause]` depois de uma pergunta ou de um pedido de gesto é a vez da criança. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -14,106 +16,57 @@
 
 **Modelo:** Conectar desenho, tabela e conta. Apresentar cada condição isolada e depois mostrar como elas atuam juntas.
 
-**Participacao:** Oferecer um registro parcial para completar e um plano curto consultável. Pedir que mostre como um dado aparece no modelo.
+**Participação:** Oferecer um registro parcial para completar e um plano curto consultável. Pedir que mostre como um dado aparece no modelo.
 
 **Retirada:** Apresentar outro problema com a mesma relação e retirar uma etapa do modelo. Conservar a consulta às convenções.
 
-**Evidencia:** Relacionar duas condições, conferir e explicar o que mudou no novo caso. Dificuldade de cálculo não é automaticamente dificuldade conceitual.
+**Evidência:** Relacionar duas condições, conferir e explicar o que mudou no novo caso. Dificuldade de cálculo não é automaticamente dificuldade conceitual.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · A ideia que organiza a solução
+## Parte 1 · Metade de quê?
 
 **Clipe:** `video-4-ideia`
 
-**Na tela:** No "Uma fração depende do inteiro escolhido e de partes iguais", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "O Dedé e a Debinha ganharam uma barra de chocolate cada um, e cada um comeu metade da sua.", mesa da cozinha; Dedé com uma barra pequena de 8 quadradinhos e Debinha com uma barra comprida de 18. Helena à esquerda. No "Então os dois comeram a mesma quantidade?", pausa de 3 s: nada se mexe. No "Vamos cortar cada barra em duas partes iguais.", as duas barras, uma sobre a outra, na mesma escala; uma linha corta cada uma ao meio e uma metade de cada fica cinza, com 4 e 9 embaixo. No "A metade da Debinha é bem maior, porque a barra inteira dela era maior.", as duas metades lado a lado; o contorno de cada barra inteira pulsa. No "Um terço funciona do mesmo jeito: corte o inteiro em três partes iguais e pegue uma.", a barra da Debinha, inteira de novo, ganha dois cortes que fazem três partes de 6; uma parte acende. No "É como meio copo: meio copo de um copo grande enche muito mais do que meio copinho de café.", desenho de 2 a 3 s: um copo grande e um copinho de café, os dois pela metade, lado a lado. No "Com as mãos, mostre o tamanho da metade da barra do Dedé e, depois, o da metade da barra da Debinha.", pausa de 3 s: volta às duas barras inteiras, paradas, uma sobre a outra.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Uma fração depende do inteiro escolhido e de partes iguais. Três quartos de uma fita curta podem ser menores que metade de uma fita longa. Antes de operar, identifique o inteiro. Dividir numerador e denominador pelo mesmo número não nulo conserva a fração, porque muda a unidade de contagem das partes sem mudar a quantidade. Para somar frações, represente-as na mesma unidade: meios e quartos podem virar quartos. Multiplicar por uma fração encontra uma parte de uma quantidade; dividir pergunta quantas vezes uma medida cabe em outra. Compare por barras, reta ou produtos cruzados quando os denominadores forem positivos. Para resolver uma fração do que restou, atualize o inteiro de referência em cada etapa. Confira reconstruindo o total.
+[upbeat, welcoming voice] O Dedé e a Debinha ganharam uma barra de chocolate cada um, e cada um comeu metade da sua. [curious] Os dois comeram metade. Então os dois comeram a mesma quantidade? [short pause] [confident, clear, unhurried voice] Vamos cortar cada barra em duas partes iguais. Metade da barra do Dedé são quatro quadradinhos, e metade da barra da Debinha são nove. [pleased, lively voice] A metade da Debinha é bem maior, porque a barra inteira dela era maior. A fração sempre fala de um inteiro: antes de calcular, pergunte de qual inteiro. [engaging, energetic, conversational voice] Um terço funciona do mesmo jeito: corte o inteiro em três partes iguais e pegue uma. Um terço da barra da Debinha são seis quadradinhos. É como meio copo: meio copo de um copo grande enche muito mais do que meio copinho de café. [upbeat, encouraging voice] Com as mãos, mostre o tamanho da metade da barra do Dedé e, depois, o da metade da barra da Debinha. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · O tamanho de uma parte
+## Parte 2 · O resto vira o novo inteiro
 
 **Clipe:** `video-4-ideia-1`
 
-**Na tela:** No "Vou mostrar como uma informação do enunciado aparece na representação", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma fita de 30 cm é repartida em seis partes iguais. Quanto mede cada parte? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque qual é o todo antes e depois de cada ação.].
+**Na tela:** No "A Debinha e o Dedé estão fazendo um bolo, e ela tem quinze morangos.", cozinha; Debinha e Dedé de avental; uma travessa com 15 morangos em três fileiras de 5. Helena à esquerda. No "Primeiro, ela usa um terço dos morangos no bolo.", os 15 morangos se separam em três grupos iguais de 5; um grupo vai para a forma do bolo. No "Depois, ela usa metade do que sobrou para fazer suco.", os 10 morangos que ficaram na travessa ganham contorno. No "Dos quinze do começo ou dos que sobraram?", pausa de 3 s: nada se mexe; o contorno dos 10 continua. No "Dos que sobraram.", os 10 se separam em dois grupos de 5; um grupo vai para o liquidificador e 5 ficam na travessa. No "A Debinha registrou desenhando uma barra e pintando cada parte.", lado a lado: a barra de 15 quadradinhos da Debinha, com 5 pintados de vermelho e 5 de laranja, e a folha do Dedé com as três linhas de conta. No "Os dois registros funcionam, porque os dois marcam qual é o inteiro em cada passo.", volta à cozinha: Debinha mostra a barra pintada e Dedé, a folha; os dois sorriem. No "Agora é a sua vez, com uma barra.", fusão para o palco do jogo da aula 4; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Usar a metade”, “Terço do resto”, “Contar o que sobra”. No "A barra tem doze peças.", visual do jogo: a barra de 12 peças inteira, sem nenhum corte. No "Quantas peças sobram no fim?", pausa de 3 s: nenhum corte aparece.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Vou mostrar como uma informação do enunciado aparece na representação. Marque qual é o todo antes e depois de cada ação. Uma fita de 30 cm é repartida em seis partes iguais. Quanto mede cada parte? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 30 dividido por 6 é igual a 5 cm. Confira a unidade e ligue cada passo à situação. Compare outro caso: Uma fita de 24 cm foi dividida em 6 partes iguais. Quantos centímetros mede cada parte? Pause para tentar. Ao continuar, confira: As 6 partes juntas medem 24 cm. Cada parte mede 24 dividido por 6 é igual a 4 cm.
+[upbeat, welcoming voice] A Debinha e o Dedé estão fazendo um bolo, e ela tem quinze morangos. [engaging, energetic, conversational voice] Primeiro, ela usa um terço dos morangos no bolo. Depois, ela usa metade do que sobrou para fazer suco. [curious] Metade de quê? Dos quinze do começo ou dos que sobraram? [short pause] [pleased, lively voice] Dos que sobraram. Depois do bolo, o inteiro passou a ser dez morangos, e metade de dez são cinco. Então sobram cinco morangos na travessa. [engaging, energetic, conversational voice] A Debinha registrou desenhando uma barra e pintando cada parte. O Dedé registrou com contas: um terço de quinze, cinco; sobram dez; metade de dez, cinco. [pleased, lively voice] Os dois registros funcionam, porque os dois marcam qual é o inteiro em cada passo. O resto vira o novo inteiro. [upbeat, encouraging voice] Agora é a sua vez, com uma barra. O plano tem três passos: usar a metade, um terço do resto e contar o que sobra. [engaging, energetic, conversational voice] A barra tem doze peças. Primeiro, você usa a metade e, depois, um terço do que restou. [curious] Quantas peças sobram no fim? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Parte 3 · Inteiros diferentes
+## Faça você
 
-**Clipe:** `video-4-ideia-2`
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta; o momento 1 traz um registro parcial para completar, e o momento 2 tem uma etapa de apoio a menos. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
-**Na tela:** No "Observe uma condição de cada vez", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma fita de 36 cm é repartida em seis partes iguais. Quanto mede cada parte? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque qual é o todo antes e depois de cada ação.].
+1. **Como no vídeo:** A barra tem 12 peças. Use a metade: corte a barra em 2 partes iguais. Rever: “No vídeo: o resto vira o novo inteiro.”
+2. **Agora outro caso:** Agora são 24 peças. Use a metade, depois um terço do que restou. Rever: “No vídeo: a fração sempre fala de um inteiro: antes de calcular, pergunte de qual inteiro.”
 
-**Fala para ElevenLabs:**
+**Verificação da apostila:** Uma coleção tem 24 peças. Usa-se metade dela e depois um terço do que restou. Quantas peças sobram? Referência para quem acompanha: Após usar metade, restam 12. Um terço dessas é 4; sobram 8.
 
-```text
-[engaging, energetic, conversational voice] Observe uma condição de cada vez. Depois vamos usá-las juntas. Marque qual é o todo antes e depois de cada ação. Uma fita de 36 cm é repartida em seis partes iguais. Quanto mede cada parte? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 36 dividido por 6 é igual a 6 cm. Mostre onde as duas condições foram respeitadas. Compare outro caso: Metade de 40 bolinhas e um quarto de 80 bolinhas têm a mesma quantidade. Quantas bolinhas há em cada grupo? Pause para tentar. Ao continuar, confira: 40 dividido por 2 é igual a 20 e 80 dividido por 4 é igual a 20. Os inteiros diferem, mas os grupos têm o mesmo tamanho.
-```
+**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
 
-## Parte 4 · Quatro jeitos de mostrar uma ideia
-
-**Clipe:** `video-4-ideia-3`
-
-**Na tela:** No "Complete um registro parcial antes de conferir a resolução", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma coleção tem 12 peças. Usa-se metade dela e depois um terço do que restou. Quantas peças sobram? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque qual é o todo antes e depois de cada ação.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Complete um registro parcial antes de conferir a resolução. Marque qual é o todo antes e depois de cada ação. Uma coleção tem 12 peças. Usa-se metade dela e depois um terço do que restou. Quantas peças sobram? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Após usar metade, restam 6. Um terço dessas é 2; sobram 4. Compare o passo completado e explique a relação usada. Compare outro caso: Qual fração representa metade de uma barra dividida em oito partes iguais? Pause para tentar. Ao continuar, confira: Metade das oito partes corresponde a quatro partes: 4 dividido por 8 é igual a 1 dividido por 2.
-```
-
-## Parte 5 · Frações em relações
-
-**Clipe:** `video-4-ideia-4`
-
-**Na tela:** No "Neste caso, escolha uma representação", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma coleção tem 18 peças. Usa-se metade dela e depois um terço do que restou. Quantas peças sobram? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque qual é o todo antes e depois de cada ação.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Neste caso, escolha uma representação. Faça uma previsão antes da conta. Marque qual é o todo antes e depois de cada ação. Uma coleção tem 18 peças. Usa-se metade dela e depois um terço do que restou. Quantas peças sobram? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Após usar metade, restam 9. Um terço dessas é 3; sobram 6. Confira o resultado por outra leitura do modelo ou pela operação inversa. Compare outro caso: Uma oficina separou 3 dividido por 8 de 24 peças para a primeira montagem. Quantas peças foram separadas? Pause para tentar. Ao continuar, confira: 24 dividido por 8 é igual a 3; multiplicando por 3, obtemos 9.
-```
-
-## Parte 6 · Frações em várias etapas
-
-**Clipe:** `video-4-ideia-5`
-
-**Na tela:** No "Resolva com uma etapa a menos de apoio", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma coleção tem 24 peças. Usa-se metade dela e depois um terço do que restou. Quantas peças sobram? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque qual é o todo antes e depois de cada ação.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Resolva com uma etapa a menos de apoio. As convenções podem continuar visíveis. Marque qual é o todo antes e depois de cada ação. Uma coleção tem 24 peças. Usa-se metade dela e depois um terço do que restou. Quantas peças sobram? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Após usar metade, restam 12. Um terço dessas é 4; sobram 8. Diga o que você precisou retomar e mostre como usaria a ideia em outro caso. Compare outro caso: Uma oficina separou 4 dividido por 7 de 35 peças para a primeira montagem. Quantas peças foram separadas? Pause para tentar. Ao continuar, confira: 35 dividido por 7 é igual a 5; multiplicando por 4, obtemos 20.
-```
-
-## Parte 7 · Uma escolha sua
+## Parte 3 · Olho no engano: o terço era do resto
 
 **Clipe:** `video-4-conferir`
 
-**Na tela:** No "Somar denominadores ou manter a base inicial quando o problema passa a falar do restante", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "O Dedé ganhou trinta figurinhas novas e colou metade no álbum.", quarto do Dedé; ele à escrivaninha com o álbum aberto e um monte de figurinhas; Debinha em pé ao lado. Helena à esquerda. No "Depois, ele quis dar um terço do que sobrou para a Debinha.", um balão de pensamento sobre o Dedé com 30 e uma seta para 10; dez figurinhas se separam do monte. No "O Dedé separou a quantidade certa?", pausa de 3 s: nada se mexe. No "Não separou.", as 15 figurinhas que sobraram ganham contorno; as 15 coladas ficam cinza no álbum. No "Quinze em três grupos iguais dá cinco em cada.", as 15 se separam em três grupos de 5; um grupo desliza para o lado da Debinha. No "Por isso, a cada passo, pergunte de novo: qual é o inteiro agora?", o balão do Dedé some; ele faz cara de descoberta e a Debinha sorri. No "Explique em voz alta, como se fosse para o Dedé, por que o terço não era de trinta.", pausa de 3 s: a cena parada nos três grupos de cinco.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Somar denominadores ou manter a base inicial quando o problema passa a falar do restante. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] O Dedé ganhou trinta figurinhas novas e colou metade no álbum. [thoughtful] Depois, ele quis dar um terço do que sobrou para a Debinha. Ele pensou: um terço de trinta é dez, e separou dez figurinhas. [curious] O Dedé separou a quantidade certa? [short pause] [reassuring, encouraging voice] Não separou. Depois de colar metade, sobraram quinze figurinhas, e o terço é desses quinze, não dos trinta do começo. [confident, clear, unhurried voice] Quinze em três grupos iguais dá cinco em cada. Então ele dá cinco para a Debinha e fica com dez. [engaging, energetic, conversational voice] Por isso, a cada passo, pergunte de novo: qual é o inteiro agora? [upbeat, encouraging voice] Explique em voz alta, como se fosse para o Dedé, por que o terço não era de trinta. [short pause] Quando terminar, clique em Concluir aula.
 ```
-
-## Verificação formativa
-
-Uma coleção tem 24 peças. Usa-se metade dela e depois um terço do que restou. Quantas peças sobram?
-
-**Referência para quem acompanha:** Após usar metade, restam 12. Um terço dessas é 4; sobram 8.
-
-## Experiência ou aplicação breve
-
-Barras fracionárias e reta numérica: prever equivalência, repartir, recompor e testar com outro inteiro.
-
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

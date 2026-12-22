@@ -1,0 +1,1400 @@
+{
+  "versao": 1,
+  "curso": "apoiar-a-preparacao-matematica",
+  "papel": "pais",
+  "area": "kids",
+  "faixa": "realizador",
+  "clipes": [
+    {
+      "clipe": "video-1-ideia",
+      "aula": 1,
+      "titulo": "Preparar sem transformar a casa em uma prova",
+      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-01-preparar-sem-transformar-a-casa-em-uma-prova.roteiro.md",
+      "hashFala": "e1e87ed035b0be1f9548aa001222e5f1f8a852a7023c44eabaef8f007962e4e4",
+      "locutor": "helena",
+      "elenco": [
+        "helena"
+      ],
+      "cenario": "mesa-de-estudo",
+      "direcao": "Contrapor uma medalha ao registro das estratégias tentadas.",
+      "planos": [
+        {
+          "ancora": "A meta é ampliar repertório, autonomia e capacidade de lidar",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Comece pelo que a pessoa já consegue mostrar, e ensine",
+          "plano": "detalhe",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Separe esses dois mapas.",
+          "plano": "comparacao",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Combine um objetivo concreto, como organizar os casos de um",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "A meta é ampliar repertório, autonomia e capacidade de lidar",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Comece pelo que a pessoa já consegue mostrar, e ensine",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Comece pelo que a pessoa já consegue mostrar, e ensine",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Contrapor uma medalha ao registro das estratégias tentadas."
+        },
+        {
+          "ancora": "Separe esses dois mapas.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Combine um objetivo concreto, como organizar os casos de um",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "video-1-caso",
+      "aula": 1,
+      "titulo": "Uma situação para analisar",
+      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-01-preparar-sem-transformar-a-casa-em-uma-prova.roteiro.md",
+      "hashFala": "1a30954a8ee3949ef79f77b40f99b1b6528bf827c48943411b0b49e100532097",
+      "locutor": "helena",
+      "elenco": [
+        "helena"
+      ],
+      "cenario": "mesa-de-estudo",
+      "direcao": "Mostrar o mesmo enunciado ouvido e lido. Preservar o raciocínio da criança.",
+      "planos": [
+        {
+          "ancora": "Seu filho resolve um problema quando você lê,",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "mas erra quando precisa ler sozinho.",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Seu filho resolve um problema quando você lê,",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "mas erra quando precisa ler sozinho.",
+          "alvo": "helena",
+          "pose": "escuta"
+        },
+        {
+          "ancora": "mas erra quando precisa ler sozinho.",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Mostrar o mesmo enunciado ouvido e lido. Preservar o raciocínio da criança."
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "video-1-aplicar",
+      "aula": 1,
+      "titulo": "Leve a ideia para sua prática",
+      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-01-preparar-sem-transformar-a-casa-em-uma-prova.roteiro.md",
+      "hashFala": "68d4e5f22ed19713dc7fbdd037e7b99bf74eef5d62f23f237edfa1ba12bd3cbb",
+      "locutor": "helena",
+      "elenco": [
+        "helena"
+      ],
+      "cenario": "mesa-de-estudo",
+      "direcao": "Separar leitura, compreensão e cálculo em três campos.",
+      "planos": [
+        {
+          "ancora": "Escolha um problema, leia sem enfatizar pistas e registre separadamente",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Confira sua proposta por este critério: Distingue apoio de leitura",
+          "plano": "detalhe",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Quando terminar, clique em Concluir aula.",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Escolha um problema, leia sem enfatizar pistas e registre separadamente",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Confira sua proposta por este critério: Distingue apoio de leitura",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Confira sua proposta por este critério: Distingue apoio de leitura",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Separar leitura, compreensão e cálculo em três campos."
+        },
+        {
+          "ancora": "Quando terminar, clique em Concluir aula.",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "video-2-ideia",
+      "aula": 2,
+      "titulo": "Perguntas que ajudam sem entregar a resposta",
+      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-02-perguntas-que-ajudam-sem-entregar-a-resposta.roteiro.md",
+      "hashFala": "4ae2f779ce11ae67bef38971d141924acfca7da14f28b7130747950b28f90fa5",
+      "locutor": "helena",
+      "elenco": [
+        "helena"
+      ],
+      "cenario": "mesa-de-estudo",
+      "direcao": "Mostrar a pergunta do adulto e esperar uma decisão.",
+      "planos": [
+        {
+          "ancora": "Uma boa intervenção devolve uma decisão ao estudante.",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Dê tempo para pensar; preencher cada silêncio com uma pista",
+          "plano": "detalhe",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Evite perguntar de um jeito que já sinaliza a alternativa",
+          "plano": "comparacao",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "A ajuda foi útil se, depois dela, a pessoa consegue",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Uma boa intervenção devolve uma decisão ao estudante.",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Dê tempo para pensar; preencher cada silêncio com uma pista",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Dê tempo para pensar; preencher cada silêncio com uma pista",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Mostrar a pergunta do adulto e esperar uma decisão."
+        },
+        {
+          "ancora": "Evite perguntar de um jeito que já sinaliza a alternativa",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "A ajuda foi útil se, depois dela, a pessoa consegue",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "video-2-caso",
+      "aula": 2,
+      "titulo": "Uma situação para analisar",
+      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-02-perguntas-que-ajudam-sem-entregar-a-resposta.roteiro.md",
+      "hashFala": "83bd134488c8f93c0a016634bc1baeba4c2764fa0ac93da6ac4b7ad067702f94",
+      "locutor": "helena",
+      "elenco": [
+        "helena"
+      ],
+      "cenario": "mesa-de-estudo",
+      "direcao": "Percorrer a borda e depois preencher a superfície da mesma figura.",
+      "planos": [
+        {
+          "ancora": "Ao confundir área e perímetro,",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "pergunte se a pergunta quer a borda ou a superfície",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Ao confundir área e perímetro,",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "pergunte se a pergunta quer a borda ou a superfície",
+          "alvo": "helena",
+          "pose": "escuta"
+        },
+        {
+          "ancora": "pergunte se a pergunta quer a borda ou a superfície",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Percorrer a borda e depois preencher a superfície da mesma figura."
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "video-2-aplicar",
+      "aula": 2,
+      "titulo": "Leve a ideia para sua prática",
+      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-02-perguntas-que-ajudam-sem-entregar-a-resposta.roteiro.md",
+      "hashFala": "3e951330464663e7101884d0eb6c24f387432c8ea146c4f3d4f8790558a4d084",
+      "locutor": "helena",
+      "elenco": [
+        "helena"
+      ],
+      "cenario": "mesa-de-estudo",
+      "direcao": "Distribuir as perguntas em tarefa, desenho e conferência.",
+      "planos": [
+        {
+          "ancora": "Escreva três perguntas: uma sobre a tarefa, uma sobre representação",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Confira sua proposta por este critério: As perguntas preservam a",
+          "plano": "detalhe",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Quando terminar, clique em Concluir aula.",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Escreva três perguntas: uma sobre a tarefa, uma sobre representação",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Confira sua proposta por este critério: As perguntas preservam a",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Confira sua proposta por este critério: As perguntas preservam a",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Distribuir as perguntas em tarefa, desenho e conferência."
+        },
+        {
+          "ancora": "Quando terminar, clique em Concluir aula.",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "video-3-ideia",
+      "aula": 3,
+      "titulo": "Usar a tecnologia para enxergar e depois dispensar o apoio",
+      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-03-usar-a-tecnologia-para-enxergar-e-depois-dispensar-o-apoio.roteiro.md",
+      "hashFala": "88d07e41e12b1a844904ddd46e4d127b01a735632dc9dfba601c47e993a443ad",
+      "locutor": "helena",
+      "elenco": [
+        "helena"
+      ],
+      "cenario": "mesa-de-estudo",
+      "direcao": "Manter a previsão ao lado da torre em rotação.",
+      "planos": [
+        {
+          "ancora": "Uma ferramenta tem valor quando torna uma relação visível e",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Peça a previsão antes de acionar a ferramenta.",
+          "plano": "detalhe",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Termine com outro problema, em desenho estático ou no papel,",
+          "plano": "comparacao",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Apoios de toque e teclado podem continuar disponíveis conforme a",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Uma ferramenta tem valor quando torna uma relação visível e",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Peça a previsão antes de acionar a ferramenta.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Peça a previsão antes de acionar a ferramenta.",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Manter a previsão ao lado da torre em rotação."
+        },
+        {
+          "ancora": "Termine com outro problema, em desenho estático ou no papel,",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Apoios de toque e teclado podem continuar disponíveis conforme a",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "video-3-caso",
+      "aula": 3,
+      "titulo": "Uma situação para analisar",
+      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-03-usar-a-tecnologia-para-enxergar-e-depois-dispensar-o-apoio.roteiro.md",
+      "hashFala": "53194461830a041f781c57dceec3e0e58828c2d329f229ec04d4ab6b7e937450",
+      "locutor": "helena",
+      "elenco": [
+        "helena"
+      ],
+      "cenario": "mesa-de-estudo",
+      "direcao": "Trocar por uma torre estática e retirar a indicação de camadas.",
+      "planos": [
+        {
+          "ancora": "Depois de girar uma torre,",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Mostre outra torre estática e peça que indique como organizaria",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Depois de girar uma torre,",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Mostre outra torre estática e peça que indique como organizaria",
+          "alvo": "helena",
+          "pose": "escuta"
+        },
+        {
+          "ancora": "Mostre outra torre estática e peça que indique como organizaria",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Trocar por uma torre estática e retirar a indicação de camadas."
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "video-3-aplicar",
+      "aula": 3,
+      "titulo": "Leve a ideia para sua prática",
+      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-03-usar-a-tecnologia-para-enxergar-e-depois-dispensar-o-apoio.roteiro.md",
+      "hashFala": "37322a828ec6230e379e7d35d8dc96769e96402df715d4af36db2f134ea84bc6",
+      "locutor": "helena",
+      "elenco": [
+        "helena"
+      ],
+      "cenario": "mesa-de-estudo",
+      "direcao": "Comparar tentativa com apoio e novo caso sem giro.",
+      "planos": [
+        {
+          "ancora": "Faça previsão, exploração, explicação e novo caso, registrando onde houve",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Confira sua proposta por este critério: O novo caso mobiliza",
+          "plano": "detalhe",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Quando terminar, clique em Concluir aula.",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Faça previsão, exploração, explicação e novo caso, registrando onde houve",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Confira sua proposta por este critério: O novo caso mobiliza",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Confira sua proposta por este critério: O novo caso mobiliza",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Comparar tentativa com apoio e novo caso sem giro."
+        },
+        {
+          "ancora": "Quando terminar, clique em Concluir aula.",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "video-4-ideia",
+      "aula": 4,
+      "titulo": "Erro como informação para o próximo ensino",
+      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-04-erro-como-informacao-para-o-proximo-ensino.roteiro.md",
+      "hashFala": "4b325edd4ba0a2d79c259b420ed4f84bb5ddc3fcca97a675ac1f004c9ff0a9fb",
+      "locutor": "helena",
+      "elenco": [
+        "helena"
+      ],
+      "cenario": "mesa-de-estudo",
+      "direcao": "Isolar o primeiro passo divergente, mantendo as tentativas.",
+      "planos": [
+        {
+          "ancora": "O mesmo resultado errado pode nascer de leitura, representação, cálculo,",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Um exemplo: somar denominadores pode indicar que ela ainda não",
+          "plano": "detalhe",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Repetir imediatamente o mesmo item pode medir memória da resposta.",
+          "plano": "comparacao",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Evite transformar a correção em uma explicação longa de vários",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "O mesmo resultado errado pode nascer de leitura, representação, cálculo,",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Um exemplo: somar denominadores pode indicar que ela ainda não",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Um exemplo: somar denominadores pode indicar que ela ainda não",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Isolar o primeiro passo divergente, mantendo as tentativas."
+        },
+        {
+          "ancora": "Repetir imediatamente o mesmo item pode medir memória da resposta.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Evite transformar a correção em uma explicação longa de vários",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "video-4-caso",
+      "aula": 4,
+      "titulo": "Uma situação para analisar",
+      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-04-erro-como-informacao-para-o-proximo-ensino.roteiro.md",
+      "hashFala": "bc955183c298e64e4b7a4cbebc2eb4f5d4e4edb378739f3b58a87bbaed18282a",
+      "locutor": "helena",
+      "elenco": [
+        "helena"
+      ],
+      "cenario": "mesa-de-estudo",
+      "direcao": "Partir barras de mesmo comprimento em sextos e recompor as duas parcelas.",
+      "planos": [
+        {
+          "ancora": "O aluno marca 1 dividido por 2 mais 1 dividido",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Construa sextos,",
+          "plano": "detalhe",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "com outra barra.",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "O aluno marca 1 dividido por 2 mais 1 dividido",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Construa sextos,",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Construa sextos,",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Partir barras de mesmo comprimento em sextos e recompor as duas parcelas."
+        },
+        {
+          "ancora": "com outra barra.",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "video-4-aplicar",
+      "aula": 4,
+      "titulo": "Leve a ideia para sua prática",
+      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-04-erro-como-informacao-para-o-proximo-ensino.roteiro.md",
+      "hashFala": "16dd344863175f82dade126b7918cdc185f85a68ceac1c138dd458290820df22",
+      "locutor": "helena",
+      "elenco": [
+        "helena"
+      ],
+      "cenario": "mesa-de-estudo",
+      "direcao": "Vincular o erro observado ao desenho escolhido para retomar.",
+      "planos": [
+        {
+          "ancora": "Escolha um erro e planeje uma retomada com mudança de",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Confira sua proposta por este critério: Relaciona a intervenção ao",
+          "plano": "detalhe",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Quando terminar, clique em Concluir aula.",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Escolha um erro e planeje uma retomada com mudança de",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Confira sua proposta por este critério: Relaciona a intervenção ao",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Confira sua proposta por este critério: Relaciona a intervenção ao",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Vincular o erro observado ao desenho escolhido para retomar."
+        },
+        {
+          "ancora": "Quando terminar, clique em Concluir aula.",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "video-5-ideia",
+      "aula": 5,
+      "titulo": "Organizar uma rotina que pode ser retomada",
+      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-05-organizar-uma-rotina-que-pode-ser-retomada.roteiro.md",
+      "hashFala": "4f7fb4c019dbc464ad8341e98007d9eca5bec3f18234c03741bde8c53fdbc5c0",
+      "locutor": "helena",
+      "elenco": [
+        "helena"
+      ],
+      "cenario": "mesa-de-estudo",
+      "direcao": "Abrir a trilha de estudo e mostrar o retorno a uma ideia anterior.",
+      "planos": [
+        {
+          "ancora": "A trilha oferece curso, prática básica, intermediária, avançada e simulado.",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Distribua encontros possíveis para a família e combine uma tarefa",
+          "plano": "detalhe",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "O tempo sugerido é uma decisão de planejamento, não uma",
+          "plano": "comparacao",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Concluir atividades não deve ser confundido com resolver de forma",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "A trilha oferece curso, prática básica, intermediária, avançada e simulado.",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Distribua encontros possíveis para a família e combine uma tarefa",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Distribua encontros possíveis para a família e combine uma tarefa",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Abrir a trilha de estudo e mostrar o retorno a uma ideia anterior."
+        },
+        {
+          "ancora": "O tempo sugerido é uma decisão de planejamento, não uma",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Concluir atividades não deve ser confundido com resolver de forma",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "video-5-caso",
+      "aula": 5,
+      "titulo": "Uma situação para analisar",
+      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-05-organizar-uma-rotina-que-pode-ser-retomada.roteiro.md",
+      "hashFala": "761001dfd2133dbde612f72e5e6ba85993d5b6f5609775fa668a47b1c45420f8",
+      "locutor": "helena",
+      "elenco": [
+        "helena"
+      ],
+      "cenario": "mesa-de-estudo",
+      "direcao": "Reencontrar a mesma relação em duas representações afastadas no calendário.",
+      "planos": [
+        {
+          "ancora": "Em vez de resolver vinte questões seguidas de um modelo,",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "o estudante faz poucas,",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Em vez de resolver vinte questões seguidas de um modelo,",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "o estudante faz poucas,",
+          "alvo": "helena",
+          "pose": "escuta"
+        },
+        {
+          "ancora": "o estudante faz poucas,",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Reencontrar a mesma relação em duas representações afastadas no calendário."
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "video-5-aplicar",
+      "aula": 5,
+      "titulo": "Leve a ideia para sua prática",
+      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-05-organizar-uma-rotina-que-pode-ser-retomada.roteiro.md",
+      "hashFala": "1e3eaf3c7f485e413b5f28abf73c2731e7aa34bbf8cc7ef1a62668085a92abfb",
+      "locutor": "helena",
+      "elenco": [
+        "helena"
+      ],
+      "cenario": "mesa-de-estudo",
+      "direcao": "Reservar uma janela de retomada e um dia livre.",
+      "planos": [
+        {
+          "ancora": "Monte uma semana com teoria, prática variada, retomada e um",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Confira sua proposta por este critério: O plano é viável",
+          "plano": "detalhe",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Quando terminar, clique em Concluir aula.",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Monte uma semana com teoria, prática variada, retomada e um",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Confira sua proposta por este critério: O plano é viável",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Confira sua proposta por este critério: O plano é viável",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Reservar uma janela de retomada e um dia livre."
+        },
+        {
+          "ancora": "Quando terminar, clique em Concluir aula.",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "video-6-ideia",
+      "aula": 6,
+      "titulo": "Acompanhar frustração, comparação e pedido de ajuda",
+      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-06-acompanhar-frustracao-comparacao-e-pedido-de-ajuda.roteiro.md",
+      "hashFala": "0df7cf8c8d2a2e3af4d2fd915ebbfddee6f39f9a80d55ebb2c180674b9f08e3a",
+      "locutor": "helena",
+      "elenco": [
+        "helena"
+      ],
+      "cenario": "mesa-de-estudo",
+      "direcao": "Trocar julgamento por descrição do caso contado duas vezes.",
+      "planos": [
+        {
+          "ancora": "Uma dificuldade matemática não define valor pessoal.",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Permita pedir pausa, ajuda ou outra forma de responder.",
+          "plano": "detalhe",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Depois da pausa, retome por um caso acessível e volte",
+          "plano": "comparacao",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "O relato do estudante também ajuda a ajustar a atividade.",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Uma dificuldade matemática não define valor pessoal.",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Permita pedir pausa, ajuda ou outra forma de responder.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Permita pedir pausa, ajuda ou outra forma de responder.",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Trocar julgamento por descrição do caso contado duas vezes."
+        },
+        {
+          "ancora": "Depois da pausa, retome por um caso acessível e volte",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "O relato do estudante também ajuda a ajustar a atividade.",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "video-6-caso",
+      "aula": 6,
+      "titulo": "Uma situação para analisar",
+      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-06-acompanhar-frustracao-comparacao-e-pedido-de-ajuda.roteiro.md",
+      "hashFala": "a45ec456d7c20111be78a535b1e31d358f95958c3a402f9f48b5e7a60f112052",
+      "locutor": "helena",
+      "elenco": [
+        "helena",
+        "dede-inventor"
+      ],
+      "cenario": "mesa-de-estudo",
+      "direcao": "Dedé deixa uma marca na pista descoberta antes de parar.",
+      "planos": [
+        {
+          "ancora": "Depois de uma tentativa longa,",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Registrem a pista descoberta e combinem voltar a partir dela,",
+          "plano": "detalhe",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "sem reiniciar toda a tarefa.",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Depois de uma tentativa longa,",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Registrem a pista descoberta e combinem voltar a partir dela,",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Registrem a pista descoberta e combinem voltar a partir dela,",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Dedé deixa uma marca na pista descoberta antes de parar."
+        },
+        {
+          "ancora": "sem reiniciar toda a tarefa.",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "video-6-aplicar",
+      "aula": 6,
+      "titulo": "Leve a ideia para sua prática",
+      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-06-acompanhar-frustracao-comparacao-e-pedido-de-ajuda.roteiro.md",
+      "hashFala": "b8619b07592686a83a4a816ea3d1002baeaae0e05a4d0f64eb0df472fb1f3202",
+      "locutor": "helena",
+      "elenco": [
+        "helena"
+      ],
+      "cenario": "mesa-de-estudo",
+      "direcao": "Revelar uma descrição de ação por vez, com espaço para a próxima tentativa.",
+      "planos": [
+        {
+          "ancora": "Troque três frases de julgamento por descrições de ação e",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Confira sua proposta por este critério: A linguagem respeita o",
+          "plano": "detalhe",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Quando terminar, clique em Concluir aula.",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Troque três frases de julgamento por descrições de ação e",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Confira sua proposta por este critério: A linguagem respeita o",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Confira sua proposta por este critério: A linguagem respeita o",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Revelar uma descrição de ação por vez, com espaço para a próxima tentativa."
+        },
+        {
+          "ancora": "Quando terminar, clique em Concluir aula.",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "video-7-ideia",
+      "aula": 7,
+      "titulo": "Preparar uma tentativa de prova",
+      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-07-preparar-uma-tentativa-de-prova.roteiro.md",
+      "hashFala": "9e8a96214949fa6e3433de7f2b1623d3925bdd5acd4e83d58182406b9406c094",
+      "locutor": "helena",
+      "elenco": [
+        "helena"
+      ],
+      "cenario": "mesa-de-estudo",
+      "direcao": "Isolar nível e formato no regulamento da edição correspondente.",
+      "planos": [
+        {
+          "ancora": "Confira o regulamento da edição, a matrícula e o nível.",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Ensine essas diferenças com calma e com o material atual.",
+          "plano": "detalhe",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Treine deixar uma questão e voltar, estimar se uma alternativa",
+          "plano": "comparacao",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Condições de acessibilidade e atendimento precisam ser conferidas pela escola",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Confira o regulamento da edição, a matrícula e o nível.",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Ensine essas diferenças com calma e com o material atual.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Ensine essas diferenças com calma e com o material atual.",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Isolar nível e formato no regulamento da edição correspondente."
+        },
+        {
+          "ancora": "Treine deixar uma questão e voltar, estimar se uma alternativa",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Condições de acessibilidade e atendimento precisam ser conferidas pela escola",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "video-7-caso",
+      "aula": 7,
+      "titulo": "Uma situação para analisar",
+      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-07-preparar-uma-tentativa-de-prova.roteiro.md",
+      "hashFala": "2e072f8a543dff1dcf3c2d3125215dd5132a5fcfcf69b8e65ab32c3c39416e5e",
+      "locutor": "helena",
+      "elenco": [
+        "helena"
+      ],
+      "cenario": "mesa-de-estudo",
+      "direcao": "Separar análise da estratégia e gestão do tempo em duas tentativas.",
+      "planos": [
+        {
+          "ancora": "Um simulado primeiro sem tempo mostra dificuldades de estratégia;",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "uma tentativa posterior,",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Um simulado primeiro sem tempo mostra dificuldades de estratégia;",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "uma tentativa posterior,",
+          "alvo": "helena",
+          "pose": "escuta"
+        },
+        {
+          "ancora": "uma tentativa posterior,",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Separar análise da estratégia e gestão do tempo em duas tentativas."
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "video-7-aplicar",
+      "aula": 7,
+      "titulo": "Leve a ideia para sua prática",
+      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-07-preparar-uma-tentativa-de-prova.roteiro.md",
+      "hashFala": "042b5d1978fa596eaf637987402955c9804286dcabc5d12f8be4d3f6946ec7b1",
+      "locutor": "helena",
+      "elenco": [
+        "helena"
+      ],
+      "cenario": "mesa-de-estudo",
+      "direcao": "Manter materiais e apoios previstos junto ao nível conferido.",
+      "planos": [
+        {
+          "ancora": "Prepare uma lista com nível, formato, materiais, regras e apoios",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Confira sua proposta por este critério: Diferencia prática apoiada de",
+          "plano": "detalhe",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Quando terminar, clique em Concluir aula.",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Prepare uma lista com nível, formato, materiais, regras e apoios",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Confira sua proposta por este critério: Diferencia prática apoiada de",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Confira sua proposta por este critério: Diferencia prática apoiada de",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Manter materiais e apoios previstos junto ao nível conferido."
+        },
+        {
+          "ancora": "Quando terminar, clique em Concluir aula.",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "video-8-ideia",
+      "aula": 8,
+      "titulo": "Ler o resultado e escolher a próxima etapa",
+      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-08-ler-o-resultado-e-escolher-a-proxima-etapa.roteiro.md",
+      "hashFala": "672f58ef41f5191941c549f73c67a31327090df8c5467b75a1ae100dbdd85dae",
+      "locutor": "helena",
+      "elenco": [
+        "helena"
+      ],
+      "cenario": "mesa-de-estudo",
+      "direcao": "Desagrupar o total por tipo de problema.",
+      "planos": [
+        {
+          "ancora": "Depois do simulado, olhe para cada tipo de problema.",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Separe acerto independente, acerto com pista, erro e questão não",
+          "plano": "detalhe",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Inclua uma conferência posterior.",
+          "plano": "comparacao",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Combine o próximo passo com o estudante e preserve também",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Depois do simulado, olhe para cada tipo de problema.",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Separe acerto independente, acerto com pista, erro e questão não",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Separe acerto independente, acerto com pista, erro e questão não",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Desagrupar o total por tipo de problema."
+        },
+        {
+          "ancora": "Inclua uma conferência posterior.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Combine o próximo passo com o estudante e preserve também",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "video-8-caso",
+      "aula": 8,
+      "titulo": "Uma situação para analisar",
+      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-08-ler-o-resultado-e-escolher-a-proxima-etapa.roteiro.md",
+      "hashFala": "8e3160f9e1db9ddfa0db96fb99ab3ffc6851882e4cfb05f7de13496c5fafcdf4",
+      "locutor": "helena",
+      "elenco": [
+        "helena"
+      ],
+      "cenario": "mesa-de-estudo",
+      "direcao": "Conservar o mesmo total e contrastar geometria com leitura de condições.",
+      "planos": [
+        {
+          "ancora": "Dois alunos acertam o mesmo total.",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Eles precisam de próximos passos diferentes.",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Dois alunos acertam o mesmo total.",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Eles precisam de próximos passos diferentes.",
+          "alvo": "helena",
+          "pose": "escuta"
+        },
+        {
+          "ancora": "Eles precisam de próximos passos diferentes.",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Conservar o mesmo total e contrastar geometria com leitura de condições."
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "video-8-aplicar",
+      "aula": 8,
+      "titulo": "Leve a ideia para sua prática",
+      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-08-ler-o-resultado-e-escolher-a-proxima-etapa.roteiro.md",
+      "hashFala": "dd24a722498e44565f6ae26379c1cee383fc4b479632ec815239811e41ebe4cb",
+      "locutor": "helena",
+      "elenco": [
+        "helena"
+      ],
+      "cenario": "mesa-de-estudo",
+      "direcao": "Relacionar um tema observado a uma ação possível na semana.",
+      "planos": [
+        {
+          "ancora": "Analise um resultado por tema, apoio e tipo de erro",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Confira sua proposta por este critério: O próximo passo é",
+          "plano": "detalhe",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Quando terminar, clique em Concluir aula.",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Analise um resultado por tema, apoio e tipo de erro",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Confira sua proposta por este critério: O próximo passo é",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Confira sua proposta por este critério: O próximo passo é",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Relacionar um tema observado a uma ação possível na semana."
+        },
+        {
+          "ancora": "Quando terminar, clique em Concluir aula.",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    }
+  ]
+}

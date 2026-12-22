@@ -2,38 +2,38 @@
 
 Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
 
-## Parte 1. Poupar é uma ação; poupança é um produto
+## Parte 1. Poupar e poupança
 
-**Objetivo:** Distinguir o hábito de poupar da aplicação poupança e compreender sua regra de remuneração.
+**Objetivo:** Distinguir o hábito de poupar da caderneta de poupança e ler num calendário quando o rendimento chega.
 
 **Clipe:** `olitef-explorador-fundamentos-a10-p01`
 
-**Na tela:** No "Poupar é guardar uma parte para depois", mostrar o cofrinho e depois o extrato de uma poupança. Marcar o dia cinco. No "O depósito foi feito no dia cinco", criar uma linha de retirada e outra de rendimento. Pausar no dia vinte e mostrar que ainda não houve crédito do ciclo. No "E se o depósito ficar até o aniversário? Nesse outro caminho, chega a data de crédito", voltar ao depósito original e só então avançar até o próximo dia cinco. Realçar a segunda linha e manter as referências disponíveis para consulta.
+**Na tela:** No "Poupar é guardar uma parte para usar depois", Debinha coloca uma ficha no cofrinho, em casa. No "Já a poupança, ou caderneta de poupança", um cartão do banco com o desenho de uma caderneta. No "Os nomes são parecidos", as palavras poupar e poupança lado a lado, com o cofrinho embaixo de uma e a caderneta embaixo da outra. No "Olha a regra da poupança no calendário", um calendário de dois meses com o dia cinco marcado nos dois. No "guardou dinheiro na poupança no dia cinco", fichas entram na caderneta no primeiro dia cinco. No "Esse dia se chama aniversário da poupança", um pequeno bolo desenhado aparece no dia cinco do mês seguinte. No "no dia vinte?", o destaque para no dia vinte; pausa de três segundos. No "leva só o que guardou", as fichas saem da caderneta no dia vinte, e o bolo continua lá na frente, sem ganho. No "Agora é a sua vez", o calendário fica inteiro à vista.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Poupar é guardar uma parte para depois. Dá para fazer isso com um cofrinho. A caderneta de poupança é uma aplicação com regras próprias. Vamos olhar o calendário de um depósito de brincadeira.
+[upbeat, welcoming voice] Poupar é guardar uma parte para usar depois, e isso dá para fazer até com um cofrinho em casa. Já a poupança, ou caderneta de poupança, é um jeito de guardar dinheiro no banco, com uma regra própria. Os nomes são parecidos, mas são coisas diferentes.
 
-[engaging, conversational voice] O depósito foi feito no dia cinco. O aniversário dele será no dia cinco do mês seguinte. Se a pessoa retirar tudo no dia vinte deste mês, consegue pegar o dinheiro. Mas o depósito ainda não completou o ciclo para receber o rendimento.
+[engaging, energetic, conversational voice] Olha a regra da poupança no calendário. Um adulto da família de Dedé guardou dinheiro na poupança no dia cinco. O rendimento, aquele ganho a mais, só chega no dia cinco do mês seguinte. Esse dia se chama aniversário da poupança.
 
-[engaging, conversational voice] E se o depósito ficar até o aniversário? Nesse outro caminho, chega a data de crédito. A regra de rendimento leva em conta a Selic e a Taxa Referencial. O calendário nos ajuda a separar duas perguntas. Quando posso retirar? Quando recebo o rendimento?
+[thoughtful] E se a família precisar tirar o dinheiro antes, no dia vinte? Pode tirar, sim. Mas, como o aniversário ainda não chegou, leva só o que guardou, sem o rendimento daquele mês. Então são duas perguntas diferentes: quando dá para tirar e quando o rendimento chega. Agora é a sua vez de olhar o calendário.
 ```
 
-## Parte 2. Os títulos do Tesouro e seus objetivos
+## Parte 2. Emprestar ao Tesouro
 
-**Objetivo:** Reconhecer o empréstimo ao governo e a existência de objetivos e prazos diferentes.
+**Objetivo:** Seguir a seta de um título público até quem recebe o empréstimo e reconhecer que os títulos têm prazos e objetivos diferentes.
 
 **Clipe:** `olitef-explorador-fundamentos-a10-p02`
 
-**Na tela:** No "Imagine um título do Tesouro Nacional", levar uma seta da pessoa ao governo. Mostrar a volta como compromisso futuro, com data. No "Os títulos têm regras diferentes", reutilizar os símbolos de ponteiro e cadeado. Escrever Tesouro IPCA+ e deixar Tesouro Reserva na legenda com suas condições próprias de acesso. No "Dois planos preveem pagamentos mensais a partir de uma data futura", alinhar as datas de início de Educa+ e RendA+. Mostrar uma faixa de cinco anos e quatro faixas de cinco, sem recomendar produto.
+**Na tela:** No "Sabe a escola pública, o posto de saúde e a pracinha da Vila?", os três desenhos aparecem um por vez numa rua da Vila. No "Quem cuida deles é o governo", um prédio com escadaria e colunas, sem bandeira, brasão ou texto, liga-se aos três por linhas finas. No "Um jeito de emprestar para o governo é comprar um título do Tesouro Nacional", um cartão de título aparece na mão de um adulto da família de Debinha. No "Olha a seta", uma seta sai da família carregando fichas e chega ao prédio, desenhada por contorno progressivo. No "No combinado tem uma data", um calendário com uma data marcada e uma seta de volta tracejada, com uma ficha a mais. No "Tem títulos com objetivos diferentes", duas linhas do tempo, uma curta com um capelo de formatura e outra comprida. No "durante cinco anos", a linha curta ganha cinco marcas. No "quem recebeu o empréstimo e combinou devolver?", volta ao plano da seta; pausa final de quatro segundos, sem contorno em ninguém.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Imagine um título do Tesouro Nacional. Quem compra esse título empresta dinheiro ao governo federal. Ele combina como e quando vai pagar. Quem recebeu o empréstimo nessa história?
+[curious] Sabe a escola pública, o posto de saúde e a pracinha da Vila? Quem cuida deles é o governo. E, às vezes, o governo precisa de dinheiro emprestado para fazer essas coisas.
 
-[engaging, conversational voice] Os títulos têm regras diferentes. O Tesouro Selic acompanha a Selic. O Prefixado tem uma taxa definida. O IPCA mais combina a inflação medida pelo IPCA com uma taxa. Você pode consultar esses nomes no quadro.
+[engaging, energetic, conversational voice] Um jeito de emprestar para o governo é comprar um título do Tesouro Nacional. Olha a seta: o dinheiro sai da família e vai até o prédio do Tesouro. No combinado tem uma data, e nessa data o dinheiro volta com juros.
 
-[engaging, conversational voice] Dois planos preveem pagamentos mensais a partir de uma data futura. O Educa mais organiza cinco anos de renda para estudos. O Renda mais organiza vinte anos de renda complementar. Qual linha do tempo é mais comprida?
+[thoughtful] Tem títulos com objetivos diferentes. Um deles, o Educa Mais, ajuda a família a juntar dinheiro hoje para pagar os estudos lá na frente, durante cinco anos. Outros pagam por mais tempo. Agora siga a seta de novo: nessa história, quem recebeu o empréstimo e combinou devolver?
 ```

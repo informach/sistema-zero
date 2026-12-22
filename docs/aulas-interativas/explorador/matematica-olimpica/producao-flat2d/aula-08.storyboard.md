@@ -1,0 +1,59 @@
+# Aula 8 · Ler dados antes de calcular
+
+Ler o nome de cada barra antes de contar, juntar as barras e mudar só a barra que mudou. · Faça você: Toque em cada barra para juntar no total. Depois, outro caso: Chegaram 2 bananas. Qual barra vai mudar? Toque nela. · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+
+Fala completa e Na tela: [roteiro da aula](../aulas/08-tabelas.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
+
+## Clipe video-8-ideia · O nome diz o que a barra conta
+
+Duração estimada: 44 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `sala-mesa` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
+
+| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | “A Debinha fez uma pesquisa na família: qual é o seu bicho favorito?” | conjunto | Debinha à mesa com uma folha grande e lápis de cor. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `sentado` | mesa | situar |
+| 2 | “Ela desenhou um gráfico.” | detalhe | Gráfico de colunas: cachorro com 4 quadradinhos, gato com 2, peixe com 1; o desenho e o nome de cada bicho embaixo da barra. | só a voz da Helena | gráfico | apresentar o gráfico |
+| 3 | “Quantas pessoas responderam à pesquisa?” | detalhe | Nada se mexe. **pausa de 3 s** | Debinha `pensar` | tudo | prever |
+| 4 | “Primeiro eu leio o nome de cada barra, para saber o que ela conta.” | detalhe | O nome de cada barra ganha contorno, um de cada vez. | só a voz da Helena | barras | ler antes de contar |
+| 5 | “Então junto as três: quatro, mais dois, seis, mais um, sete.” | detalhe | Cada barra acende quando é contada; o 7 aparece grande. | só a voz da Helena | barras já contadas | contar junto |
+| 6 | “Sete pessoas responderam.” | conjunto | O 7 ao lado do gráfico; Debinha comemora. | Helena `apresentar` (satisfeita); Debinha `comemorar` | gráfico | mostrar o resultado |
+| 7 | “Aponte para a barra mais alta e diga o que ela conta.” | detalhe | O gráfico parado; a barra do cachorro pulsa de leve. **pausa de 3 s** | Helena `escuta` (atencao) | tudo | passar a vez |
+
+**Último quadro:** o gráfico das três barras, com a barra mais alta pulsando enquanto quem assiste aponta para ela.
+
+**Acervo usado:** `helena`, `debinha-crianca`, cenário `sala-mesa`, objetos `grafico-de-colunas`, `quadradinho-de-grafico`, `icone-cachorro`, `icone-gato`, `icone-peixe`, `numeral-grande`. O que falta desenhar está no [README](README.md).
+
+## Clipe video-8-ideia-1 · Só muda a barra que mudou
+
+Duração estimada: 48 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `sala-mesa` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
+
+| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | “A vovó chegou para o almoço e também respondeu à pesquisa da Debinha: o bicho favorito dela é o gato.” | conjunto | O gráfico da pesquisa na mesa; um retrato desenhado da vovó com um gato aparece ao lado. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `repouso` | gráfico | situar |
+| 2 | “Qual barra do gráfico vai mudar?” | detalhe | Nada se mexe. **pausa de 3 s** | Debinha `pensar` | tudo | prever |
+| 3 | “Só a barra do gato ganha um quadradinho.” | detalhe | Um quadradinho novo sobe na barra do gato; as outras ficam paradas. | só a voz da Helena | outras barras | mostrar a mudança |
+| 4 | “E o total passa de sete para oito: chegou uma pessoa.” | detalhe | O 7 vira 8. | só a voz da Helena | barras | mostrar o resultado |
+| 5 | “Quando chega um dado novo, leia o nome e mude só a barra dele.” | medio | O gráfico parado; a Debinha comemora. | Helena `apresentar` (satisfeita); Debinha `comemorar` | gráfico | nomear a ideia |
+| 6 | “Agora é a sua vez, com um gráfico de frutas: maçã, banana e uva.” | medio (fusao) | Fusão para o palco do jogo da aula 8: as três barras de frutas. | Helena `apresentar` (curiosa) | palco | ponte |
+| 7 | “Quantas frutas o gráfico conta ao todo?” | conjunto | As barras paradas, sem total. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+
+**Último quadro:** o gráfico das frutas do jogo, com as três barras e sem nenhum total escrito.
+
+**Acervo usado:** `helena`, `debinha-crianca`, cenário `sala-mesa`, objetos `grafico-de-colunas`, `quadradinho-de-grafico`, `vovo-retrato`, `grafico-do-jogo`. O que falta desenhar está no [README](README.md).
+
+## Clipe video-8-conferir · Olho no engano: contar duas vezes
+
+Duração estimada: 48 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `feira` · Figurino: Helena `helena-aula`, Dedé criança `dede-feira`
+
+| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | “O Dedé está brincando de feirante, e a tabela da banca dele diz: maçãs, cinco; bananas, três; todas as frutas, oito.” | conjunto | Banca de feira de brincadeira com caixas de frutas e uma tabela de três linhas: maçãs 5, bananas 3, todas 8. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso` | banca | situar |
+| 2 | “Ele quis saber quantas frutas tinha e somou as três linhas: cinco, mais três, mais oito, dezesseis.” | detalhe | As três linhas acendem juntas; um balão mostra o 16. | só a voz da Helena | tabela | mostrar o engano |
+| 3 | “O que aconteceu?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar` | tudo | prever |
+| 4 | “A linha das todas as frutas já junta as maçãs e as bananas.” | detalhe | A linha "todas" se liga com setas às linhas das maçãs e das bananas. | só a voz da Helena | tabela | explicar o engano |
+| 5 | “A banca tem oito frutas, como a própria tabela já dizia.” | conjunto | O balão do 16 some; o Dedé ri. | Helena `apresentar` (satisfeita); Dedé `comemorar` | tabela | mostrar o resultado |
+| 6 | “Antes de somar, leia o nome de cada linha.” | detalhe | Os nomes das linhas ganham contorno. | só a voz da Helena | números | nomear a ideia |
+| 7 | “Explique com as suas palavras por que não são dezesseis frutas.” | conjunto | A cena parada na banca. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
+
+**Último quadro:** a tabela da banca com a linha "todas" separada das outras, enquanto quem assiste explica.
+
+**Acervo usado:** `helena`, `dede-crianca`, cenário `feira`, objetos `tabela-da-banca`, `caixa-de-fruta`, `numeral-grande`. O que falta desenhar está no [README](README.md).

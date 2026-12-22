@@ -2,15 +2,15 @@
   "version": 5,
   "courseSlug": "educacao-financeira-construtor",
   "lessonSlug": "educacao-financeira-construtor-aula-11",
-  "title": "Emissores e proteções",
+  "title": "Quem deve e quem protege",
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Quem recebe o empréstimo?\n\nDistinguir títulos de bancos, cooperativas e empresas e separar dívida de participação societária.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a11-p01"
+      "plannedVideo": "Título: Quem recebe o empréstimo?\n\nSeguir o dinheiro até quem assumiu a dívida no CDB, no RDC e na debênture e separar a dívida da ação, que é participação na empresa.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a11-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Proteção tem cobertura e limite\n\nReconhecer o papel e os limites de garantias sem concluir risco zero.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a11-p02"
+      "plannedVideo": "Título: Um escudo com limite\n\nReconhecer o FGC como uma proteção com regras e limite, que não cobre todo produto, e conferir que o limite vale por pessoa em cada grupo de bancos.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a11-p02"
     },
     {
       "key": "faca-voce",
@@ -73,7 +73,7 @@
                 "prompt": "Some apenas os depósitos elegíveis do primeiro grupo.",
                 "hints": [
                   "Confira ao mesmo tempo o tipo e o grupo.",
-                  "Observe o conglomerado financeiro."
+                  "Observe o grupo de cada depósito."
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
@@ -116,7 +116,7 @@
     {
       "key": "parte-1",
       "title": "Quem recebe o empréstimo?",
-      "objective": "Distinguir títulos de bancos, cooperativas e empresas e separar dívida de participação societária.",
+      "objective": "Seguir o dinheiro até quem assumiu a dívida no CDB, no RDC e na debênture e separar a dívida da ação, que é participação na empresa.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -129,8 +129,8 @@
     },
     {
       "key": "parte-2",
-      "title": "Proteção tem cobertura e limite",
-      "objective": "Reconhecer o papel e os limites de garantias sem concluir risco zero.",
+      "title": "Um escudo com limite",
+      "objective": "Reconhecer o FGC como uma proteção com regras e limite, que não cobre todo produto, e conferir que o limite vale por pessoa em cada grupo de bancos.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

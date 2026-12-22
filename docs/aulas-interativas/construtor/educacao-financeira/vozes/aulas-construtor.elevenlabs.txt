@@ -46,7 +46,7 @@ Ligue cada pista ao seu papel na decisão.
 
 Separe a frase do anúncio dos dois materiais.
 
-O objetivo da compra já foi atendido.
+Pense no que a exposição ainda precisa hoje.
 
 Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Para expor hoje, falta cartolina. Há lápis suficientes. O anúncio da loja termina em uma hora.
 
@@ -66,7 +66,7 @@ Registre só as despesas desta semana.
 
 A entrada já está no saldo inicial.
 
-Quando um gasto diminui, o saldo cresce.
+Veja para onde vão os quatro reais do recibo.
 
 Toque em um lançamento para incluí-lo na conta. Toque de novo para retirar. Entraram R$ 80. A equipe pagou materiais e transporte. O lanche é da próxima semana.
 
@@ -86,7 +86,7 @@ Monte dois totais com entrega. Deixe uma etiqueta de fora.
 
 Só uma loja ainda precisa somar o frete.
 
-Compare quarenta mais três com quarenta e quatro.
+Troque só o frete de A e refaça o total.
 
 Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Mesma caixa. Loja A cobra R$ 40 e frete de R$ 6. Loja B cobra R$ 44 com entrega incluída.
 
@@ -110,7 +110,7 @@ Compare o depósito menor com o previsto.
 
 Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Já há R$ 20. A cada semana entram mais R$ 15. O preço permanece o mesmo.
 
-Comece em vinte. Passe por trinta e cinco, cinquenta e sessenta e cinco. Continue até a quinta semana.
+Comece em vinte e dê um salto de quinze a cada semana, até a quinta.
 
 Um depósito foi de R$ 10 em vez de R$ 15. Quanto faltou ao fim das cinco semanas?
 
@@ -146,11 +146,11 @@ Reconstrua as duas mudanças de preço.
 
 Na segunda vez, divida noventa em dez partes.
 
-Compare o preço de oitenta com o preço final do quadro.
+No desconto único, a parte que sai é calculada uma vez só, sobre os cem.
 
 Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Um produto de R$ 100 teve dois descontos seguidos de 10%. Dez por cento é a décima parte da etiqueta atual.
 
-O segundo desconto vale nove reais. Retire esse valor da etiqueta de noventa.
+O segundo desconto é a décima parte da etiqueta nova, e não da de cem.
 
 E se fosse um único desconto de 20% sobre os cem?
 
@@ -184,7 +184,7 @@ De um depósito ou De uma taxa maior ou De juros sobre os primeiros juros.
 
 Escolha o total de cada caminho após o segundo período.
 
-Acrescente dez em um caminho e onze no outro.
+Em cada caminho, ache a base do segundo período antes de somar.
 
 A taxa foi igual. Observe a diferença entre as bases.
 
@@ -226,7 +226,7 @@ Mostre a diferença entre o dinheiro e o preço em cada mês.
 
 Antes, o dinheiro cobria o preço exato.
 
-Um índice considera muitos produtos e serviços.
+Pense nos outros preços que existem além dessa cesta.
 
 Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. A cesta passou de R$ 100 para R$ 110. A família separou R$ 100 nos dois meses.
 
@@ -264,9 +264,9 @@ A cor da bicicleta ou O nome da padaria ou A distribuição da renda.
 
 Monte o valor da produção final do exemplo.
 
-A farinha já está no pão. O conserto é um serviço novo.
+Pergunte de cada linha: foi feito neste ano? Já está dentro de outro produto?
 
-O total da produção não mostra as parcelas das famílias.
+Volte à pergunta: o que você precisaria saber sobre cada família?
 
 Toque em um lançamento para incluí-lo na conta. Toque de novo para retirar. Nesta cidade, conte só produtos finais novos e serviços deste ano. Uma bicicleta usada foi revendida entre vizinhos.
 
@@ -326,7 +326,7 @@ Classifique as três regras usando o quadro.
 
 Procure primeiro a regra que soma duas partes.
 
-Procure o índice de preços e o sinal de mais.
+Lembre qual pedaço da regra foi travado no começo.
 
 Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Prefixada tem taxa definida. Pós-fixada acompanha uma referência. Híbrida combina os dois elementos.
 
@@ -344,7 +344,7 @@ Não, falta saber o CDI ou Sim, basta usar a inflação.
 
 Use as descrições para montar a legenda.
 
-A taxa básica é a Selic. O índice amplo é o IPCA.
+Leia cada descrição e procure a sigla que mede aquilo.
 
 Qual referência foi combinada?
 
@@ -364,7 +364,7 @@ Depósito e juros do mês ou Só o valor depositado.
 
 Posicione as datas de dois caminhos possíveis.
 
-O dia vinte fica entre os dois dias cinco.
+Comece pelo dia em que o dinheiro entrou.
 
 Separe poder retirar de já ter recebido rendimento.
 
@@ -426,7 +426,7 @@ Some apenas os depósitos elegíveis do primeiro grupo.
 
 Confira ao mesmo tempo o tipo e o grupo.
 
-Observe o conglomerado financeiro.
+Observe o grupo de cada depósito.
 
 Toque em um lançamento para incluí-lo na conta. Toque de novo para retirar. Exemplo simplificado. CDB e RDB elegíveis do mesmo conglomerado são somados. A ação fica fora da garantia. Valores em reais.
 
@@ -444,9 +444,9 @@ Ganho de R$ 4 ou Perda de R$ 4 ou Empate.
 
 Registre a compra, a venda e o que a empresa pagou. Ignore preços de outros dias.
 
-Inclua o pagamento, a venda e a compra.
+Pense no dinheiro que saiu e no que voltou para quem comprou.
 
-Junte quarenta e seis e quatro. Compare com cinquenta.
+Mantenha o dividendo e troque só o preço da venda.
 
 Toque em um lançamento para incluí-lo na conta. Toque de novo para retirar. Uma ação foi comprada por R$ 50, pagou R$ 4 de dividendo e foi vendida por R$ 48. Ignore taxas e impostos.
 
@@ -504,7 +504,7 @@ Manter o total ou Marcar os R$ 80 recebidos ou Marcar só a diferença de R$ 20.
 
 Organize os dados e descubra o acréscimo.
 
-O capital é o início. O montante é o total devolvido.
+Releia a história: quanto foi emprestado e quanto voltou?
 
 Volte à palavra juros.
 

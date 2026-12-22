@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-11-ideia",
-      "plannedVideo": "Título: Uma descoberta para observar\n\nFala integral e direção visual no roteiro 11-chance.roteiro.md, Parte 1."
+      "plannedVideo": "Título: O que está lá dentro\n\nFala integral e direção visual no roteiro 11-chance.roteiro.md, Parte 1."
     },
     {
       "key": "video-11-exemplo",
-      "plannedVideo": "Título: Veja uma possibilidade\n\nFala integral e direção visual no roteiro 11-chance.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Quando só tem um tipo\n\nFala integral e direção visual no roteiro 11-chance.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: a sacola tem três estrelas e nenhuma lua. Sair uma lua é impossível.",
+              "rever": "No vídeo: o que não está lá dentro não pode sair.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -72,7 +72,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: olhe o que tem dentro. Sair uma lua é impossível quando não tem lua.",
+              "rever": "No vídeo: quando só tem um tipo, vai sair esse tipo, com certeza.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -132,8 +132,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Uma descoberta para observar",
-      "objective": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "title": "O que está lá dentro",
+      "objective": "Dizer o que pode sair, o que não pode e o que vai sair, olhando o que tem dentro.",
       "intent": "explanation",
       "blockKeys": ["video-11-ideia"],
       "workspaceKey": null,
@@ -146,8 +146,8 @@
     },
     {
       "key": "exemplo",
-      "title": "Veja uma possibilidade",
-      "objective": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "title": "Quando só tem um tipo",
+      "objective": "Dizer o que pode sair, o que não pode e o que vai sair, olhando o que tem dentro.",
       "intent": "explanation",
       "blockKeys": ["video-11-exemplo"],
       "workspaceKey": null,
@@ -161,7 +161,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "objective": "Dizer o que pode sair, o que não pode e o que vai sair, olhando o que tem dentro.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

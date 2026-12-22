@@ -86,7 +86,7 @@
         "prompt": "Ligue cada pista ao seu papel na decisão.",
         "hints": [
           "Separe a frase do anúncio dos dois materiais.",
-          "O objetivo da compra já foi atendido."
+          "Pense no que a exposição ainda precisa hoje."
         ],
         "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Para expor hoje, falta cartolina. Há lápis suficientes. O anúncio da loja termina em uma hora.",
         "inicio": [[1, 2, 0]],
@@ -116,7 +116,7 @@
         "prompt": "Registre só as despesas desta semana.",
         "hints": [
           "A entrada já está no saldo inicial.",
-          "Quando um gasto diminui, o saldo cresce."
+          "Veja para onde vão os quatro reais do recibo."
         ],
         "rever": "Toque em um lançamento para incluí-lo na conta. Toque de novo para retirar. Entraram R$ 80. A equipe pagou materiais e transporte. O lanche é da próxima semana.",
         "inicio": [[0, 2]],
@@ -150,7 +150,7 @@
         "prompt": "Monte dois totais com entrega. Deixe uma etiqueta de fora.",
         "hints": [
           "Só uma loja ainda precisa somar o frete.",
-          "Compare quarenta mais três com quarenta e quatro."
+          "Troque só o frete de A e refaça o total."
         ],
         "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Mesma caixa. Loja A cobra R$ 40 e frete de R$ 6. Loja B cobra R$ 44 com entrega incluída.",
         "inicio": [[2, 0]],
@@ -183,7 +183,7 @@
         ],
         "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Já há R$ 20. A cada semana entram mais R$ 15. O preço permanece o mesmo.",
         "inicio": [[2, 0, 1]],
-        "ajuste": "Comece em vinte. Passe por trinta e cinco, cinquenta e sessenta e cinco. Continue até a quinta semana.",
+        "ajuste": "Comece em vinte e dê um salto de quinze a cada semana, até a quinta.",
         "depois": "Um depósito foi de R$ 10 em vez de R$ 15. Quanto faltou ao fim das cinco semanas?",
         "fim": 0,
         "tente": "Os outros quatro depósitos continuam iguais. Só mudou a diferença entre quinze e dez.",
@@ -242,11 +242,11 @@
         "prompt": "Reconstrua as duas mudanças de preço.",
         "hints": [
           "Na segunda vez, divida noventa em dez partes.",
-          "Compare o preço de oitenta com o preço final do quadro."
+          "No desconto único, a parte que sai é calculada uma vez só, sobre os cem."
         ],
         "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Um produto de R$ 100 teve dois descontos seguidos de 10%. Dez por cento é a décima parte da etiqueta atual.",
         "inicio": [[3, 0, 2]],
-        "ajuste": "O segundo desconto vale nove reais. Retire esse valor da etiqueta de noventa.",
+        "ajuste": "O segundo desconto é a décima parte da etiqueta nova, e não da de cem.",
         "depois": "E se fosse um único desconto de 20% sobre os cem?",
         "fim": 1,
         "tente": "No desconto único, vinte reais saem dos cem de uma vez.",
@@ -302,7 +302,7 @@
         },
         "prompt": "Escolha o total de cada caminho após o segundo período.",
         "hints": [
-          "Acrescente dez em um caminho e onze no outro.",
+          "Em cada caminho, ache a base do segundo período antes de somar.",
           "A taxa foi igual. Observe a diferença entre as bases."
         ],
         "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Os dois caminhos começam em R$ 100 e chegam a R$ 110. No segundo período a taxa continua em 10%.",
@@ -364,7 +364,7 @@
         "prompt": "Mostre a diferença entre o dinheiro e o preço em cada mês.",
         "hints": [
           "Antes, o dinheiro cobria o preço exato.",
-          "Um índice considera muitos produtos e serviços."
+          "Pense nos outros preços que existem além dessa cesta."
         ],
         "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. A cesta passou de R$ 100 para R$ 110. A família separou R$ 100 nos dois meses.",
         "inicio": [[1, 0]],
@@ -432,8 +432,8 @@
         },
         "prompt": "Monte o valor da produção final do exemplo.",
         "hints": [
-          "A farinha já está no pão. O conserto é um serviço novo.",
-          "O total da produção não mostra as parcelas das famílias."
+          "Pergunte de cada linha: foi feito neste ano? Já está dentro de outro produto?",
+          "Volte à pergunta: o que você precisaria saber sobre cada família?"
         ],
         "rever": "Toque em um lançamento para incluí-lo na conta. Toque de novo para retirar. Nesta cidade, conte só produtos finais novos e serviços deste ano. Uma bicicleta usada foi revendida entre vizinhos.",
         "inicio": [[0, 2]],
@@ -531,7 +531,7 @@
         "prompt": "Classifique as três regras usando o quadro.",
         "hints": [
           "Procure primeiro a regra que soma duas partes.",
-          "Procure o índice de preços e o sinal de mais."
+          "Lembre qual pedaço da regra foi travado no começo."
         ],
         "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Prefixada tem taxa definida. Pós-fixada acompanha uma referência. Híbrida combina os dois elementos.",
         "inicio": [[1, 2, 0]],
@@ -563,7 +563,7 @@
         },
         "prompt": "Use as descrições para montar a legenda.",
         "hints": [
-          "A taxa básica é a Selic. O índice amplo é o IPCA.",
+          "Leia cada descrição e procure a sigla que mede aquilo.",
           "Qual referência foi combinada?"
         ],
         "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Selic é a taxa básica. CDI liga-se a depósitos entre bancos. IPCA mede preços ao consumidor. IGP-M é um índice geral de preços.",
@@ -597,7 +597,7 @@
         },
         "prompt": "Posicione as datas de dois caminhos possíveis.",
         "hints": [
-          "O dia vinte fica entre os dois dias cinco.",
+          "Comece pelo dia em que o dinheiro entrou.",
           "Separe poder retirar de já ter recebido rendimento."
         ],
         "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Depósito único em 5 de março. O aniversário é 5 de abril. Uma retirada total antecipada encerra esse ciclo sem rendimento.",
@@ -692,7 +692,7 @@
           ]
         },
         "prompt": "Some apenas os depósitos elegíveis do primeiro grupo.",
-        "hints": ["Confira ao mesmo tempo o tipo e o grupo.", "Observe o conglomerado financeiro."],
+        "hints": ["Confira ao mesmo tempo o tipo e o grupo.", "Observe o grupo de cada depósito."],
         "rever": "Toque em um lançamento para incluí-lo na conta. Toque de novo para retirar. Exemplo simplificado. CDB e RDB elegíveis do mesmo conglomerado são somados. A ação fica fora da garantia. Valores em reais.",
         "inicio": [[0, 2]],
         "ajuste": "O CDB de outro grupo fica em outra conta. A ação não entra na soma.",
@@ -725,8 +725,8 @@
         },
         "prompt": "Registre a compra, a venda e o que a empresa pagou. Ignore preços de outros dias.",
         "hints": [
-          "Inclua o pagamento, a venda e a compra.",
-          "Junte quarenta e seis e quatro. Compare com cinquenta."
+          "Pense no dinheiro que saiu e no que voltou para quem comprou.",
+          "Mantenha o dividendo e troque só o preço da venda."
         ],
         "rever": "Toque em um lançamento para incluí-lo na conta. Toque de novo para retirar. Uma ação foi comprada por R$ 50, pagou R$ 4 de dividendo e foi vendida por R$ 48. Ignore taxas e impostos.",
         "inicio": [[0, 1, 3]],
@@ -822,7 +822,7 @@
         },
         "prompt": "Organize os dados e descubra o acréscimo.",
         "hints": [
-          "O capital é o início. O montante é o total devolvido.",
+          "Releia a história: quanto foi emprestado e quanto voltou?",
           "Volte à palavra juros."
         ],
         "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. O empréstimo foi de R$ 80. Ao final foram devolvidos R$ 100. Não houve outras cobranças.",

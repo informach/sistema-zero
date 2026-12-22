@@ -1,39 +1,39 @@
-# Entender a economia
+# Notícias da economia
 
 Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
 
-## Parte 1. A taxa de referência e o Copom
+## Parte 1. Quem decide a Selic?
 
-**Objetivo:** Distinguir Selic, inflação e CDI e explicar a influência dos juros sem relações automáticas.
+**Objetivo:** Ler uma notícia que separa um preço em reais de uma taxa de juros em por cento ao ano, reconhecer o Copom e calcular a mudança em pontos percentuais.
 
 **Clipe:** `olitef-construtor-fundamentos-a07-p01`
 
-**Na tela:** No "Um jornal fictício traz duas informações", recortar as duas notícias e realçar primeiro reais e depois por cento ao ano. No "Quem decide a meta da Selic é o Copom, um grupo do Banco Central", mover a escala de dez a doze e alinhar as duas unidades diferentes. No "O preço do pão ficou igual neste exemplo", mostrar um caminho com calendário entre os juros e possíveis efeitos. Manter a etiqueta do pão no mesmo valor.
+**Na tela:** No "O jornal da cidade chegou com duas notícias", um jornal desenhado com selo de exemplo e as duas notícias recortadas lado a lado. No "o pão da padaria continua custando dois reais", a etiqueta do pão com R$ 2 em destaque. No "a Selic passou de dez para doze por cento ao ano", a notícia da Selic com 10% e 12% ao ano. No "Que nome estranho, né?", Helena com a expressão de surpresa por um instante. No "como um ponteiro", um mostrador com ponteiro que mostradores menores acompanham. No "Quem decide a Selic é o Copom", uma mesa com figurantes de terno e blazer diante de um prédio de colunas sem bandeira nem brasão. No "Repare nas unidades", os cartões reais e por cento ao ano em destaque, um de cada vez. No "de dez até doze são dois passos", um marcador caminha na escala de 10 a 12 em dois passos, e cada passo acende. No "não são dois reais", o cartão R$ 2 fica riscado ao lado da escala. No "a padaria é obrigada a aumentar o pão?", a etiqueta do pão parada em R$ 2 ao lado da escala; pausa final de quatro segundos.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Um jornal fictício traz duas informações. O pão continua a dois reais e a meta da Selic passou de dez para doze por cento ao ano. Uma informação é um preço. A outra é uma referência de juros.
+[curious] O jornal da cidade chegou com duas notícias lado a lado. Na primeira, o pão da padaria continua custando dois reais. Na segunda, a Selic passou de dez para doze por cento ao ano. Que nome estranho, né? A Selic é uma taxa de juros que serve de referência para o país, como um ponteiro que outros juros acompanham.
 
-[engaging, conversational voice] Quem decide a meta da Selic é o Copom, um grupo do Banco Central. Na escala, caminhe de dez até doze. A diferença é de dois pontos percentuais. Qual unidade acompanha o número dois na outra notícia?
+[engaging, energetic, conversational voice] Quem decide a Selic é o Copom, um grupo do Banco Central que se reúne de tempos em tempos. Repare nas unidades: o pão está em reais, e a Selic, em por cento ao ano. Na escala, de dez até doze são dois passos, e cada passo se chama ponto percentual. A Selic subiu dois pontos percentuais, e esse dois não é dinheiro: não são dois reais.
 
-[engaging, conversational voice] O preço do pão ficou igual neste exemplo. Mudanças nos juros podem influenciar crédito, consumo e preços ao longo do tempo. Uma nova meta não determina quanto cada padaria precisa cobrar amanhã.
+[thoughtful] Com o tempo, juros mais altos deixam mais caro pegar dinheiro emprestado, e isso pode mexer com as compras e com os preços. Então pense comigo: no dia seguinte à notícia, a padaria é obrigada a aumentar o pão?
 ```
 
-## Parte 2. Produção não conta toda a história
+## Parte 2. O que a cidade produziu
 
-**Objetivo:** Explicar o que o PIB mede e reconhecer limites de interpretações sobre bem-estar e distribuição.
+**Objetivo:** Explicar que o PIB soma os produtos finais e os serviços produzidos num lugar e num período, sem contar duas vezes, e que ele não mostra quanto cada família recebeu.
 
 **Clipe:** `olitef-construtor-fundamentos-a07-p02`
 
-**Na tela:** No "Vamos montar um retrato da produção da cidade", encaixar a farinha dentro da barra do pão. Mostrar a repetição antes de descartá-la. No "O PIB considera o valor dos bens e serviços finais produzidos num lugar durante um período", somar cinquenta e trinta. Situar a produção da bicicleta em um ano anterior e excluir seu valor da soma atual. No "Se a cidade produzir mais no próximo ano, todas as famílias receberão mais? O total da produção não revela como a renda foi distribuída", comparar a barra do total com duas distribuições possíveis entre famílias. Manter o mesmo total em ambas.
+**Na tela:** No "Hoje a cidade acordou cedo", a rua da cidade de manhã: padaria aberta, oficina ao lado e famílias na calçada, figurantes. No "A padaria vendeu cinquenta reais de pão", uma barra de cinquenta ao lado dos pães. No "usou vinte reais de farinha", um saco de farinha com uma barra de vinte. No "soma os cinquenta do pão e mais os vinte da farinha?", a barra da farinha flutua ao lado da barra do pão; pausa de três segundos. No "a farinha já está dentro do pão", a barra da farinha encaixa dentro da barra do pão, sem aumentar o tamanho dela. No "como um conserto de bicicleta", o mecânico, figurante, entrega uma bicicleta consertada. No "um número chamado PIB", uma caixa com o rótulo PIB recebe a barra do pão e o conserto. No "este ano a cidade produziu mais", a caixa do PIB fica maior que a do ano passado. No "dá para saber se cada família da cidade passou a ganhar mais?", casinhas com pontos de interrogação ao lado da caixa; pausa final de quatro segundos.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Vamos montar um retrato da produção da cidade. A padaria vendeu cinquenta reais em pães às famílias. Vinte reais de farinha já entraram no custo desses pães. Se somarmos a farinha de novo, o que acontecerá?
+[upbeat, welcoming voice] Hoje a cidade acordou cedo. A padaria vendeu cinquenta reais de pão para as famílias, e para fazer esses pães usou vinte reais de farinha. Se a gente quiser medir o que a cidade produziu, soma os cinquenta do pão e mais os vinte da farinha?
 
-[engaging, conversational voice] O PIB considera o valor dos bens e serviços finais produzidos num lugar durante um período. Aos pães podemos somar trinta reais de consertos. A revenda de uma bicicleta usada entre vizinhos não produz outra bicicleta.
+[engaging, energetic, conversational voice] Não, porque a farinha já está dentro do pão: o preço do pão já paga a farinha. Somar de novo seria contar a mesma coisa duas vezes. Por isso, a conta usa só o que chega pronto para quem vai usar, os produtos finais, e também os serviços, como um conserto de bicicleta. Somando o valor de tudo o que foi produzido de novo num lugar, durante um tempo, a gente chega a um número chamado PIB.
 
-[engaging, conversational voice] Se a cidade produzir mais no próximo ano, todas as famílias receberão mais? O total da produção não revela como a renda foi distribuída. Para conhecer o bem-estar precisamos investigar outras informações.
+[curious] Agora imagine que este ano a cidade produziu mais do que no ano passado, e o PIB cresceu. Só com esse número, dá para saber se cada família da cidade passou a ganhar mais?
 ```

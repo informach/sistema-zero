@@ -1,0 +1,40 @@
+# Aula 3 · Uma coisa de cada vez
+
+Objetivo observável: Organizar e executar uma sequência curta de imagens. · BNCC: EI03CO02 · EI03CO03 · EF01CO02 · Faça você: Montar a história da semente até a flor e a do suco, da laranja ao copo.
+
+Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-3.md). Voz da professora: [aulas-faisca.elevenlabs.txt](../vozes/aulas-faisca.elevenlabs.txt). Acervo e poses: [README](README.md).
+
+## Clipe computacao-faisca-a03-p01 · Uma flor no vaso
+
+Duração estimada: 50 s (pela fala) · Elenco: Helena, Debinha criança · Cenário: `varanda-vaso`
+
+| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | “Imagina calçar o tênis e só depois colocar a meia,” | detalhe | Um pé com tênis e a meia esticada por cima, desajeitada. | Helena, pequena no canto, faz cara de espanto | pé | humor e situação |
+| 2 | “primeiro a meia, depois o tênis.” | detalhe | A meia sai de cima do tênis; o pé aparece descalço, depois de meia, depois de tênis. | Helena aponta cada passo | fundo | nomear a ideia de ordem |
+| 3 | “Faz comigo, de mentirinha:” | médio da professora | Helena mostra o gesto de vestir a meia e depois o de calçar o tênis. **Pausa de 2 s.** | Helena faz `vestir-meia` e depois `calcar-tenis`, esperando entre os dois | pé ao lado | representar com o corpo |
+| 4 | “Agora olha o vaso da Debinha.” | conjunto | Corte para a varanda: Debinha ao lado do vaso com uma flor. | Debinha `apresentar` o vaso | varanda | situar |
+| 5 | “só terra.” | comparação | À esquerda surge o mesmo vaso só com terra, menor e mais claro; um ponto de interrogação entre os dois. | Debinha `pensar` | vaso com flor | abrir a lacuna |
+| 6 | “Mostre com as mãos como tudo começou.” | comparação | Nada aparece entre os vasos. **Pausa de 3 s.** | Helena `escuta` | tudo | prever |
+| 7 | “Pense nisso,” | médio da professora | Helena volta ao primeiro plano; os dois vasos e a interrogação ao fundo. | Helena `apresentar` para a câmera | vasos | passar a vez |
+
+**Termina em:** vaso só com terra à esquerda, vaso com flor à direita e um ponto de interrogação entre eles; Helena em escuta.
+
+**Acervo usado:** `helena`, `debinha-crianca`; cenário `varanda-vaso`; objetos `pe-meia-tenis`, `meia`, `tenis`, `vaso-com-flor`, `vaso-so-terra`, `interrogacao`.
+
+## Clipe computacao-faisca-a03-p02 · Um copo de suco
+
+Duração estimada: 45 s (pela fala) · Elenco: Helena, Dedé criança · Cenário: `cozinha-bancada`
+
+| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | “Olha quem apareceu com um copo de suco de laranja:” | conjunto | Dedé entra na cozinha segurando o copo, com um bigode laranja. | Dedé `apresentar` o copo; Helena `surpresa` | cozinha | humor e situação |
+| 2 | “só que eu não vi como foi.” | médio da professora | Helena dá de ombros; a bancada atrás está vazia. | Helena `pensar` | Dedé | criar o mistério |
+| 3 | “Mas dá para descobrir olhando o fim,” | conjunto | O copo cheio vai para a direita da bancada e fica ali. | Helena aponta o copo | bancada | nomear a ideia |
+| 4 | “Repare nestas três figuras:” | próximo | Laranja inteira e espremedor aparecem soltos, fora de ordem, ao lado do copo; nenhuma seta. | Helena aponta cada figura quando é nomeada | copo | observar |
+| 5 | “Mostre com as mãos o que você acha que o Dedé fez.” | conjunto | Nada se move. **Pausa de 3 s.** | Helena `escuta`; Dedé `pensar` | tudo | representar com o corpo |
+| 6 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano. | Helena `apresentar` para a câmera | bancada | passar a vez |
+
+**Termina em:** três figuras soltas na bancada, sem setas e fora de ordem; Dedé com o copo; Helena convidando.
+
+**Acervo usado:** `helena`, `dede-crianca`; cenário `cozinha-bancada`; objetos `copo-de-suco`, `bigode-de-suco`, `laranja-inteira`, `espremedor`, `bancada`.

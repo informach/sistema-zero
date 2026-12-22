@@ -1,12 +1,14 @@
 # Aula 3 · Reconhecer formas em qualquer posição
 
-**Objetivo observável:** Explicar e aplicar reconhecer formas em qualquer posição, conferindo condições e resultado.
+**Objetivo observável:** Contar os cubinhos de um bloco por camadas e por colunas, lembrando dos que ficam escondidos.
 
 **Pré-requisitos e apoio:** Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade. Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-03.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; toda criança ilustrada é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
+
+**Pausas:** cada `[short pause]` depois de uma pergunta ou de um pedido de gesto é a vez da criança. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -14,106 +16,57 @@
 
 **Modelo:** Objeto ou desenho primeiro; explicar cada marca antes do símbolo. Mostrar uma resolução e perguntar o que cada passo representa.
 
-**Participacao:** Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.
+**Participação:** Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.
 
 **Retirada:** Mudar um dado ou uma condição e convidar a escolher o próximo passo. Retirar pistas matemáticas gradualmente, mantendo apoio de acesso.
 
-**Evidencia:** Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática.
+**Evidência:** Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · A ideia que organiza a solução
+## Parte 1 · De cima aparece o escondido
 
 **Clipe:** `video-3-ideia`
 
-**Na tela:** No "Eu girei este quadrado", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "O Dedé montou um muro com bloquinhos.", Dedé sentado no tapete ao lado de um muro de bloquinhos visto de frente: uma fila de três. Helena à esquerda. No "Será que o muro só tem três?", pausa de 3 s: nada se mexe. No "Vamos olhar de cima.", vista de cima desenhada para isso: duas filas de três; a fila de trás acende. No "Uma fila de três e outra de três: seis bloquinhos nessa camada.", os bloquinhos acendem um a um com o numeral; o 6 fica grande. No "É como uma fila de pessoas: de frente, você só vê quem está na frente.", desenho de 2 a 3 s: uma fila de crianças vista de frente, só a primeira aparece inteira. No "Quantos bloquinhos o muro tem?", pausa de 3 s: o muro com duas camadas, visto de frente. No "Seis embaixo e seis em cima: doze.", as duas camadas acendem, uma de cada vez, com 6 e 6. No "Mostre nos dedos quantas camadas o muro tem.", pausa de 3 s: volta ao muro; a camada de baixo pulsa.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Eu girei este quadrado. A ponta ficou para baixo, mas ele continua com os mesmos lados e cantos. Para reconhecer uma forma, olhe suas partes, não só sua posição. Um desenho pode mostrar apenas a frente de uma construção. Quando olhamos de cima ou do lado, aparecem outras informações. Primeiro faça uma previsão. Depois compare as vistas e mostre o que descobriu. Você pode apontar, desenhar ou montar com peças.
+[upbeat, welcoming voice] O Dedé montou um muro com bloquinhos. [curious] De frente, eu vejo três bloquinhos. Será que o muro só tem três? [short pause] [engaging, energetic, conversational voice] Vamos olhar de cima. Olha só: atrás da primeira fila tem outra fila igual, que de frente ficava escondida. [confident, clear, unhurried voice] Uma fila de três e outra de três: seis bloquinhos nessa camada. [engaging, energetic, conversational voice] É como uma fila de pessoas: de frente, você só vê quem está na frente. [curious] Agora o Dedé põe outra camada igual em cima. Quantos bloquinhos o muro tem? [short pause] [pleased, lively voice] Seis embaixo e seis em cima: doze. Contando por camadas, nenhum bloquinho escondido fica de fora. [upbeat, encouraging voice] Mostre nos dedos quantas camadas o muro tem. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Lados e cantos
+## Parte 2 · Cada torre tem a sua altura
 
 **Clipe:** `video-3-ideia-1`
 
-**Na tela:** No "Eu mostro uma maneira de começar", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Um bloco tem 5 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Diferencie cubos, faces e vistas; confira o que pode ficar escondido.].
+**Na tela:** No "A Debinha fez três torres de bloquinhos na mesa: uma de dois, uma de três e uma de quatro.", Debinha à mesa com as três torres lado a lado, cada uma aparecendo quando é nomeada. Helena à esquerda. No "Quantos bloquinhos tem nas três torres juntas?", pausa de 3 s: nada se mexe. No "Olhando de cima, eu vejo só o topo: três quadradinhos.", vista de cima: três quadradinhos iguais. No "De frente, a altura aparece.", volta à vista de frente; a torre mais alta ganha contorno e depois as outras. No "Conto cada torre e junto: dois, mais três, cinco, mais quatro, nove.", cada bloquinho acende na contagem, torre por torre; o 9 aparece grande. No "Nove bloquinhos!", o 9 ao lado das torres. No "Agora é a sua vez, com um bloco de cubinhos.", fusão para o palco do jogo da aula 3: o bloco de cubinhos, visto de frente. No "Quantos cubinhos tem uma camada?", pausa de 3 s: o bloco parado, sem números.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Eu mostro uma maneira de começar. Acompanhe as marcas do desenho. Diferencie cubos, faces e vistas; confira o que pode ficar escondido. Um bloco tem 5 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. São duas camadas com 10 cubos: 20. Agora a conta precisa combinar com o que aconteceu com as peças.
+[upbeat, welcoming voice] A Debinha fez três torres de bloquinhos na mesa: uma de dois, uma de três e uma de quatro. [curious] Quantos bloquinhos tem nas três torres juntas? [short pause] [engaging, energetic, conversational voice] Olhando de cima, eu vejo só o topo: três quadradinhos. Isso não diz a altura. De frente, a altura aparece. E cada torre tem a sua: não dá para contar todas como se fossem a mais alta. [confident, clear, unhurried voice] Conto cada torre e junto: dois, mais três, cinco, mais quatro, nove. [pleased, lively voice] Nove bloquinhos! [upbeat, encouraging voice] Agora é a sua vez, com um bloco de cubinhos. Ele tem duas camadas, e em cada camada há duas filas de cinco cubinhos. [curious] Quantos cubinhos tem uma camada? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Parte 3 · Sólidos à nossa volta
+## Faça você
 
-**Clipe:** `video-3-ideia-2`
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
-**Na tela:** No "Vamos completar uma parte juntos", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma seta aponta para cima. Quantos quartos de volta no mesmo sentido a trazem à direção inicial? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
+1. **Como no vídeo:** O bloco tem duas camadas. Em cada uma há 2 filas de 5 cubinhos. Quantos cubinhos tem uma camada? Rever: “No vídeo: contando por camadas, nenhum bloquinho escondido fica de fora.”
+2. **Agora outro caso:** Três colunas: 4, 5 e 6 cubinhos de altura. Quantos cubinhos há ao todo? Rever: “No vídeo: cada torre tem a sua: não dá para contar todas como se fossem a mais alta.”
 
-**Fala para ElevenLabs:**
+**Verificação da apostila:** Uma construção tem três colunas de alturas 4, 5 e 6, todas apoiadas na mesa e completas. Quantos cubinhos há? Referência para quem acompanha: Somando as alturas: 4+5+6=15.
 
-```text
-[engaging, energetic, conversational voice] Vamos completar uma parte juntos. Antes de ouvir a resposta, mostre o próximo passo. Identifique os dados, a condição e a pergunta antes de decidir. Uma seta aponta para cima. Quantos quartos de volta no mesmo sentido a trazem à direção inicial? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Quatro quartos de volta completam uma volta. Compare esse passo com a sua escolha. Mostre o que ele representa.
-```
+**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
 
-## Parte 4 · Direita, esquerda e entre
-
-**Clipe:** `video-3-ideia-3`
-
-**Na tela:** No "A pergunta mudou", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Um bloco tem 2 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Diferencie cubos, faces e vistas; confira o que pode ficar escondido.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] A pergunta mudou. Diga o que ficou igual e escolha onde começar. Diferencie cubos, faces e vistas; confira o que pode ficar escondido. Um bloco tem 2 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. São duas camadas com 4 cubos: 8. Volte à pergunta e confira se a resposta fala da quantidade pedida.
-```
-
-## Parte 5 · Caminhos na malha
-
-**Clipe:** `video-3-ideia-4`
-
-**Na tela:** No "Use o modelo se precisar", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma seta aponta para cima. Quantos quartos de volta no mesmo sentido a trazem à direção inicial? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Use o modelo se precisar. Faça uma previsão e teste sua ideia antes de continuar. Identifique os dados, a condição e a pergunta antes de decidir. Uma seta aponta para cima. Quantos quartos de volta no mesmo sentido a trazem à direção inicial? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Quatro quartos de volta completam uma volta. Se sua ideia foi diferente, compare as duas com as mesmas peças ou marcas.
-```
-
-## Parte 6 · Montar e ver
-
-**Clipe:** `video-3-ideia-5`
-
-**Na tela:** No "Tente mostrar sua estratégia neste novo caso", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Um bloco tem 4 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Diferencie cubos, faces e vistas; confira o que pode ficar escondido.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Tente mostrar sua estratégia neste novo caso. Você pode falar, desenhar ou apontar. Diferencie cubos, faces e vistas; confira o que pode ficar escondido. Um bloco tem 4 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. São duas camadas com 8 cubos: 16. Explique o que ajudou a decidir. Depois tente outro caso na biblioteca.
-```
-
-## Parte 7 · Uma escolha sua
+## Parte 3 · Olho no engano: o cubinho escondido
 
 **Clipe:** `video-3-conferir`
 
-**Na tela:** No "Contar somente o que aparece como se fosse o sólido inteiro ou identificar quadrado apenas quando", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "O Dedé montou um cubo de bloquinhos: duas camadas, e em cada uma duas filas de dois.", Dedé no tapete com um cubo de 2 por 2 por 2, visto de um canto. Helena à esquerda. No "Ele contou o que via e disse: sete bloquinhos.", os sete bloquinhos visíveis acendem; um balão de pensamento mostra o 7. No "Será que são sete mesmo?", pausa de 3 s: nada se mexe. No "O Dedé contou só o que aparece.", o cubo fica transparente por um instante e o bloquinho escondido pulsa. No "Contando por camadas: quatro em cima e quatro embaixo, oito.", as duas camadas acendem, uma de cada vez, com 4 e 4; o 8 aparece grande. No "Então, num bloco, conte por camadas, e não só o que você enxerga.", o balão do 7 some; o Dedé sorri. No "Aponte onde fica o bloquinho escondido.", pausa de 3 s: o cubo de volta, visto do canto; o lugar do escondido pulsa de leve.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Contar somente o que aparece como se fosse o sólido inteiro ou identificar quadrado apenas quando a base está horizontal. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] O Dedé montou um cubo de bloquinhos: duas camadas, e em cada uma duas filas de dois. [thoughtful] Ele contou o que via e disse: sete bloquinhos. [curious] Será que são sete mesmo? [short pause] [reassuring, encouraging voice] O Dedé contou só o que aparece. Tem um bloquinho lá atrás, embaixo, que fica escondido. [confident, clear, unhurried voice] Contando por camadas: quatro em cima e quatro embaixo, oito. [engaging, energetic, conversational voice] Então, num bloco, conte por camadas, e não só o que você enxerga. [upbeat, encouraging voice] Aponte onde fica o bloquinho escondido. [short pause] Quando terminar, clique em Concluir aula.
 ```
-
-## Verificação formativa
-
-Uma construção tem três colunas de alturas 4, 5 e 6, todas apoiadas na mesa e completas. Quantos cubinhos há?
-
-**Referência para quem acompanha:** Somando as alturas: 4+5+6=15.
-
-## Experiência ou aplicação breve
-
-Vistas fixas de cima, frente e lado; alternar depois de prever. Oferecer botões, sem exigir câmera livre ou arrasto preciso.
-
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

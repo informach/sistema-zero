@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Guardar para depois\n\nReconhecer que uma nova ficha pode vir de um novo aporte, e não da caixa.\n\nVídeo ainda não gravado. Fala integral: olitef-faisca-fundamentos-a04-p01"
+      "plannedVideo": "Título: Guardar para depois\n\nReconhecer que a caixa guarda e não cria fichas: uma ficha nova vem de quem a coloca.\n\nVídeo ainda não gravado. Fala integral: olitef-faisca-fundamentos-a04-p01"
     },
     {
       "key": "video-2",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "A caixa tinha duas fichas. Debinha colocou outra.",
+              "rever": "A caixa tinha duas fichas. Debinha colocou mais uma.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -46,36 +46,36 @@
                   "inicio": 1,
                   "fim": [1],
                   "ajuste": "A ficha nova ainda está com Debinha.",
-                  "tente": "A caixa só guarda. Quem trouxe a terceira ficha?",
-                  "explanation": "Foi Debinha! A caixa guardou a ficha que ela trouxe."
+                  "tente": "A caixa só guarda. Quem trouxe a ficha nova?",
+                  "explanation": "Foi Debinha! A caixa só guardou a ficha que ela trouxe."
                 }
               }
             },
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Uma caixa abre hoje. A outra só abre depois de vários dias.",
+              "rever": "Uma caixa abre hoje. A outra só abre depois de três dias.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Debinha precisa da ficha amanhã. Qual caixa abre a tempo?",
+                "prompt": "Debinha vai precisar da ficha amanhã. Qual caixa abre a tempo?",
                 "hints": [
                   "Procure o cadeado aberto.",
-                  "Os dias passaram. Confira os dois cadeados."
+                  "Os três dias passaram. Olhe os dois cadeados."
                 ],
                 "config": {
                   "mechanic": "aula_financas",
                   "cena": "prazo",
-                  "depois": "Agora se passaram três dias. Toque em uma caixa que já abre."
+                  "depois": "Passaram os três dias. Toque numa caixa que já abre."
                 },
                 "solution": {
                   "mechanic": "aula_financas",
                   "cena": "prazo",
                   "inicio": 1,
                   "fim": [1, 2],
-                  "ajuste": "Esta só abre em três dias. Amanhã ainda vai estar fechada.",
+                  "ajuste": "Esta só abre daqui a três dias. Amanhã ainda vai estar fechada.",
                   "tente": "Olhe os dois cadeados agora.",
-                  "explanation": "Agora as duas abrem! Esperar mudou as opções de Debinha."
+                  "explanation": "Agora as duas abrem! Esperar mudou as escolhas de Debinha."
                 }
               }
             }
@@ -88,7 +88,7 @@
     {
       "key": "parte-1",
       "title": "Guardar para depois",
-      "objective": "Reconhecer que uma nova ficha pode vir de um novo aporte, e não da caixa.",
+      "objective": "Reconhecer que a caixa guarda e não cria fichas: uma ficha nova vem de quem a coloca.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,

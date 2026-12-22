@@ -4,36 +4,36 @@ Fonte de produção. Depois dos dois vídeos, a criança participa da seção Fa
 
 ## Parte 1. O que fica combinado na renda fixa?
 
-**Objetivo:** Reconhecer regras prefixadas, pós-fixadas e híbridas sem concluir risco zero.
+**Objetivo:** Classificar regras de renda fixa em prefixada, pós-fixada e híbrida e explicar que o que fica fixo é a regra de cálculo, não o resultado nem a garantia de receber.
 
 **Clipe:** `olitef-inventor-fundamentos-a09-p01`
 
-**Na tela:** No "Três contratos de renda fixa chegaram à mesa", abrir três cartões de contrato com as regras em destaque e o resultado ainda oculto. No "No primeiro, a taxa é de oito por cento ao ano", separar taxa definida e índice variável com rótulos, sem depender só da cor. No "Mantenha o capital e o prazo iguais", alterar apenas o CDI e destacar a cláusula ligada a ele.
+**Na tela:** No "Lembra do aluguel do dinheiro?", a bicicleta alugada da aula de juros aparece pequena no canto por um instante. No "fixa é a regra de cálculo, e não o resultado", uma seta sai de quem aplica até um prédio sem logotipo; ao lado, um cartão com a palavra regra fixo e um resultado com ponto de interrogação. No "O simulador do clube mostra três contratos de exemplo", debinha e Dedé diante da tela desenhada do simulador: três cartões de contrato com selo de exemplo e uma legenda lateral vazia. No "como um cadeado", o 10% do primeiro cartão ganha um cadeado, e o cadeado vai para a legenda com a palavra prefixada. No "o contrato acompanha esse ponteiro", um ponteiro balança sobre o CDI do segundo cartão e vai para a legenda com a palavra pós-fixada. No "O terceiro junta os dois", o IPCA do terceiro cartão ganha um ponteiro e o 5% um cadeado, cada um com a sua forma; os dois juntos vão para a legenda com a palavra híbrida. No "saber a regra não garante receber", a seta de volta, do prédio para quem aplicou, ganha um ponto de interrogação. No "Agora outros três contratos", três cartões novos, 8% ao ano, 100% do CDI e IPCA mais 4% ao ano, sem cadeado nem ponteiro; a legenda continua na lateral. No "o que ainda pode mudar nos outros dois?", os três cartões novos sem nenhum símbolo. Pausa de quatro segundos.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Três contratos de renda fixa chegaram à mesa. Em geral, quem investe empresta dinheiro ao emissor e se torna credor. A palavra fixa se refere à regra de remuneração combinada. Que parte do resultado já conhecemos?
+[upbeat, welcoming voice] Lembra do aluguel do dinheiro? Na renda fixa, quem aplica é quem empresta, e quem recebe o dinheiro combina desde o começo a regra dos juros. Por isso o nome: fixa é a regra de cálculo, e não o resultado. O simulador do clube mostra três contratos de exemplo.
 
-[engaging, conversational voice] No primeiro, a taxa é de oito por cento ao ano. É prefixada. No segundo, o cálculo acompanha cem por cento do CDI. É pós-fixado. No terceiro, o IPCA é combinado com quatro por cento ao ano. É uma regra híbrida.
+[engaging, energetic, conversational voice] O primeiro paga dez por cento ao ano. Esse número fica travado desde o primeiro dia, como um cadeado, e a regra se chama prefixada. O segundo paga noventa e cinco por cento do CDI, uma taxa que muda com o tempo, então o contrato acompanha esse ponteiro, que pode subir ou descer: é pós-fixada. O terceiro junta os dois, IPCA mais cinco por cento ao ano: um pedaço segue um ponteiro e o outro fica travado. Essa regra é híbrida. E saber a regra não garante receber, porque quem pegou o dinheiro ainda precisa conseguir pagar.
 
-[engaging, conversational voice] Mantenha o capital e o prazo iguais. Se o CDI mudar, qual contrato acompanha a mudança diretamente? A regra conhecida ainda deixa perguntas sobre o índice futuro, os custos, a venda antecipada e a capacidade do emissor de pagar.
+[curious] Agora outros três contratos: oito por cento ao ano, cem por cento do CDI, e IPCA mais quatro por cento ao ano. Qual deles já deixa a taxa travada desde o primeiro dia, e o que ainda pode mudar nos outros dois?
 ```
 
-## Parte 2. CDI, IPCA e comparações de rendimento
+## Parte 2. Cento e dez por cento de quê?
 
-**Objetivo:** Interpretar indicadores e percentuais de uma referência; distinguir aproximação de cálculo exato.
+**Objetivo:** Calcular a porcentagem de uma taxa de referência, aplicando-a à taxa e não ao dinheiro aplicado, e manter separado o índice de preços.
 
 **Clipe:** `olitef-inventor-fundamentos-a09-p02`
 
-**Na tela:** No "Cento e dez por cento de quê? Em uma simulação, o CDI do período foi dez por cento", enquadrar a expressão do CDI dentro da porcentagem maior e manter o capital separado. No "Para estimar, multiplique dez por um vírgula um", preencher a primeira linha da tabela e deixar a segunda para a tentativa. No "O IPCA e o IGP-M acompanham preços com metodologias diferentes", agrupar as referências por função e exemplificar dois fatores sucessivos na mesma barra.
+**Na tela:** No "Um anúncio diz: rende cento e cinquenta por cento do CDI!", um anúncio desenhado com 150% do CDI em letras grandes, sem marca nem botão. No "o dinheiro vai mais que dobrar?", meme de 2 s no balão de Dedé: notas se multiplicando, e então o balão para. Pausa de três segundos. No "Se o CDI do período foi doze por cento", uma escala de taxas com o CDI em 12%; três marcadores aparecem nela, um por vez, em 6%, 12% e 18%. Câmera parada. No "A porcentagem vale sobre a taxa", uma barra de dinheiro aplicado fica parada ao lado, do mesmo tamanho; só a escala de taxas muda. No "Essa é uma estimativa simples", um selo de estimativa no canto da escala. No "o IPCA, que mede preços, fica separado", o cartão IPCA, com uma cesta, fica num canto próprio, fora da escala. No "Agora o CDI do período é dez por cento", a escala volta com o CDI em 10%; dois cartões de contrato, 90% do CDI e 110% do CDI, ao lado, sem marcador na escala. No "E quanto fica cada um?", os dois cartões e a escala sem marcadores, com o 10% em destaque. Pausa de quatro segundos.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Cento e dez por cento de quê? Em uma simulação, o CDI do período foi dez por cento. Se uma aplicação acompanha cento e dez por cento do CDI, a porcentagem incide sobre a referência. O capital não dobra por causa desse anúncio.
+[curious] Um anúncio diz: rende cento e cinquenta por cento do CDI! Dedé arregalou os olhos: o dinheiro vai mais que dobrar? Calma, porque a pergunta que decide é: cento e cinquenta por cento de quê?
 
-[engaging, conversational voice] Para estimar, multiplique dez por um vírgula um. Encontramos onze por cento. Agora faça o caminho de noventa por cento do CDI. A conta simplifica um período. Contratos reais podem aplicar percentuais a fatores diários e incluir custos.
+[confident, clear, unhurried voice] Do CDI, que é uma taxa. Se o CDI do período foi doze por cento, cem por cento do CDI são doze por cento; cinquenta por cento do CDI são seis; e cento e cinquenta por cento do CDI são dezoito por cento. A porcentagem vale sobre a taxa, e não sobre o dinheiro aplicado. Essa é uma estimativa simples, de um período: contratos de verdade fazem a conta dia a dia e podem ter custos. E o IPCA, que mede preços, fica separado dessa conta.
 
-[engaging, conversational voice] O IPCA e o IGP-M acompanham preços com metodologias diferentes. A TR é a Taxa Referencial. Em uma regra híbrida, a inflação e a taxa real se combinam por fatores. Somar as duas taxas diretamente pode dar apenas uma aproximação.
+[thoughtful] Agora o CDI do período é dez por cento. Um contrato paga noventa por cento do CDI e outro, cento e dez por cento. O de cento e dez fica acima ou abaixo de dez por cento? E quanto fica cada um?
 ```

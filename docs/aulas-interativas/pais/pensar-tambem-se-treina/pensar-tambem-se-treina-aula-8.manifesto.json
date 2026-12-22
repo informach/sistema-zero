@@ -24,7 +24,7 @@
     },
     {
       "key": "video-a8-fechamento",
-      "plannedVideo": "Título: A família da Paula, um mês depois\n\nRevisar a pista da garrafa e a primeira ação do Theo. Decidir como continuar."
+      "plannedVideo": "Título: Nossa família, um mês depois\n\nRevisar a pista da garrafa e a primeira ação do Dedé. Decidir como continuar."
     },
     {
       "key": "resumo-a8",
@@ -61,8 +61,8 @@
     },
     {
       "key": "fechamento",
-      "title": "A família da Paula, um mês depois",
-      "objective": "Revisar a pista da garrafa e a primeira ação do Theo. Decidir como continuar.",
+      "title": "Nossa família, um mês depois",
+      "objective": "Revisar a pista da garrafa e a primeira ação do Dedé. Decidir como continuar.",
       "intent": "delivery",
       "blockKeys": ["video-a8-fechamento", "resumo-a8", "certificado"],
       "workspaceKey": null,

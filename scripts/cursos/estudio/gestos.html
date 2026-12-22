@@ -1,0 +1,34 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Conferência dos gestos · Sistema Zero</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#1b3155;font:16px/1.5 "Segoe UI",sans-serif}main{max-width:1260px;margin:auto;padding:30px 4%}h1{margin:.3em 0;font-size:clamp(30px,4vw,48px);letter-spacing:-1.5px}p{margin:0 0 20px}a{color:#174bb4}video{display:block;width:100%;max-width:860px;border-radius:16px;margin-bottom:24px}nav,header{display:flex;gap:8px;flex-wrap:wrap;align-items:center}header{position:sticky;top:0;padding:12px 0;background:#f3f6fb;z-index:1}button{color:inherit;font:600 15px "Segoe UI";background:white;padding:10px 14px;border:1px solid #cbd7eb;border-radius:22px;cursor:pointer}button[aria-pressed=true]{background:#153c76;border-color:#153c76;color:white}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:15px}figure{margin:0;background:white;overflow:hidden;border-radius:16px}figcaption{padding:12px 16px;font-weight:600}canvas{display:block;width:100%}input{flex:1;min-width:120px}label{font-weight:600}small{display:block;margin:12px 0;color:#455d80}#step[hidden]{display:none}#step{width:100%;display:flex;align-items:center;gap:14px}
+</style>
+<main><a href="../../index.html">← Voltar aos três pilotos</a><h1>Braços, mãos e cabelo</h1>
+<p>Recorte do Faísca em câmera lenta a ¼ da velocidade. Observe a subida, a distância entre os punhos e o cabelo e a volta ao repouso.</p>
+<video src="bracos.mp4" controls muted playsinline loop></video>
+<h2>Conferência por personagem</h2>
+<p>Escolha uma pose para comparar o elenco. Em movimento, arraste o controle para percorrer a subida e a descida. As estrelas marcam os alvos de apontar no cenário de teste.</p>
+<header><nav></nav><div id="step"><label for="slider">Movimento</label><input id="slider" type="range" min="0" max="24" value="7"><output></output></div></header>
+<section></section><small>Zappy mantém a animação própria do mascote.</small></main>
+<script>
+const roster=__ELENCO__, poses=['Repouso','Palmas','Mãos ao alto','Aceno','Apresentar','Apontar →','Apontar ←','Comemorar','Escuta','Movimento']
+const $=s=>document.querySelector(s)
+const items=roster.map(a=>{
+ const f=document.createElement('figure'),canvas=document.createElement('canvas'),cap=document.createElement('figcaption')
+ canvas.width=320;canvas.height=300;cap.textContent=a.nome
+ f.append(canvas,cap);$('section').append(f)
+ const images=['poses','movimento'].map(mode=>{const img=new Image();img.onload=()=>draw();img.src='elenco/'+a.id+'-'+mode+'.png';return img})
+ return {canvas,images}
+})
+let sel=2
+function draw(){
+ const seq=sel===9, index=seq?Number($('#slider').value):sel
+ $('#step').hidden=!seq;$('output').textContent=(index+1)+' / 25'
+ for(const {canvas,images} of items){
+  const img=images[+seq]
+  if(img.naturalWidth)canvas.getContext('2d').drawImage(img,320*index,0,320,300,0,0,320,300)
+ }
+ document.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===sel)))
+}
+poses.forEach((name,i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>{sel=i;draw()};$('nav').append(b)})
+$('#slider').oninput=draw;draw()
+</script></html>

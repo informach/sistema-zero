@@ -1,12 +1,14 @@
 # Aula 1 · Um lugar para cada peça
 
-**Objetivo observável:** Mostrar a relação por uma escolha, construção ou previsão.
+**Objetivo observável:** Descobrir se sobra ou se falta pondo um em cada lugar, e contar tocando cada peça uma vez.
 
 **Pré-requisitos e apoio:** Observar o repertório antes de apresentar números, formas e instruções novos. Fala, gesto, objetos grandes e apontamento. Uma relação por vez; leitura pelo adulto. A manipulação faz parte da explicação.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-01.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; toda criança ilustrada é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
+
+**Pausas:** cada `[short pause]` depois de uma pergunta ou de um pedido de gesto é a vez da criança. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -14,46 +16,45 @@
 
 **Modelo:** Demonstrar uma ação e deixar o efeito visível. Relacionar a palavra falada ao objeto; não exigir que leia o comando.
 
-**Participacao:** A criança escolhe, monta, aponta ou fala. O adulto pode operar o aparelho enquanto ela toma a decisão.
+**Participação:** A criança escolhe, monta, aponta ou fala. O adulto pode operar o aparelho enquanto ela toma a decisão.
 
 **Retirada:** Repetir com uma pequena mudança, mantendo o modelo visível se necessário. A ajuda operacional continua disponível.
 
-**Evidencia:** Mostrar a relação e aplicá-la em outro caso pequeno. Não exigir escrita, rapidez, arrasto fino ou explicação formal.
+**Evidência:** Mostrar a relação e aplicá-la em outro caso pequeno. Não exigir escrita, rapidez, arrasto fino ou explicação formal.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · Uma descoberta para observar
+## Parte 1 · Um ursinho em cada cadeira
 
 **Clipe:** `video-1-ideia`
 
-**Na tela:** No "Coloque uma peça em cada lugar", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "O Dedé está arrumando um lanche", Dedé no tapete, com três cadeirinhas em fila e quatro ursinhos num montinho; Helena à esquerda. No "Será que tem uma cadeira para cada ursinho?", pausa: Helena escuta e nada se mexe. No "Um ursinho aqui", cada ursinho vai para uma cadeira quando a fala diz aqui. No "sobrou um ursinho em pé", o ursinho sem cadeira ganha um contorno que pulsa. No "É igual à dança das cadeiras", desenho de 2 a 3 segundos: a roda da dança das cadeiras com um ursinho sem lugar. No "Aponte para o ursinho que ficou sem cadeira.", pausa com a cena parada no ursinho em pé.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Coloque uma peça em cada lugar. Encostar uma peça em outra ajuda a descobrir se os dois grupos têm a mesma quantidade, mesmo quando estão espalhados. Eu separo o que já contei para não contar de novo. O último número que falo diz quantas peças há. Se eu só mudar os objetos de lugar, sem colocar nem tirar nenhum, a quantidade continua a mesma. Você pode mostrar sua resposta com os dedos, com peças ou apontando.
+[upbeat, welcoming voice] O Dedé está arrumando um lanche de faz de conta. Ele colocou três cadeirinhas e trouxe os ursinhos. [curious] Será que tem uma cadeira para cada ursinho? [short pause] [engaging, energetic, conversational voice] Para descobrir, nem precisa contar. É só pôr um ursinho em cada cadeira, um de cada vez. [confident, clear, unhurried voice] Um ursinho aqui, outro aqui e mais um aqui. [pleased, lively voice] Olha só: as cadeiras ficaram cheias, mas sobrou um ursinho em pé. [engaging, energetic, conversational voice] Então tem mais ursinhos do que cadeiras. É igual à dança das cadeiras: quem fica sem lugar mostra que faltou cadeira. Um em cada lugar mostra se sobra ou se falta. [upbeat, encouraging voice] Aponte para o ursinho que ficou sem cadeira. [short pause] Achou? Então clique em Próxima parte.
 ```
 
-## Parte 2 · Veja uma possibilidade
+## Parte 2 · Contar cada um uma vez
 
 **Clipe:** `video-1-exemplo`
 
-**Na tela:** No "Monte quatro lugares e três peças", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "espalhou os ursinhos pelo tapete", os quatro ursinhos se espalham pelo tapete. No "será que ficaram mais ursinhos?", pausa com os ursinhos espalhados. No "o ursinho que eu já contei vai para o lado", o dedo de Helena toca um ursinho e ele vai para uma fileira ao lado. No "Conte comigo: um, dois, três, quatro.", cada ursinho acende e ganha o seu número quando a fala diz o número. No "Espalhar não traz ursinho novo", os ursinhos voltam a se espalhar e continuam quatro. No "Tem quatro lugares e três peças.", troca para o visual do jogo: quatro lugares tracejados e três peças coloridas fora deles. No "Será que dá uma peça para cada lugar?", pausa final com as peças paradas fora dos lugares.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Monte quatro lugares e três peças. Falta uma peça para que cada lugar receba uma. Depois espalhe as três peças e confira que continuam sendo três. Já contei esta peça. Vou separar para não contar de novo. Espalhar as peças não coloca nenhuma peça nova. Você pode mostrar sua ideia com peças, desenho ou apontamento. Quando terminar, clique em Próxima parte.
+[engaging, energetic, conversational voice] Depois do lanche, o Dedé espalhou os ursinhos pelo tapete. [curious] Agora que estão longe uns dos outros, será que ficaram mais ursinhos? [short pause] [engaging, energetic, conversational voice] Vamos contar juntos, tocando em cada ursinho uma vez só. Repare: o ursinho que eu já contei vai para o lado, assim eu não conto de novo. [confident, clear, unhurried voice] Conte comigo: um, dois, três, quatro. [engaging, energetic, conversational voice] O último número que eu falo diz quantos ursinhos tem: quatro, os mesmos de antes. Espalhar não traz ursinho novo e não leva nenhum embora. [upbeat, encouraging voice] Agora é a sua vez, com as peças coloridas. Tem quatro lugares e três peças. Será que dá uma peça para cada lugar? [short pause] Para descobrir, clique em Próxima parte.
 ```
 
-## Verificação formativa
+## Faça você
 
-Coloque 5 peças em fila e conte uma por vez. Quantas peças há?
+Depois do vídeo 2, o jogo da Faísca, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois.
 
-**Referência para quem acompanha:** Cada peça é contada uma vez; o último número é 5.
+1. **Como no vídeo:** Leve uma peça para cada lugar. Rever: “No vídeo: um em cada lugar mostra se sobra ou se falta.”
+2. **Agora outro caso:** Toque em cada peça para contar. Uma vez cada uma. Rever: “No vídeo: espalhar não traz ursinho novo e não leva nenhum embora.”
 
-## Experiência ou aplicação breve
-
-Manipulação breve com peças e representação grande; o adulto lê sem escolher a resposta.
+**Na apostila (Sua vez de descobrir):** Coloque 5 peças em fila e conte uma por vez. Quantas peças há? Referência para quem acompanha: Cada peça é contada uma vez; o último número é 5.
 
 **Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

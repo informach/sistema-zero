@@ -4,36 +4,36 @@ Fonte de produção. Depois dos dois vídeos, a criança participa da seção Fa
 
 ## Parte 1. O valor inicial como referência
 
-**Objetivo:** Distinguir capital, juros e montante e calcular crescimento simples com taxa e prazo compatíveis.
+**Objetivo:** Distinguir capital, juros e montante e explicar que, nos juros simples, os juros de cada mês são calculados sobre o capital do começo, com taxa e prazo na mesma unidade.
 
 **Clipe:** `olitef-inventor-fundamentos-a05-p01`
 
-**Na tela:** No "Usar dinheiro emprestado pode ter um custo", destacar capital, taxa mensal e três meses em uma linha do tempo. No "Um por cento de trezentos são três reais", inserir um bloco de seis por mês sem aumentar a faixa que representa a base. No "Depois de visualizar, registre a conta", substituir os números pelos nomes das grandezas e destacar mês na taxa e no prazo.
+**Na tela:** No "Pegar dinheiro emprestado é como alugar uma bicicleta", meme vetorial de 2 a 3 s: Dedé pedala uma bicicleta com a plaquinha alugada, e um taxímetro de brincadeira gira no guidão. No "o valor emprestado se chama capital", uma barra azul com o rótulo capital; uma barrinha dourada com brilho no contorno, rótulo juros; uma chave junta as duas com o rótulo montante. No "o clube pega trezentos reais de capital", a barra azul vira 300; ao lado, os cartões 2% ao mês e três meses, e uma linha do tempo de três meses vazios. No "todo mês a conta volta ao capital do começo", de cada mês da linha sai uma seta que volta à mesma barra azul de 300, sem tocar em nada que se juntou. No "um por cento de trezentos é a centésima parte, três reais", a barra de 300 em cem segmentos finos; um segmento acende com o número 3. No "Repare também nas unidades", os cartões ao mês e meses ganham o mesmo contorno, lado a lado. No "os juros passam de vinte reais?", a linha dos três meses com os lugares das barrinhas douradas vazios e uma marca tracejada em 20. Pausa de quatro segundos.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Usar dinheiro emprestado pode ter um custo. Os juros remuneram quem empresta e fazem parte do que paga quem toma o empréstimo. Vamos estudar uma simulação com capital de trezentos reais e juros simples de dois por cento ao mês.
+[curious] Pegar dinheiro emprestado é como alugar uma bicicleta: você usa o que é de outra pessoa por um tempo e paga por esse uso. No dinheiro, o valor emprestado se chama capital, o aluguel se chama juros, e o total devolvido, capital mais juros, se chama montante. Numa simulação, o clube pega trezentos reais de capital, com juros simples de dois por cento ao mês, por três meses.
 
-[engaging, conversational voice] Um por cento de trezentos são três reais. Dois por cento são seis. No regime simples, cada mês usa os trezentos reais iniciais como referência. Desenhe três parcelas iguais. O total de juros passa de vinte reais?
+[confident, clear, unhurried voice] Juros simples querem dizer que todo mês a conta volta ao capital do começo, os trezentos, e não ao total que já se juntou. Para achar dois por cento, comece por um por cento: um por cento de trezentos é a centésima parte, três reais. Repare também nas unidades: a taxa é ao mês e o prazo está em meses, então a conta combina. Se a taxa fosse ao ano, ia precisar de outro cuidado.
 
-[engaging, conversational voice] Depois de visualizar, registre a conta. Capital vezes taxa em forma decimal vezes número de meses dá os juros simples. Some o capital para obter o montante. Sempre confira se o prazo está na mesma unidade da taxa.
+[thoughtful] Agora, antes de fazer a conta inteira, um palpite: nos três meses, os juros passam de vinte reais?
 ```
 
 ## Parte 2. Quando os juros entram na base
 
-**Objetivo:** Acompanhar crescimento composto por períodos e explicar a mudança da base.
+**Objetivo:** Comparar juros simples e compostos período a período e explicar que, nos compostos, os juros de antes entram na base do período seguinte.
 
 **Clipe:** `olitef-inventor-fundamentos-a05-p02`
 
-**Na tela:** No "Agora há dois caminhos para duzentos reais", abrir duas linhas com o mesmo saldo inicial e repetir o primeiro acréscimo. No "No caminho simples, voltamos aos duzentos iniciais", iluminar a base de cada linha e separar a faixa dos juros acumulados. No "Outra maneira de enxergar a capitalização é multiplicar o saldo por um vírgula um em cada etapa", trocar duas multiplicações pelo fator elevado ao quadrado e manter a tabela aberta.
+**Na tela:** No "Sabe a bola de neve que desce o morro", meme vetorial de 2 a 3 s: uma bola de neve rola morro abaixo e cresce, levando a neve que já tinha grudado. No "Imagine quinhentos reais a dez por cento por período", quadro de duas linhas, simples em cima e compostos embaixo, com as colunas começo, primeiro e segundo período; 500 no começo das duas. No "o total vai a quinhentos e cinquenta", as duas linhas preenchem o primeiro período com 550, uma de cada vez. No "os dois caminhos somam o mesmo valor?", a coluna do segundo período vazia nas duas linhas. Pausa de três segundos. No "Nos juros simples, a conta volta aos quinhentos do começo", uma seta sai do 500 da linha de cima até o segundo período, que recebe 600. No "Nos juros compostos, a base passa a ser os quinhentos e cinquenta", uma seta sai do 550 da linha de baixo até o segundo período, que recebe 605; a bola de neve pequena passa no canto. No "Esses cinco a mais são juros sobre juros", os 5 de diferença entre 600 e 605 ganham contorno dourado, com o rótulo juros sobre juros. No "numa dívida que fica parada", um envelope de conta esquecido na gaveta cresce um pouco, como a bola de neve. No "Agora dois caminhos começam com duzentos reais", um quadro novo de duas linhas com 200 no começo e as colunas do primeiro e do segundo período vazias. No "de quanto é a diferença e de onde ela vem?", as colunas vazias pulsando nas duas linhas. Pausa de quatro segundos.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Agora há dois caminhos para duzentos reais. Ambos usam dez por cento por período. No primeiro período, os dois chegam a duzentos e vinte. Dá para prever se terminarão juntos no segundo?
+[curious] Sabe a bola de neve que desce o morro e vai ficando maior? Ela cresce porque a neve nova gruda em tudo o que ela já juntou. Com os juros pode acontecer a mesma coisa.
 
-[engaging, conversational voice] No caminho simples, voltamos aos duzentos iniciais. No composto, o saldo de duzentos e vinte vira a nova base. Calcule a décima parte de cada base. Em qual delas os juros anteriores também rendem?
+[engaging, energetic, conversational voice] Imagine quinhentos reais a dez por cento por período. No primeiro período, dez por cento de quinhentos são cinquenta, e o total vai a quinhentos e cinquenta. E no segundo período, os dois caminhos somam o mesmo valor? Não, e é aí que eles se separam. Nos juros simples, a conta volta aos quinhentos do começo: mais cinquenta, e o total chega a seiscentos. Nos juros compostos, a base passa a ser os quinhentos e cinquenta, juros de antes incluídos: dez por cento disso são cinquenta e cinco, e o total chega a seiscentos e cinco. Esses cinco a mais são juros sobre juros.
 
-[engaging, conversational voice] Outra maneira de enxergar a capitalização é multiplicar o saldo por um vírgula um em cada etapa. Dois fatores iguais podem ser escritos como uma potência. Confira primeiro pela tabela. O mesmo efeito pode aumentar uma dívida.
+[thoughtful] E isso vale para os dois lados: numa dívida que fica parada, os juros de antes também passam a ter juros. Agora dois caminhos começam com duzentos reais, a dez por cento por período, por dois períodos, um com juros simples e o outro com juros compostos. Eles terminam iguais? Se não, de quanto é a diferença e de onde ela vem?
 ```

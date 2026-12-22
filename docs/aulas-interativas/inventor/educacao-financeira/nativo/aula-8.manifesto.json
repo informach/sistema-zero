@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Guardar, investir e ter um objetivo\n\nDistinguir aportes, rendimento e risco e relacionar objetivo, prazo e recurso disponível.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a08-p01"
+      "plannedVideo": "Título: De onde veio o aumento?\n\nSeparar aporte, saque e rendimento num extrato, deixar fora o que foi só prometido e explicar de onde veio o aumento do saldo.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a08-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Risco, retorno, prazo e liquidez\n\nDistinguir riscos de crédito, mercado e liquidez e comparar opções segundo uma finalidade.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a08-p02"
+      "plannedVideo": "Título: Três riscos, três perguntas\n\nReconhecer os riscos de liquidez, de mercado e de crédito por três perguntas e comparar opções pela data em que o dinheiro é necessário.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a08-p02"
     },
     {
       "key": "faca-voce",
@@ -33,7 +33,7 @@
                 "prompt": "Reconstrua o fechamento da conta.",
                 "hints": [
                   "Marque apenas operações concluídas. O saque tem sinal de saída.",
-                  "Retire o saque do aporte. Compare essa parte com a mudança total."
+                  "Separe o que a própria pessoa colocou e tirou do que a aplicação acrescentou."
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
@@ -68,7 +68,7 @@
                   "fim": 1,
                   "previsao": 2,
                   "ajuste": "Revise o registro. Marque apenas operações concluídas. O saque tem sinal de saída.",
-                  "tente": "Teste a explicação. Retire o saque do aporte. Compare essa parte com a mudança total.",
+                  "tente": "Teste a explicação. Separe o que a própria pessoa colocou e tirou do que a aplicação acrescentou.",
                   "explanation": "O saldo chegou a R$ 181. Dos R$ 31 de aumento, R$ 25 vieram da movimentação da própria pessoa. Só R$ 6 são rendimento."
                 }
               }
@@ -82,7 +82,7 @@
                 "kind": "faisca_game",
                 "prompt": "Relacione os riscos aos acontecimentos.",
                 "hints": [
-                  "Liquidez é acesso a tempo. Mercado envolve preço. Crédito depende do pagamento pelo emissor.",
+                  "Para cada acontecimento, pergunte o que está em jogo: a data, o preço ou quem paga.",
                   "Compare a data de acesso com a do compromisso sem depender do preço de uma venda."
                 ],
                 "config": {
@@ -120,7 +120,7 @@
                   "inicio": [[1, 2, 0]],
                   "fim": 2,
                   "previsao": 0,
-                  "ajuste": "Revise o registro. Liquidez é acesso a tempo. Mercado envolve preço. Crédito depende do pagamento pelo emissor.",
+                  "ajuste": "Revise o registro. Para cada acontecimento, pergunte o que está em jogo: a data, o preço ou quem paga.",
                   "tente": "Teste a explicação. Compare a data de acesso com a do compromisso sem depender do preço de uma venda.",
                   "explanation": "O prazo de A é compatível, nas condições descritas. Promessa de ganho não resolve atraso. Ainda é preciso avaliar o risco de quem paga."
                 }
@@ -134,8 +134,8 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Guardar, investir e ter um objetivo",
-      "objective": "Distinguir aportes, rendimento e risco e relacionar objetivo, prazo e recurso disponível.",
+      "title": "De onde veio o aumento?",
+      "objective": "Separar aporte, saque e rendimento num extrato, deixar fora o que foi só prometido e explicar de onde veio o aumento do saldo.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -148,8 +148,8 @@
     },
     {
       "key": "parte-2",
-      "title": "Risco, retorno, prazo e liquidez",
-      "objective": "Distinguir riscos de crédito, mercado e liquidez e comparar opções segundo uma finalidade.",
+      "title": "Três riscos, três perguntas",
+      "objective": "Reconhecer os riscos de liquidez, de mercado e de crédito por três perguntas e comparar opções pela data em que o dinheiro é necessário.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

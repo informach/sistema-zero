@@ -1,14 +1,14 @@
 # Aula 12 · Área e perímetro são perguntas diferentes
 
-**Objetivo observável:** Explicar e aplicar área e perímetro são perguntas diferentes, conferindo condições e resultado.
+**Objetivo observável:** Calcular a área de uma figura tirando da área toda o pedaço que saiu, comparar com a divisão em retângulos e distinguir o que acontece com a área e com o contorno.
 
 **Pré-requisitos e apoio:** Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade. Exemplos numéricos antes da generalização. Diagrama, tabela e expressão conectados explicitamente. Planejar em etapas.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-12.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão Inventor (11 e 12 anos) do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; todo jovem ilustrado é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
 
-**Evolução dos personagens:** usar Dedé e Debinha em transição ou versão adolescente adequada a esta faixa. Preservar a fisionomia reconhecível dos originais; amadurecer proporções, postura, expressão e figurino. Conferir lado a lado com as referências oficiais antes de aprovar a arte.
+**Pausas:** cada `[short pause]` depois de uma pergunta, de uma aposta ou de um pedido de explicação é a vez de quem assiste. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -16,106 +16,57 @@
 
 **Modelo:** Relacionar caso pequeno, diagrama ou tabela e símbolo. Explicar o que permanece e o que muda em cada registro.
 
-**Participacao:** Registrar previsão e testar uma mudança por vez. Separar resultado observado e interpretação; oferecer modelo de registro.
+**Participação:** Registrar previsão e testar uma mudança por vez. Separar resultado observado e interpretação; oferecer modelo de registro.
 
 **Retirada:** Pedir alteração de um exemplo e discussão do limite da hipótese. Oferecer pistas por necessidade, sem pressupor autonomia por idade.
 
-**Evidencia:** Justificativa curta com condições claras e aplicação em outro caso. Vários testes favoráveis não bastam para provar afirmação universal.
+**Evidência:** Justificativa curta com condições claras e aplicação em outro caso. Vários testes favoráveis não bastam para provar afirmação universal.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · A ideia que organiza a solução
+## Parte 1 · Menos palco, mais fita
 
 **Clipe:** `video-12-ideia`
 
-**Na tela:** No "Perímetro mede o contorno; área mede a superfície coberta", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "O grêmio vai reformar o palco da escola: o chão é um retângulo de oito placas por seis, e uma fita de LED vai contornar a borda.", auditório da escola; Dedé de uniforme com uma prancheta diante do palco; a fita de LED enrolada no canto. Helena à esquerda. No "Só que a escada vai ficar num recorte de duas placas por duas, no meio da frente do palco.", vista de cima do chão do palco, em malha de 8 por 6 placas; um recorte de 2 por 2 no meio da frente fica cinza. No "E a sua?", pausa de 3 s: nada se mexe; a área Hipótese do quadro de investigação mostra “menos fita?”. No "A área diminuiu, sim: a área é a área toda menos o pedaço que saiu.", a malha inteira acende linha por linha; embaixo, 8 × 6 − 2 × 2 = 48 − 4 = 44, cada parte com um rótulo: área toda, pedaço, o que sobra. No "Agora siga a borda.", a borda do palco se acende devagar; os dois lados que saem ficam tracejados e os seis lados novos do recorte acendem em outra cor; embaixo, 28 → 32. No "A hipótese do Dedé não resistiu: área e contorno são perguntas diferentes.", Helena de volta; atrás dela, o quadro de investigação com “menos fita?” riscado; Dedé coça a cabeça e sorri. No "Com o dedo no ar, percorra a borda do palco com o recorte e conte os lados novos.", pausa de 3 s: a vista de cima do palco parada, com o recorte e a borda acesa.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Perímetro mede o contorno; área mede a superfície coberta. Em um retângulo, somamos duas larguras e duas alturas para o perímetro. Para a área, contamos linhas de quadradinhos: largura vezes altura. Cortar e rearranjar peças sem perda conserva a área, mas pode alterar o contorno. Quando duas peças se encostam por um segmento, esse segmento deixa de pertencer ao contorno externo e foi contado duas vezes na soma dos perímetros. Para figuras irregulares, decomponha em regiões conhecidas ou complete um retângulo e retire as partes que sobram. Explicite as unidades: centímetro para comprimento e centímetro quadrado para área. Uma figura pode ter a mesma área e perímetro diferente de outra; construa um exemplo para conferir.
+[upbeat, welcoming voice] O grêmio vai reformar o palco da escola: o chão é um retângulo de oito placas por seis, e uma fita de LED vai contornar a borda. [engaging, energetic, conversational voice] Só que a escada vai ficar num recorte de duas placas por duas, no meio da frente do palco. [curious] O palco perdeu placas. A fita da borda também vai diminuir? A hipótese do Dedé é que sim: menos palco, menos fita. E a sua? [short pause] [confident, clear, unhurried voice] A área diminuiu, sim: a área é a área toda menos o pedaço que saiu. Oito vezes seis são quarenta e oito placas, menos quatro do recorte, quarenta e quatro. Agora siga a borda. A frente do palco perdeu dois lados de placa, mas a borda passou a entrar no recorte e ganhou seis: dois de cada lado e dois no fundo. A fita aumentou de vinte e oito para trinta e dois. [pleased, lively voice] A hipótese do Dedé não resistiu: área e contorno são perguntas diferentes. A área conta as placas por dentro, e o contorno mede a borda. [upbeat, encouraging voice] Com o dedo no ar, percorra a borda do palco com o recorte e conte os lados novos. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Por dentro e pela borda
+## Parte 2 · Dividir ou completar
 
 **Clipe:** `video-12-ideia-1`
 
-**Na tela:** No "Vamos começar por um caso concreto e dar significado a cada símbolo usado", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Um retângulo tem 5 linhas e 3 colunas de quadradinhos unitários. Qual é a área? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque a superfície contada e explique a unidade quadrada.].
+**Na tela:** No "O Dedé vai trocar o piso do quarto, que tem forma de L: um retângulo de nove placas por cinco, sem um canto de quatro por dois, onde fica o armário.", quarto do Dedé; o chão visto de cima em malha de placas, em forma de L, com o armário no canto; Dedé e Debinha olham a planta. Helena à esquerda. No "O Dedé cortou o L em dois retângulos: um de nove por três, com vinte e sete placas, e outro de cinco por dois, com dez.", na metade esquerda, o L do Dedé cortado em dois retângulos coloridos, com 27 e 10, e a soma 37 embaixo. No "A Debinha completou o retângulo: nove vezes cinco são quarenta e cinco.", na metade direita, na mesma escala, o L da Debinha completado com o canto tracejado; 45 − 8 = 37 embaixo. No "Quando vale mais a pena cada estratégia?", pausa de 3 s: as duas metades paradas. No "Completar o retângulo e tirar o pedaço dá o mesmo que dividir a figura em dois retângulos.", embaixo do L do Dedé, o rótulo “Dividir em partes”; embaixo do L da Debinha, “Completar e tirar”; os dois 37 acendem juntos. No "Agora é a sua vez.", fusão para o palco do jogo da aula 12; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Área toda”, “Tirar o pedaço”, “O que sobra”. No "O retângulo tem sete linhas de oito quadradinhos, e um pedaço de três por três sai do canto.", visual do jogo: o retângulo de sete linhas de oito, com o pedaço de três por três marcado no canto, sem nenhum número. No "Antes de contar, aposte: tirar esse pedaço diminui a área.", pausa de 3 s: nada é contado; o pedaço do canto pulsa.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Vamos começar por um caso concreto e dar significado a cada símbolo usado. Marque a superfície contada e explique a unidade quadrada. Um retângulo tem 5 linhas e 3 colunas de quadradinhos unitários. Qual é a área? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 5 vezes 3 é igual a 15 unidades quadradas. Relacione o resultado ao desenho ou à tabela antes de generalizar. Compare outro caso: Um retângulo mede 6 cm por 4 cm. Qual é sua área em cm ao quadrado? Pause para tentar. Ao continuar, confira: São 4 fileiras de 6 quadrados de 1 cm ao quadrado: 6 vezes 4 é igual a 24 cm ao quadrado.
+[upbeat, welcoming voice] O Dedé vai trocar o piso do quarto, que tem forma de L: um retângulo de nove placas por cinco, sem um canto de quatro por dois, onde fica o armário. [engaging, energetic, conversational voice] O Dedé cortou o L em dois retângulos: um de nove por três, com vinte e sete placas, e outro de cinco por dois, com dez. Somou e chegou a trinta e sete. A Debinha completou o retângulo: nove vezes cinco são quarenta e cinco. Depois tirou o pedaço do armário, quatro vezes dois, oito, e também chegou a trinta e sete. [curious] Os dois chegaram ao mesmo número. Quando vale mais a pena cada estratégia? [short pause] [pleased, lively voice] Completar o retângulo e tirar o pedaço dá o mesmo que dividir a figura em dois retângulos. Tirar é mais rápido quando falta um retângulo só, e dividir ajuda quando não há o que completar. Os dois jeitos juntos conferem a conta. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: a área toda, tirar o pedaço e ver o que sobra. [engaging, energetic, conversational voice] O retângulo tem sete linhas de oito quadradinhos, e um pedaço de três por três sai do canto. [curious] Antes de contar, aposte: tirar esse pedaço diminui a área. E o contorno, diminui também ou pode ficar igual? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Parte 3 · Tirar uma peça muda o quê?
+## Faça você
 
-**Clipe:** `video-12-ideia-2`
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e terminam no “Por quê?”, a escolha da razão certa entre três cartões. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
-**Na tela:** No "Formule uma previsão para este segundo caso e registre por que a espera", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Um retângulo tem lados 6 cm e 4 cm. Qual é o perímetro? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Acompanhe somente o contorno externo; observe bordas compartilhadas.].
+1. **Como no vídeo:** Quantos quadradinhos tem o retângulo todo, de 7 por 8? Complete o registro. Rever: “No vídeo: a área é a área toda menos o pedaço que saiu. Área e contorno são perguntas diferentes.”
+2. **Agora outro caso:** Agora 10 por 6, tirando um pedaço de 4 por 2. Tire o pedaço e diga quanto sobra. Rever: “No vídeo: completar o retângulo e tirar o pedaço dá o mesmo que dividir a figura em dois retângulos.”
 
-**Fala para ElevenLabs:**
+**Verificação da apostila:** De um retângulo 7 por 6, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra? Referência para quem acompanha: Área total 42, menos 6: 36.
 
-```text
-[engaging, energetic, conversational voice] Formule uma previsão para este segundo caso e registre por que a espera. Acompanhe somente o contorno externo; observe bordas compartilhadas. Um retângulo tem lados 6 cm e 4 cm. Qual é o perímetro? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 6 mais 4 mais 6 mais 4 é igual a 20 cm. Compare previsão e resultado. Separe o que observou da explicação que propôs. Compare outro caso: De uma placa 4 por 4 formada por quadrados unitários, retiramos um quadrado de canto. Qual é a área restante? Pause para tentar. Ao continuar, confira: A placa tinha 16 quadrados. Tirando um, restam 15 unidades de área.
-```
+**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
 
-## Parte 4 · Contorno e cobertura
-
-**Clipe:** `video-12-ideia-3`
-
-**Na tela:** No "Acompanhe a mesma relação numa representação diferente", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: De um retângulo 5 por 7, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque a superfície contada e explique a unidade quadrada.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Acompanhe a mesma relação numa representação diferente. Marque a superfície contada e explique a unidade quadrada. De um retângulo 5 por 7, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Área total 35, menos 6: 29. Indique o que cada parte do registro representa e onde as duas leituras concordam. Compare outro caso: Uma horta retangular mede 6 m por 4 m. Quantos metros de cerca contornam a horta? Pause para tentar. Ao continuar, confira: O perímetro soma os quatro lados: duas larguras e duas alturas.
-```
-
-## Parte 5 · Compor e recortar áreas
-
-**Clipe:** `video-12-ideia-4`
-
-**Na tela:** No "Teste uma mudança por vez e observe quais condições continuam necessárias", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Dois quadrados de lado 3 cm são unidos por um lado inteiro. Qual é o perímetro externo? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Acompanhe somente o contorno externo; observe bordas compartilhadas.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Teste uma mudança por vez e observe quais condições continuam necessárias. Acompanhe somente o contorno externo; observe bordas compartilhadas. Dois quadrados de lado 3 cm são unidos por um lado inteiro. Qual é o perímetro externo? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. A soma dos perímetros é 24; o lado compartilhado foi contado duas vezes: 24 menos 6 é igual a 18. Um caso favorável pode apoiar uma hipótese, mas sozinho não prova que ela vale sempre. Compare outro caso: Uma horta retangular mede 9 m por 7 m. Quantos metros de cerca contornam a horta? Pause para tentar. Ao continuar, confira: O perímetro soma os quatro lados: duas larguras e duas alturas.
-```
-
-## Parte 6 · Medidas em representações
-
-**Clipe:** `video-12-ideia-5`
-
-**Na tela:** No "Agora a tarefa pede explicar ou justificar", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Um triângulo e um retângulo têm a mesma base e a mesma altura perpendicular. Compare suas áreas e explique usando uma composição. Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque a superfície contada e explique a unidade quadrada.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Agora a tarefa pede explicar ou justificar. Prepare um argumento antes de conferir. Marque a superfície contada e explique a unidade quadrada. Um triângulo e um retângulo têm a mesma base e a mesma altura perpendicular. Compare suas áreas e explique usando uma composição. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. O triângulo tem metade da área do retângulo. Duas cópias congruentes do triângulo formam um paralelogramo com essa base e altura; a área total é base vezes altura. Confira se o argumento atende a todos os casos declarados. Uma fala ou um esquema pode preparar a escrita.
-```
-
-## Parte 7 · Uma escolha sua
+## Parte 3 · Olho no raciocínio: a borda que muda de lugar
 
 **Clipe:** `video-12-conferir`
 
-**Na tela:** No "Somar os perímetros das peças incluindo bordas internas ou usar a fórmula da área quando se", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "A Debinha cortou uma placa de cortiça para o mural do quarto, de cinquenta centímetros por quarenta, e tirou um quadrado de dez por dez num canto, para encaixar perto da tomada.", quarto da Debinha; ela na escrivaninha com a placa de cortiça, o canto recortado e um rolo de fita colorida; Dedé encostado na estante. Helena à esquerda. No "Ela vai colar a fita em toda a borda e pensou: o retângulo tinha cento e oitenta centímetros de borda, o canto que saiu tinha quarenta de contorno, então ficam cento e quarenta.", um balão de pensamento sobre a Debinha com 180 − 40 = 140. No "Em que ponto o raciocínio da Debinha escorregou?", pausa de 3 s: nada se mexe. No "Ela tratou o contorno como se fosse área, tirando o pedaço.", a placa vista de frente; os dois trechos de 10 cm que saem ficam tracejados e os dois trechos de 10 cm do recorte acendem em outra cor, deslizando para o lugar deles. No "Por isso a fita continua com cento e oitenta centímetros.", a borda inteira acende com 180 cm; o quadrado do canto, cinza, ganha o rótulo 100 cm². No "A área conta o que fica por dentro, e o contorno mede a borda.", o balão da Debinha some; ela corta a fita no comprimento certo; Dedé faz sinal de positivo. No "Explique em voz alta, como se fosse para a Debinha, por que tirar o canto não encurtou a fita.", pausa de 3 s: a cena parada na placa com os trechos de borda destacados.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Somar os perímetros das peças incluindo bordas internas ou usar a fórmula da área quando se pede o contorno. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] A Debinha cortou uma placa de cortiça para o mural do quarto, de cinquenta centímetros por quarenta, e tirou um quadrado de dez por dez num canto, para encaixar perto da tomada. [thoughtful] Ela vai colar a fita em toda a borda e pensou: o retângulo tinha cento e oitenta centímetros de borda, o canto que saiu tinha quarenta de contorno, então ficam cento e quarenta. [curious] Em que ponto o raciocínio da Debinha escorregou? [short pause] [reassuring, encouraging voice] Ela tratou o contorno como se fosse área, tirando o pedaço. Mas, quando um canto sai, dois trechos da borda saem e dois trechos novos, do mesmo tamanho, aparecem dentro do recorte. A borda só muda de lugar. [confident, clear, unhurried voice] Por isso a fita continua com cento e oitenta centímetros. Quem diminuiu foi a área: cem centímetros quadrados a menos. [pleased, lively voice] A área conta o que fica por dentro, e o contorno mede a borda. [upbeat, encouraging voice] Explique em voz alta, como se fosse para a Debinha, por que tirar o canto não encurtou a fita. [short pause] Quando terminar, clique em Concluir aula.
 ```
-
-## Verificação formativa
-
-De um retângulo 7 por 6, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra?
-
-**Referência para quem acompanha:** Área total 42, menos 6: 36.
-
-## Experiência ou aplicação breve
-
-Malha de recorte e recomposição: área e contorno destacados separadamente, com previsão antes da medição.
-
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

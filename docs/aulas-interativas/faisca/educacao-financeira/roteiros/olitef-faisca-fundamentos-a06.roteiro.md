@@ -4,20 +4,20 @@ Fonte de produção. Depois dos dois vídeos, a criança participa da seção Fa
 
 ## Parte 1. Um valor que pode mudar
 
-**Objetivo:** Perceber que o valor de uma participação pode aumentar ou diminuir.
+**Objetivo:** Perceber que o valor de uma participação pode aumentar ou diminuir e que ninguém sabe com certeza como ele vai estar amanhã.
 
 **Clipe:** `olitef-faisca-fundamentos-a06-p01`
 
-**Na tela:** No "Imagine uma loja de brincadeira", apresentar o cartão estrelado e cinco fichas alinhadas. No "Vamos imaginar dois caminhos", abrir dois caminhos a partir de cinco. Comparar com quatro e seis separadamente, sem representar compras. No "O valor pode subir ou descer", voltar à bifurcação e deixar as duas possibilidades visíveis, sem marcar nenhuma como previsão certa.
+**Na tela:** No "Dedé montou uma barraca de limonada", mostrar a barraca com Dedé de avental e Debinha ao lado. No "Por isso ela ganhou este cartão com uma estrela", o cartão aparece na mão de Debinha e a câmera se aproxima dele. No "Hoje, o cartão vale cinco fichas", alinhar cinco fichas ao lado do cartão. No "Só que o valor do cartão pode mudar", abrir dois caminhos a partir do cartão: em cima, um sol com seis fichas; embaixo, uma nuvem de chuva com quatro fichas, na mesma escala das cinco. No "Mostre o caminho em que o cartão vale menos", pausar três segundos com os dois caminhos parados. No "E amanhã, vai fazer sol ou vai chover?", voltar à bifurcação com um ponto de interrogação no céu e os dois caminhos com o mesmo destaque, sem marcar nenhum como certo.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Imagine uma loja de brincadeira. Este cartão com uma estrela mostra que alguém tem uma pequena parte da loja. Hoje o cartão vale cinco fichas.
+[upbeat, welcoming voice] Dedé montou uma barraca de limonada, e Debinha ajudou. Por isso ela ganhou este cartão com uma estrela, que mostra que um pedacinho da barraca é dela. Hoje, o cartão vale cinco fichas.
 
-[engaging, conversational voice] Vamos imaginar dois caminhos. Em um deles, o cartão passa a valer quatro fichas. No outro, passa a valer seis. Mostre onde o valor ficou menor. E onde ficou maior?
+[interested, animated voice] Só que o valor do cartão pode mudar. Num dia de sol, todo mundo quer limonada, e o cartão passa a valer seis fichas. Num dia de chuva, quase ninguém compra, e ele passa a valer quatro. Mostre o caminho em que o cartão vale menos.
 
-[engaging, conversational voice] O valor pode subir ou descer. Se ele subiu hoje, dá para prometer que vai subir amanhã? Não. Ninguém sabe qual desses caminhos vai acontecer depois.
+[thoughtful] E amanhã, vai fazer sol ou vai chover? Ninguém sabe com certeza. Por isso o valor do cartão é um talvez: talvez suba, talvez desça. E aí, dá para prometer que amanhã o cartão vai valer mais?
 ```
 
 ## Parte 2. O lugar da negociação
@@ -26,14 +26,14 @@ Fonte de produção. Depois dos dois vídeos, a criança participa da seção Fa
 
 **Clipe:** `olitef-faisca-fundamentos-a06-p02`
 
-**Na tela:** No "Vamos à nossa feira de brincadeira", mostrar Debinha com o cartão e Dedé do outro lado da barraca. No "Aponte o que está à venda", pausar em cada pergunta. Destacar primeiro o cartão e depois o contorno da feira. No "A feira ajuda as pessoas a se encontrar para comprar e vender", reunir os personagens na feira e recuperar as duas possibilidades de preço da parte anterior.
+**Na tela:** No "Você já foi a uma feira", mostrar uma feira de rua com três barracas e uma pessoa comprando laranjas. No "As laranjas são o que se vende", contornar as laranjas. No "E a feira é o lugar", contornar a feira inteira com outro traço e manter os dois contornos por um instante. No "Agora imagine uma feira diferente", fazer fusão para uma feira de cartões com estrela, com Debinha segurando o cartão de um lado e Dedé chegando do outro. No "Os dois se encontram ali", Debinha e Dedé param frente a frente no meio da feira. No "o que está à venda?", pausar três segundos sem contorno nenhum. No "qual é o lugar onde os dois se encontraram?", pausar outros três segundos, ainda sem contorno.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Vamos à nossa feira de brincadeira. Debinha trouxe o cartão com a estrela. Ele mostra que ela tem uma pequena parte da loja. Dedé quer comprar esse cartão.
+[curious] Você já foi a uma feira, com barraca de fruta e de pastel? As laranjas são o que se vende. E a feira é o lugar onde quem vende encontra quem compra. Uma coisa é o que se vende, e outra coisa é o lugar.
 
-[engaging, conversational voice] Aponte o que está à venda. É o cartão! Agora mostre onde os dois se encontraram. Foi na feira. Uma coisa é o que se vende. Outra é o lugar.
+[engaging, energetic, conversational voice] Agora imagine uma feira diferente, onde as pessoas vendem e compram cartões com estrela, como o de Debinha. Debinha leva o cartão dela para vender, e Dedé chega querendo comprar. Os dois se encontram ali, no meio da feira.
 
-[engaging, conversational voice] A feira ajuda as pessoas a se encontrar para comprar e vender. Será que a feira faz o cartão valer sempre mais? Não. O preço ainda pode mudar.
+[upbeat, encouraging voice] Então, nessa feira, o que está à venda? E qual é o lugar onde os dois se encontraram? Aponte uma coisa de cada vez. Depois é a sua vez de mostrar.
 ```

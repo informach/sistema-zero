@@ -1,13 +1,13 @@
-[curious] O anúncio mostra cento e quarenta reais. No carrinho aparecem dezoito de frete e doze de desconto oficial. Outra loja entrega por cento e quarenta e quatro. Qual delas cobra menos pelas mesmas condições?
+[curious] Debinha quer um tênis novo e achou o mesmo modelo em duas lojas pela internet. Na loja A, o anúncio mostra cento e quarenta reais, com um relógio piscando: só hoje! Na loja B, cento e quarenta e quatro, com a entrega incluída. Qual parece mais barata?
 
-[engaging, conversational voice] Chegou uma mensagem prometendo mais vinte reais de desconto em troca de um código de acesso. Pare aqui. Não compartilhe código nem senha. Feche a mensagem e procure um adulto de confiança para consultar o canal oficial. Use apenas os valores confirmados.
+[confident, clear, unhurried voice] Antes de correr, abra o carrinho, porque é ali que aparece o total. Na loja A, o carrinho acrescenta dezoito de frete e tira doze de um desconto oficial da loja. Então monte o total de A juntando o produto e o frete e tirando o desconto uma vez só, e só depois compare com B. Quem decide é a conta, não o relógio do anúncio.
 
-[engaging, conversational voice] Além do preço, confira prazo, identidade do vendedor e se a cobrança se repete. Um teste gratuito pode virar assinatura. A urgência do anúncio não impede que você faça uma pausa. Mostre quais dados sustentam sua comparação.
+[thoughtful] E, de repente, chega uma mensagem: mande o código que chegou no seu celular e ganhe mais vinte reais de desconto! Código e senha não se mandam para ninguém, nem um pedacinho deles, porque eles abrem a sua conta. O certo é parar, fechar a mensagem e chamar um adulto de confiança para conferir no canal oficial da loja. Com os dados confirmados, qual loja sai mais barata?
 
 [long pause]
 
-[curious] Uma equipe recebeu duzentos e quarenta reais e devolveu duzentos e setenta e seis depois de três meses. A questão pede a taxa total do período. Antes de abrir as alternativas, destaque a palavra total. Que unidade a resposta precisa ter?
+[upbeat, welcoming voice] Numa prova, às vezes a gente erra uma conta que sabia fazer só porque respondeu outra pergunta. Olha este caso: o plano de celular de Dedé custa trinta reais por mês, e a questão pergunta quanto ele gasta no ano. Qual é a palavra que decide?
 
-[engaging, conversational voice] Comece pela diferença. Foram trinta e seis reais de juros. Para transformar em taxa, divida os juros pelo capital recebido. Dá para conferir por estimativa. Dez por cento de duzentos e quarenta são vinte e quatro, e cinco por cento são doze.
+[engaging, energetic, conversational voice] É ano. Então a resposta não é trinta, que é o valor de um mês, e sim doze vezes trinta, trezentos e sessenta reais por ano. Por isso vale seguir quatro passos: ler a pergunta com calma, achar a palavra que decide e a unidade da resposta, separar só os dados que ela pede e, no fim, conferir por estimativa se a resposta faz sentido. Palavras como total, por mês e exceto mudam tudo.
 
-[engaging, conversational voice] Uma colega escolheu cinco por cento porque viu três meses. Que pergunta ela pode ter respondido? Volte à unidade e ao regime de juros. Em uma prova, marque dúvidas para revisar, confira palavras como exceto e compare cada afirmativa com os dados antes de entregar.
+[curious] Agora uma questão de prova: uma equipe pegou duzentos e quarenta reais emprestados e devolveu duzentos e setenta e seis, três meses depois, sem outras cobranças. A questão pede a taxa total do período. Qual é a palavra que decide, e quais dados você vai usar?

@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-19-ideia",
-      "plannedVideo": "Título: Códigos e números escondidos\n\nFala integral e direção visual no roteiro 19-codigos.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Tirar o que você já conhece\n\nFala integral e direção visual no roteiro 19-codigos.roteiro.md, Parte 1."
     },
     {
       "key": "video-19-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 19-codigos.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Começar pela pista mais simples\n\nFala integral e direção visual no roteiro 19-codigos.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,30 +26,30 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: duas peças e mais 6 dão 16. Retire 6: sobram 10. Divida por duas peças: 5.",
+              "rever": "No vídeo: primeiro tire dos dois lados o que você já conhece, depois reparta o que sobrou.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "As duas peças são iguais. Tire 6 cubinhos dos dois lados, um de cada vez.",
+                "prompt": "As duas peças são iguais. Tire 9 cubinhos dos dois lados, um de cada vez.",
                 "hints": ["Tire um cubinho de um lado e depois um do outro. A balança fica reta."],
                 "config": {
                   "mechanic": "aula_con_codigo",
                   "momento": 1,
-                  "soltas": 6,
-                  "total": 16,
+                  "soltas": 9,
+                  "total": 17,
                   "lacunas": [2, 1, 2],
-                  "plano": ["Tirar o 6", "Repartir", "Conferir"],
+                  "plano": ["Tirar o 9", "Repartir", "Conferir"],
                   "tema": "#a51957",
                   "previsao": {
-                    "pergunta": "Duas peças e mais 6 somam 16. Cada peça vale mais que 6?",
-                    "opcoes": ["Mais que 6", "Menos que 6"]
+                    "pergunta": "Duas peças e mais 9 somam 17. Cada peça vale mais que 9?",
+                    "opcoes": ["Mais que 9", "Menos que 9"]
                   },
                   "porque": {
-                    "pergunta": "Por que tirar o 6 primeiro?",
+                    "pergunta": "Por que tirar o 9 primeiro?",
                     "itens": [
-                      "Porque 16 ÷ 2 = 8 é cada peça.",
+                      "Porque 17 ÷ 2 dá cada peça.",
                       "Sem as unidades soltas, sobram só as duas peças iguais para repartir.",
-                      "Porque 6 é o valor da peça."
+                      "Porque 9 é o valor da peça."
                     ]
                   }
                 },
@@ -57,68 +57,68 @@
                   "mechanic": "aula_con_codigo",
                   "registro": [
                     {
-                      "certo": 10,
+                      "certo": 8,
                       "erros": [
                         {
-                          "valor": 22,
-                          "fala": "22 é 16 mais 6. Tirar é menos: conte o que ficou do lado do 16."
+                          "valor": 26,
+                          "fala": "26 é 17 mais 9. Tirar é menos: conte o que ficou do lado do 17."
+                        },
+                        {
+                          "valor": 17,
+                          "fala": "Os 9 já saíram. Conte os cubinhos que ficaram do lado do 17."
+                        },
+                        {
+                          "valor": 9,
+                          "fala": "Os 9 já saíram. Conte os cubinhos que ficaram do lado do 17."
+                        }
+                      ],
+                      "outro": "Confira: conte os cubinhos que ficaram do lado do 17."
+                    },
+                    {
+                      "certo": 4,
+                      "erros": [
+                        {
+                          "valor": 8,
+                          "fala": "8 é para as duas peças. Reparta o 8 nas duas."
                         },
                         {
                           "valor": 16,
-                          "fala": "Os 6 já saíram. Conte os cubinhos que ficaram do lado do 16."
+                          "fala": "16 é 8 vezes 2. Repartir é dividir: 8 em 2 partes iguais."
                         },
                         {
-                          "valor": 6,
-                          "fala": "Os 6 já saíram. Conte os cubinhos que ficaram do lado do 16."
+                          "valor": 3,
+                          "fala": "Duas peças de 3 dão 6, não 8."
+                        },
+                        {
+                          "valor": 5,
+                          "fala": "Duas peças de 5 dão 10, não 8."
                         }
                       ],
-                      "outro": "Confira: conte os cubinhos que ficaram do lado do 16."
+                      "outro": "Confira: duas peças iguais que juntas dão 8."
                     },
                     {
-                      "certo": 5,
+                      "certo": 17,
                       "erros": [
                         {
-                          "valor": 10,
-                          "fala": "10 é para as duas peças. Reparta o 10 nas duas."
+                          "valor": 8,
+                          "fala": "8 são só as duas peças. Some também o 9."
                         },
                         {
-                          "valor": 20,
-                          "fala": "20 é 10 vezes 2. Repartir é dividir: 10 em 2 partes iguais."
-                        },
-                        {
-                          "valor": 4,
-                          "fala": "Duas peças de 4 dão 8, não 10."
-                        },
-                        {
-                          "valor": 6,
-                          "fala": "Duas peças de 6 dão 12, não 10."
+                          "valor": 13,
+                          "fala": "São duas peças de 4, e mais 9."
                         }
                       ],
-                      "outro": "Confira: duas peças iguais que juntas dão 10."
-                    },
-                    {
-                      "certo": 16,
-                      "erros": [
-                        {
-                          "valor": 10,
-                          "fala": "10 são só as duas peças. Some também o 6."
-                        },
-                        {
-                          "valor": 11,
-                          "fala": "São duas peças de 5, e mais 6."
-                        }
-                      ],
-                      "outro": "Confira: 5 mais 5 mais 6."
+                      "outro": "Confira: 4 mais 4 mais 9."
                     }
                   ],
-                  "explanation": "Isso! Cada peça vale 5: 5 + 5 + 6 = 16.",
+                  "explanation": "Isso! Cada peça vale 4: 4 + 4 + 9 = 17.",
                   "previsao": 1,
                   "porque": {
                     "certo": 1,
                     "falas": [
-                      "16 ÷ 2 reparte também o 6. Tire o 6: 10 ÷ 2.",
-                      "Isso! Cada peça vale 5: 5 + 5 + 6 = 16.",
-                      "6 são as unidades soltas, não a peça."
+                      "17 ÷ 2 reparte também o 9. Tire o 9: 8 ÷ 2.",
+                      "Isso! Cada peça vale 4: 4 + 4 + 9 = 17.",
+                      "9 são as unidades soltas, não a peça."
                     ]
                   }
                 }
@@ -127,28 +127,28 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: estrela mais estrela vale 14, cada estrela 7. Estrela mais lua vale 11: a lua vale 4.",
+              "rever": "No vídeo: comece pela pista que tem um símbolo só e confira os valores em todas as pistas.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Cada símbolo esconde um número. Quanto vale a estrela? Olhe a pista 1.",
-                "hints": ["Na pista 1 só há estrelas: duas iguais que dão 16."],
+                "hints": ["Na pista 1 só há estrelas: duas iguais que dão 22."],
                 "config": {
                   "mechanic": "aula_con_codigo",
                   "momento": 2,
-                  "pistas": [16, 13],
+                  "pistas": [22, 15],
                   "lacunas": [2, 2, 2],
                   "plano": ["Achar a estrela", "Achar a lua", "Conferir a pista 3"],
                   "tema": "#a51957",
                   "previsao": {
-                    "pergunta": "Estrela + estrela = 16 e estrela + lua = 13. A lua vale menos que a estrela?",
+                    "pergunta": "Estrela + estrela = 22 e estrela + lua = 15. A lua vale menos que a estrela?",
                     "opcoes": ["Menos", "Mais"]
                   },
                   "porque": {
-                    "pergunta": "Como saber que estrela 8 e lua 5 estão certos?",
+                    "pergunta": "Como saber que estrela 11 e lua 4 estão certos?",
                     "itens": [
                       "Os valores conferem em todas as pistas, até na terceira.",
-                      "8 + 5 = 13 numa pista basta.",
+                      "11 + 4 = 15 numa pista basta.",
                       "A estrela é maior no desenho."
                     ]
                   }
@@ -157,28 +157,28 @@
                   "mechanic": "aula_con_codigo",
                   "registro": [
                     {
-                      "certo": 8
+                      "certo": 11
                     },
                     {
-                      "certo": 5
+                      "certo": 4
                     },
                     {
-                      "certo": 18,
+                      "certo": 19,
                       "erros": [
                         {
-                          "valor": 13,
+                          "valor": 15,
                           "fala": "São três símbolos: duas luas e uma estrela."
                         }
                       ],
                       "outro": "Use os mesmos valores das outras pistas."
                     }
                   ],
-                  "explanation": "Estrela 8 e lua 5 em todas as pistas. A pista 3 dá 18.",
+                  "explanation": "Estrela 11 e lua 4 em todas as pistas. A pista 3 dá 19.",
                   "previsao": 0,
                   "porque": {
                     "certo": 0,
                     "falas": [
-                      "Estrela 8 e lua 5 em todas as pistas. A pista 3 dá 18.",
+                      "Estrela 11 e lua 4 em todas as pistas. A pista 3 dá 19.",
                       "Uma pista só não basta: confira todas.",
                       "Tamanho do desenho não é valor."
                     ]
@@ -194,8 +194,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Códigos e números escondidos",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Tirar o que você já conhece",
+      "objective": "Descobrir o valor escondido num código tirando dos dois lados o que já se conhece e repartindo o resto, começando pela pista de um símbolo só e conferindo os valores em todas as pistas.",
       "intent": "explanation",
       "blockKeys": ["video-19-ideia"],
       "workspaceKey": null,
@@ -208,8 +208,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Começar pela pista mais simples",
+      "objective": "Descobrir o valor escondido num código tirando dos dois lados o que já se conhece e repartindo o resto, começando pela pista de um símbolo só e conferindo os valores em todas as pistas.",
       "intent": "explanation",
       "blockKeys": ["video-19-aplicar"],
       "workspaceKey": null,
@@ -223,7 +223,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Descobrir o valor escondido num código tirando dos dois lados o que já se conhece e repartindo o resto, começando pela pista de um símbolo só e conferindo os valores em todas as pistas.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

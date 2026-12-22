@@ -14,8 +14,7 @@ export const X1_AULAS: AulasFaiscaDoGrupo = {
         'Conte as placas: é o algarismo das centenas. Depois as barras e os cubinhos.',
         'Toque num cartão e depois na casa.',
       ],
-      rever:
-        'No vídeo: 5 centenas, 3 dezenas e 2 unidades. 5 vezes 100, mais 3 vezes 10, mais 2: 532.',
+      rever: 'No vídeo: cada placa vale cem, cada barra vale dez e cada cubinho vale um.',
       config: { mechanic: 'aula_exp_casas', momento: 1, cartas: [2, 5, 3], material: [5, 3, 2] },
       solution: {
         mechanic: 'aula_exp_casas',
@@ -26,7 +25,7 @@ export const X1_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'Agora sem peças: forme o maior número com 0, 4 e 5.',
       hints: ['A casa das centenas vale mais. Comece por ela.', 'O zero não pode ficar na frente.'],
-      rever: 'No vídeo: relacione cada algarismo ao valor da casa que ele ocupa.',
+      rever: 'No vídeo: para fazer o maior número, o cartão maior vai para a casa que vale mais.',
       config: { mechanic: 'aula_exp_casas', momento: 2, cartas: [4, 0, 5] },
       solution: {
         mechanic: 'aula_exp_casas',
@@ -43,7 +42,7 @@ export const X1_AULAS: AulasFaiscaDoGrupo = {
         'Toque em +3. O sapo pula três casas de cada vez.',
         'Do 1º ao 4º termo são 3 saltos: conte os arcos.',
       ],
-      rever: 'No vídeo: começa em 5 e aumenta de 3 em 3. Três saltos: 5 mais 3 vezes 3 é 14.',
+      rever: 'No vídeo: entre quatro números cabem três pulos, sempre um a menos.',
       config: {
         mechanic: 'aula_exp_saltos',
         momento: 1,
@@ -70,7 +69,8 @@ export const X1_AULAS: AulasFaiscaDoGrupo = {
         'Toque nas três primeiras figuras: estrela, círculo, quadrado.',
         'Olhe onde fica o quadrado: 3, 6, 9. O 30 também é de 3 em 3.',
       ],
-      rever: 'No vídeo: olhe a parte que recomeça. Eu marco cada grupo para acompanhar a regra.',
+      rever:
+        'No vídeo: contando de três em três: três, seis, nove, doze. O doze também fecha um bloco.',
       config: {
         mechanic: 'aula_exp_saltos',
         momento: 2,
@@ -99,8 +99,7 @@ export const X1_AULAS: AulasFaiscaDoGrupo = {
         'Toque em "de cima" para ver uma camada. Depois "de frente".',
         'Uma camada tem 5 por 2. Quantas camadas o bloco tem?',
       ],
-      rever:
-        'No vídeo: cada camada tem 2 filas de 5 cubinhos. São 10 em cada camada e 20 no bloco todo.',
+      rever: 'No vídeo: contando por camadas, nenhum bloquinho escondido fica de fora.',
       config: {
         mechanic: 'aula_exp_vistas',
         momento: 1,
@@ -129,7 +128,7 @@ export const X1_AULAS: AulasFaiscaDoGrupo = {
         'Toque em "de frente" e toque em cada coluna para contar.',
         'Some as três colunas: 4, 5 e 6.',
       ],
-      rever: 'No vídeo: quando olhamos de cima ou do lado, aparecem outras informações.',
+      rever: 'No vídeo: cada torre tem a sua: não dá para contar todas como se fossem a mais alta.',
       config: {
         mechanic: 'aula_exp_vistas',
         momento: 2,
@@ -156,7 +155,7 @@ export const X1_AULAS: AulasFaiscaDoGrupo = {
         'Ponha a barra de 5 no começo. Depois veja quanto falta até o fim.',
         'A barra que completa enche o trilho até o 8, sem passar.',
       ],
-      rever: 'No vídeo: 5 mais um número escondido é igual a 8. 8 menos 5 é igual a 3.',
+      rever: 'No vídeo: repare no pedaço vazio no fim da barra de baixo. É ele que falta.',
       config: { mechanic: 'aula_exp_barras', momento: 1, total: 8, parte: 5, pecas: [2, 3, 4] },
       solution: {
         mechanic: 'aula_exp_barras',
@@ -175,7 +174,7 @@ export const X1_AULAS: AulasFaiscaDoGrupo = {
         'Duas peças iguais enchem o 8 certinho, sem passar e sem sobrar.',
       ],
       rever:
-        'No vídeo: uma barra mostra uma quantidade. As barras alinhadas mostram a parte que sobra.',
+        'No vídeo: primeiro eu tiro as três soltas. Dez repartido igual em dois: cinco e cinco.',
       config: {
         mechanic: 'aula_exp_barras',
         momento: 2,

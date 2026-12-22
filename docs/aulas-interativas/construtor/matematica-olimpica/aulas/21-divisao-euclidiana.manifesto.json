@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-21-ideia",
-      "plannedVideo": "Título: Dividir em etapas e interpretar o resto\n\nFala integral e direção visual no roteiro 21-divisao-euclidiana.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Primeiro os grupos grandes\n\nFala integral e direção visual no roteiro 21-divisao-euclidiana.roteiro.md, Parte 1."
     },
     {
       "key": "video-21-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 21-divisao-euclidiana.roteiro.md, Parte 2."
+      "plannedVideo": "Título: O que sobra é o resto\n\nFala integral e direção visual no roteiro 21-divisao-euclidiana.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: 1125 é igual a 7 vezes 160 mais 5.",
+              "rever": "No vídeo: primeiro, os grupos grandes; quando não couber mais, os grupos menores.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -94,7 +94,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: cem grupos de 7 usam 700 e deixam 534. Depois, grupos menores.",
+              "rever": "No vídeo: o resto é sempre menor que o grupo, senão caberia mais um.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -140,8 +140,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Dividir em etapas e interpretar o resto",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Primeiro os grupos grandes",
+      "objective": "Achar o resto de uma divisão tirando primeiro grupos grandes, depois grupos menores, e conferir que o resto é menor que o grupo.",
       "intent": "explanation",
       "blockKeys": ["video-21-ideia"],
       "workspaceKey": null,
@@ -154,8 +154,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "O que sobra é o resto",
+      "objective": "Achar o resto de uma divisão tirando primeiro grupos grandes, depois grupos menores, e conferir que o resto é menor que o grupo.",
       "intent": "explanation",
       "blockKeys": ["video-21-aplicar"],
       "workspaceKey": null,
@@ -169,7 +169,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Achar o resto de uma divisão tirando primeiro grupos grandes, depois grupos menores, e conferir que o resto é menor que o grupo.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

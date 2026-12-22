@@ -2,15 +2,15 @@
   "version": 5,
   "courseSlug": "educacao-financeira-construtor",
   "lessonSlug": "educacao-financeira-construtor-aula-12",
-  "title": "Participação e mercado",
+  "title": "Ser sócio e a bolsa",
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Emprestar e ser sócio são papéis diferentes\n\nReconhecer participação societária, oscilação, dividendos e retorno total sem prometer ganhos.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a12-p01"
+      "plannedVideo": "Título: O resultado de uma ação\n\nReconhecer a ação como parte de uma empresa e calcular um resultado bruto com compra, dividendo e venda, sem prometer ganho.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a12-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Bolsa, índices e diferentes fundos\n\nDistinguir bolsa e índice e reconhecer FII, Fiagro, ETF e BDR por suas características.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a12-p02"
+      "plannedVideo": "Título: A bolsa e o placar\n\nDistinguir a bolsa, o lugar onde se negociam ações, do Ibovespa, um número que resume um grupo de ações.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a12-p02"
     },
     {
       "key": "faca-voce",
@@ -32,8 +32,8 @@
                 "kind": "faisca_game",
                 "prompt": "Registre a compra, a venda e o que a empresa pagou. Ignore preços de outros dias.",
                 "hints": [
-                  "Inclua o pagamento, a venda e a compra.",
-                  "Junte quarenta e seis e quatro. Compare com cinquenta."
+                  "Pense no dinheiro que saiu e no que voltou para quem comprou.",
+                  "Mantenha o dividendo e troque só o preço da venda."
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
@@ -115,8 +115,8 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Emprestar e ser sócio são papéis diferentes",
-      "objective": "Reconhecer participação societária, oscilação, dividendos e retorno total sem prometer ganhos.",
+      "title": "O resultado de uma ação",
+      "objective": "Reconhecer a ação como parte de uma empresa e calcular um resultado bruto com compra, dividendo e venda, sem prometer ganho.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -129,8 +129,8 @@
     },
     {
       "key": "parte-2",
-      "title": "Bolsa, índices e diferentes fundos",
-      "objective": "Distinguir bolsa e índice e reconhecer FII, Fiagro, ETF e BDR por suas características.",
+      "title": "A bolsa e o placar",
+      "objective": "Distinguir a bolsa, o lugar onde se negociam ações, do Ibovespa, um número que resume um grupo de ações.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

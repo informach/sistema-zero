@@ -2,38 +2,38 @@
 
 Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
 
-## Parte 1. O valor inicial como referência
+## Parte 1. O juro de cada rodada
 
-**Objetivo:** Distinguir o valor inicial e os acréscimos constantes numa sequência preparada.
+**Objetivo:** Acompanhar um empréstimo com um juro fixo por rodada e separar o que foi emprestado do que foi acrescentado.
 
 **Clipe:** `olitef-explorador-fundamentos-a05-p01`
 
-**Na tela:** No "Léo pegou dez fichas emprestadas numa história", dispor dez fichas do empréstimo em azul e reservar espaço para as novas. No "Dez mais uma dá onze", inserir uma dourada por rodada, sem mover as dez. Pausar antes de contornar as duas novas. No "Aqui o cálculo usa sempre as dez iniciais", fixar a faixa inicial como referência. Revelar treze após a previsão e separar os três juros do total.
+**Na tela:** No "Sabe quando alguém empresta uma coisa", Helena em plano médio, com gesto de apresentar. No "Dedé pegou dez fichas emprestadas", Dedé no balcão do banco de brincadeira; dez fichas azuis em duas fileiras passam para a mão dele. No "Essa ficha a mais se chama juro", uma ficha dourada aparece ao lado das dez, com contorno. No "depois da primeira rodada", um quadro com as colunas início, primeira e segunda rodada; na primeira, as dez azuis e uma dourada. No "Depois da segunda rodada", entra mais uma dourada; as dez azuis não se movem. No "das doze, quantas são de juro?", pausa de três segundos com as douradas à vista. No "ele se chama juro simples", as duas douradas ganham o mesmo contorno. No "E se passar mais uma rodada", a coluna da terceira rodada aparece vazia e pulsando; a imagem para por três segundos.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Léo pegou dez fichas emprestadas numa história. O combinado é devolver as dez e acrescentar uma ficha de juro por rodada. Quantas ele devolveria depois da primeira rodada?
+[upbeat, welcoming voice] Sabe quando alguém empresta uma coisa e pede um pouquinho a mais na volta? Na brincadeira da Vila, Dedé pegou dez fichas emprestadas do banco de brincadeira da praça. O combinado é devolver as dez e mais uma ficha a cada rodada que passar. Essa ficha a mais se chama juro.
 
-[engaging, conversational voice] Dez mais uma dá onze. Depois de duas rodadas são doze. Das doze, quais são os juros? Olhe as duas fichas que chegaram depois.
+[interested, animated voice] Olha só: depois da primeira rodada, Dedé teria que devolver dez e mais uma, onze. Depois da segunda rodada, chega mais uma ficha de juro: doze. Repare que as dez do começo ficam paradas, e só as fichas novas vão chegando ao lado.
 
-[engaging, conversational voice] Aqui o cálculo usa sempre as dez iniciais. Com a mesma taxa, o acréscimo fica igual em cada rodada. Chamamos isso de juros simples. Se passar mais uma rodada, que número vai aparecer?
+[curious] Então, das doze, quantas são de juro? Conte só as fichas que chegaram depois. São duas, uma de cada rodada. Quando o juro tem sempre o mesmo tamanho, porque é calculado sobre as dez do começo, ele se chama juro simples. E se passar mais uma rodada, quanto Dedé vai devolver?
 ```
 
-## Parte 2. Quando os juros entram na base
+## Parte 2. A bola de neve dos juros
 
-**Objetivo:** Comparar duas tabelas prontas e reconhecer que o saldo atualizado pode virar a nova base.
+**Objetivo:** Comparar uma regra que soma sempre o mesmo com outra em que o que entra depende do que já se juntou, a ideia dos juros compostos.
 
 **Clipe:** `olitef-explorador-fundamentos-a05-p02`
 
-**Na tela:** No "Duas trilhas começam com duas fichas cada uma", partir de dois pares. Duplicar o de baixo e acrescentar duas em cima ao mesmo tempo. No "Deu empate na primeira rodada", alinhar as colunas dois, quatro, seis e dois, quatro, oito. Realçar somente os acréscimos da última rodada. No "O grupo de baixo usou o novo total", tomar oito como nova base e desenhar outro grupo igual com contorno pontilhado. Marcar a simulação.
+**Na tela:** No "Sabe a bola de neve que desce o morro?", meme vetorial de dois a três segundos: uma bola de neve rolando morro abaixo e crescendo. No "imagine duas trilhas de fichas", duas trilhas horizontais, a de cima marcada com um quadrado e a de baixo com uma estrela, cada uma com duas fichas no início. No "entram sempre mais duas por rodada", duas fichas entram na trilha de cima. No "entra um grupo igual ao que já está lá", o grupo de baixo é copiado por um contorno pontilhado, e o contorno vira ficha. No "Deu empate", as duas trilhas com quatro fichas, alinhadas por pares. No "a gente chama de juros compostos", a bola de neve volta pequena no canto por um instante. No "Essas regras são de brincadeira", um selo de brincadeira aparece no canto do quadro. No "E na próxima rodada, embaixo, quantas fichas vão entrar?", pausa final de quatro segundos com o espaço da próxima rodada vazio nas duas trilhas.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Duas trilhas começam com duas fichas cada uma. Em cima, entram mais duas por rodada. Embaixo, vamos dobrar o grupo que estiver ali. Qual trilha chega a quatro primeiro?
+[curious] Sabe a bola de neve que desce o morro? Quanto maior ela fica, mais neve gruda nela, e ela cresce cada vez mais depressa. Agora imagine duas trilhas de fichas, as duas começando com duas fichas.
 
-[engaging, conversational voice] Deu empate na primeira rodada. Agora, em cima, quatro mais duas dão seis. Embaixo, dobrar quatro é juntar mais quatro. Chegamos a oito! Onde o grupo cresceu mais?
+[engaging, energetic, conversational voice] Na trilha de cima, a regra é simples: entram sempre mais duas por rodada. Na trilha de baixo, a regra é de bola de neve: entra um grupo igual ao que já está lá, ou seja, o grupo dobra. Na primeira rodada, em cima entram duas, e embaixo também entram duas, porque havia duas. Deu empate: as duas trilhas ficaram com quatro.
 
-[engaging, conversational voice] O grupo de baixo usou o novo total. Nos juros compostos, o saldo atualizado também serve de base para a próxima conta. Dobrar foi uma regra inventada para enxergar a mudança. Não é promessa de ganho.
+[thoughtful] Quando o que entra depende do que já se juntou, como na bola de neve, a gente chama de juros compostos. Essas regras são de brincadeira, só para enxergar a diferença, e não são promessa de ganho. E na próxima rodada, embaixo, quantas fichas vão entrar?
 ```

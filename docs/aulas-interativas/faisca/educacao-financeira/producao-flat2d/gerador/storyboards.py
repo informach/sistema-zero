@@ -1,0 +1,322 @@
+"""Gera producao-flat2d/aula-NN.storyboard.md e cenas.json a partir de um só conjunto de dados."""
+import json
+import re
+from pathlib import Path
+
+PASTA = Path(__file__).resolve().parents[2]
+SAIDA = PASTA / 'producao-flat2d'
+curso = json.loads((PASTA / 'roteiros/curso.json').read_text(encoding='utf-8'))
+partes = {p['key']: (li, p) for li, l in enumerate(curso['lessons'], 1) for p in l['parts']}
+
+NOMES = {'helena': 'Helena', 'debinha-crianca': 'Debinha criança', 'dede-crianca': 'Dedé criança'}
+CENARIOS = {
+    'loja-brincadeira': 'loja de brincadeira (balcão modular)',
+    'mesa-desenho': 'mesa de desenho',
+    'quintal': 'quintal',
+    'pracinha-barracas': 'pracinha com as barracas do Sol e da Lua',
+    'mesa-trilha': 'mesa com a trilha de seis lugares (vista de cima)',
+    'mesa-caixa': 'mesa com a caixa de guardar',
+    'calcada-pipoca': 'calçada com o carrinho de pipoca',
+    'barraca-suco': 'barraca de suco',
+    'praca-governo': 'praça com o prédio do governo e o parquinho',
+    'barraca-limonada': 'barraca de limonada',
+    'feira-rua': 'feira de rua',
+    'feira-cartoes': 'feira dos cartões com estrela',
+}
+
+# Cada linha: âncora, plano, imagem e movimento, atuação, fica parado, função, dados do cenas.json
+# dados: alvo, mecanismo, pose (de Helena, quando muda), pausa (s), plano_alvo
+def L(ancora, plano, imagem, atuacao, fica, funcao, alvo, mecanismo, pose=None, pausa=None, plano_alvo=None):
+    return dict(ancora=ancora, plano=plano, imagem=imagem, atuacao=atuacao, fica=fica, funcao=funcao,
+                alvo=alvo, mecanismo=mecanismo, pose=pose, pausa=pausa, plano_alvo=plano_alvo)
+
+AULAS = {
+1: dict(
+    objetivo='Mostrar, com fichas e com bolinhas na tela, o que sai e o que fica depois de pagar.',
+    bncc='EF01MA19 · EF01MA08 · EI03ET07',
+    faca='Como no vídeo: pagar o lápis com três fichas e mostrar quantas ficaram. Agora outro caso: pagar o picolé com duas bolinhas do celular e mostrar quantas ficaram na tela.',
+    clipes={
+    'olitef-faisca-fundamentos-a01-p01': dict(
+        elenco=['helena', 'debinha-crianca'], cenario='loja-brincadeira',
+        objetos=['ficha', 'carteira', 'lapis', 'balcao-lugares', 'seta-troca'],
+        linhas=[
+            L('Debinha quer um lápis novo para desenhar', 'conjunto', 'Loja de brincadeira: balcão à direita com o lápis na prateleira e três lugares vazios marcados no tampo; Debinha à esquerda com a carteira aberta. Helena entra pela esquerda.', 'Helena `apresentar`, olha o lápis; Debinha `apontar-d` para o lápis, expressão `curiosa`', 'loja e lápis', 'situar', 'cena', 'aparecer', pose='apresentar'),
+            L('Olha a carteira dela', 'próximo', 'Aproximar a carteira: cinco fichas grandes em fila, todas com a mesma arte de moeda amarela com estrela.', 'Helena sai do quadro; a voz continua', 'fichas', 'localizar', 'carteira', 'aparecer', plano_alvo='carteira'),
+            L('Vamos contar juntos?', 'detalhe', 'Cada ficha acende no número falado, da esquerda para a direita.', 'sem personagem no quadro', 'fichas ainda apagadas', 'contar junto', 'fichas', 'contar', plano_alvo='carteira'),
+            L('O lápis custa três fichas', 'conjunto', 'Volta ao conjunto. Três contornos de ficha aparecem abaixo do lápis, e os três lugares do balcão pulsam uma vez.', 'Debinha olha o lápis', 'carteira', 'mostrar o preço', 'balcao-lugares', 'aparecer'),
+            L('Então Debinha entrega uma ficha para a loja', 'conjunto', 'A ficha da direita sai da carteira e encaixa no primeiro lugar do balcão; em “mais uma e mais uma”, as duas seguintes, uma por vez, com um som curto de encaixe. Origem e chegada sempre à vista.', 'Debinha `apresentar`, mão estendida para o balcão', 'lápis e fichas da carteira', 'pagar', 'fichas', 'mover'),
+            L('e a loja entrega o lápis para ela', 'conjunto', 'O lápis desce da prateleira até a mão de Debinha.', 'Debinha `comemorar` curto, expressão `satisfeita`', 'fichas no balcão', 'receber', 'lapis', 'mover'),
+            L('Isso é uma troca', 'comparação', 'Uma seta curva de ida e volta liga as três fichas do balcão ao lápis na mão de Debinha, desenhada por contorno progressivo.', 'Helena volta em plano médio, `apresentar`', 'tudo', 'nomear a ideia', 'seta-troca', 'contorno progressivo', pose='apresentar'),
+            L('E na carteira, quantas fichas ficaram?', 'detalhe', 'Aproximar a carteira com as fichas que sobraram; as três do balcão continuam no canto do quadro. **Pausa de 3 s.**', 'Helena `escuta`, boca em repouso', 'carteira inteira', 'participação: apontar', 'carteira', 'lugar vazio pulsando', pose='escuta', pausa=3, plano_alvo='carteira'),
+            L('Uma, duas!', 'detalhe', 'As duas fichas da carteira acendem, uma por número falado.', 'Helena `contar-dedos`', 'fichas do balcão', 'conferir', 'fichas', 'contar', pose='contar-dedos', plano_alvo='carteira'),
+            L('As outras três agora são da loja', 'comparação', 'Carteira e balcão lado a lado; as três fichas do balcão ganham contorno.', 'Helena `apontar-d` para o balcão', 'carteira', 'consequência', 'balcao-lugares', 'comparar lado a lado', pose='apontar-d'),
+            L('Agora é a sua vez de pagar o lápis', 'conjunto', 'A cena volta ao começo: lápis na prateleira, cinco fichas na carteira e os três lugares do balcão vazios, pulsando devagar.', 'Helena `apresentar` olhando para a câmera e termina em `escuta`', 'tudo, menos os lugares vazios', 'passar a vez', 'balcao-lugares', 'troca de estado', pose='escuta'),
+        ],
+        termina='Lápis de volta à prateleira, cinco fichas na carteira e os três lugares do balcão vazios pulsando.'),
+    'olitef-faisca-fundamentos-a01-p02': dict(
+        elenco=['helena', 'debinha-crianca'], cenario='loja-brincadeira',
+        objetos=['maquininha', 'celular-brincadeira', 'bolinha-azul', 'picole', 'balcao-lugares', 'meme-celular-cartola'],
+        linhas=[
+            L('Sabe quando um adulto paga alguma coisa', 'próximo', 'Inserto desenhado: uma mão adulta encosta um celular numa maquininha, sem marca, sem aplicativo e sem números.', 'Helena em plano médio ao lado do inserto, `apresentar`, expressão `curiosa`', 'fundo', 'situação do dia a dia', 'maquininha', 'aparecer', pose='apresentar', plano_alvo='maquininha'),
+            L('Parece mágica, mas não é', 'médio', 'Meme vetorial de 2 s: o celular ganha uma cartola de mágico, que cai e some.', 'Helena `surpresa` e depois `pensar`', 'inserto', 'surpresa', 'meme-celular-cartola', 'troca de estado', pose='pensar'),
+            L('Debinha tem um celular de faz de conta', 'conjunto', 'Corte para a loja: Debinha segura o celular de brinquedo; aproximar a tela com cinco bolinhas azuis grandes.', 'Debinha `apresentar` com o celular; Helena sai do quadro', 'loja', 'localizar', 'celular-brincadeira', 'aparecer'),
+            L('Conte comigo', 'detalhe', 'Cada bolinha acende no número falado.', 'sem personagem no quadro', 'tela', 'contar junto', 'bolinha-azul', 'contar', plano_alvo='tela do celular'),
+            L('O picolé custa duas fichas', 'conjunto', 'Picolé no balcão com dois contornos de ficha ao lado e dois lugares vazios no tampo.', 'Debinha `apontar-d` para o picolé', 'celular', 'preço', 'picole', 'aparecer'),
+            L('uma bolinha sai da tela e vai para a loja', 'conjunto', 'Uma bolinha sai da tela por um trajeto pontilhado e chega ao primeiro lugar do balcão como bolinha azul, do jeito que aparece no Faça você.', 'Debinha segura o celular parado', 'outras bolinhas', 'pagar pelo celular', 'bolinha-azul', 'trajeto'),
+            L('A segunda faz o mesmo caminho', 'conjunto', 'A segunda bolinha segue o mesmo trajeto; depois o picolé passa para a mão de Debinha.', 'Debinha `comemorar` curto', 'trajeto', 'repetir', 'bolinha-azul', 'trajeto'),
+            L('O celular não fez bolinha nova', 'comparação', 'Tela e balcão lado a lado, o trajeto pontilhado ainda visível; nenhum brilho na tela.', 'Helena volta, `apresentar`', 'tudo', 'nomear a ideia', 'celular-brincadeira', 'comparar lado a lado', pose='apresentar'),
+            L('E na tela, quantas bolinhas ficaram?', 'detalhe', 'Aproximar a tela com as bolinhas restantes; nada acende e nenhum número aparece. **Pausa de 4 s.**', 'Helena `escuta`, boca em repouso', 'tela inteira', 'participação: contar', 'bolinha-azul', 'lugar vazio pulsando', pose='escuta', pausa=4, plano_alvo='tela do celular'),
+            L('Guarde esse número', 'médio', 'Helena ao lado do celular; a tela continua visível, sem número escrito.', 'Helena `apresentar` para a câmera e termina em `escuta`', 'tela', 'passar a vez', 'helena', 'aparecer', pose='escuta'),
+        ],
+        termina='Tela do celular com as bolinhas restantes, sem número escrito e sem contagem, ao lado do balcão com as duas bolinhas recebidas.'),
+    }),
+2: dict(
+    objetivo='Escolher pelo que se quer fazer agora e prever que usar menos fichas deixa mais na carteira.',
+    bncc='EF01MA19 · EF01MA03 · EF01MA08',
+    faca='Como no vídeo: escolher o lápis para terminar o desenho e a bola para brincar no quintal. Agora outro caso: pagar o picolé com duas das cinco fichas e dizer se sobrou mais antes ou agora.',
+    clipes={
+    'olitef-faisca-fundamentos-a02-p01': dict(
+        elenco=['helena', 'debinha-crianca', 'dede-crianca'], cenario='mesa-desenho',
+        objetos=['folha-casa', 'lapis-quebrado', 'lapis', 'bola', 'ficha', 'balcao-lugares', 'meme-bola-sem-traco'],
+        linhas=[
+            L('Debinha está desenhando uma casa', 'conjunto', 'Mesa com a folha: casa sem telhado. Debinha desenha; a ponta do lápis quebra com um estalo.', 'Debinha `surpresa`; Helena `apresentar`', 'folha', 'situação', 'folha-casa', 'troca de estado', pose='apresentar'),
+            L('Ela tem três fichas', 'detalhe', 'As três fichas de Debinha aparecem ao lado da folha.', 'Debinha mostra as fichas na mão aberta', 'folha', 'recurso disponível', 'fichas', 'aparecer', plano_alvo='fichas'),
+            L('Na loja tem um lápis por três fichas', 'comparação', 'Corte para o balcão: lápis e bola lado a lado, cada um com três contornos de ficha embaixo.', 'Helena fora do quadro', 'fichas de Debinha no canto', 'opções', 'balcao-lugares', 'comparar lado a lado'),
+            L('Então não dá para levar os dois', 'comparação', 'As três fichas de Debinha vão até os contornos e só cobrem os de um item; os três do outro item ficam vazios.', 'Debinha `pensar`, expressão `duvida`', 'lápis e bola', 'restrição', 'fichas', 'comparar lado a lado'),
+            L('O que ajuda Debinha a terminar a casa agora?', 'comparação', 'À esquerda, a casa sem telhado em miniatura; à direita, lápis e bola. **Pausa de 3 s.**', 'Helena volta em plano médio, `escuta`', 'tudo', 'participação: apontar', 'balcao-lugares', 'lugar vazio pulsando', pose='escuta', pausa=3),
+            L('É o lápis!', 'conjunto', 'As três fichas vão para o balcão e o lápis para Debinha; um contorno progressivo traça o telhado da casa.', 'Debinha `comemorar`, expressão `satisfeita`', 'bola', 'confirmar e mostrar o efeito', 'folha-casa', 'contorno progressivo'),
+            L('A bola é legal, mas bola não desenha', 'detalhe', 'Meme vetorial de 2 s: a bola rola por cima da folha e não deixa traço.', 'Helena `apresentar`, sorrindo', 'casa', 'contraste com humor', 'meme-bola-sem-traco', 'trajeto', pose='apresentar'),
+            L('No outro dia, Debinha volta à loja', 'conjunto', 'Íris para o quintal: Dedé espera com os braços abertos; Debinha chega com três fichas novas.', 'Dedé `maos-ao-alto` chamando; Debinha `apresentar`', 'quintal', 'nova situação', 'quintal', 'aparecer'),
+            L('Repare: o que ela quer fazer mudou', 'comparação', 'A casa pronta em miniatura à esquerda e o quintal com Dedé à direita.', 'Helena `apontar-e` para a casa e depois `apontar-d` para o quintal', 'fichas', 'nomear a ideia', 'helena', 'comparar lado a lado', pose='apontar-d'),
+            L('E agora, o que ajuda mais, o lápis ou a bola?', 'comparação', 'Lápis e bola de novo lado a lado no balcão, nenhum escolhido. **Pausa de 3 s.**', 'Helena `escuta`', 'tudo', 'passar a vez', 'balcao-lugares', 'lugar vazio pulsando', pose='escuta', pausa=3),
+        ],
+        termina='Lápis e bola lado a lado no balcão, Debinha com três fichas e Dedé esperando no quintal, sem nenhuma escolha feita.'),
+    'olitef-faisca-fundamentos-a02-p02': dict(
+        elenco=['helena', 'debinha-crianca'], cenario='loja-brincadeira',
+        objetos=['carteira', 'ficha', 'lapis', 'picole', 'foto-moldura', 'interrogacao', 'icone-mao-cima', 'icone-mao-baixo'],
+        linhas=[
+            L('Lembra do lápis?', 'conjunto', 'O último estado da aula 1: carteira com duas fichas e balcão com três.', 'Helena `apresentar`', 'tudo', 'retomar', 'carteira', 'aparecer', pose='apresentar'),
+            L('Vou guardar uma foto dessa carteira', 'conjunto', 'A carteira com duas fichas encolhe para uma moldura de foto no canto superior esquerdo, onde fica até o fim do clipe.', 'Helena `apontar-e` para a foto', 'resto da cena', 'guardar a referência', 'foto-moldura', 'copiar', pose='apontar-e'),
+            L('Hoje Debinha começa de novo com cinco fichas', 'conjunto', 'Carteira nova com cinco fichas; o picolé no balcão.', 'Debinha `apresentar` a carteira; Helena sai do quadro', 'foto', 'nova rodada', 'carteira', 'aparecer'),
+            L('o picolé custa duas fichas', 'detalhe', 'Dois contornos de ficha ao lado do picolé.', 'Debinha olha o picolé', 'carteira', 'preço', 'picole', 'aparecer', plano_alvo='picolé'),
+            L('Repare: da outra vez ela usou três', 'comparação', 'Ao lado da foto, três contornos de ficha (o que saiu da outra vez); ao lado da carteira de hoje, os dois contornos do picolé. Nenhuma ficha se move.', 'Helena volta, `apontar-e` e depois `apontar-d`', 'fotos e carteira', 'comparar o que sai', 'foto-moldura', 'comparar lado a lado', pose='apontar-d'),
+            L('Então, o que você acha', 'comparação', 'Foto e carteira de hoje lado a lado; um ponto de interrogação aparece sobre a carteira de hoje.', 'Helena `pensar`', 'tudo', 'pergunta', 'interrogacao', 'aparecer', pose='pensar'),
+            L('Mão para cima é mais', 'médio', 'Ícone de mão para cima ao lado de Helena.', 'Helena levanta uma mão (variante de uma mão de `maos-ao-alto`)', 'foto e carteira', 'ensinar o gesto', 'icone-mao-cima', 'aparecer', pose='maos-ao-alto'),
+            L('mão para baixo é menos', 'médio', 'Ícone de mão para baixo ao lado do primeiro.', 'Helena abaixa a outra mão, palma para baixo', 'foto e carteira', 'ensinar o gesto', 'icone-mao-baixo', 'aparecer', pose='repouso'),
+            L('Mostre com a mão!', 'comparação', 'Foto e carteira de hoje lado a lado, sem nenhuma ficha se mover. **Pausa de 3 s.**', 'Helena `escuta`, boca em repouso', 'tudo', 'participação: gesto', 'helena', 'lugar vazio pulsando', pose='escuta', pausa=3),
+            L('Guarde a sua ideia', 'comparação', 'Nada muda; o ponto de interrogação pulsa uma vez.', 'Helena `apresentar` e termina em `escuta`', 'tudo', 'passar a vez', 'interrogacao', 'lugar vazio pulsando', pose='escuta'),
+        ],
+        termina='Foto da carteira com duas fichas ao lado da carteira de hoje com cinco fichas intactas e um ponto de interrogação; nenhuma ficha se move.'),
+    }),
+3: dict(
+    objetivo='Comparar preços do mesmo lápis por pares de fichas e mostrar quanto falta para uma meta pelos lugares vazios.',
+    bncc='EF01MA03 · EF01MA08 · EI03ET07',
+    faca='Como no vídeo: escolher a barraca que pede menos fichas e escolher de novo quando a placa vira. Agora outro caso: guardar duas fichas na trilha e mostrar quantos lugares faltam até seis.',
+    clipes={
+    'olitef-faisca-fundamentos-a03-p01': dict(
+        elenco=['helena', 'debinha-crianca'], cenario='pracinha-barracas',
+        objetos=['barraca-sol', 'barraca-lua', 'lapis', 'ficha', 'arco-par', 'placa-preco'],
+        linhas=[
+            L('Na pracinha tem duas barracas', 'conjunto', 'Duas barracas lado a lado, com um sol no toldo da esquerda e uma lua no da direita; o mesmo lápis em cada uma e nada mais à venda. Debinha no meio.', 'Debinha `pensar`, olha de um lado para o outro; Helena `apresentar`', 'barracas', 'situar', 'cena', 'aparecer', pose='apresentar'),
+            L('os dois lápis são iguaizinhos', 'comparação', 'Os dois lápis se aproximam, se sobrepõem por um instante e voltam ao lugar.', 'Helena sai do quadro', 'barracas', 'mesmo item', 'lapis', 'comparar lado a lado'),
+            L('Na barraca do Sol, o lápis custa duas fichas', 'comparação', 'Duas fichas aparecem em fila sob o Sol, na parte de cima do quadro.', 'sem personagem no quadro', 'lápis', 'preço do Sol', 'fichas', 'aparecer'),
+            L('Na barraca da Lua, custa três', 'comparação', 'Três fichas em fila sob a Lua, embaixo, alinhadas pela esquerda e na mesma escala das do Sol.', 'sem personagem no quadro', 'fichas do Sol', 'preço da Lua', 'fichas', 'aparecer'),
+            L('Vamos fazer pares', 'detalhe', 'Um arco liga a primeira ficha do Sol à primeira da Lua; em “mais um par”, o segundo arco.', 'sem personagem no quadro', 'fichas', 'correspondência um a um', 'arco-par', 'contorno progressivo', plano_alvo='fichas'),
+            L('E uma ficha ficou sozinha, sem par', 'detalhe', 'A terceira ficha da Lua fica sem arco e balança de leve uma vez.', 'sem personagem no quadro', 'arcos', 'diferença', 'fichas', 'troca de estado', plano_alvo='fichas'),
+            L('De que lado ela ficou?', 'comparação', 'Imagem parada com os dois pares e a ficha sem par. **Pausa de 3 s.**', 'Helena volta em plano médio, `escuta`', 'tudo', 'participação: apontar', 'fichas', 'lugar vazio pulsando', pose='escuta', pausa=3),
+            L('Ficou do lado da Lua', 'comparação', 'Contorno na ficha sem par; em seguida, Debinha caminha até a barraca do Sol.', 'Helena `apontar-d`', 'barracas', 'conclusão', 'barraca-sol', 'contorno progressivo', pose='apontar-d'),
+            L('Mas espera aí: a placa do preço está virando!', 'detalhe', 'As placas de preço das duas barracas começam a girar e param na metade, de lado, sem mostrar nenhum número.', 'Helena e Debinha `surpresa`', 'tudo', 'surpresa', 'placa-preco', 'troca de estado', pose='surpresa', plano_alvo='placas'),
+            L('Se o preço mudar, será que o Sol continua pedindo menos?', 'conjunto', 'Imagem parada com as placas a meio giro.', 'Helena `pensar` e termina em `escuta`', 'tudo', 'passar a vez', 'placa-preco', 'lugar vazio pulsando', pose='escuta', pausa=2),
+        ],
+        termina='As duas placas de preço paradas a meio giro, sem número visível, com as barracas do Sol e da Lua lado a lado.'),
+    'olitef-faisca-fundamentos-a03-p02': dict(
+        elenco=['helena', 'debinha-crianca'], cenario='mesa-trilha',
+        objetos=['bola', 'ficha', 'trilha-seis', 'lugar-vazio'],
+        linhas=[
+            L('Debinha quer comprar uma bola que custa seis fichas', 'conjunto', 'Debinha olha uma bola na vitrine; seis contornos de ficha embaixo da bola. Debinha tem duas fichas na mão.', 'Debinha `apontar-d` para a bola, expressão `curiosa`; Helena `apresentar`', 'vitrine', 'situação e meta', 'bola', 'aparecer', pose='apresentar'),
+            L('Então ela desenhou uma trilha com seis lugares', 'superior', 'Vista de cima da mesa: a trilha é desenhada lugar por lugar, seis círculos tracejados, com a bola no fim.', 'Helena sai do quadro', 'mesa', 'representar a meta', 'trilha-seis', 'contorno progressivo', plano_alvo='trilha'),
+            L('As duas fichas que ela já guardou', 'superior', 'As duas fichas entram nos dois primeiros lugares.', 'mão de Debinha entra pela borda', 'lugares vazios', 'ponto de partida', 'fichas', 'mover', plano_alvo='trilha'),
+            L('Hoje chegaram mais duas fichas para Debinha', 'superior', 'Duas fichas novas entram pela borda da mesa e param fora da trilha.', 'mão de Debinha', 'trilha', 'chegada', 'fichas', 'aparecer', plano_alvo='trilha'),
+            L('Ela guarda uma no próximo lugar da trilha', 'superior', 'A primeira ficha nova vai para o terceiro lugar; em “e a outra também”, a segunda vai para o quarto.', 'mão de Debinha', 'resto da trilha', 'guardar', 'fichas', 'mover', plano_alvo='trilha'),
+            L('Vamos contar juntos', 'superior', 'As quatro fichas acendem, uma por número falado.', 'sem personagem no quadro', 'lugares vazios', 'contar junto', 'fichas', 'contar', plano_alvo='trilha'),
+            L('Guardar um pouco de cada vez', 'conjunto', 'A bola no fim da trilha brilha de leve; nenhum lugar é preenchido.', 'Helena volta em plano médio, `apresentar`', 'trilha', 'nomear a ideia', 'bola', 'troca de estado', pose='apresentar'),
+            L('Então, quantos lugares ainda estão vazios até a bola?', 'superior', 'Os dois lugares vazios pulsam devagar, sem número escrito. **Pausa de 4 s.**', 'Helena `escuta`, boca em repouso', 'trilha', 'participação: apontar e passar a vez', 'lugar-vazio', 'lugar vazio pulsando', pose='escuta', pausa=4, plano_alvo='trilha'),
+        ],
+        termina='Trilha vista de cima com quatro fichas, dois lugares vazios pulsando e a bola no fim.'),
+    }),
+4: dict(
+    objetivo='Mostrar de onde veio a ficha nova da caixa e escolher a caixa que abre a tempo.',
+    bncc='EF01MA08 · EF01MA16 · EF01MA17',
+    faca='Como no vídeo: guardar a ficha de Debinha e mostrar de onde veio a ficha nova. Agora outro caso: escolher a caixa que abre a tempo para amanhã e, depois dos três dias, uma caixa que já abre.',
+    clipes={
+    'olitef-faisca-fundamentos-a04-p01': dict(
+        elenco=['helena', 'debinha-crianca'], cenario='mesa-caixa',
+        objetos=['caixa-guardar', 'ficha', 'trajeto-pontilhado'],
+        linhas=[
+            L('Debinha tem uma caixa de guardar fichas', 'conjunto', 'Debinha ao lado de uma caixa de madeira com tampa, sobre a mesa.', 'Debinha `apresentar`; Helena `apresentar`', 'mesa', 'situar', 'caixa-guardar', 'aparecer', pose='apresentar'),
+            L('Espie lá dentro', 'detalhe', 'A tampa abre; as duas fichas lá dentro acendem uma de cada vez.', 'Helena sai do quadro', 'caixa', 'estado inicial', 'fichas', 'contar', plano_alvo='caixa'),
+            L('Agora ela fecha a tampa', 'conjunto', 'A tampa fecha.', 'Debinha `repouso`', 'caixa', 'esperar', 'caixa-guardar', 'troca de estado'),
+            L('O que você acha, quando abrir', 'conjunto', 'Caixa fechada, parada, sem som e sem brilho. **Pausa de 3 s.**', 'Helena volta, `escuta`, expressão `curiosa`', 'tudo', 'participação: prever', 'caixa-guardar', 'lugar vazio pulsando', pose='escuta', pausa=3),
+            L('Vamos abrir a caixa', 'detalhe', 'A tampa abre; as mesmas duas fichas, nos mesmos lugares, acendem em “Uma, duas”.', 'Helena `contar-dedos`', 'caixa', 'conferir a previsão', 'fichas', 'contar', pose='contar-dedos', plano_alvo='caixa'),
+            L('Continuam duas!', 'detalhe', 'Nada novo aparece na caixa.', 'Helena expressão `descoberta`', 'caixa', 'descoberta', 'caixa-guardar', 'troca de estado', plano_alvo='caixa'),
+            L('Agora olha a mão de Debinha', 'conjunto', 'A mão de Debinha com uma ficha, em destaque.', 'Debinha `apresentar`, mão aberta', 'caixa', 'nova origem', 'ficha', 'aparecer'),
+            L('Siga essa ficha com o dedo até a caixa', 'conjunto', 'A ficha vai da mão de Debinha até a caixa por um trajeto pontilhado, que fica visível.', 'Debinha acompanha com o olhar', 'caixa e fichas', 'guardar', 'ficha', 'trajeto'),
+            L('Pronto, agora tem três fichas na caixa', 'detalhe', 'Três fichas na caixa.', 'Helena `apresentar`', 'trajeto', 'estado', 'fichas', 'aparecer', pose='apresentar', plano_alvo='caixa'),
+            L('De onde veio a ficha nova?', 'conjunto', 'Trajeto pontilhado à vista e a mão de Debinha vazia. **Pausa de 3 s.**', 'Helena `escuta`', 'tudo', 'participação: apontar a origem', 'trajeto-pontilhado', 'lugar vazio pulsando', pose='escuta', pausa=3),
+            L('A caixa guarda as fichas para depois', 'conjunto', 'A tampa fecha; o trajeto continua desenhado.', 'Helena `apresentar`', 'tudo', 'nomear a ideia', 'caixa-guardar', 'troca de estado', pose='apresentar'),
+            L('Agora é a sua vez de guardar uma ficha', 'conjunto', 'A cena volta ao começo: duas fichas na caixa aberta e a terceira na mão de Debinha.', 'Helena termina em `escuta`', 'tudo', 'passar a vez', 'ficha', 'troca de estado', pose='escuta'),
+        ],
+        termina='Caixa aberta com duas fichas e a terceira ficha ainda na mão de Debinha.'),
+    'olitef-faisca-fundamentos-a04-p02': dict(
+        elenco=['helena', 'debinha-crianca'], cenario='calcada-pipoca',
+        objetos=['caixa-guardar', 'cadeado', 'calendario-sois', 'ficha', 'carrinho-pipoca', 'figurante-pipoqueiro', 'pipoca', 'interrogacao'],
+        linhas=[
+            L('Debinha guardou uma ficha em cada caixa', 'comparação', 'Duas caixas iguais, cada uma com uma ficha: a da esquerda com a tampa solta e a da direita com um cadeado fechado.', 'Debinha `apresentar`; Helena `apresentar`', 'caixas', 'situar', 'caixa-guardar', 'comparar lado a lado', pose='apresentar'),
+            L('Esta caixa abre hoje mesmo', 'detalhe', 'A tampa da esquerda levanta um pouco e volta.', 'Helena `apontar-e`', 'caixa do cadeado', 'estado da primeira caixa', 'caixa-guardar', 'troca de estado', pose='apontar-e', plano_alvo='caixa da esquerda'),
+            L('Esta outra tem um cadeado', 'detalhe', 'Aproximar o cadeado fechado.', 'Helena `apontar-d`', 'caixa da esquerda', 'estado da segunda caixa', 'cadeado', 'aparecer', pose='apontar-d', plano_alvo='cadeado'),
+            L('Olha os três sóis no calendário', 'detalhe', 'Uma faixa de calendário acima da caixa do cadeado; três sóis acendem um por vez.', 'Helena sai do quadro', 'caixas', 'tempo concreto', 'calendario-sois', 'contar', plano_alvo='calendário'),
+            L('Agora passou o carrinho de pipoca', 'conjunto', 'O pipoqueiro empurra o carrinho de pipoca pela direita e para.', 'Debinha `apontar-d` para o carrinho, expressão `curiosa`', 'caixas', 'necessidade', 'carrinho-pipoca', 'mover'),
+            L('Qual caixa ajuda agora?', 'comparação', 'As duas caixas lado a lado. **Pausa de 3 s.**', 'Helena volta, `escuta`', 'tudo', 'participação: apontar', 'caixa-guardar', 'lugar vazio pulsando', pose='escuta', pausa=3),
+            L('A caixa que abre hoje!', 'conjunto', 'Debinha abre a caixa da esquerda, pega a ficha e troca pela pipoca; o cadeado continua fechado.', 'Debinha `comemorar`', 'caixa do cadeado', 'confirmar', 'ficha', 'mover'),
+            L('A do cadeado ainda está fechada', 'detalhe', 'O cadeado em detalhe, com os três sóis acima.', 'sem personagem no quadro', 'tudo', 'consequência', 'cadeado', 'aparecer', plano_alvo='cadeado'),
+            L('Então, para escolher a caixa', 'comparação', 'As duas caixas e o calendário de volta ao quadro.', 'Helena `apresentar`', 'tudo', 'nomear a ideia', 'helena', 'aparecer', pose='apresentar'),
+            L('E quando os três dias passarem', 'detalhe', 'Cadeado fechado em detalhe com os três sóis; um ponto de interrogação aparece ao lado.', 'Helena `pensar` e termina em `escuta`', 'tudo', 'pergunta e passar a vez', 'interrogacao', 'aparecer', pose='escuta', pausa=2, plano_alvo='cadeado'),
+        ],
+        termina='Cadeado fechado em detalhe com os três sóis do calendário à vista e um ponto de interrogação; nada se abre.'),
+    }),
+5: dict(
+    objetivo='Acompanhar o caminho de uma ficha emprestada e mostrar quem combinou devolver.',
+    bncc='EI03EO03 · EF01MA16 · EF01MA19',
+    faca='Como no vídeo: mostrar quem recebe a ficha emprestada e para quem ela vai no dia combinado. Agora outro caso: seguir a seta até o governo e mostrar quem combinou devolver.',
+    clipes={
+    'olitef-faisca-fundamentos-a05-p01': dict(
+        elenco=['helena', 'debinha-crianca', 'dede-crianca'], cenario='barraca-suco',
+        objetos=['ficha', 'copo-suco', 'calendario-sois', 'meme-laco-presente'],
+        linhas=[
+            L('Dedé quer comprar um suco', 'conjunto', 'Dedé diante da barraca de suco, com os bolsos vazios virados para fora; Debinha ao lado com uma ficha.', 'Dedé `pensar`, expressão `duvida`; Helena `apresentar`', 'barraca', 'situação', 'cena', 'aparecer', pose='apresentar'),
+            L('Então ele pede uma ficha emprestada para Debinha', 'conjunto', 'Dedé estende a mão aberta para Debinha.', 'Dedé `apresentar`', 'barraca', 'pedido', 'dede-crianca', 'aparecer'),
+            L('Antes de entregar, Debinha pergunta quando ele vai devolver', 'próximo', 'Balão de pensamento sobre Debinha com um calendário desenhado.', 'Debinha `pensar`, dedo no queixo', 'Dedé', 'combinado', 'calendario-sois', 'aparecer', plano_alvo='Debinha'),
+            L('os dois combinam que a ficha volta amanhã', 'conjunto', 'Os dois apertam as mãos; um sol aparece no calendário no alto do quadro.', 'Debinha e Dedé `apresentar`, mãos unidas', 'ficha', 'combinar', 'calendario-sois', 'aparecer'),
+            L('Hoje, Debinha entrega a ficha', 'conjunto', 'A ficha vai da mão de Debinha até a mão de Dedé.', 'Helena sai do quadro', 'resto da cena', 'emprestar', 'ficha', 'mover'),
+            L('Com quem a ficha ficou agora?', 'conjunto', 'Imagem parada. **Pausa de 3 s.**', 'Helena volta, `escuta`', 'tudo', 'participação: apontar', 'ficha', 'lugar vazio pulsando', pose='escuta', pausa=3),
+            L('Com Dedé!', 'detalhe', 'Contorno na ficha na mão de Dedé.', 'Dedé `comemorar` curto', 'tudo', 'confirmar', 'ficha', 'contorno progressivo', plano_alvo='mão de Dedé'),
+            L('Mas a ficha não virou dele', 'comparação', 'Meme vetorial de 2 s: um laço de presente aparece sobre a ficha e é riscado com um X desenhado.', 'Helena `apresentar`', 'personagens', 'distinguir de presente', 'meme-laco-presente', 'troca de estado', pose='apresentar'),
+            L('Agora o sol se põe e nasce de novo', 'conjunto', 'O céu escurece e clareia; um segundo sol aparece no calendário.', 'personagens em `repouso`', 'personagens e ficha', 'passagem do tempo', 'calendario-sois', 'troca de estado'),
+            L('O que você acha: a ficha fica com Dedé ou volta para Debinha?', 'conjunto', 'Imagem parada, a ficha na mão de Dedé.', 'Helena `pensar`', 'tudo', 'pergunta', 'ficha', 'aparecer', pose='pensar'),
+            L('Mostre com o dedo para onde ela vai', 'conjunto', 'Nada se move e nenhuma seta aparece. **Pausa de 3 s.**', 'Helena `escuta`', 'tudo', 'passar a vez', 'ficha', 'lugar vazio pulsando', pose='escuta', pausa=3),
+        ],
+        termina='Ficha na mão de Dedé no dia combinado, Debinha ao lado e nenhuma seta; a ficha não se move.'),
+    'olitef-faisca-fundamentos-a05-p02': dict(
+        elenco=['helena', 'debinha-crianca'], cenario='praca-governo',
+        objetos=['caixa-guardar', 'predio-governo', 'parquinho', 'ficha', 'seta'],
+        linhas=[
+            L('Lembra da caixa de guardar?', 'médio', 'Helena ao lado da caixa da aula anterior, parada num canto.', 'Helena `apontar-d` para a caixa', 'caixa', 'retomar', 'caixa-guardar', 'aparecer', pose='apontar-d'),
+            L('A caixa só guarda', 'detalhe', 'A caixa parada; nenhuma ação acontece.', 'Helena `repouso`', 'caixa', 'contraste', 'caixa-guardar', 'aparecer', pose='repouso', plano_alvo='caixa'),
+            L('Emprestar é diferente', 'comparação', 'Miniatura da cena anterior ao lado da caixa: Dedé e Debinha de mãos dadas no combinado.', 'Helena `apresentar`', 'caixa', 'lembrar o combinado', 'helena', 'comparar lado a lado', pose='apresentar'),
+            L('Agora olha este prédio', 'conjunto', 'Corte para a praça: prédio do governo com escadaria e colunas, uma escola e uma rua ao fundo e o parquinho com o escorregador quebrado ao lado.', 'Helena `apontar-d` para o prédio', 'praça', 'situar', 'predio-governo', 'aparecer', pose='apontar-d'),
+            L('O governo quer consertar o parquinho da praça', 'detalhe', 'O escorregador quebrado em detalhe, com cones de obra.', 'Helena sai do quadro', 'prédio', 'motivo', 'parquinho', 'aparecer', plano_alvo='parquinho'),
+            L('Debinha empresta duas', 'conjunto', 'Debinha com duas fichas; uma seta é desenhada da mão dela até a porta do prédio.', 'Debinha `apresentar`', 'prédio', 'emprestar', 'seta', 'contorno progressivo'),
+            L('Siga a seta com o dedo', 'conjunto', 'As duas fichas percorrem a seta devagar até a porta do prédio.', 'Debinha acompanha com o olhar', 'resto da cena', 'trajeto', 'ficha', 'trajeto'),
+            L('Onde as fichas chegaram?', 'conjunto', 'Imagem parada. **Pausa de 3 s.**', 'Helena volta, `escuta`', 'tudo', 'participação: apontar', 'ficha', 'lugar vazio pulsando', pose='escuta', pausa=3),
+            L('quem recebeu as fichas emprestadas', 'comparação', 'A caixa à esquerda e o prédio à direita, lado a lado; a seta à vista e as fichas paradas na porta do prédio. **Pausa de 2 s.**', 'Helena `pensar` e depois `escuta`', 'tudo', 'participação: escolher', 'predio-governo', 'comparar lado a lado', pose='escuta', pausa=2),
+            L('E quem combinou devolver?', 'comparação', 'Nada muda e nenhum símbolo de combinado aparece. **Pausa de 3 s.**', 'Helena `escuta`', 'tudo', 'participação: escolher', 'predio-governo', 'lugar vazio pulsando', pose='escuta', pausa=3),
+            L('Pense na seta', 'comparação', 'A seta pulsa uma vez; nada mais muda.', 'Helena `apresentar` e termina em `escuta`', 'tudo', 'passar a vez', 'seta', 'lugar vazio pulsando', pose='escuta'),
+        ],
+        termina='Caixa e prédio lado a lado, a seta à vista e as duas fichas paradas na porta do prédio, sem símbolo de combinado.'),
+    }),
+6: dict(
+    objetivo='Mostrar que o valor do cartão pode subir ou descer e separar o que se vende do lugar onde se vende.',
+    bncc='EF01MA20 · EF01MA03 · EI03ET05',
+    faca='Como no vídeo: mostrar o caminho em que o cartão vale menos e o caminho em que vale mais. Agora outro caso: na feira dos cartões, mostrar o que está à venda e o lugar onde as pessoas se encontram.',
+    clipes={
+    'olitef-faisca-fundamentos-a06-p01': dict(
+        elenco=['helena', 'debinha-crianca', 'dede-crianca'], cenario='barraca-limonada',
+        objetos=['cartao-estrela', 'barraca-miniatura', 'ficha', 'sol', 'nuvem-chuva', 'figurantes-fila', 'bifurcacao', 'interrogacao'],
+        linhas=[
+            L('Dedé montou uma barraca de limonada', 'conjunto', 'Barraca de limonada; Dedé de avental atrás do balcão e Debinha ao lado com a jarra.', 'Dedé `apresentar`; Debinha `comemorar` curto; Helena `apresentar`', 'barraca', 'situar', 'cena', 'aparecer', pose='apresentar'),
+            L('Por isso ela ganhou este cartão com uma estrela', 'próximo', 'O cartão com estrela aparece na mão de Debinha; a câmera se aproxima dele.', 'Debinha `apresentar` o cartão', 'barraca', 'apresentar o cartão', 'cartao-estrela', 'aparecer', plano_alvo='cartão'),
+            L('que mostra que um pedacinho da barraca é dela', 'detalhe', 'Ao lado do cartão, uma barraca em miniatura com uma fatia acesa: o pedacinho de Debinha.', 'Helena sai do quadro', 'cartão', 'significado', 'barraca-miniatura', 'troca de estado', plano_alvo='cartão'),
+            L('Hoje, o cartão vale cinco fichas', 'comparação', 'Cinco fichas alinhadas ao lado do cartão.', 'sem personagem no quadro', 'cartão', 'valor de hoje', 'fichas', 'aparecer'),
+            L('Só que o valor do cartão pode mudar', 'comparação', 'Do cartão saem dois caminhos, um para cima e outro para baixo.', 'sem personagem no quadro', 'cinco fichas', 'abrir possibilidades', 'bifurcacao', 'contorno progressivo'),
+            L('Num dia de sol', 'comparação', 'Caminho de cima: sol, fila de clientes na barraca e seis fichas na mesma escala das cinco.', 'sem personagem no quadro', 'caminho de baixo', 'possibilidade de subir', 'sol', 'aparecer'),
+            L('Num dia de chuva', 'comparação', 'Caminho de baixo: nuvem de chuva, barraca vazia e quatro fichas na mesma escala.', 'sem personagem no quadro', 'caminho de cima', 'possibilidade de descer', 'nuvem-chuva', 'aparecer'),
+            L('Mostre o caminho em que o cartão vale menos', 'comparação', 'Os dois caminhos parados. **Pausa de 3 s.**', 'Helena volta, `escuta`', 'tudo', 'participação: apontar', 'bifurcacao', 'lugar vazio pulsando', pose='escuta', pausa=3),
+            L('E amanhã, vai fazer sol ou vai chover?', 'comparação', 'Volta à bifurcação com um ponto de interrogação no céu.', 'Helena `pensar`', 'caminhos', 'incerteza', 'interrogacao', 'aparecer', pose='pensar'),
+            L('talvez suba, talvez desça', 'comparação', 'Os dois caminhos piscam juntos, com o mesmo destaque.', 'Helena `apresentar` com uma mão para cima e outra para baixo', 'tudo', 'nomear a ideia', 'bifurcacao', 'troca de estado', pose='apresentar'),
+            L('E aí, dá para prometer que amanhã o cartão vai valer mais?', 'comparação', 'Imagem parada, nenhum caminho marcado. **Pausa de 3 s.**', 'Helena `escuta`', 'tudo', 'passar a vez', 'bifurcacao', 'lugar vazio pulsando', pose='escuta', pausa=3),
+        ],
+        termina='Bifurcação com o caminho do sol e o da chuva com o mesmo destaque e um ponto de interrogação no céu; nenhum caminho marcado.'),
+    'olitef-faisca-fundamentos-a06-p02': dict(
+        elenco=['helena', 'debinha-crianca', 'dede-crianca'], cenario='feira-rua',
+        objetos=['barraca-feira', 'laranjas', 'figurantes-feira', 'contorno-continuo', 'contorno-tracejado', 'cartao-estrela'],
+        linhas=[
+            L('Você já foi a uma feira', 'conjunto', 'Feira de rua com barracas de fruta e de pastel; uma pessoa compra laranjas.', 'Helena `apresentar`', 'feira', 'situação conhecida', 'cena', 'aparecer', pose='apresentar'),
+            L('As laranjas são o que se vende', 'detalhe', 'Um contorno de traço contínuo envolve as laranjas.', 'Helena `apontar-d`', 'feira', 'o que se vende', 'laranjas', 'contorno progressivo', pose='apontar-d', plano_alvo='laranjas'),
+            L('E a feira é o lugar', 'conjunto', 'Um contorno tracejado envolve a feira inteira; os dois contornos ficam um instante.', 'Helena `apresentar` com os braços abertos', 'laranjas', 'o lugar', 'feira-rua', 'contorno progressivo', pose='apresentar'),
+            L('Uma coisa é o que se vende', 'comparação', 'Os dois contornos piscam alternados: primeiro o das laranjas, depois o da feira.', 'Helena `apontar-d` e depois `apresentar`', 'tudo', 'distinguir', 'laranjas', 'comparar lado a lado'),
+            L('Agora imagine uma feira diferente', 'conjunto', 'Fusão para a feira dos cartões com estrela: Debinha de um lado com o cartão e Dedé chegando do outro.', 'Debinha `apresentar` o cartão; Dedé `apontar-e` para o cartão; Helena sai do quadro', 'feira', 'transferir a ideia', 'cena', 'aparecer'),
+            L('Os dois se encontram ali', 'conjunto', 'Debinha e Dedé param frente a frente no meio da feira.', 'Debinha e Dedé em três quartos, frente a frente', 'feira', 'encontro', 'debinha-crianca', 'mover'),
+            L('o que está à venda?', 'conjunto', 'Imagem parada, sem contorno nenhum. **Pausa de 3 s.**', 'Helena volta, `escuta`', 'tudo', 'participação: apontar', 'cartao-estrela', 'lugar vazio pulsando', pose='escuta', pausa=3),
+            L('qual é o lugar onde os dois se encontraram?', 'conjunto', 'Imagem parada, ainda sem contorno. **Pausa de 3 s.**', 'Helena `escuta`', 'tudo', 'participação: apontar', 'feira-cartoes', 'lugar vazio pulsando', pose='escuta', pausa=3),
+            L('Depois é a sua vez de mostrar', 'conjunto', 'Nada muda.', 'Helena `apresentar` e termina em `escuta`', 'tudo', 'passar a vez', 'helena', 'aparecer', pose='escuta'),
+        ],
+        termina='Feira dos cartões com Debinha e Dedé frente a frente e o cartão na mão de Debinha, sem nenhum contorno.'),
+    }),
+}
+
+TAG = re.compile(r'\[[^\]]+\]\s*')
+
+
+def duracao(parte, linhas):
+    palavras = len(parte['script'].split())
+    return round(palavras / 2.3 + sum(l['pausa'] or 0 for l in linhas))
+
+
+def objetos_md(objs):
+    return ', '.join('`' + o + '`' for o in objs)
+
+
+cenas = dict(curso='olitef-faisca-fundamentos', versao=1, clipes=[])
+for n, aula in AULAS.items():
+    licao = curso['lessons'][n - 1]
+    md = [f'# Aula {n} · {licao["title"]}', '',
+          f'**Objetivo observável:** {aula["objetivo"]} · **BNCC:** {aula["bncc"].replace(" · ", ", ")} · **Faça você:** {aula["faca"]}', '',
+          'A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Sem texto escrito na cena: números, objetos e símbolos fazem o trabalho.', '']
+    for chave, clipe in aula['clipes'].items():
+        li, parte = partes[chave]
+        assert li == n
+        linhas = clipe['linhas']
+        seg = duracao(parte, linhas)
+        pausas = [l['pausa'] for l in linhas if l['pausa']]
+        md += [f'## Clipe {chave} · {parte["title"]}',
+               f'Duração estimada: {seg} s (pela fala, com {sum(pausas)} s de pausas) · Elenco: ' + ', '.join(NOMES[e] for e in clipe['elenco']) + f' · Cenário: {CENARIOS[clipe["cenario"]]}', '',
+               '| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |',
+               '| --- | --- | --- | --- | --- | --- | --- |']
+        for i, l in enumerate(linhas, 1):
+            md.append(f'| {i} | “{l["ancora"]}” | {l["plano"]} | {l["imagem"]} | {l["atuacao"]} | {l["fica"]} | {l["funcao"]} |')
+        md += ['', f'**Pausas de participação:** {len(pausas)}, somando {sum(pausas)} s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.',
+               '', f'**Último quadro:** {clipe["termina"]}', '',
+               f'**Acervo usado:** elenco ' + ', '.join('`' + e + '`' for e in clipe['elenco']) + f'; cenário `{clipe["cenario"]}`; objetos {objetos_md(clipe["objetos"])}. O que ainda falta desenhar está no [README](README.md).', '']
+        planos, eventos, ultimo = [], [], None
+        for l in linhas:
+            if (l['plano'], l['plano_alvo']) != ultimo:
+                p = dict(ancora=l['ancora'], plano=l['plano'])
+                if l['plano_alvo']:
+                    p['alvo'] = l['plano_alvo']
+                planos.append(p)
+                ultimo = (l['plano'], l['plano_alvo'])
+            parada = l['mecanismo'] == 'lugar vazio pulsando' and 'puls' not in l['imagem']
+            if l['alvo'] != 'helena' and not parada:
+                eventos.append(dict(ancora=l['ancora'], alvo=l['alvo'], mecanismo=l['mecanismo'], detalhe=l['imagem'].replace('**', '')))
+            if l['pose']:
+                e = dict(ancora=l['ancora'], alvo='helena', pose=l['pose'])
+                if l['pausa']:
+                    e['pausaS'] = l['pausa']
+                eventos.append(e)
+        cenas['clipes'].append(dict(clipe=chave, aula=n, duracaoEstimadaS=seg, elenco=clipe['elenco'], cenario=clipe['cenario'], objetos=clipe['objetos'], planos=planos, eventos=eventos, terminaEm=clipe['termina']))
+    (SAIDA / f'aula-{n:02d}.storyboard.md').write_bytes(('\n'.join(md)).encode('utf-8'))
+(SAIDA / 'cenas.json').write_bytes((json.dumps(cenas, ensure_ascii=False, indent=2) + '\n').encode('utf-8'))
+total = sum(c['duracaoEstimadaS'] for c in cenas['clipes'])
+print('clipes', len(cenas['clipes']), 'duração total estimada', total, 's')
+for c in cenas['clipes']:
+    print(c['clipe'], c['duracaoEstimadaS'])

@@ -1,0 +1,10 @@
+{
+  "status": "arte-oficial-existente; exportacao-estatica-sem-redesenho",
+  "source": "art/edisvg/exports/zappy-falando-b1-a1.676fc8cf754f.edi-animation.json",
+  "sourceSha256": "676fc8cf754f828a7bcafc21966a46bbfe174d29c903cb999ca1796d0ffc1f77",
+  "project": "art/edisvg/derived/zappy-falando.edisvg",
+  "renderer": "informach-apps/packages/edi-motion/src/visual/document.ts::describeVisualDocument",
+  "svg": "art/aulas/flat-2d/zappy-oficial.svg",
+  "svgSha256": "7f02efab8ad834b87efd7fa162e0f82cc0ffa8de41dee41e964e692dd7d9043c",
+  "note": "Geometria, cores, hierarquia e gradientes do documento oficial. Estado base estático; controles de fala/voo continuam no projeto original."
+}

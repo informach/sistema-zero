@@ -8,16 +8,16 @@ Fonte de produção. Depois dos dois vídeos, a criança participa da seção Fa
 
 **Clipe:** `olitef-faisca-fundamentos-a03-p01`
 
-**Na tela:** No "Estas duas barracas vendem lápis", desenhar lápis idênticos, um em cada barraca, sem outros produtos. No "Vamos olhar os preços", alinhar os preços e ligar os pares um de cada vez. Deixar a terceira ficha à vista. No "A primeira barraca pede uma ficha a menos", destacar o preço de duas fichas. Virar a placa sem revelar os novos preços da prática.
+**Na tela:** No "Na pracinha tem duas barracas", mostrar as duas barracas lado a lado, a do Sol com um sol no toldo e a da Lua com uma lua, cada uma com o mesmo lápis e nada mais. No "Na barraca do Sol, o lápis custa duas fichas", alinhar as duas fichas do Sol em cima e as três da Lua embaixo, na mesma escala. No "Vamos fazer pares", ligar com um arco uma ficha de cada lado, um par de cada vez, e deixar a terceira ficha da Lua sem arco. No "De que lado ela ficou?", fazer pausa de três segundos para a criança apontar. No "a placa do preço está virando", girar as duas placas até a metade e parar a imagem antes de mostrar qualquer preço novo.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Estas duas barracas vendem lápis. Olhe bem. É o mesmo lápis nas duas, e a gente quer levar só um. Aqui só pagamos pelo lápis.
+[curious] Na pracinha tem duas barracas que vendem o mesmo lápis: a barraca do Sol e a barraca da Lua. Olha bem, os dois lápis são iguaizinhos. Então dá para escolher a barraca que pede menos fichas.
 
-[engaging, conversational voice] Vamos olhar os preços. Nesta barraca, duas fichas. Na outra, três. Faça um par com uma ficha de cada lado. Agora mais um par. Onde ficou uma ficha sem par?
+[confident, clear, unhurried voice] Na barraca do Sol, o lápis custa duas fichas. Na barraca da Lua, custa três. Vamos fazer pares, uma ficha de cada lado: um par, mais um par. E uma ficha ficou sozinha, sem par. De que lado ela ficou? Aponte.
 
-[engaging, conversational voice] A primeira barraca pede uma ficha a menos. Se o preço mudar, será que ela continua pedindo menos? Vamos olhar as fichas de novo quando a placa mudar.
+[excited] Ficou do lado da Lua, então a Lua pede uma ficha a mais, e o Sol pede menos. Mas espera aí: a placa do preço está virando! Se o preço mudar, será que o Sol continua pedindo menos?
 ```
 
 ## Parte 2. Um pouco de cada vez
@@ -26,14 +26,14 @@ Fonte de produção. Depois dos dois vídeos, a criança participa da seção Fa
 
 **Clipe:** `olitef-faisca-fundamentos-a03-p02`
 
-**Na tela:** No "Debinha quer completar um caminho de seis lugares", mostrar seis espaços fixos com os dois primeiros preenchidos. No "Chegaram mais duas fichas", trazer duas fichas de fora, deslocar uma por vez e pausar com quatro preenchidos. No "Na rodada seguinte vieram mais duas", mover o último par até a meta. Mostrar os três pares e conservar as seis posições.
+**Na tela:** No "Debinha quer comprar uma bola que custa seis fichas", mostrar a trilha de seis lugares fixos com a bola no fim e duas fichas nos dois primeiros lugares. No "Hoje chegaram mais duas fichas para Debinha", trazer duas fichas de fora da trilha e colocar uma por vez nos lugares seguintes. No "Vamos contar juntos", acender as quatro fichas, uma por número falado. No "Guardar um pouco de cada vez", a bola no fim da trilha brilha de leve, sem preencher nenhum lugar. No "Então, quantos lugares ainda estão vazios até a bola?", fazer os lugares vazios pulsarem e pausar quatro segundos para a criança apontar, sem número escrito e sem preencher nada.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Debinha quer completar um caminho de seis lugares. Veja as duas fichas que ela já guardou. Vamos deixar essas duas aí e olhar os espaços vazios.
+[upbeat, welcoming voice] Debinha quer comprar uma bola que custa seis fichas, mas só tem duas. Então ela desenhou uma trilha com seis lugares e a bola no fim. As duas fichas que ela já guardou estão nos primeiros lugares.
 
-[engaging, conversational voice] Chegaram mais duas fichas. Debinha coloca uma em cada espaço. Quantas temos agora? Uma, duas, três, quatro! Aponte os lugares que ainda estão vazios.
+[engaging, energetic, conversational voice] Hoje chegaram mais duas fichas para Debinha. Ela guarda uma no próximo lugar da trilha, e a outra também. Vamos contar juntos quantas fichas já estão na trilha? Uma, duas, três, quatro.
 
-[engaging, conversational voice] Na rodada seguinte vieram mais duas. Vamos completar o caminho? Cinco, seis! Cada ficha veio de uma rodada. Para saber quantas faltavam, bastava olhar os lugares vazios.
+[curious] Guardar um pouco de cada vez é um jeito de chegar lá, e quando a trilha encher, a bola vai ser dela. Então, quantos lugares ainda estão vazios até a bola? Aponte cada um.
 ```

@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Se o solo estiver seco\n\nMontar e depurar um programa que percorre vasos, decide o que fazer e avança.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a05-p01"
+      "plannedVideo": "Título: As lanternas da trilha\n\nMontar e depurar um programa que percorre vasos, decide o que fazer e avança.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a05-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: A sugestão que falhou\n\nMontar e depurar um programa que percorre vasos, decide o que fazer e avança.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a05-p02"
+      "plannedVideo": "Título: A sugestão do assistente\n\nMontar e depurar um programa que percorre vasos, decide o que fazer e avança.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a05-p02"
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Observe, escolha a ação, avance e repita.",
+              "rever": "Para cada item: olhe, decida o que fazer e passe para o próximo, como a Debinha com as lanternas.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -38,8 +38,8 @@
                 "config": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "rega",
-                  "historia": "Um robô percorre os vasos em ordem. Antes de avançar, lê o solo. Se está seco, precisa de água. Se está úmido, deve ficar como está. O robô repete a decisão até visitar todos os vasos. Monte uma regra que cuide de cada um deles.",
-                  "titulo": "Se o solo estiver seco",
+                  "historia": "Antes da trilha noturna, a Debinha confere as cinco lanternas da equipe, que ficam em fila na bancada. Para cada lanterna, ela faz sempre a mesma coisa: liga, olha a luz, decide e passa para a próxima. Se a luz está fraca, troca as pilhas; se está forte, deixa como está. Repare que tem uma decisão dentro de uma repetição: a repetição percorre a fila, e a decisão escolhe o que fazer com cada lanterna. A terceira lanterna acendeu bem forte. O que a Debinha faz com ela? Diga em voz alta. Nada, só passa para a próxima: pilha boa não se troca. Agora pense: quando a Debinha pode parar de conferir? Guarde essa ideia, porque daqui a pouco é você quem vai programar o robô que rega os vasos da estação.",
+                  "titulo": "As lanternas da trilha",
                   "quadro": "Vasos 1 e 3 secos • Vaso 2 úmido",
                   "grupos": [
                     {
@@ -69,7 +69,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Uma sugestão precisa passar pelo teste do último vaso.",
+              "rever": "Uma sugestão do computador é um palpite: teste em todos os casos, ache a primeira falha e conserte só a parte que errou, como a Debinha fez com as lanternas.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -81,8 +81,8 @@
                 "config": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "reparo",
-                  "historia": "Uma ferramenta de inteligência artificial sugeriu parar depois do segundo vaso. Parece que tudo funcionou, até olharmos o terceiro. Vamos acompanhar o programa, procurar a primeira falha e corrigir uma parte só. Anote na apresentação que a sugestão foi testada pela equipe.",
-                  "titulo": "A sugestão que falhou",
+                  "historia": "A Debinha pediu ajuda a um assistente de inteligência artificial, e ele sugeriu uma regra para as lanternas: se a luz está forte, troca as pilhas; se está fraca, deixa. Parece boa, mas uma sugestão do computador é um palpite, e palpite a gente testa. Ela seguiu a regra, lanterna por lanterna. Olha a fila e aponte a primeira lanterna em que a regra errou. Isso, logo a primeira: luz fraca, e ficou fraca. Repare que a parte que percorre a fila funcionou; o erro está só na decisão, que veio trocada. Por isso ela não joga a regra fora: conserta essa parte e anota que a ideia veio do assistente e foi conferida pela equipe. E por que vale testar até a última lanterna, e não só as primeiras? Agora é a sua vez: programe o robô da rega e, depois, teste a sugestão que a ferramenta deu para ele.",
+                  "titulo": "A sugestão do assistente",
                   "quadro": "Vaso 1 úmido • Vasos 2 e 3 secos",
                   "grupos": [
                     {
@@ -117,7 +117,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Se o solo estiver seco",
+      "title": "As lanternas da trilha",
       "objective": "Montar e depurar um programa que percorre vasos, decide o que fazer e avança.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
@@ -131,7 +131,7 @@
     },
     {
       "key": "parte-2",
-      "title": "A sugestão que falhou",
+      "title": "A sugestão do assistente",
       "objective": "Montar e depurar um programa que percorre vasos, decide o que fazer e avança.",
       "intent": "explanation",
       "blockKeys": ["video-2"],

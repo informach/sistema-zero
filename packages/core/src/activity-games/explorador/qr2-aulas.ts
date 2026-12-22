@@ -1,4 +1,5 @@
 import type { FaiscaGameConfig, FaiscaGameSolution } from '../schemas'
+import { comoAntesDoInventor } from './antes-do-inventor'
 import type { AulaFaiscaMomento, AulasFaiscaDoGrupo } from './aulas-tipos'
 import { N1_AULAS } from './n1-aulas'
 import { N2_AULAS } from './n2-aulas'
@@ -43,10 +44,11 @@ type Revisar = Readonly<{
   cartoes: readonly (readonly [texto: string, porque: string])[]
 }>
 
+/** O momento do Inventor como o Arquiteto o conhecia: o "No vídeo:" e o caso do momento 1 de antes (`antes-do-inventor.ts`). */
 function doInventor(grupo: AulasFaiscaDoGrupo, aula: number, m: 1 | 2): AulaFaiscaMomento {
   const momento = grupo[aula]?.[m - 1]
   if (!momento) throw new Error(`Momento do Inventor ausente: aula ${aula}, momento ${m}.`)
-  return momento
+  return comoAntesDoInventor(momento, aula, m)
 }
 
 /** O momento do Inventor sem o porquê, com o tema do Arquiteto, a revisão e o que mais mudou. */

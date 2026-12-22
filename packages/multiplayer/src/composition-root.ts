@@ -45,6 +45,7 @@ import {
   HostOrTeamSeats,
   MembersHostingPolicy,
 } from './infrastructure/policy/members-hosting.policy'
+import { MembersPlayPeople } from './infrastructure/policy/members-play-people'
 import { NodeHeartbeat } from './infrastructure/presence/node-heartbeat'
 import {
   advertisedNodeAddress,
@@ -177,6 +178,19 @@ function hostingPolicyOf(
   })
 }
 
+/**
+ * Pessoas de outra família (5.3b): o apelido público e a guarda, pelo Members, só com a regra de
+ * direitos do Members ligada. Sem ela, outra família não pede (a construção é só a equipe).
+ */
+function playPeopleOf(env: Env): MembersPlayPeople | undefined {
+  if (env.MP_HOSTING_POLICY !== 'members' || !env.MP_MEMBERS_URL || !env.MP_MEMBERS_HOSTING_TOKEN)
+    return undefined
+  return new MembersPlayPeople({
+    membersUrl: new URL(env.MP_MEMBERS_URL),
+    token: env.MP_MEMBERS_HOSTING_TOKEN,
+  })
+}
+
 export function createApplication(
   env: Env,
   overrides: MultiplayerOverrides = {},
@@ -275,10 +289,14 @@ export function createApplication(
   let roomsServer: Awaited<ReturnType<typeof createRoomsServer>> | undefined
   // MP-20: o bilhete curto de upgrade sai daqui; o socket só entra com ele e a prova da borda.
   const admission = new SocketAdmission(env.INTERNAL_API_TOKEN)
+  const people = playPeopleOf(env)
+  // `revocations` vem logo abaixo: desfazer um vínculo de confiança manda reconferir os lugares.
   const invitations = new InvitationService({
     db,
     policy,
     clock: overrides.clock ?? (() => new Date()),
+    ...(people ? { people } : {}),
+    recheck: (notice) => revocations.notify(notice),
   })
   // Aviso imediato (5.5c): o Members e o Auth avisam; a sala dona reconfere na hora.
   const revocations = new RevocationService({

@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-14-ideia",
-      "plannedVideo": "Título: Códigos e números escondidos\n\nFala integral e direção visual no roteiro 14-codigos.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Um desenho, um número\n\nFala integral e direção visual no roteiro 14-codigos.roteiro.md, Parte 1."
     },
     {
       "key": "video-14-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 14-codigos.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Comece pela pista mais simples\n\nFala integral e direção visual no roteiro 14-codigos.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: duas peças e mais 6 dão 16. Retire 6: sobram 10. Divida por duas peças: 5.",
+              "rever": "No vídeo: primeiro eu tiro o dois dos dois lados.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -62,7 +62,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: estrela mais estrela vale 14, cada estrela 7. Estrela mais lua vale 11: a lua vale 4.",
+              "rever": "No vídeo: comece pela pista mais simples e leve o que descobriu para as outras.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -93,8 +93,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Códigos e números escondidos",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Um desenho, um número",
+      "objective": "Descobrir o número de cada símbolo começando pela pista mais simples e conferindo nas outras.",
       "intent": "explanation",
       "blockKeys": ["video-14-ideia"],
       "workspaceKey": null,
@@ -107,8 +107,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Comece pela pista mais simples",
+      "objective": "Descobrir o número de cada símbolo começando pela pista mais simples e conferindo nas outras.",
       "intent": "explanation",
       "blockKeys": ["video-14-aplicar"],
       "workspaceKey": null,
@@ -122,7 +122,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Descobrir o número de cada símbolo começando pela pista mais simples e conferindo nas outras.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

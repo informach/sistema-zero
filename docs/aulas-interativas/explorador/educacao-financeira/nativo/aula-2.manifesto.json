@@ -2,15 +2,15 @@
   "version": 5,
   "courseSlug": "educacao-financeira-explorador",
   "lessonSlug": "educacao-financeira-explorador-aula-2",
-  "title": "Escolhas e organização",
+  "title": "Escolher e anotar",
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: O que importa nesta escolha?\n\nComparar necessidades, desejos, contexto e influência da publicidade sem moralizar o consumo.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a02-p01"
+      "plannedVideo": "Título: O que importa nesta escolha?\n\nEscolher entre o que protege agora e o que pode esperar, perceber a força de um anúncio e ver que a situação muda a prioridade.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a02-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Entradas, saídas e saldo\n\nOrganizar receitas e despesas do mesmo período e calcular ou representar o saldo.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a02-p02"
+      "plannedVideo": "Título: O que entrou e o que saiu\n\nAnotar o que entrou e o que saiu, juntar as saídas e reconhecer o que ficou como saldo.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a02-p02"
     },
     {
       "key": "faca-voce",
@@ -26,22 +26,25 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Toque num cartão e depois no grupo dele. Para mudar, escolha o cartão de novo. Lia vai sair na chuva. Já tem uma bola. A vitrine anuncia uma nova.",
+              "rever": "Toque num cartão e depois no grupo dele. Para mudar, escolha o cartão de novo. Debinha vai sair na chuva. Já tem uma bola. A vitrine anuncia uma nova.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Separe os dois objetos pensando na chuva.",
-                "hints": ["O que impede a roupa de molhar?", "A tarefa agora é jogar."],
+                "hints": [
+                  "O que impede a roupa de molhar?",
+                  "O time precisa de bola para treinar."
+                ],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 3,
                   "depois": "Saiu o sol. No treino falta uma bola. O que ajuda agora?",
                   "leituras": [
-                    "Lia vai sair na chuva. Já tem uma bola. A vitrine anuncia uma nova. Cartões. Bola nova, Capa de chuva. Grupos. Protege da chuva, Pode esperar.",
+                    "Debinha vai sair na chuva. Já tem uma bola. A vitrine anuncia uma nova. Cartões. Bola nova, Capa de chuva. Grupos. Protege da chuva, Pode esperar.",
                     "Uma bola ou Uma capa."
                   ],
                   "figura": "liaRain",
-                  "consulta": "Lia vai sair na chuva. Já tem uma bola. A vitrine anuncia uma nova.",
+                  "consulta": "Debinha vai sair na chuva. Já tem uma bola. A vitrine anuncia uma nova.",
                   "painel": {
                     "tipo": "pares",
                     "itens": ["Bola nova", "Capa de chuva"],
@@ -54,7 +57,7 @@
                   "cena": 3,
                   "inicio": [1, 0],
                   "fim": 0,
-                  "ajuste": "A promoção muda o preço. Veja se muda o que protege Lia.",
+                  "ajuste": "A promoção muda o preço. Veja se muda o que protege Debinha.",
                   "tente": "A capa resolveu a chuva. O que mudou no treino?",
                   "explanation": "A bola podia esperar na chuva. No treino faz falta. A prioridade muda com a situação."
                 }
@@ -106,7 +109,7 @@
     {
       "key": "parte-1",
       "title": "O que importa nesta escolha?",
-      "objective": "Comparar necessidades, desejos, contexto e influência da publicidade sem moralizar o consumo.",
+      "objective": "Escolher entre o que protege agora e o que pode esperar, perceber a força de um anúncio e ver que a situação muda a prioridade.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -119,8 +122,8 @@
     },
     {
       "key": "parte-2",
-      "title": "Entradas, saídas e saldo",
-      "objective": "Organizar receitas e despesas do mesmo período e calcular ou representar o saldo.",
+      "title": "O que entrou e o que saiu",
+      "objective": "Anotar o que entrou e o que saiu, juntar as saídas e reconhecer o que ficou como saldo.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

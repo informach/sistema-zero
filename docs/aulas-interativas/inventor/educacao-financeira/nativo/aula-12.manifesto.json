@@ -2,15 +2,15 @@
   "version": 5,
   "courseSlug": "educacao-financeira-inventor",
   "lessonSlug": "educacao-financeira-inventor-aula-12",
-  "title": "Participação e mercado",
+  "title": "Ser sócio e a bolsa",
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Emprestar e ser sócio são papéis diferentes\n\nReconhecer participação societária, oscilação, dividendos e retorno total sem prometer ganhos.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a12-p01"
+      "plannedVideo": "Título: O resultado de uma ação\n\nCalcular o resultado bruto de uma ação com compra, dividendo e venda, deixar fora a cotação de um dia sem venda e não tratar dividendo como garantido.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a12-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Bolsa, índices e diferentes fundos\n\nDistinguir bolsa e índice e reconhecer FII, Fiagro, ETF e BDR por suas características.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a12-p02"
+      "plannedVideo": "Título: A bolsa, o placar e os fundos\n\nDistinguir a bolsa, lugar onde se negociam ações, do índice, que resume um grupo de ações, e reconhecer o ETF e o FII como fundos que variam conforme o que guardam.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a12-p02"
     },
     {
       "key": "faca-voce",
@@ -32,7 +32,7 @@
                 "kind": "faisca_game",
                 "prompt": "Marque os fluxos reais da operação.",
                 "hints": [
-                  "Considere a compra, a venda e o pagamento recebido. Uma cotação não é dinheiro em caixa.",
+                  "Pense no dinheiro que saiu e no que voltou de verdade para quem comprou.",
                   "Compare a diferença de preços com o dividendo."
                 ],
                 "config": {
@@ -67,7 +67,7 @@
                   "inicio": [[0, 2, 3]],
                   "fim": 1,
                   "previsao": 0,
-                  "ajuste": "Revise o registro. Considere a compra, a venda e o pagamento recebido. Uma cotação não é dinheiro em caixa.",
+                  "ajuste": "Revise o registro. Pense no dinheiro que saiu e no que voltou de verdade para quem comprou.",
                   "tente": "Teste a explicação. Compare a diferença de preços com o dividendo.",
                   "explanation": "A venda e o dividendo somam R$ 82. O ganho bruto foi R$ 2, ou 2,5% dos R$ 80. Não há garantia de novos dividendos."
                 }
@@ -135,8 +135,8 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Emprestar e ser sócio são papéis diferentes",
-      "objective": "Reconhecer participação societária, oscilação, dividendos e retorno total sem prometer ganhos.",
+      "title": "O resultado de uma ação",
+      "objective": "Calcular o resultado bruto de uma ação com compra, dividendo e venda, deixar fora a cotação de um dia sem venda e não tratar dividendo como garantido.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -149,8 +149,8 @@
     },
     {
       "key": "parte-2",
-      "title": "Bolsa, índices e diferentes fundos",
-      "objective": "Distinguir bolsa e índice e reconhecer FII, Fiagro, ETF e BDR por suas características.",
+      "title": "A bolsa, o placar e os fundos",
+      "objective": "Distinguir a bolsa, lugar onde se negociam ações, do índice, que resume um grupo de ações, e reconhecer o ETF e o FII como fundos que variam conforme o que guardam.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

@@ -1,13 +1,13 @@
-[curious] Uma ação representa uma pequena parte de uma empresa. Imagine que ela hoje vale dez fichas. Numa história o preço cai para oito. Em outra, sobe para doze. São duas possibilidades. Qual delas mostra uma queda?
+[upbeat, welcoming voice] Lembra da fatia de pizza? Uma ação é um pedacinho de uma empresa. Imagine que a sorveteria da Vila foi dividida em muitos pedacinhos, e Debinha comprou um por dez fichas. Agora ela é dona de uma partezinha da sorveteria.
 
-[engaging, conversational voice] O preço pode mudar de novo. Às vezes a empresa distribui parte do lucro a quem tem ações. Esse pagamento é chamado de dividendo. Não há promessa de que ele sempre virá.
+[interested, animated voice] Só que o preço desse pedacinho pode mudar. Se chega o verão e a sorveteria vende muito, as pessoas podem querer pagar mais por ele, doze fichas. Se vem o frio e ela vende pouco, o preço pode cair para oito. Num caminho subiu, no outro caiu. Qual dos dois mostra uma queda?
 
-[engaging, conversational voice] Vamos supor que a ação agora vale oito e a pessoa recebeu uma ficha de dividendo. Oito mais uma dá nove. Mesmo com o pagamento, ainda falta uma para chegar às dez iniciais. Para entender o resultado, olhamos as duas partes.
+[thoughtful] No caminho do frio, o preço ficou menor do que as dez do começo. E amanhã, sobe ou cai? Ninguém sabe. Pode subir, pode cair ou ficar igual, e ninguém pode prometer ganho. Agora é a sua vez de comparar os caminhos.
 
 [long pause]
 
-[curious] A bolsa é um ambiente organizado de negociação. No Brasil, a B3 faz esse papel. Imagine uma feira em que as pessoas combinam compras e vendas por sistemas eletrônicos. Onde acontecem os negócios?
+[upbeat, welcoming voice] Onde as pessoas compram e vendem pedacinhos de empresas? Num lugar parecido com uma feira, só que organizado por computadores: a bolsa de valores. No Brasil, a bolsa se chama B3. Ela é o lugar onde quem quer vender encontra quem quer comprar.
 
-[engaging, conversational voice] O Ibovespa é um indicador. Ele acompanha um conjunto de ações. Uma pode cair enquanto outra sobe. Mesmo se o conjunto subir, precisamos olhar cada ação para saber o que aconteceu com ela.
+[engaging, energetic, conversational voice] E o Ibovespa? Ele não é um lugar: é um número que resume como foi um grupo de ações, como o placar de um time. O placar conta como o time inteiro foi no jogo, mas não conta o que cada jogador fez.
 
-[engaging, conversational voice] Há outros nomes no quadro de consulta. O FII se liga ao mercado imobiliário e o Fiagro ao agronegócio. Um ETF busca acompanhar um índice. Um BDR representa um ativo do exterior. Vamos voltar à feira. Qual nome mostra o lugar e qual mostra o indicador?
+[curious] Hoje o jornal da Vila disse que o Ibovespa subiu. Então pense comigo: só com essa notícia, dá para dizer que todas as ações do grupo subiram?

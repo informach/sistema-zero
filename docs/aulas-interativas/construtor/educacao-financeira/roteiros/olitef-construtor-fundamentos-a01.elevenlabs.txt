@@ -1,13 +1,13 @@
-[curious] A turma vai preparar cartazes para uma feira. A papelaria aceita dinheiro, então o grupo consegue comparar os materiais em reais, mesmo sem ter um objeto para trocar com a loja.
+[upbeat, welcoming voice] A turma de Debinha e Dedé vai fazer cartazes para a feira de ciências. Imagine se, para comprar o papel, a turma tivesse que levar um bolo e torcer para o dono da papelaria querer bolo justo hoje. Ainda bem que existe dinheiro: com ele, todos os preços ficam na mesma medida, em reais, e dá para comparar e somar.
 
-[engaging, conversational voice] Há oitenta reais na caixa da turma. Quarenta precisam ficar para a próxima oficina. Quanto podemos gastar hoje? Vamos reservar quarenta de um lado e abrir a lista de preços do outro.
+[curious] Na caixa da turma tem oitenta reais. Só que quarenta precisam ficar guardados para a oficina do mês que vem, e esse dinheiro separado tem um nome: reserva. Então, sem mexer na reserva, quanto a turma pode gastar hoje?
 
-[engaging, conversational voice] O papel custa vinte e dois reais e cinquenta centavos. As canetas custam dezessete reais e cinquenta. Junte os centavos primeiro. Eles formam um real. O kit inteiro custa quarenta reais. E se escolhermos giz no lugar das canetas?
+[confident, clear, unhurried voice] Pode gastar quarenta. O papel custa vinte e dois reais e cinquenta centavos, e as canetas, dezessete e cinquenta. Junte primeiro os centavos: cinquenta mais cinquenta formam um real. Depois os reais: vinte e dois mais dezessete dão trinta e nove, e com aquele real, quarenta. O kit cabe, e a reserva continua lá. E se a turma pagar esse kit com uma nota de cinquenta, quanto volta de troco?
 
 [long pause]
 
-[curious] O extrato da feira começa em zero. Entram oitenta reais e saem quarenta por Pix. Qual é o saldo? O Pix é o meio de pagamento. O banco registra o movimento e o celular mostra os quarenta reais que ficaram.
+[curious] Sabe quando um adulto paga a padaria pelo celular e parece que o dinheiro sumiu no ar? Ele não sumiu. A avó de Debinha tinha cinquenta reais na conta e pagou vinte por Pix: esses vinte saíram da conta dela e entraram na conta da padaria. O celular só levou a ordem, e o banco anotou a mudança. O que ficou na conta, trinta reais, se chama saldo.
 
-[engaging, conversational voice] Apareceu um limite de cinquenta reais. Dá para somar esse valor ao saldo? O crédito gera uma obrigação de pagar depois. Já o débito usa o saldo da conta. Confira também a data de um pagamento agendado antes de descontá-lo.
+[thoughtful] Só que, na tela, aparece outro número: limite do cartão, cem reais. Dá para somar esse limite ao saldo? Não dá, porque esse dinheiro não é da avó. É um valor que o banco pode emprestar, e tudo o que ela usar dele vira uma conta para pagar depois. Isso é crédito.
 
-[engaging, conversational voice] Para descobrir a quem recorrer, consulte o quadro. Bancos oferecem contas. Corretoras fazem a intermediação de investimentos. Na bolsa acontecem negociações. Seguradoras oferecem seguros. Se uma operação parecer estranha, pare e procure um adulto de confiança.
+[upbeat, encouraging voice] Agora olhe o extrato da caixa da turma: hoje entrou um depósito, saiu um Pix, aparece um limite e tem uma conta marcada para amanhã. Quais desses movimentos já mudaram o saldo de hoje, e quais ainda não?

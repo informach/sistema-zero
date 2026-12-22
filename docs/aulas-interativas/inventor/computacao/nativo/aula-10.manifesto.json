@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Convite urgente\n\nReconhecer uma solicitação suspeita, pedir ajuda e limitar permissões em uma simulação.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a10-p01"
+      "plannedVideo": "Título: A mensagem com pressa\n\nReconhecer uma solicitação suspeita, pedir ajuda e limitar permissões em uma simulação.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a10-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Permissão sob medida\n\nReconhecer uma solicitação suspeita, pedir ajuda e limitar permissões em uma simulação.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a10-p02"
+      "plannedVideo": "Título: Só o acesso necessário\n\nReconhecer uma solicitação suspeita, pedir ajuda e limitar permissões em uma simulação.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a10-p02"
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Perfil desconhecido • “Mande seu código agora para ganhar pontos.”",
+              "rever": "Desconhecido, pressa e pedido de código são sinais de risco. O código é a chave da sua conta e não se manda, como na mensagem do jogo que o Dedé recebeu.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -38,8 +38,8 @@
                 "config": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "sinal",
-                  "historia": "Um perfil desconhecido promete pontos extras se você enviar um código agora. O código de confirmação pode liberar o acesso à conta. Pare e confira quem fez o pedido usando um canal conhecido. Não precisamos responder à mensagem nem mostrar códigos reais para investigar.",
-                  "titulo": "Convite urgente",
+                  "historia": "No intervalo, o Dedé recebeu uma mensagem no chat de um jogo, de um perfil que ele não conhece: ganhe uma roupa rara, é só mandar o código que chegou no seu celular. Corre, que a promoção acaba em cinco minutos. Repare nos sinais: quem pede é desconhecido, tem pressa e quer um código. Esse código funciona como a chave da conta: quem tem pode entrar no seu lugar. E a pressa serve para você não parar para pensar. Mandar o código resolve alguma coisa? Responda com o polegar. Não resolve: quem pede um código assim quer a sua conta. Na dúvida, você pode parar e chamar um adulto de confiança. E se a mensagem parecesse vir de um amigo, como você confirmaria sem usar a própria mensagem? Guarde essa ideia, porque daqui a pouco é você quem vai investigar um pedido suspeito na base lunar.",
+                  "titulo": "A mensagem com pressa",
                   "quadro": "Perfil desconhecido • “Mande seu código agora para ganhar pontos.”",
                   "grupos": [
                     {
@@ -69,18 +69,21 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Simulação • gravar um aviso sem identificar pessoas ou lugar.",
+              "rever": "Dê ao aplicativo só a permissão de que a tarefa precisa e feche quando terminar, como a Debinha com o editor de fotos, que só precisava das fotos.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Permita só o necessário para gravar e feche o acesso ao terminar.",
-                "hints": ["O aviso é de voz.", "A lista de amigos e o local não entram no áudio."],
+                "hints": [
+                  "Para cada acesso, pergunte: para gravar o aviso, o gravador precisa disso?",
+                  "Contatos e localização mudam alguma coisa no áudio? E depois que a gravação acaba?"
+                ],
                 "config": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "acesso",
-                  "historia": "O gravador da equipe só precisa do microfone durante a gravação. Ele pede acesso também aos contatos e à localização. Podemos recusar permissões sem relação com a tarefa e revogar o acesso ao terminar. Nesta simulação nada será ativado no seu aparelho.",
-                  "titulo": "Permissão sob medida",
-                  "quadro": "Simulação • gravar um aviso sem identificar pessoas ou lugar.",
+                  "historia": "Para o cartaz da feira, a Debinha instalou um editor de fotos no tablet do laboratório. Logo que abriu, ele pediu três acessos: às fotos, aos contatos e à localização. Uma permissão é a chave que você dá a um aplicativo para mexer numa parte do aparelho. E a pergunta que decide é: para fazer a tarefa, ele precisa disso? Num editor de fotos, os seus contatos e o lugar onde você está não mudam nada na foto. Dos três acessos, aponte o único de que o editor precisa. As fotos. Os outros dois ela pode recusar, e o editor continua funcionando. Agora pense: depois que o cartaz ficou pronto, por que vale fechar até o acesso às fotos? Agora é a sua vez: interrompa um pedido suspeito e confira a origem com segurança e, depois, dê ao gravador da equipe só o acesso de que ele precisa.",
+                  "titulo": "Só o acesso necessário",
+                  "quadro": "Simulação • o gravador da equipe vai gravar um aviso de voz para a feira.",
                   "grupos": [
                     {
                       "nome": "Microfone",
@@ -114,7 +117,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Convite urgente",
+      "title": "A mensagem com pressa",
       "objective": "Reconhecer uma solicitação suspeita, pedir ajuda e limitar permissões em uma simulação.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
@@ -128,7 +131,7 @@
     },
     {
       "key": "parte-2",
-      "title": "Permissão sob medida",
+      "title": "Só o acesso necessário",
       "objective": "Reconhecer uma solicitação suspeita, pedir ajuda e limitar permissões em uma simulação.",
       "intent": "explanation",
       "blockKeys": ["video-2"],

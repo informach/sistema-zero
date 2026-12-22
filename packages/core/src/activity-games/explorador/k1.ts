@@ -642,7 +642,7 @@ function cicloSobraFala(config: CicloConfig, blocos: number, comRegistro: boolea
   if (!comRegistro) return `${blocos} blocos chegam ao ${fimB}.`
   if (config.sobraZero) return `Sobra 0: o ${blocos}º bloco termina no ${pos}.`
   if (config.mesmo && sobra === 1) return `Sobra 1: só o ${pos}, o 1º depois do ${fimB}.`
-  return `Sobram ${sobra}: ${listaPosicoes(fimB + 1, pos)}.`
+  return `${sobra === 1 ? 'Sobra' : 'Sobram'} ${sobra}: ${listaPosicoes(fimB + 1, pos)}.`
 }
 
 const ciclo = defineExplorador(

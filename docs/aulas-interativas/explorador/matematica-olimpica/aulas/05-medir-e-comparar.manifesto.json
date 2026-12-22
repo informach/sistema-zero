@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-5-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 05-medir-e-comparar.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Conte os espaços, não o número do fim\n\nFala integral e direção visual no roteiro 05-medir-e-comparar.roteiro.md, Parte 1."
     },
     {
       "key": "video-5-ideia-1",
-      "plannedVideo": "Título: Maior, menor, mais comprido\n\nFala integral e direção visual no roteiro 05-medir-e-comparar.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-5-ideia-2",
-      "plannedVideo": "Título: Pesado e leve, cheio e vazio\n\nFala integral e direção visual no roteiro 05-medir-e-comparar.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-5-ideia-3",
-      "plannedVideo": "Título: Horas e dias\n\nFala integral e direção visual no roteiro 05-medir-e-comparar.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-5-ideia-4",
-      "plannedVideo": "Título: Dinheiro de brincadeira\n\nFala integral e direção visual no roteiro 05-medir-e-comparar.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-5-ideia-5",
-      "plannedVideo": "Título: Qual medida usar?\n\nFala integral e direção visual no roteiro 05-medir-e-comparar.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Mesma unidade para comparar\n\nFala integral e direção visual no roteiro 05-medir-e-comparar.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: a fita começa no 5 e termina no 8. 8 menos 5 é igual a 3 cm.",
+              "rever": "No vídeo: vamos contar os espaços entre o começo e o fim.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -79,7 +63,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: use a mesma unidade e observe a diferença entre início e fim.",
+              "rever": "No vídeo: para comparar medidas, deixe as duas na mesma unidade. Um metro tem cem centímetros.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -118,14 +102,14 @@
     },
     {
       "key": "video-5-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 05-medir-e-comparar.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Olho no engano: a mesa não cresceu\n\nFala integral e direção visual no roteiro 05-medir-e-comparar.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar o que uma medida realmente conta, conferindo condições e resultado.",
+      "title": "Conte os espaços, não o número do fim",
+      "objective": "Medir pelos espaços entre o começo e o fim e comparar medidas usando a mesma unidade.",
       "intent": "explanation",
       "blockKeys": ["video-5-ideia"],
       "workspaceKey": null,
@@ -138,8 +122,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Maior, menor, mais comprido",
-      "objective": "Explicar e aplicar o que uma medida realmente conta, conferindo condições e resultado.",
+      "title": "Mesma unidade para comparar",
+      "objective": "Medir pelos espaços entre o começo e o fim e comparar medidas usando a mesma unidade.",
       "intent": "explanation",
       "blockKeys": ["video-5-ideia-1"],
       "workspaceKey": null,
@@ -151,65 +135,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Pesado e leve, cheio e vazio",
-      "objective": "Explicar e aplicar o que uma medida realmente conta, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-5-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-5-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Horas e dias",
-      "objective": "Explicar e aplicar o que uma medida realmente conta, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-5-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-5-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Dinheiro de brincadeira",
-      "objective": "Explicar e aplicar o que uma medida realmente conta, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-5-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-5-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Qual medida usar?",
-      "objective": "Explicar e aplicar o que uma medida realmente conta, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-5-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-5-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar o que uma medida realmente conta, conferindo condições e resultado.",
+      "objective": "Medir pelos espaços entre o começo e o fim e comparar medidas usando a mesma unidade.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -222,8 +150,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar o que uma medida realmente conta, conferindo condições e resultado.",
+      "title": "Olho no engano: a mesa não cresceu",
+      "objective": "Medir pelos espaços entre o começo e o fim e comparar medidas usando a mesma unidade.",
       "intent": "explanation",
       "blockKeys": ["video-5-conferir"],
       "workspaceKey": null,
@@ -235,5 +163,11 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": [
+    "verificacao",
+    "video-5-ideia-2",
+    "video-5-ideia-3",
+    "video-5-ideia-4",
+    "video-5-ideia-5"
+  ]
 }

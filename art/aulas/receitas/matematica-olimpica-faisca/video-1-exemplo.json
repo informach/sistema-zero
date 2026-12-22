@@ -1,0 +1,191 @@
+{
+  "versao": 1,
+  "cenario": "tapete",
+  "atores": [
+    {
+      "id": "helena",
+      "x": 220,
+      "y": 125,
+      "escala": 1.17
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1693,
+      "y": 297,
+      "escala": 0.96
+    }
+  ],
+  "pecas": [
+    {
+      "id": "mesa",
+      "arte": "mesa-brincar",
+      "x": 0,
+      "y": 34,
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "id": "canela",
+      "arte": "urso-canela",
+      "x": 433,
+      "y": 324,
+      "escala": 0.94,
+      "ate": "Agora é a sua vez",
+      "mover": [
+        {
+          "em": "um dois três quatro",
+          "x": 465,
+          "y": 649,
+          "duracao": 0.4,
+          "arco": 15
+        }
+      ]
+    },
+    {
+      "id": "mel",
+      "arte": "urso-mel",
+      "x": 747,
+      "y": 324,
+      "escala": 0.94,
+      "ate": "Agora é a sua vez",
+      "mover": [
+        {
+          "em": "dois três quatro",
+          "x": 725,
+          "y": 649,
+          "duracao": 0.4,
+          "arco": 15
+        }
+      ]
+    },
+    {
+      "id": "cacau",
+      "arte": "urso-cacau",
+      "x": 1000,
+      "y": 324,
+      "escala": 0.94,
+      "ate": "Agora é a sua vez",
+      "mover": [
+        {
+          "em": "três quatro",
+          "x": 985,
+          "y": 649,
+          "duracao": 0.4,
+          "arco": 15
+        }
+      ]
+    },
+    {
+      "id": "baunilha",
+      "arte": "urso-baunilha",
+      "x": 1302,
+      "y": 324,
+      "escala": 0.94,
+      "ate": "Agora é a sua vez",
+      "mover": [
+        {
+          "em": "quatro o último",
+          "x": 1245,
+          "y": 649,
+          "duracao": 0.4,
+          "arco": 15
+        }
+      ]
+    },
+    {
+      "id": "destino-0",
+      "arte": "lugar",
+      "x": 471,
+      "y": 363,
+      "de": "Agora é a sua vez",
+      "escala": 1.15
+    },
+    {
+      "id": "destino-1",
+      "arte": "lugar",
+      "x": 731,
+      "y": 363,
+      "de": "Agora é a sua vez",
+      "escala": 1.15
+    },
+    {
+      "id": "destino-2",
+      "arte": "lugar",
+      "x": 991,
+      "y": 363,
+      "de": "Agora é a sua vez",
+      "escala": 1.15
+    },
+    {
+      "id": "destino-3",
+      "arte": "lugar",
+      "x": 1251,
+      "y": 363,
+      "de": "Agora é a sua vez",
+      "escala": 1.15
+    },
+    {
+      "id": "peca-0",
+      "arte": "peca-0",
+      "x": 640,
+      "y": 716,
+      "de": "Tem quatro lugares"
+    },
+    {
+      "id": "peca-1",
+      "arte": "peca-1",
+      "x": 886,
+      "y": 716,
+      "de": "Tem quatro lugares"
+    },
+    {
+      "id": "peca-2",
+      "arte": "peca-2",
+      "x": 1132,
+      "y": 716,
+      "de": "Tem quatro lugares"
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.3,
+      "pose": "apresentar",
+      "segundos": 2.5
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Vamos contar juntos",
+        "offset": 0.3
+      },
+      "pose": "apontar-d",
+      "segundos": 2,
+      "alvo": "baunilha"
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "Espalhar não traz",
+      "pose": "maos-ao-alto",
+      "segundos": 1.45
+    },
+    {
+      "ator": "helena",
+      "em": "Agora é a sua vez",
+      "pose": "apresentar",
+      "segundos": 2.6
+    },
+    {
+      "ator": "dede-crianca",
+      "em": 1.2,
+      "pose": "pensar",
+      "alvo": "mel",
+      "segundos": 1.6
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Distribuir os ursos um a um",
+      "ilustracao": "canela"
+    }
+  ]
+}

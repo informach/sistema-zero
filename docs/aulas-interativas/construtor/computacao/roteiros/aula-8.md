@@ -4,25 +4,25 @@ Comparar armazenamento local e remoto e distinguir projeto editável de imagem e
 
 EF05CO06 · EF04CO06
 
-## Um dia sem rede
+## Música sem sinal
 
 computacao-construtor-a08-p01
 
-A equipe vai levar o tablet à mata, onde não há conexão. No tablet há uma cópia de ontem. No servidor remoto está o mapa de hoje. Antes de sair, precisamos guardar a versão de hoje no aparelho. Quando o sinal desaparecer, teste o que ainda pode ser aberto.
+[engaging, energetic, conversational voice] Na volta, a van entrou na serra e o sinal de internet sumiu. A música que tocava pela internet parou no meio, porque fica guardada longe, num computador da empresa de música, e só chega com conexão. Isso é um arquivo remoto. [interested, animated voice] Já as músicas que o Dedé tinha baixado continuaram tocando: estão guardadas no próprio celular, e isso é um arquivo local. Um link é só o endereço do arquivo, como o de uma casa; a cópia baixada é a casa inteira dentro do aparelho. [curious] A música nova que a Debinha escolheu hoje está só no link. Ela toca na serra? Faça o joinha. [short pause] [thoughtful] Não toca: sem sinal, o endereço não leva a lugar nenhum. E o que a Debinha teria que fazer antes de sair, para ouvir essa música na serra? [short pause] [upbeat, encouraging voice] Guarde essa ideia, porque daqui a pouco é você quem vai preparar o mapa da equipe para um dia sem rede.
 
-**Na tela.** Identificar datas diferentes no tablet e no servidor. Desligar o sinal apenas no desenho.
+**Na tela.** No "a van entrou na serra e o sinal de internet sumiu.", a van numa estrada de serra; o ícone de sinal desenhado no alto vai perdendo as barrinhas até ficar com um x. No "A música que tocava pela internet parou no meio", no celular, a música com a nuvem ao lado fica com a rodinha de carregando, e as notas musicais param no ar. No "num computador da empresa de música", uma linha pontilhada liga o celular a um prédio de computadores longe, atrás das montanhas; a linha se apaga no meio da serra. No "Isso é um arquivo remoto.", o prédio distante ganha uma nuvem com a palavra remoto ao lado. No "as músicas que o Dedé tinha baixado continuaram tocando", no celular do Dedé, as músicas com a setinha para baixo seguem tocando, com notas musicais saindo. No "isso é um arquivo local.", dentro do celular desenhado, uma gaveta com as músicas baixadas e a palavra local ao lado. No "Um link é só o endereço do arquivo", de um lado, um papelzinho com o endereço de uma casa; do outro, a casa inteira dentro de uma caixa do tamanho do celular. No "Ela toca na serra? Faça o joinha.", a música nova da Debinha na lista, com o ícone de link e a data de hoje; o sinal continua com o x, e a cena espera. No "Não toca", o papelzinho de endereço da música nova aponta para a serra sem sinal, e a rodinha de carregando gira sem parar. No "o que a Debinha teria que fazer antes de sair", a música nova ao lado de um lugar vazio na gaveta do celular, pulsando de leve, e a cena espera. No "Guarde essa ideia", Helena volta ao primeiro plano; a van na serra ao fundo. Plano a plano em [aula-8.storyboard.md](../producao-flat2d/aula-8.storyboard.md).
 
 **Faça você.** Prepare o mapa de hoje para abrir sem internet.
 
 **Pistas.** Um endereço não é uma cópia dos dados. Sem rede, procure o arquivo no aparelho.
 
-## A legenda mudou
+## A receita e o bolo
 
 computacao-construtor-a08-p02
 
-O projeto conserva texto e figura em partes separadas. Uma imagem exportada pode juntar tudo numa camada. O título da trilha está errado. Abra o que permite trocar só o texto e faça uma nova imagem para o mural. Guarde o projeto para a próxima revisão.
+[curious] O Dedé fez o convite da festa da estação num editor. No arquivo do projeto, cada coisa é uma parte separada: o desenho do sapo, o fundo e o texto com a data. Para mandar no grupo, ele exportou uma imagem, e na imagem tudo vira uma camada só, como uma foto. [engaging, energetic, conversational voice] Aí ele viu que a data estava errada. Tentou consertar na imagem e, olha só, a borracha apagou o número e um pedaço do sapo junto! [thoughtful] É como um bolo pronto: dá para ver o que tem nele, mas não dá para tirar o açúcar. Para mudar o açúcar, você volta na receita e faz outro bolo. Então, quem é a receita e quem é o bolo? Aponte. [short pause] [interested, animated voice] Pois é: o projeto é a receita, e a imagem é o bolo. [curious] E por que vale guardar os dois arquivos, e não só um? [short pause] [upbeat, encouraging voice] Agora é a sua vez: leve o mapa de hoje para a mata sem internet e, depois, conserte o título do cartaz da trilha.
 
-**Na tela.** Sobrepor os cartões de figura e texto. Na exportação, uni-los numa imagem sem alterar o projeto.
+**Na tela.** No "O Dedé fez o convite da festa da estação num editor.", o Dedé no computador da estação; na tela, o convite com um sapo, um fundo verde e uma data. No "cada coisa é uma parte separada", o convite se abre em três folhas transparentes empilhadas, um pouco afastadas: o sapo, o fundo e o texto com a data. No "na imagem tudo vira uma camada só", as três folhas se juntam e viram uma folha só, como uma foto impressa. No "a borracha apagou o número e um pedaço do sapo junto!", uma borracha passa na data da imagem e leva junto o fundo e a pata do sapo, deixando um buraco branco. No "É como um bolo pronto", um bolo pronto ao lado de uma folha de receita com os ingredientes desenhados; o açúcar da receita ganha um contorno. No "quem é a receita e quem é o bolo? Aponte.", o projeto em folhas e a imagem única lado a lado, à frente do bolo e da receita; nada se liga, e a cena espera. No "o projeto é a receita, e a imagem é o bolo.", uma linha liga o projeto à receita, e outra liga a imagem ao bolo. No "por que vale guardar os dois arquivos", os dois arquivos lado a lado, parados, como dois ícones, e a cena espera. No "Agora é a sua vez", Helena volta ao primeiro plano; ao fundo, o tablet da equipe ao lado do servidor da estação, e o cartaz da trilha, parados. Plano a plano em [aula-8.storyboard.md](../producao-flat2d/aula-8.storyboard.md).
 
 **Faça você.** Corrija só o título e entregue uma imagem sem perder o projeto.
 

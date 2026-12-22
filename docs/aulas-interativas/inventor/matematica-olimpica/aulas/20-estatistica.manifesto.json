@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-20-ideia",
-      "plannedVideo": "Título: Média, mediana e conclusões sustentadas pelos dados\n\nFala integral e direção visual no roteiro 20-estatistica.roteiro.md, Parte 1."
+      "plannedVideo": "Título: O valor do meio\n\nFala integral e direção visual no roteiro 20-estatistica.roteiro.md, Parte 1."
     },
     {
       "key": "video-20-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 20-estatistica.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Uma ponta que cresce\n\nFala integral e direção visual no roteiro 20-estatistica.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: as medidas são 6, 8 e 13. Em ordem, a mediana é a do meio: 8.",
+              "rever": "No vídeo: primeiro ponha tudo em ordem; a mediana é o valor do meio.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -104,7 +104,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: a mediana é o valor do meio; a média é a soma repartida.",
+              "rever": "No vídeo: a média é a soma repartida igualmente. Aumentar uma ponta mexe na média, mas não muda quem está no meio.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -200,8 +200,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Média, mediana e conclusões sustentadas pelos dados",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "O valor do meio",
+      "objective": "Achar a mediana pondo os valores em ordem e pegando o do meio, dizer o que é a média como a soma repartida igualmente e prever qual das duas muda quando um valor da ponta cresce.",
       "intent": "explanation",
       "blockKeys": ["video-20-ideia"],
       "workspaceKey": null,
@@ -214,8 +214,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Uma ponta que cresce",
+      "objective": "Achar a mediana pondo os valores em ordem e pegando o do meio, dizer o que é a média como a soma repartida igualmente e prever qual das duas muda quando um valor da ponta cresce.",
       "intent": "explanation",
       "blockKeys": ["video-20-aplicar"],
       "workspaceKey": null,
@@ -229,7 +229,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Achar a mediana pondo os valores em ordem e pegando o do meio, dizer o que é a média como a soma repartida igualmente e prever qual das duas muda quando um valor da ponta cresce.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

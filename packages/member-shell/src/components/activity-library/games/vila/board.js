@@ -355,11 +355,6 @@ export function mountVila(element, host) {
     labels: ['Guarda comida.', 'Leva dinheiro.'],
     samples: ['Lanche da tarde.', 'Moedas para a feira.'],
   }
-  basicDemos.change = [
-    'Escolha uma moeda para o troco.',
-    'Uma moeda de dois entrou.',
-    'Mais uma de um. As moedas têm valores diferentes.',
-  ]
   basicDemos.match = [
     'Toque numa placa e depois no desenho.',
     'A placa escolhida fica azul.',
@@ -373,7 +368,7 @@ export function mountVila(element, host) {
   basicDemos.change = [
     'Pegue a moeda de um.',
     'Uma moeda voltou para a mão de Lia.',
-    'Outra moeda de um completa o troco.',
+    'Mais uma moeda de um. Ainda não é o troco todo: confira quanto falta.',
   ]
   basicDemos.rebuild = [
     'Olhe a primeira informação.',

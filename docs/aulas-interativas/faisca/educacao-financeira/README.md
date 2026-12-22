@@ -10,7 +10,7 @@ Curso em vídeo com apostila ilustrada opcional. Os roteiros são arquivos da eq
 
 6 aulas e 12 partes, com fala integral para gravação.
 
-Apresentação dos vídeos: Helena ou Júlio, a definir; gravação pendente. Nas atividades nativas, Zappy usa o controle Ouvir da plataforma. Os protótipos locais usam a voz do navegador. Os lotes editoriais de ElevenLabs não indicam MP3 já produzidos e escutados. Consulte o [estado da revisão e da integração](../../educacao-financeira/revisao/REVISAO-COMPLETA.md).
+Apresentação dos vídeos: Helena, em flat 2D; storyboards em [producao-flat2d](producao-flat2d/README.md); gravação pendente. Nas atividades nativas, Zappy usa o controle Ouvir da plataforma. Os protótipos locais usam a voz do navegador. Os lotes editoriais de ElevenLabs não indicam MP3 já produzidos e escutados. Consulte o [estado da revisão e da integração](../../educacao-financeira/revisao/REVISAO-COMPLETA.md).
 
 ## Prática nas seis aulas
 
@@ -18,11 +18,11 @@ Cada aula preserva os dois clipes previstos e passa a ter uma terceira seção o
 
 | Aula | Como no vídeo | Agora outro caso |
 | --- | --- | --- |
-| 1 | Pagar três fichas e localizar as duas restantes | Enviar duas marcas pelo celular de brincadeira e mostrar o saldo |
+| 1 | Pagar três fichas e localizar as duas restantes | Pagar o picolé com duas bolinhas do celular e mostrar quantas ficaram na tela |
 | 2 | Escolher o lápis e depois a bola conforme o objetivo | Usar duas e comparar a sobra com a da rodada anterior |
-| 3 | Comparar lápis iguais antes e depois de mudar o preço | Juntar duas às duas já guardadas e localizar as lacunas até seis |
+| 3 | Comparar lápis iguais antes e depois de mudar o preço | Guardar duas fichas na trilha e mostrar quantos lugares faltam até seis |
 | 4 | Levar uma ficha à caixa e indicar sua origem | Verificar quais caixas abrem em cada data. Depois de três dias, ambas servem |
-| 5 | Acompanhar quem recebe e quem devolve a ficha | Identificar o governo como destinatário e responsável pelo pagamento |
+| 5 | Acompanhar quem recebe e quem devolve a ficha | Seguir a seta até o governo e mostrar quem combinou devolver |
 | 6 | Mostrar os caminhos de queda e alta do valor | Distinguir o cartão de participação da feira onde ele é negociado |
 
 Os gestos de transferência têm toque, arraste, devolução e demonstração reversível. Cada gesto tem pista própria. Um adulto pode ouvir a instrução e mover conforme a indicação da criança. Evite pedir dados de família ou fazer operações reais. O desafio final da faixa e as três bibliotecas seguem separados do curso.

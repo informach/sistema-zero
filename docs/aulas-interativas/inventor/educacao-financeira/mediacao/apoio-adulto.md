@@ -8,163 +8,163 @@ Não exigir generalização algébrica sem casos concretos, autogestão total ou
 
 ## Para que existe dinheiro?
 
-Objetivo: Explicar como uma unidade de valor facilita trocas e reconhecer que o dinheiro disponível é limitado.
+Objetivo: Reconhecer o dinheiro como uma medida comum para comparar e somar preços, proteger a reserva antes de escolher e somar valores com centavos.
 
 Vídeo: `olitef-inventor-fundamentos-a01-p01`.
 
-## Dinheiro, conta, Pix e instituições
+## O que já está na conta hoje?
 
-Objetivo: Distinguir saldo, meio de pagamento e instituição; relacionar serviços a seus responsáveis.
+Objetivo: Acompanhar um Pix como dinheiro que muda de conta, calcular o saldo do dia e separar dele o limite, que é crédito, e o que está agendado.
 
 Vídeo: `olitef-inventor-fundamentos-a01-p02`.
 
 ## O que importa nesta escolha?
 
-Objetivo: Comparar necessidades, desejos, contexto e influência da publicidade sem moralizar o consumo.
+Objetivo: Separar o que impede um objetivo, o que já se tem e o que só cria pressa numa escolha de compra, e rever a prioridade quando um dado muda.
 
 Vídeo: `olitef-inventor-fundamentos-a02-p01`.
 
 ## Entradas, saídas e saldo
 
-Objetivo: Organizar receitas e despesas do mesmo período e calcular ou representar o saldo.
+Objetivo: Calcular o resultado de um mês com as entradas e saídas do mesmo período, somar o saldo inicial para achar o saldo final e deixar fora o dinheiro prometido para depois.
 
 Vídeo: `olitef-inventor-fundamentos-a02-p02`.
 
 ## Comparar o que realmente se compra
 
-Objetivo: Comparar quantidades equivalentes, preço por unidade e custo completo.
+Objetivo: Comparar ofertas pelo preço por unidade e pelo total da mesma quantidade, incluindo a entrega.
 
 Vídeo: `olitef-inventor-fundamentos-a03-p01`.
 
 ## Quanto falta e em quanto tempo?
 
-Objetivo: Relacionar valor inicial, objetivo, aporte e prazo sem confundir poupar e obter rendimento.
+Objetivo: Calcular quanto falta para uma meta, prever o prazo com aportes iguais e comparar dois ajustes quando um aporte muda.
 
 Vídeo: `olitef-inventor-fundamentos-a03-p02`.
 
 ## Uma parte de qual total?
 
-Objetivo: Relacionar fração, decimal e porcentagem e identificar a base de cálculo.
+Objetivo: Representar a mesma parte de um total como fração, valor em reais, número decimal e porcentagem, uma representação por vez.
 
 Vídeo: `olitef-inventor-fundamentos-a04-p01`.
 
 ## Desconto, aumento e nova base
 
-Objetivo: Calcular variações percentuais e verificar a base em mudanças sucessivas.
+Objetivo: Calcular um aumento e um desconto percentuais seguidos e explicar que a segunda porcentagem usa o preço novo como base.
 
 Vídeo: `olitef-inventor-fundamentos-a04-p02`.
 
 ## O valor inicial como referência
 
-Objetivo: Distinguir capital, juros e montante e calcular crescimento simples com taxa e prazo compatíveis.
+Objetivo: Distinguir capital, juros e montante e explicar que, nos juros simples, os juros de cada mês são calculados sobre o capital do começo, com taxa e prazo na mesma unidade.
 
 Vídeo: `olitef-inventor-fundamentos-a05-p01`.
 
 ## Quando os juros entram na base
 
-Objetivo: Acompanhar crescimento composto por períodos e explicar a mudança da base.
+Objetivo: Comparar juros simples e compostos período a período e explicar que, nos compostos, os juros de antes entram na base do período seguinte.
 
 Vídeo: `olitef-inventor-fundamentos-a05-p02`.
 
-Disponibilize tabelas preparadas: simples 100→110→120; composto 100→110→121. Mostre uma transição por vez. Convide a indicar a base do segundo período e o tamanho do segundo acréscimo. Não exigir digitação nem cálculo percentual nesta experiência.
+Prepare duas tabelas com outros números, diferentes dos do vídeo e da atividade: simples 100, 110, 120; composto 100, 110, 121. Mostre uma passagem por vez. Peça que a criança aponte a base do segundo período em cada tabela e diga o tamanho do segundo acréscimo. Não exija digitação nem cálculo de porcentagem nesta conversa.
 
-Devolutiva: No composto a base passa a 110 e o segundo acréscimo é 11. No simples a referência continua em 100 e o acréscimo é 10.
+Devolutiva: No composto, a base passa a 110 e o segundo acréscimo é 11. No simples, a referência continua em 100 e o acréscimo é 10. O real a mais vem dos juros sobre os primeiros juros.
 
-Observar: Aponta a mudança de base e compara um terceiro estado mostrado; se apenas copiou, retomar a transição.
+Observar: Aponta a mudança de base e compara um terceiro estado mostrado; se só copiou, retome a passagem de um período para o outro.
 
-## Uma parcela faz parte de um compromisso
+## O que a prestação paga?
 
-Objetivo: Comparar total, prazo e condições de crédito e distinguir juros de amortização.
+Objetivo: Separar a prestação de um empréstimo em juros do mês e amortização e explicar por que só a amortização diminui a dívida.
 
 Vídeo: `olitef-inventor-fundamentos-a06-p01`.
 
 ## O mesmo dinheiro compra a mesma coisa?
 
-Objetivo: Relacionar aumento geral de preços e poder de compra, distinguindo preço isolado e índice.
+Objetivo: Comparar um aumento de renda com um aumento de preço, reconhecer a perda de poder de compra e distinguir o preço de uma cesta da inflação medida por um índice.
 
 Vídeo: `olitef-inventor-fundamentos-a06-p02`.
 
 ## A taxa de referência e o Copom
 
-Objetivo: Distinguir Selic, inflação e CDI e explicar a influência dos juros sem relações automáticas.
+Objetivo: Reconhecer a Selic como taxa básica decidida pelo Copom, ler a unidade e o período de cada indicador e calcular uma mudança em pontos percentuais.
 
 Vídeo: `olitef-inventor-fundamentos-a07-p01`.
 
 ## Produção não conta toda a história
 
-Objetivo: Explicar o que o PIB mede e reconhecer limites de interpretações sobre bem-estar e distribuição.
+Objetivo: Explicar que o PIB soma os bens e serviços finais produzidos num lugar e num período, sem contar duas vezes nem incluir revendas, e discutir o que esse total não mostra.
 
 Vídeo: `olitef-inventor-fundamentos-a07-p02`.
 
-## Guardar, investir e ter um objetivo
+## De onde veio o aumento?
 
-Objetivo: Distinguir aportes, rendimento e risco e relacionar objetivo, prazo e recurso disponível.
+Objetivo: Separar aporte, saque e rendimento num extrato, deixar fora o que foi só prometido e explicar de onde veio o aumento do saldo.
 
 Vídeo: `olitef-inventor-fundamentos-a08-p01`.
 
-## Risco, retorno, prazo e liquidez
+## Três riscos, três perguntas
 
-Objetivo: Distinguir riscos de crédito, mercado e liquidez e comparar opções segundo uma finalidade.
+Objetivo: Reconhecer os riscos de liquidez, de mercado e de crédito por três perguntas e comparar opções pela data em que o dinheiro é necessário.
 
 Vídeo: `olitef-inventor-fundamentos-a08-p02`.
 
 ## O que fica combinado na renda fixa?
 
-Objetivo: Reconhecer regras prefixadas, pós-fixadas e híbridas sem concluir risco zero.
+Objetivo: Classificar regras de renda fixa em prefixada, pós-fixada e híbrida e explicar que o que fica fixo é a regra de cálculo, não o resultado nem a garantia de receber.
 
 Vídeo: `olitef-inventor-fundamentos-a09-p01`.
 
-## CDI, IPCA e comparações de rendimento
+## Cento e dez por cento de quê?
 
-Objetivo: Interpretar indicadores e percentuais de uma referência; distinguir aproximação de cálculo exato.
+Objetivo: Calcular a porcentagem de uma taxa de referência, aplicando-a à taxa e não ao dinheiro aplicado, e manter separado o índice de preços.
 
 Vídeo: `olitef-inventor-fundamentos-a09-p02`.
 
 ## Poupar é uma ação; poupança é um produto
 
-Objetivo: Distinguir o hábito de poupar da aplicação poupança e compreender sua regra de remuneração.
+Objetivo: Distinguir o hábito de poupar da caderneta de poupança e comparar, no calendário, o dia em que se pode sacar com o dia em que o rendimento é creditado.
 
 Vídeo: `olitef-inventor-fundamentos-a10-p01`.
 
-## Os títulos do Tesouro e seus objetivos
+## Emprestar ao governo
 
-Objetivo: Relacionar emissão pública, regra de rendimento e fluxo de pagamentos dos principais títulos.
+Objetivo: Reconhecer o título público federal como um empréstimo ao governo federal, separar quem emite de quem distribui e comparar a duração de rendas mensais sem concluir o valor recebido.
 
 Vídeo: `olitef-inventor-fundamentos-a10-p02`.
 
 ## Quem recebe o empréstimo?
 
-Objetivo: Distinguir títulos de bancos, cooperativas e empresas e separar dívida de participação societária.
+Objetivo: Seguir o dinheiro até quem emitiu cada papel, separar a dívida do banco ou da empresa da ação, que é participação, e não confundir quem emite com quem oferece.
 
 Vídeo: `olitef-inventor-fundamentos-a11-p01`.
 
 ## Proteção tem cobertura e limite
 
-Objetivo: Reconhecer o papel e os limites de garantias sem concluir risco zero.
+Objetivo: Reconhecer o FGC como uma proteção com regras e limite, que cobre alguns produtos e não outros, e aplicar o limite por pessoa em cada grupo de bancos.
 
 Vídeo: `olitef-inventor-fundamentos-a11-p02`.
 
-## Emprestar e ser sócio são papéis diferentes
+## O resultado de uma ação
 
-Objetivo: Reconhecer participação societária, oscilação, dividendos e retorno total sem prometer ganhos.
+Objetivo: Calcular o resultado bruto de uma ação com compra, dividendo e venda, deixar fora a cotação de um dia sem venda e não tratar dividendo como garantido.
 
 Vídeo: `olitef-inventor-fundamentos-a12-p01`.
 
-## Bolsa, índices e diferentes fundos
+## A bolsa, o placar e os fundos
 
-Objetivo: Distinguir bolsa e índice e reconhecer FII, Fiagro, ETF e BDR por suas características.
+Objetivo: Distinguir a bolsa, lugar onde se negociam ações, do índice, que resume um grupo de ações, e reconhecer o ETF e o FII como fundos que variam conforme o que guardam.
 
 Vídeo: `olitef-inventor-fundamentos-a12-p02`.
 
 ## Ofertas, pressão e proteção dos dados
 
-Objetivo: Reconhecer custos ocultos, pressão comercial e pedidos de dados e comparar ofertas em simulação.
+Objetivo: Comparar ofertas pelo total confirmado, com entrega e desconto oficial, mesmo sob pressão, e não compartilhar código nem senha.
 
 Vídeo: `olitef-inventor-fundamentos-a13-p01`.
 
-## Como pensar e conferir suas respostas
+## O que a pergunta pede?
 
-Objetivo: Identificar o que se pede, selecionar dados, verificar alternativas e planejar a revisão da prova.
+Objetivo: Achar a palavra que decide uma pergunta, a unidade e o período da resposta, separar os dados que ela pede e conferir o resultado por estimativa.
 
 Vídeo: `olitef-inventor-fundamentos-a13-p02`.
 

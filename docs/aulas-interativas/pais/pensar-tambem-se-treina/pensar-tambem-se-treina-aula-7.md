@@ -31,7 +31,7 @@ O que ajuda a distribuir tarefas na feira da escola também serviria para organi
 
 ## Desafio rápido opcional
 
-**Theo dividiu o trabalho com uma dica. Como registrar?**
+**Dedé dividiu o trabalho com uma dica. Como registrar?**
 
 - A. Usou a estratégia com ajuda.
 - B. Agora fará isso sozinho em qualquer matéria.

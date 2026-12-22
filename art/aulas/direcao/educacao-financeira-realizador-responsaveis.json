@@ -1,0 +1,826 @@
+{
+  "versao": 1,
+  "curso": "educacao-financeira-realizador-responsaveis",
+  "papel": "pais",
+  "area": "kids",
+  "faixa": "realizador",
+  "clipes": [
+    {
+      "clipe": "olitef-realizador-responsaveis-a01-p01",
+      "aula": 1,
+      "titulo": "Acompanhar sem tomar a decisão",
+      "origem": "docs/aulas-interativas/pais/educacao-financeira/roteiros/olitef-realizador-responsaveis-a01.roteiro.md",
+      "hashFala": "7b4af8e2ee6d3f3671d641b9a0a429770dd2f09d734d63606c9593dc83d57eac",
+      "locutor": "helena",
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
+      "cenario": "mesa-de-estudo",
+      "direcao": "Mostrar oito fichas. Debinha decide antes de o adulto mover três. Contrapor com o adulto indicando a resposta.",
+      "planos": [
+        {
+          "ancora": "Imagine que a criança entende a história, mas ainda não",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Conte uma instrução por vez e dê espaço para uma",
+          "plano": "detalhe",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Nesse momento você está ensinando de novo.",
+          "plano": "comparacao",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "O apoio invalida a decisão?",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Imagine que a criança entende a história, mas ainda não",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Conte uma instrução por vez e dê espaço para uma",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Conte uma instrução por vez e dê espaço para uma",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Mostrar oito fichas. Debinha decide antes de o adulto mover três. Contrapor com o adulto indicando a resposta."
+        },
+        {
+          "ancora": "Nesse momento você está ensinando de novo.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "O apoio invalida a decisão?",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "olitef-realizador-responsaveis-a01-p02",
+      "aula": 1,
+      "titulo": "Conhecer a faixa e observar a pessoa",
+      "origem": "docs/aulas-interativas/pais/educacao-financeira/roteiros/olitef-realizador-responsaveis-a01.roteiro.md",
+      "hashFala": "e3e7c40d28f2672057028d4d0ec76b73764d9626a7155d4601df7786b6317d0a",
+      "locutor": "helena",
+      "elenco": [
+        "helena"
+      ],
+      "cenario": "mesa-de-estudo",
+      "direcao": "Manter a decisão e variar apenas o apoio de leitura e a forma de responder.",
+      "planos": [
+        {
+          "ancora": "As faixas do guia ajudam a preparar a linguagem e",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "No Construtor, ligue imagens, tabelas e contas.",
+          "plano": "detalhe",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Isso orienta a próxima explicação; não autoriza concluir que ela",
+          "plano": "comparacao",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "A retirada depende de compreensão observada em outra situação, não",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "As faixas do guia ajudam a preparar a linguagem e",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "No Construtor, ligue imagens, tabelas e contas.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "No Construtor, ligue imagens, tabelas e contas.",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Manter a decisão e variar apenas o apoio de leitura e a forma de responder."
+        },
+        {
+          "ancora": "Isso orienta a próxima explicação; não autoriza concluir que ela",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "A retirada depende de compreensão observada em outra situação, não",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "olitef-realizador-responsaveis-a02-p01",
+      "aula": 2,
+      "titulo": "Dinheiro sem vergonha ou obrigação",
+      "origem": "docs/aulas-interativas/pais/educacao-financeira/roteiros/olitef-realizador-responsaveis-a02.roteiro.md",
+      "hashFala": "cea52e6825adf9268b504ecd2fe3e78b17b743b594aae7b6f267ef1a0b369f9e",
+      "locutor": "helena",
+      "elenco": [
+        "helena"
+      ],
+      "cenario": "mesa-de-estudo",
+      "direcao": "Usar fichas fictícias em duas escolhas de família, sem exibir renda ou saldo real.",
+      "planos": [
+        {
+          "ancora": "Educação financeira pode começar sem mesada, conta bancária ou compras",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Isso ajuda a analisar escolhas, mas não transforma famílias com",
+          "plano": "detalhe",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Uma preferência pode mudar quando aparecem informações novas.",
+          "plano": "comparacao",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Valores e objetos fictícios ensinam as relações sem exigir uma",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Educação financeira pode começar sem mesada, conta bancária ou compras",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Isso ajuda a analisar escolhas, mas não transforma famílias com",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Isso ajuda a analisar escolhas, mas não transforma famílias com",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Usar fichas fictícias em duas escolhas de família, sem exibir renda ou saldo real."
+        },
+        {
+          "ancora": "Uma preferência pode mudar quando aparecem informações novas.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Valores e objetos fictícios ensinam as relações sem exigir uma",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "olitef-realizador-responsaveis-a02-p02",
+      "aula": 2,
+      "titulo": "Explicar uma conta sem pular a ideia",
+      "origem": "docs/aulas-interativas/pais/educacao-financeira/roteiros/olitef-realizador-responsaveis-a02.roteiro.md",
+      "hashFala": "9aac06dcdaa0f2cf617540c459a92783f0a825a0a752766ead55f4f8a84d381e",
+      "locutor": "helena",
+      "elenco": [
+        "helena"
+      ],
+      "cenario": "mesa-de-estudo",
+      "direcao": "Manter o preço original. Destacar a base do desconto antes de mover a parcela abatida.",
+      "planos": [
+        {
+          "ancora": "Vamos olhar uma oferta: o produto custa quarenta reais e",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "O desconto é dez; o preço final é trinta.",
+          "plano": "detalhe",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Não é preciso transformar a conversa numa competição de cálculo",
+          "plano": "comparacao",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "O todo usado como base; também é preciso dizer se",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Vamos olhar uma oferta: o produto custa quarenta reais e",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "O desconto é dez; o preço final é trinta.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "O desconto é dez; o preço final é trinta.",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Manter o preço original. Destacar a base do desconto antes de mover a parcela abatida."
+        },
+        {
+          "ancora": "Não é preciso transformar a conversa numa competição de cálculo",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "O todo usado como base; também é preciso dizer se",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "olitef-realizador-responsaveis-a03-p01",
+      "aula": 3,
+      "titulo": "Conversar sobre economia e investimentos",
+      "origem": "docs/aulas-interativas/pais/educacao-financeira/roteiros/olitef-realizador-responsaveis-a03.roteiro.md",
+      "hashFala": "ba7acc6f39a1c0325f3d613de4c84de13eff69da8801f071ecaf005262e21d16",
+      "locutor": "helena",
+      "elenco": [
+        "helena"
+      ],
+      "cenario": "mesa-de-estudo",
+      "direcao": "Separar objetivo, prazo e riscos. Evitar logotipos ou indicações comerciais.",
+      "planos": [
+        {
+          "ancora": "Os três macrotemas da preparação incluem planejamento financeiro, renda fixa",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "O valor futuro pode depender de uma referência ainda desconhecida.",
+          "plano": "detalhe",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "A conversa fica mais clara quando cada palavra responde a",
+          "plano": "comparacao",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "A cobertura depende do produto, da instituição e das condições,",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Os três macrotemas da preparação incluem planejamento financeiro, renda fixa",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "O valor futuro pode depender de uma referência ainda desconhecida.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "O valor futuro pode depender de uma referência ainda desconhecida.",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Separar objetivo, prazo e riscos. Evitar logotipos ou indicações comerciais."
+        },
+        {
+          "ancora": "A conversa fica mais clara quando cada palavra responde a",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "A cobertura depende do produto, da instituição e das condições,",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "olitef-realizador-responsaveis-a03-p02",
+      "aula": 3,
+      "titulo": "Telas, anúncios e pedidos de ajuda",
+      "origem": "docs/aulas-interativas/pais/educacao-financeira/roteiros/olitef-realizador-responsaveis-a03.roteiro.md",
+      "hashFala": "bcde44dcb266709ffe833a4ea64ba51dc3b95004941182c356f8755cb82d1131",
+      "locutor": "helena",
+      "elenco": [
+        "helena"
+      ],
+      "cenario": "mesa-de-estudo",
+      "direcao": "Expandir as condições do anúncio e interromper a ação antes do toque de confirmação.",
+      "planos": [
+        {
+          "ancora": "Uma oferta pode chamar atenção para o menor número e",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Não use uma conta real para testar.",
+          "plano": "detalhe",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Um anúncio promete um prêmio imediato e exige um código",
+          "plano": "comparacao",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Preço, custo completo, finalidade e condições precisam ser analisados juntos.",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Uma oferta pode chamar atenção para o menor número e",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Não use uma conta real para testar.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Não use uma conta real para testar.",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Expandir as condições do anúncio e interromper a ação antes do toque de confirmação."
+        },
+        {
+          "ancora": "Um anúncio promete um prêmio imediato e exige um código",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Preço, custo completo, finalidade e condições precisam ser analisados juntos.",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "olitef-realizador-responsaveis-a04-p01",
+      "aula": 4,
+      "titulo": "Usar as três bibliotecas",
+      "origem": "docs/aulas-interativas/pais/educacao-financeira/roteiros/olitef-realizador-responsaveis-a04.roteiro.md",
+      "hashFala": "fa9d71c0df22b9b49aa12d0fdfb7aeb22d50992da9b8d0cb275054b9bf928b99",
+      "locutor": "helena",
+      "elenco": [
+        "helena"
+      ],
+      "cenario": "mesa-de-estudo",
+      "direcao": "Mostrar o mesmo assunto nas três bibliotecas e destacar o que muda na tarefa.",
+      "planos": [
+        {
+          "ancora": "Depois do curso, a biblioteca básica trabalha o reconhecimento das",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Um acerto por eliminação ou memória pode ser um começo,",
+          "plano": "detalhe",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "A criança reconhece que o frete entra no total, mas",
+          "plano": "comparacao",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "É preciso observar aplicação e transferência em outra situação.",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Depois do curso, a biblioteca básica trabalha o reconhecimento das",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Um acerto por eliminação ou memória pode ser um começo,",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Um acerto por eliminação ou memória pode ser um começo,",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Mostrar o mesmo assunto nas três bibliotecas e destacar o que muda na tarefa."
+        },
+        {
+          "ancora": "A criança reconhece que o frete entra no total, mas",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "É preciso observar aplicação e transferência em outra situação.",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "olitef-realizador-responsaveis-a04-p02",
+      "aula": 4,
+      "titulo": "Dar devolutiva e retomar",
+      "origem": "docs/aulas-interativas/pais/educacao-financeira/roteiros/olitef-realizador-responsaveis-a04.roteiro.md",
+      "hashFala": "cfd4fdec90a2df7af8a7fd5d76646c1a9977e32c57a489937a93653689d114c3",
+      "locutor": "helena",
+      "elenco": [
+        "helena"
+      ],
+      "cenario": "mesa-de-estudo",
+      "direcao": "Manter a tentativa visível ao lado da devolutiva e só depois trocar o exemplo.",
+      "planos": [
+        {
+          "ancora": "Uma devolutiva útil aponta o que foi observado e qual",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Para observar compreensão, mude uma condição e peça uma previsão.",
+          "plano": "detalhe",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "O critério é conseguir usar a relação com os recursos",
+          "plano": "comparacao",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "A relação que faltou, o apoio usado e a compreensão",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Uma devolutiva útil aponta o que foi observado e qual",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Para observar compreensão, mude uma condição e peça uma previsão.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Para observar compreensão, mude uma condição e peça uma previsão.",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Manter a tentativa visível ao lado da devolutiva e só depois trocar o exemplo."
+        },
+        {
+          "ancora": "O critério é conseguir usar a relação com os recursos",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "A relação que faltou, o apoio usado e a compreensão",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "olitef-realizador-responsaveis-a05-p01",
+      "aula": 5,
+      "titulo": "Organizar uma rotina possível",
+      "origem": "docs/aulas-interativas/pais/educacao-financeira/roteiros/olitef-realizador-responsaveis-a05.roteiro.md",
+      "hashFala": "689be49ccfe5e6a07a8d024606999f91b6f07e19e3d13f85c80fa39562cac4ce",
+      "locutor": "helena",
+      "elenco": [
+        "helena"
+      ],
+      "cenario": "mesa-de-estudo",
+      "direcao": "Montar uma semana possível com um intervalo que a família possa deslocar.",
+      "planos": [
+        {
+          "ancora": "Uma rotina de preparação precisa caber nas condições da família.",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Se a dúvida foi uma base necessária, retome essa base.",
+          "plano": "detalhe",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "O calendário ajuda a distribuir oportunidades; ele não garante uma",
+          "plano": "comparacao",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Combine condições e observe compreensão, acesso e necessidade de pausa.",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Uma rotina de preparação precisa caber nas condições da família.",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Se a dúvida foi uma base necessária, retome essa base.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Se a dúvida foi uma base necessária, retome essa base.",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Montar uma semana possível com um intervalo que a família possa deslocar."
+        },
+        {
+          "ancora": "O calendário ajuda a distribuir oportunidades; ele não garante uma",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Combine condições e observe compreensão, acesso e necessidade de pausa.",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "olitef-realizador-responsaveis-a05-p02",
+      "aula": 5,
+      "titulo": "Preparar a experiência de prova",
+      "origem": "docs/aulas-interativas/pais/educacao-financeira/roteiros/olitef-realizador-responsaveis-a05.roteiro.md",
+      "hashFala": "6cbbf7186fc309f620d2f241e114dbb6f8334a80a6b215cb7c18a48dced03bde",
+      "locutor": "helena",
+      "elenco": [
+        "helena"
+      ],
+      "cenario": "mesa-de-estudo",
+      "direcao": "Distinguir momento de estudo e tentativa de prova, conservando visíveis os apoios permitidos.",
+      "planos": [
+        {
+          "ancora": "No estudo, a explicação, a consulta e novas tentativas ajudam",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Há cinco alternativas e uma correta; calculadora e consulta não",
+          "plano": "detalhe",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Uma preparação cuidadosa conhece as duas referências.",
+          "plano": "comparacao",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Isso altera a condição da tentativa.",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "No estudo, a explicação, a consulta e novas tentativas ajudam",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Há cinco alternativas e uma correta; calculadora e consulta não",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Há cinco alternativas e uma correta; calculadora e consulta não",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Distinguir momento de estudo e tentativa de prova, conservando visíveis os apoios permitidos."
+        },
+        {
+          "ancora": "Uma preparação cuidadosa conhece as duas referências.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Isso altera a condição da tentativa.",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "olitef-realizador-responsaveis-a06-p01",
+      "aula": 6,
+      "titulo": "Lidar com expectativas de resultado",
+      "origem": "docs/aulas-interativas/pais/educacao-financeira/roteiros/olitef-realizador-responsaveis-a06.roteiro.md",
+      "hashFala": "33869d40ea2e10d39b90e2aa76a19cc10235928112e3fd8c8aa026ab28a19e78",
+      "locutor": "helena",
+      "elenco": [
+        "helena"
+      ],
+      "cenario": "mesa-de-estudo",
+      "direcao": "Substituir o destaque na classificação pelo progresso de uma estratégia observável.",
+      "planos": [
+        {
+          "ancora": "Queremos uma preparação que dê condições de compreender todos os",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Observe esses componentes sem atribuir um erro a falta de",
+          "plano": "detalhe",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Um objetivo ambicioso de aprendizagem cabe junto com o direito",
+          "plano": "comparacao",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "A prontidão precisa incluir situações novas e condições de aplicação;",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Queremos uma preparação que dê condições de compreender todos os",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Observe esses componentes sem atribuir um erro a falta de",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Observe esses componentes sem atribuir um erro a falta de",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Substituir o destaque na classificação pelo progresso de uma estratégia observável."
+        },
+        {
+          "ancora": "Um objetivo ambicioso de aprendizagem cabe junto com o direito",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "A prontidão precisa incluir situações novas e condições de aplicação;",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    },
+    {
+      "clipe": "olitef-realizador-responsaveis-a06-p02",
+      "aula": 6,
+      "titulo": "Montar o plano de acompanhamento",
+      "origem": "docs/aulas-interativas/pais/educacao-financeira/roteiros/olitef-realizador-responsaveis-a06.roteiro.md",
+      "hashFala": "cef90b889fc81457e508a6e99a560020eef90e57d3670e359fdb8fdcfb211986",
+      "locutor": "helena",
+      "elenco": [
+        "helena"
+      ],
+      "cenario": "mesa-de-estudo",
+      "direcao": "Apresentar uma ação de acompanhamento por vez e terminar com o espaço da família em branco.",
+      "planos": [
+        {
+          "ancora": "Agora podemos organizar o acompanhamento em quatro movimentos.",
+          "plano": "medio-da-professora",
+          "alvo": "helena",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "O plano pode escolher poucos assuntos por vez.",
+          "plano": "detalhe",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Se ela pedir uma explicação que você ainda não sabe",
+          "plano": "comparacao",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "A compreensão observada por tópico e numa situação nova, com",
+          "plano": "conjunto",
+          "alvo": "exemplo",
+          "transicao": "corte"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Agora podemos organizar o acompanhamento em quatro movimentos.",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "O plano pode escolher poucos assuntos por vez.",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "O plano pode escolher poucos assuntos por vez.",
+          "alvo": "exemplo",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Apresentar uma ação de acompanhamento por vez e terminar com o espaço da família em branco."
+        },
+        {
+          "ancora": "Se ela pedir uma explicação que você ainda não sabe",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "A compreensão observada por tópico e numa situação nova, com",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+    }
+  ]
+}

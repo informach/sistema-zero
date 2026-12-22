@@ -1,13 +1,13 @@
-[curious] Uma ação representa uma participação na empresa. Na simulação, a compra custou cinquenta reais. Mais tarde a empresa distribuiu quatro reais em dividendos, uma parte do lucro. A venda aconteceu por quarenta e oito reais. Houve ganho ou perda?
+[upbeat, welcoming voice] Lembra da fatia de pizza? Uma ação é um pedacinho de uma empresa. Numa simulação, Dedé comprou uma ação da sorveteria da cidade por cinquenta reais. No verão, a sorveteria vendeu bastante e dividiu uma parte do lucro com os donos, e Dedé recebeu quatro reais. Essa parte do lucro se chama dividendo.
 
-[engaging, conversational voice] Comparando só os preços, a venda ficou dois reais abaixo da compra. Mas recebemos também quatro de dividendo. Quarenta e oito mais quatro dão cinquenta e dois. Descontando os cinquenta da compra, o ganho bruto foi de dois reais.
+[engaging, energetic, conversational voice] Meses depois, Dedé vendeu a ação por quarenta e oito, dois reais a menos do que pagou. Então ele perdeu dinheiro? Para saber, junte tudo o que voltou para ele: quarenta e oito da venda mais quatro do dividendo dão cinquenta e dois. Comparando com os cinquenta que pagou, sobraram dois reais, sem contar taxas. E o preço que a ação teve depois da venda não entra, porque esse dinheiro não passou pela mão dele.
 
-[engaging, conversational voice] E se a venda tivesse ocorrido por quarenta e seis? Mantenha o dividendo e refaça o registro. Os preços podem oscilar e o dividendo também não é garantido. Por isso o resultado deste exemplo não permite prever o próximo.
+[thoughtful] Os preços sobem e descem, e o dividendo não é garantido, então este resultado não ajuda a prever o próximo. Agora pense: se a venda tivesse sido por quarenta e seis, com o mesmo dividendo, como ficaria a conta?
 
 [long pause]
 
-[curious] A B3 é a bolsa brasileira. É um ambiente organizado de negociação. O Ibovespa é um indicador que acompanha uma carteira de referência de ações. Se ele subir, será que todos os papéis negociados subiram?
+[upbeat, welcoming voice] Onde as pessoas compram e vendem pedacinhos de empresas? Num lugar parecido com uma feira, só que organizado por computadores, em que quem quer vender encontra quem quer comprar. Esse lugar é a bolsa de valores, e, no Brasil, a bolsa se chama B3.
 
-[engaging, conversational voice] Para localizar os outros nomes, consulte a legenda. O FII está ligado ao mercado imobiliário. O Fiagro se relaciona ao agronegócio. Esses dois nomes dão pistas sobre os setores envolvidos.
+[engaging, energetic, conversational voice] Nas notícias também aparece outro nome: Ibovespa. Ele não é um lugar. É um número que resume como foi um grupo grande de ações, como o placar de um time. O placar conta como o time inteiro foi no jogo, mas não conta o que cada jogador fez. Na bolsa também se negociam outros tipos de papel, e o nome de cada um costuma trazer uma pista do que ele acompanha.
 
-[engaging, conversational voice] O ETF busca acompanhar um índice. O BDR representa no Brasil um ativo do exterior. Volte aos quatro cartões e separe um exemplo de setor, um de acompanhamento de índice e um de representação de ativo estrangeiro. O que cada nome permite descobrir?
+[thoughtful] Hoje o jornal disse que o Ibovespa subiu. Então pense comigo: só com essa notícia, dá para dizer que todas as ações do grupo subiram?

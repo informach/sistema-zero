@@ -9,10 +9,11 @@ import { K5_AULAS } from './explorador/k5-aulas'
 /**
  * As experiências "Faça você" das 25 aulas do curso de matemática do Construtor ("Construindo
  * soluções matemáticas", canvas de 18/12/2026): dois momentos por aula. Nas aulas 1 a 15 a seção
- * vem antes do vídeo 7 (o erro comum, que fecha a aula); nas aulas 16 a 25, depois do vídeo 2.
- * O momento 1 repete um exemplo do vídeo com o plano e um registro parcial para completar pelo
- * teclado de toque; o momento 2 é a verificação do roteiro, com uma etapa de apoio a menos (nas
- * aulas 16 a 25, em que o vídeo 2 resolve a verificação, o mesmo problema com dados trocados).
+ * vem antes do vídeo 3 (o engano comum, que fecha a aula); nas aulas 16 a 25, depois do vídeo 2.
+ * O momento 1 é o caso em que o vídeo 2 para, sem a resposta, com o plano que o vídeo apresenta e
+ * um registro parcial para completar pelo teclado de toque; o momento 2 é um caso novo, com uma
+ * etapa de apoio a menos. O `rever` de cada momento cita uma frase dita nos vídeos que vêm antes do
+ * jogo (revisão de 22/12/2026), nunca o resultado.
  */
 export const AULAS_CONSTRUTOR: Readonly<
   Record<number, readonly [AulaFaiscaMomento, AulaFaiscaMomento]>

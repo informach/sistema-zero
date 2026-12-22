@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-1-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 01-contar-e-comparar.roteiro.md, Parte 1."
+      "plannedVideo": "Título: O zero guarda o lugar\n\nFala integral e direção visual no roteiro 01-contar-e-comparar.roteiro.md, Parte 1."
     },
     {
       "key": "video-1-ideia-1",
-      "plannedVideo": "Título: Quantos são?\n\nFala integral e direção visual no roteiro 01-contar-e-comparar.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-1-ideia-2",
-      "plannedVideo": "Título: Mais ou menos?\n\nFala integral e direção visual no roteiro 01-contar-e-comparar.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-1-ideia-3",
-      "plannedVideo": "Título: Juntar e separar\n\nFala integral e direção visual no roteiro 01-contar-e-comparar.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-1-ideia-4",
-      "plannedVideo": "Título: Dobro, metade e grupos\n\nFala integral e direção visual no roteiro 01-contar-e-comparar.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-1-ideia-5",
-      "plannedVideo": "Título: Pensar antes de contar\n\nFala integral e direção visual no roteiro 01-contar-e-comparar.roteiro.md, Parte 6."
+      "plannedVideo": "Título: O cartão maior na casa que vale mais\n\nFala integral e direção visual no roteiro 01-contar-e-comparar.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: a maior ordem recebe 4, depois 3; zero fica na unidade. O maior é 430.",
+              "rever": "No vídeo: o maior cartão vai para a casa que vale mais, o seguinte para a dezena, e o menor fica na unidade.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -101,7 +85,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: relacione cada algarismo ao valor da casa que ele ocupa.",
+              "rever": "No vídeo: uma centena vale mais do que tudo o que cabe nas outras duas casas.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -130,14 +114,14 @@
     },
     {
       "key": "video-1-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 01-contar-e-comparar.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Olho no engano: somar os algarismos\n\nFala integral e direção visual no roteiro 01-contar-e-comparar.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado.",
+      "title": "O zero guarda o lugar",
+      "objective": "Dizer quanto vale cada algarismo pela casa em que ele está e formar o maior número com três cartões, explicando por que o maior vai para a centena.",
       "intent": "explanation",
       "blockKeys": ["video-1-ideia"],
       "workspaceKey": null,
@@ -150,8 +134,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Quantos são?",
-      "objective": "Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado.",
+      "title": "O cartão maior na casa que vale mais",
+      "objective": "Dizer quanto vale cada algarismo pela casa em que ele está e formar o maior número com três cartões, explicando por que o maior vai para a centena.",
       "intent": "explanation",
       "blockKeys": ["video-1-ideia-1"],
       "workspaceKey": null,
@@ -163,65 +147,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Mais ou menos?",
-      "objective": "Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-1-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-1-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Juntar e separar",
-      "objective": "Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-1-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-1-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Dobro, metade e grupos",
-      "objective": "Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-1-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-1-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Pensar antes de contar",
-      "objective": "Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-1-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-1-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado.",
+      "objective": "Dizer quanto vale cada algarismo pela casa em que ele está e formar o maior número com três cartões, explicando por que o maior vai para a centena.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -234,8 +162,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado.",
+      "title": "Olho no engano: somar os algarismos",
+      "objective": "Dizer quanto vale cada algarismo pela casa em que ele está e formar o maior número com três cartões, explicando por que o maior vai para a centena.",
       "intent": "explanation",
       "blockKeys": ["video-1-conferir"],
       "workspaceKey": null,
@@ -247,5 +175,11 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": [
+    "verificacao",
+    "video-1-ideia-2",
+    "video-1-ideia-3",
+    "video-1-ideia-4",
+    "video-1-ideia-5"
+  ]
 }

@@ -4,29 +4,29 @@ Reconhecer uma solicitação suspeita, pedir ajuda e limitar permissões em uma 
 
 EF07CO07 · EF06CO09
 
-## Convite urgente
+## A mensagem com pressa
 
 computacao-inventor-a10-p01
 
-Um perfil desconhecido promete pontos extras se você enviar um código agora. O código de confirmação pode liberar o acesso à conta. Pare e confira quem fez o pedido usando um canal conhecido. Não precisamos responder à mensagem nem mostrar códigos reais para investigar.
+[reassuring, encouraging voice] No intervalo, o Dedé recebeu uma mensagem no chat de um jogo, de um perfil que ele não conhece: ganhe uma roupa rara, é só mandar o código que chegou no seu celular. Corre, que a promoção acaba em cinco minutos. [engaging, energetic, conversational voice] Repare nos sinais: quem pede é desconhecido, tem pressa e quer um código. Esse código funciona como a chave da conta: quem tem pode entrar no seu lugar. E a pressa serve para você não parar para pensar. [curious] Mandar o código resolve alguma coisa? Responda com o polegar. [short pause] [confident, clear, unhurried voice] Não resolve: quem pede um código assim quer a sua conta. Na dúvida, você pode parar e chamar um adulto de confiança. [thoughtful] E se a mensagem parecesse vir de um amigo, como você confirmaria sem usar a própria mensagem? [short pause] [upbeat, encouraging voice] Guarde essa ideia, porque daqui a pouco é você quem vai investigar um pedido suspeito na base lunar.
 
-**Na tela.** Reproduzir a mensagem fictícia. Silenciar a notificação e mostrar a opção de buscar ajuda.
+**Na tela.** No "No intervalo", o Dedé sentado num banco do corredor, olhando o celular; a Helena passa ao fundo. No "de um perfil que ele não conhece", a tela do chat de um jogo inventado, com um perfil sem foto e a mensagem; nenhum nome de jogo ou marca de verdade. No "Corre, que a promoção acaba em cinco minutos.", um relógio de contagem regressiva aparece na mensagem, parado em 5:00. No "quem pede é desconhecido, tem pressa e quer um código.", três marcas acendem na mensagem, uma a uma: no perfil sem foto, no relógio e na palavra código. No "Esse código funciona como a chave da conta", Helena ao lado de uma chave desenhada com o ícone de cadeado da conta; a mensagem fica ao fundo. No "Mandar o código resolve alguma coisa?", o Dedé com o celular na mão, parado; o código não aparece na tela; câmera parada, e a cena espera. No "Não resolve", o Dedé vira o celular para baixo no banco. No "como você confirmaria sem usar a própria mensagem?", a mensagem do perfil ao lado de um espaço vazio com um ponto de interrogação; nada é respondido, e a cena espera. No "Guarde essa ideia", Helena volta ao primeiro plano; ao fundo, uma notificação parada na tela da base lunar, sem resposta. Plano a plano em [aula-10.storyboard.md](../producao-flat2d/aula-10.storyboard.md).
 
 **Faça você.** Interrompa o pedido e confira a origem com segurança.
 
 **Pistas.** Quem está pedindo o código? Confira por um caminho independente da mensagem.
 
-## Permissão sob medida
+## Só o acesso necessário
 
 computacao-inventor-a10-p02
 
-O gravador da equipe só precisa do microfone durante a gravação. Ele pede acesso também aos contatos e à localização. Podemos recusar permissões sem relação com a tarefa e revogar o acesso ao terminar. Nesta simulação nada será ativado no seu aparelho.
+[curious] Para o cartaz da feira, a Debinha instalou um editor de fotos no tablet do laboratório. Logo que abriu, ele pediu três acessos: às fotos, aos contatos e à localização. [engaging, energetic, conversational voice] Uma permissão é a chave que você dá a um aplicativo para mexer numa parte do aparelho. E a pergunta que decide é: para fazer a tarefa, ele precisa disso? Num editor de fotos, os seus contatos e o lugar onde você está não mudam nada na foto. [curious] Dos três acessos, aponte o único de que o editor precisa. [short pause] [pleased, lively voice] As fotos. Os outros dois ela pode recusar, e o editor continua funcionando. [thoughtful] Agora pense: depois que o cartaz ficou pronto, por que vale fechar até o acesso às fotos? [short pause] [upbeat, encouraging voice] Agora é a sua vez: interrompa um pedido suspeito e confira a origem com segurança e, depois, dê ao gravador da equipe só o acesso de que ele precisa.
 
-**Na tela.** Mostrar três interruptores simulados. Conferir quais ficam abertos e encerrar a sessão.
+**Na tela.** No "a Debinha instalou um editor de fotos no tablet do laboratório.", a Debinha na bancada com o tablet; o cartaz da feira ao lado, ainda sem foto. No "às fotos, aos contatos e à localização.", na tela, três pedidos de acesso aparecem um a um, cada um com um ícone: foto, agenda e alfinete de mapa. No "Uma permissão é a chave que você dá a um aplicativo", Helena ao lado de três chaves desenhadas, uma para cada ícone, ainda fora do tablet. No "para fazer a tarefa, ele precisa disso?", no quadro de hipótese, a pergunta com um ícone de tarefa ao lado do editor; os três pedidos continuam sem resposta. No "aponte o único de que o editor precisa.", os três pedidos, sem nenhuma chave entregue; câmera parada, e a cena espera. No "As fotos.", a chave da foto entra no tablet; as chaves da agenda e do mapa ficam fora, com um x leve. No "e o editor continua funcionando.", a foto entra no cartaz, que fica pronto. No "por que vale fechar até o acesso às fotos?", o cartaz pronto ao lado do tablet, com a chave da foto ainda dentro dele, parada, e a cena espera. No "Agora é a sua vez", Helena volta ao primeiro plano; ao fundo, o gravador da equipe com três pedidos de acesso e a notificação da base, sem resposta. Plano a plano em [aula-10.storyboard.md](../producao-flat2d/aula-10.storyboard.md).
 
 **Faça você.** Permita só o necessário para gravar e feche o acesso ao terminar.
 
-**Pistas.** O aviso é de voz. A lista de amigos e o local não entram no áudio.
+**Pistas.** Para cada acesso, pergunte: para gravar o aviso, o gravador precisa disso? Contatos e localização mudam alguma coisa no áudio? E depois que a gravação acaba?
 
 ## Para observar
 

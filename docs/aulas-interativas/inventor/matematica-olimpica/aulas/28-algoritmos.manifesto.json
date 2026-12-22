@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-28-ideia",
-      "plannedVideo": "Título: Seguir, desfazer e explicar um procedimento\n\nFala integral e direção visual no roteiro 28-algoritmos.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Do último passo para o primeiro\n\nFala integral e direção visual no roteiro 28-algoritmos.roteiro.md, Parte 1."
     },
     {
       "key": "video-28-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 28-algoritmos.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Testar entradas ou desfazer\n\nFala integral e direção visual no roteiro 28-algoritmos.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: a máquina dobra e soma 5; saiu 17. Desfaça ao contrário: (17 − 5) ÷ 2 = 6.",
+              "rever": "No vídeo: desfazer é usar a operação inversa, do último passo para o primeiro.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -116,7 +116,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: desfaça na ordem inversa, do último passo para o primeiro.",
+              "rever": "No vídeo: confira voltando pela máquina.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -203,8 +203,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Seguir, desfazer e explicar um procedimento",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Do último passo para o primeiro",
+      "objective": "Achar a entrada de uma máquina de dois passos desfazendo do último passo para o primeiro com a operação inversa, e conferir voltando pela máquina.",
       "intent": "explanation",
       "blockKeys": ["video-28-ideia"],
       "workspaceKey": null,
@@ -217,8 +217,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Testar entradas ou desfazer",
+      "objective": "Achar a entrada de uma máquina de dois passos desfazendo do último passo para o primeiro com a operação inversa, e conferir voltando pela máquina.",
       "intent": "explanation",
       "blockKeys": ["video-28-aplicar"],
       "workspaceKey": null,
@@ -232,7 +232,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Achar a entrada de uma máquina de dois passos desfazendo do último passo para o primeiro com a operação inversa, e conferir voltando pela máquina.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

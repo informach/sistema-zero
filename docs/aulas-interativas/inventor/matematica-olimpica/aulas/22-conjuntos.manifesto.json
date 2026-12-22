@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-22-ideia",
-      "plannedVideo": "Título: Conjuntos que se sobrepõem\n\nFala integral e direção visual no roteiro 22-conjuntos.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Contado duas vezes\n\nFala integral e direção visual no roteiro 22-conjuntos.roteiro.md, Parte 1."
     },
     {
       "key": "video-22-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 22-conjuntos.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Tirar o meio uma vez só\n\nFala integral e direção visual no roteiro 22-conjuntos.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,31 +26,31 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: some e retire a interseção: 13 mais 11 menos 3 é igual a 21.",
+              "rever": "No vídeo: quem está nos dois grupos fica no meio, dentro dos dois aros.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "13 usam A, 11 usam B e 3 usam os dois. Onde ficam os 3? Toque na região.",
+                "prompt": "26 usam A, 18 usam B e 6 usam os dois. Onde ficam os 6? Toque na região.",
                 "hints": ["Quem usa os dois fica dentro dos dois aros: no meio."],
                 "config": {
                   "mechanic": "aula_con_aros",
                   "momento": 1,
-                  "a": 13,
-                  "b": 11,
-                  "ab": 3,
-                  "lacunas": [2, 1, 2],
+                  "a": 26,
+                  "b": 18,
+                  "ab": 6,
+                  "lacunas": [2, 2, 2],
                   "plano": ["Os dois juntos", "Só A e só B", "Todos"],
                   "tema": "#0b6e8a",
                   "previsao": {
-                    "pergunta": "Quem usa pelo menos um: dá 13 + 11 = 24?",
-                    "opcoes": ["Dá 24", "Dá menos"]
+                    "pergunta": "Quem usa pelo menos um: dá 26 + 18 = 44?",
+                    "opcoes": ["Dá 44", "Dá menos"]
                   },
                   "porque": {
-                    "pergunta": "Por que tirar 3?",
+                    "pergunta": "Por que tirar 6?",
                     "itens": [
-                      "Porque 3 não usam nenhum.",
-                      "Os 3 que usam os dois foram contados em A e em B.",
-                      "Porque sempre se tira 3."
+                      "Porque 6 não usam nenhum.",
+                      "Os 6 que usam os dois foram contados em A e em B.",
+                      "Porque sempre se tira 6."
                     ]
                   }
                 },
@@ -58,47 +58,47 @@
                   "mechanic": "aula_con_aros",
                   "registro": [
                     {
-                      "certo": 10,
+                      "certo": 20,
                       "erros": [
                         {
-                          "valor": 13,
-                          "fala": "13 conta também os 3 do meio. Só A é sem eles."
+                          "valor": 26,
+                          "fala": "26 conta também os 6 do meio. Só A é sem eles."
                         }
                       ],
-                      "outro": "Confira: 13 usam A; tire os 3 que estão no meio."
+                      "outro": "Confira: 26 usam A; tire os 6 que estão no meio."
                     },
                     {
-                      "certo": 8,
+                      "certo": 12,
                       "erros": [
-                        {
-                          "valor": 11,
-                          "fala": "11 conta também os 3 do meio. Só B é sem eles."
-                        }
-                      ],
-                      "outro": "Confira: 11 usam B; tire os 3 que estão no meio."
-                    },
-                    {
-                      "certo": 21,
-                      "erros": [
-                        {
-                          "valor": 24,
-                          "fala": "Os 3 do meio foram contados duas vezes."
-                        },
                         {
                           "valor": 18,
-                          "fala": "Faltou o meio: os 3 que usam os dois."
+                          "fala": "18 conta também os 6 do meio. Só B é sem eles."
                         }
                       ],
-                      "outro": "Some as três regiões: 10, 3 e 8."
+                      "outro": "Confira: 18 usam B; tire os 6 que estão no meio."
+                    },
+                    {
+                      "certo": 38,
+                      "erros": [
+                        {
+                          "valor": 44,
+                          "fala": "Os 6 do meio foram contados duas vezes."
+                        },
+                        {
+                          "valor": 32,
+                          "fala": "Faltou o meio: os 6 que usam os dois."
+                        }
+                      ],
+                      "outro": "Some as três regiões: 20, 6 e 12."
                     }
                   ],
-                  "explanation": "Isso! 10 + 3 + 8 = 21. Os 3 do meio contam uma vez só.",
+                  "explanation": "Isso! 20 + 6 + 12 = 38. Os 6 do meio contam uma vez só.",
                   "previsao": 1,
                   "porque": {
                     "certo": 1,
                     "falas": [
-                      "Os 3 usam os dois: estão no meio dos aros.",
-                      "Isso! 10 + 3 + 8 = 21. Os 3 do meio contam uma vez só.",
+                      "Os 6 usam os dois: estão no meio dos aros.",
+                      "Isso! 20 + 6 + 12 = 38. Os 6 do meio contam uma vez só.",
                       "Tira-se o meio, que muda de caso para caso."
                     ]
                   }
@@ -108,31 +108,31 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: o desenho precisa distinguir só A, A e B, e só B.",
+              "rever": "No vídeo: a soma dos dois grupos conta o meio duas vezes, então tire o meio uma vez só.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora: 15 usam A, 12 usam B e 5 usam os dois. Quantos usam pelo menos um?",
-                "hints": ["Ponha o 5 no meio. Depois pense em só A e só B."],
+                "prompt": "Agora: 21 usam A, 16 usam B e 9 usam os dois. Quantos usam pelo menos um?",
+                "hints": ["Ponha o 9 no meio. Depois pense em só A e só B."],
                 "config": {
                   "mechanic": "aula_con_aros",
                   "momento": 2,
-                  "a": 15,
-                  "b": 12,
-                  "ab": 5,
+                  "a": 21,
+                  "b": 16,
+                  "ab": 9,
                   "lacunas": [2],
                   "plano": ["Os dois juntos", "Só A e só B", "Todos"],
                   "tema": "#0b6e8a",
                   "previsao": {
-                    "pergunta": "Agora 15, 12 e 5 nos dois. O total passa de 27?",
+                    "pergunta": "Agora 21, 16 e 9 nos dois. O total passa de 37?",
                     "opcoes": ["Passa", "Não passa"]
                   },
                   "porque": {
-                    "pergunta": "Por que 22?",
+                    "pergunta": "Por que 28?",
                     "itens": [
-                      "15 + 12 conta os 5 do meio duas vezes: 27 − 5 = 22.",
-                      "15 + 12 − 5 − 5.",
-                      "12 + 5 + 5."
+                      "21 + 16 conta os 9 do meio duas vezes: 37 − 9 = 28.",
+                      "21 + 16 − 9 − 9.",
+                      "16 + 9 + 9."
                     ]
                   }
                 },
@@ -140,28 +140,28 @@
                   "mechanic": "aula_con_aros",
                   "registro": [
                     {
-                      "certo": 22,
+                      "certo": 28,
                       "erros": [
                         {
-                          "valor": 27,
-                          "fala": "Os 5 do meio foram contados duas vezes."
+                          "valor": 37,
+                          "fala": "Os 9 do meio foram contados duas vezes."
                         },
                         {
-                          "valor": 17,
+                          "valor": 19,
                           "fala": "Tirou o meio duas vezes."
                         }
                       ],
                       "outro": "Conte cada região uma vez: só A, o meio e só B."
                     }
                   ],
-                  "explanation": "Isso! 10 + 5 + 7 = 22. O meio conta uma vez só.",
+                  "explanation": "Isso! 12 + 9 + 7 = 28. O meio conta uma vez só.",
                   "previsao": 1,
                   "porque": {
                     "certo": 0,
                     "falas": [
-                      "Isso! 10 + 5 + 7 = 22. O meio conta uma vez só.",
+                      "Isso! 12 + 9 + 7 = 28. O meio conta uma vez só.",
                       "Tirou o meio duas vezes: ele conta uma vez.",
-                      "Faltou quem usa só A: 15 − 5 = 10."
+                      "Faltou quem usa só A: 21 − 9 = 12."
                     ]
                   }
                 }
@@ -175,8 +175,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Conjuntos que se sobrepõem",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Contado duas vezes",
+      "objective": "Contar quem está em pelo menos um de dois grupos pondo no meio quem está nos dois, e explicar por que a soma dos dois grupos conta o meio duas vezes.",
       "intent": "explanation",
       "blockKeys": ["video-22-ideia"],
       "workspaceKey": null,
@@ -189,8 +189,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Tirar o meio uma vez só",
+      "objective": "Contar quem está em pelo menos um de dois grupos pondo no meio quem está nos dois, e explicar por que a soma dos dois grupos conta o meio duas vezes.",
       "intent": "explanation",
       "blockKeys": ["video-22-aplicar"],
       "workspaceKey": null,
@@ -204,7 +204,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Contar quem está em pelo menos um de dois grupos pondo no meio quem está nos dois, e explicar por que a soma dos dois grupos conta o meio duas vezes.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

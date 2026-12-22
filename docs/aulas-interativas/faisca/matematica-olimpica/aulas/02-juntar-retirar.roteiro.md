@@ -1,12 +1,14 @@
 # Aula 2 · O que chegou e o que saiu
 
-**Objetivo observável:** Mostrar a relação por uma escolha, construção ou previsão.
+**Objetivo observável:** Mostrar o que chegou e o que saiu antes de contar quantos ficaram.
 
 **Pré-requisitos e apoio:** Observar o repertório antes de apresentar números, formas e instruções novos. Fala, gesto, objetos grandes e apontamento. Uma relação por vez; leitura pelo adulto. A manipulação faz parte da explicação.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-02.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; toda criança ilustrada é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
+
+**Pausas:** cada `[short pause]` depois de uma pergunta ou de um pedido de gesto é a vez da criança. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -14,46 +16,45 @@
 
 **Modelo:** Demonstrar uma ação e deixar o efeito visível. Relacionar a palavra falada ao objeto; não exigir que leia o comando.
 
-**Participacao:** A criança escolhe, monta, aponta ou fala. O adulto pode operar o aparelho enquanto ela toma a decisão.
+**Participação:** A criança escolhe, monta, aponta ou fala. O adulto pode operar o aparelho enquanto ela toma a decisão.
 
 **Retirada:** Repetir com uma pequena mudança, mantendo o modelo visível se necessário. A ajuda operacional continua disponível.
 
-**Evidencia:** Mostrar a relação e aplicá-la em outro caso pequeno. Não exigir escrita, rapidez, arrasto fino ou explicação formal.
+**Evidência:** Mostrar a relação e aplicá-la em outro caso pequeno. Não exigir escrita, rapidez, arrasto fino ou explicação formal.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · Uma descoberta para observar
+## Parte 1 · Chegaram mais patinhos
 
 **Clipe:** `video-2-ideia`
 
-**Na tela:** No "Uma coleção pode mudar", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "Na lagoa da praça", Debinha na beira da lagoa; três patinhos nadando no meio. No "mais dois!", dois patinhos entram pela direita e param um pouco afastados. No "Quantos patinhos tem na lagoa agora?", pausa com os dois grupos separados. No "Vamos contar todos", os dois patinhos novos nadam até a turma; cada patinho acende quando o número é falado. No "Quando chega alguém, a turma fica maior.", a turma de cinco fica parada. No "Mostre com os dedos quantos patinhos chegaram.", pausa; os dois que chegaram ganham contorno.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Uma coleção pode mudar. Juntar traz peças para ela; retirar leva peças embora. Eu deixo as peças que chegaram separadas por um instante para você ver a mudança. Depois junto tudo e conto. Para conferir uma retirada, posso recolocar as peças e reconstruir a coleção inicial. A história ajuda a escolher a ação: quantos ficaram é diferente de quantos chegaram. Antes de contar, mostre com a mão ou com uma peça o que aconteceu.
+[upbeat, welcoming voice] Na lagoa da praça, a Debinha está olhando os patinhos. Tem três patinhos nadando. [curious] E olha quem vem chegando: mais dois! [engaging, energetic, conversational voice] Antes de contar tudo, eu deixo os que chegaram um pouquinho separados, para a gente ver o que mudou. [curious] Quantos patinhos tem na lagoa agora? [short pause] [confident, clear, unhurried voice] Vamos contar todos: um, dois, três, quatro, cinco. [pleased, lively voice] Cinco patinhos! [engaging, energetic, conversational voice] Quando chega alguém, a turma fica maior. Por isso a gente conta todos, os que já estavam e os que chegaram. [upbeat, encouraging voice] Mostre com os dedos quantos patinhos chegaram. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Veja uma possibilidade
+## Parte 2 · Saíram dois patinhos
 
 **Clipe:** `video-2-exemplo`
 
-**Na tela:** No "Havia quatro pedras e chegaram duas: agora são seis", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "dois patinhos voltaram para o ninho", dois patinhos saem nadando até o ninho na margem; a origem fica marcada. No "Quantos ficaram na lagoa?", pausa com três patinhos na lagoa e dois no ninho. No "Quando alguém sai, a turma fica menor.", comparação: a lagoa com cinco, apagada, e a lagoa com três. No "Tem quatro pedras, e o carrinho trouxe mais duas.", troca para o visual do jogo: o lago com quatro pedras e o carrinho com duas, parado na beira. No "Quantas pedras vão ficar no lago?", pausa final; as pedras do carrinho não entram no lago.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Havia quatro pedras e chegaram duas: agora são seis. Se saírem duas, voltamos a quatro. Primeiro mostre o que chegou. Depois mostre o que saiu. Agora confira as peças que ficaram. Você pode mostrar sua ideia com peças, desenho ou apontamento. Quando terminar, clique em Próxima parte.
+[engaging, energetic, conversational voice] Ficou tarde, e dois patinhos voltaram para o ninho. [curious] Quantos ficaram na lagoa? [short pause] [engaging, energetic, conversational voice] Repare: saíram dois, e a lagoa voltou a ficar como era no começo, com três patinhos. Quando alguém sai, a turma fica menor. E se os mesmos que chegaram vão embora, volta a ser como era antes. [upbeat, encouraging voice] Agora é a sua vez, no lago das pedras. Tem quatro pedras, e o carrinho trouxe mais duas. Quantas pedras vão ficar no lago? [short pause] Para descobrir, clique em Próxima parte.
 ```
 
-## Verificação formativa
+## Faça você
 
-Há 5 peças. Chegam mais 2. Quantas ficam?
+Depois do vídeo 2, o jogo da Faísca, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois.
 
-**Referência para quem acompanha:** 5+2=7. Mostre as duas peças novas.
+1. **Como no vídeo:** Quatro pedras no lago. Chegaram duas no carrinho. Leve as duas para o lago. Rever: “No vídeo: quando chega alguém, a turma fica maior. Quando alguém sai, a turma fica menor.”
+2. **Agora outro caso:** Cinco pedras no lago. Chegaram mais duas. Leve para o lago. Rever: “No vídeo: a gente conta todos, os que já estavam e os que chegaram.”
 
-## Experiência ou aplicação breve
-
-Manipulação breve com peças e representação grande; o adulto lê sem escolher a resposta.
+**Na apostila (Sua vez de descobrir):** Há 5 peças. Chegam mais 2. Quantas ficam? Referência para quem acompanha: 5+2=7. Mostre as duas peças novas.
 
 **Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

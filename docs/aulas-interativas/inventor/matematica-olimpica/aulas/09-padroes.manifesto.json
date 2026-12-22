@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-9-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 09-padroes.roteiro.md, Parte 1."
+      "plannedVideo": "Título: A cor do segundo cinquenta\n\nFala integral e direção visual no roteiro 09-padroes.roteiro.md, Parte 1."
     },
     {
       "key": "video-9-ideia-1",
-      "plannedVideo": "Título: Descobrir e verificar uma regra\n\nFala integral e direção visual no roteiro 09-padroes.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-9-ideia-2",
-      "plannedVideo": "Título: Do desenho à generalização\n\nFala integral e direção visual no roteiro 09-padroes.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-9-ideia-3",
-      "plannedVideo": "Título: Da repetição à regra\n\nFala integral e direção visual no roteiro 09-padroes.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-9-ideia-4",
-      "plannedVideo": "Título: Posição e termo\n\nFala integral e direção visual no roteiro 09-padroes.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-9-ideia-5",
-      "plannedVideo": "Título: Padrões de diferenças\n\nFala integral e direção visual no roteiro 09-padroes.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Quando não sobra nada\n\nFala integral e direção visual no roteiro 09-padroes.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,50 +26,50 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: use o resto da posição na divisão por três. Na posição 23 fica o círculo.",
+              "rever": "No vídeo: ache o bloco que se repete, pule de bloco em bloco e veja quanto sobra.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Estrela, círculo, quadrado... Qual fica na posição 23? Primeiro toque no bloco que se repete.",
+                "prompt": "Estrela, círculo, quadrado... Qual fica na posição 52? Primeiro toque no bloco que se repete.",
                 "hints": [
-                  "Pule de bloco em bloco sem passar do 23. Depois veja quantas posições sobram."
+                  "Pule de bloco em bloco sem passar do 52. Depois veja quantas posições sobram."
                 ],
                 "config": {
                   "mechanic": "aula_con_ciclo",
                   "momento": 1,
                   "bloco": ["estrela", "circulo", "quadrado"],
                   "mostra": 9,
-                  "posicao": 23,
+                  "posicao": 52,
                   "marcado": false,
                   "lacunas": [1],
                   "plano": ["Achar o bloco", "Pular blocos", "Ver a sobra"],
                   "tema": "#0b7a54",
                   "previsao": {
-                    "pergunta": "A posição 23 cai no começo, no meio ou no fim de um bloco?",
+                    "pergunta": "A posição 52 cai no começo, no meio ou no fim de um bloco?",
                     "opcoes": ["Começo", "Meio", "Fim"]
                   },
                   "porque": {
-                    "pergunta": "Por que círculo?",
+                    "pergunta": "Por que estrela?",
                     "itens": [
-                      "Porque 23 é ímpar.",
-                      "23 = 7 blocos de 3 + 2; o 2º do bloco é o círculo.",
-                      "Testei até 9 e o círculo aparece bastante."
+                      "Porque 52 é par.",
+                      "52 = 17 blocos de 3 + 1; o 1º do bloco é a estrela.",
+                      "Testei até 9 e a estrela abre a fila."
                     ]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_con_ciclo",
-                  "figura": "circulo",
+                  "figura": "estrela",
                   "registro": [
                     {
-                      "certo": 2,
+                      "certo": 1,
                       "erros": [
                         {
                           "valor": 3,
-                          "fala": "Com 3 fecha outro bloco: chegaria ao 24."
+                          "fala": "Com 3 fecha outro bloco: chegaria ao 54."
                         }
                       ],
-                      "outro": "De 21 até 23 faltam quantas?"
+                      "outro": "De 51 até 52 faltam quantas?"
                     }
                   ],
                   "realce": [
@@ -101,23 +85,23 @@
                   ],
                   "porques": [
                     {
-                      "figura": "estrela",
-                      "text": "Sobra 2: é o 2º do bloco.",
+                      "figura": "circulo",
+                      "text": "Sobra 1: é o 1º do bloco.",
                       "marca": "sobra"
                     },
                     {
                       "figura": "quadrado",
-                      "text": "O quadrado fecha o bloco. Sobra 2: é o 2º.",
+                      "text": "O quadrado fecha o bloco, no 51. Sobra 1: é o 1º.",
                       "marca": "sobra"
                     }
                   ],
-                  "explanation": "Isso! 23 = 7 blocos de 3 + 2. Sobra 2: o 2º do bloco é o círculo.",
-                  "previsao": 1,
+                  "explanation": "Isso! 52 = 17 blocos de 3 + 1. Sobra 1: o 1º do bloco é a estrela.",
+                  "previsao": 0,
                   "porque": {
                     "certo": 1,
                     "falas": [
                       "Par ou ímpar não decide: o bloco tem 3 símbolos.",
-                      "Isso! 23 = 7 blocos de 3 + 2. Sobra 2: o 2º do bloco é o círculo.",
+                      "Isso! 52 = 17 blocos de 3 + 1. Sobra 1: o 1º do bloco é a estrela.",
                       "Olhar o começo não basta. O resto por 3 decide."
                     ]
                   }
@@ -127,31 +111,31 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: resto zero indica o terceiro símbolo do bloco.",
+              "rever": "No vídeo: resto zero quer dizer que o bloco fechou, então a posição cai no último do bloco.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora a posição 30. O bloco já está marcado: pule blocos e escolha o símbolo.",
-                "hints": ["Pule blocos até o 30. Se não sobrar nada, é o último do bloco."],
+                "prompt": "Agora a posição 57. O bloco já está marcado: pule blocos e escolha o símbolo.",
+                "hints": ["Pule blocos até o 57. Se não sobrar nada, é o último do bloco."],
                 "config": {
                   "mechanic": "aula_con_ciclo",
                   "momento": 2,
                   "bloco": ["estrela", "circulo", "quadrado"],
                   "mostra": 9,
-                  "posicao": 30,
+                  "posicao": 57,
                   "marcado": true,
                   "plano": ["Achar o bloco", "Pular blocos", "Ver a sobra"],
                   "tema": "#0b7a54",
                   "previsao": {
-                    "pergunta": "Na posição 30, o resto por 3 vai ser zero?",
+                    "pergunta": "Na posição 57, o resto por 3 vai ser zero?",
                     "opcoes": ["Sim", "Não"]
                   },
                   "porque": {
                     "pergunta": "Por que quadrado?",
                     "itens": [
-                      "30 fecha 10 blocos: resto zero é o último do bloco.",
+                      "57 fecha 19 blocos: resto zero é o último do bloco.",
                       "Resto zero é o primeiro do bloco.",
-                      "Porque 30 termina em zero."
+                      "Porque 57 termina em 7."
                     ]
                   }
                 },
@@ -161,7 +145,7 @@
                   "porques": [
                     {
                       "figura": "estrela",
-                      "text": "Sobra zero: a posição 30 fecha o 10º bloco.",
+                      "text": "Sobra zero: a posição 57 fecha o 19º bloco.",
                       "marca": "ultimo"
                     },
                     {
@@ -170,14 +154,14 @@
                       "marca": "meio"
                     }
                   ],
-                  "explanation": "Quadrado! Sobra zero: o 30 fecha o 10º bloco.",
+                  "explanation": "Quadrado! Sobra zero: o 57 fecha o 19º bloco.",
                   "previsao": 0,
                   "porque": {
                     "certo": 0,
                     "falas": [
-                      "Quadrado! Sobra zero: o 30 fecha o 10º bloco.",
+                      "Quadrado! Sobra zero: o 57 fecha o 19º bloco.",
                       "Resto zero quer dizer bloco completo: cai no último.",
-                      "A posição 20 também termina em zero e cai no círculo."
+                      "A posição 47 também termina em 7 e cai no círculo."
                     ]
                   }
                 }
@@ -189,14 +173,14 @@
     },
     {
       "key": "video-9-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 09-padroes.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Olho no raciocínio: par não decide\n\nFala integral e direção visual no roteiro 09-padroes.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar do desenho à generalização, conferindo condições e resultado.",
+      "title": "A cor do segundo cinquenta",
+      "objective": "Achar o que fica numa posição distante de uma sequência que se repete, pulando blocos inteiros e olhando a sobra, e explicar por que sobra zero cai no último lugar do bloco.",
       "intent": "explanation",
       "blockKeys": ["video-9-ideia"],
       "workspaceKey": null,
@@ -209,8 +193,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Descobrir e verificar uma regra",
-      "objective": "Explicar e aplicar do desenho à generalização, conferindo condições e resultado.",
+      "title": "Quando não sobra nada",
+      "objective": "Achar o que fica numa posição distante de uma sequência que se repete, pulando blocos inteiros e olhando a sobra, e explicar por que sobra zero cai no último lugar do bloco.",
       "intent": "explanation",
       "blockKeys": ["video-9-ideia-1"],
       "workspaceKey": null,
@@ -222,65 +206,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Do desenho à generalização",
-      "objective": "Explicar e aplicar do desenho à generalização, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-9-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-9-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Da repetição à regra",
-      "objective": "Explicar e aplicar do desenho à generalização, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-9-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-9-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Posição e termo",
-      "objective": "Explicar e aplicar do desenho à generalização, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-9-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-9-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Padrões de diferenças",
-      "objective": "Explicar e aplicar do desenho à generalização, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-9-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-9-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar do desenho à generalização, conferindo condições e resultado.",
+      "objective": "Achar o que fica numa posição distante de uma sequência que se repete, pulando blocos inteiros e olhando a sobra, e explicar por que sobra zero cai no último lugar do bloco.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -293,8 +221,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar do desenho à generalização, conferindo condições e resultado.",
+      "title": "Olho no raciocínio: par não decide",
+      "objective": "Achar o que fica numa posição distante de uma sequência que se repete, pulando blocos inteiros e olhando a sobra, e explicar por que sobra zero cai no último lugar do bloco.",
       "intent": "explanation",
       "blockKeys": ["video-9-conferir"],
       "workspaceKey": null,
@@ -305,5 +233,6 @@
         "blockIds": ["video-9-conferir"]
       }
     }
-  ]
+  ],
+  "retireBlockKeys": ["video-9-ideia-2", "video-9-ideia-3", "video-9-ideia-4", "video-9-ideia-5"]
 }
