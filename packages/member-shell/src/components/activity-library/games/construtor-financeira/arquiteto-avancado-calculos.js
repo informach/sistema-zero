@@ -24,9 +24,9 @@ export function calculateAdvanced(n, r, x, y, vision = false, opening = undefine
       return data(
         'Na carteira · ' + M(10 * x + 20 * y),
         x + y + (x + y === 1 ? ' nota' : ' notas') + ' · ' + diff(10 * x + 20 * y - amount),
-        'Notas de R$ 10',
+        'Notas de ' + M(10),
         10 * x,
-        'Notas de R$ 20',
+        'Notas de ' + M(20),
         20 * y,
         M,
         [['Valor a manter', M(amount)]],
@@ -215,7 +215,7 @@ export function calculateAdvanced(n, r, x, y, vision = false, opening = undefine
     case 26: {
       return data(
         'A na data de B · ' + M(100 * (1 + x / 100) ** y),
-        'B na mesma data · R$ 100',
+        'B na mesma data · ' + M(100),
         'A equivalente',
         100 * (1 + x / 100) ** y,
         'B',
@@ -269,12 +269,12 @@ export function calculateAdvanced(n, r, x, y, vision = false, opening = undefine
         M,
         [
           ['Renda', M(max + cost)],
-          ['Fixos', 'R$ 600'],
+          ['Fixos', M(600)],
           ['4 semanas', M(two(400, 480))],
-          ['Provisão anual ÷ 12', 'R$ 100'],
+          ['Provisão anual ÷ 12', M(100)],
           ['Imprevisto', M(two(0, 50))],
           ['Disponível', M(max)],
-          ['Já poupado', 'R$ 200'],
+          ['Já poupado', M(200)],
         ],
       )
     }
@@ -313,7 +313,7 @@ export function calculateAdvanced(n, r, x, y, vision = false, opening = undefine
         [
           ['Bruto no fim', M(gross)],
           ['Imposto didático', M(0.15 * (gross - capital))],
-          ['Tarifa', 'R$ 5'],
+          ['Tarifa', M(5)],
           ['Líquido previsto', M(net)],
           ['Meta', M(need)],
         ],
@@ -348,7 +348,7 @@ export function calculateAdvanced(n, r, x, y, vision = false, opening = undefine
 const stepsOf = (count, step = 1) => Array.from({ length: count }, (_, i) => i * step)
 export const experiments = {
   1: [
-    'Notas de R$ 10',
+    'Notas de ' + M(10),
     [2, 3, 4, 5, 6, 7],
     3,
     num,

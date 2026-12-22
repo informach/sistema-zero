@@ -1,4 +1,5 @@
 import { M, mil, num, pct } from './arquiteto-intermediario-calculos'
+import { EXPERIMENTOS_VI, GRAFICOS_VI, OUTROS_TESTES_VI } from './visionario-intermediario-casos'
 import defaultPractice from './visionario-pratica.json'
 export const stylesVI = `.endActions{display:grid;grid-template-columns:1fr 1fr;gap:9px}#play .endActions button{font-size:15px;padding:7px;min-height:45px;width:100%;margin:0}#work .goods .goodsRemove{padding:0;background:none;border:0;box-shadow:none;min-width:0;min-height:0}#work .goods .goodsRemove:hover{transform:translateY(-3px)}
 #library.vision .viWarn{background:#fff0d6!important;color:#8a3300!important}
@@ -192,7 +193,12 @@ const changedTests = {
   ],
 }
 
-export function experimentVI(n, experiments, other) {
+// `visionario`: só o Visionário (não o Realizador) usa os testes dos casos próprios (revisão de 22/12/2026).
+export function experimentVI(n, experiments, other, visionario = false) {
+  if (visionario) {
+    const proprio = (other && OUTROS_TESTES_VI[n]) || EXPERIMENTOS_VI[n]
+    if (proprio) return proprio
+  }
   if (other) return changedTests[n] || experiments[n]
   return (
     {
@@ -265,10 +271,14 @@ export function experimentVI(n, experiments, other) {
     }[n] || experiments[n]
   )
 }
-export function chartVi(n, v, other, cash = 270) {
+export function chartVi(n, v, other, cash = 270, visionario = false) {
   const money = M
   let rows, tip
   if (other && [1, 19].includes(n)) return ''
+  if (visionario && GRAFICOS_VI[n]) {
+    const g = GRAFICOS_VI[n](v)
+    return barrasVi(g.rows, g.tip, g.fmt ?? money)
+  }
   switch (n) {
     case 1:
       rows = [
@@ -424,17 +434,20 @@ export function chartVi(n, v, other, cash = 270) {
     default:
       return ''
   }
-  const top = Math.max(1, ...rows.map((row) => row[1])),
-    fmt =
-      n === 33 || n === 45
-        ? num
-        : n === 46
-          ? (x) => 'Mês ' + x
-          : n === 47
-            ? (x) => num(x) + ' g'
-            : n === 42
-              ? mil
-              : money
+  const fmt =
+    n === 33 || n === 45
+      ? num
+      : n === 46
+        ? (x) => 'Mês ' + x
+        : n === 47
+          ? (x) => num(x) + ' g'
+          : n === 42
+            ? mil
+            : money
+  return barrasVi(rows, tip, fmt)
+}
+function barrasVi(rows, tip, fmt) {
+  const top = Math.max(1, ...rows.map((row) => row[1]))
   return (
     rows
       .map(

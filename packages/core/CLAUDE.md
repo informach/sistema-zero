@@ -1,5 +1,18 @@
 # CLAUDE.md — @sistemazero/core
 
+## O dinheiro dos laboratórios do Visionário (22/12/2026)
+
+`activity-games/visionario-laboratorios.ts`: `ESCALA_DOS_LABORATORIOS` (nível → jogo → k), `SEM_ESCALA`
+(os jogos que mantêm os números do Arquiteto, com o motivo: FGC, só percentuais, meses ou peças),
+`escalaDoLaboratorio`, `nivelDoVisionario` e `reaisNaEscala(texto, k)` (cada "R$ 1.234,50" vezes k). Os
+laboratórios do Visionário usam as calculadoras do Arquiteto (member-shell) com os MESMOS valores nos
+controles (gabarito e avaliação iguais) e o dinheiro da tela, do Ouvir e do retorno k vezes maior.
+`orientarArquiteto` (`arquiteto-retorno.ts`) passa o texto do laboratório do `fin_visionario` pela escala;
+o Arquiteto e o Realizador não mudam. O conteúdo é do registro
+`docs/aulas-interativas/visionario/educacao-financeira/producao-flat2d/jogos_laboratorios_20261222.ts`
+(parte do retrato `laboratorios_base_20261222.json`; NÃO edite os laboratórios dos `visionario*-cenas.json`
+à mão). Teste: o bloco dos laboratórios de `tests/activity-games-exemplos-visionario.test.ts`.
+
 ## Os jogos de Matemática do Visionário com caso próprio (22/12/2026)
 
 `activity-games/aulas-visionario.ts` tem DOIS catálogos, no molde do Arquiteto. `AULAS_VISIONARIO_BASE`

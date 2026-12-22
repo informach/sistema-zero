@@ -1,8 +1,12 @@
-export const M = (x) =>
-  (Math.abs(x) < 0.005 ? 0 : x)
+import { escalaDoDinheiro } from './escala-do-dinheiro'
+
+export const M = (valor) => {
+  const x = valor * escalaDoDinheiro()
+  return (Math.abs(x) < 0.005 ? 0 : x)
     .toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
     .replace(/,00$/, '')
     .replace(/\u00a0/g, ' ')
+}
 export const num = (x) =>
   (Math.abs(x) < 0.005 ? 0 : x).toLocaleString('pt-BR', { maximumFractionDigits: 2 })
 export const pct = (x) => num(x) + '%'
@@ -26,7 +30,7 @@ function calculate(n, r, x, y) {
       const v = 15 * x + 30 * y
       return data(
         v > cap ? 'Acima do limite · ' + M(v - cap) : 'Livre para gastar · ' + M(cap - v),
-        'Saldo do caixa · ' + M(limit - v) + (r ? '  •  Reserva · R$ 20' : ''),
+        'Saldo do caixa · ' + M(limit - v) + (r ? '  •  Reserva · ' + M(20) : ''),
         'Cartazes',
         x * 15,
         'Kits',
@@ -76,7 +80,7 @@ function calculate(n, r, x, y) {
           ? r
             ? 'Peso útil por pacote · A 675 g  /  B 800 g'
             : 'Cada pedido deve atingir 1.500 g sozinho.'
-          : 'Por caneta · A R$ 3  /  B R$ 2,50',
+          : 'Por caneta · A ' + M(3) + '  /  B ' + M(2.5),
         'Oferta A',
         x * a,
         'Oferta B',

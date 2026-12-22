@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: O que fica combinado na renda fixa?\n\nReconhecer regras prefixadas, pós-fixadas e híbridas sem concluir risco zero.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a09-p01"
+      "plannedVideo": "Título: O que fica combinado na renda fixa?\n\nReconhecer as regras prefixada, pós-fixada e híbrida pelo que se conhece no início, combinar inflação e taxa real multiplicando fatores e lembrar que renda fixa não quer dizer risco zero.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a09-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: CDI, IPCA e comparações de rendimento\n\nInterpretar indicadores e percentuais de uma referência; distinguir aproximação de cálculo exato.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a09-p02"
+      "plannedVideo": "Título: Por cento de uma taxa\n\nCalcular uma porcentagem do CDI como porcentagem de uma taxa, comparar com uma taxa prefixada na mesma unidade e no mesmo período e reconhecer os limites da estimativa proporcional.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a09-p02"
     },
     {
       "key": "faca-voce",
@@ -26,14 +26,14 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Três contratos para um ano até o vencimento. A paga 11% prefixados, B segue 100% do CDI e C combina a inflação de 6% do cenário com taxa real de 5%. Ignore custos.",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Três contratos para um ano até o vencimento. A paga 11% combinados na contratação, B segue 100% do CDI e C combina a inflação de 6% do cenário com taxa real de 5%. Ignore custos.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Associe cada contrato à sua regra.",
                 "hints": [
-                  "No híbrido, o fator de inflação multiplica o fator da taxa real.",
-                  "Multiplique 1,04 por 1,05. Retire 1 antes de converter em percentual.",
+                  "Para cada contrato, pergunte: o número final já é conhecido hoje, depende de uma referência ou mistura as duas coisas?",
+                  "Com a inflação nova, refaça o fator de C. Os dois pedaços se somam ou se multiplicam?",
                   "Isole a variável que foi alterada entre as simulações."
                 ],
                 "config": {
@@ -41,7 +41,7 @@
                   "cena": 17,
                   "depois": "Por que a ordem entre A e C se inverte?",
                   "titulo": "Taxa híbrida",
-                  "consulta": "Três contratos para um ano até o vencimento. A paga 11% prefixados, B segue 100% do CDI e C combina a inflação de 6% do cenário com taxa real de 5%. Ignore custos.",
+                  "consulta": "Três contratos para um ano até o vencimento. A paga 11% combinados na contratação, B segue 100% do CDI e C combina a inflação de 6% do cenário com taxa real de 5%. Ignore custos.",
                   "painel": {
                     "tipo": "ligar",
                     "itens": ["C · IPCA e taxa real", "A · 11%", "B · CDI"],
@@ -53,7 +53,7 @@
                     "A taxa real de C foi reduzida."
                   ],
                   "leituras": [
-                    "Três contratos para um ano até o vencimento. A paga 11% prefixados, B segue 100% do CDI e C combina a inflação de 6% do cenário com taxa real de 5%. Ignore custos. Destinos. Prefixado, Pós-fixado, Híbrido. Peças. C · IPCA e taxa real, A · 11%, B · CDI.",
+                    "Três contratos para um ano até o vencimento. A paga 11% combinados na contratação, B segue 100% do CDI e C combina a inflação de 6% do cenário com taxa real de 5%. Ignore custos. Destinos. Prefixado, Pós-fixado, Híbrido. Peças. C · IPCA e taxa real, A · 11%, B · CDI.",
                     "Opção 1. A recebe a taxa DI. Opção 2. O componente de inflação de C mudou. A manteve a taxa fixa. Opção 3. A taxa real de C foi reduzida."
                   ],
                   "previsao": {
@@ -73,8 +73,8 @@
                   "fim": 1,
                   "previsao": 1,
                   "revisao": 920,
-                  "variacao": "Confira a conta. Multiplique 1,04 por 1,05. Retire 1 antes de converter em percentual.",
-                  "ajuste": "Confira o quadro. No híbrido, o fator de inflação multiplica o fator da taxa real.",
+                  "variacao": "Confira a conta. Com a inflação nova, refaça o fator de C. Os dois pedaços se somam ou se multiplicam?",
+                  "ajuste": "Confira o quadro. Para cada contrato, pergunte: o número final já é conhecido hoje, depende de uma referência ou mistura as duas coisas?",
                   "tente": "Isole a variável que foi alterada entre as simulações.",
                   "explanation": "Com inflação de 6%, C rende 11,30% no modelo. Com 4%, rende 9,20%. A mantém 11%. A regra é conhecida, mas o índice futuro e o risco do emissor precisam ser considerados."
                 }
@@ -89,8 +89,8 @@
                 "kind": "faisca_game",
                 "prompt": "Compare as regras para o mesmo período.",
                 "hints": [
-                  "Multiplique a taxa de referência por 1,20.",
-                  "Divida os 12% por 1,20. Não aplique o multiplicador ao capital.",
+                  "O percentual de X vale sobre qual taxa? Compare as duas na mesma unidade.",
+                  "No empate, X rende o mesmo que Y. Que CDI, com o percentual de X, chega lá?",
                   "Identifique as hipóteses que o exercício pediu para ignorar."
                 ],
                 "config": {
@@ -130,8 +130,8 @@
                   "fim": 2,
                   "previsao": 1,
                   "revisao": 1000,
-                  "variacao": "Confira a conta. Divida os 12% por 1,20. Não aplique o multiplicador ao capital.",
-                  "ajuste": "Confira o quadro. Multiplique a taxa de referência por 1,20.",
+                  "variacao": "Confira a conta. No empate, X rende o mesmo que Y. Que CDI, com o percentual de X, chega lá?",
+                  "ajuste": "Confira o quadro. O percentual de X vale sobre qual taxa? Compare as duas na mesma unidade.",
                   "tente": "Identifique as hipóteses que o exercício pediu para ignorar.",
                   "explanation": "Com CDI a 9%, X rende 10,8% e Y rende 12%. No empate, 1,20 vezes 10% dá 12%. Acima de 10%, X ultrapassa Y. Em um contrato real, o método de acumulação e o resultado líquido podem alterar a comparação."
                 }
@@ -146,7 +146,7 @@
     {
       "key": "parte-1",
       "title": "O que fica combinado na renda fixa?",
-      "objective": "Reconhecer regras prefixadas, pós-fixadas e híbridas sem concluir risco zero.",
+      "objective": "Reconhecer as regras prefixada, pós-fixada e híbrida pelo que se conhece no início, combinar inflação e taxa real multiplicando fatores e lembrar que renda fixa não quer dizer risco zero.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -159,8 +159,8 @@
     },
     {
       "key": "parte-2",
-      "title": "CDI, IPCA e comparações de rendimento",
-      "objective": "Interpretar indicadores e percentuais de uma referência; distinguir aproximação de cálculo exato.",
+      "title": "Por cento de uma taxa",
+      "objective": "Calcular uma porcentagem do CDI como porcentagem de uma taxa, comparar com uma taxa prefixada na mesma unidade e no mesmo período e reconhecer os limites da estimativa proporcional.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

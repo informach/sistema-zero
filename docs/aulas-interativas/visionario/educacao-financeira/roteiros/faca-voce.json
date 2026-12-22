@@ -35,19 +35,19 @@
         },
         "prompt": "Registre uma proposta sem o letreiro.",
         "hints": [
-          "Some o som a uma só cobertura e confira se restam pelo menos R$ 150.",
-          "Aplique o fator 1,08 só ao som.",
+          "Monte o som com uma cobertura de cada vez. A reserva continua inteira?",
+          "O aumento vale para qual item? Recalcule só ele e veja quanto sobra para a cobertura.",
           "Compare o teto calculado com cada preço, sem somar as duas coberturas."
         ],
         "rever": "Marque para incluir e desmarque para retirar. O coletivo tem R$ 900 e reserva R$ 150. Precisa de som por R$ 460 e uma cobertura. Tenda custa R$ 280 e lona, R$ 215. O letreiro é opcional e ficará de fora.",
         "inicio": [[0, 1], [0, 2]],
-        "ajuste": "Confira o quadro. Some o som a uma só cobertura e confira se restam pelo menos R$ 150.",
+        "ajuste": "Confira o quadro. Monte o som com uma cobertura de cada vez. A reserva continua inteira?",
         "depois": "Qual plano respeita o novo teto?",
         "fim": 2,
         "previsao": 1,
         "revisao": 25320,
         "tente": "Compare o teto calculado com cada preço, sem somar as duas coberturas.",
-        "variacao": "Confira a conta. Aplique o fator 1,08 só ao som.",
+        "variacao": "Confira a conta. O aumento vale para qual item? Recalcule só ele e veja quanto sobra para a cobertura.",
         "explanation": "Com o som original, sobram R$ 160 com a tenda ou R$ 225 com a lona. O novo som custa R$ 496,80. Dos R$ 750 disponíveis para gastos, sobram R$ 253,20 para cobertura. A tenda excede esse teto em R$ 26,80."
       },
       {
@@ -82,19 +82,19 @@
         },
         "prompt": "Selecione somente os movimentos já liquidados.",
         "hints": [
-          "Saldo disponível não inclui o limite nem antecipa a saída de amanhã.",
-          "Parta dos R$ 487 conferidos e retire as duas saídas.",
+          "Pergunte de cada linha: o dinheiro já se mexeu hoje? Ele é mesmo da conta?",
+          "Parta do saldo de hoje. O que sai amanhã, além do Pix marcado?",
           "Distinga o prestador do serviço, o instrumento e a origem do dinheiro."
         ],
         "rever": "Marque para incluir e desmarque para retirar. Saldo inicial de R$ 360. Hoje entraram R$ 275 por Pix e saiu um débito de R$ 148. Há R$ 300 de limite e um Pix de R$ 80 agendado para amanhã.",
         "inicio": [[1, 3]],
-        "ajuste": "Confira o quadro. Saldo disponível não inclui o limite nem antecipa a saída de amanhã.",
+        "ajuste": "Confira o quadro. Pergunte de cada linha: o dinheiro já se mexeu hoje? Ele é mesmo da conta?",
         "depois": "Qual informação explica a diferença entre saldo e limite?",
         "fim": 0,
         "previsao": 0,
         "revisao": 40450,
         "tente": "Distinga o prestador do serviço, o instrumento e a origem do dinheiro.",
-        "variacao": "Confira a conta. Parta dos R$ 487 conferidos e retire as duas saídas.",
+        "variacao": "Confira a conta. Parta do saldo de hoje. O que sai amanhã, além do Pix marcado?",
         "explanation": "O Pix recebido aumentou o saldo para R$ 635 antes do débito. O dia fecha em R$ 487. Depois das duas saídas ficam R$ 404,50. O limite pode gerar dívida."
       }
     ]
@@ -134,19 +134,19 @@
         },
         "prompt": "Compare os custos para o mesmo uso.",
         "hints": [
-          "Multiplique o aluguel por sessão pelo número de usos. Divida o preço de compra pelo valor por sessão para obter o empate.",
-          "Localize o empate e avance uma sessão para obter vantagem estrita.",
-          "A urgência do anúncio não aumenta o número de usos confirmados."
+          "Compare as duas opções para o mesmo número de sessões. A partir de quantas sessões a compra deixa de ser mais cara?",
+          "Some a manutenção à compra e compare sessão a sessão. A pergunta pede empate ou vantagem?",
+          "O que o relógio do anúncio muda nos usos confirmados?"
         ],
         "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Um microfone custa R$ 360 ou pode ser alugado por R$ 45 por sessão. Há seis sessões certas. Uma oferta termina hoje. Ignore revenda, manutenção e custo do dinheiro no tempo.",
         "inicio": [[2, 1, 0]],
-        "ajuste": "Confira o quadro. Multiplique o aluguel por sessão pelo número de usos. Divida o preço de compra pelo valor por sessão para obter o empate.",
+        "ajuste": "Confira o quadro. Compare as duas opções para o mesmo número de sessões. A partir de quantas sessões a compra deixa de ser mais cara?",
         "depois": "Qual critério sustenta a decisão com só seis sessões confirmadas?",
         "fim": 1,
         "previsao": 1,
         "revisao": 1000,
-        "tente": "A urgência do anúncio não aumenta o número de usos confirmados.",
-        "variacao": "Confira a conta. Localize o empate e avance uma sessão para obter vantagem estrita.",
+        "tente": "O que o relógio do anúncio muda nos usos confirmados?",
+        "variacao": "Confira a conta. Some a manutenção à compra e compare sessão a sessão. A pergunta pede empate ou vantagem?",
         "explanation": "Seis aluguéis custam R$ 270. Sem manutenção, oito empatam com a compra. Com manutenção, comprar custa R$ 405. Nove aluguéis empatam com esse valor. A compra só fica mais barata no décimo uso, sob as hipóteses dadas."
       },
       {
@@ -181,8 +181,8 @@
         "prompt": "Reconstrua o caixa na ordem das datas.",
         "hints": [
           "O fechamento de uma linha abre a seguinte. Some entradas e retire saídas.",
-          "Até o dia 10 só o saldo inicial estará disponível.",
-          "Procure o primeiro compromisso que vence antes de haver recursos suficientes."
+          "Com a entrada atrasada, o que já entrou até o dia 10?",
+          "Compare o saldo do fim do mês com o saldo de cada data. O que um esconde do outro?"
         ],
         "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Caixa inicial de R$ 120. No dia 5 entram R$ 180. No dia 10 saem R$ 270. No dia 20 entram R$ 260. No dia 25 saem R$ 160.",
         "inicio": [[1, 2, 3, 0]],
@@ -191,8 +191,8 @@
         "fim": 1,
         "previsao": 1,
         "revisao": 15000,
-        "tente": "Procure o primeiro compromisso que vence antes de haver recursos suficientes.",
-        "variacao": "Confira a conta. Até o dia 10 só o saldo inicial estará disponível.",
+        "tente": "Compare o saldo do fim do mês com o saldo de cada data. O que um esconde do outro?",
+        "variacao": "Confira a conta. Com a entrada atrasada, o que já entrou até o dia 10?",
         "explanation": "O menor saldo original é R$ 30 no dia 10. Com o atraso, só há R$ 120 para pagar R$ 270. O mês ainda termina com R$ 130 se todos os pagamentos forem feitos sem custo extra. Seria preciso antecipar R$ 150 ou renegociar o prazo para evitar a falta no dia 10."
       }
     ]
@@ -232,18 +232,18 @@
         },
         "prompt": "Separe as faixas antes de comparar.",
         "hints": [
-          "Só cinquenta folhas recebem o segundo preço em A. A taxa de B entra uma vez.",
+          "Em A, quantas folhas passam de cem? Em B, quantas vezes a taxa do pedido entra?",
           "Calcule primeiro o número de folhas excedentes.",
-          "Inclua os R$ 10 de B e compare com o novo total de A."
+          "Refaça B com a tiragem nova, sem esquecer a taxa do pedido."
         ],
         "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Para 150 impressões, A cobra R$ 0,80 por folha até 100 e R$ 0,50 só nas excedentes. B cobra R$ 0,65 por folha mais R$ 10 por pedido.",
         "inicio": [[2, 0, 3, 1]],
-        "ajuste": "Confira o quadro. Só cinquenta folhas recebem o segundo preço em A. A taxa de B entra uma vez.",
+        "ajuste": "Confira o quadro. Em A, quantas folhas passam de cem? Em B, quantas vezes a taxa do pedido entra?",
         "depois": "Quem vence com 120 folhas?",
         "fim": 2,
         "previsao": 0,
         "revisao": 9000,
-        "tente": "Inclua os R$ 10 de B e compare com o novo total de A.",
+        "tente": "Refaça B com a tiragem nova, sem esquecer a taxa do pedido.",
         "variacao": "Confira a conta. Calcule primeiro o número de folhas excedentes.",
         "explanation": "Com 150 folhas, A custa R$ 105 e B, R$ 107,50. Em 120 folhas, A passa a R$ 90 e B a R$ 88. A regra por faixas muda a vantagem."
       },
@@ -278,19 +278,19 @@
         },
         "prompt": "Complete o plano que chega exatamente à meta.",
         "hints": [
-          "Divida o que falta por seis e teste o acumulado no quarto mês.",
-          "Depois de dois aportes o saldo é R$ 470. Os meses 4, 5 e 6 ainda estão disponíveis.",
-          "Separe a conta matemática da capacidade real de guardar mais."
+          "Quanto falta para a meta? Em quantos depósitos?",
+          "Quanto o grupo já tem depois de dois depósitos? Quantos depósitos ainda restam?",
+          "O novo plano depende de quê para dar certo?"
         ],
         "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Meta de R$ 950 em seis meses. O grupo já tem R$ 230. Os depósitos iguais entram no fim de cada mês. Não há juros nem retiradas.",
         "inicio": [[1, 2, 0]],
-        "ajuste": "Confira o quadro. Divida o que falta por seis e teste o acumulado no quarto mês.",
+        "ajuste": "Confira o quadro. Quanto falta para a meta? Em quantos depósitos?",
         "depois": "Qual hipótese sustenta o novo plano?",
         "fim": 0,
         "previsao": 1,
         "revisao": 16000,
-        "tente": "Separe a conta matemática da capacidade real de guardar mais.",
-        "variacao": "Confira a conta. Depois de dois aportes o saldo é R$ 470. Os meses 4, 5 e 6 ainda estão disponíveis.",
+        "tente": "O novo plano depende de quê para dar certo?",
+        "variacao": "Confira a conta. Quanto o grupo já tem depois de dois depósitos? Quantos depósitos ainda restam?",
         "explanation": "R$ 115 por mês só levariam a R$ 920. Após dois depósitos de R$ 120, o grupo tem R$ 470. Restam R$ 480, distribuídos em três depósitos de R$ 160. Se esse valor não couber, será preciso rever prazo, meta ou outras despesas."
       }
     ]
@@ -330,19 +330,19 @@
         },
         "prompt": "Identifique a base de cada parcela.",
         "hints": [
-          "Retire a reserva antes de usar o fator 0,30.",
-          "Multiplique 0,80 por 0,30 e converta para porcentagem.",
+          "Os 30% valem sobre qual valor?",
+          "Com a reserva nova, que fração do orçamento fica disponível? Aplique a ela a regra da criação.",
           "Compare as bases em reais antes de comparar os percentuais."
         ],
         "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Dos R$ 800 do evento, um quarto vai para a reserva. A criação recebe 30% do que resta após separar essa reserva.",
         "inicio": [[2, 1, 0]],
-        "ajuste": "Confira o quadro. Retire a reserva antes de usar o fator 0,30.",
+        "ajuste": "Confira o quadro. Os 30% valem sobre qual valor?",
         "depois": "Por que a verba da criação aumenta?",
         "fim": 1,
         "previsao": 0,
         "revisao": 2400,
         "tente": "Compare as bases em reais antes de comparar os percentuais.",
-        "variacao": "Confira a conta. Multiplique 0,80 por 0,30 e converta para porcentagem.",
+        "variacao": "Confira a conta. Com a reserva nova, que fração do orçamento fica disponível? Aplique a ela a regra da criação.",
         "explanation": "A verba inicial é R$ 180, ou 22,5% dos R$ 800. A nova verba é R$ 192, ou 24% do total. A regra de 30% sobre a parte disponível permaneceu igual."
       },
       {
@@ -376,18 +376,18 @@
         },
         "prompt": "Aplique as reduções em sequência.",
         "hints": [
-          "Multiplique por 0,80 e depois por 0,90.",
+          "Cada desconto usa qual etiqueta? O que fica depois de cada um?",
           "Compare a economia com os R$ 750 iniciais.",
-          "Identifique a operação que combina os dois fatores de preço."
+          "Troque a ordem num exemplo pequeno e compare os preços finais."
         ],
         "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Um equipamento de R$ 750 recebe descontos consecutivos de 20% e de 10% sobre a etiqueta já reduzida. Não há outros custos.",
         "inicio": [[2, 3, 0]],
-        "ajuste": "Confira o quadro. Multiplique por 0,80 e depois por 0,90.",
+        "ajuste": "Confira o quadro. Cada desconto usa qual etiqueta? O que fica depois de cada um?",
         "depois": "E se a ordem dos dois descontos fosse invertida, sem arredondamento?",
         "fim": 2,
         "previsao": 1,
         "revisao": 2800,
-        "tente": "Identifique a operação que combina os dois fatores de preço.",
+        "tente": "Troque a ordem num exemplo pequeno e compare os preços finais.",
         "variacao": "Confira a conta. Compare a economia com os R$ 750 iniciais.",
         "explanation": "Os fatores 0,80 e 0,90 deixam 72% do preço. A economia é de 28%. Inverter a ordem conserva o produto se não houver restrições ou arredondamentos intermediários."
       }
@@ -428,19 +428,19 @@
         },
         "prompt": "Converta prazo e taxa para a mesma unidade.",
         "hints": [
-          "No regime simples, divida a taxa anual por doze. A base continua em R$ 800.",
-          "O acréscimo mensal é R$ 12. Some onze acréscimos ao capital.",
+          "A taxa e o prazo estão na mesma unidade? Sobre qual valor os juros de cada mês são calculados?",
+          "Cada mês acrescenta o mesmo valor. Quantos meses são agora?",
           "Identifique a condição necessária para preservar um acréscimo constante."
         ],
         "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Um contrato didático cobra juros simples de 18% ao ano sobre R$ 800 por oito meses. Sem outros custos. Use um ano de doze meses.",
         "inicio": [[2, 1, 0]],
-        "ajuste": "Confira o quadro. No regime simples, divida a taxa anual por doze. A base continua em R$ 800.",
+        "ajuste": "Confira o quadro. A taxa e o prazo estão na mesma unidade? Sobre qual valor os juros de cada mês são calculados?",
         "depois": "Quando essa projeção deixa de valer?",
         "fim": 1,
         "previsao": 1,
         "revisao": 93200,
         "tente": "Identifique a condição necessária para preservar um acréscimo constante.",
-        "variacao": "Confira a conta. O acréscimo mensal é R$ 12. Some onze acréscimos ao capital.",
+        "variacao": "Confira a conta. Cada mês acrescenta o mesmo valor. Quantos meses são agora?",
         "explanation": "R$ 800 a 1,5% simples por mês geram R$ 96 em oito meses e R$ 132 em onze. Com capitalização, a base seria atualizada a cada mês."
       },
       {
@@ -474,19 +474,19 @@
         },
         "prompt": "Preencha a planilha até o segundo período.",
         "hints": [
-          "A soma R$ 30 a cada linha. B multiplica o saldo anterior por 1,05.",
-          "Use R$ 661,50 como base. Se a terceira casa for 5, aumente um centavo.",
-          "Uma fórmula de saldo precisa incluir o saldo anterior e seu rendimento."
+          "Em cada coluna, sobre qual valor os 5% são calculados?",
+          "Parta do último saldo de B. Arredonde para centavos só no fim.",
+          "Teste cada fórmula na segunda linha de B. Qual reproduz o valor da planilha?"
         ],
         "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Duas simulações começam em R$ 600 a 5% por período. A usa juros simples e B, compostos. Não há aportes nem custos.",
         "inicio": [[1, 0, 2]],
-        "ajuste": "Confira o quadro. A soma R$ 30 a cada linha. B multiplica o saldo anterior por 1,05.",
+        "ajuste": "Confira o quadro. Em cada coluna, sobre qual valor os 5% são calculados?",
         "depois": "Que fórmula pode ser copiada em todas as linhas de B?",
         "fim": 0,
         "previsao": 1,
         "revisao": 69458,
-        "tente": "Uma fórmula de saldo precisa incluir o saldo anterior e seu rendimento.",
-        "variacao": "Confira a conta. Use R$ 661,50 como base. Se a terceira casa for 5, aumente um centavo.",
+        "tente": "Teste cada fórmula na segunda linha de B. Qual reproduz o valor da planilha?",
+        "variacao": "Confira a conta. Parta do último saldo de B. Arredonde para centavos só no fim.",
         "explanation": "R$ 661,50 vezes 1,05 dão 694,575 reais. Arredondando para centavos, o saldo é R$ 694,58. O crescimento simples chegaria a R$ 690. A diferença vem dos juros incorporados."
       }
     ]
@@ -527,7 +527,7 @@
         "prompt": "Identifique todas as saídas de dinheiro.",
         "hints": [
           "A entrada e a tarifa ocorrem uma vez cada.",
-          "Calcule 2% de R$ 640 antes de retirar os juros da prestação.",
+          "Primeiro, os juros do mês sobre o valor financiado. O que sobra da parcela?",
           "Compare o dinheiro disponibilizado no início com a sequência dos desembolsos."
         ],
         "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Preço à vista de R$ 800. Outra opção exige entrada de R$ 160, quatro parcelas de R$ 170 e tarifa inicial de R$ 20. A primeira parcela vence em um mês.",
@@ -538,7 +538,7 @@
         "previsao": 0,
         "revisao": 15720,
         "tente": "Compare o dinheiro disponibilizado no início com a sequência dos desembolsos.",
-        "variacao": "Confira a conta. Calcule 2% de R$ 640 antes de retirar os juros da prestação.",
+        "variacao": "Confira a conta. Primeiro, os juros do mês sobre o valor financiado. O que sobra da parcela?",
         "explanation": "As saídas nominais totalizam R$ 860. Na primeira parcela, R$ 12,80 são juros e R$ 157,20 amortizam a dívida. O custo efetivo considera o fluxo completo, com seus encargos."
       },
       {
@@ -572,19 +572,19 @@
         },
         "prompt": "Calcule cada componente pelo peso inicial.",
         "hints": [
-          "As bases são R$ 300 e R$ 200. Aplique 1,10 e 0,95.",
-          "Use metade de 10% e metade de menos 5%.",
-          "Compare os pesos antes de comparar taxas e não generalize uma cesta local."
+          "Quanto da cesta é alimentação e quanto é transporte, em reais? Aplique cada variação só à sua parte.",
+          "Com pesos iguais, quanto cada grupo vale na cesta? Refaça a conta.",
+          "O que mudou entre os dois cenários: as variações ou os pesos?"
         ],
         "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Uma cesta fixa de R$ 500 tem 60% em alimentação e 40% em transporte. Alimentação sobe 10% e transporte cai 5%. Mantenha quantidades.",
         "inicio": [[2, 1, 0]],
-        "ajuste": "Confira o quadro. As bases são R$ 300 e R$ 200. Aplique 1,10 e 0,95.",
+        "ajuste": "Confira o quadro. Quanto da cesta é alimentação e quanto é transporte, em reais? Aplique cada variação só à sua parte.",
         "depois": "O que explica a diferença em relação ao primeiro cenário?",
         "fim": 0,
         "previsao": 1,
         "revisao": 250,
-        "tente": "Compare os pesos antes de comparar taxas e não generalize uma cesta local.",
-        "variacao": "Confira a conta. Use metade de 10% e metade de menos 5%.",
+        "tente": "O que mudou entre os dois cenários: as variações ou os pesos?",
+        "variacao": "Confira a conta. Com pesos iguais, quanto cada grupo vale na cesta? Refaça a conta.",
         "explanation": "A primeira cesta subiu 4%. Com pesos iguais subiria 2,5%. Um índice depende da cesta e dos pesos. Estes exemplos não medem a inflação nacional."
       }
     ]
@@ -628,19 +628,19 @@
         },
         "prompt": "Separe as três medidas.",
         "hints": [
-          "Na primeira linha subtraia as taxas. Nas outras, identifique a função da referência.",
-          "A base da volta é 12. Use a diferença de dois pontos percentuais.",
+          "Qual número mede uma distância entre taxas? E o que medem os outros?",
+          "Na volta, a variação é comparada com qual taxa?",
           "Observe o denominador usado em cada direção."
         ],
         "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Boletim fictício. A meta Selic sobe de 10% para 12% ao ano. No ano, a taxa DI vinculada ao CDI acumula 11% e o IPCA, 5%.",
         "inicio": [[2, 1, 0]],
-        "ajuste": "Confira o quadro. Na primeira linha subtraia as taxas. Nas outras, identifique a função da referência.",
+        "ajuste": "Confira o quadro. Qual número mede uma distância entre taxas? E o que medem os outros?",
         "depois": "Por que os movimentos de ida e volta diferem em termos relativos?",
         "fim": 1,
         "previsao": 0,
         "revisao": 1667,
         "tente": "Observe o denominador usado em cada direção.",
-        "variacao": "Confira a conta. A base da volta é 12. Use a diferença de dois pontos percentuais.",
+        "variacao": "Confira a conta. Na volta, a variação é comparada com qual taxa?",
         "explanation": "A ida representa 2 sobre 10, ou 20%. A volta representa 2 sobre 12, cerca de 16,67%. O Copom define a meta. Um contrato não precisa mudar na mesma proporção."
       },
       {
@@ -674,18 +674,18 @@
         },
         "prompt": "Deflacione a variação nominal.",
         "hints": [
-          "Divida por 1,20 para voltar ao valor nominal anterior. Compare os dois fatores.",
+          "Quanto valia o PIB antes de crescer 20%? Que parte do crescimento veio só dos preços?",
           "Use 600000000 e 32000 na mesma conta, sem abreviar milhões ou milhares.",
-          "Pergunte se o cálculo informa quem recebeu os valores."
+          "O que uma média diz e o que ela não diz?"
         ],
         "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Uma região produziu R$ 600 milhões em bens e serviços finais e tem 30 mil habitantes. O PIB nominal cresceu 20%, e o índice de preços da produção também cresceu 20%.",
         "inicio": [[2, 0, 1]],
-        "ajuste": "Confira o quadro. Divida por 1,20 para voltar ao valor nominal anterior. Compare os dois fatores.",
+        "ajuste": "Confira o quadro. Quanto valia o PIB antes de crescer 20%? Que parte do crescimento veio só dos preços?",
         "depois": "Podemos dizer que cada habitante recebeu essa quantia?",
         "fim": 0,
         "previsao": 2,
         "revisao": 1875000,
-        "tente": "Pergunte se o cálculo informa quem recebeu os valores.",
+        "tente": "O que uma média diz e o que ela não diz?",
         "variacao": "Confira a conta. Use 600000000 e 32000 na mesma conta, sem abreviar milhões ou milhares.",
         "explanation": "Com 30 mil pessoas, a média é R$ 20 mil. Com 32 mil, cai para R$ 18.750. PIB por pessoa é uma média da produção, sem indicar a renda de cada habitante."
       }
@@ -727,19 +727,19 @@
         },
         "prompt": "Registre os fluxos efetivos do período.",
         "hints": [
-          "O aporte e o saque mudam o saldo, mas ocorreram depois do rendimento.",
-          "Retire R$ 14 dos R$ 42 e use a base antes dos fluxos finais.",
-          "Separe a movimentação externa do resultado da aplicação."
+          "Confira de cada linha: o dinheiro já entrou ou saiu? Quem o movimentou, a aplicação ou a pessoa?",
+          "Só o custo mudou. Quanto a aplicação ganhou agora, e sobre qual saldo?",
+          "O aporte veio da aplicação ou da própria pessoa?"
         ],
         "rever": "Marque para incluir e desmarque para retirar. Saldo inicial de R$ 700. No fechamento entram R$ 42 de rendimento e saem R$ 7 de custos. Só depois entram R$ 130 de aporte e saem R$ 65 de saque.",
         "inicio": [[0, 1, 2, 3]],
-        "ajuste": "Confira o quadro. O aporte e o saque mudam o saldo, mas ocorreram depois do rendimento.",
+        "ajuste": "Confira o quadro. Confira de cada linha: o dinheiro já entrou ou saiu? Quem o movimentou, a aplicação ou a pessoa?",
         "depois": "Por que não dividir o aumento do saldo pelo capital inicial para medir o retorno?",
         "fim": 2,
         "previsao": 1,
         "revisao": 400,
-        "tente": "Separe a movimentação externa do resultado da aplicação.",
-        "variacao": "Confira a conta. Retire R$ 14 dos R$ 42 e use a base antes dos fluxos finais.",
+        "tente": "O aporte veio da aplicação ou da própria pessoa?",
+        "variacao": "Confira a conta. Só o custo mudou. Quanto a aplicação ganhou agora, e sobre qual saldo?",
         "explanation": "O saldo passa de R$ 700 a R$ 800. A alta de R$ 100 inclui R$ 65 de aporte líquido e R$ 35 de rendimento líquido. Com custos de R$ 14, o retorno líquido é R$ 28 sobre R$ 700, ou 4%. A data dos fluxos importa para escolher a base."
       },
       {
@@ -774,8 +774,8 @@
         "prompt": "Ligue o evento ao risco correspondente.",
         "hints": [
           "Separe o preço negociado, a capacidade de pagamento e a data de acesso.",
-          "O valor pode cair R$ 30. A base é o preço de R$ 750.",
-          "Uma margem admissível não é uma previsão do mercado."
+          "Quanto o valor de C pode cair e ainda cobrir a conta? Compare com o preço de hoje.",
+          "Releia a hipótese da mudança: o que ela supôs sobre a venda?"
         ],
         "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. É preciso pagar R$ 720 no dia 12. A libera R$ 735 no dia 11. B libera R$ 770 no dia 15. C vale R$ 750 hoje, mas só pode ser vendida a preço de mercado. Ignore taxas.",
         "inicio": [[1, 2, 0]],
@@ -784,8 +784,8 @@
         "fim": 0,
         "previsao": 2,
         "revisao": 400,
-        "tente": "Uma margem admissível não é uma previsão do mercado.",
-        "variacao": "Confira a conta. O valor pode cair R$ 30. A base é o preço de R$ 750.",
+        "tente": "Releia a hipótese da mudança: o que ela supôs sobre a venda?",
+        "variacao": "Confira a conta. Quanto o valor de C pode cair e ainda cobrir a conta? Compare com o preço de hoje.",
         "explanation": "A libera a tempo e B só depois do vencimento. Em C, uma queda de 4% deixa exatamente R$ 720. Uma queda maior já cria falta. As datas são parte do problema e a venda a tempo foi uma hipótese."
       }
     ]
@@ -798,7 +798,7 @@
         "cena": 17,
         "config": {
           "titulo": "Taxa híbrida",
-          "consulta": "Três contratos para um ano até o vencimento. A paga 11% prefixados, B segue 100% do CDI e C combina a inflação de 6% do cenário com taxa real de 5%. Ignore custos.",
+          "consulta": "Três contratos para um ano até o vencimento. A paga 11% combinados na contratação, B segue 100% do CDI e C combina a inflação de 6% do cenário com taxa real de 5%. Ignore custos.",
           "painel": {
             "tipo": "ligar",
             "itens": ["C · IPCA e taxa real", "A · 11%", "B · CDI"],
@@ -810,7 +810,7 @@
             "A taxa real de C foi reduzida."
           ],
           "leituras": [
-            "Três contratos para um ano até o vencimento. A paga 11% prefixados, B segue 100% do CDI e C combina a inflação de 6% do cenário com taxa real de 5%. Ignore custos. Destinos. Prefixado, Pós-fixado, Híbrido. Peças. C · IPCA e taxa real, A · 11%, B · CDI.",
+            "Três contratos para um ano até o vencimento. A paga 11% combinados na contratação, B segue 100% do CDI e C combina a inflação de 6% do cenário com taxa real de 5%. Ignore custos. Destinos. Prefixado, Pós-fixado, Híbrido. Peças. C · IPCA e taxa real, A · 11%, B · CDI.",
             "Opção 1. A recebe a taxa DI. Opção 2. O componente de inflação de C mudou. A manteve a taxa fixa. Opção 3. A taxa real de C foi reduzida."
           ],
           "previsao": {
@@ -825,19 +825,19 @@
         },
         "prompt": "Associe cada contrato à sua regra.",
         "hints": [
-          "No híbrido, o fator de inflação multiplica o fator da taxa real.",
-          "Multiplique 1,04 por 1,05. Retire 1 antes de converter em percentual.",
+          "Para cada contrato, pergunte: o número final já é conhecido hoje, depende de uma referência ou mistura as duas coisas?",
+          "Com a inflação nova, refaça o fator de C. Os dois pedaços se somam ou se multiplicam?",
           "Isole a variável que foi alterada entre as simulações."
         ],
-        "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Três contratos para um ano até o vencimento. A paga 11% prefixados, B segue 100% do CDI e C combina a inflação de 6% do cenário com taxa real de 5%. Ignore custos.",
+        "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Três contratos para um ano até o vencimento. A paga 11% combinados na contratação, B segue 100% do CDI e C combina a inflação de 6% do cenário com taxa real de 5%. Ignore custos.",
         "inicio": [[1, 2, 0]],
-        "ajuste": "Confira o quadro. No híbrido, o fator de inflação multiplica o fator da taxa real.",
+        "ajuste": "Confira o quadro. Para cada contrato, pergunte: o número final já é conhecido hoje, depende de uma referência ou mistura as duas coisas?",
         "depois": "Por que a ordem entre A e C se inverte?",
         "fim": 1,
         "previsao": 1,
         "revisao": 920,
         "tente": "Isole a variável que foi alterada entre as simulações.",
-        "variacao": "Confira a conta. Multiplique 1,04 por 1,05. Retire 1 antes de converter em percentual.",
+        "variacao": "Confira a conta. Com a inflação nova, refaça o fator de C. Os dois pedaços se somam ou se multiplicam?",
         "explanation": "Com inflação de 6%, C rende 11,30% no modelo. Com 4%, rende 9,20%. A mantém 11%. A regra é conhecida, mas o índice futuro e o risco do emissor precisam ser considerados."
       },
       {
@@ -871,19 +871,19 @@
         },
         "prompt": "Compare as regras para o mesmo período.",
         "hints": [
-          "Multiplique a taxa de referência por 1,20.",
-          "Divida os 12% por 1,20. Não aplique o multiplicador ao capital.",
+          "O percentual de X vale sobre qual taxa? Compare as duas na mesma unidade.",
+          "No empate, X rende o mesmo que Y. Que CDI, com o percentual de X, chega lá?",
           "Identifique as hipóteses que o exercício pediu para ignorar."
         ],
         "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Use um modelo proporcional de período único. X oferece 120% do CDI e Y, taxa fixa de 12%. No cenário inicial, o CDI acumulado é 9%. Sem custos ou tributos.",
         "inicio": [[2, 0, 1]],
-        "ajuste": "Confira o quadro. Multiplique a taxa de referência por 1,20.",
+        "ajuste": "Confira o quadro. O percentual de X vale sobre qual taxa? Compare as duas na mesma unidade.",
         "depois": "Que limite impede usar o empate como promessa?",
         "fim": 2,
         "previsao": 1,
         "revisao": 1000,
         "tente": "Identifique as hipóteses que o exercício pediu para ignorar.",
-        "variacao": "Confira a conta. Divida os 12% por 1,20. Não aplique o multiplicador ao capital.",
+        "variacao": "Confira a conta. No empate, X rende o mesmo que Y. Que CDI, com o percentual de X, chega lá?",
         "explanation": "Com CDI a 9%, X rende 10,8% e Y rende 12%. No empate, 1,20 vezes 10% dá 12%. Acima de 10%, X ultrapassa Y. Em um contrato real, o método de acumulação e o resultado líquido podem alterar a comparação."
       }
     ]
@@ -927,19 +927,19 @@
         },
         "prompt": "Separe os dois ciclos.",
         "hints": [
-          "Só o primeiro depósito completou um mês até a data da consulta.",
-          "Some 0,5% de R$ 600 e 0,5% de R$ 400.",
+          "Cada depósito tem o seu aniversário. Qual é a data de cada um?",
+          "Quanto cada depósito rende no seu ciclo? Some os dois.",
           "Compare as duas datas de aniversário com a data da consulta."
         ],
         "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Pessoa física. Depósitos de R$ 600 em 5 de maio e R$ 400 em 15 de maio. Use 0,5% ao mês e TR zero. Não há saque até 10 de junho. Cada depósito tem seu aniversário.",
         "inicio": [[2, 0, 1]],
-        "ajuste": "Confira o quadro. Só o primeiro depósito completou um mês até a data da consulta.",
+        "ajuste": "Confira o quadro. Cada depósito tem o seu aniversário. Qual é a data de cada um?",
         "depois": "Por que o extrato de 10 de junho ainda não mostrava a soma inteira?",
         "fim": 1,
         "previsao": 0,
         "revisao": 500,
         "tente": "Compare as duas datas de aniversário com a data da consulta.",
-        "variacao": "Confira a conta. Some 0,5% de R$ 600 e 0,5% de R$ 400.",
+        "variacao": "Confira a conta. Quanto cada depósito rende no seu ciclo? Some os dois.",
         "explanation": "O primeiro ciclo gera R$ 3 e o segundo, R$ 2. Até 10 de junho só houve o primeiro crédito. A regra do exemplo depende da data de cada depósito e da taxa adotada."
       },
       {
@@ -974,7 +974,7 @@
         "prompt": "Converta anos em meses e some os pagamentos.",
         "hints": [
           "Multiplique cada prazo por doze e depois pelo pagamento correspondente.",
-          "Distribua R$ 36 mil por 240 meses.",
+          "Qual soma o RendA+ precisa igualar? Em quantas parcelas?",
           "Considere quando cada parcela fica disponível."
         ],
         "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Na simulação em reais de hoje, Educa+ paga R$ 600 por mês por 5 anos e RendA+ paga R$ 180 por mês por 20 anos. Ignore o valor do dinheiro no tempo nesta primeira soma.",
@@ -985,7 +985,7 @@
         "previsao": 1,
         "revisao": 15000,
         "tente": "Considere quando cada parcela fica disponível.",
-        "variacao": "Confira a conta. Distribua R$ 36 mil por 240 meses.",
+        "variacao": "Confira a conta. Qual soma o RendA+ precisa igualar? Em quantas parcelas?",
         "explanation": "R$ 150 por 240 meses e R$ 600 por 60 meses somam R$ 36 mil cada. A distribuição no tempo é diferente. O Tesouro é o emissor e o preço de venda antecipada pode variar."
       }
     ]
@@ -998,7 +998,7 @@
         "cena": 21,
         "config": {
           "titulo": "Quem assume a obrigação?",
-          "consulta": "Uma pessoa simulou R$ 400 em CDB de um banco, R$ 300 em RDC de cooperativa e R$ 300 em debênture de empresa. A mesma corretora exibe os produtos.",
+          "consulta": "Uma pessoa simulou R$ 400 em CDB, R$ 300 em RDC e R$ 300 em debênture. A mesma corretora exibe os produtos.",
           "painel": {
             "tipo": "ligar",
             "itens": ["Debênture", "CDB", "RDC"],
@@ -1010,7 +1010,7 @@
             "A empresa passa a garantir o CDB."
           ],
           "leituras": [
-            "Uma pessoa simulou R$ 400 em CDB de um banco, R$ 300 em RDC de cooperativa e R$ 300 em debênture de empresa. A mesma corretora exibe os produtos. Destinos. Banco, Cooperativa, Empresa. Peças. Debênture, CDB, RDC.",
+            "Uma pessoa simulou R$ 400 em CDB, R$ 300 em RDC e R$ 300 em debênture. A mesma corretora exibe os produtos. Destinos. Banco, Cooperativa, Empresa. Peças. Debênture, CDB, RDC.",
             "Opção 1. A corretora assume toda a dívida. Opção 2. Aumenta a exposição ao mesmo emissor. Opção 3. A empresa passa a garantir o CDB."
           ],
           "previsao": {
@@ -1026,10 +1026,10 @@
         "prompt": "Vincule a dívida ao emissor.",
         "hints": [
           "A corretora distribui. Verifique a obrigação que cada instrumento representa.",
-          "A posição da empresa aumenta e o total da carteira continua em R$ 1.000.",
+          "Depois da troca, quanto fica na empresa? E o total da carteira, mudou?",
           "Compare a fração da carteira que depende do pagamento pela empresa."
         ],
-        "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Uma pessoa simulou R$ 400 em CDB de um banco, R$ 300 em RDC de cooperativa e R$ 300 em debênture de empresa. A mesma corretora exibe os produtos.",
+        "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Uma pessoa simulou R$ 400 em CDB, R$ 300 em RDC e R$ 300 em debênture. A mesma corretora exibe os produtos.",
         "inicio": [[1, 2, 0]],
         "ajuste": "Confira o quadro. A corretora distribui. Verifique a obrigação que cada instrumento representa.",
         "depois": "O que essa mudança faz com o risco de crédito da empresa na carteira?",
@@ -1037,7 +1037,7 @@
         "previsao": 1,
         "revisao": 4500,
         "tente": "Compare a fração da carteira que depende do pagamento pela empresa.",
-        "variacao": "Confira a conta. A posição da empresa aumenta e o total da carteira continua em R$ 1.000.",
+        "variacao": "Confira a conta. Depois da troca, quanto fica na empresa? E o total da carteira, mudou?",
         "explanation": "O banco começa com R$ 400 e a empresa com R$ 300. Com a troca, a exposição à empresa passa de 30% para 45%. Comprar uma debênture cria relação de crédito. Uma ação daria participação societária e outros riscos."
       },
       {
@@ -1071,19 +1071,19 @@
         },
         "prompt": "Aplique o limite a cada conglomerado.",
         "hints": [
-          "Some A antes de limitar. Em B os 210 já estão abaixo do teto.",
-          "Use 180 + 110 + 210 e subtraia um único limite de 250.",
+          "Em cada grupo, some os valores antes de comparar com o limite.",
+          "Num grupo só, quantos limites existem? Refaça a soma.",
           "Separe produto, titular, conglomerado e canal de compra."
         ],
         "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Valores com juros em milhares de reais. Um titular tem CDB de 180 e RDB de 110 no grupo A e CDB de 210 no grupo B. Considere elegibilidade e limite de 250 por grupo, com teto global disponível.",
         "inicio": [[2, 0, 1]],
-        "ajuste": "Confira o quadro. Some A antes de limitar. Em B os 210 já estão abaixo do teto.",
+        "ajuste": "Confira o quadro. Em cada grupo, some os valores antes de comparar com o limite.",
         "depois": "Que dado alterou a cobertura do exemplo?",
         "fim": 2,
         "previsao": 1,
         "revisao": 25000,
         "tente": "Separe produto, titular, conglomerado e canal de compra.",
-        "variacao": "Confira a conta. Use 180 + 110 + 210 e subtraia um único limite de 250.",
+        "variacao": "Confira a conta. Num grupo só, quantos limites existem? Refaça a soma.",
         "explanation": "Separados, os grupos deixam R$ 40 mil acima dos limites. Juntos, R$ 250 mil. Cobertura real exige conferir elegibilidade, teto global e regulamento do FGC. O FGCoop tem regras próprias."
       }
     ]
@@ -1124,19 +1124,19 @@
         },
         "prompt": "Reconstrua somente o dinheiro que entrou e saiu.",
         "hints": [
-          "A cotação máxima não gerou entrada no caixa. Inclua a distribuição e os custos.",
-          "Some venda e dividendos. Retire a compra e os custos antes de dividir.",
+          "Pense no dinheiro que saiu e no que voltou de verdade para quem comprou.",
+          "Só a venda mudou. Refaça o caixa e compare o resultado com o que foi aplicado.",
           "Diferencie uma distribuição realizada de uma promessa futura."
         ],
         "rever": "Marque para incluir e desmarque para retirar. Compra de ações por R$ 500, venda por R$ 475 e dividendos de R$ 45. Custos totais de R$ 5 pagos na venda. A posição chegou a valer R$ 540. Ignore impostos.",
         "inicio": [[0, 2, 3, 4]],
-        "ajuste": "Confira o quadro. A cotação máxima não gerou entrada no caixa. Inclua a distribuição e os custos.",
+        "ajuste": "Confira o quadro. Pense no dinheiro que saiu e no que voltou de verdade para quem comprou.",
         "depois": "Qual interpretação protege contra uma conclusão exagerada?",
         "fim": 0,
         "previsao": 2,
         "revisao": 600,
         "tente": "Diferencie uma distribuição realizada de uma promessa futura.",
-        "variacao": "Confira a conta. Some venda e dividendos. Retire a compra e os custos antes de dividir.",
+        "variacao": "Confira a conta. Só a venda mudou. Refaça o caixa e compare o resultado com o que foi aplicado.",
         "explanation": "No primeiro caso, o resultado é R$ 15. Na variação, são R$ 30, ou 6%. Participação societária envolve risco de oscilação e não assegura dividendos."
       },
       {
@@ -1176,7 +1176,7 @@
         "prompt": "Identifique a função de cada instrumento.",
         "hints": [
           "Distinga fundos ligados a setores, fundo de índice e certificado de ativo externo.",
-          "Use 0,80 × 10 e desconte 0,20 × 20.",
+          "Com os pesos novos, quanto cada ação contribui? Some com os sinais.",
           "Compare a contribuição de cada posição ao resultado conjunto."
         ],
         "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. B3 é a bolsa e Ibovespa é um índice. Uma carteira didática tem 70% em A e 30% em B. A sobe 10% e B cai 20%. Ignore custos e rebalanceamento.",
@@ -1187,7 +1187,7 @@
         "previsao": 1,
         "revisao": 400,
         "tente": "Compare a contribuição de cada posição ao resultado conjunto.",
-        "variacao": "Confira a conta. Use 0,80 × 10 e desconte 0,20 × 20.",
+        "variacao": "Confira a conta. Com os pesos novos, quanto cada ação contribui? Some com os sinais.",
         "explanation": "Com 70% em A, a carteira soma 7 menos 6, ou 1%. Com 80%, soma 8 menos 4, ou 4%. Cada índice segue sua metodologia. Um ETF pode buscar acompanhar seu desempenho."
       }
     ]
@@ -1225,21 +1225,21 @@
             "modelo": "Retorno real = (fator líquido ÷ fator de preços − 1) × 100."
           }
         },
-        "prompt": "Calcule o fator líquido e divida pelo fator de preços.",
+        "prompt": "Ligue cada número ao que ele mede.",
         "hints": [
-          "Use R$ 880 sobre R$ 800, divida por 1,056 e retire 1.",
-          "Calcule 1,10 dividido por 1,08. Retire uma unidade e multiplique por cem.",
+          "Primeiro, quanto sobrou depois dos custos? Depois compare esse crescimento com a alta dos preços.",
+          "Só a alta de preços mudou. Refaça a comparação com o fator novo.",
           "Pense no número de cestas que o novo saldo consegue comprar."
         ],
         "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. R$ 800 viram R$ 904 brutos em um ano. Custos e impostos somam R$ 24. O índice de preços sobe 5,6% no mesmo ano. Sem outros fluxos.",
         "inicio": [[2, 0, 1]],
-        "ajuste": "Confira o quadro. Use R$ 880 sobre R$ 800, divida por 1,056 e retire 1.",
+        "ajuste": "Confira o quadro. Primeiro, quanto sobrou depois dos custos? Depois compare esse crescimento com a alta dos preços.",
         "depois": "Por que subtrair 8 de 10 não produz a taxa exata?",
         "fim": 1,
         "previsao": 0,
         "revisao": 185,
         "tente": "Pense no número de cestas que o novo saldo consegue comprar.",
-        "variacao": "Confira a conta. Calcule 1,10 dividido por 1,08. Retire uma unidade e multiplique por cem.",
+        "variacao": "Confira a conta. Só a alta de preços mudou. Refaça a comparação com o fator novo.",
         "explanation": "O retorno nominal líquido é 10%. Com preços 5,6% maiores, o real fica perto de 4,17%. Com 8% de alta, cai para 1,85%. A diferença simples de taxas é só uma aproximação."
       },
       {
@@ -1273,19 +1273,19 @@
         },
         "prompt": "Desconte cada pagamento pelo prazo correto.",
         "hints": [
-          "Divida R$ 330 por 1,10 e R$ 363 por 1,21.",
-          "A primeira parcela continua valendo R$ 300 hoje. Desconte a segunda por dois períodos.",
+          "Leve cada pagamento para hoje. Quantos anos cada um precisa voltar?",
+          "Só a segunda parcela mudou. Refaça só ela e some de novo.",
           "Para comparar fluxos, escolha a mesma data focal."
         ],
         "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Compare receber R$ 600 hoje ou R$ 330 ao fim do ano 1 e R$ 363 ao fim do ano 2. Taxa de comparação de 10% ao ano com capitalização composta. Sem custos ou risco.",
         "inicio": [[1, 0, 2]],
-        "ajuste": "Confira o quadro. Divida R$ 330 por 1,10 e R$ 363 por 1,21.",
+        "ajuste": "Confira o quadro. Leve cada pagamento para hoje. Quantos anos cada um precisa voltar?",
         "depois": "Por que não comparar diretamente a soma futura com R$ 600?",
         "fim": 0,
         "previsao": 2,
         "revisao": 63000,
         "tente": "Para comparar fluxos, escolha a mesma data focal.",
-        "variacao": "Confira a conta. A primeira parcela continua valendo R$ 300 hoje. Desconte a segunda por dois períodos.",
+        "variacao": "Confira a conta. Só a segunda parcela mudou. Refaça só ela e some de novo.",
         "explanation": "No início, cada parcela vale R$ 300 hoje. A segunda passa a valer R$ 330 no novo cenário. O valor presente total sobe para R$ 630. Outra taxa pode alterar a comparação."
       }
     ]
@@ -1326,19 +1326,19 @@
         },
         "prompt": "Monte o custo mínimo confirmado de B.",
         "hints": [
-          "Inclua as três cobranças obrigatórias e exclua o pedido de código.",
-          "O custo de A permanece em R$ 278. Use cinco cobranças em B.",
+          "O que é obrigatório para comprar B? E a mensagem, é uma condição confirmada?",
+          "Só a duração da assinatura mudou. Refaça B e compare com A.",
           "Considere o custo recorrente e a origem verificável da oferta."
         ],
         "rever": "Marque para incluir e desmarque para retirar. A cobra R$ 260 e R$ 18 de frete. B cobra R$ 240 com entrega, mas exige três mensalidades de R$ 14. Uma mensagem promete R$ 30 de desconto em troca de código de acesso.",
         "inicio": [[0, 1, 3, 4]],
-        "ajuste": "Confira o quadro. Inclua as três cobranças obrigatórias e exclua o pedido de código.",
+        "ajuste": "Confira o quadro. O que é obrigatório para comprar B? E a mensagem, é uma condição confirmada?",
         "depois": "Qual procedimento protege os dados e melhora a comparação?",
         "fim": 1,
         "previsao": 1,
         "revisao": 3200,
         "tente": "Considere o custo recorrente e a origem verificável da oferta.",
-        "variacao": "Confira a conta. O custo de A permanece em R$ 278. Use cinco cobranças em B.",
+        "variacao": "Confira a conta. Só a duração da assinatura mudou. Refaça B e compare com A.",
         "explanation": "No mínimo, B custa R$ 282 e A, R$ 278. Em cinco meses, B chega a R$ 310. Um código de acesso pode autorizar ações na conta. Não o compartilhe."
       },
       {
@@ -1372,19 +1372,19 @@
         },
         "prompt": "Teste qual fator repetido duas vezes produz o acumulado.",
         "hints": [
-          "Divida 605 por 500. Teste um fator cujo quadrado dê essa razão.",
-          "Os dois acréscimos usam a mesma base inicial de R$ 500.",
-          "Confira se o modelo permite dividir a taxa acumulada pelo número de anos."
+          "Compare o saldo final com o inicial. Que fator anual, usado duas vezes, chega lá?",
+          "No regime simples, sobre qual valor os juros de cada ano são calculados?",
+          "Reconstrua o saldo ano a ano com cada alternativa."
         ],
         "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Um valor de R$ 500 passa a R$ 605 em dois anos completos, a uma taxa composta anual constante. Sem custos ou novos depósitos. A pergunta pede a taxa anual.",
         "inicio": [[1, 2, 0]],
-        "ajuste": "Confira o quadro. Divida 605 por 500. Teste um fator cujo quadrado dê essa razão.",
+        "ajuste": "Confira o quadro. Compare o saldo final com o inicial. Que fator anual, usado duas vezes, chega lá?",
         "depois": "Que erro explicaria marcar 10,5% como taxa composta anual?",
         "fim": 1,
         "previsao": 2,
         "revisao": 60000,
-        "tente": "Confira se o modelo permite dividir a taxa acumulada pelo número de anos.",
-        "variacao": "Confira a conta. Os dois acréscimos usam a mesma base inicial de R$ 500.",
+        "tente": "Reconstrua o saldo ano a ano com cada alternativa.",
+        "variacao": "Confira a conta. No regime simples, sobre qual valor os juros de cada ano são calculados?",
         "explanation": "No composto, R$ 500 vezes 1,10 duas vezes dão R$ 605. No simples, os dois juros de R$ 50 levam a R$ 600. Reconstruir o saldo testa a unidade e o regime escolhidos."
       }
     ]

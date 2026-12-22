@@ -13,6 +13,7 @@ import {
   calculateAdvanced,
 } from './arquiteto-avancado-calculos'
 import { M, model, num, pct, readData } from './arquiteto-intermediario-calculos'
+import { usarEscalaDoJogo } from './escala-do-dinheiro'
 import { realizadorStyles } from './realizador'
 import { mountAdultAdvanced, stylesRA } from './realizador-avancado'
 import { mountStudy, stylesRI } from './realizador-intermediario'
@@ -20,6 +21,7 @@ import adultCases from './realizador-intermediario-cenarios.json'
 import { mountEvidence } from './realizador-intermediario-evidencias'
 import { visionStyles } from './visionario'
 import { investigationIndex, mountAdvanced, stylesVA } from './visionario-avancado'
+import { EXPERIMENTOS_VA } from './visionario-avancado-casos'
 import { chartVi, experimentVI, mountNotebook, stylesVI } from './visionario-intermediario'
 import defaultCases from './visionario-pratica.json'
 
@@ -165,6 +167,8 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
   const visionAdvanced = adultAdvanced || host.tier === 'visionario-avancado'
   const advanced = visionAdvanced || host.tier === 'arquiteto-avancado'
   const vision = realizador || visionAdvanced || host.tier === 'visionario-intermediario'
+  // Só o intermediário do Visionário tem os testes dos casos próprios (revisão de 22/12/2026).
+  const casosDoVisionario = host.tier === 'visionario-intermediario'
   let bonus = false
   const games = adultAdvanced
     ? realizadorAdvancedGames
@@ -464,7 +468,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       entry = logbook(),
       el = $('trialRange')
     const [label, items, initial, format, result, fn] =
-      vision && !advanced ? experimentVI(n, experiments, bonus) : experiments[n]
+      vision && !advanced ? experimentVI(n, experiments, bonus, casosDoVisionario) : experiments[n]
     const more = d.querySelector('.wordActions')
     more.insertAdjacentHTML('afterbegin', btn('capture', ico('BookOpen') + ' Registrar'))
     const button = more.querySelector('[data-do=capture]')
@@ -543,7 +547,9 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
   }
 
   const experiments = advanced
-    ? advancedExperiments
+    ? host.tier === 'visionario-avancado'
+      ? EXPERIMENTOS_VA
+      : advancedExperiments
     : {
         1: [
           'Preço do livro',
@@ -802,7 +808,9 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       }
   function tryIt() {
     const [label, items, initial, format, result, fn, note] =
-        vision && !advanced ? experimentVI(n, experiments, bonus) : experiments[n],
+        vision && !advanced
+          ? experimentVI(n, experiments, bonus, casosDoVisionario)
+          : experiments[n],
       d = $('library')
     d.setAttribute('aria-label', 'Teste de hipótese')
     d.innerHTML =
@@ -851,7 +859,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       $('liveValue').textContent = $('nextValue').textContent = format(v)
       $('nextAnswer').textContent = fn(v)
       if (vision && !advanced)
-        $('viCompare').innerHTML = chartVi(n, v, bonus, realizador ? 770 : 270)
+        $('viCompare').innerHTML = chartVi(n, v, bonus, realizador ? 770 : 270, casosDoVisionario)
       el.setAttribute('aria-valuetext', format(v))
       $('fewer').disabled = i === 0
       $('more').disabled = i === items.length - 1
@@ -1403,6 +1411,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
           : undefined,
       vision && !advanced,
     )
+    usarEscalaDoJogo(host.tier, m.kind, n)
     exploring = false
     marks = []
     gapMode = !advanced && n === 44 && r === 1
@@ -1752,7 +1761,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
               (j < t / 6 ? 'filled ' : '') +
               (ok && j >= m.price / 6 ? 'free' : '') +
               '">' +
-              (j < t / 6 ? '6' : '') +
+              (j < t / 6 ? M(6).replace('R$ ', '') : '') +
               '</i>',
           )
           .join('') +
@@ -3042,7 +3051,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       if (str === 'memoVI') return notebook.download(key(), logbook())
       if (str === 'readTestVI') {
         if (speaking) return silence()
-        const t = experimentVI(n, experiments, bonus)
+        const t = experimentVI(n, experiments, bonus, casosDoVisionario)
         return say([
           m.ask,
           t[6],
@@ -3085,7 +3094,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     if (str === 'tryIt') {
       silence()
       if (proof) {
-        if (experimentVI(n, experiments, bonus)) {
+        if (experimentVI(n, experiments, bonus, casosDoVisionario)) {
           tryIt()
           trialTools()
         } else decisionFiles()
@@ -3696,7 +3705,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
             sources: (bonus && practice[n - 1].sources) || evidenceSets[n],
           }),
           caseFor: (j, other) => (other ? practice[j - 1] : games[j - 1].rounds[2]),
-          experimentVI: () => experimentVI(n, experiments, bonus),
+          experimentVI: () => experimentVI(n, experiments, bonus, casosDoVisionario),
         })
       : null
   const notebook = vision

@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: A taxa de referência e o Copom\n\nDistinguir Selic, inflação e CDI e explicar a influência dos juros sem relações automáticas.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a07-p01"
+      "plannedVideo": "Título: A taxa de referência e o Copom\n\nReconhecer a Selic como taxa básica definida pelo Copom, ligar a taxa DI e o IPCA ao que cada um mede e distinguir pontos percentuais de variação relativa.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a07-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Produção não conta toda a história\n\nExplicar o que o PIB mede e reconhecer limites de interpretações sobre bem-estar e distribuição.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a07-p02"
+      "plannedVideo": "Título: Produção não conta toda a história\n\nReconhecer o PIB como soma dos bens e serviços finais, separar crescimento nominal e real dividindo fatores e explicar que o PIB por habitante é uma média.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a07-p02"
     },
     {
       "key": "faca-voce",
@@ -32,8 +32,8 @@
                 "kind": "faisca_game",
                 "prompt": "Separe as três medidas.",
                 "hints": [
-                  "Na primeira linha subtraia as taxas. Nas outras, identifique a função da referência.",
-                  "A base da volta é 12. Use a diferença de dois pontos percentuais.",
+                  "Qual número mede uma distância entre taxas? E o que medem os outros?",
+                  "Na volta, a variação é comparada com qual taxa?",
                   "Observe o denominador usado em cada direção."
                 ],
                 "config": {
@@ -77,8 +77,8 @@
                   "fim": 1,
                   "previsao": 0,
                   "revisao": 1667,
-                  "variacao": "Confira a conta. A base da volta é 12. Use a diferença de dois pontos percentuais.",
-                  "ajuste": "Confira o quadro. Na primeira linha subtraia as taxas. Nas outras, identifique a função da referência.",
+                  "variacao": "Confira a conta. Na volta, a variação é comparada com qual taxa?",
+                  "ajuste": "Confira o quadro. Qual número mede uma distância entre taxas? E o que medem os outros?",
                   "tente": "Observe o denominador usado em cada direção.",
                   "explanation": "A ida representa 2 sobre 10, ou 20%. A volta representa 2 sobre 12, cerca de 16,67%. O Copom define a meta. Um contrato não precisa mudar na mesma proporção."
                 }
@@ -93,9 +93,9 @@
                 "kind": "faisca_game",
                 "prompt": "Deflacione a variação nominal.",
                 "hints": [
-                  "Divida por 1,20 para voltar ao valor nominal anterior. Compare os dois fatores.",
+                  "Quanto valia o PIB antes de crescer 20%? Que parte do crescimento veio só dos preços?",
                   "Use 600000000 e 32000 na mesma conta, sem abreviar milhões ou milhares.",
-                  "Pergunte se o cálculo informa quem recebeu os valores."
+                  "O que uma média diz e o que ela não diz?"
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
@@ -135,8 +135,8 @@
                   "previsao": 2,
                   "revisao": 1875000,
                   "variacao": "Confira a conta. Use 600000000 e 32000 na mesma conta, sem abreviar milhões ou milhares.",
-                  "ajuste": "Confira o quadro. Divida por 1,20 para voltar ao valor nominal anterior. Compare os dois fatores.",
-                  "tente": "Pergunte se o cálculo informa quem recebeu os valores.",
+                  "ajuste": "Confira o quadro. Quanto valia o PIB antes de crescer 20%? Que parte do crescimento veio só dos preços?",
+                  "tente": "O que uma média diz e o que ela não diz?",
                   "explanation": "Com 30 mil pessoas, a média é R$ 20 mil. Com 32 mil, cai para R$ 18.750. PIB por pessoa é uma média da produção, sem indicar a renda de cada habitante."
                 }
               }
@@ -150,7 +150,7 @@
     {
       "key": "parte-1",
       "title": "A taxa de referência e o Copom",
-      "objective": "Distinguir Selic, inflação e CDI e explicar a influência dos juros sem relações automáticas.",
+      "objective": "Reconhecer a Selic como taxa básica definida pelo Copom, ligar a taxa DI e o IPCA ao que cada um mede e distinguir pontos percentuais de variação relativa.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -164,7 +164,7 @@
     {
       "key": "parte-2",
       "title": "Produção não conta toda a história",
-      "objective": "Explicar o que o PIB mede e reconhecer limites de interpretações sobre bem-estar e distribuição.",
+      "objective": "Reconhecer o PIB como soma dos bens e serviços finais, separar crescimento nominal e real dividindo fatores e explicar que o PIB por habitante é uma média.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

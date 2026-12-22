@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Emprestar e ser sócio são papéis diferentes\n\nReconhecer participação societária, oscilação, dividendos e retorno total sem prometer ganhos.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a12-p01"
+      "plannedVideo": "Título: Emprestar e ser sócio são papéis diferentes\n\nReconhecer a ação como participação sujeita a oscilação, calcular o resultado só com o dinheiro que passou de mão e medir o retorno sobre o valor aplicado.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a12-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Bolsa, índices e diferentes fundos\n\nDistinguir bolsa e índice e reconhecer FII, Fiagro, ETF e BDR por suas características.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a12-p02"
+      "plannedVideo": "Título: Bolsa, índices e diferentes fundos\n\nDistinguir a bolsa, lugar de negociação, do índice, que resume uma carteira, calcular a variação de uma carteira pelos pesos e reconhecer ETF, FII, Fiagro e BDR pela sua função.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a12-p02"
     },
     {
       "key": "faca-voce",
@@ -32,8 +32,8 @@
                 "kind": "faisca_game",
                 "prompt": "Reconstrua somente o dinheiro que entrou e saiu.",
                 "hints": [
-                  "A cotação máxima não gerou entrada no caixa. Inclua a distribuição e os custos.",
-                  "Some venda e dividendos. Retire a compra e os custos antes de dividir.",
+                  "Pense no dinheiro que saiu e no que voltou de verdade para quem comprou.",
+                  "Só a venda mudou. Refaça o caixa e compare o resultado com o que foi aplicado.",
                   "Diferencie uma distribuição realizada de uma promessa futura."
                 ],
                 "config": {
@@ -74,8 +74,8 @@
                   "fim": 0,
                   "previsao": 2,
                   "revisao": 600,
-                  "variacao": "Confira a conta. Some venda e dividendos. Retire a compra e os custos antes de dividir.",
-                  "ajuste": "Confira o quadro. A cotação máxima não gerou entrada no caixa. Inclua a distribuição e os custos.",
+                  "variacao": "Confira a conta. Só a venda mudou. Refaça o caixa e compare o resultado com o que foi aplicado.",
+                  "ajuste": "Confira o quadro. Pense no dinheiro que saiu e no que voltou de verdade para quem comprou.",
                   "tente": "Diferencie uma distribuição realizada de uma promessa futura.",
                   "explanation": "No primeiro caso, o resultado é R$ 15. Na variação, são R$ 30, ou 6%. Participação societária envolve risco de oscilação e não assegura dividendos."
                 }
@@ -91,7 +91,7 @@
                 "prompt": "Identifique a função de cada instrumento.",
                 "hints": [
                   "Distinga fundos ligados a setores, fundo de índice e certificado de ativo externo.",
-                  "Use 0,80 × 10 e desconte 0,20 × 20.",
+                  "Com os pesos novos, quanto cada ação contribui? Some com os sinais.",
                   "Compare a contribuição de cada posição ao resultado conjunto."
                 ],
                 "config": {
@@ -136,7 +136,7 @@
                   "fim": 2,
                   "previsao": 1,
                   "revisao": 400,
-                  "variacao": "Confira a conta. Use 0,80 × 10 e desconte 0,20 × 20.",
+                  "variacao": "Confira a conta. Com os pesos novos, quanto cada ação contribui? Some com os sinais.",
                   "ajuste": "Confira o quadro. Distinga fundos ligados a setores, fundo de índice e certificado de ativo externo.",
                   "tente": "Compare a contribuição de cada posição ao resultado conjunto.",
                   "explanation": "Com 70% em A, a carteira soma 7 menos 6, ou 1%. Com 80%, soma 8 menos 4, ou 4%. Cada índice segue sua metodologia. Um ETF pode buscar acompanhar seu desempenho."
@@ -152,7 +152,7 @@
     {
       "key": "parte-1",
       "title": "Emprestar e ser sócio são papéis diferentes",
-      "objective": "Reconhecer participação societária, oscilação, dividendos e retorno total sem prometer ganhos.",
+      "objective": "Reconhecer a ação como participação sujeita a oscilação, calcular o resultado só com o dinheiro que passou de mão e medir o retorno sobre o valor aplicado.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -166,7 +166,7 @@
     {
       "key": "parte-2",
       "title": "Bolsa, índices e diferentes fundos",
-      "objective": "Distinguir bolsa e índice e reconhecer FII, Fiagro, ETF e BDR por suas características.",
+      "objective": "Distinguir a bolsa, lugar de negociação, do índice, que resume uma carteira, calcular a variação de uma carteira pelos pesos e reconhecer ETF, FII, Fiagro e BDR pela sua função.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

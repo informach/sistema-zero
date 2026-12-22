@@ -1,9 +1,11 @@
+import { escalaDoDinheiro } from './escala-do-dinheiro'
+
 const percent = (x, y) => num(100 * (x / y - 1)) + '%'
 const roundedVI = (x) =>
   (Math.sign(x) * Math.round((Math.abs(x) + Number.EPSILON * Math.max(1, Math.abs(x)) * 4) * 100)) /
   100
 export const M = (x) =>
-  roundedVI(x)
+  roundedVI(x * escalaDoDinheiro())
     .toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
     .replace(/,00$/, '')
     .replace(/\u00a0/g, ' ')
@@ -86,7 +88,7 @@ function calculate(n, r, x, y, vision = false, opening = undefined) {
         goal,
         M,
         [
-          ['Já havia', 'R$ 20'],
+          ['Já havia', M(20)],
           ['Novos aportes', M(x * y)],
         ],
       )
