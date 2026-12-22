@@ -260,30 +260,32 @@
   }
 }
 
-/* Faísca na aula: com a tela deitada, a dica e o recomeçar ficam ao lado do jogo. Assim a pergunta,
-   o jogo e os botões cabem juntos num tablet, sem rolar. */
+/* O Faça você da aula, em todas as faixas: com a tela deitada (900 px ou mais), a dica e o
+   recomeçar ficam numa coluna ao lado do jogo. Assim a pergunta, o jogo e os botões cabem juntos
+   num tablet, sem rolar. Na Faísca, o jogo com o Conferir (três controles) também muda: os botões
+   seguem embaixo e o palco encolhe. Nas outras faixas nenhum jogo da aula tem Conferir hoje; se
+   vier a ter, ele fica como o de sempre, com os botões embaixo e o palco inteiro.
+   ⚠️ A coluna fica reservada também depois do acerto (os controles somem): o palco não pula. */
 @media (min-width: 900px) {
-  [data-sz-faixa="faisca"] .sz-faisca-faca .fg-stage {
+  [data-sz-faixa="faisca"] .sz-faisca-faca .fg-stage,
+  .sz-faisca-faca .fg-stage:not(:has(> .fg-controles > :nth-child(3))) {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 5.25rem;
     column-gap: 1.25rem;
     row-gap: 0.75rem;
   }
-  [data-sz-faixa="faisca"] .sz-faisca-faca .fg-stage > * {
+  [data-sz-faixa="faisca"] .sz-faisca-faca .fg-stage > *,
+  .sz-faisca-faca .fg-stage:not(:has(> .fg-controles > :nth-child(3))) > * {
     grid-column: 1 / -1;
   }
-  [data-sz-faixa="faisca"]
-    .sz-faisca-faca
-    .fg-stage:not(:has(> .fg-controles > :nth-child(3)))
-    > :nth-child(2) {
+  .sz-faisca-faca .fg-stage:not(:has(> .fg-controles > :nth-child(3))) > :nth-child(2) {
     grid-column: 1;
     padding: 1rem;
   }
-  [data-sz-faixa="faisca"]
-    .sz-faisca-faca
-    .fg-stage:not(:has(> .fg-controles > :nth-child(3)))
-    > .fg-controles {
+  /* Na linha do palco (o 2º filho), mesmo com o recado da conta entre o palco e os botões. */
+  .sz-faisca-faca .fg-stage:not(:has(> .fg-controles > :nth-child(3))) > .fg-controles {
     grid-column: 2;
+    grid-row: 2;
     flex-direction: column;
     justify-content: center;
   }

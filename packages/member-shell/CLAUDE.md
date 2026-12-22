@@ -67,6 +67,21 @@ investigação do avançado no índice do gabarito).
   está certa (`aula_computacao` e `aula_financas`).
 - Para ver as 27 aulas: `e2e-scenes/fixtures/serve.ts` do community-kids, `/faca-voce?aula=N`
   (Matemática) ou `?manifesto=computacao/N` e `?manifesto=educacao-financeira/N`, com `&momento=2`.
+- **As outras faixas (22/12/2026, a mesma régua):** a "história" (a fala inteira do vídeo) saiu
+  da tela em todas as faixas; só fica a "orientação" de `aula_rl_computacao` (Realizador), porque o
+  mesmo jogo serve às formações dos pais e dos educadores, que não têm o vídeo. O Rever fala ao
+  abrir na Faísca e no Explorador (`reverFalaAoAbrir`: `DA_FAISCA` e as mecânicas `aula_exp_*`). A
+  coluna da dica e do recomeçar (900 px ou mais) vale para todo `.sz-faisca-faca` com até dois
+  controles (o Arquiteto em diante não tem `data-sz-faixa`, então a regra não depende dele); o
+  jogo com Conferir só muda na Faísca, e os controles ficam na linha do palco (`grid-row: 2`)
+  mesmo com o recado da conta embaixo dele. O avanço parcial é `avancouNaAula(mecânica, marcas)`
+  (`faisca-game-stage.tsx`): `etapa-2` sem `ajustar` nas aulas em duas partes (`aula_computacao`,
+  `aula_financas`, `aula_exp_computacao`, `aula_exp_financas`, `aula_ct_financas`) e, na
+  Computação do Construtor ao Realizador (o plano inteiro de uma vez), a recusa em `passo-1` ou
+  depois (ou a marca `avancou` do Realizador). O título "Faça você" já era só para o leitor de
+  tela em todas as faixas (o chip vale para todo `faisca-game`). Teste:
+  `tests/faca-voce-faixas.test.tsx` (manifestos reais e o avaliador do core). Ver no navegador:
+  `?manifesto=<faixa>/<curso>/<n>` (seção da fixture no CLAUDE.md do community-kids).
 
 ## A casca do Realizador no player de prova (19/12/2026)
 

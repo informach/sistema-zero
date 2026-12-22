@@ -37,6 +37,15 @@ const DA_FAISCA: ReadonlySet<string> = new Set([
   'aula_pares',
 ])
 
+/**
+ * O Rever fala assim que abre onde a criança ainda lê pouco: a Faísca (mecânicas de `DA_FAISCA`) e o
+ * Explorador (as mecânicas `aula_exp_*`: Computação, Educação financeira e Matemática). Do
+ * Construtor em diante o Rever abre o resumo para ler, com o Ouvir ao lado.
+ */
+export function reverFalaAoAbrir(mechanic: string): boolean {
+  return DA_FAISCA.has(mechanic) || mechanic.startsWith('aula_exp_')
+}
+
 /** O estado guardado do momento, ou o do começo (resposta antiga ou de outra mecânica: recomeça). */
 function estadoDo(
   activity: PublicFaiscaGameActivity,
@@ -121,16 +130,14 @@ export function FaiscaGameMomentos({
   const [revendo, setRevendo] = useState(false)
   const momento = activity.momentos[index]
   if (!momento) return null
+  // A "história" de cada momento é a fala inteira do vídeo em texto (até 800 caracteres): na tela
+  // do Faça você ela repete o que a criança acabou de ver, longe do jogo. Quem quer lembrar toca em
+  // Rever, que é o resumo curto (Faísca e Explorador: fala ao abrir). Fica só a "orientação" da
+  // Oficina do Bairro (`aula_rl_computacao`, Realizador, 18+): o mesmo jogo serve às formações dos
+  // pais e dos educadores, que não têm o vídeo, e ali o texto é a única forma da cena.
   const narrativas = activity.momentos.flatMap((m) => {
     const c = m.interaction.config
-    // Na Faísca não há "ler a história": é a fala do vídeo que ela acabou de ver, em texto. Quem
-    // quer lembrar toca em Rever, que fala a frase-chave.
-    return c.mechanic === 'aula_exp_computacao' ||
-      c.mechanic === 'aula_rl_computacao' ||
-      c.mechanic === 'aula_vs_computacao' ||
-      c.mechanic === 'aula_aq_computacao' ||
-      c.mechanic === 'aula_iv_computacao' ||
-      c.mechanic === 'aula_ct_computacao'
+    return c.mechanic === 'aula_rl_computacao'
       ? [{ key: m.key, titulo: c.titulo, texto: c.historia }]
       : []
   })
@@ -181,7 +188,7 @@ export function FaiscaGameMomentos({
   const momentoFeito = (i: number) =>
     i < index || (i === index && passou) || Boolean(result?.passed)
 
-  const daFaisca = DA_FAISCA.has(momento.interaction.config.mechanic)
+  const falaAoAbrir = reverFalaAoAbrir(momento.interaction.config.mechanic)
 
   return (
     <div className="sz-faisca-faca space-y-4" data-momento={momento.key}>
@@ -191,11 +198,7 @@ export function FaiscaGameMomentos({
           key={momento.key}
           onToggle={(e) => abrirHistoria(e.currentTarget.open)}
         >
-          <summary>
-            {momento.interaction.config.mechanic === 'aula_rl_computacao'
-              ? 'Ouvir ou ler a orientação'
-              : 'Ouvir ou ler a história'}
-          </summary>
+          <summary>Ouvir ou ler a orientação</summary>
           {historiaAberta &&
             narrativas.map((item, i) => (
               <div key={item.key}>
@@ -264,7 +267,7 @@ export function FaiscaGameMomentos({
             </strong>
             {momento.rever.replace(/^\s*No vídeo:\s*/i, '')}
           </span>
-          <ZappyOuvirButton textos={[momento.rever]} compacto falarAoAbrir={daFaisca} />
+          <ZappyOuvirButton textos={[momento.rever]} compacto falarAoAbrir={falaAoAbrir} />
         </div>
       ) : null}
       <FaiscaGameStage

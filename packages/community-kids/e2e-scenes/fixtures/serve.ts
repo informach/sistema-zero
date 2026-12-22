@@ -1,4 +1,5 @@
 /** Player e CSS reais, isolados de login, backend e dados de alunos. */
+import { existsSync, readdirSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
 import tailwind from '@tailwindcss/postcss'
@@ -90,6 +91,32 @@ if (!facaVoceScript) throw new Error('Bundle do Faça você não foi gerado')
 const trailScript = trailBundle.outputs.find((output) => output.path.endsWith('.js'))
 if (!trailScript) throw new Error('Bundle da trilha não foi gerado')
 
+/**
+ * O manifesto de uma aula, para o "Faça você" (`/faca-voce?manifesto=…`):
+ * `/manifesto/<faixa>/<curso>/<n>`, ou `/manifesto/<curso>/<n>` para a Faísca. Computação e
+ * Educação financeira ficam em `<faixa>/<curso>/nativo/aula-<n>.manifesto.json`; Matemática, em
+ * `<faixa>/matematica-olimpica/aulas/<nn>-<nome>.manifesto.json`. Só nomes desta lista e números.
+ */
+function manifestoDaAula(path: string): string | null {
+  const achado = path.match(
+    /^\/manifesto\/(?:(faisca|explorador|construtor|inventor|arquiteto|visionario|realizador)\/)?(computacao|educacao-financeira|matematica-olimpica)\/(\d{1,2})$/,
+  )
+  if (!achado) return null
+  const [, faixa = 'faisca', curso, n] = achado
+  const pasta = resolve(app, `../../docs/aulas-interativas/${faixa}/${curso}`)
+  if (curso !== 'matematica-olimpica') {
+    const arquivo = resolve(pasta, `nativo/aula-${Number(n)}.manifesto.json`)
+    return existsSync(arquivo) ? arquivo : null
+  }
+  const aulas = resolve(pasta, 'aulas')
+  if (!existsSync(aulas)) return null
+  const prefixo = `${String(Number(n)).padStart(2, '0')}-`
+  const nome = readdirSync(aulas).find(
+    (arquivo) => arquivo.startsWith(prefixo) && arquivo.endsWith('.manifesto.json'),
+  )
+  return nome ? resolve(aulas, nome) : null
+}
+
 /** O progresso que a aula grava volta como o members devolveria (sem banco). */
 async function echoProgress(request: Request, path: string) {
   const blockId = path.split('/blocks/')[1]?.split('/')[0] ?? ''
@@ -157,16 +184,9 @@ Bun.serve({
     if (path === '/quiz-zappy.js') return new Response(quizScript)
     if (path === '/mascot-idle.js') return new Response(mascotScript)
     if (path === '/faca-voce.js') return new Response(facaVoceScript)
-    const manifesto = path.match(/^\/manifesto\/(computacao|educacao-financeira)\/(\d{1,2})$/)
-    if (manifesto)
-      return new Response(
-        Bun.file(
-          resolve(
-            app,
-            `../../docs/aulas-interativas/faisca/${manifesto[1]}/nativo/aula-${manifesto[2]}.manifesto.json`,
-          ),
-        ),
-      )
+    const manifesto = manifestoDaAula(path)
+    if (manifesto) return new Response(Bun.file(manifesto))
+    if (path.startsWith('/manifesto/')) return new Response(null, { status: 404 })
     if (path === '/zappy/assista-ao-video-v1.mp3')
       return new Response(Bun.file(resolve(app, `public${path}`)))
     // Only owned content-addressed generated artwork is served by this local fixture.

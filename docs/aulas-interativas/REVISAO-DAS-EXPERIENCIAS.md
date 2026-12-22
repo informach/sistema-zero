@@ -43,3 +43,15 @@ medida da idade (Guia de Perfis).
 - **Desenhos e "Ver exemplo":** o desenho mostra o que o pedido diz; o exemplo ensina o gesto sem passar pela
   resposta (regra já aplicada nas revisões de 22/12 das faixas).
 - **Conferir no navegador:** uma forma de abrir cada experiência fora da plataforma, como o `serve.ts` da Faísca.
+
+## O que ficou decidido na tela comum (22/12/2026)
+
+- **História:** saiu da tela de todas as faixas (era a fala inteira do vídeo). Só o Realizador de Computação
+  mantém a "orientação", porque o mesmo jogo serve às formações de pais e educadores, que não têm o vídeo. O Rever
+  fala ao abrir na Faísca e no Explorador (que ainda não lê com fluência).
+- **Tablet deitado:** a coluna de Dica e Recomeçar ao lado do palco (900 px ou mais) vale para todo Faça você com
+  até dois controles, em todas as faixas; o caso com Conferir continua só na Faísca (nenhuma outra tem).
+- **Avanço parcial:** `avancouNaAula` em `faisca-game-stage.tsx` cobre as aulas em duas partes e a Computação do
+  Construtor ao Realizador (recusa a partir do primeiro passo do plano, ou a marca `avancou`).
+- **Prévia:** `bun e2e-scenes/fixtures/serve.ts` em `packages/community-kids` e
+  `/faca-voce?manifesto=<faixa>/<curso>/<n>&momento=2` (ver `packages/community-kids/CLAUDE.md`).

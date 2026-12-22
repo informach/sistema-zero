@@ -20,6 +20,7 @@ import { LessonPreviewProvider } from '@sistemazero/member-shell/components/less
 import { KIDS_LESSON_COPY } from '@sistemazero/member-shell/lib/lesson-copy-kids'
 import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
+import { bandVisual } from '../../src/lib/band-visual'
 
 /**
  * O "Faça você" de uma aula do curso de matemática, com o player e o CSS reais do Kids e a
@@ -27,8 +28,12 @@ import { createRoot } from 'react-dom/client'
  * `?aula=1…12`; Explorador: `?curso=explorador&aula=1…18`; Construtor: `?curso=construtor&aula=1…25`;
  * Inventor: `?curso=inventor&aula=1…32`; Arquiteto: `?curso=arquiteto&aula=1…38`;
  * Visionário: `?curso=visionario&aula=1…42`; Realizador: `?curso=realizador&aula=1…68`.
- * Computação e Educação financeira da Faísca vêm do manifesto da aula:
- * `?manifesto=computacao/1` (1…9) e `?manifesto=educacao-financeira/1` (1…6).
+ * Qualquer aula de qualquer faixa também abre pelo manifesto publicado:
+ * `?manifesto=<faixa>/<curso>/<n>`, com o curso `computacao`, `educacao-financeira` ou
+ * `matematica-olimpica` (ex.: `?manifesto=inventor/computacao/4`,
+ * `?manifesto=explorador/matematica-olimpica/12`). Sem a faixa, é a Faísca
+ * (`?manifesto=computacao/1`). A faixa da página segue a do app: o `data-sz-faixa` só existe da
+ * Faísca ao Inventor (`bandVisual`), como na aula de verdade.
  * `&momento=2` abre a aula pelo segundo momento, para conferir a tela dele.
  */
 const params = new URLSearchParams(location.search)
@@ -42,24 +47,29 @@ const CURSOS = {
   visionario: AULAS_VISIONARIO,
   realizador: AULAS_REALIZADOR,
 } as const
-const curso = params.get('curso')
-const faixa: keyof typeof CURSOS =
-  curso === 'explorador' ||
-  curso === 'construtor' ||
-  curso === 'inventor' ||
-  curso === 'arquiteto' ||
-  curso === 'visionario' ||
-  curso === 'realizador'
-    ? curso
-    : 'faisca'
 const manifesto = params.get('manifesto')
+/** A faixa do manifesto (`faixa/curso/n`) ou a do `?curso=`; sem nenhuma, a Faísca. */
+function faixaDa(nome: string | null | undefined): keyof typeof CURSOS {
+  return nome === 'explorador' ||
+    nome === 'construtor' ||
+    nome === 'inventor' ||
+    nome === 'arquiteto' ||
+    nome === 'visionario' ||
+    nome === 'realizador'
+    ? nome
+    : 'faisca'
+}
+const partes = manifesto?.split('/') ?? []
+const faixa = faixaDa(partes.length === 3 ? partes[0] : params.get('curso'))
 type MomentoDaAula = FaiscaGameActivity['momentos'][number]
 type Momento = Pick<MomentoDaAula, 'rever'> &
   Pick<MomentoDaAula['interaction'], 'prompt' | 'config' | 'solution'> & {
     hints: readonly string[]
   }
 async function doManifesto(caminho: string): Promise<readonly Momento[]> {
-  const lido = (await (await fetch(`/manifesto/${caminho}`)).json()) as {
+  const resposta = await fetch(`/manifesto/${caminho}`)
+  if (!resposta.ok) throw new Error(`Manifesto ${caminho} não existe`)
+  const lido = (await resposta.json()) as {
     blocks: { content?: { activity?: FaiscaGameActivity } }[]
   }
   const atividade = lido.blocks
@@ -104,7 +114,10 @@ function FacaVoceFixture() {
   const [results, setResults] = useState<Record<string, LearningResult>>({})
   const [outcome, setOutcome] = useState('Aguardando')
   return (
-    <main data-sz-faixa={faixa} className="sz-lesson-sections mx-auto max-w-5xl p-4">
+    <main
+      data-sz-faixa={bandVisual(faixa) ?? undefined}
+      className="sz-lesson-sections mx-auto max-w-5xl p-4"
+    >
       <LessonPreviewProvider
         value={{
           answers,
