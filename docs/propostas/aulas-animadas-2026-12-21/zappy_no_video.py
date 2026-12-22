@@ -12,9 +12,19 @@ import re
 
 POSES = {'saudacao', 'pensando', 'celebrando', 'dormindo', 'alivio', 'falando'}
 MAX_PALAVRAS = 14
-LOTES = {'zappy': 'zappy-videos.elevenlabs.txt', 'debinha-crianca': 'debinha-videos.elevenlabs.txt', 'dede-crianca': 'dede-videos.elevenlabs.txt'}
-DE_QUEM = {'zappy': 'do Zappy', 'debinha-crianca': 'da Debinha', 'dede-crianca': 'do Dedé'}
+VERSOES = ('crianca', 'inventor', 'arquiteto', 'visionario')
+# Cada curso é de uma faixa, então cada personagem tem um lote só por curso, qualquer que seja a versão do acervo.
+LOTES = {'zappy': 'zappy-videos.elevenlabs.txt',
+         **{f'debinha-{v}': 'debinha-videos.elevenlabs.txt' for v in VERSOES},
+         **{f'dede-{v}': 'dede-videos.elevenlabs.txt' for v in VERSOES}}
+DE_QUEM = {'zappy': 'do Zappy', **{f'debinha-{v}': 'da Debinha' for v in VERSOES}, **{f'dede-{v}': 'do Dedé' for v in VERSOES}}
 MAX_PALAVRAS_CRIANCA = 10
+MAX_PALAVRAS_ADOLESCENTE = 14
+
+
+def maximo_do_personagem(quem):
+    """Até 10 palavras na versão criança; até 14 do Inventor em diante (STORYBOARD-EDISVG.md, Elenco)."""
+    return MAX_PALAVRAS_CRIANCA if quem.endswith('-crianca') else MAX_PALAVRAS_ADOLESCENTE
 CRIANCA_CITADA = re.compile(r'\b(?:Debinha|Dedé|[Ee]la|[Ee]le) (?:\w+ )?(?:perguntou|disse|falou|respondeu)\b')
 CITADO = re.compile(r'\bZappy (?:\w+ )?(?:perguntou|disse|falou|achou|estranhou|pensou|respondeu|ficou pensando|ficou curioso)\b')
 
@@ -75,7 +85,7 @@ def conferir_criancas(clipe, fala):
             erros.append(f'{quem} fala e não está no elenco')
         if f in pausas:
             erros.append(f'a pausa de participação é da professora ("{f}")')
-        erros += conferir_frase(f, texto, quem, MAX_PALAVRAS_CRIANCA)
+        erros += conferir_frase(f, texto, quem, maximo_do_personagem(quem))
     return erros
 
 
