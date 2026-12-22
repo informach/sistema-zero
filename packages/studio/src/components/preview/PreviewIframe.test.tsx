@@ -10,7 +10,10 @@ import { useLogsStore } from '../../state/logsStore'
 import { captureProjectStorageScope } from '../../state/projectStorageRuntime'
 import { useProjectStore } from '../../state/projectStore'
 import { useProRun } from '../../state/proRun'
+import { StudioStoresContext } from '../../state/storesContext'
+import { createStudioStores } from '../../state/studioStores'
 import { useUIStore } from '../../state/uiStore'
+import { STANDALONE_CONFIG, StudioConfigProvider } from '../../studio/config'
 import { StudioExecutionProvider } from '../../studio/observation'
 import {
   chosenCoverPausesSnapshots,
@@ -97,6 +100,38 @@ describe('PreviewIframe', () => {
       release()
       read.mockRestore()
     }
+  })
+
+  it('na Faísca, a falha ao guardar antes de rodar mostra uma nova tentativa no palco', async () => {
+    let storageBusy = true
+    const stores = createStudioStores({
+      persistence: {
+        load: async () => null,
+        save: async () => {
+          if (storageBusy) throw new Error('Falha de gravação')
+        },
+      },
+    })
+    const project = createPreviewProject()
+    stores.project.setState({ project, isDirty: true })
+    stores.ui.setState({ previewRunning: false })
+    render(
+      <StudioStoresContext.Provider value={stores}>
+        <StudioConfigProvider value={{ ...STANDALONE_CONFIG, faisca: true }}>
+          <PreviewIframe />
+        </StudioConfigProvider>
+      </StudioStoresContext.Provider>,
+    )
+    await act(async () => stores.proRun.getState().actions?.run())
+    expect((await screen.findByRole('alert')).textContent).toContain('Não deu para guardar o jogo')
+    expect(stores.project.getState().project).toBe(project)
+    expect(getPreviewSrcDoc()).toBe(PAUSED_PREVIEW_DOC)
+
+    storageBusy = false
+    fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
+    await waitFor(() => expect(getPreviewSrcDoc()).toContain('Preview automático'))
+    expect(screen.queryByRole('alert')).toBeNull()
+    expect(stores.project.getState().isDirty).toBe(false)
   })
 
   it('preserva o jogo ao preparar outra fonte e permite Parar durante a preparação', async () => {

@@ -28,6 +28,16 @@ export class PensaApiError extends Error {
   }
 }
 
+export class PensaStudioOpenError extends Error {
+  constructor(
+    readonly reason: 'board-save' | 'cloud-check',
+    options?: ErrorOptions,
+  ) {
+    super(reason, options)
+    this.name = 'PensaStudioOpenError'
+  }
+}
+
 export type PensaMascotPose = 'happy' | 'thinking' | 'celebrating' | 'sleeping' | 'speaking'
 
 /** Browser integration only. Project availability is supplied by the server. */
@@ -79,8 +89,8 @@ export interface PensaHostAdapter {
   }): void
   /**
    * "Fazer no Estúdio" do quadro da Faísca (15/12/2026): o host cria (ou acha) o projeto da Cena
-   * Viva da ideia e navega para ele. A história só leva ids (`readPensaFaiscaStory`), nunca o texto
-   * escrito pela criança. Recusa (lança) quando não consegue: o quadro mostra o recado. Sem o
+   * Viva da ideia e navega para ele. A história leva figuras, imagens e ações, sem os balões
+   * escritos pela criança. Recusa (lança) quando não consegue: o quadro mostra o recado. Sem o
    * campo, o botão não aparece.
    */
   onOpenStudio?: (input: { story: PensaFaiscaStory; boardId: string }) => Promise<void>

@@ -1852,6 +1852,22 @@ export function PreviewIframe(): JSX.Element {
           </div>
         </div>
       )}
+      {faisca && preparationError && !preparingRun && (
+        <div
+          role="alert"
+          className="absolute inset-0 flex items-center justify-center bg-sz-panel/95 p-6 text-center"
+        >
+          <div className="max-w-sm rounded-md border border-sz-border bg-sz-bg p-4 shadow-lg">
+            <p className="text-sm font-semibold text-sz-fg">Não deu para guardar o jogo</p>
+            <p className="mt-2 text-xs text-sz-fg-soft">
+              Seus blocos continuam aqui. Tente guardar e rodar de novo.
+            </p>
+            <Button className="mt-3" size="sm" variant="primary" onClick={handleRefresh}>
+              Tentar de novo
+            </Button>
+          </div>
+        </div>
+      )}
       {touchInput && usesKeyboardControls && previewRunning && !previewPaused && (
         <VirtualGamepad onInput={sendVirtualGamepadInput} />
       )}

@@ -21,14 +21,13 @@ import {
   useRef,
   useState,
 } from 'react'
-import type { PensaHostAdapter } from '../../core/types'
+import { type PensaHostAdapter, PensaStudioOpenError } from '../../core/types'
 import { ItemArt, MiniArt } from './FaiscaArt'
 import {
-  ESTUDIO_NAO_ABRIU,
+  ESTUDIO_FALHA,
   FICAR_NO_PENSA,
   FxNaoVeio,
   FxPassagemIndo,
-  IDEIA_CONTINUA_NO_PENSA,
   PASSAGEM_INDO_ESTUDIO,
 } from './FaiscaPassagem'
 import { ActionsSheet, BridgeSheet, ChooseSheet, DrawSheet, FiguresSheet } from './FaiscaSheets'
@@ -147,7 +146,8 @@ export function FaiscaBoard({
   const [bridge, setBridge] = useState(false)
   const [naming, setNaming] = useState(false)
   const [history, setHistory] = useState(false)
-  const [studio, setStudio] = useState<'idle' | 'opening' | 'failed'>('idle')
+  const [studio, setStudio] = useState<'idle' | 'opening' | keyof typeof ESTUDIO_FALHA>('idle')
+  const studioFailure = studio === 'idle' || studio === 'opening' ? null : ESTUDIO_FALHA[studio]
   const storyButton = useRef<HTMLButtonElement | null>(null)
   const studioButton = useRef<HTMLButtonElement | null>(null)
   const opener = useRef<HTMLElement | null>(null)
@@ -209,8 +209,8 @@ export function FaiscaBoard({
       await onOpenStudio()
       setStudio('idle')
       setBridge(false)
-    } catch {
-      setStudio('failed')
+    } catch (error) {
+      setStudio(error instanceof PensaStudioOpenError ? error.reason : 'failed')
     }
   }
 
@@ -413,10 +413,9 @@ export function FaiscaBoard({
       {studio === 'opening' && !bridge ? (
         <FxPassagemIndo frase={PASSAGEM_INDO_ESTUDIO} de="ideia" para="estudio" />
       ) : null}
-      {studio === 'failed' && !bridge ? (
+      {studioFailure && !bridge ? (
         <FxNaoVeio
-          titulo={ESTUDIO_NAO_ABRIU}
-          detalhe={IDEIA_CONTINUA_NO_PENSA}
+          {...studioFailure}
           zappy={zappyThinking}
           listen={listen}
           onRetry={() => void openStudio()}
@@ -483,7 +482,8 @@ export function FaiscaBoard({
           zappy={mascot?.happy}
           listen={listen}
           opening={studio === 'opening'}
-          failed={studio === 'failed'}
+          failure={studioFailure}
+          hasPinta={Boolean(pintaDrawings)}
           zappyThinking={zappyThinking}
           onStay={() => setStudio('idle')}
           returnFocusTo={studioButton}

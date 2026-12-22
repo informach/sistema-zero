@@ -239,6 +239,8 @@ export interface PensaFaiscaStory {
   onde: string | null
   /** Cópias do quadro. Não dependem de acesso à biblioteca de outro perfil. */
   imagens?: Partial<Record<'quem' | 'onde', string>>
+  /** Lugares com rascunho no quadro, para a faixa explicar o uso da figura padrão no jogo. */
+  rascunhos?: ('quem' | 'onde')[]
   /** Referência local de Quem. A imagem do quadro é a referência visual para conferir a origem. */
   personagemPintaId?: string
   passos: PensaFaiscaStoryStep[]
@@ -316,11 +318,13 @@ export function readPensaFaiscaStory(doc: PensaBoardDocument): PensaFaiscaStory 
   const slotOf = faiscaSlotGroups(doc)
   if (!slotOf) return null
   const imagens: NonNullable<PensaFaiscaStory['imagens']> = {}
+  const rascunhos: NonNullable<PensaFaiscaStory['rascunhos']> = []
   let personagemPintaId: string | null = null
   const items = new Map<string, { figura: string | null; acao: string | null }>()
   for (const node of doc.nodes) {
     const slot = node.kind === 'group' || !node.groupId ? undefined : slotOf.get(node.groupId)
     if (!slot || items.has(slot)) continue
+    if (node.kind === 'drawing' && (slot === 'quem' || slot === 'onde')) rascunhos.push(slot)
     if (node.kind === 'image' && (slot === 'quem' || slot === 'onde')) {
       const image = PensaBoardImageSchema.safeParse(node.image)
       if (image.success) {
@@ -339,6 +343,7 @@ export function readPensaFaiscaStory(doc: PensaBoardDocument): PensaFaiscaStory 
     titulo: doc.title,
     ...(personagemPintaId ? { personagemPintaId } : {}),
     ...(imagens.quem || imagens.onde ? { imagens } : {}),
+    ...(rascunhos.length ? { rascunhos } : {}),
     quem: items.get('quem')?.figura ?? null,
     onde: items.get('onde')?.figura ?? null,
     passos: PENSA_FAISCA_STEPS.map((lugar) => ({

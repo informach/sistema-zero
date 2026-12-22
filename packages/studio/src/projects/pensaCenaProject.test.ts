@@ -55,6 +55,16 @@ test('Fazer no Estúdio cria o projeto da ideia no perfil e, da segunda vez, abr
     'pronta:lagoa',
   )
 
+  const sameTitle = await openCenaProjectFromPensaStory(story, {
+    boardId: '11111111-2222-4333-8444-555555555555',
+    namespace,
+  })
+  expect(sameTitle.created).toBe(true)
+  expect(sameTitle.id).not.toBe(first.id)
+  expect((await loadProjectById(sameTitle.id, getProjectStorageScope(namespace)))?.name).toBe(
+    saved?.name ?? '',
+  )
+
   // Outro perfil, outro armazenamento.
   const other = await openCenaProjectFromPensaStory(story, {
     boardId,
