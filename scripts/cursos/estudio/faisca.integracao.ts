@@ -106,6 +106,25 @@ test('Faísca • o teste da abelha para na pedra e a borboleta aguarda a previs
   )
 })
 
+test('Faísca • o clique coincide com o contato e a caixinha repete a melodia mais forte', () => {
+  const partes = clips.filter((e) => e.curso === 'computacao-faisca' && e.c.aula === 7)
+  expect(partes).toHaveLength(2)
+  const [quarto, sala] = partes.map((e) => recipe.parse(JSON.parse(read(e.file))))
+  expect(quarto!.dialogos.map((d) => d.ator)).toEqual(['debinha-crianca'])
+  expect(sala!.dialogos.map((d) => d.ator)).toEqual(['zappy'])
+  for (const r of [quarto!, sala!]) {
+    const cliques = r.som.efeitos!.filter((s) => s.efeito === 'clique').map((s) => s.em)
+    const toques = r.gestos.filter((g) => g.pose === 'pressionar')
+    expect(toques.length).toBeGreaterThan(1)
+    for (const g of toques) expect(cliques).toContainEqual(g.em)
+  }
+  const musica = sala!.som.efeitos!.filter((s) => s.efeito === 'caixinha')
+  expect(musica.at(-1)!.volume).toBeGreaterThan(musica[0]!.volume)
+  expect(sala!.pecas.filter((p) => p.arte.startsWith('faisca-toque-nota-') && !p.ate)).toHaveLength(
+    5,
+  )
+})
+
 test('Faísca • os sinais, os gestos e as condições da aula 6 continuam distintos', () => {
   const partes = clips.filter((e) => e.curso === 'computacao-faisca' && e.c.aula === 6)
   expect(partes).toHaveLength(2)

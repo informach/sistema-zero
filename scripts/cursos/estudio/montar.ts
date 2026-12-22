@@ -511,6 +511,12 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
         const thumb = side === 'd' && event.pose.startsWith('joinha-')
         let hand = thumb ? event.pose : pose.hand
         let { shoulder, elbow } = pose
+        if (event.pose === 'abracar') {
+          // Cotovelos para fora, punhos escondidos atrás do brinquedo.
+          shoulder = side === 'd' ? -11 : 11
+          elbow = side === 'd' ? 106 : -106
+          hand = 'open'
+        }
         if (event.pose === 'bracos-abertos') {
           hand = 'alto'
           shoulder = side === 'd' ? -74 : 74

@@ -13,6 +13,7 @@ import {
 } from '../../../studio/molda-library'
 import { addMoldaCreationToProject, raylibReadyCreation } from '../addCreationToProject'
 import { projectHas3DConsumer } from '../has3DConsumer'
+import { useImport3DGate } from '../useImport3DGate'
 
 const EMPTY_ASSETS: ProjectAsset[] = []
 
@@ -56,7 +57,7 @@ export function useMoldaImporter({ onImported, enabled = true }: UseMoldaImporte
       raylib: !!s.project && isPythonProject(s.project) && projectUsesRaylib(s.project),
     })),
   )
-  const gate = useMemo(() => ({ has3D, raylib }), [has3D, raylib])
+  const gate = useImport3DGate(has3D, raylib)
 
   const [load, setLoad] = useState<MoldaLoadState>({ phase: 'loading' })
   const [reloadKey, setReloadKey] = useState(0)

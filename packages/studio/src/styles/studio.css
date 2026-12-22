@@ -260,6 +260,15 @@
   grid-row: 1;
   align-items: center;
   min-height: 0;
+  /* Na tabela, o espaço entre o nome e o menu abre o projeto pelo botão da linha. */
+  pointer-events: none;
+}
+[data-sz-theme] .sz-project-card--row > .sz-project-card__name > * {
+  pointer-events: auto;
+}
+[data-sz-theme] .sz-project-card--row > .sz-project-card__name > .sz-tool-card-title {
+  flex: 0 1 auto;
+  min-width: 0;
 }
 [data-sz-theme] .sz-project-card--row > .sz-project-card__origin {
   grid-column: 2;
@@ -4444,6 +4453,9 @@
     font-size: 0.8125rem;
     font-weight: 800;
     color: var(--color-sz-bg);
+  }
+  .sz-trazer-m__cartao[aria-disabled="true"] .sz-trazer-m__caixa {
+    color: var(--color-sz-fg);
   }
   .sz-trazer-m__cartao[aria-pressed="true"] .sz-trazer-m__caixa {
     border-color: var(--color-sz-accent);

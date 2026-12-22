@@ -26,7 +26,7 @@ interface Person {
 }
 
 /** Uma pessoa da equipe com o editor aberto no projeto Jogo 2D e a aba do laboratório. */
-async function openEditor(browser: Browser, person: string): Promise<Person> {
+async function openEditor(browser: Browser, person: string, source = project): Promise<Person> {
   const context = await browser.newContext()
   const page = await context.newPage()
   const errors: string[] = []
@@ -41,7 +41,7 @@ async function openEditor(browser: Browser, person: string): Promise<Person> {
   await page.locator('input[name="project-import-file"]').setInputFiles({
     name: 'coleta.szproject.json',
     mimeType: 'application/json',
-    buffer: Buffer.from(project),
+    buffer: Buffer.from(source),
   })
   await expect(page).toHaveURL(/\/editor\//, { timeout: 30_000 })
   await page.getByRole('tab', { name: 'Quatro jogadores' }).click()
@@ -200,3 +200,92 @@ test('duas pessoas da equipe jogam a mesma sala online do Jogo 2D pelo editor', 
   await expectPhase(b, 'failed', 30_000)
   await expect(status(b.page)).toHaveText('A sala foi encerrada.')
 })
+
+/** Os outros motores JavaScript do laboratório, pelo mesmo caminho online (passo 3). */
+const ENGINES = [
+  {
+    name: '2D Avançado',
+    fixture: 'multiplayer-editor-lab-advanced',
+    people: { chromium: ['e', 'f'], firefox: ['k', 'l'] },
+    webgl: false,
+    heroX: () => (window as unknown as { heroi: { x: number } }).heroi.x,
+  },
+  {
+    name: '3D',
+    fixture: 'multiplayer-editor-lab-3d',
+    people: { chromium: ['g', 'h'] },
+    webgl: true,
+    heroX: () => (window as unknown as { heroi: { position: { x: number } } }).heroi.position.x,
+  },
+  {
+    name: '3D Avançado',
+    fixture: 'multiplayer-editor-lab-3d-advanced',
+    people: { chromium: ['i', 'j'] },
+    webgl: true,
+    heroX: () =>
+      (window as unknown as { heroi: { mesh: { position: { x: number } } } }).heroi.mesh.position.x,
+  },
+] as const
+
+for (const engine of ENGINES)
+  test(`duas pessoas jogam a sala online do ${engine.name} pelo editor`, async ({
+    browser,
+    browserName,
+  }, testInfo) => {
+    // O WebGL do Firefox no CI só abre com janela (xvfb), no job próprio do laboratório 3D.
+    test.skip(
+      engine.webgl && browserName !== 'chromium',
+      'WebGL do Firefox no CI: só com janela (job studio-e2e-firefox-webgl)',
+    )
+    test.setTimeout(300_000)
+    const source = execFileSync(
+      'bun',
+      ['--no-env-file', `packages/studio/e2e/fixtures/${engine.fixture}/project.ts`],
+      { cwd: repo, encoding: 'utf8', windowsHide: true, maxBuffer: 8 * 1024 * 1024 },
+    )
+    const pair = (engine.people as Record<string, readonly string[]>)[testInfo.project.name]
+    if (!pair) throw new Error(`Sem dupla para ${testInfo.project.name}`)
+    const [host, guest] = pair as [string, string]
+    const a = await openEditor(browser, host, source)
+    const b = await openEditor(browser, guest, source)
+    // Quem abre guarda na conta o projeto que o editor abriu (com o id que o editor deu).
+    const id = decodeURIComponent(
+      new URL(a.page.url()).pathname.split('/').filter(Boolean).pop() ?? '',
+    )
+    const saved = await fetch(`${stack}/ensaio/guardar`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ pessoa: host, project: { ...JSON.parse(source), id } }),
+    })
+    expect(saved.status).toBe(200)
+
+    await online(a.page).getByRole('button', { name: 'Abrir a sala online' }).click()
+    await expectPhase(a, 'lobby', 90_000)
+    const code = (await online(a.page).locator('[data-online-code]').textContent())?.trim() ?? ''
+    await online(b.page).locator('[data-online-code-input]').fill(code)
+    await online(b.page).getByRole('button', { name: 'Entrar na sala' }).click()
+    await expectPhase(b, 'lobby', 60_000)
+    for (const person of [a, b])
+      await online(person.page).getByRole('button', { name: 'Estou pronto' }).click()
+    await expect(status(a.page)).toContainText('Prontos: 2', { timeout: 30_000 })
+    await online(a.page).getByRole('button', { name: 'Começar a partida' }).click()
+    for (const person of [a, b]) await expectPhase(person, 'playing', 90_000)
+
+    // As duas telas abrem o jogo que o servidor conferiu; o teclado de quem abriu move o personagem.
+    const screenA = await screenOf(a)
+    await screenOf(b)
+    const before = await screenA.evaluate(engine.heroX)
+    await online(a.page).locator('iframe[data-online-screen]').click()
+    await a.page.keyboard.down('ArrowRight')
+    try {
+      await expect
+        .poll(() => screenA.evaluate(engine.heroX), { timeout: 20_000 })
+        .toBeGreaterThan(before)
+    } finally {
+      await a.page.keyboard.up('ArrowRight')
+    }
+
+    await online(a.page).getByRole('button', { name: 'Encerrar a sala' }).click()
+    await expectPhase(a, 'closed')
+    await expectPhase(b, 'failed', 30_000)
+  })

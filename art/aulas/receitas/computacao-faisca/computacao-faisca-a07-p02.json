@@ -1,0 +1,1356 @@
+{
+  "versao": 1,
+  "marca": false,
+  "cenario": "faisca-toque-sala",
+  "retomada": {
+    "arte": "faisca-toque-quarto",
+    "em": {
+      "fala": "o dedé ganhou",
+      "offset": -0.45,
+      "vez": 1
+    },
+    "duracao": 0.26
+  },
+  "iris": {
+    "fala": "o dedé ganhou",
+    "offset": -0.14,
+    "vez": 1
+  },
+  "atores": [
+    {
+      "id": "helena",
+      "x": 350,
+      "y": 142,
+      "escala": 1.16
+    },
+    {
+      "id": "dede-crianca",
+      "x": 737,
+      "y": 276,
+      "escala": 1.03
+    },
+    {
+      "id": "zappy",
+      "x": 715,
+      "y": 334,
+      "escala": 0.94,
+      "de": {
+        "fala": "nas notinhas crescendo",
+        "offset": 0.08,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é a sua vez",
+        "offset": 0.53,
+        "vez": 1
+      }
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "E se a caixinha estivesse desligada, o sinal de mais ia funcionar?",
+      "tomada": "fala-zappy-3d0f055083917951e51a"
+    }
+  ],
+  "pecas": [
+    {
+      "id": "noite",
+      "arte": "faisca-toque-noite",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "ate": {
+        "fala": "e a luz acendeu",
+        "offset": 0.17,
+        "vez": 1
+      },
+      "entrada": "fixa",
+      "fundoIntegral": true
+    },
+    {
+      "id": "parede",
+      "arte": "faisca-toque-apagado",
+      "x": 668,
+      "y": 476,
+      "escala": 1,
+      "ate": {
+        "fala": "o dedé ganhou",
+        "offset": -0.14,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "retorno",
+      "arte": "faisca-toque-aceso",
+      "x": 668,
+      "y": 476,
+      "escala": 1,
+      "de": "o interruptor e",
+      "ate": {
+        "fala": "o dedé ganhou",
+        "offset": -0.14,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "ursinho",
+      "arte": "faisca-toque-ursinho",
+      "x": 1300,
+      "y": 457,
+      "escala": 1.04,
+      "de": "e a luz acendeu",
+      "ate": {
+        "fala": "o dedé ganhou",
+        "offset": -0.14,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "fundo",
+      "arte": "faisca-toque-fundo",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "esses desenhos",
+        "offset": -0.47,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "quando o dedé",
+        "offset": -0.020000000000000018,
+        "vez": 1
+      },
+      "entrada": "fixa",
+      "fundoIntegral": true
+    },
+    {
+      "id": "balcao",
+      "arte": "faisca-toque-prateleira",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "e se a caixinha",
+        "offset": -0.48,
+        "vez": 1
+      },
+      "entrada": "fixa",
+      "fundoIntegral": true
+    },
+    {
+      "id": "mesa",
+      "arte": "faisca-toque-mesa",
+      "x": 760,
+      "y": 691,
+      "escala": 1,
+      "de": {
+        "fala": "o dedé ganhou",
+        "offset": -0.14,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "caixa",
+      "arte": "faisca-toque-caixinha",
+      "x": 850,
+      "y": 319,
+      "escala": 1,
+      "de": {
+        "fala": "o dedé ganhou",
+        "offset": -0.14,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "contorno",
+      "arte": "faisca-toque-halo",
+      "x": 923.5,
+      "y": 483.5,
+      "escala": 0.795,
+      "de": {
+        "fala": "esta bolinha",
+        "offset": -0.16,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "que aparece na",
+        "offset": -0.16,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "simbolo",
+      "arte": "faisca-toque-simbolo",
+      "x": 1403,
+      "y": 272,
+      "escala": 1.21,
+      "de": {
+        "fala": "esta bolinha",
+        "offset": -0.16,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "que aparece na",
+        "offset": -0.16,
+        "vez": 1
+      },
+      "entrada": "crescer"
+    },
+    {
+      "id": "tv",
+      "arte": "faisca-toque-tv",
+      "x": 545,
+      "y": 312,
+      "escala": 1.12,
+      "de": "na televisão",
+      "ate": {
+        "fala": "quando o dedé",
+        "offset": -0.23,
+        "vez": 1
+      },
+      "entrada": "crescer"
+    },
+    {
+      "id": "computador",
+      "arte": "faisca-toque-computador",
+      "x": 988,
+      "y": 312,
+      "escala": 1.12,
+      "de": "no computador",
+      "ate": {
+        "fala": "quando o dedé",
+        "offset": -0.23,
+        "vez": 1
+      },
+      "entrada": "crescer"
+    },
+    {
+      "id": "ventilador",
+      "arte": "faisca-toque-ventilador",
+      "x": 1431,
+      "y": 312,
+      "escala": 1.12,
+      "de": "e em muitos",
+      "ate": {
+        "fala": "quando o dedé",
+        "offset": -0.23,
+        "vez": 1
+      },
+      "entrada": "crescer"
+    },
+    {
+      "id": "led",
+      "arte": "faisca-toque-ligada",
+      "x": 938,
+      "y": 498,
+      "escala": 1,
+      "de": {
+        "fala": "toca nela",
+        "offset": 0.3,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "liga",
+      "arte": "faisca-toque-toque",
+      "x": 925.5,
+      "y": 485.5,
+      "escala": 1.55,
+      "de": {
+        "fala": "toca nela",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "toca nela",
+        "offset": 0.8300000000000001,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "do",
+      "arte": "faisca-toque-nota-0",
+      "x": 1045,
+      "y": 343,
+      "escala": 0.65,
+      "de": {
+        "fala": "toca nela",
+        "offset": 0.45999999999999996,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "repare nas",
+        "offset": 0.43,
+        "vez": 1
+      },
+      "entrada": "fixa",
+      "mover": [
+        {
+          "em": {
+            "fala": "toca nela",
+            "offset": 0.45999999999999996,
+            "vez": 1
+          },
+          "x": 934,
+          "y": 142,
+          "duracao": 0.68,
+          "arco": 22
+        }
+      ],
+      "oscilar": {
+        "em": {
+          "fala": "toca nela",
+          "offset": 1.16,
+          "vez": 1
+        },
+        "periodo": 0.87,
+        "ciclos": 5,
+        "graus": 12
+      }
+    },
+    {
+      "id": "mi",
+      "arte": "faisca-toque-nota-1",
+      "x": 1045,
+      "y": 343,
+      "escala": 0.65,
+      "de": {
+        "fala": "toca nela",
+        "offset": 0.78,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "repare nas",
+        "offset": 0.43,
+        "vez": 1
+      },
+      "entrada": "fixa",
+      "mover": [
+        {
+          "em": {
+            "fala": "toca nela",
+            "offset": 0.78,
+            "vez": 1
+          },
+          "x": 1066,
+          "y": 88,
+          "duracao": 0.68,
+          "arco": 22
+        }
+      ],
+      "oscilar": {
+        "em": {
+          "fala": "toca nela",
+          "offset": 1.48,
+          "vez": 1
+        },
+        "periodo": 0.87,
+        "ciclos": 5,
+        "graus": 12
+      }
+    },
+    {
+      "id": "sol",
+      "arte": "faisca-toque-nota-2",
+      "x": 1045,
+      "y": 343,
+      "escala": 0.65,
+      "de": {
+        "fala": "toca nela",
+        "offset": 1.1,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "repare nas",
+        "offset": 0.43,
+        "vez": 1
+      },
+      "entrada": "fixa",
+      "mover": [
+        {
+          "em": {
+            "fala": "toca nela",
+            "offset": 1.1,
+            "vez": 1
+          },
+          "x": 1198,
+          "y": 135,
+          "duracao": 0.68,
+          "arco": 22
+        }
+      ],
+      "oscilar": {
+        "em": {
+          "fala": "toca nela",
+          "offset": 1.8,
+          "vez": 1
+        },
+        "periodo": 0.87,
+        "ciclos": 5,
+        "graus": 12
+      }
+    },
+    {
+      "id": "mais",
+      "arte": "faisca-toque-halo",
+      "x": 1124.5,
+      "y": 483.5,
+      "escala": 0.795,
+      "de": {
+        "fala": "e este outro",
+        "offset": -0.12,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "repare nas",
+        "offset": 0.63,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "ar",
+      "arte": "faisca-toque-toque",
+      "x": 580,
+      "y": 322,
+      "escala": 1.26,
+      "de": {
+        "fala": "no ar comigo",
+        "offset": 0.19,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "no ar comigo",
+        "offset": 0.78,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "aumenta",
+      "arte": "faisca-toque-toque",
+      "x": 409.5,
+      "y": 485.5,
+      "escala": 1.55,
+      "de": {
+        "fala": "no ar comigo",
+        "offset": 0.19,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "no ar comigo",
+        "offset": 0.78,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "alto-a",
+      "arte": "faisca-toque-nota-0",
+      "x": 1045,
+      "y": 343,
+      "escala": 0.95,
+      "de": {
+        "fala": "repare nas",
+        "offset": 0.22,
+        "vez": 1
+      },
+      "entrada": "fixa",
+      "mover": [
+        {
+          "em": {
+            "fala": "repare nas",
+            "offset": 0.22,
+            "vez": 1
+          },
+          "x": 755,
+          "y": 131,
+          "duracao": 0.68,
+          "arco": 22
+        }
+      ],
+      "oscilar": {
+        "em": {
+          "fala": "repare nas",
+          "offset": 0.9199999999999999,
+          "vez": 1
+        },
+        "periodo": 0.87,
+        "ciclos": 4,
+        "graus": 12
+      }
+    },
+    {
+      "id": "alto-b",
+      "arte": "faisca-toque-nota-1",
+      "x": 1045,
+      "y": 343,
+      "escala": 0.95,
+      "de": {
+        "fala": "repare nas",
+        "offset": 0.41000000000000003,
+        "vez": 1
+      },
+      "entrada": "fixa",
+      "mover": [
+        {
+          "em": {
+            "fala": "repare nas",
+            "offset": 0.41000000000000003,
+            "vez": 1
+          },
+          "x": 897,
+          "y": 79,
+          "duracao": 0.68,
+          "arco": 22
+        }
+      ],
+      "oscilar": {
+        "em": {
+          "fala": "repare nas",
+          "offset": 1.1099999999999999,
+          "vez": 1
+        },
+        "periodo": 0.87,
+        "ciclos": 4,
+        "graus": 12
+      }
+    },
+    {
+      "id": "alto-c",
+      "arte": "faisca-toque-nota-2",
+      "x": 1045,
+      "y": 343,
+      "escala": 0.95,
+      "de": {
+        "fala": "repare nas",
+        "offset": 0.6,
+        "vez": 1
+      },
+      "entrada": "fixa",
+      "mover": [
+        {
+          "em": {
+            "fala": "repare nas",
+            "offset": 0.6,
+            "vez": 1
+          },
+          "x": 1039,
+          "y": 181,
+          "duracao": 0.68,
+          "arco": 22
+        }
+      ],
+      "oscilar": {
+        "em": {
+          "fala": "repare nas",
+          "offset": 1.2999999999999998,
+          "vez": 1
+        },
+        "periodo": 0.87,
+        "ciclos": 4,
+        "graus": 12
+      }
+    },
+    {
+      "id": "alto-d",
+      "arte": "faisca-toque-nota-3",
+      "x": 1045,
+      "y": 343,
+      "escala": 0.95,
+      "de": {
+        "fala": "repare nas",
+        "offset": 0.79,
+        "vez": 1
+      },
+      "entrada": "fixa",
+      "mover": [
+        {
+          "em": {
+            "fala": "repare nas",
+            "offset": 0.79,
+            "vez": 1
+          },
+          "x": 1181,
+          "y": 94,
+          "duracao": 0.68,
+          "arco": 22
+        }
+      ],
+      "oscilar": {
+        "em": {
+          "fala": "repare nas",
+          "offset": 1.49,
+          "vez": 1
+        },
+        "periodo": 0.87,
+        "ciclos": 4,
+        "graus": 12
+      }
+    },
+    {
+      "id": "alto-e",
+      "arte": "faisca-toque-nota-4",
+      "x": 1045,
+      "y": 343,
+      "escala": 0.95,
+      "de": {
+        "fala": "repare nas",
+        "offset": 0.98,
+        "vez": 1
+      },
+      "entrada": "fixa",
+      "mover": [
+        {
+          "em": {
+            "fala": "repare nas",
+            "offset": 0.98,
+            "vez": 1
+          },
+          "x": 1323,
+          "y": 164,
+          "duracao": 0.68,
+          "arco": 22
+        }
+      ],
+      "oscilar": {
+        "em": {
+          "fala": "repare nas",
+          "offset": 1.68,
+          "vez": 1
+        },
+        "periodo": 0.87,
+        "ciclos": 4,
+        "graus": 12
+      }
+    },
+    {
+      "id": "outra",
+      "arte": "faisca-toque-caixinha",
+      "x": 823,
+      "y": 480,
+      "escala": 0.87,
+      "de": {
+        "fala": "e se a caixinha",
+        "offset": -0.13,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "duvida",
+      "arte": "faisca-toque-duvida",
+      "x": 1070,
+      "y": 348,
+      "escala": 0.82,
+      "de": {
+        "fala": "e se a caixinha",
+        "offset": -0.13,
+        "vez": 1
+      },
+      "entrada": "crescer"
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "pose": "apontar-d",
+      "em": "apertou o interruptor",
+      "segundos": 1.6,
+      "alvo": "parede"
+    },
+    {
+      "ator": "helena",
+      "pose": "pensar",
+      "em": "e se o botão",
+      "segundos": 1.38
+    },
+    {
+      "ator": "dede-crianca",
+      "pose": "apontar-d",
+      "em": "uma caixinha de música",
+      "segundos": 1.71,
+      "alvo": "caixa"
+    },
+    {
+      "ator": "helena",
+      "pose": "olhar",
+      "em": "cada botão tem",
+      "segundos": 1.55,
+      "alvo": "caixa"
+    },
+    {
+      "ator": "helena",
+      "pose": "apresentar",
+      "em": "esses desenhos",
+      "segundos": 1.62
+    },
+    {
+      "ator": "helena",
+      "pose": "apontar-d",
+      "em": "esta bolinha",
+      "segundos": 2.12,
+      "alvo": "simbolo"
+    },
+    {
+      "ator": "helena",
+      "pose": "apresentar",
+      "em": "que aparece na",
+      "segundos": 1.62
+    },
+    {
+      "ator": "helena",
+      "pose": "olhar",
+      "em": "em muitos aparelhos",
+      "segundos": 1.18,
+      "alvo": "ventilador"
+    },
+    {
+      "ator": "dede-crianca",
+      "pose": "pressionar",
+      "em": {
+        "fala": "toca nela",
+        "offset": 0.3,
+        "vez": 1
+      },
+      "segundos": 0.72,
+      "alvo": "liga"
+    },
+    {
+      "ator": "dede-crianca",
+      "pose": "olhar",
+      "em": "a música começa",
+      "segundos": 2.17,
+      "alvo": "do"
+    },
+    {
+      "ator": "helena",
+      "pose": "olhar",
+      "em": "é o sinal de mais",
+      "segundos": 1.93,
+      "alvo": "mais"
+    },
+    {
+      "ator": "helena",
+      "pose": "apresentar",
+      "em": "mais música",
+      "segundos": 1.29
+    },
+    {
+      "ator": "helena",
+      "pose": "pressionar",
+      "em": {
+        "fala": "no ar comigo",
+        "offset": 0.25,
+        "vez": 1
+      },
+      "alvo": "ar"
+    },
+    {
+      "ator": "dede-crianca",
+      "pose": "pressionar",
+      "em": {
+        "fala": "no ar comigo",
+        "offset": 0.25,
+        "vez": 1
+      },
+      "alvo": "aumenta"
+    },
+    {
+      "ator": "helena",
+      "pose": "repouso",
+      "em": {
+        "fala": "repare nas",
+        "offset": 0.52,
+        "vez": 1
+      }
+    },
+    {
+      "ator": "dede-crianca",
+      "pose": "comemorar",
+      "em": {
+        "fala": "repare nas",
+        "offset": 0.63,
+        "vez": 1
+      },
+      "segundos": 1.3
+    },
+    {
+      "ator": "helena",
+      "pose": "olhar",
+      "em": {
+        "fala": "e se a caixinha",
+        "offset": 0.07,
+        "vez": 1
+      },
+      "segundos": 3.85,
+      "alvo": "zappy"
+    },
+    {
+      "ator": "helena",
+      "pose": "escuta",
+      "em": "o que você acha"
+    },
+    {
+      "ator": "helena",
+      "pose": "apresentar",
+      "em": {
+        "fala": "agora é a sua vez",
+        "offset": 0.74,
+        "vez": 1
+      },
+      "segundos": 1.37
+    },
+    {
+      "ator": "helena",
+      "pose": "olhar",
+      "em": "acenda e apague",
+      "segundos": 1.43,
+      "alvo": "caixa"
+    },
+    {
+      "ator": "helena",
+      "pose": "apresentar",
+      "em": "faça o ventilador",
+      "segundos": 1.36
+    }
+  ],
+  "camera": [
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "ate": {
+        "fala": "o dedé ganhou",
+        "offset": -0.14,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["dede-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "dede-crianca",
+      "de": {
+        "fala": "o dedé ganhou",
+        "offset": -0.14,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "esses desenhos",
+        "offset": -0.18,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["dede-crianca", "mesa", "caixa"],
+          "dx": 222,
+          "dy": 0,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "caixa",
+      "de": {
+        "fala": "esses desenhos",
+        "offset": -0.18,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "esta bolinha",
+        "offset": -0.16,
+        "vez": 1
+      },
+      "zoom": 1.37,
+      "centroX": 826,
+      "centroY": 544,
+      "compor": [
+        {
+          "ids": ["dede-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": 97,
+          "dy": 29,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "caixa",
+      "de": {
+        "fala": "esta bolinha",
+        "offset": -0.16,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "que aparece na",
+        "offset": -0.16,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["dede-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["mesa", "caixa", "contorno"],
+          "dx": 245,
+          "dy": -105,
+          "escala": 1.07
+        },
+        {
+          "ids": ["simbolo"],
+          "dx": -722,
+          "dy": 46,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "de": {
+        "fala": "que aparece na",
+        "offset": -0.16,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "quando o dedé",
+        "offset": -0.23,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["dede-crianca", "mesa", "caixa"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "dede-crianca",
+      "de": {
+        "fala": "quando o dedé",
+        "offset": -0.23,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e este outro",
+        "offset": -0.12,
+        "vez": 1
+      },
+      "zoom": 1.27,
+      "centroX": 1030,
+      "centroY": 464,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "caixa",
+      "de": {
+        "fala": "e este outro",
+        "offset": -0.12,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "toque nele no",
+        "offset": -0.14,
+        "vez": 1
+      },
+      "zoom": 1.11,
+      "centroX": 938,
+      "centroY": 536,
+      "compor": [
+        {
+          "ids": ["dede-crianca"],
+          "ocultar": true
+        },
+        {
+          "ids": ["caixa", "led", "contorno", "mais", "mesa", "do", "mi", "sol"],
+          "dx": -403,
+          "dy": 9,
+          "escala": 1.11
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "de": {
+        "fala": "toque nele no",
+        "offset": -0.14,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "repare nas",
+        "offset": 0.12,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena", "ar"],
+          "dx": -350,
+          "dy": -172,
+          "escala": 1.81
+        },
+        {
+          "ids": ["dede-crianca", "aumenta"],
+          "dx": 717,
+          "dy": 0,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "dede-crianca",
+      "de": {
+        "fala": "repare nas",
+        "offset": 0.12,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e se a caixinha",
+        "offset": -0.13,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["zappy"],
+          "ocultar": true
+        },
+        {
+          "ids": ["dede-crianca"],
+          "dx": 855,
+          "dy": 0,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "zappy",
+      "de": {
+        "fala": "e se a caixinha",
+        "offset": -0.13,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o que você acha",
+        "offset": -0.07,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["dede-crianca", "mesa"],
+          "ocultar": true
+        },
+        {
+          "ids": [
+            "caixa",
+            "led",
+            "contorno",
+            "mais",
+            "alto-a",
+            "alto-b",
+            "alto-c",
+            "alto-d",
+            "alto-e"
+          ],
+          "dx": 86,
+          "dy": 224,
+          "escala": 0.8
+        },
+        {
+          "ids": ["zappy"],
+          "dx": -177,
+          "dy": -97,
+          "escala": 1
+        },
+        {
+          "ids": ["helena"],
+          "dx": -110,
+          "dy": 0,
+          "escala": 1
+        },
+        {
+          "ids": ["outra", "duvida"],
+          "dx": 552,
+          "dy": 41,
+          "escala": 0.92
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "comparacao",
+      "alvo": "helena",
+      "de": {
+        "fala": "o que você acha",
+        "offset": -0.07,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é a sua vez",
+        "offset": 0.26,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["dede-crianca", "mesa", "zappy"],
+          "ocultar": true
+        },
+        {
+          "ids": [
+            "caixa",
+            "led",
+            "contorno",
+            "mais",
+            "alto-a",
+            "alto-b",
+            "alto-c",
+            "alto-d",
+            "alto-e"
+          ],
+          "dx": 86,
+          "dy": 224,
+          "escala": 0.8
+        },
+        {
+          "ids": ["outra", "duvida"],
+          "dx": 552,
+          "dy": 41,
+          "escala": 0.92
+        },
+        {
+          "ids": ["helena"],
+          "dx": 8,
+          "dy": -80,
+          "escala": 1.31
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "de": {
+        "fala": "agora é a sua vez",
+        "offset": 0.26,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["dede-crianca", "mesa", "zappy"],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": -364,
+          "dy": -164,
+          "escala": 1.78
+        },
+        {
+          "ids": [
+            "caixa",
+            "led",
+            "contorno",
+            "mais",
+            "alto-a",
+            "alto-b",
+            "alto-c",
+            "alto-d",
+            "alto-e"
+          ],
+          "dx": 86,
+          "dy": 224,
+          "escala": 0.8
+        },
+        {
+          "ids": ["outra", "duvida"],
+          "dx": 552,
+          "dy": 41,
+          "escala": 0.92
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": [
+      {
+        "efeito": "clique",
+        "em": "o interruptor e",
+        "volume": 0.8
+      },
+      {
+        "efeito": "madeira",
+        "em": {
+          "fala": "o dedé ganhou",
+          "offset": -0.14,
+          "vez": 1
+        },
+        "volume": 0.8
+      },
+      {
+        "efeito": "sinal",
+        "em": {
+          "fala": "esta bolinha",
+          "offset": -0.16,
+          "vez": 1
+        },
+        "volume": 0.5
+      },
+      {
+        "efeito": "madeira",
+        "em": "na televisão",
+        "volume": 0.62
+      },
+      {
+        "efeito": "madeira",
+        "em": "no computador",
+        "volume": 0.62
+      },
+      {
+        "efeito": "madeira",
+        "em": "e em muitos",
+        "volume": 0.62
+      },
+      {
+        "efeito": "clique",
+        "em": {
+          "fala": "toca nela",
+          "offset": 0.3,
+          "vez": 1
+        },
+        "volume": 0.8
+      },
+      {
+        "efeito": "caixinha",
+        "em": {
+          "fala": "toca nela",
+          "offset": 0.43,
+          "vez": 1
+        },
+        "volume": 0.46
+      },
+      {
+        "efeito": "caixinha",
+        "em": {
+          "fala": "toca nela",
+          "offset": 2.9899999999999998,
+          "vez": 1
+        },
+        "volume": 0.46
+      },
+      {
+        "efeito": "clique",
+        "em": {
+          "fala": "no ar comigo",
+          "offset": 0.25,
+          "vez": 1
+        },
+        "volume": 0.8
+      },
+      {
+        "efeito": "caixinha",
+        "em": {
+          "fala": "repare nas",
+          "offset": 0.12,
+          "vez": 1
+        },
+        "volume": 0.88
+      }
+    ]
+  },
+  "situacoes": [
+    {
+      "acao": "Retomar o efeito de acender a luz",
+      "ilustracao": "retorno"
+    },
+    {
+      "acao": "Encontrar o desenho de ligar",
+      "ilustracao": "simbolo"
+    },
+    {
+      "acao": "Comparar o tamanho das notas depois do toque",
+      "ilustracao": "alto-a"
+    },
+    {
+      "acao": "Imaginar o que pode acontecer com a caixa desligada",
+      "ilustracao": "duvida"
+    }
+  ]
+}

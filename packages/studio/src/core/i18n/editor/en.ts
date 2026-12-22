@@ -92,6 +92,8 @@ export const en: Record<string, string> = {
   'moldaImport.inProject': '✓ in project',
   'moldaImport.needs3dRaylib':
     '3D models and 360° skies belong to the Raylib 3D extension (the sky comes in as a panorama image). The texture comes in as an image.',
+  'moldaImport.imagesOnly':
+    'Here you can bring a Molda texture as an image. Use a 3D game for models and skies.',
   'moldaImport.needs3d':
     'Install Game 3D, Advanced Game 3D or World 3D (Extensions panel) to use models and skies. The texture comes in as an image.',
   'moldaImport.kind.model': '🧊 model',
