@@ -319,14 +319,20 @@ export function useDesenharDoInventor({
       Math.round(caixa.height),
       giro,
     )
-    const fonte = Math.max(5, lado / 38)
-    const largura = texto.length * fonte * 0.56 + fonte
+    // A folha usa unidades do desenho. Um mínimo de 5 unidades vira quase
+    // um sexto de um personagem de 32, antes mesmo de contar as letras.
+    const caracteres = texto.length * 0.56
+    const fonte = Math.min(lado / 32, doc.width / (caracteres + 2), doc.height / 12)
+    const margem = fonte / 2
+    const largura = (caracteres + 1) * fonte
     const altura = fonte * 1.7
-    const x = Math.max(1, Math.min(doc.width - largura - 1, caixa.x))
-    const y =
-      caixa.y - altura - fonte * 0.4 < 1
-        ? caixa.y + caixa.height + fonte * 0.4
-        : caixa.y - altura - fonte * 0.4
+    const x = Math.max(margem, Math.min(doc.width - largura - margem, caixa.x))
+    const acima = caixa.y - altura - margem
+    const abaixo = caixa.y + caixa.height + margem
+    const y = Math.max(
+      margem,
+      Math.min(doc.height - altura - margem, acima >= margem ? acima : abaixo),
+    )
     numeros = (
       <g data-pin-numeros="" pointerEvents="none">
         <rect x={x} y={y} width={largura} height={altura} rx={fonte * 0.45} fill="#0F1A33" />
@@ -335,6 +341,8 @@ export function useDesenharDoInventor({
           y={y + altura * 0.68}
           fill="#FFFFFF"
           fontSize={fonte}
+          textLength={caracteres * fonte}
+          lengthAdjust="spacingAndGlyphs"
           fontWeight={800}
           fontFamily="Nunito, sans-serif"
         >
