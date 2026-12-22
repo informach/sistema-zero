@@ -9,7 +9,7 @@
       "clipe": "video-1-ideia",
       "aula": 1,
       "titulo": "Um ursinho em cada cadeira",
-      "duracaoEstimadaS": 75,
+      "duracaoEstimadaS": 78,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "dede-crianca": "dede-casa"
@@ -23,8 +23,7 @@
         "mao-crianca",
         "cadeirinha",
         "ursinho",
-        "linha-de-par",
-        "analogia-danca-das-cadeiras"
+        "laco-azul"
       ],
       "planos": [
         {
@@ -58,19 +57,25 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Um ursinho aqui, outro aqui e mais um aqui.",
+          "ancora": "Um ursinho aqui. Outro aqui. E mais um aqui.",
           "plano": "detalhe",
           "alvo": "ursinhos",
           "transicao": "continuidade"
         },
         {
-          "ancora": "É igual à dança das cadeiras",
-          "plano": "proximo",
-          "alvo": "quadro-analogia",
+          "ancora": "Aponte para o ursinho que ficou sem cadeira.",
+          "plano": "conjunto",
+          "alvo": "cena",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Um em cada lugar mostra se sobra ou se falta.",
+          "ancora": "É esse de lacinho azul!",
+          "plano": "detalhe",
+          "alvo": "ursinho-sem-cadeira",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Cada cadeira já tem um ursinho",
           "plano": "conjunto",
           "alvo": "cena",
           "transicao": "continuidade"
@@ -174,7 +179,7 @@
           "ancora": "O Dedé está arrumando um lanche de faz de conta.",
           "alvo": "cena",
           "mecanismo": "aparecer",
-          "detalhe": "Tapete da sala; Dedé sentado com três cadeirinhas em fila e quatro ursinhos num montinho ao lado. Helena em pé à esquerda."
+          "detalhe": "Tapete da sala; Dedé ao lado de três cadeirinhas em fila e quatro ursinhos à frente. Helena em pé à esquerda."
         },
         {
           "ancora": "O Dedé está arrumando um lanche de faz de conta.",
@@ -185,7 +190,7 @@
         {
           "ancora": "O Dedé está arrumando um lanche de faz de conta.",
           "alvo": "dede-crianca",
-          "pose": "sentado"
+          "pose": "repouso"
         },
         {
           "ancora": "Será que tem uma cadeira para cada ursinho?",
@@ -207,75 +212,24 @@
           "pose": "pensar"
         },
         {
-          "ancora": "Um ursinho aqui, outro aqui e mais um aqui.",
+          "ancora": "Um ursinho aqui. Outro aqui. E mais um aqui.",
           "alvo": "ursinhos",
           "mecanismo": "mover",
-          "detalhe": "Cada ursinho anda do montinho até uma cadeira no \"aqui\" (mover, origem visível); uma linha curta liga ursinho e cadeira.",
+          "detalhe": "Os três primeiros sobem um por vez, cada qual até sua cadeira.",
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "Um ursinho aqui, outro aqui e mais um aqui.",
+          "ancora": "Um ursinho aqui. Outro aqui. E mais um aqui.",
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "atencao"
         },
         {
-          "ancora": "Um ursinho aqui, outro aqui e mais um aqui.",
-          "alvo": "dede-crianca",
-          "pose": "sentado"
-        },
-        {
-          "ancora": "sobrou um ursinho em pé",
-          "alvo": "ursinho-sem-cadeira",
-          "mecanismo": "contorno",
-          "detalhe": "O quarto ursinho fica fora das cadeiras e ganha contorno que pulsa."
-        },
-        {
-          "ancora": "sobrou um ursinho em pé",
-          "alvo": "helena",
-          "pose": "apontar-d",
-          "expressao": "descoberta"
-        },
-        {
-          "ancora": "sobrou um ursinho em pé",
-          "alvo": "dede-crianca",
-          "pose": "surpresa"
-        },
-        {
-          "ancora": "É igual à dança das cadeiras",
-          "alvo": "quadro-analogia",
-          "mecanismo": "analogia",
-          "detalhe": "Desenho de 2 a 3 s no mesmo traço: Dedé e os ursinhos em roda, uma cadeira a menos, um ursinho sem lugar."
-        },
-        {
-          "ancora": "É igual à dança das cadeiras",
-          "alvo": "helena",
-          "pose": "repouso",
-          "expressao": "satisfeita"
-        },
-        {
-          "ancora": "Um em cada lugar mostra se sobra ou se falta.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "satisfeita"
-        },
-        {
-          "ancora": "Um em cada lugar mostra se sobra ou se falta.",
-          "alvo": "dede-crianca",
-          "pose": "comemorar"
-        },
-        {
-          "ancora": "Aponte para o ursinho que ficou sem cadeira.",
-          "alvo": "ursinho-sem-cadeira",
-          "mecanismo": "lugar-vazio",
-          "detalhe": "Cena parada; o ursinho em pé continua pulsando. pausa de 3 s"
-        },
-        {
           "ancora": "Aponte para o ursinho que ficou sem cadeira.",
           "alvo": "helena",
           "pose": "escuta",
-          "expressao": "atencao",
-          "pausaS": 3,
+          "expressao": "curiosa",
+          "pausaS": 4,
           "espera": {
             "apos": "fim-da-ancora",
             "camara": "fixa",
@@ -285,12 +239,44 @@
           }
         },
         {
-          "ancora": "Aponte para o ursinho que ficou sem cadeira.",
+          "ancora": "É esse de lacinho azul!",
+          "alvo": "ursinho-sem-cadeira",
+          "mecanismo": "contorno",
+          "detalhe": "Só agora destacar o laço azul."
+        },
+        {
+          "ancora": "É esse de lacinho azul!",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "É esse de lacinho azul!",
           "alvo": "dede-crianca",
-          "pose": "apontar-d"
+          "pose": "apontar-e"
+        },
+        {
+          "ancora": "Cada cadeira já tem um ursinho",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "E se a gente espalhar os ursinhos pelo tapete?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
         }
       ],
-      "terminaEm": "o ursinho sem cadeira pulsando, à espera do dedo da criança",
+      "terminaEm": "os três pares e o ursinho de laço azul sem cadeira",
       "origem": "docs/aulas-interativas/faisca/matematica-olimpica/producao-flat2d/cenas.json",
       "direcao": "Ligar um urso a cada cadeira. Manter o urso restante visível e sem vínculo.",
       "locutor": "helena"
@@ -299,28 +285,40 @@
       "clipe": "video-1-exemplo",
       "aula": 1,
       "titulo": "Contar cada um uma vez",
-      "duracaoEstimadaS": 51,
+      "duracaoEstimadaS": 80,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "dede-crianca": "dede-casa"
       },
       "cenario": "sala-tapete",
-      "objetos": ["ursinho", "numeral-grande", "peca-colorida", "lugar-tracejado"],
+      "objetos": ["ursinho", "cadeirinha", "numeral-grande", "peca-colorida", "lugar-tracejado"],
       "planos": [
         {
-          "ancora": "O Dedé tinha quatro ursinhos na mesa do lanche. Ele espalhou os ursinhos pelo tapete.",
+          "ancora": "Olha o lanche de faz de conta do Dedé!",
           "plano": "conjunto",
+          "alvo": "cena",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Agora o Dedé espalhou",
+          "plano": "detalhe",
           "alvo": "ursinhos",
           "transicao": "continuidade"
         },
         {
-          "ancora": "o ursinho que eu já contei vai para o lado",
-          "plano": "detalhe",
-          "alvo": "ursinho-1",
+          "ancora": "Ih, será que ficaram mais ursinhos?",
+          "plano": "conjunto",
+          "alvo": "zappy",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Espalhar não traz ursinho novo",
+          "ancora": "Cada vez que eu tocar",
+          "plano": "detalhe",
+          "alvo": "mao",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "quando o Dedé espalha",
           "plano": "conjunto",
           "alvo": "ursinhos",
           "transicao": "continuidade"
@@ -333,35 +331,47 @@
         },
         {
           "ancora": "Tem quatro lugares e três peças.",
-          "plano": "conjunto",
+          "plano": "detalhe",
           "alvo": "lugares-e-pecas",
           "transicao": "continuidade"
         }
       ],
       "eventos": [
         {
-          "ancora": "O Dedé tinha quatro ursinhos na mesa do lanche. Ele espalhou os ursinhos pelo tapete.",
+          "ancora": "Olha o lanche de faz de conta do Dedé!",
+          "alvo": "cena",
+          "mecanismo": "aparecer",
+          "detalhe": "Como no final da primeira parte, três nas cadeiras e um fora."
+        },
+        {
+          "ancora": "Olha o lanche de faz de conta do Dedé!",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Olha o lanche de faz de conta do Dedé!",
+          "alvo": "dede-crianca",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Agora o Dedé espalhou",
           "alvo": "ursinhos",
           "mecanismo": "mover",
-          "detalhe": "Primeiro os quatro ursinhos juntos na mesa. Em “espalhou”, eles se afastam pelo tapete.",
+          "detalhe": "Os mesmos quatro passam ao tapete, sem cortes.",
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "O Dedé tinha quatro ursinhos na mesa do lanche. Ele espalhou os ursinhos pelo tapete.",
+          "ancora": "Agora o Dedé espalhou",
           "alvo": "helena",
           "pose": "repouso",
           "expressao": "curiosa"
         },
         {
-          "ancora": "O Dedé tinha quatro ursinhos na mesa do lanche. Ele espalhou os ursinhos pelo tapete.",
-          "alvo": "dede-crianca",
-          "pose": "sentado"
-        },
-        {
           "ancora": "Ih, será que ficaram mais ursinhos?",
           "alvo": "zappy",
           "mecanismo": "aparecer",
-          "detalhe": "O Zappy fala na beira do tapete, longe dos ursinhos; nada mais se mexe. pausa de 3 s"
+          "detalhe": "O Zappy pergunta. pausa de 3 s"
         },
         {
           "ancora": "Ih, será que ficaram mais ursinhos?",
@@ -389,66 +399,74 @@
           "expressao": "duvida"
         },
         {
-          "ancora": "o ursinho que eu já contei vai para o lado",
-          "alvo": "ursinho-1",
-          "mecanismo": "mover",
-          "detalhe": "O dedo de Helena toca um ursinho e ele vai para uma fileira à direita.",
-          "manterOrigemVisivel": true
+          "ancora": "Cada vez que eu tocar",
+          "alvo": "mao",
+          "mecanismo": "aparecer",
+          "detalhe": "Preparar a mão e manter todos os ursinhos à vista."
         },
         {
-          "ancora": "o ursinho que eu já contei vai para o lado",
+          "ancora": "Cada vez que eu tocar",
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "atencao"
         },
         {
-          "ancora": "Conte comigo: um, dois, três, quatro.",
+          "ancora": "Um. Dois. Três. Quatro.",
           "alvo": "ursinhos",
           "mecanismo": "contar",
-          "detalhe": "A cada número falado, um ursinho vai para a fileira, acende e ganha o numeral grande (56 px ou mais).",
+          "detalhe": "Cada toque leva um urso à fila com seu número.",
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "Conte comigo: um, dois, três, quatro.",
+          "ancora": "Um. Dois. Três. Quatro.",
           "alvo": "helena",
-          "pose": "contar-dedos",
+          "pose": "repouso",
           "expressao": "atencao"
         },
         {
-          "ancora": "O último número que eu falo diz quantos ursinhos tem",
-          "alvo": "numeral-4",
-          "mecanismo": "contorno",
-          "detalhe": "O numeral 4 do último ursinho ganha contorno; os outros números apagam."
+          "ancora": "Mostre com os dedos.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "atencao",
+          "pausaS": 4,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
         },
         {
-          "ancora": "O último número que eu falo diz quantos ursinhos tem",
+          "ancora": "O último número",
+          "alvo": "numeral-4",
+          "mecanismo": "contorno",
+          "detalhe": "Realçar o último numeral."
+        },
+        {
+          "ancora": "O último número",
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "descoberta"
         },
         {
-          "ancora": "Espalhar não traz ursinho novo",
+          "ancora": "quando o Dedé espalha",
           "alvo": "ursinhos",
           "mecanismo": "mover",
-          "detalhe": "Os ursinhos voltam a se espalhar; o numeral 4 fica no canto.",
+          "detalhe": "Os mesmos quatro voltam a se afastar.",
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "Espalhar não traz ursinho novo",
+          "ancora": "quando o Dedé espalha",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Espalhar não traz ursinho novo",
-          "alvo": "dede-crianca",
-          "pose": "comemorar"
-        },
-        {
           "ancora": "Agora é a sua vez, com as peças coloridas.",
           "alvo": "palco-do-jogo",
           "mecanismo": "troca-estado",
-          "detalhe": "Fusão para o palco do jogo; Helena volta ao quadro à esquerda."
+          "detalhe": "Helena apresenta as peças."
         },
         {
           "ancora": "Agora é a sua vez, com as peças coloridas.",
@@ -460,7 +478,7 @@
           "ancora": "Tem quatro lugares e três peças.",
           "alvo": "lugares-e-pecas",
           "mecanismo": "aparecer",
-          "detalhe": "Visual do jogo da aula 1: quatro lugares tracejados em fila e três peças coloridas fora deles, aparecendo quando nomeadas."
+          "detalhe": "Quatro lugares em cima e três peças embaixo."
         },
         {
           "ancora": "Tem quatro lugares e três peças.",
@@ -473,7 +491,7 @@
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
-          "pausaS": 3,
+          "pausaS": 4,
           "espera": {
             "apos": "fim-da-ancora",
             "camara": "fixa",
@@ -483,7 +501,7 @@
           }
         }
       ],
-      "terminaEm": "quatro lugares tracejados vazios e três peças fora deles: a pergunta fica com a criança",
+      "terminaEm": "quatro lugares vazios e três peças fora deles, sem resolver o jogo",
       "origem": "docs/aulas-interativas/faisca/matematica-olimpica/producao-flat2d/cenas.json",
       "direcao": "Acender uma peça por contagem. Manter a marca das que já passaram para impedir a dupla contagem.",
       "locutor": "helena"

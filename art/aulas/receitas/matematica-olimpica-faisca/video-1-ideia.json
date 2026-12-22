@@ -1,251 +1,619 @@
 {
   "versao": 1,
-  "cenario": "tapete",
+  "cenario": "faisca-mat-sala",
+  "marca": false,
   "atores": [
     {
       "id": "helena",
-      "x": 220,
-      "y": 125,
-      "escala": 1.17
+      "x": 196,
+      "y": 126,
+      "escala": 1.13
     },
     {
       "id": "dede-crianca",
-      "x": 1693,
-      "y": 297,
+      "x": 1722,
+      "y": 286,
       "escala": 0.96,
       "de": "O Dedé está"
     },
     {
       "id": "zappy",
-      "x": 1560,
-      "y": 120,
-      "escala": 0.75,
+      "x": 1632,
+      "y": 110,
+      "escala": 0.84,
       "de": "Comigo está",
       "ate": "Vamos começar"
     }
   ],
   "pecas": [
     {
-      "id": "curso-pergunta",
+      "id": "pergunta",
       "arte": "faisca-conta",
-      "x": 855,
-      "y": 213,
+      "x": 621,
+      "y": 338,
       "escala": 1,
       "de": "Matemática é só",
-      "ate": "Aqui, você vai contar"
+      "ate": "Aqui você vai",
+      "entrada": "fixa"
     },
     {
-      "id": "curso-contar",
+      "id": "cartao-0",
       "arte": "faisca-quadro-contar",
-      "x": 455,
-      "y": 313,
-      "escala": 1,
+      "x": 404,
+      "y": 364,
+      "escala": 1.15,
       "de": "você vai contar",
       "ate": "Vamos começar",
-      "entradaX": 495
+      "entrada": "crescer"
     },
     {
-      "id": "curso-figura",
-      "arte": "faisca-quadro-figura",
-      "x": 790,
-      "y": 313,
-      "escala": 1,
+      "id": "cartao-1",
+      "arte": "faisca-mat-metade",
+      "x": 776,
+      "y": 364,
+      "escala": 1.15,
       "de": "montar figuras",
       "ate": "Vamos começar",
-      "entradaX": 830
+      "entrada": "crescer"
     },
     {
-      "id": "curso-lupa",
+      "id": "cartao-2",
       "arte": "faisca-quadro-lupa",
-      "x": 1125,
-      "y": 313,
-      "escala": 1,
+      "x": 1148,
+      "y": 364,
+      "escala": 1.15,
       "de": "seguir pistas",
       "ate": "Vamos começar",
-      "entradaX": 1165
+      "entrada": "crescer"
     },
     {
-      "id": "curso-toque",
-      "arte": "faisca-toque",
-      "x": 1271,
-      "y": 498,
-      "escala": 0.84,
-      "de": "depois é você",
+      "id": "azul",
+      "arte": "faisca-mat-triangulo",
+      "x": 912,
+      "y": 517,
+      "escala": 1.15,
+      "de": "montar figuras",
       "ate": "Vamos começar",
+      "entrada": "fixa",
       "mover": [
         {
-          "em": {
-            "fala": "depois é você",
-            "offset": 0.4,
-            "vez": 1
-          },
-          "x": 1257,
-          "y": 447,
-          "arco": 0,
-          "duracao": 0.3
+          "em": "é você quem brinca",
+          "x": 862,
+          "y": 425,
+          "duracao": 0.57,
+          "arco": 0
         }
       ]
     },
     {
-      "id": "mesa",
-      "arte": "mesa-brincar",
-      "x": 0,
-      "y": 35,
-      "de": "O Dedé está"
+      "id": "dedo",
+      "arte": "faisca-toque",
+      "x": 987,
+      "y": 655,
+      "escala": 0.84,
+      "de": "depois é você",
+      "ate": "Vamos começar",
+      "entrada": "fixa",
+      "mover": [
+        {
+          "em": "é você quem brinca",
+          "x": 937,
+          "y": 563,
+          "duracao": 0.57,
+          "arco": 0
+        }
+      ]
     },
     {
       "id": "cadeira-0",
       "arte": "cadeirinha",
-      "x": 510,
-      "y": 302,
-      "escala": 1.05,
-      "de": "O Dedé está"
+      "x": 485,
+      "y": 303,
+      "escala": 1.31,
+      "de": "Ele colocou",
+      "entrada": "fixa"
     },
     {
       "id": "cadeira-1",
       "arte": "cadeirinha",
-      "x": 813,
-      "y": 302,
-      "escala": 1.05,
-      "de": "O Dedé está"
+      "x": 800,
+      "y": 303,
+      "escala": 1.31,
+      "de": "Ele colocou",
+      "entrada": "fixa"
     },
     {
       "id": "cadeira-2",
       "arte": "cadeirinha",
-      "x": 1116,
-      "y": 302,
-      "escala": 1.05,
-      "de": "O Dedé está"
+      "x": 1115,
+      "y": 303,
+      "escala": 1.31,
+      "de": "Ele colocou",
+      "entrada": "fixa"
     },
     {
       "id": "canela",
-      "arte": "urso-canela",
-      "x": 468,
-      "y": 648,
-      "escala": 0.93,
+      "arte": "faisca-mat-canela",
+      "x": 455,
+      "y": 665,
+      "escala": 0.925,
+      "de": "trouxe quatro",
+      "entrada": "fixa",
       "mover": [
         {
-          "em": "um ursinho aqui",
-          "x": 522,
-          "y": 233,
-          "duracao": 0.53,
-          "arco": 24
+          "em": {
+            "fala": "um ursinho aqui",
+            "offset": 0.12,
+            "vez": 1
+          },
+          "x": 524,
+          "y": 291,
+          "duracao": 0.62,
+          "arco": 26
         }
-      ],
-      "de": "O Dedé está"
+      ]
     },
     {
       "id": "mel",
       "arte": "urso-mel",
-      "x": 726,
-      "y": 648,
-      "escala": 0.93,
+      "x": 730,
+      "y": 665,
+      "escala": 0.925,
+      "de": "trouxe quatro",
+      "entrada": "fixa",
       "mover": [
         {
-          "em": "outro aqui",
-          "x": 825,
-          "y": 233,
-          "duracao": 0.53,
-          "arco": 24
+          "em": {
+            "fala": "outro aqui",
+            "offset": 0.12,
+            "vez": 1
+          },
+          "x": 839,
+          "y": 291,
+          "duracao": 0.62,
+          "arco": 26
         }
-      ],
-      "de": "O Dedé está"
+      ]
     },
     {
       "id": "cacau",
       "arte": "urso-cacau",
-      "x": 984,
-      "y": 648,
-      "escala": 0.93,
+      "x": 1005,
+      "y": 665,
+      "escala": 0.925,
+      "de": "trouxe quatro",
+      "entrada": "fixa",
       "mover": [
         {
-          "em": "mais um aqui",
-          "x": 1128,
-          "y": 233,
-          "duracao": 0.53,
-          "arco": 24
+          "em": {
+            "fala": "mais um aqui",
+            "offset": 0.12,
+            "vez": 1
+          },
+          "x": 1154,
+          "y": 291,
+          "duracao": 0.62,
+          "arco": 26
         }
-      ],
-      "de": "O Dedé está"
+      ]
     },
     {
       "id": "baunilha",
-      "arte": "urso-baunilha",
-      "x": 1242,
-      "y": 648,
-      "escala": 0.93,
-      "mover": [],
-      "de": "O Dedé está"
+      "arte": "faisca-mat-laco",
+      "x": 1280,
+      "y": 665,
+      "escala": 0.925,
+      "de": "trouxe quatro",
+      "entrada": "fixa"
     },
     {
       "id": "atencao",
       "arte": "realce",
-      "x": 1281,
-      "y": 578,
-      "de": "sobrou um ursinho",
-      "ate": "É igual à dança"
+      "x": 1320,
+      "y": 592,
+      "escala": 1,
+      "de": {
+        "fala": "É esse de lacinho",
+        "offset": 0.16,
+        "vez": 1
+      },
+      "ate": "Cada cadeira já",
+      "entrada": "crescer"
     }
   ],
   "gestos": [
     {
       "ator": "helena",
-      "em": 0.32,
+      "em": 0.35,
       "pose": "aceno",
-      "segundos": 1.3
-    },
-    {
-      "ator": "helena",
-      "em": "Comigo está",
-      "pose": "apresentar",
-      "segundos": 1.8
+      "segundos": 1.35
     },
     {
       "ator": "helena",
       "em": {
-        "fala": "seguir pistas",
-        "offset": 0.3,
+        "fala": "Comigo está",
+        "offset": 0.4,
         "vez": 1
       },
+      "pose": "apresentar",
+      "segundos": 1.4
+    },
+    {
+      "ator": "helena",
+      "em": "seguir pistas",
       "pose": "apontar-d",
-      "alvo": "curso-lupa",
-      "segundos": 1.2
+      "segundos": 1.3,
+      "alvo": "cartao-2"
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "O Dedé está",
+        "offset": 0.55,
+        "vez": 1
+      },
+      "pose": "pensar",
+      "segundos": 1.8
     },
     {
       "ator": "helena",
       "em": "É só pôr",
       "pose": "apontar-d",
-      "segundos": 3.1,
+      "segundos": 2.3,
       "alvo": "cadeira-0"
     },
     {
       "ator": "dede-crianca",
-      "em": "as cadeiras ficaram",
+      "em": {
+        "fala": "Cada cadeira já",
+        "offset": 0.25,
+        "vez": 1
+      },
       "pose": "apontar-e",
-      "segundos": 1.8,
+      "segundos": 2.8,
       "alvo": "baunilha"
     },
     {
       "ator": "helena",
       "em": "Um em cada lugar",
       "pose": "apresentar",
-      "segundos": 2.1
-    },
-    {
-      "ator": "dede-crianca",
-      "em": {
-        "fala": "O Dedé está arrumando",
-        "offset": 0.6
-      },
-      "pose": "pensar",
-      "alvo": "mel",
-      "segundos": 1.6
+      "segundos": 1.9
     }
   ],
-  "camera": [],
+  "camera": [
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "ate": "Comigo está",
+      "zoom": 2.32,
+      "centroX": 960,
+      "centroY": 290,
+      "compor": [
+        {
+          "ids": [
+            "helena"
+          ],
+          "dx": 764,
+          "dy": -64
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "zappy",
+      "de": "Comigo está",
+      "ate": "Matemática é só",
+      "zoom": 1.61,
+      "centroX": 951,
+      "centroY": 400,
+      "compor": [
+        {
+          "ids": [
+            "helena"
+          ],
+          "dx": 483,
+          "dy": -28
+        },
+        {
+          "ids": [
+            "zappy"
+          ],
+          "dx": -398,
+          "dy": 30
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "zappy",
+      "de": "Matemática é só",
+      "ate": "É muito mais",
+      "zoom": 1.72,
+      "centroX": 1061,
+      "centroY": 421,
+      "compor": [
+        {
+          "ids": [
+            "zappy"
+          ],
+          "dx": -390,
+          "dy": 46
+        },
+        {
+          "ids": [
+            "helena"
+          ],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "de": "É muito mais",
+      "ate": "Aqui você vai",
+      "zoom": 1.52,
+      "centroX": 960,
+      "centroY": 410,
+      "compor": [
+        {
+          "ids": [
+            "helena"
+          ],
+          "dx": 335,
+          "dy": -36
+        },
+        {
+          "ids": [
+            "zappy"
+          ],
+          "dx": -236,
+          "dy": 24
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "de": "Aqui você vai",
+      "ate": "Primeiro a gente",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "proximo",
+      "alvo": "cartao-1",
+      "de": "Primeiro a gente",
+      "ate": "Vamos começar",
+      "zoom": 1.49,
+      "centroX": 960,
+      "centroY": 519,
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-crianca",
+            "zappy"
+          ],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "de": "Vamos começar",
+      "ate": "O Dedé está",
+      "zoom": 2.11,
+      "centroX": 960,
+      "centroY": 325,
+      "compor": [
+        {
+          "ids": [
+            "helena"
+          ],
+          "dx": 764,
+          "dy": -54
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "de": "O Dedé está",
+      "ate": {
+        "fala": "Vamos experimentar",
+        "offset": 0.22,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "cadeira-1",
+      "de": {
+        "fala": "Vamos experimentar",
+        "offset": 0.22,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "É esse de lacinho",
+        "offset": 0.16,
+        "vez": 1
+      },
+      "zoom": 1.47,
+      "centroX": 960,
+      "centroY": 581,
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-crianca"
+          ],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "baunilha",
+      "de": {
+        "fala": "É esse de lacinho",
+        "offset": 0.16,
+        "vez": 1
+      },
+      "ate": "Cada cadeira já",
+      "zoom": 2.45,
+      "centroX": 1396,
+      "centroY": 750,
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-crianca"
+          ],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "de": "Cada cadeira já",
+      "ate": "Um em cada lugar",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "cadeira-1",
+      "de": "Um em cada lugar",
+      "ate": {
+        "fala": "Vamos descobrir na",
+        "offset": 0.17,
+        "vez": 1
+      },
+      "zoom": 1.4,
+      "centroX": 960,
+      "centroY": 564,
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-crianca"
+          ],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "de": {
+        "fala": "Vamos descobrir na",
+        "offset": 0.17,
+        "vez": 1
+      },
+      "zoom": 1.95,
+      "centroX": 949,
+      "centroY": 356,
+      "compor": [
+        {
+          "ids": [
+            "helena"
+          ],
+          "dx": 760,
+          "dy": -42
+        },
+        {
+          "ids": [
+            "dede-crianca",
+            "canela",
+            "mel",
+            "cacau",
+            "baunilha",
+            "cadeira-0",
+            "cadeira-1",
+            "cadeira-2"
+          ],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    }
+  ],
+  "som": {
+    "efeitos": [
+      {
+        "em": "é você quem brinca",
+        "efeito": "clique",
+        "volume": 0.34
+      },
+      {
+        "em": {
+          "fala": "um ursinho aqui",
+          "offset": 0.68,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.34
+      },
+      {
+        "em": {
+          "fala": "outro aqui",
+          "offset": 0.68,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.34
+      },
+      {
+        "em": {
+          "fala": "mais um aqui",
+          "offset": 0.68,
+          "vez": 1
+        },
+        "efeito": "madeira",
+        "volume": 0.34
+      }
+    ]
+  },
   "situacoes": [
     {
-      "acao": "Distribuir os ursos um a um",
-      "ilustracao": "canela"
+      "acao": "Uma cadeira para cada ursinho até sobrar o de laço azul",
+      "ilustracao": "baunilha"
     }
   ],
   "dialogos": [

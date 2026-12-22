@@ -1,6 +1,6 @@
 # Matemática da Faísca em flat 2D: o acervo da produção
 
-Curso **Um mundo de descobertas matemáticas** (Faísca, 5 e 6 anos): 12 aulas, 24 clipes, cerca de 18 minutos (1.095 s estimados com as pausas de participação, antes das margens de corte). O contrato de produção é o [Storyboard para produção no EdiSVG](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md); a direção visual é a da [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). O review pedagógico e o que mudou estão em [REVIEW.md](REVIEW.md).
+Curso **Um mundo de descobertas matemáticas** (Faísca, 5 e 6 anos): 12 aulas, 24 clipes, cerca de 19 minutos (1.127 s estimados com as pausas de participação, antes das margens de corte). O contrato de produção é o [Storyboard para produção no EdiSVG](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md); a direção visual é a da [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). O review pedagógico e o que mudou estão em [REVIEW.md](REVIEW.md).
 
 | Arquivo | O que tem |
 | --- | --- |
@@ -68,9 +68,15 @@ Expressões usadas: `curiosa`, `duvida`, `descoberta`, `atencao` e `satisfeita` 
 
 Vista três quartos: não é necessária nestes 24 clipes. Helena fica de frente, à esquerda do quadro, olhando e apontando para a direita; quando o conteúdo ocupa a tela, ela sai.
 
+## Aula 1 · Um lugar para cada peça
+
+O [projeto editável no acervo privado](https://github.com/informach/sistema-zero-aulas-producao/blob/main/editaveis/matematica-olimpica-faisca/matematica-olimpica-faisca-aula-1-2026-12-22T22-27-36-469Z-b509f1.zip) contém a montagem EdiAula e as duas partes em EdiSVG. A versão de revisão tem 4.733 quadros a 30 fps. O corte fica no quadro 2.347 (01:18,233), dentro de uma pausa de 3,18 s.
+
+Antes de gravar cada aula, compare o exemplo com a primeira tela do jogo. Confira se a criança consegue responder antes da pista e se entende a segunda parte mesmo depois de um dia. Nesta aula, retome os mesmos quatro ursinhos, mova cada um para a fila uma única vez e deixe os quatro lugares e as três peças do jogo sem solução. Confira as seis pausas no MP4 e escute os finais de “cadeira” e “ursinhos” ao remontar com outras tomadas.
+
 ## Cenários
 
-Nenhum cenário de matemática existe no acervo (`art/aulas/flat-2d/ilustracoes/` tem os do piloto de Computação e de outros cursos). Fundos claros, áreas de cor controladas e o objeto da ação diferente do cenário pela forma e pela posição.
+A [sala com tapete](../../../../../art/aulas/estudio/faisca-mat-sala.svg) e as peças da primeira aula ficam em `art/aulas/estudio/faisca-mat-*.svg`. Nas próximas aulas, mantenha fundos claros e destaque o objeto da ação pela forma e pela posição.
 
 | Cenário | Clipes | O que precisa ter |
 | --- | --- | --- |
@@ -106,7 +112,7 @@ O fim do clipe 2 mostra o caso do momento 1 com a cara do jogo que vem logo depo
 
 Todos faltam no acervo. Objetos grandes, contorno firme, cor nunca como única pista (a garagem azul também é a da esquerda; o cartão "não pode" também é tracejado e fica de fora).
 
-- **Aula 1**: `cadeirinha` (×3), `ursinho` (×4, com variação de pose sentado e em pé), `linha-de-par`, `numeral-grande` (1 a 5).
+- **Aula 1**: `cadeirinha` (×3), quatro ursinhos, um deles com laço azul, quatro numerais, mão de indicação, quatro lugares tracejados e três blocos nas cores do jogo. Consulte as [receitas](../../../../../art/aulas/receitas/matematica-olimpica-faisca) e as [notas de câmera](aula-01.camera.json).
 - **Aula 2**: `patinho` (×5, nadando e saindo), `ninho`, `pedra-do-lago`, `carrinho-de-pedras`.
 - **Aula 3**: `garagem-azul`, `garagem-amarela`, `carrinho-de-brinquedo` (×6), `seta-sai`, `seta-chega` (sem números), `prato`, `morango`.
 - **Aula 4**: `fio-do-colar`, `conta-redonda`, `conta-quadrada`, `arco-de-grupo` (contorno progressivo), `figura-palma`, `figura-toque`, `lugar-tracejado`, `notas-musicais`.
@@ -123,7 +129,6 @@ Todos faltam no acervo. Objetos grandes, contorno firme, cor nunca como única p
 
 | Aula | Desenho | Frase da fala |
 | --- | --- | --- |
-| 1 | Roda da dança das cadeiras com um ursinho sem lugar | “É igual à dança das cadeiras” |
 | 3 | Dedé e Debinha dançando de mãos dadas e o Zappy ao lado, sem par | “É como dançar em pares” |
 | 4 | Debinha cantando, o mesmo grupo de notas voltando duas vezes | “É como o refrão de uma música” |
 | 5 | Dedé de cabeça para baixo na cambalhota, sorrindo | “É como você dando uma cambalhota” |
