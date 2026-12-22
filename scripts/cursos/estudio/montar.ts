@@ -254,7 +254,7 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
           [Math.max(t, end - 0.15), value],
           [end, 0],
         ])
-      if (event.aim) {
+      if (event.aim && event.pose !== 'segurar-d') {
         const bearing = Math.atan2(
           event.aim.y - actorInfo.y - 135 * actorInfo.escala,
           event.aim.x - actorInfo.x,
@@ -296,6 +296,62 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
       for (const event of gestures.filter((e) => e.actor === person).sort((a, b) => a.at - b.at)) {
         const t = event.at
         if (['olhar', 'piscar', 'surpresa', 'pensar'].includes(event.pose)) continue
+        if (event.pose === 'segurar-d' || event.pose === 'soltar-d') {
+          if (side === 'e') continue
+          const wrist = node(person + '-mao-d')
+          if (event.pose === 'soltar-d') {
+            key(wrist.id, 'opacity', [
+              [t - 1 / fps, 0],
+              [t, 100],
+            ])
+            for (const part of [arm, fore])
+              key(part.id, 'rotation', [
+                [t - 1 / fps, prev[part === arm ? 0 : 1]!],
+                [t, 0],
+              ])
+            prev = [0, 0]
+            continue
+          }
+          const a = plan!.r.atores.find((a) => a.id === person)!
+          const dx = (event.aim!.x - a.x) / a.escala + 240 - arm.transform.px
+          const dy = (event.aim!.y - a.y) / a.escala - arm.transform.py
+          const angles = pointAt(dx, dy, fore.transform.py, wrist.transform.py || 84, 1)
+          if (!angles.reachable) throw Error('Objeto fora do alcance de ' + person)
+          const target = [angles.shoulder + 10, angles.elbow - 5]
+          for (const [i, part] of [arm, fore].entries())
+            key(part.id, 'rotation', [
+              [t - event.seconds!, prev[i]!],
+              [t, target[i]!],
+            ])
+          key(wrist.id, 'opacity', [[t, 0]])
+          prev = target
+          continue
+        }
+        if (event.pose === 'vestir-meia' || event.pose === 'calcar-tenis') {
+          // Mímica de puxar o punho da meia e empurrar o pé para dentro do tênis.
+          const sign = side === 'd' ? 1 : -1
+          const pull = event.pose === 'vestir-meia'
+          const heights = pull ? [124, 107, 59, 51] : [71, 94, 121, 115]
+          const span = event.seconds! - 0.25
+          const path = heights.map((y, j) => {
+            const spread = pull ? [34, 38, 47, 48][j]! : [56, 53, 39, 34][j]!
+            const aim = pointAt(240 + sign * spread - arm.transform.px, y, 89, 84, sign)
+            return [aim.shoulder + 10 * sign, aim.elbow - 5 * sign]
+          })
+          for (const [i, part] of [arm, fore].entries()) {
+            key(part.id, 'rotation', [
+              [t - 0.22, prev[i]!],
+              ...path.map((v, j): Key => [t + (span * j) / 3, v[i]!]),
+            ])
+            prev[i] = path.at(-1)![i]!
+          }
+          for (const shape of ['point', 'present', 'alto', 'palma', 'open'])
+            key(node(person + '-' + shape + '-' + side).id, 'opacity', [
+              [t - 0.16, shape === 'open' ? 100 : 0],
+            ])
+          fromClap = fromLift = false
+          continue
+        }
         if (event.pose === 'bater-asas') {
           // Ombros abrem juntos. O antebraço acompanha com pequeno atraso.
           const span = event.seconds! - 0.27

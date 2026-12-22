@@ -865,12 +865,12 @@
           "alvo": "pe"
         },
         {
-          "ancora": "primeiro a meia, depois o tênis.",
+          "ancora": "numa ordem: primeiro a meia, depois o tênis.",
           "plano": "detalhe",
           "alvo": "pe"
         },
         {
-          "ancora": "Faz comigo, de mentirinha:",
+          "ancora": "Faz comigo, de mentirinha: primeiro a meia, depois o tênis.",
           "plano": "medio-da-professora"
         },
         {
@@ -942,31 +942,31 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "primeiro a meia, depois o tênis.",
+          "ancora": "numa ordem: primeiro a meia, depois o tênis.",
           "alvo": "pe-meia-tenis",
           "mecanismo": "troca-de-estado",
           "detalhe": "A meia sai de cima do tênis; o pé aparece descalço, depois de meia, depois de tênis."
         },
         {
-          "ancora": "primeiro a meia, depois o tênis.",
+          "ancora": "numa ordem: primeiro a meia, depois o tênis.",
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Faz comigo, de mentirinha:",
+          "ancora": "Faz comigo, de mentirinha: primeiro a meia, depois o tênis.",
           "alvo": "helena",
           "mecanismo": "troca-de-estado",
           "detalhe": "Helena mostra o gesto de vestir a meia e depois o de calçar o tênis."
         },
         {
-          "ancora": "Faz comigo, de mentirinha:",
+          "ancora": "Faz comigo, de mentirinha: primeiro a meia, depois o tênis.",
           "alvo": "helena",
           "pose": "pensar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Faz comigo, de mentirinha:",
+          "ancora": "Faz comigo, de mentirinha: primeiro a meia, depois o tênis.",
           "alvo": "cena",
           "mecanismo": "pausa",
           "pausaS": 2,

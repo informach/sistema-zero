@@ -1,0 +1,747 @@
+{
+  "versao": 1,
+  "marca": false,
+  "cenario": "faisca-ordem-cozinha",
+  "retomada": {
+    "arte": "faisca-ordem-quarto",
+    "em": {
+      "fala": "será que",
+      "offset": -0.06,
+      "vez": 1
+    },
+    "duracao": 0.4
+  },
+  "atores": [
+    {
+      "id": "helena",
+      "x": 301,
+      "y": 136,
+      "escala": 1.16
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1342,
+      "y": 165,
+      "escala": 1.18,
+      "de": {
+        "fala": "olha quem",
+        "offset": 0.08,
+        "vez": 1
+      },
+      "ate": "ele fez esse",
+      "retornos": [
+        {
+          "x": 1687,
+          "y": 191,
+          "escala": 1.15,
+          "de": {
+            "fala": "mostre com",
+            "offset": -0.15,
+            "vez": 1
+          },
+          "ate": {
+            "fala": "agora é a sua vez",
+            "offset": 0.26,
+            "vez": 1
+          }
+        }
+      ]
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-crianca",
+      "fala": "Hum, que suco gostoso!",
+      "tomada": "fala-dede-crianca-0e4f48f25394392c9981"
+    }
+  ],
+  "pecas": [
+    {
+      "id": "painel",
+      "arte": "faisca-ordem-painel",
+      "x": 671,
+      "y": 181,
+      "escala": 1,
+      "ate": {
+        "fala": "será que",
+        "offset": -0.06,
+        "vez": 1
+      }
+    },
+    {
+      "id": "pe",
+      "arte": "faisca-ordem-pe",
+      "x": 954,
+      "y": 271,
+      "escala": 1.28,
+      "ate": {
+        "fala": "será que",
+        "offset": -0.06,
+        "vez": 1
+      }
+    },
+    {
+      "id": "meia",
+      "arte": "faisca-ordem-meia",
+      "x": 954,
+      "y": 271,
+      "escala": 1.28,
+      "de": 0.05,
+      "ate": {
+        "fala": "será que",
+        "offset": -0.06,
+        "vez": 1
+      },
+      "entradaX": 1430
+    },
+    {
+      "id": "tenis",
+      "arte": "faisca-ordem-tenis",
+      "x": 954,
+      "y": 271,
+      "escala": 1.28,
+      "de": {
+        "fala": "depois o tênis",
+        "offset": -0.27,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "será que",
+        "offset": -0.06,
+        "vez": 1
+      },
+      "entradaX": 1465
+    },
+    {
+      "id": "espuma",
+      "arte": "faisca-ordem-bigode",
+      "x": 1301.88,
+      "y": 384.48,
+      "escala": 1.18,
+      "de": {
+        "fala": "olha quem",
+        "offset": 0.08,
+        "vez": 1
+      },
+      "ate": "ele fez esse",
+      "frente": true
+    },
+    {
+      "id": "na-mao",
+      "arte": "faisca-ordem-gole",
+      "x": 1306.6,
+      "y": 467.08,
+      "escala": 1.18,
+      "de": {
+        "fala": "olha quem",
+        "offset": 0.08,
+        "vez": 1
+      },
+      "ate": "ele fez esse",
+      "frente": true,
+      "pegada": {
+        "ator": "dede-crianca",
+        "x": 80,
+        "y": 67
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "hum que",
+            "offset": -1.13,
+            "vez": 1
+          },
+          "x": 1293.62,
+          "y": 393.92,
+          "duracao": 0.45,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "hum que",
+            "offset": -0.47,
+            "vez": 1
+          },
+          "x": 1306.6,
+          "y": 467.08,
+          "duracao": 0.37,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "bancada",
+      "arte": "faisca-ordem-bancada",
+      "x": 400,
+      "y": 715,
+      "escala": 1,
+      "de": "ele fez esse",
+      "frente": true
+    },
+    {
+      "id": "copo",
+      "arte": "faisca-ordem-copo",
+      "x": 1030,
+      "y": 480,
+      "escala": 0.89,
+      "de": "mas dá para",
+      "frente": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "olhando o fim",
+            "offset": -0.32,
+            "vez": 1
+          },
+          "x": 1420,
+          "y": 480,
+          "duracao": 0.77,
+          "arco": 26
+        },
+        {
+          "em": {
+            "fala": "e o copo cheio",
+            "offset": 0.05,
+            "vez": 1
+          },
+          "x": 1420,
+          "y": 480,
+          "duracao": 0.54,
+          "arco": 25
+        }
+      ]
+    },
+    {
+      "id": "laranja",
+      "arte": "faisca-ordem-laranja",
+      "x": 979,
+      "y": 467,
+      "escala": 0.86,
+      "de": {
+        "fala": "três figuras",
+        "offset": 0.06,
+        "vez": 1
+      },
+      "frente": true,
+      "pulsar": ["laranja inteira"]
+    },
+    {
+      "id": "espremedor",
+      "arte": "faisca-ordem-espremedor",
+      "x": 540,
+      "y": 456,
+      "escala": 0.88,
+      "de": {
+        "fala": "três figuras",
+        "offset": -0.17,
+        "vez": 1
+      },
+      "frente": true,
+      "pulsar": [
+        {
+          "fala": "um espremedor",
+          "offset": 0.11,
+          "vez": 1
+        }
+      ]
+    },
+    {
+      "id": "resumo",
+      "arte": "faisca-grupo-cartao",
+      "x": 110,
+      "y": 247,
+      "escala": 1.08,
+      "de": {
+        "fala": "conte a história",
+        "offset": -0.38,
+        "vez": 1
+      }
+    },
+    {
+      "id": "vaso",
+      "arte": "faisca-ordem-vaso",
+      "x": 237,
+      "y": 519,
+      "escala": 0.8,
+      "de": {
+        "fala": "conte a história",
+        "offset": -0.38,
+        "vez": 1
+      }
+    },
+    {
+      "id": "flor",
+      "arte": "faisca-ordem-flor",
+      "x": 245,
+      "y": 261,
+      "escala": 0.8,
+      "de": {
+        "fala": "conte a história",
+        "offset": -0.38,
+        "vez": 1
+      }
+    },
+    {
+      "id": "final",
+      "arte": "faisca-grupo-cartao",
+      "x": 1240,
+      "y": 247,
+      "escala": 1.08,
+      "de": "descubra como"
+    },
+    {
+      "id": "final-copo",
+      "arte": "faisca-ordem-copo",
+      "x": 1357,
+      "y": 301,
+      "escala": 1.23,
+      "de": "descubra como"
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "pose": "apresentar",
+      "em": 0.22,
+      "segundos": 1.65
+    },
+    {
+      "ator": "helena",
+      "pose": "pensar",
+      "em": "será que",
+      "segundos": 1.85
+    },
+    {
+      "ator": "helena",
+      "pose": "surpresa",
+      "em": {
+        "fala": "olha quem",
+        "offset": 0.21,
+        "vez": 1
+      },
+      "segundos": 1.39
+    },
+    {
+      "ator": "helena",
+      "pose": "olhar",
+      "em": {
+        "fala": "um copo de suco",
+        "offset": 0.16,
+        "vez": 1
+      },
+      "segundos": 4.95,
+      "alvo": "dede-crianca"
+    },
+    {
+      "ator": "helena",
+      "pose": "apresentar",
+      "em": {
+        "fala": "você ganhou",
+        "offset": 0.17,
+        "vez": 1
+      },
+      "segundos": 1.3
+    },
+    {
+      "ator": "helena",
+      "pose": "pensar",
+      "em": "só que eu",
+      "segundos": 1.41
+    },
+    {
+      "ator": "helena",
+      "pose": "apontar-d",
+      "em": "olhando o fim",
+      "segundos": 1.4,
+      "alvo": "copo"
+    },
+    {
+      "ator": "helena",
+      "pose": "apresentar",
+      "em": "alguma coisa",
+      "segundos": 1.56
+    },
+    {
+      "ator": "helena",
+      "pose": "olhar",
+      "em": "três figuras",
+      "segundos": 1.14,
+      "alvo": "copo"
+    },
+    {
+      "ator": "helena",
+      "pose": "escuta",
+      "em": {
+        "fala": "mostre com",
+        "offset": 0.31,
+        "vez": 1
+      }
+    },
+    {
+      "ator": "helena",
+      "pose": "pensar",
+      "em": {
+        "fala": "agora é a sua vez",
+        "offset": 0.53,
+        "vez": 1
+      },
+      "segundos": 0.8
+    },
+    {
+      "ator": "helena",
+      "pose": "olhar",
+      "em": {
+        "fala": "conte a história",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "segundos": 1.04,
+      "alvo": "flor"
+    },
+    {
+      "ator": "helena",
+      "pose": "olhar",
+      "em": {
+        "fala": "descubra como",
+        "offset": 0.25,
+        "vez": 1
+      },
+      "segundos": 1.13,
+      "alvo": "final-copo"
+    }
+  ],
+  "camera": [
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "ate": {
+        "fala": "será que",
+        "offset": -0.06,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": -140,
+          "dy": -159,
+          "escala": 1.84
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "de": {
+        "fala": "será que",
+        "offset": -0.06,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "olha quem",
+        "offset": 0.08,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 354,
+          "dy": -175,
+          "escala": 2.01
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "de": {
+        "fala": "olha quem",
+        "offset": 0.08,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "o dedé hum",
+        "offset": -0.59,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 83,
+          "dy": -119,
+          "escala": 1.65
+        },
+        {
+          "ids": ["dede-crianca", "espuma", "na-mao"],
+          "dx": -732,
+          "dy": -127,
+          "escala": 1.54
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "proximo",
+      "alvo": "dede-crianca",
+      "de": {
+        "fala": "o dedé hum",
+        "offset": -0.59,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e você ganhou",
+        "offset": 0.03,
+        "vez": 1
+      },
+      "zoom": 1.92,
+      "centroX": 1206,
+      "centroY": 422,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        },
+        {
+          "ids": ["dede-crianca", "espuma", "na-mao"],
+          "dx": -140,
+          "dy": 0,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "de": {
+        "fala": "e você ganhou",
+        "offset": 0.03,
+        "vez": 1
+      },
+      "ate": "ele fez esse",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 83,
+          "dy": -119,
+          "escala": 1.65
+        },
+        {
+          "ids": ["dede-crianca", "espuma", "na-mao"],
+          "dx": -732,
+          "dy": -127,
+          "escala": 1.54
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "de": "ele fez esse",
+      "ate": {
+        "fala": "mas dá para",
+        "offset": -0.16,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": -186,
+          "dy": -154,
+          "escala": 1.86
+        },
+        {
+          "ids": ["bancada", "copo", "laranja", "espremedor"],
+          "dx": 307,
+          "dy": 87,
+          "escala": 0.84
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "de": {
+        "fala": "mas dá para",
+        "offset": -0.16,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "repare nestas",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": -103,
+          "dy": -87,
+          "escala": 1.48
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "proximo",
+      "alvo": "copo",
+      "de": {
+        "fala": "repare nestas",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "mostre com",
+        "offset": -0.15,
+        "vez": 1
+      },
+      "zoom": 1.27,
+      "centroX": 1130,
+      "centroY": 583,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "de": {
+        "fala": "mostre com",
+        "offset": -0.15,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é a sua vez",
+        "offset": 0.26,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["bancada", "copo", "laranja", "espremedor"],
+          "dx": 63,
+          "dy": 128,
+          "escala": 0.86
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "de": {
+        "fala": "agora é a sua vez",
+        "offset": 0.26,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 400,
+          "dy": -166,
+          "escala": 1.86
+        },
+        {
+          "ids": ["bancada", "copo", "laranja", "espremedor"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "efeitos": [
+      {
+        "efeito": "tecido",
+        "em": 0.12,
+        "volume": 0.8
+      },
+      {
+        "efeito": "passo",
+        "em": {
+          "fala": "depois o tênis",
+          "offset": 0.42,
+          "vez": 1
+        },
+        "volume": 0.8
+      },
+      {
+        "efeito": "gole",
+        "em": {
+          "fala": "hum que",
+          "offset": -0.73,
+          "vez": 1
+        },
+        "volume": 0.74
+      },
+      {
+        "efeito": "vidro",
+        "em": {
+          "fala": "olhando o fim",
+          "offset": 0.45,
+          "vez": 1
+        },
+        "volume": 0.8
+      },
+      {
+        "efeito": "madeira",
+        "em": {
+          "fala": "três figuras",
+          "offset": 0.23,
+          "vez": 1
+        },
+        "volume": 0.45
+      }
+    ]
+  },
+  "situacoes": [
+    {
+      "acao": "Dedé bebe o suco e fica com bigode",
+      "ilustracao": "na-mao"
+    },
+    {
+      "acao": "Descobrir o que aconteceu antes de encher o copo",
+      "ilustracao": "espremedor"
+    }
+  ]
+}
