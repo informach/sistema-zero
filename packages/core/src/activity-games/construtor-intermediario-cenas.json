@@ -18,7 +18,7 @@
         "goal": "Venda a pipa na banca. Depois, pague a Leo pela bola.",
         "init": [0, 0],
         "bounds": [[0, 1], [0, 1]],
-        "example": [["set", 0, 1], ["set", 1, 1], ["set", 1, 0]],
+        "example": [["set", 0, 1], ["set", 0, 0], ["set", 0, 1]],
         "visual": { "p": 6, "sale": 7, "start": 0, "limit": 0 }
       },
       {
@@ -29,7 +29,13 @@
         "goal": "Compare as propostas pela pipa. Venda, compre e confira a sobra.",
         "init": [0, 0],
         "bounds": [[0, 2], [0, 1]],
-        "example": [["set", 0, 1], ["set", 1, 1], ["set", 1, 0]],
+        "example": [["set", 0, 1], ["set", 0, 0], ["set", 0, 2]],
+        "lines": [
+          "Toque numa proposta para vender a pipa.",
+          "O dinheiro entrou na carteira. Veja como desfazer a venda.",
+          "Agora teste a outra proposta.",
+          "Compare a carteira nas duas vendas com o preço da bola."
+        ],
         "visual": { "p": 8, "sale": 6, "start": 2, "limit": 0 }
       },
       {
@@ -40,7 +46,13 @@
         "goal": "Compare as propostas pela pipa. Venda, compre e confira a sobra.",
         "init": [0, 0],
         "bounds": [[0, 2], [0, 1]],
-        "example": [["set", 0, 1], ["set", 1, 1], ["set", 1, 0]],
+        "example": [["set", 0, 1], ["set", 0, 0], ["set", 0, 2]],
+        "lines": [
+          "Toque numa proposta para vender a pipa.",
+          "O dinheiro entrou na carteira. Veja como desfazer a venda.",
+          "Agora teste a outra proposta.",
+          "Compare a carteira nas duas vendas com o preço da bola."
+        ],
         "visual": { "p": 10, "sale": 9, "start": 3, "limit": 2 },
         "ask": "Se Leo aceitar sua pipa pela bola, ainda é preciso vender a pipa primeiro?",
         "proof": [
@@ -408,7 +420,7 @@
         "goal": "Toque em partes iguais. Veja como a fração e a porcentagem mudam.",
         "init": [0, 0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1], [0, 1]],
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "visual": { "a": 80, "d": 4, "t": 20 }
       },
       {
@@ -418,7 +430,7 @@
         "goal": "Toque em partes iguais. Veja como a fração e a porcentagem mudam.",
         "init": [0, 0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1], [0, 1]],
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "visual": { "a": 120, "d": 4, "t": 30 }
       },
       {
@@ -428,7 +440,7 @@
         "goal": "Toque em partes iguais. Veja como a fração e a porcentagem mudam.",
         "init": [0, 0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1], [0, 1]],
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "visual": { "a": 160, "d": 4, "t": 40 },
         "ask": "A metade de 80 e um quarto de 160 representam a mesma quantidade?",
         "proof": [
@@ -457,7 +469,7 @@
         "goal": "Aplique o aumento. Escolha a base para o desconto.",
         "init": [0, -1],
         "bounds": [[0, 1], [-1, 1]],
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 1, 1]],
+        "example": [["set", 0, 1]],
         "visual": { "a": 100, "b": 110, "inc": 10, "discount": 11 }
       },
       {
@@ -467,7 +479,7 @@
         "goal": "Aplique o aumento. Escolha a base para o desconto.",
         "init": [0, -1],
         "bounds": [[0, 1], [-1, 1]],
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 1, 1]],
+        "example": [["set", 0, 1]],
         "visual": { "a": 200, "b": 220, "inc": 20, "discount": 22 }
       },
       {
@@ -477,7 +489,7 @@
         "goal": "Aplique o aumento. Escolha a base para o desconto.",
         "init": [0, -1],
         "bounds": [[0, 1], [-1, 1]],
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 1, 1]],
+        "example": [["set", 0, 1]],
         "visual": { "a": 300, "b": 330, "inc": 30, "discount": 33 },
         "ask": "Por que subir 10% e depois reduzir 10% muda o preço?",
         "proof": [
@@ -703,7 +715,13 @@
         "goal": "Coloque o máximo de livros sem passar do saldo. Compare as duas cestas.",
         "init": [0],
         "bounds": [[0, 15]],
-        "example": [["inc", 0, 1], ["inc", 0, 1], ["inc", 0, -1]],
+        "example": [["inc", 0, 1], ["inc", 0, -1], ["inc", 0, 1]],
+        "lines": [
+          "Acrescente um livro.",
+          "Retire o livro e veja o total voltar.",
+          "Acrescente um livro de novo.",
+          "Confira quanto ainda pode gastar."
+        ],
         "visual": { "a": 10, "b": 5, "prior": 10, "price": 2, "old": 5 }
       },
       {
@@ -780,7 +798,7 @@
         "goal": "Abra as duas pistas e escolha a que atende ao pedido.",
         "init": [0, -1],
         "bounds": [[0, 3], [-1, 1]],
-        "example": [["see", 1], ["see", 2], ["set", 1, 0]],
+        "example": [["see", 1], ["see", 2]],
         "visual": {
           "items": [
             ["paper", "Jornal da vila", "O Copom elevou a meta de juros."],
@@ -1085,7 +1103,7 @@
         "goal": "Abra as duas pistas e escolha a que atende ao pedido.",
         "init": [0, -1],
         "bounds": [[0, 3], [-1, 1]],
-        "example": [["see", 1], ["see", 2], ["set", 1, 0]],
+        "example": [["see", 1], ["see", 2]],
         "visual": {
           "items": [
             ["coin", "Previsão", "Dobrar o dinheiro em um ano."],
@@ -1374,7 +1392,7 @@
         "goal": "Abra as duas pistas e escolha a que atende ao pedido.",
         "init": [0, -1],
         "bounds": [[0, 3], [-1, 1]],
-        "example": [["see", 1], ["see", 2], ["set", 1, 0]],
+        "example": [["see", 1], ["see", 2]],
         "visual": {
           "items": [
             ["paper", "Registro A", "A empresa deve pagar a Lia conforme o contrato."],
@@ -1462,7 +1480,7 @@
         "goal": "Abra as duas pistas e escolha a que atende ao pedido.",
         "init": [0, -1],
         "bounds": [[0, 3], [-1, 1]],
-        "example": [["see", 1], ["see", 2], ["set", 1, 0]],
+        "example": [["see", 1], ["see", 2]],
         "visual": {
           "items": [
             ["phone", "Tela inicial", "Cor, logotipo e nome do aplicativo."],
@@ -1862,7 +1880,7 @@
         "goal": "Abra as duas pistas e escolha a que atende ao pedido.",
         "init": [0, -1],
         "bounds": [[0, 3], [-1, 1]],
-        "example": [["see", 1], ["see", 2], ["set", 1, 0]],
+        "example": [["see", 1], ["see", 2]],
         "visual": {
           "items": [
             ["car", "Seguro", "Apólice de um carro particular."],
@@ -2074,7 +2092,7 @@
         "goal": "Teste dois valores de inflação. Marque o título que mantém a mesma regra e o mesmo total.",
         "init": [0, -1],
         "bounds": [[0, 3], [-1, 1]],
-        "example": [["see", 1], ["see", 2], ["set", 1, 0]]
+        "example": [["see", 1], ["see", 2]]
       },
       {
         "kind": "link",
@@ -2280,7 +2298,7 @@
         "goal": "Abra as duas pistas e escolha a que atende ao pedido.",
         "init": [0, -1],
         "bounds": [[0, 3], [-1, 1]],
-        "example": [["see", 1], ["see", 2], ["set", 1, 0]],
+        "example": [["see", 1], ["see", 2]],
         "visual": {
           "items": [
             ["house", "Documento A", "Registro de propriedade de uma casa."],
@@ -2368,7 +2386,7 @@
         "goal": "Abra as duas pistas e escolha a que atende ao pedido.",
         "init": [0, -1],
         "bounds": [[0, 3], [-1, 1]],
-        "example": [["see", 1], ["see", 2], ["set", 1, 0]],
+        "example": [["see", 1], ["see", 2]],
         "visual": {
           "items": [
             ["people", "Consulta A", "Ver as condições e limites do FGCoop."],
@@ -2607,7 +2625,7 @@
         "goal": "Abra as duas pistas e escolha a que atende ao pedido.",
         "init": [0, -1],
         "bounds": [[0, 3], [-1, 1]],
-        "example": [["see", 1], ["see", 2], ["set", 1, 0]],
+        "example": [["see", 1], ["see", 2]],
         "visual": {
           "items": [
             ["graph", "Pesquisa A", "Um segue ações, outro segue títulos de dívida."],

@@ -7,6 +7,14 @@ import {
   intermediateGames,
 } from '@sistemazero/core/activity-games/construtor-financas'
 import {
+  CASO_DA_BASE,
+  CASO_DAS_PARTES,
+  CASO_DO_BILHETE,
+  CASO_DO_MENOR_SALDO,
+  CASO_DO_PRAZO,
+  CASO_DOS_RECIBOS,
+} from '@sistemazero/core/activity-games/exemplos-financas'
+import {
   inventorAdvancedGames,
   inventorDemos,
   inventorGames,
@@ -73,9 +81,8 @@ const escapeText = (s) =>
 const cash = (x) =>
   x.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }).replace(/,00$/, '')
 const M = (x) => 'R$ ' + x
-function model(n, r) {
-  const s = basicGames[n - 1].rounds[r],
-    v = { ...s.visual }
+function model(n, r, s = basicGames[n - 1].rounds[r]) {
+  const v = { ...s.visual }
   if (v.offers) v.cost = (i, x) => (x ? v.offers[i][1] * x + v.offers[i][2] : 0)
   return { ...s, visual: v, calc: (values) => calculate(n, s, v, values) }
 }
@@ -535,6 +542,17 @@ export function mountFinance(element, host) {
         .querySelector('[data-do="page:' + t + '"]')
         ?.focus({ preventScroll: true })
   }
+  function modelOf(scene) {
+    return advancedInventor && scene.kind === 'lab'
+      ? labModel(scene, n, r)
+      : inventor
+        ? inventorModel(scene, r, investigating)
+        : advanced
+          ? advancedModel(scene, n, r)
+          : intermediate
+            ? intermediateModel(scene)
+            : model(n, r, scene)
+  }
   function enter(j, i) {
     if (!$('trail').hidden) scrolls[tab] = $('trail').scrollTop
     silence()
@@ -543,16 +561,7 @@ export function mountFinance(element, host) {
     n = j
     tab = n > 22 ? 1 : 0
     r = i ?? resume(n)
-    m =
-      advancedInventor && games[n - 1].rounds[r].kind === 'lab'
-        ? labModel(games[n - 1].rounds[r], n, r)
-        : inventor
-          ? inventorModel(games[n - 1].rounds[r], r, investigating)
-          : advanced
-            ? advancedModel(games[n - 1].rounds[r], n, r)
-            : intermediate
-              ? intermediateModel(games[n - 1].rounds[r])
-              : model(n, r)
+    m = modelOf(games[n - 1].rounds[r])
     if (advancedInventor && m.kind === 'review')
       m.calc = (state) =>
         ['Sem evidências', 'Uma de duas', 'Duas evidências', 'Retire uma frase'][
@@ -990,7 +999,7 @@ export function mountFinance(element, host) {
  ${btn('adult', ico('Users'), '', title('Para a família') + ' id="adultButton"')}${btn('listen', ico('Volume2') + '<span>Ouvir</span>', '', title('Ouvir a atividade') + ' id="audio"')}</div>
  <div class="talk">${btn('prompt', pic(wonNow ? 'zwin' : tone === 'warn' ? 'zlook' : 'ztalk'), '', title('Ouvir a missão'))}<div id="speech" class="${tone}" aria-live="off"><span>${escapeText(text)}</span>${btn('voice', ico('Volume2'), '', title('Ouvir o Zappy') + ' id="readagain"')}</div></div>
  <article><div id="inside"><div id="work" data-phase="${phase}" ${!isWhy && (wonNow || demo) ? 'inert' : ''}>${isWhy ? evidence() : wonNow && m.evidence ? casesCard(true) : advanced && wonNow && r === 2 ? summary() : board}</div>
- <div class="side"><div class="meta">${demo ? 'Exemplo · ' + (stage + 1) + ' de 4' : wonNow ? '★ Estrela conquistada' : isWhy ? (advancedInventor ? (m.evidence ? 'Decisão' : 'E se…') : m.evidence ? 'E se…' : inventor ? 'Sua conclusão' : 'E se mudar?') : r + 1 + ' de 3 · ' + levels[r]}${!demo && !wonNow && !isWhy ? btn('demo', ico('Play') + ' Ver exemplo', 'example') : ''}</div>
+ <div class="side"><div class="meta">${demo ? 'Exemplo · ' + (stage + 1) + ' de ' + (demoEnd() + 1) : wonNow ? '★ Estrela conquistada' : isWhy ? (advancedInventor ? (m.evidence ? 'Decisão' : 'E se…') : m.evidence ? 'E se…' : inventor ? 'Sua conclusão' : 'E se mudar?') : r + 1 + ' de 3 · ' + levels[r]}${!demo && !wonNow && !isWhy ? btn('demo', ico('Play') + ' Ver exemplo', 'example') : ''}</div>
  ${msg && phase === 'work' && m.kind !== 'link' ? '<div class="reminder">' + m.q + '</div>' : ''}
  ${
    demo
@@ -1113,7 +1122,7 @@ export function mountFinance(element, host) {
           ? 'pauseDemo'
           : active === 'check' && wonNow
             ? 'next'
-            : active === 'pauseDemo' && stage === 3
+            : active === 'pauseDemo' && demo && stage === demoEnd()
               ? 'againDemo'
               : 'check'
       const el =
@@ -1853,7 +1862,7 @@ export function mountFinance(element, host) {
     const [a, b, c] = str.split(':'),
       i = +b,
       j = +c
-    if (advancedInventor && demo && stage === 3 && (a === 'tell' || a === 'listen'))
+    if (advancedInventor && demo && stage === demoEnd() && (a === 'tell' || a === 'listen'))
       return speaking ? silence() : say(demoText())
     if (intermediate && demo && (a === 'tell' || a === 'listen')) {
       const turnOn = !narrated
@@ -1918,7 +1927,7 @@ export function mountFinance(element, host) {
     ) {
       paused = a === 'pauseDemo' ? !paused : true
       if (a === 'demoPrev' || a === 'demoNext')
-        return jumpStep(Math.min(3, Math.max(0, stage + (a === 'demoPrev' ? -1 : 1))))
+        return jumpStep(Math.min(demoEnd(), Math.max(0, stage + (a === 'demoPrev' ? -1 : 1))))
       paint()
       showStep()
       if (a === 'pauseDemo') return
@@ -2172,6 +2181,13 @@ export function mountFinance(element, host) {
   let paused = false,
     narrated = false
   const demoText = () => (m.lines || demoLines[m.kind])[stage]
+  // O exemplo tem de um a três passos e uma fala a mais que os passos.
+  const demoEnd = () => m.example.length
+  // A mesa da rodada com outros números, só durante o exemplo (exemplos-financas.ts no core).
+  const ownCase = (change) => {
+    const scene = games[n - 1].rounds[r]
+    return modelOf({ ...scene, ...change, visual: { ...scene.visual, ...change.visual } })
+  }
   function startDemo() {
     saved = {
       S,
@@ -2190,22 +2206,42 @@ export function mountFinance(element, host) {
     stage = 0
     paused = false
     narrated = false
+    // O exemplo nunca passa pela resposta da rodada (tests/activity-games-exemplos-financas.test.ts
+    // no core): ou para antes da decisão, ou roda num caso próprio, com outros números.
+    if (m.demoInit) m = { ...m, init: m.demoInit }
+    if (m.kind === 'growth')
+      m = ownCase({
+        q: CASO_DA_BASE.q,
+        visual: CASO_DA_BASE.visual,
+        opts: CASO_DA_BASE.opts,
+        init: intermediate ? CASO_DA_BASE.init : [-1],
+        example: CASO_DA_BASE.example,
+      })
+    if (m.kind === 'time') m = ownCase({ q: CASO_DO_PRAZO.q, visual: CASO_DO_PRAZO.visual })
+    if (m.kind === 'minimum')
+      m = ownCase({ q: CASO_DO_MENOR_SALDO.q, visual: CASO_DO_MENOR_SALDO.visual })
     if (intermediate) {
       if (m.kind === 'trade')
         m = {
           ...m,
           q: investigating
-            ? 'Veja como o dinheiro passa da venda para a compra.'
-            : 'No exemplo, Lia vende a pipa, paga a bola e desfaz a compra.',
+            ? 'Veja como o dinheiro da venda entra na carteira.'
+            : 'No exemplo, Lia testa a venda da pipa. A compra fica com você.',
         }
-      if (m.kind === 'link')
-        m = {
-          ...m,
-          q: 'Um exemplo com o primeiro bilhete. ' + m.facts[0],
-          facts: [m.facts[0]],
-          init: [-1],
-        }
+      if (m.kind === 'link') m = { ...m, ...CASO_DO_BILHETE }
     } else {
+      if (m.kind === 'fraction')
+        m = ownCase({
+          q: CASO_DAS_PARTES.q,
+          visual: CASO_DAS_PARTES.visual,
+          init: CASO_DAS_PARTES.init,
+        })
+      if (m.kind === 'ledger')
+        m = ownCase({
+          q: CASO_DOS_RECIBOS.q,
+          visual: CASO_DOS_RECIBOS.visual,
+          init: CASO_DOS_RECIBOS.init,
+        })
       if (m.kind === 'pack' && n === 3)
         m = {
           ...m,
@@ -2284,13 +2320,13 @@ export function mountFinance(element, host) {
     if (narrated && !paused) {
       const step = stage
       say(demoText(), () => {
-        if (!demo || paused || step !== stage || stage === 3) return
+        if (!demo || paused || step !== stage || stage === demoEnd()) return
         timer = setTimeout(() => {
           if (demo && narrated && !paused && step === stage) jumpStep(stage + 1)
         }, 850)
       })
     }
-    if (stage === 3) return
+    if (stage === demoEnd()) return
     const act = m.example[stage],
       el = $('inside').querySelector('[data-do="' + act.join(':') + '"]')
     el?.classList.add('pointer')
@@ -2316,17 +2352,19 @@ export function mountFinance(element, host) {
   }
   function demoPanel() {
     if (intermediate)
-      return `<div class="demoBox"><div class="demoHead"><div class="demoProgress">${range(4)
+      return `<div class="demoBox"><div class="demoHead"><div class="demoProgress">${range(
+        demoEnd() + 1,
+      )
         .map((k) => '<i class="' + (k <= stage ? 'done' : '') + '"></i>')
         .join(
           '',
-        )}</div>${btn('tell', ico('Volume2') + (narrated ? ' Com voz' : ' Narrar'), narrated ? 'narrating' : '', pr(narrated) + title(narrated ? 'Desligar narração do exemplo' : 'Ouvir o exemplo passo a passo'))}</div><h2>${demoText()}</h2><div class="move demoKeys">${btn('demoPrev', ico('ChevronLeft'), '', title('Passo anterior') + (!stage ? ' disabled' : ''))}${btn(stage === 3 ? 'againDemo' : 'pauseDemo', stage === 3 ? ico('RotateCcw') + ' Repetir' : paused ? ico('Play') + ' Seguir' : ico('Pause') + ' Pausar')}${btn('demoNext', ico('ChevronRight'), '', title('Próximo passo') + (stage === 3 ? ' disabled' : ''))}</div></div>`
+        )}</div>${btn('tell', ico('Volume2') + (narrated ? ' Com voz' : ' Narrar'), narrated ? 'narrating' : '', pr(narrated) + title(narrated ? 'Desligar narração do exemplo' : 'Ouvir o exemplo passo a passo'))}</div><h2>${demoText()}</h2><div class="move demoKeys">${btn('demoPrev', ico('ChevronLeft'), '', title('Passo anterior') + (!stage ? ' disabled' : ''))}${btn(stage === demoEnd() ? 'againDemo' : 'pauseDemo', stage === demoEnd() ? ico('RotateCcw') + ' Repetir' : paused ? ico('Play') + ' Seguir' : ico('Pause') + ' Pausar')}${btn('demoNext', ico('ChevronRight'), '', title('Próximo passo') + (stage === demoEnd() ? ' disabled' : ''))}</div></div>`
 
-    return `<div class="demoBox"><div class="demoProgress">${range(4)
+    return `<div class="demoBox"><div class="demoProgress">${range(demoEnd() + 1)
       .map((k) => '<i class="' + (k <= stage ? 'done' : '') + '"></i>')
       .join(
         '',
-      )}</div><h2>${demoText()}</h2><div class="move demoKeys">${btn('demoPrev', ico('ChevronLeft'), '', title('Passo anterior') + (!stage ? ' disabled' : ''))}${btn(stage === 3 ? 'againDemo' : 'pauseDemo', stage === 3 ? ico('RotateCcw') + ' Repetir' : paused ? ico('Play') + ' Seguir' : ico('Pause') + ' Pausar')}${btn('demoNext', ico('ChevronRight'), '', title('Próximo passo') + (stage === 3 ? ' disabled' : ''))}</div></div>`
+      )}</div><h2>${demoText()}</h2><div class="move demoKeys">${btn('demoPrev', ico('ChevronLeft'), '', title('Passo anterior') + (!stage ? ' disabled' : ''))}${btn(stage === demoEnd() ? 'againDemo' : 'pauseDemo', stage === demoEnd() ? ico('RotateCcw') + ' Repetir' : paused ? ico('Play') + ' Seguir' : ico('Pause') + ' Pausar')}${btn('demoNext', ico('ChevronRight'), '', title('Próximo passo') + (stage === demoEnd() ? ' disabled' : ''))}</div></div>`
   }
   listen(document, 'visibilitychange', () => {
     if (document.hidden) {

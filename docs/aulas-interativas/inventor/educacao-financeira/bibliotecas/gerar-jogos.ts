@@ -6,6 +6,7 @@ import {
   inventorCatalogue,
   inventorIntermediateCatalogue,
 } from '../../../../../packages/core/src/activity-games/catalog-inventor'
+import { FALAS_DOS_CASOS_PROPRIOS } from '../../../../../packages/core/src/activity-games/exemplos-financas'
 import {
   inventorDemos as demos,
   inventorAdvancedGames,
@@ -65,6 +66,8 @@ for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
         for (const line of scene.visual.readings.flat()) lines.add(line)
     }
   }
+  // Os casos próprios do Ver exemplo (bilhete de treino, bases e prazo) valem nos três níveis.
+  for (const t of FALAS_DOS_CASOS_PROPRIOS) lines.add(t)
   for (const t of [
     'Escolha uma atividade no mapa. Cada uma tem três estrelas. Você pode começar por qualquer uma.',
     'Dados conferidos. Qual conclusão combina com eles?',
@@ -115,9 +118,7 @@ for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
             title: 'Jogar',
             authorialContribution: 'Manipular os objetos, fazer escolhas e conferir o resultado.',
             supports: [
-              advanced
-                ? 'Demonstração em quatro quadros, leitura em voz alta e pistas.'
-                : 'Demonstração em três passos, leitura em voz alta e pistas.',
+              'Demonstração passo a passo, leitura em voz alta e pistas.',
               'Caderno de investigação com duas tentativas para comparar.',
               'Toque como alternativa ao arraste.',
             ],

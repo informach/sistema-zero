@@ -476,7 +476,7 @@ export function intermediateBoard({
         bal = v.start + payment - v.p * y
       const owned = y ? 'ball' : x ? 'wallet' : 'kite'
       h = `<div class="store swap"><div class="awning"></div><div class="swapline"><div class="person">${pic('lia')}<b>Lia</b></div><div class="goods" id="mygoods">${pic(owned)}<b>${y ? 'Minha bola' : x ? 'Saldo de Lia' : 'Minha pipa'}</b></div><div class="goods">${pic(y ? 'wallet' : 'ball')}<b>${y ? 'Pago' : cash(v.p)}</b></div><div class="person">${pic('leo')}<b>Leo</b></div></div>
- <div class="offerline">${!x && r && !demo ? btn('set:0:2', pic('shop') + 'Vender por ' + M(v.sale - 1)) : ''}${btn('set:0:' + (x ? 0 : 1), pic('market') + (x ? 'Desfazer venda' : 'Vender por ' + M(v.sale)), x ? 'sold' : '', y ? 'disabled' : '')}${btn('set:1:' + (y ? 0 : 1), pic('ball') + (y ? 'Devolver bola' : 'Comprar por ' + M(v.p)), y ? 'sold' : '')}</div></div>
+ <div class="offerline">${!x && r ? btn('set:0:2', pic('shop') + 'Vender por ' + M(v.sale - 1)) : ''}${btn('set:0:' + (x ? 0 : 1), pic('market') + (x ? 'Desfazer venda' : 'Vender por ' + M(v.sale)), x ? 'sold' : '', y ? 'disabled' : '')}${btn('set:1:' + (y ? 0 : 1), pic('ball') + (y ? 'Devolver bola' : 'Comprar por ' + M(v.p)), y ? 'sold' : '')}</div></div>
  <div class="pocket">${pic('wallet')}${bal ? tokens(bal) : '<b>Carteira vazia</b>'}</div>`
       c = `<div class="first">Início · ${M(v.start)}${x ? '<br>Venda da pipa · + ' + M(payment) : ''}${y ? '<br>Compra da bola · − ' + M(v.p) : ''}</div>`
       if (!demo && !x && !r)

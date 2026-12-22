@@ -7,7 +7,9 @@ import {
   inventorScene,
 } from './inventor-financas'
 
-// Somente o avaliador recebe a solução da revisão da tentativa.
+// Somente o avaliador recebe a solução da revisão da tentativa. O retorno orienta o raciocínio
+// (o dado, a ordem, a direção do erro) e nunca diz a combinação aceita nem a base certa (revisão de
+// 22/12/2026, docs/aulas-interativas/inventor/educacao-financeira/producao-flat2d/REVIEW.md).
 export function orientarInventor(c: InventorConfig, p: InventorPlay, s: InventorSolution) {
   const scene = inventorScene(c)
   const { kind, h } = scene,
@@ -39,12 +41,12 @@ export function orientarInventor(c: InventorConfig, p: InventorPlay, s: Inventor
           return !x
             ? 'Ainda falta o kit.'
             : second && !y && x === 1
-              ? 'Falta o estojo no pedido.'
+              ? 'Releia o pedido: do que Lu precisa agora?'
               : second && x === 1
-                ? 'O kit e o estojo avulso passam R$ 3 do limite. Compare com o conjunto.'
+                ? 'O pedido tem as peças, mas passou do dinheiro de Lu. Compare o preço de cada oferta.'
                 : second
-                  ? 'Você incluiu dois estojos. Um já basta.'
-                  : 'Lu já tem estojo. Quanto sobra se levar apenas o kit?'
+                  ? 'Conte os estojos do pedido. Quantos Lu precisa?'
+                  : 'Releia o caso: Lu já tem alguma peça? Confira se o pedido paga por algo que ela não precisa.'
         case 5: {
           const need = c.round
           return x + 2 * y < need
@@ -137,8 +139,8 @@ export function orientarInventor(c: InventorConfig, p: InventorPlay, s: Inventor
           : (x < a ? 'Ainda falta. ' : 'Você passou do ponto. ') + h
       case 'time':
         return v.some((k, i) => k && !target[i])
-          ? 'Um plano marcado libera depois da data de uso.'
-          : 'Confira se falta um plano que já liberou.'
+          ? 'Confira, em cada plano marcado, se a faixa verde começa antes da data de uso.'
+          : 'Confira também os planos que ficaram sem marca.'
       case 'growth':
         return c.round === 2 && (y & (y - 1)) === 0
           ? 'Teste outra base antes de decidir.'
@@ -148,7 +150,7 @@ export function orientarInventor(c: InventorConfig, p: InventorPlay, s: Inventor
           ? 'Faça a primeira mudança.'
           : y < 0
             ? 'Escolha uma base.'
-            : 'A etiqueta já mudou. O desconto usa a nova etiqueta.'
+            : 'Siga a ordem das mudanças. Na hora da segunda, qual preço estava na etiqueta?'
       case 'result':
         return x !== 3
           ? 'Falta abrir um preço.'
@@ -223,7 +225,7 @@ export function orientarInventor(c: InventorConfig, p: InventorPlay, s: Inventor
         ? 'Faça a primeira mudança.'
         : y < 0
           ? 'Escolha uma base.'
-          : 'A etiqueta já mudou. Procure o preço atualizado.'
+          : 'Siga a ordem das mudanças. Na hora da segunda, qual preço estava na etiqueta?'
     case 'test':
       return x === 0 ? 'Use o sinal de mais ou deslize o controle para testar.' : h
     case 'growth':
@@ -250,7 +252,7 @@ export function orientarInventor(c: InventorConfig, p: InventorPlay, s: Inventor
       return x < a ? 'Avance até o terceiro mês.' : 'Volte ao mês 2 e confira o saldo composto.'
     case 'time':
       return c.round === 2 && x
-        ? 'A só libera depois da data de uso.'
+        ? 'Confira o dia em que cada plano marcado libera e compare com a data de uso.'
         : 'Veja se algum plano que chega a tempo ficou de fora.'
     default:
       return h

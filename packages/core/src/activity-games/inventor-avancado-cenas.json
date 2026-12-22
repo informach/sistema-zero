@@ -92,12 +92,12 @@
           "img": "wallet",
           "items": ["Antes havia R$ 20.", "O total se manteve.", "Menos notas sempre valem menos."]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou testar uma conclusão. Veja a letra que vai entrar no relatório.",
-          "Uma marca sozinha não basta. Vou incluir mais uma.",
-          "Duas marcas. Para revisar, posso retirar a primeira.",
-          "Retirei uma frase. Na sua vez, confirme duas usando os dados do caso."
+          "Entrou. Para revisar, toco nela de novo e ela sai.",
+          "Agora vou marcar outra conclusão.",
+          "Uma marca sozinha não basta. Na sua vez, confirme as conclusões usando os dados do caso."
         ],
         "ask": "E se fossem cinco notas de R$ 5 pela mesma nota de R$ 20?",
         "proof": ["O total seria igual.", "Perderia R$ 5.", "Ganharia R$ 5."],
@@ -158,12 +158,11 @@
           "cards": [["bank", "Banco", "Ofertas de crédito"], ["people", "Copom", "Meta da Selic"]],
           "rows": ["Alterou os juros de um empréstimo.", "Manteve a meta da taxa básica."]
         },
-        "example": [["set", 0, 0], ["set", 1, 1], ["set", 0, 1]],
+        "example": [["set", 0, 0], ["set", 0, 1]],
         "lines": [
           "Veja o primeiro pedido. Alterou os juros de um empréstimo.",
-          "Marquei uma possibilidade. Vou testar outra na segunda linha.",
-          "E se eu mudar só a primeira escolha?",
-          "A segunda linha ficou igual. Confira as pistas para decidir por conta própria."
+          "Marquei uma possibilidade. Vou trocar pela outra.",
+          "A segunda linha continua vazia. Confira as pistas para decidir cada linha por conta própria."
         ],
         "ask": "Quem pode explicar os custos dessa oferta ao cliente?",
         "proof": ["O Pix.", "O Copom em cada empréstimo.", "O banco que fez a proposta."],
@@ -192,12 +191,12 @@
             "A meta da Selic cabe ao Copom."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou testar uma conclusão. Veja a letra que vai entrar no relatório.",
-          "Uma marca sozinha não basta. Vou incluir mais uma.",
-          "Duas marcas. Para revisar, posso retirar a primeira.",
-          "Retirei uma frase. Na sua vez, confirme duas usando os dados do caso."
+          "Entrou. Para revisar, toco nela de novo e ela sai.",
+          "Agora vou marcar outra conclusão.",
+          "Uma marca sozinha não basta. Na sua vez, confirme as conclusões usando os dados do caso."
         ],
         "ask": "O banco muda a oferta. O que isso prova?",
         "proof": [
@@ -248,12 +247,12 @@
           ],
           "hear": ["O kit custa 36 reais. Com estojo, custa 44. O estojo avulso custa 12 reais."]
         },
-        "example": [["set", 0, 1], ["set", 1, 1], ["set", 1, 0]],
+        "example": [["set", 0, 2], ["set", 1, 1], ["set", 1, 0]],
         "lines": [
           "Observe o ponto de partida. Sobram R$ 40.",
-          "Oferta · Kit · R$ 36. Sobram R$ 4.",
-          "Estojo avulso · Sim · R$ 12. Faltam R$ 8.",
-          "Retirei o estojo avulso. Veja o que sobrou para Lu."
+          "Oferta · Kit + estojo · R$ 44. Faltam R$ 4.",
+          "Estojo avulso · Sim · R$ 12. Faltam R$ 16.",
+          "Retirei o estojo avulso. Veja quanto ainda falta para Lu."
         ],
         "speech": [
           "O kit custa 36 reais. Com estojo, custa 44. O estojo avulso custa 12 reais.",
@@ -320,12 +319,12 @@
             "O kit de R$ 36 já atende ao pedido."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou testar uma conclusão. Veja a letra que vai entrar no relatório.",
-          "Uma marca sozinha não basta. Vou incluir mais uma.",
-          "Duas marcas. Para revisar, posso retirar a primeira.",
-          "Retirei uma frase. Na sua vez, confirme duas usando os dados do caso."
+          "Entrou. Para revisar, toco nela de novo e ela sai.",
+          "Agora vou marcar outra conclusão.",
+          "Uma marca sozinha não basta. Na sua vez, confirme as conclusões usando os dados do caso."
         ],
         "ask": "Outra pessoa precisa dos dois. O estojo avulso custa R$ 12. O que custa menos?",
         "proof": ["Os dois avulsos por R$ 48.", "Os dois custam igual.", "O conjunto de R$ 44."],
@@ -391,11 +390,12 @@
             }
           ]
         },
-        "example": [["inc", 0, 1], ["inc", 0, 1], ["inc", 0, -1]],
+        "example": [["inc", 0, -1], ["inc", 0, 1], ["inc", 0, -1]],
+        "demoInit": [4],
         "lines": [
-          "Observe o ponto de partida. Faltam R$ 5.",
-          "Desconto · R$ 5. Observe o saldo.",
-          "Desconto · R$ 10. Sobram R$ 5.",
+          "No exemplo, o desconto começa em R$ 20. Sobram R$ 15.",
+          "Desconto · R$ 15. Sobram R$ 10.",
+          "Desconto · R$ 20. Sobram R$ 15.",
           "Voltei um passo. Confira o saldo disponível sem mexer na reserva."
         ],
         "ask": "Apareceu frete de R$ 4. Qual seria o novo desconto mínimo sobre os R$ 115?",
@@ -416,12 +416,12 @@
           "img": "wallet",
           "items": ["Há R$ 220 livres.", "Sobram R$ 110 livres.", "Faltam R$ 5 para o pedido."]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou testar uma conclusão. Veja a letra que vai entrar no relatório.",
-          "Uma marca sozinha não basta. Vou incluir mais uma.",
-          "Duas marcas. Para revisar, posso retirar a primeira.",
-          "Retirei uma frase. Na sua vez, confirme duas usando os dados do caso."
+          "Entrou. Para revisar, toco nela de novo e ela sai.",
+          "Agora vou marcar outra conclusão.",
+          "Uma marca sozinha não basta. Na sua vez, confirme as conclusões usando os dados do caso."
         ],
         "ask": "O pedido ganha desconto de R$ 10. O que sobra livre?",
         "proof": ["Ainda faltam R$ 5.", "R$ 5.", "R$ 105."],
@@ -463,12 +463,12 @@
             }
           ]
         },
-        "example": [["inc", 0, 1], ["inc", 1, 1], ["inc", 1, -1]],
+        "example": [["inc", 1, 1], ["inc", 1, 1], ["inc", 1, -1]],
         "lines": [
           "Observe o ponto de partida. R$ 0 · 0 un..",
-          "Avulsas · 1. R$ 35 · 1 un..",
-          "Pares · 1. R$ 104 · 3 un..",
-          "Desfiz a inclusão do par. Quantas canecas ainda têm uso?"
+          "Pares · 1. R$ 69 · 2 un..",
+          "Pares · 2. R$ 138 · 4 un..",
+          "Desfiz a inclusão de um par. Quantas canecas ainda têm uso?"
         ],
         "speech": ["Avulsas. 0.", "Pares. 0.", "R$ 0 · 0 un."]
       },
@@ -524,12 +524,12 @@
             "O par sempre reduz o gasto total."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou testar uma conclusão. Veja a letra que vai entrar no relatório.",
-          "Uma marca sozinha não basta. Vou incluir mais uma.",
-          "Duas marcas. Para revisar, posso retirar a primeira.",
-          "Retirei uma frase. Na sua vez, confirme duas usando os dados do caso."
+          "Entrou. Para revisar, toco nela de novo e ela sai.",
+          "Agora vou marcar outra conclusão.",
+          "Uma marca sozinha não basta. Na sua vez, confirme as conclusões usando os dados do caso."
         ],
         "ask": "Uma colega também precisa de uma. Quanto poupam juntas comprando o par?",
         "proof": ["R$ 1.", "R$ 34.", "R$ 35."],
@@ -636,12 +636,12 @@
             "Quatro depósitos ainda bastam."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou testar uma conclusão. Veja a letra que vai entrar no relatório.",
-          "Uma marca sozinha não basta. Vou incluir mais uma.",
-          "Duas marcas. Para revisar, posso retirar a primeira.",
-          "Retirei uma frase. Na sua vez, confirme duas usando os dados do caso."
+          "Entrou. Para revisar, toco nela de novo e ela sai.",
+          "Agora vou marcar outra conclusão.",
+          "Uma marca sozinha não basta. Na sua vez, confirme as conclusões usando os dados do caso."
         ],
         "ask": "Como manter o prazo de quatro semanas?",
         "proof": [
@@ -756,12 +756,12 @@
             "A segunda separou o dobro da primeira."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou testar uma conclusão. Veja a letra que vai entrar no relatório.",
-          "Uma marca sozinha não basta. Vou incluir mais uma.",
-          "Duas marcas. Para revisar, posso retirar a primeira.",
-          "Retirei uma frase. Na sua vez, confirme duas usando os dados do caso."
+          "Entrou. Para revisar, toco nela de novo e ela sai.",
+          "Agora vou marcar outra conclusão.",
+          "Uma marca sozinha não basta. Na sua vez, confirme as conclusões usando os dados do caso."
         ],
         "ask": "Que fração de 160 dá a mesma quantidade que metade de 80?",
         "proof": ["Três quartos.", "Um quarto.", "Metade."],
@@ -868,12 +868,12 @@
           "img": "tag",
           "items": ["O preço voltou a R$ 100.", "A alta foi de R$ 20.", "O desconto foi de R$ 24."]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou testar uma conclusão. Veja a letra que vai entrar no relatório.",
-          "Uma marca sozinha não basta. Vou incluir mais uma.",
-          "Duas marcas. Para revisar, posso retirar a primeira.",
-          "Retirei uma frase. Na sua vez, confirme duas usando os dados do caso."
+          "Entrou. Para revisar, toco nela de novo e ela sai.",
+          "Agora vou marcar outra conclusão.",
+          "Uma marca sozinha não basta. Na sua vez, confirme as conclusões usando os dados do caso."
         ],
         "ask": "Se o desconto fosse de R$ 20 em vez de 20%, qual seria o preço final?",
         "proof": ["R$ 100.", "R$ 96.", "R$ 104."],
@@ -998,12 +998,12 @@
             "O início foi de R$ 100."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou testar uma conclusão. Veja a letra que vai entrar no relatório.",
-          "Uma marca sozinha não basta. Vou incluir mais uma.",
-          "Duas marcas. Para revisar, posso retirar a primeira.",
-          "Retirei uma frase. Na sua vez, confirme duas usando os dados do caso."
+          "Entrou. Para revisar, toco nela de novo e ela sai.",
+          "Agora vou marcar outra conclusão.",
+          "Uma marca sozinha não basta. Na sua vez, confirme as conclusões usando os dados do caso."
         ],
         "ask": "Com a mesma regra, qual o montante no quarto mês?",
         "proof": ["R$ 143.", "R$ 130.", "R$ 140."],
@@ -1136,12 +1136,12 @@
             "O ganho é sempre de R$ 10."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou testar uma conclusão. Veja a letra que vai entrar no relatório.",
-          "Uma marca sozinha não basta. Vou incluir mais uma.",
-          "Duas marcas. Para revisar, posso retirar a primeira.",
-          "Retirei uma frase. Na sua vez, confirme duas usando os dados do caso."
+          "Entrou. Para revisar, toco nela de novo e ela sai.",
+          "Agora vou marcar outra conclusão.",
+          "Uma marca sozinha não basta. Na sua vez, confirme as conclusões usando os dados do caso."
         ],
         "ask": "O que muda se os juros forem simples pelos mesmos três meses?",
         "proof": ["Nada muda.", "O total cai para R$ 130.", "O total sobe para R$ 143,10."],
@@ -1211,11 +1211,11 @@
             }
           ]
         },
-        "example": [["set", 0, 1], ["set", 0, 2], ["set", 0, 1]],
+        "example": [["set", 0, 1], ["set", 0, 3], ["set", 0, 1]],
         "lines": [
           "Observe o ponto de partida. No fim · R$ 95.",
           "Escolha · À vista. No fim · R$ 10.",
-          "Escolha · Parcelar. No fim · R$ 5.",
+          "Escolha · Adiar. No fim · R$ 95.",
           "Voltei ao pagamento à vista. Confira a despesa de amanhã."
         ],
         "ask": "O que muda se a entrada atrasar e chegar só depois da segunda parcela?",
@@ -1248,12 +1248,12 @@
             "À vista faltam R$ 15 para amanhã."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou testar uma conclusão. Veja a letra que vai entrar no relatório.",
-          "Uma marca sozinha não basta. Vou incluir mais uma.",
-          "Duas marcas. Para revisar, posso retirar a primeira.",
-          "Retirei uma frase. Na sua vez, confirme duas usando os dados do caso."
+          "Entrou. Para revisar, toco nela de novo e ela sai.",
+          "Agora vou marcar outra conclusão.",
+          "Uma marca sozinha não basta. Na sua vez, confirme as conclusões usando os dados do caso."
         ],
         "ask": "A segunda parcela vence antes de outra entrada. O que preserva os R$ 30?",
         "proof": ["Adiar a compra.", "Pagar à vista.", "Parcelar mesmo assim."],
@@ -1360,12 +1360,12 @@
             "O ganho real foi de cerca de 4,76%."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou testar uma conclusão. Veja a letra que vai entrar no relatório.",
-          "Uma marca sozinha não basta. Vou incluir mais uma.",
-          "Duas marcas. Para revisar, posso retirar a primeira.",
-          "Retirei uma frase. Na sua vez, confirme duas usando os dados do caso."
+          "Entrou. Para revisar, toco nela de novo e ela sai.",
+          "Agora vou marcar outra conclusão.",
+          "Uma marca sozinha não basta. Na sua vez, confirme as conclusões usando os dados do caso."
         ],
         "ask": "Se a cesta também custasse R$ 110 no fim, qual seria o ganho real?",
         "proof": ["10%.", "5%.", "Zero."],
@@ -1434,12 +1434,11 @@
           "cards": [["dial", "Meta", "9% ao ano"], ["paper", "Contrato", "14% ao ano"]],
           "rows": ["Onde vejo a taxa cobrada do cliente?", "Qual taxa básica o Copom definiu?"]
         },
-        "example": [["set", 0, 0], ["set", 1, 1], ["set", 0, 1]],
+        "example": [["set", 0, 0], ["set", 0, 1]],
         "lines": [
           "Veja o primeiro pedido. Onde vejo a taxa cobrada do cliente?",
-          "Marquei uma possibilidade. Vou testar outra na segunda linha.",
-          "E se eu mudar só a primeira escolha?",
-          "A segunda linha ficou igual. Confira as pistas para decidir por conta própria."
+          "Marquei uma possibilidade. Vou trocar pela outra.",
+          "A segunda linha continua vazia. Confira as pistas para decidir cada linha por conta própria."
         ],
         "ask": "Qual é a distância em pontos percentuais?",
         "proof": ["5 pontos.", "14 pontos.", "23 pontos."],
@@ -1468,12 +1467,12 @@
             "Risco e custos podem influenciar a taxa."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou testar uma conclusão. Veja a letra que vai entrar no relatório.",
-          "Uma marca sozinha não basta. Vou incluir mais uma.",
-          "Duas marcas. Para revisar, posso retirar a primeira.",
-          "Retirei uma frase. Na sua vez, confirme duas usando os dados do caso."
+          "Entrou. Para revisar, toco nela de novo e ela sai.",
+          "Agora vou marcar outra conclusão.",
+          "Uma marca sozinha não basta. Na sua vez, confirme as conclusões usando os dados do caso."
         ],
         "ask": "A meta caiu um ponto. O que dá para prever sem ler o contrato?",
         "proof": [
@@ -1620,12 +1619,12 @@
             "A quantidade vendida subiu 20%."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou testar uma conclusão. Veja a letra que vai entrar no relatório.",
-          "Uma marca sozinha não basta. Vou incluir mais uma.",
-          "Duas marcas. Para revisar, posso retirar a primeira.",
-          "Retirei uma frase. Na sua vez, confirme duas usando os dados do caso."
+          "Entrou. Para revisar, toco nela de novo e ela sai.",
+          "Agora vou marcar outra conclusão.",
+          "Uma marca sozinha não basta. Na sua vez, confirme as conclusões usando os dados do caso."
         ],
         "ask": "E se fossem 12 peças a R$ 5 no segundo período?",
         "proof": ["A quantidade subiria 20%.", "Só o preço subiria.", "A receita cairia."],
@@ -1697,12 +1696,11 @@
           ],
           "rows": ["Até o dia 12, qual libera mais?", "O projeto precisa de R$ 98 hoje."]
         },
-        "example": [["set", 0, 0], ["set", 1, 1], ["set", 0, 1]],
+        "example": [["set", 0, 0], ["set", 0, 1]],
         "lines": [
           "Veja o primeiro pedido. Até o dia 12, qual libera mais?",
-          "Marquei uma possibilidade. Vou testar outra na segunda linha.",
-          "E se eu mudar só a primeira escolha?",
-          "A segunda linha ficou igual. Confira as pistas para decidir por conta própria."
+          "Marquei uma possibilidade. Vou trocar pela outra.",
+          "A segunda linha continua vazia. Confira as pistas para decidir cada linha por conta própria."
         ],
         "ask": "O projeto precisa de R$ 104 no dia 8. Qual plano basta sozinho?",
         "proof": ["B, que paga mais.", "Nenhum.", "A, que libera hoje."],
@@ -1731,12 +1729,12 @@
             "A mesma aplicação sempre serve aos dois."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou testar uma conclusão. Veja a letra que vai entrar no relatório.",
-          "Uma marca sozinha não basta. Vou incluir mais uma.",
-          "Duas marcas. Para revisar, posso retirar a primeira.",
-          "Retirei uma frase. Na sua vez, confirme duas usando os dados do caso."
+          "Entrou. Para revisar, toco nela de novo e ela sai.",
+          "Agora vou marcar outra conclusão.",
+          "Uma marca sozinha não basta. Na sua vez, confirme as conclusões usando os dados do caso."
         ],
         "ask": "A viagem foi antecipada para amanhã. O que verificar primeiro?",
         "proof": [
@@ -1812,12 +1810,11 @@
           ],
           "rows": ["O emissor não pagou no vencimento.", "A venda antecipada saiu por menos."]
         },
-        "example": [["set", 0, 0], ["set", 1, 1], ["set", 0, 1]],
+        "example": [["set", 0, 0], ["set", 0, 1]],
         "lines": [
           "Veja o primeiro pedido. O emissor não pagou no vencimento.",
-          "Marquei uma possibilidade. Vou testar outra na segunda linha.",
-          "E se eu mudar só a primeira escolha?",
-          "A segunda linha ficou igual. Confira as pistas para decidir por conta própria."
+          "Marquei uma possibilidade. Vou trocar pela outra.",
+          "A segunda linha continua vazia. Confira as pistas para decidir cada linha por conta própria."
         ],
         "ask": "O emissor está em dia, mas não há comprador. Que risco apareceu?",
         "proof": ["Liquidez.", "Crédito.", "Atraso do emissor."],
@@ -1846,12 +1843,12 @@
             "O prejuízo de mercado ainda é possível."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou testar uma conclusão. Veja a letra que vai entrar no relatório.",
-          "Uma marca sozinha não basta. Vou incluir mais uma.",
-          "Duas marcas. Para revisar, posso retirar a primeira.",
-          "Retirei uma frase. Na sua vez, confirme duas usando os dados do caso."
+          "Entrou. Para revisar, toco nela de novo e ela sai.",
+          "Agora vou marcar outra conclusão.",
+          "Uma marca sozinha não basta. Na sua vez, confirme as conclusões usando os dados do caso."
         ],
         "ask": "Se o emissor não pagar, o que conferir?",
         "proof": [
@@ -1924,12 +1921,11 @@
           "cards": [["tag", "Hoje", "R$ 115"], ["calendar", "No fim", "R$ 150 previstos"]],
           "rows": ["Qual saída gera perda sobre R$ 120?", "Quando vale a projeção do contrato?"]
         },
-        "example": [["set", 0, 0], ["set", 1, 1], ["set", 0, 1]],
+        "example": [["set", 0, 0], ["set", 0, 1]],
         "lines": [
           "Veja o primeiro pedido. Qual saída gera perda sobre R$ 120?",
-          "Marquei uma possibilidade. Vou testar outra na segunda linha.",
-          "E se eu mudar só a primeira escolha?",
-          "A segunda linha ficou igual. Confira as pistas para decidir por conta própria."
+          "Marquei uma possibilidade. Vou trocar pela outra.",
+          "A segunda linha continua vazia. Confira as pistas para decidir cada linha por conta própria."
         ],
         "ask": "Quanto se perde ao vender agora, sem custos?",
         "proof": ["R$ 35.", "R$ 30.", "R$ 5."],
@@ -1958,12 +1954,12 @@
             "A oferta de hoje vale R$ 97."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou testar uma conclusão. Veja a letra que vai entrar no relatório.",
-          "Uma marca sozinha não basta. Vou incluir mais uma.",
-          "Duas marcas. Para revisar, posso retirar a primeira.",
-          "Retirei uma frase. Na sua vez, confirme duas usando os dados do caso."
+          "Entrou. Para revisar, toco nela de novo e ela sai.",
+          "Agora vou marcar outra conclusão.",
+          "Uma marca sozinha não basta. Na sua vez, confirme as conclusões usando os dados do caso."
         ],
         "ask": "Outra oferta sobe para R$ 103. O que mudou?",
         "proof": ["O preço de venda hoje.", "A data do vencimento.", "O valor inicial investido."],
@@ -2074,12 +2070,12 @@
             "O ganho em reais ainda é incerto."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou testar uma conclusão. Veja a letra que vai entrar no relatório.",
-          "Uma marca sozinha não basta. Vou incluir mais uma.",
-          "Duas marcas. Para revisar, posso retirar a primeira.",
-          "Retirei uma frase. Na sua vez, confirme duas usando os dados do caso."
+          "Entrou. Para revisar, toco nela de novo e ela sai.",
+          "Agora vou marcar outra conclusão.",
+          "Uma marca sozinha não basta. Na sua vez, confirme as conclusões usando os dados do caso."
         ],
         "ask": "No exemplo, o CDI do período fechou em 8%. Qual a taxa bruta do contrato?",
         "proof": ["100%.", "108%.", "8%."],
@@ -2151,12 +2147,11 @@
           ],
           "rows": ["Meta Selic de 8,5% ao ano.", "Meta Selic de 10% ao ano."]
         },
-        "example": [["set", 0, 0], ["set", 1, 1], ["set", 0, 1]],
+        "example": [["set", 0, 0], ["set", 0, 1]],
         "lines": [
           "Veja o primeiro pedido. Meta Selic de 8,5% ao ano.",
-          "Marquei uma possibilidade. Vou testar outra na segunda linha.",
-          "E se eu mudar só a primeira escolha?",
-          "A segunda linha ficou igual. Confira as pistas para decidir por conta própria."
+          "Marquei uma possibilidade. Vou trocar pela outra.",
+          "A segunda linha continua vazia. Confira as pistas para decidir cada linha por conta própria."
         ],
         "ask": "Com meta de 8% ao ano, quanto é a parte anual antes da mensalização, sem TR?",
         "proof": ["5,6%.", "7%.", "8%."],
@@ -2185,12 +2180,12 @@
             "Todo depósito sempre segue a mesma regra."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou testar uma conclusão. Veja a letra que vai entrar no relatório.",
-          "Uma marca sozinha não basta. Vou incluir mais uma.",
-          "Duas marcas. Para revisar, posso retirar a primeira.",
-          "Retirei uma frase. Na sua vez, confirme duas usando os dados do caso."
+          "Entrou. Para revisar, toco nela de novo e ela sai.",
+          "Agora vou marcar outra conclusão.",
+          "Uma marca sozinha não basta. Na sua vez, confirme as conclusões usando os dados do caso."
         ],
         "ask": "Para o depósito de 2023, a meta é 8% ao ano. Qual regra adicional vale?",
         "proof": [
@@ -2269,12 +2264,11 @@
             "Complementar a aposentadoria por vinte anos."
           ]
         },
-        "example": [["set", 0, 0], ["set", 1, 1], ["set", 0, 1]],
+        "example": [["set", 0, 0], ["set", 0, 1]],
         "lines": [
           "Veja o primeiro pedido. Financiar cinco anos de estudos.",
-          "Marquei uma possibilidade. Vou testar outra na segunda linha.",
-          "E se eu mudar só a primeira escolha?",
-          "A segunda linha ficou igual. Confira as pistas para decidir por conta própria."
+          "Marquei uma possibilidade. Vou trocar pela outra.",
+          "A segunda linha continua vazia. Confira as pistas para decidir cada linha por conta própria."
         ],
         "ask": "Quantos pagamentos mensais o Educa+ prevê?",
         "proof": ["20.", "240.", "60."],
@@ -2303,12 +2297,12 @@
             "É preciso conferir o prazo de resgate."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou testar uma conclusão. Veja a letra que vai entrar no relatório.",
-          "Uma marca sozinha não basta. Vou incluir mais uma.",
-          "Duas marcas. Para revisar, posso retirar a primeira.",
-          "Retirei uma frase. Na sua vez, confirme duas usando os dados do caso."
+          "Entrou. Para revisar, toco nela de novo e ela sai.",
+          "Agora vou marcar outra conclusão.",
+          "Uma marca sozinha não basta. Na sua vez, confirme as conclusões usando os dados do caso."
         ],
         "ask": "O objetivo passou a ser receber uma renda para estudar. O que comparar?",
         "proof": [
@@ -2381,12 +2375,11 @@
           "cards": [["people", "RDC", "Cooperativa Serra"], ["bank", "CDB", "Banco Lago"]],
           "rows": ["Qual representa uma dívida do banco?", "Qual é o depósito cooperativo?"]
         },
-        "example": [["set", 0, 0], ["set", 1, 1], ["set", 0, 1]],
+        "example": [["set", 0, 0], ["set", 0, 1]],
         "lines": [
           "Veja o primeiro pedido. Qual representa uma dívida do banco?",
-          "Marquei uma possibilidade. Vou testar outra na segunda linha.",
-          "E se eu mudar só a primeira escolha?",
-          "A segunda linha ficou igual. Confira as pistas para decidir por conta própria."
+          "Marquei uma possibilidade. Vou trocar pela outra.",
+          "A segunda linha continua vazia. Confira as pistas para decidir cada linha por conta própria."
         ],
         "ask": "Se o aplicativo mudar, o que identifica quem deve pagar?",
         "proof": ["A posição na lista.", "O emissor no contrato.", "O ícone do aplicativo."],
@@ -2415,12 +2408,12 @@
             "O RDC é da cooperativa."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou testar uma conclusão. Veja a letra que vai entrar no relatório.",
-          "Uma marca sozinha não basta. Vou incluir mais uma.",
-          "Duas marcas. Para revisar, posso retirar a primeira.",
-          "Retirei uma frase. Na sua vez, confirme duas usando os dados do caso."
+          "Entrou. Para revisar, toco nela de novo e ela sai.",
+          "Agora vou marcar outra conclusão.",
+          "Uma marca sozinha não basta. Na sua vez, confirme as conclusões usando os dados do caso."
         ],
         "ask": "O anúncio do CDB aparece em outra plataforma. Quem deve pagar o título?",
         "proof": [
@@ -2553,12 +2546,12 @@
             "R$ 50 mil excedem o teto ordinário."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou testar uma conclusão. Veja a letra que vai entrar no relatório.",
-          "Uma marca sozinha não basta. Vou incluir mais uma.",
-          "Duas marcas. Para revisar, posso retirar a primeira.",
-          "Retirei uma frase. Na sua vez, confirme duas usando os dados do caso."
+          "Entrou. Para revisar, toco nela de novo e ela sai.",
+          "Agora vou marcar outra conclusão.",
+          "Uma marca sozinha não basta. Na sua vez, confirme as conclusões usando os dados do caso."
         ],
         "ask": "Os emissores passam a ser de grupos independentes. Sem outras restrições, quanto cabe nos dois tetos?",
         "proof": ["R$ 50 mil.", "R$ 300 mil.", "R$ 250 mil."],
@@ -2699,12 +2692,12 @@
             "O lucro total é de R$ 6."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou testar uma conclusão. Veja a letra que vai entrar no relatório.",
-          "Uma marca sozinha não basta. Vou incluir mais uma.",
-          "Duas marcas. Para revisar, posso retirar a primeira.",
-          "Retirei uma frase. Na sua vez, confirme duas usando os dados do caso."
+          "Entrou. Para revisar, toco nela de novo e ela sai.",
+          "Agora vou marcar outra conclusão.",
+          "Uma marca sozinha não basta. Na sua vez, confirme as conclusões usando os dados do caso."
         ],
         "ask": "A compra foi por R$ 80 e a venda por R$ 70. Sem custos, qual o resultado com a distribuição?",
         "proof": ["Perda de R$ 4.", "Ganho de R$ 6.", "Perda de R$ 10."],
@@ -2776,12 +2769,11 @@
           ],
           "rows": ["Uma quebra de safra afetou um devedor.", "Um galpão ficou sem inquilino."]
         },
-        "example": [["set", 0, 0], ["set", 1, 1], ["set", 0, 1]],
+        "example": [["set", 0, 0], ["set", 0, 1]],
         "lines": [
           "Veja o primeiro pedido. Uma quebra de safra afetou um devedor.",
-          "Marquei uma possibilidade. Vou testar outra na segunda linha.",
-          "E se eu mudar só a primeira escolha?",
-          "A segunda linha ficou igual. Confira as pistas para decidir por conta própria."
+          "Marquei uma possibilidade. Vou trocar pela outra.",
+          "A segunda linha continua vazia. Confira as pistas para decidir cada linha por conta própria."
         ],
         "ask": "O galpão vazio voltou a ser alugado. O que isso permite concluir?",
         "proof": [
@@ -2814,12 +2806,12 @@
             "A sigla garante o ganho futuro."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou testar uma conclusão. Veja a letra que vai entrar no relatório.",
-          "Uma marca sozinha não basta. Vou incluir mais uma.",
-          "Duas marcas. Para revisar, posso retirar a primeira.",
-          "Retirei uma frase. Na sua vez, confirme duas usando os dados do caso."
+          "Entrou. Para revisar, toco nela de novo e ela sai.",
+          "Agora vou marcar outra conclusão.",
+          "Uma marca sozinha não basta. Na sua vez, confirme as conclusões usando os dados do caso."
         ],
         "ask": "Se os dois exibem o mesmo retorno passado, o que ainda comparar?",
         "proof": [
@@ -2898,12 +2890,11 @@
             "Já fechei a mensagem. Como confirmar?"
           ]
         },
-        "example": [["set", 0, 0], ["set", 1, 1], ["set", 0, 1]],
+        "example": [["set", 0, 0], ["set", 0, 1]],
         "lines": [
           "Veja o primeiro pedido. O pedido de código chegou. Primeiro passo?",
-          "Marquei uma possibilidade. Vou testar outra na segunda linha.",
-          "E se eu mudar só a primeira escolha?",
-          "A segunda linha ficou igual. Confira as pistas para decidir por conta própria."
+          "Marquei uma possibilidade. Vou trocar pela outra.",
+          "A segunda linha continua vazia. Confira as pistas para decidir cada linha por conta própria."
         ],
         "ask": "Um colega também recebeu a mensagem. Como ajudar?",
         "proof": [
@@ -2936,12 +2927,12 @@
             "O código pode autorizar acesso."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou testar uma conclusão. Veja a letra que vai entrar no relatório.",
-          "Uma marca sozinha não basta. Vou incluir mais uma.",
-          "Duas marcas. Para revisar, posso retirar a primeira.",
-          "Retirei uma frase. Na sua vez, confirme duas usando os dados do caso."
+          "Entrou. Para revisar, toco nela de novo e ela sai.",
+          "Agora vou marcar outra conclusão.",
+          "Uma marca sozinha não basta. Na sua vez, confirme as conclusões usando os dados do caso."
         ],
         "ask": "O perfil usa a foto de um conhecido. Qual é o próximo passo seguro?",
         "proof": [
@@ -3014,12 +3005,11 @@
           "cards": [["tag", "Teste A", "R$ 80 com 10%"], ["dial", "Teste B", "R$ 100 com 20%"]],
           "rows": ["Qual muda só o preço inicial?", "Qual muda só o percentual?"]
         },
-        "example": [["set", 0, 0], ["set", 1, 1], ["set", 0, 1]],
+        "example": [["set", 0, 0], ["set", 0, 1]],
         "lines": [
           "Veja o primeiro pedido. Qual muda só o preço inicial?",
-          "Marquei uma possibilidade. Vou testar outra na segunda linha.",
-          "E se eu mudar só a primeira escolha?",
-          "A segunda linha ficou igual. Confira as pistas para decidir por conta própria."
+          "Marquei uma possibilidade. Vou trocar pela outra.",
+          "A segunda linha continua vazia. Confira as pistas para decidir cada linha por conta própria."
         ],
         "ask": "O que mudou no valor do desconto?",
         "proof": ["Ficou em R$ 10.", "Subiu R$ 2.", "Caiu R$ 2."],
@@ -3048,12 +3038,12 @@
             "Falta testar a regra em outro caso."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou testar uma conclusão. Veja a letra que vai entrar no relatório.",
-          "Uma marca sozinha não basta. Vou incluir mais uma.",
-          "Duas marcas. Para revisar, posso retirar a primeira.",
-          "Retirei uma frase. Na sua vez, confirme duas usando os dados do caso."
+          "Entrou. Para revisar, toco nela de novo e ela sai.",
+          "Agora vou marcar outra conclusão.",
+          "Uma marca sozinha não basta. Na sua vez, confirme as conclusões usando os dados do caso."
         ],
         "ask": "Como testar com um preço de R$ 80 e o mesmo desconto?",
         "proof": [
@@ -3132,12 +3122,11 @@
             "Recebeu uma ordem de compra de ações."
           ]
         },
-        "example": [["set", 0, 0], ["set", 1, 1], ["set", 0, 1]],
+        "example": [["set", 0, 0], ["set", 0, 1]],
         "lines": [
           "Veja o primeiro pedido. Apurou uma irregularidade no mercado de ações.",
-          "Marquei uma possibilidade. Vou testar outra na segunda linha.",
-          "E se eu mudar só a primeira escolha?",
-          "A segunda linha ficou igual. Confira as pistas para decidir por conta própria."
+          "Marquei uma possibilidade. Vou trocar pela outra.",
+          "A segunda linha continua vazia. Confira as pistas para decidir cada linha por conta própria."
         ],
         "ask": "Uma oferta diz que o registro garante lucro. É possível concluir isso?",
         "proof": [
@@ -3170,12 +3159,12 @@
             "Supervisão e venda são funções distintas."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou testar uma conclusão. Veja a letra que vai entrar no relatório.",
-          "Uma marca sozinha não basta. Vou incluir mais uma.",
-          "Duas marcas. Para revisar, posso retirar a primeira.",
-          "Retirei uma frase. Na sua vez, confirme duas usando os dados do caso."
+          "Entrou. Para revisar, toco nela de novo e ela sai.",
+          "Agora vou marcar outra conclusão.",
+          "Uma marca sozinha não basta. Na sua vez, confirme as conclusões usando os dados do caso."
         ],
         "ask": "Se a corretora mudar, o que continua verdadeiro?",
         "proof": [
@@ -3282,12 +3271,12 @@
           "img": "dial",
           "items": ["A taxa bruta é de 11%.", "R$ 100 viram R$ 111.", "O ganho é de R$ 110."]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou testar uma conclusão. Veja a letra que vai entrar no relatório.",
-          "Uma marca sozinha não basta. Vou incluir mais uma.",
-          "Duas marcas. Para revisar, posso retirar a primeira.",
-          "Retirei uma frase. Na sua vez, confirme duas usando os dados do caso."
+          "Entrou. Para revisar, toco nela de novo e ela sai.",
+          "Agora vou marcar outra conclusão.",
+          "Uma marca sozinha não basta. Na sua vez, confirme as conclusões usando os dados do caso."
         ],
         "ask": "Se a referência cair para 5%, qual a nova taxa no modelo?",
         "proof": ["110%.", "5,5%.", "10,5%."],
@@ -3434,12 +3423,12 @@
             "O rendimento foi de R$ 5."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou testar uma conclusão. Veja a letra que vai entrar no relatório.",
-          "Uma marca sozinha não basta. Vou incluir mais uma.",
-          "Duas marcas. Para revisar, posso retirar a primeira.",
-          "Retirei uma frase. Na sua vez, confirme duas usando os dados do caso."
+          "Entrou. Para revisar, toco nela de novo e ela sai.",
+          "Agora vou marcar outra conclusão.",
+          "Uma marca sozinha não basta. Na sua vez, confirme as conclusões usando os dados do caso."
         ],
         "ask": "Se o depósito fosse de R$ 35 e o saldo final igual, quanto teria rendido?",
         "proof": ["Zero.", "R$ 5.", "R$ 35."],
@@ -3514,12 +3503,11 @@
             "Quanto entra se eu vender hoje, sem custos?"
           ]
         },
-        "example": [["set", 0, 0], ["set", 1, 1], ["set", 0, 1]],
+        "example": [["set", 0, 0], ["set", 0, 1]],
         "lines": [
           "Veja o primeiro pedido. Que regra vale se eu esperar até o fim?",
-          "Marquei uma possibilidade. Vou testar outra na segunda linha.",
-          "E se eu mudar só a primeira escolha?",
-          "A segunda linha ficou igual. Confira as pistas para decidir por conta própria."
+          "Marquei uma possibilidade. Vou trocar pela outra.",
+          "A segunda linha continua vazia. Confira as pistas para decidir cada linha por conta própria."
         ],
         "ask": "Com a nova cotação de R$ 97, o prejuízo de vender hoje, sem custos, seria de quanto?",
         "proof": ["R$ 0.", "R$ 3.", "R$ 6."],
@@ -3548,12 +3536,12 @@
             "O contrato combina inflação e taxa fixa."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou testar uma conclusão. Veja a letra que vai entrar no relatório.",
-          "Uma marca sozinha não basta. Vou incluir mais uma.",
-          "Duas marcas. Para revisar, posso retirar a primeira.",
-          "Retirei uma frase. Na sua vez, confirme duas usando os dados do caso."
+          "Entrou. Para revisar, toco nela de novo e ela sai.",
+          "Agora vou marcar outra conclusão.",
+          "Uma marca sozinha não basta. Na sua vez, confirme as conclusões usando os dados do caso."
         ],
         "ask": "A oferta muda para R$ 102. Sem custos, qual o resultado da venda agora?",
         "proof": ["Ganho garantido de R$ 6.", "Perda de R$ 4.", "Ganho de R$ 2."],
@@ -3660,12 +3648,12 @@
             "Os pagamentos têm prazo para terminar."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou testar uma conclusão. Veja a letra que vai entrar no relatório.",
-          "Uma marca sozinha não basta. Vou incluir mais uma.",
-          "Duas marcas. Para revisar, posso retirar a primeira.",
-          "Retirei uma frase. Na sua vez, confirme duas usando os dados do caso."
+          "Entrou. Para revisar, toco nela de novo e ela sai.",
+          "Agora vou marcar outra conclusão.",
+          "Uma marca sozinha não basta. Na sua vez, confirme as conclusões usando os dados do caso."
         ],
         "ask": "Em um fluxo de 60 meses, quantos pagamentos faltam depois de 24?",
         "proof": ["84.", "36.", "60."],
@@ -3740,12 +3728,11 @@
             "Onde checar horário e limites antes de contar com o saldo?"
           ]
         },
-        "example": [["set", 0, 0], ["set", 1, 1], ["set", 0, 1]],
+        "example": [["set", 0, 0], ["set", 0, 1]],
         "lines": [
           "Veja o primeiro pedido. Onde foi lido “acesso amplo”?",
-          "Marquei uma possibilidade. Vou testar outra na segunda linha.",
-          "E se eu mudar só a primeira escolha?",
-          "A segunda linha ficou igual. Confira as pistas para decidir por conta própria."
+          "Marquei uma possibilidade. Vou trocar pela outra.",
+          "A segunda linha continua vazia. Confira as pistas para decidir cada linha por conta própria."
         ],
         "ask": "O pedido pode ser feito hoje, mas o crédito só chega na segunda. Serve para sábado?",
         "proof": [
@@ -3778,12 +3765,12 @@
             "Não há regra alguma para consultar."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou testar uma conclusão. Veja a letra que vai entrar no relatório.",
-          "Uma marca sozinha não basta. Vou incluir mais uma.",
-          "Duas marcas. Para revisar, posso retirar a primeira.",
-          "Retirei uma frase. Na sua vez, confirme duas usando os dados do caso."
+          "Entrou. Para revisar, toco nela de novo e ela sai.",
+          "Agora vou marcar outra conclusão.",
+          "Uma marca sozinha não basta. Na sua vez, confirme as conclusões usando os dados do caso."
         ],
         "ask": "O dinheiro será usado no fim de semana. O que verificar?",
         "proof": [
@@ -3856,12 +3843,11 @@
           "cards": [["house", "LCI", "Libera no dia 60"], ["plant", "LCA", "Libera no dia 30"]],
           "rows": ["Qual pode chegar antes do dia 40?", "Qual perde o prazo do projeto?"]
         },
-        "example": [["set", 0, 0], ["set", 1, 1], ["set", 0, 1]],
+        "example": [["set", 0, 0], ["set", 0, 1]],
         "lines": [
           "Veja o primeiro pedido. Qual pode chegar antes do dia 40?",
-          "Marquei uma possibilidade. Vou testar outra na segunda linha.",
-          "E se eu mudar só a primeira escolha?",
-          "A segunda linha ficou igual. Confira as pistas para decidir por conta própria."
+          "Marquei uma possibilidade. Vou trocar pela outra.",
+          "A segunda linha continua vazia. Confira as pistas para decidir cada linha por conta própria."
         ],
         "ask": "Se o projeto mudar para o dia 70, quais atendem ao novo prazo?",
         "proof": ["Só a LCA.", "As duas.", "Só a LCI."],
@@ -3890,12 +3876,12 @@
             "O setor sozinho determina a data de resgate."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou testar uma conclusão. Veja a letra que vai entrar no relatório.",
-          "Uma marca sozinha não basta. Vou incluir mais uma.",
-          "Duas marcas. Para revisar, posso retirar a primeira.",
-          "Retirei uma frase. Na sua vez, confirme duas usando os dados do caso."
+          "Entrou. Para revisar, toco nela de novo e ela sai.",
+          "Agora vou marcar outra conclusão.",
+          "Uma marca sozinha não basta. Na sua vez, confirme as conclusões usando os dados do caso."
         ],
         "ask": "A data de uso foi antecipada. Que condição ganha importância?",
         "proof": [
@@ -3971,12 +3957,11 @@
           ],
           "rows": ["RDB do banco da cidade.", "RDC da cooperativa local."]
         },
-        "example": [["set", 0, 0], ["set", 1, 1], ["set", 0, 1]],
+        "example": [["set", 0, 0], ["set", 0, 1]],
         "lines": [
           "Veja o primeiro pedido. RDB do banco da cidade.",
-          "Marquei uma possibilidade. Vou testar outra na segunda linha.",
-          "E se eu mudar só a primeira escolha?",
-          "A segunda linha ficou igual. Confira as pistas para decidir por conta própria."
+          "Marquei uma possibilidade. Vou trocar pela outra.",
+          "A segunda linha continua vazia. Confira as pistas para decidir cada linha por conta própria."
         ],
         "ask": "O cliente trocou o depósito por cotas de um fundo. O que muda?",
         "proof": [
@@ -4009,12 +3994,12 @@
             "O FGCoop pode cobrir o da cooperativa."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou testar uma conclusão. Veja a letra que vai entrar no relatório.",
-          "Uma marca sozinha não basta. Vou incluir mais uma.",
-          "Duas marcas. Para revisar, posso retirar a primeira.",
-          "Retirei uma frase. Na sua vez, confirme duas usando os dados do caso."
+          "Entrou. Para revisar, toco nela de novo e ela sai.",
+          "Agora vou marcar outra conclusão.",
+          "Uma marca sozinha não basta. Na sua vez, confirme as conclusões usando os dados do caso."
         ],
         "ask": "A oferta mudou para uma ação. O que fazer?",
         "proof": [
@@ -4147,12 +4132,12 @@
             "Os créditos do grupo entram juntos na conta."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou testar uma conclusão. Veja a letra que vai entrar no relatório.",
-          "Uma marca sozinha não basta. Vou incluir mais uma.",
-          "Duas marcas. Para revisar, posso retirar a primeira.",
-          "Retirei uma frase. Na sua vez, confirme duas usando os dados do caso."
+          "Entrou. Para revisar, toco nela de novo e ela sai.",
+          "Agora vou marcar outra conclusão.",
+          "Uma marca sozinha não basta. Na sua vez, confirme as conclusões usando os dados do caso."
         ],
         "ask": "Uma aplicação passa a outro conglomerado. O que precisa ser refeito?",
         "proof": [
@@ -4225,12 +4210,11 @@
           "cards": [["paper", "Dado", "Já observado"], ["graph", "Previsão", "Ainda incerta"]],
           "rows": ["“Julho deve repetir junho.”", "“Junho pagou R$ 2 a menos.”"]
         },
-        "example": [["set", 0, 0], ["set", 1, 1], ["set", 0, 1]],
+        "example": [["set", 0, 0], ["set", 0, 1]],
         "lines": [
           "Veja o primeiro pedido. “Julho deve repetir junho.”",
-          "Marquei uma possibilidade. Vou testar outra na segunda linha.",
-          "E se eu mudar só a primeira escolha?",
-          "A segunda linha ficou igual. Confira as pistas para decidir por conta própria."
+          "Marquei uma possibilidade. Vou trocar pela outra.",
+          "A segunda linha continua vazia. Confira as pistas para decidir cada linha por conta própria."
         ],
         "ask": "Qual é o total já recebido por quem manteve cinco cotas nesses dois meses?",
         "proof": ["R$ 5.", "R$ 20.", "R$ 15."],
@@ -4259,12 +4243,12 @@
             "O pagamento de junho é incerto."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou testar uma conclusão. Veja a letra que vai entrar no relatório.",
-          "Uma marca sozinha não basta. Vou incluir mais uma.",
-          "Duas marcas. Para revisar, posso retirar a primeira.",
-          "Retirei uma frase. Na sua vez, confirme duas usando os dados do caso."
+          "Entrou. Para revisar, toco nela de novo e ela sai.",
+          "Agora vou marcar outra conclusão.",
+          "Uma marca sozinha não basta. Na sua vez, confirme as conclusões usando os dados do caso."
         ],
         "ask": "Em junho chegaram R$ 2. O que isso demonstra?",
         "proof": [
@@ -4340,12 +4324,11 @@
             "A ação ficou estável. O dólar ficou mais caro em reais."
           ]
         },
-        "example": [["set", 0, 0], ["set", 1, 1], ["set", 0, 1]],
+        "example": [["set", 0, 0], ["set", 0, 1]],
         "lines": [
           "Veja o primeiro pedido. A empresa perdeu valor em dólar. A moeda ficou estável.",
-          "Marquei uma possibilidade. Vou testar outra na segunda linha.",
-          "E se eu mudar só a primeira escolha?",
-          "A segunda linha ficou igual. Confira as pistas para decidir por conta própria."
+          "Marquei uma possibilidade. Vou trocar pela outra.",
+          "A segunda linha continua vazia. Confira as pistas para decidir cada linha por conta própria."
         ],
         "ask": "O que aconteceu com o valor desse ativo em reais, sem outros efeitos?",
         "proof": ["Subiu R$ 10.", "Subiu R$ 1.", "Continuou em R$ 50."],
@@ -4374,12 +4357,12 @@
             "A sigla revela todos os riscos."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou testar uma conclusão. Veja a letra que vai entrar no relatório.",
-          "Uma marca sozinha não basta. Vou incluir mais uma.",
-          "Duas marcas. Para revisar, posso retirar a primeira.",
-          "Retirei uma frase. Na sua vez, confirme duas usando os dados do caso."
+          "Entrou. Para revisar, toco nela de novo e ela sai.",
+          "Agora vou marcar outra conclusão.",
+          "Uma marca sozinha não basta. Na sua vez, confirme as conclusões usando os dados do caso."
         ],
         "ask": "O ativo ficou estável em dólar e o dólar caiu em reais. Sem outros efeitos, o que ocorre com o valor em reais?",
         "proof": ["Fica igual.", "Cai.", "Sobe."],
@@ -4524,12 +4507,12 @@
             "O valor de abril está em aberto."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou testar uma conclusão. Veja a letra que vai entrar no relatório.",
-          "Uma marca sozinha não basta. Vou incluir mais uma.",
-          "Duas marcas. Para revisar, posso retirar a primeira.",
-          "Retirei uma frase. Na sua vez, confirme duas usando os dados do caso."
+          "Entrou. Para revisar, toco nela de novo e ela sai.",
+          "Agora vou marcar outra conclusão.",
+          "Uma marca sozinha não basta. Na sua vez, confirme as conclusões usando os dados do caso."
         ],
         "ask": "Abril não teve distribuição. A ação foi de R$ 50 para R$ 52 nesse mês. Qual o resultado por ação, sem custos?",
         "proof": ["Ganho de R$ 2.", "Ganho de R$ 5.", "Resultado zero."],
@@ -4628,12 +4611,12 @@
             "0,5% ao mês equivale a cerca de 6,17% ao ano com capitalização."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou testar uma conclusão. Veja a letra que vai entrar no relatório.",
-          "Uma marca sozinha não basta. Vou incluir mais uma.",
-          "Duas marcas. Para revisar, posso retirar a primeira.",
-          "Retirei uma frase. Na sua vez, confirme duas usando os dados do caso."
+          "Entrou. Para revisar, toco nela de novo e ela sai.",
+          "Agora vou marcar outra conclusão.",
+          "Uma marca sozinha não basta. Na sua vez, confirme as conclusões usando os dados do caso."
         ],
         "ask": "Em doze meses com as taxas constantes, qual parcela adicional acumula mais?",
         "proof": [
@@ -4684,12 +4667,12 @@
             }
           ]
         },
-        "example": [["inc", 0, 1], ["inc", 0, 1], ["inc", 0, -1]],
+        "example": [["inc", 0, 1], ["inc", 0, -1], ["inc", 0, 1]],
         "lines": [
           "Observe o ponto de partida. Na janela · R$ 900 mil.",
           "Novo pagamento · R$ 50 mil. Na janela · R$ 950 mil.",
-          "Novo pagamento · R$ 100 mil. Na janela · R$ 1.000 mil.",
-          "Reduzi o novo pagamento. Observe o espaço que voltou a ficar livre."
+          "Novo pagamento · R$ 0. Na janela · R$ 900 mil.",
+          "Voltei a R$ 50 mil. Observe o espaço que ainda fica livre."
         ],
         "speech": ["Novo pagamento. R$ 0.", "Na janela · R$ 900 mil"]
       },
@@ -4746,12 +4729,12 @@
             "O limite menor restringe o pagamento."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou testar uma conclusão. Veja a letra que vai entrar no relatório.",
-          "Uma marca sozinha não basta. Vou incluir mais uma.",
-          "Duas marcas. Para revisar, posso retirar a primeira.",
-          "Retirei uma frase. Na sua vez, confirme duas usando os dados do caso."
+          "Entrou. Para revisar, toco nela de novo e ela sai.",
+          "Agora vou marcar outra conclusão.",
+          "Uma marca sozinha não basta. Na sua vez, confirme as conclusões usando os dados do caso."
         ],
         "ask": "E se já tivessem sido pagos R$ 800 mil? Mantenha o crédito e as outras regras.",
         "proof": ["Caberiam R$ 50 mil.", "Caberiam R$ 200 mil.", "Caberiam R$ 250 mil."],
@@ -4894,12 +4877,12 @@
           "img": "pig",
           "items": ["Em três meses terá R$ 240.", "Faltam R$ 60.", "R$ 10 extras por mês bastam."]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou testar uma conclusão. Veja a letra que vai entrar no relatório.",
-          "Uma marca sozinha não basta. Vou incluir mais uma.",
-          "Duas marcas. Para revisar, posso retirar a primeira.",
-          "Retirei uma frase. Na sua vez, confirme duas usando os dados do caso."
+          "Entrou. Para revisar, toco nela de novo e ela sai.",
+          "Agora vou marcar outra conclusão.",
+          "Uma marca sozinha não basta. Na sua vez, confirme as conclusões usando os dados do caso."
         ],
         "ask": "O prazo não muda. Que ajuste atinge a meta sem dívida?",
         "proof": [
@@ -5006,12 +4989,12 @@
             "O segundo ganho é igual nos dois."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou testar uma conclusão. Veja a letra que vai entrar no relatório.",
-          "Uma marca sozinha não basta. Vou incluir mais uma.",
-          "Duas marcas. Para revisar, posso retirar a primeira.",
-          "Retirei uma frase. Na sua vez, confirme duas usando os dados do caso."
+          "Entrou. Para revisar, toco nela de novo e ela sai.",
+          "Agora vou marcar outra conclusão.",
+          "Uma marca sozinha não basta. Na sua vez, confirme as conclusões usando os dados do caso."
         ],
         "ask": "Se o prazo cair para um mês, qual será a diferença?",
         "proof": ["R$ 0,10.", "R$ 10.", "Zero. A base inicial é a mesma."],
@@ -5142,12 +5125,12 @@
             "A cesta subiu 8%."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou testar uma conclusão. Veja a letra que vai entrar no relatório.",
-          "Uma marca sozinha não basta. Vou incluir mais uma.",
-          "Duas marcas. Para revisar, posso retirar a primeira.",
-          "Retirei uma frase. Na sua vez, confirme duas usando os dados do caso."
+          "Entrou. Para revisar, toco nela de novo e ela sai.",
+          "Agora vou marcar outra conclusão.",
+          "Uma marca sozinha não basta. Na sua vez, confirme as conclusões usando os dados do caso."
         ],
         "ask": "Se só o transporte subisse 10%, quanto subiria a cesta?",
         "proof": ["10%.", "2%.", "8%."],
@@ -5280,12 +5263,12 @@
             "B paga mais, mas chega tarde."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou testar uma conclusão. Veja a letra que vai entrar no relatório.",
-          "Uma marca sozinha não basta. Vou incluir mais uma.",
-          "Duas marcas. Para revisar, posso retirar a primeira.",
-          "Retirei uma frase. Na sua vez, confirme duas usando os dados do caso."
+          "Entrou. Para revisar, toco nela de novo e ela sai.",
+          "Agora vou marcar outra conclusão.",
+          "Uma marca sozinha não basta. Na sua vez, confirme as conclusões usando os dados do caso."
         ],
         "ask": "A data de uso mudou para daqui a quatro dias. Com riscos iguais, qual paga mais a tempo?",
         "proof": ["B, com R$ 110.", "A, com R$ 102.", "Nenhuma."],
@@ -5420,12 +5403,12 @@
             "O pedido custa R$ 30."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou testar uma conclusão. Veja a letra que vai entrar no relatório.",
-          "Uma marca sozinha não basta. Vou incluir mais uma.",
-          "Duas marcas. Para revisar, posso retirar a primeira.",
-          "Retirei uma frase. Na sua vez, confirme duas usando os dados do caso."
+          "Entrou. Para revisar, toco nela de novo e ela sai.",
+          "Agora vou marcar outra conclusão.",
+          "Uma marca sozinha não basta. Na sua vez, confirme as conclusões usando os dados do caso."
         ],
         "ask": "Agora precisamos de 9 peças úteis. Quanto custa o menor pedido possível?",
         "proof": ["R$ 36.", "R$ 30.", "R$ 42."],
@@ -5538,12 +5521,12 @@
           "img": "share",
           "items": ["Após a queda, valia R$ 80.", "Terminou em R$ 96.", "As taxas se anularam."]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou testar uma conclusão. Veja a letra que vai entrar no relatório.",
-          "Uma marca sozinha não basta. Vou incluir mais uma.",
-          "Duas marcas. Para revisar, posso retirar a primeira.",
-          "Retirei uma frase. Na sua vez, confirme duas usando os dados do caso."
+          "Entrou. Para revisar, toco nela de novo e ela sai.",
+          "Agora vou marcar outra conclusão.",
+          "Uma marca sozinha não basta. Na sua vez, confirme as conclusões usando os dados do caso."
         ],
         "ask": "Qual alta sobre R$ 80 recuperaria os R$ 100?",
         "proof": ["40%.", "25%.", "20%."],

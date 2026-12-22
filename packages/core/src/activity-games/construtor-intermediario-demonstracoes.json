@@ -44,8 +44,7 @@
   "maturity": [
     "Veja os valores no primeiro cenário.",
     "Abra o segundo cenário.",
-    "Experimente marcar o primeiro título.",
-    "Compare os dois valores de cada coluna."
+    "Compare os dois valores de cada coluna e marque o título."
   ],
   "window": [
     "Avance uma hora.",
@@ -73,21 +72,18 @@
   ],
   "trade": [
     "Toque na banca para vender a pipa.",
-    "O dinheiro entrou na carteira. Agora compre a bola.",
-    "A bola veio para Lia. Veja a devolução.",
-    "A bola voltou a Leo e o dinheiro voltou à carteira."
+    "O dinheiro entrou na carteira. Veja como desfazer a venda.",
+    "A pipa voltou. Venda de novo.",
+    "O que falta para Lia ficar com a bola?"
   ],
   "inspect": [
     "Abra a primeira pista.",
     "Abra a segunda para comparar.",
-    "Experimente marcar a primeira.",
-    "A marca mostra a escolha. Você pode mudar antes de conferir."
+    "As duas pistas estão abertas. Compare e marque a sua escolha."
   ],
   "discount": [
     "Aplique o aumento primeiro.",
-    "Experimente usar o preço antigo.",
-    "Agora teste a outra base.",
-    "O preço final mudou quando a base mudou."
+    "O preço subiu. Agora escolha sobre qual preço calcular o desconto."
   ],
   "date": [
     "Avance um passo no tempo.",
@@ -139,8 +135,8 @@
   ],
   "fraction": [
     "Marque uma parte.",
-    "Junte mais uma parte igual.",
-    "Desmarque a primeira.",
+    "Toque de novo para desmarcar.",
+    "Agora marque outra parte.",
     "Observe quanto ficou marcado."
   ],
   "weeks": [

@@ -22,12 +22,12 @@
           "start": 0,
           "p": 6
         },
-        "example": [["set", 0, 1], ["set", 1, 1], ["set", 1, 0]],
+        "example": [["set", 0, 1], ["set", 0, 0], ["set", 0, 1]],
         "lines": [
           "Leo não quer a pipa. Vou vendê-la na banca.",
-          "Entraram R$ 6 na carteira. Vou pagar a bola.",
-          "Lia ficou com a bola. Vou desfazer a compra.",
-          "A bola voltou para Leo e os R$ 6 voltaram para Lia."
+          "Entraram R$ 6 na carteira. Vou desfazer a venda.",
+          "A pipa voltou para Lia. Vou vender de novo.",
+          "O dinheiro da venda está na carteira. O que falta para Lia ficar com a bola?"
         ],
         "speech": ["A banca oferece seis reais.", "Na carteira · R$ 0"]
       },
@@ -43,12 +43,12 @@
           "start": 1,
           "p": 8
         },
-        "example": [["set", 0, 1], ["set", 1, 1], ["set", 1, 0]],
+        "example": [["set", 0, 1], ["set", 0, 0], ["set", 0, 2]],
         "lines": [
-          "Há R$ 1 na carteira. Vou testar uma das bancas.",
-          "Veja a carteira. Vou tentar pagar a bola.",
-          "A bola passou para Lia. Vou desfazer a compra.",
-          "Leo recebeu a bola de volta e o dinheiro voltou para Lia."
+          "Há R$ 1 na carteira. Vou testar uma das propostas.",
+          "Veja a carteira. Vou desfazer a venda.",
+          "Agora vou testar a outra proposta.",
+          "Compare a carteira nas duas vendas com o preço da bola."
         ],
         "forecast": ["A oferta de R$ 6 basta com a moeda de Lia?", "Basta", "Falta R$ 1"],
         "speech": ["Uma banca oferece seis reais e a outra, sete reais.", "Na carteira · R$ 1"]
@@ -68,12 +68,12 @@
             "Leo precisa aceitar a pipa para a venda acontecer."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou marcar a primeira frase.",
-          "Agora vou incluir a segunda no relatório.",
-          "Vou retirar a primeira frase.",
-          "A segunda continua marcada. Antes de conferir, procure duas frases sustentadas pelo caso."
+          "Ela entrou no relatório. Vou tocar de novo para retirar.",
+          "Agora vou marcar a segunda frase.",
+          "Antes de conferir, procure as frases sustentadas pelo caso."
         ],
         "ask": "E se Leo quiser a pipa e Lia aceitar a troca?",
         "proof": [
@@ -149,12 +149,11 @@
           ],
           "rows": ["Enviar o valor", "Contratar o seguro"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso mudar de ideia. Vou marcar a outra.",
+          "O segundo quadro continua vazio. Confira as pistas e escolha nos dois."
         ],
         "forecast": ["O Pix, sozinho, protege os equipamentos?", "Não", "Sim"],
         "speech": [
@@ -179,12 +178,12 @@
             "A cobertura depende das condições da apólice."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou marcar a primeira frase.",
-          "Agora vou incluir a segunda no relatório.",
-          "Vou retirar a primeira frase.",
-          "A segunda continua marcada. Antes de conferir, procure duas frases sustentadas pelo caso."
+          "Ela entrou no relatório. Vou tocar de novo para retirar.",
+          "Agora vou marcar a segunda frase.",
+          "Antes de conferir, procure as frases sustentadas pelo caso."
         ],
         "ask": "A oficina devolveu o Pix. Isso cancela o seguro separado?",
         "proof": [
@@ -225,12 +224,11 @@
           ],
           "rows": ["Preferência de estilo", "Uso necessário"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso mudar de ideia. Vou marcar a outra.",
+          "O segundo quadro continua vazio. Confira as pistas e escolha nos dois."
         ],
         "speech": [
           "Lia. Única forma de ir ao curso",
@@ -253,12 +251,11 @@
           ],
           "rows": ["Mudar a aparência", "Voltar a pedalar"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso mudar de ideia. Vou marcar a outra.",
+          "O segundo quadro continua vazio. Confira as pistas e escolha nos dois."
         ],
         "ask": "Um anúncio diz “Só hoje!”. Com o conserto, qual extra cabe no orçamento?",
         "proof": ["Capa de R$ 15", "Refletor de R$ 5", "Luz de R$ 10"],
@@ -287,12 +284,12 @@
             "Caio já tem uma alternativa para pedalar."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou marcar a primeira frase.",
-          "Agora vou incluir a segunda no relatório.",
-          "Vou retirar a primeira frase.",
-          "A segunda continua marcada. Antes de conferir, procure duas frases sustentadas pelo caso."
+          "Ela entrou no relatório. Vou tocar de novo para retirar.",
+          "Agora vou marcar a segunda frase.",
+          "Antes de conferir, procure as frases sustentadas pelo caso."
         ],
         "ask": "E se Caio perder o único transporte para a escola?",
         "proof": [
@@ -334,11 +331,11 @@
             [5, "Extra · maio", "coin"]
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
-          "Vou marcar o primeiro valor.",
-          "Agora vou incluir o segundo. Observe a soma.",
-          "Vou retirar o primeiro valor.",
+          "Vou marcar o primeiro valor. Observe a soma.",
+          "Vou tocar de novo para retirar o valor.",
+          "Agora vou marcar o segundo valor.",
           "Só o segundo valor ficou na conta. Veja o sinal dele."
         ],
         "speech": [
@@ -364,11 +361,11 @@
             [10, "Extra · maio", "coin"]
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
-          "Vou marcar o primeiro valor.",
-          "Agora vou incluir o segundo. Observe a soma.",
-          "Vou retirar o primeiro valor.",
+          "Vou marcar o primeiro valor. Observe a soma.",
+          "Vou tocar de novo para retirar o valor.",
+          "Agora vou marcar o segundo valor.",
           "Só o segundo valor ficou na conta. Veja o sinal dele."
         ],
         "forecast": ["O extra de maio aumenta ou reduz o caixa?", "Reduz", "Aumenta"],
@@ -394,12 +391,12 @@
           ],
           "units": ["R$", "R$"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso trocar. Vou marcar outra no mesmo quadro.",
+          "E a terceira. Só vale a que estiver marcada quando você conferir.",
+          "O segundo quadro continua vazio. Faça as contas e escolha nos dois quadros."
         ],
         "ask": "Se os últimos R$ 10 fossem uma despesa, quanto sobraria no segundo grupo?",
         "proof": [
@@ -512,12 +509,12 @@
           ],
           "units": ["R$", "R$"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso trocar. Vou marcar outra no mesmo quadro.",
+          "E a terceira. Só vale a que estiver marcada quando você conferir.",
+          "O segundo quadro continua vazio. Faça as contas e escolha nos dois quadros."
         ],
         "ask": "Se o frete de A aumentar R$ 3, quem cobra menos?",
         "proof": ["B, por R$ 1.", "A, por R$ 2.", "As lojas empatam."],
@@ -606,12 +603,12 @@
           ],
           "units": ["R$", "semanas"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso trocar. Vou marcar outra no mesmo quadro.",
+          "E a terceira. Só vale a que estiver marcada quando você conferir.",
+          "O segundo quadro continua vazio. Faça as contas e escolha nos dois quadros."
         ],
         "ask": "Com só três semanas, qual é o menor valor semanal?",
         "proof": [
@@ -654,11 +651,11 @@
           "a": 80,
           "t": 20
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Marque uma parte.",
-          "Junte mais uma parte igual.",
-          "Desmarque a primeira.",
+          "Toque de novo para desmarcar.",
+          "Agora marque outra parte.",
           "Observe quanto ficou marcado."
         ],
         "speech": ["Cada parte tem 20 figurinhas.", "0 separadas · 80 restantes"]
@@ -674,11 +671,11 @@
           "a": 120,
           "t": 30
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Marque uma parte.",
-          "Junte mais uma parte igual.",
-          "Desmarque a primeira.",
+          "Toque de novo para desmarcar.",
+          "Agora marque outra parte.",
           "Observe quanto ficou marcado."
         ],
         "ask": "Chegaram mais 30 figurinhas. Quantas faltam separar para continuar com metade?",
@@ -702,12 +699,12 @@
           ],
           "units": ["un.", "un."]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso trocar. Vou marcar outra no mesmo quadro.",
+          "E a terceira. Só vale a que estiver marcada quando você conferir.",
+          "O segundo quadro continua vazio. Faça as contas e escolha nos dois quadros."
         ],
         "ask": "Se A e B separarem 40 cada, as frações serão iguais?",
         "proof": [
@@ -752,12 +749,10 @@
           "inc": 10,
           "reverse": false
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 1, 1]],
+        "example": [["set", 0, 1]],
         "lines": [
           "Aplique o aumento primeiro.",
-          "Experimente usar o preço antigo.",
-          "Agora teste a outra base.",
-          "O preço final mudou quando a base mudou."
+          "O preço subiu. Agora escolha sobre qual preço calcular o desconto."
         ],
         "speech": ["Início · R$ 100"]
       },
@@ -774,12 +769,10 @@
           "inc": 20,
           "reverse": false
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 1, 1]],
+        "example": [["set", 0, 1]],
         "lines": [
           "Aplique o aumento primeiro.",
-          "Experimente usar o preço antigo.",
-          "Agora teste a outra base.",
-          "O preço final mudou quando a base mudou."
+          "O preço subiu. Agora escolha sobre qual preço calcular o desconto."
         ],
         "ask": "A loja troca o desconto por um cupom de R$ 20 sobre os R$ 220. Quanto você paga?",
         "proof": ["R$ 198", "R$ 180", "R$ 200"],
@@ -802,12 +795,12 @@
           ],
           "units": ["R$", "R$"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso trocar. Vou marcar outra no mesmo quadro.",
+          "E a terceira. Só vale a que estiver marcada quando você conferir.",
+          "O segundo quadro continua vazio. Faça as contas e escolha nos dois quadros."
         ],
         "ask": "Por que o preço final ficou menor?",
         "proof": [
@@ -916,12 +909,12 @@
           ],
           "units": ["R$", "R$"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso trocar. Vou marcar outra no mesmo quadro.",
+          "E a terceira. Só vale a que estiver marcada quando você conferir.",
+          "O segundo quadro continua vazio. Faça as contas e escolha nos dois quadros."
         ],
         "ask": "E no terceiro período, sem mudar a regra?",
         "proof": [
@@ -1030,12 +1023,12 @@
           ],
           "units": ["R$", "R$"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso trocar. Vou marcar outra no mesmo quadro.",
+          "E a terceira. Só vale a que estiver marcada quando você conferir.",
+          "O segundo quadro continua vazio. Faça as contas e escolha nos dois quadros."
         ],
         "ask": "Se fossem juros simples, o que mudaria?",
         "proof": [
@@ -1130,12 +1123,12 @@
           ],
           "units": ["R$", "R$"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso trocar. Vou marcar outra no mesmo quadro.",
+          "E a terceira. Só vale a que estiver marcada quando você conferir.",
+          "O segundo quadro continua vazio. Faça as contas e escolha nos dois quadros."
         ],
         "ask": "Os R$ 40 informam a taxa mensal efetiva?",
         "proof": [
@@ -1330,12 +1323,12 @@
           ],
           "units": ["R$", "R$"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso trocar. Vou marcar outra no mesmo quadro.",
+          "E a terceira. Só vale a que estiver marcada quando você conferir.",
+          "O segundo quadro continua vazio. Faça as contas e escolha nos dois quadros."
         ],
         "ask": "E se a cesta também subisse 10%?",
         "proof": [
@@ -1423,12 +1416,11 @@
             ]
           ]
         },
-        "example": [["see", 1], ["see", 2], ["set", 1, 0]],
+        "example": [["see", 1], ["see", 2]],
         "lines": [
           "Abra a primeira pista.",
           "Abra a segunda para comparar.",
-          "Experimente marcar a primeira.",
-          "A marca mostra a escolha. Você pode mudar antes de conferir."
+          "As duas pistas estão abertas. Compare e marque a sua escolha."
         ],
         "forecast": ["A inflação do mês precisa copiar a Selic?", "Não", "Sim"],
         "speech": ["Jornal A", "Jornal B"]
@@ -1448,12 +1440,12 @@
             "O segundo dado mede a variação de preços."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou marcar a primeira frase.",
-          "Agora vou incluir a segunda no relatório.",
-          "Vou retirar a primeira frase.",
-          "A segunda continua marcada. Antes de conferir, procure duas frases sustentadas pelo caso."
+          "Ela entrou no relatório. Vou tocar de novo para retirar.",
+          "Agora vou marcar a segunda frase.",
+          "Antes de conferir, procure as frases sustentadas pelo caso."
         ],
         "ask": "O Copom manteve a meta. O IPCA do mês pode mudar?",
         "proof": [
@@ -1490,11 +1482,11 @@
         "visual": {
           "arr": [[80, "Farinha", "basket"], [300, "Pães", "bread"], [120, "Cortes", "people"]]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
-          "Vou marcar o primeiro valor.",
-          "Agora vou incluir o segundo. Observe a soma.",
-          "Vou retirar o primeiro valor.",
+          "Vou marcar o primeiro valor. Observe a soma.",
+          "Vou tocar de novo para retirar o valor.",
+          "Agora vou marcar o segundo valor.",
           "Só o segundo valor ficou na conta. Veja o sinal dele."
         ],
         "speech": ["Farinha. Mais R$ 80.", "Pães. Mais R$ 300.", "Cortes. Mais R$ 120.", "R$ 0"]
@@ -1514,12 +1506,12 @@
             "Toda família recebeu 8% a mais."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou marcar a primeira frase.",
-          "Agora vou incluir a segunda no relatório.",
-          "Vou retirar a primeira frase.",
-          "A segunda continua marcada. Antes de conferir, procure duas frases sustentadas pelo caso."
+          "Ela entrou no relatório. Vou tocar de novo para retirar.",
+          "Agora vou marcar a segunda frase.",
+          "Antes de conferir, procure as frases sustentadas pelo caso."
         ],
         "forecast": ["O crescimento total prova ganho para todos?", "Sim", "Não"],
         "speech": [
@@ -1543,12 +1535,12 @@
             "A renda de cada família subiu na mesma proporção."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou marcar a primeira frase.",
-          "Agora vou incluir a segunda no relatório.",
-          "Vou retirar a primeira frase.",
-          "A segunda continua marcada. Antes de conferir, procure duas frases sustentadas pelo caso."
+          "Ela entrou no relatório. Vou tocar de novo para retirar.",
+          "Agora vou marcar a segunda frase.",
+          "Antes de conferir, procure as frases sustentadas pelo caso."
         ],
         "ask": "Qual dado ajudaria a saber quem se beneficiou?",
         "proof": [
@@ -1590,11 +1582,11 @@
             [-3, "Tarifa", "tag"]
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
-          "Vou marcar o primeiro valor.",
-          "Agora vou incluir o segundo. Observe a soma.",
-          "Vou retirar o primeiro valor.",
+          "Vou marcar o primeiro valor. Observe a soma.",
+          "Vou tocar de novo para retirar o valor.",
+          "Agora vou marcar o segundo valor.",
           "Só o segundo valor ficou na conta. Veja o sinal dele."
         ],
         "speech": [
@@ -1620,11 +1612,11 @@
             [-3, "Tarifa", "tag"]
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
-          "Vou marcar o primeiro valor.",
-          "Agora vou incluir o segundo. Observe a soma.",
-          "Vou retirar o primeiro valor.",
+          "Vou marcar o primeiro valor. Observe a soma.",
+          "Vou tocar de novo para retirar o valor.",
+          "Agora vou marcar o segundo valor.",
           "Só o segundo valor ficou na conta. Veja o sinal dele."
         ],
         "ask": "O grupo precisa dos R$ 17 amanhã. Qual escolha respeita esse prazo?",
@@ -1658,12 +1650,12 @@
           ],
           "units": ["R$", "R$"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso trocar. Vou marcar outra no mesmo quadro.",
+          "E a terceira. Só vale a que estiver marcada quando você conferir.",
+          "O segundo quadro continua vazio. Faça as contas e escolha nos dois quadros."
         ],
         "ask": "Sem novo depósito, o extrato registra R$ 2 de juros. O que mudou?",
         "proof": [
@@ -1767,12 +1759,12 @@
             "B deixa o dinheiro preso no dia da compra."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou marcar a primeira frase.",
-          "Agora vou incluir a segunda no relatório.",
-          "Vou retirar a primeira frase.",
-          "A segunda continua marcada. Antes de conferir, procure duas frases sustentadas pelo caso."
+          "Ela entrou no relatório. Vou tocar de novo para retirar.",
+          "Agora vou marcar a segunda frase.",
+          "Antes de conferir, procure as frases sustentadas pelo caso."
         ],
         "ask": "E se o pagamento passar para daqui a 100 dias?",
         "proof": [
@@ -1848,12 +1840,11 @@
           ],
           "rows": ["Taxa definida hoje", "Resultado depende do índice"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso mudar de ideia. Vou marcar a outra.",
+          "O segundo quadro continua vazio. Confira as pistas e escolha nos dois."
         ],
         "forecast": ["Qual taxa pode mudar com o índice?", "Mar", "Sol"],
         "speech": [
@@ -1878,12 +1869,12 @@
             "O ganho depende do índice futuro."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou marcar a primeira frase.",
-          "Agora vou incluir a segunda no relatório.",
-          "Vou retirar a primeira frase.",
-          "A segunda continua marcada. Antes de conferir, procure duas frases sustentadas pelo caso."
+          "Ela entrou no relatório. Vou tocar de novo para retirar.",
+          "Agora vou marcar a segunda frase.",
+          "Antes de conferir, procure as frases sustentadas pelo caso."
         ],
         "ask": "Com o índice final em 6%, o que vale neste modelo?",
         "proof": [
@@ -2013,12 +2004,12 @@
           ],
           "units": ["%", "%"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso trocar. Vou marcar outra no mesmo quadro.",
+          "E a terceira. Só vale a que estiver marcada quando você conferir.",
+          "O segundo quadro continua vazio. Faça as contas e escolha nos dois quadros."
         ],
         "ask": "Se B pagar 90% de uma referência de 10%, quanto rende no modelo?",
         "proof": ["90% no período.", "19% no período.", "9% no período."],
@@ -2098,12 +2089,11 @@
             ]
           ]
         },
-        "example": [["see", 1], ["see", 2], ["set", 1, 0]],
+        "example": [["see", 1], ["see", 2]],
         "lines": [
           "Abra a primeira pista.",
           "Abra a segunda para comparar.",
-          "Experimente marcar a primeira.",
-          "A marca mostra a escolha. Você pode mudar antes de conferir."
+          "As duas pistas estão abertas. Compare e marque a sua escolha."
         ],
         "forecast": ["É possível sacar antes do aniversário?", "Não", "Sim"],
         "speech": ["Registro verde", "Registro azul"]
@@ -2123,12 +2113,12 @@
             "O saque antecipou o crédito de todo o ciclo."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou marcar a primeira frase.",
-          "Agora vou incluir a segunda no relatório.",
-          "Vou retirar a primeira frase.",
-          "A segunda continua marcada. Antes de conferir, procure duas frases sustentadas pelo caso."
+          "Ela entrou no relatório. Vou tocar de novo para retirar.",
+          "Agora vou marcar a segunda frase.",
+          "Antes de conferir, procure as frases sustentadas pelo caso."
         ],
         "ask": "E se parte do depósito ficar até o aniversário?",
         "proof": [
@@ -2258,12 +2248,12 @@
             "Cinco anos correspondem a 60 meses."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou marcar a primeira frase.",
-          "Agora vou incluir a segunda no relatório.",
-          "Vou retirar a primeira frase.",
-          "A segunda continua marcada. Antes de conferir, procure duas frases sustentadas pelo caso."
+          "Ela entrou no relatório. Vou tocar de novo para retirar.",
+          "Agora vou marcar a segunda frase.",
+          "Antes de conferir, procure as frases sustentadas pelo caso."
         ],
         "ask": "E se a meta passar para 240 pagamentos mensais?",
         "proof": [
@@ -2339,12 +2329,11 @@
           ],
           "rows": ["Admitir um sócio", "Admitir um credor"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso mudar de ideia. Vou marcar a outra.",
+          "O segundo quadro continua vazio. Confira as pistas e escolha nos dois."
         ],
         "forecast": ["Qual compra torna o comprador sócio?", "Ação", "Debênture"],
         "speech": [
@@ -2369,12 +2358,12 @@
             "O investidor tem direito a receber conforme o contrato."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou marcar a primeira frase.",
-          "Agora vou incluir a segunda no relatório.",
-          "Vou retirar a primeira frase.",
-          "A segunda continua marcada. Antes de conferir, procure duas frases sustentadas pelo caso."
+          "Ela entrou no relatório. Vou tocar de novo para retirar.",
+          "Agora vou marcar a segunda frase.",
+          "Antes de conferir, procure as frases sustentadas pelo caso."
         ],
         "ask": "Se a captação fosse feita com novas ações, o que mudaria?",
         "proof": [
@@ -2449,12 +2438,11 @@
             ["shield", "Ficha 1", "A cobertura do CDB depende também do banco e dos limites."]
           ]
         },
-        "example": [["see", 1], ["see", 2], ["set", 1, 0]],
+        "example": [["see", 1], ["see", 2]],
         "lines": [
           "Abra a primeira pista.",
           "Abra a segunda para comparar.",
-          "Experimente marcar a primeira.",
-          "A marca mostra a escolha. Você pode mudar antes de conferir."
+          "As duas pistas estão abertas. Compare e marque a sua escolha."
         ],
         "forecast": ["Uma cota de fundo recebe essa cobertura?", "Sim", "Não"],
         "speech": ["Ficha 2", "Ficha 1"]
@@ -2474,12 +2462,12 @@
             "Fundo e debênture ficam fora dessa garantia."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou marcar a primeira frase.",
-          "Agora vou incluir a segunda no relatório.",
-          "Vou retirar a primeira frase.",
-          "A segunda continua marcada. Antes de conferir, procure duas frases sustentadas pelo caso."
+          "Ela entrou no relatório. Vou tocar de novo para retirar.",
+          "Agora vou marcar a segunda frase.",
+          "Antes de conferir, procure as frases sustentadas pelo caso."
         ],
         "ask": "Se o CDB mudar de aplicativo, sem mudar o emissor?",
         "proof": [
@@ -2573,12 +2561,12 @@
           ],
           "units": ["R$", "R$"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso trocar. Vou marcar outra no mesmo quadro.",
+          "E a terceira. Só vale a que estiver marcada quando você conferir.",
+          "O segundo quadro continua vazio. Faça as contas e escolha nos dois quadros."
         ],
         "ask": "Se o segundo caso tiver R$ 4 de custos, qual será o resultado líquido?",
         "proof": ["Zero. Os custos consomem o ganho bruto.", "Ganho de R$ 8.", "Perda de R$ 4."],
@@ -2655,12 +2643,11 @@
           ],
           "rows": ["Comprar uma cota do fundo", "Consultar o indicador"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso mudar de ideia. Vou marcar a outra.",
+          "O segundo quadro continua vazio. Confira as pistas e escolha nos dois."
         ],
         "forecast": ["O que pode ser comprado em cotas?", "ETF", "Índice"],
         "speech": [
@@ -2685,12 +2672,12 @@
             "O índice garante ganho todo mês."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou marcar a primeira frase.",
-          "Agora vou incluir a segunda no relatório.",
-          "Vou retirar a primeira frase.",
-          "A segunda continua marcada. Antes de conferir, procure duas frases sustentadas pelo caso."
+          "Ela entrou no relatório. Vou tocar de novo para retirar.",
+          "Agora vou marcar a segunda frase.",
+          "Antes de conferir, procure as frases sustentadas pelo caso."
         ],
         "ask": "O índice caiu. O que pode acontecer com o ETF?",
         "proof": [
@@ -2803,12 +2790,12 @@
             "B custa R$ 4 a menos."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou marcar a primeira frase.",
-          "Agora vou incluir a segunda no relatório.",
-          "Vou retirar a primeira frase.",
-          "A segunda continua marcada. Antes de conferir, procure duas frases sustentadas pelo caso."
+          "Ela entrou no relatório. Vou tocar de novo para retirar.",
+          "Agora vou marcar a segunda frase.",
+          "Antes de conferir, procure as frases sustentadas pelo caso."
         ],
         "ask": "Se A cobrar só uma mensalidade, qual o novo total?",
         "proof": [
@@ -2845,11 +2832,11 @@
         "visual": {
           "arr": [[100, "Capital", "wallet"], [8, "Juros 1", "coin"], [9, "Juros 2", "coin"]]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
-          "Vou marcar o primeiro valor.",
-          "Agora vou incluir o segundo. Observe a soma.",
-          "Vou retirar o primeiro valor.",
+          "Vou marcar o primeiro valor. Observe a soma.",
+          "Vou tocar de novo para retirar o valor.",
+          "Agora vou marcar o segundo valor.",
           "Só o segundo valor ficou na conta. Veja o sinal dele."
         ],
         "speech": ["Capital. Mais R$ 100.", "Juros 1. Mais R$ 8.", "Juros 2. Mais R$ 9.", "R$ 0"]
@@ -2868,12 +2855,11 @@
           ],
           "rows": ["O problema pede o montante", "O problema pede os juros"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso mudar de ideia. Vou marcar a outra.",
+          "O segundo quadro continua vazio. Confira as pistas e escolha nos dois."
         ],
         "forecast": ["O montante é maior que os juros neste caso?", "Sim", "Não"],
         "speech": [
@@ -2897,12 +2883,12 @@
           ],
           "units": ["R$", "R$"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso trocar. Vou marcar outra no mesmo quadro.",
+          "E a terceira. Só vale a que estiver marcada quando você conferir.",
+          "O segundo quadro continua vazio. Faça as contas e escolha nos dois quadros."
         ],
         "ask": "Quando R$ 168 seria a resposta correta?",
         "proof": [
@@ -2983,12 +2969,11 @@
           ],
           "rows": ["Fundo de pensão fechado", "Plano aberto ao público"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso mudar de ideia. Vou marcar a outra.",
+          "O segundo quadro continua vazio. Confira as pistas e escolha nos dois."
         ],
         "forecast": ["Um único supervisor serve para os dois casos?", "Sim", "Não"],
         "speech": [
@@ -3013,12 +2998,12 @@
             "A Susep supervisiona seguros privados. A Previc fiscaliza entidades fechadas de previdência complementar."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou marcar a primeira frase.",
-          "Agora vou incluir a segunda no relatório.",
-          "Vou retirar a primeira frase.",
-          "A segunda continua marcada. Antes de conferir, procure duas frases sustentadas pelo caso."
+          "Ela entrou no relatório. Vou tocar de novo para retirar.",
+          "Agora vou marcar a segunda frase.",
+          "Antes de conferir, procure as frases sustentadas pelo caso."
         ],
         "ask": "E se o plano de previdência for aberto?",
         "proof": [
@@ -3097,12 +3082,11 @@
             ]
           ]
         },
-        "example": [["see", 1], ["see", 2], ["set", 1, 0]],
+        "example": [["see", 1], ["see", 2]],
         "lines": [
           "Abra a primeira pista.",
           "Abra a segunda para comparar.",
-          "Experimente marcar a primeira.",
-          "A marca mostra a escolha. Você pode mudar antes de conferir."
+          "As duas pistas estão abertas. Compare e marque a sua escolha."
         ],
         "forecast": ["Apenas o IPCA mudou. O CDI precisa mudar?", "Sim", "Não"],
         "speech": ["Leitura verde", "Leitura azul"]
@@ -3122,12 +3106,12 @@
             "O CDI precisa subir na mesma proporção."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou marcar a primeira frase.",
-          "Agora vou incluir a segunda no relatório.",
-          "Vou retirar a primeira frase.",
-          "A segunda continua marcada. Antes de conferir, procure duas frases sustentadas pelo caso."
+          "Ela entrou no relatório. Vou tocar de novo para retirar.",
+          "Agora vou marcar a segunda frase.",
+          "Antes de conferir, procure as frases sustentadas pelo caso."
         ],
         "ask": "E se só o CDI mudar?",
         "proof": [
@@ -3206,12 +3190,11 @@
             ["calendar", "Calendário", "Próxima data de crédito destacada para amanhã."]
           ]
         },
-        "example": [["see", 1], ["see", 2], ["set", 1, 0]],
+        "example": [["see", 1], ["see", 2]],
         "lines": [
           "Abra a primeira pista.",
           "Abra a segunda para comparar.",
-          "Experimente marcar a primeira.",
-          "A marca mostra a escolha. Você pode mudar antes de conferir."
+          "As duas pistas estão abertas. Compare e marque a sua escolha."
         ],
         "forecast": ["O calendário comprova o crédito?", "Não", "Sim"],
         "speech": ["Extrato", "Calendário"]
@@ -3231,12 +3214,12 @@
             "O ciclo ainda não chegou à data de crédito."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou marcar a primeira frase.",
-          "Agora vou incluir a segunda no relatório.",
-          "Vou retirar a primeira frase.",
-          "A segunda continua marcada. Antes de conferir, procure duas frases sustentadas pelo caso."
+          "Ela entrou no relatório. Vou tocar de novo para retirar.",
+          "Agora vou marcar a segunda frase.",
+          "Antes de conferir, procure as frases sustentadas pelo caso."
         ],
         "ask": "O que comprova que o rendimento entrou no dia 8?",
         "proof": [
@@ -3311,12 +3294,11 @@
             ["paper", "Oferta Sul", "Prefixado de 9% ao ano mantido até o vencimento."]
           ]
         },
-        "example": [["see", 1], ["see", 2], ["set", 1, 0]],
+        "example": [["see", 1], ["see", 2]],
         "lines": [
           "Abra a primeira pista.",
           "Abra a segunda para comparar.",
-          "Experimente marcar a primeira.",
-          "A marca mostra a escolha. Você pode mudar antes de conferir."
+          "As duas pistas estão abertas. Compare e marque a sua escolha."
         ],
         "forecast": ["Qual oferta informa a taxa nominal fixa?", "Norte", "Sul"],
         "speech": ["Oferta Norte", "Oferta Sul"]
@@ -3336,12 +3318,12 @@
             "O resultado de B depende do CDI acumulado."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou marcar a primeira frase.",
-          "Agora vou incluir a segunda no relatório.",
-          "Vou retirar a primeira frase.",
-          "A segunda continua marcada. Antes de conferir, procure duas frases sustentadas pelo caso."
+          "Ela entrou no relatório. Vou tocar de novo para retirar.",
+          "Agora vou marcar a segunda frase.",
+          "Antes de conferir, procure as frases sustentadas pelo caso."
         ],
         "ask": "Com CDI de 7% no modelo, qual taxa foi maior?",
         "proof": [
@@ -3471,12 +3453,12 @@
             "O RendA+ tem 240 pagamentos mensais."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou marcar a primeira frase.",
-          "Agora vou incluir a segunda no relatório.",
-          "Vou retirar a primeira frase.",
-          "A segunda continua marcada. Antes de conferir, procure duas frases sustentadas pelo caso."
+          "Ela entrou no relatório. Vou tocar de novo para retirar.",
+          "Agora vou marcar a segunda frase.",
+          "Antes de conferir, procure as frases sustentadas pelo caso."
         ],
         "ask": "Depois de cinco anos completos, quantos meses restam no RendA+?",
         "proof": [
@@ -3596,12 +3578,12 @@
             "A disponibilidade ampla elimina a manutenção."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou marcar a primeira frase.",
-          "Agora vou incluir a segunda no relatório.",
-          "Vou retirar a primeira frase.",
-          "A segunda continua marcada. Antes de conferir, procure duas frases sustentadas pelo caso."
+          "Ela entrou no relatório. Vou tocar de novo para retirar.",
+          "Agora vou marcar a segunda frase.",
+          "Antes de conferir, procure as frases sustentadas pelo caso."
         ],
         "ask": "A pausa termina às 15h. Um pedido às 15h10 pode ser feito?",
         "proof": [
@@ -3676,12 +3658,11 @@
             ["bank", "Documento A", "Registro de um crédito contra o banco emissor."]
           ]
         },
-        "example": [["see", 1], ["see", 2], ["set", 1, 0]],
+        "example": [["see", 1], ["see", 2]],
         "lines": [
           "Abra a primeira pista.",
           "Abra a segunda para comparar.",
-          "Experimente marcar a primeira.",
-          "A marca mostra a escolha. Você pode mudar antes de conferir."
+          "As duas pistas estão abertas. Compare e marque a sua escolha."
         ],
         "forecast": ["Uma LCI dá a propriedade da casa?", "Sim", "Não"],
         "speech": ["Documento B", "Documento A"]
@@ -3701,12 +3682,12 @@
             "Lia pode morar na casa por ter comprado a LCI."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou marcar a primeira frase.",
-          "Agora vou incluir a segunda no relatório.",
-          "Vou retirar a primeira frase.",
-          "A segunda continua marcada. Antes de conferir, procure duas frases sustentadas pelo caso."
+          "Ela entrou no relatório. Vou tocar de novo para retirar.",
+          "Agora vou marcar a segunda frase.",
+          "Antes de conferir, procure as frases sustentadas pelo caso."
         ],
         "ask": "O que muda se Lia adquirir uma LCA?",
         "proof": [
@@ -3781,12 +3762,11 @@
             ["phone", "Plano B", "Considerar os dois garantidos pelo mesmo aplicativo."]
           ]
         },
-        "example": [["see", 1], ["see", 2], ["set", 1, 0]],
+        "example": [["see", 1], ["see", 2]],
         "lines": [
           "Abra a primeira pista.",
           "Abra a segunda para comparar.",
-          "Experimente marcar a primeira.",
-          "A marca mostra a escolha. Você pode mudar antes de conferir."
+          "As duas pistas estão abertas. Compare e marque a sua escolha."
         ],
         "forecast": ["Os recibos usam o mesmo fundo garantidor?", "Não", "Sim"],
         "speech": ["Plano A", "Plano B"]
@@ -3806,12 +3786,12 @@
             "O RDB remete ao depósito bancário."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou marcar a primeira frase.",
-          "Agora vou incluir a segunda no relatório.",
-          "Vou retirar a primeira frase.",
-          "A segunda continua marcada. Antes de conferir, procure duas frases sustentadas pelo caso."
+          "Ela entrou no relatório. Vou tocar de novo para retirar.",
+          "Agora vou marcar a segunda frase.",
+          "Antes de conferir, procure as frases sustentadas pelo caso."
         ],
         "ask": "Onde investigar a garantia do RDC da cooperativa?",
         "proof": [
@@ -3890,12 +3870,11 @@
             ]
           ]
         },
-        "example": [["see", 1], ["see", 2], ["set", 1, 0]],
+        "example": [["see", 1], ["see", 2]],
         "lines": [
           "Abra a primeira pista.",
           "Abra a segunda para comparar.",
-          "Experimente marcar a primeira.",
-          "A marca mostra a escolha. Você pode mudar antes de conferir."
+          "As duas pistas estão abertas. Compare e marque a sua escolha."
         ],
         "forecast": ["Comprar uma ação dá a cobertura do CDB?", "Sim", "Não"],
         "speech": ["Proposta B", "Proposta A"]
@@ -3915,12 +3894,12 @@
             "A ação representa participação e fica fora da cobertura ordinária."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou marcar a primeira frase.",
-          "Agora vou incluir a segunda no relatório.",
-          "Vou retirar a primeira frase.",
-          "A segunda continua marcada. Antes de conferir, procure duas frases sustentadas pelo caso."
+          "Ela entrou no relatório. Vou tocar de novo para retirar.",
+          "Agora vou marcar a segunda frase.",
+          "Antes de conferir, procure as frases sustentadas pelo caso."
         ],
         "ask": "Se o preço da ação cair, o que acontece?",
         "proof": [
@@ -3996,12 +3975,11 @@
           ],
           "rows": ["Crédito a produtores rurais", "Galpões para locação"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso mudar de ideia. Vou marcar a outra.",
+          "O segundo quadro continua vazio. Confira as pistas e escolha nos dois."
         ],
         "forecast": ["Qual fundo tem foco em imóveis?", "Fiagro", "FII"],
         "speech": [
@@ -4026,12 +4004,12 @@
             "O foco de B combina com um Fiagro."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou marcar a primeira frase.",
-          "Agora vou incluir a segunda no relatório.",
-          "Vou retirar a primeira frase.",
-          "A segunda continua marcada. Antes de conferir, procure duas frases sustentadas pelo caso."
+          "Ela entrou no relatório. Vou tocar de novo para retirar.",
+          "Agora vou marcar a segunda frase.",
+          "Antes de conferir, procure as frases sustentadas pelo caso."
         ],
         "ask": "O que ajuda a comparar o risco daqui para frente?",
         "proof": [
@@ -4107,12 +4085,11 @@
           ],
           "rows": ["Exposição a títulos públicos", "Exposição a ações"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso mudar de ideia. Vou marcar a outra.",
+          "O segundo quadro continua vazio. Confira as pistas e escolha nos dois."
         ],
         "forecast": ["Qual carteira acompanha as ações?", "Verde", "Azul"],
         "speech": [
@@ -4137,12 +4114,12 @@
             "A palavra ETF garante a mesma variação diária."
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
           "Vou marcar a primeira frase.",
-          "Agora vou incluir a segunda no relatório.",
-          "Vou retirar a primeira frase.",
-          "A segunda continua marcada. Antes de conferir, procure duas frases sustentadas pelo caso."
+          "Ela entrou no relatório. Vou tocar de novo para retirar.",
+          "Agora vou marcar a segunda frase.",
+          "Antes de conferir, procure as frases sustentadas pelo caso."
         ],
         "ask": "Se as ações do índice caírem, qual carteira as acompanha diretamente?",
         "proof": [
@@ -4236,12 +4213,12 @@
           ],
           "units": ["R$", "R$"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso trocar. Vou marcar outra no mesmo quadro.",
+          "E a terceira. Só vale a que estiver marcada quando você conferir.",
+          "O segundo quadro continua vazio. Faça as contas e escolha nos dois quadros."
         ],
         "ask": "E se a distribuição fosse só R$ 1?",
         "proof": ["Haveria perda de R$ 2.", "Haveria ganho de R$ 1.", "O resultado seria zero."],
@@ -4372,12 +4349,12 @@
           ],
           "units": ["% a.a.", "% a.a."]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso trocar. Vou marcar outra no mesmo quadro.",
+          "E a terceira. Só vale a que estiver marcada quando você conferir.",
+          "O segundo quadro continua vazio. Faça as contas e escolha nos dois quadros."
         ],
         "ask": "Os 5,6% correspondem ao crédito mensal na conta?",
         "proof": [
@@ -4423,11 +4400,11 @@
             [30000, "CDB · Lua", "bank"]
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
-          "Vou marcar o primeiro valor.",
-          "Agora vou incluir o segundo. Observe a soma.",
-          "Vou retirar o primeiro valor.",
+          "Vou marcar o primeiro valor. Observe a soma.",
+          "Vou tocar de novo para retirar o valor.",
+          "Agora vou marcar o segundo valor.",
           "Só o segundo valor ficou na conta. Veja o sinal dele."
         ],
         "speech": [
@@ -4500,12 +4477,12 @@
           ],
           "units": ["mil", "mil"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso trocar. Vou marcar outra no mesmo quadro.",
+          "E a terceira. Só vale a que estiver marcada quando você conferir.",
+          "O segundo quadro continua vazio. Faça as contas e escolha nos dois quadros."
         ],
         "ask": "Se apenas o RDB vier de outro grupo elegível, com limites livres?",
         "proof": [
@@ -4551,11 +4528,11 @@
             [-125, "Aporte futuro", "calendar"]
           ]
         },
-        "example": [["flip", 0], ["flip", 1], ["flip", 0]],
+        "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "lines": [
-          "Vou marcar o primeiro valor.",
-          "Agora vou incluir o segundo. Observe a soma.",
-          "Vou retirar o primeiro valor.",
+          "Vou marcar o primeiro valor. Observe a soma.",
+          "Vou tocar de novo para retirar o valor.",
+          "Agora vou marcar o segundo valor.",
           "Só o segundo valor ficou na conta. Veja o sinal dele."
         ],
         "speech": [
@@ -4630,12 +4607,12 @@
           ],
           "units": ["R$", "R$"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso trocar. Vou marcar outra no mesmo quadro.",
+          "E a terceira. Só vale a que estiver marcada quando você conferir.",
+          "O segundo quadro continua vazio. Faça as contas e escolha nos dois quadros."
         ],
         "ask": "Com apenas seis meses, qual o mínimo mensal para não faltar?",
         "proof": [
@@ -4710,12 +4687,12 @@
             ["Mês 9", "Compostos · R$ 1.093,69   •   Simples · R$ 1.090", "Diferença · R$ 3,69"]
           ]
         },
-        "example": [["inc", 0, 1], ["inc", 0, 1], ["inc", 0, -1]],
+        "example": [["inc", 0, 1], ["inc", 0, -1], ["inc", 0, 1]],
         "lines": [
           "Começamos com dois saldos iguais. Vou avançar um mês.",
-          "Cada saldo ganhou R$ 10. Vou avançar mais um mês.",
-          "Os juros compostos renderam dez centavos a mais. Vou voltar um mês.",
-          "Os saldos se igualam no primeiro mês. Quando começam a se separar?"
+          "Cada saldo ganhou R$ 10. Vou voltar ao começo.",
+          "Os saldos voltaram a R$ 1.000. Vou avançar um mês de novo.",
+          "No primeiro mês, os saldos são iguais. Avance e descubra quando começam a se separar."
         ],
         "speech": [
           "Tempo",
@@ -4802,12 +4779,12 @@
           ],
           "units": ["R$", "R$"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso trocar. Vou marcar outra no mesmo quadro.",
+          "E a terceira. Só vale a que estiver marcada quando você conferir.",
+          "O segundo quadro continua vazio. Faça as contas e escolha nos dois quadros."
         ],
         "ask": "Qual é a base do segundo mês no composto?",
         "proof": [
@@ -4882,11 +4859,11 @@
             ["Mês 9", "Saldo · R$ 109,37   •   Cesta · R$ 104,59", "Ganho real · 4,57%"]
           ]
         },
-        "example": [["inc", 0, 1], ["inc", 0, 1], ["inc", 0, -1]],
+        "example": [["inc", 0, 1], ["inc", 0, -1], ["inc", 0, 1]],
         "lines": [
           "O saldo e a cesta começam em R$ 100. Vou avançar um mês.",
-          "O saldo foi a R$ 101 e a cesta a R$ 100,50. Vou avançar de novo.",
-          "O saldo se afastou mais do preço da cesta. Vou voltar ao primeiro mês.",
+          "O saldo foi a R$ 101 e a cesta a R$ 100,50. Vou voltar ao começo.",
+          "De volta ao mês 0. Vou avançar um mês de novo.",
           "Compare o saldo e a cesta sempre no mesmo mês."
         ],
         "speech": [
@@ -4974,12 +4951,12 @@
           ],
           "units": ["R$", "R$"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso trocar. Vou marcar outra no mesmo quadro.",
+          "E a terceira. Só vale a que estiver marcada quando você conferir.",
+          "O segundo quadro continua vazio. Faça as contas e escolha nos dois quadros."
         ],
         "ask": "Qual foi o ganho real aproximado nesses seis meses?",
         "proof": [
@@ -5068,12 +5045,12 @@
           ],
           "units": ["meses", "meses"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso trocar. Vou marcar outra no mesmo quadro.",
+          "E a terceira. Só vale a que estiver marcada quando você conferir.",
+          "O segundo quadro continua vazio. Faça as contas e escolha nos dois quadros."
         ],
         "ask": "Se a conta vencer no fim do mês 7, o que muda?",
         "proof": [
@@ -5128,11 +5105,11 @@
             ["6 pacotes", "4.050 g úteis", "Custo · R$ 76"]
           ]
         },
-        "example": [["inc", 0, 1], ["inc", 0, 1], ["inc", 0, -1]],
+        "example": [["inc", 0, 1], ["inc", 0, -1], ["inc", 0, 1]],
         "lines": [
           "Vou incluir um pacote de 750 g.",
-          "Após a perda, sobraram 675 g úteis. Vou acrescentar outro pacote.",
-          "Veja a massa útil agora. Vou retirar um pacote.",
+          "Após a perda, sobraram 675 g úteis. Vou retirar o pacote.",
+          "Sem pacote, não há massa útil. Vou incluir um de novo.",
           "O frete continua em R$ 4, mesmo quando muda a quantidade."
         ],
         "speech": [
@@ -5200,12 +5177,12 @@
           ],
           "units": ["g", "R$"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso trocar. Vou marcar outra no mesmo quadro.",
+          "E a terceira. Só vale a que estiver marcada quando você conferir.",
+          "O segundo quadro continua vazio. Faça as contas e escolha nos dois quadros."
         ],
         "ask": "Se a meta cair para 1.350 g, qual o menor pedido?",
         "proof": [
@@ -5342,11 +5319,11 @@
             ["R$ 1.300", "Venda · R$ 1.300   •   Compra · R$ 1.000", "Retorno · 30%"]
           ]
         },
-        "example": [["inc", 0, 1], ["inc", 0, 1], ["inc", 0, -1]],
+        "example": [["inc", 0, 1], ["inc", 0, -1], ["inc", 0, 1]],
         "lines": [
           "Vou subir o preço de venda em R$ 50.",
-          "A venda por R$ 850 ainda dá perda. Vou subir mais R$ 50.",
-          "Veja o retorno agora. Vou recuar um passo.",
+          "A venda por R$ 850 ainda dá perda. Vou voltar ao preço inicial.",
+          "Com a venda por R$ 800, a perda é maior. Vou subir R$ 50 de novo.",
           "Observe o sinal do retorno quando a venda fica abaixo do que foi pago."
         ],
         "ask": "Se o contrato fosse de empréstimo à empresa, o que mudaria?",
@@ -5380,12 +5357,12 @@
           ],
           "units": ["R$", "%"]
         },
-        "example": [["set", 0, 1], ["set", 1, 0], ["set", 0, 0]],
+        "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 2]],
         "lines": [
           "Vou testar uma opção no primeiro quadro.",
-          "Vou marcar outra no segundo quadro.",
-          "Agora vou mudar apenas a primeira escolha.",
-          "O outro quadro não mudou. Confira as duas escolhas antes de enviar."
+          "Posso trocar. Vou marcar outra no mesmo quadro.",
+          "E a terceira. Só vale a que estiver marcada quando você conferir.",
+          "O segundo quadro continua vazio. Faça as contas e escolha nos dois quadros."
         ],
         "ask": "Se a venda fosse por R$ 900, qual seria o retorno?",
         "proof": [

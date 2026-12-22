@@ -12,23 +12,23 @@
 
 [warm, curious voice] Leo não quer a pipa. Vou vendê-la na banca.
 
-[warm, curious voice] Entraram R$ 6 na carteira. Vou pagar a bola.
+[warm, curious voice] Entraram R$ 6 na carteira. Vou desfazer a venda.
 
-[warm, curious voice] Lia ficou com a bola. Vou desfazer a compra.
+[warm, curious voice] A pipa voltou para Lia. Vou vender de novo.
 
-[warm, curious voice] A bola voltou para Leo e os R$ 6 voltaram para Lia.
+[warm, curious voice] O dinheiro da venda está na carteira. O que falta para Lia ficar com a bola?
 
 [warm, curious voice] A banca oferece seis reais.
 
 [warm, curious voice] Na carteira · R$ 0
 
-[warm, curious voice] Há R$ 1 na carteira. Vou testar uma das bancas.
+[warm, curious voice] Há R$ 1 na carteira. Vou testar uma das propostas.
 
-[warm, curious voice] Veja a carteira. Vou tentar pagar a bola.
+[warm, curious voice] Veja a carteira. Vou desfazer a venda.
 
-[warm, curious voice] A bola passou para Lia. Vou desfazer a compra.
+[warm, curious voice] Agora vou testar a outra proposta.
 
-[warm, curious voice] Leo recebeu a bola de volta e o dinheiro voltou para Lia.
+[warm, curious voice] Compare a carteira nas duas vendas com o preço da bola.
 
 [warm, curious voice] Uma banca oferece seis reais e a outra, sete reais.
 
@@ -42,11 +42,11 @@
 
 [warm, curious voice] Vou marcar a primeira frase.
 
-[warm, curious voice] Agora vou incluir a segunda no relatório.
+[warm, curious voice] Ela entrou no relatório. Vou tocar de novo para retirar.
 
-[warm, curious voice] Vou retirar a primeira frase.
+[warm, curious voice] Agora vou marcar a segunda frase.
 
-[warm, curious voice] A segunda continua marcada. Antes de conferir, procure duas frases sustentadas pelo caso.
+[warm, curious voice] Antes de conferir, procure as frases sustentadas pelo caso.
 
 [warm, curious voice] Lia pode vender a pipa para Bia.
 
@@ -84,11 +84,9 @@
 
 [warm, curious voice] Vou testar uma opção no primeiro quadro.
 
-[warm, curious voice] Vou marcar outra no segundo quadro.
+[warm, curious voice] Posso mudar de ideia. Vou marcar a outra.
 
-[warm, curious voice] Agora vou mudar apenas a primeira escolha.
-
-[warm, curious voice] O outro quadro não mudou. Confira as duas escolhas antes de enviar.
+[warm, curious voice] O segundo quadro continua vazio. Confira as pistas e escolha nos dois.
 
 [warm, curious voice] Conta. Pix para a oficina
 
@@ -158,11 +156,11 @@
 
 [warm, curious voice] Identifique se o dinheiro entrou ou saiu.
 
-[warm, curious voice] Vou marcar o primeiro valor.
+[warm, curious voice] Vou marcar o primeiro valor. Observe a soma.
 
-[warm, curious voice] Agora vou incluir o segundo. Observe a soma.
+[warm, curious voice] Vou tocar de novo para retirar o valor.
 
-[warm, curious voice] Vou retirar o primeiro valor.
+[warm, curious voice] Agora vou marcar o segundo valor.
 
 [warm, curious voice] Só o segundo valor ficou na conta. Veja o sinal dele.
 
@@ -189,6 +187,12 @@
 [warm, curious voice] Reduz
 
 [warm, curious voice] Aumenta
+
+[warm, curious voice] Posso trocar. Vou marcar outra no mesmo quadro.
+
+[warm, curious voice] E a terceira. Só vale a que estiver marcada quando você conferir.
+
+[warm, curious voice] O segundo quadro continua vazio. Faça as contas e escolha nos dois quadros.
 
 [warm, curious voice] Mostra. 220 − 110 + 5
 
@@ -316,9 +320,9 @@
 
 [warm, curious voice] Marque uma parte.
 
-[warm, curious voice] Junte mais uma parte igual.
+[warm, curious voice] Toque de novo para desmarcar.
 
-[warm, curious voice] Desmarque a primeira.
+[warm, curious voice] Agora marque outra parte.
 
 [warm, curious voice] Observe quanto ficou marcado.
 
@@ -360,11 +364,7 @@
 
 [warm, curious voice] Aplique o aumento primeiro.
 
-[warm, curious voice] Experimente usar o preço antigo.
-
-[warm, curious voice] Agora teste a outra base.
-
-[warm, curious voice] O preço final mudou quando a base mudou.
+[warm, curious voice] O preço subiu. Agora escolha sobre qual preço calcular o desconto.
 
 [warm, curious voice] Início · R$ 100
 
@@ -650,9 +650,7 @@
 
 [warm, curious voice] Abra a segunda para comparar.
 
-[warm, curious voice] Experimente marcar a primeira.
-
-[warm, curious voice] A marca mostra a escolha. Você pode mudar antes de conferir.
+[warm, curious voice] As duas pistas estão abertas. Compare e marque a sua escolha.
 
 [warm, curious voice] Jornal A
 
@@ -2124,11 +2122,11 @@
 
 [warm, curious voice] Começamos com dois saldos iguais. Vou avançar um mês.
 
-[warm, curious voice] Cada saldo ganhou R$ 10. Vou avançar mais um mês.
+[warm, curious voice] Cada saldo ganhou R$ 10. Vou voltar ao começo.
 
-[warm, curious voice] Os juros compostos renderam dez centavos a mais. Vou voltar um mês.
+[warm, curious voice] Os saldos voltaram a R$ 1.000. Vou avançar um mês de novo.
 
-[warm, curious voice] Os saldos se igualam no primeiro mês. Quando começam a se separar?
+[warm, curious voice] No primeiro mês, os saldos são iguais. Avance e descubra quando começam a se separar.
 
 [warm, curious voice] Tempo
 
@@ -2192,6 +2190,12 @@
 
 [warm, curious voice] Diferença · R$ 3,69
 
+[warm, curious voice] Cada saldo ganhou R$ 10. Vou avançar mais um mês.
+
+[warm, curious voice] Os juros compostos renderam dez centavos a mais. Vou voltar um mês.
+
+[warm, curious voice] Os saldos se igualam no primeiro mês. Quando começam a se separar?
+
 [warm, curious voice] Qual saldo será maior no sexto mês?
 
 [warm, curious voice] Composto
@@ -2222,9 +2226,9 @@
 
 [warm, curious voice] O saldo e a cesta começam em R$ 100. Vou avançar um mês.
 
-[warm, curious voice] O saldo foi a R$ 101 e a cesta a R$ 100,50. Vou avançar de novo.
+[warm, curious voice] O saldo foi a R$ 101 e a cesta a R$ 100,50. Vou voltar ao começo.
 
-[warm, curious voice] O saldo se afastou mais do preço da cesta. Vou voltar ao primeiro mês.
+[warm, curious voice] De volta ao mês 0. Vou avançar um mês de novo.
 
 [warm, curious voice] Compare o saldo e a cesta sempre no mesmo mês.
 
@@ -2265,6 +2269,10 @@
 [warm, curious voice] Saldo · R$ 109,37   •   Cesta · R$ 104,59
 
 [warm, curious voice] Ganho real · 4,57%
+
+[warm, curious voice] O saldo foi a R$ 101 e a cesta a R$ 100,50. Vou avançar de novo.
+
+[warm, curious voice] O saldo se afastou mais do preço da cesta. Vou voltar ao primeiro mês.
 
 [warm, curious voice] O ganho real será maior que 3%?
 
@@ -2330,9 +2338,9 @@
 
 [warm, curious voice] Vou incluir um pacote de 750 g.
 
-[warm, curious voice] Após a perda, sobraram 675 g úteis. Vou acrescentar outro pacote.
+[warm, curious voice] Após a perda, sobraram 675 g úteis. Vou retirar o pacote.
 
-[warm, curious voice] Veja a massa útil agora. Vou retirar um pacote.
+[warm, curious voice] Sem pacote, não há massa útil. Vou incluir um de novo.
 
 [warm, curious voice] O frete continua em R$ 4, mesmo quando muda a quantidade.
 
@@ -2381,6 +2389,8 @@
 [warm, curious voice] 4.050 g úteis
 
 [warm, curious voice] Custo · R$ 76
+
+[warm, curious voice] Após a perda, sobraram 675 g úteis. Vou acrescentar outro pacote.
 
 [warm, curious voice] Agora há 1.350 g úteis. Vou retirar um pacote.
 
@@ -2486,7 +2496,9 @@
 
 [warm, curious voice] Retorno · 30%
 
-[warm, curious voice] Veja o retorno agora. Vou recuar um passo.
+[warm, curious voice] A venda por R$ 850 ainda dá perda. Vou voltar ao preço inicial.
+
+[warm, curious voice] Com a venda por R$ 800, a perda é maior. Vou subir R$ 50 de novo.
 
 [warm, curious voice] Com venda de R$ 900, qual o sinal do retorno?
 
@@ -2503,6 +2515,26 @@
 [warm, curious voice] Retorno. Ganho ÷ 1.000 × 100
 
 [warm, curious voice] 9,09 %
+
+[warm, curious voice] Exemplo com um bilhete de treino. Ele não faz parte do caso.
+
+[warm, curious voice] Este bilhete é só de treino: a conta de luz vence no dia 10.
+
+[warm, curious voice] O bilhete fala de quando. Escolhi a ficha Quando e vou tocar no bilhete.
+
+[warm, curious voice] A ficha entrou no bilhete. Para retirar, toque nele de novo.
+
+[warm, curious voice] A ficha voltou. Agora é sua vez, com os bilhetes do caso.
+
+[warm, curious voice] No exemplo, R$ 80 rendem 5% na primeira rodada e viram R$ 84.
+
+[warm, curious voice] No exemplo, o pagamento vence no dia 6.
+
+[warm, curious voice] No exemplo, o todo é R$ 12, em quatro partes iguais.
+
+[warm, curious voice] No exemplo, há uma venda de picolés e um gasto com palitos.
+
+[warm, curious voice] No exemplo, o saldo foi de R$ 70 para R$ 45 e depois para R$ 65.
 
 [warm, curious voice] Escolha uma atividade no mapa. Cada uma tem três estrelas. Você pode começar por qualquer uma.
 

@@ -40,11 +40,11 @@
 
 [warm, curious voice] Vou testar uma conclusão. Veja a letra que vai entrar no relatório.
 
-[warm, curious voice] Uma marca sozinha não basta. Vou incluir mais uma.
+[warm, curious voice] Entrou. Para revisar, toco nela de novo e ela sai.
 
-[warm, curious voice] Duas marcas. Para revisar, posso retirar a primeira.
+[warm, curious voice] Agora vou marcar outra conclusão.
 
-[warm, curious voice] Retirei uma frase. Na sua vez, confirme duas usando os dados do caso.
+[warm, curious voice] Uma marca sozinha não basta. Na sua vez, confirme as conclusões usando os dados do caso.
 
 [warm, curious voice] Antes havia R$ 20.
 
@@ -82,11 +82,9 @@
 
 [warm, curious voice] Veja o primeiro pedido. Alterou os juros de um empréstimo.
 
-[warm, curious voice] Marquei uma possibilidade. Vou testar outra na segunda linha.
+[warm, curious voice] Marquei uma possibilidade. Vou trocar pela outra.
 
-[warm, curious voice] E se eu mudar só a primeira escolha?
-
-[warm, curious voice] A segunda linha ficou igual. Confira as pistas para decidir por conta própria.
+[warm, curious voice] A segunda linha continua vazia. Confira as pistas para decidir cada linha por conta própria.
 
 [warm, curious voice] Banco. Ofertas de crédito
 
@@ -118,11 +116,11 @@
 
 [warm, curious voice] Observe o ponto de partida. Sobram R$ 40.
 
-[warm, curious voice] Oferta · Kit · R$ 36. Sobram R$ 4.
+[warm, curious voice] Oferta · Kit + estojo · R$ 44. Faltam R$ 4.
 
-[warm, curious voice] Estojo avulso · Sim · R$ 12. Faltam R$ 8.
+[warm, curious voice] Estojo avulso · Sim · R$ 12. Faltam R$ 16.
 
-[warm, curious voice] Retirei o estojo avulso. Veja o que sobrou para Lu.
+[warm, curious voice] Retirei o estojo avulso. Veja quanto ainda falta para Lu.
 
 [warm, curious voice] O kit custa 36 reais. Com estojo, custa 44. O estojo avulso custa 12 reais.
 
@@ -137,6 +135,8 @@
 [warm, curious voice] Oferta · Kit · R$ 36. Sobram R$ 9.
 
 [warm, curious voice] Estojo avulso · Sim · R$ 12. Faltam R$ 3.
+
+[warm, curious voice] Retirei o estojo avulso. Veja o que sobrou para Lu.
 
 [warm, curious voice] Sobram R$ 45
 
@@ -172,11 +172,11 @@
 
 [warm, curious voice] Sobram R$ 15
 
-[warm, curious voice] Observe o ponto de partida. Faltam R$ 5.
+[warm, curious voice] No exemplo, o desconto começa em R$ 20. Sobram R$ 15.
 
-[warm, curious voice] Desconto · R$ 5. Observe o saldo.
+[warm, curious voice] Desconto · R$ 15. Sobram R$ 10.
 
-[warm, curious voice] Desconto · R$ 10. Sobram R$ 5.
+[warm, curious voice] Desconto · R$ 20. Sobram R$ 15.
 
 [warm, curious voice] Desconto. R$ 0.
 
@@ -204,17 +204,23 @@
 
 [warm, curious voice] Observe o ponto de partida. R$ 0 · 0 un..
 
-[warm, curious voice] Avulsas · 1. R$ 35 · 1 un..
+[warm, curious voice] Pares · 1. R$ 69 · 2 un..
 
-[warm, curious voice] Pares · 1. R$ 104 · 3 un..
+[warm, curious voice] Pares · 2. R$ 138 · 4 un..
 
-[warm, curious voice] Desfiz a inclusão do par. Quantas canecas ainda têm uso?
+[warm, curious voice] Desfiz a inclusão de um par. Quantas canecas ainda têm uso?
 
 [warm, curious voice] Avulsas. 0.
 
 [warm, curious voice] Pares. 0.
 
 [warm, curious voice] R$ 0 · 0 un.
+
+[warm, curious voice] Avulsas · 1. R$ 35 · 1 un..
+
+[warm, curious voice] Pares · 1. R$ 104 · 3 un..
+
+[warm, curious voice] Desfiz a inclusão do par. Quantas canecas ainda têm uso?
 
 [warm, curious voice] O par sai mais barato que duas avulsas?
 
@@ -410,7 +416,7 @@
 
 [warm, curious voice] Escolha · À vista. No fim · R$ 10.
 
-[warm, curious voice] Escolha · Parcelar. No fim · R$ 5.
+[warm, curious voice] Escolha · Adiar. No fim · R$ 95.
 
 [warm, curious voice] No fim · R$ 95
 
@@ -1532,9 +1538,9 @@
 
 [warm, curious voice] Novo pagamento · R$ 50 mil. Na janela · R$ 950 mil.
 
-[warm, curious voice] Novo pagamento · R$ 100 mil. Na janela · R$ 1.000 mil.
+[warm, curious voice] Novo pagamento · R$ 0. Na janela · R$ 900 mil.
 
-[warm, curious voice] Reduzi o novo pagamento. Observe o espaço que voltou a ficar livre.
+[warm, curious voice] Voltei a R$ 50 mil. Observe o espaço que ainda fica livre.
 
 [warm, curious voice] Novo pagamento. R$ 0.
 
@@ -1545,6 +1551,8 @@
 [warm, curious voice] Novo pagamento · R$ 50 mil. Na janela · R$ 850 mil.
 
 [warm, curious voice] Novo pagamento · R$ 100 mil. Na janela · R$ 900 mil.
+
+[warm, curious voice] Reduzi o novo pagamento. Observe o espaço que voltou a ficar livre.
 
 [warm, curious voice] Na janela · R$ 800 mil
 
@@ -1821,6 +1829,26 @@
 [warm, curious voice] Terminou em R$ 96.
 
 [warm, curious voice] As taxas se anularam.
+
+[warm, curious voice] Exemplo com um bilhete de treino. Ele não faz parte do caso.
+
+[warm, curious voice] Este bilhete é só de treino: a conta de luz vence no dia 10.
+
+[warm, curious voice] O bilhete fala de quando. Escolhi a ficha Quando e vou tocar no bilhete.
+
+[warm, curious voice] A ficha entrou no bilhete. Para retirar, toque nele de novo.
+
+[warm, curious voice] A ficha voltou. Agora é sua vez, com os bilhetes do caso.
+
+[warm, curious voice] No exemplo, R$ 80 rendem 5% na primeira rodada e viram R$ 84.
+
+[warm, curious voice] No exemplo, o pagamento vence no dia 6.
+
+[warm, curious voice] No exemplo, o todo é R$ 12, em quatro partes iguais.
+
+[warm, curious voice] No exemplo, há uma venda de picolés e um gasto com palitos.
+
+[warm, curious voice] No exemplo, o saldo foi de R$ 70 para R$ 45 e depois para R$ 65.
 
 [warm, curious voice] Escolha uma atividade no mapa. Cada uma tem três estrelas. Você pode começar por qualquer uma.
 
