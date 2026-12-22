@@ -29,8 +29,11 @@ Vem depois da 5.5b ([`ETAPA-5-5b-reconferencia-com-prova-20261221.md`](ETAPA-5-5
   ninguém: a regra de sempre decide. Sala da equipe (sem prazo nem reconferência) não reconfere.
 - **Falha do aviso** só fica no registro (`multiplayer.revocation_failed`); a reconferência
   periódica continua valendo (5 min na criança, 1 h no adulto).
-- **Ainda sem aviso**, cobertos pela reconferência periódica: sair da conta, exclusão de conta e o
-  fim de assinatura do comércio da Família.
+- **Lote 5.5d (mesmo dia):** o Auth também avisa ao sair da conta (`LogoutService`, pela conta;
+  a sessão de suporte não) e quando a conta entra em exclusão pelo Admin
+  (`DeleteUserService.prepare`, pela conta e pelos perfis).
+- **Ainda sem aviso**, cobertos pela reconferência periódica: o fim de assinatura do comércio da
+  Família (o comando só traz o pedido, sem a conta) e a remoção adulta V2 (operação longa).
 
 ## Ativação na staging (depois do código no ar)
 

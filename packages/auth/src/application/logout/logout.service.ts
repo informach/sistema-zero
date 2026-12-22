@@ -9,7 +9,14 @@ export interface LogoutCommand {
 
 /** Caso de uso de logout: encerra a família apresentada (ou todas). Idempotente. */
 export class LogoutService {
-  constructor(private readonly refreshTokens: RefreshTokenRepository) {}
+  constructor(
+    private readonly refreshTokens: RefreshTokenRepository,
+    /**
+     * Multiplayer (5.5d): a sessão encerrada tira a pessoa dos lugares em que ela jogava por essa
+     * conta; as salas reconferem na hora (não espera nem falha o logout).
+     */
+    private readonly multiplayerNotice?: (accountId: string) => void,
+  ) {}
 
   async execute(command: LogoutCommand): Promise<void> {
     const presented = command.refreshToken?.trim()
@@ -28,5 +35,7 @@ export class LogoutService {
     if (command.allSessions && !record.kidsContext && !record.impersonatorUserId)
       await this.refreshTokens.revokeAllForUser(record.userId)
     else await this.refreshTokens.revokeFamily(record.familyId)
+    // A sessão de suporte não joga em sala nenhuma: nada a avisar.
+    if (!record.impersonatorUserId) this.multiplayerNotice?.(record.userId)
   }
 }

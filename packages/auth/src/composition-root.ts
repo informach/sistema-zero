@@ -253,6 +253,17 @@ export async function createApplication(env: Env): Promise<Application> {
     }),
   )
 
+  // Multiplayer (5.5c): o aviso imediato ao Multiplayer, sem travar nem falhar quem grava.
+  const multiplayerNotice = (notice: ProfileRevocation) => {
+    void sendProfileRevocation(
+      { url: env.MULTIPLAYER_REVOCATION_URL, token: env.MULTIPLAYER_REVOCATION_TOKEN },
+      notice,
+    ).then((sent) => {
+      if (!sent && env.MULTIPLAYER_REVOCATION_URL)
+        logger.warn('multiplayer.revocation_failed', { reason: notice.reason })
+    })
+  }
+
   const connection: DbConnection = createDbConnection(env.DATABASE_URL, {
     max: env.DATABASE_POOL_MAX,
   })
@@ -384,7 +395,9 @@ export async function createApplication(env: Env): Promise<Application> {
     studyAccessRepository,
     supportChildView,
   )
-  const logout = new LogoutService(refreshTokens)
+  const logout = new LogoutService(refreshTokens, (accountId) =>
+    multiplayerNotice({ accountId, profileIds: [], reason: 'session_ended' }),
+  )
   const getMe = new GetMeService(users)
   const getOwnProfile = new GetOwnProfileService(profilesRepo, studyAccessRepository)
   // Reset/definição de senha + self-service de perfil.
@@ -490,21 +503,13 @@ export async function createApplication(env: Env): Promise<Application> {
     },
     logger,
   )
-  // Multiplayer (5.5c): o aviso imediato ao Multiplayer, sem travar nem falhar quem grava.
-  const multiplayerNotice = (notice: ProfileRevocation) => {
-    void sendProfileRevocation(
-      { url: env.MULTIPLAYER_REVOCATION_URL, token: env.MULTIPLAYER_REVOCATION_TOKEN },
-      notice,
-    ).then((sent) => {
-      if (!sent && env.MULTIPLAYER_REVOCATION_URL)
-        logger.warn('multiplayer.revocation_failed', { reason: notice.reason })
-    })
-  }
   const updateUser = new UpdateUserService(users, refreshTokens, logger, (accountId) =>
     multiplayerNotice({ accountId, profileIds: [], reason: 'account_status' }),
   )
   // Exclusão física (limpeza de contas de teste): superadmin-only, guards no serviço.
-  const deleteUser = new DeleteUserService(users, logger)
+  const deleteUser = new DeleteUserService(users, logger, ({ accountId, profileIds }) =>
+    multiplayerNotice({ accountId, profileIds, reason: 'account_removed' }),
+  )
   const batchGetUsers = new BatchGetUsersService(users)
   const batchGetProfiles = new BatchGetProfilesService(profilesRepo)
   // Busca unificada do painel: criança (perfil) OU responsável (conta).

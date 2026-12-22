@@ -74,3 +74,30 @@ test('Multiplayer 5.5c: retirar a guarda avisa pela criança e pela conta de que
   // Só a retirada que aconteceu avisa.
   expect(notices).toEqual([{ guardianUserId: GUARDIAN, profileId: PROFILE }])
 })
+
+test('Multiplayer 5.5d: sair da conta avisa pela conta; o suporte e o token desconhecido não', async () => {
+  const { LogoutService } = await import('../../src/application/logout/logout.service')
+  const notices: string[] = []
+  const records = new Map<string, Record<string, unknown>>()
+  const refreshTokens = {
+    async findByHash(hash: string) {
+      return records.get(hash) ?? null
+    },
+    async revokeFamily() {},
+    async revokeAllForUser() {},
+  }
+  const { sha256Hex } = await import('@sistemazero/core/security')
+  records.set(sha256Hex('proprio'), { userId: ACCOUNT, familyId: PROFILE, kidsContext: null })
+  records.set(sha256Hex('suporte'), {
+    userId: ACCOUNT,
+    familyId: PROFILE,
+    kidsContext: null,
+    impersonatorUserId: GUARDIAN,
+  })
+  const service = new LogoutService(refreshTokens as never, (id) => notices.push(id))
+  await service.execute({ refreshToken: 'desconhecido' })
+  await service.execute({ refreshToken: 'suporte' })
+  expect(notices).toEqual([])
+  await service.execute({ refreshToken: 'proprio' })
+  expect(notices).toEqual([ACCOUNT])
+})

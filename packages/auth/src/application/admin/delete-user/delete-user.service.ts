@@ -22,6 +22,11 @@ export class DeleteUserService {
   constructor(
     private readonly users: UserRepository,
     private readonly logger: Logger,
+    /** Multiplayer (5.5d): a conta em exclusão sai das salas na hora (não espera nem falha). */
+    private readonly multiplayerNotice?: (notice: {
+      accountId: string
+      profileIds: string[]
+    }) => void,
   ) {}
 
   /**
@@ -63,6 +68,10 @@ export class DeleteUserService {
     if ('completed' in target) return target.completed
     const prepared = await this.users.prepareDeletion(target.userId)
     if (!prepared) throw new UserNotFoundError()
+    this.multiplayerNotice?.({
+      accountId: target.userId,
+      profileIds: prepared.profileIds.slice(0, 50),
+    })
     this.logger.info('admin.user.deletion_prepared', {
       userId: target.userId,
       profileCount: prepared.profileIds.length,

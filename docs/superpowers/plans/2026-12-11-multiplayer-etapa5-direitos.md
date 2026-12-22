@@ -234,8 +234,9 @@ Nada no Core é importado pelo índice `@sistemazero/core/multiplayer` no editor
   (Members: chaves dos pais, matrícula revogada ou vencida; Auth: suspensão ou bloqueio, perfil
   arquivado, guarda retirada) ao Multiplayer, que manda reconferir na hora as salas e os lugares
   dessas pessoas. Variáveis: `MP_REVOCATION_TOKEN` no multiplayer e `MULTIPLAYER_REVOCATION_URL` +
-  `MULTIPLAYER_REVOCATION_TOKEN` no members e no auth. Ainda sem aviso (cobertos pela reconferência
-  periódica): sair da conta, exclusão de conta e o fim de assinatura do comércio da Família.
+  `MULTIPLAYER_REVOCATION_TOKEN` no members e no auth. 5.5d: também ao sair da conta e na exclusão
+  pelo Admin. Ainda sem aviso (cobertos pela reconferência periódica): o fim de assinatura do
+  comércio da Família e a remoção adulta V2.
 - **A trava sai:** a `TEAM_ROLES` deixa as rotas `/multiplayer/*` do gateway, e a `HostingPolicy`
   vira a única regra.
 - **Antes de a trava sair (achado da revisão da 5.3c parte 2):** a sala sem anfitrião grava esse
