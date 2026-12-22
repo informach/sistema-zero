@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '59f88ce831d6a9d0a1c6dea16920fce90c6fc163'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '3a0095d2084efc79f9f15388199288761e1e679a'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -762,7 +762,7 @@ jobs:
            await patch({type:'attachments',attachments:[{...a.attachments[0],url,sizeBytes:78294}]})
            changed=true
            }
-           base=structuredClone((await call(path)).document)
+           const checkBase=await call(path);proof(checkBase.revision===draft.revision,"conflito");draft=checkBase;base=structuredClone(draft.document)
            if(qa){phase='vinculo de teste';await switchMode(testing(doc));inTransition=true}
            phase='vincular'
            body=structuredClone(draft.document)
