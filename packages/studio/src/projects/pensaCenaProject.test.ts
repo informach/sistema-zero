@@ -1,9 +1,20 @@
 import { afterAll, beforeAll, expect, spyOn, test } from 'bun:test'
-import type { PensaFaiscaStory } from '@sistemazero/core/pensa/faisca'
+import {
+  faiscaPintaSketchId,
+  faiscaSketchSprite,
+  type PensaFaiscaStory,
+} from '@sistemazero/core/pensa/faisca'
 import { IDBFactory, IDBKeyRange, IDBObjectStore } from 'fake-indexeddb'
-import { loadProjectById } from '../state/persistence'
+import { buildCenaScene } from '../official-extensions/cena-viva/codec'
+import {
+  cenaStageFromPensaStory,
+  cenaVivaIRFromPensaStory,
+} from '../official-extensions/cena-viva/pensaStory'
+import { loadProjectById, persistProject } from '../state/persistence'
+import { advanceLocalRevision } from '../state/projectStorageRevision'
 import { getProjectStorageScope } from '../state/projectStorageRuntime'
 import { openCenaProjectFromPensaStory, pensaIdeaProjectsExisting } from './pensaCenaProject'
+import { buildProjectFromIR } from './projectFromIR'
 
 const originals = ['indexedDB', 'IDBKeyRange'].map(
   (name) => [name, Object.getOwnPropertyDescriptor(globalThis, name)] as const,
@@ -55,6 +66,16 @@ test('Fazer no Estúdio cria o projeto da ideia no perfil e, da segunda vez, abr
     'pronta:lagoa',
   )
 
+  const sameTitle = await openCenaProjectFromPensaStory(story, {
+    boardId: '11111111-2222-4333-8444-555555555555',
+    namespace,
+  })
+  expect(sameTitle.created).toBe(true)
+  expect(sameTitle.id).not.toBe(first.id)
+  expect((await loadProjectById(sameTitle.id, getProjectStorageScope(namespace)))?.name).toBe(
+    saved?.name ?? '',
+  )
+
   // Outro perfil, outro armazenamento.
   const other = await openCenaProjectFromPensaStory(story, {
     boardId,
@@ -73,6 +94,42 @@ test('pedido cancelado não grava nada', async () => {
       signal: controller.signal,
     }),
   ).rejects.toThrow()
+})
+
+test('reabrir a ideia preserva o roteiro gravado e o palco alterado no Estúdio', async () => {
+  const namespace = crypto.randomUUID()
+  const scope = getProjectStorageScope(namespace)
+  const { id } = await openCenaProjectFromPensaStory(story, { boardId, namespace })
+  const editedStory = { ...story, onde: 'noite' }
+  const ir = cenaVivaIRFromPensaStory(editedStory, '2d')
+  ir.behavior.start = [
+    buildCenaScene(
+      [
+        {
+          quando: 'comecar',
+          quem: 'pronta:sapo',
+          com: [],
+          body: [{ type: 'cv:command', method: 'pular', args: [] }],
+        },
+      ],
+      cenaStageFromPensaStory(editedStory, '2d'),
+    ),
+  ]
+  const original = await loadProjectById(id, scope)
+  const edited = advanceLocalRevision(original, { ...buildProjectFromIR('Jogo do sapo', ir), id })
+  await persistProject(edited, {}, scope)
+
+  const reopened = await openCenaProjectFromPensaStory(
+    { ...story, quem: 'cachorro', onde: 'floresta' },
+    { boardId, namespace },
+  )
+  expect(reopened).toEqual({ id, created: false })
+  const saved = await loadProjectById(id, scope)
+  expect(saved?.name).toBe('Jogo do sapo')
+  expect(saved?.blocksState).toEqual(edited.blocksState)
+  expect(saved?.files).toEqual(edited.files)
+  expect(edited.files['script.js']).toContain('eu.pular()')
+  expect(edited.files['script.js']).toContain('pronta:noite')
 })
 
 test('em outro aparelho uma ideia guardada na conta não ganha um projeto local vazio', async () => {
@@ -174,6 +231,38 @@ test('a ideia guarda os desenhos de Quem e Onde como imagens e não os substitui
   expect(JSON.stringify(saved?.blocksState)).not.toContain('base64')
 })
 
+test('o traço de Quem entra no palco como sprite de um quadro e fica salvo ao reabrir', async () => {
+  const namespace = crypto.randomUUID()
+  const tracosQuem = [
+    [
+      { x: 20, y: 30 },
+      { x: 50, y: 75 },
+    ],
+    [{ x: 40, y: 15 }],
+  ]
+  const first = await openCenaProjectFromPensaStory(
+    { ...story, quem: null, tracosQuem },
+    { boardId, namespace },
+  )
+  const reopened = await openCenaProjectFromPensaStory(story, { boardId, namespace })
+  expect(reopened).toEqual({ id: first.id, created: false })
+
+  const saved = await loadProjectById(first.id, getProjectStorageScope(namespace))
+  const dataUrl = faiscaSketchSprite(tracosQuem)
+  expect(saved?.assets).toMatchObject([
+    {
+      kind: 'image',
+      name: 'meu-desenho',
+      dataUrl,
+      sprite: { frameW: 256, frameH: 256, animations: [{ from: 0, to: 0 }] },
+    },
+  ])
+  expect(saved?.blocksState).toMatchObject({
+    szCenaViva: { escolhido: 'meu-desenho', casas: [{ quem: 'meu-desenho' }] },
+  })
+  expect(atob(dataUrl.split(',')[1]!)).not.toContain('<rect')
+})
+
 test('só o primeiro jogo da ideia vincula o personagem com suas poses, sem mudar o fundo', async () => {
   const namespace = crypto.randomUUID()
   const image = 'data:image/webp;base64,UklGRhoAAABXRUJQVlA4TA0AAAAvAAAAEAcQERGIiP4HAA=='
@@ -226,4 +315,30 @@ test('só o primeiro jogo da ideia vincula o personagem com suas poses, sem muda
     { name: 'meu-desenho', source: 'upload', dataUrl: image },
     { name: 'meu-cenario', source: 'upload', background: true },
   ])
+})
+
+test('Caprichar leva a arte confirmada no plano para um sprite independente no jogo', async () => {
+  const namespace = crypto.randomUUID()
+  const image = 'data:image/webp;base64,UklGRhoAAABXRUJQVlA4TA0AAAAvAAAAEAcQERGIiP4HAA=='
+  let imports = 0
+  const { id } = await openCenaProjectFromPensaStory(
+    {
+      ...story,
+      personagemPintaId: faiscaPintaSketchId(boardId, '12ab34cd56'),
+      imagens: { quem: image },
+    },
+    {
+      namespace,
+      boardId,
+      loadActor: async () => {
+        imports++
+        return null
+      },
+    },
+  )
+  const saved = await loadProjectById(id, getProjectStorageScope(namespace))
+  expect(saved?.assets).toEqual([
+    { id: 'meu-desenho', name: 'meu-desenho', kind: 'image', source: 'upload', dataUrl: image },
+  ])
+  expect(imports).toBe(0)
 })

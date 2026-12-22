@@ -1,6 +1,6 @@
 /**
  * As janelas do quadro da Faísca, no desenho do canvas "Pensa Faísca" (15/12/2026):
- * - "Escolher": o que pôr no lugar, em ladrilhos grandes ("O que faz", "Desenhar", "Escolher
+ * - "Escolher": o que pôr no lugar, em ladrilhos grandes ("O que faz", "Desenhar uma ideia", "Escolher
  *   figura" e "Do Pinta");
  * - "Figuras": as figuras prontas e os desenhos do Pinta, em abas;
  * - "Ações": as dez ações, cada uma com a figura do bloco igual do Estúdio;
@@ -13,6 +13,11 @@
 import { svgDataUrl } from '@sistemazero/core/cena-art'
 import { CENA_DEFAULT_SCENE_ID, CENA_FALLBACK_ACTOR_ID } from '@sistemazero/core/cena-art/defaults'
 import {
+  FAISCA_DESCRIBED_ACTOR_ART,
+  faiscaSketchSprite,
+  strokePath,
+} from '@sistemazero/core/pensa/faisca'
+import {
   type PointerEvent,
   type ReactNode,
   type RefObject,
@@ -22,16 +27,14 @@ import {
   useState,
 } from 'react'
 import type { PensaPintaDrawing, PensaPintaDrawings } from '../../core/types'
-import { FigureArt, ItemArt, strokePath } from './FaiscaArt'
+import { FigureArt, ItemArt } from './FaiscaArt'
 import {
   DESENHO_NAO_VEIO,
   DESENHOS_NAO_VIERAM,
-  ESTUDIO_NAO_ABRIU,
   FICAR_NO_PENSA,
   FxNaoVeio,
   FxPassagemIndo,
   HISTORIA_CONTINUA,
-  IDEIA_CONTINUA_NO_PENSA,
   PASSAGEM_INDO_ESTUDIO,
 } from './FaiscaPassagem'
 import {
@@ -165,7 +168,7 @@ export function ChooseSheet({
               <path className="pz-fx-pencil__lead" d="M66 96l4 6 4-6z" />
             </g>
           </svg>
-          <span className="pz-fx-tile__label">Desenhar</span>
+          <span className="pz-fx-tile__label">Desenhar uma ideia</span>
         </button>
         <button type="button" className="pz-fx-tile pz-fx-tile--figs" onClick={onFigures}>
           <span className="pz-fx-tile__figs" aria-hidden="true">
@@ -636,7 +639,8 @@ export function BridgeSheet({
   zappy,
   listen,
   opening,
-  failed,
+  failure,
+  hasPinta,
   zappyThinking,
   returnFocusTo,
   onClose,
@@ -648,7 +652,8 @@ export function BridgeSheet({
   zappy?: string | undefined
   listen: Listen
   opening: boolean
-  failed: boolean
+  failure: { titulo: string; detalhe: string } | null
+  hasPinta: boolean
   zappyThinking?: string | undefined
   returnFocusTo?: RefObject<HTMLElement | null>
   onClose(): void
@@ -657,23 +662,33 @@ export function BridgeSheet({
   onStay?(): void
 }) {
   const titleId = useId()
+  if (!open) return null
   const who = view.items.quem
   const where = view.items.onde
   const place = faiscaFigure(where?.figure ?? null) ?? faiscaFigure(CENA_DEFAULT_SCENE_ID)
-  const whoFigure = faiscaFigure(who?.figure ?? null) ?? faiscaFigure(CENA_FALLBACK_ACTOR_ID)
-  const preview =
-    whoFigure && place
-      ? [
-          who?.image ? 'seu desenho' : `${whoFigure.article} ${whoFigure.name}`,
-          where?.image ? 'no seu cenário' : `n${place.article} ${place.name}`,
-        ].join(' ')
-      : 'o palco da sua ideia'
-  const hint =
-    who?.image || where?.image
-      ? 'Seu desenho vai junto para o palco novo.'
-      : who?.strokes || where?.strokes
-        ? 'Seu desenho fica no Pensa.'
-        : ''
+  const whoFigure = faiscaFigure(who ? who.figure : CENA_FALLBACK_ACTOR_ID)
+  const hasDrawing = Boolean(who?.image || who?.strokes)
+  const actorName = hasDrawing
+    ? 'seu desenho'
+    : whoFigure
+      ? `${whoFigure.article} ${whoFigure.name}`
+      : 'seu personagem'
+  const actorArt =
+    who?.image ??
+    (who?.strokes
+      ? faiscaSketchSprite(who.strokes)
+      : whoFigure
+        ? svgDataUrl(whoFigure.svg)
+        : FAISCA_DESCRIBED_ACTOR_ART)
+  const placeName = where?.image ? 'no seu cenário' : place ? `n${place.article} ${place.name}` : ''
+  const preview = `${actorName} ${placeName}`.trim()
+  const drawingHint = hasDrawing || where?.image ? 'Seu desenho vai junto para o palco novo.' : ''
+  const sceneHint = where?.strokes
+    ? hasPinta
+      ? 'O rascunho do cenário fica no Pensa. Para usar um cenário seu no jogo, escolha um em Do Pinta.'
+      : 'O rascunho do cenário fica no Pensa.'
+    : ''
+  const hint = [drawingHint, sceneHint].filter(Boolean).join(' ')
   const said =
     `${BRIDGE_TITLE} O palco começa com ${preview}. Você coloca os blocos. ${hint}`.trim()
   return (
@@ -713,13 +728,7 @@ export function BridgeSheet({
                 alt=""
               />
             ) : null}
-            {whoFigure ? (
-              <img
-                className="pz-fx-bridge__who"
-                src={who?.image ?? svgDataUrl(whoFigure.svg)}
-                alt=""
-              />
-            ) : null}
+            <img className="pz-fx-bridge__who" src={actorArt} alt="" />
           </div>
           {hint ? <p className="pz-fx-bridge__lead">{hint}</p> : null}
         </div>
@@ -769,10 +778,9 @@ export function BridgeSheet({
         </div>
       </div>
       {opening ? <FxPassagemIndo frase={PASSAGEM_INDO_ESTUDIO} de="ideia" para="estudio" /> : null}
-      {failed ? (
+      {failure ? (
         <FxNaoVeio
-          titulo={ESTUDIO_NAO_ABRIU}
-          detalhe={IDEIA_CONTINUA_NO_PENSA}
+          {...failure}
           zappy={zappyThinking}
           listen={listen}
           onRetry={onOpen}

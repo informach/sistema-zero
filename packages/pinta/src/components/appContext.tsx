@@ -56,6 +56,8 @@ export interface PintaAppContextValue {
   paletteLibrary: PaletteLibraryStore
   /** Abre o editor do asset (a tela troca por estado). */
   openAsset(id: string): void
+  openInitialAsset?(id: string): void
+  applyDrawingToPlan?: ((signal: AbortSignal) => Promise<void>) | undefined
   /** Volta para a galeria. */
   closeEditor(): void
   /**

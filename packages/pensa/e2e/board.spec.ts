@@ -104,7 +104,10 @@ test('quadro da Faísca: figura, ação, balão, apagar e desfazer, história e 
   await page.getByPlaceholder('Fale ou peça a um adulto').fill('Ele acha um peixe')
   await page.getByRole('button', { name: 'Pronto', exact: true }).click()
   await page.getByRole('button', { name: 'Pôr algo em No final' }).click()
-  await page.getByRole('dialog').getByRole('button', { name: 'Desenhar', exact: true }).click()
+  await page
+    .getByRole('dialog')
+    .getByRole('button', { name: 'Desenhar uma ideia', exact: true })
+    .click()
   const pad = page.getByRole('img', { name: 'Folha para desenhar' })
   const box = await pad.boundingBox()
   if (!box) throw Error('Folha ausente')

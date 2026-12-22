@@ -4992,6 +4992,12 @@
   top: 4px;
   gap: 4px;
 }
+.pensa-planner .pz-fx-bar--with-pinta {
+  width: max-content;
+  max-width: calc(100% - 12px);
+  flex-wrap: wrap;
+  justify-content: center;
+}
 .pensa-planner .pz-fx-bar__btn {
   height: 52px;
   border: 0;
@@ -5015,6 +5021,20 @@
 }
 .pensa-planner .pz-fx-bar__btn.is-danger {
   background: #cf3f36;
+}
+.pensa-planner .pz-fx-bar__btn--pinta {
+  background: #6234db;
+}
+.pensa-planner .pz-fx-bar__btn--pinta:hover {
+  background: #7246eb;
+}
+@container (max-width: 960px) {
+  .pensa-planner .pz-fx-bar--with-pinta {
+    position: static;
+    transform: none;
+    margin: 8px auto;
+    border-radius: 22px;
+  }
 }
 
 /* "Apagou … · Desfazer". */

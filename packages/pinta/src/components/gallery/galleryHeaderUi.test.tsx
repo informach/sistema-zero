@@ -11,6 +11,7 @@ import { beforeEach, describe, expect, it } from 'bun:test'
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import type { PintaWorkshopAsset } from '../../core/assetMemory'
 import { COPY } from '../../core/copy'
 import { createPixelSpriteAsset } from '../../core/project'
 import { galleryToPintaJson } from '../../export/projectJson'
@@ -191,7 +192,7 @@ describe('galeria: as três faixas', () => {
  */
 async function galeriaNaFaixa(band: AgeBand, ...nomes: string[]) {
   const assets = nomes.map((name) => createPixelSpriteAsset({ name, frameSize: 32 }))
-  const persistence = createMemoryPersistence(assets)
+  const persistence = createMemoryPersistence<PintaWorkshopAsset>(assets)
   render(
     <PintaApp
       persistence={persistence}
@@ -254,7 +255,7 @@ describe('galeria: a tela inicial por faixa', () => {
 
   it('Explorador recalcula a sugestão se uma criação recebida ocupar o nome durante o salvamento', async () => {
     const incoming = createPixelSpriteAsset({ name: 'heroi-2', frameSize: 32 })
-    const persistence = createMemoryPersistence([
+    const persistence = createMemoryPersistence<PintaWorkshopAsset>([
       createPixelSpriteAsset({ name: 'heroi', frameSize: 32 }),
     ])
     const importStarted = Promise.withResolvers<void>()

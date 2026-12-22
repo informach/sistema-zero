@@ -1374,6 +1374,12 @@
   font-size: 1.5rem;
   box-shadow: 0 6px 0 #005639;
 }
+[data-pinta-theme] .pin-faisca-usar-no-plano {
+  padding-inline: 1.125rem;
+  background: #285aca;
+  box-shadow: 0 6px 0 #183b91;
+  font-size: 1.125rem;
+}
 
 /* A linha de baixo: trilho, centro e coluna. */
 [data-pinta-theme] .pin-faisca-linha {
@@ -1472,6 +1478,11 @@
 }
 [data-pinta-theme] .pin-faisca-carta--mexer {
   padding: 0.75rem 1.125rem 0.625rem;
+}
+[data-pinta-theme] .pin-faisca-carta--formas {
+  max-width: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 [data-pinta-theme] .pin-faisca-ponto {
   border-radius: 50%;
@@ -5704,6 +5715,9 @@
     min-width: max-content;
     padding: 0.5rem 0.75rem;
     box-shadow: var(--pfx-botao);
+  }
+  [data-pinta-theme] .pin-faisca[data-pin-faixa="faisca"] .pin-faisca-carta--formas {
+    min-width: 0;
   }
   [data-pinta-theme] .pin-faisca[data-pin-faixa="faisca"] .pin-faisca-folha {
     flex: none;

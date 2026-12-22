@@ -2,8 +2,8 @@
  * A sala online de verdade para o ensaio no navegador (`studio/e2e/multiplayer-editor-online`):
  * o editor real do Estúdio, em duas janelas, abre e joga a mesma sala pelo caminho de produção.
  *
- * - BFF de verdade (`member-shell/src/routes/multiplayer.ts`), servido aqui para as duas pessoas da
- *   equipe do ensaio (`a` abre a sala, `b` entra com o código);
+ * - BFF de verdade (`member-shell/src/routes/multiplayer.ts`), servido aqui para as pessoas da equipe
+ *   do ensaio (em cada navegador, uma abre a sala e a outra entra com o código);
  * - borda de verdade (`api-gateway` em processo próprio, com o `gateway.config.ts` real, o bilhete
  *   de upgrade e a origem do editor do ensaio);
  * - serviço de salas de verdade (Postgres e Redis descartáveis, kernel certificado e a compilação
@@ -11,7 +11,8 @@
  *
  * Só o que vem de fora fica de mentira: a sessão do app (a pessoa do ensaio), o Members (o bilhete da
  * cópia guardada) e o R2 (o armazenamento atrás dos endereços assinados). A cópia guardada na conta
- * de `a` é o mesmo projeto que o editor importa (`labProject`), selada com o id que o editor deu.
+ * de cada pessoa é o mesmo projeto que o editor importa (`labProject`), selada com o id que o
+ * editor deu.
  *
  * Uso: `bun --no-env-file packages/multiplayer/tests/e2e/online-stack.ts`, com
  * `MP_ONLINE_STACK_PORT` (porta do BFF) e `MP_ONLINE_STACK_ORIGIN` (a origem do editor). Sem
@@ -71,20 +72,29 @@ cleanups.push(() => rooms.dispose())
 const gateway = await startGateway(rooms.endpoint, { socketOrigins: [editorOrigin] })
 cleanups.push(() => gateway.stop())
 
-const people: Record<string, MultiplayerActor> = { a: teamActor(), b: teamActor() }
-const author = people.a!
+/**
+ * As pessoas da equipe do ensaio. Cada navegador usa a sua dupla (Chromium `a`/`b`, Firefox
+ * `c`/`d`): uma pessoa só hospeda uma sala por vez, e a sala de um navegador não pode barrar o
+ * outro.
+ */
+const people: Record<string, MultiplayerActor> = Object.fromEntries(
+  ['a', 'b', 'c', 'd'].map((name) => [name, teamActor()]),
+)
 
-/** A cópia guardada na conta de `a`, uma por projeto do editor (o id é o que o editor deu). */
+/**
+ * A cópia guardada na conta de cada pessoa, uma por projeto do editor dela (o id é o que o editor
+ * deu): a nuvem guarda o projeto aberto na conta de quem o abriu.
+ */
 const saved = new Map<string, SealedProject>()
-function savedCopy(itemId: string): SealedProject {
-  const known = saved.get(itemId)
+function savedCopy(actor: MultiplayerActor, itemId: string): SealedProject {
+  const known = saved.get(`${actor.subjectId}:${itemId}`)
   if (known) return known
   const sealed = sealProject(
     { ...labProject(), id: itemId },
-    { userId: author.subjectId, audience: 'kids', itemId },
+    { userId: actor.subjectId, audience: 'kids', itemId },
   )
   for (const [key, bytes] of sealed.objects) objects.set(key, bytes)
-  saved.set(itemId, sealed)
+  saved.set(`${actor.subjectId}:${itemId}`, sealed)
   return sealed
 }
 
@@ -171,11 +181,11 @@ function bff(actor: MultiplayerActor) {
           },
         }) as GatewayResponse<T>,
     },
-    // O Members só dá o bilhete da cópia a quem a guardou (`a`).
+    // O Members dá a cada pessoa o bilhete da cópia guardada NA CONTA DELA.
     members: {
       getCreationDownload: async (tool, itemId, reader) =>
-        tool === 'studio' && reader === STUDIO_SEALED_STORAGE_READER && actor === author
-          ? { status: 200, body: ticketOf(itemId, savedCopy(itemId)) }
+        tool === 'studio' && reader === STUDIO_SEALED_STORAGE_READER
+          ? { status: 200, body: ticketOf(itemId, savedCopy(actor, itemId)) }
           : { status: 404, body: { error: { code: 'NOT_FOUND' } } },
     },
     presignGet: async (storageKey) => signed(storageKey),

@@ -47,7 +47,13 @@ import { ToastProvider, useToast } from './ui/Toast'
 type PintaView =
   | { screen: 'gallery' }
   /** `fit`: a tela com molde abre com o zoom em que cabe inteira (`fitZoomFor`). */
-  | { screen: 'editor'; assetId: string; fit?: boolean; focal?: LocalRegionAuthorSession }
+  | {
+      screen: 'editor'
+      assetId: string
+      fit?: boolean
+      initial?: true
+      focal?: LocalRegionAuthorSession
+    }
 
 const EMPTY_ADAPTER: PintaHostAdapter = {}
 
@@ -69,7 +75,7 @@ function OpenFailureToast({ failure }: { failure: { message: string } | null }) 
  * apagado.
  */
 function InitialAssetOpener({ onMissing }: { onMissing(id: string): void }): null {
-  const { gallery, openAsset, takeInitialAssetId } = usePintaApp()
+  const { gallery, openInitialAsset, openAsset, takeInitialAssetId } = usePintaApp()
   const { showToast } = useToast()
   const loaded = usePintaGallery((state) => state.loaded)
   const syncing = usePintaGallery((state) => state.syncing)
@@ -84,7 +90,8 @@ function InitialAssetOpener({ onMissing }: { onMissing(id: string): void }): nul
     const { assets, regionCards } = gallery.getState()
     if (assets.some((a) => a.id === id) || regionCards.some((a) => a.id === id)) {
       pendingRef.current = null
-      openAsset(id)
+      const open = openInitialAsset ?? openAsset
+      open(id)
       return
     }
     if (syncing) {
@@ -94,7 +101,16 @@ function InitialAssetOpener({ onMissing }: { onMissing(id: string): void }): nul
     pendingRef.current = null
     onMissing(id)
     showToast(COPY.gallery.drawingGone)
-  }, [loaded, syncing, gallery, openAsset, takeInitialAssetId, onMissing, showToast])
+  }, [
+    loaded,
+    syncing,
+    gallery,
+    openInitialAsset,
+    openAsset,
+    takeInitialAssetId,
+    onMissing,
+    showToast,
+  ])
 
   return null
 }
@@ -285,12 +301,12 @@ export function PintaApp({
   }, [])
   useEffect(() => retireOpen, [retireOpen])
   const open = useCallback(
-    (id: string, fit?: boolean) => {
+    (id: string, options?: { fit?: true; initial?: true }) => {
       const generation = ++openGeneration.current
       opening.current?.abort()
       opening.current = null
       setOpenFailure(null)
-      const nextView = { screen: 'editor' as const, assetId: id, ...(fit ? { fit } : {}) }
+      const nextView = { screen: 'editor' as const, assetId: id, ...options }
       const { regionCards, assets } = gallery.getState()
       const card = regionCards.find((item) => item.id === id)
       const known = assets.find((item) => item.id === id)
@@ -310,7 +326,7 @@ export function PintaApp({
         const release = await store.persistence.holdOpen?.(id)
         try {
           if (generation !== openGeneration.current) return
-          if (card && !fit && store.persistence.openRegionSession) {
+          if (card && !options?.fit && store.persistence.openRegionSession) {
             const focal = await store.persistence.openRegionSession(id, controller.signal)
             if (generation !== openGeneration.current) {
               focal?.close()
@@ -360,7 +376,8 @@ export function PintaApp({
     [gallery, store.persistence],
   )
   const openAsset = useCallback((id: string) => open(id), [open])
-  const openFitted = useCallback((id: string) => open(id, true), [open])
+  const openInitialAsset = useCallback((id: string) => open(id, { initial: true }), [open])
+  const openFitted = useCallback((id: string) => open(id, { fit: true }), [open])
   /**
    * A janela focal grava sem a ponte do editor inteiro. Ao sair dela, um mapa já levado ao Estúdio
    * recebe a versão gravada pelo mesmo caminho do editor (`resyncStudioCopies`); um mapa que nunca
@@ -423,6 +440,11 @@ export function PintaApp({
     releaseGalleryIndex.current = gallery.getState().holdFullInventory()
     setView({ screen: 'editor', assetId: asset.id })
   }
+  const planReturn = resolvedAdapter.pensaPlanReturn
+  const applyDrawingToPlan =
+    view.screen === 'editor' && view.initial && planReturn?.assetId === view.assetId
+      ? planReturn.apply
+      : undefined
   const context = useMemo<PintaAppContextValue>(
     () => ({
       adapter: resolvedAdapter,
@@ -431,6 +453,8 @@ export function PintaApp({
       clipboard: store.clipboard,
       paletteLibrary: store.paletteLibrary,
       openAsset,
+      openInitialAsset,
+      applyDrawingToPlan,
       closeEditor,
       takeInitialIntent: () => {
         const intent = initialIntentRef.current
@@ -460,6 +484,8 @@ export function PintaApp({
       initialIntentVersion,
       handleEditorReady,
       openAsset,
+      openInitialAsset,
+      applyDrawingToPlan,
       closeEditor,
     ],
   )

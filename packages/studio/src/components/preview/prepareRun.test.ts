@@ -71,6 +71,28 @@ it('materializa a última edição e espera a gravação antes de rodar', async 
   expect(f.states).toEqual([true, false])
 })
 
+it('avisa quando a última edição não pôde ser aplicada e permite tentar de novo', async () => {
+  const f = fixture()
+  let fail = true
+  const unregister = f.buffers.register(() => {
+    if (fail) throw new Error('A última edição ainda não pôde ser aplicada.')
+    unregister()
+    f.store.getState().setFile('script.js', 'última edição')
+  })
+
+  await f.gate.run(f.start)
+  expect(f.errors).toEqual(['A última edição ainda não pôde ser aplicada.'])
+  expect(f.writes).toEqual([])
+  expect(f.starts).toEqual([])
+
+  fail = false
+  const running = f.gate.run(f.start)
+  f.acknowledge()
+  await running
+  expect(f.writes).toEqual(['última edição'])
+  expect(f.starts).toEqual(f.writes)
+})
+
 it('falha de gravação impede rodar uma revisão não confirmada e preserva o código', async () => {
   const f = fixture()
   f.store.getState().setFile('script.js', 'código preservado')

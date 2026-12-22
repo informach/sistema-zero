@@ -44,18 +44,38 @@ export class R2CheckpointStore implements CheckpointBlobStore, CheckpointBlobLis
     await this.#client.delete(assertBlobKey(key))
   }
 
-  async list(prefix: string, limit: number): Promise<string[]> {
-    const keys: string[] = []
-    let continuationToken: string | undefined
-    do {
-      const page = await this.#client.list({
-        prefix: assertBlobKey(prefix),
-        maxKeys: Math.min(1000, limit - keys.length),
-        ...(continuationToken ? { continuationToken } : {}),
-      })
-      for (const item of page.contents ?? []) if (item.key) keys.push(item.key)
-      continuationToken = page.isTruncated ? page.nextContinuationToken : undefined
-    } while (continuationToken && keys.length < limit)
-    return keys.slice(0, limit)
+  list(prefix: string, limit: number): Promise<string[]> {
+    return listCheckpointKeys(this.#client, prefix, limit)
   }
+}
+
+/** Uma página incompleta não pode ser interpretada como o fim da limpeza da sala. */
+export async function listCheckpointKeys(
+  client: Pick<S3Client, 'list'>,
+  prefix: string,
+  limit: number,
+): Promise<string[]> {
+  assertBlobKey(prefix)
+  const keys: string[] = []
+  const seen = new Set<string>()
+  let continuationToken: string | undefined
+  while (keys.length < limit) {
+    const page = await client.list({
+      prefix,
+      maxKeys: Math.min(1000, limit - keys.length),
+      ...(continuationToken ? { continuationToken } : {}),
+    })
+    for (const item of page.contents ?? []) {
+      if (!item.key?.startsWith(prefix)) throw new Error('Objeto fora do prefixo solicitado.')
+      keys.push(assertBlobKey(item.key))
+      if (keys.length >= limit) return keys
+    }
+    if (!page.isTruncated) break
+    continuationToken = page.nextContinuationToken
+    if (!continuationToken || seen.has(continuationToken)) {
+      throw new Error('Paginação incompleta do diário da sala.')
+    }
+    seen.add(continuationToken)
+  }
+  return keys
 }

@@ -65,9 +65,8 @@ export type PintaPaperSize = (typeof PINTA_PAPER_SIZES)[number]
 export const DEFAULT_PINTA_PAPER_SIZE: PintaPaperSize = 'media'
 
 /**
- * As medidas de cada tamanho, em pixels. `media` é a folha vetorial de sempre (480 por 360) e
- * `grande` é a outra folha pronta do Pinta (960 por 540, `VECTOR_SIZES`); `pequena` é a metade da
- * área da média, na mesma proporção.
+ * Medidas de referência em pixels. A Faísca aproxima a área escolhida pelo responsável
+ * preservando a proporção do palco da Cena Viva nos cenários novos.
  */
 export const PINTA_PAPER_SIZE_PIXELS: Readonly<
   Record<PintaPaperSize, Readonly<{ width: number; height: number }>>

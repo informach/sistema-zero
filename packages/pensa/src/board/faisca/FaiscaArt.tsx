@@ -5,6 +5,7 @@
  * quem dá nome é o botão em volta. O tamanho vem do CSS (a caixa em volta).
  */
 import { svgDataUrl } from '@sistemazero/core/cena-art'
+import { strokePath } from '@sistemazero/core/pensa/faisca'
 import { ActionGlyph, actionInk } from './FaiscaUi'
 import {
   type FaiscaFigure,
@@ -13,6 +14,8 @@ import {
   faiscaAction,
   faiscaFigure,
 } from './model'
+
+export { strokePath }
 
 export function FigureArt({
   figure,
@@ -39,14 +42,6 @@ function bounds(strokes: FaiscaPoint[][]) {
   const x = Math.min(...xs)
   const y = Math.min(...ys)
   return { x, y, w: Math.max(1, Math.max(...xs) - x), h: Math.max(1, Math.max(...ys) - y) }
-}
-
-export function strokePath(stroke: readonly FaiscaPoint[]): string {
-  if (stroke.length === 1) {
-    const p = stroke[0] as FaiscaPoint
-    return `M${p.x} ${p.y}l0.1 0.1`
-  }
-  return stroke.map((p, i) => `${i ? 'L' : 'M'}${p.x} ${p.y}`).join('')
 }
 
 /** O desenho guardado, na folha branca, enquadrado nos traços. */

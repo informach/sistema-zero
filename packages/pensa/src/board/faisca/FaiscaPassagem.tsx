@@ -18,6 +18,18 @@ export const DESENHOS_NAO_VIERAM = 'Seus desenhos não vieram agora'
 export const DESENHO_NAO_VEIO = 'O desenho não veio'
 export const HISTORIA_CONTINUA = 'Sua história continua aqui.'
 
+export const ESTUDIO_FALHA = {
+  'board-save': {
+    titulo: 'Sua ideia ainda não foi guardada',
+    detalhe: 'Seu quadro continua aberto. Toque em Tentar de novo para guardar e abrir o Estúdio.',
+  },
+  'cloud-check': {
+    titulo: 'O Estúdio não conseguiu conferir seus jogos',
+    detalhe: IDEIA_CONTINUA_NO_PENSA,
+  },
+  failed: { titulo: ESTUDIO_NAO_ABRIU, detalhe: IDEIA_CONTINUA_NO_PENSA },
+}
+
 type Listen = (textos: string[], rotulo: string, textoLivre?: boolean) => ReactNode
 
 export function FxPassagemIndo({
@@ -55,6 +67,7 @@ export function FxNaoVeio({
   zappy,
   listen,
   onRetry,
+  retryDisabled,
   ficar,
 }: {
   titulo: string
@@ -62,6 +75,7 @@ export function FxNaoVeio({
   zappy?: string | undefined
   listen: Listen
   onRetry(): void
+  retryDisabled?: boolean
   /** O segundo botão: voltar para onde ela estava, sem perder nada. */
   ficar?: Readonly<{ rotulo: string; onClick(): void }>
 }) {
@@ -78,7 +92,12 @@ export function FxNaoVeio({
       </div>
       <p className="pz-fx-passagem__detalhe">{detalhe}</p>
       <div className="pz-fx-passagem__botoes">
-        <button type="button" className="pz-fx-btn pz-fx-btn--blue pz-fx-btn--64" onClick={onRetry}>
+        <button
+          type="button"
+          className="pz-fx-btn pz-fx-btn--blue pz-fx-btn--64"
+          onClick={onRetry}
+          disabled={retryDisabled}
+        >
           <FxIcon name="denovo" size={28} stroke={2.6} />
           Tentar de novo
         </button>

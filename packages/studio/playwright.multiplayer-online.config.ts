@@ -1,7 +1,8 @@
 import { defineConfig, devices } from '@playwright/test'
 
 /**
- * A sala online do Jogo 2D no editor de verdade (job `multiplayer-online-browser` do CI): duas
+ * A sala online do Jogo 2D no editor de verdade, no Chromium e no Firefox (job
+ * `multiplayer-online-browser` do CI; o WebKit roda no macOS, sem Docker para a sala): duas
  * janelas do editor, cada uma como uma pessoa da equipe, abrem e jogam a mesma sala pela borda e
  * pelo serviço de salas de verdade. Dois servidores: o editor (build de produção, como a suíte do
  * Estúdio) e a sala online do ensaio (`multiplayer/tests/e2e/online-stack.ts`, com Postgres e Redis
@@ -21,11 +22,30 @@ export default defineConfig({
   workers: 1,
   reporter: 'list',
   use: {
-    ...devices['Desktop Chrome'],
     baseURL,
     trace: 'retain-on-failure',
-    viewport: { width: 1440, height: 1000 },
   },
+  projects: [
+    {
+      name: 'chromium',
+      use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 1000 } },
+    },
+    {
+      name: 'firefox',
+      use: {
+        ...devices['Desktop Firefox'],
+        viewport: { width: 1440, height: 1000 },
+        // As mesmas preferências da suíte do Estúdio: isolar todo site, como o Firefox de mesa, e
+        // o WebGL por software do runner sem placa de vídeo (`playwright.config.ts`).
+        launchOptions: {
+          firefoxUserPrefs: {
+            'fission.webContentIsolationStrategy': 1,
+            'webgl.force-enabled': true,
+          },
+        },
+      },
+    },
+  ],
   webServer: [
     {
       command:
