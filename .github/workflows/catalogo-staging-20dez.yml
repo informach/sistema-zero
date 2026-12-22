@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'b4ce8505a8c3ac65788136d5bfa0fe27534d6273'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'c59af3cb6f88d18606eb3972f4c28bd86185aeab'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -61,7 +61,7 @@ jobs:
            const e=process.env
            if(e.RAILWAY_ENVIRONMENT_ID!=='f634cff6-aafb-4804-8b69-172fad4e946e'||e.RAILWAY_PROJECT_ID!=='415d5a1c-5f75-432c-8445-b395d0977ce3'||e.RAILWAY_ENVIRONMENT_NAME!=='staging'||e.RAILWAY_SERVICE_NAME!=='members')throw Error('alvo')
            const canonical=JSON.stringify(JSON.parse(e.STUDIO_RUNTIME_HOSTS_JSON),(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a<b?-1:a>b?1:0)):v)
-           return {hosts:Object.keys(JSON.parse(canonical)).length,hostsConferem:new Bun.CryptoHasher('sha256').update(canonical).digest('hex')==='d9417e6b57e293d68de9978fd9210d78aa989a72507c0107cd2514f2e14e871b',politicaConfere:e.STUDIO_AUTHORING_fb64348b44f6c0e23b840829e9345e1474482b4d7594d3531122e1b4c3d4dafc_SHA256==='fb64348b44f6c0e23b840829e9345e1474482b4d7594d3531122e1b4c3d4dafc'}
+           return {hosts:Object.keys(JSON.parse(canonical)).length,hostsConferem:new Bun.CryptoHasher('sha256').update(canonical).digest('hex')==='d9417e6b57e293d68de9978fd9210d78aa989a72507c0107cd2514f2e14e871b',politicaConfere:e.STUDIO_AUTHORING_POLICY_SHA256==='fb64348b44f6c0e23b840829e9345e1474482b4d7594d3531122e1b4c3d4dafc'}
           }
           const status=remote('console.log("SZ_CATALOGO="+JSON.stringify(('+readStatus.toString()+')()))')
           console.log('CATALOGO Python '+JSON.stringify(status))
