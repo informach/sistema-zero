@@ -203,28 +203,32 @@ test.skipIf(!base)('Palmas em contato, sem duplicar batidas e sem tocar na pausa
     }
   }
 })
-test.skipIf(!base)('Diálogos de casa usam o elenco correto e uma boca por vez', async () => {
-  const e = all.find((e) => e.c.clipe === 'video-a1-abertura')!
-  const dir = paths(e, false).folder!
-  const p = JSON.parse(read(join(dir, e.c.clipe + '.edisvg')))
-  const prod = p.artboards[0].production,
-    clip = p.motion.animations[0]
-  expect(prod.guests.map((g: any) => g.actor)).toEqual(['dede-inventor', 'debinha-crianca'])
-  const subtitles = read(join(dir, 'legendas.vtt'))
-  expect(subtitles).toContain('doze')
-  expect(subtitles).not.toContain('treze')
-  expect(subtitles).toContain('[Dedé] Mãe, eu não sei nem por onde começar.')
-  expect(subtitles).toContain('[Debinha] Esse eu não aprendi.')
-  for (const guest of prod.guests) {
-    const { from, to } = guest.lines[0]
-    let action = 0
-    for (let t = from; t < to; t++) {
-      const frame = evaluateAnimation(clip, t)
-      expect(frame.get(prod.targets.rest).opacity).toBe(100)
-      for (const other of prod.guests)
-        if (guest.actor !== other.actor) expect(frame.get(other.targets.rest).opacity).toBe(100)
-      if (frame.get(guest.targets.rest).opacity === 0) action++
+const abertura = all.find((e) => e.c.clipe === 'video-a1-abertura')!
+test.skipIf(!paths(abertura, false).folder)(
+  'Diálogos de casa usam o elenco correto e uma boca por vez',
+  async () => {
+    const e = abertura
+    const dir = paths(e, false).folder!
+    const p = JSON.parse(read(join(dir, e.c.clipe + '.edisvg')))
+    const prod = p.artboards[0].production,
+      clip = p.motion.animations[0]
+    expect(prod.guests.map((g: any) => g.actor)).toEqual(['zappy'])
+    const subtitles = read(join(dir, 'legendas.vtt'))
+    expect(subtitles).toContain('doze')
+    expect(subtitles).not.toContain('treze')
+    expect(subtitles).toContain('[Zappy]')
+    expect(subtitles).not.toMatch(/\[(Dedé|Debinha)\]/)
+    for (const guest of prod.guests) {
+      const { from, to } = guest.lines[0]
+      let action = 0
+      for (let t = from; t < to; t++) {
+        const frame = evaluateAnimation(clip, t)
+        expect(frame.get(prod.targets.rest).opacity).toBe(100)
+        for (const other of prod.guests)
+          if (guest.actor !== other.actor) expect(frame.get(other.targets.rest).opacity).toBe(100)
+        if (frame.get(guest.targets.rest).opacity === 0) action++
+      }
+      expect(action).toBeGreaterThan(5)
     }
-    expect(action).toBeGreaterThan(5)
-  }
-})
+  },
+)

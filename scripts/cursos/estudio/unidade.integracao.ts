@@ -24,7 +24,7 @@ test.skipIf(!paths(family, false).folder)(
     const project = JSON.parse(
       readFileSync(join(paths(family, false).folder!, family.c.clipe + '.edisvg'), 'utf8'),
     )
-    expect(t.guests.length).toBe(2)
+    expect(t.guests.length).toBe(1)
     for (const g of t.guests)
       for (const line of g.lines) {
         expect(t.marks.some((m: any) => m.frame === line.from)).toBe(true)
