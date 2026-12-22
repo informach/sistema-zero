@@ -67,6 +67,7 @@ export function FxNaoVeio({
   zappy,
   listen,
   onRetry,
+  retryDisabled,
   ficar,
 }: {
   titulo: string
@@ -74,6 +75,7 @@ export function FxNaoVeio({
   zappy?: string | undefined
   listen: Listen
   onRetry(): void
+  retryDisabled?: boolean
   /** O segundo botão: voltar para onde ela estava, sem perder nada. */
   ficar?: Readonly<{ rotulo: string; onClick(): void }>
 }) {
@@ -90,7 +92,12 @@ export function FxNaoVeio({
       </div>
       <p className="pz-fx-passagem__detalhe">{detalhe}</p>
       <div className="pz-fx-passagem__botoes">
-        <button type="button" className="pz-fx-btn pz-fx-btn--blue pz-fx-btn--64" onClick={onRetry}>
+        <button
+          type="button"
+          className="pz-fx-btn pz-fx-btn--blue pz-fx-btn--64"
+          onClick={onRetry}
+          disabled={retryDisabled}
+        >
           <FxIcon name="denovo" size={28} stroke={2.6} />
           Tentar de novo
         </button>

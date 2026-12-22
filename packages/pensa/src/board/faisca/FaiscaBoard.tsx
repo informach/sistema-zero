@@ -155,6 +155,8 @@ export function FaiscaBoard({
   const who = view.items.quem
   const next = faiscaNextSlot(view)
   const complete = next === null
+  // Uma gravação falha trava a edição do quadro, mas a nova tentativa precisa poder concluí-la.
+  const canTryStudio = !readOnly && (complete || linked) && balloon === null && studio !== 'opening'
   const pintaDrawings = adapter.pintaDrawings
   const mascot = adapter.mascotImages
   const zappyTalk = mascot?.speaking ?? mascot?.happy
@@ -202,7 +204,7 @@ export function FaiscaBoard({
   }
 
   async function openStudio() {
-    if (!onOpenStudio || studio === 'opening') return
+    if (!onOpenStudio || !canTryStudio) return
     setSelected(null)
     setStudio('opening')
     try {
@@ -391,7 +393,7 @@ export function FaiscaBoard({
             ref={studioButton}
             type="button"
             className="pz-fx-cta pz-fx-cta--studio"
-            disabled={blocked || balloon !== null || studio === 'opening'}
+            disabled={blocked || !canTryStudio}
             onClick={() => {
               setSelected(null)
               if (linked) void openStudio()
@@ -419,6 +421,7 @@ export function FaiscaBoard({
           zappy={zappyThinking}
           listen={listen}
           onRetry={() => void openStudio()}
+          retryDisabled={!canTryStudio}
           ficar={{ rotulo: FICAR_NO_PENSA, onClick: () => setStudio('idle') }}
         />
       ) : null}
