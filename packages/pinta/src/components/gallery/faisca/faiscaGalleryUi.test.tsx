@@ -7,7 +7,7 @@
  */
 import { beforeEach, describe, expect, test } from 'bun:test'
 import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { COPY } from '../../../core/copy'
 import {
   createPixelSpriteAsset,
@@ -20,7 +20,7 @@ import {
 import type { PintaHostAdapter } from '../../../core/types'
 import { galleryToPintaJson } from '../../../export/projectJson'
 import { createMemoryPersistence } from '../../../state/memoryPersistence'
-import type { PintaPersistence } from '../../../state/persistence'
+import type { PintaPersistence, PintaPersistenceEvent } from '../../../state/persistence'
 import { clearIdbMock } from '../../../testing/idbMock'
 import { PintaApp } from '../../PintaApp'
 import { FAISCA_GALERIA as T } from './faiscaGaleriaCopy'
@@ -77,6 +77,27 @@ describe('a galeria da Faísca: o que aparece', () => {
     const heroi = within(lista).getByRole('button', { name: 'herói' })
     expect(heroi.querySelector('[data-pin-thumb-fit="cover"] canvas') !== null).toBe(true)
     expect(within(lista).getByRole('button', { name: T.mais('gato') }) !== null).toBe(true)
+  })
+
+  test('não anuncia o primeiro desenho enquanto chegam os desenhos da conta', async () => {
+    const persistence = createMemoryPersistence()
+    const listeners = new Set<(event: PintaPersistenceEvent) => void>()
+    persistence.subscribe = (listener) => {
+      listeners.add(listener)
+      return () => listeners.delete(listener)
+    }
+    await galeria([], {}, persistence)
+    act(() => {
+      for (const listener of listeners) listener({ type: 'sync-start' })
+    })
+    expect(screen.queryByText(T.primeiraVez)).toBeNull()
+    await persistence.persistAsset(personagem('gatinho'))
+    await act(async () => {
+      for (const listener of listeners) listener({ type: 'sync-end' })
+      await Bun.sleep(0)
+    })
+    await screen.findByRole('button', { name: 'Continuar' })
+    expect(screen.queryByText(T.primeiraVez)).toBeNull()
   })
 
   test('primeira vez: a frase do vazio, sem Continuar e sem a lista', async () => {

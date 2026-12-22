@@ -405,7 +405,8 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
     ? GALLERY_SHELL_COPY.savedAccount(assets.length)
     : GALLERY_SHELL_COPY.savedDevice(assets.length)
   const canDownloadAll = !adultFiles && (assets.length > 0 || packing)
-  const ready = loaded && !error
+  // Só a primeira leitura da conta pode confirmar que ainda não há criações.
+  const ready = loaded && !error && (!syncing || assets.length > 0)
   const empty = ready && assets.length === 0 && readIssues.length === 0
 
   // "Importar projeto": no cartão lilás e, se a galeria não carregou, junto do "Tentar de novo"

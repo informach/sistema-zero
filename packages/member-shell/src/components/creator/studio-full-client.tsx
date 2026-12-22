@@ -800,8 +800,8 @@ export function StudioFullClient({
   // O "Ouvir" da plataforma (a voz do Zappy) para a galeria do Estúdio da Faísca (18/12/2026). Só o
   // desenho do botão; quem decide o que é texto da criança (voz do aparelho) é a galeria.
   const studioHostChrome = useMemo(
-    () => ({ ...hostChrome, listen: renderZappyPlatformListen }),
-    [hostChrome],
+    () => ({ ...hostChrome, syncing, listen: renderZappyPlatformListen }),
+    [hostChrome, syncing],
   )
   // A Faísca com um jogo aberto (galeria do Estúdio da Faísca, 18/12/2026): a tela cheia da Faísca,
   // como no Pinta e no Molda (`html[data-faisca-tela-cheia]`, regra no `faisca.css` do Kids). A

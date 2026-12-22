@@ -677,7 +677,8 @@ export function GalleryScreen(): JSX.Element {
     ? COPY.gallery.savedAccount(assets.length)
     : COPY.gallery.savedDevice(assets.length)
   const savedTitleId = useId()
-  const ready = loaded && !loadError
+  // Só a primeira leitura da conta pode confirmar que ainda não há criações.
+  const ready = loaded && !loadError && (!syncing || assets.length > 0)
 
   // Importar muda a galeria por baixo das marcas: sai do modo (mesma régua do "Criar novo").
   const openRestore = (): void => {
