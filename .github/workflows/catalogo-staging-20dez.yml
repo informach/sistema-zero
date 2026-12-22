@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'ec0e10183136130c3d384e0fe0f3cbc2732ddb60'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '6eb66b03c8d768d23c73e771c2325f4bf05ece74'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -34,7 +34,7 @@ jobs:
             /docs/aulas-interativas/**/*.manifesto.json
             /docs/aulas-interativas/**/*.biblioteca.json
       - uses: ./.github/actions/setup-railway
-      - name: probe
+      - name: safe
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
@@ -325,7 +325,7 @@ jobs:
            if(course.status!=='published'||course.slug!==slug)throw Error('curso')
            const items=course.modules.flatMap(m=>m.lessons)
            const report=[]
-           for(const [prev,doc] of docs){
+           for(const [prev,doc] of docs){let phase="conferencia";try{
            const l=items.find(x=>x.slug===doc.lessonSlug)
            if(!l?.isPublished||doc.courseSlug!==slug||prev.courseSlug!==slug||prev.lessonSlug!==l.slug)throw Error('aula')
            const path='/lessons/'+l.id+'/draft'
@@ -335,28 +335,66 @@ jobs:
            const old=await preview(prev),diff=await preview(doc)
            const vids=t=>t.blocks.filter(x=>x.content.kind==='video')
            const pending=a.plannedVideos,live=vids(b)
-           const qa=structuredClone(prev)
-           const map=new Map()
-           for(const v of qa.blocks.filter(t=>t.plannedVideo)){
-           map.set(v.key,'qa-'+v.key);v.key='qa-'+v.key;v.plannedVideo='Homologação • '+v.plannedVideo
+           const proof=(ok,label)=>{if(!ok)throw Error(label)}
+           const media=d=>d.blocks.filter(t=>t.content.kind==='video')
+           const others=d=>d.blocks.filter(t=>t.content.kind!=='video')
+           const planned=d=>d.blocks.filter(t=>t.plannedVideo).map(t=>t.plannedVideo)
+           const ready=(s,ids)=>{
+           const sections=structuredClone(s)
+           for(const entry of [...sections]){
+           if(entry.completion?.blockIds.length)continue
+           const dest=sections.find(x=>x.completion?.blockIds.some(id=>ids.includes(id)))
+           proof(dest&&entry.title==='Consultar e relembrar'&&entry.blockIds.length===1&&a.blocks.some(t=>t.id===entry.blockIds[0]&&t.content.kind==='materials'),'material')
+           dest.blockIds.push(...entry.blockIds)
+           sections.splice(sections.indexOf(entry),1)
            }
-           for(const s of qa.sections){
-           s.blockKeys=s.blockKeys.map(k=>map.get(k)??k)
-           if(s.completion)s.completion.blockIds=s.completion.blockIds.map(k=>map.get(k)??k)
+           return sections
            }
-           const liveIds=live.map(x=>x.id)
-           const variant=liveIds.every(id=>pending.some(v=>v.blockId===id))?'original':'qa'
-           const effective=variant==='qa'?await preview(qa):old
-           const optional=structuredClone(effective.sections)
-           for(const s of [...optional]){
-           if(s.completion?.blockIds.length)continue
-           const t=optional.find(x=>x.completion?.blockIds.some(id=>liveIds.includes(id)))
-           if(t){t.blockIds.push(...s.blockIds);optional.splice(optional.indexOf(s),1)}
+           const testing=d=>{
+           const tmp=structuredClone(d),mapping=new Map()
+           for(const t of tmp.blocks.filter(t=>t.plannedVideo)){
+           mapping.set(t.key,'qa-'+t.key);t.key='qa-'+t.key;t.plannedVideo='Homologação • '+t.plannedVideo
            }
-           const retired=diff.blocks.filter(x=>x.action==='retire')
-           const stats={old:old.blocks.filter(x=>x.action!=='preserve').map(x=>x.action),oldsections:same(old.sections,a.sections),hasMaterial:a.blocks.some(x=>x.content.kind==='materials'),ret:retired.length,ok:retired.every(x=>pending.some(v=>v.blockId===x.id))&&diff.removedSections.length===retired.length&&!diff.removedExamples.length&&!diff.blocks.some(x=>x.action==='remove'),variant,matched:liveIds.every(id=>effective.blocks.some(x=>x.id===id&&['preserve','create'].includes(x.action))),pending:pending.every(v=>v.videoId===null&&!a.blocks.find(x=>x.id===v.blockId).content.src),same:same(optional,b.sections),sameIds:same(optional.map(s=>s.id),b.sections.map(s=>s.id)),pdf:slug==='pensar-tambem-se-treina'&&doc.lessonSlug.endsWith('-1')?a.attachments.map(x=>[x.sizeBytes,x.url.includes('242977b00aa3b5e7521f846ab474b0d554281cdfbf6836841e67f36af3e2b4ca')]):undefined}
-           report.push(stats)
+           const key=k=>mapping.get(k)??k
+           for(const s of tmp.sections){s.blockKeys=s.blockKeys.map(key);if(s.completion)s.completion.blockIds=s.completion.blockIds.map(key)}
+           return tmp
            }
+           const variants=[prev,doc]
+           const previews=[old,diff]
+           const matches=(x,i)=>x.fingerprint===draft.revision&&!x.removedExamples.length&&!x.removedSections.length&&x.blocks.every(t=>t.action==='preserve')&&same(x.sections,a.sections)&&a.title===variants[i].title&&same(planned(variants[i]),pending.map(t=>t.instructions))
+           const current=matches(diff,1)?1:0
+           proof(matches(previews[current],current)&&!draft.canUndoRestore,'edicao divergente')
+           proof(a.slug===doc.lessonSlug&&pending.every(v=>v.videoId===null&&vids(a).some(t=>t.id===v.blockId&&!t.content.src&&t.content.provider==='vimeo')),'vinculo real')
+           proof(sameAttachments(a.attachments,b.attachments)&&same(others(a),others(b))&&a.title===b.title,'conteudo divergente')
+           const ids=live.map(t=>t.id)
+           const qa=!ids.every(id=>pending.some(v=>v.blockId===id))
+           const effective=qa?await preview(testing(variants[current])):previews[current]
+           proof(same(ready(effective.sections,ids),b.sections)&&ids.length===pending.length&&ids.every(id=>effective.blocks.some(t=>t.id===id&&['preserve','create'].includes(t.action))),'estrutura diferente')
+           proof(live.length&&new Set(live.map(t=>t.content.src)).size===1&&live.every(t=>t.content.provider==='vimeo'&&t.content.durationSeconds===2&&/^https:\/\/player\.vimeo\.com\/video\/\d+(?:\?|$)/.test(t.content.src)),'midia divergente')
+           const src=live[0].content.src,videoId=new URL(src).pathname.split('/').at(-1)
+           const pdf=slug==='pensar-tambem-se-treina'&&l.slug===slug+'-aula-1'
+           if(pdf){
+           const item=a.attachments[0]
+           proof(a.attachments.length===1&&item.fileType==='application/pdf'&&item.url==='r2priv:cursos/'+slug+'/staging/'+(current?p.payload.pdf.sha:'242977b00aa3b5e7521f846ab474b0d554281cdfbf6836841e67f36af3e2b4ca')+'/apostila.pdf'&&item.sizeBytes===(current?78176:78158)&&a.blocks.some(t=>t.content.kind==='materials'&&t.content.items.some(x=>x.attachmentId===item.id)),'apostila divergente')
+           }
+           if(current){report.push({kept:1,parts:live.length});continue}
+           const retired=diff.blocks.filter(t=>t.action==='retire')
+           proof(diff.fingerprint===draft.revision&&!diff.removedExamples.length&&diff.removedSections.length===retired.length&&diff.blocks.every(t=>t.action==='preserve'||t.action==='update'&&a.blocks.some(b=>t.id===b.id&&['interactive','rich_text','quiz'].includes(b.content.kind))||t.action==='retire'&&pending.some(v=>v.blockId===t.id)),'escopo')
+           if(retired.length){
+           proof(!qa&&slug.startsWith('matematica-olimpica-')&&pending.length===7&&retired.length===4&&planned(doc).length===3,'quantidade')
+           for(const s of diff.removedSections)proof(a.sections.some(x=>x.id===s.id&&x.blockIds.length===1&&retired.some(t=>t.id===x.blockIds[0])),'secao')
+           const sql=new Bun.SQL(process.env.DATABASE_URL)
+           try{
+           const [row]=await sql.begin('read only',tx=>tx`select exists(select from members.lesson_progress where lesson_id=${l.id}::uuid union all select from members.lesson_block_progress where lesson_id=${l.id}::uuid union all select from members.lesson_section_progress where lesson_id=${l.id}::uuid union all select from members.lesson_completions where lesson_id=${l.id}::uuid union all select from members.learning_attempts where lesson_id=${l.id}::uuid union all select from members.quiz_attempts where lesson_id=${l.id}::uuid) as started`)
+           proof(!row.started,'progresso')
+           }finally{await sql.close()}
+           }
+           const expectedIds=ids.filter(id=>!retired.some(t=>t.id===id))
+           const count=planned(doc).length
+           proof(expectedIds.length===count,'partes')
+           if(p.payload.mode==='check'){report.push({ready:1,parts:count,qa:Number(qa)});continue}
+
+           }catch(e){report.push({error:phase,lesson:doc.lessonSlug,detail:/^(GET|POST|PATCH)/.test(e.message)?String(e.message).match(/: (\d+)/)?.[1]:String(e.message).slice(0,55)});break}}
            return report
           }
           const source=original.replace('return perform(p, call)','return assess(p,call)')+'\n'+assess.toString()
@@ -364,8 +402,8 @@ jobs:
            const stats={}
            for(let i=0;i<paths.length;i+=8){
            const docs=paths.slice(i,i+8).map(x=>['anterior/',''].map(base=>withMaterials(read(base+x),slug.startsWith('matematica-')&&x.includes('/aulas/01-'))))
-           const res=request(source,async(p,payload)=>run({...p,payload}),{slug,docs})
-           for(const row of res){const k=JSON.stringify(row);stats[k]=(stats[k]??0)+1}
+           const res=request(source,async(p,payload)=>run({...p,payload}),{slug,docs,mode:"check",pdf:{sha:"16c7aca4ce4c71f2ed8ee2e29168956c42e8d7fc73becfef2e0584f7b39a2baa"}})
+           for(const row of res){if(row.error)process.exitCode=1;const k=JSON.stringify(row);stats[k]=(stats[k]??0)+1}
            }
            for(const [key,n] of Object.entries(stats))console.log('CATALOGO '+slug+' '+n+' '+key)
           }
