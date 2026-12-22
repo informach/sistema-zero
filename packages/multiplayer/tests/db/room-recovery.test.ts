@@ -42,8 +42,8 @@ const blob = () => ({
 })
 
 /** Uma sala aberta pelo processo A (o dono), num banco compartilhado entre testes. */
-async function setup() {
-  const rig = await createMultiplayerRig()
+async function setup(options: { isolatedDatabase?: true } = {}) {
+  const rig = await createMultiplayerRig(options)
   rigs.push(rig)
   const kernel = await loadCommittedKernel()
   const publications = new ManifestPublications()
@@ -253,7 +253,8 @@ dbTest(
 dbTest(
   '6.5: a retenção compacta a sala aberta (dois checkpoints ficam) e limpa a fechada depois de um dia',
   async () => {
-    const { rig, a, roomId } = await setup()
+    // Banco próprio: a limpeza varre todas as salas, e as dos outros testes não podem entrar.
+    const { rig, a, roomId, host } = await setup({ isolatedDatabase: true })
     const dir = await mkdtemp(join(tmpdir(), 'mp-retencao-'))
     const blobs = new FileCheckpointStore(dir)
     try {
@@ -314,8 +315,20 @@ dbTest(
       await a.close(roomId, 1, 'teste')
       expect(await retention.purgeClosed()).toBe(0)
       expect(await blobs.get(`${prefix}/checkpoint/6`)).not.toBeNull()
-      // Depois de um dia: linhas e objetos da sala saem, inclusive o órfão; a outra sala fica.
+      // Depois de um dia, com denúncia aberta: o diário fica até a equipe fechar a denúncia.
       advance(rig, CLOSED_ROOM_RETENTION_MS + 1_000)
+      await rig.db.sql`
+        insert into multiplayer.reports (id, room_id, reporter_profile_id, reason, status,
+          correlation_id, created_at)
+        values (${randomUUID()}, ${roomId}, ${host.subjectId}, 'other', 'open', ${randomUUID()},
+          ${rig.clock.now().toISOString()})`
+      expect(await retention.purgeClosed()).toBe(0)
+      expect(await blobs.get(`${prefix}/checkpoint/6`)).not.toBeNull()
+      await rig.db.sql`
+        update multiplayer.reports set status='closed', closed_at=${rig.clock.now().toISOString()},
+          closed_by_account_id=${host.accountId}
+        where room_id=${roomId}`
+      // Denúncia fechada: linhas e objetos da sala saem, inclusive o órfão; a outra sala fica.
       expect(await retention.purgeClosed()).toBe(1)
       expect(await blobs.list(`rooms/${roomId}/`, 100)).toEqual([])
       expect(await blobs.get(otherRoom)).not.toBeNull()

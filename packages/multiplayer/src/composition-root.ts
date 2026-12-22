@@ -527,6 +527,19 @@ export function createApplication(
         pool,
         recovery: recoveryStorage,
         clock: overrides.clock,
+        // Retenção (6.5b): a sala compacta o próprio diário logo depois de cada checkpoint.
+        ...(retention
+          ? {
+              afterCheckpoint: (roomId: string) => {
+                void retention.compactRoom(roomId).catch((error) =>
+                  log('retention.compact_failed', {
+                    roomId,
+                    name: error instanceof Error ? error.name : 'unknown',
+                  }),
+                )
+              },
+            }
+          : {}),
       })
       roomsServer = await createRoomsServer({
         store: runtime,
@@ -621,6 +634,8 @@ export function createApplication(
       if (sweep) clearInterval(sweep)
       if (artifactSweep) clearInterval(artifactSweep)
       if (retentionSweep) clearInterval(retentionSweep)
+      if (retaining)
+        await Promise.race([retaining, new Promise((resolve) => setTimeout(resolve, 5_000))])
       await roomsServer?.stop()
       await pool?.dispose()
       // A varredura em curso termina antes de o banco fechar; prazo para não travar o desligamento.

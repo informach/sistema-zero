@@ -134,6 +134,8 @@ export const rooms = multiplayer.table(
       .on(t.authorProfileId, t.authorSlot)
       .where(sql`${t.status} <> 'closed'`),
     index('rooms_active_lease_idx').on(t.leaseUntil, t.id).where(sql`${t.status} <> 'closed'`),
+    // Retenção do diário (6.5b): as salas fechadas mais antigas primeiro, sem varrer a tabela.
+    index('rooms_closed_at_idx').on(t.closedAt).where(sql`${t.status} = 'closed'`),
     index('rooms_publication_revision_idx').on(t.publicationId, t.revision),
     index('rooms_author_history_idx').on(t.authorProfileId, t.createdAt),
   ],

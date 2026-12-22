@@ -1,5 +1,5 @@
 {
-  "id": "33fbee56-eefc-4153-acee-00edbcfc2668",
+  "id": "89d501a0-6c91-40ce-af4e-73bb29bb1b61",
   "prevId": "ed695ebd-9f90-44e2-b44d-5047c61576a9",
   "version": "7",
   "dialect": "postgresql",
@@ -2508,6 +2508,22 @@
           ],
           "isUnique": false,
           "where": "\"multiplayer\".\"rooms\".\"status\" <> 'closed'",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "rooms_closed_at_idx": {
+          "name": "rooms_closed_at_idx",
+          "columns": [
+            {
+              "expression": "closed_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "where": "\"multiplayer\".\"rooms\".\"status\" = 'closed'",
           "concurrently": false,
           "method": "btree",
           "with": {}
