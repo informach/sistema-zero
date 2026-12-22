@@ -27,3 +27,20 @@ FACA = {
 }
 
 CLIPES = [*A1, *A2, *A3]
+
+# Tom de cada fala do Zappy, do Dedé e da Debinha no lote de voz, quando não é o que a frase sugere
+# (zappy_no_video.tom: pergunta é [curious], "Ih," e "Ah, não" são [thoughtful], o resto é [pleased, lively voice]).
+# Vai para o evento da fala no cenas.json ("tom"): objeção, aposta, plano ou desânimo.
+TOM = {
+    'Duzentos toques e eu ainda nem cheguei em 2009!': '[thoughtful]',
+    'Mas o meu também está certo, são 3 séries.': '[confident, clear, unhurried voice]',
+    'Dá para saber antes, sem esperar a semana passar.': '[confident, clear, unhurried voice]',
+    'Pode rodar, esse vai direto na chegada.': '[confident, clear, unhurried voice]',
+    'Pedi tudo, vai que um dia precisa.': '[confident, clear, unhurried voice]',
+    'Minha turma não foi tão mal assim!': '[thoughtful]',
+    'Vou testar de novo com os comentários do treino.': '[confident, clear, unhurried voice]',
+    'Vou apagar e postar o número certo, ninguém precisa saber.': '[confident, clear, unhurried voice]',
+    'Na descrição eu ponho gráfico colorido.': '[confident, clear, unhurried voice]',
+    'Sem capa animada, ninguém vai se inscrever.': '[confident, clear, unhurried voice]',
+    'Um número grande no painel resolve: a bateria dá conta.': '[confident, clear, unhurried voice]',
+}

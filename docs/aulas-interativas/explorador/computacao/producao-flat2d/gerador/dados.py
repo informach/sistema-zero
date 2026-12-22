@@ -480,3 +480,10 @@ CLIPES = [
         rever='Senha e endereço são segredo. Pare e chame um adulto de confiança.',
     ),
 ]
+
+# Tom de cada fala do Zappy, do Dedé e da Debinha no lote de voz, quando não é o que a frase sugere
+# (zappy_no_video.tom: pergunta é [curious], "Ih," e "Ah, não" são [thoughtful], o resto é [pleased, lively voice]).
+# Vai para o evento da fala no cenas.json ("tom"): objeção, aposta, plano ou desânimo.
+TOM = {
+    'Mas a resposta veio com tanta certeza!': '[thoughtful]',
+}

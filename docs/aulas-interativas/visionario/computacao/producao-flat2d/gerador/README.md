@@ -14,7 +14,7 @@ Fonte única das 15 aulas do curso Pulso Verde. Só a biblioteca padrão do Pyth
 | Saída | O que muda |
 | --- | --- |
 | `roteiros/aula-N.md` | título, fala e Na tela de cada clipe; o Faça você e as Pistas são copiados do pedido e das pistas do manifesto; Para observar fica como está |
-| `nativo/aula-N.manifesto.json` | só os textos do vídeo: a história (fala sem tags, com a fala do Zappy, do Dedé e da Debinha entre aspas), o título e a retomada (`rever`) de cada momento, o título de cada seção de vídeo e o título no `plannedVideo` |
+| `nativo/aula-N.manifesto.json` | só os textos do vídeo: a história (fala sem tags, com a fala do Zappy, do Dedé e da Debinha entre aspas e sem a apresentação do curso, até "Vamos começar?"), o título e a retomada (`rever`) de cada momento, o título de cada seção de vídeo e o título no `plannedVideo` |
 | `vozes/aulas-visionario.elevenlabs.txt` | a voz da professora, as 30 falas na ordem dos manifestos, separadas por `[long pause]`; a Helena grava também a frase do Zappy, do Dedé ou da Debinha, que a montagem troca pela voz de quem fala |
 | `vozes/zappy-videos.elevenlabs.txt`, `vozes/dede-videos.elevenlabs.txt`, `vozes/debinha-videos.elevenlabs.txt` | as falas do Zappy, do Dedé e da Debinha nos vídeos, uma por bloco, na ordem dos clipes, um arquivo por personagem (`lotes` de [zappy_no_video.py](../../../../../propostas/aulas-animadas-2026-12-21/zappy_no_video.py)) |
 | `vozes/zappy-atividades.elevenlabs.txt` | os textos que o Zappy lê na atividade, na ordem dos manifestos (história, pedido, pistas, retomada e retornos) |

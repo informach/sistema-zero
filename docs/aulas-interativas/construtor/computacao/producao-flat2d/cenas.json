@@ -632,7 +632,8 @@
           "ancora": "Tira essa, que eu já enjoei dela!",
           "alvo": "dede-crianca",
           "pose": "falando",
-          "expressao": "duvida"
+          "expressao": "duvida",
+          "tom": "[thoughtful]"
         },
         {
           "ancora": "todas subiram uma posição, e a lista ficou com três.",

@@ -110,6 +110,10 @@ Pela decisão de 22/12/2026 (contrato [STORYBOARD-EDISVG.md](../../../../propost
 - **Onde não entram.** Nunca no clipe do Zappy, na pausa ou no primeiro clipe do curso, e a Helena não repete nem conta o que disseram (`conferir_criancas`). Para caber nos 800 caracteres da história, com as aspas, saíram repetições da fala da Helena ("Foi um erro de digitação.", "uma a uma", "que treina para uma olimpíada", "em voz alta" no leitor de tela, "bem diferentes"), sem mexer em pergunta, pausa ou número.
 - **Produção.** No `cenas.json`, a âncora é a frase inteira, com `pose: falando`; o storyboard tem a linha "Voz do Dedé" ou "Voz da Debinha"; as falas estão em `vozes/dede-videos.elevenlabs.txt` e `vozes/debinha-videos.elevenlabs.txt`. A Helena grava o clipe completo, e o Estúdio troca o trecho.
 
+## Abertura do curso (22/12/2026)
+
+O primeiro clipe (a01-p01) ganhou a abertura que o contrato pede, como nas outras faixas: a Helena se apresenta e diz do que é o curso a partir do que o estudante conhece (o aviso de limite do aplicativo do banco e o feed que escolhe o próximo vídeo têm regras, dados e decisões de alguém por trás); o Zappy diz, com a própria voz, "Eu entro como o colega que pergunta o que ninguém quis perguntar."; ela responde "Então você está no lugar certo, Zappy." e conta as três coisas do curso (programar regras e testá-las, ler dados sem enganar ninguém e decidir o que publicar com responsabilidade), cada uma num quadro sem número nem resposta; diz como as aulas funcionam ("Primeiro você assiste a uma situação, e depois é você quem programa e testa.") e termina em "Vamos começar?". A história do manifesto começa depois disso, em "Eu acompanho a turma que cria o Pulso Verde". O `conferir.py` aceita o "Vamos começar?" só nesse clipe. Com isso, o Zappy entra em nove clipes, um na aula 1; o Dedé, que fala na aula 1, fala no segundo clipe (a01-p02).
+
 ## O que falta
 
 - Desenhar o acervo listado no [README](README.md) (cenários, figurinos, poses da dupla no estágio Visionário, objetos e diagramas) e gerar as vozes da Helena e do Zappy.

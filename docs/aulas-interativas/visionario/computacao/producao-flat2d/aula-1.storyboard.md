@@ -6,24 +6,33 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-1.md). V
 
 ## Clipe computacao-visionario-a01-p01 · Uma função, quatro metas
 
-Duração estimada: 68 s (pela fala) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `quarto-da-debinha`
+Duração estimada: 108 s (pela fala) · Elenco: Helena, Dedé Visionário, Debinha Visionário, Zappy · Cenário: `quarto-da-debinha`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Oi! Eu sou a Helena” | médio da professora | Helena na sala de projetos da escola, ao lado da bancada de três áreas; numa prateleira atrás dela, a maquete da horta da escola, com três canteiros e um sensor espetado em cada um. | Helena `apresentar`, olha para a câmera | sala de projetos | vínculo |
-| 2 | “Antes da horta, um caso de vestibular.” | conjunto | Corte para o quarto da Debinha: ela na escrivaninha, com o notebook aberto numa planilha de estudos e um calendário de simulados na parede; o Dedé numa cadeira ao lado. | Helena `apresentar`; Debinha `apresentar`; Dedé `repouso` | quarto | situar |
-| 3 | “uma função manda Matemática para a revisão” | detalhe | Na planilha, uma linha "Matemática" com a nota e a meta lado a lado; um contorno passa da nota para a meta e chega a um ícone de seta circular de revisão, ainda apagado. | Helena `apontar-d`, câmera parada na planilha | notebook | a função |
-| 4 | “Ela quer o mesmo alerta em Redação, Física e Química,” | detalhe | Abaixo de Matemática, entram as linhas Redação, Física e Química, cada uma com a sua meta ao lado; cada linha acende quando é dita. | Helena `contar-dedos`; Debinha `apresentar` | linha de Matemática | o novo uso |
-| 5 | “O Dedé sugeriu copiar a fórmula,” | comparação | A fórmula de Matemática se copia três vezes, uma em cada linha; depois, uma mudança de regra pisca em quatro lugares e um deles fica sem trocar, com textura riscada. | Dedé `apresentar`; Debinha `pensar` | metas | o custo da cópia |
-| 6 | “Reaproveitar bem é manter uma função só e passar a meta como entrada.” | comparação | As quatro cópias se juntam numa caixa só, "alerta de revisão"; da caixa sai uma entrada vazia, e cada matéria encaixa a sua meta nela. | Helena `apresentar` | linhas das matérias | nomear a ideia |
-| 7 | “A matéria volta para a revisão?” | detalhe | A linha de Química em destaque: nota 60 e meta 60 lado a lado, e o ícone de revisão apagado entre elas; câmera parada. **Pausa de 3 s.** | Helena `escuta`; Debinha `pensar`, boca em repouso | tudo | testar a fronteira |
-| 8 | “Não volta: abaixo de 60 não inclui o 60.” | detalhe | O ícone de revisão de Química continua apagado; um contorno marca o 60 como fronteira, sem cor de alerta. | Helena `apresentar` e `joinha-baixo`; Debinha `comemorar` | outras matérias | confirmar o aquecimento |
-| 9 | “Por que esse caso, igual à meta, é o primeiro teste a fazer?” | comparação | Lado a lado, duas leituras da regra, "abaixo de" e "até", cada uma com a linha de Química embaixo; nenhuma é marcada. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | justificar o teste de fronteira |
-| 10 | “Guarde essa ideia,” | médio da professora | Corte para a sala de projetos: Helena volta ao primeiro plano; na tela grande ao fundo, o painel da horta com três canteiros e os números escondidos. | Helena `apresentar` | tela | passar a vez |
+| 1 | “Oi! Eu sou a Helena,” | médio da professora | Helena na sala de projetos da escola, ao lado da bancada de três áreas. | Helena `apresentar`, olha para a câmera | sala de projetos | vínculo |
+| 2 | “Sabe o aplicativo do banco que avisa quando o gasto passa do limite,” | próximo | Ao lado de Helena, um celular desenhado com um aviso de limite de gasto e, junto dele, um feed de vídeos com o próximo já escolhido; as duas telas acendem uma de cada vez, sem números. | Helena `apresentar` | sala de projetos | ligar o curso ao que o estudante conhece |
+| 3 | “Comigo está o Zappy.” | conjunto | O Zappy entra voando, aceso, e pousa na ponta da bancada, longe dos celulares. | Helena `apresentar`; Zappy `saudacao` | celulares | apresentar o companheiro |
+| 4 | “Eu entro como o colega que pergunta o que ninguém quis perguntar.” | próximo | O Zappy fala, de asas abertas; Helena olha para ele e sorri, e o resto da cena fica parado. | Zappy `falando` | bancada | convite |
+| 5 | “programar regras e testá-las,” | comparação | Três quadros do curso entram um por um, cada um na sua frase: uma caixa de função com uma entrada e uma saída, um gráfico de linha sem eixos nem números e um cadeado ao lado de um post; nenhum mostra número nem resposta. | Helena `contar-dedos` | quadros que já entraram | mostrar o que o estudante vai fazer |
+| 6 | “Primeiro você assiste a uma situação,” | médio da professora | Helena se aproxima da câmera; os três quadros ficam atrás dela. | Helena `apresentar` | quadros | explicar como é a aula |
+| 7 | “Vamos começar?” | médio da professora | Os quadros saem, e o Zappy acena e voa para fora do quadro. | Helena `comemorar`; Zappy `saudacao` | sala de projetos | abrir a primeira situação |
+| 8 | “Eu acompanho a turma que cria o Pulso Verde,” | médio da professora | Numa prateleira atrás de Helena, a maquete da horta da escola, com três canteiros e um sensor espetado em cada um. | Helena `apresentar` | sala de projetos | situar o projeto |
+| 9 | “Antes da horta, um caso de vestibular.” | conjunto | Corte para o quarto da Debinha: ela na escrivaninha, com o notebook aberto numa planilha de estudos e um calendário de simulados na parede; o Dedé numa cadeira ao lado. | Helena `apresentar`; Debinha `apresentar`; Dedé `repouso` | quarto | situar |
+| 10 | “uma função manda Matemática para a revisão” | detalhe | Na planilha, uma linha "Matemática" com a nota e a meta lado a lado; um contorno passa da nota para a meta e chega a um ícone de seta circular de revisão, ainda apagado. | Helena `apontar-d`, câmera parada na planilha | notebook | a função |
+| 11 | “Ela quer o mesmo alerta em Redação, Física e Química,” | detalhe | Abaixo de Matemática, entram as linhas Redação, Física e Química, cada uma com a sua meta ao lado; cada linha acende quando é dita. | Helena `contar-dedos`; Debinha `apresentar` | linha de Matemática | o novo uso |
+| 12 | “O Dedé sugeriu copiar a fórmula,” | comparação | A fórmula de Matemática se copia três vezes, uma em cada linha; depois, uma mudança de regra pisca em quatro lugares e um deles fica sem trocar, com textura riscada. | Dedé `apresentar`; Debinha `pensar` | metas | o custo da cópia |
+| 13 | “Reaproveitar bem é manter uma função só e passar a meta como entrada.” | comparação | As quatro cópias se juntam numa caixa só, "alerta de revisão"; da caixa sai uma entrada vazia, e cada matéria encaixa a sua meta nela. | Helena `apresentar` | linhas das matérias | nomear a ideia |
+| 14 | “A matéria volta para a revisão?” | detalhe | A linha de Química em destaque: nota 60 e meta 60 lado a lado, e o ícone de revisão apagado entre elas; câmera parada. **Pausa de 3 s.** | Helena `escuta`; Debinha `pensar`, boca em repouso | tudo | testar a fronteira |
+| 15 | “Não volta: abaixo de 60 não inclui o 60.” | detalhe | O ícone de revisão de Química continua apagado; um contorno marca o 60 como fronteira, sem cor de alerta. | Helena `apresentar` e `joinha-baixo`; Debinha `comemorar` | outras matérias | confirmar o aquecimento |
+| 16 | “Por que esse caso, igual à meta, é o primeiro teste a fazer?” | comparação | Lado a lado, duas leituras da regra, "abaixo de" e "até", cada uma com a linha de Química embaixo; nenhuma é marcada. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | justificar o teste de fronteira |
+| 17 | “Guarde essa ideia,” | médio da professora | Corte para a sala de projetos: Helena volta ao primeiro plano; na tela grande ao fundo, o painel da horta com três canteiros e os números escondidos. | Helena `apresentar` | tela | passar a vez |
+
+**Voz do Zappy:** “Eu entro como o colega que pergunta o que ninguém quis perguntar.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Termina em:** as duas leituras da regra lado a lado e, ao fundo, o painel da horta com os números escondidos; Helena em escuta.
 
-**Acervo usado:** `helena`, `dede-visionario`, `debinha-visionario`; cenário `quarto-da-debinha`; objetos `maquete-da-horta`, `planilha-de-estudos`, `funcao-de-alerta`, `quatro-materias`, `copias-da-formula`, `meta-como-entrada`, `nota-igual-a-meta`, `painel-da-horta`.
+**Acervo usado:** `helena`, `dede-visionario`, `debinha-visionario`, `zappy`; cenário `quarto-da-debinha`; objetos `aplicativos-do-dia-a-dia`, `quadros-do-curso`, `maquete-da-horta`, `planilha-de-estudos`, `funcao-de-alerta`, `quatro-materias`, `copias-da-formula`, `meta-como-entrada`, `nota-igual-a-meta`, `painel-da-horta`.
 
 ## Clipe computacao-visionario-a01-p02 · Do objetivo às etapas
 

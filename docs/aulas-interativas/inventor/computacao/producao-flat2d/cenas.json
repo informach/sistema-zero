@@ -495,7 +495,8 @@
           "ancora": "Tomara que o aplicativo esteja de bom humor hoje.",
           "alvo": "dede-inventor",
           "pose": "falando",
-          "expressao": "satisfeita"
+          "expressao": "satisfeita",
+          "tom": "[thoughtful]"
         },
         {
           "ancora": "Responda com o polegar.",
@@ -699,7 +700,8 @@
           "ancora": "Eu mandei certinho, conferi antes de enviar!",
           "alvo": "debinha-inventor",
           "pose": "falando",
-          "expressao": "duvida"
+          "expressao": "duvida",
+          "tom": "[confident, clear, unhurried voice]"
         },
         {
           "ancora": "é um algoritmo.",
@@ -1125,7 +1127,8 @@
           "ancora": "Aposto que dá 27: é só somar 15 com 12.",
           "alvo": "dede-inventor",
           "pose": "falando",
-          "expressao": "satisfeita"
+          "expressao": "satisfeita",
+          "tom": "[confident, clear, unhurried voice]"
         },
         {
           "ancora": "Aposto que dá 27: é só somar 15 com 12.",
@@ -1661,7 +1664,8 @@
           "ancora": "Minha regra é simples: o saldo é 20 menos 4.",
           "alvo": "dede-inventor",
           "pose": "falando",
-          "expressao": "satisfeita"
+          "expressao": "satisfeita",
+          "tom": "[confident, clear, unhurried voice]"
         },
         {
           "ancora": "Com três, continuava dizendo 16,",
@@ -4156,7 +4160,8 @@
           "ancora": "Eu quero uma música calma, porque o vídeo explica um passo a passo.",
           "alvo": "debinha-inventor",
           "pose": "falando",
-          "expressao": "satisfeita"
+          "expressao": "satisfeita",
+          "tom": "[confident, clear, unhurried voice]"
         },
         {
           "ancora": "O Dedé quer uma música rápida,",
@@ -5193,7 +5198,8 @@
           "ancora": "Vou pôr no cartaz: a horta junta 5 litros por dia de chuva.",
           "alvo": "debinha-inventor",
           "pose": "falando",
-          "expressao": "satisfeita"
+          "expressao": "satisfeita",
+          "tom": "[confident, clear, unhurried voice]"
         },
         {
           "ancora": "essa frase parece uma medição de verdade,",
@@ -5924,7 +5930,8 @@
           "ancora": "Antes de publicar, vou ler tudo como se fosse de fora.",
           "alvo": "debinha-inventor",
           "pose": "falando",
-          "expressao": "atencao"
+          "expressao": "atencao",
+          "tom": "[confident, clear, unhurried voice]"
         },
         {
           "ancora": "uma foto de um colega rindo no intervalo,",

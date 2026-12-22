@@ -6,10 +6,12 @@
       "clipe": "computacao-visionario-a01-p01",
       "aula": 1,
       "titulo": "Uma função, quatro metas",
-      "duracaoEstimadaS": 68,
-      "elenco": ["helena", "dede-visionario", "debinha-visionario"],
+      "duracaoEstimadaS": 108,
+      "elenco": ["helena", "dede-visionario", "debinha-visionario", "zappy"],
       "cenario": "quarto-da-debinha",
       "objetos": [
+        "aplicativos-do-dia-a-dia",
+        "quadros-do-curso",
         "maquete-da-horta",
         "planilha-de-estudos",
         "funcao-de-alerta",
@@ -21,7 +23,37 @@
       ],
       "planos": [
         {
-          "ancora": "Oi! Eu sou a Helena",
+          "ancora": "Oi! Eu sou a Helena,",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Sabe o aplicativo do banco que avisa quando o gasto passa do limite,",
+          "plano": "proximo",
+          "alvo": "aplicativos-do-dia-a-dia"
+        },
+        {
+          "ancora": "Comigo está o Zappy.",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Eu entro como o colega que pergunta o que ninguém quis perguntar.",
+          "plano": "proximo",
+          "alvo": "zappy"
+        },
+        {
+          "ancora": "programar regras e testá-las,",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Primeiro você assiste a uma situação,",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Vamos começar?",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Eu acompanho a turma que cria o Pulso Verde,",
           "plano": "medio-da-professora"
         },
         {
@@ -67,16 +99,100 @@
       ],
       "eventos": [
         {
-          "ancora": "Oi! Eu sou a Helena",
-          "alvo": "maquete-da-horta",
+          "ancora": "Oi! Eu sou a Helena,",
+          "alvo": "helena",
           "mecanismo": "aparecer",
-          "detalhe": "Helena na sala de projetos da escola, ao lado da bancada de três áreas; numa prateleira atrás dela, a maquete da horta da escola, com três canteiros e um sensor espetado em cada um"
+          "detalhe": "Helena na sala de projetos da escola, ao lado da bancada de três áreas"
         },
         {
-          "ancora": "Oi! Eu sou a Helena",
+          "ancora": "Oi! Eu sou a Helena,",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Sabe o aplicativo do banco que avisa quando o gasto passa do limite,",
+          "alvo": "aplicativos-do-dia-a-dia",
+          "mecanismo": "aparecer",
+          "detalhe": "Ao lado de Helena, um celular desenhado com um aviso de limite de gasto e, junto dele, um feed de vídeos com o próximo já escolhido; as duas telas acendem uma de cada vez, sem números"
+        },
+        {
+          "ancora": "Sabe o aplicativo do banco que avisa quando o gasto passa do limite,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Comigo está o Zappy.",
+          "alvo": "zappy",
+          "mecanismo": "aparecer",
+          "detalhe": "O Zappy entra voando, aceso, e pousa na ponta da bancada, longe dos celulares"
+        },
+        {
+          "ancora": "Comigo está o Zappy.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Comigo está o Zappy.",
+          "alvo": "zappy",
+          "pose": "saudacao",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Eu entro como o colega que pergunta o que ninguém quis perguntar.",
+          "alvo": "zappy",
+          "pose": "falando",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "programar regras e testá-las,",
+          "alvo": "quadros-do-curso",
+          "mecanismo": "contar",
+          "detalhe": "Três quadros do curso entram um por um, cada um na sua frase: uma caixa de função com uma entrada e uma saída, um gráfico de linha sem eixos nem números e um cadeado ao lado de um post; nenhum mostra número nem resposta"
+        },
+        {
+          "ancora": "programar regras e testá-las,",
+          "alvo": "helena",
+          "pose": "contar-dedos",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Primeiro você assiste a uma situação,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Vamos começar?",
+          "alvo": "zappy",
+          "mecanismo": "trajeto",
+          "detalhe": "Os quadros saem, e o Zappy acena e voa para fora do quadro"
+        },
+        {
+          "ancora": "Vamos começar?",
+          "alvo": "helena",
+          "pose": "comemorar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Vamos começar?",
+          "alvo": "zappy",
+          "pose": "saudacao",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Eu acompanho a turma que cria o Pulso Verde,",
+          "alvo": "maquete-da-horta",
+          "mecanismo": "aparecer",
+          "detalhe": "Numa prateleira atrás de Helena, a maquete da horta da escola, com três canteiros e um sensor espetado em cada um"
+        },
+        {
+          "ancora": "Eu acompanho a turma que cria o Pulso Verde,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
         },
         {
           "ancora": "Antes da horta, um caso de vestibular.",
@@ -845,7 +961,8 @@
           "ancora": "Duzentos toques e eu ainda nem cheguei em 2009!",
           "alvo": "dede-visionario",
           "pose": "falando",
-          "expressao": "duvida"
+          "expressao": "duvida",
+          "tom": "[thoughtful]"
         },
         {
           "ancora": "Duzentos toques e eu ainda nem cheguei em 2009!",
@@ -1025,7 +1142,8 @@
           "ancora": "Mas o meu também está certo, são 3 séries.",
           "alvo": "dede-visionario",
           "pose": "falando",
-          "expressao": "satisfeita"
+          "expressao": "satisfeita",
+          "tom": "[confident, clear, unhurried voice]"
         },
         {
           "ancora": "Era uma etiqueta, um dado, e não um programa.",
@@ -1424,7 +1542,8 @@
           "ancora": "Dá para saber antes, sem esperar a semana passar.",
           "alvo": "debinha-visionario",
           "pose": "falando",
-          "expressao": "curiosa"
+          "expressao": "curiosa",
+          "tom": "[confident, clear, unhurried voice]"
         },
         {
           "ancora": "Ela montou um modelo:",
@@ -1902,7 +2021,8 @@
           "ancora": "Pode rodar, esse vai direto na chegada.",
           "alvo": "dede-visionario",
           "pose": "falando",
-          "expressao": "satisfeita"
+          "expressao": "satisfeita",
+          "tom": "[confident, clear, unhurried voice]"
         },
         {
           "ancora": "No terceiro comando, o robô bateu numa caixa.",
@@ -2758,7 +2878,8 @@
           "ancora": "Pedi tudo, vai que um dia precisa.",
           "alvo": "dede-visionario",
           "pose": "falando",
-          "expressao": "satisfeita"
+          "expressao": "satisfeita",
+          "tom": "[confident, clear, unhurried voice]"
         },
         {
           "ancora": "Ele pede nome completo, turma, celular, perfil na rede social",
@@ -3211,7 +3332,8 @@
           "ancora": "Minha turma não foi tão mal assim!",
           "alvo": "debinha-visionario",
           "pose": "falando",
-          "expressao": "duvida"
+          "expressao": "duvida",
+          "tom": "[thoughtful]"
         },
         {
           "ancora": "Contando o zero, quanto dá a média?",
@@ -3909,7 +4031,8 @@
           "ancora": "Vou testar de novo com os comentários do treino.",
           "alvo": "dede-visionario",
           "pose": "falando",
-          "expressao": "satisfeita"
+          "expressao": "satisfeita",
+          "tom": "[confident, clear, unhurried voice]"
         },
         {
           "ancora": "Por que usar comentários que o modelo já viu no treino daria uma nota boa demais?",
@@ -4309,7 +4432,8 @@
           "ancora": "Vou apagar e postar o número certo, ninguém precisa saber.",
           "alvo": "debinha-visionario",
           "pose": "falando",
-          "expressao": "duvida"
+          "expressao": "duvida",
+          "tom": "[confident, clear, unhurried voice]"
         },
         {
           "ancora": "Só que o número errado já tinha sido repassado,",
@@ -5558,7 +5682,8 @@
           "ancora": "Na descrição eu ponho gráfico colorido.",
           "alvo": "debinha-visionario",
           "pose": "falando",
-          "expressao": "satisfeita"
+          "expressao": "satisfeita",
+          "tom": "[confident, clear, unhurried voice]"
         },
         {
           "ancora": "Só que isso não diz nada a quem não vê.",
@@ -5712,7 +5837,8 @@
           "ancora": "Sem capa animada, ninguém vai se inscrever.",
           "alvo": "dede-visionario",
           "pose": "falando",
-          "expressao": "satisfeita"
+          "expressao": "satisfeita",
+          "tom": "[confident, clear, unhurried voice]"
         },
         {
           "ancora": "A capa animada leva 5 horas;",
@@ -6319,7 +6445,8 @@
           "ancora": "Um número grande no painel resolve: a bateria dá conta.",
           "alvo": "dede-visionario",
           "pose": "falando",
-          "expressao": "satisfeita"
+          "expressao": "satisfeita",
+          "tom": "[confident, clear, unhurried voice]"
         },
         {
           "ancora": "Um número grande no painel resolve: a bateria dá conta.",

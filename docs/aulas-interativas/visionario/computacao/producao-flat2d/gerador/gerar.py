@@ -13,7 +13,7 @@ from pathlib import Path
 
 sys.stdout.reconfigure(encoding='utf-8')
 sys.path.insert(0, str(Path(__file__).parent))
-from dados import CLIPES, FACA  # noqa: E402
+from dados import CLIPES, FACA, TOM  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[6]
 CURSO = REPO / 'docs/aulas-interativas/visionario/computacao'
@@ -48,7 +48,8 @@ def historia(c):
     texto = c['limpa']
     for _, f in falas_do_elenco(eventos_do_clipe(c)):
         texto = texto.replace(f, f'“{f}”')
-    return texto
+    # A apresentação do curso (aula 1) não faz parte da situação da atividade.
+    return texto.split('Vamos começar? ', 1)[-1]
 
 
 def eventos_do_clipe(c):
@@ -60,6 +61,8 @@ def eventos_do_clipe(c):
             eventos.append({'ancora': r[0], 'alvo': 'helena', 'pose': gesto, 'expressao': r[5][0][2]})
         for ator, pose, expr in r[5]:
             ev = {'ancora': r[0], 'alvo': ator, 'pose': pose, 'expressao': expr}
+            if pose == 'falando' and r[0] in TOM:
+                ev['tom'] = TOM[r[0]]
             if r[8] and pose == 'escuta':
                 ev['pausaS'] = r[8]
             eventos.append(ev)
@@ -67,6 +70,8 @@ def eventos_do_clipe(c):
 
 
 problemas = []
+_falas = {r[0] for c in CLIPES for r in c['rows'] if any(p == 'falando' for _, p, _ in r[5])}
+problemas += [f'TOM sem fala correspondente: {k}' for k in TOM if k not in _falas]
 for c in CLIPES:
     f = limpa(c['fala'])
     c['id'] = cid(c)

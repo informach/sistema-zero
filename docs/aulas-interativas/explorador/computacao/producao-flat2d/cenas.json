@@ -3713,7 +3713,8 @@
           "ancora": "Mas a resposta veio com tanta certeza!",
           "alvo": "zappy",
           "pose": "falando",
-          "expressao": "duvida"
+          "expressao": "duvida",
+          "tom": "[thoughtful]"
         },
         {
           "ancora": "junta palavras que costumam aparecer juntas,",

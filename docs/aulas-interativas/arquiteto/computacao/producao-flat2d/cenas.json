@@ -438,7 +438,8 @@
           "ancora": "Deixa comigo, eu ponho as maçãs na mochila.",
           "alvo": "dede-arquiteto",
           "pose": "falando",
-          "expressao": "satisfeita"
+          "expressao": "satisfeita",
+          "tom": "[confident, clear, unhurried voice]"
         },
         {
           "ancora": "Deixa comigo, eu ponho as maçãs na mochila.",
@@ -946,7 +947,8 @@
           "ancora": "Menor que 50, e duvido que você acerte.",
           "alvo": "debinha-arquiteto",
           "pose": "falando",
-          "expressao": "satisfeita"
+          "expressao": "satisfeita",
+          "tom": "[confident, clear, unhurried voice]"
         },
         {
           "ancora": "Menor que 50, e duvido que você acerte.",
@@ -2387,7 +2389,8 @@
           "ancora": "Deixa que eu conto quatro, sou mais rápido.",
           "alvo": "dede-arquiteto",
           "pose": "falando",
-          "expressao": "satisfeita"
+          "expressao": "satisfeita",
+          "tom": "[confident, clear, unhurried voice]"
         },
         {
           "ancora": "Deixa que eu conto quatro, sou mais rápido.",
@@ -3010,7 +3013,8 @@
           "ancora": "Com o print, eu nunca perco o ônibus.",
           "alvo": "debinha-arquiteto",
           "pose": "falando",
-          "expressao": "satisfeita"
+          "expressao": "satisfeita",
+          "tom": "[confident, clear, unhurried voice]"
         },
         {
           "ancora": "e o print é de ontem.",
@@ -3244,7 +3248,8 @@
           "ancora": "Vou instalar agora, antes que acabe.",
           "alvo": "dede-arquiteto",
           "pose": "falando",
-          "expressao": "satisfeita"
+          "expressao": "satisfeita",
+          "tom": "[interested, animated voice]"
         },
         {
           "ancora": "Três coisas não batem:",
@@ -3639,7 +3644,8 @@
           "ancora": "Relaxa, ninguém abre pasta de geografia.",
           "alvo": "dede-arquiteto",
           "pose": "falando",
-          "expressao": "satisfeita"
+          "expressao": "satisfeita",
+          "tom": "[confident, clear, unhurried voice]"
         },
         {
           "ancora": "Relaxa, ninguém abre pasta de geografia.",
@@ -4833,7 +4839,8 @@
           "ancora": "Vou mandar no grupo da família, só por garantia.",
           "alvo": "dede-arquiteto",
           "pose": "falando",
-          "expressao": "atencao"
+          "expressao": "atencao",
+          "tom": "[confident, clear, unhurried voice]"
         },
         {
           "ancora": "A fonte que resolve é o canal oficial,",
@@ -5848,7 +5855,8 @@
           "ancora": "Meu primo chega em casa moído, e o aplicativo comemora.",
           "alvo": "dede-arquiteto",
           "pose": "falando",
-          "expressao": "duvida"
+          "expressao": "duvida",
+          "tom": "[thoughtful]"
         },
         {
           "ancora": "olha mais de uma medida, inclui quem faz o trabalho",
@@ -6264,7 +6272,8 @@
           "ancora": "Calma, Dedé: muda uma coisa só e testa de novo.",
           "alvo": "debinha-arquiteto",
           "pose": "falando",
-          "expressao": "atencao"
+          "expressao": "atencao",
+          "tom": "[confident, clear, unhurried voice]"
         },
         {
           "ancora": "a previsão, a tentativa que falhou e a mudança que resolveu,",

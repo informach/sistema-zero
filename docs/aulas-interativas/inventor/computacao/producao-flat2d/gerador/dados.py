@@ -620,3 +620,16 @@ CLIPES = [
         rever='Antes de publicar, confira a autorização de cada imagem de pessoa, dê crédito a todos que ajudaram, inclusive a base pronta e as ferramentas, e escolha quem vai ver, como na página do Pega-Pipoca.',
     ),
 ]
+
+# Tom de cada fala do Zappy, do Dedé e da Debinha no lote de voz, quando não é o que a frase sugere
+# (zappy_no_video.tom: pergunta é [curious], "Ih," e "Ah, não" são [thoughtful], o resto é [pleased, lively voice]).
+# Vai para o evento da fala no cenas.json ("tom"): objeção, aposta, plano ou desânimo.
+TOM = {
+    'Tomara que o aplicativo esteja de bom humor hoje.': '[thoughtful]',
+    'Eu mandei certinho, conferi antes de enviar!': '[confident, clear, unhurried voice]',
+    'Aposto que dá 27: é só somar 15 com 12.': '[confident, clear, unhurried voice]',
+    'Minha regra é simples: o saldo é 20 menos 4.': '[confident, clear, unhurried voice]',
+    'Eu quero uma música calma, porque o vídeo explica um passo a passo.': '[confident, clear, unhurried voice]',
+    'Vou pôr no cartaz: a horta junta 5 litros por dia de chuva.': '[confident, clear, unhurried voice]',
+    'Antes de publicar, vou ler tudo como se fosse de fora.': '[confident, clear, unhurried voice]',
+}

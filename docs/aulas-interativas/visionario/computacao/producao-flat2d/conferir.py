@@ -24,7 +24,8 @@ Confere que:
 - o Zappy segue o contrato (zappy_no_video.py) e entra no máximo em um clipe por aula;
 - o Dedé e a Debinha seguem o contrato (conferir_criancas) e falam no máximo em um clipe por aula;
 - o storyboard traz a linha da voz de cada fala do Zappy, do Dedé e da Debinha;
-- a fala não usa o "nós" de sala de aula (nosso, nossa, precisamos, podemos, vamos).
+- a fala não usa o "nós" de sala de aula (nosso, nossa, precisamos, podemos, vamos); a única
+  exceção é o "Vamos começar?" da abertura do curso (a01-p01), que fica fora da história do manifesto.
 Só usa a biblioteca padrão.
 """
 
@@ -103,7 +104,9 @@ for c in clipes:
         falha(f"{c['id']}: o segundo vídeo precisa terminar no convite para os dois momentos")
     if '[short pause]' not in c['fala']:
         falha(f"{c['id']}: nenhum [short pause] de participação")
-    nos = re.findall(r'\b(nosso|nossa|nossos|nossas|precisamos|podemos|vamos)\b', fim, flags=re.I)
+    # A abertura do curso (a01-p01) termina no "Vamos começar?" do contrato; fora dela, nada de "nós".
+    sem_abertura = fim.replace('Vamos começar?', '', 1) if c['id'] == f'{PREFIXO}-a01-p01' else fim
+    nos = re.findall(r'\b(nosso|nossa|nossos|nossas|precisamos|podemos|vamos)\b', sem_abertura, flags=re.I)
     if nos:
         falha(f"{c['id']}: nós de sala de aula na fala: {', '.join(nos)}")
     for cit in re.findall(r'(?:^|\. )No "([^"]+)"', c['natela']):
@@ -135,7 +138,7 @@ def historia(cid: str, fala: str) -> str:
     texto = limpa(fala)
     for _, f in falas_do_clipe.get(cid, []):
         texto = texto.replace(f, f'“{f}”')
-    return texto
+    return texto.split('Vamos começar? ', 1)[-1]
 
 
 # Manifestos e Zappy da atividade.

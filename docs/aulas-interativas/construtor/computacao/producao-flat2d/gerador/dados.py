@@ -581,3 +581,11 @@ CLIPES = [
         rever='Antes de publicar, confira o número, a permissão da imagem e o crédito de quem fez, como na notícia da gincana.',
     ),
 ]
+
+
+# Tom da fala no lote de voz, quando a frase não é alegre nem pergunta
+# (zappy_no_video.tom: pergunta é [curious], "Ih," e "Ah, não" são [thoughtful], o resto é [pleased, lively voice]).
+# Vai para o evento da fala no cenas.json ("tom"): objeção, aposta, plano ou desânimo.
+TOM = {
+    'Tira essa, que eu já enjoei dela!': '[thoughtful]',
+}
