@@ -35,6 +35,11 @@ do Estúdio (o playground de produção, o mesmo da suíte do Estúdio) e o proj
   depois de três rodadas verdes.
 - Ref `qa/multiplayer-online-navegador-20261222`, commit `ab0d4211fa`, CI completo `51012230892`:
   job `multiplayer-online-browser` verde na primeira tentativa (`1 passed`, caso em 11,8 s).
+  O resto do CI reprovou por causa do ensaio: o adaptador do playground importava um VALOR do
+  índice do Estúdio e puxou o editor para a lista inicial (`js-session-python-payload`: 11 147 bytes
+  contra o teto de 5 120; e o teto da lista inicial). Corrigido com a recusa local no adaptador.
+- Ref `qa/multiplayer-online-navegador-20261222b`, commit `b5d5e79116`, CI completo `51020290386`:
+  todo verde, inclusive `multiplayer-online-browser`.
 
 ## O que falta para o Jogo 2D fechar de ponta a ponta
 
