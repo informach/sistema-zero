@@ -28,12 +28,12 @@ Duração estimada: 68 s (pela fala) · Elenco: Helena, Dedé Arquiteto · Cená
 
 ## Clipe computacao-arquiteto-a03-p02 · A volta das chamadas
 
-Duração estimada: 68 s (pela fala) · Elenco: Helena, Debinha Arquiteto · Cenário: `corredor-da-escola`
+Duração estimada: 67 s (pela fala) · Elenco: Helena, Debinha Arquiteto · Cenário: `corredor-da-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Na fila do show da escola,” | conjunto | Corredor da escola com uma fila que dobra a esquina; a Debinha no meio dela, olhando para a frente, e colegas em silhueta. | Helena `apresentar`; Debinha `pensar` | corredor | situar |
-| 2 | “qual é a sua posição?” | detalhe | Um balão com um ponto de interrogação sai da Debinha para a pessoa da frente, que passa outro balão adiante, de cabeça em cabeça. | Debinha `apontar-d` | fila | a chamada menor |
+| 2 | “Ei, você sabe a sua posição na fila?” | detalhe | A Debinha fala com a pessoa da frente; um balão com um ponto de interrogação sai dela, e a pessoa da frente passa outro balão adiante, de cabeça em cabeça. | Debinha `falando` | fila | a chamada menor |
 | 3 | “um, não tem ninguém na minha frente.” | detalhe | Na frente da fila, um colega em silhueta ao lado da porta do auditório levanta um cartão com o número 1. | Helena `apresentar` | fila | o caso de parada |
 | 4 | “cada pessoa pegou o número que recebeu, somou 1 e devolveu para trás.” | superior | Vista de cima da fila: os cartões voltam de pessoa em pessoa, com 1, 2 e 3 aparecendo um de cada vez; a casa da Debinha ainda fica vazia. | Helena `contar-dedos`, câmera parada na fila | fila | a volta |
 | 5 | “as perguntas só se empilham;” | detalhe | No canto, uma pilha de cartões de pergunta cresce na ida e começa a encolher na volta, um cartão por vez. | Helena `apresentar` | fila | ida e volta |
@@ -41,6 +41,8 @@ Duração estimada: 68 s (pela fala) · Elenco: Helena, Debinha Arquiteto · Cen
 | 7 | “Quatro, e ela somou 1.” | detalhe | O cartão em branco vira 4, e o da Debinha vira 5. | Helena `apresentar`; Debinha `comemorar` | fila | confirmar o aquecimento |
 | 8 | “E se cada pessoa só repassasse o número que recebeu,” | comparação | Lado a lado: a fila com mais 1 em cada pessoa e uma fila igual em que os cartões voltam sem conta nenhuma; a casa da Debinha fica vazia nas duas. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | justificar a volta |
 | 9 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, o palco da feira com fileiras de cadeiras vazias e a instalação de luz apagada. | Helena `apresentar` | palco | passar a vez |
+
+**Voz da Debinha:** “Ei, você sabe a sua posição na fila?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Termina em:** as duas filas lado a lado com a casa da Debinha vazia e o palco da feira ao fundo; Helena em escuta.
 

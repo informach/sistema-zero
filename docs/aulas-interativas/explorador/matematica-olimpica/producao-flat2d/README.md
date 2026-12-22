@@ -1,17 +1,18 @@
 # Matemática do Explorador em flat 2D: o acervo da produção
 
-Curso **Detetives dos números e das formas** (Explorador, 7 e 8 anos): 18 aulas, 49 clipes, cerca de 41 minutos de vídeo (2.434 s estimados pela fala, com as 102 pausas de participação; o tempo real vem do áudio gerado). O contrato de produção é o [Storyboard para produção no EdiSVG](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md); a direção visual é a da [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). O review pedagógico e o que mudou estão em [REVIEW.md](REVIEW.md).
+Curso **Detetives dos números e das formas** (Explorador, 7 e 8 anos): 18 aulas, 49 clipes, cerca de 41 minutos de vídeo (2.466 s estimados pela fala, com as 102 pausas de participação; o tempo real vem do áudio gerado). O contrato de produção é o [Storyboard para produção no EdiSVG](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md); a direção visual é a da [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). O review pedagógico e o que mudou estão em [REVIEW.md](REVIEW.md).
 
 | Arquivo | O que tem |
 | --- | --- |
 | `aula-01.storyboard.md` … `aula-18.storyboard.md` | Os clipes de cada aula, linha a linha, com a âncora literal da fala, plano, imagem, atuação, o que fica parado, a função e as pausas |
 | `cenas.json` | O contrato de cena dos 49 clipes, para montar no EdiSVG (planos, eventos, poses, figurinos, pausas e o último quadro) |
-| `storyboards.py` | Escreve os storyboards e o `cenas.json` a partir da fonte (`--check` confere) |
-| `conferir.py` | A conferência: clipes, âncoras, pausas, fala = `.elevenlabs.txt` = fonte, Na tela, Rever do jogo, vocabulário e aposentadorias |
+| `storyboards.py` | Escreve os storyboards, o `cenas.json` e as falas do Zappy, do Dedé e da Debinha em `../vozes/` a partir da fonte (`--check` confere) |
+| `conferir.py` | A conferência: clipes, âncoras, pausas, fala = `.elevenlabs.txt` = fonte, Na tela, Rever do jogo, vocabulário, aposentadorias e as vozes (`vozes_no_video.py`, com `zappy_no_video.py`) |
+| `../vozes/zappy-videos.elevenlabs.txt`, `../vozes/dede-videos.elevenlabs.txt`, `../vozes/debinha-videos.elevenlabs.txt` | As falas do Zappy, do Dedé e da Debinha nos vídeos, cada uma na voz de quem fala, uma por bloco, na ordem dos clipes |
 
 ## A fonte: fala e folha juntas
 
-A fala e a folha do storyboard nascem juntas, frase a frase, em [`explorador_video/`](../../../matematica-olimpica/producao/explorador_video/__init__.py) (`m1.py` aulas 1 a 4, `m2.py` 5 a 8, `m3.py` 9 a 12, `m4.py` 13 a 18). Cada segmento `F(...)` é um trecho da fala com a direção de voz e a linha da folha; a âncora é a primeira frase do trecho (ou a indicada), por isso nunca descola da fala. O gerador monta a fala, o Na tela, os roteiros (`../aulas/NN-*.roteiro.md`), o `.elevenlabs.txt` e os manifestos. Para mudar uma frase ou uma cena:
+A fala e a folha do storyboard nascem juntas, frase a frase, em [`explorador_video/`](../../../matematica-olimpica/producao/explorador_video/__init__.py) (`m1.py` aulas 1 a 4, `m2.py` 5 a 8, `m3.py` 9 a 12, `m4.py` 13 a 18). Cada segmento `F(...)` é um trecho da fala com a direção de voz e a linha da folha; a âncora é a primeira frase do trecho (ou a indicada), por isso nunca descola da fala. `Z(...)` é a fala do Zappy e `V(...)`, a do Dedé ou da Debinha, cada uma com a própria voz; a âncora é a frase inteira. O gerador monta a fala, o Na tela, os roteiros (`../aulas/NN-*.roteiro.md`), o `.elevenlabs.txt` e os manifestos. Para mudar uma frase ou uma cena:
 
 ```powershell
 # 1. editar o segmento em docs/aulas-interativas/matematica-olimpica/producao/explorador_video/mN.py
@@ -27,14 +28,47 @@ O `--faixa explorador` regera só o Explorador (curso-editorial, roteiros, falas
 
 ## Como cada clipe funciona
 
+- **Abertura do curso**: o primeiro clipe da aula 1 abre o curso antes da história: a Helena se apresenta e diz do que é o curso, o Zappy aparece e fala uma frase, a Helena conta três coisas que a criança vai fazer (cada uma em desenho quando é falada), diz como as aulas funcionam (“Primeiro a gente assiste, e depois é você quem brinca.”) e pergunta “Vamos começar?”; a abertura sai e a história das figurinhas começa.
 - **Clipe 1 (`video-N-ideia`)**: uma situação do dia a dia com o Dedé ou a Debinha (figurinhas, festa junina, sorveteria, feira, cofrinho, quintal), a pergunta, a pausa, a resposta mostrada naquela situação, a ideia numa frase e, na maioria, uma analogia desenhada de 2 a 3 s. Termina num pedido de gesto (mostrar nos dedos, passar o dedo no ar, fazer a balança com os braços). É a ideia do momento 1 do Faça você, num caso diferente do dele e com números pequenos.
 - **Clipe 2 (`video-N-ideia-1` nas aulas 1 a 13, `video-N-aplicar` nas 14 a 18)**: a ideia do momento 2, noutra situação, e no fim o caso do momento 1, no visual do jogo, parado na pergunta. O vídeo nunca mostra a resposta do Faça você.
 - **Clipe 3 (`video-N-conferir`, aulas 1 a 13, depois do Faça você)**: "Olho no engano". O Dedé ou a Debinha cometem o engano comum da aula, quem assiste tenta descobrir na pausa, a Helena explica com carinho e o clipe termina num pedido para explicar, mostrar ou medir. Fecha a aula com "Quando terminar, clique em Concluir aula.".
 - **Pausa de participação**: cada `[short pause]` da fala é uma pausa de 3 s na edição. A imagem fica parada, a Helena fica em `escuta` com a boca em repouso, e nada se revela antes do fim. Na geração do ElevenLabs a tag marca o lugar; o silêncio de 3 s é ajustado na montagem. Entre os clipes, `[long pause]`, com uns 3 s para o corte.
 - **Professora**: Helena em todos os clipes, com o figurino `helena-aula`. Entra no começo, sai do quadro nos planos `detalhe`, `superior` e `comparacao` (só a voz conduz) e volta no convite final.
-- **Crianças**: Dedé e Debinha criança atuam sem voz própria; quando a Helena conta o que um deles pensou, a criança reage com pose e expressão (e, no engano, um balão de pensamento com o número errado).
-- **Zappy**: não aparece nem fala no vídeo. Ele acompanha o Faça você na página.
+- **Crianças**: Dedé e Debinha criança atuam na cena e, em 16 clipes (no máximo um por aula; tabela abaixo), dizem uma frase curta com a própria voz, de até dez palavras: o que querem, sentem ou estão fazendo, ou uma opinião que a cena vai conferir (no engano, o Dedé diz a conta dele, e a cena mostra por que não vale), nunca a resposta. Nunca falam no clipe em que o Zappy fala, na abertura do curso nem na pausa, e a Helena não repete nem conta o que eles disseram. No resto do tempo, a criança reage com pose e expressão (e, no engano, um balão de pensamento com o número errado).
+- **Zappy**: entra só quando a cena precisa dele, em 8 dos 49 clipes (no máximo uma vez por aula; tabela abaixo): na abertura do curso e com a pergunta que a criança faria, uma surpresa ou o engano comum que a cena desfaz, sem tirar sarro de ninguém. Ele fala com a própria voz, uma frase de até catorze palavras, e a Helena responde pelo nome, sem repetir. Nunca dá a resposta, nunca diz se algo está certo, nunca fala nem se mexe na pausa e nunca fica perto do resultado nem no palco do jogo. Arte oficial, sem redesenho. Na página, ele acompanha o Faça você.
+- **Vozes na montagem**: a Helena grava o clipe inteiro, com as frases do Zappy, do Dedé e da Debinha, para dar o tempo; no Estúdio, `dialogos` troca só aquele trecho pela tomada de quem fala, e só a boca de quem fala se mexe. As vozes nunca se sobrepõem. Ouvir um teste da voz do Dedé e da Debinha antes de gravar o curso: se soar como adulto imitando criança, a frase volta para a narração da Helena.
 - **Texto na cena**: numerais grandes (56 px ou mais), etiquetas de medida (2 m, 150 cm, 1 kg, 800 g) e rótulos de tabela de até seis palavras. Nenhuma frase escrita é necessária para entender a cena: a fala diz tudo.
+
+## Onde o Zappy, o Dedé e a Debinha falam
+
+Cada frase é dita com a voz de quem fala. A Helena grava o clipe inteiro com a frase, para dar o tempo, e a montagem troca só aquele trecho pela tomada de quem fala (`../vozes/zappy-videos.elevenlabs.txt`, `../vozes/dede-videos.elevenlabs.txt` e `../vozes/debinha-videos.elevenlabs.txt`). Depois da fala do Zappy, a Helena responde pelo nome; a fala do Dedé ou da Debinha ela não repete nem conta.
+
+| Clipe | Quem | A fala | Função |
+| --- | --- | --- | --- |
+| `video-1-ideia` | Zappy | “Detetive de números também usa lupa?” | apresentar o parceiro de descoberta |
+| `video-1-conferir` | Dedé | “Quatro e três são sete: sete balas!” | mostrar o engano |
+| `video-2-ideia` | Zappy | “Um, três, cinco, sete: quatro pulos!” | tentar o engano comum |
+| `video-2-conferir` | Dedé | “O bloco tem duas contas: estrela e bola!” | mostrar o engano |
+| `video-3-ideia-1` | Zappy | “Daqui de cima, as três torres parecem iguais!” | observar de cima |
+| `video-3-conferir` | Dedé | “Eu contei e deu sete bloquinhos!” | mostrar o engano |
+| `video-5-ideia` | Zappy | “Termina no sete, então mede sete!” | tentar o engano comum |
+| `video-5-conferir` | Dedé | “A mesa ficou maior quando eu medi!” | mostrar o engano |
+| `video-6-ideia-1` | Zappy | “Ué, essa mão está do nosso lado esquerdo!” | surpreender-se com o engano comum |
+| `video-6-conferir` | Dedé | “Debinha, vira para a direita!” | mostrar o pedido |
+| `video-7-conferir` | Dedé | “Oba, dá para montar cinco roupas diferentes!” | mostrar o engano |
+| `video-8-conferir` | Dedé | “Cinco, mais três, mais oito: dezesseis frutas!” | mostrar o engano |
+| `video-9-conferir` | Dedé | “Pronto, o abacaxi vale três laranjas!” | mostrar o engano |
+| `video-10-conferir` | Dedé | “Um, dois, três, quatro, cinco: cinco passos!” | mostrar o engano |
+| `video-11-ideia` | Zappy | “E se a gente cortar o pedaço que sobra?” | propor um jeito bobo que a cena desfaz |
+| `video-11-conferir` | Debinha | “Tem o mesmo tanto, então cabe!” | mostrar o engano |
+| `video-12-conferir` | Dedé | “Essa tem cinco bloquinhos, porque é a figura cinco!” | mostrar o engano |
+| `video-13-conferir` | Dedé | “Duas meias já garantem um par!” | mostrar o engano |
+| `video-14-aplicar` | Debinha | “Oba, mais um código para eu descobrir!” | mostrar a vontade dela |
+| `video-15-ideia` | Zappy | “Então duas garagens bastam, né?” | tentar o engano comum |
+| `video-16-ideia` | Dedé | “O arroz, porque oitocentos é muito mais que um!” | dar a opinião que a cena confere |
+| `video-16-aplicar` | Zappy | “Como tira seiscentos gramas de um quilo só?” | fazer a pergunta de quem assiste |
+| `video-17-aplicar` | Debinha | “Oba, o meu aniversário está chegando!” | mostrar o que ela sente |
+| `video-18-aplicar` | Dedé | “Achei, esse é o meu cercadinho!” | mostrar a pressa |
 
 ## Elenco e figurino
 
@@ -64,15 +98,17 @@ O cabelo e os óculos nunca mudam com o figurino: o chapéu de palha e o boné f
 | Pose | Quem usa | Existe? | Como fazer |
 | --- | --- | --- | --- |
 | `repouso`, `apresentar`, `apontar-d`, `apontar-e` | Helena, Dedé, Debinha | sim | rig atual |
-| `escuta` | Helena (101 vezes, toda pausa) | **falta** | a mesma da Faísca: cabeça inclinada, mãos juntas na cintura, boca `rest` |
-| `pensar` | Dedé (30), Debinha (23) | **falta** | mão no queixo, olhar para cima |
-| `comemorar` | Dedé (20), Debinha (13) | **falta** | braços para cima com punhos fechados |
-| `sentado` | Dedé (15), Debinha (11) | **falta** | sentado à mesa e sentado no chão de pernas cruzadas |
-| `surpresa` | Dedé (6), Debinha (2) | parcial | boca `O`, ombros para cima, sobrancelhas altas |
+| `escuta` | Helena (104 vezes, toda pausa) | **falta** | a mesma da Faísca: cabeça inclinada, mãos juntas na cintura, boca `rest` |
+| `pensar` | Dedé (27), Debinha (23) | **falta** | mão no queixo, olhar para cima |
+| `comemorar` | Dedé (19), Debinha (13) | **falta** | braços para cima com punhos fechados |
+| `sentado` | Dedé (15), Debinha (13) | **falta** | sentado à mesa e sentado no chão de pernas cruzadas |
+| `surpresa` | Dedé (5), Debinha (2) | parcial | boca `O`, ombros para cima, sobrancelhas altas |
 | `contar-dedos` | Dedé (4) | **falta** | 1 a 5 dedos levantados, trocados no número falado |
-| `maos-ao-alto` | Debinha (2, a mão direita levantada na aula 6), Dedé (1) | parcial | testar o braço estendido sem fissura no ombro; na aula 6 só a mão direita dela sobe |
+| `maos-ao-alto` | Debinha (3, entre eles a mão direita levantada na aula 6), Dedé (1) | parcial | testar o braço estendido sem fissura no ombro; na aula 6 só a mão direita dela sobe |
 | `palma` | Helena e Debinha (aula 2, vídeo 3) | **falta** | duas mãos se encontrando na frente do peito |
 | `agachado` | Debinha (aula 11) | **falta** | ajoelhada diante da casa de bonecas |
+| `falando` | Dedé (13), Debinha (3) | sim | as dez bocas do rig articulam a frase; o corpo fica no gesto da frase, e só a boca de quem fala se mexe |
+| `saudacao` (1), `pensando` (6), `falando` (8) | Zappy | sim | arte oficial do Zappy, com os controles do projeto oficial |
 
 As poses que faltam são as mesmas que a Faísca pede: desenhadas uma vez, servem às duas faixas. Expressões usadas pela Helena: `curiosa`, `atencao`, `descoberta` e `satisfeita`.
 
@@ -175,4 +211,4 @@ Todos faltam no acervo. Objetos grandes, contorno firme, números grandes; a cor
 1. As poses e os conjuntos de expressão que faltam (os mesmos da Faísca), e a vista de costas do Dedé e da Debinha para a aula 6.
 2. `mesa-da-cozinha`, `quarto-da-debinha`, `sala-mesa` e `sala-tapete` (26 dos 49 clipes) e o `palco-do-jogo` com os 18 casos.
 3. Os figurinos `dede-casa` (bermuda), que está em 13 aulas, e `debinha-jardineira`, em 8; depois os de cena.
-4. Uma aula piloto inteira: a 4 (barras), com dois cenários e objetos simples, para testar a voz, as pausas de 3 s, o vídeo depois do Faça você e o tempo dos gestos antes das outras 17.
+4. Uma aula piloto inteira: a 4 (barras), com dois cenários e objetos simples, para testar a voz, as pausas de 3 s, o vídeo depois do Faça você, a troca das vozes do Zappy, do Dedé e da Debinha e o tempo dos gestos antes das outras 17.

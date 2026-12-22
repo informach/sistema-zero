@@ -46,17 +46,19 @@ Duração estimada: 92 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 
 ## Clipe video-3-conferir · Olho no raciocínio: desconto em cima de desconto
 
-Duração estimada: 70 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `loja-de-esportes` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
+Duração estimada: 68 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `loja-de-esportes` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Numa loja de esportes, um tênis de cem reais tinha dez por cento de desconto na etiqueta e mais dez por cento no caixa.” | conjunto | Loja de esportes; Debinha segura um tênis com a etiqueta 100 e dois selos de −10%; Dedé olha a vitrine. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso`; Debinha `repouso` | tênis | situar |
-| 2 | “A Debinha comemorou: dez mais dez, são vinte por cento de desconto, vinte reais a menos.” | conjunto | Um balão de pensamento sobre a Debinha com 10% + 10% = 20% e − R$ 20. | Debinha `comemorar`; Dedé `pensar` | tênis | mostrar o engano |
+| 2 | “Dez mais dez: vinte por cento de desconto, vinte reais a menos!” | conjunto | Debinha fala, comemorando com o tênis na mão; um balão de pensamento sobre ela com 10% + 10% = 20% e − R$ 20; nada mais se mexe. | Debinha `falando`; Dedé `pensar` | tênis | mostrar o engano |
 | 3 | “O tênis vai mesmo sair vinte reais mais barato?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `repouso`; Dedé `pensar` | tudo | localizar a falha |
 | 4 | “Não vai.” | detalhe | Uma barra de 100 perde uma coluna de 10 e vira 90; a barra de 90 se redivide em 10 colunas de 9 e perde uma. | só a voz da Helena | balão | explicar o engano |
 | 5 | “Então o tênis sai por oitenta e um.” | detalhe | O 81 aparece no fim da barra; as duas colunas tiradas, 10 e 9, ficam lado a lado, a de 9 um pouco mais curta. | só a voz da Helena | barra | mostrar o resultado |
 | 6 | “Porcentagens seguidas não se somam, porque cada uma tem a sua base.” | medio | O balão da Debinha some; ela faz cara de descoberta; Dedé confere a etiqueta. | Helena `apresentar` (satisfeita); Debinha `surpresa`; Dedé `repouso` | barra | nomear a ideia |
 | 7 | “Explique em voz alta, como se fosse para a Debinha, por que o segundo desconto foi de nove reais, e não de dez.” | medio | A cena parada na barra com as duas colunas tiradas. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+
+**Voz da Debinha:** “Dez mais dez: vinte por cento de desconto, vinte reais a menos!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Último quadro:** a barra de cem com as duas colunas tiradas, de dez e de nove, enquanto quem assiste explica em voz alta.
 

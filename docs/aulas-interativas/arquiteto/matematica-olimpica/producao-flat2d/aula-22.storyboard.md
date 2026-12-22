@@ -6,18 +6,20 @@ Fala completa e Na tela: [roteiro da aula](../aulas/22-invariantes.roteiro.md). 
 
 ## Clipe video-22-ideia · Moedas de duas em duas
 
-Duração estimada: 81 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `quarto-do-dede-arquiteto` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto`, Debinha Arquiteto `debinha-arquiteto`
+Duração estimada: 79 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `quarto-do-dede-arquiteto` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto`, Debinha Arquiteto `debinha-arquiteto`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “No jogo que o Dedé está fazendo no Estúdio, o personagem começa com nove moedas, e cada fase dá duas moedas ou tira duas.” | conjunto | Quarto do Dedé; no notebook, o jogo com o contador “9 moedas” e uma loja com um item de 20 moedas; Debinha jogando, Dedé ao lado. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `sentado`; Dedé `sentado` | notebook | situar |
-| 2 | “A hipótese da Debinha: é só jogar bastante, que uma hora chega.” | detalhe | No quadro de investigação, área Problema: “de 9, com +2 e −2, chegar a 20?”; área Hipótese: “jogar bastante”. | Debinha `pensar` | notebook | registrar a hipótese |
+| 2 | “É só jogar bastante, uma hora eu chego lá.” | medio | Debinha fala, com o controle na mão; no quadro de investigação, área Problema: “de 9, com +2 e −2, chegar a 20?”; área Hipótese: “jogar bastante”; nada mais se mexe. | Debinha `falando`; Dedé `sentado` | notebook | registrar a aposta |
 | 3 | “Ela jogou: nove, onze, treze, onze, nove, sete, nove.” | detalhe | Na área Teste, o histórico cresce número a número: 9, 11, 13, 11, 9, 7, 9. | só a voz da Helena | hipótese | testar |
 | 4 | “O que todos os números do histórico têm em comum?” | detalhe | Nada se mexe; o histórico parado. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar` | tudo | procurar o padrão |
 | 5 | “Todos são ímpares.” | detalhe | O histórico se pinta de amarelo; embaixo, n = 2q + 1; sob o 2q, “q pares de moedas”; sob o + 1, “a sobra”; ao lado, 9 moedas agrupadas em 4 pares e 1 sobrando. | só a voz da Helena | histórico | notação com significado |
 | 6 | “Pôr ou tirar dois mexe só em pares: a sobra nunca muda.” | detalhe | Um par entra no desenho e se junta aos outros pares; a moeda da sobra fica no lugar; embaixo, 2q + 1 + 2 = 2(q + 1) + 1; o 20 aparece em 10 pares, sem sobra. | só a voz da Helena | notação | nomear a ideia |
 | 7 | “O limite: o invariante depende da jogada.” | medio | Helena de frente; ao lado, uma jogada “+3” e a sobra mudando de lugar, com um ponto de interrogação. | Helena `apresentar` (atencao) | notação | o limite da ideia |
 | 8 | “Explique em voz alta, para a Debinha, por que jogar mais não resolve.” | conjunto | Volta ao histórico pintado e à notação, parados. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
+
+**Voz da Debinha:** “É só jogar bastante, uma hora eu chego lá.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Último quadro:** o histórico das moedas pintado de ímpar e a notação n = 2q + 1, parados, enquanto quem assiste explica por que jogar mais não resolve.
 

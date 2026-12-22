@@ -26,19 +26,22 @@ Duração estimada: 54 s (pela fala) · Elenco: Helena, Dedé criança · Cenár
 
 ## Clipe computacao-explorador-a08-p02 · Para os olhos e os ouvidos
 
-Duração estimada: 54 s (pela fala) · Elenco: Helena, Debinha criança · Cenário: `cozinha-do-clube`
+Duração estimada: 59 s (pela fala) · Elenco: Helena, Debinha criança, Zappy · Cenário: `cozinha-do-clube`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Olha o micro-ondas da cozinha do clube:” | conjunto | Cozinha com o micro-ondas na bancada; a Debinha segura um saquinho de pipoca. | Helena `apresentar` | cozinha | situar |
-| 2 | “a Debinha aperta o botão” | detalhe | O dedo aperta o botão; uma linha pontilhada entra no micro-ondas. | Debinha `apontar-d` | visor | entrada |
-| 3 | “essa saída é para os olhos.” | detalhe | A luz de dentro acende e o visor conta 3, 2, 1; um ícone de olho aparece ao lado. | Helena `apontar-d` | botão | saída para os olhos |
-| 4 | “essa saída é para os ouvidos.” | detalhe | Ondas de som saem do micro-ondas; um ícone de ouvido aparece ao lado do de olho. | Helena `apresentar` | visor | saída para os ouvidos |
-| 5 | “Tem saída que a gente vê,” | comparação | Duas colunas: o olho com uma lâmpada e uma tela; o ouvido com um apito e notas musicais. | Helena `apresentar` | colunas | nomear a ideia |
-| 6 | “Feche os olhos um instante:” | médio da professora | A imagem escurece suavemente até sobrar só a silhueta do micro-ondas; nenhum som toca. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | perceber pelo som |
-| 7 | “aponte uma saída para os olhos no micro-ondas.” | conjunto | O micro-ondas com a luz e o visor, sem destaque. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | achar a saída |
-| 8 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, a placa do clube apagada e uma campainha. | Helena `apresentar` | placa e campainha | passar a vez |
+| 1 | “Resposta de máquina é sempre uma luz acendendo, né?” | médio da professora | O Zappy entra voando ao lado da Helena e fala, com a luz da cauda acesa. | Zappy `falando`; Helena `repouso` | fundo | o engano comum |
+| 2 | “Olha o micro-ondas da cozinha do clube:” | conjunto | Cozinha com o micro-ondas na bancada; a Debinha segura um saquinho de pipoca. | Helena `apresentar` | cozinha | situar |
+| 3 | “a Debinha aperta o botão” | detalhe | O dedo aperta o botão; uma linha pontilhada entra no micro-ondas. | Debinha `apontar-d` | visor | entrada |
+| 4 | “essa saída é para os olhos.” | detalhe | A luz de dentro acende e o visor conta 3, 2, 1; um ícone de olho aparece ao lado. | Helena `apontar-d` | botão | saída para os olhos |
+| 5 | “essa saída é para os ouvidos.” | detalhe | Ondas de som saem do micro-ondas; um ícone de ouvido aparece ao lado do de olho. | Helena `apresentar` | visor | saída para os ouvidos |
+| 6 | “Tem saída que a gente vê,” | comparação | Duas colunas: o olho com uma lâmpada e uma tela; o ouvido com um apito e notas musicais. | Helena `apresentar` | colunas | nomear a ideia |
+| 7 | “Feche os olhos um instante:” | médio da professora | A imagem escurece suavemente até sobrar só a silhueta do micro-ondas; nenhum som toca. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | perceber pelo som |
+| 8 | “aponte uma saída para os olhos no micro-ondas.” | conjunto | O micro-ondas com a luz e o visor, sem destaque. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | achar a saída |
+| 9 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, a placa do clube apagada e uma campainha. | Helena `apresentar` | placa e campainha | passar a vez |
+
+**Voz do Zappy:** “Resposta de máquina é sempre uma luz acendendo, né?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Termina em:** placa do clube apagada e campainha quieta ao fundo; Helena em escuta.
 
-**Acervo usado:** `helena`, `debinha-crianca`; cenário `cozinha-do-clube`; objetos `micro-ondas`, `saquinho-de-pipoca`, `visor-do-micro-ondas`, `icone-olho`, `icone-ouvido`, `ondas-de-som`, `placa-do-clube`, `campainha`.
+**Acervo usado:** `helena`, `debinha-crianca`, `zappy`; cenário `cozinha-do-clube`; objetos `micro-ondas`, `saquinho-de-pipoca`, `visor-do-micro-ondas`, `icone-olho`, `icone-ouvido`, `ondas-de-som`, `placa-do-clube`, `campainha`.

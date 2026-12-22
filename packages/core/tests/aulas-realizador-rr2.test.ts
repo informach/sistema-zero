@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import { AULAS_ARQUITETO_BASE } from '../src/activity-games/aulas-arquiteto'
 import { AULAS_INVENTOR } from '../src/activity-games/aulas-inventor'
 import { AULAS_REALIZADOR } from '../src/activity-games/aulas-realizador'
-import { AULAS_VISIONARIO } from '../src/activity-games/aulas-visionario'
+import { AULAS_VISIONARIO_BASE } from '../src/activity-games/aulas-visionario'
 import { faiscaGameDecides, faiscaGameHasCheckButton } from '../src/activity-games/decides'
 import { evaluateFaiscaGame } from '../src/activity-games/evaluate'
 import { comoAntesDoInventor } from '../src/activity-games/explorador/antes-do-inventor'
@@ -93,13 +93,13 @@ const AULAS: Readonly<
   23: { catalogo: AULAS_ARQUITETO_BASE, base: 8, mecanica: 'aula_inv_paridade' },
   25: { catalogo: AULAS_ARQUITETO_BASE, base: 9, mecanica: 'aula_inv_barras' },
   27: { catalogo: AULAS_ARQUITETO_BASE, base: 14, mecanica: 'aula_inv_malha' },
-  28: { catalogo: AULAS_VISIONARIO, base: 14, mecanica: 'aula_con_diagonais' },
-  29: { catalogo: AULAS_VISIONARIO, base: 18, mecanica: 'aula_inv_piramide' },
+  28: { catalogo: AULAS_VISIONARIO_BASE, base: 14, mecanica: 'aula_con_diagonais' },
+  29: { catalogo: AULAS_VISIONARIO_BASE, base: 18, mecanica: 'aula_inv_piramide' },
   31: { catalogo: AULAS_ARQUITETO_BASE, base: 20, mecanica: 'aula_inv_urna' },
-  32: { catalogo: AULAS_VISIONARIO, base: 22, mecanica: 'aula_inv_invariante' },
-  33: { catalogo: AULAS_VISIONARIO, base: 6, mecanica: 'aula_arq_candidatos' },
+  32: { catalogo: AULAS_VISIONARIO_BASE, base: 22, mecanica: 'aula_inv_invariante' },
+  33: { catalogo: AULAS_VISIONARIO_BASE, base: 6, mecanica: 'aula_arq_candidatos' },
   34: { catalogo: AULAS_ARQUITETO_BASE, base: 11, mecanica: 'aula_con_porcento' },
-  35: { catalogo: AULAS_VISIONARIO, base: 7, mecanica: 'aula_arq_regras' },
+  35: { catalogo: AULAS_VISIONARIO_BASE, base: 7, mecanica: 'aula_arq_regras' },
 }
 /** O tema de cada aula, como no protótipo (`tema(n)`: um por módulo de 4 aulas). */
 const TEMA: Readonly<Record<number, string>> = {

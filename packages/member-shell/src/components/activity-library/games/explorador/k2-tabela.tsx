@@ -117,6 +117,9 @@ const G = { x0: 32, top: 80, cw: 110, sw: 104, hh: 64, gap: 8 } as const
  * (R18), casas de 100 × 84; as outras, como sempre (100 de altura com 2 símbolos; 80 com mais).
  */
 function geometria(simbolos: number, molduras: number) {
+  // 5 símbolos e 5 molduras (o Visionário 12): casas de 88 de largura, para a última coluna (e o
+  // número que acende ao lado dela) não chegar ao registro da direita, em 676.
+  if (simbolos > 4 && molduras > 4) return { ...G, top: 78, hh: 56, ch: 68, cw: 88 }
   if (simbolos > 4) return { ...G, top: 78, hh: 56, ch: 68 }
   if (molduras > 5) return { ...G, cw: 100, ch: 84 }
   return { ...G, ch: simbolos <= 2 ? 100 : 80 }

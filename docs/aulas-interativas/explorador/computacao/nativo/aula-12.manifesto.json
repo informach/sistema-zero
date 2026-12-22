@@ -38,7 +38,7 @@
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "mural",
-                  "historia": "Lembra da festa do Dedé? A Debinha tirou uma foto dele com a cara toda suja de bolo, e achou tão engraçada que quis mandar para o grupo da turma. Só que a foto mostra o Dedé. Então ela é um pouco dele também, e ele tem o direito de decidir. Por isso a Debinha perguntou antes: posso mandar? E o Dedé balançou a cabeça: não. E tudo bem dizer não. A Debinha respeitou, e a foto ficou guardada só com ela. Se fosse uma foto sua, você ia querer que perguntassem antes? Faça joinha para cima ou para baixo. E se a Debinha ainda quiser mostrar como foi a festa, o que ela pode fazer sem expor o Dedé? Guarde essa ideia, porque daqui a pouco é você quem vai decidir o que vai para o mural da feira.",
+                  "historia": "Lembra da festa do Dedé? A Debinha tirou uma foto dele com a cara toda suja de bolo, e achou tão engraçada que quis mandar para o grupo da turma. Só que a foto mostra o Dedé. Então ela é um pouco dele também, e ele tem o direito de decidir. Por isso, antes, ela foi falar com ele. “Dedé, posso mandar essa foto para o grupo?” E o Dedé balançou a cabeça: não. E tudo bem dizer não. A Debinha respeitou, e a foto ficou guardada só com ela. Se fosse uma foto sua, você ia querer que perguntassem antes? Faça joinha para cima ou para baixo. E se a Debinha ainda quiser mostrar como foi a festa, o que ela pode fazer sem expor o Dedé? Guarde essa ideia, porque daqui a pouco é você quem vai decidir o que vai para o mural da feira.",
                   "titulo": "A foto do Dedé",
                   "depois": "Ela disse que não quer. O que vai para o mural?"
                 },

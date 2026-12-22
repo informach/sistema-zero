@@ -5,7 +5,7 @@
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Texto na cena só em números, letras de loja, siglas e rótulos curtos (no mínimo 56 px, até seis palavras); a fala explica.
 
 ## Clipe olitef-inventor-fundamentos-a05-p01 · O valor inicial como referência
-Duração estimada: 74 s (pela fala, com 4 s de pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: bancada do clube com as barras de capital e de juros
+Duração estimada: 80 s (pela fala, com 4 s de pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor, Zappy · Cenário: bancada do clube com as barras de capital e de juros
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -15,13 +15,16 @@ Duração estimada: 74 s (pela fala, com 4 s de pausas) · Elenco: Helena, Dedé
 | 4 | “todo mês a conta volta ao capital do começo” | comparação | De cada mês da linha sai uma seta que volta à mesma barra azul de 300, sem tocar em nada que se juntou. | Helena volta, `apresentar` | barra azul | base fixa |
 | 5 | “um por cento de trezentos é a centésima parte, três reais” | detalhe | A barra de 300 em cem segmentos finos; um segmento acende com o número 3. | Helena `contar-dedos`; câmera parada | setas | método |
 | 6 | “Repare também nas unidades” | comparação | Os cartões ao mês e meses ganham o mesmo contorno, lado a lado. | Helena `apontar-d` | barra | mesma unidade |
-| 7 | “os juros passam de vinte reais?” | comparação | A linha dos três meses com os lugares das barrinhas douradas vazios e uma marca tracejada em 20. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+| 7 | “E se a taxa viesse ao ano, com o prazo em meses?” | comparação | O Zappy pousa ao lado dos cartões e vira o cartão ao mês, que mostra ao ano no verso; o cartão meses fica parado. | Zappy fala, curioso; Helena, de boca parada | barra | parceiro de teste |
+| 8 | “os juros passam de vinte reais?” | comparação | A linha dos três meses com os lugares das barrinhas douradas vazios e uma marca tracejada em 20. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+
+**Voz do Zappy:** “E se a taxa viesse ao ano, com o prazo em meses?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 1, somando 4 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
 **Último quadro:** A barra azul de 300, a linha dos três meses com os lugares dos juros vazios e a marca tracejada em 20.
 
-**Acervo usado:** elenco `helena`, `dede-inventor`, `debinha-inventor`; cenário `bancada-juros`; objetos `meme-bicicleta-alugada`, `barra-azul`, `barra-dourada`, `rotulos-capital-juros-montante`, `linha-meses`, `seta-base`, `barra-centesimos`, `cartao-unidade`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`, `dede-inventor`, `debinha-inventor`, `zappy`; cenário `bancada-juros`; objetos `meme-bicicleta-alugada`, `barra-azul`, `barra-dourada`, `rotulos-capital-juros-montante`, `linha-meses`, `seta-base`, `barra-centesimos`, `cartao-unidade`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-inventor-fundamentos-a05-p02 · Quando os juros entram na base
 Duração estimada: 94 s (pela fala, com 7 s de pausas) · Elenco: Helena · Cenário: quadro de dois caminhos, simples em cima e compostos embaixo

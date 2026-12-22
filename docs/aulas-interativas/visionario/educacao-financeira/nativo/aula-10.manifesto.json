@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Poupar é uma ação; poupança é um produto\n\nDistinguir o hábito de poupar da aplicação poupança e compreender sua regra de remuneração.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a10-p01"
+      "plannedVideo": "Título: Poupar é uma ação; poupança é um produto\n\nDistinguir o hábito de poupar da caderneta de poupança, conhecer a regra de rendimento ligada à Selic e reconhecer que o rendimento de cada depósito é creditado no seu aniversário.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a10-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Os títulos do Tesouro e seus objetivos\n\nRelacionar emissão pública, regra de rendimento e fluxo de pagamentos dos principais títulos.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a10-p02"
+      "plannedVideo": "Título: Os títulos do Tesouro e seus objetivos\n\nReconhecer o título público como empréstimo ao governo, o Tesouro Direto como acesso e o preço antes do vencimento como variável, e comparar planos de parcelas mensais pela duração, pelo valor e pela data de cada parcela.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a10-p02"
     },
     {
       "key": "faca-voce",
@@ -32,8 +32,8 @@
                 "kind": "faisca_game",
                 "prompt": "Separe os dois ciclos.",
                 "hints": [
-                  "Só o primeiro depósito completou um mês até a data da consulta.",
-                  "Some 0,5% de R$ 600 e 0,5% de R$ 400.",
+                  "Cada depósito tem o seu aniversário. Qual é a data de cada um?",
+                  "Quanto cada depósito rende no seu ciclo? Some os dois.",
                   "Compare as duas datas de aniversário com a data da consulta."
                 ],
                 "config": {
@@ -77,8 +77,8 @@
                   "fim": 1,
                   "previsao": 0,
                   "revisao": 500,
-                  "variacao": "Confira a conta. Some 0,5% de R$ 600 e 0,5% de R$ 400.",
-                  "ajuste": "Confira o quadro. Só o primeiro depósito completou um mês até a data da consulta.",
+                  "variacao": "Confira a conta. Quanto cada depósito rende no seu ciclo? Some os dois.",
+                  "ajuste": "Confira o quadro. Cada depósito tem o seu aniversário. Qual é a data de cada um?",
                   "tente": "Compare as duas datas de aniversário com a data da consulta.",
                   "explanation": "O primeiro ciclo gera R$ 3 e o segundo, R$ 2. Até 10 de junho só houve o primeiro crédito. A regra do exemplo depende da data de cada depósito e da taxa adotada."
                 }
@@ -94,7 +94,7 @@
                 "prompt": "Converta anos em meses e some os pagamentos.",
                 "hints": [
                   "Multiplique cada prazo por doze e depois pelo pagamento correspondente.",
-                  "Distribua R$ 36 mil por 240 meses.",
+                  "Qual soma o RendA+ precisa igualar? Em quantas parcelas?",
                   "Considere quando cada parcela fica disponível."
                 ],
                 "config": {
@@ -139,7 +139,7 @@
                   "fim": 0,
                   "previsao": 1,
                   "revisao": 15000,
-                  "variacao": "Confira a conta. Distribua R$ 36 mil por 240 meses.",
+                  "variacao": "Confira a conta. Qual soma o RendA+ precisa igualar? Em quantas parcelas?",
                   "ajuste": "Confira o quadro. Multiplique cada prazo por doze e depois pelo pagamento correspondente.",
                   "tente": "Considere quando cada parcela fica disponível.",
                   "explanation": "R$ 150 por 240 meses e R$ 600 por 60 meses somam R$ 36 mil cada. A distribuição no tempo é diferente. O Tesouro é o emissor e o preço de venda antecipada pode variar."
@@ -155,7 +155,7 @@
     {
       "key": "parte-1",
       "title": "Poupar é uma ação; poupança é um produto",
-      "objective": "Distinguir o hábito de poupar da aplicação poupança e compreender sua regra de remuneração.",
+      "objective": "Distinguir o hábito de poupar da caderneta de poupança, conhecer a regra de rendimento ligada à Selic e reconhecer que o rendimento de cada depósito é creditado no seu aniversário.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -169,7 +169,7 @@
     {
       "key": "parte-2",
       "title": "Os títulos do Tesouro e seus objetivos",
-      "objective": "Relacionar emissão pública, regra de rendimento e fluxo de pagamentos dos principais títulos.",
+      "objective": "Reconhecer o título público como empréstimo ao governo, o Tesouro Direto como acesso e o preço antes do vencimento como variável, e comparar planos de parcelas mensais pela duração, pelo valor e pela data de cada parcela.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

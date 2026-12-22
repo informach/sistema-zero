@@ -44,17 +44,19 @@ Duração estimada: 75 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-11-conferir · Olho no engano: o meio da lista bagunçada
 
-Duração estimada: 56 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `quintal-com-cesta` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
+Duração estimada: 52 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `quintal-com-cesta` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “No quintal, a Debinha jogou três rodadas de basquete e anotou os pontos no quadro: oito, catorze e três.” | conjunto | Quintal com a cesta baixa; Debinha com a bola; no quadro de giz, 8, 14 e 3, um embaixo do outro. Dedé ao lado. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `repouso`; Dedé `repouso` | quadro | situar |
-| 2 | “O Dedé olhou o quadro e disse: a mediana é catorze, porque o catorze está no meio da lista.” | conjunto | Dedé aponta o 14 do quadro; um balão de pensamento sobre ele mostra o 14 circulado. | Dedé `apontar-d` | quadro | mostrar o engano |
+| 2 | “A mediana é catorze, que está no meio da lista!” | conjunto | Dedé fala, apontando o 14 do quadro; um balão de pensamento sobre ele mostra o 14 circulado; nada mais se mexe. | Dedé `falando`; Debinha `repouso` | quadro | mostrar o engano |
 | 3 | “O Dedé acertou a mediana?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso`; Debinha `pensar` | tudo | prever |
 | 4 | “Não acertou.” | detalhe | Os três números viram barras na ordem do quadro, 8, 14 e 3; a barra de 14, a mais alta, ganha contorno. | só a voz da Helena | barras | explicar o engano |
 | 5 | “Em ordem fica assim: três, oito, catorze.” | detalhe | As barras deslizam até ficar em ordem: 3, 8 e 14; a do meio acende. | só a voz da Helena | pontas | pôr em ordem |
 | 6 | “Então, antes de procurar o meio, sempre arrume a fila.” | medio | O balão do Dedé some; ele faz cara de descoberta. | Helena `apresentar` (satisfeita); Dedé `surpresa`; Debinha `comemorar` | barras | nomear a ideia |
 | 7 | “Explique em voz alta, como se fosse para o Dedé, por que o catorze não é a mediana.” | medio | A cena parada nas barras em ordem. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+
+**Voz do Dedé:** “A mediana é catorze, que está no meio da lista!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** as três barras em ordem, 3, 8 e 14, com a do meio acesa, enquanto quem assiste explica em voz alta.
 

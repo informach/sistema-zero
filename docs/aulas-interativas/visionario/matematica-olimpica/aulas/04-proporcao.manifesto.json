@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-4-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 04-proporcao.roteiro.md, Parte 1."
+      "plannedVideo": "Título: A escala como razão\n\nFala integral e direção visual no roteiro 04-proporcao.roteiro.md, Parte 1."
     },
     {
       "key": "video-4-ideia-1",
-      "plannedVideo": "Título: Razões que comparam\n\nFala integral e direção visual no roteiro 04-proporcao.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-4-ideia-2",
-      "plannedVideo": "Título: Grandezas que caminham juntas\n\nFala integral e direção visual no roteiro 04-proporcao.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-4-ideia-3",
-      "plannedVideo": "Título: Escala, velocidade e densidade\n\nFala integral e direção visual no roteiro 04-proporcao.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-4-ideia-4",
-      "plannedVideo": "Título: Quando uma cresce e a outra diminui\n\nFala integral e direção visual no roteiro 04-proporcao.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-4-ideia-5",
-      "plannedVideo": "Título: Proporções encadeadas\n\nFala integral e direção visual no roteiro 04-proporcao.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Dois mapas, o mesmo segmento\n\nFala integral e direção visual no roteiro 04-proporcao.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,103 +26,109 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: 3 vezes 2000 cm é igual a 6000 cm, que é igual a 60 m.",
+              "rever": "No vídeo: a distância real é o comprimento no mapa vezes o número da escala.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Escala 1 : 2000. Leve a régua até o começo do segmento, ou toque nela.",
+                "prompt": "Escala 1 : 7500. Leve a régua até o começo do segmento, ou toque nela.",
                 "hints": [
                   "Ponha o 0 da régua no começo do segmento.",
-                  "Cada cm do mapa vale 2000 cm de verdade. E 100 cm = 1 m."
+                  "Cada cm do mapa vale 7500 cm de verdade. E 100 cm = 1 m."
                 ],
                 "config": {
                   "mechanic": "aula_con_escala",
                   "momento": 1,
-                  "escala": 2000,
-                  "cm": 3,
-                  "cartas": [2, 3, 4],
-                  "lacunas": [4, 4],
-                  "plano": ["Medir no mapa", "Cada cm vale 2000", "Passar a metros"],
+                  "escala": 7500,
+                  "cm": 4,
+                  "cartas": [3, 4, 5],
+                  "lacunas": [5, 5],
+                  "plano": ["Medir no mapa", "Cada cm vale 7500", "Passar a metros"],
                   "tema": "#a3271f",
                   "previsao": {
-                    "pergunta": "3 cm no mapa: na rua dá mais ou menos que 100 m?",
-                    "opcoes": ["Mais de 100 m", "Menos de 100 m"]
+                    "pergunta": "Na escala 1 : 7500, o segmento do mapa dá mais ou menos que meio quilômetro na rua?",
+                    "opcoes": ["Mais de meio km", "Menos de meio km"]
                   },
                   "fronteira": {
-                    "afirmacao": "Na escala 1 : 2000, tudo no real é 2000 vezes o do mapa.",
+                    "afirmacao": "Na escala 1 : 7500, toda medida do mapa vira 7500 vezes a de verdade.",
                     "casos": [
-                      "Segmento de 3 cm",
-                      "Contorno da praça: 10 cm",
-                      "Área de 1 cm² no mapa"
+                      "A cor da rua no mapa",
+                      "O ângulo de 90° de uma esquina",
+                      "O contorno de uma quadra: 10 cm"
                     ],
-                    "pergunta": "Quando o fator 2000 vale de verdade?",
+                    "pergunta": "Quando o fator 7500 vale de verdade?",
                     "condicoes": [
                       "Quando a figura é um quadrado.",
-                      "Quando se mede um comprimento.",
-                      "Quando a medida no mapa é pequena."
+                      "Quando a medida passa de 1 cm.",
+                      "Quando a medida é um comprimento."
                     ]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_con_escala",
                   "medida": {
-                    "certo": 3,
+                    "certo": 4,
                     "erros": [
                       {
-                        "valor": 2,
-                        "fala": "O segmento passa do 2. Olhe na régua onde ele termina."
+                        "valor": 3,
+                        "fala": "O segmento passa do 3. Olhe na régua onde ele termina."
                       },
                       {
-                        "valor": 4,
-                        "fala": "O segmento termina antes do 4. Olhe na régua."
+                        "valor": 5,
+                        "fala": "O segmento termina antes do 5. Olhe na régua."
                       }
                     ]
                   },
                   "registro": [
                     {
-                      "certo": 6000,
-                      "outro": "Olhe o contador: três cm de 2000 cm cada."
-                    },
-                    {
-                      "certo": 60,
+                      "certo": 30000,
                       "erros": [
                         {
-                          "valor": 6000,
+                          "valor": 3000,
+                          "fala": "Faltou um zero? Confira quanto vale cada um dos cm do segmento."
+                        }
+                      ],
+                      "outro": "Olhe o contador: quatro cm de 7500 cm cada."
+                    },
+                    {
+                      "certo": 300,
+                      "erros": [
+                        {
+                          "valor": 30000,
                           "fala": "Isso está em centímetros. A pergunta pede metros."
                         },
                         {
-                          "valor": 600,
+                          "valor": 3000,
                           "fala": "1 m tem 100 cm, não 10."
                         },
                         {
-                          "valor": 6,
+                          "valor": 30,
                           "fala": "1 m tem 100 cm, não 1000."
                         }
                       ],
-                      "outro": "Cada 100 cm é 1 m. Quantos 100 cabem em 6000?"
+                      "outro": "Cada 100 cm é 1 m. Divida os centímetros por 100."
                     }
                   ],
                   "falas": [
-                    "Escala 1 : 2000. Leve a régua até o começo do segmento, ou toque nela.",
+                    "Escala 1 : 7500. Leve a régua até o começo do segmento, ou toque nela.",
                     "O 0 está no começo. Quanto mede o segmento no mapa?",
-                    "Isso: 3 cm. Cada cm do mapa vale 2000 cm de verdade. Toque em cada cm.",
-                    "Três cm: complete o registro. 3 × 2000 é igual a quanto?",
-                    "Isso: 6000 cm. Agora passe para metros: 100 cm = 1 m."
+                    "Isso: 4 cm. Cada cm do mapa vale 7500 cm de verdade. Toque em cada cm.",
+                    "Quatro cm: complete o registro. 4 × 7500 é igual a quanto?",
+                    "Isso: 30000 cm. Agora passe para metros: 100 cm = 1 m."
                   ],
-                  "explanation": "Isso! 3 × 2000 cm = 6000 cm, que são 60 m.",
+                  "explanation": "Isso! 4 × 7500 cm = 30000 cm, que são 300 m.",
                   "previsao": 1,
                   "fronteira": {
-                    "caso": 2,
+                    "caso": 1,
                     "falasCasos": [
-                      "3 cm viram 3 × 2000 = 6000 cm. Este caso só confirma.",
-                      "Contorno também é comprimento: 10 cm viram 20000 cm. Só confirma.",
-                      "1 cm² vira 2000 cm × 2000 cm = 4 000 000 cm². A afirmação cai!"
+                      "Cor não é medida: nem testa a afirmação.",
+                      "A esquina tem 90° no mapa e 90° na rua: o ângulo não vira 7500 vezes. A afirmação cai!",
+                      "Contorno é comprimento: 10 cm viram 75000 cm, 750 m. Este caso só confirma."
                     ],
-                    "certa": 1,
+                    "certa": 2,
                     "falas": [
-                      "No quadrado, o lado vira 2000 vezes, mas a área, 2000 × 2000 vezes.",
-                      "Isso! 3 × 2000 cm = 6000 cm, que são 60 m.",
-                      "1 cm² é pequeno e mesmo assim a área cresce 2000 × 2000 vezes."
+                      "A esquina de uma quadra quadrada tem 90° no mapa e na rua.",
+                      "Um ângulo nem se mede em cm, e o de 90° continua 90° na rua.",
+                      "Isso! 4 × 7500 cm = 30000 cm, que são 300 m."
                     ]
                   }
                 }
@@ -147,98 +137,102 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: mantenha as grandezas e a unidade identificadas.",
+              "rever": "No vídeo: com o mesmo segmento, a distância real acompanha o número da escala.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora a escala é 1 : 4000. Meça o segmento com a régua.",
+                "prompt": "Agora a escala é 1 : 4500. Meça o segmento com a régua.",
                 "hints": [
                   "Meça, conte os cm e passe para metros: 100 cm = 1 m.",
-                  "Com 1 : 4000, cada cm do mapa vale 4000 cm de verdade."
+                  "Com 1 : 4500, cada cm do mapa vale 4500 cm de verdade."
                 ],
                 "config": {
                   "mechanic": "aula_con_escala",
                   "momento": 2,
-                  "escala": 4000,
-                  "cm": 3,
-                  "cartas": [2, 3, 4],
+                  "escala": 4500,
+                  "cm": 4,
+                  "cartas": [3, 4, 5],
                   "lacunas": [5],
-                  "plano": ["Medir no mapa", "Cada cm vale 4000", "Passar a metros"],
+                  "plano": ["Medir no mapa", "Cada cm vale 4500", "Passar a metros"],
                   "tema": "#a3271f",
                   "previsao": {
-                    "pergunta": "A escala passou para 1 : 4000. E a distância de verdade?",
-                    "opcoes": ["Dobra", "Fica igual", "Cai pela metade"]
+                    "pergunta": "De 1 : 7500 para 1 : 4500, no mesmo segmento: a distância fica com que fração dos 300 m?",
+                    "opcoes": ["Três quintos", "Metade", "Cinco terços"]
                   },
                   "fronteira": {
-                    "afirmacao": "Se uma grandeza dobra, a outra também dobra.",
+                    "afirmacao": "Quando o número da escala cai, a distância real cai na mesma razão.",
                     "casos": [
-                      "1 → 2 torneiras iguais",
-                      "3 cm → 6 cm no mapa",
-                      "Escala 1 : 2000 → 1 : 4000"
+                      "Mesmo segmento: 1 : 7500 → 1 : 4500",
+                      "Outro mapa: 1 : 4500 e um segmento de 8 cm",
+                      "A mesma escala, outro dia"
                     ],
-                    "pergunta": "Quando dobrar uma grandeza dobra a outra?",
+                    "pergunta": "Quando a distância real acompanha a escala?",
                     "condicoes": [
-                      "Quando as duas são números inteiros.",
-                      "Quando uma depende da outra.",
-                      "Quando a razão entre as duas fica constante."
+                      "Quando o segmento medido é o mesmo.",
+                      "Quando as escalas são múltiplas de 100.",
+                      "Quando a escala nova é menor que a antiga."
                     ]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_con_escala",
                   "medida": {
-                    "certo": 3,
+                    "certo": 4,
                     "erros": [
                       {
-                        "valor": 2,
-                        "fala": "O segmento passa do 2. Olhe na régua onde ele termina."
+                        "valor": 3,
+                        "fala": "O segmento passa do 3. Olhe na régua onde ele termina."
                       },
                       {
-                        "valor": 4,
-                        "fala": "O segmento termina antes do 4. Olhe na régua."
+                        "valor": 5,
+                        "fala": "O segmento termina antes do 5. Olhe na régua."
                       }
                     ]
                   },
                   "registro": [
                     {
-                      "certo": 120,
+                      "certo": 180,
                       "erros": [
                         {
-                          "valor": 12000,
+                          "valor": 18000,
                           "fala": "Isso está em centímetros. A pergunta pede metros."
                         },
                         {
-                          "valor": 1200,
+                          "valor": 1800,
                           "fala": "1 m tem 100 cm, não 10."
                         },
                         {
-                          "valor": 12,
+                          "valor": 18,
                           "fala": "1 m tem 100 cm, não 1000."
+                        },
+                        {
+                          "valor": 300,
+                          "fala": "Essa é a distância da escala de antes. Confira quanto vale cada cm agora."
                         }
                       ],
-                      "outro": "Cada 100 cm é 1 m. Quantos 100 cabem em 12000?"
+                      "outro": "Cada 100 cm é 1 m. Divida os centímetros por 100."
                     }
                   ],
                   "falas": [
-                    "Agora a escala é 1 : 4000. Meça o segmento com a régua.",
+                    "Agora a escala é 1 : 4500. Meça o segmento com a régua.",
                     "O 0 está no começo. Quanto mede o segmento no mapa?",
-                    "Isso: 3 cm. Cada cm do mapa vale 4000 cm de verdade. Toque em cada cm.",
+                    "Isso: 4 cm. Cada cm do mapa vale 4500 cm de verdade. Toque em cada cm.",
                     "Agora passe para metros: 100 cm = 1 m. Quantos metros?"
                   ],
-                  "explanation": "Isso! 3 × 4000 cm = 12000 cm, que são 120 m.",
+                  "explanation": "Isso! 4 × 4500 cm = 18000 cm, que são 180 m: três quintos dos 300 m, como 4500 é três quintos de 7500.",
                   "previsao": 0,
                   "fronteira": {
-                    "caso": 0,
+                    "caso": 1,
                     "falasCasos": [
-                      "Com 2 torneiras iguais, o tanque enche na metade do tempo. A afirmação cai!",
-                      "Na mesma escala, 6 cm dão o dobro de metros. Este caso só confirma.",
-                      "Cada cm passa a valer o dobro: 60 m viram 120 m. Também só confirma."
+                      "300 m viram 180 m: três quintos, como a escala. Este caso só confirma.",
+                      "8 × 4500 cm = 36000 cm = 360 m: a escala caiu e a distância subiu. A afirmação cai!",
+                      "A escala não mudou: nem testa a afirmação."
                     ],
-                    "certa": 2,
+                    "certa": 0,
                     "falas": [
-                      "1 e 2 torneiras são inteiros, e o tempo cai pela metade.",
-                      "O tempo depende das torneiras, mas cai pela metade quando elas dobram.",
-                      "Isso! 3 × 4000 cm = 12000 cm, que são 120 m."
+                      "Isso! 4 × 4500 cm = 18000 cm, que são 180 m: três quintos dos 300 m, como 4500 é três quintos de 7500.",
+                      "7500 e 4500 são múltiplos de 100, e com 8 cm dá 360 m, mais que os 300.",
+                      "4500 é menor que 7500, e com 8 cm a distância sobe para 360 m."
                     ]
                   }
                 }
@@ -250,14 +244,14 @@
     },
     {
       "key": "video-4-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 04-proporcao.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Prova ou contraexemplo: a corrida que dobra\n\nFala integral e direção visual no roteiro 04-proporcao.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar razões, proporcionalidade e situações que não são proporcionais, conferindo condições e resultado.",
+      "title": "A escala como razão",
+      "objective": "Converter um comprimento do mapa em metros pela escala, tratar a escala como razão entre comprimentos, prever como a distância real muda quando só a escala muda e reconhecer que a área não segue o mesmo fator.",
       "intent": "explanation",
       "blockKeys": ["video-4-ideia"],
       "workspaceKey": null,
@@ -270,8 +264,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Razões que comparam",
-      "objective": "Explicar e aplicar razões, proporcionalidade e situações que não são proporcionais, conferindo condições e resultado.",
+      "title": "Dois mapas, o mesmo segmento",
+      "objective": "Converter um comprimento do mapa em metros pela escala, tratar a escala como razão entre comprimentos, prever como a distância real muda quando só a escala muda e reconhecer que a área não segue o mesmo fator.",
       "intent": "explanation",
       "blockKeys": ["video-4-ideia-1"],
       "workspaceKey": null,
@@ -283,65 +277,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Grandezas que caminham juntas",
-      "objective": "Explicar e aplicar razões, proporcionalidade e situações que não são proporcionais, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-4-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-4-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Escala, velocidade e densidade",
-      "objective": "Explicar e aplicar razões, proporcionalidade e situações que não são proporcionais, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-4-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-4-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Quando uma cresce e a outra diminui",
-      "objective": "Explicar e aplicar razões, proporcionalidade e situações que não são proporcionais, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-4-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-4-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Proporções encadeadas",
-      "objective": "Explicar e aplicar razões, proporcionalidade e situações que não são proporcionais, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-4-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-4-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar razões, proporcionalidade e situações que não são proporcionais, conferindo condições e resultado.",
+      "objective": "Converter um comprimento do mapa em metros pela escala, tratar a escala como razão entre comprimentos, prever como a distância real muda quando só a escala muda e reconhecer que a área não segue o mesmo fator.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -354,8 +292,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar razões, proporcionalidade e situações que não são proporcionais, conferindo condições e resultado.",
+      "title": "Prova ou contraexemplo: a corrida que dobra",
+      "objective": "Converter um comprimento do mapa em metros pela escala, tratar a escala como razão entre comprimentos, prever como a distância real muda quando só a escala muda e reconhecer que a área não segue o mesmo fator.",
       "intent": "explanation",
       "blockKeys": ["video-4-conferir"],
       "workspaceKey": null,
@@ -367,5 +305,11 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": [
+    "verificacao",
+    "video-4-ideia-2",
+    "video-4-ideia-3",
+    "video-4-ideia-4",
+    "video-4-ideia-5"
+  ]
 }

@@ -26,20 +26,23 @@ Duração estimada: 76 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-16-aplicar · O meio não conta duas vezes
 
-Duração estimada: 86 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `biblioteca-da-escola` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`, Debinha criança `debinha-escola`
+Duração estimada: 88 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `biblioteca-da-escola` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`, Debinha criança `debinha-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Na biblioteca da escola, o Dedé fez uma pesquisa: quem leu gibi nas férias e quem leu livro de aventura.” | conjunto | Biblioteca da escola; Dedé de uniforme com uma prancheta, perto de uma estante; Debinha sentada à mesa redonda. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso`; Debinha `sentado` | biblioteca | situar |
 | 2 | “Oito colegas leram gibi, seis leram aventura, e três leram os dois.” | detalhe | Na prancheta: um gibi com 8, um livro com 6 e os dois juntos com 3, cada um quando é falado. | só a voz da Helena | prancheta | apresentar os dados |
-| 3 | “Primeiro, o Dedé somou oito e seis e escreveu catorze.” | conjunto | Um balão de pensamento sobre o Dedé com 8 + 6 = 14. | Dedé `pensar`; Debinha `repouso` | prancheta | mostrar a estratégia 1 |
-| 4 | “Quem o Dedé contou duas vezes?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso`; Debinha `pensar` | tudo | prever |
-| 5 | “Os três que leram os dois entraram no oito e também no seis.” | detalhe | Dois aros: os 3 do meio piscam primeiro dentro do aro do gibi e depois dentro do aro da aventura; um dos dois brilhos some e o 11 aparece. | só a voz da Helena | aros | explicar o engano |
-| 6 | “A Debinha fez de outro jeito: pôs os três no meio e contou só gibi, que são cinco, e só aventura, que são três.” | comparacao | Lado a lado: a conta do Dedé, 8 + 6 − 3, e os aros da Debinha com 5, 3 e 3 nas regiões. | só a voz da Helena | as duas contas | mostrar a estratégia 2 |
-| 7 | “As duas estratégias chegam lá, desde que cada pessoa seja contada uma vez só, e o desenho ajuda a não esquecer ninguém.” | conjunto | Volta à biblioteca: Dedé risca o 14 da prancheta e escreve 11; Debinha sorri. | Helena `apresentar` (satisfeita); Dedé `comemorar`; Debinha `comemorar` | prancheta | comparar estratégias |
-| 8 | “Agora é a sua vez, com dois aros.” | medio (fusao) | Fusão para o palco do jogo da aula 16; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Os dois juntos”, “Só A e só B”, “Todos”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 9 | “Treze pessoas usam A, onze usam B, e três usam os dois.” | conjunto | Visual do jogo: dois aros vazios, A e B, e os números 13, 11 e 3 ao lado, aparecendo quando falados. | Helena `apontar-d` (atencao) | aros vazios | apresentar o caso |
-| 10 | “Onde ficam os três que usam os dois, e quantas pessoas usam pelo menos um?” | conjunto | Nenhum número entra nos aros. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 3 | “Primeiro, o Dedé somou os dois grupos.” | conjunto | Um balão de pensamento sobre o Dedé com 8 + 6 = 14. | Dedé `pensar`; Debinha `repouso` | prancheta | mostrar a estratégia 1 |
+| 4 | “Oito mais seis: catorze colegas leram nas férias!” | conjunto | Dedé fala e escreve 14 na prancheta; nada mais se mexe. | Dedé `falando`; Debinha `repouso` | prancheta | mostrar a estratégia 1 |
+| 5 | “Quem o Dedé contou duas vezes?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso`; Debinha `pensar` | tudo | prever |
+| 6 | “Os três que leram os dois entraram no oito e também no seis.” | detalhe | Dois aros: os 3 do meio piscam primeiro dentro do aro do gibi e depois dentro do aro da aventura; um dos dois brilhos some e o 11 aparece. | só a voz da Helena | aros | explicar o engano |
+| 7 | “A Debinha fez de outro jeito: pôs os três no meio e contou só gibi, que são cinco, e só aventura, que são três.” | comparacao | Lado a lado: a conta do Dedé, 8 + 6 − 3, e os aros da Debinha com 5, 3 e 3 nas regiões. | só a voz da Helena | as duas contas | mostrar a estratégia 2 |
+| 8 | “As duas estratégias chegam lá, desde que cada pessoa seja contada uma vez só, e o desenho ajuda a não esquecer ninguém.” | conjunto | Volta à biblioteca: Dedé risca o 14 da prancheta e escreve 11; Debinha sorri. | Helena `apresentar` (satisfeita); Dedé `comemorar`; Debinha `comemorar` | prancheta | comparar estratégias |
+| 9 | “Agora é a sua vez, com dois aros.” | medio (fusao) | Fusão para o palco do jogo da aula 16; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Os dois juntos”, “Só A e só B”, “Todos”. | Helena `apresentar` (curiosa) | palco | ponte |
+| 10 | “Treze pessoas usam A, onze usam B, e três usam os dois.” | conjunto | Visual do jogo: dois aros vazios, A e B, e os números 13, 11 e 3 ao lado, aparecendo quando falados. | Helena `apontar-d` (atencao) | aros vazios | apresentar o caso |
+| 11 | “Onde ficam os três que usam os dois, e quantas pessoas usam pelo menos um?” | conjunto | Nenhum número entra nos aros. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+
+**Voz do Dedé:** “Oito mais seis: catorze colegas leram nas férias!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** os dois aros vazios do jogo, A e B, com 13, 11 e 3 ao lado e o cartão do plano: a pergunta fica com quem assiste.
 

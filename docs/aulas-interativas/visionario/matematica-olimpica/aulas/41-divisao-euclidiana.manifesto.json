@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-41-ideia",
-      "plannedVideo": "Título: Dividir em etapas e interpretar o resto\n\nFala integral e direção visual no roteiro 41-divisao-euclidiana.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Um resto só\n\nFala integral e direção visual no roteiro 41-divisao-euclidiana.roteiro.md, Parte 1."
     },
     {
       "key": "video-41-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 41-divisao-euclidiana.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Os grupos ou só o que sobra\n\nFala integral e direção visual no roteiro 41-divisao-euclidiana.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,11 +26,11 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: 1125 é igual a 7 vezes 160 mais 5.",
+              "rever": "No vídeo: a é igual a b vezes q, mais r, com r maior ou igual a zero e menor que b.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Qual é o resto de 1125 dividido por 7? Tire grupos de 7 do estoque.",
+                "prompt": "Qual é o resto de 6053 dividido por 9? Tire grupos de 9 do estoque.",
                 "hints": [
                   "Comece pelos grupos grandes.",
                   "Quando não couber, passe para os menores."
@@ -38,8 +38,8 @@
                 "config": {
                   "mechanic": "aula_con_divisao",
                   "momento": 1,
-                  "dividendo": 1125,
-                  "divisor": 7,
+                  "dividendo": 6053,
+                  "divisor": 9,
                   "lacunas": [
                     {
                       "caixas": 3,
@@ -53,72 +53,67 @@
                   "plano": ["Grupos grandes", "Grupos menores", "O que sobra"],
                   "tema": "#1f6f5c",
                   "previsao": {
-                    "pergunta": "1125 ÷ 7: dá mais de 100 grupos?",
-                    "opcoes": ["Mais de 100", "Menos de 100"]
+                    "pergunta": "6053 ÷ 9: o número de grupos passa de 600?",
+                    "opcoes": ["Passa", "Não passa"]
                   },
                   "fronteira": {
-                    "afirmacao": "Num problema de divisão, a resposta é sempre o quociente.",
-                    "casos": [
-                      "1125 ÷ 7: grupos completos",
-                      "1120 pessoas, vans de 7",
-                      "1125 pessoas, vans de 7"
-                    ],
-                    "pergunta": "Quando a resposta é mesmo o quociente?",
+                    "afirmacao": "O resto da divisão por 9 é a soma dos algarismos do número.",
+                    "casos": ["6053 ÷ 9", "1203 ÷ 9", "6053 ÷ 7"],
+                    "pergunta": "Quando a soma dos algarismos é mesmo o resto por 9?",
                     "condicoes": [
-                      "Quando o dividendo passa de 1000.",
-                      "Quando só contam os grupos completos, ou o resto é 0.",
-                      "Quando o divisor é 7."
+                      "Quando o número tem 4 algarismos.",
+                      "Quando a soma dos algarismos é menor que 9.",
+                      "Quando o número é ímpar."
                     ]
-                  }
+                  },
+                  "semAntecipar": true
                 },
                 "solution": {
                   "mechanic": "aula_con_divisao",
                   "registro": [
                     {
-                      "certo": 160,
+                      "certo": 672,
                       "erros": [
                         {
-                          "valor": 1120,
-                          "fala": "1120 é o que os grupos usaram. Aqui vai quantos grupos."
+                          "valor": 6048,
+                          "fala": "6048 é o que os grupos usaram. Aqui vai quantos grupos."
                         },
                         {
-                          "valor": 106,
-                          "fala": "Cada toque do meio são 10 grupos. Veja o contador de grupos."
+                          "valor": 15,
+                          "fala": "Cada toque vale 100, 10 ou 1 grupo, pelo tamanho. Confira as tiradas de cada tamanho."
                         },
                         {
-                          "valor": 7,
-                          "fala": "Cada toque do meio são 10 grupos. Veja o contador de grupos."
-                        },
-                        {
-                          "valor": 16,
-                          "fala": "Cada toque do meio são 10 grupos. Veja o contador de grupos."
-                        },
-                        {
-                          "valor": 5,
-                          "fala": "5 é o que sobrou. Aqui vai quantos grupos."
+                          "valor": 9,
+                          "fala": "9 é o tamanho do grupo. Aqui vai quantos grupos."
                         }
                       ],
                       "outro": "Confira: some os grupos de cada etapa."
                     },
                     {
                       "certo": 5,
+                      "erros": [
+                        {
+                          "valor": 14,
+                          "fala": "14 é a soma dos algarismos de 6053. O resto tem de ser menor que 9."
+                        }
+                      ],
                       "outro": "Confira: o resto é o que fica no estoque no fim."
                     }
                   ],
-                  "explanation": "Isso! 1125 = 7 × 160 + 5. Sobram 5: o resto é 5.",
+                  "explanation": "Isso! 6053 = 9 × 672 + 5. Sobram 5: o resto é 5, menor que 9.",
                   "previsao": 0,
                   "fronteira": {
-                    "caso": 2,
+                    "caso": 0,
                     "falasCasos": [
-                      "Cabem 160 grupos completos de 7: a resposta é o quociente. Só confirma.",
-                      "1120 = 7 × 160 + 0: 160 vans levam todos. Só confirma: o resto é 0.",
-                      "160 vans deixam 5 pessoas de fora: é preciso ter 161. A afirmação cai!"
+                      "6 + 0 + 5 + 3 = 14, mas o resto é 5: em 14 ainda cabe um grupo de 9. A afirmação cai!",
+                      "1 + 2 + 0 + 3 = 6, e 1203 = 9 × 133 + 6. Este caso só confirma.",
+                      "A afirmação fala da divisão por 9, não por 7: nem testa."
                     ],
                     "certa": 1,
                     "falas": [
-                      "1125 passa de 1000, e as 5 pessoas de fora pedem a van 161.",
-                      "Isso! 1125 = 7 × 160 + 5. Sobram 5: o resto é 5.",
-                      "Nas vans o divisor é 7, e mesmo assim é preciso ter 161, não 160."
+                      "6053 tem 4 algarismos, e a soma 14 não é o resto.",
+                      "Isso! 6053 = 9 × 672 + 5. Sobram 5: o resto é 5, menor que 9.",
+                      "6053 é ímpar, e a soma 14 passa do resto, 5."
                     ]
                   }
                 }
@@ -127,17 +122,17 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: cem grupos de 7 usam 700 e deixam 534. Depois, grupos menores.",
+              "rever": "No vídeo: tire o que já é múltiplo de sete e olhe só o que sobra.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora 950 dividido por 6. Tire os grupos e digite só o resto.",
-                "hints": ["Tire 100 grupos de 6, depois grupos de 10, depois de 1. O que sobra?"],
+                "prompt": "Agora 2026 dividido por 7. Tire os grupos e digite só o resto.",
+                "hints": ["Tire 100 grupos de 7, depois grupos de 10, depois de 1. O que sobra?"],
                 "config": {
                   "mechanic": "aula_con_divisao",
                   "momento": 2,
-                  "dividendo": 950,
-                  "divisor": 6,
+                  "dividendo": 2026,
+                  "divisor": 7,
                   "lacunas": [
                     {
                       "caixas": 1,
@@ -147,48 +142,57 @@
                   "plano": ["Grupos grandes", "Grupos menores", "O que sobra"],
                   "tema": "#1f6f5c",
                   "previsao": {
-                    "pergunta": "950 ÷ 6: o resto pode ser 6?",
+                    "pergunta": "2026 ÷ 7: o resto pode passar de 6?",
                     "opcoes": ["Pode", "Não pode"]
                   },
                   "fronteira": {
-                    "afirmacao": "O resto de uma divisão é o último algarismo do número.",
-                    "casos": ["950 ÷ 6", "1125 ÷ 7", "950 ÷ 10"],
-                    "pergunta": "Quando o resto é mesmo o último algarismo?",
+                    "afirmacao": "O resto de uma soma por 7 é a soma dos restos das parcelas.",
+                    "casos": ["2026 + 2026", "2026 + 2029", "2026 ÷ 2"],
+                    "pergunta": "Quando o resto da soma é a soma dos restos?",
                     "condicoes": [
-                      "Quando o divisor é menor que 10.",
-                      "Quando o número tem 3 algarismos.",
-                      "Quando o divisor é 10."
+                      "Quando os dois números têm 4 algarismos.",
+                      "Quando os dois números passam de 7.",
+                      "Quando a soma dos restos é menor que 7."
                     ]
-                  }
+                  },
+                  "semAntecipar": true
                 },
                 "solution": {
                   "mechanic": "aula_con_divisao",
                   "registro": [
                     {
-                      "certo": 2,
+                      "certo": 3,
                       "erros": [
                         {
-                          "valor": 158,
-                          "fala": "158 são os grupos. A pergunta é o resto."
+                          "valor": 289,
+                          "fala": "289 são os grupos. A pergunta é o resto."
+                        },
+                        {
+                          "valor": 6,
+                          "fala": "6 é o último algarismo de 2026, não o que sobra. Tire os grupos."
+                        },
+                        {
+                          "valor": 10,
+                          "fala": "10 é a soma dos algarismos: essa conta serve para o 9, não para o 7."
                         }
                       ],
                       "outro": "Confira: o resto é o que fica no estoque no fim."
                     }
                   ],
-                  "explanation": "Isso! 950 = 6 × 158 + 2. O resto é 2.",
+                  "explanation": "Isso! 2026 = 7 × 289 + 3. O resto é 3, menor que 7.",
                   "previsao": 1,
                   "fronteira": {
-                    "caso": 0,
+                    "caso": 1,
                     "falasCasos": [
-                      "950 termina em 0, mas 950 = 6 × 158 + 2: o resto é 2. A afirmação cai!",
-                      "1125 = 7 × 160 + 5: o resto é 5, o último algarismo. Só confirma.",
-                      "950 = 10 × 95 + 0: o resto é 0, o último algarismo. Também só confirma."
+                      "Restos 3 e 3 somam 6, e 4052 = 7 × 578 + 6. Este caso só confirma.",
+                      "Restos 3 e 6 somam 9, mas 4055 = 7 × 579 + 2: em 9 ainda cabe um grupo de 7. A afirmação cai!",
+                      "Isso é uma divisão, não uma soma: nem testa a afirmação."
                     ],
                     "certa": 2,
                     "falas": [
-                      "6 é menor que 10, e 950 ÷ 6 deixa resto 2, não 0.",
-                      "950 tem 3 algarismos, e o resto da divisão por 6 é 2, não 0.",
-                      "Isso! 950 = 6 × 158 + 2. O resto é 2."
+                      "2026 e 2029 têm 4 algarismos, e 3 + 6 = 9 não é um resto por 7.",
+                      "2026 e 2029 passam de 7, e o resto da soma é 2, não 9.",
+                      "Isso! 2026 = 7 × 289 + 3. O resto é 3, menor que 7."
                     ]
                   }
                 }
@@ -202,8 +206,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Dividir em etapas e interpretar o resto",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Um resto só",
+      "objective": "Dividir em etapas, tirando grupos de cem, de dez e de um, escrever o resultado como a = bq + r com 0 ≤ r < b, explicar por que essa condição torna o quociente e o resto únicos e achar o resto olhando só o que passa de um múltiplo do divisor.",
       "intent": "explanation",
       "blockKeys": ["video-41-ideia"],
       "workspaceKey": null,
@@ -216,8 +220,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Os grupos ou só o que sobra",
+      "objective": "Dividir em etapas, tirando grupos de cem, de dez e de um, escrever o resultado como a = bq + r com 0 ≤ r < b, explicar por que essa condição torna o quociente e o resto únicos e achar o resto olhando só o que passa de um múltiplo do divisor.",
       "intent": "explanation",
       "blockKeys": ["video-41-aplicar"],
       "workspaceKey": null,
@@ -231,7 +235,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Dividir em etapas, tirando grupos de cem, de dez e de um, escrever o resultado como a = bq + r com 0 ≤ r < b, explicar por que essa condição torna o quociente e o resto únicos e achar o resto olhando só o que passa de um múltiplo do divisor.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

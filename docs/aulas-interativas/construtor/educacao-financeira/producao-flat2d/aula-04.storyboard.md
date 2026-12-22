@@ -5,7 +5,7 @@
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Texto na cena só em números, letras de loja, siglas e rótulos curtos (no mínimo 56 px, até seis palavras); a fala explica.
 
 ## Clipe olitef-construtor-fundamentos-a04-p01 · Uma parte de qual total?
-Duração estimada: 65 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé criança · Cenário: mesa da turma com as faixas de papel
+Duração estimada: 78 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: mesa da turma com as faixas de papel
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -15,16 +15,19 @@ Duração estimada: 65 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé
 | 4 | “quanto vale cada uma?” | próximo | As quatro partes vazias. **Pausa de 3 s.** | Helena volta, `escuta` | tudo | participação: dividir |
 | 5 | “cada uma vale dez reais” | próximo | O número 10 aparece em cada parte, uma por vez. | Helena `contar-dedos` | faixa | conferir |
 | 6 | “vinte e cinco por cento” | próximo | Uma parte ganha contorno e a etiqueta 25%. | Helena `apontar-d` | outras partes | nomear |
-| 7 | “Duas partes são a metade” | próximo | Duas partes com contorno e a etiqueta 50%. | sem gesto novo | outras partes | metade |
-| 8 | “é cem por cento” | próximo | A faixa inteira com 100%. | Helena `apresentar` | faixa | o inteiro |
-| 9 | “outra faixa do mesmo tamanho” | comparação | Uma segunda faixa, igual em tamanho, com o número 80, alinhada embaixo da primeira e já dividida em quatro. | Helena `pensar` | faixa de quarenta | nova situação |
-| 10 | “quanto vale essa parte agora?” | comparação | Um quarto da faixa de oitenta com contorno e sem número. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+| 7 | “Então um quarto vale vinte e cinco reais?” | próximo | O Zappy pousa na ponta da faixa, longe da parte contornada, e fala; a etiqueta 25% e o número 10 continuam à vista. | Zappy fala, curioso; Helena, de boca parada | faixa | engano comum do Zappy |
+| 8 | “Duas partes são a metade” | próximo | Duas partes com contorno e a etiqueta 50%. | sem gesto novo | outras partes | metade |
+| 9 | “é cem por cento” | próximo | A faixa inteira com 100%. | Helena `apresentar` | faixa | o inteiro |
+| 10 | “outra faixa do mesmo tamanho” | comparação | Uma segunda faixa, igual em tamanho, com o número 80, alinhada embaixo da primeira e já dividida em quatro. | Helena `pensar` | faixa de quarenta | nova situação |
+| 11 | “quanto vale essa parte agora?” | comparação | Um quarto da faixa de oitenta com contorno e sem número. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+
+**Voz do Zappy:** “Então um quarto vale vinte e cinco reais?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 2, somando 7 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
 **Último quadro:** As duas faixas alinhadas, a de quarenta com 10, 25%, 50% e 100%, e um quarto da de oitenta com contorno e sem número.
 
-**Acervo usado:** elenco `helena`, `dede-crianca`; cenário `mesa-faixa`; objetos `faixa-papel`, `etiqueta-porcento`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`, `dede-crianca`, `zappy`; cenário `mesa-faixa`; objetos `faixa-papel`, `etiqueta-porcento`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-construtor-fundamentos-a04-p02 · Desconto sobre a etiqueta nova
 Duração estimada: 73 s (pela fala, com 7 s de pausas) · Elenco: Helena · Cenário: vitrine da loja de bicicletas e as barras de segmentos

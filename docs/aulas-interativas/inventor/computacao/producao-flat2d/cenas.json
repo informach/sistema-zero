@@ -6,11 +6,15 @@
       "clipe": "computacao-inventor-a01-p01",
       "aula": 1,
       "titulo": "Que tipo de dado é esse?",
-      "duracaoEstimadaS": 67,
-      "elenco": ["helena", "debinha-inventor"],
+      "duracaoEstimadaS": 95,
+      "elenco": ["helena", "debinha-inventor", "zappy"],
       "cenario": "laboratorio-de-projetos",
       "objetos": [
         "maquete-lua-7",
+        "celular-com-jogo",
+        "quadrinho-veiculo",
+        "quadrinho-recado",
+        "quadrinho-jogo",
         "bancada-tres-areas",
         "celular-da-debinha",
         "app-de-onibus",
@@ -23,6 +27,40 @@
       "planos": [
         {
           "ancora": "Oi! Eu sou a Helena,",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Sabe o jogo do celular?",
+          "plano": "proximo",
+          "alvo": "celular-com-jogo"
+        },
+        {
+          "ancora": "Comigo está o Zappy.",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Eu topo testar tudo, mas aviso que adoro apertar o botão errado!",
+          "plano": "proximo",
+          "alvo": "zappy"
+        },
+        {
+          "ancora": "você vai planejar o caminho de um veículo lunar,",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "remontar um recado que chega em pedaços",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "programar um jogo seu.",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Primeiro a gente assiste,",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Vamos começar?",
           "plano": "medio-da-professora"
         },
         {
@@ -77,6 +115,108 @@
           "ancora": "Oi! Eu sou a Helena,",
           "alvo": "helena",
           "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Sabe o jogo do celular?",
+          "alvo": "celular-com-jogo",
+          "mecanismo": "aparecer",
+          "detalhe": "Um celular aparece ao lado de Helena; na tela, um bonequinho anda e pula só quando um dedo toca nas setas"
+        },
+        {
+          "ancora": "Sabe o jogo do celular?",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Comigo está o Zappy.",
+          "alvo": "zappy",
+          "mecanismo": "aparecer",
+          "detalhe": "O Zappy entra voando, aceso, e pousa na bancada ao lado de Helena"
+        },
+        {
+          "ancora": "Comigo está o Zappy.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Comigo está o Zappy.",
+          "alvo": "zappy",
+          "pose": "saudacao",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Eu topo testar tudo, mas aviso que adoro apertar o botão errado!",
+          "alvo": "zappy",
+          "pose": "falando",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "você vai planejar o caminho de um veículo lunar,",
+          "alvo": "quadrinho-veiculo",
+          "mecanismo": "aparecer",
+          "detalhe": "Primeiro quadrinho do curso: o veículo lunar diante de uma cratera e de uma antena, sem nenhum caminho desenhado"
+        },
+        {
+          "ancora": "você vai planejar o caminho de um veículo lunar,",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "remontar um recado que chega em pedaços",
+          "alvo": "quadrinho-recado",
+          "mecanismo": "aparecer",
+          "detalhe": "Segundo quadrinho: cartões numerados chegando fora de ordem, todos virados para baixo"
+        },
+        {
+          "ancora": "remontar um recado que chega em pedaços",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "programar um jogo seu.",
+          "alvo": "quadrinho-jogo",
+          "mecanismo": "aparecer",
+          "detalhe": "Terceiro quadrinho: uma panela soltando pipocas sobre um pote, com o placar zerado"
+        },
+        {
+          "ancora": "programar um jogo seu.",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Primeiro a gente assiste,",
+          "alvo": "helena",
+          "mecanismo": "aparecer",
+          "detalhe": "Helena se vira para a câmera; os três quadrinhos ficam ao fundo"
+        },
+        {
+          "ancora": "Primeiro a gente assiste,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Vamos começar?",
+          "alvo": "maquete-lua-7",
+          "mecanismo": "aparecer",
+          "detalhe": "Os quadrinhos saem, o Zappy acena e voa para fora; a bancada fica limpa, com a maquete do Lua 7 na prateleira"
+        },
+        {
+          "ancora": "Vamos começar?",
+          "alvo": "helena",
+          "pose": "comemorar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Vamos começar?",
+          "alvo": "zappy",
+          "pose": "saudacao",
           "expressao": "satisfeita"
         },
         {
@@ -202,7 +342,7 @@
       "clipe": "computacao-inventor-a01-p02",
       "aula": 1,
       "titulo": "A pergunta do aplicativo",
-      "duracaoEstimadaS": 67,
+      "duracaoEstimadaS": 66,
       "elenco": ["helena", "dede-inventor"],
       "cenario": "cantina-da-escola",
       "objetos": [
@@ -244,7 +384,12 @@
           "plano": "comparacao"
         },
         {
-          "ancora": "Responda com o polegar:",
+          "ancora": "Tomara que o aplicativo esteja de bom humor hoje.",
+          "plano": "proximo",
+          "alvo": "dede-inventor"
+        },
+        {
+          "ancora": "Responda com o polegar.",
           "plano": "comparacao"
         },
         {
@@ -347,14 +492,21 @@
           "expressao": "duvida"
         },
         {
-          "ancora": "Responda com o polegar:",
+          "ancora": "Tomara que o aplicativo esteja de bom humor hoje.",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "expressao": "satisfeita",
+          "tom": "[thoughtful]"
+        },
+        {
+          "ancora": "Responda com o polegar.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         },
         {
-          "ancora": "Responda com o polegar:",
+          "ancora": "Responda com o polegar.",
           "alvo": "dede-inventor",
           "pose": "repouso",
           "expressao": "duvida"
@@ -452,6 +604,11 @@
           "plano": "superior"
         },
         {
+          "ancora": "Eu mandei certinho, conferi antes de enviar!",
+          "plano": "proximo",
+          "alvo": "debinha-inventor"
+        },
+        {
           "ancora": "é um algoritmo.",
           "plano": "medio-da-professora"
         },
@@ -464,7 +621,7 @@
           "plano": "comparacao"
         },
         {
-          "ancora": "existe só um caminho certo até o laboratório?",
+          "ancora": "Existe só um caminho certo até o laboratório?",
           "plano": "superior"
         },
         {
@@ -540,6 +697,13 @@
           "expressao": "duvida"
         },
         {
+          "ancora": "Eu mandei certinho, conferi antes de enviar!",
+          "alvo": "debinha-inventor",
+          "pose": "falando",
+          "expressao": "duvida",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
           "ancora": "é um algoritmo.",
           "alvo": "mensagem-certa",
           "mecanismo": "aparecer",
@@ -571,7 +735,7 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "existe só um caminho certo até o laboratório?",
+          "ancora": "Existe só um caminho certo até o laboratório?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -596,8 +760,8 @@
       "clipe": "computacao-inventor-a02-p02",
       "aula": 2,
       "titulo": "Carteira por carteira",
-      "duracaoEstimadaS": 67,
-      "elenco": ["helena", "dede-inventor"],
+      "duracaoEstimadaS": 68,
+      "elenco": ["helena", "dede-inventor", "zappy"],
       "cenario": "sala-de-aula",
       "objetos": [
         "fileira-de-carteiras",
@@ -624,7 +788,12 @@
           "plano": "superior"
         },
         {
-          "ancora": "A repetição faz o mesmo trecho uma vez para cada carteira,",
+          "ancora": "Eu copiava o trecho para cada carteira!",
+          "plano": "proximo",
+          "alvo": "zappy"
+        },
+        {
+          "ancora": "a repetição faz o mesmo trecho uma vez para cada carteira,",
           "plano": "superior"
         },
         {
@@ -696,13 +865,19 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "A repetição faz o mesmo trecho uma vez para cada carteira,",
+          "ancora": "Eu copiava o trecho para cada carteira!",
+          "alvo": "zappy",
+          "pose": "falando",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "a repetição faz o mesmo trecho uma vez para cada carteira,",
           "alvo": "seta-circular",
           "mecanismo": "contorno-progressivo",
           "detalhe": "Uma seta circular envolve o trecho andar, olhar e decidir, desenhado como três ícones no painel de estado"
         },
         {
-          "ancora": "A repetição faz o mesmo trecho uma vez para cada carteira,",
+          "ancora": "a repetição faz o mesmo trecho uma vez para cada carteira,",
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "descoberta"
@@ -811,7 +986,7 @@
           "alvo": "tres-resultados"
         },
         {
-          "ancora": "ela usa um contador,",
+          "ancora": "Ela usa um contador,",
           "plano": "detalhe",
           "alvo": "contador"
         },
@@ -832,7 +1007,7 @@
           "plano": "comparacao"
         },
         {
-          "ancora": "o Dedé somou 15 com 12",
+          "ancora": "Aposto que dá 27: é só somar 15 com 12.",
           "plano": "comparacao"
         },
         {
@@ -882,13 +1057,13 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "ela usa um contador,",
+          "ancora": "Ela usa um contador,",
           "alvo": "contador",
           "mecanismo": "aparecer",
           "detalhe": "No painel de estado, um contador grande com o zero"
         },
         {
-          "ancora": "ela usa um contador,",
+          "ancora": "Ela usa um contador,",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "descoberta"
@@ -943,19 +1118,20 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "o Dedé somou 15 com 12",
+          "ancora": "Aposto que dá 27: é só somar 15 com 12.",
           "alvo": "soma-do-dede",
           "mecanismo": "comparar-lado-a-lado",
           "detalhe": "Ao lado do contador em 2, o papel do Dedé com 15 mais 12 igual a 27; os dois números ficam parados lado a lado, sem marca de certo ou errado"
         },
         {
-          "ancora": "o Dedé somou 15 com 12",
+          "ancora": "Aposto que dá 27: é só somar 15 com 12.",
           "alvo": "dede-inventor",
-          "pose": "apresentar",
-          "expressao": "satisfeita"
+          "pose": "falando",
+          "expressao": "satisfeita",
+          "tom": "[confident, clear, unhurried voice]"
         },
         {
-          "ancora": "o Dedé somou 15 com 12",
+          "ancora": "Aposto que dá 27: é só somar 15 com 12.",
           "alvo": "helena",
           "pose": "pensar",
           "expressao": "duvida"
@@ -987,7 +1163,7 @@
       "aula": 3,
       "titulo": "Barrada aos 12",
       "duracaoEstimadaS": 68,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor", "zappy"],
       "cenario": "laboratorio-de-projetos",
       "objetos": [
         "bancada-tres-areas",
@@ -1003,7 +1179,7 @@
       ],
       "planos": [
         {
-          "ancora": "No laboratório,",
+          "ancora": "A equipe montou o aplicativo do cineclube.",
           "plano": "conjunto"
         },
         {
@@ -1023,6 +1199,11 @@
           "ancora": "tentou entrar e foi barrada.",
           "plano": "proximo",
           "alvo": "debinha-inventor"
+        },
+        {
+          "ancora": "Máquina que escreve regra não erra, né?",
+          "plano": "proximo",
+          "alvo": "zappy"
         },
         {
           "ancora": "Sugestão de máquina é um palpite,",
@@ -1049,25 +1230,25 @@
       ],
       "eventos": [
         {
-          "ancora": "No laboratório,",
+          "ancora": "A equipe montou o aplicativo do cineclube.",
           "alvo": "tablet-do-cineclube",
           "mecanismo": "aparecer",
           "detalhe": "A bancada com o tablet do cineclube na área do objeto, o cartaz do filme de sexta preso ao lado com o selo 12, e a dupla em volta"
         },
         {
-          "ancora": "No laboratório,",
+          "ancora": "A equipe montou o aplicativo do cineclube.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "No laboratório,",
+          "ancora": "A equipe montou o aplicativo do cineclube.",
           "alvo": "dede-inventor",
           "pose": "repouso",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "No laboratório,",
+          "ancora": "A equipe montou o aplicativo do cineclube.",
           "alvo": "debinha-inventor",
           "pose": "repouso",
           "expressao": "satisfeita"
@@ -1118,6 +1299,18 @@
           "ancora": "tentou entrar e foi barrada.",
           "alvo": "debinha-inventor",
           "pose": "surpresa",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "Máquina que escreve regra não erra, né?",
+          "alvo": "zappy",
+          "pose": "falando",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Máquina que escreve regra não erra, né?",
+          "alvo": "debinha-inventor",
+          "pose": "pensar",
           "expressao": "duvida"
         },
         {
@@ -1364,7 +1557,7 @@
       "clipe": "computacao-inventor-a04-p02",
       "aula": 4,
       "titulo": "Quanto sobra no cartão",
-      "duracaoEstimadaS": 66,
+      "duracaoEstimadaS": 67,
       "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "cenario": "ponto-de-onibus",
       "objetos": [
@@ -1388,7 +1581,7 @@
           "alvo": "barra-do-saldo"
         },
         {
-          "ancora": "saldo é 20 menos 4.",
+          "ancora": "Minha regra é simples: o saldo é 20 menos 4.",
           "plano": "detalhe",
           "alvo": "regra-do-dede"
         },
@@ -1462,16 +1655,17 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "saldo é 20 menos 4.",
+          "ancora": "Minha regra é simples: o saldo é 20 menos 4.",
           "alvo": "regra-do-dede",
           "mecanismo": "aparecer",
           "detalhe": "No painel de estado, a regra do Dedé: 20 menos 4"
         },
         {
-          "ancora": "saldo é 20 menos 4.",
+          "ancora": "Minha regra é simples: o saldo é 20 menos 4.",
           "alvo": "dede-inventor",
-          "pose": "apresentar",
-          "expressao": "satisfeita"
+          "pose": "falando",
+          "expressao": "satisfeita",
+          "tom": "[confident, clear, unhurried voice]"
         },
         {
           "ancora": "Com três, continuava dizendo 16,",
@@ -1589,6 +1783,11 @@
           "alvo": "numeros-da-posicao"
         },
         {
+          "ancora": "Vou dar 8 de vida para a Brisa, rapidinho.",
+          "plano": "proximo",
+          "alvo": "dede-inventor"
+        },
+        {
           "ancora": "qual posição da lista e qual campo da ficha.",
           "plano": "detalhe",
           "alvo": "tabela-de-personagens"
@@ -1663,6 +1862,12 @@
           "alvo": "helena",
           "pose": "contar-dedos",
           "expressao": "atencao"
+        },
+        {
+          "ancora": "Vou dar 8 de vida para a Brisa, rapidinho.",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "expressao": "satisfeita"
         },
         {
           "ancora": "qual posição da lista e qual campo da ficha.",
@@ -1752,7 +1957,7 @@
       "aula": 5,
       "titulo": "A fonte de cura",
       "duracaoEstimadaS": 67,
-      "elenco": ["helena", "debinha-inventor"],
+      "elenco": ["helena", "debinha-inventor", "zappy"],
       "cenario": "laboratorio-de-projetos",
       "objetos": [
         "bancada-tres-areas",
@@ -1782,12 +1987,17 @@
           "alvo": "losango-ate-tres"
         },
         {
+          "ancora": "Então todo mundo fica com 4?",
+          "plano": "proximo",
+          "alvo": "zappy"
+        },
+        {
           "ancora": "O Raio tinha 2 e fica com 6,",
           "plano": "detalhe",
           "alvo": "valor-anterior"
         },
         {
-          "ancora": "A Brisa, com 8, passa direto,",
+          "ancora": "A Brisa, com 8, passa direto.",
           "plano": "detalhe",
           "alvo": "ficha-brisa"
         },
@@ -1854,6 +2064,12 @@
           "expressao": "descoberta"
         },
         {
+          "ancora": "Então todo mundo fica com 4?",
+          "alvo": "zappy",
+          "pose": "falando",
+          "expressao": "duvida"
+        },
+        {
           "ancora": "O Raio tinha 2 e fica com 6,",
           "alvo": "valor-anterior",
           "mecanismo": "separar-e-juntar",
@@ -1866,13 +2082,13 @@
           "expressao": "descoberta"
         },
         {
-          "ancora": "A Brisa, com 8, passa direto,",
+          "ancora": "A Brisa, com 8, passa direto.",
           "alvo": "ficha-brisa",
           "mecanismo": "troca-de-estado",
           "detalhe": "O losango da Brisa mostra um x, e o 8 fica como está"
         },
         {
-          "ancora": "A Brisa, com 8, passa direto,",
+          "ancora": "A Brisa, com 8, passa direto.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "atencao"
@@ -1965,6 +2181,11 @@
           "plano": "medio-da-professora"
         },
         {
+          "ancora": "Eu começo pela edição, que é a parte legal.",
+          "plano": "proximo",
+          "alvo": "dede-inventor"
+        },
+        {
           "ancora": "abriu o editor antes de gravar",
           "plano": "proximo",
           "alvo": "editor-vazio"
@@ -1978,7 +2199,7 @@
           "plano": "superior"
         },
         {
-          "ancora": "o vídeo ficou pronto, mas sem som.",
+          "ancora": "O vídeo ficou pronto, mas sem som.",
           "plano": "detalhe",
           "alvo": "video-sem-som"
         },
@@ -2053,6 +2274,12 @@
           "expressao": "descoberta"
         },
         {
+          "ancora": "Eu começo pela edição, que é a parte legal.",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "expressao": "satisfeita"
+        },
+        {
           "ancora": "abriu o editor antes de gravar",
           "alvo": "editor-vazio",
           "mecanismo": "troca-de-estado",
@@ -2090,13 +2317,13 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "o vídeo ficou pronto, mas sem som.",
+          "ancora": "O vídeo ficou pronto, mas sem som.",
           "alvo": "video-sem-som",
           "mecanismo": "troca-de-estado",
           "detalhe": "Na tela, o vídeo tocando com um ícone de alto-falante riscado; a Debinha aproxima o ouvido"
         },
         {
-          "ancora": "o vídeo ficou pronto, mas sem som.",
+          "ancora": "O vídeo ficou pronto, mas sem som.",
           "alvo": "debinha-inventor",
           "pose": "pensar",
           "expressao": "duvida"
@@ -2127,8 +2354,8 @@
       "clipe": "computacao-inventor-a06-p02",
       "aula": 6,
       "titulo": "Uma rotina, duas turmas",
-      "duracaoEstimadaS": 67,
-      "elenco": ["helena", "debinha-inventor"],
+      "duracaoEstimadaS": 68,
+      "elenco": ["helena", "debinha-inventor", "zappy"],
       "cenario": "laboratorio-de-projetos",
       "objetos": [
         "bancada-tres-areas",
@@ -2142,7 +2369,7 @@
       ],
       "planos": [
         {
-          "ancora": "cada turma visitante ganha kits do laboratório,",
+          "ancora": "Cada turma visitante ganha kits do laboratório,",
           "plano": "conjunto"
         },
         {
@@ -2159,6 +2386,11 @@
           "plano": "comparacao"
         },
         {
+          "ancora": "Eu copiava a rotina e trocava o número!",
+          "plano": "proximo",
+          "alvo": "zappy"
+        },
+        {
           "ancora": "ela chama a mesma rotina duas vezes,",
           "plano": "superior"
         },
@@ -2171,7 +2403,7 @@
           "plano": "superior"
         },
         {
-          "ancora": "por que é melhor uma rotina que recebe o número do que duas rotinas copiadas,",
+          "ancora": "Por que é melhor uma rotina que recebe o número do que duas rotinas copiadas,",
           "plano": "comparacao"
         },
         {
@@ -2181,19 +2413,19 @@
       ],
       "eventos": [
         {
-          "ancora": "cada turma visitante ganha kits do laboratório,",
+          "ancora": "Cada turma visitante ganha kits do laboratório,",
           "alvo": "kit-do-laboratorio",
           "mecanismo": "aparecer",
           "detalhe": "A bancada com caixas vazias, uma pilha de manuais e potes de peças; a Debinha fecha um kit pronto"
         },
         {
-          "ancora": "cada turma visitante ganha kits do laboratório,",
+          "ancora": "Cada turma visitante ganha kits do laboratório,",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "cada turma visitante ganha kits do laboratório,",
+          "ancora": "Cada turma visitante ganha kits do laboratório,",
           "alvo": "debinha-inventor",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -2235,6 +2467,12 @@
           "expressao": "atencao"
         },
         {
+          "ancora": "Eu copiava a rotina e trocava o número!",
+          "alvo": "zappy",
+          "pose": "falando",
+          "expressao": "satisfeita"
+        },
+        {
           "ancora": "ela chama a mesma rotina duas vezes,",
           "alvo": "chamada-sexto-b",
           "mecanismo": "copiar",
@@ -2272,13 +2510,13 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "por que é melhor uma rotina que recebe o número do que duas rotinas copiadas,",
+          "ancora": "Por que é melhor uma rotina que recebe o número do que duas rotinas copiadas,",
           "alvo": "rotina-copiada",
           "mecanismo": "comparar-lado-a-lado",
           "detalhe": "À esquerda, uma rotina com duas chamadas; à direita, duas cópias da mesma rotina, uma para cada turma. Um manual novo aparece acima das duas, sem entrar em nenhuma"
         },
         {
-          "ancora": "por que é melhor uma rotina que recebe o número do que duas rotinas copiadas,",
+          "ancora": "Por que é melhor uma rotina que recebe o número do que duas rotinas copiadas,",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -2480,8 +2718,8 @@
       "clipe": "computacao-inventor-a07-p02",
       "aula": 7,
       "titulo": "Quando uma ligação cai",
-      "duracaoEstimadaS": 67,
-      "elenco": ["helena", "debinha-inventor"],
+      "duracaoEstimadaS": 68,
+      "elenco": ["helena", "debinha-inventor", "zappy"],
       "cenario": "patio-da-escola",
       "objetos": [
         "quadro-branco",
@@ -2495,7 +2733,7 @@
       ],
       "planos": [
         {
-          "ancora": "ganhou mais um na cantina,",
+          "ancora": "ganhou mais um rádio, na cantina,",
           "plano": "superior"
         },
         {
@@ -2512,7 +2750,12 @@
           "plano": "medio-da-professora"
         },
         {
-          "ancora": "fica fora da conta.",
+          "ancora": "E quem eu alcanço passando por outro, conta também?",
+          "plano": "proximo",
+          "alvo": "zappy"
+        },
+        {
+          "ancora": "não é vizinho direto.",
           "plano": "superior"
         },
         {
@@ -2538,13 +2781,13 @@
       ],
       "eventos": [
         {
-          "ancora": "ganhou mais um na cantina,",
+          "ancora": "ganhou mais um rádio, na cantina,",
           "alvo": "ponto-cantina",
           "mecanismo": "contorno-progressivo",
           "detalhe": "No quadro, duas linhas novas saem da cantina: uma até a quadra e outra até o laboratório"
         },
         {
-          "ancora": "ganhou mais um na cantina,",
+          "ancora": "ganhou mais um rádio, na cantina,",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
@@ -2586,13 +2829,19 @@
           "expressao": "descoberta"
         },
         {
-          "ancora": "fica fora da conta.",
+          "ancora": "E quem eu alcanço passando por outro, conta também?",
+          "alvo": "zappy",
+          "pose": "falando",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "não é vizinho direto.",
           "alvo": "grafo-da-escola",
           "mecanismo": "comparar-lado-a-lado",
           "detalhe": "Um caminho de dois saltos, da biblioteca até a cantina, aparece tracejado e com um x; ele não vira linha"
         },
         {
-          "ancora": "fica fora da conta.",
+          "ancora": "não é vizinho direto.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "atencao"
@@ -2661,7 +2910,7 @@
       "aula": 8,
       "titulo": "Cachorro come pizza",
       "duracaoEstimadaS": 67,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "elenco": ["helena", "dede-inventor", "debinha-inventor", "zappy"],
       "cenario": "corredor-da-escola",
       "objetos": [
         "cartao-cachorro",
@@ -2691,6 +2940,11 @@
           "ancora": "pizza come cachorro.",
           "plano": "detalhe",
           "alvo": "frase-trocada"
+        },
+        {
+          "ancora": "Na internet, a mensagem não vai de uma vez?",
+          "plano": "proximo",
+          "alvo": "zappy"
         },
         {
           "ancora": "os pacotes,",
@@ -2779,6 +3033,12 @@
           "alvo": "dede-inventor",
           "pose": "surpresa",
           "expressao": "duvida"
+        },
+        {
+          "ancora": "Na internet, a mensagem não vai de uma vez?",
+          "alvo": "zappy",
+          "pose": "falando",
+          "expressao": "curiosa"
         },
         {
           "ancora": "os pacotes,",
@@ -3622,7 +3882,7 @@
       "aula": 10,
       "titulo": "Só o acesso necessário",
       "duracaoEstimadaS": 66,
-      "elenco": ["helena", "debinha-inventor"],
+      "elenco": ["helena", "debinha-inventor", "zappy"],
       "cenario": "laboratorio-de-projetos",
       "objetos": [
         "bancada-tres-areas",
@@ -3644,6 +3904,11 @@
           "ancora": "às fotos, aos contatos e à localização.",
           "plano": "detalhe",
           "alvo": "pedido-fotos"
+        },
+        {
+          "ancora": "Eu aceito tudo, que é mais rápido!",
+          "plano": "proximo",
+          "alvo": "zappy"
         },
         {
           "ancora": "Uma permissão é a chave que você dá a um aplicativo",
@@ -3708,6 +3973,12 @@
           "alvo": "helena",
           "pose": "contar-dedos",
           "expressao": "atencao"
+        },
+        {
+          "ancora": "Eu aceito tudo, que é mais rápido!",
+          "alvo": "zappy",
+          "pose": "falando",
+          "expressao": "satisfeita"
         },
         {
           "ancora": "Uma permissão é a chave que você dá a um aplicativo",
@@ -3815,7 +4086,7 @@
           "plano": "conjunto"
         },
         {
-          "ancora": "A Debinha quer uma música calma,",
+          "ancora": "Eu quero uma música calma, porque o vídeo explica um passo a passo.",
           "plano": "comparacao"
         },
         {
@@ -3880,16 +4151,17 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "A Debinha quer uma música calma,",
+          "ancora": "Eu quero uma música calma, porque o vídeo explica um passo a passo.",
           "alvo": "musica-calma",
           "mecanismo": "aparecer",
           "detalhe": "À esquerda, a Debinha com uma onda sonora suave acima dela"
         },
         {
-          "ancora": "A Debinha quer uma música calma,",
+          "ancora": "Eu quero uma música calma, porque o vídeo explica um passo a passo.",
           "alvo": "debinha-inventor",
-          "pose": "apresentar",
-          "expressao": "satisfeita"
+          "pose": "falando",
+          "expressao": "satisfeita",
+          "tom": "[confident, clear, unhurried voice]"
         },
         {
           "ancora": "O Dedé quer uma música rápida,",
@@ -3984,8 +4256,8 @@
       "clipe": "computacao-inventor-a11-p02",
       "aula": 11,
       "titulo": "Quando não é discordância",
-      "duracaoEstimadaS": 66,
-      "elenco": ["helena", "debinha-inventor"],
+      "duracaoEstimadaS": 68,
+      "elenco": ["helena", "debinha-inventor", "zappy"],
       "cenario": "corredor-da-escola",
       "objetos": [
         "caso-um",
@@ -4021,6 +4293,11 @@
           "plano": "comparacao"
         },
         {
+          "ancora": "Se a turma toda ri, não é brincadeira?",
+          "plano": "proximo",
+          "alvo": "zappy"
+        },
+        {
           "ancora": "Aponte o caso que pode ser cyberbullying.",
           "plano": "comparacao"
         },
@@ -4033,7 +4310,7 @@
           "plano": "conjunto"
         },
         {
-          "ancora": "o que faria para ajudar sem espalhar ainda mais as mensagens?",
+          "ancora": "o que faria para ajudar sem espalhar as mensagens?",
           "plano": "conjunto"
         },
         {
@@ -4103,6 +4380,12 @@
           "expressao": "atencao"
         },
         {
+          "ancora": "Se a turma toda ri, não é brincadeira?",
+          "alvo": "zappy",
+          "pose": "falando",
+          "expressao": "duvida"
+        },
+        {
           "ancora": "Aponte o caso que pode ser cyberbullying.",
           "alvo": "helena",
           "pose": "escuta",
@@ -4140,14 +4423,14 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "o que faria para ajudar sem espalhar ainda mais as mensagens?",
+          "ancora": "o que faria para ajudar sem espalhar as mensagens?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 6
         },
         {
-          "ancora": "o que faria para ajudar sem espalhar ainda mais as mensagens?",
+          "ancora": "o que faria para ajudar sem espalhar as mensagens?",
           "alvo": "debinha-inventor",
           "pose": "pensar",
           "expressao": "atencao"
@@ -4192,7 +4475,7 @@
           "plano": "conjunto"
         },
         {
-          "ancora": "saiu um modelo novo, com luzinhas",
+          "ancora": "Aposto que o modelo novo, com luzinhas, resolve tudo!",
           "plano": "detalhe",
           "alvo": "controle-novo"
         },
@@ -4259,15 +4542,15 @@
           "expressao": "duvida"
         },
         {
-          "ancora": "saiu um modelo novo, com luzinhas",
+          "ancora": "Aposto que o modelo novo, com luzinhas, resolve tudo!",
           "alvo": "controle-novo",
           "mecanismo": "aparecer",
           "detalhe": "No celular do Dedé, o anúncio de um controle novo com luzes coloridas; nenhuma marca de verdade"
         },
         {
-          "ancora": "saiu um modelo novo, com luzinhas",
+          "ancora": "Aposto que o modelo novo, com luzinhas, resolve tudo!",
           "alvo": "dede-inventor",
-          "pose": "apresentar",
+          "pose": "falando",
           "expressao": "satisfeita"
         },
         {
@@ -4405,8 +4688,8 @@
       "clipe": "computacao-inventor-a12-p02",
       "aula": 12,
       "titulo": "O notebook sem conserto",
-      "duracaoEstimadaS": 66,
-      "elenco": ["helena", "debinha-inventor"],
+      "duracaoEstimadaS": 68,
+      "elenco": ["helena", "debinha-inventor", "zappy"],
       "cenario": "sala-de-casa",
       "objetos": [
         "notebook-antigo",
@@ -4423,7 +4706,7 @@
           "plano": "conjunto"
         },
         {
-          "ancora": "jogar no lixo de casa.",
+          "ancora": "Eu jogava no lixo de casa e pronto, ué!",
           "plano": "detalhe",
           "alvo": "lixo-de-casa"
         },
@@ -4485,13 +4768,19 @@
           "expressao": "duvida"
         },
         {
-          "ancora": "jogar no lixo de casa.",
+          "ancora": "Eu jogava no lixo de casa e pronto, ué!",
           "alvo": "lixo-de-casa",
           "mecanismo": "aparecer",
           "detalhe": "Um saco de lixo comum ao lado do notebook; nada entra nele"
         },
         {
-          "ancora": "jogar no lixo de casa.",
+          "ancora": "Eu jogava no lixo de casa e pronto, ué!",
+          "alvo": "zappy",
+          "pose": "falando",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Eu jogava no lixo de casa e pronto, ué!",
           "alvo": "debinha-inventor",
           "pose": "surpresa",
           "expressao": "duvida"
@@ -4601,8 +4890,8 @@
       "clipe": "computacao-inventor-a13-p01",
       "aula": 13,
       "titulo": "A chuva no modelo",
-      "duracaoEstimadaS": 67,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 68,
+      "elenco": ["helena", "dede-inventor", "debinha-inventor", "zappy"],
       "cenario": "horta-da-escola",
       "objetos": [
         "horta",
@@ -4612,7 +4901,7 @@
         "icone-seco",
         "seta-de-leitura",
         "total-de-litros",
-        "versao-do-dede",
+        "versao-sem-olhar",
         "painel-luz-e-sombra"
       ],
       "planos": [
@@ -4650,11 +4939,11 @@
           "alvo": "total-de-litros"
         },
         {
-          "ancora": "O Dedé fez uma versão que somava 5 em todo dia,",
+          "ancora": "E se eu somar 5 todo dia, sem nem olhar a lista?",
           "plano": "comparacao"
         },
         {
-          "ancora": "Que resultado ela daria,",
+          "ancora": "Que resultado essa versão daria,",
           "plano": "comparacao"
         },
         {
@@ -4761,19 +5050,19 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "O Dedé fez uma versão que somava 5 em todo dia,",
-          "alvo": "versao-do-dede",
+          "ancora": "E se eu somar 5 todo dia, sem nem olhar a lista?",
+          "alvo": "versao-sem-olhar",
           "mecanismo": "comparar-lado-a-lado",
           "detalhe": "Ao lado da lista, a versão do Dedé: a mesma lista com um mais 5 em cada dia, inclusive nos secos; o total dela fica em branco e não aparece depois"
         },
         {
-          "ancora": "O Dedé fez uma versão que somava 5 em todo dia,",
-          "alvo": "dede-inventor",
-          "pose": "apresentar",
-          "expressao": "satisfeita"
+          "ancora": "E se eu somar 5 todo dia, sem nem olhar a lista?",
+          "alvo": "zappy",
+          "pose": "falando",
+          "expressao": "curiosa"
         },
         {
-          "ancora": "Que resultado ela daria,",
+          "ancora": "Que resultado essa versão daria,",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -4798,7 +5087,7 @@
       "clipe": "computacao-inventor-a13-p02",
       "aula": 13,
       "titulo": "O que o modelo não mostra",
-      "duracaoEstimadaS": 68,
+      "duracaoEstimadaS": 66,
       "elenco": ["helena", "debinha-inventor"],
       "cenario": "horta-da-escola",
       "objetos": [
@@ -4813,7 +5102,7 @@
       ],
       "planos": [
         {
-          "ancora": "a lista do modelo teve um dia de chuva só.",
+          "ancora": "a lista teve um dia de chuva só.",
           "plano": "comparacao"
         },
         {
@@ -4829,7 +5118,7 @@
           "plano": "comparacao"
         },
         {
-          "ancora": "a Debinha escreveu no cartaz:",
+          "ancora": "Vou pôr no cartaz: a horta junta 5 litros por dia de chuva.",
           "plano": "conjunto"
         },
         {
@@ -4857,13 +5146,13 @@
       ],
       "eventos": [
         {
-          "ancora": "a lista do modelo teve um dia de chuva só.",
+          "ancora": "a lista teve um dia de chuva só.",
           "alvo": "segunda-semana",
           "mecanismo": "aparecer",
           "detalhe": "Embaixo da lista da primeira semana, aparece a da segunda, com cinco dias e só um de chuva; as duas no mesmo tamanho"
         },
         {
-          "ancora": "a lista do modelo teve um dia de chuva só.",
+          "ancora": "a lista teve um dia de chuva só.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
@@ -4900,22 +5189,17 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "a Debinha escreveu no cartaz:",
+          "ancora": "Vou pôr no cartaz: a horta junta 5 litros por dia de chuva.",
           "alvo": "cartaz-da-horta",
           "mecanismo": "aparecer",
           "detalhe": "A Debinha na horta, segurando um cartaz com um tambor desenhado e o número 5 grande"
         },
         {
-          "ancora": "a Debinha escreveu no cartaz:",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "curiosa"
-        },
-        {
-          "ancora": "a Debinha escreveu no cartaz:",
+          "ancora": "Vou pôr no cartaz: a horta junta 5 litros por dia de chuva.",
           "alvo": "debinha-inventor",
-          "pose": "apresentar",
-          "expressao": "satisfeita"
+          "pose": "falando",
+          "expressao": "satisfeita",
+          "tom": "[confident, clear, unhurried voice]"
         },
         {
           "ancora": "essa frase parece uma medição de verdade,",
@@ -4985,7 +5269,7 @@
       "clipe": "computacao-inventor-a14-p01",
       "aula": 14,
       "titulo": "O Pega-Pipoca",
-      "duracaoEstimadaS": 66,
+      "duracaoEstimadaS": 67,
       "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "cenario": "laboratorio-de-projetos",
       "objetos": [
@@ -5035,7 +5319,7 @@
           "alvo": "placar"
         },
         {
-          "ancora": "o Dedé só jogou partidas em que ganhava.",
+          "ancora": "Ganhei todas as partidas que testei, então o jogo está pronto!",
           "plano": "proximo",
           "alvo": "dede-inventor"
         },
@@ -5147,15 +5431,15 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "o Dedé só jogou partidas em que ganhava.",
+          "ancora": "Ganhei todas as partidas que testei, então o jogo está pronto!",
           "alvo": "dede-inventor",
           "mecanismo": "aparecer",
           "detalhe": "O Dedé comemorando uma vitória atrás da outra, com o placar em 5"
         },
         {
-          "ancora": "o Dedé só jogou partidas em que ganhava.",
+          "ancora": "Ganhei todas as partidas que testei, então o jogo está pronto!",
           "alvo": "dede-inventor",
-          "pose": "comemorar",
+          "pose": "falando",
           "expressao": "satisfeita"
         },
         {
@@ -5190,8 +5474,8 @@
       "clipe": "computacao-inventor-a14-p02",
       "aula": 14,
       "titulo": "A fase mais longa",
-      "duracaoEstimadaS": 68,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 66,
+      "elenco": ["helena", "dede-inventor", "debinha-inventor", "zappy"],
       "cenario": "laboratorio-de-projetos",
       "objetos": [
         "tela-do-pega-pipoca",
@@ -5222,7 +5506,7 @@
           "plano": "medio-da-professora"
         },
         {
-          "ancora": "fazer a pipoca valer 2 para chegar mais rápido,",
+          "ancora": "E se a pipoca valer 2, para chegar mais rápido?",
           "plano": "comparacao"
         },
         {
@@ -5313,19 +5597,19 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "fazer a pipoca valer 2 para chegar mais rápido,",
+          "ancora": "E se a pipoca valer 2, para chegar mais rápido?",
           "alvo": "pipoca-valendo-dois",
           "mecanismo": "comparar-lado-a-lado",
           "detalhe": "O Dedé tenta trocar a etiqueta da pipoca para 2, e a Debinha segura a mão dele; a etiqueta continua em 1"
         },
         {
-          "ancora": "fazer a pipoca valer 2 para chegar mais rápido,",
-          "alvo": "dede-inventor",
-          "pose": "apresentar",
-          "expressao": "satisfeita"
+          "ancora": "E se a pipoca valer 2, para chegar mais rápido?",
+          "alvo": "zappy",
+          "pose": "falando",
+          "expressao": "curiosa"
         },
         {
-          "ancora": "fazer a pipoca valer 2 para chegar mais rápido,",
+          "ancora": "E se a pipoca valer 2, para chegar mais rápido?",
           "alvo": "debinha-inventor",
           "pose": "pensar",
           "expressao": "atencao"
@@ -5549,7 +5833,7 @@
       "clipe": "computacao-inventor-a15-p02",
       "aula": 15,
       "titulo": "Antes de mostrar para a escola",
-      "duracaoEstimadaS": 67,
+      "duracaoEstimadaS": 66,
       "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "cenario": "laboratorio-de-projetos",
       "objetos": [
@@ -5568,7 +5852,7 @@
           "plano": "conjunto"
         },
         {
-          "ancora": "a Debinha leu tudo como se fosse uma pessoa de fora.",
+          "ancora": "Antes de publicar, vou ler tudo como se fosse de fora.",
           "plano": "proximo",
           "alvo": "debinha-inventor"
         },
@@ -5637,16 +5921,17 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "a Debinha leu tudo como se fosse uma pessoa de fora.",
+          "ancora": "Antes de publicar, vou ler tudo como se fosse de fora.",
           "alvo": "debinha-inventor",
           "mecanismo": "aparecer",
           "detalhe": "A Debinha se afasta da tela, com a mão no queixo, e lê de longe"
         },
         {
-          "ancora": "a Debinha leu tudo como se fosse uma pessoa de fora.",
+          "ancora": "Antes de publicar, vou ler tudo como se fosse de fora.",
           "alvo": "debinha-inventor",
-          "pose": "pensar",
-          "expressao": "atencao"
+          "pose": "falando",
+          "expressao": "atencao",
+          "tom": "[confident, clear, unhurried voice]"
         },
         {
           "ancora": "uma foto de um colega rindo no intervalo,",

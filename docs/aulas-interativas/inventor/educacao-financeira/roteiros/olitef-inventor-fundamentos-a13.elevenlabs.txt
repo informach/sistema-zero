@@ -1,4 +1,4 @@
-[curious] Debinha quer um tênis novo e achou o mesmo modelo em duas lojas pela internet. Na loja A, o anúncio mostra cento e quarenta reais, com um relógio piscando: só hoje! Na loja B, cento e quarenta e quatro, com a entrega incluída. Qual parece mais barata?
+[curious] Debinha quer um tênis novo e achou o mesmo modelo em duas lojas pela internet. Na loja A, o anúncio mostra cento e quarenta reais, com um relógio piscando: só hoje! Relógio piscando, eu compro agora mesmo! Na loja B, cento e quarenta e quatro, com a entrega incluída. Qual parece mais barata?
 
 [confident, clear, unhurried voice] Antes de correr, abra o carrinho, porque é ali que aparece o total. Na loja A, o carrinho acrescenta dezoito de frete e tira doze de um desconto oficial da loja. Então monte o total de A juntando o produto e o frete e tirando o desconto uma vez só, e só depois compare com B. Quem decide é a conta, não o relógio do anúncio.
 
@@ -6,7 +6,7 @@
 
 [long pause]
 
-[upbeat, welcoming voice] Numa prova, às vezes a gente erra uma conta que sabia fazer só porque respondeu outra pergunta. Olha este caso: o plano de celular de Dedé custa trinta reais por mês, e a questão pergunta quanto ele gasta no ano. Qual é a palavra que decide?
+[upbeat, welcoming voice] Numa prova, às vezes a gente erra uma conta que sabia fazer só porque respondeu outra pergunta. Olha este caso: o plano de celular de Dedé custa trinta reais por mês, e a questão pergunta quanto ele gasta no ano. Trinta reais, essa foi fácil! Calma, Zappy: qual é a palavra que decide?
 
 [engaging, energetic, conversational voice] É ano. Então a resposta não é trinta, que é o valor de um mês, e sim doze vezes trinta, trezentos e sessenta reais por ano. Por isso vale seguir quatro passos: ler a pergunta com calma, achar a palavra que decide e a unidade da resposta, separar só os dados que ela pede e, no fim, conferir por estimativa se a resposta faz sentido. Palavras como total, por mês e exceto mudam tudo.
 

@@ -1,6 +1,6 @@
 # Matemática do Arquiteto em flat 2D: o acervo da produção
 
-Curso **A arquitetura de uma boa solução** (Arquiteto, 13 e 14 anos, 8º e 9º anos): 38 aulas, 98 clipes, cerca de 147 minutos de vídeo (8845 s estimados pela fala, com as 204 pausas de participação; o tempo real vem do áudio gerado). O contrato de produção é o [Storyboard para produção no EdiSVG](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md); a direção visual é a da [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html), na linguagem Laboratório de ideias. O review pedagógico e o que mudou estão em [REVIEW.md](REVIEW.md). Este README é escrito pelo `storyboards.py`: as tabelas saem da fonte.
+Curso **A arquitetura de uma boa solução** (Arquiteto, 13 e 14 anos, 8º e 9º anos): 38 aulas, 98 clipes, cerca de 149 minutos de vídeo (8946 s estimados pela fala, com as 204 pausas de participação; o tempo real vem do áudio gerado). O contrato de produção é o [Storyboard para produção no EdiSVG](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md); a direção visual é a da [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html), na linguagem Laboratório de ideias. O review pedagógico e o que mudou estão em [REVIEW.md](REVIEW.md). Este README é escrito pelo `storyboards.py`: as tabelas saem da fonte.
 
 | Arquivo | O que tem |
 | --- | --- |
@@ -8,6 +8,7 @@ Curso **A arquitetura de uma boa solução** (Arquiteto, 13 e 14 anos, 8º e 9º
 | `cenas.json` | O contrato de cena dos 98 clipes, para montar no EdiSVG (planos, eventos, poses, figurinos, pausas e o último quadro) |
 | `storyboards.py` | Escreve os storyboards, o `cenas.json` e este README a partir da fonte (`--check` confere) |
 | `conferir.py` | A conferência: clipes, âncoras, pausas, fala = `.elevenlabs.txt` = fonte, Na tela, comparação, plano do jogo, solução em linhas, Rever, respostas, vocabulário, acervo e aposentadorias |
+| `../vozes/zappy-videos.elevenlabs.txt`, `../vozes/dede-videos.elevenlabs.txt`, `../vozes/debinha-videos.elevenlabs.txt` | As falas do Zappy, do Dedé e da Debinha nos vídeos, cada uma na voz de quem fala, uma por bloco, na ordem dos clipes |
 
 ## A fonte: fala e folha juntas
 
@@ -29,19 +30,79 @@ O `--faixa arquiteto` regera só o Arquiteto (curso-editorial, roteiros, falas e
 
 ## Como cada clipe funciona
 
+- **Abertura do curso**: o primeiro clipe da aula 1 abre o curso antes da história: a Helena se apresenta e diz do que é o curso, o Zappy aparece e fala uma frase, a Helena conta três coisas que a pessoa vai fazer (cada uma em desenho quando é falada), diz como as aulas funcionam e pergunta “Vamos começar?”; a abertura sai e a história da aula 1 começa.
 - **Clipe 1 (`video-N-ideia`)**: uma situação de quem tem 13 ou 14 anos, com o Dedé ou a Debinha (o jogo que o Dedé desenvolve no Estúdio, o canal, o grêmio, o interclasse, a banda, a feira de ciências, o treino da olimpíada), o problema, uma hipótese posta à prova no quadro de investigação, a notação com o significado de cada símbolo e, quando cabe, o limite da hipótese ou um contraexemplo. É a ideia do momento 1 do Faça você, num caso diferente do dele.
 - **Clipe 2 (`video-N-ideia-1` nas aulas 1 a 22, `video-N-aplicar` nas 23 a 38)**: a ideia do momento 2, com duas estratégias que partem do mesmo estado inicial (a do Dedé e a da Debinha, alternando quem tem a que generaliza), comparadas pelo que cada uma torna visível e pelas condições em que vale. No fim, o **plano** do jogo dito em voz e mostrado no cartão do plano com as mesmas palavras do jogo, e o caso do momento 1 no visual do jogo, parado na previsão que o jogo pede logo depois. O vídeo nunca mostra a resposta do Faça você nem a da previsão.
 - **Solução em linhas**: antes do jogo, algum clipe mostra uma solução escrita em linhas numeradas e confere uma delas por um critério (o mesmo gesto da revisão do jogo, que pede tocar a linha com o erro e escolher a correção).
 - **Clipe 3 (`video-N-conferir`, aulas 1 a 22, depois do Faça você)**: "Revisão com critério". A solução do Dedé ou da Debinha, escrita em linhas, tem uma linha com a falha que a revisão do jogo mostra, numa situação nova; quem assiste acha a linha e o critério que a pega na pausa, a Helena explica sem julgar e o clipe termina num pedido para refazer ou justificar em voz alta. Fecha a aula com "Quando terminar, clique em Concluir aula.". Nas aulas 23 a 38, o Faça você fecha a aula.
 - **Pausa de participação**: cada `[short pause]` da fala é uma pausa de 3 s na edição. A imagem fica parada, a Helena fica em `escuta` com a boca em repouso, e nada se revela antes do fim. Na geração do ElevenLabs a tag marca o lugar; o silêncio de 3 s é ajustado na montagem. Entre os clipes, `[long pause]`, com uns 3 s para o corte.
 - **Professora**: Helena em todos os clipes, com o figurino `helena-aula`. Entra no começo, sai do quadro nos planos `detalhe`, `superior` e `comparacao` (só a voz conduz) e volta no convite final.
-- **Dedé e Debinha**: na versão Arquiteto, atuam sem voz própria; quando a Helena conta o que um deles pensou, ele reage com pose e expressão contidas (e, no engano, um balão de pensamento com a conta). A discordância é respeitosa e o humor vem da situação; ninguém é ridicularizado por errar.
-- **Zappy**: não aparece nem fala no vídeo. Ele acompanha o Faça você na página.
+- **Dedé e Debinha**: na versão Arquiteto, atuam na cena e, em 33 clipes (no máximo um por aula; tabela abaixo), dizem uma frase curta de adolescente de 13 e 14 anos com a própria voz, de até catorze palavras: uma aposta, uma objeção ou um plano, nunca a resposta. Nunca falam no clipe em que o Zappy fala, na abertura do curso nem na pausa, e a Helena não repete nem conta o que eles disseram. No resto do tempo, quando a Helena conta o que um deles pensou, ele reage com pose e expressão contidas (e, no engano, um balão de pensamento com a conta). A discordância é respeitosa e o humor vem da situação; ninguém é ridicularizado por errar.
+- **Zappy**: entra só quando a cena precisa dele, em 18 dos 98 clipes (no máximo uma vez por aula; tabela abaixo), na abertura do curso e como parceiro de teste ou contraponto, com humor breve: propõe o caso de fronteira ou tenta o engano comum para a cena mostrar por que não funciona. Ele fala com a própria voz, uma frase de até catorze palavras, e a Helena responde pelo nome, sem repetir. Nunca dá a resposta, nunca diz se algo está certo, nunca fala nem se mexe na pausa e nunca fica perto do resultado nem no palco do jogo. Arte oficial, sem redesenho. Na página, ele acompanha o Faça você.
+- **Vozes na montagem**: a Helena grava o clipe inteiro, com as frases do Zappy, do Dedé e da Debinha, para dar o tempo; no Estúdio, `dialogos` troca só aquele trecho pela tomada de quem fala, e só a boca de quem fala se mexe. As vozes nunca se sobrepõem. Ouvir um teste da voz do Dedé e da Debinha antes de gravar o curso: se soar como adulto imitando adolescente, a frase volta para a narração da Helena.
 - **Texto na cena**: numerais grandes (56 px ou mais), etiquetas de medida, a notação que a fala explica, as linhas numeradas da solução revisada e as linhas do cartão do plano e do quadro de investigação, de até seis palavras. A fala diz tudo; nenhuma frase escrita é necessária para entender a cena. A câmera fica parada enquanto um número, uma conta ou uma tabela está sendo lida.
 
 ## O quadro de investigação
 
 A bancada de projeto do Laboratório de ideias vira um componente só: um quadro com três áreas fixas, sempre na mesma ordem e posição, com os rótulos **Problema**, **Hipótese** e **Teste**. O problema entra na primeira área, a aposta fica pulsando vazia na segunda durante a pausa, e o teste ocupa a terceira; uma hipótese que não resiste ao teste é riscada, nunca apagada. Aparece em 34 clipes: 1-ideia, 2-ideia, 3-ideia, 4-ideia, 5-ideia, 6-ideia, 7-ideia, 8-ideia, 9-ideia, 10-ideia, 11-ideia, 13-ideia, 17-ideia, 18-ideia, 19-ideia, 20-ideia, 21-ideia, 22-ideia, 23-ideia, 24-ideia, 25-ideia, 26-ideia, 27-ideia, 28-ideia, 29-ideia, 30-ideia, 31-ideia, 32-ideia, 33-ideia, 34-ideia, 35-ideia, 36-ideia, 37-ideia, 38-ideia. Nos planos de comparação, as duas estratégias ocupam metades fixas do quadro, com a mesma escala e o mesmo estado inicial, e só o lado em discussão se mexe.
+
+## Onde o Zappy, o Dedé e a Debinha falam
+
+Cada frase é dita com a voz de quem fala. A Helena grava o clipe inteiro com a frase, para dar o tempo, e a montagem troca só aquele trecho pela tomada de quem fala (`../vozes/zappy-videos.elevenlabs.txt`, `../vozes/dede-videos.elevenlabs.txt` e `../vozes/debinha-videos.elevenlabs.txt`). Depois da fala do Zappy, a Helena responde pelo nome; a fala do Dedé ou da Debinha ela não repete nem conta.
+
+| Clipe | Quem | A fala | Função |
+| --- | --- | --- | --- |
+| `video-1-ideia` | Zappy | “Então o meu trabalho é tentar derrubar cada plano?” | apresentar o parceiro de teste |
+| `video-1-ideia-1` | Dedé | “Vou listar todas as ordens, assim nenhuma escapa.” | o plano de quem resolve |
+| `video-2-conferir` | Dedé | “Somei as três partes e deu setenta, então para mim está certo.” | a objeção que a cena vai conferir |
+| `video-3-ideia-1` | Zappy | “Resto zero, então toca a música zero, antes do funk?” | tentar o engano comum |
+| `video-3-conferir` | Dedé | “Quero achar o exercício do dia vinte e três sem contar no dedo.” | o que quem resolve quer |
+| `video-4-ideia` | Dedé | “Para mim são oito modelos: quatro mais dois mais dois.” | a aposta que a cena vai conferir |
+| `video-4-ideia-1` | Zappy | “Então eu risco a linha inteira do atum e pronto?” | tentar o engano comum |
+| `video-5-ideia` | Dedé | “Quatro bastam, é só virem todas azuis.” | a aposta que a cena vai conferir |
+| `video-5-ideia-1` | Zappy | “E se eu rodar a simulação mil vezes, aí garante?” | o contraponto, com humor |
+| `video-7-ideia` | Dedé | “Pronto: cinco kits fechados, e sobram treze parafusos.” | o que quem resolve fez |
+| `video-8-ideia` | Debinha | “Dois ímpares deram par, mas aposto que foi só coincidência.” | a aposta que a cena vai conferir |
+| `video-8-ideia-1` | Zappy | “Então todo canteiro com número par de quadrados dá certo?” | tentar o engano comum |
+| `video-9-ideia` | Dedé | “Fácil: metade para cada chapa e mais dez para a azul.” | o plano de quem resolve |
+| `video-10-ideia` | Zappy | “E se a nota dissesse cinco médias a mais, e não quatro?” | propor o caso de fronteira |
+| `video-10-ideia-1` | Debinha | “Fiz duas cestas a mais que você, Dedé.” | o que a pessoa sente |
+| `video-11-ideia` | Debinha | “Subiu vinte e desceu vinte, então volta aos mesmos cinquenta reais.” | a aposta que a cena vai conferir |
+| `video-12-ideia` | Debinha | “Vinte quilômetros a pé num passeio da escola, sério?” | a objeção que a cena vai conferir |
+| `video-13-ideia` | Dedé | “O meu plano começa em dez, então sai sempre mais barato.” | a aposta que a cena vai conferir |
+| `video-14-ideia` | Debinha | “O robô anda oito e sobe seis, então o baú fica a catorze.” | a aposta que a cena vai conferir |
+| `video-14-ideia-1` | Zappy | “E se só o lado de baixo dobrar, a reta dobra também?” | propor o caso de fronteira |
+| `video-15-ideia` | Dedé | “Lado três vezes maior, então três latas de tinta resolvem.” | a aposta que a cena vai conferir |
+| `video-16-ideia` | Debinha | “É só somar seis e oito: compro catorze metros de fio.” | o plano de quem resolve |
+| `video-16-conferir` | Zappy | “E como saber qual lado é a hipotenusa sem medir nada?” | fazer a pergunta de quem assiste |
+| `video-17-ideia` | Dedé | “Cada lado dá um triângulo, então são sete de cento e oitenta.” | registrar a aposta |
+| `video-18-ideia` | Zappy | “Catorze de vinte e sete passa da metade, então a hipótese venceu?” | tentar o engano comum |
+| `video-18-ideia-1` | Debinha | “As bases são iguais, então aposto que as duas têm o mesmo ar.” | mostrar a estratégia 1 (a aposta da Debinha) |
+| `video-19-ideia` | Zappy | “E se cada bola fosse de uma cor diferente?” | propor o caso de fronteira |
+| `video-19-ideia-1` | Dedé | “Vou listar todas as filas, uma por uma, sem pular nenhuma.” | mostrar a estratégia 1 (o plano do Dedé) |
+| `video-20-ideia` | Debinha | “São dois anos, então o nono tem metade da chance na primeira.” | registrar a aposta |
+| `video-21-ideia` | Dedé | “Sem perguntar para ela, ninguém garante nada.” | registrar a objeção |
+| `video-21-ideia-1` | Zappy | “Os três nomes testados deram vôlei, isso não conta como prova?” | tentar o engano comum |
+| `video-22-ideia` | Debinha | “É só jogar bastante, uma hora eu chego lá.” | registrar a aposta |
+| `video-23-ideia` | Zappy | “Menos quinze vezes menos quinze também não dá duzentos e vinte e cinco?” | propor o caso de fronteira |
+| `video-23-aplicar` | Dedé | “É perto, então o lado deve ser uns dezessete.” | a aposta do Dedé |
+| `video-24-ideia` | Debinha | “Cento e dez dividido por dois: cinquenta e cinco cada motor.” | registrar a aposta |
+| `video-25-ideia` | Dedé | “Fácil: a mediana é o número do meio da lista, então é trinta.” | registrar a aposta |
+| `video-25-aplicar` | Zappy | “E se o vinte tivesse virado cinco, em vez de cinquenta?” | propor o caso de fronteira |
+| `video-26-ideia` | Dedé | “Tirando os oito e dividindo por dois, você vendeu dezesseis.” | registrar a aposta |
+| `video-27-ideia` | Dedé | “Quarenta e dois mais trinta: setenta e dois votos, fechou.” | registrar a aposta |
+| `video-28-ideia` | Debinha | “Dezenove dividido por três: uns seis reais cada coisa.” | registrar o chute |
+| `video-29-ideia` | Dedé | “Eu desfaço na ordem do poder: primeiro divido por quatro.” | registrar o plano |
+| `video-30-ideia` | Debinha | “Vou pondo e trocando até todas as linhas darem certo.” | registrar o plano |
+| `video-30-aplicar` | Zappy | “E se só o noventa crescesse, o atalho ainda funcionava?” | propor o caso de fronteira |
+| `video-31-ideia` | Zappy | “E se um canto do polígono apontar para dentro?” | propor o caso de fronteira |
+| `video-31-aplicar` | Debinha | “Não vou traçar tudo de novo: eu parto do hexágono.” | o plano da Debinha |
+| `video-33-ideia` | Dedé | “Moleza: é só fazer mil trezentos e cinquenta menos dois.” | registrar a aposta |
+| `video-35-ideia` | Dedé | “Aposto que o canteiro comprido gasta menos cerca, porque é fininho.” | registrar a aposta |
+| `video-35-aplicar` | Zappy | “Mas por que parar no seis, se ainda sobra linha para testar?” | fazer a pergunta de quem assiste |
+| `video-36-ideia` | Zappy | “E se a vizinha da esquerda também estiver vazia?” | propor o caso de fronteira |
+| `video-37-ideia` | Zappy | “E se o mapa fosse quadrado, tipo treze por treze?” | propor o caso de fronteira |
+| `video-38-aplicar` | Debinha | “Vírgula três, três, três: então sobram trinta e três parafusos.” | a aposta da Debinha |
 
 ## Elenco e figurino
 
@@ -61,15 +122,19 @@ O acervo flat 2D (`art/aulas/flat-2d/prototipos/`, projetos em `art/aulas/flat-2
 
 | Pose | Quem usa (vezes) | Existe? | Como fazer |
 | --- | --- | --- | --- |
-| `repouso` | Dedé (155), Debinha (157) | sim | rig atual |
+| `repouso` | Helena (13), Dedé (170), Debinha (177) | sim | rig atual |
 | `apontar-e` | Debinha (3) | sim | rig atual |
-| `apontar-d` | Helena (35), Dedé (16), Debinha (11) | sim | rig atual |
-| `apresentar` | Helena (164), Dedé (7), Debinha (6) | sim | rig atual |
-| `escuta` | Helena (204) | **falta** | a mesma da Faísca: cabeça inclinada, mãos juntas na cintura, boca `rest` |
-| `pensar` | Dedé (76), Debinha (71) | **falta** | mão no queixo ou caneta encostada no queixo, olhar para o objeto |
+| `apontar-d` | Helena (36), Dedé (12), Debinha (10) | sim | rig atual |
+| `apresentar` | Helena (169), Dedé (7), Debinha (6) | sim | rig atual |
+| `escuta` | Helena (221) | **falta** | a mesma da Faísca: cabeça inclinada, mãos juntas na cintura, boca `rest` |
+| `pensar` | Dedé (77), Debinha (71) | **falta** | mão no queixo ou caneta encostada no queixo, olhar para o objeto |
 | `surpresa` | Dedé (7), Debinha (7) | parcial | sobrancelhas altas, boca `O` pequena, cabeça um pouco para trás |
-| `sentado` | Dedé (32), Debinha (29) | **falta** | sentado na banqueta da bancada, na cadeira da escrivaninha, na carteira, na cama ou na arquibancada |
-| `agachado` | Dedé (1), Debinha (3) | **falta** | de cócoras diante do objeto, com o joelho da frente apoiado |
+| `sentado` | Dedé (37), Debinha (34) | **falta** | sentado na banqueta da bancada, na cadeira da escrivaninha, na carteira, na cama ou na arquibancada |
+| `agachado` | Dedé (1), Debinha (4) | **falta** | de cócoras diante do objeto, com o joelho da frente apoiado |
+| `falando` | Dedé (19), Debinha (14) | sim | as dez bocas do rig articulam a frase; o corpo fica no gesto da frase, e só a boca de quem fala se mexe |
+| `saudacao` | Zappy (1) | sim | arte oficial do Zappy, com os controles do projeto oficial |
+| `pensando` | Zappy (16) | sim | arte oficial do Zappy, com os controles do projeto oficial |
+| `falando` | Zappy (18) | sim | arte oficial do Zappy, com os controles do projeto oficial |
 
 As poses que faltam são as mesmas que as outras faixas pedem, desenhadas no corpo de 13 e 14 anos, com amplitude menor. Expressões usadas pela Helena: `curiosa`, `atencao`, `descoberta` e `satisfeita`. Nenhum clipe do Arquiteto pede vista de costas.
 
@@ -142,7 +207,7 @@ O fim do clipe 2 mostra o caso do momento 1 com a cara do jogo que vem logo depo
 
 Todos faltam no acervo, menos os numerais. Objetos grandes, contorno firme, números grandes; a cor nunca é a única pista (o pedaço que sai também fica cinza, a parte contada também ganha o número, a hipótese derrubada também é riscada). A notação que a fala explica (como 8 × 100 + 6 × 10 + 1 ou 1 : 5000) aparece embaixo do objeto, com o nome de cada parte.
 
-- **Aula 1**: `robo-da-equipe`, `carta-de-numero`, `quadro-de-investigacao`, `casa-tracejada`, `numeral-grande`, `notacao-100a-10b-c`, `lista-de-ordens`, `solucao-em-linhas`, `cartao-do-plano`, `casas-e-cartoes`, `rifa`.
+- **Aula 1**: `abertura-do-curso`, `robo-da-equipe`, `carta-de-numero`, `quadro-de-investigacao`, `casa-tracejada`, `numeral-grande`, `notacao-100a-10b-c`, `lista-de-ordens`, `solucao-em-linhas`, `cartao-do-plano`, `casas-e-cartoes`, `rifa`.
 - **Aula 2**: `cronograma-do-treino`, `barra-de-tempo`, `linha-de-corte`, `quadro-de-investigacao`, `numeral-grande`, `notacao-fracao-da-fracao`, `planilha-da-verba`, `barra-de-dinheiro`, `solucao-em-linhas`, `cartao-do-plano`, `barra-do-jogo`, `bandeja-de-mudas`, `muda-de-alface`, `barra-de-quadradinhos`.
 - **Aula 3**: `notebook`, `chefao-do-jogo`, `quadro-de-investigacao`, `fila-de-golpes`, `notacao-4q-r`, `numeral-grande`, `playlist`, `contagem-de-tres-em-tres`, `notacao-3q-r`, `solucao-em-linhas`, `cartao-do-plano`, `fila-do-jogo`, `ficha-de-treino`, `fila-de-exercicios`.
 - **Aula 4**: `camiseta-da-formatura`, `arvore-de-escolhas`, `quadro-de-investigacao`, `notacao-a-b-c`, `numeral-grande`, `cardapio-da-feira`, `tabela-de-pares`, `casos-em-linhas`, `solucao-em-linhas`, `cartao-do-plano`, `tabela-do-jogo`, `escala-do-plantao`.
@@ -197,4 +262,4 @@ Todos faltam no acervo, menos os numerais. Objetos grandes, contorno firme, núm
 1. As poses e os conjuntos de expressão que faltam no Dedé e na Debinha Arquiteto (as mesmas das outras faixas, no corpo de 13 e 14 anos).
 2. O quadro de investigação, o cartão do plano e a solução em linhas (três componentes só, com rótulos trocáveis), o `palco-do-jogo` com os 38 casos e os cenários mais usados (`sala-do-gremio`, `laboratorio-maker`, `sala-de-aula-9-ano`, `quarto-do-dede-arquiteto`: 65 dos 98 clipes).
 3. Os figurinos de escola (`dede-arquiteto-escola`, `debinha-arquiteto-escola`) e de treino; depois os de cena.
-4. Uma aula piloto inteira: a 2 (frações com um inteiro de referência), para testar a voz, as pausas de 3 s, o quadro de investigação, a comparação das duas estratégias, a notação, a previsão antes do jogo, a revisão com critério depois do Faça você e o tempo dos gestos antes das outras 37.
+4. Uma aula piloto inteira: a 2 (frações com um inteiro de referência), para testar a voz, as pausas de 3 s, o quadro de investigação, a comparação das duas estratégias, a notação, a previsão antes do jogo, a revisão com critério depois do Faça você a troca das vozes do Zappy, do Dedé e da Debinha e o tempo dos gestos antes das outras 37.

@@ -5,7 +5,7 @@
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Texto na cena só em números, letras de loja e rótulos curtos (no mínimo 56 px, até seis palavras); a fala explica.
 
 ## Clipe olitef-explorador-fundamentos-a13-p01 · Pressa, frete e senha
-Duração estimada: 66 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debinha criança · Cenário: mesa de casa com o computador desenhado
+Duração estimada: 71 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: mesa de casa com o computador desenhado
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -18,14 +18,17 @@ Duração estimada: 66 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debin
 | 7 | “Quarenta e quinze dão cinquenta e cinco” | comparação | Quadro com preço, frete e total, uma coluna por vez. | Helena `contar-dedos` | linha B | juntar |
 | 8 | “a loja B sai cinco reais mais barata” | comparação | Os totais 55 e 50 lado a lado, com contorno no 50. | Helena `apresentar` | quadro | conferir |
 | 9 | “chega uma mensagem” | próximo | Um balão de mensagem desenhado com um cadeado e a palavra senha, sem link, botão ou campo de dados. | Debinha `surpresa` | quadro | pressão |
-| 10 | “O certo é parar” | conjunto | Debinha tira as mãos do teclado e se vira para a avó, que se aproxima. | Debinha `apontar-d` para a tela; Helena `apresentar` | tela | proteger os dados |
-| 11 | “Agora é a sua vez de comparar as lojas com calma” | comparação | As duas lojas de volta, sem o total. | Helena `apresentar` e termina em `escuta` | tudo | passar a vez |
+| 10 | “Eu mando a senha e ganho o desconto?” | médio | O Zappy pousa ao lado do computador, longe do balão da mensagem, e fala. | Zappy fala, curioso; Helena, de boca parada | tela | a pergunta do Zappy |
+| 11 | “O certo é parar” | conjunto | Debinha tira as mãos do teclado e se vira para a avó, que se aproxima. | Debinha `apontar-d` para a tela; Helena `apresentar` | tela | proteger os dados |
+| 12 | “Agora é a sua vez de comparar as lojas com calma” | comparação | As duas lojas de volta, sem o total. | Helena `apresentar` e termina em `escuta` | tudo | passar a vez |
+
+**Voz do Zappy:** “Eu mando a senha e ganho o desconto?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 1, somando 3 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
 **Último quadro:** As páginas das duas lojas lado a lado com preço e frete, sem o total montado.
 
-**Acervo usado:** elenco `helena`, `debinha-crianca`; cenário `computador-casa`; objetos `computador`, `anuncio-mochila`, `relogio-contagem`, `quadro-tres-colunas`, `balao-mensagem`, `cadeado`, `figurante-avo`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`, `debinha-crianca`, `zappy`; cenário `computador-casa`; objetos `computador`, `anuncio-mochila`, `relogio-contagem`, `quadro-tres-colunas`, `balao-mensagem`, `cadeado`, `figurante-avo`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-explorador-fundamentos-a13-p02 · O que a pergunta pede?
 Duração estimada: 58 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé criança · Cenário: mesa com as oito fichas

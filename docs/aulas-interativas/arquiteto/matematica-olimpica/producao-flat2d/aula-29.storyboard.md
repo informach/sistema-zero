@@ -6,19 +6,22 @@ Fala completa e Na tela: [roteiro da aula](../aulas/29-algoritmos.roteiro.md). A
 
 ## Clipe video-29-ideia · Do fim para o começo
 
-Duração estimada: 82 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `quarto-do-dede-arquiteto` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto`, Debinha Arquiteto `debinha-arquiteto`
+Duração estimada: 81 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `quarto-do-dede-arquiteto` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto`, Debinha Arquiteto `debinha-arquiteto`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “No jogo do Dedé, um poder multiplica os pontos por quatro e depois cobra nove de taxa.” | conjunto | Quarto do Dedé; no notebook, a tela do jogo com o poder “× 4, depois − 9” e o placar “51”; Debinha com o controle, Dedé ao lado. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `sentado`; Debinha `sentado` | notebook | situar |
 | 2 | “Ela quer saber com quantos pontos entrou.” | detalhe | O quadro de investigação ao lado; na área Problema, uma máquina com duas caixas, “× 4” e “− 9”, a entrada “?” e a saída 51. | só a voz da Helena | notebook | apresentar o problema |
-| 3 | “O Dedé tentou desfazer na ordem do poder, dividindo por quatro primeiro.” | detalhe | Na área Hipótese: 51 ÷ 4 = 12,75, com um ponto de interrogação. | Dedé `pensar` | problema | registrar a hipótese |
-| 4 | “Qual passo deveria ser desfeito primeiro?” | detalhe | Nada se mexe; as duas caixas da máquina pulsam. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | pôr a hipótese à prova |
-| 5 | “O último.” | detalhe | Na área Teste, a máquina roda de trás para a frente: a caixa “− 9” vira “+ 9” e 51 vira 60. | só a voz da Helena | hipótese | testar |
-| 6 | “Depois, multiplicar por quatro se desfaz dividindo por quatro: sessenta dividido por quatro, quinze.” | detalhe | A caixa “× 4” vira “÷ 4” e 60 vira 15 na entrada. | só a voz da Helena | máquina | testar |
-| 7 | “É como abrir um presente: o papel foi o último a entrar, então sai primeiro, e só depois abre a caixa.” | detalhe | Um presente embrulhado: o papel sai primeiro, depois a tampa da caixa abre. | só a voz da Helena | máquina | analogia |
-| 8 | “Na notação, quatro xis menos nove é igual a cinquenta e um, e desfazer a máquina é resolver a equação.” | detalhe | Embaixo da máquina: 4x − 9 = 51, com “x: os pontos da entrada”; depois 4x = 60, x = 15; e 15 · 4 − 9 = 51 com um visto verde. | só a voz da Helena | máquina | notação com significado |
-| 9 | “Explique em voz alta por que desfazer na ordem do poder não funcionou.” | conjunto | Volta à máquina desfeita e ao quadro de investigação completo, parados. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 3 | “Eu desfaço na ordem do poder: primeiro divido por quatro.” | medio | Dedé fala, sentado ao lado da Debinha, olhando o notebook; na área Hipótese aparece “51 ÷ 4”; nada mais se mexe. | Dedé `falando`; Debinha `sentado` | problema | registrar o plano |
+| 4 | “Cinquenta e um dividido por quatro não dá um número inteiro.” | detalhe | Na área Hipótese, a conta se completa: 51 ÷ 4 = 12,75, com um ponto de interrogação. | Dedé `pensar` | problema | testar o plano |
+| 5 | “Qual passo deveria ser desfeito primeiro?” | detalhe | Nada se mexe; as duas caixas da máquina pulsam. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | pôr a hipótese à prova |
+| 6 | “O último.” | detalhe | Na área Teste, a máquina roda de trás para a frente: a caixa “− 9” vira “+ 9” e 51 vira 60. | só a voz da Helena | hipótese | testar |
+| 7 | “Depois, multiplicar por quatro se desfaz dividindo por quatro: sessenta dividido por quatro, quinze.” | detalhe | A caixa “× 4” vira “÷ 4” e 60 vira 15 na entrada. | só a voz da Helena | máquina | testar |
+| 8 | “É como abrir um presente: o papel foi o último a entrar, então sai primeiro, e só depois abre a caixa.” | detalhe | Um presente embrulhado: o papel sai primeiro, depois a tampa da caixa abre. | só a voz da Helena | máquina | analogia |
+| 9 | “Na notação, quatro xis menos nove é igual a cinquenta e um, e desfazer a máquina é resolver a equação.” | detalhe | Embaixo da máquina: 4x − 9 = 51, com “x: os pontos da entrada”; depois 4x = 60, x = 15; e 15 · 4 − 9 = 51 com um visto verde. | só a voz da Helena | máquina | notação com significado |
+| 10 | “Explique em voz alta por que desfazer na ordem do poder não funcionou.” | conjunto | Volta à máquina desfeita e ao quadro de investigação completo, parados. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+
+**Voz do Dedé:** “Eu desfaço na ordem do poder: primeiro divido por quatro.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** a máquina do poder desfeita do fim para o começo, com a equação e a conferência para a frente embaixo, parada, enquanto quem assiste explica em voz alta.
 

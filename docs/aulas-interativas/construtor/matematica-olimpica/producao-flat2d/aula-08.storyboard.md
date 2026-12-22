@@ -49,12 +49,15 @@ Duração estimada: 60 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Na horta da escola, o canteiro do Dedé é dividido em quadradinhos de um metro, e em cada quadradinho vai uma muda.” | conjunto | Horta da escola; Dedé de chapéu de palha e luvas ao lado de um canteiro em grade de três linhas de 8. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso` | canteiro | situar |
-| 2 | “O canteiro tem três linhas de oito quadradinhos.” | conjunto | Um balão de pensamento sobre o Dedé com 3 + 8 = 11. | Dedé `pensar` | canteiro | mostrar o engano |
-| 3 | “Onze mudas dão para encher o canteiro?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso` | tudo | prever |
-| 4 | “Não dão.” | detalhe | Um lado de 3 e um lado de 8 ganham contorno na borda; depois o contorno some e o dentro do canteiro ganha um preenchimento leve. | só a voz da Helena | canteiro | explicar o engano |
-| 5 | “São três linhas de oito: oito, dezesseis, vinte e quatro.” | detalhe | As linhas se enchem de mudas uma de cada vez, com 8, 16 e 24. | só a voz da Helena | linhas cheias | contar junto |
-| 6 | “Então, para a área, conte linhas iguais, e não some os lados.” | medio | O balão do Dedé some; ele faz cara de descoberta. | Helena `apresentar` (satisfeita); Dedé `surpresa` | canteiro | nomear a ideia |
-| 7 | “Explique em voz alta, como se fosse para o Dedé, por que onze mudas não enchem o canteiro.” | medio | A cena parada no canteiro cheio, com o 24. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
+| 2 | “O canteiro tem três linhas de oito quadradinhos, e o Dedé somou três mais oito.” | conjunto | Um balão de pensamento sobre o Dedé com 3 + 8 = 11. | Dedé `pensar` | canteiro | mostrar o engano |
+| 3 | “Fácil, vou precisar de onze mudas!” | conjunto | Dedé fala, com uma muda na mão; nada mais se mexe. | Dedé `falando` | canteiro | mostrar o engano |
+| 4 | “Onze mudas dão para encher o canteiro?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso` | tudo | prever |
+| 5 | “Não dão.” | detalhe | Um lado de 3 e um lado de 8 ganham contorno na borda; depois o contorno some e o dentro do canteiro ganha um preenchimento leve. | só a voz da Helena | canteiro | explicar o engano |
+| 6 | “São três linhas de oito: oito, dezesseis, vinte e quatro.” | detalhe | As linhas se enchem de mudas uma de cada vez, com 8, 16 e 24. | só a voz da Helena | linhas cheias | contar junto |
+| 7 | “Então, para a área, conte linhas iguais, e não some os lados.” | medio | O balão do Dedé some; ele faz cara de descoberta. | Helena `apresentar` (satisfeita); Dedé `surpresa` | canteiro | nomear a ideia |
+| 8 | “Explique em voz alta, como se fosse para o Dedé, por que onze mudas não enchem o canteiro.” | medio | A cena parada no canteiro cheio, com o 24. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
+
+**Voz do Dedé:** “Fácil, vou precisar de onze mudas!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** o canteiro com as três linhas de oito cheias de mudas e o 24, enquanto quem assiste explica em voz alta.
 

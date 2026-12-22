@@ -5,7 +5,7 @@
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Texto na cena só em números, letras de loja, siglas e rótulos curtos (no mínimo 56 px, até seis palavras); a fala explica.
 
 ## Clipe olitef-inventor-fundamentos-a07-p01 · A taxa de referência e o Copom
-Duração estimada: 86 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé Inventor · Cenário: celular com a manchete, mesa do Copom e a escala da taxa
+Duração estimada: 90 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé Inventor, Zappy · Cenário: celular com a manchete, mesa do Copom e a escala da taxa
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -14,16 +14,19 @@ Duração estimada: 86 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé
 | 3 | “como um ponteiro grande que puxa os pequenos” | comparação | Um mostrador com um ponteiro grande; mostradores menores ao redor acompanham o movimento. | Helena `apontar-d` | manchete | analogia |
 | 4 | “quem decide a Selic é o Copom” | conjunto | Uma mesa com figurantes de terno e blazer diante de um prédio de colunas sem bandeira, brasão nem texto. | Helena `apresentar` | mostrador | quem decide |
 | 5 | “repare na unidade” | detalhe | O cartão por cento ao ano em destaque. | Helena `apontar-d` | mesa | ler a unidade |
-| 6 | “foram três passos” | comparação | Uma escala vertical de 10 a 13; um marcador sobe três passos e cada passo acende com o rótulo ponto percentual. Câmera parada. | Helena `contar-dedos` até três | cartão da unidade | pontos percentuais |
-| 7 | “a taxa DI” | comparação | Os cartões taxa DI, com dois bancos trocando uma seta, e IPCA, com uma cesta, aparecem ao lado da escala. | Helena `apresentar` | escala | outros indicadores |
-| 8 | “Agora um boletim de exemplo” | superior | Um boletim com selo de exemplo e três linhas: meta da Selic de 9% para 11% ao ano, taxa DI 10% e IPCA 4%, cada uma com a sua unidade e o seu período. | Helena sai do quadro | cartões | nova situação |
-| 9 | “Qual deles fala dos preços, e quanto a meta mudou?” | superior | As três linhas do boletim sem nenhuma ligação nem destaque. **Pausa de 4 s.** | Helena volta, `escuta` | tudo | passar a vez |
+| 6 | “Então subiu três por cento, simples assim!” | detalhe | O Zappy pousa ao lado do cartão por cento ao ano e escreve 3% num papelzinho, longe da escala. | Zappy fala, seguro; Helena, de boca parada | cartão da unidade | engano comum do Zappy |
+| 7 | “foram três passos” | comparação | Uma escala vertical de 10 a 13; um marcador sobe três passos e cada passo acende com o rótulo ponto percentual. Câmera parada. | Helena `contar-dedos` até três | cartão da unidade | pontos percentuais |
+| 8 | “a taxa DI” | comparação | Os cartões taxa DI, com dois bancos trocando uma seta, e IPCA, com uma cesta, aparecem ao lado da escala. | Helena `apresentar` | escala | outros indicadores |
+| 9 | “Agora um boletim de exemplo” | superior | Um boletim com selo de exemplo e três linhas: meta da Selic de 9% para 11% ao ano, taxa DI 10% e IPCA 4%, cada uma com a sua unidade e o seu período. | Helena sai do quadro | cartões | nova situação |
+| 10 | “Qual deles fala dos preços, e quanto a meta mudou?” | superior | As três linhas do boletim sem nenhuma ligação nem destaque. **Pausa de 4 s.** | Helena volta, `escuta` | tudo | passar a vez |
+
+**Voz do Zappy:** “Então subiu três por cento, simples assim!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 2, somando 7 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
 **Último quadro:** O boletim de exemplo com as três linhas, sem ligação nem destaque e sem a diferença da meta.
 
-**Acervo usado:** elenco `helena`, `dede-inventor`; cenário `manchete-copom`; objetos `celular-manchete`, `mostrador-ponteiro`, `mesa-copom`, `predio-colunas`, `cartao-unidade`, `escala-taxa`, `cartao-di`, `cartao-ipca`, `boletim-exemplo`, `figurantes-copom`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`, `dede-inventor`, `zappy`; cenário `manchete-copom`; objetos `celular-manchete`, `mostrador-ponteiro`, `mesa-copom`, `predio-colunas`, `cartao-unidade`, `escala-taxa`, `cartao-di`, `cartao-ipca`, `boletim-exemplo`, `figurantes-copom`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-inventor-fundamentos-a07-p02 · Produção não conta toda a história
 Duração estimada: 84 s (pela fala, com 7 s de pausas) · Elenco: Helena · Cenário: rua da cidade de exemplo com a costureira, o cabeleireiro e a bicicleta usada

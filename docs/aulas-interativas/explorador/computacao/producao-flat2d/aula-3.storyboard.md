@@ -27,19 +27,22 @@ Duração estimada: 55 s (pela fala) · Elenco: Helena, Debinha criança · Cen�
 
 ## Clipe computacao-explorador-a03-p02 · Um pedido menor
 
-Duração estimada: 54 s (pela fala) · Elenco: Helena, Dedé criança · Cenário: `oficina-do-clube`
+Duração estimada: 55 s (pela fala) · Elenco: Helena, Dedé criança, Zappy · Cenário: `oficina-do-clube`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Chegou um pedido novo para a prensa:” | conjunto | Dedé entrega um papel de pedido; nele, dois pares com a nuvem na frente. | Dedé `apresentar` | prensa | mudar o caso |
 | 2 | “começando pela nuvem.” | detalhe | O pedido em close: nuvem e sol, nuvem e sol; a primeira nuvem ganha um contorno. | Helena `apontar-d` | prensa | ler o pedido |
-| 3 | “a faixa vai começar com o quê?” | comparação | O carimbo de antes ao lado do pedido; nada é carimbado. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | prever |
-| 4 | “Pois é, com o sol,” | detalhe | A prensa bate uma vez: sai um sol e uma nuvem, e o sol vem na frente. | Helena `apresentar` | pedido | conferir a previsão |
-| 5 | “As batidas mudam só o tamanho da faixa.” | comparação | Três faixas uma embaixo da outra, com uma, duas e três batidas; todas começam pelo sol. | Helena `apresentar` | carimbo | separar ordem e tamanho |
-| 6 | “É como o carimbo de estrelinha da professora:” | detalhe | Uma mão carimba estrelinhas numa folha: uma, depois várias, todas iguais. | Helena `apresentar` | folha | analogia |
-| 7 | “o que precisa mudar, o carimbo, as batidas, ou os dois?” | comparação | O pedido do Dedé ao lado do carimbo de antes e de um contador de batidas vazio, pulsando. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | pedido e carimbo | decidir o que mudar |
-| 8 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; a prensa ao fundo, parada, com um papel em branco. | Helena `apresentar` | prensa | passar a vez |
+| 3 | “Já sei: é só bater menos vezes!” | próximo | O Zappy fala, pousado ao lado da prensa; o pedido e o carimbo ficam parados. | Zappy `falando` | pedido e carimbo | o engano comum |
+| 4 | “a faixa vai começar com o quê?” | comparação | O carimbo de antes ao lado do pedido; nada é carimbado. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | prever |
+| 5 | “Pois é, com o sol,” | detalhe | A prensa bate uma vez: sai um sol e uma nuvem, e o sol vem na frente. | Helena `apresentar` | pedido | conferir a previsão |
+| 6 | “As batidas mudam só o tamanho da faixa.” | comparação | Três faixas uma embaixo da outra, com uma, duas e três batidas; todas começam pelo sol. | Helena `apresentar` | carimbo | separar ordem e tamanho |
+| 7 | “É como o carimbo de estrelinha da professora:” | detalhe | Uma mão carimba estrelinhas numa folha: uma, depois várias, todas iguais. | Helena `apresentar` | folha | analogia |
+| 8 | “o que precisa mudar, o carimbo, as batidas, ou os dois?” | comparação | O pedido do Dedé ao lado do carimbo de antes e de um contador de batidas vazio, pulsando. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | pedido e carimbo | decidir o que mudar |
+| 9 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; a prensa ao fundo, parada, com um papel em branco. | Helena `apresentar` | prensa | passar a vez |
+
+**Voz do Zappy:** “Já sei: é só bater menos vezes!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Termina em:** prensa parada com o papel em branco e o pedido do Dedé ao lado, sem faixa feita; Helena em escuta.
 
-**Acervo usado:** `helena`, `dede-crianca`; cenário `oficina-do-clube`; objetos `prensa`, `pedido-nuvem-sol`, `carimbo-sol-nuvem`, `faixas-de-tamanhos`, `carimbo-de-estrelinha`, `contador-de-batidas`.
+**Acervo usado:** `helena`, `dede-crianca`, `zappy`; cenário `oficina-do-clube`; objetos `prensa`, `pedido-nuvem-sol`, `carimbo-sol-nuvem`, `faixas-de-tamanhos`, `carimbo-de-estrelinha`, `contador-de-batidas`.

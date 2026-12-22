@@ -26,21 +26,21 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Tablet no Wi-Fi da escola. O roteador usa o link do provedor. O painel HTTPS está no servidor externo.",
+              "rever": "Um pedido viaja do aparelho até o servidor passando por várias redes ligadas, a internet, uma rede de redes, como o pedido do Dedé no 4G, do celular à antena, às redes do meio e ao servidor do vestibular. O HTTPS tranca o conteúdo no caminho.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Leve o pedido do tablet ao servidor pelo caminho da escola.",
                 "hints": [
-                  "Comece no dispositivo que envia o pedido.",
-                  "O roteador conecta a rede local ao provedor."
+                  "O pedido é uma pergunta. Quem pergunta, e onde está quem responde?",
+                  "Antes de sair da escola, o pedido passa por um aparelho da própria rede. Qual?"
                 ],
                 "config": {
                   "mechanic": "aula_vs_computacao",
                   "cena": "pedido",
-                  "historia": "O tablet quer consultar o painel remoto. A rede sem fio liga o tablet ao roteador. O provedor dá acesso à internet. Um servidor responde ao pedido feito por HTTPS. O caminho aqui é simplificado. Seguir uma consulta ajuda a localizar o que pode falhar.",
+                  "historia": "Dia de resultado do vestibular. O Dedé está no ponto de ônibus, no 4G, e toca em ver resultado. Esse toque vira um pedido que viaja: do celular até a antena da operadora, o provedor dele, depois por outras redes, e daí até o servidor do vestibular. A internet é isso, uma rede de redes. No wi-fi, quem faz o papel da antena é o roteador. No caminho, o pedido segue regras de comunicação entre aparelhos, os protocolos. Um deles, o HTTPS, tranca o conteúdo para ninguém ler no meio. Com HTTPS, alguém no meio do caminho consegue ler a nota que o Dedé abriu? Polegar. Não consegue. Vê que houve conversa, mas não o conteúdo. Se a antena cair, o que para de funcionar no celular, e o que continua? Guarde essa ideia, porque daqui a pouco é você quem vai levar a consulta do painel até o servidor.",
                   "titulo": "O caminho da consulta",
-                  "quadro": "Tablet no Wi-Fi da escola. O roteador usa o link do provedor. O painel HTTPS está no servidor externo.",
+                  "quadro": "O tablet está no wi-fi da escola. O painel, em HTTPS, fica num servidor fora da escola. A escola contrata um provedor de internet.",
                   "grupos": [
                     {
                       "nome": "1º passo",
@@ -58,14 +58,15 @@
                       "nome": "4º passo",
                       "opcoes": ["Servidor", "Roteador", "Provedor", "Tablet"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 2, 3, 1]
                 },
                 "solution": {
                   "mechanic": "aula_vs_computacao",
                   "cena": "pedido",
                   "planos": [[3, 1, 2, 0]],
-                  "ajuste": "O pedido parte do tablet.",
-                  "tente": "A rede local vem antes do provedor. A resposta parte do servidor.",
+                  "ajuste": "Quem quer ver o painel? O caminho começa em quem pergunta.",
+                  "tente": "Depois do tablet, o pedido ainda está dentro da escola. Que aparelho ele encontra antes de sair?",
                   "explanation": "O pedido percorreu tablet, roteador e provedor até o serviço HTTPS no servidor."
                 }
               }
@@ -73,19 +74,19 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Dois lotes de 4 MB. Link de 6 MB/min. Ampliar para 8 custa 1 crédito. Adiar o segundo lote por 1 minuto custa 1 crédito em tempo.",
+              "rever": "Toda rede tem uma capacidade, e o que decide é o pico, o momento em que tudo acontece junto, como na formatura: transmissão e fotos pediam 12 num link de 10. Espalhar a carga no tempo baixa o pico.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Entregue os dois lotes sem rejeição com no máximo um crédito.",
                 "hints": [
-                  "Some a carga de cada minuto.",
-                  "Mudar o horário ou ampliar o link já resolve. Use só um crédito."
+                  "Some o que sai em cada minuto e compare com a capacidade.",
+                  "Se você ampliar o link e também separar os lotes, quantos créditos gastou?"
                 ],
                 "config": {
                   "mechanic": "aula_vs_computacao",
                   "cena": "carga",
-                  "historia": "O link transmite seis megabytes por minuto. Precisamos enviar dois lotes de quatro megabytes em até dois minutos. Se a soma ultrapassa a capacidade de um minuto, o simulador rejeita o lote excedente. Podemos mudar os horários ou contratar uma ampliação temporária.",
+                  "historia": "Na formatura do terceiro ano, o grêmio vai transmitir a festa ao vivo pela internet da escola. O link de envio da escola aguenta 10 megabits por segundo. A transmissão precisa de 6, e, ao mesmo tempo, o Dedé quer subir as fotos para a nuvem, que pedem mais 6. Juntas, quanto as duas pedem? Diga em voz alta. 12, acima dos 10 que o link aguenta. E aí a transmissão trava bem na hora do discurso. Toda rede tem uma capacidade, e o que decide é o pico, o momento em que tudo acontece junto. Uma saída é espalhar a carga no tempo: as fotos sobem depois da festa, e o pico cai para 6. E se as fotos não pudessem esperar, o que mais mudaria o resultado, e o que isso custaria? Agora é a sua vez: leve a consulta do tablet até o servidor e, depois, entregue os lotes da horta sem estourar o link.",
                   "titulo": "Hora de pico",
                   "quadro": "Dois lotes de 4 MB. Link de 6 MB/min. Ampliar para 8 custa 1 crédito. Adiar o segundo lote por 1 minuto custa 1 crédito em tempo.",
                   "grupos": [
@@ -98,6 +99,7 @@
                       "opcoes": ["Juntos", "Em minutos distintos"]
                     }
                   ],
+                  "exemplo": [1, 1],
                   "previsao": {
                     "nome": "Se os dois lotes saírem juntos no link original, quanto excede o limite?",
                     "opcoes": ["1 MB", "2 MB", "4 MB"]
@@ -108,7 +110,7 @@
                   "cena": "carga",
                   "planos": [[0, 1], [1, 0]],
                   "ajuste": "Calcule quanto chega no primeiro minuto.",
-                  "tente": "Separe os lotes se mantiver 6 MB. Com 8 MB pode enviar juntos.",
+                  "tente": "Some o minuto mais carregado e compare com a capacidade escolhida. Conte também os créditos.",
                   "explanation": "O pico cabe na capacidade. As duas estratégias trocam tempo por capacidade."
                 }
               }

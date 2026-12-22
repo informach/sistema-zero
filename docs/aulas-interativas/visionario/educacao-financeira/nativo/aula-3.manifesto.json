@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Comparar o que realmente se compra\n\nComparar quantidades equivalentes, preço por unidade e custo completo.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a03-p01"
+      "plannedVideo": "Título: Comparar o que realmente se compra\n\nCalcular o custo de uma tarifa por faixas, em que cada faixa tem o seu preço, somar uma taxa fixa uma vez por pedido e comparar propostas pelo mesmo serviço.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a03-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Quanto falta e em quanto tempo?\n\nRelacionar valor inicial, objetivo, aporte e prazo sem confundir poupar e obter rendimento.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a03-p02"
+      "plannedVideo": "Título: Quanto falta e em quanto tempo?\n\nCalcular o aporte que leva a uma meta pelo que falta e pelo número de depósitos, conferir somando e refazer o plano quando um depósito falha, contando só os depósitos que restam.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a03-p02"
     },
     {
       "key": "faca-voce",
@@ -32,9 +32,9 @@
                 "kind": "faisca_game",
                 "prompt": "Separe as faixas antes de comparar.",
                 "hints": [
-                  "Só cinquenta folhas recebem o segundo preço em A. A taxa de B entra uma vez.",
+                  "Em A, quantas folhas passam de cem? Em B, quantas vezes a taxa do pedido entra?",
                   "Calcule primeiro o número de folhas excedentes.",
-                  "Inclua os R$ 10 de B e compare com o novo total de A."
+                  "Refaça B com a tiragem nova, sem esquecer a taxa do pedido."
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
@@ -74,8 +74,8 @@
                   "previsao": 0,
                   "revisao": 9000,
                   "variacao": "Confira a conta. Calcule primeiro o número de folhas excedentes.",
-                  "ajuste": "Confira o quadro. Só cinquenta folhas recebem o segundo preço em A. A taxa de B entra uma vez.",
-                  "tente": "Inclua os R$ 10 de B e compare com o novo total de A.",
+                  "ajuste": "Confira o quadro. Em A, quantas folhas passam de cem? Em B, quantas vezes a taxa do pedido entra?",
+                  "tente": "Refaça B com a tiragem nova, sem esquecer a taxa do pedido.",
                   "explanation": "Com 150 folhas, A custa R$ 105 e B, R$ 107,50. Em 120 folhas, A passa a R$ 90 e B a R$ 88. A regra por faixas muda a vantagem."
                 }
               }
@@ -89,9 +89,9 @@
                 "kind": "faisca_game",
                 "prompt": "Complete o plano que chega exatamente à meta.",
                 "hints": [
-                  "Divida o que falta por seis e teste o acumulado no quarto mês.",
-                  "Depois de dois aportes o saldo é R$ 470. Os meses 4, 5 e 6 ainda estão disponíveis.",
-                  "Separe a conta matemática da capacidade real de guardar mais."
+                  "Quanto falta para a meta? Em quantos depósitos?",
+                  "Quanto o grupo já tem depois de dois depósitos? Quantos depósitos ainda restam?",
+                  "O novo plano depende de quê para dar certo?"
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
@@ -130,9 +130,9 @@
                   "fim": 0,
                   "previsao": 1,
                   "revisao": 16000,
-                  "variacao": "Confira a conta. Depois de dois aportes o saldo é R$ 470. Os meses 4, 5 e 6 ainda estão disponíveis.",
-                  "ajuste": "Confira o quadro. Divida o que falta por seis e teste o acumulado no quarto mês.",
-                  "tente": "Separe a conta matemática da capacidade real de guardar mais.",
+                  "variacao": "Confira a conta. Quanto o grupo já tem depois de dois depósitos? Quantos depósitos ainda restam?",
+                  "ajuste": "Confira o quadro. Quanto falta para a meta? Em quantos depósitos?",
+                  "tente": "O novo plano depende de quê para dar certo?",
                   "explanation": "R$ 115 por mês só levariam a R$ 920. Após dois depósitos de R$ 120, o grupo tem R$ 470. Restam R$ 480, distribuídos em três depósitos de R$ 160. Se esse valor não couber, será preciso rever prazo, meta ou outras despesas."
                 }
               }
@@ -146,7 +146,7 @@
     {
       "key": "parte-1",
       "title": "Comparar o que realmente se compra",
-      "objective": "Comparar quantidades equivalentes, preço por unidade e custo completo.",
+      "objective": "Calcular o custo de uma tarifa por faixas, em que cada faixa tem o seu preço, somar uma taxa fixa uma vez por pedido e comparar propostas pelo mesmo serviço.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -160,7 +160,7 @@
     {
       "key": "parte-2",
       "title": "Quanto falta e em quanto tempo?",
-      "objective": "Relacionar valor inicial, objetivo, aporte e prazo sem confundir poupar e obter rendimento.",
+      "objective": "Calcular o aporte que leva a uma meta pelo que falta e pelo número de depósitos, conferir somando e refazer o plano quando um depósito falha, contando só os depósitos que restam.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

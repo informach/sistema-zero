@@ -5,25 +5,28 @@
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Texto na cena só em números, letras de loja e rótulos curtos (no mínimo 56 px, até seis palavras); a fala explica.
 
 ## Clipe olitef-explorador-fundamentos-a10-p01 · Poupar e poupança
-Duração estimada: 65 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debinha criança, Dedé criança · Cenário: casa de Debinha e o calendário de dois meses
+Duração estimada: 68 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debinha criança, Dedé criança, Zappy · Cenário: casa de Debinha e o calendário de dois meses
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Poupar é guardar uma parte para usar depois” | conjunto | Em casa, Debinha coloca uma ficha no cofrinho. Helena entra pela esquerda. | Helena `apresentar`; Debinha de roupa de casa | casa | situar |
-| 2 | “Já a poupança, ou caderneta de poupança” | próximo | Um cartão do banco com o desenho de uma caderneta. | Helena `apontar-d` | cofrinho | outra coisa |
+| 2 | “Então poupar e poupança são a mesma coisa?” | conjunto | O Zappy pousa perto do cofrinho, longe da mesa, e fala. | Zappy fala, curioso; Helena, de boca parada | cofrinho | a pergunta do Zappy |
 | 3 | “Os nomes são parecidos” | comparação | As palavras poupar e poupança lado a lado, com o cofrinho embaixo de uma e a caderneta embaixo da outra. | Helena `apresentar` | tudo | distinguir |
-| 4 | “Olha a regra da poupança no calendário” | comparação | Calendário de dois meses com o dia cinco marcado nos dois; Dedé e a avó, figurante, ao lado. | Helena sai do quadro | calendário | situar a regra |
-| 5 | “guardou dinheiro na poupança no dia cinco” | comparação | Fichas entram na caderneta no primeiro dia cinco. | a avó entrega as fichas | mês seguinte | depósito |
-| 6 | “Esse dia se chama aniversário da poupança” | comparação | Um pequeno bolo desenhado aparece no dia cinco do mês seguinte. | Dedé `surpresa` e sorri | calendário | nomear |
-| 7 | “no dia vinte?” | comparação | O destaque para no dia vinte. **Pausa de 3 s.** | Helena volta, `escuta` | tudo | participação: prever |
-| 8 | “leva só o que guardou” | comparação | As fichas saem da caderneta no dia vinte, e o bolo continua lá na frente, sem ganho. | Helena `apontar-d` para o bolo | bolo | consequência |
-| 9 | “Agora é a sua vez de olhar o calendário” | comparação | O calendário inteiro à vista, com o dia cinco, o dia vinte e o bolo. | Helena `apresentar` e termina em `escuta` | tudo | passar a vez |
+| 4 | “A poupança, ou caderneta de poupança” | próximo | Um cartão do banco com o desenho de uma caderneta. | Helena `apontar-d` | cofrinho | outra coisa |
+| 5 | “Olha a regra da poupança no calendário” | comparação | Calendário de dois meses com o dia cinco marcado nos dois; Dedé e a avó, figurante, ao lado. | Helena sai do quadro | calendário | situar a regra |
+| 6 | “guardou dinheiro na poupança no dia cinco” | comparação | Fichas entram na caderneta no primeiro dia cinco. | a avó entrega as fichas | mês seguinte | depósito |
+| 7 | “Esse dia se chama aniversário da poupança” | comparação | Um pequeno bolo desenhado aparece no dia cinco do mês seguinte. | Dedé `surpresa` e sorri | calendário | nomear |
+| 8 | “no dia vinte?” | comparação | O destaque para no dia vinte. **Pausa de 3 s.** | Helena volta, `escuta` | tudo | participação: prever |
+| 9 | “leva só o que guardou” | comparação | As fichas saem da caderneta no dia vinte, e o bolo continua lá na frente, sem ganho. | Helena `apontar-d` para o bolo | bolo | consequência |
+| 10 | “Agora é a sua vez de olhar o calendário” | comparação | O calendário inteiro à vista, com o dia cinco, o dia vinte e o bolo. | Helena `apresentar` e termina em `escuta` | tudo | passar a vez |
+
+**Voz do Zappy:** “Então poupar e poupança são a mesma coisa?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 1, somando 3 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
 **Último quadro:** Calendário de dois meses com o depósito no dia cinco, o dia vinte destacado e o bolo do aniversário.
 
-**Acervo usado:** elenco `helena`, `debinha-crianca`, `dede-crianca`; cenário `casa-calendario`; objetos `cofrinho`, `ficha`, `caderneta`, `calendario-dois-meses`, `bolo-aniversario`, `figurante-avo`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`, `debinha-crianca`, `dede-crianca`, `zappy`; cenário `casa-calendario`; objetos `cofrinho`, `ficha`, `caderneta`, `calendario-dois-meses`, `bolo-aniversario`, `figurante-avo`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-explorador-fundamentos-a10-p02 · Emprestar ao Tesouro
 Duração estimada: 57 s (pela fala, com 4 s de pausas) · Elenco: Helena, Debinha criança · Cenário: rua da Vila com o prédio do Tesouro

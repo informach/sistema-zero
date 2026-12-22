@@ -38,7 +38,7 @@
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "ponte",
-                  "historia": "Oi! Eu sou a Helena, e este é o clube das invenções. Esta semana o clube vai montar uma feira na praça, e o Dedé ficou de desenhar o caminho para a Debinha, que nunca foi lá. Só que a praça tem muita coisa: árvores, bancos, um chafariz, passarinhos e um canteiro de flores. Se ele desenhar tudo, o bilhete fica cheio e a Debinha se perde. Por isso um mapa guarda só o que ajuda a chegar. É como quando você explica onde mora: você fala da padaria da esquina, e não de cada poste do caminho. Olha a praça inteira e aponte uma coisa que pode ficar fora do bilhete. Agora pense: o que não pode faltar de jeito nenhum? Guarde essa ideia, porque daqui a pouco é você quem vai montar o bilhete.",
+                  "historia": "Esta semana o clube vai montar uma feira na praça, e o Dedé ficou de desenhar o caminho para a Debinha, que nunca foi lá. Só que a praça tem muita coisa: árvores, bancos, um chafariz, passarinhos e um canteiro de flores. Se ele desenhar tudo, o bilhete fica cheio e a Debinha se perde. Por isso um mapa guarda só o que ajuda a chegar. É como quando você explica onde mora: você fala da padaria da esquina, e não de cada poste do caminho. Olha a praça inteira e aponte uma coisa que pode ficar fora do bilhete. Agora pense: o que não pode faltar de jeito nenhum? Guarde essa ideia, porque daqui a pouco é você quem vai montar o bilhete.",
                   "titulo": "O bilhete do caminho"
                 },
                 "solution": {
@@ -66,7 +66,7 @@
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "flor",
-                  "historia": "Olha este outro mapa: é a planta do clube, vista de cima. Para a Debinha chegar à estante de livros, o bilhete tinha o corredor e a estante. Só que agora ela quer levar um copo até a pia. E aí, o mesmo bilhete serve? Pois é, um mapa depende de para onde a gente vai. Quando o destino muda, uma pista pode sair e outra pode entrar, mesmo que o lugar seja o mesmo. Até uma coisa que antes era só enfeite pode virar o lugar de chegar. Aponte a pista que não ajuda mais. E qual parte do clube precisa entrar no bilhete agora? Agora é a sua vez: monte o bilhete para chegar à barraca e, depois, o bilhete de quem vai regar a flor do outro lado da ponte.",
+                  "historia": "Olha este outro mapa: é a planta do clube, vista de cima. Para a Debinha chegar à estante de livros, o bilhete tinha o corredor e a estante. “Agora eu quero levar o meu copo até a pia!” E aí, o mesmo bilhete serve? Pois é, um mapa depende de para onde a gente vai. Quando o destino muda, uma pista pode sair e outra pode entrar, mesmo que o lugar seja o mesmo. Até uma coisa que antes era só enfeite pode virar o lugar de chegar. Aponte a pista que não ajuda mais. E qual parte do clube precisa entrar no bilhete agora? Agora é a sua vez: monte o bilhete para chegar à barraca e, depois, o bilhete de quem vai regar a flor do outro lado da ponte.",
                   "titulo": "Um novo destino"
                 },
                 "solution": {

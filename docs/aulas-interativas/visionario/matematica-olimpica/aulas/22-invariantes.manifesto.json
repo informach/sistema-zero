@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-22-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 22-invariantes.roteiro.md, Parte 1."
+      "plannedVideo": "Título: O saldo que nunca zera\n\nFala integral e direção visual no roteiro 22-invariantes.roteiro.md, Parte 1."
     },
     {
       "key": "video-22-ideia-1",
-      "plannedVideo": "Título: O que não muda\n\nFala integral e direção visual no roteiro 22-invariantes.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-22-ideia-2",
-      "plannedVideo": "Título: Colorir para provar\n\nFala integral e direção visual no roteiro 22-invariantes.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-22-ideia-3",
-      "plannedVideo": "Título: Casos extremos\n\nFala integral e direção visual no roteiro 22-invariantes.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-22-ideia-4",
-      "plannedVideo": "Título: Contar de dois jeitos\n\nFala integral e direção visual no roteiro 22-invariantes.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-22-ideia-5",
-      "plannedVideo": "Título: Invariantes para provar\n\nFala integral e direção visual no roteiro 22-invariantes.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Tentar ou olhar o total\n\nFala integral e direção visual no roteiro 22-invariantes.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,90 +26,87 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: começa com 5 e cada jogada põe ou tira 2. Todos ficam ímpares; 12 é par.",
+              "rever": "No vídeo: a jogada mexe só em pares, então o resto da divisão por dois nunca muda.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Comece com 5 peças. Cada jogada põe 2 ou tira 2. Jogue 4 vezes e tente chegar a 12.",
+                "prompt": "Comece com 10 peças. Cada jogada põe 2 ou tira 2. Jogue 4 vezes e tente chegar a 13.",
                 "hints": ["Jogue e olhe o histórico: o que todos os números têm em comum?"],
                 "config": {
                   "mechanic": "aula_inv_invariante",
                   "momento": 1,
-                  "montes": [5],
-                  "alvo": [12],
+                  "montes": [10],
+                  "alvo": [13],
                   "jogadas": 4,
                   "lacunas": [1, 1],
                   "plano": ["Jogar", "Olhar o histórico", "Concluir"],
                   "tema": "#0b6e8a",
                   "previsao": {
-                    "pergunta": "Começando em 5, com +2 e −2, dá para chegar a 12?",
+                    "pergunta": "Começando em 10, com +2 e −2, dá para chegar a 13?",
                     "opcoes": ["Dá", "Não dá"]
                   },
                   "fronteira": {
-                    "afirmacao": "Com +2 e −2, o monte nunca chega a um número par.",
+                    "afirmacao": "Com +2 e −2, o monte nunca chega a um número ímpar.",
                     "casos": [
-                      "Começar com 5, alvo 12",
-                      "Começar com 6, alvo 12",
-                      "Começar com 7, alvo 9"
+                      "Começar com 10, alvo 13",
+                      "Começar com 9, alvo 13",
+                      "Começar com 8, alvo 4"
                     ],
                     "pergunta": "Para a afirmação valer, como o monte precisa começar?",
                     "condicoes": [
-                      "Com um número ímpar de peças.",
-                      "Com mais de 4 peças.",
+                      "Com um número par de peças.",
+                      "Com mais de 8 peças.",
                       "Só usando o +2, sem o −2."
                     ]
-                  }
+                  },
+                  "semAntecipar": true
                 },
                 "solution": {
                   "mechanic": "aula_inv_invariante",
                   "registro": [
                     {
-                      "certo": 1,
+                      "certo": 0,
                       "erros": [
-                        {
-                          "valor": 2,
-                          "fala": "2 são os pares. A sobra é a peça sem par."
-                        },
                         {
                           "valor": 5,
-                          "fala": "5 são todas as peças. Quantas ficam sem par?"
+                          "fala": "5 são os pares. A sobra é o que fica sem par."
                         },
                         {
-                          "valor": 0,
-                          "fala": "Olhe o desenho: uma peça ficou sem par."
+                          "valor": 1,
+                          "fala": "Olhe o desenho: conte as peças que ficaram sem par."
                         }
                       ],
-                      "outro": "Se sobrassem 2, elas formariam mais um par."
+                      "outro": "A sobra é o que fica sem par quando você junta as peças de 2 em 2."
                     },
                     {
-                      "certo": 1,
+                      "certo": 0,
                       "erros": [
                         {
-                          "valor": 0,
-                          "fala": "+2 ou −2 põe ou tira um par inteiro: a peça sem par não sai."
+                          "valor": 1,
+                          "fala": "+2 ou −2 põe ou tira um par inteiro: não cria peça sem par."
                         },
                         {
-                          "valor": 3,
+                          "valor": 2,
                           "fala": "Os 2 que entram formam um par novo: a sobra não muda."
                         }
                       ],
                       "outro": "A jogada mexe só em pares: a sobra continua a de antes."
                     }
                   ],
-                  "explanation": "Isso! A sobra é sempre 1: todo número do jogo é ímpar. 12 é par: não dá.",
+                  "explanation": "Isso! A sobra é sempre 0: todo número do jogo é par. 13 é ímpar: não dá.",
                   "previsao": 1,
                   "fronteira": {
                     "caso": 1,
                     "falasCasos": [
-                      "5, 7, 9, 11, 13…: o 12 nunca aparece. Este caso só confirma.",
-                      "6, 8, 10, 12: chegou a um par. A afirmação cai!",
-                      "O 9 é ímpar: este caso nem testa a afirmação."
+                      "De 10 só saem pares: 8, 12, 14… O 13 nunca aparece. Este caso só confirma.",
+                      "9, 11, 13: chegou a um ímpar. A afirmação cai!",
+                      "O 4 é par: este caso nem testa a afirmação."
                     ],
                     "certa": 0,
                     "falas": [
-                      "Isso! A sobra é sempre 1: todo número do jogo é ímpar. 12 é par: não dá.",
-                      "6 é mais que 4, e de 6 se chega a 12: 6, 8, 10, 12.",
-                      "Só com +2, de 6 se chega a 12: 6, 8, 10, 12."
+                      "Isso! A sobra é sempre 0: todo número do jogo é par. 13 é ímpar: não dá.",
+                      "9 é mais que 8, e de 9 se chega a 13: 9, 11, 13.",
+                      "Só com +2, de 9 se chega a 13: 9, 11, 13."
                     ]
                   }
                 }
@@ -134,23 +115,23 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: de (3, 9), a + 1 e b − 1 conservam a soma 12; (5, 8) soma 13.",
+              "rever": "No vídeo: o que sai de um lado entra no outro, então o total não muda.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora dois montes: a = 3 e b = 9. Passe 1 de b para a, 3 vezes. Alvo: (5, 8).",
+                "prompt": "Agora dois montes: a = 6 e b = 15. Passe 1 de b para a, 3 vezes. Alvo: (8, 12).",
                 "hints": ["Some cada dupla do histórico. Essa soma muda quando você passa 1?"],
                 "config": {
                   "mechanic": "aula_inv_invariante",
                   "momento": 2,
-                  "montes": [3, 9],
-                  "alvo": [5, 8],
+                  "montes": [6, 15],
+                  "alvo": [8, 12],
                   "jogadas": 3,
                   "lacunas": [2, 2],
                   "plano": ["Jogar", "Olhar o histórico", "Concluir"],
                   "tema": "#0b6e8a",
                   "previsao": {
-                    "pergunta": "De (3, 9), passando 1 de cada vez, dá para chegar a (5, 8)?",
+                    "pergunta": "De (6, 15), passando 1 de cada vez, dá para chegar a (8, 12)?",
                     "opcoes": ["Dá", "Não dá"]
                   },
                   "fronteira": {
@@ -168,44 +149,52 @@
                   "mechanic": "aula_inv_invariante",
                   "registro": [
                     {
-                      "certo": 12,
+                      "certo": 21,
                       "erros": [
                         {
-                          "valor": 27,
-                          "fala": "Aqui é somar, não multiplicar: 3 mais 9."
-                        }
-                      ],
-                      "outro": "Some as duas quantidades da 1ª dupla: 3 e 9."
-                    },
-                    {
-                      "certo": 13,
-                      "erros": [
-                        {
-                          "valor": 12,
-                          "fala": "5 + 8 não dá 12. Conte de novo: 5 mais 8."
+                          "valor": 90,
+                          "fala": "Aqui é somar, não multiplicar: 6 mais 15."
                         },
                         {
-                          "valor": 40,
-                          "fala": "Aqui é somar, não multiplicar: 5 mais 8."
+                          "valor": 9,
+                          "fala": "Aqui é somar, não subtrair: 6 mais 15."
                         }
                       ],
-                      "outro": "Confira: some 5 e 8."
+                      "outro": "Some as duas quantidades da 1ª dupla: 6 e 15."
+                    },
+                    {
+                      "certo": 20,
+                      "erros": [
+                        {
+                          "valor": 21,
+                          "fala": "21 é a soma do começo. Agora some o alvo: 8 mais 12."
+                        },
+                        {
+                          "valor": 96,
+                          "fala": "Aqui é somar, não multiplicar: 8 mais 12."
+                        },
+                        {
+                          "valor": 4,
+                          "fala": "Aqui é somar, não subtrair: 8 mais 12."
+                        }
+                      ],
+                      "outro": "Confira: some 8 e 12."
                     }
                   ],
-                  "explanation": "Isso! A soma fica sempre 12, e (5, 8) soma 13. Não dá para chegar.",
+                  "explanation": "Isso! A soma fica sempre 21, e (8, 12) soma 20. Não dá para chegar.",
                   "previsao": 1,
                   "fronteira": {
                     "caso": 2,
                     "falasCasos": [
-                      "(3, 9) vira (4, 8): a soma fica 12. Este caso só confirma.",
-                      "(3, 9) vira (2, 10): soma 12 de novo. Também só confirma.",
-                      "(3, 9) vira (5, 8): a soma passa a 13. A afirmação cai!"
+                      "(6, 15) vira (7, 14): a soma fica 21. Este caso só confirma.",
+                      "(6, 15) vira (5, 16): soma 21 de novo. Também só confirma.",
+                      "(6, 15) vira (8, 14): a soma passa a 22. A afirmação cai!"
                     ],
                     "certa": 1,
                     "falas": [
-                      "a + 2 e b − 1 mexe nos dois, e a soma vira 13.",
-                      "Isso! A soma fica sempre 12, e (5, 8) soma 13. Não dá para chegar.",
-                      "a + 2 e b − 1 faz isso, e (3, 9) vira (5, 8): soma 13."
+                      "a + 2 e b − 1 mexe nos dois, e a soma vira 22.",
+                      "Isso! A soma fica sempre 21, e (8, 12) soma 20. Não dá para chegar.",
+                      "a + 2 e b − 1 faz isso, e (6, 15) vira (8, 14): soma 22."
                     ]
                   }
                 }
@@ -217,14 +206,14 @@
     },
     {
       "key": "video-22-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 22-invariantes.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Prova ou contraexemplo: a arte que muda de formato\n\nFala integral e direção visual no roteiro 22-invariantes.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar o que uma transformação não consegue mudar, conferindo condições e resultado.",
+      "title": "O saldo que nunca zera",
+      "objective": "Achar o que uma jogada nunca muda (a sobra na divisão por dois de um monte, a soma de dois montes), provar com letras que isso vale para qualquer jogada permitida e usar o invariante para concluir que um alvo é impossível, em vez de concluir pelas tentativas.",
       "intent": "explanation",
       "blockKeys": ["video-22-ideia"],
       "workspaceKey": null,
@@ -237,8 +226,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "O que não muda",
-      "objective": "Explicar e aplicar o que uma transformação não consegue mudar, conferindo condições e resultado.",
+      "title": "Tentar ou olhar o total",
+      "objective": "Achar o que uma jogada nunca muda (a sobra na divisão por dois de um monte, a soma de dois montes), provar com letras que isso vale para qualquer jogada permitida e usar o invariante para concluir que um alvo é impossível, em vez de concluir pelas tentativas.",
       "intent": "explanation",
       "blockKeys": ["video-22-ideia-1"],
       "workspaceKey": null,
@@ -250,65 +239,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Colorir para provar",
-      "objective": "Explicar e aplicar o que uma transformação não consegue mudar, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-22-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-22-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Casos extremos",
-      "objective": "Explicar e aplicar o que uma transformação não consegue mudar, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-22-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-22-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Contar de dois jeitos",
-      "objective": "Explicar e aplicar o que uma transformação não consegue mudar, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-22-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-22-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Invariantes para provar",
-      "objective": "Explicar e aplicar o que uma transformação não consegue mudar, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-22-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-22-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar o que uma transformação não consegue mudar, conferindo condições e resultado.",
+      "objective": "Achar o que uma jogada nunca muda (a sobra na divisão por dois de um monte, a soma de dois montes), provar com letras que isso vale para qualquer jogada permitida e usar o invariante para concluir que um alvo é impossível, em vez de concluir pelas tentativas.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -321,8 +254,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar o que uma transformação não consegue mudar, conferindo condições e resultado.",
+      "title": "Prova ou contraexemplo: a arte que muda de formato",
+      "objective": "Achar o que uma jogada nunca muda (a sobra na divisão por dois de um monte, a soma de dois montes), provar com letras que isso vale para qualquer jogada permitida e usar o invariante para concluir que um alvo é impossível, em vez de concluir pelas tentativas.",
       "intent": "explanation",
       "blockKeys": ["video-22-conferir"],
       "workspaceKey": null,
@@ -333,5 +266,11 @@
         "blockIds": ["video-22-conferir"]
       }
     }
+  ],
+  "retireBlockKeys": [
+    "video-22-ideia-2",
+    "video-22-ideia-3",
+    "video-22-ideia-4",
+    "video-22-ideia-5"
   ]
 }

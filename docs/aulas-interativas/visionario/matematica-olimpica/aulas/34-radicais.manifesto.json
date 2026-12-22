@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-34-ideia",
-      "plannedVideo": "Título: Raízes, estimativas e operações que preservam o valor\n\nFala integral e direção visual no roteiro 34-radicais.roteiro.md, Parte 1."
+      "plannedVideo": "Título: O painel de azulejos da Debinha\n\nFala integral e direção visual no roteiro 34-radicais.roteiro.md, Parte 1."
     },
     {
       "key": "video-34-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 34-radicais.roteiro.md, Parte 2."
+      "plannedVideo": "Título: A calculadora ou os quadrados vizinhos\n\nFala integral e direção visual no roteiro 34-radicais.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,75 +26,73 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: 36 < 37 < 49, então a raiz de 37 fica entre 6 e 7.",
+              "rever": "No vídeo: se a ao quadrado cabe em n e a mais um ao quadrado passa, a raiz de n fica entre a e a mais um.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "√37: cresça o quadrado até passar de 37 quadradinhos. Toque em + borda, ou arraste o canto.",
-                "hints": ["Cresça o quadrado até passar de 37. O de antes ainda cabia."],
+                "prompt": "√120: cresça o quadrado até passar de 120 quadradinhos. Toque em + borda, ou arraste o canto.",
+                "hints": [
+                  "Cresça o quadrado até passar de 120. Depois olhe o quadrado que ainda cabia."
+                ],
                 "config": {
                   "mechanic": "aula_vis_entre_quadrados",
                   "momento": 1,
-                  "numero": 37,
-                  "plano": ["Passar de 37", "O que cabe", "Os vizinhos"],
+                  "numero": 120,
+                  "plano": ["Passar de 120", "O que cabe", "Os vizinhos"],
                   "tema": "#3f3fb5",
                   "previsao": {
-                    "pergunta": "√37 é um número inteiro?",
-                    "opcoes": ["Sim, é inteiro", "Não: fica entre dois"]
+                    "pergunta": "Antes de crescer: √120 passa de 11?",
+                    "opcoes": ["Passa", "Não passa"]
                   },
                   "fronteira": {
-                    "afirmacao": "A raiz quadrada de um inteiro positivo nunca é inteira.",
-                    "casos": ["√37", "√36", "√2,25"],
-                    "pergunta": "Para a afirmação valer, como precisa ser o número?",
+                    "afirmacao": "Para achar o menor dos dois inteiros vizinhos de √n, basta arredondar √n.",
+                    "casos": ["√103", "√120", "√121"],
+                    "pergunta": "Quando arredondar √n dá o menor dos dois vizinhos?",
                     "condicoes": [
-                      "Ser maior que 30.",
-                      "Não ser um quadrado perfeito. Um exemplo é 37.",
-                      "Ser par."
+                      "Quando n não é um quadrado perfeito.",
+                      "Quando n passa de 100.",
+                      "Quando n fica mais perto do quadrado de baixo."
                     ]
-                  }
+                  },
+                  "semAntecipar": true
                 },
                 "solution": {
                   "mechanic": "aula_vis_entre_quadrados",
-                  "menor": 6,
+                  "menor": 10,
                   "registro": [
                     {
-                      "certo": 6,
+                      "certo": 10,
                       "erros": [
                         {
-                          "valor": 7,
-                          "fala": "7 × 7 = 49 é o quadrado que passou. Sem a borda amarela, conte a fila de cima."
+                          "valor": 11,
+                          "fala": "11 × 11 = 121 é o quadrado que passou. Sem a borda amarela, conte a fila de cima."
                         },
                         {
-                          "valor": 18,
-                          "fala": "36 ÷ 2 = 18 é a metade, não a raiz. 18 × 18 = 324."
+                          "valor": 50,
+                          "fala": "100 ÷ 2 = 50 é a metade, não a raiz. 50 × 50 = 2.500."
                         },
                         {
-                          "valor": 36,
-                          "fala": "36 é a área, todos os quadradinhos. A raiz é o lado: uma fila só."
+                          "valor": 60,
+                          "fala": "60 é a metade de 120, não a raiz. 60 × 60 = 3.600."
                         }
                       ],
-                      "outro": "A raiz de 36 é o lado do quadrado de 36. Conte a fila de cima."
+                      "outro": "A raiz de 100 é o lado do quadrado que cabe. Conte a fila de cima."
                     }
                   ],
                   "faixas": [
                     {
                       "de": 1,
                       "ate": 15,
-                      "fala": "Com lado {n} seriam {n} × {n} = {q}, não 36. Conte a fila de cima.",
+                      "fala": "Com lado {n} seriam {n} × {n} = {q}, não 100. Conte a fila de cima.",
                       "marca": "fila"
                     }
                   ],
-                  "abaixo": "6 × 6 = 36 ainda é menos que 37: a raiz passa de 6.",
-                  "acima": "7 × 7 = 49 já passa de 37: a raiz fica antes de 7.",
+                  "abaixo": "Confira: o quadrado que cabe ainda é menor que 120. A raiz pode ficar abaixo do lado dele?",
+                  "acima": "Confira: o quadrado amarelo já passa de 120. A raiz pode passar do lado dele?",
                   "realce": [
                     {
                       "lacuna": 0,
-                      "valor": 7,
-                      "marca": "fila"
-                    },
-                    {
-                      "lacuna": 0,
-                      "valor": 36,
+                      "valor": 11,
                       "marca": "fila"
                     },
                     {
@@ -102,20 +100,20 @@
                       "marca": "fila"
                     }
                   ],
-                  "explanation": "Isso! 36 < 37 < 49: √37 fica entre 6 e 7. O menor é 6.",
+                  "explanation": "Isso! 100 < 120 < 121: √120 fica entre 10 e 11. O menor é 10, e não o arredondado: arredondar só acerta quando o número fica mais perto do quadrado de baixo.",
                   "previsao": 1,
                   "fronteira": {
                     "caso": 1,
                     "falasCasos": [
-                      "36 < 37 < 49: fica entre 6 e 7. Este caso só confirma.",
-                      "6 × 6 = 36. Logo, √36 = 6 é um número inteiro. A afirmação cai!",
-                      "2,25 nem é inteiro: a afirmação não fala dele. Nem testa."
+                      "√103 ≈ 10,1 arredonda para 10, e 100 < 103 < 121: o menor é 10. Só confirma.",
+                      "√120 ≈ 10,95 arredonda para 11, mas 11 × 11 = 121 passa de 120: o menor é 10. A afirmação cai!",
+                      "√121 = 11 é exata: não fica entre dois inteiros. Nem testa."
                     ],
-                    "certa": 1,
+                    "certa": 2,
                     "falas": [
-                      "36 é maior que 30, e √36 = 6 é inteiro.",
-                      "Isso! 36 < 37 < 49: √37 fica entre 6 e 7. O menor é 6.",
-                      "36 é par e sua raiz quadrada é o inteiro 6."
+                      "120 não é quadrado perfeito, e arredondar deu 11 em vez de 10.",
+                      "120 passa de 100, e arredondar deu 11.",
+                      "Isso! 100 < 120 < 121: √120 fica entre 10 e 11. O menor é 10, e não o arredondado: arredondar só acerta quando o número fica mais perto do quadrado de baixo."
                     ]
                   }
                 }
@@ -124,77 +122,69 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: 16 < 20 < 25, então a raiz de 20 está entre 4 e 5.",
+              "rever": "No vídeo: o menor inteiro é o lado do maior quadrado que cabe.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora 90 quadradinhos. Cresça até passar e ache o menor inteiro.",
-                "hints": ["Cresça até passar de 90. Compare com os quadrados vizinhos."],
+                "prompt": "Agora 200 quadradinhos. Cresça até passar e ache o menor inteiro.",
+                "hints": ["Cresça até passar de 200. Compare com os quadrados vizinhos."],
                 "config": {
                   "mechanic": "aula_vis_entre_quadrados",
                   "momento": 2,
-                  "numero": 90,
-                  "plano": ["Passar de 90", "O menor inteiro"],
+                  "numero": 200,
+                  "plano": ["Passar de 200", "O menor inteiro"],
                   "tema": "#3f3fb5",
                   "previsao": {
-                    "pergunta": "De 37 para 90 quadradinhos. A raiz chega a dobrar?",
-                    "opcoes": ["Chega a dobrar", "Não chega"]
+                    "pergunta": "200 é o dobro de 100. √200 é o dobro de √100?",
+                    "opcoes": ["É o dobro", "Não é"]
                   },
                   "fronteira": {
-                    "afirmacao": "A raiz de uma soma é a soma das raízes: √(a + b) = √a + √b.",
-                    "casos": ["√(81 + 9)", "√(9 + 0)", "√(9 × 16)"],
-                    "pergunta": "Quando √(a + b) = √a + √b vale de verdade?",
+                    "afirmacao": "Para todo número x, √(x²) = x.",
+                    "casos": ["x = 14", "x = −14", "x² = −4"],
+                    "pergunta": "Para √(x²) = x valer, como precisa ser o x?",
                     "condicoes": [
-                      "Quando a e b são quadrados perfeitos.",
-                      "Quando a + b é menor que 100.",
-                      "Quando a ou b é 0."
+                      "Ser um número inteiro.",
+                      "Ter x² maior que 100.",
+                      "Não ser negativo."
                     ]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_vis_entre_quadrados",
-                  "menor": 9,
+                  "menor": 14,
                   "registro": [
                     {
-                      "certo": 9,
+                      "certo": 14,
                       "erros": [
                         {
-                          "valor": 10,
-                          "fala": "10 × 10 = 100 já passa de 90: a raiz fica antes de 10. Esse é o maior."
+                          "valor": 15,
+                          "fala": "15 × 15 = 225 já passa de 200: a raiz fica antes de 15. Esse é o maior."
                         },
                         {
-                          "valor": 45,
-                          "fala": "90 ÷ 2 = 45 é a metade, não a raiz. 45 × 45 = 2.025."
-                        },
-                        {
-                          "valor": 81,
-                          "fala": "81 é a área do 9 por 9, não o lado. Conte a fila de cima sem a borda."
-                        },
-                        {
-                          "valor": 90,
-                          "fala": "90 é a quantidade de quadradinhos. A raiz é um lado."
+                          "valor": 20,
+                          "fala": "20 × 20 = 400, o dobro de 200. A raiz de 200 não é o dobro da raiz de 100."
                         }
                       ],
-                      "outro": "Sem a borda amarela o quadrado cabe em 90. Conte o lado dele."
+                      "outro": "Sem a borda amarela o quadrado cabe em 200. Conte o lado dele."
                     }
                   ],
                   "faixas": [
                     {
                       "de": 1,
-                      "ate": 8,
-                      "fala": "{n} × {n} = {q} cabe, mas 9 × 9 = 81 também cabe. Há um inteiro maior.",
+                      "ate": 13,
+                      "fala": "{n} × {n} = {q} cabe em 200, mas um quadrado maior ainda cabe. Há um inteiro maior.",
                       "marca": "fila"
                     },
                     {
-                      "de": 11,
-                      "ate": 15,
-                      "fala": "{n} × {n} = {q} passa bem de 90. Olhe o quadrado que passou primeiro."
+                      "de": 16,
+                      "ate": 99,
+                      "fala": "{n} × {n} = {q} passa bem de 200. Olhe o quadrado que passou primeiro."
                     }
                   ],
                   "realce": [
                     {
                       "lacuna": 0,
-                      "valor": 10,
+                      "valor": 15,
                       "marca": "fila"
                     },
                     {
@@ -202,20 +192,20 @@
                       "marca": "fila"
                     }
                   ],
-                  "explanation": "81 < 90 < 100: √90 fica entre 9 e 10. O menor é 9.",
+                  "explanation": "Isso! 196 < 200 < 225: √200 fica entre 14 e 15. O menor é 14. E √196 = 14, a raiz positiva: √(x²) = x só quando x não é negativo.",
                   "previsao": 1,
                   "fronteira": {
-                    "caso": 0,
+                    "caso": 1,
                     "falasCasos": [
-                      "√81 + √9 = 9 + 3 = 12, mas 12 × 12 = 144, não 90. A afirmação cai!",
-                      "√9 + √0 = 3 + 0 = 3, que é √9. Com zero dá certo: só confirma.",
-                      "Aqui é um produto: √144 = 12 = 3 × 4. Nem testa a afirmação da soma."
+                      "√(14²) = √196 = 14: este caso só confirma.",
+                      "(−14)² = 196, e √196 = 14, não −14: a raiz nunca é negativa. A afirmação cai!",
+                      "Nenhum número real ao quadrado dá −4: não há x para testar. Nem testa."
                     ],
                     "certa": 2,
                     "falas": [
-                      "81 e 9 são quadrados perfeitos, e 9 + 3 = 12 não é √90.",
-                      "81 + 9 = 90 é menor que 100, e mesmo assim falha.",
-                      "81 < 90 < 100: √90 fica entre 9 e 10. O menor é 9."
+                      "−14 é inteiro, e √((−14)²) = 14.",
+                      "(−14)² = 196 passa de 100, e a raiz deu 14, não −14.",
+                      "Isso! 196 < 200 < 225: √200 fica entre 14 e 15. O menor é 14. E √196 = 14, a raiz positiva: √(x²) = x só quando x não é negativo."
                     ]
                   }
                 }
@@ -229,8 +219,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Raízes, estimativas e operações que preservam o valor",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "O painel de azulejos da Debinha",
+      "objective": "Localizar a raiz quadrada de um inteiro que não é quadrado perfeito entre dois inteiros consecutivos pelos quadrados vizinhos, justificar pela ordem dos quadrados de números não negativos, comparar com o valor da calculadora e reconhecer que a raiz quadrada é sempre não negativa e que a raiz de uma soma não é a soma das raízes.",
       "intent": "explanation",
       "blockKeys": ["video-34-ideia"],
       "workspaceKey": null,
@@ -243,8 +233,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "A calculadora ou os quadrados vizinhos",
+      "objective": "Localizar a raiz quadrada de um inteiro que não é quadrado perfeito entre dois inteiros consecutivos pelos quadrados vizinhos, justificar pela ordem dos quadrados de números não negativos, comparar com o valor da calculadora e reconhecer que a raiz quadrada é sempre não negativa e que a raiz de uma soma não é a soma das raízes.",
       "intent": "explanation",
       "blockKeys": ["video-34-aplicar"],
       "workspaceKey": null,
@@ -258,7 +248,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Localizar a raiz quadrada de um inteiro que não é quadrado perfeito entre dois inteiros consecutivos pelos quadrados vizinhos, justificar pela ordem dos quadrados de números não negativos, comparar com o valor da calculadora e reconhecer que a raiz quadrada é sempre não negativa e que a raiz de uma soma não é a soma das raízes.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

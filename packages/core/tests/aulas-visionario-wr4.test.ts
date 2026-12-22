@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { AULAS_ARQUITETO_BASE } from '../src/activity-games/aulas-arquiteto'
-import { AULAS_VISIONARIO } from '../src/activity-games/aulas-visionario'
+import { AULAS_VISIONARIO_BASE } from '../src/activity-games/aulas-visionario'
 import { faiscaGameDecides, faiscaGameHasCheckButton } from '../src/activity-games/decides'
 import { evaluateFaiscaGame } from '../src/activity-games/evaluate'
 import type { AulaFaiscaMomento } from '../src/activity-games/explorador/aulas-tipos'
@@ -708,7 +708,7 @@ describe('aulas do Visionário que reaproveitam o Arquiteto (wr4: V35–V42)', (
     for (const [aula, pair] of Object.entries(WR4_AULAS)) {
       const esperado = AULAS[Number(aula)]
       expect(pair).toHaveLength(2)
-      expect(AULAS_VISIONARIO[Number(aula)]).toBe(pair as never)
+      expect(AULAS_VISIONARIO_BASE[Number(aula)]).toBe(pair as never)
       for (const [index, item] of pair.entries()) {
         const config = cfg(item)
         expect(config.mechanic).toBe(esperado?.mechanic as never)

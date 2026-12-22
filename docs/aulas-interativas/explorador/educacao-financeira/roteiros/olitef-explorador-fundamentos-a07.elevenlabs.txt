@@ -1,4 +1,4 @@
-[upbeat, welcoming voice] Chegou uma notícia de mentirinha no jornal da Vila: a Selic subiu. Que nome estranho, né? A Selic é um número que serve de referência para os juros, aquele dinheiro a mais que se paga quando se pega emprestado. Quando ela sobe, pegar emprestado tende a ficar mais caro.
+[upbeat, welcoming voice] Chegou uma notícia de mentirinha no jornal da Vila: a Selic subiu. Selic é nome de bicho? Bicho não, Zappy! A Selic é um número que serve de referência para os juros, aquele dinheiro a mais que se paga quando se pega emprestado. Quando ela sobe, pegar emprestado tende a ficar mais caro.
 
 [engaging, energetic, conversational voice] Quem decide esse número é um grupo de pessoas do Banco Central chamado Copom. Na notícia, a meta da Selic estava em dez por cento ao ano e passou para doze. É como um ponteiro que andou duas marquinhas para cima.
 
@@ -6,7 +6,7 @@
 
 [long pause]
 
-[upbeat, welcoming voice] Hoje a Vila acordou cedo. A padaria fez pão quentinho, a oficina consertou a bicicleta de Debinha, e Dedé vendeu para um amigo a bola que ele já tinha. Qual dessas coisas já existia ontem?
+[upbeat, welcoming voice] Hoje a Vila acordou cedo. A padaria fez pão quentinho, e a oficina consertou a bicicleta de Debinha. Minha bicicleta ficou novinha! E Dedé vendeu para um amigo a bola que ele já tinha. Qual dessas coisas já existia ontem?
 
 [engaging, energetic, conversational voice] A bola, porque ela foi feita muito antes e só trocou de dono. Já o pão e o conserto foram feitos hoje. Quando a gente soma o valor de tudo o que um lugar produz num tempo, os produtos e também os serviços, como o conserto, chega a um número chamado PIB. A bola revendida não entra de novo, porque já foi contada quando foi feita.
 

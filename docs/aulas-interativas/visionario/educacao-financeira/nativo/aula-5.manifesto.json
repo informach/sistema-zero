@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: O valor inicial como referência\n\nDistinguir capital, juros e montante e calcular crescimento simples com taxa e prazo compatíveis.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a05-p01"
+      "plannedVideo": "Título: O valor inicial como referência\n\nDistinguir capital, juros e montante, converter a taxa para a unidade do prazo e calcular juros simples sobre a base fixa, reconhecendo o crescimento linear.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a05-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Quando os juros entram na base\n\nAcompanhar crescimento composto por períodos e explicar a mudança da base.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a05-p02"
+      "plannedVideo": "Título: Quando os juros entram na base\n\nComparar numa planilha juros simples e compostos pela fórmula de cada coluna e explicar a diferença entre crescer por acréscimos iguais e crescer por fatores iguais.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a05-p02"
     },
     {
       "key": "faca-voce",
@@ -32,8 +32,8 @@
                 "kind": "faisca_game",
                 "prompt": "Converta prazo e taxa para a mesma unidade.",
                 "hints": [
-                  "No regime simples, divida a taxa anual por doze. A base continua em R$ 800.",
-                  "O acréscimo mensal é R$ 12. Some onze acréscimos ao capital.",
+                  "A taxa e o prazo estão na mesma unidade? Sobre qual valor os juros de cada mês são calculados?",
+                  "Cada mês acrescenta o mesmo valor. Quantos meses são agora?",
                   "Identifique a condição necessária para preservar um acréscimo constante."
                 ],
                 "config": {
@@ -73,8 +73,8 @@
                   "fim": 1,
                   "previsao": 1,
                   "revisao": 93200,
-                  "variacao": "Confira a conta. O acréscimo mensal é R$ 12. Some onze acréscimos ao capital.",
-                  "ajuste": "Confira o quadro. No regime simples, divida a taxa anual por doze. A base continua em R$ 800.",
+                  "variacao": "Confira a conta. Cada mês acrescenta o mesmo valor. Quantos meses são agora?",
+                  "ajuste": "Confira o quadro. A taxa e o prazo estão na mesma unidade? Sobre qual valor os juros de cada mês são calculados?",
                   "tente": "Identifique a condição necessária para preservar um acréscimo constante.",
                   "explanation": "R$ 800 a 1,5% simples por mês geram R$ 96 em oito meses e R$ 132 em onze. Com capitalização, a base seria atualizada a cada mês."
                 }
@@ -89,9 +89,9 @@
                 "kind": "faisca_game",
                 "prompt": "Preencha a planilha até o segundo período.",
                 "hints": [
-                  "A soma R$ 30 a cada linha. B multiplica o saldo anterior por 1,05.",
-                  "Use R$ 661,50 como base. Se a terceira casa for 5, aumente um centavo.",
-                  "Uma fórmula de saldo precisa incluir o saldo anterior e seu rendimento."
+                  "Em cada coluna, sobre qual valor os 5% são calculados?",
+                  "Parta do último saldo de B. Arredonde para centavos só no fim.",
+                  "Teste cada fórmula na segunda linha de B. Qual reproduz o valor da planilha?"
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
@@ -134,9 +134,9 @@
                   "fim": 0,
                   "previsao": 1,
                   "revisao": 69458,
-                  "variacao": "Confira a conta. Use R$ 661,50 como base. Se a terceira casa for 5, aumente um centavo.",
-                  "ajuste": "Confira o quadro. A soma R$ 30 a cada linha. B multiplica o saldo anterior por 1,05.",
-                  "tente": "Uma fórmula de saldo precisa incluir o saldo anterior e seu rendimento.",
+                  "variacao": "Confira a conta. Parta do último saldo de B. Arredonde para centavos só no fim.",
+                  "ajuste": "Confira o quadro. Em cada coluna, sobre qual valor os 5% são calculados?",
+                  "tente": "Teste cada fórmula na segunda linha de B. Qual reproduz o valor da planilha?",
                   "explanation": "R$ 661,50 vezes 1,05 dão 694,575 reais. Arredondando para centavos, o saldo é R$ 694,58. O crescimento simples chegaria a R$ 690. A diferença vem dos juros incorporados."
                 }
               }
@@ -150,7 +150,7 @@
     {
       "key": "parte-1",
       "title": "O valor inicial como referência",
-      "objective": "Distinguir capital, juros e montante e calcular crescimento simples com taxa e prazo compatíveis.",
+      "objective": "Distinguir capital, juros e montante, converter a taxa para a unidade do prazo e calcular juros simples sobre a base fixa, reconhecendo o crescimento linear.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -164,7 +164,7 @@
     {
       "key": "parte-2",
       "title": "Quando os juros entram na base",
-      "objective": "Acompanhar crescimento composto por períodos e explicar a mudança da base.",
+      "objective": "Comparar numa planilha juros simples e compostos pela fórmula de cada coluna e explicar a diferença entre crescer por acréscimos iguais e crescer por fatores iguais.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

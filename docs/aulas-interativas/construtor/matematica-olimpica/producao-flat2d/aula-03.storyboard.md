@@ -6,22 +6,25 @@ Fala completa e Na tela: [roteiro da aula](../aulas/03-padroes-iniciais.roteiro.
 
 ## Clipe video-3-ideia · Pular de bloco em bloco
 
-Duração estimada: 72 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
+Duração estimada: 77 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “A Debinha está fazendo uma pulseira de miçangas, sempre na mesma ordem: azul, verde, amarela e rosa.” | conjunto | Quarto da Debinha; ela sentada à escrivaninha enfiando miçangas num fio; as miçangas aparecem na ordem falada. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `sentado` | fio | situar |
 | 2 | “De que cor vai ser a miçanga número dezoito?” | conjunto | O fio esticado com oito miçangas e, lá na frente, um lugar vazio com o numeral 18 pulsando. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar` | tudo | prever |
-| 3 | “Primeiro, ache o bloco que se repete: azul, verde, amarela, rosa.” | detalhe | Um arco envolve as quatro primeiras miçangas. | só a voz da Helena | miçangas | achar o bloco |
-| 4 | “Agora pule de bloco em bloco, sem desenhar todas: quatro, oito, doze, dezesseis.” | detalhe | Uma reta numerada embaixo do fio; arcos de quatro em quatro acendem no 4, 8, 12 e 16; um arco tracejado até o 20 aparece e some. | só a voz da Helena | miçangas | contar junto |
-| 5 | “Do dezesseis até o dezoito, sobram quantas miçangas?” | detalhe | O trecho do 17 ao 18 pulsa na reta. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | prever |
-| 6 | “Sobram duas.” | detalhe | Duas miçangas acendem depois do 16, azul e verde; o lugar 18 recebe a verde. | só a voz da Helena | blocos | mostrar o resultado |
-| 7 | “É como os dias da semana: a cada sete dias o nome volta, por isso dá para saber o dia de daqui a muito tempo sem olhar o calendário inteiro.” | proximo (corte) | Desenho de 2 a 3 s: uma roda com os sete dias da semana dá uma volta inteira e para no mesmo dia. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
-| 8 | “E a miçanga número vinte?” | conjunto (corte) | Volta à pulseira; o lugar 20 vazio pulsa. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `pensar` | tudo | passar a vez |
+| 3 | “Vou ter que desenhar as dezoito miçangas, uma por uma?” | conjunto | O Zappy aparece no canto do quarto, longe do fio e do lugar vazio, e fala. | Zappy `falando`; Helena `escuta` (curiosa); Debinha `repouso` | fio | fazer a pergunta de quem assiste |
+| 4 | “Primeiro, ache o bloco que se repete: azul, verde, amarela, rosa.” | detalhe | Um arco envolve as quatro primeiras miçangas. | Zappy `pensando` | miçangas | achar o bloco |
+| 5 | “Agora pule de bloco em bloco, sem desenhar todas: quatro, oito, doze, dezesseis.” | detalhe | Uma reta numerada embaixo do fio; arcos de quatro em quatro acendem no 4, 8, 12 e 16; um arco tracejado até o 20 aparece e some. | só a voz da Helena | miçangas | contar junto |
+| 6 | “Do dezesseis até o dezoito, sobram quantas miçangas?” | detalhe | O trecho do 17 ao 18 pulsa na reta. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | prever |
+| 7 | “Sobram duas.” | detalhe | Duas miçangas acendem depois do 16, azul e verde; o lugar 18 recebe a verde. | só a voz da Helena | blocos | mostrar o resultado |
+| 8 | “É como os dias da semana: a cada sete dias o nome volta, por isso dá para saber o dia de daqui a muito tempo sem olhar o calendário inteiro.” | proximo (corte) | Desenho de 2 a 3 s: uma roda com os sete dias da semana dá uma volta inteira e para no mesmo dia. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
+| 9 | “E a miçanga número vinte?” | conjunto (corte) | Volta à pulseira; o lugar 20 vazio pulsa. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `pensar` | tudo | passar a vez |
+
+**Voz do Zappy:** “Vou ter que desenhar as dezoito miçangas, uma por uma?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** a pulseira com o lugar 20 vazio pulsando, enquanto quem assiste diz a cor em voz alta.
 
-**Acervo usado:** `helena`, `debinha-crianca`, cenário `quarto-da-debinha`, objetos `micanga`, `fio-da-pulseira`, `arco-de-grupo`, `reta-numerada`, `numeral-grande`, `analogia-roda-da-semana`. O que falta desenhar está no [README](README.md).
+**Acervo usado:** `helena`, `debinha-crianca`, `zappy`, cenário `quarto-da-debinha`, objetos `micanga`, `fio-da-pulseira`, `arco-de-grupo`, `reta-numerada`, `numeral-grande`, `analogia-roda-da-semana`. O que falta desenhar está no [README](README.md).
 
 ## Clipe video-3-ideia-1 · Quando não sobra nada
 
@@ -45,17 +48,19 @@ Duração estimada: 72 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-3-conferir · Olho no engano: sobra zero não é o começo
 
-Duração estimada: 64 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `quarto-do-dede` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 61 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `quarto-do-dede` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “O Dedé está arrumando a estante com livros de capa colorida, sempre nesta ordem: azul, vermelho e verde.” | conjunto | Quarto do Dedé; ele põe livros na prateleira, na ordem falada. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `apontar-d` | estante | situar |
 | 2 | “Ele quer saber a cor do livro número quinze e pulou de três em três: três, seis, nove, doze, quinze.” | detalhe | Na reta embaixo da estante, arcos de três acendem até o 15. | só a voz da Helena | livros | contar junto |
-| 3 | “Aí ele pensou: se não sobrou nenhum, volta para o começo, então o livro quinze é azul.” | conjunto | Um balão de pensamento sobre o Dedé com um livro azul e o numeral 15. | Dedé `pensar` | estante | mostrar o engano |
+| 3 | “Deu certinho, então volta para o começo: é azul!” | conjunto | Dedé fala, com um livro azul na mão; um balão de pensamento sobre ele com o livro azul e o numeral 15; nada mais se mexe. | Dedé `falando` | estante | mostrar o engano |
 | 4 | “O livro quinze é mesmo azul?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso` | tudo | prever |
 | 5 | “Não é.” | detalhe | O 15 fecha o último arco e recebe o livro verde; o 16 aparece tracejado, com um livro azul. | só a voz da Helena | arcos | explicar o engano |
 | 6 | “Então, quando não sobra nada, a posição está no fim de um bloco, e não no começo do próximo.” | medio | O balão do Dedé some; ele faz cara de descoberta. | Helena `apresentar` (satisfeita); Dedé `surpresa` | estante | nomear a ideia |
 | 7 | “Explique em voz alta, como se fosse para o Dedé, por que o livro quinze não é azul.” | medio | A cena parada na estante, com o 15 verde e o 16 tracejado. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
+
+**Voz do Dedé:** “Deu certinho, então volta para o começo: é azul!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** a estante com o livro 15 verde no fim do último bloco e o 16 azul tracejado, enquanto quem assiste explica em voz alta.
 

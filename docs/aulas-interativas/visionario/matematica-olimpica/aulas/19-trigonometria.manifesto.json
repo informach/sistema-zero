@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-19-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 19-trigonometria.roteiro.md, Parte 1."
+      "plannedVideo": "Título: A inclinação das rampas\n\nFala integral e direção visual no roteiro 19-trigonometria.roteiro.md, Parte 1."
     },
     {
       "key": "video-19-ideia-1",
-      "plannedVideo": "Título: Razões no triângulo retângulo\n\nFala integral e direção visual no roteiro 19-trigonometria.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-19-ideia-2",
-      "plannedVideo": "Título: Ângulos notáveis\n\nFala integral e direção visual no roteiro 19-trigonometria.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-19-ideia-3",
-      "plannedVideo": "Título: Leis dos senos e dos cossenos\n\nFala integral e direção visual no roteiro 19-trigonometria.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-19-ideia-4",
-      "plannedVideo": "Título: Áreas com seno\n\nFala integral e direção visual no roteiro 19-trigonometria.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-19-ideia-5",
-      "plannedVideo": "Título: Medir sem alcançar\n\nFala integral e direção visual no roteiro 19-trigonometria.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Traçar a altura ou usar a fórmula\n\nFala integral e direção visual no roteiro 19-trigonometria.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,35 +26,35 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: catetos 15 e 20, hipotenusa 25. Seno = oposto/hipotenusa = 3/5.",
+              "rever": "No vídeo: o seno de teta é o cateto oposto dividido pela hipotenusa.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Catetos 15 e 20. Qual é o seno de θ, o ângulo oposto ao 15? Primeiro, a hipotenusa.",
+                "prompt": "Catetos 32 e 24. Qual é o seno de θ, o ângulo oposto ao 32? Primeiro, a hipotenusa.",
                 "hints": ["Ache o ângulo θ primeiro: o oposto fica de frente para ele."],
                 "config": {
                   "mechanic": "aula_vis_trigonometria",
                   "momento": 1,
-                  "oposto": 15,
-                  "adjacente": 20,
+                  "oposto": 32,
+                  "adjacente": 24,
                   "plano": ["A hipotenusa", "Oposto e hipotenusa", "Simplificar"],
                   "tema": "#b5470a",
                   "previsao": {
-                    "pergunta": "O seno do ângulo oposto ao 15 vai dar mais ou menos que 1/2?",
-                    "opcoes": ["Mais que 1/2", "Menos que 1/2"]
+                    "pergunta": "O seno de θ, o ângulo oposto ao 32, fica mais perto de 1/2 ou de 1?",
+                    "opcoes": ["Mais perto de 1/2", "Mais perto de 1"]
                   },
                   "fronteira": {
-                    "afirmacao": "Neste triângulo 15, 20, 25, todo ângulo agudo tem seno 15/25.",
+                    "afirmacao": "Só os catetos 32 e 24 dão sen θ = 4/5.",
                     "casos": [
-                      "ângulo oposto ao 20",
-                      "ângulo oposto ao 15",
-                      "o triângulo 30, 40, 50"
+                      "Catetos 32 e 24",
+                      "Catetos 8 e 6, θ oposto ao 8",
+                      "Catetos 8 e 15, θ oposto ao 8"
                     ],
-                    "pergunta": "Para o seno ser 15/25, o que precisa valer?",
+                    "pergunta": "Que dado a mais garante os catetos 32 e 24?",
                     "condicoes": [
-                      "O triângulo precisa ser retângulo.",
-                      "Os lados precisam ser múltiplos de 5.",
-                      "O ângulo precisa ficar de frente para o lado 15."
+                      "A hipotenusa é 40.",
+                      "Os catetos são pares.",
+                      "θ fica de frente para o maior cateto."
                     ]
                   }
                 },
@@ -78,49 +62,57 @@
                   "mechanic": "aula_vis_trigonometria",
                   "registro": [
                     {
-                      "certo": 25,
+                      "certo": 40,
                       "erros": [
                         {
-                          "valor": 35,
-                          "fala": "15 + 20 soma os lados: 35 × 35 = 1225, não 625."
+                          "valor": 56,
+                          "fala": "32 + 24 soma os lados: 56 × 56 = 3136, não 1600."
                         }
                       ]
                     },
                     {
-                      "certo": 3,
+                      "certo": 4,
                       "erros": [
                         {
+                          "valor": 8,
+                          "fala": "8 vem de dividir por um número pequeno demais. Use o maior número que divide 32 e 40."
+                        },
+                        {
+                          "valor": 3,
+                          "fala": "Em cima fica o oposto: é o 32 que você divide, e não o 24."
+                        },
+                        {
                           "valor": 5,
-                          "fala": "Em cima fica o oposto: é o 15 que você divide."
+                          "fala": "Em cima fica o oposto: é o 32 que você divide."
                         }
                       ],
-                      "outro": "Que número divide 15 e 25 ao mesmo tempo? Divida o 15 por ele."
+                      "outro": "Que número divide 32 e 40 ao mesmo tempo? Use o maior deles."
                     },
                     {
                       "certo": 5,
                       "erros": [
                         {
-                          "valor": 4,
-                          "fala": "4 = 20 ÷ 5 viria do adjacente. Embaixo fica a hipotenusa 25."
+                          "valor": 3,
+                          "fala": "3 = 24 ÷ 8 viria do adjacente. Embaixo fica a hipotenusa 40."
                         }
                       ],
-                      "outro": "Divida o 25 pelo mesmo número que dividiu o 15."
+                      "outro": "Divida o 40 pelo mesmo número que dividiu o 32."
                     }
                   ],
-                  "explanation": "Isso! sen θ = 15/25 = 3/5.",
-                  "previsao": 0,
+                  "explanation": "Isso! sen θ = 32/40 = 4/5.",
+                  "previsao": 1,
                   "fronteira": {
-                    "caso": 0,
+                    "caso": 1,
                     "falasCasos": [
-                      "Oposto ao 20: sen = 20/25 = 4/5, não 15/25. A afirmação cai!",
-                      "Oposto ao 15: sen = 15/25. É o que já fizemos: só confirma.",
-                      "30, 40, 50 é outro triângulo: nem testa a afirmação."
+                      "32/40 = 4/5: é o triângulo do brinquedo. Só confirma.",
+                      "Hipotenusa 10: 8/10 = 4/5 com outros catetos. A afirmação cai!",
+                      "Hipotenusa 17: 8/17 não é 4/5. Este caso nem testa a afirmação."
                     ],
-                    "certa": 2,
+                    "certa": 0,
                     "falas": [
-                      "Ele é retângulo, e o ângulo oposto ao 20 tem seno 20/25.",
-                      "15, 20 e 25 são múltiplos de 5, e o oposto ao 20 dá 20/25.",
-                      "Isso! sen θ = 15/25 = 3/5."
+                      "Isso! sen θ = 32/40 = 4/5.",
+                      "8 e 6 são pares e também dão sen θ = 4/5.",
+                      "Em 8 e 6, θ também fica de frente para o maior cateto, e dá 4/5."
                     ]
                   }
                 }
@@ -129,32 +121,32 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: lados 6 e 12 com 30°. Área = 6 × 12 × 1/2 ÷ 2 = 18.",
+              "rever": "No vídeo: a altura é o lado vezes o seno do ângulo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Lados 8 e 8 com 30° entre eles. Qual é a área? Comece pela altura.",
+                "prompt": "Lados 14 e 14 com 30° entre eles. Qual é a área? Comece pela altura.",
                 "hints": [
-                  "No triângulo pequeno, a altura fica de frente para o 30°, e a hipotenusa é 8."
+                  "No triângulo pequeno, a altura fica de frente para o 30°, e a hipotenusa é 14."
                 ],
                 "config": {
                   "mechanic": "aula_vis_trigonometria",
                   "momento": 2,
-                  "lado": 8,
+                  "lado": 14,
                   "plano": ["A altura", "A área"],
                   "tema": "#b5470a",
                   "previsao": {
-                    "pergunta": "Agora sem ângulo reto: lados 8 e 8 com 30°. A área dá 8 × 8 ÷ 2 = 32?",
-                    "opcoes": ["Dá 32", "Dá menos que 32", "Dá mais que 32"]
+                    "pergunta": "Lados 14 e 14 com 30°, sem ângulo reto. A área dá 14 × 14 ÷ 2 = 98?",
+                    "opcoes": ["Dá 98", "Dá menos que 98", "Dá mais que 98"]
                   },
                   "fronteira": {
-                    "afirmacao": "Quanto maior o ângulo entre os lados 8 e 8, maior a área.",
-                    "casos": ["lados 8 e 10, com 30°", "de 30° para 90°", "de 90° para 150°"],
-                    "pergunta": "Quando aumentar o ângulo aumenta mesmo a área?",
+                    "afirmacao": "Ângulos diferentes entre os lados 14 e 14 dão áreas diferentes.",
+                    "casos": ["30° e 60°", "30° e 150°", "lados 14 e 10, com 30°"],
+                    "pergunta": "Quando ângulos diferentes dão mesmo áreas diferentes?",
                     "condicoes": [
-                      "Enquanto o ângulo não passa de 90°.",
-                      "Quando os dois lados são iguais.",
-                      "Quando o ângulo cresce de 30° em 30°."
+                      "Quando os ângulos são múltiplos de 30°.",
+                      "Quando os dois ângulos não somam 180°.",
+                      "Quando um dos ângulos é agudo."
                     ]
                   }
                 },
@@ -162,56 +154,48 @@
                   "mechanic": "aula_vis_trigonometria",
                   "registro": [
                     {
-                      "certo": 4,
+                      "certo": 7,
                       "erros": [
                         {
-                          "valor": 8,
-                          "fala": "8 é o lado inclinado: a hipotenusa do triângulo pequeno. A altura fica de frente para o 30°."
-                        },
-                        {
-                          "valor": 7,
-                          "fala": "Perto de 6,9 é o pedaço deitado, encostado no 30°: o adjacente. A altura é o oposto."
-                        },
-                        {
-                          "valor": 6,
-                          "fala": "Perto de 6,9 é o pedaço deitado, encostado no 30°: o adjacente. A altura é o oposto."
-                        }
-                      ],
-                      "outro": "No triângulo pequeno: sen 30° = altura ÷ 8."
-                    },
-                    {
-                      "certo": 16,
-                      "erros": [
-                        {
-                          "valor": 32,
-                          "fala": "8 × 4 = 32 é o retângulo. O triângulo é metade dele."
-                        },
-                        {
-                          "valor": 64,
-                          "fala": "8 × 8 usa o lado inclinado como altura. A altura é a medida em pé: 4."
+                          "valor": 14,
+                          "fala": "14 é o lado inclinado: a hipotenusa do triângulo pequeno. A altura fica de frente para o 30°."
                         },
                         {
                           "valor": 12,
-                          "fala": "8 + 4 soma. A área do triângulo é base × altura ÷ 2."
+                          "fala": "Perto de 12,1 é o pedaço deitado, encostado no 30°: o adjacente. A altura é o oposto."
                         }
                       ],
-                      "outro": "Área do triângulo: base × altura ÷ 2, com base 8 e altura 4."
+                      "outro": "No triângulo pequeno: sen 30° = altura ÷ 14."
+                    },
+                    {
+                      "certo": 49,
+                      "erros": [
+                        {
+                          "valor": 98,
+                          "fala": "14 × 7 = 98 é o retângulo. O triângulo é metade dele."
+                        },
+                        {
+                          "valor": 21,
+                          "fala": "14 + 7 soma. A área do triângulo é base × altura ÷ 2."
+                        }
+                      ],
+                      "outro": "Área do triângulo: base × altura ÷ 2, com base 14 e a altura que você achou."
                     }
                   ],
-                  "explanation": "Área 16: a altura é 8 · sen 30° = 4, e 8 × 4 ÷ 2 = 16.",
+                  "explanation": "Área 49: a altura é 14 · sen 30° = 7, e 14 × 7 ÷ 2 = 49.",
                   "previsao": 1,
                   "fronteira": {
-                    "caso": 2,
+                    "caso": 1,
                     "falasCasos": [
-                      "Aqui muda um lado, não o ângulo: nem testa a afirmação.",
-                      "Com 90°, a altura é 8 e a área 32, maior que 16. Só confirma.",
-                      "Com 150°, a altura volta a ser 4: área 16, menor que 32. A afirmação cai!"
+                      "Com 60°, a altura é quase 12,1: área perto de 85, mais que 49. Só confirma.",
+                      "Com 150°, a altura também é 7: área 49 nos dois. A afirmação cai!",
+                      "Aqui muda um lado, e não o ângulo: nem testa a afirmação."
                     ],
-                    "certa": 0,
+                    "certa": 1,
                     "falas": [
-                      "Área 16: a altura é 8 · sen 30° = 4, e 8 × 4 ÷ 2 = 16.",
-                      "8 e 8 são iguais, e de 90° para 150° a área cai de 32 para 16.",
-                      "De 90° para 120° também é +30°, e a altura cai de 8 para quase 6,9."
+                      "30° e 150° são múltiplos de 30°, e os dois dão área 49.",
+                      "Área 49: a altura é 14 · sen 30° = 7, e 14 × 7 ÷ 2 = 49.",
+                      "30° é agudo, e 150° dá a mesma área 49."
                     ]
                   }
                 }
@@ -223,14 +207,14 @@
     },
     {
       "key": "video-19-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 19-trigonometria.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Prova ou contraexemplo: o seno pelo maior lado\n\nFala integral e direção visual no roteiro 19-trigonometria.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar relacionar ângulos e medidas, conferindo condições e resultado.",
+      "title": "A inclinação das rampas",
+      "objective": "Definir o seno de um ângulo agudo do triângulo retângulo como cateto oposto sobre hipotenusa, justificar por semelhança que ele depende só do ângulo, calcular e simplificar o seno a partir dos lados, justificar que o seno de trinta graus é um meio e achar a área de um triângulo sem ângulo reto pela altura b · sen θ.",
       "intent": "explanation",
       "blockKeys": ["video-19-ideia"],
       "workspaceKey": null,
@@ -243,8 +227,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Razões no triângulo retângulo",
-      "objective": "Explicar e aplicar relacionar ângulos e medidas, conferindo condições e resultado.",
+      "title": "Traçar a altura ou usar a fórmula",
+      "objective": "Definir o seno de um ângulo agudo do triângulo retângulo como cateto oposto sobre hipotenusa, justificar por semelhança que ele depende só do ângulo, calcular e simplificar o seno a partir dos lados, justificar que o seno de trinta graus é um meio e achar a área de um triângulo sem ângulo reto pela altura b · sen θ.",
       "intent": "explanation",
       "blockKeys": ["video-19-ideia-1"],
       "workspaceKey": null,
@@ -256,65 +240,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Ângulos notáveis",
-      "objective": "Explicar e aplicar relacionar ângulos e medidas, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-19-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-19-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Leis dos senos e dos cossenos",
-      "objective": "Explicar e aplicar relacionar ângulos e medidas, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-19-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-19-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Áreas com seno",
-      "objective": "Explicar e aplicar relacionar ângulos e medidas, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-19-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-19-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Medir sem alcançar",
-      "objective": "Explicar e aplicar relacionar ângulos e medidas, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-19-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-19-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar relacionar ângulos e medidas, conferindo condições e resultado.",
+      "objective": "Definir o seno de um ângulo agudo do triângulo retângulo como cateto oposto sobre hipotenusa, justificar por semelhança que ele depende só do ângulo, calcular e simplificar o seno a partir dos lados, justificar que o seno de trinta graus é um meio e achar a área de um triângulo sem ângulo reto pela altura b · sen θ.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -327,8 +255,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar relacionar ângulos e medidas, conferindo condições e resultado.",
+      "title": "Prova ou contraexemplo: o seno pelo maior lado",
+      "objective": "Definir o seno de um ângulo agudo do triângulo retângulo como cateto oposto sobre hipotenusa, justificar por semelhança que ele depende só do ângulo, calcular e simplificar o seno a partir dos lados, justificar que o seno de trinta graus é um meio e achar a área de um triângulo sem ângulo reto pela altura b · sen θ.",
       "intent": "explanation",
       "blockKeys": ["video-19-conferir"],
       "workspaceKey": null,
@@ -340,5 +268,11 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": [
+    "verificacao",
+    "video-19-ideia-2",
+    "video-19-ideia-3",
+    "video-19-ideia-4",
+    "video-19-ideia-5"
+  ]
 }

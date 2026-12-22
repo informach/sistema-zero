@@ -6,19 +6,21 @@ Fala completa e Na tela: [roteiro da aula](../aulas/20-probabilidade.roteiro.md)
 
 ## Clipe video-20-ideia · Dois anos, metade de chance?
 
-Duração estimada: 91 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `sala-do-gremio` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto-escola`, Debinha Arquiteto `debinha-arquiteto-escola`
+Duração estimada: 89 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `sala-do-gremio` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto-escola`, Debinha Arquiteto `debinha-arquiteto-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “O grêmio vai sortear duas camisetas autografadas entre os inscritos: quatro do nono ano e oito do oitavo.” | conjunto | Sala do grêmio; um saco com 12 papéis dobrados, 4 amarelos do 9º ano e 8 azuis do 8º; duas camisetas autografadas na mesa; Dedé e Debinha de uniforme. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso`; Debinha `repouso` | saco | situar |
-| 2 | “A hipótese da Debinha: são dois anos, nono e oitavo, então o nono tem metade de chance na primeira camiseta.” | detalhe | No quadro de investigação, área Hipótese: “2 anos → 1/2 para o 9º?”. | Debinha `pensar` | saco | registrar a hipótese |
+| 2 | “São dois anos, então o nono tem metade da chance na primeira.” | medio | Debinha fala, olhando o saco do sorteio; no quadro de investigação, área Hipótese: “2 anos → 1/2 para o 9º?”; nada mais se mexe. | Debinha `falando` | saco | registrar a aposta |
 | 3 | “Dois resultados possíveis querem dizer metade de chance para cada um?” | detalhe | Nada se mexe; a área Teste pulsa. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | pôr a hipótese à prova |
 | 4 | “Só se os dois tivessem a mesma chance.” | detalhe | Na área Teste, os 12 papéis enfileirados, 4 amarelos acesos; embaixo, P = favoráveis ÷ possíveis = 4/12 = 1/3; sob o 4, “papéis do 9º”; sob o 12, “todos os papéis”; a hipótese 1/2 ganha um traço. | só a voz da Helena | hipótese | notação com significado |
 | 5 | “Agora, a segunda camiseta.” | detalhe | Um papel amarelo sai do saco e fica fora, sobre a camiseta; o saco fica com 11 papéis, 3 amarelos. | só a voz da Helena | fração | mudar a urna |
 | 6 | “Qual é a chance de a segunda também ir para o nono?” | detalhe | Nada se mexe; uma fração vazia ☐/☐ aparece ao lado do saco. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar` | tudo | prever |
 | 7 | “O saco mudou: sobraram onze papéis, três do nono.” | detalhe | A fração se completa: 3/11; ao lado, 4/12 com um traço. | só a voz da Helena | saco | mostrar o resultado |
 | 8 | “O limite: contar casos só funciona quando cada caso tem a mesma chance.” | medio | Helena de frente; ao lado, uma roleta com uma fatia grande e duas pequenas, e um ponto de interrogação. | Helena `apresentar` (atencao) | saco | o limite da ideia |
-| 9 | “Diga em voz alta o que mudou no saco entre a primeira e a segunda camiseta.” | conjunto | Volta ao saco com o papel fora e as duas frações, paradas. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
+| 9 | “Diga em voz alta, para a Debinha, o que mudou no saco entre a primeira e a segunda camiseta.” | conjunto | Volta ao saco com o papel fora e as duas frações, paradas. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
+
+**Voz da Debinha:** “São dois anos, então o nono tem metade da chance na primeira.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Último quadro:** o saco do sorteio com um papel fora e as duas frações, parado enquanto quem assiste diz o que mudou no saco.
 

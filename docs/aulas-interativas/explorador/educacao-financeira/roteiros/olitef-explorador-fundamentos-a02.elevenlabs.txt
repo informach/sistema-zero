@@ -1,4 +1,4 @@
-[upbeat, welcoming voice] Está chovendo na Vila, e Debinha precisa ir a pé até a casa da avó. Na vitrine tem uma capa de chuva do tamanho dela e uma bola nova, com uma placa piscando: desconto na bola! Só que as fichas de Debinha dão para uma coisa só. O que ajuda agora?
+[upbeat, welcoming voice] Está chovendo na Vila, e Debinha precisa ir a pé até a casa da avó. Na vitrine tem uma capa de chuva do tamanho dela e uma bola nova, com uma placa piscando: desconto na bola! Eu quero a bola nova! Só que as fichas de Debinha dão para uma coisa só. O que ajuda agora?
 
 [engaging, energetic, conversational voice] Querer a bola é natural, e a placa piscando chama mesmo a atenção. Mas Debinha já tem uma bola em casa, e é a capa que impede a roupa de molhar no caminho. Por isso, hoje a capa vem primeiro, e a bola pode esperar.
 
@@ -8,6 +8,6 @@
 
 [upbeat, welcoming voice] Dedé ganhou oito fichas da avó para o passeio. Para não se perder, ele resolveu anotar tudo numa folha com duas colunas: de um lado o que entrou, do outro o que saiu.
 
-[engaging, energetic, conversational voice] No passeio, o lanche custou três fichas, e depois o suco custou mais duas. Repare que as fichas não somem: elas mudam de coluna, uma de cada vez. E o que ficou na carteira de Dedé tem um nome: saldo.
+[engaging, energetic, conversational voice] No passeio, o lanche custou três fichas, e depois o suco custou mais duas. Ih, as fichas sumiram! Calma, Zappy: as fichas não somem, elas mudam de coluna, uma de cada vez. E o que ficou na carteira de Dedé tem um nome: saldo.
 
 [curious] Com as duas colunas, dá para ver tudo de uma vez. Quantas fichas saíram ao todo? E quantas ficaram? Na volta, Dedé viu um caderno de quatro fichas. Com o saldo que sobrou, será que dá para comprar?

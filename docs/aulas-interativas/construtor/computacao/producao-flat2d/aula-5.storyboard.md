@@ -28,21 +28,24 @@ Duração estimada: 60 s (pela fala) · Elenco: Helena, Debinha criança · Cen�
 
 ## Clipe computacao-construtor-a05-p02 · A sugestão do assistente
 
-Duração estimada: 68 s (pela fala) · Elenco: Helena, Debinha criança · Cenário: `patio-da-estacao`
+Duração estimada: 68 s (pela fala) · Elenco: Helena, Debinha criança, Zappy · Cenário: `patio-da-estacao`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “A Debinha pediu ajuda a um assistente de inteligência artificial,” | próximo | A Debinha com o tablet; na tela, um robozinho de palpites com um balão de fala. Não é o Zappy nem a marca de nenhum produto. | Debinha `apresentar` | bancada | situar |
 | 2 | “se a luz está forte, troca as pilhas; se está fraca, deixa.” | detalhe | No balão do robozinho, a regra desenhada: lanterna de facho longo com o pote de pilhas; lanterna de facho curto com a mão espalmada. | Helena `pensar` | tablet | mostrar a sugestão |
-| 3 | “palpite a gente testa.” | médio da professora | O balão ganha um ponto de interrogação grande, ao lado da Helena. | Helena `apresentar` | fundo | nomear a ideia |
-| 4 | “Ela seguiu a regra, lanterna por lanterna.” | superior | A seta circular passa pela fila; cada lanterna acende e recebe a ação da regra sugerida, sem nenhum destaque de certo ou errado. | Debinha `apresentar` | balão | executar |
-| 5 | “aponte a primeira lanterna em que a regra errou.” | superior | A fila parada, cada lanterna com o seu facho depois do teste; nenhuma marcada. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | achar a primeira falha |
-| 6 | “Isso, logo a primeira:” | detalhe | A primeira lanterna ganha um contorno: facho curto, com o pote de pilhas fechado ao lado. | Helena `apontar-d` | outras lanternas | confirmar o aquecimento |
-| 7 | “a parte que percorre a fila funcionou;” | comparação | A regra se separa em duas partes: a seta circular ganha um visto, e a balança de decisão ganha um x. | Helena `apresentar` | fila | isolar a parte errada |
-| 8 | “conserta essa parte e anota” | detalhe | Os dois lados da balança trocam de lugar; embaixo da regra aparece a etiqueta: ideia do assistente, conferida pela equipe. | Helena `apresentar` | seta circular | corrigir e registrar |
-| 9 | “E por que vale testar até a última lanterna,” | superior | A fila inteira, parada, com as cinco lanternas apagadas. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | justificar o teste |
-| 10 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, três vasos em fila e o robô da rega parado no começo. | Helena `apresentar` | vasos | passar a vez |
+| 3 | “O computador sugeriu, então está certo, né?” | próximo | O Zappy fala, pousado na borda do tablet, olhando o balão do robozinho; a fila de lanternas fica parada. | Zappy `falando`; Debinha `pensar` | lanternas | o engano comum |
+| 4 | “palpite a gente testa.” | médio da professora | O balão ganha um ponto de interrogação grande, ao lado da Helena. | Helena `apresentar` | fundo | nomear a ideia |
+| 5 | “Ela seguiu a regra, lanterna por lanterna.” | superior | A seta circular passa pela fila; cada lanterna acende e recebe a ação da regra sugerida, sem nenhum destaque de certo ou errado. | Debinha `apresentar` | balão | executar |
+| 6 | “aponte a primeira lanterna em que a regra errou.” | superior | A fila parada, cada lanterna com o seu facho depois do teste; nenhuma marcada. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | achar a primeira falha |
+| 7 | “Isso, logo a primeira:” | detalhe | A primeira lanterna ganha um contorno: facho curto, com o pote de pilhas fechado ao lado. | Helena `apontar-d` | outras lanternas | confirmar o aquecimento |
+| 8 | “a parte que percorre a fila funcionou;” | comparação | A regra se separa em duas partes: a seta circular ganha um visto, e a balança de decisão ganha um x. | Helena `apresentar` | fila | isolar a parte errada |
+| 9 | “conserta essa parte e anota” | detalhe | Os dois lados da balança trocam de lugar; embaixo da regra aparece a etiqueta: ideia do assistente, conferida pela equipe. | Helena `apresentar` | seta circular | corrigir e registrar |
+| 10 | “E por que vale testar até a última lanterna,” | superior | A fila inteira, parada, com as cinco lanternas apagadas. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | justificar o teste |
+| 11 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, três vasos em fila e o robô da rega parado no começo. | Helena `apresentar` | vasos | passar a vez |
+
+**Voz do Zappy:** “O computador sugeriu, então está certo, né?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Termina em:** três vasos e o robô da rega parado no começo da fila; Helena em escuta.
 
-**Acervo usado:** `helena`, `debinha-crianca`; cenário `patio-da-estacao`; objetos `tablet-assistente`, `robozinho-de-palpites`, `balao-de-palpite`, `fila-de-lanternas`, `lanterna`, `seta-circular`, `balanca-de-decisao`, `etiqueta-da-origem`, `vasos-da-estacao`, `robo-da-rega`.
+**Acervo usado:** `helena`, `debinha-crianca`, `zappy`; cenário `patio-da-estacao`; objetos `tablet-assistente`, `robozinho-de-palpites`, `balao-de-palpite`, `fila-de-lanternas`, `lanterna`, `seta-circular`, `balanca-de-decisao`, `etiqueta-da-origem`, `vasos-da-estacao`, `robo-da-rega`.

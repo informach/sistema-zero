@@ -26,13 +26,13 @@ Duração estimada: 68 s (pela fala) · Elenco: Helena, Dedé Inventor, Debinha 
 
 ## Clipe computacao-inventor-a04-p02 · Quanto sobra no cartão
 
-Duração estimada: 66 s (pela fala) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `ponto-de-onibus`
+Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `ponto-de-onibus`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “O cartão de ônibus da Debinha” | conjunto | Ponto de ônibus em frente à escola; a Debinha com o cartão na mão e o Dedé ao lado, olhando o celular. | Helena `apresentar`; Debinha `apresentar`; Dedé `repouso` | rua | situar |
 | 2 | “começa a semana com 20 reais,” | detalhe | Uma barra em escala fixa com o saldo de 20, dividida em cinco pedaços iguais de 4. | Helena `apontar-d` | escala | o estado inicial |
-| 3 | “saldo é 20 menos 4.” | detalhe | No painel de estado, a regra do Dedé: 20 menos 4. | Dedé `apresentar` | barra | a regra fixa |
+| 3 | “Minha regra é simples: o saldo é 20 menos 4.” | detalhe | No painel de estado, a regra do Dedé: 20 menos 4. | Dedé `falando` | barra | a regra fixa |
 | 4 | “Com três, continuava dizendo 16,” | comparação | À esquerda, a barra depois de três viagens, com três pedaços tracejados; à direita, a regra do Dedé ainda mostrando 16. A escala é a mesma nas duas. | Dedé `surpresa` | escala | a regra fixa falha |
 | 5 | “O gasto da semana inteira é o número de viagens vezes o preço de uma.” | detalhe | Os pedaços de 4 se juntam numa barra de gasto, um para cada viagem, sem mudar de tamanho. | Helena `apresentar` | saldo | gasto total |
 | 6 | “menos esse gasto,” | detalhe | A barra de gasto sai de cima da barra de saldo, e o que sobra fica com contorno. | Helena `apresentar` | escala | saldo |
@@ -40,6 +40,8 @@ Duração estimada: 66 s (pela fala) · Elenco: Helena, Dedé Inventor, Debinha 
 | 8 | “Sobram 12,” | detalhe | Os dois pedaços tracejados saem, e o 12 aparece no que sobrou; o 8 aparece na barra de gasto. | Helena `apresentar`; Debinha `comemorar` | escala | confirmar o aquecimento |
 | 9 | “por que a regra de tirar 4 uma vez só acertou justamente no teste com uma viagem?” | comparação | A regra do Dedé ao lado da regra da viagem, paradas; nenhuma ganha visto. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | escolher o teste |
 | 10 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, painéis solares de duas estações lunares e um trajeto em trechos, sem nenhum número de energia. | Helena `apresentar` | painéis e trajeto | passar a vez |
+
+**Voz do Dedé:** “Minha regra é simples: o saldo é 20 menos 4.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Termina em:** os painéis das duas estações e o trajeto em trechos, sem números de energia; Helena em escuta.
 

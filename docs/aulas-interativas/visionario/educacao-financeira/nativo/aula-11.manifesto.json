@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Quem recebe o empréstimo?\n\nDistinguir títulos de bancos, cooperativas e empresas e separar dívida de participação societária.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a11-p01"
+      "plannedVideo": "Título: Quem recebe o empréstimo?\n\nSeguir o dinheiro até o emissor de cada papel, separar o distribuidor do emissor e o credor do sócio e calcular a exposição da carteira a um emissor.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a11-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Proteção tem cobertura e limite\n\nReconhecer o papel e os limites de garantias sem concluir risco zero.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a11-p02"
+      "plannedVideo": "Título: Proteção tem cobertura e limite\n\nReconhecer que o FGC cobre alguns produtos até um limite por titular em cada instituição ou conglomerado e aplicar esse limite somando os depósitos de um mesmo grupo.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a11-p02"
     },
     {
       "key": "faca-voce",
@@ -26,14 +26,14 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Uma pessoa simulou R$ 400 em CDB de um banco, R$ 300 em RDC de cooperativa e R$ 300 em debênture de empresa. A mesma corretora exibe os produtos.",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Uma pessoa simulou R$ 400 em CDB, R$ 300 em RDC e R$ 300 em debênture. A mesma corretora exibe os produtos.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Vincule a dívida ao emissor.",
                 "hints": [
                   "A corretora distribui. Verifique a obrigação que cada instrumento representa.",
-                  "A posição da empresa aumenta e o total da carteira continua em R$ 1.000.",
+                  "Depois da troca, quanto fica na empresa? E o total da carteira, mudou?",
                   "Compare a fração da carteira que depende do pagamento pela empresa."
                 ],
                 "config": {
@@ -41,7 +41,7 @@
                   "cena": 21,
                   "depois": "O que essa mudança faz com o risco de crédito da empresa na carteira?",
                   "titulo": "Quem assume a obrigação?",
-                  "consulta": "Uma pessoa simulou R$ 400 em CDB de um banco, R$ 300 em RDC de cooperativa e R$ 300 em debênture de empresa. A mesma corretora exibe os produtos.",
+                  "consulta": "Uma pessoa simulou R$ 400 em CDB, R$ 300 em RDC e R$ 300 em debênture. A mesma corretora exibe os produtos.",
                   "painel": {
                     "tipo": "ligar",
                     "itens": ["Debênture", "CDB", "RDC"],
@@ -53,7 +53,7 @@
                     "A empresa passa a garantir o CDB."
                   ],
                   "leituras": [
-                    "Uma pessoa simulou R$ 400 em CDB de um banco, R$ 300 em RDC de cooperativa e R$ 300 em debênture de empresa. A mesma corretora exibe os produtos. Destinos. Banco, Cooperativa, Empresa. Peças. Debênture, CDB, RDC.",
+                    "Uma pessoa simulou R$ 400 em CDB, R$ 300 em RDC e R$ 300 em debênture. A mesma corretora exibe os produtos. Destinos. Banco, Cooperativa, Empresa. Peças. Debênture, CDB, RDC.",
                     "Opção 1. A corretora assume toda a dívida. Opção 2. Aumenta a exposição ao mesmo emissor. Opção 3. A empresa passa a garantir o CDB."
                   ],
                   "previsao": {
@@ -73,7 +73,7 @@
                   "fim": 1,
                   "previsao": 1,
                   "revisao": 4500,
-                  "variacao": "Confira a conta. A posição da empresa aumenta e o total da carteira continua em R$ 1.000.",
+                  "variacao": "Confira a conta. Depois da troca, quanto fica na empresa? E o total da carteira, mudou?",
                   "ajuste": "Confira o quadro. A corretora distribui. Verifique a obrigação que cada instrumento representa.",
                   "tente": "Compare a fração da carteira que depende do pagamento pela empresa.",
                   "explanation": "O banco começa com R$ 400 e a empresa com R$ 300. Com a troca, a exposição à empresa passa de 30% para 45%. Comprar uma debênture cria relação de crédito. Uma ação daria participação societária e outros riscos."
@@ -89,8 +89,8 @@
                 "kind": "faisca_game",
                 "prompt": "Aplique o limite a cada conglomerado.",
                 "hints": [
-                  "Some A antes de limitar. Em B os 210 já estão abaixo do teto.",
-                  "Use 180 + 110 + 210 e subtraia um único limite de 250.",
+                  "Em cada grupo, some os valores antes de comparar com o limite.",
+                  "Num grupo só, quantos limites existem? Refaça a soma.",
                   "Separe produto, titular, conglomerado e canal de compra."
                 ],
                 "config": {
@@ -130,8 +130,8 @@
                   "fim": 2,
                   "previsao": 1,
                   "revisao": 25000,
-                  "variacao": "Confira a conta. Use 180 + 110 + 210 e subtraia um único limite de 250.",
-                  "ajuste": "Confira o quadro. Some A antes de limitar. Em B os 210 já estão abaixo do teto.",
+                  "variacao": "Confira a conta. Num grupo só, quantos limites existem? Refaça a soma.",
+                  "ajuste": "Confira o quadro. Em cada grupo, some os valores antes de comparar com o limite.",
                   "tente": "Separe produto, titular, conglomerado e canal de compra.",
                   "explanation": "Separados, os grupos deixam R$ 40 mil acima dos limites. Juntos, R$ 250 mil. Cobertura real exige conferir elegibilidade, teto global e regulamento do FGC. O FGCoop tem regras próprias."
                 }
@@ -146,7 +146,7 @@
     {
       "key": "parte-1",
       "title": "Quem recebe o empréstimo?",
-      "objective": "Distinguir títulos de bancos, cooperativas e empresas e separar dívida de participação societária.",
+      "objective": "Seguir o dinheiro até o emissor de cada papel, separar o distribuidor do emissor e o credor do sócio e calcular a exposição da carteira a um emissor.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -160,7 +160,7 @@
     {
       "key": "parte-2",
       "title": "Proteção tem cobertura e limite",
-      "objective": "Reconhecer o papel e os limites de garantias sem concluir risco zero.",
+      "objective": "Reconhecer que o FGC cobre alguns produtos até um limite por titular em cada instituição ou conglomerado e aplicar esse limite somando os depósitos de um mesmo grupo.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

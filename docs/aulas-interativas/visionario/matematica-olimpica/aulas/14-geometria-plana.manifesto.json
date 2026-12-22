@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-14-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 14-geometria-plana.roteiro.md, Parte 1."
+      "plannedVideo": "Título: O tablado de oito lados\n\nFala integral e direção visual no roteiro 14-geometria-plana.roteiro.md, Parte 1."
     },
     {
       "key": "video-14-ideia-1",
-      "plannedVideo": "Título: Ângulos que se encontram\n\nFala integral e direção visual no roteiro 14-geometria-plana.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-14-ideia-2",
-      "plannedVideo": "Título: Semelhança e razões\n\nFala integral e direção visual no roteiro 14-geometria-plana.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-14-ideia-3",
-      "plannedVideo": "Título: Áreas por decomposição\n\nFala integral e direção visual no roteiro 14-geometria-plana.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-14-ideia-4",
-      "plannedVideo": "Título: Círculos\n\nFala integral e direção visual no roteiro 14-geometria-plana.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-14-ideia-5",
-      "plannedVideo": "Título: Argumentar com figuras\n\nFala integral e direção visual no roteiro 14-geometria-plana.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Um lado a mais\n\nFala integral e direção visual no roteiro 14-geometria-plana.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,40 +26,43 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: de um vértice, dividimos o pentágono em 3 triângulos: 540°.",
+              "rever": "No vídeo: de um canto saem n menos três diagonais e n menos dois triângulos.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Quanto somam os ângulos do pentágono? Do canto amarelo, trace as diagonais.",
-                "hints": ["Do canto amarelo, toque nos cantos que não são vizinhos."],
+                "prompt": "Qual é a soma dos ângulos de um polígono de 15 lados? Do canto amarelo, trace as diagonais.",
+                "hints": [
+                  "Do canto amarelo, toque nos cantos que não são vizinhos.",
+                  "Conte os triângulos pintados antes de pensar na soma."
+                ],
                 "config": {
                   "mechanic": "aula_con_diagonais",
                   "momento": 1,
-                  "lados": 5,
+                  "lados": 15,
                   "lacunas": [
                     {
-                      "caixas": 1,
+                      "caixas": 2,
                       "max": 2
                     },
                     {
-                      "caixas": 3,
+                      "caixas": 4,
                       "max": 4
                     }
                   ],
                   "plano": ["Diagonais de um canto", "Contar triângulos", "180 cada"],
                   "tema": "#7036a7",
                   "previsao": {
-                    "pergunta": "Quantos triângulos saem de um canto do pentágono?",
-                    "opcoes": ["5, um por lado", "Menos de 5"]
+                    "pergunta": "Quantos triângulos saem de um canto do polígono de 15 lados?",
+                    "opcoes": ["15, um por lado", "Menos de 15", "Mais de 15"]
                   },
                   "fronteira": {
-                    "afirmacao": "De qualquer canto, as diagonais ficam dentro do polígono.",
-                    "casos": ["Triângulo", "Pentágono regular", "Seta: um canto para dentro"],
-                    "pergunta": "Para a afirmação valer, como precisa ser o polígono?",
+                    "afirmacao": "Para achar a soma dos ângulos, basta contar triângulos e fazer vezes 180.",
+                    "casos": ["Diagonais de um canto só", "Todas as diagonais", "Um círculo"],
+                    "pergunta": "Para a conta dos triângulos dar a soma, o que precisa valer?",
                     "condicoes": [
-                      "Com um número par de lados.",
-                      "Sem nenhum canto para dentro (convexo).",
-                      "Desenhado bem grande."
+                      "Os triângulos não se sobrepõem e os cantos deles são cantos do polígono.",
+                      "O polígono tem um número ímpar de lados.",
+                      "Os triângulos têm o mesmo tamanho."
                     ]
                   }
                 },
@@ -83,44 +70,48 @@
                   "mechanic": "aula_con_diagonais",
                   "registro": [
                     {
-                      "certo": 3,
+                      "certo": 13,
                       "erros": [
                         {
-                          "valor": 2,
-                          "fala": "2 são as diagonais. Conte os triângulos pintados."
+                          "valor": 12,
+                          "fala": "12 são as diagonais. Conte os triângulos pintados."
                         },
                         {
-                          "valor": 5,
-                          "fala": "5 são os lados. Conte os triângulos pintados."
+                          "valor": 15,
+                          "fala": "15 são os lados. Conte os triângulos pintados."
                         }
                       ],
                       "outro": "Conte os triângulos pintados."
                     },
                     {
-                      "certo": 540,
+                      "certo": 2340,
                       "erros": [
                         {
-                          "valor": 900,
-                          "fala": "5 × 180 conta um triângulo por lado; de um canto saem 3."
+                          "valor": 2700,
+                          "fala": "15 × 180 conta um triângulo por lado. Use os triângulos que você contou."
+                        },
+                        {
+                          "valor": 2160,
+                          "fala": "Isso dá 12 triângulos: 12 são as diagonais. Use os triângulos."
                         }
                       ],
-                      "outro": "Confira a conta: 3 × 100 + 3 × 80."
+                      "outro": "Confira a conta: 180 é 100 + 80. Multiplique cada parte pelos triângulos e some."
                     }
                   ],
-                  "explanation": "Isso! 3 triângulos de 180°: 3 × 180 = 540°.",
+                  "explanation": "Isso! 13 triângulos de 180°: 13 × 180 = 2340°.",
                   "previsao": 1,
                   "fronteira": {
-                    "caso": 2,
+                    "caso": 1,
                     "falasCasos": [
-                      "O triângulo não tem diagonal: nem testa a afirmação.",
-                      "Do canto amarelo, as 2 diagonais ficam dentro. Este caso só confirma.",
-                      "Na seta, a diagonal entre as duas pontas de trás passa por fora. A afirmação cai!"
+                      "Os triângulos encostam canto com canto do polígono: 13 × 180. Este caso só confirma.",
+                      "Aparecem muitos triângulos, e os cantos de muitos ficam no meio: a conta passa da soma. A afirmação cai!",
+                      "O círculo não tem lados nem cantos: nem testa a afirmação."
                     ],
-                    "certa": 1,
+                    "certa": 0,
                     "falas": [
-                      "A seta tem 4 lados, par, e a diagonal sai para fora.",
-                      "Isso! 3 triângulos de 180°: 3 × 180 = 540°.",
-                      "Ampliar a seta não adianta: a diagonal continua por fora."
+                      "Isso! 13 triângulos de 180°: 13 × 180 = 2340°.",
+                      "15 é ímpar, e com todas as diagonais a conta passa da soma.",
+                      "Do canto amarelo, os 13 triângulos têm tamanhos diferentes, e a conta vale."
                     ]
                   }
                 }
@@ -129,36 +120,40 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: de um canto, o polígono vira triângulos de 180° cada.",
+              "rever": "No vídeo: cada lado a mais cola um triângulo, cento e oitenta graus a mais.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora o hexágono, 6 lados. Trace as diagonais do canto amarelo e ache a soma.",
+                "prompt": "Agora um polígono de 16 lados. Trace as diagonais do canto amarelo e ache a soma dos ângulos.",
                 "hints": ["Trace todas as diagonais do canto amarelo. Cada triângulo tem 180°."],
                 "config": {
                   "mechanic": "aula_con_diagonais",
                   "momento": 2,
-                  "lados": 6,
+                  "lados": 16,
                   "lacunas": [
                     {
-                      "caixas": 3,
+                      "caixas": 4,
                       "max": 4
                     }
                   ],
                   "plano": ["Diagonais de um canto", "Contar triângulos", "180 cada"],
                   "tema": "#7036a7",
                   "previsao": {
-                    "pergunta": "Um lado a mais (6 lados). A soma cresce quanto?",
-                    "opcoes": ["Mais 180°", "Mais 360°", "Não muda"]
+                    "pergunta": "De 15 para 16 lados. A soma dos ângulos...",
+                    "opcoes": ["Cresce 180°", "Cresce 360°", "Não muda"]
                   },
                   "fronteira": {
-                    "afirmacao": "Num hexágono, cada ângulo interno mede 120°.",
-                    "casos": ["Hexágono regular", "Hexágono em forma de L", "Pentágono regular"],
-                    "pergunta": "Quando cada ângulo mede mesmo 120°?",
+                    "afirmacao": "Dando a volta num polígono, as viradas nos cantos somam sempre 360°.",
+                    "casos": [
+                      "Polígono regular de 16 lados",
+                      "Seta: cantos de 30°, 30°, 60° e 240°",
+                      "Um círculo"
+                    ],
+                    "pergunta": "Para as viradas somarem 360°, como precisa ser o polígono?",
                     "condicoes": [
-                      "Quando a soma dá 720°.",
-                      "Quando o hexágono tem 6 cantos.",
-                      "Quando os 6 ângulos são iguais entre si."
+                      "Com um número par de lados.",
+                      "Sem canto para dentro: em todo canto se vira para o mesmo lado.",
+                      "Com os ângulos internos somando (n − 2) × 180°."
                     ]
                   }
                 },
@@ -166,38 +161,34 @@
                   "mechanic": "aula_con_diagonais",
                   "registro": [
                     {
-                      "certo": 720,
+                      "certo": 2520,
                       "erros": [
                         {
-                          "valor": 1080,
-                          "fala": "6 × 180 conta um por lado. De um canto saem 4 triângulos."
+                          "valor": 2880,
+                          "fala": "16 × 180 conta um por lado. De um canto saem menos triângulos."
                         },
                         {
-                          "valor": 540,
-                          "fala": "540 é do pentágono."
-                        },
-                        {
-                          "valor": 360,
-                          "fala": "3 são as diagonais. Conte os triângulos pintados."
+                          "valor": 2340,
+                          "fala": "Isso dá 13 triângulos: são as diagonais, e é a soma do de 15 lados. Conte os triângulos pintados."
                         }
                       ],
                       "outro": "Conte os triângulos pintados. Cada um tem 180°."
                     }
                   ],
-                  "explanation": "Isso! 4 triângulos de 180°: 720°.",
+                  "explanation": "Isso! 14 triângulos de 180°: 2520°. E as 16 viradas: 16 × 180 − 2520 = 360°.",
                   "previsao": 0,
                   "fronteira": {
                     "caso": 1,
                     "falasCasos": [
-                      "Os 6 ângulos são iguais: 720 ÷ 6 = 120°. Este caso só confirma.",
-                      "O L tem cantos de 90° e um de 270°: soma 720, mas nenhum mede 120°. A afirmação cai!",
-                      "O pentágono tem 5 lados: nem testa a afirmação sobre o hexágono."
+                      "16 viradas de 22,5°: 360°. Este caso só confirma.",
+                      "No canto de 240° se vira para o outro lado: 150 + 150 + 120 + 60 = 480°. A afirmação cai!",
+                      "O círculo não tem cantos para virar: nem testa a afirmação."
                     ],
-                    "certa": 2,
+                    "certa": 1,
                     "falas": [
-                      "O L soma 720° e tem cantos de 90° e de 270°.",
-                      "O L tem 6 cantos e nenhum deles mede 120°.",
-                      "Isso! 4 triângulos de 180°: 720°."
+                      "A seta tem 4 lados, par, e as viradas somam 480°.",
+                      "Isso! 14 triângulos de 180°: 2520°. E as 16 viradas: 16 × 180 − 2520 = 360°.",
+                      "A seta também soma 360° por dentro, e as viradas dão 480°."
                     ]
                   }
                 }
@@ -209,14 +200,14 @@
     },
     {
       "key": "video-14-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 14-geometria-plana.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Prova ou contraexemplo: todo polígono regular ladrilha?\n\nFala integral e direção visual no roteiro 14-geometria-plana.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar relações geométricas que explicam a figura, conferindo condições e resultado.",
+      "title": "O tablado de oito lados",
+      "objective": "Decompor um polígono convexo em triângulos a partir de um vértice, escrever a soma dos ângulos internos como n menos dois vezes cento e oitenta graus, provar que cada lado a mais acrescenta cento e oitenta graus e dizer as hipóteses de que essa decomposição precisa.",
       "intent": "explanation",
       "blockKeys": ["video-14-ideia"],
       "workspaceKey": null,
@@ -229,8 +220,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Ângulos que se encontram",
-      "objective": "Explicar e aplicar relações geométricas que explicam a figura, conferindo condições e resultado.",
+      "title": "Um lado a mais",
+      "objective": "Decompor um polígono convexo em triângulos a partir de um vértice, escrever a soma dos ângulos internos como n menos dois vezes cento e oitenta graus, provar que cada lado a mais acrescenta cento e oitenta graus e dizer as hipóteses de que essa decomposição precisa.",
       "intent": "explanation",
       "blockKeys": ["video-14-ideia-1"],
       "workspaceKey": null,
@@ -242,65 +233,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Semelhança e razões",
-      "objective": "Explicar e aplicar relações geométricas que explicam a figura, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-14-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-14-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Áreas por decomposição",
-      "objective": "Explicar e aplicar relações geométricas que explicam a figura, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-14-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-14-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Círculos",
-      "objective": "Explicar e aplicar relações geométricas que explicam a figura, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-14-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-14-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Argumentar com figuras",
-      "objective": "Explicar e aplicar relações geométricas que explicam a figura, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-14-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-14-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar relações geométricas que explicam a figura, conferindo condições e resultado.",
+      "objective": "Decompor um polígono convexo em triângulos a partir de um vértice, escrever a soma dos ângulos internos como n menos dois vezes cento e oitenta graus, provar que cada lado a mais acrescenta cento e oitenta graus e dizer as hipóteses de que essa decomposição precisa.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -313,8 +248,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar relações geométricas que explicam a figura, conferindo condições e resultado.",
+      "title": "Prova ou contraexemplo: todo polígono regular ladrilha?",
+      "objective": "Decompor um polígono convexo em triângulos a partir de um vértice, escrever a soma dos ângulos internos como n menos dois vezes cento e oitenta graus, provar que cada lado a mais acrescenta cento e oitenta graus e dizer as hipóteses de que essa decomposição precisa.",
       "intent": "explanation",
       "blockKeys": ["video-14-conferir"],
       "workspaceKey": null,
@@ -326,5 +261,11 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": [
+    "verificacao",
+    "video-14-ideia-2",
+    "video-14-ideia-3",
+    "video-14-ideia-4",
+    "video-14-ideia-5"
+  ]
 }

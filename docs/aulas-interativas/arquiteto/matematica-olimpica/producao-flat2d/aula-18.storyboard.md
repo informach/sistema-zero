@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/18-espaco.roteiro.md). As â
 
 ## Clipe video-18-ideia · A pirâmide de degraus
 
-Duração estimada: 88 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `laboratorio-maker` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto`, Debinha Arquiteto `debinha-arquiteto`
+Duração estimada: 92 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto, Zappy · Cenário: `laboratorio-maker` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto`, Debinha Arquiteto `debinha-arquiteto`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -15,22 +15,25 @@ Duração estimada: 88 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arq
 | 3 | “A hipótese da Debinha: a pirâmide de mesma base e mesma altura parece meio bloco, então gasta metade.” | detalhe | No quadro de investigação, área Hipótese: “pirâmide = metade da caixa?”; ao lado, a caixa e uma pirâmide de mesma base e altura, transparentes. | Debinha `pensar` | caixa | registrar a hipótese |
 | 4 | “Como testar isso antes de imprimir?” | detalhe | Nada se mexe; a área Teste pulsa. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | levantar um teste |
 | 5 | “O Dedé montou uma pirâmide de degraus com os cubinhos: uma camada de três por três, uma de dois por dois e um cubinho no alto.” | detalhe | Ao lado da caixa, a pirâmide de degraus: 9 cubinhos embaixo, 4 no meio e 1 no alto, contados camada por camada; embaixo, 9 + 4 + 1 = 14 de 27. | Dedé `apresentar` | caixa | testar |
-| 6 | “Catorze é pouco mais da metade.” | comparacao | Lado a lado, na mesma escala: a pirâmide de degraus de 3 camadas e uma de 6 camadas mais finas, cada uma com a pirâmide lisa desenhada por dentro; as quinas que sobram ficam em laranja e diminuem. | só a voz da Helena | teste | o limite do teste |
-| 7 | “A hipótese da metade não se sustenta: a pirâmide ocupa menos que meio bloco.” | medio | Helena de frente; no quadro, “metade?” riscado e “menos da metade” escrito ao lado. | Helena `apresentar` (atencao); Debinha `surpresa` | quadro | nomear a ideia |
-| 8 | “Diga em voz alta: para esse teste valer, o que a pirâmide e a caixa precisam ter igual?” | conjunto | Volta à caixa e à pirâmide de degraus, paradas. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
+| 6 | “Catorze de vinte e sete passa da metade, então a hipótese venceu?” | medio | O Zappy aparece no canto da bancada, longe da caixa e da pirâmide de degraus, e fala; Helena e a dupla olham para ele. | Zappy `falando`; Helena `escuta` (curiosa); Dedé `repouso`; Debinha `pensar` | caixa e pirâmide de degraus | tentar o engano comum |
+| 7 | “Boa tentativa, Zappy.” | comparacao | Lado a lado, na mesma escala: a pirâmide de degraus de 3 camadas e uma de 6 camadas mais finas, cada uma com a pirâmide lisa desenhada por dentro; as quinas que sobram ficam em laranja e diminuem. | Zappy `pensando` | teste | o limite do teste |
+| 8 | “A hipótese da metade não se sustenta: a pirâmide ocupa menos que meio bloco.” | medio | Helena de frente; no quadro, “metade?” riscado e “menos da metade” escrito ao lado. | Helena `apresentar` (atencao); Debinha `surpresa` | quadro | nomear a ideia |
+| 9 | “Diga em voz alta: para esse teste valer, o que a pirâmide e a caixa precisam ter igual?” | conjunto | Volta à caixa e à pirâmide de degraus, paradas. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
+
+**Voz do Zappy:** “Catorze de vinte e sete passa da metade, então a hipótese venceu?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** a pirâmide de degraus ao lado da caixa de três por três por três, com “menos da metade” no quadro, parada enquanto quem assiste diz o que o teste precisa ter.
 
-**Acervo usado:** `helena`, `dede-arquiteto`, `debinha-arquiteto`, cenário `laboratorio-maker`, objetos `impressora-3d`, `trofeu-em-piramide`, `cubinho`, `caixa-de-camadas`, `piramide-de-degraus`, `quadro-de-investigacao`, `notacao`. O que falta desenhar está no [README](README.md).
+**Acervo usado:** `helena`, `dede-arquiteto`, `debinha-arquiteto`, `zappy`, cenário `laboratorio-maker`, objetos `impressora-3d`, `trofeu-em-piramide`, `cubinho`, `caixa-de-camadas`, `piramide-de-degraus`, `quadro-de-investigacao`, `notacao`. O que falta desenhar está no [README](README.md).
 
 ## Clipe video-18-ideia-1 · Barracas de mesma base
 
-Duração estimada: 106 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `sala-de-aula-9-ano` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto-escola`, Debinha Arquiteto `debinha-arquiteto-escola`
+Duração estimada: 105 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `sala-de-aula-9-ano` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto-escola`, Debinha Arquiteto `debinha-arquiteto-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Na viagem de formatura, a turma vai dormir em barracas em forma de pirâmide, todas com a mesma base de dois por dois metros.” | conjunto | Sala do 9º ano; no projetor, o folheto da viagem com duas barracas em pirâmide de mesma base, uma baixa e uma alta; Dedé e Debinha nas carteiras. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `sentado`; Debinha `sentado` | projetor | situar |
-| 2 | “A Debinha comparou as bases: são iguais, então as barracas têm o mesmo ar.” | comparacao | Na metade esquerda, as duas bases vistas de cima, iguais, com um sinal de igual entre elas. | Debinha `apontar-d` | folheto | mostrar a estratégia 1 |
+| 2 | “As bases são iguais, então aposto que as duas têm o mesmo ar.” | comparacao | Debinha fala, da carteira; na metade esquerda, as duas bases vistas de cima, iguais, com um sinal de igual entre elas; nada mais se mexe. | Debinha `falando` | folheto | mostrar a estratégia 1 (a aposta da Debinha) |
 | 3 | “O Dedé pôs cada barraca dentro da caixa de mesma base e mesma altura e escreveu em linhas” | comparacao | Na metade direita, na mesma escala, as duas barracas dentro das suas caixas transparentes; embaixo, a solução em linhas: “1. Caixa baixa: 2 × 2 × 1 = 4 m³.” “2. Caixa alta: 2 × 2 × 2 = 8 m³.” “3. Cada barraca é a mesma fração da sua caixa.” “4. A alta tem o dobro de ar.” | só a voz da Helena | bases da Debinha | mostrar a estratégia 2 |
 | 4 | “A linha três vale para as duas barracas?” | comparacao | Nada se mexe; a linha 3 pulsa. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `pensar` | tudo | conferir uma linha |
 | 5 | “O critério: cada pirâmide precisa ter a mesma base e a mesma altura da sua caixa.” | comparacao | As bases e as alturas de cada barraca e da sua caixa se acendem aos pares; a linha 3 ganha um visto verde. | só a voz da Helena | solução | o critério da linha |
@@ -38,6 +41,8 @@ Duração estimada: 106 s (pela fala, com as pausas) · Elenco: Helena, Dedé Ar
 | 7 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 18; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “O prisma”, “Encher com a pirâmide”, “O volume”. | Helena `apresentar` (curiosa) | palco | ponte |
 | 8 | “No jogo, a base tem quarenta e dois cubinhos, e a altura é dois.” | conjunto | Visual do jogo: a base de 7 × 6 cubinhos ainda sem camadas e, ao lado, a pirâmide oca de mesma base e mesma altura. | Helena `apontar-d` (atencao) | base | apresentar o caso |
 | 9 | “Antes de montar, faça a sua aposta: a pirâmide cabe quantas vezes no prisma de mesma base e altura?” | conjunto | Nenhuma camada aparece. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+
+**Voz da Debinha:** “As bases são iguais, então aposto que as duas têm o mesmo ar.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Último quadro:** a base do prisma do jogo, sete por seis, ao lado da pirâmide oca, com o cartão do plano: a aposta fica com quem assiste.
 

@@ -4,12 +4,13 @@ A fala e a folha nascem juntas, frase a frase, na fonte do curso:
 `docs/aulas-interativas/matematica-olimpica/producao/inventor_video/` (cada segmento `F` é um trecho da fala
 com a sua linha: plano, imagem, atuação, o que fica parado, função, mecanismo, alvo e pausa; os figurinos e os
 cenários têm a descrição em `FIGURINOS` e `CENARIOS`). Este script só lê essa fonte, a fala já gerada
-(`curso-editorial.json`) e o jogo dos manifestos, e escreve os storyboards, o `cenas.json` e o README do acervo.
+(`curso-editorial.json`) e o jogo dos manifestos, e escreve os storyboards, o `cenas.json`, o README do acervo e as falas do Zappy, do Dedé e da Debinha, cada uma
+na voz de quem fala, em `../vozes/` (`zappy-videos`, `dede-videos` e `debinha-videos.elevenlabs.txt`).
 
     python docs/aulas-interativas/inventor/matematica-olimpica/producao-flat2d/storyboards.py          (escreve)
     python docs/aulas-interativas/inventor/matematica-olimpica/producao-flat2d/storyboards.py --check  (confere)
 
-O `conferir.py` confere âncoras, pausas, falas, o plano e o Rever do jogo.
+O `conferir.py` confere âncoras, pausas, falas, o plano e o Rever do jogo, e as vozes (`vozes_no_video.py`).
 """
 import json
 import re
@@ -24,15 +25,19 @@ PRODUCAO = CURSO.parents[1] / 'matematica-olimpica' / 'producao'
 JOGOS = ROOT / 'packages/member-shell/src/components/activity-library/games/explorador'
 sys.path.insert(0, str(PRODUCAO))
 from inventor_video import CENARIOS, FIGURINOS, INVENTOR_VIDEO, chaves, montar  # noqa: E402
+sys.path.insert(0, str(ROOT / 'docs/propostas/aulas-animadas-2026-12-21'))
+from vozes_no_video import secao_das_vozes  # noqa: E402
+from zappy_no_video import linha_da_voz, lotes  # noqa: E402
 
 PALAVRAS_POR_SEGUNDO = 2.4
 
-ELENCO = {'helena': 'Helena', 'dede-inventor': 'Dedé Inventor', 'debinha-inventor': 'Debinha Inventor'}
-QUEM = {'h': 'Helena', 'd': 'Dedé', 'b': 'Debinha'}
-QUEM_ID = {'h': 'helena', 'd': 'dede-inventor', 'b': 'debinha-inventor'}
+ELENCO = {'helena': 'Helena', 'dede-inventor': 'Dedé Inventor', 'debinha-inventor': 'Debinha Inventor', 'zappy': 'Zappy'}
+QUEM = {'h': 'Helena', 'd': 'Dedé', 'b': 'Debinha', 'z': 'Zappy'}
+QUEM_ID = {'h': 'helena', 'd': 'dede-inventor', 'b': 'debinha-inventor', 'z': 'zappy'}
 FIGURINO_DA_PROFESSORA = 'helena-aula'
 
-POSES = ['repouso', 'apontar-e', 'apontar-d', 'apresentar', 'palma', 'maos-ao-alto', 'escuta', 'pensar', 'contar-dedos', 'surpresa', 'comemorar', 'sentado', 'agachado', 'olhos-fechados']
+POSES = ['repouso', 'apontar-e', 'apontar-d', 'apresentar', 'palma', 'maos-ao-alto', 'escuta', 'pensar', 'contar-dedos', 'surpresa', 'comemorar', 'sentado', 'agachado', 'olhos-fechados', 'falando']
+POSES_DO_ZAPPY = ['saudacao', 'pensando', 'celebrando', 'dormindo', 'alivio', 'falando']
 FORA_DE_QUADRO = {'detalhe', 'superior', 'comparacao'}
 
 # Situação de cada pose no acervo flat 2D. A Helena é a mesma de todas as faixas; o Dedé e a Debinha Inventor têm
@@ -50,6 +55,7 @@ POSE_NO_ACERVO = {
     'palma': ('**falta**', 'duas mãos se encontrando na frente do peito'),
     'agachado': ('**falta**', 'de cócoras diante do objeto, com o joelho da frente apoiado'),
     'olhos-fechados': ('**falta**', 'olhos fechados, cabeça levemente baixa'),
+    'falando': ('sim', 'as dez bocas do rig articulam a frase; o corpo fica no gesto da frase, e só a boca de quem fala se mexe'),
 }
 
 
@@ -107,6 +113,8 @@ def readme(aulas, clipes, fontes):
     segundos = sum(c['duracaoEstimadaS'] for c in clipes)
     pausas = sum(1 for c in clipes for e in c['eventos'] if e.get('pausaS') and e.get('alvo') == 'helena')
     uso_fig, uso_cen, poses = defaultdict(set), defaultdict(list), Counter()
+    com_zappy = [c for c in clipes if 'zappy' in c['elenco']]
+    com_criancas = [c for c in clipes if any(e.get('pose') == 'falando' and e['alvo'] != 'zappy' for e in c['eventos'])]
     quadro = [c['clipe'].replace('video-', '') for c in clipes if 'quadro-de-investigacao' in c['objetos']]
     for c in clipes:
         for quem, fig in c['figurino'].items():
@@ -123,6 +131,7 @@ def readme(aulas, clipes, fontes):
         f'| `cenas.json` | O contrato de cena dos {n_clipes} clipes, para montar no EdiSVG (planos, eventos, poses, figurinos, pausas e o último quadro) |',
         '| `storyboards.py` | Escreve os storyboards, o `cenas.json` e este README a partir da fonte (`--check` confere) |',
         '| `conferir.py` | A conferência: clipes, âncoras, pausas, fala = `.elevenlabs.txt` = fonte, Na tela, comparação, plano do jogo, Rever, respostas, vocabulário, acervo e aposentadorias |',
+        '| `../vozes/zappy-videos.elevenlabs.txt`, `../vozes/dede-videos.elevenlabs.txt`, `../vozes/debinha-videos.elevenlabs.txt` | As falas do Zappy, do Dedé e da Debinha nos vídeos, cada uma na voz de quem fala, uma por bloco, na ordem dos clipes |',
         '',
         '## A fonte: fala e folha juntas\n',
         'A fala e a folha do storyboard nascem juntas, frase a frase, em [`inventor_video/`](../../../matematica-olimpica/producao/inventor_video/__init__.py) (`m1.py` aulas 1 a 4, `m2.py` 5 a 8, `m3.py` 9 a 12, `m4.py` 13 a 16, `m5.py` 17 a 20, `m6.py` 21 a 24, `m7.py` 25 a 28, `m8.py` 29 a 32). Cada segmento `F(...)` é um trecho da fala com a direção de voz e a linha da folha; a âncora é a primeira frase do trecho (ou a indicada), por isso nunca descola da fala. Os figurinos e os cenários têm a descrição na própria fonte (`FIGURINOS`, `CENARIOS`), e cada aula guarda também o `rever` dos dois momentos do jogo. O gerador monta a fala, o Na tela, os roteiros (`../aulas/NN-*.roteiro.md`), o `.elevenlabs.txt` e os manifestos. Para mudar uma frase ou uma cena:\n',
@@ -138,17 +147,20 @@ def readme(aulas, clipes, fontes):
         '```\n',
         'O `--faixa inventor` regera só o Inventor (curso-editorial, roteiros, falas e manifestos), roda o `faca-voce-inventor.ts`, atualiza a linha do Inventor no `catalogo-cursos.json` e formata os JSON. Não toca nas outras faixas, na apostila, no README do curso, no `modulos.md` nem no `fontes.md`. Se a frase mudada é citada no Rever do jogo, o `checar.py` acusa: troque o `rever` da aula na fonte e o mesmo texto no core (`packages/core/src/activity-games/explorador/nr1-aulas.ts`, `nr2-aulas.ts`, `n1-aulas.ts`, `n2-aulas.ts` ou `n3-aulas.ts`) e rode o `--faixa inventor` de novo. O Arquiteto e o Realizador, que partem destes momentos, continuam com o texto de antes (`rever-antes-do-inventor.ts`).\n',
         '## Como cada clipe funciona\n',
+        '- **Abertura do curso**: o primeiro clipe da aula 1 abre o curso antes da história: a Helena se apresenta e diz do que é o curso, o Zappy aparece e fala uma frase, a Helena conta três coisas que a pessoa vai fazer (cada uma em desenho quando é falada), diz como as aulas funcionam e pergunta “Vamos começar?”; a abertura sai e a história da aula 1 começa.',
         '- **Clipe 1 (`video-N-ideia`)**: uma situação de quem tem 11 ou 12 anos, com o Dedé ou a Debinha (o jogo que o Dedé programa, o canal de vídeos, o celular, o treino, o clube de programação, a corrida de orientação), o problema, uma aposta com pausa, o teste num caso, a ideia nomeada com a notação explicada símbolo por símbolo e, quando cabe, o limite da hipótese e uma analogia desenhada de 2 a 3 s. É a ideia do momento 1 do Faça você, num caso diferente do dele.',
         '- **Clipe 2 (`video-N-ideia-1` nas aulas 1 a 18, `video-N-aplicar` nas 19 a 32)**: a ideia do momento 2, com duas estratégias que partem do mesmo estado inicial (a do Dedé e a da Debinha, alternando quem tem a mais rápida) e a pergunta sobre o que cada uma mostra ou por que uma é segura. No fim, o **plano** do jogo dito em voz e mostrado no cartão do plano com as mesmas palavras do jogo, e o caso do momento 1 no visual do jogo, parado na aposta que o jogo pede logo depois (a previsão). O vídeo nunca mostra a resposta do Faça você nem a da previsão.',
         '- **Clipe 3 (`video-N-conferir`, aulas 1 a 18, depois do Faça você)**: "Olho no raciocínio". O Dedé ou a Debinha seguem um raciocínio com a falha que os cartões errados do “Por quê?” do jogo mostram, numa situação nova; quem assiste localiza a falha na pausa, a Helena explica sem julgar e o clipe termina num pedido para explicar em voz alta. Fecha a aula com "Quando terminar, clique em Concluir aula.". Nas aulas 19 a 32, o Faça você fecha a aula.',
         '- **Pausa de participação**: cada `[short pause]` da fala é uma pausa de 3 s na edição. A imagem fica parada, a Helena fica em `escuta` com a boca em repouso, e nada se revela antes do fim. Na geração do ElevenLabs a tag marca o lugar; o silêncio de 3 s é ajustado na montagem. Entre os clipes, `[long pause]`, com uns 3 s para o corte.',
         '- **Professora**: Helena em todos os clipes, com o figurino `helena-aula`. Entra no começo, sai do quadro nos planos `detalhe`, `superior` e `comparacao` (só a voz conduz) e volta no convite final.',
-        '- **Dedé e Debinha**: na versão Inventor, atuam sem voz própria; quando a Helena conta o que um deles pensou, ele reage com pose e expressão contidas (e, no engano, um balão de pensamento com a conta). A discordância é respeitosa e o humor vem da situação; ninguém é ridicularizado por errar.',
-        '- **Zappy**: não aparece nem fala no vídeo. Ele acompanha o Faça você na página.',
+        f'- **Dedé e Debinha**: na versão Inventor, atuam na cena e, em {len(com_criancas)} clipes (no máximo um por aula; tabela abaixo), dizem uma frase curta de adolescente de 11 e 12 anos com a própria voz, de até catorze palavras: uma aposta, uma objeção ou um plano, nunca a resposta. Nunca falam no clipe em que o Zappy fala, na abertura do curso nem na pausa, e a Helena não repete nem conta o que eles disseram. No resto do tempo, quando a Helena conta o que um deles pensou, ele reage com pose e expressão contidas (e, no engano, um balão de pensamento com a conta). A discordância é respeitosa e o humor vem da situação; ninguém é ridicularizado por errar.',
+        f'- **Zappy**: entra só quando a cena precisa dele, em {len(com_zappy)} dos {n_clipes} clipes (no máximo uma vez por aula; tabela abaixo), na abertura do curso e como parceiro de teste ou contraponto, com humor breve: propõe o caso de fronteira ou tenta o engano comum para a cena mostrar por que não funciona. Ele fala com a própria voz, uma frase de até catorze palavras, e a Helena responde pelo nome, sem repetir. Nunca dá a resposta, nunca diz se algo está certo, nunca fala nem se mexe na pausa e nunca fica perto do resultado nem no palco do jogo. Arte oficial, sem redesenho. Na página, ele acompanha o Faça você.',
+        '- **Vozes na montagem**: a Helena grava o clipe inteiro, com as frases do Zappy, do Dedé e da Debinha, para dar o tempo; no Estúdio, `dialogos` troca só aquele trecho pela tomada de quem fala, e só a boca de quem fala se mexe. As vozes nunca se sobrepõem. Ouvir um teste da voz do Dedé e da Debinha antes de gravar o curso: se soar como adulto imitando adolescente, a frase volta para a narração da Helena.',
         '- **Texto na cena**: numerais grandes (56 px ou mais), etiquetas de medida, a notação que a fala explica e as linhas do cartão do plano e do quadro de investigação, de até seis palavras. A fala diz tudo; nenhuma frase escrita é necessária para entender a cena. A câmera fica parada enquanto um número, uma conta ou uma tabela está sendo lida.',
         '',
         '## O quadro de investigação\n',
         f'A bancada de projeto do Laboratório de ideias vira um componente só: um quadro com três áreas fixas, sempre na mesma ordem e posição, com os rótulos **Problema**, **Hipótese** e **Teste**. O problema entra na primeira área, a aposta fica pulsando vazia na segunda durante a pausa, e o teste ocupa a terceira; uma hipótese que não resiste ao teste é riscada, nunca apagada. Aparece em {len(quadro)} clipes: {", ".join(quadro)}. Nos planos de comparação, as duas estratégias ocupam metades fixas do quadro, com a mesma escala e o mesmo estado inicial, e só o lado em discussão se mexe.\n',
+        *secao_das_vozes(fontes, chaves, montar),
         '## Elenco e figurino\n',
         'O acervo flat 2D (`art/aulas/flat-2d/prototipos/`, projetos em `art/aulas/flat-2d/edisvg/`) já tem a Helena e o Dedé e a Debinha na versão Inventor (11 e 12 anos), de frente, com rig completo. Como manda a [identidade dos personagens](../../../matematica-olimpica/IDENTIDADE-E-PERSONAGENS.md), é a transição para a adolescência, sem antecipar uma aparência adulta: a identidade é o rosto, o cabelo e os óculos, mais a cor-assinatura (azul-marinho e tênis vermelho no Dedé, rosa na Debinha). O figurino é uma camada do rig e muda pela idade, pelo sexo e pela função da cena (uniforme do 6º ano, roupa de treino, roupa de casa); o cabelo e os óculos nunca mudam.\n',
         '| Figurino | Quem | Roupa | Aulas | Situação no acervo |', '| --- | --- | --- | --- | --- |',
@@ -159,10 +171,13 @@ def readme(aulas, clipes, fontes):
         md.append(f'| `{fig}` | {quem} | {roupa} | {aulas_fig} | {estado} |')
     md += ['', '## Poses, expressões e vistas\n', '| Pose | Quem usa (vezes) | Existe? | Como fazer |', '| --- | --- | --- | --- |']
     for pose in POSES:
-        quem = [f'{ELENCO[a].split()[0]} ({poses[(pose, a)]})' for a in ELENCO if poses[(pose, a)]]
+        quem = [f'{ELENCO[a].split()[0]} ({poses[(pose, a)]})' for a in ELENCO if a != 'zappy' and poses[(pose, a)]]
         if quem:
             estado, como = POSE_NO_ACERVO[pose]
             md.append(f'| `{pose}` | {", ".join(quem)} | {estado} | {como} |')
+    for pose in POSES_DO_ZAPPY:
+        if poses[(pose, 'zappy')]:
+            md.append(f'| `{pose}` | Zappy ({poses[(pose, "zappy")]}) | sim | arte oficial do Zappy, com os controles do projeto oficial |')
     md += ['', 'As poses que faltam são as mesmas que a Faísca, o Explorador e o Construtor pedem, desenhadas no corpo de 11 e 12 anos, com amplitude menor. Expressões usadas pela Helena: `curiosa`, `atencao`, `descoberta` e `satisfeita`. Nenhum clipe do Inventor pede vista de costas.\n',
            '## Cenários\n',
            'Fundos claros, áreas de cor controladas, o objeto da ação diferente do cenário pela forma e pela posição. Base azul e superfícies claras, com magenta e violeta como acentos de trabalho, como pede a linguagem Laboratório de ideias. Os ambientes da escola (sala do 6º ano, quadra, laboratório, clube de programação) podem sair de um mesmo kit; os quartos do Dedé e da Debinha são os de 12 anos, não os de criança.\n',
@@ -197,7 +212,7 @@ def readme(aulas, clipes, fontes):
            '1. As poses e os conjuntos de expressão que faltam no Dedé e na Debinha Inventor (as mesmas das outras faixas, no corpo de 11 e 12 anos).',
            f'2. O quadro de investigação e o cartão do plano (dois componentes só, com rótulos trocáveis), o `palco-do-jogo` com os {len(aulas)} casos e os cenários mais usados ({", ".join(f"`{c}`" for c in principais)}: {cobertos} dos {n_clipes} clipes).',
            '3. Os figurinos de escola (`dede-inventor-escola`, `debinha-inventor-escola`) e de treino; depois os de cena.',
-           '4. Uma aula piloto inteira: a 2 (frações do resto), com o quarto, o laboratório e a cozinha e objetos simples, para testar a voz, as pausas de 3 s, o quadro de investigação, a comparação das duas estratégias, a aposta antes do jogo, o vídeo depois do Faça você e o tempo dos gestos antes das outras 31.']
+           '4. Uma aula piloto inteira: a 2 (frações do resto), com o quarto, o laboratório e a cozinha e objetos simples, para testar a voz, as pausas de 3 s, o quadro de investigação, a comparação das duas estratégias, a aposta antes do jogo, o vídeo depois do Faça você a troca das vozes do Zappy, do Dedé e da Debinha e o tempo dos gestos antes das outras 31.']
     return '\n'.join(md) + '\n'
 
 
@@ -244,6 +259,8 @@ def montar_arquivos():
                     eventos.append(dict(ancora=l['ancora'], alvo=l['alvo'], mecanismo=l['mecanismo'], detalhe=l['imagem']))
                 for quem, pose, expr in atores(l['atuacao']):
                     ev = dict(ancora=l['ancora'], alvo=QUEM_ID[quem], pose=pose)
+                    if pose == 'falando' and l.get('tom'):
+                        ev['tom'] = l['tom']
                     if expr:
                         ev['expressao'] = expr
                     if quem == 'h' and l['pausaS']:
@@ -251,6 +268,7 @@ def montar_arquivos():
                     eventos.append(ev)
                 if l['pausaS'] and not any(e.get('pausaS') and e['ancora'] == l['ancora'] for e in eventos):
                     eventos.append(dict(ancora=l['ancora'], alvo='helena', pose='escuta', pausaS=l['pausaS']))
+            md += linha_da_voz(eventos)
             md += ['', f'**Último quadro:** {c["terminaEm"]}.\n',
                    f'**Acervo usado:** {", ".join(f"`{e}`" for e in c["elenco"])}, cenário `{c["cenario"]}`, objetos {", ".join(f"`{o}`" for o in c["objetos"])}. O que falta desenhar está no [README](README.md).\n']
             clipes.append(dict(clipe=chave, aula=n, titulo=parte['titulo'], duracaoEstimadaS=seg, elenco=c['elenco'],
@@ -261,6 +279,8 @@ def montar_arquivos():
                  fonteDaFala='curso-editorial.json (de matematica-olimpica/producao/inventor_video/)', clipes=clipes)
     arquivos['cenas.json'] = json.dumps(cenas, ensure_ascii=False, indent=2) + '\n'
     arquivos['README.md'] = readme(aulas, clipes, fontes)
+    for arquivo, texto in lotes(clipes).items():
+        arquivos['../vozes/' + arquivo] = texto
     return arquivos
 
 

@@ -45,17 +45,20 @@ Duração estimada: 84 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 
 ## Clipe video-6-conferir · Olho no raciocínio: quadrado não é o motivo
 
-Duração estimada: 71 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `quarto-do-dede-inventor` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
+Duração estimada: 73 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `quarto-do-dede-inventor` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “O Dedé está criando as salas de um jogo, e o chão de cada sala é coberto por placas do tamanho de duas casas.” | conjunto | Quarto do Dedé; no notebook, a planta de uma sala quadriculada e uma placa de duas casas; Debinha sentada ao lado. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `sentado`; Debinha `sentado` | notebook | situar |
-| 2 | “Depois do tabuleiro de três por três, ele anotou uma regra para o jogo: sala quadrada não dá para cobrir.” | conjunto | Um balão de pensamento sobre o Dedé: “sala quadrada → não dá”. | Dedé `pensar`; Debinha `repouso` | notebook | mostrar o engano |
-| 3 | “Essa regra se sustenta?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso`; Debinha `pensar` | tudo | localizar a falha |
-| 4 | “A Debinha desenhou uma sala de quatro por quatro: são dezesseis casas, e oito placas cobrem tudo, duas em cada fileira.” | superior | Vista de cima de uma sala de 4 por 4; as placas entram duas por fileira, até cobrir as 16 casas. | só a voz da Helena | balão | mostrar o contraexemplo |
-| 5 | “O que impedia no três por três não era ser quadrado, e sim ter nove casas, um número ímpar.” | comparacao | Lado a lado, na mesma escala: a sala de 3 por 3 com 9 casas e uma vazia, e a de 4 por 4 coberta; embaixo, “9: ímpar” e “16: par”. | só a voz da Helena | as duas salas | explicar o engano |
-| 6 | “O Dedé riscou a regra e escreveu outra: com um número ímpar de casas, não dá.” | conjunto | O balão do Dedé troca a regra; ele sorri; Debinha faz sinal de positivo. | Helena `apresentar` (satisfeita); Dedé `surpresa`; Debinha `comemorar` | salas | corrigir a regra |
-| 7 | “Explique em voz alta, como se fosse para o Dedé, por que um único contraexemplo basta para derrubar a regra dele.” | medio | A cena parada nas duas salas lado a lado. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 2 | “Depois do tabuleiro de três por três, o Dedé anotou uma regra para o jogo.” | conjunto | Um balão de pensamento sobre o Dedé: “sala quadrada → não dá”. | Dedé `pensar`; Debinha `repouso` | notebook | mostrar o engano |
+| 3 | “Sala quadrada nunca dá para cobrir: o três por três provou.” | conjunto | Dedé fala, digitando a regra no notebook; nada mais se mexe. | Dedé `falando`; Debinha `repouso` | notebook | mostrar o engano |
+| 4 | “Essa regra se sustenta?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso`; Debinha `pensar` | tudo | localizar a falha |
+| 5 | “A Debinha desenhou uma sala de quatro por quatro: são dezesseis casas, e oito placas cobrem tudo, duas em cada fileira.” | superior | Vista de cima de uma sala de 4 por 4; as placas entram duas por fileira, até cobrir as 16 casas. | só a voz da Helena | balão | mostrar o contraexemplo |
+| 6 | “O que impedia no três por três não era ser quadrado, e sim ter nove casas, um número ímpar.” | comparacao | Lado a lado, na mesma escala: a sala de 3 por 3 com 9 casas e uma vazia, e a de 4 por 4 coberta; embaixo, “9: ímpar” e “16: par”. | só a voz da Helena | as duas salas | explicar o engano |
+| 7 | “O Dedé riscou a regra e escreveu outra: com um número ímpar de casas, não dá.” | conjunto | O balão do Dedé troca a regra; ele sorri; Debinha faz sinal de positivo. | Helena `apresentar` (satisfeita); Dedé `surpresa`; Debinha `comemorar` | salas | corrigir a regra |
+| 8 | “Explique em voz alta, como se fosse para o Dedé, por que um único contraexemplo basta para derrubar a regra dele.” | medio | A cena parada nas duas salas lado a lado. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+
+**Voz do Dedé:** “Sala quadrada nunca dá para cobrir: o três por três provou.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** a sala de três por três e a de quatro por quatro lado a lado, a segunda toda coberta, enquanto quem assiste explica em voz alta.
 

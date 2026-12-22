@@ -53,7 +53,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Cinco notas de R$ 10 valem R$ 50. Dá para manter o valor usando menos notas?",
+        "startingInstructions": "O pagamento do bico veio em dinheiro. Cinco notas de R$ 100 valem R$ 500. Dá para manter o valor usando menos notas?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -99,8 +99,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Cinco notas de R$ 10 valem R$ 50. Dá para manter o valor usando menos notas?",
-                    "hints": ["Troque duas notas de R$ 10 por uma de R$ 20 e compare as somas."],
+                    "prompt": "O pagamento do bico veio em dinheiro. Cinco notas de R$ 100 valem R$ 500. Dá para manter o valor usando menos notas?",
+                    "hints": [
+                      "Compare uma nota de R$ 200 com duas de R$ 100. O que muda na quantidade e o que fica igual no valor?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -135,8 +137,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma carteira tinha seis notas de R$ 10. Reduza o volume sem perder dinheiro.",
-                    "hints": ["Troque duas notas de R$ 10 por uma de R$ 20 e compare as somas."],
+                    "prompt": "Sua carteira tinha seis notas de R$ 100 do estágio. Reduza o volume sem perder dinheiro.",
+                    "hints": [
+                      "Compare uma nota de R$ 200 com duas de R$ 100. O que muda na quantidade e o que fica igual no valor?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -173,8 +177,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma carteira tinha cinco notas de R$ 10. Elas foram trocadas por uma nota de R$ 50.",
-                    "hints": ["Conte as notas e some os reais separadamente."],
+                    "prompt": "O primeiro salário de Rafa veio em oito notas de R$ 50. No banco, ele trocou todas por quatro notas de R$ 100.",
+                    "hints": ["Separe quantas notas há de quanto dinheiro há."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -187,7 +191,7 @@
                       "accepted": [[1, 1, 0]],
                       "reason": 1,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "O valor cairia R$ 10. Conte as notas e some os reais separadamente.",
+                      "lesson": "O valor cairia R$ 50. Separe quantas notas há de quanto dinheiro há.",
                       "investigation": 4
                     }
                   }
@@ -284,7 +288,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
+        "startingInstructions": "O primeiro CDB de Nina tem três papéis por trás. Ligue cada bilhete à ficha.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -311,7 +315,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Dinheiro, conta, Pix e instituições” do curso de educação financeira."
+              "Assista à parte de vídeo “O que já está na conta hoje?” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em quatro quadros, leitura em voz alta e pistas.",
@@ -330,8 +334,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
-                    "hints": ["Bilhete 1 · Emite o CDB."],
+                    "prompt": "O primeiro CDB de Nina tem três papéis por trás. Ligue cada bilhete à ficha.",
+                    "hints": [
+                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -366,10 +372,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quem pode mudar a oferta de um banco e quem pode mudar a meta de juros?",
-                    "hints": [
-                      "Procure nas fichas estes critérios. Emite o CDB e Define a meta Selic."
-                    ],
+                    "prompt": "Quem pode mudar a taxa do CDB de Nina e quem pode mudar a meta de juros do país?",
+                    "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -379,12 +383,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "Ajustou a oferta do CDB para atrair clientes. → Banco.",
+                      "detail": "Subiu a taxa do CDB para atrair novos clientes. → Banco.",
                       "prediction": "Banco",
                       "accepted": [[0, 1]],
                       "reason": 2,
                       "explanation": "Você diferenciou os dois casos.",
-                      "lesson": "A meta da Selic é decidida pelo Copom no Banco Central."
+                      "lesson": "Quem decide a meta da Selic? E quem decide a taxa de um CDB?"
                     }
                   }
                 },
@@ -406,8 +410,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um banco aumentou o rendimento do CDB. A ata do Copom manteve a meta Selic.",
-                    "hints": ["Compare quem assina cada comunicado."],
+                    "prompt": "O banco digital de Nina subiu a taxa do CDB. Na mesma semana, o Copom manteve a meta Selic.",
+                    "hints": ["Confira quem assina cada comunicado."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -420,7 +424,7 @@
                       "accepted": [[1, 0, 1]],
                       "reason": 0,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "Nova decisão do Copom alterando a meta. Compare quem assina cada comunicado.",
+                      "lesson": "Uma nova decisão do Copom mudando a meta. Confira quem assina cada comunicado.",
                       "investigation": 3
                     }
                   }
@@ -517,7 +521,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Mochila por R$ 70. Com estojo, R$ 82. Estojo avulso por R$ 18. Só a mochila tem uso.",
+        "startingInstructions": "Mochila para a faculdade por R$ 350. Com estojo, R$ 410. Estojo avulso por R$ 90. Só a mochila tem uso.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -563,7 +567,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Mochila por R$ 70. Com estojo, R$ 82. Estojo avulso por R$ 18. Só a mochila tem uso.",
+                    "prompt": "Mochila para a faculdade por R$ 350. Com estojo, R$ 410. Estojo avulso por R$ 90. Só a mochila tem uso.",
                     "hints": [
                       "Subtraia o preço da mochila do preço do conjunto. O estojo só entra na compra avulsa se tiver uso."
                     ],
@@ -579,7 +583,7 @@
                       "accepted": [[3, 4]],
                       "reason": -1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "Só a mochila atende à necessidade. O conjunto custa R$ 12 a mais."
+                      "lesson": "Só a mochila atende à necessidade. O conjunto custa R$ 60 a mais."
                     }
                   }
                 },
@@ -601,7 +605,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Mochila por R$ 90. Com estojo, R$ 105. Estojo avulso por R$ 20. Os dois itens têm uso.",
+                    "prompt": "Mochila de notebook por R$ 450. Com estojo, R$ 525. Estojo avulso por R$ 100. Os dois itens têm uso.",
                     "hints": [
                       "Subtraia o preço da mochila do preço do conjunto. O estojo só entra na compra avulsa se tiver uso."
                     ],
@@ -614,12 +618,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "Separados custam R$ 110. Juntos custam R$ 105.",
+                      "detail": "Separados custam R$ 550. Juntos custam R$ 525.",
                       "prediction": "Sim",
                       "accepted": [[4, 5]],
                       "reason": 1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "Separados custam R$ 110. Juntos custam R$ 105."
+                      "lesson": "Separados custam R$ 550. Juntos custam R$ 525."
                     }
                   }
                 },
@@ -641,8 +645,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma mochila custa R$ 90. Com o estojo anunciado como brinde, o total é R$ 105. O estojo avulso custa R$ 20.",
-                    "hints": ["Compare com o custo de comprar o que será usado."],
+                    "prompt": "Um fone custa R$ 180. Com a capa anunciada como “brinde”, o kit sai por R$ 210. A capa avulsa custa R$ 45.",
+                    "hints": ["Compare com o custo de comprar só o que será usado."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -655,7 +659,7 @@
                       "accepted": [[1, 0, 1]],
                       "reason": 2,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "R$ 5. Compare com o custo de comprar o que será usado.",
+                      "lesson": "R$ 15. Compare com o custo de comprar só o que será usado.",
                       "investigation": 1
                     }
                   }
@@ -752,7 +756,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Há R$ 1.020, com R$ 510 já comprometidos. A nova compra custa R$ 515.",
+        "startingInstructions": "Na conta do estágio há R$ 2.040, com R$ 1.020 já comprometidos. A nova compra custa R$ 1.030.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -798,7 +802,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há R$ 1.020, com R$ 510 já comprometidos. A nova compra custa R$ 515.",
+                    "prompt": "Na conta do estágio há R$ 2.040, com R$ 1.020 já comprometidos. A nova compra custa R$ 1.030.",
                     "hints": ["Desconte os compromissos antes da compra."],
                     "kind": "faisca_game",
                     "config": {
@@ -812,7 +816,7 @@
                       "accepted": [[3, 3]],
                       "reason": -1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "Só há R$ 510 livres. Para R$ 515, faltam R$ 5."
+                      "lesson": "Só há R$ 1.020 livres. Para R$ 1.030, faltam R$ 10."
                     }
                   }
                 },
@@ -834,7 +838,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há R$ 1.040, com R$ 520 já comprometidos. A nova compra custa R$ 530.",
+                    "prompt": "Na conta do estágio há R$ 2.080, com R$ 1.040 já comprometidos. A nova compra custa R$ 1.060.",
                     "hints": ["Desconte os compromissos antes da compra."],
                     "kind": "faisca_game",
                     "config": {
@@ -845,12 +849,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "Os R$ 520 livres precisam cobrir a compra inteira.",
+                      "detail": "Os R$ 1.040 livres precisam cobrir a compra inteira.",
                       "prediction": "Negativo",
                       "accepted": [[4, 5]],
                       "reason": 0,
                       "explanation": "Montagem conferida.",
-                      "lesson": "Os R$ 520 livres precisam cobrir a compra inteira."
+                      "lesson": "Os R$ 1.040 livres precisam cobrir a compra inteira."
                     }
                   }
                 },
@@ -983,7 +987,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Uma peça custa R$ 35 e o pacote com duas custa R$ 69. Só uma tem uso.",
+        "startingInstructions": "Uma camisa social para a entrevista custa R$ 175 e o pacote com duas custa R$ 345. Só uma tem uso.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1029,7 +1033,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma peça custa R$ 35 e o pacote com duas custa R$ 69. Só uma tem uso.",
+                    "prompt": "Uma camisa social para a entrevista custa R$ 175 e o pacote com duas custa R$ 345. Só uma tem uso.",
                     "hints": ["Compare o preço por peça e o valor que sai do caixa."],
                     "kind": "faisca_game",
                     "config": {
@@ -1043,7 +1047,7 @@
                       "accepted": [[2, 2]],
                       "reason": -1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "O pacote cobra R$ 34,50 por peça. Pagar R$ 35 por uma gasta menos."
+                      "lesson": "O pacote cobra R$ 172,50 por peça. Pagar R$ 175 por uma gasta menos."
                     }
                   }
                 },
@@ -1065,7 +1069,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma peça custa R$ 40 e o pacote com duas custa R$ 79. Só uma tem uso.",
+                    "prompt": "Uma calça social para a entrevista custa R$ 200 e o pacote com duas custa R$ 395. Só uma tem uso.",
                     "hints": ["Compare o preço por peça e o valor que sai do caixa."],
                     "kind": "faisca_game",
                     "config": {
@@ -1076,12 +1080,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "R$ 79 menos R$ 40 deixam R$ 39 disponíveis.",
+                      "detail": "R$ 395 menos R$ 200 deixam R$ 195 disponíveis.",
                       "prediction": "Não",
                       "accepted": [[3, 4]],
                       "reason": 2,
                       "explanation": "Montagem conferida.",
-                      "lesson": "R$ 79 menos R$ 40 deixam R$ 39 disponíveis."
+                      "lesson": "R$ 395 menos R$ 200 deixam R$ 195 disponíveis."
                     }
                   }
                 },
@@ -1103,7 +1107,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma peça custa R$ 40 e o pacote com duas custa R$ 79. Hoje só uma tem uso.",
+                    "prompt": "Uma camiseta do uniforme do estágio custa R$ 55 e o pacote com duas custa R$ 104. Hoje só uma tem uso.",
                     "hints": ["Mantenha a mesma necessidade ao comparar os totais."],
                     "kind": "faisca_game",
                     "config": {
@@ -1117,7 +1121,7 @@
                       "accepted": [[1, 1, 0]],
                       "reason": 0,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "R$ 1. Mantenha a mesma necessidade ao comparar os totais.",
+                      "lesson": "R$ 6. Mantenha a mesma necessidade ao comparar os totais.",
                       "investigation": 1
                     }
                   }
@@ -1212,7 +1216,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Já há R$ 20. A meta de R$ 100 subiu R$ 20. Cada aporte continua em R$ 20.",
+        "startingInstructions": "Já há R$ 200 para o curso de programação. A meta de R$ 1.000 subiu R$ 200. Cada aporte continua em R$ 200.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1258,8 +1262,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Já há R$ 20. A meta de R$ 100 subiu R$ 20. Cada aporte continua em R$ 20.",
-                    "hints": ["Some o reajuste à meta e conserve os R$ 20 iniciais."],
+                    "prompt": "Já há R$ 200 para o curso de programação. A meta de R$ 1.000 subiu R$ 200. Cada aporte continua em R$ 200.",
+                    "hints": ["Some o reajuste à meta e conserve os R$ 200 iniciais."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -1272,7 +1276,7 @@
                       "accepted": [[4, 5]],
                       "reason": -1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "Quatro aportes chegam a R$ 100. O novo preço exige outra rodada."
+                      "lesson": "Quatro aportes chegam a R$ 1.000. O novo preço exige outra rodada."
                     }
                   }
                 },
@@ -1294,8 +1298,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Já há R$ 20. A meta de R$ 110 subiu R$ 25. Cada aporte continua em R$ 25.",
-                    "hints": ["Some o reajuste à meta e conserve os R$ 20 iniciais."],
+                    "prompt": "Já há R$ 200 para o curso de programação. A meta de R$ 1.100 subiu R$ 250. Cada aporte continua em R$ 250.",
+                    "hints": ["Some o reajuste à meta e conserve os R$ 200 iniciais."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -1305,12 +1309,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "Quatro aportes deixam R$ 120. O quinto leva a R$ 145, com R$ 10 de sobra.",
+                      "detail": "Quatro aportes deixam R$ 1.200. O quinto leva a R$ 1.450, com R$ 100 de sobra.",
                       "prediction": "Não",
                       "accepted": [[5, 5]],
                       "reason": 1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "Quatro aportes deixam R$ 120. O quinto leva a R$ 145, com R$ 10 de sobra."
+                      "lesson": "Quatro aportes deixam R$ 1.200. O quinto leva a R$ 1.450, com R$ 100 de sobra."
                     }
                   }
                 },
@@ -1332,7 +1336,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Já há R$ 20. Quatro aportes de R$ 25 completam R$ 120. O novo preço é R$ 135.",
+                    "prompt": "Lara já tem R$ 60. Quatro aportes de R$ 85 completariam os R$ 400 da carteira de motorista. O preço subiu para R$ 450.",
                     "hints": ["Desconte o valor que já está guardado."],
                     "kind": "faisca_game",
                     "config": {
@@ -1346,7 +1350,7 @@
                       "accepted": [[1, 1, 0]],
                       "reason": 2,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "R$ 28,75. Desconte o valor que já está guardado.",
+                      "lesson": "R$ 97,50. Desconte o valor que já está guardado.",
                       "investigation": 3
                     }
                   }
@@ -1443,7 +1447,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "As coleções têm 80 e 160 peças. Separe metade de cada uma.",
+        "startingInstructions": "O clube de leitura tem duas coleções doadas, com 80 e 160 peças. Separe metade de cada uma.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1489,7 +1493,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As coleções têm 80 e 160 peças. Separe metade de cada uma.",
+                    "prompt": "O clube de leitura tem duas coleções doadas, com 80 e 160 peças. Separe metade de cada uma.",
                     "hints": ["Metade é 50% do total de cada coleção."],
                     "kind": "faisca_game",
                     "config": {
@@ -1525,7 +1529,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As coleções têm 120 e 240 peças. Separe metade de cada uma.",
+                    "prompt": "O clube de leitura tem duas coleções doadas, com 120 e 240 peças. Separe metade de cada uma.",
                     "hints": ["Metade é 50% do total de cada coleção."],
                     "kind": "faisca_game",
                     "config": {
@@ -1563,8 +1567,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A turma A separou metade de 120 peças. A turma B separou metade de 240.",
-                    "hints": ["Separe o tamanho da parte e o tamanho do todo."],
+                    "prompt": "Na turma A, 30% de 150 estudantes conseguiram estágio. Na turma B, 30% de 300.",
+                    "hints": ["Separe o tamanho da parte do tamanho do todo."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -1577,7 +1581,7 @@
                       "accepted": [[1, 0, 1]],
                       "reason": 1,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "25%. Separe o tamanho da parte e o tamanho do todo.",
+                      "lesson": "15%. Separe o tamanho da parte do tamanho do todo.",
                       "investigation": 2
                     }
                   }
@@ -1674,7 +1678,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Um produto de R$ 100 sobe 20% e depois cai 20%. Sem outros movimentos.",
+        "startingInstructions": "Um celular de R$ 1.000 sobe 20% e depois cai 20%. Sem outros movimentos.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1720,7 +1724,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um produto de R$ 100 sobe 20% e depois cai 20%. Sem outros movimentos.",
+                    "prompt": "Um celular de R$ 1.000 sobe 20% e depois cai 20%. Sem outros movimentos.",
                     "hints": ["A queda atua sobre o valor depois da alta."],
                     "kind": "faisca_game",
                     "config": {
@@ -1734,7 +1738,7 @@
                       "accepted": [[5, 5]],
                       "reason": -1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "O preço sobe a R$ 120 e cai R$ 24. Termina em R$ 96."
+                      "lesson": "O preço sobe a R$ 1.200 e cai R$ 240. Termina em R$ 960."
                     }
                   }
                 },
@@ -1756,7 +1760,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um produto de R$ 200 sobe 20% e depois cai 20%. Sem outros movimentos.",
+                    "prompt": "Um notebook de R$ 2.000 sobe 20% e depois cai 20%. Sem outros movimentos.",
                     "hints": ["A queda atua sobre o valor depois da alta."],
                     "kind": "faisca_game",
                     "config": {
@@ -1767,12 +1771,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "Os R$ 8 vêm da troca de base.",
+                      "detail": "Os R$ 80 vêm da troca de base.",
                       "prediction": "Não",
                       "accepted": [[5, 5]],
                       "reason": 2,
                       "explanation": "Montagem conferida.",
-                      "lesson": "Os R$ 8 vêm da troca de base."
+                      "lesson": "Os R$ 80 vêm da troca de base."
                     }
                   }
                 },
@@ -1794,8 +1798,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um produto de R$ 200 sobe 20% e depois cai 20%.",
-                    "hints": ["O desconto usa o preço após o aumento."],
+                    "prompt": "Um curso de R$ 500 sobe 10% e depois cai 10%.",
+                    "hints": ["Sobre qual preço o desconto é calculado?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -1808,7 +1812,7 @@
                       "accepted": [[0, 1, 1]],
                       "reason": 0,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "R$ 180. O desconto usa o preço após o aumento.",
+                      "lesson": "R$ 440. Sobre qual preço o desconto é calculado?",
                       "investigation": 4
                     }
                   }
@@ -1905,7 +1909,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Após 3 meses a 10% ao mês, com juros simples, o saldo é R$ 130. Sem aportes.",
+        "startingInstructions": "Após 3 meses a 10% ao mês, com juros simples, a aplicação do estágio chegou a R$ 1.300. Sem aportes.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1951,8 +1955,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Após 3 meses a 10% ao mês, com juros simples, o saldo é R$ 130. Sem aportes.",
-                    "hints": ["Três juros de 10% da mesma base dão fator 1,30."],
+                    "prompt": "Após 3 meses a 10% ao mês, com juros simples, a aplicação do estágio chegou a R$ 1.300. Sem aportes.",
+                    "hints": [
+                      "Nos juros simples, cada mês soma 10% da mesma base. Teste capitais e compare com o saldo."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -1965,7 +1971,7 @@
                       "accepted": [[2, 3]],
                       "reason": -1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "O capital era R$ 100. Confira a evolução na tabela."
+                      "lesson": "O capital era R$ 1.000. Confira a evolução na tabela."
                     }
                   }
                 },
@@ -1987,8 +1993,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Após 3 meses a 10% ao mês, com juros simples, o saldo é R$ 260. Sem aportes.",
-                    "hints": ["Três juros de 10% da mesma base dão fator 1,30."],
+                    "prompt": "Após 3 meses a 10% ao mês, com juros simples, a aplicação do estágio chegou a R$ 2.600. Sem aportes.",
+                    "hints": [
+                      "Nos juros simples, cada mês soma 10% da mesma base. Teste capitais e compare com o saldo."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -2025,8 +2033,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em juros simples de 10% ao mês, R$ 200 viraram R$ 260 em três meses.",
-                    "hints": ["A referência para os juros simples permanece fixa."],
+                    "prompt": "Em juros simples de 5% ao mês, os R$ 400 de Theo viraram R$ 480 em quatro meses.",
+                    "hints": ["Nos juros simples, a base muda de um mês para o outro?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -2039,7 +2047,7 @@
                       "accepted": [[0, 1, 1]],
                       "reason": 2,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "R$ 280. A referência para os juros simples permanece fixa.",
+                      "lesson": "R$ 500. Nos juros simples, a base muda de um mês para o outro?",
                       "investigation": 4
                     }
                   }
@@ -2136,7 +2144,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Após 3 meses a 10% ao mês, com juros compostos, o saldo é R$ 133,10. Sem aportes.",
+        "startingInstructions": "Após 3 meses a 10% ao mês, com juros compostos, a reserva da bolsa chegou a R$ 1.331. Sem aportes.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2182,8 +2190,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Após 3 meses a 10% ao mês, com juros compostos, o saldo é R$ 133,10. Sem aportes.",
-                    "hints": ["Divida o saldo por 1,10 para voltar cada mês."],
+                    "prompt": "Após 3 meses a 10% ao mês, com juros compostos, a reserva da bolsa chegou a R$ 1.331. Sem aportes.",
+                    "hints": [
+                      "Nos juros compostos, cada mês multiplica o saldo do mês anterior. Teste capitais e compare com o saldo."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -2196,7 +2206,7 @@
                       "accepted": [[2, 3]],
                       "reason": -1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "O capital era R$ 100. Confira a evolução na tabela."
+                      "lesson": "O capital era R$ 1.000. Confira a evolução na tabela."
                     }
                   }
                 },
@@ -2218,8 +2228,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Após 3 meses a 10% ao mês, com juros compostos, o saldo é R$ 266,20. Sem aportes.",
-                    "hints": ["Divida o saldo por 1,10 para voltar cada mês."],
+                    "prompt": "Após 3 meses a 10% ao mês, com juros compostos, a reserva da bolsa chegou a R$ 2.662. Sem aportes.",
+                    "hints": [
+                      "Nos juros compostos, cada mês multiplica o saldo do mês anterior. Teste capitais e compare com o saldo."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -2256,8 +2268,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A 10% compostos por mês, R$ 200 chegaram a R$ 266,20 em três meses.",
-                    "hints": ["Para voltar um mês, divida o saldo por 1,10."],
+                    "prompt": "A 5% compostos ao mês, R$ 2.000 chegaram a R$ 2.315,25 em três meses.",
+                    "hints": ["Cada mês usa qual saldo como base?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -2270,7 +2282,7 @@
                       "accepted": [[1, 1, 0]],
                       "reason": 1,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "R$ 242. Para voltar um mês, divida o saldo por 1,10.",
+                      "lesson": "R$ 2.205. Cada mês usa qual saldo como base?",
                       "investigation": 2
                     }
                   }
@@ -2367,7 +2379,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Há R$ 300. A compra custa R$ 200 à vista ou duas de R$ 110, a primeira hoje. Amanhã vencem R$ 130.",
+        "startingInstructions": "Na conta do estágio há R$ 1.500. O curso de idiomas custa R$ 1.000 à vista ou duas de R$ 550, a primeira hoje. Amanhã vencem R$ 650 da república.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2413,7 +2425,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há R$ 300. A compra custa R$ 200 à vista ou duas de R$ 110, a primeira hoje. Amanhã vencem R$ 130.",
+                    "prompt": "Na conta do estágio há R$ 1.500. O curso de idiomas custa R$ 1.000 à vista ou duas de R$ 550, a primeira hoje. Amanhã vencem R$ 650 da república.",
                     "hints": [
                       "Proteja primeiro a despesa de amanhã. Compare os totais entre as opções viáveis."
                     ],
@@ -2429,7 +2441,7 @@
                       "accepted": [[3, 1]],
                       "reason": -1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "Com R$ 170 disponíveis, pagar R$ 200 hoje inviabiliza a reserva. Parcelar custa R$ 20 a mais."
+                      "lesson": "Com R$ 850 disponíveis, pagar R$ 1.000 hoje inviabiliza a reserva. Parcelar custa R$ 100 a mais."
                     }
                   }
                 },
@@ -2451,7 +2463,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há R$ 340. A compra custa R$ 200 à vista ou duas de R$ 110, a primeira hoje. Amanhã vencem R$ 130.",
+                    "prompt": "Na conta do estágio há R$ 1.700. O curso de idiomas custa R$ 1.000 à vista ou duas de R$ 550, a primeira hoje. Amanhã vencem R$ 650 da república.",
                     "hints": [
                       "Proteja primeiro a despesa de amanhã. Compare os totais entre as opções viáveis."
                     ],
@@ -2464,12 +2476,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "Com R$ 340, a opção à vista preserva a reserva e custa R$ 20 a menos no total.",
+                      "detail": "Com R$ 1.700, a opção à vista preserva a reserva e custa R$ 100 a menos no total.",
                       "prediction": "Sim",
                       "accepted": [[3, 2]],
                       "reason": 2,
                       "explanation": "Montagem conferida.",
-                      "lesson": "Com R$ 340, a opção à vista preserva a reserva e custa R$ 20 a menos no total."
+                      "lesson": "Com R$ 1.700, a opção à vista preserva a reserva e custa R$ 100 a menos no total."
                     }
                   }
                 },
@@ -2491,8 +2503,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A turma tem R$ 300 e precisa de R$ 130 amanhã. Uma compra custa R$ 200 à vista ou duas vezes R$ 110, a primeira hoje.",
-                    "hints": ["Compare o caixa de amanhã e o total ao fim do contrato."],
+                    "prompt": "Caio tem R$ 900 e precisa de R$ 400 amanhã para a matrícula. O notebook custa R$ 600 à vista ou duas vezes de R$ 330, a primeira hoje.",
+                    "hints": ["Compare o caixa de amanhã com o total no fim do contrato."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -2505,7 +2517,7 @@
                       "accepted": [[1, 0, 1]],
                       "reason": 0,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "R$ 10. Compare o caixa de amanhã e o total ao fim do contrato.",
+                      "lesson": "R$ 50. Compare o caixa de amanhã com o total no fim do contrato.",
                       "investigation": 4
                     }
                   }
@@ -2602,7 +2614,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "O saldo líquido cresceu 10% e os preços subiram 5% no mesmo período.",
+        "startingInstructions": "A reserva do estágio cresceu 10% líquidos e os preços subiram 5% no mesmo período.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2648,7 +2660,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O saldo líquido cresceu 10% e os preços subiram 5% no mesmo período.",
+                    "prompt": "A reserva do estágio cresceu 10% líquidos e os preços subiram 5% no mesmo período.",
                     "hints": [
                       "Divida o saldo final pelo preço da cesta. Subtraia 1 e multiplique por 100."
                     ],
@@ -2686,7 +2698,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O saldo líquido cresceu 12% e os preços subiram 6% no mesmo período.",
+                    "prompt": "A reserva do estágio cresceu 12% líquidos e os preços subiram 6% no mesmo período.",
                     "hints": [
                       "Divida o saldo final pelo preço da cesta. Subtraia 1 e multiplique por 100."
                     ],
@@ -2726,8 +2738,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O saldo líquido subiu 12% e os preços subiram 6% no mesmo período.",
-                    "hints": ["Compare fatores para o mesmo intervalo de tempo."],
+                    "prompt": "O saldo líquido de Bia subiu 9% e os preços subiram 4% no mesmo período.",
+                    "hints": ["Compare fatores no mesmo intervalo de tempo."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -2740,7 +2752,7 @@
                       "accepted": [[1, 0, 1]],
                       "reason": 2,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "O ganho real zera. Compare fatores para o mesmo intervalo de tempo.",
+                      "lesson": "O ganho real zeraria. Compare fatores no mesmo intervalo de tempo.",
                       "investigation": 4
                     }
                   }
@@ -2837,7 +2849,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
+        "startingInstructions": "Caio pesquisa um empréstimo para a moto de entrega. Ligue cada bilhete à ficha.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2883,8 +2895,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
-                    "hints": ["Bilhete 1 · Referência nacional."],
+                    "prompt": "Caio pesquisa um empréstimo para a moto de entrega. Ligue cada bilhete à ficha.",
+                    "hints": [
+                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -2919,10 +2933,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A taxa de referência e o custo de um empréstimo precisam andar juntos?",
-                    "hints": [
-                      "Procure nas fichas estes critérios. Preço do crédito e Referência nacional."
-                    ],
+                    "prompt": "A taxa de referência e o custo do empréstimo de Caio precisam andar juntos?",
+                    "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -2932,12 +2944,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "Permaneceu em 9% na reunião do Copom. → Meta Selic.",
+                      "detail": "Ficou em 10,5% na reunião do Copom. → Meta Selic.",
                       "prediction": "Meta Selic",
                       "accepted": [[1, 0]],
                       "reason": 0,
                       "explanation": "Você diferenciou os dois casos.",
-                      "lesson": "A referência de juros não é a taxa obrigatória de todo empréstimo."
+                      "lesson": "A meta é uma referência. O que mais entra no preço que um banco cobra de Caio?"
                     }
                   }
                 },
@@ -2959,8 +2971,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Meta Selic de 9% ao ano. Empréstimo a 17% ao ano, antes de tarifas.",
-                    "hints": ["Taxa e custo total têm o mesmo significado?"],
+                    "prompt": "Meta Selic de 10,5% ao ano. O empréstimo de Caio cobra 24% ao ano, antes das tarifas.",
+                    "hints": ["Taxa de juros e custo total querem dizer a mesma coisa?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -2973,7 +2985,7 @@
                       "accepted": [[0, 1, 1]],
                       "reason": 1,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "Precisamos verificar tarifas, impostos e demais encargos. Taxa e custo total têm o mesmo significado?",
+                      "lesson": "É preciso ver tarifas, impostos e outros encargos. Taxa de juros e custo total querem dizer a mesma coisa?",
                       "investigation": 3
                     }
                   }
@@ -3070,7 +3082,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Uma oficina vendia 100 peças a R$ 10. Agora vende 100 peças a R$ 12.",
+        "startingInstructions": "Seu brechó vendia 100 peças a R$ 50. Agora vende 100 peças a R$ 60.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3116,7 +3128,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma oficina vendia 100 peças a R$ 10. Agora vende 100 peças a R$ 12.",
+                    "prompt": "Seu brechó vendia 100 peças a R$ 50. Agora vende 100 peças a R$ 60.",
                     "hints": ["Receita é preço vezes quantidade. Observe qual fator mudou."],
                     "kind": "faisca_game",
                     "config": {
@@ -3152,7 +3164,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma oficina vendia 100 peças a R$ 10. Agora vende 90 peças a R$ 12.",
+                    "prompt": "Seu brechó vendia 100 peças a R$ 50. Agora vende 90 peças a R$ 60.",
                     "hints": ["Receita é preço vezes quantidade. Observe qual fator mudou."],
                     "kind": "faisca_game",
                     "config": {
@@ -3190,8 +3202,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O preço unitário subiu 20%. A quantidade produzida não mudou. A receita inicial era R$ 1.000.",
-                    "hints": ["Aplique os dois fatores sobre a receita inicial."],
+                    "prompt": "O preço do brigadeiro que Lara vende subiu 25%. A quantidade vendida não mudou. A receita era R$ 800 por mês.",
+                    "hints": ["Aplique as mudanças de preço e de quantidade à receita do começo."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -3204,7 +3216,7 @@
                       "accepted": [[1, 1, 0]],
                       "reason": 0,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "A receita seria R$ 1.080. Aplique os dois fatores sobre a receita inicial.",
+                      "lesson": "A receita voltaria a R$ 800. Aplique as mudanças de preço e de quantidade à receita do começo.",
                       "investigation": 1
                     }
                   }
@@ -3301,7 +3313,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Qual critério combina com cada bilhete?",
+        "startingInstructions": "Bia separa o dinheiro do estágio por objetivo. Que critério combina com cada bilhete?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3328,7 +3340,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Guardar, investir e ter um objetivo” do curso de educação financeira."
+              "Assista à parte de vídeo “Rendimento ou dinheiro novo?” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em quatro quadros, leitura em voz alta e pistas.",
@@ -3347,8 +3359,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual critério combina com cada bilhete?",
-                    "hints": ["Bilhete 1 · Acesso próximo."],
+                    "prompt": "Bia separa o dinheiro do estágio por objetivo. Que critério combina com cada bilhete?",
+                    "hints": [
+                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -3383,8 +3397,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em qual dos dois projetos o acesso rápido ao dinheiro é mais importante?",
-                    "hints": ["Procure nas fichas estes critérios. Acesso próximo e Uso distante."],
+                    "prompt": "Em qual dos dois planos de Bia o acesso rápido ao dinheiro pesa mais?",
+                    "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -3394,12 +3408,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "A escola cobra a inscrição nesta sexta. → Curto prazo.",
+                      "detail": "A inscrição do vestibular vence nesta sexta. → Curto prazo.",
                       "prediction": "Curto prazo",
                       "accepted": [[0, 1]],
                       "reason": 1,
                       "explanation": "Você diferenciou os dois casos.",
-                      "lesson": "A adequação depende da situação e das condições."
+                      "lesson": "O que muda de um objetivo para o outro, além do valor?"
                     }
                   }
                 },
@@ -3421,8 +3435,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A taxa de B é maior. A permite saque hoje. B bloqueia o dinheiro por dois anos. A meta vence amanhã.",
-                    "hints": ["Veja a data de uso antes de olhar a taxa."],
+                    "prompt": "O CDB B paga mais. O A permite sacar hoje. O B prende o dinheiro por um ano. A inscrição de Bia vence amanhã.",
+                    "hints": ["Veja a data do uso antes de olhar a taxa."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -3435,7 +3449,7 @@
                       "accepted": [[1, 1, 0]],
                       "reason": 2,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "Reavaliar B, comparando riscos e valores líquidos. Veja a data de uso antes de olhar a taxa.",
+                      "lesson": "Reavaliar B, comparando riscos e valores líquidos. Veja a data do uso antes de olhar a taxa.",
                       "investigation": 3
                     }
                   }
@@ -3532,7 +3546,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
+        "startingInstructions": "Theo anotou três problemas da primeira carteira de investimentos. Ligue cada um à ficha.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3578,8 +3592,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
-                    "hints": ["Bilhete 1 · Falha no pagamento."],
+                    "prompt": "Theo anotou três problemas da primeira carteira de investimentos. Ligue cada um à ficha.",
+                    "hints": [
+                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -3614,10 +3630,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Que risco se concretizou em cada caso?",
-                    "hints": [
-                      "Procure nas fichas estes critérios. Preço de venda e Falha no pagamento."
-                    ],
+                    "prompt": "Que risco aconteceu em cada caso da carteira de Theo?",
+                    "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -3627,12 +3641,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "O devedor não pagou na data combinada. → Crédito.",
+                      "detail": "A empresa não pagou na data combinada. → Crédito.",
                       "prediction": "Crédito",
                       "accepted": [[1, 0]],
                       "reason": 0,
                       "explanation": "Você diferenciou os dois casos.",
-                      "lesson": "Crédito e mercado são fontes diferentes de risco."
+                      "lesson": "De onde vem cada perda: de quem deve ou do preço do dia?"
                     }
                   }
                 },
@@ -3654,8 +3668,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O emissor paga em dia. A cotação do título cai de R$ 100 para R$ 94.",
-                    "hints": ["Separe dívida vencida e preço do dia."],
+                    "prompt": "A empresa paga em dia. A cotação do título de Theo cai de R$ 1.000 para R$ 960.",
+                    "hints": ["Separe a dívida que venceu do preço do dia."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -3668,7 +3682,7 @@
                       "accepted": [[1, 0, 1]],
                       "reason": 1,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "Crédito. Separe dívida vencida e preço do dia.",
+                      "lesson": "Crédito. Separe a dívida que venceu do preço do dia.",
                       "investigation": 3
                     }
                   }
@@ -3765,7 +3779,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Qual critério combina com cada bilhete?",
+        "startingInstructions": "Igor acompanha a vida de um título prefixado. Que critério combina com cada bilhete?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3811,8 +3825,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual critério combina com cada bilhete?",
-                    "hints": ["Bilhete 1 · Data combinada."],
+                    "prompt": "Igor acompanha a vida de um título prefixado. Que critério combina com cada bilhete?",
+                    "hints": [
+                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -3847,8 +3863,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quando o preço de mercado interfere no que você recebe?",
-                    "hints": ["Procure nas fichas estes critérios. Data combinada e Preço do dia."],
+                    "prompt": "Quando o preço de mercado mexe no que Igor recebe?",
+                    "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -3863,7 +3879,7 @@
                       "accepted": [[0, 1]],
                       "reason": 2,
                       "explanation": "Você diferenciou os dois casos.",
-                      "lesson": "A regra contratada e o preço de saída antecipada são aspectos distintos."
+                      "lesson": "A regra do contrato vale para quem espera. E para quem sai antes?"
                     }
                   }
                 },
@@ -3885,8 +3901,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Por R$ 900, Caio comprou um título que paga R$ 1.000 no vencimento. Hoje oferece-se R$ 880.",
-                    "hints": ["Compare a oferta de hoje ao que foi pago."],
+                    "prompt": "Por R$ 2.000, Igor comprou um título que paga R$ 2.300 no vencimento. Hoje a oferta de compra é R$ 1.950.",
+                    "hints": ["Compare a oferta de hoje com o que foi pago."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -3899,7 +3915,7 @@
                       "accepted": [[0, 1, 1]],
                       "reason": 0,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "A venda agora gera ganho de R$ 50. Compare a oferta de hoje ao que foi pago.",
+                      "lesson": "A venda agora dá ganho de R$ 120. Compare a oferta de hoje com o que foi pago.",
                       "investigation": 3
                     }
                   }
@@ -3996,7 +4012,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Simule 100% do CDI com CDI de 10% no período. Capital de R$ 1.000, sem custos.",
+        "startingInstructions": "Simule 100% do CDI com CDI de 10% no período. Capital de R$ 2.000 do estágio, sem custos.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4023,7 +4039,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “CDI, IPCA e comparações de rendimento” do curso de educação financeira."
+              "Assista à parte de vídeo “Por cento de uma taxa” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em quatro quadros, leitura em voz alta e pistas.",
@@ -4042,7 +4058,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Simule 100% do CDI com CDI de 10% no período. Capital de R$ 1.000, sem custos.",
+                    "prompt": "Simule 100% do CDI com CDI de 10% no período. Capital de R$ 2.000 do estágio, sem custos.",
                     "hints": [
                       "Multiplique a taxa suposta pela fração contratada. É um cenário simplificado."
                     ],
@@ -4080,7 +4096,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Simule 110% do CDI com CDI de 8% no período. Capital de R$ 1.000, sem custos.",
+                    "prompt": "Simule 110% do CDI com CDI de 8% no período. Capital de R$ 2.000 do estágio, sem custos.",
                     "hints": [
                       "Multiplique a taxa suposta pela fração contratada. É um cenário simplificado."
                     ],
@@ -4120,8 +4136,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O contrato usa 110% de uma referência. Para simular, a equipe supôs referência de 10% no período.",
-                    "hints": ["110% de uma taxa equivale a 1,10 vezes essa taxa."],
+                    "prompt": "O CDB de Nina paga 104% do CDI. Para simular, ela supôs um CDI de 12,5% no período.",
+                    "hints": ["Os 104% valem sobre o capital ou sobre a taxa do CDI?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -4134,7 +4150,7 @@
                       "accepted": [[0, 1, 1]],
                       "reason": 2,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "8,8%. 110% de uma taxa equivale a 1,10 vezes essa taxa.",
+                      "lesson": "10,4%. Os 104% valem sobre o capital ou sobre a taxa do CDI?",
                       "investigation": 3
                     }
                   }
@@ -4231,7 +4247,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
+        "startingInstructions": "A avó de Lara tem uma poupança antiga. Ligue cada bilhete à ficha.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4277,8 +4293,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
-                    "hints": ["Bilhete 1 · Até 03/05/2012."],
+                    "prompt": "A avó de Lara tem uma poupança antiga. Ligue cada bilhete à ficha.",
+                    "hints": [
+                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -4313,10 +4331,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas quantias na mesma poupança podem seguir regras diferentes?",
-                    "hints": [
-                      "Procure nas fichas estes critérios. Desde 04/05/2012 e Até 03/05/2012."
-                    ],
+                    "prompt": "Duas quantias na mesma poupança da avó podem seguir regras diferentes?",
+                    "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -4326,12 +4342,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "Valor aplicado em 2010 e mantido na conta. → Depósito antigo.",
+                      "detail": "Valor depositado em 2011 e mantido na conta. → Depósito antigo.",
                       "prediction": "Depósito antigo",
                       "accepted": [[1, 0]],
                       "reason": 0,
                       "explanation": "Você diferenciou os dois casos.",
-                      "lesson": "As condições e o patamar da Selic precisam ser considerados."
+                      "lesson": "Que dois dados mudam a regra: a data do depósito e o que mais?"
                     }
                   }
                 },
@@ -4353,8 +4369,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A meta Selic é de 8% ao ano. Uma conta reúne depósitos feitos em 2011 e em 2025.",
-                    "hints": ["Para depósitos novos, o limite entre as regras é 8,5% ao ano."],
+                    "prompt": "A meta Selic está em 7,5% ao ano. A poupança da avó de Lara tem depósitos de 2009 e deste ano.",
+                    "hints": ["Para depósitos novos, em que nível da meta a regra muda?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -4367,7 +4383,7 @@
                       "accepted": [[1, 1, 0]],
                       "reason": 1,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "Ambas usam 0,5% ao mês, além da TR. Para depósitos novos, o limite entre as regras é 8,5% ao ano.",
+                      "lesson": "Os dois usam 0,5% ao mês, além da TR. Para depósitos novos, em que nível da meta a regra muda?",
                       "investigation": 3
                     }
                   }
@@ -4464,7 +4480,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
+        "startingInstructions": "Bia lê a ficha de um título do Tesouro. Ligue cada bilhete à ficha.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4510,8 +4526,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
-                    "hints": ["Bilhete 1 · Quando usar."],
+                    "prompt": "Bia lê a ficha de um título do Tesouro. Ligue cada bilhete à ficha.",
+                    "hints": [
+                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -4546,8 +4564,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual informação ajuda a planejar o dia do pagamento?",
-                    "hints": ["Procure nas fichas estes critérios. Quando usar e Como rende."],
+                    "prompt": "Que informação ajuda Bia a planejar o dia do pagamento da inscrição?",
+                    "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -4557,12 +4575,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "O resgate solicitado hoje cai no próximo dia útil. → Disponibilidade.",
+                      "detail": "Se pedir na terça, o dinheiro cai na quarta. → Disponibilidade.",
                       "prediction": "Disponibilidade",
                       "accepted": [[0, 1]],
                       "reason": 2,
                       "explanation": "Você diferenciou os dois casos.",
-                      "lesson": "Tesouro Reserva, Selic, Prefixado e outros têm características que devem ser distinguidas."
+                      "lesson": "Cada título tem a sua ficha. O que vale para um vale para todos?"
                     }
                   }
                 },
@@ -4584,8 +4602,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma postagem copia para todos os títulos o horário de resgate anunciado para o Tesouro Reserva.",
-                    "hints": ["Observe o alcance e a data da informação."],
+                    "prompt": "Um vídeo copia para todos os títulos o horário de resgate anunciado para o Tesouro Reserva.",
+                    "hints": ["Veja o alcance e a data da informação."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -4598,7 +4616,7 @@
                       "accepted": [[1, 0, 1]],
                       "reason": 0,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "Os horários coincidem nesses dois casos e nessa data. Observe o alcance e a data da informação.",
+                      "lesson": "Os horários coincidem nesses dois casos, nessa data. Veja o alcance e a data da informação.",
                       "investigation": 3
                     }
                   }
@@ -4695,7 +4713,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
+        "startingInstructions": "Davi compara três aplicações da família. Ligue cada bilhete à ficha.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4741,8 +4759,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
-                    "hints": ["Bilhete 1 · Depósito cooperativo."],
+                    "prompt": "Davi compara três aplicações da família. Ligue cada bilhete à ficha.",
+                    "hints": [
+                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -4777,10 +4797,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O que o tipo de instituição revela sobre o depósito?",
-                    "hints": [
-                      "Procure nas fichas estes critérios. Depósito cooperativo e Depósito bancário."
-                    ],
+                    "prompt": "O que o tipo de instituição revela sobre cada depósito de Davi?",
+                    "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -4790,12 +4808,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "Uma cooperativa emite recibo de depósito cooperativo. → RDC.",
+                      "detail": "A cooperativa emite um recibo de depósito. → RDC.",
                       "prediction": "RDC",
                       "accepted": [[0, 1]],
                       "reason": 1,
                       "explanation": "Você diferenciou os dois casos.",
-                      "lesson": "Identificar o emissor e a natureza do compromisso esclarece as siglas."
+                      "lesson": "Quem emite cada um? Isso explica as siglas."
                     }
                   }
                 },
@@ -4817,8 +4835,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ana tem RDC de uma cooperativa e CDB de um banco, oferecidos no mesmo aplicativo.",
-                    "hints": ["Localize a instituição que assumiu a dívida."],
+                    "prompt": "Davi tem RDC de uma cooperativa e CDB de um banco, os dois comprados no mesmo aplicativo.",
+                    "hints": ["Ache a instituição que assumiu cada dívida."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -4831,7 +4849,7 @@
                       "accepted": [[1, 0, 1]],
                       "reason": 2,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "O canal de acesso. Localize a instituição que assumiu a dívida.",
+                      "lesson": "O canal de acesso. Ache a instituição que assumiu cada dívida.",
                       "investigation": 3
                     }
                   }
@@ -4928,7 +4946,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Um titular tem R$ 180 mil e R$ 120 mil elegíveis no mesmo conglomerado. Teto de R$ 250 mil por grupo e folga no global.",
+        "startingInstructions": "Sua avó tem R$ 180 mil e R$ 120 mil elegíveis no mesmo conglomerado. Teto de R$ 250 mil por grupo e folga no global.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4974,7 +4992,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um titular tem R$ 180 mil e R$ 120 mil elegíveis no mesmo conglomerado. Teto de R$ 250 mil por grupo e folga no global.",
+                    "prompt": "Sua avó tem R$ 180 mil e R$ 120 mil elegíveis no mesmo conglomerado. Teto de R$ 250 mil por grupo e folga no global.",
                     "hints": [
                       "Some os créditos de um mesmo grupo. Só então aplique o limite por titular."
                     ],
@@ -5012,7 +5030,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um titular tem R$ 150 mil e R$ 150 mil elegíveis no mesmo conglomerado. Teto de R$ 250 mil por grupo e folga no global.",
+                    "prompt": "Sua avó tem R$ 150 mil e R$ 150 mil elegíveis no mesmo conglomerado. Teto de R$ 250 mil por grupo e folga no global.",
                     "hints": [
                       "Some os créditos de um mesmo grupo. Só então aplique o limite por titular."
                     ],
@@ -5052,10 +5070,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa tem dois créditos elegíveis no mesmo conglomerado, de R$ 180 mil e R$ 120 mil. Há folga no teto global.",
-                    "hints": [
-                      "Some créditos do mesmo titular no mesmo grupo antes de aplicar o teto."
-                    ],
+                    "prompt": "O tio de Nina tem dois créditos elegíveis no mesmo conglomerado, de R$ 200 mil e R$ 90 mil. Há folga no teto global.",
+                    "hints": ["No mesmo grupo, os créditos do titular se somam antes do teto?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -5068,7 +5084,7 @@
                       "accepted": [[0, 1, 1]],
                       "reason": 1,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "R$ 240 mil. Some créditos do mesmo titular no mesmo grupo antes de aplicar o teto.",
+                      "lesson": "R$ 230 mil. No mesmo grupo, os créditos do titular se somam antes do teto?",
                       "investigation": 1
                     }
                   }
@@ -5163,7 +5179,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Uma participação distribuiu R$ 6. Simule compra por R$ 100 e venda por R$ 100, sem custos.",
+        "startingInstructions": "Uma cota que você comprou distribuiu R$ 30. Simule compra por R$ 500 e venda por R$ 500, sem custos.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5209,7 +5225,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma participação distribuiu R$ 6. Simule compra por R$ 100 e venda por R$ 100, sem custos.",
+                    "prompt": "Uma cota que você comprou distribuiu R$ 30. Simule compra por R$ 500 e venda por R$ 500, sem custos.",
                     "hints": ["Some venda e distribuição. Subtraia o valor da compra."],
                     "kind": "faisca_game",
                     "config": {
@@ -5223,7 +5239,7 @@
                       "accepted": [[2, 5]],
                       "reason": -1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "Com compra e venda pelo mesmo preço, o ganho nesta simulação vem dos R$ 6 distribuídos."
+                      "lesson": "Com compra e venda pelo mesmo preço, o ganho nesta simulação vem dos R$ 30 distribuídos."
                     }
                   }
                 },
@@ -5245,7 +5261,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma participação distribuiu R$ 8. Simule compra por R$ 100 e venda por R$ 89, sem custos.",
+                    "prompt": "Uma cota que você comprou distribuiu R$ 40. Simule compra por R$ 500 e venda por R$ 445, sem custos.",
                     "hints": ["Some venda e distribuição. Subtraia o valor da compra."],
                     "kind": "faisca_game",
                     "config": {
@@ -5283,8 +5299,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma ação custou R$ 100 e distribuiu R$ 8. O preço de venda é desconhecido. Ignore custos.",
-                    "hints": ["Some a venda e o repasse e desconte a compra."],
+                    "prompt": "Theo comprou uma ação por R$ 250 e recebeu R$ 15 de dividendos. O preço de venda ainda é desconhecido. Ignore custos.",
+                    "hints": ["Some o que entra na venda e nos dividendos e desconte a compra."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -5297,7 +5313,7 @@
                       "accepted": [[1, 1, 0]],
                       "reason": 0,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "Perda de R$ 3. Some a venda e o repasse e desconte a compra.",
+                      "lesson": "Perda de R$ 7. Some o que entra na venda e nos dividendos e desconte a compra.",
                       "investigation": 1
                     }
                   }
@@ -5394,7 +5410,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
+        "startingInstructions": "Theo compara três fundos na corretora. Ligue cada bilhete à ficha.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5440,8 +5456,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
-                    "hints": ["Bilhete 1 · Setor imobiliário."],
+                    "prompt": "Theo compara três fundos na corretora. Ligue cada bilhete à ficha.",
+                    "hints": [
+                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -5476,10 +5494,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Que tipo de fundo aparece em cada descrição?",
-                    "hints": [
-                      "Procure nas fichas estes critérios. Setor imobiliário e Cadeia agroindustrial."
-                    ],
+                    "prompt": "Que tipo de fundo aparece em cada descrição que Theo leu?",
+                    "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -5489,12 +5505,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "Fundo imobiliário de escritórios para locação. → FII.",
+                      "detail": "Fundo de lojas de shopping para aluguel. → FII.",
                       "prediction": "FII",
                       "accepted": [[0, 1]],
                       "reason": 1,
                       "explanation": "Você diferenciou os dois casos.",
-                      "lesson": "Os nomes se relacionam ao tipo de ativos e à estrutura dos produtos."
+                      "lesson": "Os nomes se ligam ao tipo de ativo que cada fundo compra?"
                     }
                   }
                 },
@@ -5516,7 +5532,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um FII investe em galpões. Um Fiagro investe em dívidas do agronegócio.",
+                    "prompt": "Um FII que Theo olhou investe em lojas de shopping. Um Fiagro investe em dívidas de produtores rurais.",
                     "hints": ["O nome do fundo basta para descrever a carteira?"],
                     "kind": "faisca_game",
                     "config": {
@@ -5627,7 +5643,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "O saldo líquido foi de R$ 100 a R$ 110. A cesta de R$ 100 passou a R$ 105.",
+        "startingInstructions": "A reserva da faculdade foi de R$ 1.000 a R$ 1.100 líquidos. A cesta de R$ 1.000 passou a R$ 1.050.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5673,9 +5689,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O saldo líquido foi de R$ 100 a R$ 110. A cesta de R$ 100 passou a R$ 105.",
+                    "prompt": "A reserva da faculdade foi de R$ 1.000 a R$ 1.100 líquidos. A cesta de R$ 1.000 passou a R$ 1.050.",
                     "hints": [
-                      "Divida o saldo final pelo preço da cesta. Subtraia 1 e multiplique por 100."
+                      "Reconstrua os dois valores do enunciado e veja quantas cestas o saldo compra."
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -5711,9 +5727,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O saldo líquido foi de R$ 100 a R$ 112. A cesta de R$ 100 passou a R$ 106.",
+                    "prompt": "A reserva da faculdade foi de R$ 1.000 a R$ 1.120 líquidos. A cesta de R$ 1.000 passou a R$ 1.060.",
                     "hints": [
-                      "Divida o saldo final pelo preço da cesta. Subtraia 1 e multiplique por 100."
+                      "Reconstrua os dois valores do enunciado e veja quantas cestas o saldo compra."
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -5751,8 +5767,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "R$ 100 viraram R$ 112 líquidos. A cesta de R$ 100 passou a R$ 106.",
-                    "hints": ["Divida o saldo disponível pelo preço da cesta."],
+                    "prompt": "Os R$ 800 de Bia viraram R$ 864 líquidos. A cesta de R$ 800 passou a R$ 832.",
+                    "hints": ["Quantas cestas o saldo disponível compra?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -5765,7 +5781,7 @@
                       "accepted": [[1, 0, 1]],
                       "reason": 1,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "0%. Divida o saldo disponível pelo preço da cesta.",
+                      "lesson": "0%. Quantas cestas o saldo disponível compra?",
                       "investigation": 3
                     }
                   }
@@ -5862,7 +5878,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "A paga R$ 100 hoje. B paga R$ 100 daqui a 1 mês. Taxa de comparação de 10% ao mês.",
+        "startingInstructions": "Dois clientes do seu trabalho de design: A paga R$ 1.000 hoje. B paga R$ 1.000 daqui a 1 mês. Taxa de comparação de 10% ao mês.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5908,7 +5924,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A paga R$ 100 hoje. B paga R$ 100 daqui a 1 mês. Taxa de comparação de 10% ao mês.",
+                    "prompt": "Dois clientes do seu trabalho de design: A paga R$ 1.000 hoje. B paga R$ 1.000 daqui a 1 mês. Taxa de comparação de 10% ao mês.",
                     "hints": ["Multiplique por 1 mais a taxa em cada mês."],
                     "kind": "faisca_game",
                     "config": {
@@ -5922,7 +5938,7 @@
                       "accepted": [[4, 1]],
                       "reason": -1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "R$ 100 hoje equivalem a R$ 110 em um mês, sob essa taxa."
+                      "lesson": "R$ 1.000 hoje equivalem a R$ 1.100 em um mês, sob essa taxa."
                     }
                   }
                 },
@@ -5944,7 +5960,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A paga R$ 100 hoje. B paga R$ 100 daqui a 2 meses. Taxa de comparação de 10% ao mês.",
+                    "prompt": "Dois clientes do seu trabalho de design: A paga R$ 1.000 hoje. B paga R$ 1.000 daqui a 2 meses. Taxa de comparação de 10% ao mês.",
                     "hints": ["Multiplique por 1 mais a taxa em cada mês."],
                     "kind": "faisca_game",
                     "config": {
@@ -5955,12 +5971,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "Com 10% ao mês, R$ 100 passam a R$ 110 no primeiro mês e a R$ 121 no segundo.",
+                      "detail": "Com 10% ao mês, R$ 1.000 passam a R$ 1.100 no primeiro mês e a R$ 1.210 no segundo.",
                       "prediction": "Não",
                       "accepted": [[4, 2]],
                       "reason": 2,
                       "explanation": "Montagem conferida.",
-                      "lesson": "Com 10% ao mês, R$ 100 passam a R$ 110 no primeiro mês e a R$ 121 no segundo."
+                      "lesson": "Com 10% ao mês, R$ 1.000 passam a R$ 1.100 no primeiro mês e a R$ 1.210 no segundo."
                     }
                   }
                 },
@@ -5982,8 +5998,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ana pode receber R$ 100 hoje ou R$ 100 em um mês. A taxa de comparação é 10% ao mês, sem risco nem custos.",
-                    "hints": ["Escolha a mesma data para as duas propostas."],
+                    "prompt": "Igor pode receber R$ 500 hoje ou R$ 500 daqui a um ano. A taxa de comparação é 8% ao ano, sem risco nem custos.",
+                    "hints": ["Leve as duas propostas para a mesma data."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -5996,7 +6012,7 @@
                       "accepted": [[0, 1, 1]],
                       "reason": 0,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "R$ 110. Escolha a mesma data para as duas propostas.",
+                      "lesson": "R$ 540. Leve as duas propostas para a mesma data.",
                       "investigation": 3
                     }
                   }
@@ -6093,7 +6109,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Qual critério combina com cada bilhete?",
+        "startingInstructions": "Mari recebeu uma proposta de “renda extra” no celular. Que atitude combina com cada bilhete?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -6139,8 +6155,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual critério combina com cada bilhete?",
-                    "hints": ["Bilhete 1 · Não enviar dados."],
+                    "prompt": "Mari recebeu uma proposta de “renda extra” no celular. Que atitude combina com cada bilhete?",
+                    "hints": [
+                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -6175,10 +6193,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual ação protege seu acesso à conta?",
-                    "hints": [
-                      "Procure nas fichas estes critérios. Não enviar dados e Canal independente."
-                    ],
+                    "prompt": "Que atitude protege o acesso de Mari à conta em cada momento?",
+                    "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -6188,12 +6204,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "Chega um pedido de código por mensagem. → Interromper.",
+                      "detail": "Chega por SMS um pedido do código de segurança. → Interromper.",
                       "prediction": "Interromper",
                       "accepted": [[0, 1]],
                       "reason": 1,
                       "explanation": "Você diferenciou os dois casos.",
-                      "lesson": "Código e urgência não devem substituir verificação. O estudo não exige transação real."
+                      "lesson": "Urgência e segredo combinam com uma oferta séria? O que nunca se entrega?"
                     }
                   }
                 },
@@ -6215,8 +6231,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma mensagem oferece ganho garantido, pede segredo e um código de acesso. Traz o logotipo do banco.",
-                    "hints": ["Dados pessoais e imagens podem ser copiados."],
+                    "prompt": "Uma mensagem para Mari promete lucro garantido, pede segredo e um código de acesso. Ela traz o logotipo do banco.",
+                    "hints": ["Logotipos e dados pessoais podem ser copiados?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -6229,7 +6245,7 @@
                       "accepted": [[0, 1, 1]],
                       "reason": 2,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "Interromper e consultar o banco por canal independente. Dados pessoais e imagens podem ser copiados.",
+                      "lesson": "Parar e consultar o banco por um canal independente. Logotipos e dados pessoais podem ser copiados?",
                       "investigation": 3
                     }
                   }
@@ -6326,7 +6342,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Qual critério combina com cada bilhete?",
+        "startingInstructions": "Três colegas estudam para a OLITEF de jeitos diferentes. Que critério combina com cada bilhete?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -6372,8 +6388,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual critério combina com cada bilhete?",
-                    "hints": ["Bilhete 1 · Mesmo procedimento."],
+                    "prompt": "Três colegas estudam para a OLITEF de jeitos diferentes. Que critério combina com cada bilhete?",
+                    "hints": [
+                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -6408,10 +6426,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Como distinguir quem repetiu uma conta de quem entendeu a relação?",
-                    "hints": [
-                      "Procure nas fichas estes critérios. Usar em outro caso e Mesmo procedimento."
-                    ],
+                    "prompt": "Como separar quem repetiu uma conta de quem entendeu a relação?",
+                    "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -6421,12 +6437,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "Usa os mesmos números e imita a conta. → Repetir.",
+                      "detail": "Decorou a questão de juros e repete a conta com os mesmos valores. → Repetir.",
                       "prediction": "Repetir",
                       "accepted": [[1, 0]],
                       "reason": 0,
                       "explanation": "Você diferenciou os dois casos.",
-                      "lesson": "Aplicar em outra situação ajuda a distinguir compreensão e memorização."
+                      "lesson": "O que mostra mais: acertar de novo o mesmo caso ou usar a ideia em outro?"
                     }
                   }
                 },
@@ -6448,8 +6464,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma equipe aplicou 10% sobre R$ 80 e encontrou R$ 8. Repetiu a mesma conta sem erro.",
-                    "hints": ["Procure uma mudança que obrigue a escolher o procedimento."],
+                    "prompt": "Caio calculou 15% de R$ 200 e achou R$ 30. Depois repetiu a mesma conta, sem erro.",
+                    "hints": [
+                      "Que mudança obrigaria Caio a escolher o procedimento, em vez de repetir?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -6462,7 +6480,7 @@
                       "accepted": [[1, 1, 0]],
                       "reason": 1,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "Encontrar o preço original após desconto de 10% e explicar a base. Procure uma mudança que obrigue a escolher o procedimento.",
+                      "lesson": "Achar o preço original depois de um desconto de 15% e explicar a base. Que mudança obrigaria Caio a escolher o procedimento, em vez de repetir?",
                       "investigation": 3
                     }
                   }
@@ -6559,7 +6577,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
+        "startingInstructions": "Pedro abre a primeira conta de investimentos. Ligue cada bilhete à ficha.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -6586,7 +6604,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Dinheiro, conta, Pix e instituições” do curso de educação financeira."
+              "Assista à parte de vídeo “O que já está na conta hoje?” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em quatro quadros, leitura em voz alta e pistas.",
@@ -6605,8 +6623,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
-                    "hints": ["Bilhete 1 · Fiscaliza o setor."],
+                    "prompt": "Pedro abre a primeira conta de investimentos. Ligue cada bilhete à ficha.",
+                    "hints": [
+                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -6641,10 +6661,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual situação trata de fiscalização e qual trata de atendimento?",
-                    "hints": [
-                      "Procure nas fichas estes critérios. Fiscaliza o setor e Atende o cliente."
-                    ],
+                    "prompt": "Que situação trata de fiscalização e qual trata de atendimento?",
+                    "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -6654,12 +6672,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "O Banco Central inspeciona um banco. → Supervisão.",
+                      "detail": "A CVM investiga uma corretora. → Supervisão.",
                       "prediction": "Supervisão",
                       "accepted": [[0, 1]],
                       "reason": 2,
                       "explanation": "Você diferenciou os dois casos.",
-                      "lesson": "CVM acompanha o mercado de valores mobiliários. Banco Central e outros supervisores têm campos próprios."
+                      "lesson": "Quem fiscaliza vende produtos? Pense no papel de cada participante."
                     }
                   }
                 },
@@ -6681,7 +6699,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um banco comercial oferece um depósito. Uma autoridade verifica se a instituição segue as regras.",
+                    "prompt": "Uma corretora oferece um fundo a Pedro. A CVM verifica se a corretora segue as regras.",
                     "hints": ["Qual é a função de cada participante?"],
                     "kind": "faisca_game",
                     "config": {
@@ -6695,7 +6713,7 @@
                       "accepted": [[1, 0, 1]],
                       "reason": 0,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "O cliente, depois de investigar o alerta e as condições. Qual é a função de cada participante?",
+                      "lesson": "Pedro, depois de investigar o alerta e as condições. Qual é a função de cada participante?",
                       "investigation": 3
                     }
                   }
@@ -6790,7 +6808,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Simule 110% do CDI com CDI de 10% no período. Capital de R$ 1.000, sem custos.",
+        "startingInstructions": "Simule 110% do CDI com CDI de 10% no período. Capital de R$ 2.000 do primeiro salário, sem custos.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -6817,7 +6835,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “CDI, IPCA e comparações de rendimento” do curso de educação financeira."
+              "Assista à parte de vídeo “Por cento de uma taxa” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em quatro quadros, leitura em voz alta e pistas.",
@@ -6836,7 +6854,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Simule 110% do CDI com CDI de 10% no período. Capital de R$ 1.000, sem custos.",
+                    "prompt": "Simule 110% do CDI com CDI de 10% no período. Capital de R$ 2.000 do primeiro salário, sem custos.",
                     "hints": [
                       "Multiplique a taxa suposta pela fração contratada. É um cenário simplificado."
                     ],
@@ -6874,7 +6892,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Simule 110% do CDI com CDI de 8% no período. Capital de R$ 1.000, sem custos.",
+                    "prompt": "Simule 110% do CDI com CDI de 8% no período. Capital de R$ 2.000 do primeiro salário, sem custos.",
                     "hints": [
                       "Multiplique a taxa suposta pela fração contratada. É um cenário simplificado."
                     ],
@@ -6914,8 +6932,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um anúncio usa 110% do CDI. Uma projeção didática supõe CDI de 10% no período e capital de R$ 1.000.",
-                    "hints": ["A referência vira taxa. A taxa atua sobre o capital."],
+                    "prompt": "O anúncio do CDB fala em 105% do CDI. Nina supõe CDI de 12% no período e aplica R$ 2.000.",
+                    "hints": [
+                      "Primeiro transforme a referência em taxa. Depois aplique a taxa ao capital."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -6928,7 +6948,7 @@
                       "accepted": [[1, 0, 1]],
                       "reason": 2,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "R$ 55. A referência vira taxa. A taxa atua sobre o capital.",
+                      "lesson": "R$ 168. Primeiro transforme a referência em taxa. Depois aplique a taxa ao capital.",
                       "investigation": 2
                     }
                   }
@@ -7023,7 +7043,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Saldo de R$ 100, depósito de R$ 30 e saldo final de R$ 135. Sem saídas.",
+        "startingInstructions": "A conta do estágio tinha R$ 1.000, recebeu um depósito de R$ 300 e terminou com R$ 1.350. Sem saídas.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -7069,7 +7089,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Saldo de R$ 100, depósito de R$ 30 e saldo final de R$ 135. Sem saídas.",
+                    "prompt": "A conta do estágio tinha R$ 1.000, recebeu um depósito de R$ 300 e terminou com R$ 1.350. Sem saídas.",
                     "hints": [
                       "Retire o dinheiro novo da diferença entre o fechamento e a abertura."
                     ],
@@ -7085,7 +7105,7 @@
                       "accepted": [[3, 4]],
                       "reason": -1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "A conta cresceu R$ 35, dos quais R$ 30 vieram de depósito."
+                      "lesson": "A conta cresceu R$ 350, dos quais R$ 300 vieram de depósito."
                     }
                   }
                 },
@@ -7107,7 +7127,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Saldo de R$ 100, depósito de R$ 50 e saldo final de R$ 150. Sem saídas.",
+                    "prompt": "A conta do estágio tinha R$ 1.000, recebeu um depósito de R$ 500 e terminou com R$ 1.500. Sem saídas.",
                     "hints": [
                       "Retire o dinheiro novo da diferença entre o fechamento e a abertura."
                     ],
@@ -7147,8 +7167,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O saldo passou de R$ 100 para R$ 135. Houve aporte de R$ 30 e nenhuma saída.",
-                    "hints": ["Subtraia o aporte da variação observada."],
+                    "prompt": "A reserva de Theo passou de R$ 600 para R$ 780. Ele aportou R$ 150 e não sacou nada.",
+                    "hints": ["Que parte da alta veio de fora?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -7161,7 +7181,7 @@
                       "accepted": [[0, 1, 1]],
                       "reason": 1,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "R$ 0. Subtraia o aporte da variação observada.",
+                      "lesson": "R$ 0. Que parte da alta veio de fora?",
                       "investigation": 5
                     }
                   }
@@ -7256,7 +7276,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
+        "startingInstructions": "Igor lê o extrato do Tesouro IPCA+ que comprou. Ligue cada bilhete à ficha.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -7302,8 +7322,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
-                    "hints": ["Bilhete 1 · Inflação e taxa real."],
+                    "prompt": "Igor lê o extrato do Tesouro IPCA+ que comprou. Ligue cada bilhete à ficha.",
+                    "hints": [
+                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -7338,10 +7360,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você precisará vender o título hoje. Qual dos dados indica o preço?",
-                    "hints": [
-                      "Procure nas fichas estes critérios. Inflação e taxa real e Preço para vender."
-                    ],
+                    "prompt": "Igor vai precisar vender o título hoje. Que dado indica o preço?",
+                    "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -7351,12 +7371,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "A ficha diz IPCA mais 5% ao ano. → Regra contratada.",
+                      "detail": "A ficha diz IPCA mais 6% ao ano. → Regra contratada.",
                       "prediction": "Regra contratada",
                       "accepted": [[0, 1]],
                       "reason": 2,
                       "explanation": "Você diferenciou os dois casos.",
-                      "lesson": "Selic acompanha uma referência de juros. Prefixado tem taxa definida. IPCA+ combina inflação e taxa."
+                      "lesson": "O nome descreve a regra até o vencimento. E o preço de quem vende antes?"
                     }
                   }
                 },
@@ -7378,8 +7398,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um IPCA+ foi comprado por R$ 1.000. Hoje a recompra vale R$ 970, mesmo com inflação positiva.",
-                    "hints": ["Diferencie cotação de regra contratada."],
+                    "prompt": "Igor comprou um IPCA+ por R$ 2.000. Hoje a recompra vale R$ 1.940, mesmo com inflação positiva.",
+                    "hints": ["Separe a cotação do dia da regra do contrato."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -7392,7 +7412,7 @@
                       "accepted": [[1, 1, 0]],
                       "reason": 0,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "O resultado bruto de vender hoje passa a positivo. Diferencie cotação de regra contratada.",
+                      "lesson": "Vender hoje passa a dar resultado bruto positivo. Separe a cotação do dia da regra do contrato.",
                       "investigation": 3
                     }
                   }
@@ -7487,7 +7507,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
+        "startingInstructions": "Júlia lê a parcela mensal do título da faculdade. Ligue cada bilhete à ficha.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -7533,8 +7553,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
-                    "hints": ["Bilhete 1 · Devolve o capital."],
+                    "prompt": "Júlia lê a parcela mensal do título da faculdade. Ligue cada bilhete à ficha.",
+                    "hints": [
+                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -7569,10 +7591,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto da parcela devolve o dinheiro aplicado e quanto é rendimento?",
-                    "hints": [
-                      "Procure nas fichas estes critérios. Devolve o capital e Ganho da aplicação."
-                    ],
+                    "prompt": "Na parcela de Júlia, quanto devolve o dinheiro aplicado e quanto é rendimento?",
+                    "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -7582,12 +7602,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "R$ 75 da parcela reduzem o principal. → Amortização.",
+                      "detail": "R$ 260 da parcela reduzem o capital aplicado. → Amortização.",
                       "prediction": "Amortização",
                       "accepted": [[0, 1]],
                       "reason": 1,
                       "explanation": "Você diferenciou os dois casos.",
-                      "lesson": "Educa+ organiza pagamentos por cinco anos. RendA+, por vinte anos, a partir de uma data."
+                      "lesson": "O fluxo tem data para acabar? O que volta em cada parcela?"
                     }
                   }
                 },
@@ -7609,8 +7629,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma renda mensal de R$ 100 inclui R$ 75 de capital e R$ 25 de rendimento. Restam 12 parcelas iguais.",
-                    "hints": ["Desconte o capital devolvido do pagamento."],
+                    "prompt": "Uma parcela mensal de R$ 300 tem R$ 260 de capital e R$ 40 de rendimento. Faltam 24 parcelas iguais.",
+                    "hints": ["Separe o capital devolvido do restante da parcela."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -7623,7 +7643,7 @@
                       "accepted": [[1, 1, 0]],
                       "reason": 2,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "R$ 20. Desconte o capital devolvido do pagamento.",
+                      "lesson": "R$ 32. Separe o capital devolvido do restante da parcela.",
                       "investigation": 3
                     }
                   }
@@ -7718,7 +7738,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Qual critério combina com cada bilhete?",
+        "startingInstructions": "Bia analisa a ficha de uma aplicação para a reserva de emergência. Que critério combina com cada bilhete?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -7764,8 +7784,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual critério combina com cada bilhete?",
-                    "hints": ["Bilhete 1 · Regra de atualização."],
+                    "prompt": "Bia analisa a ficha de uma aplicação para a reserva de emergência. Que critério combina com cada bilhete?",
+                    "hints": [
+                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -7800,10 +7822,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Onde procurar a informação sobre quando o dinheiro estará disponível?",
-                    "hints": [
-                      "Procure nas fichas estes critérios. Condições de resgate e Regra de atualização."
-                    ],
+                    "prompt": "Onde Bia acha quando o dinheiro vai estar disponível?",
+                    "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -7813,12 +7833,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "A proposta indica o indexador do título. → Rentabilidade.",
+                      "detail": "A proposta mostra o indexador da aplicação. → Rentabilidade.",
                       "prediction": "Rentabilidade",
                       "accepted": [[1, 0]],
                       "reason": 0,
                       "explanation": "Você diferenciou os dois casos.",
-                      "lesson": "Tesouro Reserva e Tesouro Selic não devem receber automaticamente as mesmas condições de acesso."
+                      "lesson": "Taxa e acesso respondem à mesma pergunta?"
                     }
                   }
                 },
@@ -7840,7 +7860,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um cartaz destaca 100% da Selic e acesso amplo. O regulamento prevê uma janela de manutenção.",
+                    "prompt": "Um post destaca 100% da Selic e acesso amplo. O regulamento prevê uma pausa de manutenção.",
                     "hints": ["Leia a regra de acesso separada da taxa."],
                     "kind": "faisca_game",
                     "config": {
@@ -7949,7 +7969,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
+        "startingInstructions": "Pedro compara duas letras de crédito do mesmo banco. Ligue cada bilhete à ficha.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -7995,8 +8015,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
-                    "hints": ["Bilhete 1 · Crédito imobiliário."],
+                    "prompt": "Pedro compara duas letras de crédito do mesmo banco. Ligue cada bilhete à ficha.",
+                    "hints": [
+                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -8031,10 +8053,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a origem dos créditos em cada letra?",
-                    "hints": [
-                      "Procure nas fichas estes critérios. Crédito imobiliário e Crédito do agro."
-                    ],
+                    "prompt": "De onde vêm os créditos de cada letra que Pedro olhou?",
+                    "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -8044,12 +8064,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "O documento identifica uma letra de crédito imobiliário. → LCI.",
+                      "detail": "A letra está ligada a financiamentos de imóveis. → LCI.",
                       "prediction": "LCI",
                       "accepted": [[0, 1]],
                       "reason": 2,
                       "explanation": "Você diferenciou os dois casos.",
-                      "lesson": "LCI se liga ao setor imobiliário. LCA, ao agronegócio, como títulos de instituições financeiras."
+                      "lesson": "O nome do setor diz quem paga, quando e quanto?"
                     }
                   }
                 },
@@ -8071,8 +8091,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas LCIs têm emissores e prazos diferentes. A meta vence em 90 dias. Uma libera em 60 e a outra em 180.",
-                    "hints": ["Observe quantos dias há até a meta."],
+                    "prompt": "Duas LCIs têm emissores e prazos diferentes. Pedro precisa do dinheiro em 120 dias. Uma libera em 90 e a outra em 360.",
+                    "hints": ["Quantos dias faltam até o uso do dinheiro?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -8085,7 +8105,7 @@
                       "accepted": [[0, 1, 1]],
                       "reason": 0,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "Ambas cabem no prazo. Compare emissor, custos e riscos. Observe quantos dias há até a meta.",
+                      "lesson": "As duas cabem no prazo. Compare emissor, custos e riscos. Quantos dias faltam até o uso do dinheiro?",
                       "investigation": 3
                     }
                   }
@@ -8180,7 +8200,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
+        "startingInstructions": "Igor revisa onde a família guarda dinheiro. Ligue cada bilhete à ficha.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -8226,8 +8246,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
-                    "hints": ["Bilhete 1 · Instituições associadas."],
+                    "prompt": "Igor revisa onde a família guarda dinheiro. Ligue cada bilhete à ficha.",
+                    "hints": [
+                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -8262,10 +8284,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quem pode dar cobertura em cada tipo de instituição?",
-                    "hints": [
-                      "Procure nas fichas estes critérios. Instituições associadas e Sistema cooperativo."
-                    ],
+                    "prompt": "Que mecanismo pode cobrir cada depósito da família de Igor?",
+                    "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -8275,12 +8295,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "Depósito elegível no banco associado ao fundo garantidor de créditos. → FGC.",
+                      "detail": "Um CDB elegível no banco digital de Igor. → FGC.",
                       "prediction": "FGC",
                       "accepted": [[0, 1]],
                       "reason": 1,
                       "explanation": "Você diferenciou os dois casos.",
-                      "lesson": "RDC é depósito cooperativo. RDB é depósito bancário. Cooperativas têm mecanismo próprio, o FGCoop."
+                      "lesson": "Cada tipo de instituição tem o seu fundo garantidor?"
                     }
                   }
                 },
@@ -8302,8 +8322,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um guia atribui ao FGC tanto o CDB de banco associado quanto o RDC de cooperativa associada ao FGCoop.",
-                    "hints": ["Verifique primeiro se o instrumento é elegível."],
+                    "prompt": "Um resumo atribui ao FGC tanto o CDB do banco associado quanto o RDC da cooperativa associada ao FGCoop.",
+                    "hints": [
+                      "Primeiro veja se o produto é elegível. Depois, quem cuida de cada instituição."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -8316,7 +8338,7 @@
                       "accepted": [[0, 1, 1]],
                       "reason": 2,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "A cota não recebe a garantia ordinária desses depósitos. Verifique primeiro se o instrumento é elegível.",
+                      "lesson": "A cota não tem a garantia desses depósitos. Primeiro veja se o produto é elegível. Depois, quem cuida de cada instituição.",
                       "investigation": 3
                     }
                   }
@@ -8411,7 +8433,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Um titular tem R$ 180 mil e R$ 180 mil elegíveis no mesmo conglomerado. Teto de R$ 250 mil por grupo e folga no global.",
+        "startingInstructions": "Seu tio tem R$ 180 mil e R$ 180 mil elegíveis no mesmo conglomerado. Teto de R$ 250 mil por grupo e folga no global.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -8457,7 +8479,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um titular tem R$ 180 mil e R$ 180 mil elegíveis no mesmo conglomerado. Teto de R$ 250 mil por grupo e folga no global.",
+                    "prompt": "Seu tio tem R$ 180 mil e R$ 180 mil elegíveis no mesmo conglomerado. Teto de R$ 250 mil por grupo e folga no global.",
                     "hints": [
                       "Some os créditos de um mesmo grupo. Só então aplique o limite por titular."
                     ],
@@ -8495,7 +8517,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um titular tem R$ 150 mil e R$ 150 mil elegíveis em grupos independentes. Teto de R$ 250 mil por grupo e folga no global.",
+                    "prompt": "Seu tio tem R$ 150 mil e R$ 150 mil elegíveis em grupos independentes. Teto de R$ 250 mil por grupo e folga no global.",
                     "hints": [
                       "Compare o saldo de cada grupo com seu próprio limite. Depois some os valores cobertos."
                     ],
@@ -8535,8 +8557,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um titular possui R$ 180 mil elegíveis em cada um de dois bancos. Eles pertencem ao mesmo grupo. Há folga global.",
-                    "hints": ["Consulte o conglomerado de cada emissor."],
+                    "prompt": "O tio de Nina tem R$ 150 mil elegíveis em cada um de dois bancos do mesmo grupo. Há folga global.",
+                    "hints": ["De qual conglomerado é cada banco?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -8549,7 +8571,7 @@
                       "accepted": [[1, 1, 0]],
                       "reason": 1,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "R$ 360 mil. Consulte o conglomerado de cada emissor.",
+                      "lesson": "R$ 300 mil. De qual conglomerado é cada banco?",
                       "investigation": 1
                     }
                   }
@@ -8644,7 +8666,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Qual critério combina com cada bilhete?",
+        "startingInstructions": "Theo organiza os dados do fundo imobiliário que comprou. Que critério combina com cada bilhete?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -8690,8 +8712,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual critério combina com cada bilhete?",
-                    "hints": ["Bilhete 1 · Valor observado."],
+                    "prompt": "Theo organiza os dados do fundo imobiliário que comprou. Que critério combina com cada bilhete?",
+                    "hints": [
+                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -8726,10 +8750,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual registro comprova uma entrada e qual é uma previsão?",
-                    "hints": [
-                      "Procure nas fichas estes critérios. Valor observado e Valor estimado."
-                    ],
+                    "prompt": "Que registro de Theo comprova uma entrada e qual é uma previsão?",
+                    "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -8739,12 +8761,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "O recibo confirma que houve distribuição ontem. → Histórico.",
+                      "detail": "O comprovante mostra o rendimento que caiu ontem. → Histórico.",
                       "prediction": "Histórico",
                       "accepted": [[0, 1]],
                       "reason": 2,
                       "explanation": "Você diferenciou os dois casos.",
-                      "lesson": "FII se liga a ativos imobiliários. Fiagro, às cadeias do agronegócio."
+                      "lesson": "O que já aconteceu garante o que ainda vai acontecer?"
                     }
                   }
                 },
@@ -8766,8 +8788,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um fundo distribuiu R$ 8 por cota em abril e R$ 5 em maio.",
-                    "hints": ["Diferencie as datas dos recibos e da projeção."],
+                    "prompt": "O fundo de Theo pagou R$ 1,10 por cota em agosto e R$ 0,80 em setembro.",
+                    "hints": ["Separe a data dos comprovantes da data da projeção."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -8780,7 +8802,7 @@
                       "accepted": [[1, 0, 1]],
                       "reason": 0,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "Como projeção sujeita a revisão. Diferencie as datas dos recibos e da projeção.",
+                      "lesson": "Como projeção, que pode mudar. Separe a data dos comprovantes da data da projeção.",
                       "investigation": 3
                     }
                   }
@@ -8875,7 +8897,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
+        "startingInstructions": "Theo comprou um BDR de uma empresa de games. Ligue cada bilhete à ficha.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -8921,8 +8943,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
-                    "hints": ["Bilhete 1 · Negociado aqui."],
+                    "prompt": "Theo comprou um BDR de uma empresa de games. Ligue cada bilhete à ficha.",
+                    "hints": [
+                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -8957,10 +8981,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Como separar o recibo negociado aqui do ativo que ele representa?",
-                    "hints": [
-                      "Procure nas fichas estes critérios. Negociado aqui e Origem da exposição."
-                    ],
+                    "prompt": "Como separar o recibo negociado aqui da ação que ele representa?",
+                    "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -8970,12 +8992,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "O recibo local foi comprado na bolsa brasileira. → Certificado.",
+                      "detail": "Theo comprou o recibo na bolsa daqui, em reais. → Certificado.",
                       "prediction": "Certificado",
                       "accepted": [[0, 1]],
                       "reason": 1,
                       "explanation": "Você diferenciou os dois casos.",
-                      "lesson": "ETF busca acompanhar um índice. BDR representa ativo do exterior negociado por certificado no Brasil."
+                      "lesson": "O que está por trás do certificado? É ali que o risco começa."
                     }
                   }
                 },
@@ -8997,8 +9019,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois BDRs representam empresas de setores diferentes. Ambos são negociados em reais.",
-                    "hints": ["Procure o vínculo entre o certificado e o ativo representado."],
+                    "prompt": "Theo tem dois BDRs de empresas de setores diferentes. Os dois são negociados em reais.",
+                    "hints": [
+                      "Ache a ligação entre cada certificado e o ativo que ele representa."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -9011,7 +9035,7 @@
                       "accepted": [[1, 0, 1]],
                       "reason": 2,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "O efeito sobre o ativo que serve de lastro ao seu BDR. Procure o vínculo entre o certificado e o ativo representado.",
+                      "lesson": "O efeito sobre o ativo que dá lastro àquele BDR. Ache a ligação entre cada certificado e o ativo que ele representa.",
                       "investigation": 3
                     }
                   }
@@ -9106,7 +9130,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
+        "startingInstructions": "Nina acompanha a empresa de que é sócia. Ligue cada bilhete à ficha.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -9152,8 +9176,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
-                    "hints": ["Bilhete 1 · Desempenho da empresa."],
+                    "prompt": "Nina acompanha a empresa de que é sócia. Ligue cada bilhete à ficha.",
+                    "hints": [
+                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -9188,10 +9214,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O lucro de uma empresa e o valor repassado aos sócios são a mesma coisa?",
-                    "hints": [
-                      "Procure nas fichas estes critérios. Repasse aos sócios e Desempenho da empresa."
-                    ],
+                    "prompt": "O lucro da empresa e o valor repassado a Nina são a mesma coisa?",
+                    "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -9201,12 +9225,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "O balanço mostra queda do lucro. → Resultado.",
+                      "detail": "A empresa vendeu menos e ganhou menos no trimestre. → Resultado.",
                       "prediction": "Resultado",
                       "accepted": [[1, 0]],
                       "reason": 0,
                       "explanation": "Você diferenciou os dois casos.",
-                      "lesson": "O retorno de uma participação pode envolver variação de preço e distribuições, além de custos pertinentes."
+                      "lesson": "O retorno de quem é sócio vem de onde? E o que nele é garantido?"
                     }
                   }
                 },
@@ -9228,8 +9252,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma empresa pagou R$ 2 por ação no trimestre. No seguinte, teve lucro e decidiu reinvesti-lo integralmente neste exemplo.",
-                    "hints": ["Multiplique o repasse aprovado pela quantidade de ações."],
+                    "prompt": "A empresa de Nina pagou R$ 0,60 por ação num semestre. No seguinte, teve lucro e reinvestiu tudo.",
+                    "hints": [
+                      "Um repasse aprovado vale por ação. O que muda com o número de ações?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -9242,7 +9268,7 @@
                       "accepted": [[0, 1, 1]],
                       "reason": 1,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "R$ 12 neste repasse. Multiplique o repasse aprovado pela quantidade de ações.",
+                      "lesson": "R$ 20 neste repasse. Um repasse aprovado vale por ação. O que muda com o número de ações?",
                       "investigation": 3
                     }
                   }
@@ -9337,7 +9363,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Compare 0,5% ao mês com 5,6% ao ano, antes da TR. Use capitalização composta.",
+        "startingInstructions": "Antes de abrir a poupança do estágio, compare 0,5% ao mês com 5,6% ao ano, antes da TR. Use capitalização composta.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -9383,7 +9409,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Compare 0,5% ao mês com 5,6% ao ano, antes da TR. Use capitalização composta.",
+                    "prompt": "Antes de abrir a poupança do estágio, compare 0,5% ao mês com 5,6% ao ano, antes da TR. Use capitalização composta.",
                     "hints": ["Repita o fator 1,005 a cada mês. A TR ficou fora deste teste."],
                     "kind": "faisca_game",
                     "config": {
@@ -9419,7 +9445,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Compare 0,5% ao mês com 5,6% ao ano, antes da TR. Use capitalização composta.",
+                    "prompt": "Para a reserva da faculdade, compare 0,5% ao mês com 5,6% ao ano, antes da TR. Use capitalização composta.",
                     "hints": ["Repita o fator 1,005 a cada mês. A TR ficou fora deste teste."],
                     "kind": "faisca_game",
                     "config": {
@@ -9457,8 +9483,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Antes da TR, uma ficha diz 0,5% ao mês. Outra indica 5,6% ao ano. Considere capitalização mensal.",
-                    "hints": ["Eleve 1,005 à potência 12 antes de descontar a unidade."],
+                    "prompt": "Um crédito estudantil cobra 0,8% ao mês. Outro anuncia 9,6% ao ano. Considere capitalização mensal.",
+                    "hints": ["Leve a taxa mensal para o ano, mês a mês, antes de comparar."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -9471,7 +9497,7 @@
                       "accepted": [[1, 1, 0]],
                       "reason": 0,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "6,17%. Eleve 1,005 à potência 12 antes de descontar a unidade.",
+                      "lesson": "10,03%. Leve a taxa mensal para o ano, mês a mês, antes de comparar.",
                       "investigation": 12
                     }
                   }
@@ -9568,7 +9594,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Na mesma janela de quatro anos, o FGC já pagou R$ 900 mil computáveis. Novo crédito elegível de R$ 250 mil. Teto global de R$ 1 milhão.",
+        "startingInstructions": "Na mesma janela de quatro anos, o FGC já pagou R$ 900 mil computáveis ao CPF da sua avó. Novo crédito elegível de R$ 250 mil. Teto global de R$ 1 milhão.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -9614,7 +9640,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na mesma janela de quatro anos, o FGC já pagou R$ 900 mil computáveis. Novo crédito elegível de R$ 250 mil. Teto global de R$ 1 milhão.",
+                    "prompt": "Na mesma janela de quatro anos, o FGC já pagou R$ 900 mil computáveis ao CPF da sua avó. Novo crédito elegível de R$ 250 mil. Teto global de R$ 1 milhão.",
                     "hints": [
                       "Use o menor valor entre a margem global e o crédito dentro do limite ordinário."
                     ],
@@ -9652,7 +9678,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na mesma janela de quatro anos, o FGC já pagou R$ 700 mil computáveis. Novo crédito elegível de R$ 250 mil. Teto global de R$ 1 milhão.",
+                    "prompt": "Na mesma janela de quatro anos, o FGC já pagou R$ 700 mil computáveis ao CPF da sua avó. Novo crédito elegível de R$ 250 mil. Teto global de R$ 1 milhão.",
                     "hints": [
                       "Use o menor valor entre a margem global e o crédito dentro do limite ordinário."
                     ],
@@ -9692,8 +9718,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na mesma janela de quatro anos, o FGC já pagou R$ 900 mil ao titular. Um novo crédito elegível chega ao teto ordinário de R$ 250 mil.",
-                    "hints": ["Compare o limite ordinário e o espaço que resta no global."],
+                    "prompt": "Na mesma janela de quatro anos, o FGC já pagou R$ 850 mil ao avô de Nina. Um novo crédito elegível chega ao teto ordinário de R$ 250 mil.",
+                    "hints": [
+                      "Confira os dois limites ao mesmo tempo: o ordinário e o que sobra do global."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -9706,7 +9734,7 @@
                       "accepted": [[1, 1, 0]],
                       "reason": 2,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "R$ 250 mil. Compare o limite ordinário e o espaço que resta no global.",
+                      "lesson": "R$ 250 mil. Confira os dois limites ao mesmo tempo: o ordinário e o que sobra do global.",
                       "investigation": 2
                     }
                   }
@@ -9803,7 +9831,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Renda R$ 1.500. Compromissos R$ 1.100. Já há R$ 200 para juntar R$ 1.200 em 8 meses, sem juros.",
+        "startingInstructions": "Renda do estágio e da bolsa: R$ 3.000. Compromissos: R$ 2.200. Já há R$ 400 para juntar R$ 2.400 em 8 meses, sem juros.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -9849,9 +9877,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Renda R$ 1.500. Compromissos R$ 1.100. Já há R$ 200 para juntar R$ 1.200 em 8 meses, sem juros.",
+                    "prompt": "Renda do estágio e da bolsa: R$ 3.000. Compromissos: R$ 2.200. Já há R$ 400 para juntar R$ 2.400 em 8 meses, sem juros.",
                     "hints": [
-                      "Divida o que falta pelo prazo. A soma de lazer e aporte não pode exceder R$ 400."
+                      "Divida o que falta pelo prazo. Lazer e aporte juntos não podem passar do que sobra depois dos compromissos."
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -9905,9 +9933,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Renda R$ 1.800. Compromissos R$ 1.230. Já há R$ 200 para juntar R$ 1.800 em 10 meses, sem juros.",
+                    "prompt": "Renda do estágio e da bolsa: R$ 3.600. Compromissos: R$ 2.460. Já há R$ 400 para juntar R$ 3.600 em 10 meses, sem juros.",
                     "hints": [
-                      "Divida o que falta pelo prazo. A soma de lazer e aporte não pode exceder R$ 570."
+                      "Divida o que falta pelo prazo. Lazer e aporte juntos não podem passar do que sobra depois dos compromissos."
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -9918,7 +9946,7 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "A meta exige pelo menos R$ 1.600 em dez meses. Aumentar o prazo permitiria aportar menos.",
+                      "detail": "A meta exige pelo menos R$ 3.200 em dez meses. Aumentar o prazo permitiria aportar menos.",
                       "prediction": "Não",
                       "accepted": [
                         [1, 4],
@@ -9946,7 +9974,7 @@
                       ],
                       "reason": 0,
                       "explanation": "Montagem conferida.",
-                      "lesson": "A meta exige pelo menos R$ 1.600 em dez meses. Aumentar o prazo permitiria aportar menos."
+                      "lesson": "A meta exige pelo menos R$ 3.200 em dez meses. Aumentar o prazo permitiria aportar menos."
                     }
                   }
                 },
@@ -9968,8 +9996,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma meta de R$ 1.800 já tem R$ 200. Faltam dez meses. Sem juros, o orçamento permite até R$ 570 mensais após as despesas obrigatórias.",
-                    "hints": ["Divida o que falta pelo número de meses restantes."],
+                    "prompt": "A meta de R$ 3.000 para o intercâmbio já tem R$ 600. Faltam doze meses. Sem juros, sobram até R$ 450 por mês depois das despesas obrigatórias.",
+                    "hints": ["Quanto falta? Em quantos meses?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -9982,7 +10010,7 @@
                       "accepted": [[1, 0, 1]],
                       "reason": 1,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "R$ 200. Divida o que falta pelo número de meses restantes.",
+                      "lesson": "R$ 240. Quanto falta? Em quantos meses?",
                       "investigation": 3
                     }
                   }
@@ -10079,7 +10107,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Projete R$ 1.000 a 1% ao mês por 6 meses, sem aportes.",
+        "startingInstructions": "Projete R$ 2.000 da reserva a 1% ao mês por 6 meses, sem aportes.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -10125,7 +10153,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Projete R$ 1.000 a 1% ao mês por 6 meses, sem aportes.",
+                    "prompt": "Projete R$ 2.000 da reserva a 1% ao mês por 6 meses, sem aportes.",
                     "hints": [
                       "No regime simples só o capital inicial rende. Compare os meses 1 e 2."
                     ],
@@ -10141,7 +10169,7 @@
                       "accepted": [[2, 6]],
                       "reason": -1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "Em seis meses, R$ 1.060 no simples e R$ 1.061,52 no composto."
+                      "lesson": "Em seis meses, R$ 2.120 no simples e R$ 2.123,04 no composto."
                     }
                   }
                 },
@@ -10163,7 +10191,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Projete R$ 1.500 a 1,5% ao mês por 9 meses, sem aportes.",
+                    "prompt": "Projete R$ 3.000 da reserva a 1,5% ao mês por 9 meses, sem aportes.",
                     "hints": [
                       "No regime simples só o capital inicial rende. Compare os meses 1 e 2."
                     ],
@@ -10203,8 +10231,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "R$ 1.500 a 1,5% ao mês, sem novos aportes, por nove meses.",
-                    "hints": ["Compare as bases depois do primeiro crédito de juros."],
+                    "prompt": "R$ 2.000 a 2% ao mês, sem novos aportes, por seis meses.",
+                    "hints": [
+                      "Depois do primeiro crédito de juros, as bases dos dois regimes continuam iguais?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -10217,7 +10247,7 @@
                       "accepted": [[0, 1, 1]],
                       "reason": 0,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "Ao fim do segundo mês. Compare as bases depois do primeiro crédito de juros.",
+                      "lesson": "No fim do segundo mês. Depois do primeiro crédito de juros, as bases dos dois regimes continuam iguais?",
                       "investigation": 2
                     }
                   }
@@ -10312,7 +10342,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "A cesta fixa tem 60% em alimentos, com alta de 10%. O restante é transporte, com queda de 5%.",
+        "startingInstructions": "Na república, a cesta fixa tem 60% em alimentos, com alta de 10%. O restante é transporte, com queda de 5%.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -10358,7 +10388,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A cesta fixa tem 60% em alimentos, com alta de 10%. O restante é transporte, com queda de 5%.",
+                    "prompt": "Na república, a cesta fixa tem 60% em alimentos, com alta de 10%. O restante é transporte, com queda de 5%.",
                     "hints": [
                       "Multiplique cada variação pelo peso inicial do grupo. Use sinal negativo para a queda."
                     ],
@@ -10396,7 +10426,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A cesta fixa tem 40% em alimentos, com alta de 15%. O restante é transporte, com queda de 10%.",
+                    "prompt": "Na república, a cesta fixa tem 40% em alimentos, com alta de 15%. O restante é transporte, com queda de 10%.",
                     "hints": [
                       "Multiplique cada variação pelo peso inicial do grupo. Use sinal negativo para a queda."
                     ],
@@ -10436,8 +10466,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na cesta fixa, A pesa 40% e sobe 15%. B pesa 60% e cai 10%.",
-                    "hints": ["O peso multiplica a variação de cada grupo."],
+                    "prompt": "Na cesta fixa de Bia, transporte pesa 30% e sobe 20%. Alimentação pesa 70% e cai 5%.",
+                    "hints": ["Quanto cada grupo pesa na cesta? Isso muda o efeito da variação."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -10450,7 +10480,7 @@
                       "accepted": [[0, 1, 1]],
                       "reason": 2,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "Alta de 5%. O peso multiplica a variação de cada grupo.",
+                      "lesson": "Alta de 12,5%. Quanto cada grupo pesa na cesta? Isso muda o efeito da variação.",
                       "investigation": 6
                     }
                   }
@@ -10545,7 +10575,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Projeto de R$ 1.030 no mês 4. Aplicação de R$ 1.000 a 1% ao mês por 6 meses. Bloqueio até o mês 6.",
+        "startingInstructions": "Intercâmbio de R$ 2.060 no mês 4. Aplicação de R$ 2.000 a 1% ao mês por 6 meses. Bloqueio até o mês 6.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -10591,7 +10621,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Projeto de R$ 1.030 no mês 4. Aplicação de R$ 1.000 a 1% ao mês por 6 meses. Bloqueio até o mês 6.",
+                    "prompt": "Intercâmbio de R$ 2.060 no mês 4. Aplicação de R$ 2.000 a 1% ao mês por 6 meses. Bloqueio até o mês 6.",
                     "hints": [
                       "Verifique a data antes do saldo. O líquido projetado vale no fim da aplicação, sem novos aportes."
                     ],
@@ -10629,7 +10659,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Projeto de R$ 1.600 no mês 9. Aplicação de R$ 1.500 a 1,5% ao mês por 9 meses. Bloqueio até o mês 8.",
+                    "prompt": "Intercâmbio de R$ 3.200 no mês 9. Aplicação de R$ 3.000 a 1,5% ao mês por 9 meses. Bloqueio até o mês 8.",
                     "hints": [
                       "Verifique a data antes do saldo. O líquido projetado vale no fim da aplicação, sem novos aportes."
                     ],
@@ -10669,8 +10699,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O projeto precisa de R$ 1.600 no mês 9. A projeção líquida é R$ 1.677,82 no mês 9, com resgate permitido a partir do mês 8.",
-                    "hints": ["Confira se o recurso estará disponível no dia da despesa."],
+                    "prompt": "Lara precisa de R$ 2.400 no mês 12 para a faculdade. A projeção líquida é R$ 2.486,50 no mês 12, com resgate liberado a partir do mês 10.",
+                    "hints": ["O dinheiro vai estar livre no dia em que Lara precisa dele?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -10683,7 +10713,7 @@
                       "accepted": [[1, 1, 0]],
                       "reason": 1,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "O dinheiro chega tarde. Confira se o recurso estará disponível no dia da despesa.",
+                      "lesson": "O dinheiro chega tarde. O dinheiro vai estar livre no dia em que Lara precisa dele?",
                       "investigation": 4
                     }
                   }
@@ -10778,7 +10808,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Meta de 1.600 g úteis. A tem 750 g por R$ 12, perda de 10% e frete de R$ 4. B tem 1 kg por R$ 15, perda de 20% e frete de R$ 8.",
+        "startingInstructions": "Para a semana de provas, meta de 1.600 g úteis de castanhas. A tem 750 g por R$ 60, perda de 10% e frete de R$ 20. B tem 1 kg por R$ 75, perda de 20% e frete de R$ 40.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -10824,7 +10854,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Meta de 1.600 g úteis. A tem 750 g por R$ 12, perda de 10% e frete de R$ 4. B tem 1 kg por R$ 15, perda de 20% e frete de R$ 8.",
+                    "prompt": "Para a semana de provas, meta de 1.600 g úteis de castanhas. A tem 750 g por R$ 60, perda de 10% e frete de R$ 20. B tem 1 kg por R$ 75, perda de 20% e frete de R$ 40.",
                     "hints": [
                       "Calcule o peso útil de cada pacote. Arredonde o número de pacotes para cima e some o frete uma vez."
                     ],
@@ -10840,7 +10870,7 @@
                       "accepted": [[3, 2]],
                       "reason": -1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "Três pacotes de A custam R$ 40. Dois de B custam R$ 38. B poupa R$ 2."
+                      "lesson": "Três pacotes de A custam R$ 200. Dois de B custam R$ 190. B poupa R$ 10."
                     }
                   }
                 },
@@ -10862,7 +10892,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Meta de 2.200 g úteis. A tem 750 g por R$ 15, perda de 10% e frete de R$ 4. B tem 1 kg por R$ 16, perda de 20% e frete de R$ 8.",
+                    "prompt": "Para a festa do grêmio, meta de 2.200 g úteis de castanhas. A tem 750 g por R$ 75, perda de 10% e frete de R$ 20. B tem 1 kg por R$ 80, perda de 20% e frete de R$ 40.",
                     "hints": [
                       "Calcule o peso útil de cada pacote. Arredonde o número de pacotes para cima e some o frete uma vez."
                     ],
@@ -10875,12 +10905,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "Quatro pacotes de A custam R$ 64. Três de B custam R$ 56, com os fretes.",
+                      "detail": "Quatro pacotes de A custam R$ 320. Três de B custam R$ 280, com os fretes.",
                       "prediction": "Não",
                       "accepted": [[4, 3]],
                       "reason": 2,
                       "explanation": "Montagem conferida.",
-                      "lesson": "Quatro pacotes de A custam R$ 64. Três de B custam R$ 56, com os fretes."
+                      "lesson": "Quatro pacotes de A custam R$ 320. Três de B custam R$ 280, com os fretes."
                     }
                   }
                 },
@@ -10902,7 +10932,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "São necessários 2.200 g úteis. A rende 675 g por pacote de R$ 15, com frete de R$ 4. B rende 800 g por R$ 16, com frete de R$ 8.",
+                    "prompt": "A ONG de Lara precisa de 3.000 g úteis de ração. A rende 850 g por saco de R$ 20, com frete de R$ 6. B rende 1.100 g por R$ 24, com frete de R$ 10.",
                     "hints": ["Compare os pedidos completos, com um frete por oferta."],
                     "kind": "faisca_game",
                     "config": {
@@ -11013,7 +11043,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Uma carteira de R$ 1.000 sobe 10% e depois cai 5%. Sem outros movimentos.",
+        "startingInstructions": "A carteira de investimentos do estágio, de R$ 2.000, sobe 10% e depois cai 5%. Sem outros movimentos.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -11059,7 +11089,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma carteira de R$ 1.000 sobe 10% e depois cai 5%. Sem outros movimentos.",
+                    "prompt": "A carteira de investimentos do estágio, de R$ 2.000, sobe 10% e depois cai 5%. Sem outros movimentos.",
                     "hints": ["A queda atua sobre o valor depois da alta."],
                     "kind": "faisca_game",
                     "config": {
@@ -11073,7 +11103,7 @@
                       "accepted": [[2, 1]],
                       "reason": -1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "R$ 1.100 menos R$ 55 deixam R$ 1.045. Retorno de 4,5%."
+                      "lesson": "R$ 2.200 menos R$ 110 deixam R$ 2.090. Retorno de 4,5%."
                     }
                   }
                 },
@@ -11095,7 +11125,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma carteira de R$ 1.500 sobe 15% e depois cai 10%. Sem outros movimentos.",
+                    "prompt": "Uma carteira de R$ 3.000 sobe 15% e depois cai 10%. Sem outros movimentos.",
                     "hints": ["A queda atua sobre o valor depois da alta."],
                     "kind": "faisca_game",
                     "config": {
@@ -11133,8 +11163,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma carteira de R$ 1.500 sobe 15% e depois cai 10%.",
-                    "hints": ["A queda incide sobre o saldo após a alta."],
+                    "prompt": "A carteira de Theo, de R$ 2.000, sobe 20% e depois cai 10%.",
+                    "hints": ["Sobre qual saldo a queda é calculada?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -11147,7 +11177,7 @@
                       "accepted": [[1, 0, 1]],
                       "reason": 2,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "−2,25%. A queda incide sobre o saldo após a alta.",
+                      "lesson": "−4%. Sobre qual saldo a queda é calculada?",
                       "investigation": 4
                     }
                   }

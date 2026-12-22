@@ -36,7 +36,7 @@
     "slug": "matematica-olimpica-explorador",
     "estado": "autoria-local",
     "pasta": "docs/aulas-interativas/explorador/matematica-olimpica",
-    "apresentador": "Helena, desenhada em flat 2D e com a voz do ElevenLabs; Dedé e Debinha atuam sem voz própria.",
+    "apresentador": "Helena, desenhada em flat 2D e com a voz do ElevenLabs; Dedé, Debinha e o Zappy dizem frases curtas com a própria voz.",
     "didaticaDoPerfil": {
       "entrada": "Verificar leitura dos rótulos, contagem e compreensão da ação usada. Demonstrar o gesto de interface separadamente.",
       "modelo": "Objeto ou desenho primeiro; explicar cada marca antes do símbolo. Mostrar uma resolução e perguntar o que cada passo representa.",
@@ -60,7 +60,7 @@
     "slug": "matematica-olimpica-construtor",
     "estado": "autoria-local",
     "pasta": "docs/aulas-interativas/construtor/matematica-olimpica",
-    "apresentador": "Helena, desenhada em flat 2D e com a voz do ElevenLabs; Dedé e Debinha atuam sem voz própria.",
+    "apresentador": "Helena, desenhada em flat 2D e com a voz do ElevenLabs; Dedé, Debinha e o Zappy dizem frases curtas com a própria voz.",
     "didaticaDoPerfil": {
       "entrada": "Separar compreensão do enunciado, domínio da operação e uso da representação. Ensinar unidades, legenda e referência usadas.",
       "modelo": "Conectar desenho, tabela e conta. Apresentar cada condição isolada e depois mostrar como elas atuam juntas.",
@@ -84,7 +84,7 @@
     "slug": "matematica-olimpica-inventor",
     "estado": "autoria-local",
     "pasta": "docs/aulas-interativas/inventor/matematica-olimpica",
-    "apresentador": "Helena, desenhada em flat 2D e com a voz do ElevenLabs; Dedé e Debinha atuam sem voz própria.",
+    "apresentador": "Helena, desenhada em flat 2D e com a voz do ElevenLabs; Dedé, Debinha e o Zappy dizem frases curtas com a própria voz.",
     "didaticaDoPerfil": {
       "entrada": "Pedir uma hipótese em um exemplo concreto. Conferir número, unidade, notação e condições antes de usar uma expressão geral.",
       "modelo": "Relacionar caso pequeno, diagrama ou tabela e símbolo. Explicar o que permanece e o que muda em cada registro.",
@@ -108,7 +108,7 @@
     "slug": "matematica-olimpica-arquiteto",
     "estado": "autoria-local",
     "pasta": "docs/aulas-interativas/arquiteto/matematica-olimpica",
-    "apresentador": "Helena, desenhada em flat 2D e com a voz do ElevenLabs; Dedé e Debinha atuam sem voz própria.",
+    "apresentador": "Helena, desenhada em flat 2D e com a voz do ElevenLabs; Dedé, Debinha e o Zappy dizem frases curtas com a própria voz.",
     "didaticaDoPerfil": {
       "entrada": "Diagnosticar cálculo, leitura da notação e relação matemática separadamente. Uma iniciação deve manter contexto juvenil.",
       "modelo": "Conectar exemplo, representação visual e expressão. Comparar métodos pelo que cada um torna visível e pelas condições de validade.",
@@ -132,7 +132,7 @@
     "slug": "matematica-olimpica-visionario",
     "estado": "autoria-local",
     "pasta": "docs/aulas-interativas/visionario/matematica-olimpica",
-    "apresentador": "A definir pela direção: Helena ou Júlio. Avatar em vídeo; nenhuma voz foi atribuída.",
+    "apresentador": "Helena, desenhada em flat 2D e com a voz do ElevenLabs; Dedé, Debinha e o Zappy dizem frases curtas com a própria voz.",
     "didaticaDoPerfil": {
       "entrada": "Interpretar a situação e verificar os fundamentos realmente necessários. Retomar frações, operações, equações e gráficos se preciso.",
       "modelo": "Ensinar uma relação nova por vez. Conectar caso, representação e prova; explicitar domínio, hipóteses e o que precisa ser demonstrado.",
@@ -141,7 +141,7 @@
       "evidencia": "Demonstrar ou refutar com condições explícitas, conferir casos de fronteira e transferir para uma nova situação observada, sem presumir autonomia total."
     },
     "aulas": 42,
-    "partes": 199
+    "partes": 107
   },
   {
     "nome": "Realizador",

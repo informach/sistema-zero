@@ -1,5 +1,9 @@
-"""Construtor, módulo 2: aulas 6 a 10 (camadas e dominós, quartos de volta, área com pedaço, pares e proibido, caminhos)."""
-from . import B, C, D, F, H, X
+"""Construtor, módulo 2: aulas 6 a 10 (camadas e dominós, quartos de volta, área com pedaço, pares e proibido, caminhos).
+
+Vozes (revisão de 22/12/2026): o Zappy não entra neste módulo. Quem erra no clipe 3 diz o engano com a própria
+voz: Debinha (aulas 6 e 7) e Dedé (aulas 8 e 9). Na aula 10, o Dedé diz a dúvida dele no clipe 2.
+"""
+from . import B, C, D, F, H, V, X
 
 FIGURINOS = {
     'debinha-arte': ('Debinha', 'Avental de pintura comprido, manchado de tinta, sobre a camiseta rosa listrada, legging azul-marinho e tênis rosa', '**falta**'),
@@ -50,7 +54,8 @@ AULAS = {
      ['caixa-de-leite', 'pilha-de-caixas', 'vista-de-frente', 'vista-de-cima', 'balao-de-pensamento', 'numeral-grande'],
      'a pilha vista de cima, com as filas de trás acesas e o 18, enquanto quem assiste explica em voz alta', [
     F('w', 'A Debinha está arrumando a despensa, e as caixas de leite formam uma pilha bem certinha.', 'conjunto', 'Despensa; Debinha diante de uma pilha de caixas de leite vista de frente: duas fileiras de 3. Helena à esquerda.', 'h:apresentar/curiosa b:repouso', 'pilha', 'situar', 'aparecer', 'cena'),
-    F('t', 'De frente, ela vê três caixas em cada fileira e duas fileiras. Aí ela disse: são seis caixas de leite.', 'conjunto', 'Um balão de pensamento sobre a Debinha com o numeral 6.', 'b:apontar-d', 'pilha', 'mostrar o engano', 'aparecer', 'balao'),
+    F('t', 'De frente, ela vê três caixas em cada fileira e duas fileiras.', 'conjunto', 'Debinha conta com o dedo as caixas da frente, fileira por fileira.', 'b:apontar-d', 'pilha', 'mostrar o engano', 'contar', 'pilha'),
+    V('b', 'Pronto, contei tudo: são seis caixas de leite!', 'conjunto', 'Debinha fala, apontando a pilha; um balão de pensamento sobre ela com o numeral 6; nada mais se mexe.', '', 'pilha', 'mostrar o engano', 'aparecer'),
     F('c', 'Será que são só seis?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa b:pensar', 'tudo', 'prever', alvo='pilha', pausa=3),
     F('r', 'A Debinha contou só as caixas que aparecem. A pilha vai até o fundo da prateleira, e atrás da primeira fila tem mais duas filas iguais, escondidas.', 'superior', 'Vista de cima da pilha: três filas de 3; as duas filas de trás acendem.', '', 'fila da frente', 'explicar o engano', 'troca-estado', 'filas-de-tras'),
     F('n', 'Então cada camada tem três filas de três, nove caixas. Com duas camadas, são dezoito caixas de leite.', 'superior', 'As filas acendem com 3, 6 e 9; depois as duas camadas, com 9 e 18.', '', 'filas contadas', 'contar junto', 'contar', 'camadas'),
@@ -95,7 +100,8 @@ AULAS = {
      ['caixinha-de-musica', 'chave-de-corda', 'marca-de-quarto', 'balao-de-pensamento'],
      'a chave da caixinha com três círculos completos e três quartos marcados, enquanto quem assiste explica em voz alta', [
     F('w', 'Antes de dormir, a Debinha dá corda na caixinha de música. Cada clique gira a chave um quarto de volta.', 'conjunto', 'Quarto da Debinha à noite, com a luz do abajur; ela sentada na cama com a caixinha de música e a chave de corda. Helena à esquerda.', 'h:apresentar/curiosa b:sentado', 'caixinha', 'situar', 'aparecer', 'cena'),
-    F('t', 'Ela deu quinze cliques e disse: dei quinze voltas na chave!', 'conjunto', 'Um balão de pensamento sobre a Debinha com quinze círculos completos.', 'b:comemorar', 'caixinha', 'mostrar o engano', 'aparecer', 'balao'),
+    F('t', 'Ela deu quinze cliques.', 'conjunto', 'Debinha gira a chave, clique por clique.', 'b:sentado', 'caixinha', 'mostrar a ação', 'contar', 'chave'),
+    V('b', 'Oba, dei quinze voltas na chave!', 'conjunto', 'Debinha fala, comemorando; um balão de pensamento sobre ela com quinze círculos completos; nada mais se mexe.', '', 'caixinha', 'mostrar o engano', 'aparecer'),
     F('c', 'Foram quinze voltas mesmo?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa b:repouso', 'tudo', 'prever', alvo='balao', pausa=3),
     F('r', 'Não foram. Cada clique é só um quarto de volta, e são quatro cliques para uma volta inteira. Quinze são os cliques, não as voltas.', 'detalhe', 'A chave em detalhe: quatro cliques fecham um círculo completo.', '', 'chave', 'explicar o engano', 'contorno', 'chave'),
     F('n', 'Quatro, oito, doze: três voltas inteiras. E sobram três cliques, que são três quartos de volta.', 'detalhe', 'Três círculos completos acendem, um de cada vez; depois, três quartos de um quarto círculo.', '', 'voltas contadas', 'contar junto', 'contar', 'voltas'),
@@ -139,7 +145,8 @@ AULAS = {
      ['canteiro-quadriculado', 'muda', 'balao-de-pensamento', 'numeral-grande'],
      'o canteiro com as três linhas de oito cheias de mudas e o 24, enquanto quem assiste explica em voz alta', [
     F('w', 'Na horta da escola, o canteiro do Dedé é dividido em quadradinhos de um metro, e em cada quadradinho vai uma muda.', 'conjunto', 'Horta da escola; Dedé de chapéu de palha e luvas ao lado de um canteiro em grade de três linhas de 8. Helena à esquerda.', 'h:apresentar/curiosa d:repouso', 'canteiro', 'situar', 'aparecer', 'cena'),
-    F('t', 'O canteiro tem três linhas de oito quadradinhos. O Dedé somou três mais oito e disse: vou precisar de onze mudas.', 'conjunto', 'Um balão de pensamento sobre o Dedé com 3 + 8 = 11.', 'd:pensar', 'canteiro', 'mostrar o engano', 'aparecer', 'balao'),
+    F('t', 'O canteiro tem três linhas de oito quadradinhos, e o Dedé somou três mais oito.', 'conjunto', 'Um balão de pensamento sobre o Dedé com 3 + 8 = 11.', 'd:pensar', 'canteiro', 'mostrar o engano', 'aparecer', 'balao'),
+    V('d', 'Fácil, vou precisar de onze mudas!', 'conjunto', 'Dedé fala, com uma muda na mão; nada mais se mexe.', '', 'canteiro', 'mostrar o engano'),
     F('c', 'Onze mudas dão para encher o canteiro?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa d:repouso', 'tudo', 'prever', alvo='canteiro', pausa=3),
     F('r', 'Não dão. Três mais oito conta pedaços da borda do canteiro, e não os quadradinhos de dentro. A área pergunta quantos quadradinhos cabem por dentro.', 'detalhe', 'Um lado de 3 e um lado de 8 ganham contorno na borda; depois o contorno some e o dentro do canteiro ganha um preenchimento leve.', '', 'canteiro', 'explicar o engano', 'contorno', 'borda'),
     F('n', 'São três linhas de oito: oito, dezesseis, vinte e quatro. Ele vai precisar de vinte e quatro mudas.', 'detalhe', 'As linhas se enchem de mudas uma de cada vez, com 8, 16 e 24.', '', 'linhas cheias', 'contar junto', 'contar', 'linhas'),
@@ -183,7 +190,8 @@ AULAS = {
      ['cardapio-da-pizzaria', 'pizza-brotinho', 'borda', 'tabela-de-pares', 'balao-de-pensamento', 'numeral-grande'],
      'a tabela de quatro sabores por três bordas cheia, com o 12, enquanto quem assiste explica em voz alta', [
     F('w', 'Na pizzaria, a pizza brotinho tem um sabor e uma borda. São quatro sabores e três bordas.', 'conjunto', 'Pizzaria; Dedé à mesa com o cardápio: quatro sabores desenhados numa linha e três bordas noutra. Helena à esquerda.', 'h:apresentar/curiosa d:sentado', 'cardápio', 'situar', 'aparecer', 'cena'),
-    F('t', 'O Dedé somou: quatro mais três, sete. E disse: dá para pedir sete brotinhos diferentes.', 'conjunto', 'Um balão de pensamento sobre o Dedé com 4 + 3 = 7.', 'd:pensar', 'cardápio', 'mostrar o engano', 'aparecer', 'balao'),
+    F('t', 'O Dedé somou: quatro mais três, sete.', 'conjunto', 'Um balão de pensamento sobre o Dedé com 4 + 3 = 7.', 'd:pensar', 'cardápio', 'mostrar o engano', 'aparecer', 'balao'),
+    V('d', 'Oba, dá para pedir sete brotinhos diferentes!', 'conjunto', 'Dedé fala, com o cardápio na mão; nada mais se mexe.', '', 'cardápio', 'mostrar o engano'),
     F('c', 'São sete mesmo?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa d:repouso', 'tudo', 'prever', alvo='balao', pausa=3),
     F('r', 'Não são. Quatro mais três conta os itens do cardápio, e não as pizzas. Cada pizza é um par: um sabor com uma borda.', 'detalhe', 'Os sete itens do cardápio ganham contorno; depois um sabor se liga a uma borda e vira uma pizza.', '', 'cardápio', 'explicar o engano', 'contorno', 'itens'),
     F('n', 'Na tabela, cada sabor faz três pizzas, uma com cada borda: três, seis, nove, doze. São doze brotinhos diferentes.', 'detalhe', 'Uma tabela de 4 linhas e 3 colunas se enche linha a linha, com 3, 6, 9 e 12.', '', 'tabela', 'contar junto', 'contar', 'tabela'),
@@ -216,7 +224,8 @@ AULAS = {
      'a malha de pontos do jogo com o lápis no canto e a estrela três para a direita e dois para cima, sem nenhum número, e o cartão do plano ao lado', [
     F('w', 'No jogo de tabuleiro da Debinha, o peão só anda para a direita ou para cima. Para chegar ao castelo, ele precisa andar uma casa para a direita e três para cima.', 'conjunto', 'Sala; Debinha e Dedé sentados no tapete diante de um tabuleiro quadriculado, com o peão num canto e o castelo uma casa para a direita e três para cima. Helena à esquerda.', 'h:apresentar/curiosa b:sentado d:sentado', 'tabuleiro', 'situar', 'aparecer', 'cena'),
     F('c', 'Quantos caminhos diferentes levam o peão ao castelo?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa b:pensar d:pensar', 'tudo', 'prever', alvo='tabuleiro', pausa=3),
-    F('e', 'O Dedé desenhou os caminhos, um de cada cor, até não achar mais nenhum. Achou quatro, mas ficou na dúvida se tinha esquecido algum.', 'superior', 'Vista de cima do tabuleiro: quatro caminhos coloridos aparecem um a um.', '', 'tabuleiro', 'mostrar a estratégia 1', 'trajeto', 'caminhos'),
+    F('e', 'O Dedé desenhou os caminhos, um de cada cor, até não achar mais nenhum. Achou quatro.', 'superior', 'Vista de cima do tabuleiro: quatro caminhos coloridos aparecem um a um.', '', 'tabuleiro', 'mostrar a estratégia 1', 'trajeto', 'caminhos'),
+    V('d', 'Será que eu esqueci algum caminho?', 'conjunto', 'Volta ao tapete: Dedé fala, coçando a cabeça; os quatro caminhos coloridos parados no tabuleiro.', 'b:repouso', 'caminhos', 'mostrar o limite da estratégia 1'),
     F('e', 'A Debinha escreveu números nos pontos. Pela borda só existe um jeito de andar, sempre reto, por isso as bordas têm um.', 'superior', 'Números 1 aparecem em todos os pontos da borda de baixo e da borda da esquerda.', '', 'caminhos', 'mostrar a estratégia 2', 'aparecer', 'bordas'),
     F('n', 'Depois, em cada ponto, ela somou as entradas: um mais um, dois; dois mais um, três; três mais um, quatro.', 'superior', 'Os pontos da coluna da direita recebem 2, 3 e 4, um de cada vez, com as setas de entrada acendendo.', '', 'bordas', 'contar junto', 'contar', 'coluna'),
     F('p', 'Quatro caminhos, e a Debinha tem certeza de que nenhum ficou de fora, porque a soma conta todos.', 'comparacao', 'Lado a lado: os quatro caminhos coloridos do Dedé e o 4 da Debinha no castelo.', '', 'as duas estratégias', 'comparar estratégias', 'comparar', 'duas-estrategias'),

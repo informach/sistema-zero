@@ -13,15 +13,19 @@ from pathlib import Path
 
 sys.stdout.reconfigure(encoding='utf-8')
 sys.path.insert(0, str(Path(__file__).parent))
-from dados import CLIPES, FACA  # noqa: E402
+from dados import CLIPES, FACA, TOM  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[6]
 CURSO = REPO / 'docs/aulas-interativas/arquiteto/computacao'
 PROD = CURSO / 'producao-flat2d'
 ESCREVER = '--escrever' in sys.argv
+sys.path.insert(0, str(REPO / 'docs/propostas/aulas-animadas-2026-12-21'))
+from zappy_no_video import POSES as POSES_ZAPPY  # noqa: E402
+from zappy_no_video import conferir_criancas, conferir_zappy, falas_do_elenco, linha_da_voz, lotes  # noqa: E402
 
-NOME = {'helena': 'Helena', 'dede-arquiteto': 'Dedé', 'debinha-arquiteto': 'Debinha'}
-ELENCO_NOME = {'helena': 'Helena', 'dede-arquiteto': 'Dedé Arquiteto', 'debinha-arquiteto': 'Debinha Arquiteto'}
+PREFIXO = 'computacao-arquiteto'
+NOME = {'helena': 'Helena', 'dede-arquiteto': 'Dedé', 'debinha-arquiteto': 'Debinha', 'zappy': 'Zappy'}
+ELENCO_NOME = {'helena': 'Helena', 'dede-arquiteto': 'Dedé Arquiteto', 'debinha-arquiteto': 'Debinha Arquiteto', 'zappy': 'Zappy'}
 PLANO = {'conjunto': 'conjunto', 'medio-da-professora': 'médio da professora', 'proximo': 'próximo',
          'detalhe': 'detalhe', 'comparacao': 'comparação', 'superior': 'superior'}
 MECS = {'aparecer', 'contorno-progressivo', 'contar', 'mover', 'copiar', 'separar-e-juntar',
@@ -36,16 +40,44 @@ def limpa(fala):
 
 
 def cid(c):
-    return f"computacao-arquiteto-a{c['aula']:02d}-p{c['p']:02d}"
+    return f"{PREFIXO}-a{c['aula']:02d}-p{c['p']:02d}"
+
+
+def historia(c):
+    """A história do momento é a fala do vídeo sem tags; na página, a fala do Zappy, do Dedé e da Debinha vai
+    entre aspas. A apresentação do curso (aula 1) não faz parte da situação da atividade."""
+    texto = c['limpa']
+    for _, f in falas_do_elenco(eventos_do_clipe(c)):
+        texto = texto.replace(f, f'“{f}”')
+    return texto.split('Vamos começar? ', 1)[-1]
+
+
+def eventos_do_clipe(c):
+    eventos = []
+    for r in c['rows']:
+        if r[3]:
+            eventos.append({'ancora': r[0], 'alvo': r[2], 'mecanismo': r[3], 'detalhe': r[4].rstrip('.')})
+        for gesto in re.findall(r'`([a-z-]+)`', r[9] or ''):
+            eventos.append({'ancora': r[0], 'alvo': 'helena', 'pose': gesto, 'expressao': r[5][0][2]})
+        for ator, pose, expr in r[5]:
+            ev = {'ancora': r[0], 'alvo': ator, 'pose': pose, 'expressao': expr}
+            if pose == 'falando' and r[0] in TOM:
+                ev['tom'] = TOM[r[0]]
+            if r[8] and pose == 'escuta':
+                ev['pausaS'] = r[8]
+            eventos.append(ev)
+    return eventos
 
 
 problemas = []
+_falas = {r[0] for c in CLIPES for r in c['rows'] if any(p == 'falando' for _, p, _ in r[5])}
+problemas += [f'TOM sem fala correspondente: {k}' for k in TOM if k not in _falas]
 for c in CLIPES:
     f = limpa(c['fala'])
     c['id'] = cid(c)
     c['limpa'] = f
-    if len(f) > 800:
-        problemas.append(f"{c['id']}: fala com {len(f)} caracteres")
+    if len(historia(c)) > 800:
+        problemas.append(f"{c['id']}: história com {len(historia(c))} caracteres (a atividade aceita 800)")
     if '—' in c['fala'] or '–' in c['fala']:
         problemas.append(f"{c['id']}: travessão")
     if len(c['rever']) > 600:
@@ -81,20 +113,27 @@ for c in CLIPES:
         for ator, pose, expr in r[5]:
             if ator not in c['elenco']:
                 problemas.append(f"{c['id']}: {ator} fora do elenco")
-            if pose not in POSES or expr not in EXPRS:
-                problemas.append(f"{c['id']}: pose ou expressão fora do vocabulário: {pose} {expr}")
+            # Dedé e Debinha também falam com a própria voz (pose `falando`, como o Zappy).
+            permitidas = POSES_ZAPPY if ator == 'zappy' else POSES if ator == 'helena' else POSES | {'falando'}
+            if pose not in permitidas or expr not in EXPRS:
+                problemas.append(f"{c['id']}: pose ou expressão fora do vocabulário: {ator} {pose} {expr}")
         for gesto in re.findall(r'`([a-z-]+)`', r[9] or ''):
             if gesto not in POSES:
                 problemas.append(f"{c['id']}: gesto fora do vocabulário: {gesto}")
         if r[8] and not any(ev[0] == 'helena' and ev[1] == 'escuta' for ev in r[5]):
             problemas.append(f"{c['id']}: pausa sem a Helena em escuta em {a}")
+        if r[8] and any(ev[0] == 'zappy' for ev in r[5]):
+            problemas.append(f"{c['id']}: o Zappy atua na pausa em {a}: a pausa é da professora")
+    clipe = {'elenco': c['elenco'], 'eventos': eventos_do_clipe(c)}
+    problemas += [f"{c['id']}: {e}" for e in conferir_zappy(clipe, f) + conferir_criancas(clipe, f)]
     c['dur'] = round(len(f) / 13.5 + sum(r[8] or 0 for r in c['rows']))
-    print(c['id'], len(f), 'car', c['dur'], 's', pausas_fala, 'pausas')
-if [c['id'] for c in CLIPES] != [f'computacao-arquiteto-a{a:02d}-p{p:02d}' for a in range(1, 16) for p in (1, 2)]:
+    print(c['id'], len(f), 'car', c['dur'], 's', pausas_fala, 'pausas', 'Zappy' if 'zappy' in c['elenco'] else '')
+if [c['id'] for c in CLIPES] != [f'{PREFIXO}-a{a:02d}-p{p:02d}' for a in range(1, 16) for p in (1, 2)]:
     problemas.append('os clipes precisam ser os 30 do curso, na ordem')
 if problemas:
     print('\n'.join(problemas))
     sys.exit(1)
+print(f"total: {sum(c['dur'] for c in CLIPES)} s em {len(CLIPES)} clipes")
 if not ESCREVER:
     sys.exit(0)
 
@@ -105,10 +144,11 @@ for c in CLIPES:
 
 def frase_na_tela(r):
     img = r[4].rstrip('.')
-    if not img.startswith(('Helena', 'Dedé', 'Debinha', 'O Dedé', 'A Debinha')):
+    if not img.startswith(('Helena', 'Dedé', 'Debinha', 'O Dedé', 'A Debinha', 'O Zappy')):
         img = img[0].lower() + img[1:]
-    img = img.replace('O Dedé', 'o Dedé', 1) if img.startswith('O Dedé') else img
-    img = img.replace('A Debinha', 'a Debinha', 1) if img.startswith('A Debinha') else img
+    for nome in ('O Dedé', 'A Debinha', 'O Zappy'):
+        if img.startswith(nome):
+            img = nome[0].lower() + nome[1:] + img[len(nome):]
     if r[8]:
         img += ', e a cena espera'
     return f'No "{r[0].rstrip(",:;")}", {img}.'
@@ -119,7 +159,16 @@ def atuacao(r):
     if r[8] and nota:
         outros = [f'{NOME[a]} `{p}`' for a, p, _ in r[5] if a != 'helena']
         return '; '.join([f'Helena {nota} e fica em `escuta`, boca em repouso', *outros])
-    txt = '; '.join(f'{NOME[a]} `{p}`' for a, p, _ in r[5])
+    partes = [f'{NOME[a]} `{p}`' for a, p, _ in r[5]]
+    if nota and nota.startswith('`'):
+        # Gesto da Helena (joinha): vai junto da Helena, que pode não ser a última da lista.
+        h = next((k for k, (a, _, _) in enumerate(r[5]) if a == 'helena'), None)
+        if h is None:
+            partes.insert(0, f'Helena {nota}')
+        else:
+            partes[h] += f' e {nota}'
+        nota = None
+    txt = '; '.join(partes)
     if nota:
         txt += f', {nota}'
     if r[8]:
@@ -136,22 +185,20 @@ def momentos_de(m):
 
 
 # ---------------------------------------------------------------- manifestos
-# Só os textos do vídeo: a história (fala sem tags) e o título de cada momento, a retomada (rever),
-# o título de cada seção de vídeo e o título no plannedVideo. A atividade fica como está.
+# Só os textos do vídeo: a história e o título de cada momento, a retomada (rever), o título de cada
+# seção de vídeo e o título no plannedVideo. A atividade é editada direto nos manifestos.
 for n, clipes in por_aula.items():
     arq = CURSO / 'nativo' / f'aula-{n}.manifesto.json'
     m = ler_manifesto(n)
     for j, (mo, c) in enumerate(zip(momentos_de(m), clipes)):
         cfg = mo['interaction']['config']
-        velho = cfg['titulo']
-        cfg['historia'] = c['limpa']
+        cfg['historia'] = historia(c)
         cfg['titulo'] = c['titulo']
         mo['rever'] = c['rever']
         m['sections'][j]['title'] = c['titulo']
         pv = m['blocks'][j]['plannedVideo']
         pv = re.sub(r'^Título: [^\n]*\n', f"Título: {c['titulo']}\n", pv, count=1)
         m['blocks'][j]['plannedVideo'] = pv
-        assert velho  # o título antigo existia
     arq.write_text(json.dumps(m, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
 
 # ---------------------------------------------------------------- roteiros
@@ -165,7 +212,7 @@ for n, clipes in por_aula.items():
     novas = [partes[0]]
     k = 0
     for parte in partes[1:]:
-        m = re.match(r'([^\n]*)\n\n(computacao-arquiteto-a\d{2}-p\d{2})\n\n(.+?)\n\n\*\*Na tela\.\*\* (.+?)\n\n\*\*Faça você\.\*\*.*$', parte, flags=re.S)
+        m = re.match(rf'([^\n]*)\n\n({PREFIXO}-a\d{{2}}-p\d{{2}})\n\n(.+?)\n\n\*\*Na tela\.\*\* (.+?)\n\n\*\*Faça você\.\*\*.*$', parte, flags=re.S)
         if not m:
             novas.append('## ' + parte)
             continue
@@ -194,7 +241,7 @@ for n in por_aula:
     '\n\n'.join(zappy) + '\n', encoding='utf-8', newline='\n')
 
 # ---------------------------------------------------------------- storyboards e cenas.json
-cenas = {'curso': 'computacao-arquiteto', 'versao': 1, 'clipes': []}
+cenas = {'curso': PREFIXO, 'versao': 1, 'clipes': []}
 for n, clipes in por_aula.items():
     mf = ler_manifesto(n)
     linhas_r = (CURSO / 'roteiros' / f'aula-{n}.md').read_text(encoding='utf-8').split('\n')
@@ -209,7 +256,7 @@ for n, clipes in por_aula.items():
                 f"Duração estimada: {c['dur']} s (pela fala) · Elenco: {elenco} · Cenário: `{c['cenario']}`", '',
                 '| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |',
                 '| --- | --- | --- | --- | --- | --- | --- |']
-        planos, eventos = [], []
+        planos = []
         for i, r in enumerate(c['rows'], 1):
             img = r[4] + (f' **Pausa de {r[8]} s.**' if r[8] else '')
             out.append(f'| {i} | “{r[0]}” | {PLANO[r[1]]} | {img} | {atuacao(r)} | {r[6]} | {r[7]} |')
@@ -217,15 +264,8 @@ for n, clipes in por_aula.items():
             if r[1] in ('proximo', 'detalhe') and r[2] != 'helena':
                 pl['alvo'] = r[2]
             planos.append(pl)
-            if r[3]:
-                eventos.append({'ancora': r[0], 'alvo': r[2], 'mecanismo': r[3], 'detalhe': r[4].rstrip('.')})
-            for gesto in re.findall(r'`([a-z-]+)`', r[9] or ''):
-                eventos.append({'ancora': r[0], 'alvo': 'helena', 'pose': gesto, 'expressao': r[5][0][2]})
-            for ator, pose, expr in r[5]:
-                ev = {'ancora': r[0], 'alvo': ator, 'pose': pose, 'expressao': expr}
-                if r[8] and pose == 'escuta':
-                    ev['pausaS'] = r[8]
-                eventos.append(ev)
+        eventos = eventos_do_clipe(c)
+        out += linha_da_voz(eventos)
         out += ['', f"**Termina em:** {c['termina']}.", '']
         objs = ', '.join(f'`{o}`' for o in c['objetos'])
         atores = ', '.join(f'`{e}`' for e in c['elenco'])
@@ -237,4 +277,7 @@ for n, clipes in por_aula.items():
         })
     (PROD / f'aula-{n}.storyboard.md').write_text('\n'.join(out).rstrip('\n') + '\n', encoding='utf-8', newline='\n')
 (PROD / 'cenas.json').write_text(json.dumps(cenas, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
+# Uma fala por bloco, um arquivo por personagem que fala nos vídeos (zappy_no_video.lotes).
+for arquivo, texto in lotes(cenas['clipes']).items():
+    (CURSO / 'vozes' / arquivo).write_text(texto, encoding='utf-8', newline='\n')
 print('escrito')

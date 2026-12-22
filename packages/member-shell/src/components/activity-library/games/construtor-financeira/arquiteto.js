@@ -5,6 +5,7 @@ import {
 } from '@sistemazero/core/activity-games/arquiteto-financas'
 import IC from '../vila/icons.json'
 import { M, mil, model, num, pct, readData } from './arquiteto-calculos'
+import { usarEscalaDoJogo } from './escala-do-dinheiro'
 import { mountRealizador, realizadorStyles } from './realizador'
 import { mountVisionario, visionStyles } from './visionario'
 
@@ -196,34 +197,42 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
     delay,
     queue = Promise.resolve()
   let marks = []
+  // O valor em reais sem o símbolo, na escala do jogo (as contas que dividem reais por reais).
+  const reaisSemSimbolo = (x) => M(x).replace(/^-?R\$ /, (s) => (s.startsWith('-') ? '-' : ''))
   function equation() {
     const [x, y] = m.values(S)
     const gap = (a, b) => M(a) + ' − ' + M(b) + ' = ' + M(a - b)
     switch (n) {
       case 1:
         return [
-          x + ' × R$ 15 + ' + y + ' × R$ 30 = ' + M(15 * x + 30 * y),
-          'Limite de compra · ' + (r ? 'R$ 120 − R$ 20 = R$ 100' : 'R$ 90'),
+          x + ' × ' + M(15) + ' + ' + y + ' × ' + M(30) + ' = ' + M(15 * x + 30 * y),
+          'Limite de compra · ' + (r ? M(120) + ' − ' + M(20) + ' = ' + M(100) : M(90)),
         ]
       case 4:
       case 43: {
         const cap = n === 43 ? (r ? 390 : 450) : r ? 150 : 180
         return [
           n === 43
-            ? 'R$ 1.200 − R$ 750' + (r ? ' − R$ 60' : '') + ' = ' + M(cap)
-            : 'R$ 40 + R$ 240 − R$ 100' + (r ? ' − R$ 30' : '') + ' = ' + M(cap),
+            ? M(1200) + ' − ' + M(750) + (r ? ' − ' + M(60) : '') + ' = ' + M(cap)
+            : M(40) + ' + ' + M(240) + ' − ' + M(100) + (r ? ' − ' + M(30) : '') + ' = ' + M(cap),
           M(cap) + ' − ' + M(x) + ' − ' + M(y) + ' = ' + M(cap - x - y),
         ]
       }
       case 5:
         return [
-          'Caixa A · R$ 18 ÷ 6 = R$ 3 por caneta',
-          'Caixa B · R$ 25 ÷ 10 = R$ 2,50 por caneta',
+          'Caixa A · ' + M(18) + ' ÷ 6 = ' + M(3) + ' por caneta',
+          'Caixa B · ' + M(25) + ' ÷ 10 = ' + M(2.5) + ' por caneta',
         ]
       case 6:
         return [M(r ? 120 : 60) + ' + ' + y + ' × ' + M(x) + ' = ' + M((r ? 120 : 60) + x * y)]
       case 7:
-        return [num(x) + ' ÷ ' + (r ? 240 : 160) + ' × 100 ≈ ' + pct((100 * x) / (r ? 240 : 160))]
+        return [
+          reaisSemSimbolo(x) +
+            ' ÷ ' +
+            reaisSemSimbolo(r ? 240 : 160) +
+            ' × 100 ≈ ' +
+            pct((100 * x) / (r ? 240 : 160)),
+        ]
       case 8:
         return [
           'Desconto · ' + gap(200, 2 * x),
@@ -245,7 +254,7 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
           x
             ? 'Juro do mês · base × 10% ≈ ' + M(20 * 1.1 ** (x - 1))
             : 'O primeiro período ainda não começou.',
-          'Saldo · R$ 200 × 1,10 elevado a ' + x + ' ≈ ' + M(200 * 1.1 ** x),
+          'Saldo · ' + M(200) + ' × 1,10 elevado a ' + x + ' ≈ ' + M(200 * 1.1 ** x),
         ]
       case 11:
         return [
@@ -258,7 +267,12 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
           p = r ? 110 : 105
         return [
           'Variação real · (saldo líquido ÷ custo da cesta − 1) × 100',
-          '(' + v + ' ÷ ' + p + ' − 1) × 100 ≈ ' + pct((v / p - 1) * 100),
+          '(' +
+            reaisSemSimbolo(v) +
+            ' ÷ ' +
+            reaisSemSimbolo(p) +
+            ' − 1) × 100 ≈ ' +
+            pct((v / p - 1) * 100),
         ]
       }
       case 14:
@@ -266,19 +280,28 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
       case 18:
         return [
           num(x / 100) + ' × ' + pct(r ? 8 : 10) + ' = ' + pct((x * (r ? 8 : 10)) / 100),
-          'Juros · R$ 1.000 × ' +
+          'Juros · ' +
+            M(1000) +
+            ' × ' +
             pct((x * (r ? 8 : 10)) / 100) +
             ' = ' +
             M((x * (r ? 8 : 10)) / 10),
         ]
       case 23:
         return [
-          'R$ 44 + ' + M(x) + ' − R$ 50' + (r ? ' − R$ 2' : '') + ' = ' + M(x - 6 - (r ? 2 : 0)),
+          M(44) +
+            ' + ' +
+            M(x) +
+            ' − ' +
+            M(50) +
+            (r ? ' − ' + M(2) : '') +
+            ' = ' +
+            M(x - 6 - (r ? 2 : 0)),
         ]
       case 26:
         return [
-          'No mês 1 · R$ 200 × 1,05 = R$ 210',
-          ...(r ? ['No mês 2 · R$ 210 × 1,05 = R$ 220,50'] : []),
+          'No mês 1 · ' + M(200) + ' × 1,05 = ' + M(210),
+          ...(r ? ['No mês 2 · ' + M(210) + ' × 1,05 = ' + M(220.5)] : []),
           'Diferença · ' + gap(x, r ? 220.5 : 210),
         ]
       case 40:
@@ -286,7 +309,7 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
           'Distribuição · ' + (r ? 5 : 3) + ' × ' + M(x) + ' = ' + M((r ? 5 : 3) * x),
           'Resultado · ' +
             M((r ? 5 : 3) * x) +
-            (r ? ' − R$ 10 − R$ 6' : ' − R$ 12') +
+            (r ? ' − ' + M(10) + ' − ' + M(6) : ' − ' + M(12)) +
             ' = ' +
             M((r ? 5 : 3) * x - (r ? 16 : 12)),
         ]
@@ -312,7 +335,7 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
           ? [
               'A · 750 g × 90% = 675 g úteis',
               'B · 1.000 g × 80% = 800 g úteis',
-              'Frete único de cada pedido · A R$ 4 e B R$ 8',
+              'Frete único de cada pedido · A ' + M(4) + ' e B ' + M(8),
             ]
           : ['Pacote A · 750 g ÷ 1.000 = 0,75 kg', 'Preço por kg · preço do pacote ÷ massa em kg']
       default:
@@ -803,6 +826,7 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
     tab = n > 24 ? 1 : 0
     r = i ?? resume(n)
     m = model(games[n - 1].rounds[r], n, r)
+    usarEscalaDoJogo(host.tier, m.kind, n)
     exploring = false
     marks = []
     gapMode = n === 44 && r === 1
@@ -1156,10 +1180,14 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
     }
     if (n === 26)
       graph =
-        '<div class="datestrip"><b>Hoje<br>R$ 200</b>' +
+        '<div class="datestrip"><b>Hoje<br>' +
+        M(200) +
+        '</b>' +
         ico('ArrowRight') +
-        '<b>Mês 1<br>R$ 210</b>' +
-        (r ? ico('ArrowRight') + '<b>Mês 2<br>R$ 220,50</b>' : '') +
+        '<b>Mês 1<br>' +
+        M(210) +
+        '</b>' +
+        (r ? ico('ArrowRight') + '<b>Mês 2<br>' + M(220.5) + '</b>' : '') +
         '</div>' +
         bars
     const body =

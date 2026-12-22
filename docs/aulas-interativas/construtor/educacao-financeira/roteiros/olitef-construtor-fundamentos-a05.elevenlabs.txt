@@ -1,4 +1,4 @@
-[curious] Sabe quando alguém empresta uma coisa e, na hora de devolver, combina dar um pouquinho a mais pelo tempo que ficou com ela? Com dinheiro é assim também. Na simulação da feira, Dedé pegou oitenta reais emprestados no banco de brincadeira. Esse valor do começo tem um nome: capital.
+[curious] Sabe quando alguém empresta uma coisa e, na hora de devolver, combina dar um pouquinho a mais pelo tempo que ficou com ela? Com dinheiro é assim também. Na simulação da feira, Dedé pegou oitenta reais emprestados no banco de brincadeira. Oitenta reais, agora estou rico! Esse valor do começo tem um nome: capital.
 
 [engaging, energetic, conversational voice] O combinado é de dez por cento por período. A décima parte de oitenta é oito, então cada período acrescenta oito reais, e esse acréscimo se chama juros. Depois do primeiro período, o total vai a oitenta e oito. No segundo, a conta volta aos oitenta do começo: mais oito, e o total chega a noventa e seis. Quando os juros são sempre calculados sobre o valor do começo, a gente chama de juros simples.
 
@@ -8,6 +8,6 @@
 
 [curious] Sabe a bola de neve que desce o morro e vai ficando maior? Ela cresce porque a neve nova gruda em tudo o que ela já juntou. Com os juros pode acontecer uma coisa parecida.
 
-[engaging, energetic, conversational voice] Imagine dois planos de brincadeira, os dois começando com cem reais, a dez por cento por período. No primeiro período, os dois ganham dez de juros e chegam a cento e dez. Daí para a frente, as regras se separam. No plano de juros simples, a conta sempre volta aos cem do começo. No plano de juros compostos, a conta usa tudo o que já se juntou, inclusive os juros de antes, como a bola de neve.
+[engaging, energetic, conversational voice] Imagine dois planos de brincadeira, os dois começando com cem reais, a dez por cento por período. No primeiro período, os dois ganham dez de juros e chegam a cento e dez. Daí para a frente, as regras se separam. No plano de juros simples, a conta sempre volta aos cem do começo. No plano de juros compostos, a conta usa tudo o que já se juntou, inclusive os juros de antes. Juros em cima de juros? Isso mesmo, Zappy, como a bola de neve.
 
 [upbeat, encouraging voice] Esses planos são de brincadeira, e nenhum deles é promessa de ganho. Agora pense: no segundo período, sobre quanto cada plano calcula os juros, e qual dos dois termina maior?

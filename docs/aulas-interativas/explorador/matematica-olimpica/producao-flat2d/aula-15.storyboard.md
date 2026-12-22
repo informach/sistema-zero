@@ -6,21 +6,24 @@ Fala completa e Na tela: [roteiro da aula](../aulas/15-operacoes.roteiro.md). As
 
 ## Clipe video-15-ideia · A sobra também precisa de lugar
 
-Duração estimada: 41 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `sala-tapete` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 44 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `sala-tapete` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “O Dedé quer guardar dez carrinhos em garagens de brinquedo, e em cada garagem cabem quatro.” | conjunto | Dedé no tapete com dez carrinhos e garagens de quatro vagas. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `sentado` | carrinhos | situar |
 | 2 | “Quantas garagens ele precisa para guardar todos?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar` | tudo | prever |
 | 3 | “Uma garagem cheia guarda quatro.” | detalhe | Duas garagens se enchem, quatro carrinhos de cada vez; o 4 e o 8 aparecem. | só a voz da Helena | carrinhos de fora | contar junto |
-| 4 | “Sobraram dois carrinhos.” | detalhe | Os dois carrinhos que sobraram pulsam fora das garagens. | só a voz da Helena | garagens cheias | mostrar a sobra |
-| 5 | “Então são três garagens: duas cheias e uma com dois carrinhos.” | detalhe | Os dois carrinhos entram numa terceira garagem. | só a voz da Helena | tudo | mostrar o resultado |
-| 6 | “É como um passeio de carro: se sobra uma pessoa, precisa de mais um carro, mesmo que ele vá meio vazio.” | proximo (corte) | Desenho de 2 a 3 s: dois carros cheios e um terceiro com uma pessoa só. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
-| 7 | “Mostre nos dedos quantas garagens o Dedé usou.” | conjunto (corte) | Volta ao tapete; as três garagens paradas. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `contar-dedos` | tudo | passar a vez |
+| 4 | “Então duas garagens bastam, né?” | detalhe | O Zappy aparece no canto do tapete, longe das garagens e dos carrinhos de fora, e fala. | Zappy `falando` | garagens | tentar o engano comum |
+| 5 | “Olha só, Zappy: sobraram dois carrinhos.” | detalhe | Os dois carrinhos que sobraram pulsam fora das garagens. | Zappy `pensando` | garagens cheias | mostrar a sobra |
+| 6 | “Então são três garagens: duas cheias e uma com dois carrinhos.” | detalhe | Os dois carrinhos entram numa terceira garagem. | só a voz da Helena | tudo | mostrar o resultado |
+| 7 | “É como um passeio de carro: se sobra uma pessoa, precisa de mais um carro, mesmo que ele vá meio vazio.” | proximo (corte) | Desenho de 2 a 3 s: dois carros cheios e um terceiro com uma pessoa só. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
+| 8 | “Mostre nos dedos quantas garagens o Dedé usou.” | conjunto (corte) | Volta ao tapete; as três garagens paradas. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `contar-dedos` | tudo | passar a vez |
+
+**Voz do Zappy:** “Então duas garagens bastam, né?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** as três garagens, duas cheias e uma com dois carrinhos, enquanto quem assiste mostra nos dedos.
 
-**Acervo usado:** `helena`, `dede-crianca`, cenário `sala-tapete`, objetos `carrinho-de-brinquedo`, `garagem-de-quatro-vagas`, `numeral-grande`, `analogia-carros-do-passeio`. O que falta desenhar está no [README](README.md).
+**Acervo usado:** `helena`, `dede-crianca`, `zappy`, cenário `sala-tapete`, objetos `carrinho-de-brinquedo`, `garagem-de-quatro-vagas`, `numeral-grande`, `analogia-carros-do-passeio`. O que falta desenhar está no [README](README.md).
 
 ## Clipe video-15-aplicar · A pergunta decide a sobra
 

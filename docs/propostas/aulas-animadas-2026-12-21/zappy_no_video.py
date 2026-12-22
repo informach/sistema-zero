@@ -12,10 +12,23 @@ import re
 
 POSES = {'saudacao', 'pensando', 'celebrando', 'dormindo', 'alivio', 'falando'}
 MAX_PALAVRAS = 14
-LOTES = {'zappy': 'zappy-videos.elevenlabs.txt', 'debinha-crianca': 'debinha-videos.elevenlabs.txt', 'dede-crianca': 'dede-videos.elevenlabs.txt'}
-DE_QUEM = {'zappy': 'do Zappy', 'debinha-crianca': 'da Debinha', 'dede-crianca': 'do Dedé'}
+VERSOES = ('crianca', 'inventor', 'arquiteto', 'visionario')
+# Cada curso é de uma faixa, então cada personagem tem um lote só por curso, qualquer que seja a versão do acervo.
+# No Realizador, o Dedé e a Debinha adultos são o André e a Débora (acervo `andre`, `debora`).
+LOTES = {'zappy': 'zappy-videos.elevenlabs.txt',
+         **{f'debinha-{v}': 'debinha-videos.elevenlabs.txt' for v in VERSOES},
+         **{f'dede-{v}': 'dede-videos.elevenlabs.txt' for v in VERSOES},
+         'andre': 'andre-videos.elevenlabs.txt', 'debora': 'debora-videos.elevenlabs.txt'}
+DE_QUEM = {'zappy': 'do Zappy', **{f'debinha-{v}': 'da Debinha' for v in VERSOES}, **{f'dede-{v}': 'do Dedé' for v in VERSOES},
+           'andre': 'do André', 'debora': 'da Débora'}
 MAX_PALAVRAS_CRIANCA = 10
-CRIANCA_CITADA = re.compile(r'\b(?:Debinha|Dedé|[Ee]la|[Ee]le) (?:\w+ )?(?:perguntou|disse|falou|respondeu)\b')
+MAX_PALAVRAS_ADOLESCENTE = 14
+
+
+def maximo_do_personagem(quem):
+    """Até 10 palavras na versão criança; até 14 do Inventor em diante e no André e na Débora (STORYBOARD-EDISVG.md, Elenco)."""
+    return MAX_PALAVRAS_CRIANCA if quem.endswith('-crianca') else MAX_PALAVRAS_ADOLESCENTE
+CRIANCA_CITADA = re.compile(r'\b(?:Debinha|Dedé|André|Débora|[Ee]la|[Ee]le) (?:\w+ )?(?:perguntou|disse|falou|respondeu)\b')
 CITADO = re.compile(r'\bZappy (?:\w+ )?(?:perguntou|disse|falou|achou|estranhou|pensou|respondeu|ficou pensando|ficou curioso)\b')
 
 
@@ -31,16 +44,25 @@ def falas_do_elenco(eventos):
 
 def linha_da_voz(eventos):
     ditas = falas_do_elenco(eventos)
-    return ['', *[f'**Voz {DE_QUEM[quem]}:** “{f}” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz {"dela" if quem.startswith("debinha") else "dele"} entra no lugar.'
+    return ['', *[f'**Voz {DE_QUEM[quem]}:** “{f}” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz {"dela" if quem.startswith(("debinha", "debora")) else "dele"} entra no lugar.'
                   for quem, f in ditas]] if ditas else []
 
 
-def tom(f):
-    return '[curious] ' if '?' in f else '[thoughtful] ' if f.startswith('Ih,') else '[pleased, lively voice] '
+TONS = {'[curious]', '[thoughtful]', '[excited]', '[pleased, lively voice]', '[confident, clear, unhurried voice]',
+        '[interested, animated voice]', '[warmly]'}
+
+
+def tom(f, evento=None):
+    """O tom da fala no lote de voz. O evento pode pedir um tom da lista da casa (`"tom"` no cenas.json), para
+    objeção, desânimo ou plano, que a regra simples leria como alegria."""
+    if evento and evento.get('tom'):
+        return evento['tom'] + ' '
+    return '[curious] ' if '?' in f else '[thoughtful] ' if f.startswith(('Ih,', 'Ah, não')) else '[pleased, lively voice] '
 
 
 def lote_de_voz(clipes, quem='zappy'):
-    return '\n\n[long pause]\n\n'.join(tom(f) + f for c in clipes for q, f in falas_do_elenco(c['eventos']) if q == quem) + '\n'
+    return '\n\n[long pause]\n\n'.join(tom(e['ancora'], e) + e['ancora'] for c in clipes for e in c['eventos']
+                                       if e.get('pose') == 'falando' and e.get('alvo') == quem) + '\n'
 
 
 def lotes(clipes):
@@ -70,12 +92,15 @@ def conferir_criancas(clipe, fala):
     if ditas and 'Vamos começar?' in fala:
         erros.append('a abertura do curso é da Helena e do Zappy')
     pausas = {e['ancora'] for e in clipe['eventos'] if e.get('pausaS')}
+    for e in clipe['eventos']:
+        if e.get('alvo') in LOTES and e.get('alvo') != 'zappy' and e.get('tom') and e['tom'] not in TONS:
+            erros.append(f"tom fora da lista da casa ({e['tom']})")
     for quem, f in ditas:
         if quem not in clipe['elenco']:
             erros.append(f'{quem} fala e não está no elenco')
         if f in pausas:
             erros.append(f'a pausa de participação é da professora ("{f}")')
-        erros += conferir_frase(f, texto, quem, MAX_PALAVRAS_CRIANCA)
+        erros += conferir_frase(f, texto, quem, maximo_do_personagem(quem))
     return erros
 
 
@@ -99,6 +124,8 @@ def conferir_zappy(clipe, fala):
     for f in ditas:
         erros += conferir_frase(f, texto, 'zappy', MAX_PALAVRAS)
     for e in eventos:
+        if e.get('tom') and e['tom'] not in TONS:
+            erros.append(f"tom do Zappy fora da lista da casa ({e['tom']})")
         if 'pose' in e and e['pose'] not in POSES:
             erros.append(f"pose do Zappy fora da arte oficial ({e['pose']})")
         if e.get('pausaS'):

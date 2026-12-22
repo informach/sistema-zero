@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { AULAS_REALIZADOR } from '../src/activity-games/aulas-realizador'
-import { AULAS_VISIONARIO } from '../src/activity-games/aulas-visionario'
+import { AULAS_VISIONARIO_BASE } from '../src/activity-games/aulas-visionario'
 import { faiscaGameDecides, faiscaGameHasCheckButton } from '../src/activity-games/decides'
 import { evaluateFaiscaGame } from '../src/activity-games/evaluate'
 import type { AulaFaiscaMomento } from '../src/activity-games/explorador/aulas-tipos'
@@ -94,7 +94,7 @@ const AULAS: Readonly<Record<number, Readonly<{ base: number; mechanic: string; 
     52: { base: 38, mechanic: 'aula_con_retangulos', tema: M },
   }
 const baseDe = (aula: number, m: 1 | 2) => {
-  const base = AULAS_VISIONARIO[AULAS[aula]?.base ?? 0]?.[m - 1]
+  const base = AULAS_VISIONARIO_BASE[AULAS[aula]?.base ?? 0]?.[m - 1]
   if (!base) throw new Error(`Sem base: ${aula}-${m}`)
   return base
 }

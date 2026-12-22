@@ -5,8 +5,8 @@
     {
       "clipe": "olitef-arquiteto-fundamentos-a01-p01",
       "aula": 1,
-      "duracaoEstimadaS": 101,
-      "elenco": ["helena", "debinha-arquiteto"],
+      "duracaoEstimadaS": 137,
+      "elenco": ["helena", "debinha-arquiteto", "zappy"],
       "cenario": "sala-clube-foto",
       "objetos": [
         "fotos-mostra",
@@ -18,9 +18,25 @@
         "cartao-painel",
         "cartao-varal",
         "figurante-grafico",
-        "figurantes-clube"
+        "figurantes-clube",
+        "abertura-curso",
+        "desenho-prever",
+        "desenho-testar",
+        "desenho-justificar"
       ],
       "planos": [
+        {
+          "ancora": "Oi, eu sou a Helena",
+          "plano": "médio"
+        },
+        {
+          "ancora": "Você vai prever antes de calcular",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "Primeiro você assiste, e depois é você quem testa no Faça você",
+          "plano": "médio"
+        },
         {
           "ancora": "O clube de fotografia da escola vai montar uma mostra no pátio",
           "plano": "conjunto"
@@ -35,6 +51,66 @@
         }
       ],
       "eventos": [
+        {
+          "ancora": "Oi, eu sou a Helena",
+          "alvo": "abertura-curso",
+          "mecanismo": "aparecer",
+          "detalhe": "Abertura do curso: Helena na bancada de projeto, sobre fundo azul; atrás dela, quatro ícones aparecem um por vez, presos às palavras da fala: um crachá de trabalho, um capelo de formatura, um carrinho de compras e um celular trincado."
+        },
+        {
+          "ancora": "Oi, eu sou a Helena",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Eu faço a conta rápida, e você me pega no erro!",
+          "alvo": "zappy",
+          "mecanismo": "mover",
+          "detalhe": "O Zappy entra voando e pousa na bancada, longe dos ícones, e fala."
+        },
+        {
+          "ancora": "Eu faço a conta rápida, e você me pega no erro!",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Eu faço a conta rápida, e você me pega no erro!",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Você vai prever antes de calcular",
+          "alvo": "desenho-prever",
+          "mecanismo": "aparecer",
+          "detalhe": "Três desenhos entram um por vez, cada um quando é falado: um balão com ponto de interrogação (prever), uma alavanca que muda uma condição (testar) e uma seta que volta com um visto (justificar), sem nenhum caso da atividade."
+        },
+        {
+          "ancora": "Você vai prever antes de calcular",
+          "alvo": "helena",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "Primeiro você assiste, e depois é você quem testa no Faça você",
+          "alvo": "desenho-testar",
+          "mecanismo": "separar e juntar",
+          "detalhe": "Os três desenhos se juntam num quadro do Faça você, sem nenhum caso da atividade."
+        },
+        {
+          "ancora": "Primeiro você assiste, e depois é você quem testa no Faça você",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "Vamos começar?",
+          "alvo": "abertura-curso",
+          "mecanismo": "mover",
+          "detalhe": "A abertura sai da tela por fusão; o Zappy voa para fora."
+        },
+        {
+          "ancora": "Vamos começar?",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
         {
           "ancora": "O clube de fotografia da escola vai montar uma mostra no pátio",
           "alvo": "cena",
@@ -127,7 +203,7 @@
     {
       "clipe": "olitef-arquiteto-fundamentos-a01-p02",
       "aula": 1,
-      "duracaoEstimadaS": 117,
+      "duracaoEstimadaS": 120,
       "elenco": ["helena", "dede-arquiteto"],
       "cenario": "quarto-dede",
       "objetos": [
@@ -149,7 +225,7 @@
           "plano": "conjunto"
         },
         {
-          "ancora": "se sentiu rico por uns cinco segundos",
+          "ancora": "Oitenta reais, sou praticamente um empresário!",
           "plano": "médio"
         },
         {
@@ -177,6 +253,18 @@
           "ancora": "Dedé arrumou o primeiro trabalho",
           "alvo": "helena",
           "pose": "apresentar"
+        },
+        {
+          "ancora": "Oitenta reais, sou praticamente um empresário!",
+          "alvo": "dede-arquiteto",
+          "mecanismo": "troca de estado",
+          "detalhe": "Dedé fala, de peito estufado, com o celular na mão."
+        },
+        {
+          "ancora": "Oitenta reais, sou praticamente um empresário!",
+          "alvo": "dede-arquiteto",
+          "pose": "falando",
+          "tom": "[excited]"
         },
         {
           "ancora": "se sentiu rico por uns cinco segundos",
@@ -264,7 +352,7 @@
     {
       "clipe": "olitef-arquiteto-fundamentos-a02-p01",
       "aula": 2,
-      "duracaoEstimadaS": 107,
+      "duracaoEstimadaS": 110,
       "elenco": ["helena", "debinha-arquiteto"],
       "cenario": "quarto-debinha",
       "objetos": [
@@ -289,6 +377,10 @@
           "plano": "conjunto"
         },
         {
+          "ancora": "Essa cor é perfeita, eu compro hoje mesmo!",
+          "plano": "médio"
+        },
+        {
           "ancora": "Ali tinha três coisas misturadas",
           "plano": "comparação"
         }
@@ -310,6 +402,18 @@
           "alvo": "tenis-rasgado",
           "mecanismo": "aparecer",
           "detalhe": "Debinha segura o tênis rasgado na sola; no celular, o modelo novo numa cor viva com o selo só hoje."
+        },
+        {
+          "ancora": "Essa cor é perfeita, eu compro hoje mesmo!",
+          "alvo": "debinha-arquiteto",
+          "mecanismo": "troca de estado",
+          "detalhe": "Debinha fala, com o tênis rasgado numa mão e o celular do anúncio na outra."
+        },
+        {
+          "ancora": "Essa cor é perfeita, eu compro hoje mesmo!",
+          "alvo": "debinha-arquiteto",
+          "pose": "falando",
+          "tom": "[excited]"
         },
         {
           "ancora": "Ali tinha três coisas misturadas",
@@ -379,8 +483,8 @@
     {
       "clipe": "olitef-arquiteto-fundamentos-a02-p02",
       "aula": 2,
-      "duracaoEstimadaS": 104,
-      "elenco": ["helena", "dede-arquiteto"],
+      "duracaoEstimadaS": 109,
+      "elenco": ["helena", "dede-arquiteto", "zappy"],
       "cenario": "escrivaninha-dede",
       "objetos": [
         "folha-colunas",
@@ -402,7 +506,7 @@
           "plano": "comparação"
         },
         {
-          "ancora": "E os quarenta prometidos?",
+          "ancora": "e os quarenta prometidos?",
           "plano": "detalhe",
           "alvo": "bilhete"
         },
@@ -461,13 +565,30 @@
           "pose": "apresentar"
         },
         {
-          "ancora": "E os quarenta prometidos?",
+          "ancora": "Os quarenta da padaria já são praticamente do Dedé!",
+          "alvo": "bilhete-promessa",
+          "mecanismo": "mover",
+          "detalhe": "O Zappy pousa na beirada do painel e puxa o bilhete de 40 de junho para perto do saldo final."
+        },
+        {
+          "ancora": "Os quarenta da padaria já são praticamente do Dedé!",
+          "alvo": "zappy",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Os quarenta da padaria já são praticamente do Dedé!",
+          "alvo": "helena",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "e os quarenta prometidos?",
           "alvo": "bilhete-promessa",
           "mecanismo": "lugar vazio pulsando",
           "detalhe": "O bilhete de 40 de junho parado fora da folha. Pausa de 3 s."
         },
         {
-          "ancora": "E os quarenta prometidos?",
+          "ancora": "e os quarenta prometidos?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
@@ -507,8 +628,8 @@
     {
       "clipe": "olitef-arquiteto-fundamentos-a03-p01",
       "aula": 3,
-      "duracaoEstimadaS": 91,
-      "elenco": ["helena", "dede-arquiteto"],
+      "duracaoEstimadaS": 94,
+      "elenco": ["helena", "dede-arquiteto", "zappy"],
       "cenario": "bancada-lojas",
       "objetos": [
         "notebook",
@@ -535,7 +656,7 @@
           "alvo": "camisetas"
         },
         {
-          "ancora": "compra quarenta e oito",
+          "ancora": "Mas quem compra uma camiseta só?",
           "plano": "comparação"
         },
         {
@@ -595,6 +716,17 @@
           "pose": "contar-dedos"
         },
         {
+          "ancora": "Mas quem compra uma camiseta só?",
+          "alvo": "zappy",
+          "mecanismo": "mover",
+          "detalhe": "O Zappy pousa no canto do quadro de cortiça, longe das etiquetas, e fala."
+        },
+        {
+          "ancora": "Mas quem compra uma camiseta só?",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
           "ancora": "compra quarenta e oito",
           "alvo": "quadro-mesma-quantidade",
           "mecanismo": "lugar vazio pulsando",
@@ -634,7 +766,7 @@
     {
       "clipe": "olitef-arquiteto-fundamentos-a03-p02",
       "aula": 3,
-      "duracaoEstimadaS": 114,
+      "duracaoEstimadaS": 118,
       "elenco": ["helena", "debinha-arquiteto"],
       "cenario": "linha-meta",
       "objetos": [
@@ -668,6 +800,18 @@
           "ancora": "A tela do celular de Debinha trincou",
           "alvo": "helena",
           "pose": "apresentar"
+        },
+        {
+          "ancora": "Cuidar dos primos à tarde vai pagar esse celular.",
+          "alvo": "debinha-arquiteto",
+          "mecanismo": "troca de estado",
+          "detalhe": "Debinha fala, guardando o papel com o número no bolso."
+        },
+        {
+          "ancora": "Cuidar dos primos à tarde vai pagar esse celular.",
+          "alvo": "debinha-arquiteto",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
         },
         {
           "ancora": "ela descobre quanto falta",
@@ -755,8 +899,8 @@
     {
       "clipe": "olitef-arquiteto-fundamentos-a04-p01",
       "aula": 4,
-      "duracaoEstimadaS": 81,
-      "elenco": ["helena", "dede-arquiteto"],
+      "duracaoEstimadaS": 85,
+      "elenco": ["helena", "dede-arquiteto", "zappy"],
       "cenario": "feira-ciencias",
       "objetos": [
         "faixa-verba",
@@ -801,6 +945,17 @@
           "ancora": "A feira de ciências da escola recebeu seiscentos e quarenta reais de verba",
           "alvo": "helena",
           "pose": "apresentar"
+        },
+        {
+          "ancora": "Três oitavos dá quantos reais, afinal?",
+          "alvo": "zappy",
+          "mecanismo": "mover",
+          "detalhe": "O Zappy pousa num dos postes, longe da faixa, e fala."
+        },
+        {
+          "ancora": "Três oitavos dá quantos reais, afinal?",
+          "alvo": "zappy",
+          "pose": "falando"
         },
         {
           "ancora": "é uma relação, a parte do som em cada oito partes iguais da verba",
@@ -1124,8 +1279,8 @@
     {
       "clipe": "olitef-arquiteto-fundamentos-a05-p02",
       "aula": 5,
-      "duracaoEstimadaS": 96,
-      "elenco": ["helena"],
+      "duracaoEstimadaS": 100,
+      "elenco": ["helena", "zappy"],
       "cenario": "quadro-caminhos",
       "objetos": [
         "meme-video-compartilhado",
@@ -1188,6 +1343,23 @@
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
+        },
+        {
+          "ancora": "Sessenta de novo nos dois, deu empate!",
+          "alvo": "quadro-caminhos",
+          "mecanismo": "aparecer",
+          "detalhe": "O Zappy pousa no quadro e escreve 420 nas duas linhas do segundo período, com um sinal de igual."
+        },
+        {
+          "ancora": "Sessenta de novo nos dois, deu empate!",
+          "alvo": "zappy",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Sessenta de novo nos dois, deu empate!",
+          "alvo": "helena",
+          "pose": "pensar"
         },
         {
           "ancora": "Nos juros simples, a conta volta aos trezentos do começo",
@@ -1376,7 +1548,7 @@
     {
       "clipe": "olitef-arquiteto-fundamentos-a06-p02",
       "aula": 6,
-      "duracaoEstimadaS": 108,
+      "duracaoEstimadaS": 109,
       "elenco": ["helena", "debinha-arquiteto"],
       "cenario": "ponto-onibus",
       "objetos": [
@@ -1430,6 +1602,17 @@
           "ancora": "a passagem subiu vinte por cento",
           "alvo": "helena",
           "pose": "apontar-d"
+        },
+        {
+          "ancora": "Mesada maior, agora vai sobrar dinheiro toda semana!",
+          "alvo": "debinha-arquiteto",
+          "mecanismo": "troca de estado",
+          "detalhe": "Debinha fala, de olho na setinha de +5% da mesada."
+        },
+        {
+          "ancora": "Mesada maior, agora vai sobrar dinheiro toda semana!",
+          "alvo": "debinha-arquiteto",
+          "pose": "falando"
         },
         {
           "ancora": "Mas consegue comprar a mesma coisa?",
@@ -1897,7 +2080,7 @@
     {
       "clipe": "olitef-arquiteto-fundamentos-a08-p02",
       "aula": 8,
-      "duracaoEstimadaS": 111,
+      "duracaoEstimadaS": 115,
       "elenco": ["helena", "dede-arquiteto"],
       "cenario": "quarto-dede-show",
       "objetos": [
@@ -1952,6 +2135,18 @@
           "ancora": "Cinquenta reais estão com um amigo",
           "alvo": "helena",
           "pose": "contar-dedos"
+        },
+        {
+          "ancora": "Eu vendo a camiseta e pronto, ingresso garantido!",
+          "alvo": "dede-arquiteto",
+          "mecanismo": "troca de estado",
+          "detalhe": "Dedé fala, segurando a camiseta de edição limitada; o calendário da sexta continua acima."
+        },
+        {
+          "ancora": "Eu vendo a camiseta e pronto, ingresso garantido!",
+          "alvo": "dede-arquiteto",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
         },
         {
           "ancora": "Qual desses lugares garante o ingresso até sexta?",
@@ -2153,7 +2348,7 @@
     {
       "clipe": "olitef-arquiteto-fundamentos-a09-p02",
       "aula": 9,
-      "duracaoEstimadaS": 95,
+      "duracaoEstimadaS": 94,
       "elenco": ["helena", "dede-arquiteto"],
       "cenario": "anuncio-cdi",
       "objetos": [
@@ -2206,10 +2401,16 @@
           "pose": "apresentar"
         },
         {
-          "ancora": "Parece que o dinheiro vai crescer cento e vinte por cento",
+          "ancora": "Com cento e vinte por cento, vou ficar milionário!",
           "alvo": "meme-dinheiro-dobrando",
           "mecanismo": "troca de estado",
-          "detalhe": "Meme vetorial de 2 a 3 s: um maço de notas incha até o dobro e estoura como bexiga."
+          "detalhe": "Dedé fala; meme vetorial de 2 a 3 s: um maço de notas incha até o dobro e estoura como bexiga."
+        },
+        {
+          "ancora": "Com cento e vinte por cento, vou ficar milionário!",
+          "alvo": "dede-arquiteto",
+          "pose": "falando",
+          "tom": "[excited]"
         },
         {
           "ancora": "a porcentagem do anúncio vale sobre essa taxa",
@@ -2406,8 +2607,8 @@
     {
       "clipe": "olitef-arquiteto-fundamentos-a10-p02",
       "aula": 10,
-      "duracaoEstimadaS": 117,
-      "elenco": ["helena"],
+      "duracaoEstimadaS": 121,
+      "elenco": ["helena", "zappy"],
       "cenario": "rua-governo",
       "objetos": [
         "predio-governo",
@@ -2511,13 +2712,25 @@
           "detalhe": "Duas linhas do tempo na mesma escala: uma longa com 36 marquinhas de 50 e uma curta com 12 marquinhas de 200."
         },
         {
-          "ancora": "Mais pagamentos querem dizer mais dinheiro?",
+          "ancora": "Trinta e seis pagamentos ganham de doze, óbvio!",
+          "alvo": "zappy",
+          "mecanismo": "mover",
+          "detalhe": "O Zappy pousa na ponta da linha longa e conta as marquinhas com a asa; as duas linhas continuam sem somas."
+        },
+        {
+          "ancora": "Trinta e seis pagamentos ganham de doze, óbvio!",
+          "alvo": "zappy",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "mais pagamentos querem dizer mais dinheiro?",
           "alvo": "linhas-pagamentos",
           "mecanismo": "lugar vazio pulsando",
           "detalhe": "As duas linhas paradas, sem somas. Pausa de 3 s."
         },
         {
-          "ancora": "Mais pagamentos querem dizer mais dinheiro?",
+          "ancora": "mais pagamentos querem dizer mais dinheiro?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
@@ -2692,8 +2905,8 @@
     {
       "clipe": "olitef-arquiteto-fundamentos-a11-p02",
       "aula": 11,
-      "duracaoEstimadaS": 99,
-      "elenco": ["helena"],
+      "duracaoEstimadaS": 102,
+      "elenco": ["helena", "zappy"],
       "cenario": "painel-escudo",
       "objetos": [
         "escudo-fgc",
@@ -2735,6 +2948,18 @@
           "ancora": "Muita gente acha que, se o banco quebrar",
           "alvo": "helena",
           "pose": "pensar"
+        },
+        {
+          "ancora": "Eu também acho, o banco devolve tudo!",
+          "alvo": "zappy",
+          "mecanismo": "mover",
+          "detalhe": "O Zappy pousa ao lado do banco rachado, longe das notas, e fala."
+        },
+        {
+          "ancora": "Eu também acho, o banco devolve tudo!",
+          "alvo": "zappy",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
         },
         {
           "ancora": "funciona como um escudo, mas um escudo com régua",
@@ -2889,6 +3114,18 @@
           "detalhe": "No meio da linha, uma etiqueta de cotação 70 sobe com um sol desenhado; o grupo comemora ao fundo."
         },
         {
+          "ancora": "Setenta na tela, a gente já lucrou vinte reais!",
+          "alvo": "dede-arquiteto",
+          "mecanismo": "troca de estado",
+          "detalhe": "Dedé fala, comemorando com o grupo; a etiqueta de 70 continua no meio da linha, sem seta de dinheiro."
+        },
+        {
+          "ancora": "Setenta na tela, a gente já lucrou vinte reais!",
+          "alvo": "dede-arquiteto",
+          "pose": "falando",
+          "tom": "[excited]"
+        },
+        {
           "ancora": "Ganhou?",
           "alvo": "etiqueta-cotacao",
           "mecanismo": "lugar vazio pulsando",
@@ -2946,8 +3183,8 @@
     {
       "clipe": "olitef-arquiteto-fundamentos-a12-p02",
       "aula": 12,
-      "duracaoEstimadaS": 104,
-      "elenco": ["helena"],
+      "duracaoEstimadaS": 110,
+      "elenco": ["helena", "zappy"],
       "cenario": "feira-bolsa",
       "objetos": [
         "feira-pedacos",
@@ -3046,6 +3283,23 @@
           "detalhe": "A Gigante ganha um pedaço de 18 (+2%) e a Pequena perde um pedaço de 10 (−10%); os dois pedaços ficam lado a lado, na mesma escala."
         },
         {
+          "ancora": "Sobe dois, cai dez, então o grupo caiu oito por cento!",
+          "alvo": "meme-placar",
+          "mecanismo": "aparecer",
+          "detalhe": "O Zappy pousa no placar e escreve −8% num papelzinho, longe das barras."
+        },
+        {
+          "ancora": "Sobe dois, cai dez, então o grupo caiu oito por cento!",
+          "alvo": "zappy",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Sobe dois, cai dez, então o grupo caiu oito por cento!",
+          "alvo": "helena",
+          "pose": "pensar"
+        },
+        {
           "ancora": "o grupo termina com oito reais a mais",
           "alvo": "meme-placar",
           "mecanismo": "troca de estado",
@@ -3091,7 +3345,7 @@
     {
       "clipe": "olitef-arquiteto-fundamentos-a13-p01",
       "aula": 13,
-      "duracaoEstimadaS": 104,
+      "duracaoEstimadaS": 109,
       "elenco": ["helena", "debinha-arquiteto"],
       "cenario": "quarto-debinha-fone",
       "objetos": [
@@ -3156,6 +3410,17 @@
           "alvo": "etiqueta-fone-agora",
           "mecanismo": "troca de estado",
           "detalhe": "Na vitrine, a etiqueta do fone troca de 200 para 216, com a data de cada uma."
+        },
+        {
+          "ancora": "Com duzentos e vinte e quatro, o fone novo é meu!",
+          "alvo": "debinha-arquiteto",
+          "mecanismo": "troca de estado",
+          "detalhe": "Debinha fala, com o extrato numa mão e a vitrine do fone ao lado."
+        },
+        {
+          "ancora": "Com duzentos e vinte e quatro, o fone novo é meu!",
+          "alvo": "debinha-arquiteto",
+          "pose": "falando"
         },
         {
           "ancora": "Ela ganhou ou não ganhou?",
@@ -3226,8 +3491,8 @@
     {
       "clipe": "olitef-arquiteto-fundamentos-a13-p02",
       "aula": 13,
-      "duracaoEstimadaS": 99,
-      "elenco": ["helena", "dede-arquiteto"],
+      "duracaoEstimadaS": 104,
+      "elenco": ["helena", "dede-arquiteto", "zappy"],
       "cenario": "padaria",
       "objetos": [
         "figurante-padeira",
@@ -3245,7 +3510,7 @@
           "plano": "conjunto"
         },
         {
-          "ancora": "dinheiro em datas diferentes não se compara direto",
+          "ancora": "E se os cem de hoje ficarem aplicados até lá?",
           "plano": "comparação"
         },
         {
@@ -3278,6 +3543,17 @@
           "ancora": "A dona da padaria fez uma proposta a Dedé",
           "alvo": "helena",
           "pose": "apresentar"
+        },
+        {
+          "ancora": "E se os cem de hoje ficarem aplicados até lá?",
+          "alvo": "zappy",
+          "mecanismo": "mover",
+          "detalhe": "O Zappy pousa ao lado do cartão de 100, longe do de 108, e fala."
+        },
+        {
+          "ancora": "E se os cem de hoje ficarem aplicados até lá?",
+          "alvo": "zappy",
+          "pose": "falando"
         },
         {
           "ancora": "dinheiro em datas diferentes não se compara direto",
@@ -3359,7 +3635,7 @@
     {
       "clipe": "olitef-arquiteto-fundamentos-a14-p01",
       "aula": 14,
-      "duracaoEstimadaS": 95,
+      "duracaoEstimadaS": 100,
       "elenco": ["helena", "debinha-arquiteto"],
       "cenario": "quarto-loja-online",
       "objetos": [
@@ -3439,6 +3715,18 @@
           "detalhe": "Uma notificação desenhada pisca, sem marca nem link legível: mande o código e ganhe mais 40."
         },
         {
+          "ancora": "Desconto em troca de código está com cara de golpe.",
+          "alvo": "debinha-arquiteto",
+          "mecanismo": "troca de estado",
+          "detalhe": "Debinha fala, afastando a mão do celular; a notificação continua parada."
+        },
+        {
+          "ancora": "Desconto em troca de código está com cara de golpe.",
+          "alvo": "debinha-arquiteto",
+          "pose": "falando",
+          "tom": "[thoughtful]"
+        },
+        {
           "ancora": "Código e senha não se mandam para ninguém",
           "alvo": "cadeado-conta",
           "mecanismo": "troca de estado",
@@ -3500,8 +3788,8 @@
     {
       "clipe": "olitef-arquiteto-fundamentos-a14-p02",
       "aula": 14,
-      "duracaoEstimadaS": 108,
-      "elenco": ["helena", "dede-arquiteto"],
+      "duracaoEstimadaS": 113,
+      "elenco": ["helena", "dede-arquiteto", "zappy"],
       "cenario": "mesa-prova",
       "objetos": [
         "cartao-questao",
@@ -3562,6 +3850,18 @@
           "ancora": "a assinatura de música de Dedé custa vinte e um reais por mês",
           "alvo": "helena",
           "pose": "apontar-d"
+        },
+        {
+          "ancora": "Vinte e um, que é o preço da assinatura!",
+          "alvo": "cartoes-alternativas",
+          "mecanismo": "aparecer",
+          "detalhe": "O Zappy pousa no cartão do vinte e um, longe dos outros dois, e fala."
+        },
+        {
+          "ancora": "Vinte e um, que é o preço da assinatura!",
+          "alvo": "zappy",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
         },
         {
           "ancora": "Qual delas responde a esta pergunta?",

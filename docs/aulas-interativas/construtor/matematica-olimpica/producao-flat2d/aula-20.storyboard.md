@@ -30,15 +30,18 @@ Duração estimada: 90 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “No muro do pátio, o Dedé e a Debinha vão cobrir um painel com azulejos: vinte e três azulejos de largura e catorze de altura.” | conjunto | Muro do pátio com o painel retangular demarcado; Dedé de macacão de pintor e Debinha de avental, com uma pilha de azulejos. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso`; Debinha `repouso` | painel | situar |
-| 2 | “O Dedé começou a contar fileira por fileira, vinte e três de cada vez, e se perdeu na quinta fileira.” | conjunto | Dedé conta nos dedos diante do painel, com cara de confuso; um balão com números riscados. | Dedé `contar-dedos`; Debinha `repouso` | painel | mostrar a estratégia 1 |
-| 3 | “Como a Debinha pode deixar essa conta mais fácil?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso`; Debinha `pensar` | tudo | prever |
-| 4 | “Ela cortou os dois lados em dezenas e unidades: vinte e três virou vinte mais três, e catorze virou dez mais quatro.” | detalhe | O painel visto de frente, em malha: uma linha vertical corta a largura em 20 e 3 e uma horizontal corta a altura em 10 e 4; quatro retângulos aparecem, cada um numa cor clara diferente. | só a voz da Helena | medidas | mostrar a estratégia 2 |
-| 5 | “Vinte por dez, duzentos.” | detalhe | Cada retângulo acende com a sua área, um de cada vez: 200, 30, 80 e 12. | só a voz da Helena | retângulos já contados | contar junto |
-| 6 | “Somando as quatro áreas, são trezentos e vinte e dois azulejos.” | detalhe | As quatro áreas se somam embaixo do painel e o 322 aparece grande; os quatro retângulos pulsam juntos. | só a voz da Helena | painel | nomear a ideia |
-| 7 | “Contar fileira por fileira também chega lá, mas é comprido e fácil de errar.” | comparacao | Lado a lado: as fileiras riscadas do Dedé e os quatro retângulos da Debinha. | só a voz da Helena | as duas estratégias | comparar estratégias |
-| 8 | “Agora é a sua vez, com um retângulo.” | medio (fusao) | Fusão para o palco do jogo da aula 20; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Cortar os lados”, “Quatro áreas”, “Somar”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 9 | “O retângulo mede vinte e seis por quinze.” | conjunto | Visual do jogo: o retângulo de 26 por 15 sobre a malha, com as medidas nos lados e nenhum corte. | Helena `apontar-d` (atencao) | retângulo | apresentar o caso |
-| 10 | “Onde você corta cada lado, e quanto dá a área toda?” | conjunto | Nenhuma linha de corte aparece. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 2 | “O Dedé começou a contar fileira por fileira, vinte e três de cada vez.” | conjunto | Dedé conta nos dedos diante do painel; um balão com números que vão sendo riscados. | Dedé `contar-dedos`; Debinha `repouso` | painel | mostrar a estratégia 1 |
+| 3 | “Ih, me perdi na quinta fileira!” | conjunto | Dedé fala, coçando a cabeça, com cara de confuso; nada mais se mexe. | Dedé `falando`; Debinha `repouso` | painel | mostrar o limite da estratégia 1 |
+| 4 | “Como a Debinha pode deixar essa conta mais fácil?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso`; Debinha `pensar` | tudo | prever |
+| 5 | “Ela cortou os dois lados em dezenas e unidades: vinte e três virou vinte mais três, e catorze virou dez mais quatro.” | detalhe | O painel visto de frente, em malha: uma linha vertical corta a largura em 20 e 3 e uma horizontal corta a altura em 10 e 4; quatro retângulos aparecem, cada um numa cor clara diferente. | só a voz da Helena | medidas | mostrar a estratégia 2 |
+| 6 | “Vinte por dez, duzentos.” | detalhe | Cada retângulo acende com a sua área, um de cada vez: 200, 30, 80 e 12. | só a voz da Helena | retângulos já contados | contar junto |
+| 7 | “Somando as quatro áreas, são trezentos e vinte e dois azulejos.” | detalhe | As quatro áreas se somam embaixo do painel e o 322 aparece grande; os quatro retângulos pulsam juntos. | só a voz da Helena | painel | nomear a ideia |
+| 8 | “Contar fileira por fileira também chega lá, mas é comprido e fácil de errar.” | comparacao | Lado a lado: as fileiras riscadas do Dedé e os quatro retângulos da Debinha. | só a voz da Helena | as duas estratégias | comparar estratégias |
+| 9 | “Agora é a sua vez, com um retângulo.” | medio (fusao) | Fusão para o palco do jogo da aula 20; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Cortar os lados”, “Quatro áreas”, “Somar”. | Helena `apresentar` (curiosa) | palco | ponte |
+| 10 | “O retângulo mede vinte e seis por quinze.” | conjunto | Visual do jogo: o retângulo de 26 por 15 sobre a malha, com as medidas nos lados e nenhum corte. | Helena `apontar-d` (atencao) | retângulo | apresentar o caso |
+| 11 | “Onde você corta cada lado, e quanto dá a área toda?” | conjunto | Nenhuma linha de corte aparece. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+
+**Voz do Dedé:** “Ih, me perdi na quinta fileira!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** o retângulo do jogo, de 26 por 15, sobre a malha e sem nenhum corte, com o cartão do plano ao lado.
 

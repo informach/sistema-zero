@@ -42,17 +42,19 @@ Duração estimada: 46 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-10-conferir · Olho no engano: bolinhas ou riscos?
 
-Duração estimada: 41 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `sala-mesa` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 37 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `sala-mesa` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “O Dedé desenhou um caminho na malha de pontos e contou os passos.” | conjunto | Dedé à mesa com uma folha de malha de pontos e um caminho desenhado. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `sentado` | folha | situar |
-| 2 | “Ele contou um, dois, três, quatro, cinco, tocando em cada bolinha do caminho, e disse: cinco passos.” | detalhe | As cinco bolinhas do caminho acendem, uma a cada número. | só a voz da Helena | riscos | mostrar o engano |
+| 2 | “Um, dois, três, quatro, cinco: cinco passos!” | conjunto | Dedé fala, tocando com o dedo cada bolinha do caminho na folha; as cinco bolinhas acendem, uma a cada número. | Dedé `falando` | riscos | mostrar o engano |
 | 3 | “O que o Dedé contou?” | detalhe | Nada se mexe. **pausa de 3 s** | Dedé `pensar` | tudo | prever |
 | 4 | “Ele contou as bolinhas, até a bolinha de onde saiu.” | detalhe | As bolinhas apagam e os riscos entre elas ganham contorno. | só a voz da Helena | bolinhas | explicar o engano |
 | 5 | “Um, dois, três, quatro: quatro passos.” | detalhe | Cada risco acende com o numeral. | só a voz da Helena | riscos já contados | contar junto |
 | 6 | “Então, num caminho, conte os riscos, e não as bolinhas.” | medio | A folha parada; o Dedé sorri. | Helena `apresentar` (satisfeita); Dedé `comemorar` | folha | nomear a ideia |
 | 7 | “Conte em voz alta os riscos do caminho do Dedé.” | detalhe | Os quatro riscos pulsam. **pausa de 3 s** | Helena `escuta` (atencao) | tudo | passar a vez |
+
+**Voz do Dedé:** “Um, dois, três, quatro, cinco: cinco passos!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** o caminho na malha com os quatro riscos acesos e as bolinhas apagadas, enquanto quem assiste conta os riscos.
 

@@ -38,7 +38,7 @@
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "dentro",
-                  "historia": "Hoje a gente vai brincar de detetive da verdade. Eu digo uma frase sobre a cena, e você confere olhando. Se a frase combina com o que você vê, ela é verdadeira. Se não combina, ela é falsa. Combinado assim: joinha para cima é verdadeiro, joinha para baixo é falso. Olha a sala do clube. A bola está na cesta. Isso, é verdade: dá para ver a bola lá dentro. Agora outra: o urso está na cesta. Olha bem: o urso está sentado na cadeira, então essa frase não combina com a cena. Repare: quem decide se a frase é verdadeira não sou eu, é a cena. Guarde essa ideia, porque daqui a pouco é você quem vai conferir as frases sobre o robô.",
+                  "historia": "Hoje a gente vai brincar de detetive da verdade. Eu digo uma frase sobre a cena, e você confere olhando. Se a frase combina com o que você vê, ela é verdadeira. Se não combina, ela é falsa. Combinado assim: joinha para cima é verdadeiro, joinha para baixo é falso. Olha a sala do clube. A bola está na cesta. Isso, é verdade: dá para ver a bola lá dentro. “Agora eu digo uma: o urso está na cesta!” Vamos conferir, Zappy. Faça o joinha. Olha bem: o urso está sentado na cadeira, então essa frase não combina com a cena. Repare: quem decide se a frase é verdadeira não sou eu, é a cena. Guarde essa ideia, porque daqui a pouco é você quem vai conferir as frases sobre o robô.",
                   "titulo": "Detetives da verdade",
                   "depois": "E agora? O robô NÃO está na caixa."
                 },
@@ -67,7 +67,7 @@
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "fora",
-                  "historia": "Agora presta atenção numa palavra pequenininha que muda tudo: não. Lembra da bola na cesta? A frase era: a bola está na cesta, e era verdade. Se eu disser: a bola não está na cesta, a bola nem se mexeu, mas a frase passou a dizer o contrário. Faça o joinha. Isso, agora é falso, porque a bola continua lá dentro. Só que o Dedé resolveu brincar: tirou a bola da cesta e colocou no chão. A frase é a mesmíssima: a bola não está na cesta. E agora, joinha para cima ou para baixo? Repare: quando a cena muda, a resposta também pode mudar. Agora é a sua vez: confira as frases com o robô dentro da caixa e, depois, com o robô do lado de fora.",
+                  "historia": "Agora presta atenção numa palavra pequenininha que muda tudo: não. Lembra da bola na cesta? A frase era: a bola está na cesta, e era verdade. Se eu disser: a bola não está na cesta, a bola nem se mexeu, mas a frase passou a dizer o contrário. Faça o joinha. Isso, agora é falso, porque a bola continua lá dentro. Só que o Dedé resolveu brincar. “Agora a bola vai passear no chão!” Ele tirou a bola da cesta e colocou no chão. A frase é a mesmíssima: a bola não está na cesta. E agora, joinha para cima ou para baixo? Repare: quando a cena muda, a resposta também pode mudar. Agora é a sua vez: confira as frases com o robô dentro da caixa e, depois, com o robô do lado de fora.",
                   "titulo": "A palavrinha não",
                   "depois": "E agora? O robô NÃO está na caixa."
                 },

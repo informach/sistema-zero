@@ -1,6 +1,6 @@
 [curious] O clube precisa de sessenta adesivos para distribuir na feira. Na loja A, um pacote com vinte custa catorze reais. Na loja B, um pacote com trinta custa vinte e três. Com pacotes de tamanhos diferentes, a etiqueta sozinha engana. Qual parece mais vantajosa?
 
-[engaging, energetic, conversational voice] Um jeito é achar o preço de cada adesivo: dividir o preço pela quantidade. Em A, catorze dividido por vinte dá setenta centavos. Em B, vinte e três dividido por trinta dá um pouco menos de setenta e sete. Outro jeito, sem arredondar, é montar a mesma quantidade nas duas lojas: sessenta adesivos são três pacotes de A ou dois de B. Assim a comparação é justa, porque o clube recebe a mesma coisa.
+[engaging, energetic, conversational voice] Um jeito é achar o preço de cada adesivo: dividir o preço pela quantidade. Em A, catorze dividido por vinte dá setenta centavos. Em B, vinte e três dividido por trinta dá um pouco menos de setenta e sete. Tem jeito de comparar sem arredondar nada? Tem, Zappy: é montar a mesma quantidade nas duas lojas, e sessenta adesivos são três pacotes de A ou dois de B. Assim a comparação é justa, porque o clube recebe a mesma coisa.
 
 [thoughtful] Só que tem uma letrinha embaixo do preço: a loja A cobra seis reais de entrega por pedido, e a B entrega sem cobrar a mais. Faça o seu palpite antes da conta: com a entrega incluída, qual pedido de sessenta adesivos sai mais barato?
 
@@ -8,6 +8,6 @@
 
 [upbeat, welcoming voice] Dedé quer um fone de ouvido de cento e cinco reais e já tem trinta guardados. Antes de contar semanas, ele descobre quanto falta: de trinta até cento e cinco, setenta e cinco. Cada depósito do plano se chama aporte, e o plano dele é um aporte de quinze por semana, então setenta e cinco divididos por quinze dão cinco semanas. Aqui o dinheiro parado não rende nada: tudo o que cresce vem dos aportes.
 
-[confident, clear, unhurried voice] Só que, na terceira semana, ele gastou parte da mesada com o presente de aniversário de um amigo e só conseguiu guardar cinco. Os saldos seguintes ficam todos dez reais para trás, e no fim da quinta semana faltam dez. Como fechar essa diferença? Dá para resolver de dois jeitos: esperar uma sexta semana ou reforçar dois aportes com cinco a mais. Os dois funcionam, e a escolha depende de quando ele quer o fone.
+[confident, clear, unhurried voice] Só que, na terceira semana, ele gastou parte da mesada com o presente de aniversário de um amigo e só conseguiu guardar cinco. Valeu a pena, o presente do meu amigo vinha primeiro. Os saldos seguintes ficam todos dez reais para trás, e no fim da quinta semana faltam dez. Como fechar essa diferença? Dá para resolver de dois jeitos: esperar uma sexta semana ou reforçar dois aportes com cinco a mais. Os dois funcionam, e a escolha depende de quando ele quer o fone.
 
 [curious] Agora a meta do clube: um equipamento de duzentos e dez reais. O clube já tem sessenta e planeja guardar trinta por semana, mas, na terceira semana, só vai conseguir guardar dez. No fim da quinta semana, a meta fecha?

@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-35-ideia",
-      "plannedVideo": "Título: Escolher e conferir as quatro operações\n\nFala integral e direção visual no roteiro 35-operacoes.roteiro.md, Parte 1."
+      "plannedVideo": "Título: As vans da viagem de formatura\n\nFala integral e direção visual no roteiro 35-operacoes.roteiro.md, Parte 1."
     },
     {
       "key": "video-35-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 35-operacoes.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Múltiplos em fila ou divisão com resto\n\nFala integral e direção visual no roteiro 35-operacoes.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,100 +26,95 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: 31 peças, caixas de 5. 6 caixas guardam 30, mas sobra uma: é preciso a caixa 7.",
+              "rever": "No vídeo: se a divisão deixa resto, a sobra pede uma caixa a mais.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Guarde as 31 peças. Cabem 5 em cada caixa. Toque numa caixa para encher.",
-                "hints": [
-                  "Toque numa caixa vazia: ela enche com 5. A sobra também precisa de caixa."
-                ],
+                "prompt": "Guarde as 50 peças. Cabem 6 em cada caixa. Toque numa caixa para encher.",
+                "hints": ["Toque numa caixa vazia: ela enche com 6. Depois olhe o montinho."],
                 "config": {
                   "mechanic": "aula_con_guardar",
                   "momento": 1,
-                  "pecas": 31,
-                  "cabe": 5,
-                  "caixas": 8,
+                  "pecas": 50,
+                  "cabe": 6,
+                  "caixas": 9,
                   "lacunas": [1, 1],
                   "plano": ["Encher caixas", "Ver a sobra", "Contar caixas"],
                   "tema": "#3f3fb5",
                   "previsao": {
-                    "pergunta": "31 peças em caixas de 5: bastam 6 caixas?",
+                    "pergunta": "50 ÷ 6 ≈ 8,3, que arredonda para 8. Bastam 8 caixas?",
                     "opcoes": ["Bastam", "Precisa mais"]
                   },
                   "fronteira": {
-                    "afirmacao": "O número de caixas é sempre o quociente da divisão mais 1.",
+                    "afirmacao": "Quociente 8 na divisão das peças quer dizer sempre 9 caixas.",
                     "casos": [
-                      "31 peças, caixa sem limite",
-                      "32 peças, caixas de 5",
-                      "30 peças, caixas de 5"
+                      "50 peças, caixas de 6",
+                      "48 peças, caixas de 6",
+                      "50 peças, caixas de 5"
                     ],
-                    "pergunta": "Para a afirmação valer, o que precisa acontecer?",
+                    "pergunta": "Quando quociente 8 pede 9 caixas?",
                     "condicoes": [
-                      "Ter mais de 5 peças.",
-                      "A divisão deixar sobra: resto maior que 0.",
-                      "As caixas serem de 5."
+                      "Quando a caixa leva 6.",
+                      "Quando há mais de 40 peças.",
+                      "Quando a divisão deixa resto maior que 0."
                     ]
-                  }
+                  },
+                  "semAntecipar": true
                 },
                 "solution": {
                   "mechanic": "aula_con_guardar",
                   "registro": [
                     {
-                      "certo": 1,
+                      "certo": 2,
                       "erros": [
                         {
                           "valor": 0,
                           "fala": "Olhe o montinho: ainda tem peça fora das caixas."
                         },
                         {
-                          "valor": 30,
-                          "fala": "30 já estão nas caixas. Quantas ficaram fora?"
+                          "valor": 48,
+                          "fala": "48 já estão nas caixas. Quantas ficaram fora?"
+                        },
+                        {
+                          "valor": 8,
+                          "fala": "8 são as caixas cheias. Quantas peças ficaram fora?"
                         },
                         {
                           "valor": 6,
-                          "fala": "6 são as caixas cheias. Quantas peças ficaram fora?"
-                        },
-                        {
-                          "valor": 5,
-                          "fala": "5 cabem numa caixa. Quantas ficaram fora?"
+                          "fala": "6 cabem numa caixa. Quantas ficaram fora?"
                         }
                       ],
                       "outro": "Conte as peças que ficaram no montinho."
                     },
                     {
-                      "certo": 7,
+                      "certo": 9,
                       "erros": [
                         {
-                          "valor": 6,
-                          "fala": "A peça que sobrou também precisa de caixa."
-                        },
-                        {
                           "valor": 8,
-                          "fala": "A 8ª ficou vazia."
+                          "fala": "As 2 peças que sobraram também precisam de caixa."
                         },
                         {
-                          "valor": 31,
-                          "fala": "31 são as peças, não as caixas."
+                          "valor": 50,
+                          "fala": "50 são as peças, não as caixas."
                         }
                       ],
                       "outro": "Conte as caixas que têm peças."
                     }
                   ],
-                  "explanation": "Isso! 6 caixas guardam 30. A peça que sobrou precisa da caixa 7.",
+                  "explanation": "Isso! 50 = 6 × 8 + 2: 8 caixas guardam 48, e as 2 que sobram pedem a caixa 9. Quociente mais 1 só quando a divisão deixa resto.",
                   "previsao": 1,
                   "fronteira": {
-                    "caso": 2,
+                    "caso": 1,
                     "falasCasos": [
-                      "Sem limite não há divisão: uma caixa guarda tudo. Nem testa a afirmação.",
-                      "32 ÷ 5 dá 6 e sobram 2: 6 + 1 = 7 caixas. Este caso só confirma.",
-                      "30 ÷ 5 = 6 e não sobra nada: bastam 6 caixas, não 7. A afirmação cai!"
+                      "50 = 6 × 8 + 2: as 2 de fora pedem a caixa 9. Este caso só confirma.",
+                      "48 = 6 × 8 + 0: as 8 caixas cheias guardam tudo, e a 9ª fica vazia. A afirmação cai!",
+                      "50 ÷ 5 tem quociente 10, não 8: nem testa a afirmação."
                     ],
-                    "certa": 1,
+                    "certa": 2,
                     "falas": [
-                      "30 é mais que 5, e 30 peças cabem em 6 caixas, não em 7.",
-                      "Isso! 6 caixas guardam 30. A peça que sobrou precisa da caixa 7.",
-                      "Com caixas de 5, as 30 peças cabem em 6 caixas, não em 7."
+                      "Com caixas de 6, as 48 peças cabem em 8 caixas.",
+                      "48 passa de 40, e bastam 8 caixas.",
+                      "Isso! 50 = 6 × 8 + 2: 8 caixas guardam 48, e as 2 que sobram pedem a caixa 9. Quociente mais 1 só quando a divisão deixa resto."
                     ]
                   }
                 }
@@ -128,39 +123,36 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: 6 caixas guardavam 30 e sobrava uma peça. A sobra também precisou de caixa.",
+              "rever": "No vídeo: o resto é sempre menor que o divisor; se não fosse, caberia mais um grupo cheio.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora são 47 peças e cabem 6 em cada caixa. Guarde todas.",
+                "prompt": "Agora são 29 peças e cabem 4 em cada caixa. Guarde todas.",
                 "hints": ["Encha caixas até não caber mais uma cheia. E as peças que sobram?"],
                 "config": {
                   "mechanic": "aula_con_guardar",
                   "momento": 2,
-                  "pecas": 47,
-                  "cabe": 6,
+                  "pecas": 29,
+                  "cabe": 4,
                   "caixas": 9,
                   "lacunas": [1],
                   "plano": ["Encher caixas", "Ver a sobra", "Contar caixas"],
                   "tema": "#3f3fb5",
                   "previsao": {
-                    "pergunta": "47 em caixas de 6: vai sobrar peça depois das caixas cheias?",
-                    "opcoes": ["Sobra", "Fica certinho"]
+                    "pergunta": "Agora 29 peças em caixas de 4. Das 9 caixas, alguma fica vazia?",
+                    "opcoes": ["Fica", "Não fica"]
                   },
                   "fronteira": {
-                    "afirmacao": "Arredondar a divisão para o inteiro mais perto dá as caixas.",
-                    "casos": [
-                      "31 peças, caixas de 5",
-                      "47 peças, caixas de 6",
-                      "48 peças, caixas de 6"
-                    ],
-                    "pergunta": "Quando arredondar para o mais perto dá certo?",
+                    "afirmacao": "Toda escrita 29 = 4 × q + r, com q e r naturais, dá q caixas cheias e r peças fora.",
+                    "casos": ["29 = 4 × 7 + 1", "29 = 4 × 6 + 5", "29 = 4 × 7,25"],
+                    "pergunta": "Quando 29 = 4 × q + r dá as caixas cheias e a sobra?",
                     "condicoes": [
-                      "Quando há mais de 30 peças.",
-                      "Quando cada caixa leva um número ímpar.",
-                      "Quando a sobra é 0 ou ao menos meia caixa."
+                      "Quando o resto r é menor que 4, o que cabe numa caixa.",
+                      "Quando r é ímpar.",
+                      "Quando q é par."
                     ]
-                  }
+                  },
+                  "semAntecipar": true
                 },
                 "solution": {
                   "mechanic": "aula_con_guardar",
@@ -170,38 +162,38 @@
                       "erros": [
                         {
                           "valor": 7,
-                          "fala": "Sobraram 5 peças fora. Elas também precisam de caixa."
+                          "fala": "Sobrou peça fora. Ela também precisa de caixa."
                         },
                         {
-                          "valor": 5,
-                          "fala": "5 são as peças que sobram, não as caixas."
+                          "valor": 1,
+                          "fala": "1 é a peça que sobra, não as caixas."
                         },
                         {
                           "valor": 9,
                           "fala": "A 9ª ficaria vazia."
                         },
                         {
-                          "valor": 47,
-                          "fala": "47 são as peças, não as caixas."
+                          "valor": 29,
+                          "fala": "29 são as peças, não as caixas."
                         }
                       ],
-                      "outro": "Conte as caixas cheias. E as peças que sobram?"
+                      "outro": "Conte as caixas cheias. E a peça que sobra?"
                     }
                   ],
-                  "explanation": "Isso! 7 caixas guardam 42. As 5 que sobram precisam da caixa 8.",
+                  "explanation": "Isso! 29 = 4 × 7 + 1, com o resto 1 menor que 4: 7 caixas cheias, e a 1 que sobra pede a caixa 8.",
                   "previsao": 0,
                   "fronteira": {
-                    "caso": 0,
+                    "caso": 1,
                     "falasCasos": [
-                      "31 ÷ 5 = 6,2, que arredonda para 6. Mas sobra 1 peça: são 7. A afirmação cai!",
-                      "47 ÷ 6 dá quase 7,8, que arredonda para 8: são 8 mesmo. Só confirma.",
-                      "48 ÷ 6 = 8 exato: não há o que arredondar. Nem testa a afirmação."
+                      "7 caixas cheias e 1 peça fora: é o que a mesa mostra. Este caso só confirma.",
+                      "A conta está certa, mas com 5 fora ainda dá para encher mais uma caixa. A afirmação cai!",
+                      "7,25 não é natural: a afirmação não fala dessa escrita. Nem testa."
                     ],
-                    "certa": 2,
+                    "certa": 0,
                     "falas": [
-                      "31 passa de 30, e 6,2 arredondado dá 6: falta a caixa da sobra.",
-                      "Caixas de 5 levam um número ímpar, e 6,2 arredondado deu 6.",
-                      "Isso! 7 caixas guardam 42. As 5 que sobram precisam da caixa 8."
+                      "Isso! 29 = 4 × 7 + 1, com o resto 1 menor que 4: 7 caixas cheias, e a 1 que sobra pede a caixa 8.",
+                      "5 é ímpar, e com 5 fora ainda cabe mais uma caixa cheia.",
+                      "6 é par, e 4 × 6 + 5 deixa 5 fora: cabe mais uma caixa cheia."
                     ]
                   }
                 }
@@ -215,8 +207,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Escolher e conferir as quatro operações",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "As vans da viagem de formatura",
+      "objective": "Interpretar o resto de uma divisão num problema de guardar: escrever n igual a c vezes q mais r, com r de zero até c menos um, decidir o número de caixas, q quando o resto é zero e q mais um quando não é, e explicar por que o resto precisa ser menor que o divisor e por que arredondar para o mais perto pode errar.",
       "intent": "explanation",
       "blockKeys": ["video-35-ideia"],
       "workspaceKey": null,
@@ -229,8 +221,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Múltiplos em fila ou divisão com resto",
+      "objective": "Interpretar o resto de uma divisão num problema de guardar: escrever n igual a c vezes q mais r, com r de zero até c menos um, decidir o número de caixas, q quando o resto é zero e q mais um quando não é, e explicar por que o resto precisa ser menor que o divisor e por que arredondar para o mais perto pode errar.",
       "intent": "explanation",
       "blockKeys": ["video-35-aplicar"],
       "workspaceKey": null,
@@ -244,7 +236,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Interpretar o resto de uma divisão num problema de guardar: escrever n igual a c vezes q mais r, com r de zero até c menos um, decidir o número de caixas, q quando o resto é zero e q mais um quando não é, e explicar por que o resto precisa ser menor que o divisor e por que arredondar para o mais perto pode errar.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

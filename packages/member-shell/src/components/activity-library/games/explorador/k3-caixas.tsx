@@ -43,8 +43,21 @@ const SOMBRAS = ['#1343b8', '#0a6e3c', '#c98d00', '#4b22c9', '#c2477f', '#c95f17
 const BOX_Y = 84
 const BOX_H = 170
 
-/** O desenho do protótipo: poucas caixas (momento 1) ou muitas (momento 2). */
-function desenho(caixas: number) {
+/**
+ * O desenho do protótipo: poucas caixas (momento 1) ou muitas (momento 2). O momento 1 com 3 caixas
+ * (o Visionário 13) cabe à esquerda do registro, que começa em 548: caixas de 150, montinho em
+ * fileiras de 6.
+ */
+function desenho(caixas: number, m1 = false) {
+  if (m1 && caixas === 3)
+    return {
+      w: 150,
+      gap: 16,
+      x0: 40,
+      ps: 56,
+      casa: (i: number) => ({ x: 68 + (i % 6) * 70, y: 334 + Math.floor(i / 6) * 72 }),
+      bandeja: { x: 48, y: 316, w: 460, h: 164 },
+    }
   if (caixas <= 2)
     return {
       w: 200,
@@ -80,9 +93,9 @@ export function CaixasGame({
   const decide = onDecide ?? onPlay
   const parado = disabled || mode === 'still'
   const { caixas: nb, limite, pecas: np } = config
-  const d = desenho(nb)
-  const bx = (b: number) => d.x0 + b * (d.w + d.gap)
   const m1 = config.lacunas.length === 2
+  const d = desenho(nb, m1)
+  const bx = (b: number) => d.x0 + b * (d.w + d.gap)
   const pior = aulaConCaixasPior(config)
   const garante = pior + 1
   const [sel, setSel] = useState<number | null>(null)

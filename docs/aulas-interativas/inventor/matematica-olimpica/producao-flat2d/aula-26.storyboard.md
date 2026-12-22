@@ -6,18 +6,21 @@ Fala completa e Na tela: [roteiro da aula](../aulas/26-poligonos.roteiro.md). As
 
 ## Clipe video-26-ideia · Triângulos a partir de um canto
 
-Duração estimada: 76 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor · Cenário: `quarto-do-dede-inventor` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`
+Duração estimada: 74 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor · Cenário: `quarto-do-dede-inventor` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “O Dedé está desenhando o emblema da guilda do jogo dele, e o emblema tem dez lados: é um decágono.” | conjunto | Quarto do Dedé; no notebook, o emblema azul-marinho de dez lados, grande, com uma estrela amarela no centro. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `sentado` | notebook | situar |
 | 2 | “Ele quer saber quanto somam os dez ângulos de dentro do emblema, sem medir um por um.” | detalhe | O decágono sozinho, com um arco pequeno em cada canto; na área Problema do quadro de investigação, “soma dos 10 ângulos”. | só a voz da Helena | emblema | apresentar o problema |
 | 3 | “Lembra do pentágono?” | detalhe | Um canto do decágono fica amarelo. | só a voz da Helena | decágono | retomar a ideia |
-| 4 | “Você concorda?” | detalhe | Na área Hipótese, “10 lados → 10 triângulos?”; o decágono parado. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | pôr a hipótese à prova |
-| 5 | “O teste é traçar.” | detalhe | Do canto amarelo saem sete diagonais, uma de cada vez; os oito triângulos ganham cores diferentes e um número cada, de 1 a 8. | só a voz da Helena | canto amarelo | testar |
-| 6 | “Oito triângulos de cento e oitenta graus: oito vezes cento e oitenta, mil quatrocentos e quarenta graus.” | detalhe | Embaixo, 8 × 180° = 1440°; os arcos dos cantos do decágono acendem, cobertos pelos ângulos dos triângulos. | só a voz da Helena | triângulos | mostrar o resultado |
-| 7 | “Só cuidado: cento e oitenta graus é a soma de um triângulo inteiro, e não o tamanho de um canto do emblema.” | medio | Helena de volta; ao lado, um triângulo com os três arcos juntos numa meia volta e, separado, um canto do emblema com um arco menor. | Helena `apresentar` (atencao); Dedé `pensar` | octógono | o limite da ideia |
-| 8 | “Com o dedo na tela, conte os triângulos que saem do canto amarelo e diga quantos são.” | detalhe | Volta ao decágono com as diagonais e os oito triângulos coloridos, parado. **pausa de 3 s** | Helena `escuta` (atencao) | tudo | passar a vez |
+| 4 | “Aposto que cada lado faz um triângulo, então são dez.” | detalhe | Dedé fala, olhando o emblema; na área Hipótese aparece “10 lados → 10 triângulos?”; nada mais se mexe. | Dedé `falando` | decágono | apostar numa hipótese |
+| 5 | “Você concorda?” | detalhe | O decágono e a hipótese parados. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `sentado` | tudo | pôr a hipótese à prova |
+| 6 | “O teste é traçar.” | detalhe | Do canto amarelo saem sete diagonais, uma de cada vez; os oito triângulos ganham cores diferentes e um número cada, de 1 a 8. | só a voz da Helena | canto amarelo | testar |
+| 7 | “Oito triângulos de cento e oitenta graus: oito vezes cento e oitenta, mil quatrocentos e quarenta graus.” | detalhe | Embaixo, 8 × 180° = 1440°; os arcos dos cantos do decágono acendem, cobertos pelos ângulos dos triângulos. | só a voz da Helena | triângulos | mostrar o resultado |
+| 8 | “Só cuidado: cento e oitenta graus é a soma de um triângulo inteiro, e não o tamanho de um canto do emblema.” | medio | Helena de volta; ao lado, um triângulo com os três arcos juntos numa meia volta e, separado, um canto do emblema com um arco menor. | Helena `apresentar` (atencao); Dedé `pensar` | octógono | o limite da ideia |
+| 9 | “Com o dedo na tela, conte os triângulos que saem do canto amarelo e diga quantos são.” | detalhe | Volta ao decágono com as diagonais e os oito triângulos coloridos, parado. **pausa de 3 s** | Helena `escuta` (atencao) | tudo | passar a vez |
+
+**Voz do Dedé:** “Aposto que cada lado faz um triângulo, então são dez.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** o decágono com as diagonais do canto amarelo e os oito triângulos coloridos, parados, enquanto quem assiste conta os triângulos com o dedo.
 

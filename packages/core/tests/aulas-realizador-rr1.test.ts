@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { AULAS_REALIZADOR } from '../src/activity-games/aulas-realizador'
-import { AULAS_VISIONARIO } from '../src/activity-games/aulas-visionario'
+import { AULAS_VISIONARIO_BASE } from '../src/activity-games/aulas-visionario'
 import { faiscaGameDecides, faiscaGameHasCheckButton } from '../src/activity-games/decides'
 import { evaluateFaiscaGame } from '../src/activity-games/evaluate'
 import type { AulaFaiscaMomento } from '../src/activity-games/explorador/aulas-tipos'
@@ -1379,7 +1379,7 @@ describe('aulas do Realizador, grupo rr1 (as que reaproveitam brinquedos)', () =
     for (const { aula, m, chave, item } of todos()) {
       const dados = AULAS[aula]
       if (!dados) throw new Error(`Sem aula: ${aula}`)
-      const base = AULAS_VISIONARIO[dados.visionario]?.[m - 1]
+      const base = AULAS_VISIONARIO_BASE[dados.visionario]?.[m - 1]
       if (!base) throw new Error(`Sem base: ${chave}`)
       const mudou = MUDOU[chave]
       if (!mudou) {
@@ -1666,7 +1666,7 @@ describe('R12 · a sobra zero no ciclo (`sobraZero` de aula_con_ciclo)', () => {
     const { lacunas: _l, ...semRegistro } = config
     expect(() => FaiscaGameConfigSchema.parse(semRegistro)).toThrow()
     // A base (V03) não tem a opção: a fala da sobra continua “Sobram 2: o 22 e o 23.”
-    const base = AULAS_VISIONARIO[3]?.[0]
+    const base = AULAS_VISIONARIO_BASE[3]?.[0]
     if (!base) throw new Error('Sem base')
     expect(base.config).not.toHaveProperty('sobraZero')
     const r02 = momento(2, 1)
@@ -1819,7 +1819,7 @@ describe('R18 e R30 · a 6ª moldura, o raio e a tabela sem proibido (aula_con_t
     ).toThrow()
     expect(() => FaiscaGameConfigSchema.parse({ ...config, contas: ['podem'] })).toThrow()
     // A base (V12) continua com o proibido e as falas dele.
-    const base = AULAS_VISIONARIO[12]?.[0]
+    const base = AULAS_VISIONARIO_BASE[12]?.[0]
     if (!base) throw new Error('Sem base')
     expect((base.config as unknown as Patch).proibido).toEqual([1, 2])
     expect(check(momento(7, 1), { casas: [0], previsao: 0 }).feedback).toBe(

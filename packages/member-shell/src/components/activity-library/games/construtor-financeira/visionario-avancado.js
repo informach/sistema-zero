@@ -1,5 +1,6 @@
-import { experiments } from './arquiteto-avancado-calculos'
+import { experiments as experimentsArquiteto } from './arquiteto-avancado-calculos'
 import { M, mil, num } from './arquiteto-intermediario-calculos'
+import { EXPERIMENTOS_VA, METAS_VA } from './visionario-avancado-casos'
 import practice from './visionario-avancado-pratica.json'
 
 const { filmLines, quizVA, fontesVA } = practice
@@ -120,7 +121,7 @@ const same = (a, b) => a.join() === b.join()
 const range = (n) => Array.from({ length: n }, (_, i) => i)
 const range3 = range(3)
 const safeKey = (k) => /^(?:[1-9]|[12]\d|3\d|4[0-8])-[012]$/.test(k)
-const goalsVA = {
+const goalsArquiteto = {
   1: 6,
   3: 1,
   4: 15,
@@ -361,7 +362,8 @@ function theater(v, a) {
 
 // O caderno e a prática livre são locais. Só o índice da investigação acompanha a resposta avaliada.
 export function investigationIndex(n) {
-  return experiments[n] ? experiments[n][1].indexOf(goalsVA[n]) : 3
+  // Só o Visionário avalia a investigação: os testes e as metas dos casos próprios (revisão de 22/12/2026).
+  return EXPERIMENTOS_VA[n] ? EXPERIMENTOS_VA[n][1].indexOf(METAS_VA[n]) : 3
 }
 export function mountAdvanced({
   $,
@@ -393,6 +395,9 @@ export function mountAdvanced({
   ART,
 }) {
   const DATA = games.map((g) => [g.title, g.img, null, g.original, g.skill])
+  // O Realizador continua com os testes do Arquiteto; o Visionário usa os dos casos próprios.
+  const experiments = mountAdultAdvanced ? experimentsArquiteto : EXPERIMENTOS_VA
+  const goalsVA = mountAdultAdvanced ? goalsArquiteto : { ...goalsArquiteto, ...METAS_VA }
   const forecasts = games.map((g) => g.rounds[1].forecast)
   const vocab = [null, ...games.map((g) => g.words)]
   const evidenceSets = [null, ...games.map((g) => g.sources)]

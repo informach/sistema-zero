@@ -47,17 +47,20 @@ Duração estimada: 95 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 
 ## Clipe video-2-conferir · Olho no raciocínio: o terço de quê?
 
-Duração estimada: 70 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `cozinha-de-casa` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
+Duração estimada: 71 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `cozinha-de-casa` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “A Debinha ganhou uma caixa com trinta bombons.” | conjunto | Cozinha; Debinha com a caixa aberta de 30 bombons em cinco fileiras de 6; Dedé apoiado na bancada. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `repouso`; Dedé `repouso` | caixa | situar |
-| 2 | “O Dedé fez a conta de cabeça: um terço de trinta são dez, metade de trinta são quinze, então saíram vinte e cinco, e sobraram só cinco.” | conjunto | Um balão de pensamento sobre o Dedé com 10 + 15 = 25 e 30 − 25 = 5. | Dedé `pensar`; Debinha `repouso` | caixa | mostrar o engano |
-| 3 | “Em que passo o raciocínio do Dedé escorregou?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso`; Debinha `pensar` | tudo | localizar a falha |
-| 4 | “No segundo passo.” | detalhe | Uma barra de 30 quadradinhos: os 10 primeiros ficam cinza; os 20 restantes ganham contorno grosso. | só a voz da Helena | balão | explicar o engano |
-| 5 | “Metade de vinte são dez para a família, e sobram dez bombons, um terço da caixa.” | detalhe | O trecho de 20 se corta ao meio; 10 ficam cinza, 10 ficam claros; o rótulo 10 aparece nos três pedaços. | só a voz da Helena | primeira parte | contar junto |
-| 6 | “Para conferir, some as três partes: dez, mais dez, mais dez dá trinta, a caixa toda.” | detalhe | Os três pedaços de 10 brilham e somam 30; ao lado, a conta do Dedé com 10 + 15 + 5 riscada. | só a voz da Helena | barra | conferir |
-| 7 | “Explique em voz alta, como se fosse para o Dedé, qual era o inteiro em cada passo.” | medio | A cena parada na barra com as três partes de 10. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 2 | “O Dedé fez a conta de cabeça: um terço de trinta são dez, e metade de trinta são quinze.” | conjunto | Um balão de pensamento sobre o Dedé com 10 + 15 = 25. | Dedé `pensar`; Debinha `repouso` | caixa | mostrar o engano |
+| 3 | “Moleza: saíram vinte e cinco, então sobraram só cinco bombons.” | conjunto | Dedé fala, apontando a caixa; no balão, embaixo, 30 − 25 = 5; nada mais se mexe. | Dedé `falando`; Debinha `repouso` | caixa | mostrar o engano |
+| 4 | “Em que passo o raciocínio do Dedé escorregou?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso`; Debinha `pensar` | tudo | localizar a falha |
+| 5 | “No segundo passo.” | detalhe | Uma barra de 30 quadradinhos: os 10 primeiros ficam cinza; os 20 restantes ganham contorno grosso. | só a voz da Helena | balão | explicar o engano |
+| 6 | “Metade de vinte são dez para a família, e sobram dez bombons, um terço da caixa.” | detalhe | O trecho de 20 se corta ao meio; 10 ficam cinza, 10 ficam claros; o rótulo 10 aparece nos três pedaços. | só a voz da Helena | primeira parte | contar junto |
+| 7 | “Para conferir, some as três partes: dez, mais dez, mais dez dá trinta, a caixa toda.” | detalhe | Os três pedaços de 10 brilham e somam 30; ao lado, a conta do Dedé com 10 + 15 + 5 riscada. | só a voz da Helena | barra | conferir |
+| 8 | “Explique em voz alta, como se fosse para o Dedé, qual era o inteiro em cada passo.” | medio | A cena parada na barra com as três partes de 10. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+
+**Voz do Dedé:** “Moleza: saíram vinte e cinco, então sobraram só cinco bombons.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** a barra de trinta com as três partes de dez marcadas, enquanto quem assiste explica em voz alta.
 

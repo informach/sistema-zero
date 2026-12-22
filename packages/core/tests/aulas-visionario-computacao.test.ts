@@ -104,6 +104,16 @@ for (const [i, par] of planos.entries()) {
           Object.assign(sol, { planos: sol.planos.slice(1) })
           expect(isFaiscaGameActivityCompleta(copia)).toBe(false)
         }
+        // O "Ver exemplo" tem plano próprio, que não pode usar uma escolha aceita onde há escolha
+        // recusada: o mesmo exemplo com o primeiro plano aceito é recusado.
+        expect(c.exemplo?.length).toBe(c.grupos.length)
+        const comResposta = structuredClone(block.activity)
+        const cfg = comResposta.momentos[j]?.interaction.config
+        const sol = comResposta.momentos[j]?.interaction.solution
+        if (cfg?.mechanic !== 'aula_vs_computacao' || sol?.mechanic !== 'aula_vs_computacao')
+          throw Error('Cena inválida')
+        Object.assign(cfg, { exemplo: sol.planos[0] })
+        expect(isFaiscaGameActivityCompleta(comResposta)).toBe(false)
         if (j === 1)
           expect(
             evaluateLearningNoServidor(block, { momento: 1, estado1: resposta(certa) }).passed,

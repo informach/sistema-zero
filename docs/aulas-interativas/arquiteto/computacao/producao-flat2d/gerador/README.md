@@ -14,14 +14,15 @@ Fonte única das 15 aulas do curso Estação Aberta. Só a biblioteca padrão do
 | Saída | O que muda |
 | --- | --- |
 | `roteiros/aula-N.md` | título, fala e Na tela de cada clipe; o Faça você e as Pistas são copiados do pedido e das pistas do manifesto; Para observar fica como está |
-| `nativo/aula-N.manifesto.json` | só os textos do vídeo: a história (fala sem tags), o título e a retomada (`rever`) de cada momento, o título de cada seção de vídeo e o título no `plannedVideo` |
-| `vozes/aulas-arquiteto.elevenlabs.txt` | a voz da professora, as 30 falas na ordem dos manifestos, separadas por `[long pause]` |
+| `nativo/aula-N.manifesto.json` | só os textos do vídeo: a história (fala sem tags, com as falas do Zappy, do Dedé e da Debinha entre aspas e sem a abertura do curso, que termina em "Vamos começar?"), o título e a retomada (`rever`) de cada momento, o título de cada seção de vídeo e o título no `plannedVideo` |
+| `vozes/aulas-arquiteto.elevenlabs.txt` | a voz da professora, as 30 falas na ordem dos manifestos, separadas por `[long pause]`; a Helena grava também as frases do Zappy, do Dedé e da Debinha, que a montagem troca pela voz de cada um |
+| `vozes/zappy-videos.elevenlabs.txt`, `vozes/dede-videos.elevenlabs.txt`, `vozes/debinha-videos.elevenlabs.txt` | as falas de cada um nos vídeos, uma por bloco, na ordem dos clipes (`lotes` de [zappy_no_video.py](../../../../../propostas/aulas-animadas-2026-12-21/zappy_no_video.py)) |
 | `vozes/zappy-atividades.elevenlabs.txt` | os textos que o Zappy lê na atividade, na ordem dos manifestos (história, pedido, pistas, retomada e retornos) |
 | `producao-flat2d/aula-N.storyboard.md` e `producao-flat2d/cenas.json` | storyboards e contrato de cena |
 
-Sem `--escrever`, o gerador só confere e mostra o tamanho, a duração estimada e as pausas de cada clipe. Ele recusa fala acima de 800 caracteres (o limite da história na atividade), travessão, retomada acima de 600, âncora ausente, repetida ou fora de ordem, `[short pause]` sem pausa no storyboard (e o contrário), pausa sem a Helena em `escuta`, ator fora do elenco, alvo fora dos objetos e do elenco, pose, expressão, plano ou mecanismo fora do vocabulário do contrato, e uma lista de clipes que não seja a dos 30 do curso.
+Sem `--escrever`, o gerador só confere e mostra o tamanho, a duração estimada e as pausas de cada clipe. Ele recusa história acima de 800 caracteres (o limite da atividade, contadas as aspas das falas do Zappy, do Dedé e da Debinha), travessão, retomada acima de 600, âncora ausente, repetida ou fora de ordem, `[short pause]` sem pausa no storyboard (e o contrário), pausa sem a Helena em `escuta`, ator fora do elenco, alvo fora dos objetos e do elenco, pose, expressão, plano ou mecanismo fora do vocabulário do contrato (as poses do Zappy são as da arte oficial; Dedé e Debinha também têm `falando`), o Zappy atuando numa pausa, o Zappy, o Dedé ou a Debinha fora do contrato (`conferir_zappy` e `conferir_criancas`) e uma lista de clipes que não seja a dos 30 do curso.
 
-Cada linha de `rows` é um momento do storyboard: âncora (trecho exato da fala, sem as tags), plano, alvo, mecanismo, imagem, atuação (ator, pose, expressão), o que fica parado, função, segundos de pausa e uma nota de atuação. Gestos da Helena entre crases na nota (`joinha-cima`, `joinha-baixo`) viram eventos de pose no `cenas.json`.
+Cada linha de `rows` é um momento do storyboard: âncora (trecho exato da fala, sem as tags), plano, alvo, mecanismo, imagem, atuação (ator, pose, expressão), o que fica parado, função, segundos de pausa e uma nota de atuação. A fala do Zappy, do Dedé ou da Debinha é a linha em que ele tem a pose `falando`: a âncora é a frase inteira. Gestos da Helena entre crases na nota (`joinha-cima`, `joinha-baixo`) viram eventos de pose no `cenas.json`.
 
 Para mudar uma fala ou uma cena, edite o arquivo das aulas e rode:
 

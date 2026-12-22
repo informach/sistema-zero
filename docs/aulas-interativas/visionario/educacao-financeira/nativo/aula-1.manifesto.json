@@ -2,15 +2,15 @@
   "version": 5,
   "courseSlug": "educacao-financeira-visionario",
   "lessonSlug": "educacao-financeira-visionario-aula-1",
-  "title": "O dinheiro e as instituições",
+  "title": "Dinheiro, reserva e conta",
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Para que existe dinheiro?\n\nExplicar como uma unidade de valor facilita trocas e reconhecer que o dinheiro disponível é limitado.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a01-p01"
+      "plannedVideo": "Título: Para que existe dinheiro?\n\nReconhecer o dinheiro como meio de troca, unidade de conta e reserva de valor e separar a reserva antes de testar se uma proposta cabe no orçamento.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a01-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Dinheiro, conta, Pix e instituições\n\nDistinguir saldo, meio de pagamento e instituição; relacionar serviços a seus responsáveis.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a01-p02"
+      "plannedVideo": "Título: O que já está na conta hoje?\n\nCalcular o saldo do dia só com o que já aconteceu, separar dele o limite, que é crédito, e o que está agendado, e reconhecer o Pix como meio que move o dinheiro e a compra no crédito como obrigação futura.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a01-p02"
     },
     {
       "key": "consulta",
@@ -41,8 +41,8 @@
                 "kind": "faisca_game",
                 "prompt": "Registre uma proposta sem o letreiro.",
                 "hints": [
-                  "Some o som a uma só cobertura e confira se restam pelo menos R$ 150.",
-                  "Aplique o fator 1,08 só ao som.",
+                  "Monte o som com uma cobertura de cada vez. A reserva continua inteira?",
+                  "O aumento vale para qual item? Recalcule só ele e veja quanto sobra para a cobertura.",
                   "Compare o teto calculado com cada preço, sem somar as duas coberturas."
                 ],
                 "config": {
@@ -83,8 +83,8 @@
                   "fim": 2,
                   "previsao": 1,
                   "revisao": 25320,
-                  "variacao": "Confira a conta. Aplique o fator 1,08 só ao som.",
-                  "ajuste": "Confira o quadro. Some o som a uma só cobertura e confira se restam pelo menos R$ 150.",
+                  "variacao": "Confira a conta. O aumento vale para qual item? Recalcule só ele e veja quanto sobra para a cobertura.",
+                  "ajuste": "Confira o quadro. Monte o som com uma cobertura de cada vez. A reserva continua inteira?",
                   "tente": "Compare o teto calculado com cada preço, sem somar as duas coberturas.",
                   "explanation": "Com o som original, sobram R$ 160 com a tenda ou R$ 225 com a lona. O novo som custa R$ 496,80. Dos R$ 750 disponíveis para gastos, sobram R$ 253,20 para cobertura. A tenda excede esse teto em R$ 26,80."
                 }
@@ -99,8 +99,8 @@
                 "kind": "faisca_game",
                 "prompt": "Selecione somente os movimentos já liquidados.",
                 "hints": [
-                  "Saldo disponível não inclui o limite nem antecipa a saída de amanhã.",
-                  "Parta dos R$ 487 conferidos e retire as duas saídas.",
+                  "Pergunte de cada linha: o dinheiro já se mexeu hoje? Ele é mesmo da conta?",
+                  "Parta do saldo de hoje. O que sai amanhã, além do Pix marcado?",
                   "Distinga o prestador do serviço, o instrumento e a origem do dinheiro."
                 ],
                 "config": {
@@ -141,8 +141,8 @@
                   "fim": 0,
                   "previsao": 0,
                   "revisao": 40450,
-                  "variacao": "Confira a conta. Parta dos R$ 487 conferidos e retire as duas saídas.",
-                  "ajuste": "Confira o quadro. Saldo disponível não inclui o limite nem antecipa a saída de amanhã.",
+                  "variacao": "Confira a conta. Parta do saldo de hoje. O que sai amanhã, além do Pix marcado?",
+                  "ajuste": "Confira o quadro. Pergunte de cada linha: o dinheiro já se mexeu hoje? Ele é mesmo da conta?",
                   "tente": "Distinga o prestador do serviço, o instrumento e a origem do dinheiro.",
                   "explanation": "O Pix recebido aumentou o saldo para R$ 635 antes do débito. O dia fecha em R$ 487. Depois das duas saídas ficam R$ 404,50. O limite pode gerar dívida."
                 }
@@ -157,7 +157,7 @@
     {
       "key": "parte-1",
       "title": "Para que existe dinheiro?",
-      "objective": "Explicar como uma unidade de valor facilita trocas e reconhecer que o dinheiro disponível é limitado.",
+      "objective": "Reconhecer o dinheiro como meio de troca, unidade de conta e reserva de valor e separar a reserva antes de testar se uma proposta cabe no orçamento.",
       "intent": "explanation",
       "blockKeys": ["video-1", "consulta"],
       "workspaceKey": null,
@@ -170,8 +170,8 @@
     },
     {
       "key": "parte-2",
-      "title": "Dinheiro, conta, Pix e instituições",
-      "objective": "Distinguir saldo, meio de pagamento e instituição; relacionar serviços a seus responsáveis.",
+      "title": "O que já está na conta hoje?",
+      "objective": "Calcular o saldo do dia só com o que já aconteceu, separar dele o limite, que é crédito, e o que está agendado, e reconhecer o Pix como meio que move o dinheiro e a compra no crédito como obrigação futura.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

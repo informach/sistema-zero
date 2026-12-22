@@ -51,12 +51,15 @@ Duração estimada: 62 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “A Debinha está arrumando a despensa, e as caixas de leite formam uma pilha bem certinha.” | conjunto | Despensa; Debinha diante de uma pilha de caixas de leite vista de frente: duas fileiras de 3. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `repouso` | pilha | situar |
-| 2 | “De frente, ela vê três caixas em cada fileira e duas fileiras.” | conjunto | Um balão de pensamento sobre a Debinha com o numeral 6. | Debinha `apontar-d` | pilha | mostrar o engano |
-| 3 | “Será que são só seis?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar` | tudo | prever |
-| 4 | “A Debinha contou só as caixas que aparecem.” | superior | Vista de cima da pilha: três filas de 3; as duas filas de trás acendem. | só a voz da Helena | fila da frente | explicar o engano |
-| 5 | “Então cada camada tem três filas de três, nove caixas.” | superior | As filas acendem com 3, 6 e 9; depois as duas camadas, com 9 e 18. | só a voz da Helena | filas contadas | contar junto |
-| 6 | “Por isso, antes de contar um bloco, olhe também de cima: as filas de trás não aparecem de frente, mas estão lá.” | medio | O balão da Debinha some; ela faz cara de descoberta. | Helena `apresentar` (satisfeita); Debinha `surpresa` | pilha | nomear a ideia |
-| 7 | “Explique em voz alta, como se fosse para a Debinha, por que a pilha tem mais do que seis caixas.” | medio | A cena parada na pilha, com a vista de cima ao lado. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
+| 2 | “De frente, ela vê três caixas em cada fileira e duas fileiras.” | conjunto | Debinha conta com o dedo as caixas da frente, fileira por fileira. | Debinha `apontar-d` | pilha | mostrar o engano |
+| 3 | “Pronto, contei tudo: são seis caixas de leite!” | conjunto | Debinha fala, apontando a pilha; um balão de pensamento sobre ela com o numeral 6; nada mais se mexe. | Debinha `falando` | pilha | mostrar o engano |
+| 4 | “Será que são só seis?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar` | tudo | prever |
+| 5 | “A Debinha contou só as caixas que aparecem.” | superior | Vista de cima da pilha: três filas de 3; as duas filas de trás acendem. | só a voz da Helena | fila da frente | explicar o engano |
+| 6 | “Então cada camada tem três filas de três, nove caixas.” | superior | As filas acendem com 3, 6 e 9; depois as duas camadas, com 9 e 18. | só a voz da Helena | filas contadas | contar junto |
+| 7 | “Por isso, antes de contar um bloco, olhe também de cima: as filas de trás não aparecem de frente, mas estão lá.” | medio | O balão da Debinha some; ela faz cara de descoberta. | Helena `apresentar` (satisfeita); Debinha `surpresa` | pilha | nomear a ideia |
+| 8 | “Explique em voz alta, como se fosse para a Debinha, por que a pilha tem mais do que seis caixas.” | medio | A cena parada na pilha, com a vista de cima ao lado. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
+
+**Voz da Debinha:** “Pronto, contei tudo: são seis caixas de leite!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Último quadro:** a pilha vista de cima, com as filas de trás acesas e o 18, enquanto quem assiste explica em voz alta.
 

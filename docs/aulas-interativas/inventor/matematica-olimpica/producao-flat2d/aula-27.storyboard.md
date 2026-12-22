@@ -6,19 +6,22 @@ Fala completa e Na tela: [roteiro da aula](../aulas/27-quadrados-magicos.roteiro
 
 ## Clipe video-27-ideia · A soma de todos, repartida
 
-Duração estimada: 79 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `mural-do-intervalo` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor-escola`, Debinha Inventor `debinha-inventor-escola`
+Duração estimada: 81 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `mural-do-intervalo` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor-escola`, Debinha Inventor `debinha-inventor-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “No mural do intervalo, o desafio da semana é um quadrado mágico: os números de zero a oito, cada um uma vez, numa grade de três por três.” | conjunto | Corredor da escola; Debinha de caneta na mão diante do mural com a grade vazia; Dedé ao lado, com a cartela dos números de 0 a 8. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `repouso`; Dedé `repouso` | mural | situar |
 | 2 | “A regra é que todas as linhas, todas as colunas e as duas diagonais tenham a mesma soma.” | detalhe | A grade vazia; as linhas, as colunas e as diagonais acendem, uma família de cada vez. | só a voz da Helena | grade | apresentar a regra |
 | 3 | “Antes de preencher, quanto você aposta que cada linha vai somar?” | detalhe | Nada se mexe; a área Hipótese do quadro de investigação pulsa. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | levantar uma hipótese |
-| 4 | “A Debinha começou testando números às cegas, e cada troca desmanchava outra linha.” | conjunto | Debinha escreve e apaga números na grade; uma linha fica certa e outra fica errada. | Debinha `pensar`; Dedé `repouso` | cartela | mostrar a dificuldade |
-| 5 | “Então o Dedé sugeriu olhar só as linhas.” | detalhe | As três linhas da grade ganham cores diferentes; os nove números da cartela caem, cada um numa linha, sem sobrar nenhum. | só a voz da Helena | cartela | nomear a ideia |
-| 6 | “De zero a oito, a soma de todos é trinta e seis.” | detalhe | Ao lado da grade, 0 + 1 + … + 8 = 36 e, embaixo, 36 ÷ 3 = 12, com os rótulos “soma de todos” e “linhas”. | só a voz da Helena | grade | notação com significado |
-| 7 | “A Debinha testou numa linha: sete, zero e cinco somam doze.” | detalhe | A primeira linha da grade recebe 7, 0 e 5; o 12 aparece ao lado dela. | só a voz da Helena | conta | testar |
-| 8 | “Mas uma linha certa é só um caso.” | medio | Helena de volta; atrás dela, a grade com uma linha preenchida e a conta 36 ÷ 3 = 12. | Helena `apresentar` (atencao); Debinha `repouso`; Dedé `repouso` | grade | separar teste de prova |
-| 9 | “Explique em voz alta por que a conta da soma de todos vale para as três linhas ao mesmo tempo.” | conjunto | O mural parado, com a linha preenchida e a conta ao lado. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
+| 4 | “Vou chutando números até encaixar, uma hora dá certo.” | conjunto | Debinha fala, destampando a caneta diante da grade; nada mais se mexe. | Debinha `falando`; Dedé `repouso` | cartela | anunciar o plano |
+| 5 | “Só que cada troca desmanchava outra linha.” | conjunto | Debinha escreve e apaga números na grade; uma linha fica certa e outra fica errada. | Debinha `pensar`; Dedé `repouso` | cartela | mostrar a dificuldade |
+| 6 | “Então o Dedé sugeriu olhar só as linhas.” | detalhe | As três linhas da grade ganham cores diferentes; os nove números da cartela caem, cada um numa linha, sem sobrar nenhum. | só a voz da Helena | cartela | nomear a ideia |
+| 7 | “De zero a oito, a soma de todos é trinta e seis.” | detalhe | Ao lado da grade, 0 + 1 + … + 8 = 36 e, embaixo, 36 ÷ 3 = 12, com os rótulos “soma de todos” e “linhas”. | só a voz da Helena | grade | notação com significado |
+| 8 | “A Debinha testou numa linha: sete, zero e cinco somam doze.” | detalhe | A primeira linha da grade recebe 7, 0 e 5; o 12 aparece ao lado dela. | só a voz da Helena | conta | testar |
+| 9 | “Mas uma linha certa é só um caso.” | medio | Helena de volta; atrás dela, a grade com uma linha preenchida e a conta 36 ÷ 3 = 12. | Helena `apresentar` (atencao); Debinha `repouso`; Dedé `repouso` | grade | separar teste de prova |
+| 10 | “Explique em voz alta por que a conta da soma de todos vale para as três linhas ao mesmo tempo.” | conjunto | O mural parado, com a linha preenchida e a conta ao lado. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
+
+**Voz da Debinha:** “Vou chutando números até encaixar, uma hora dá certo.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Último quadro:** o quadrado do mural com a linha 7, 0 e 5 preenchida e a conta da soma de todos ao lado, parados, enquanto quem assiste explica por que vale para as três linhas.
 

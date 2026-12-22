@@ -8,14 +8,15 @@
       "clipe": "video-1-ideia",
       "aula": 1,
       "titulo": "A regra que o robô precisa seguir",
-      "duracaoEstimadaS": 105,
-      "elenco": ["helena", "dede-arquiteto"],
+      "duracaoEstimadaS": 134,
+      "elenco": ["helena", "dede-arquiteto", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-arquiteto": "dede-arquiteto"
       },
       "cenario": "laboratorio-maker",
       "objetos": [
+        "abertura-do-curso",
         "robo-da-equipe",
         "carta-de-numero",
         "quadro-de-investigacao",
@@ -25,9 +26,15 @@
       ],
       "planos": [
         {
-          "ancora": "Na equipe de robótica, o Dedé programa o robô para uma prova: pegar três cartões numerados e montar o maior número possível.",
+          "ancora": "Oi, eu sou a Helena, e este é o curso A arquitetura de uma boa solução: uma solução se monta como um robô, com plano, peças e teste.",
+          "plano": "medio",
+          "alvo": "abertura"
+        },
+        {
+          "ancora": "Vamos começar?",
           "plano": "conjunto",
-          "alvo": "cena"
+          "alvo": "abertura",
+          "transicao": "iris"
         },
         {
           "ancora": "O programa precisa de uma regra que valha para quaisquer três cartões.",
@@ -46,6 +53,75 @@
         }
       ],
       "eventos": [
+        {
+          "ancora": "Oi, eu sou a Helena, e este é o curso A arquitetura de uma boa solução: uma solução se monta como um robô, com plano, peças e teste.",
+          "alvo": "abertura",
+          "mecanismo": "aparecer",
+          "detalhe": "Fundo claro do curso; Helena de frente, com o título “A arquitetura de uma boa solução” ao lado dela e, embaixo, um robô desenhado em peças encaixadas."
+        },
+        {
+          "ancora": "Oi, eu sou a Helena, e este é o curso A arquitetura de uma boa solução: uma solução se monta como um robô, com plano, peças e teste.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Então o meu trabalho é tentar derrubar cada plano?",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Então o meu trabalho é tentar derrubar cada plano?",
+          "alvo": "helena",
+          "pose": "repouso",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "É isso, Zappy!",
+          "alvo": "abertura",
+          "mecanismo": "aparecer",
+          "detalhe": "Três desenhos aparecem um de cada vez, quando nomeados: um quadro com uma hipótese e um visto de teste; uma letra com uma etiqueta embaixo; uma solução em linhas com uma lupa sobre uma das linhas."
+        },
+        {
+          "ancora": "É isso, Zappy!",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "É isso, Zappy!",
+          "alvo": "zappy",
+          "pose": "pensando"
+        },
+        {
+          "ancora": "Em cada aula, primeiro você assiste; depois aposta e testa no Faça você.",
+          "alvo": "abertura",
+          "mecanismo": "aparecer",
+          "detalhe": "Os três desenhos ficam pequenos em fila; ao lado, um vídeo e, depois dele, a tela do Faça você."
+        },
+        {
+          "ancora": "Em cada aula, primeiro você assiste; depois aposta e testa no Faça você.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Em cada aula, primeiro você assiste; depois aposta e testa no Faça você.",
+          "alvo": "zappy",
+          "pose": "saudacao"
+        },
+        {
+          "ancora": "Vamos começar?",
+          "alvo": "abertura",
+          "mecanismo": "troca-estado",
+          "detalhe": "A abertura sai da tela; entra o laboratório da equipe de robótica."
+        },
+        {
+          "ancora": "Vamos começar?",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
         {
           "ancora": "Na equipe de robótica, o Dedé programa o robô para uma prova: pegar três cartões numerados e montar o maior número possível.",
           "alvo": "cena",
@@ -159,7 +235,7 @@
       "clipe": "video-1-ideia-1",
       "aula": 1,
       "titulo": "Dois cartões iguais",
-      "duracaoEstimadaS": 102,
+      "duracaoEstimadaS": 104,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -183,7 +259,7 @@
           "alvo": "cena"
         },
         {
-          "ancora": "O Dedé listou todas as ordens e achou só três números diferentes: cento e quarenta e quatro, quatrocentos e catorze e quatrocentos e quarenta e um.",
+          "ancora": "Na lista dele, só aparecem três números diferentes: cento e quarenta e quatro, quatrocentos e catorze e quatrocentos e quarenta e um.",
           "plano": "comparacao",
           "alvo": "lista-do-dede"
         },
@@ -233,7 +309,24 @@
           "pose": "sentado"
         },
         {
-          "ancora": "O Dedé listou todas as ordens e achou só três números diferentes: cento e quarenta e quatro, quatrocentos e catorze e quatrocentos e quarenta e um.",
+          "ancora": "Vou listar todas as ordens, assim nenhuma escapa.",
+          "alvo": "dede-arquiteto",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Vou listar todas as ordens, assim nenhuma escapa.",
+          "alvo": "helena",
+          "pose": "repouso",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Vou listar todas as ordens, assim nenhuma escapa.",
+          "alvo": "debinha-arquiteto",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Na lista dele, só aparecem três números diferentes: cento e quarenta e quatro, quatrocentos e catorze e quatrocentos e quarenta e um.",
           "alvo": "lista-do-dede",
           "mecanismo": "aparecer",
           "detalhe": "Na metade esquerda do quadro, a lista do Dedé cresce linha a linha: 144, 414 e 441; as ordens repetidas aparecem riscadas ao lado de cada uma."
@@ -779,7 +872,7 @@
       "clipe": "video-2-conferir",
       "aula": 2,
       "titulo": "Revisão com critério: de qual inteiro é o quinto?",
-      "duracaoEstimadaS": 84,
+      "duracaoEstimadaS": 87,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -844,6 +937,23 @@
           "alvo": "solucao-em-linhas",
           "mecanismo": "aparecer",
           "detalhe": "Solução em linhas numeradas, uma de cada vez: 1. 70 ÷ 2 = 35; restam 35. 2. 70 ÷ 5 = 14. 3. 35 − 14 = 21. Resposta: 21 mudas."
+        },
+        {
+          "ancora": "Somei as três partes e deu setenta, então para mim está certo.",
+          "alvo": "dede-arquiteto",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Somei as três partes e deu setenta, então para mim está certo.",
+          "alvo": "helena",
+          "pose": "repouso",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Somei as três partes e deu setenta, então para mim está certo.",
+          "alvo": "debinha-arquiteto",
+          "pose": "repouso"
         },
         {
           "ancora": "Qual linha tem a falha?",
@@ -1065,8 +1175,8 @@
       "clipe": "video-3-ideia-1",
       "aula": 3,
       "titulo": "Resto zero: o fim do bloco",
-      "duracaoEstimadaS": 106,
-      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+      "duracaoEstimadaS": 114,
+      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-arquiteto": "dede-arquiteto",
@@ -1149,6 +1259,27 @@
           "alvo": "notacao-da-debinha",
           "mecanismo": "aparecer",
           "detalhe": "Na metade direita, na mesma altura, 33 = 3 · 11 + 0, com “blocos inteiros” sob o 11 e “lugar no bloco” sob o 0."
+        },
+        {
+          "ancora": "Resto zero, então toca a música zero, antes do funk?",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Resto zero, então toca a música zero, antes do funk?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Resto zero, então toca a música zero, antes do funk?",
+          "alvo": "dede-arquiteto",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Resto zero, então toca a música zero, antes do funk?",
+          "alvo": "debinha-arquiteto",
+          "pose": "repouso"
         },
         {
           "ancora": "Resto zero quer dizer a primeira música de um bloco novo ou a última de um bloco?",
@@ -1235,7 +1366,7 @@
       "clipe": "video-3-conferir",
       "aula": 3,
       "titulo": "Revisão com critério: onde termina o bloco",
-      "duracaoEstimadaS": 84,
+      "duracaoEstimadaS": 85,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -1251,7 +1382,7 @@
           "alvo": "cena"
         },
         {
-          "ancora": "Ele quis saber o exercício do dia vinte e três e escreveu em linhas.",
+          "ancora": "Ele escreveu em linhas.",
           "plano": "detalhe",
           "alvo": "solucao-em-linhas"
         },
@@ -1290,7 +1421,24 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Ele quis saber o exercício do dia vinte e três e escreveu em linhas.",
+          "ancora": "Quero achar o exercício do dia vinte e três sem contar no dedo.",
+          "alvo": "dede-arquiteto",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Quero achar o exercício do dia vinte e três sem contar no dedo.",
+          "alvo": "helena",
+          "pose": "repouso",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Quero achar o exercício do dia vinte e três sem contar no dedo.",
+          "alvo": "debinha-arquiteto",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Ele escreveu em linhas.",
           "alvo": "solucao-em-linhas",
           "mecanismo": "aparecer",
           "detalhe": "Solução em linhas numeradas, uma de cada vez: 1. “O bloco tem 5 exercícios.” 2. “4 blocos de 5 chegam ao 20; sobram 3.” 3. “O 20 é corrida, então o 23 é flexão.”"
@@ -1442,18 +1590,19 @@
           "detalhe": "O quadro de investigação aparece com as três áreas fixas; na área Problema, “quantos modelos?”."
         },
         {
-          "ancora": "A hipótese do Dedé: quatro mais dois mais dois, oito modelos.",
-          "alvo": "hipotese",
-          "mecanismo": "aparecer",
-          "detalhe": "Na área Hipótese: 4 + 2 + 2 = 8."
-        },
-        {
-          "ancora": "A hipótese do Dedé: quatro mais dois mais dois, oito modelos.",
+          "ancora": "Para mim são oito modelos: quatro mais dois mais dois.",
           "alvo": "dede-arquiteto",
-          "pose": "pensar"
+          "mecanismo": "aparecer",
+          "detalhe": "Dedé fala, contando as amostras na mesa; na área Hipótese aparece 4 + 2 + 2 = 8."
         },
         {
-          "ancora": "A hipótese do Dedé: quatro mais dois mais dois, oito modelos.",
+          "ancora": "Para mim são oito modelos: quatro mais dois mais dois.",
+          "alvo": "dede-arquiteto",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Para mim são oito modelos: quatro mais dois mais dois.",
           "alvo": "debinha-arquiteto",
           "pose": "repouso"
         },
@@ -1550,8 +1699,8 @@
       "clipe": "video-4-ideia-1",
       "aula": 4,
       "titulo": "Complemento ou casos",
-      "duracaoEstimadaS": 92,
-      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+      "duracaoEstimadaS": 98,
+      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-arquiteto": "dede-arquiteto-escola",
@@ -1661,7 +1810,45 @@
           "ancora": "Os casos mostram, linha por linha, onde está cada proibição.",
           "alvo": "duas-estrategias",
           "mecanismo": "comparar",
-          "detalhe": "Embaixo dos casos, o rótulo “Onde está cada proibição”; embaixo da tabela, “Curto com poucos proibidos”; uma linha inteira da tabela pisca e é riscada."
+          "detalhe": "Embaixo dos casos, o rótulo “Onde está cada proibição”; embaixo da tabela, “Curto com poucos proibidos”."
+        },
+        {
+          "ancora": "Então eu risco a linha inteira do atum e pronto?",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Então eu risco a linha inteira do atum e pronto?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Então eu risco a linha inteira do atum e pronto?",
+          "alvo": "dede-arquiteto",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Então eu risco a linha inteira do atum e pronto?",
+          "alvo": "debinha-arquiteto",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Boa tentativa, Zappy, mas atenção: o complemento tira só os pares proibidos, cada um uma vez, e não a linha nem a coluna inteira.",
+          "alvo": "tabela-do-dede",
+          "mecanismo": "troca-estado",
+          "detalhe": "A linha do atum é riscada e volta; só as duas casas de cadeado ficam riscadas."
+        },
+        {
+          "ancora": "Boa tentativa, Zappy, mas atenção: o complemento tira só os pares proibidos, cada um uma vez, e não a linha nem a coluna inteira.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Boa tentativa, Zappy, mas atenção: o complemento tira só os pares proibidos, cada um uma vez, e não a linha nem a coluna inteira.",
+          "alvo": "zappy",
+          "pose": "pensando"
         },
         {
           "ancora": "Agora é a sua vez.",
@@ -1836,7 +2023,7 @@
       "clipe": "video-5-ideia",
       "aula": 5,
       "titulo": "Sorte não é garantia",
-      "duracaoEstimadaS": 91,
+      "duracaoEstimadaS": 89,
       "elenco": ["helena", "debinha-arquiteto", "dede-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -1908,15 +2095,21 @@
           "detalhe": "O quadro de investigação aparece ao lado da caixa com as três áreas fixas: Problema, Hipótese e Teste; na área Problema, “garantir 4 da mesma cor” e as três cores."
         },
         {
-          "ancora": "O Dedé respondeu rápido: quatro bastam, se vierem todas azuis.",
-          "alvo": "hipotese",
+          "ancora": "Quatro bastam, é só virem todas azuis.",
+          "alvo": "dede-arquiteto",
           "mecanismo": "aparecer",
-          "detalhe": "Na área Hipótese, “4 bastam?” e quatro pulseiras azuis em fila."
+          "detalhe": "Dedé fala, apontando a caixa; na área Hipótese aparecem “4 bastam?” e quatro pulseiras azuis em fila."
         },
         {
-          "ancora": "O Dedé respondeu rápido: quatro bastam, se vierem todas azuis.",
+          "ancora": "Quatro bastam, é só virem todas azuis.",
           "alvo": "dede-arquiteto",
-          "pose": "apontar-d"
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Quatro bastam, é só virem todas azuis.",
+          "alvo": "debinha-arquiteto",
+          "pose": "repouso"
         },
         {
           "ancora": "Quatro pulseiras garantem quatro da mesma cor?",
@@ -1995,8 +2188,8 @@
       "clipe": "video-5-ideia-1",
       "aula": 5,
       "titulo": "Cem sorteios ou um pior caso",
-      "duracaoEstimadaS": 100,
-      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+      "duracaoEstimadaS": 106,
+      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-arquiteto": "dede-arquiteto",
@@ -2030,9 +2223,9 @@
           "alvo": "solucao-em-linhas"
         },
         {
-          "ancora": "Testar muitas vezes mostra o que é comum, não o que é garantido.",
+          "ancora": "E se eu rodar a simulação mil vezes, aí garante?",
           "plano": "comparacao",
-          "alvo": "duas-estrategias"
+          "alvo": "zappy"
         },
         {
           "ancora": "Agora é a sua vez, com caixas.",
@@ -2111,20 +2304,46 @@
           "detalhe": "A solução da Debinha em linhas numeradas: “1. Sem repetir: no máximo 1 de cada tipo.” “2. 6 tipos: 6 gemas sem repetição.” “3. A 7ª repete.” A linha 2 ganha contorno, e a fila de seis gemas diferentes acende ao lado."
         },
         {
-          "ancora": "Testar muitas vezes mostra o que é comum, não o que é garantido.",
+          "ancora": "E se eu rodar a simulação mil vezes, aí garante?",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
+          "ancora": "E se eu rodar a simulação mil vezes, aí garante?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "E se eu rodar a simulação mil vezes, aí garante?",
+          "alvo": "dede-arquiteto",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "E se eu rodar a simulação mil vezes, aí garante?",
+          "alvo": "debinha-arquiteto",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Nem com mil, Zappy.",
           "alvo": "duas-estrategias",
           "mecanismo": "comparar",
           "detalhe": "Embaixo da simulação, o rótulo “O que é comum”; embaixo do pior caso, “O que é garantido”."
         },
         {
-          "ancora": "Testar muitas vezes mostra o que é comum, não o que é garantido.",
+          "ancora": "Nem com mil, Zappy.",
           "alvo": "dede-arquiteto",
           "pose": "surpresa"
         },
         {
-          "ancora": "Testar muitas vezes mostra o que é comum, não o que é garantido.",
+          "ancora": "Nem com mil, Zappy.",
           "alvo": "debinha-arquiteto",
           "pose": "repouso"
+        },
+        {
+          "ancora": "Nem com mil, Zappy.",
+          "alvo": "zappy",
+          "pose": "pensando"
         },
         {
           "ancora": "Agora é a sua vez, com caixas.",
@@ -2770,7 +2989,7 @@
       "clipe": "video-7-ideia",
       "aula": 7,
       "titulo": "O resto é menor que o divisor",
-      "duracaoEstimadaS": 80,
+      "duracaoEstimadaS": 78,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -2791,9 +3010,9 @@
           "alvo": "cena"
         },
         {
-          "ancora": "O Dedé fechou cinco kits e anotou: cinco kits e sobram treze parafusos.",
+          "ancora": "Pronto: cinco kits fechados, e sobram treze parafusos.",
           "plano": "detalhe",
-          "alvo": "hipotese"
+          "alvo": "dede-arquiteto"
         },
         {
           "ancora": "A conta do Dedé está terminada?",
@@ -2835,15 +3054,21 @@
           "pose": "repouso"
         },
         {
-          "ancora": "O Dedé fechou cinco kits e anotou: cinco kits e sobram treze parafusos.",
-          "alvo": "hipotese",
+          "ancora": "Pronto: cinco kits fechados, e sobram treze parafusos.",
+          "alvo": "dede-arquiteto",
           "mecanismo": "aparecer",
-          "detalhe": "O quadro de investigação aparece ao lado com as três áreas fixas; na área Hipótese, “5 kits, sobram 13”."
+          "detalhe": "Dedé fala, apontando os parafusos soltos; o quadro de investigação aparece ao lado com as três áreas fixas e, na área Hipótese, “5 kits, sobram 13”."
         },
         {
-          "ancora": "O Dedé fechou cinco kits e anotou: cinco kits e sobram treze parafusos.",
+          "ancora": "Pronto: cinco kits fechados, e sobram treze parafusos.",
           "alvo": "dede-arquiteto",
-          "pose": "apontar-d"
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Pronto: cinco kits fechados, e sobram treze parafusos.",
+          "alvo": "debinha-arquiteto",
+          "pose": "repouso"
         },
         {
           "ancora": "A conta do Dedé está terminada?",
@@ -3202,7 +3427,7 @@
       "clipe": "video-8-ideia",
       "aula": 8,
       "titulo": "Duas sozinhas formam um par",
-      "duracaoEstimadaS": 80,
+      "duracaoEstimadaS": 77,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -3223,9 +3448,9 @@
           "alvo": "cena"
         },
         {
-          "ancora": "A Debinha desconfiou: dois ímpares deram par.",
+          "ancora": "Dois ímpares deram par, mas aposto que foi só coincidência.",
           "plano": "detalhe",
-          "alvo": "hipotese"
+          "alvo": "debinha-arquiteto"
         },
         {
           "ancora": "O que você aposta: sempre, às vezes ou nunca?",
@@ -3238,7 +3463,7 @@
           "alvo": "teste"
         },
         {
-          "ancora": "Não foi coincidência: a conta com letras vale para quaisquer dois ímpares, e a gincana foi só um caso.",
+          "ancora": "A conta com letras vale para quaisquer dois ímpares, e a gincana foi só um caso.",
           "plano": "medio",
           "alvo": "cena"
         },
@@ -3272,15 +3497,27 @@
           "pose": "repouso"
         },
         {
-          "ancora": "A Debinha desconfiou: dois ímpares deram par.",
-          "alvo": "hipotese",
+          "ancora": "Dois ímpares deram par, mas aposto que foi só coincidência.",
+          "alvo": "debinha-arquiteto",
           "mecanismo": "aparecer",
-          "detalhe": "O quadro de investigação aparece ao lado com as três áreas fixas; na área Hipótese, “ímpar + ímpar: sempre par?”."
+          "detalhe": "Debinha fala, olhando o placar; o quadro de investigação aparece ao lado com as três áreas fixas e, na área Hipótese, “ímpar + ímpar: sempre par?”."
         },
         {
-          "ancora": "A Debinha desconfiou: dois ímpares deram par.",
+          "ancora": "Dois ímpares deram par, mas aposto que foi só coincidência.",
           "alvo": "debinha-arquiteto",
-          "pose": "pensar"
+          "pose": "falando",
+          "tom": "[thoughtful]"
+        },
+        {
+          "ancora": "Dois ímpares deram par, mas aposto que foi só coincidência.",
+          "alvo": "helena",
+          "pose": "repouso",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Dois ímpares deram par, mas aposto que foi só coincidência.",
+          "alvo": "dede-arquiteto",
+          "pose": "repouso"
         },
         {
           "ancora": "O que você aposta: sempre, às vezes ou nunca?",
@@ -3318,18 +3555,18 @@
           "detalhe": "As duas sozinhas deslizam uma para a outra e ganham um arco de par; embaixo, (2a + 1) + (2b + 1) = 2a + 2b + 2 = 2(a + b + 1), com “a e b: os pares de cada um” sob as letras."
         },
         {
-          "ancora": "Não foi coincidência: a conta com letras vale para quaisquer dois ímpares, e a gincana foi só um caso.",
+          "ancora": "A conta com letras vale para quaisquer dois ímpares, e a gincana foi só um caso.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Não foi coincidência: a conta com letras vale para quaisquer dois ímpares, e a gincana foi só um caso.",
+          "ancora": "A conta com letras vale para quaisquer dois ímpares, e a gincana foi só um caso.",
           "alvo": "dede-arquiteto",
           "pose": "repouso"
         },
         {
-          "ancora": "Não foi coincidência: a conta com letras vale para quaisquer dois ímpares, e a gincana foi só um caso.",
+          "ancora": "A conta com letras vale para quaisquer dois ímpares, e a gincana foi só um caso.",
           "alvo": "debinha-arquiteto",
           "pose": "repouso"
         },
@@ -3363,8 +3600,8 @@
       "clipe": "video-8-ideia-1",
       "aula": 8,
       "titulo": "Tentar arrumações ou contar as casas",
-      "duracaoEstimadaS": 84,
-      "elenco": ["helena", "debinha-arquiteto", "dede-arquiteto"],
+      "duracaoEstimadaS": 88,
+      "elenco": ["helena", "debinha-arquiteto", "dede-arquiteto", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "debinha-arquiteto": "debinha-arquiteto",
@@ -3400,9 +3637,9 @@
           "alvo": "duas-estrategias"
         },
         {
-          "ancora": "E repare no limite: a conta prova que não dá quando o número de casas é ímpar.",
+          "ancora": "Então todo canteiro com número par de quadrados dá certo?",
           "plano": "medio",
-          "alvo": "cena"
+          "alvo": "zappy"
         },
         {
           "ancora": "Agora é a sua vez, com cartões de números ímpares.",
@@ -3491,16 +3728,32 @@
           "pose": "repouso"
         },
         {
-          "ancora": "E repare no limite: a conta prova que não dá quando o número de casas é ímpar.",
+          "ancora": "Então todo canteiro com número par de quadrados dá certo?",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Então todo canteiro com número par de quadrados dá certo?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Olha o limite, Zappy: a conta prova que não dá quando o número de casas é ímpar.",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Helena de frente; ao lado dela, um canteiro com número par de quadrados e um ponto de interrogação."
         },
         {
-          "ancora": "E repare no limite: a conta prova que não dá quando o número de casas é ímpar.",
+          "ancora": "Olha o limite, Zappy: a conta prova que não dá quando o número de casas é ímpar.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "atencao"
+        },
+        {
+          "ancora": "Olha o limite, Zappy: a conta prova que não dá quando o número de casas é ímpar.",
+          "alvo": "zappy",
+          "pose": "pensando"
         },
         {
           "ancora": "Agora é a sua vez, com cartões de números ímpares.",
@@ -3659,7 +3912,7 @@
       "clipe": "video-9-ideia",
       "aula": 9,
       "titulo": "A barra vira equação",
-      "duracaoEstimadaS": 96,
+      "duracaoEstimadaS": 94,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -3675,9 +3928,9 @@
           "alvo": "cena"
         },
         {
-          "ancora": "O Dedé tentou de cabeça: metade para cada, vinte e seis e vinte e seis, e depois os dez a mais para a azul.",
+          "ancora": "Fácil: metade para cada chapa e mais dez para a azul.",
           "plano": "detalhe",
-          "alvo": "hipotese"
+          "alvo": "dede-arquiteto"
         },
         {
           "ancora": "Confira no problema: os votos do Dedé fecham as duas condições?",
@@ -3719,15 +3972,27 @@
           "pose": "repouso"
         },
         {
-          "ancora": "O Dedé tentou de cabeça: metade para cada, vinte e seis e vinte e seis, e depois os dez a mais para a azul.",
+          "ancora": "Fácil: metade para cada chapa e mais dez para a azul.",
+          "alvo": "dede-arquiteto",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Fácil: metade para cada chapa e mais dez para a azul.",
+          "alvo": "helena",
+          "pose": "repouso",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Fácil: metade para cada chapa e mais dez para a azul.",
+          "alvo": "debinha-arquiteto",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "De cabeça, a conta dele dá azul trinta e seis e rosa vinte e seis.",
           "alvo": "hipotese",
           "mecanismo": "aparecer",
           "detalhe": "O quadro de investigação aparece ao lado com as três áreas fixas; na área Hipótese, “azul 36, rosa 26?”."
-        },
-        {
-          "ancora": "O Dedé tentou de cabeça: metade para cada, vinte e seis e vinte e seis, e depois os dez a mais para a azul.",
-          "alvo": "dede-arquiteto",
-          "pose": "apontar-d"
         },
         {
           "ancora": "Confira no problema: os votos do Dedé fecham as duas condições?",
@@ -4091,8 +4356,8 @@
       "clipe": "video-10-ideia",
       "aula": 10,
       "titulo": "Somar as condições",
-      "duracaoEstimadaS": 94,
-      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+      "duracaoEstimadaS": 97,
+      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-arquiteto": "dede-arquiteto-escola",
@@ -4122,9 +4387,9 @@
           "alvo": "teste"
         },
         {
-          "ancora": "Um limite: se a nota dissesse cinco a mais, x mais x daria vinte e três, e cada tamanho teria camisetas com meio.",
+          "ancora": "E se a nota dissesse cinco médias a mais, e não quatro?",
           "plano": "medio",
-          "alvo": "cena"
+          "alvo": "zappy"
         },
         {
           "ancora": "Explique em voz alta por que somar as duas equações faz o y sumir.",
@@ -4209,16 +4474,32 @@
           "detalhe": "Na área Teste, 11 + 7 = 18 e 11 − 7 = 4, os dois com visto; a área ganha contorno verde."
         },
         {
-          "ancora": "Um limite: se a nota dissesse cinco a mais, x mais x daria vinte e três, e cada tamanho teria camisetas com meio.",
+          "ancora": "E se a nota dissesse cinco médias a mais, e não quatro?",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
+          "ancora": "E se a nota dissesse cinco médias a mais, e não quatro?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Boa pergunta, Zappy.",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Helena de frente; ao lado, 2x = 23 e x = 11,5 riscado, com um cartão “camisetas são inteiras”."
         },
         {
-          "ancora": "Um limite: se a nota dissesse cinco a mais, x mais x daria vinte e três, e cada tamanho teria camisetas com meio.",
+          "ancora": "Boa pergunta, Zappy.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "atencao"
+        },
+        {
+          "ancora": "Boa pergunta, Zappy.",
+          "alvo": "zappy",
+          "pose": "pensando"
         },
         {
           "ancora": "Explique em voz alta por que somar as duas equações faz o y sumir.",
@@ -4250,7 +4531,7 @@
       "clipe": "video-10-ideia-1",
       "aula": 10,
       "titulo": "Somar ou substituir",
-      "duracaoEstimadaS": 109,
+      "duracaoEstimadaS": 110,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -4268,9 +4549,14 @@
       ],
       "planos": [
         {
-          "ancora": "No treino de basquete, o Dedé e a Debinha acertaram juntos dez cestas, e a Debinha acertou duas a mais.",
+          "ancora": "No treino de basquete, o Dedé e a Debinha acertaram juntos dez cestas.",
           "plano": "conjunto",
           "alvo": "cena"
+        },
+        {
+          "ancora": "Com B para as cestas dela e D para as dele: B mais D igual a dez, e B menos D igual a dois.",
+          "plano": "detalhe",
+          "alvo": "equacoes"
         },
         {
           "ancora": "O Dedé somou as condições: o D some, B mais B dá doze, e a Debinha acertou seis.",
@@ -4296,26 +4582,48 @@
       ],
       "eventos": [
         {
-          "ancora": "No treino de basquete, o Dedé e a Debinha acertaram juntos dez cestas, e a Debinha acertou duas a mais.",
+          "ancora": "No treino de basquete, o Dedé e a Debinha acertaram juntos dez cestas.",
           "alvo": "cena",
           "mecanismo": "aparecer",
-          "detalhe": "Quadra da escola; no placar eletrônico, “Juntos: 10” e “Debinha: +2”; os dois de camiseta de time, com a bola; embaixo, B + D = 10 e B − D = 2, com “B: cestas da Debinha” e “D: cestas do Dedé”. Helena à esquerda."
+          "detalhe": "Quadra da escola; no placar eletrônico, “Juntos: 10” e “Debinha: +2”; os dois de camiseta de time, com a bola. Helena à esquerda."
         },
         {
-          "ancora": "No treino de basquete, o Dedé e a Debinha acertaram juntos dez cestas, e a Debinha acertou duas a mais.",
+          "ancora": "No treino de basquete, o Dedé e a Debinha acertaram juntos dez cestas.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "No treino de basquete, o Dedé e a Debinha acertaram juntos dez cestas, e a Debinha acertou duas a mais.",
+          "ancora": "No treino de basquete, o Dedé e a Debinha acertaram juntos dez cestas.",
           "alvo": "dede-arquiteto",
           "pose": "repouso"
         },
         {
-          "ancora": "No treino de basquete, o Dedé e a Debinha acertaram juntos dez cestas, e a Debinha acertou duas a mais.",
+          "ancora": "No treino de basquete, o Dedé e a Debinha acertaram juntos dez cestas.",
           "alvo": "debinha-arquiteto",
           "pose": "repouso"
+        },
+        {
+          "ancora": "Fiz duas cestas a mais que você, Dedé.",
+          "alvo": "debinha-arquiteto",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Fiz duas cestas a mais que você, Dedé.",
+          "alvo": "helena",
+          "pose": "repouso",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Fiz duas cestas a mais que você, Dedé.",
+          "alvo": "dede-arquiteto",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Com B para as cestas dela e D para as dele: B mais D igual a dez, e B menos D igual a dois.",
+          "alvo": "equacoes",
+          "mecanismo": "aparecer",
+          "detalhe": "Embaixo do placar, B + D = 10 e B − D = 2, com “B: cestas da Debinha” e “D: cestas do Dedé”."
         },
         {
           "ancora": "O Dedé somou as condições: o D some, B mais B dá doze, e a Debinha acertou seis.",
@@ -4608,7 +4916,7 @@
           "alvo": "cena"
         },
         {
-          "ancora": "A Debinha escreveu a conta em linhas e concluiu: subiu vinte e desceu vinte, então voltou aos cinquenta.",
+          "ancora": "A Debinha escreveu a conta em linhas.",
           "plano": "detalhe",
           "alvo": "solucao-em-linhas"
         },
@@ -4652,10 +4960,27 @@
           "pose": "repouso"
         },
         {
-          "ancora": "A Debinha escreveu a conta em linhas e concluiu: subiu vinte e desceu vinte, então voltou aos cinquenta.",
+          "ancora": "A Debinha escreveu a conta em linhas.",
           "alvo": "solucao-em-linhas",
           "mecanismo": "aparecer",
           "detalhe": "O quadro de investigação; na área Hipótese, a solução da Debinha em linhas numeradas: 1. “2º lote: 50 + 20% de 50 = 60.” 2. “Na porta: 60 − 20% de 50 = 50.” 3. “Resposta: volta a R$ 50.”"
+        },
+        {
+          "ancora": "Subiu vinte e desceu vinte, então volta aos mesmos cinquenta reais.",
+          "alvo": "debinha-arquiteto",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Subiu vinte e desceu vinte, então volta aos mesmos cinquenta reais.",
+          "alvo": "helena",
+          "pose": "repouso",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Subiu vinte e desceu vinte, então volta aos mesmos cinquenta reais.",
+          "alvo": "dede-arquiteto",
+          "pose": "repouso"
         },
         {
           "ancora": "Por cento quer dizer em cada cem: vinte por cento de uma base B são vinte centésimos de B.",
@@ -5039,7 +5364,7 @@
       "clipe": "video-12-ideia",
       "aula": 12,
       "titulo": "A escala é uma razão",
-      "duracaoEstimadaS": 91,
+      "duracaoEstimadaS": 88,
       "elenco": ["helena", "debinha-arquiteto", "dede-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -5055,7 +5380,7 @@
           "alvo": "cena"
         },
         {
-          "ancora": "A Debinha fez a conta em três linhas e levou um susto: vinte quilômetros até a cachoeira.",
+          "ancora": "A Debinha fez a conta em três linhas.",
           "plano": "detalhe",
           "alvo": "solucao-em-linhas"
         },
@@ -5094,31 +5419,47 @@
           "pose": "repouso"
         },
         {
-          "ancora": "A Debinha fez a conta em três linhas e levou um susto: vinte quilômetros até a cachoeira.",
+          "ancora": "A Debinha fez a conta em três linhas.",
           "alvo": "solucao-em-linhas",
           "mecanismo": "aparecer",
           "detalhe": "A solução da Debinha em linhas numeradas: 1. “Escala 1 : 4000; trilha de 5 cm.” 2. “5 × 4000 = 20 000.” 3. “Resposta: 20 000 m, ou 20 km.”"
         },
         {
-          "ancora": "Vinte quilômetros a pé num passeio da escola?",
+          "ancora": "Vinte quilômetros a pé num passeio da escola, sério?",
+          "alvo": "debinha-arquiteto",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Vinte quilômetros a pé num passeio da escola, sério?",
+          "alvo": "helena",
+          "pose": "repouso",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Vinte quilômetros a pé num passeio da escola, sério?",
+          "alvo": "dede-arquiteto",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Qual linha merece desconfiança?",
           "alvo": "solucao-em-linhas",
           "mecanismo": "lugar-vazio",
           "detalhe": "Nada se mexe; as três linhas paradas."
         },
         {
-          "ancora": "Vinte quilômetros a pé num passeio da escola?",
+          "ancora": "Qual linha merece desconfiança?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         },
         {
-          "ancora": "Vinte quilômetros a pé num passeio da escola?",
+          "ancora": "Qual linha merece desconfiança?",
           "alvo": "debinha-arquiteto",
           "pose": "pensar"
         },
         {
-          "ancora": "Vinte quilômetros a pé num passeio da escola?",
+          "ancora": "Qual linha merece desconfiança?",
           "alvo": "dede-arquiteto",
           "pose": "pensar"
         },
@@ -5464,7 +5805,7 @@
       "clipe": "video-13-ideia",
       "aula": 13,
       "titulo": "Dois planos, um empate",
-      "duracaoEstimadaS": 107,
+      "duracaoEstimadaS": 104,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -5487,9 +5828,9 @@
           "alvo": "cena"
         },
         {
-          "ancora": "A hipótese do Dedé: o plano dele é sempre mais barato, porque começa em dez, e não em dezesseis.",
+          "ancora": "O meu plano começa em dez, então sai sempre mais barato.",
           "plano": "detalhe",
-          "alvo": "quadro-de-investigacao"
+          "alvo": "dede-arquiteto"
         },
         {
           "ancora": "E você, o que aposta?",
@@ -5531,10 +5872,27 @@
           "pose": "sentado"
         },
         {
-          "ancora": "A hipótese do Dedé: o plano dele é sempre mais barato, porque começa em dez, e não em dezesseis.",
-          "alvo": "quadro-de-investigacao",
+          "ancora": "O meu plano começa em dez, então sai sempre mais barato.",
+          "alvo": "dede-arquiteto",
           "mecanismo": "aparecer",
-          "detalhe": "O quadro de investigação; na área Hipótese, “o plano de R$ 10 é sempre mais barato?”."
+          "detalhe": "Dedé fala, mostrando o celular; o quadro de investigação aparece com “o plano de R$ 10 é sempre mais barato?” na área Hipótese."
+        },
+        {
+          "ancora": "O meu plano começa em dez, então sai sempre mais barato.",
+          "alvo": "dede-arquiteto",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "O meu plano começa em dez, então sai sempre mais barato.",
+          "alvo": "helena",
+          "pose": "repouso",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "O meu plano começa em dez, então sai sempre mais barato.",
+          "alvo": "debinha-arquiteto",
+          "pose": "sentado"
         },
         {
           "ancora": "E você, o que aposta?",
@@ -5941,7 +6299,7 @@
       "clipe": "video-14-ideia",
       "aula": 14,
       "titulo": "O endereço e a distância",
-      "duracaoEstimadaS": 97,
+      "duracaoEstimadaS": 96,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -6003,10 +6361,33 @@
           "detalhe": "B = (8, 6); embaixo de 8, “x: quanto anda na horizontal”; embaixo de 6, “y: quanto sobe”; um ponto fantasma em (6, 8) com “outro ponto”."
         },
         {
-          "ancora": "A Debinha testou o robô e escreveu em linhas: ele anda oito e sobe seis, então a distância de A até B é catorze.",
-          "alvo": "solucao-em-linhas",
+          "ancora": "O robô anda oito e sobe seis, então o baú fica a catorze.",
+          "alvo": "debinha-arquiteto",
           "mecanismo": "trajeto",
-          "detalhe": "A solução da Debinha em linhas numeradas: 1. “A = (0, 0) e B = (8, 6).” 2. “O robô anda 8 e sobe 6.” 3. “Distância AB = 8 + 6 = 14.”; na malha, o caminho em degraus."
+          "detalhe": "Debinha fala, com o controle na mão; na malha, o robô faz o caminho em degraus até o baú."
+        },
+        {
+          "ancora": "O robô anda oito e sobe seis, então o baú fica a catorze.",
+          "alvo": "debinha-arquiteto",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "O robô anda oito e sobe seis, então o baú fica a catorze.",
+          "alvo": "helena",
+          "pose": "repouso",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "O robô anda oito e sobe seis, então o baú fica a catorze.",
+          "alvo": "dede-arquiteto",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "A Debinha registrou o teste em três linhas.",
+          "alvo": "solucao-em-linhas",
+          "mecanismo": "aparecer",
+          "detalhe": "A solução da Debinha em linhas numeradas: 1. “A = (0, 0) e B = (8, 6).” 2. “O robô anda 8 e sobe 6.” 3. “Distância AB = 8 + 6 = 14.”; na malha, o caminho em degraus fica marcado."
         },
         {
           "ancora": "Catorze é a distância de A até B?",
@@ -6079,8 +6460,8 @@
       "clipe": "video-14-ideia-1",
       "aula": 14,
       "titulo": "Refazer as contas ou usar o fator",
-      "duracaoEstimadaS": 87,
-      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+      "duracaoEstimadaS": 95,
+      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-arquiteto": "dede-arquiteto",
@@ -6171,10 +6552,36 @@
           "pose": "repouso"
         },
         {
-          "ancora": "O fator da Debinha vale para qualquer ampliação, desde que os dois lados mudem pelo mesmo número.",
+          "ancora": "E se só o lado de baixo dobrar, a reta dobra também?",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
+          "ancora": "E se só o lado de baixo dobrar, a reta dobra também?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "E se só o lado de baixo dobrar, a reta dobra também?",
+          "alvo": "dede-arquiteto",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "E se só o lado de baixo dobrar, a reta dobra também?",
+          "alvo": "debinha-arquiteto",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Boa pergunta, Zappy: aí ela não dobra.",
           "alvo": "duas-estrategias",
           "mecanismo": "comparar",
           "detalhe": "Embaixo do fator, “os dois lados × o mesmo número”; nas contas, 400 = 4 × 100 acende; o quadrado sobre AB fica 4 vezes maior, e AB só 2."
+        },
+        {
+          "ancora": "Boa pergunta, Zappy: aí ela não dobra.",
+          "alvo": "zappy",
+          "pose": "pensando"
         },
         {
           "ancora": "Agora é a sua vez.",
@@ -6390,7 +6797,7 @@
           "alvo": "cena"
         },
         {
-          "ancora": "O Dedé, que vai pintar, fez a conta da tinta em três linhas: lado três vezes maior, três vezes mais tinta.",
+          "ancora": "O Dedé, que vai pintar, fez a conta da tinta em três linhas.",
           "plano": "detalhe",
           "alvo": "solucao-em-linhas"
         },
@@ -6429,10 +6836,27 @@
           "pose": "repouso"
         },
         {
-          "ancora": "O Dedé, que vai pintar, fez a conta da tinta em três linhas: lado três vezes maior, três vezes mais tinta.",
+          "ancora": "O Dedé, que vai pintar, fez a conta da tinta em três linhas.",
           "alvo": "solucao-em-linhas",
           "mecanismo": "aparecer",
           "detalhe": "A solução do Dedé em linhas numeradas: 1. “Banner: cada lado × 3.” 2. “A tinta cresce como o lado.” 3. “Tinta × 3: 3 latas no lugar de 1.”"
+        },
+        {
+          "ancora": "Lado três vezes maior, então três latas de tinta resolvem.",
+          "alvo": "dede-arquiteto",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Lado três vezes maior, então três latas de tinta resolvem.",
+          "alvo": "helena",
+          "pose": "repouso",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Lado três vezes maior, então três latas de tinta resolvem.",
+          "alvo": "debinha-arquiteto",
+          "pose": "repouso"
         },
         {
           "ancora": "Qual linha você questionaria?",
@@ -6806,7 +7230,7 @@
       "clipe": "video-16-ideia",
       "aula": 16,
       "titulo": "O varal de luzes",
-      "duracaoEstimadaS": 105,
+      "duracaoEstimadaS": 107,
       "elenco": ["helena", "debinha-arquiteto", "dede-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -6828,7 +7252,7 @@
           "alvo": "cena"
         },
         {
-          "ancora": "A Debinha calculou o fio em três linhas: seis mais oito, catorze metros.",
+          "ancora": "A Debinha registrou o cálculo em três linhas.",
           "plano": "detalhe",
           "alvo": "solucao-em-linhas"
         },
@@ -6877,7 +7301,24 @@
           "pose": "repouso"
         },
         {
-          "ancora": "A Debinha calculou o fio em três linhas: seis mais oito, catorze metros.",
+          "ancora": "É só somar seis e oito: compro catorze metros de fio.",
+          "alvo": "debinha-arquiteto",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "É só somar seis e oito: compro catorze metros de fio.",
+          "alvo": "helena",
+          "pose": "repouso",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "É só somar seis e oito: compro catorze metros de fio.",
+          "alvo": "dede-arquiteto",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "A Debinha registrou o cálculo em três linhas.",
           "alvo": "solucao-em-linhas",
           "mecanismo": "aparecer",
           "detalhe": "A solução da Debinha em linhas numeradas: 1. “Poste: 6 m; chão: 8 m.” 2. “Fio = 6 + 8.” 3. “Fio de 14 m.”; ao lado, o triângulo poste, chão e fio, com o ângulo reto marcado."
@@ -7112,8 +7553,8 @@
       "clipe": "video-16-conferir",
       "aula": 16,
       "titulo": "Revisão com critério: o maior lado da tirolesa",
-      "duracaoEstimadaS": 77,
-      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+      "duracaoEstimadaS": 84,
+      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-arquiteto": "dede-arquiteto",
@@ -7199,7 +7640,45 @@
           "ancora": "Na linha três.",
           "alvo": "solucao-em-linhas",
           "mecanismo": "contorno",
-          "detalhe": "O triângulo da tirolesa com o ângulo reto embaixo da plataforma de saída; o cabo ganha o rótulo “hipotenusa”; “14 > 13” com um x ao lado da linha 3."
+          "detalhe": "“14 > 13” com um x ao lado da linha 3; a linha 3 ganha contorno."
+        },
+        {
+          "ancora": "E como saber qual lado é a hipotenusa sem medir nada?",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
+          "ancora": "E como saber qual lado é a hipotenusa sem medir nada?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "E como saber qual lado é a hipotenusa sem medir nada?",
+          "alvo": "dede-arquiteto",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "E como saber qual lado é a hipotenusa sem medir nada?",
+          "alvo": "debinha-arquiteto",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Boa pergunta, Zappy.",
+          "alvo": "solucao-em-linhas",
+          "mecanismo": "contorno",
+          "detalhe": "O triângulo da tirolesa com o ângulo reto embaixo da plataforma de saída, que pisca; o cabo ganha o rótulo “hipotenusa”."
+        },
+        {
+          "ancora": "Boa pergunta, Zappy.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Boa pergunta, Zappy.",
+          "alvo": "zappy",
+          "pose": "pensando"
         },
         {
           "ancora": "Então o quadrado do cabo é a soma dos outros dois, e o que falta se acha tirando: cento e sessenta e nove menos vinte e cinco dá cento e quarenta e quatro.",
@@ -7260,7 +7739,7 @@
       "clipe": "video-17-ideia",
       "aula": 17,
       "titulo": "Um triângulo por lado?",
-      "duracaoEstimadaS": 109,
+      "duracaoEstimadaS": 106,
       "elenco": ["helena", "dede-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -7286,6 +7765,16 @@
           "ancora": "Para isso, ele precisa saber quanto os sete ângulos internos somam, sem medir um por um.",
           "plano": "detalhe",
           "alvo": "quadro-de-investigacao"
+        },
+        {
+          "ancora": "Cada lado dá um triângulo, então são sete de cento e oitenta.",
+          "plano": "medio",
+          "alvo": "dede-arquiteto"
+        },
+        {
+          "ancora": "Como pôr essa hipótese à prova antes de usar no jogo?",
+          "plano": "detalhe",
+          "alvo": "teste"
         },
         {
           "ancora": "Um bom teste é um caso em que a resposta já se sabe: o retângulo.",
@@ -7328,15 +7817,16 @@
           "detalhe": "O quadro de investigação aparece ao lado do notebook com as três áreas fixas; na área Problema, a arena de 7 lados e “soma dos ângulos internos?”."
         },
         {
-          "ancora": "A hipótese do Dedé: cada lado dá um triângulo, então são sete triângulos de cento e oitenta graus.",
-          "alvo": "hipotese",
+          "ancora": "Cada lado dá um triângulo, então são sete de cento e oitenta.",
+          "alvo": "dede-arquiteto",
           "mecanismo": "aparecer",
-          "detalhe": "Na área Hipótese: “7 lados → 7 triângulos → 7 × 180°?”."
+          "detalhe": "Dedé fala, sentado de frente para o quadro de investigação; na área Hipótese aparece “7 lados → 7 triângulos → 7 × 180°?”; nada mais se mexe."
         },
         {
-          "ancora": "A hipótese do Dedé: cada lado dá um triângulo, então são sete triângulos de cento e oitenta graus.",
+          "ancora": "Cada lado dá um triângulo, então são sete de cento e oitenta.",
           "alvo": "dede-arquiteto",
-          "pose": "pensar"
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
         },
         {
           "ancora": "Como pôr essa hipótese à prova antes de usar no jogo?",
@@ -7696,8 +8186,8 @@
       "clipe": "video-18-ideia",
       "aula": 18,
       "titulo": "A pirâmide de degraus",
-      "duracaoEstimadaS": 88,
-      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+      "duracaoEstimadaS": 92,
+      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-arquiteto": "dede-arquiteto",
@@ -7725,7 +8215,12 @@
           "alvo": "notacao"
         },
         {
-          "ancora": "Catorze é pouco mais da metade.",
+          "ancora": "Catorze de vinte e sete passa da metade, então a hipótese venceu?",
+          "plano": "medio",
+          "alvo": "zappy"
+        },
+        {
+          "ancora": "Boa tentativa, Zappy.",
           "plano": "comparacao",
           "alvo": "teste"
         },
@@ -7805,10 +8300,36 @@
           "pose": "apresentar"
         },
         {
-          "ancora": "Catorze é pouco mais da metade.",
+          "ancora": "Catorze de vinte e sete passa da metade, então a hipótese venceu?",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Catorze de vinte e sete passa da metade, então a hipótese venceu?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Catorze de vinte e sete passa da metade, então a hipótese venceu?",
+          "alvo": "dede-arquiteto",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Catorze de vinte e sete passa da metade, então a hipótese venceu?",
+          "alvo": "debinha-arquiteto",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Boa tentativa, Zappy.",
           "alvo": "teste",
           "mecanismo": "comparar",
           "detalhe": "Lado a lado, na mesma escala: a pirâmide de degraus de 3 camadas e uma de 6 camadas mais finas, cada uma com a pirâmide lisa desenhada por dentro; as quinas que sobram ficam em laranja e diminuem."
+        },
+        {
+          "ancora": "Boa tentativa, Zappy.",
+          "alvo": "zappy",
+          "pose": "pensando"
         },
         {
           "ancora": "A hipótese da metade não se sustenta: a pirâmide ocupa menos que meio bloco.",
@@ -7857,7 +8378,7 @@
       "clipe": "video-18-ideia-1",
       "aula": 18,
       "titulo": "Barracas de mesma base",
-      "duracaoEstimadaS": 106,
+      "duracaoEstimadaS": 105,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -7881,9 +8402,9 @@
           "alvo": "cena"
         },
         {
-          "ancora": "A Debinha comparou as bases: são iguais, então as barracas têm o mesmo ar.",
+          "ancora": "As bases são iguais, então aposto que as duas têm o mesmo ar.",
           "plano": "comparacao",
-          "alvo": "bases-da-debinha"
+          "alvo": "debinha-arquiteto"
         },
         {
           "ancora": "Agora é a sua vez.",
@@ -7921,15 +8442,16 @@
           "pose": "sentado"
         },
         {
-          "ancora": "A Debinha comparou as bases: são iguais, então as barracas têm o mesmo ar.",
-          "alvo": "bases-da-debinha",
+          "ancora": "As bases são iguais, então aposto que as duas têm o mesmo ar.",
+          "alvo": "debinha-arquiteto",
           "mecanismo": "aparecer",
-          "detalhe": "Na metade esquerda, as duas bases vistas de cima, iguais, com um sinal de igual entre elas."
+          "detalhe": "Debinha fala, da carteira; na metade esquerda, as duas bases vistas de cima, iguais, com um sinal de igual entre elas; nada mais se mexe."
         },
         {
-          "ancora": "A Debinha comparou as bases: são iguais, então as barracas têm o mesmo ar.",
+          "ancora": "As bases são iguais, então aposto que as duas têm o mesmo ar.",
           "alvo": "debinha-arquiteto",
-          "pose": "apontar-d"
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
         },
         {
           "ancora": "O Dedé pôs cada barraca dentro da caixa de mesma base e mesma altura e escreveu em linhas",
@@ -8140,8 +8662,8 @@
       "clipe": "video-19-ideia",
       "aula": 19,
       "titulo": "Bolas iguais, turmas com nome",
-      "duracaoEstimadaS": 101,
-      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+      "duracaoEstimadaS": 106,
+      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-arquiteto": "dede-arquiteto-escola",
@@ -8168,9 +8690,9 @@
           "alvo": "hipotese"
         },
         {
-          "ancora": "O limite: isso vale porque as bolas são iguais.",
+          "ancora": "E se cada bola fosse de uma cor diferente?",
           "plano": "medio",
-          "alvo": "limite"
+          "alvo": "zappy"
         },
         {
           "ancora": "Com três bolas e as mesmas duas turmas, diga em voz alta uma fila e a distribuição que ela representa.",
@@ -8255,16 +8777,42 @@
           "detalhe": "Embaixo das filas: c − 1 separadores; k + c − 1 posições; sob o k, “objetos iguais”; sob o c − 1, “separadores entre as caixas”."
         },
         {
-          "ancora": "O limite: isso vale porque as bolas são iguais.",
+          "ancora": "E se cada bola fosse de uma cor diferente?",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
+          "ancora": "E se cada bola fosse de uma cor diferente?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "E se cada bola fosse de uma cor diferente?",
+          "alvo": "dede-arquiteto",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "E se cada bola fosse de uma cor diferente?",
+          "alvo": "debinha-arquiteto",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Boa pergunta, Zappy!",
           "alvo": "limite",
           "mecanismo": "aparecer",
           "detalhe": "Helena de frente; ao lado, duas bolas de cores diferentes e um ponto de interrogação."
         },
         {
-          "ancora": "O limite: isso vale porque as bolas são iguais.",
+          "ancora": "Boa pergunta, Zappy!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "atencao"
+        },
+        {
+          "ancora": "Boa pergunta, Zappy!",
+          "alvo": "zappy",
+          "pose": "pensando"
         },
         {
           "ancora": "Com três bolas e as mesmas duas turmas, diga em voz alta uma fila e a distribuição que ela representa.",
@@ -8296,7 +8844,7 @@
       "clipe": "video-19-ideia-1",
       "aula": 19,
       "titulo": "Listar ou escolher posições",
-      "duracaoEstimadaS": 104,
+      "duracaoEstimadaS": 102,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -8320,9 +8868,9 @@
           "alvo": "cena"
         },
         {
-          "ancora": "O Dedé começou a listar as filas, uma por uma, com as camisetas e dois separadores.",
+          "ancora": "Vou listar todas as filas, uma por uma, sem pular nenhuma.",
           "plano": "comparacao",
-          "alvo": "lista-do-dede"
+          "alvo": "dede-arquiteto"
         },
         {
           "ancora": "Agora é a sua vez.",
@@ -8360,15 +8908,16 @@
           "pose": "repouso"
         },
         {
-          "ancora": "O Dedé começou a listar as filas, uma por uma, com as camisetas e dois separadores.",
-          "alvo": "lista-do-dede",
+          "ancora": "Vou listar todas as filas, uma por uma, sem pular nenhuma.",
+          "alvo": "dede-arquiteto",
           "mecanismo": "aparecer",
-          "detalhe": "Na metade esquerda, a lista do Dedé cresce linha a linha: ● ● ● ● ● | | ; ● ● ● ● | ● | ; … e não para de descer."
+          "detalhe": "Dedé fala, sentado na cama com o caderno; na metade esquerda, a lista dele começa: ● ● ● ● ● | | ; ● ● ● ● | ● | ; … e continua descendo depois da fala."
         },
         {
-          "ancora": "O Dedé começou a listar as filas, uma por uma, com as camisetas e dois separadores.",
+          "ancora": "Vou listar todas as filas, uma por uma, sem pular nenhuma.",
           "alvo": "dede-arquiteto",
-          "pose": "sentado"
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
         },
         {
           "ancora": "A Debinha escreveu em linhas.",
@@ -8574,7 +9123,7 @@
       "clipe": "video-20-ideia",
       "aula": 20,
       "titulo": "Dois anos, metade de chance?",
-      "duracaoEstimadaS": 91,
+      "duracaoEstimadaS": 89,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -8596,9 +9145,14 @@
           "alvo": "cena"
         },
         {
-          "ancora": "A hipótese da Debinha: são dois anos, nono e oitavo, então o nono tem metade de chance na primeira camiseta.",
+          "ancora": "São dois anos, então o nono tem metade da chance na primeira.",
+          "plano": "medio",
+          "alvo": "debinha-arquiteto"
+        },
+        {
+          "ancora": "Dois resultados possíveis querem dizer metade de chance para cada um?",
           "plano": "detalhe",
-          "alvo": "hipotese"
+          "alvo": "teste"
         },
         {
           "ancora": "O limite: contar casos só funciona quando cada caso tem a mesma chance.",
@@ -8606,7 +9160,7 @@
           "alvo": "limite"
         },
         {
-          "ancora": "Diga em voz alta o que mudou no saco entre a primeira e a segunda camiseta.",
+          "ancora": "Diga em voz alta, para a Debinha, o que mudou no saco entre a primeira e a segunda camiseta.",
           "plano": "conjunto",
           "alvo": "saco"
         }
@@ -8635,15 +9189,16 @@
           "pose": "repouso"
         },
         {
-          "ancora": "A hipótese da Debinha: são dois anos, nono e oitavo, então o nono tem metade de chance na primeira camiseta.",
-          "alvo": "hipotese",
+          "ancora": "São dois anos, então o nono tem metade da chance na primeira.",
+          "alvo": "debinha-arquiteto",
           "mecanismo": "aparecer",
-          "detalhe": "No quadro de investigação, área Hipótese: “2 anos → 1/2 para o 9º?”."
+          "detalhe": "Debinha fala, olhando o saco do sorteio; no quadro de investigação, área Hipótese: “2 anos → 1/2 para o 9º?”; nada mais se mexe."
         },
         {
-          "ancora": "A hipótese da Debinha: são dois anos, nono e oitavo, então o nono tem metade de chance na primeira camiseta.",
+          "ancora": "São dois anos, então o nono tem metade da chance na primeira.",
           "alvo": "debinha-arquiteto",
-          "pose": "pensar"
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
         },
         {
           "ancora": "Dois resultados possíveis querem dizer metade de chance para cada um?",
@@ -8707,25 +9262,25 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "Diga em voz alta o que mudou no saco entre a primeira e a segunda camiseta.",
+          "ancora": "Diga em voz alta, para a Debinha, o que mudou no saco entre a primeira e a segunda camiseta.",
           "alvo": "saco",
           "mecanismo": "contorno",
           "detalhe": "Volta ao saco com o papel fora e as duas frações, paradas."
         },
         {
-          "ancora": "Diga em voz alta o que mudou no saco entre a primeira e a segunda camiseta.",
+          "ancora": "Diga em voz alta, para a Debinha, o que mudou no saco entre a primeira e a segunda camiseta.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta o que mudou no saco entre a primeira e a segunda camiseta.",
+          "ancora": "Diga em voz alta, para a Debinha, o que mudou no saco entre a primeira e a segunda camiseta.",
           "alvo": "debinha-arquiteto",
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta o que mudou no saco entre a primeira e a segunda camiseta.",
+          "ancora": "Diga em voz alta, para a Debinha, o que mudou no saco entre a primeira e a segunda camiseta.",
           "alvo": "dede-arquiteto",
           "pose": "repouso"
         }
@@ -9018,7 +9573,7 @@
       "clipe": "video-21-ideia",
       "aula": 21,
       "titulo": "O regulamento do interclasse",
-      "duracaoEstimadaS": 78,
+      "duracaoEstimadaS": 75,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -9037,6 +9592,16 @@
           "ancora": "A Debinha é do vôlei.",
           "plano": "detalhe",
           "alvo": "problema"
+        },
+        {
+          "ancora": "Sem perguntar para ela, ninguém garante nada.",
+          "plano": "medio",
+          "alvo": "dede-arquiteto"
+        },
+        {
+          "ancora": "Cada regra é um se, então.",
+          "plano": "detalhe",
+          "alvo": "notacao"
         },
         {
           "ancora": "O limite: a conclusão é tão firme quanto as regras.",
@@ -9091,15 +9656,21 @@
           "pose": "pensar"
         },
         {
-          "ancora": "A hipótese do Dedé: deve ser às seis, mas só perguntando para ter certeza.",
-          "alvo": "hipotese",
+          "ancora": "Sem perguntar para ela, ninguém garante nada.",
+          "alvo": "dede-arquiteto",
           "mecanismo": "aparecer",
-          "detalhe": "Na área Hipótese: “às 18h? só perguntando”."
+          "detalhe": "Dedé fala, ao lado da Debinha, diante do regulamento; na área Hipótese aparece “só perguntando?”; nada mais se mexe."
         },
         {
-          "ancora": "A hipótese do Dedé: deve ser às seis, mas só perguntando para ter certeza.",
+          "ancora": "Sem perguntar para ela, ninguém garante nada.",
           "alvo": "dede-arquiteto",
-          "pose": "pensar"
+          "pose": "falando",
+          "tom": "[thoughtful]"
+        },
+        {
+          "ancora": "Sem perguntar para ela, ninguém garante nada.",
+          "alvo": "debinha-arquiteto",
+          "pose": "repouso"
         },
         {
           "ancora": "Cada regra é um se, então.",
@@ -9160,8 +9731,8 @@
       "clipe": "video-21-ideia-1",
       "aula": 21,
       "titulo": "Três casos ou um contraexemplo",
-      "duracaoEstimadaS": 91,
-      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+      "duracaoEstimadaS": 97,
+      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-arquiteto": "dede-arquiteto-esporte",
@@ -9186,6 +9757,16 @@
           "ancora": "Linha um: todo atleta do vôlei treina na terça.",
           "plano": "comparacao",
           "alvo": "solucao-em-linhas"
+        },
+        {
+          "ancora": "Os três nomes testados deram vôlei, isso não conta como prova?",
+          "plano": "medio",
+          "alvo": "zappy"
+        },
+        {
+          "ancora": "A Debinha procurou um caso que respeite a linha um e quebre a linha dois.",
+          "plano": "comparacao",
+          "alvo": "contraexemplo"
         },
         {
           "ancora": "Agora é a sua vez, com cartões.",
@@ -9252,6 +9833,27 @@
           "pose": "pensar"
         },
         {
+          "ancora": "Os três nomes testados deram vôlei, isso não conta como prova?",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Os três nomes testados deram vôlei, isso não conta como prova?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Os três nomes testados deram vôlei, isso não conta como prova?",
+          "alvo": "dede-arquiteto",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Os três nomes testados deram vôlei, isso não conta como prova?",
+          "alvo": "debinha-arquiteto",
+          "pose": "repouso"
+        },
+        {
           "ancora": "A Debinha procurou um caso que respeite a linha um e quebre a linha dois.",
           "alvo": "contraexemplo",
           "mecanismo": "contorno",
@@ -9261,6 +9863,11 @@
           "ancora": "A Debinha procurou um caso que respeite a linha um e quebre a linha dois.",
           "alvo": "debinha-arquiteto",
           "pose": "apontar-e"
+        },
+        {
+          "ancora": "A Debinha procurou um caso que respeite a linha um e quebre a linha dois.",
+          "alvo": "zappy",
+          "pose": "pensando"
         },
         {
           "ancora": "A regra não vira ao contrário.",
@@ -9436,7 +10043,7 @@
       "clipe": "video-22-ideia",
       "aula": 22,
       "titulo": "Moedas de duas em duas",
-      "duracaoEstimadaS": 81,
+      "duracaoEstimadaS": 79,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -9452,9 +10059,14 @@
           "alvo": "cena"
         },
         {
-          "ancora": "A hipótese da Debinha: é só jogar bastante, que uma hora chega.",
+          "ancora": "É só jogar bastante, uma hora eu chego lá.",
+          "plano": "medio",
+          "alvo": "debinha-arquiteto"
+        },
+        {
+          "ancora": "Ela jogou: nove, onze, treze, onze, nove, sete, nove.",
           "plano": "detalhe",
-          "alvo": "hipotese"
+          "alvo": "historico"
         },
         {
           "ancora": "O limite: o invariante depende da jogada.",
@@ -9491,15 +10103,21 @@
           "pose": "sentado"
         },
         {
-          "ancora": "A hipótese da Debinha: é só jogar bastante, que uma hora chega.",
-          "alvo": "hipotese",
+          "ancora": "É só jogar bastante, uma hora eu chego lá.",
+          "alvo": "debinha-arquiteto",
           "mecanismo": "aparecer",
-          "detalhe": "No quadro de investigação, área Problema: “de 9, com +2 e −2, chegar a 20?”; área Hipótese: “jogar bastante”."
+          "detalhe": "Debinha fala, com o controle na mão; no quadro de investigação, área Problema: “de 9, com +2 e −2, chegar a 20?”; área Hipótese: “jogar bastante”; nada mais se mexe."
         },
         {
-          "ancora": "A hipótese da Debinha: é só jogar bastante, que uma hora chega.",
+          "ancora": "É só jogar bastante, uma hora eu chego lá.",
           "alvo": "debinha-arquiteto",
-          "pose": "pensar"
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "É só jogar bastante, uma hora eu chego lá.",
+          "alvo": "dede-arquiteto",
+          "pose": "sentado"
         },
         {
           "ancora": "Ela jogou: nove, onze, treze, onze, nove, sete, nove.",
@@ -9862,8 +10480,8 @@
       "clipe": "video-23-ideia",
       "aula": 23,
       "titulo": "O lado do mapa quadrado",
-      "duracaoEstimadaS": 91,
-      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+      "duracaoEstimadaS": 93,
+      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-arquiteto": "dede-arquiteto",
@@ -9887,6 +10505,16 @@
           "ancora": "O editor pede uma medida só: quantos blocos tem o lado.",
           "plano": "detalhe",
           "alvo": "quadro-de-investigacao"
+        },
+        {
+          "ancora": "Menos quinze vezes menos quinze também não dá duzentos e vinte e cinco?",
+          "plano": "medio",
+          "alvo": "zappy"
+        },
+        {
+          "ancora": "Boa pergunta, Zappy!",
+          "plano": "detalhe",
+          "alvo": "notacao"
         },
         {
           "ancora": "Explique em voz alta por que a raiz quadrada é o lado do quadrado, e não a metade da área.",
@@ -9971,10 +10599,36 @@
           "detalhe": "Embaixo da malha: x · x = x² = A, com “x: o lado” e “A: a área” escritos embaixo de cada símbolo; depois, x = √A."
         },
         {
-          "ancora": "Só que menos quinze vezes menos quinze também dá duzentos e vinte e cinco.",
+          "ancora": "Menos quinze vezes menos quinze também não dá duzentos e vinte e cinco?",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Menos quinze vezes menos quinze também não dá duzentos e vinte e cinco?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Menos quinze vezes menos quinze também não dá duzentos e vinte e cinco?",
+          "alvo": "dede-arquiteto",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Menos quinze vezes menos quinze também não dá duzentos e vinte e cinco?",
+          "alvo": "debinha-arquiteto",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Boa pergunta, Zappy!",
           "alvo": "notacao",
           "mecanismo": "contorno",
           "detalhe": "Ao lado de 15 × 15 = 225 aparece (−15) × (−15) = 225, mais apagado; o 15 ganha o rótulo “raiz principal”."
+        },
+        {
+          "ancora": "Boa pergunta, Zappy!",
+          "alvo": "zappy",
+          "pose": "pensando"
         },
         {
           "ancora": "Explique em voz alta por que a raiz quadrada é o lado do quadrado, e não a metade da área.",
@@ -10029,7 +10683,7 @@
           "alvo": "cena"
         },
         {
-          "ancora": "O Dedé foi pelo mais perto: dezessete vezes dezessete dá duzentos e oitenta e nove, que é perto.",
+          "ancora": "O Dedé foi pelo mais perto: dezessete vezes dezessete dá duzentos e oitenta e nove.",
           "plano": "comparacao",
           "alvo": "conta-do-dede"
         },
@@ -10079,10 +10733,27 @@
           "pose": "repouso"
         },
         {
-          "ancora": "O Dedé foi pelo mais perto: dezessete vezes dezessete dá duzentos e oitenta e nove, que é perto.",
+          "ancora": "O Dedé foi pelo mais perto: dezessete vezes dezessete dá duzentos e oitenta e nove.",
           "alvo": "conta-do-dede",
           "mecanismo": "aparecer",
-          "detalhe": "Na metade esquerda do quadro branco, a conta do Dedé: 17 × 17 = 289, com “perto” ao lado."
+          "detalhe": "Na metade esquerda do quadro branco, a conta do Dedé: 17 × 17 = 289."
+        },
+        {
+          "ancora": "É perto, então o lado deve ser uns dezessete.",
+          "alvo": "dede-arquiteto",
+          "mecanismo": "aparecer",
+          "detalhe": "Dedé fala, diante da conta dele; “perto” aparece ao lado do 289; nada mais se mexe."
+        },
+        {
+          "ancora": "É perto, então o lado deve ser uns dezessete.",
+          "alvo": "dede-arquiteto",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "É perto, então o lado deve ser uns dezessete.",
+          "alvo": "debinha-arquiteto",
+          "pose": "repouso"
         },
         {
           "ancora": "A Debinha primeiro cercou: dez ao quadrado é cem, e vinte ao quadrado é quatrocentos.",
@@ -10184,7 +10855,7 @@
       "clipe": "video-24-ideia",
       "aula": 24,
       "titulo": "A balança e a equação",
-      "duracaoEstimadaS": 77,
+      "duracaoEstimadaS": 76,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -10210,6 +10881,16 @@
           "ancora": "O problema é o peso de cada motor.",
           "plano": "detalhe",
           "alvo": "quadro-de-investigacao"
+        },
+        {
+          "ancora": "Cento e dez dividido por dois: cinquenta e cinco cada motor.",
+          "plano": "medio",
+          "alvo": "debinha-arquiteto"
+        },
+        {
+          "ancora": "Essa hipótese passa no teste?",
+          "plano": "detalhe",
+          "alvo": "teste"
         },
         {
           "ancora": "Explique em voz alta por que tirar o mesmo dos dois lados não desequilibra a balança.",
@@ -10247,15 +10928,16 @@
           "detalhe": "Na área Problema do quadro de investigação: dois motores + 30 g = 110 g e “um motor = ?”."
         },
         {
-          "ancora": "A Debinha arriscou: cento e dez dividido por dois, cinquenta e cinco gramas por motor.",
-          "alvo": "hipotese",
+          "ancora": "Cento e dez dividido por dois: cinquenta e cinco cada motor.",
+          "alvo": "debinha-arquiteto",
           "mecanismo": "aparecer",
-          "detalhe": "Na área Hipótese: 110 ÷ 2 = 55."
+          "detalhe": "Debinha fala, diante da balança; na área Hipótese: 110 ÷ 2 = 55; nada mais se mexe."
         },
         {
-          "ancora": "A Debinha arriscou: cento e dez dividido por dois, cinquenta e cinco gramas por motor.",
+          "ancora": "Cento e dez dividido por dois: cinquenta e cinco cada motor.",
           "alvo": "debinha-arquiteto",
-          "pose": "pensar"
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
         },
         {
           "ancora": "Essa hipótese passa no teste?",
@@ -10515,6 +11197,16 @@
           "alvo": "quadro-de-investigacao"
         },
         {
+          "ancora": "Fácil: a mediana é o número do meio da lista, então é trinta.",
+          "plano": "medio",
+          "alvo": "dede-arquiteto"
+        },
+        {
+          "ancora": "O do meio da lista escrita resume bem um jogo típico?",
+          "plano": "detalhe",
+          "alvo": "hipotese"
+        },
+        {
           "ancora": "Explique em voz alta por que pôr em ordem muda a mediana e não muda a média.",
           "plano": "conjunto",
           "alvo": "barras"
@@ -10550,15 +11242,21 @@
           "detalhe": "O quadro de investigação ao lado do placar; na área Problema, “um jogo típico = ?”."
         },
         {
-          "ancora": "O Dedé respondeu: a mediana é o do meio da lista, então é trinta.",
-          "alvo": "hipotese",
+          "ancora": "Fácil: a mediana é o número do meio da lista, então é trinta.",
+          "alvo": "dede-arquiteto",
           "mecanismo": "aparecer",
-          "detalhe": "Na área Hipótese, a lista como foi escrita, 9, 30, 12, com o 30 circulado."
+          "detalhe": "Dedé fala, sentado na arquibancada; na área Hipótese, a lista como foi escrita, 9, 30, 12, com o 30 circulado; nada mais se mexe."
         },
         {
-          "ancora": "O Dedé respondeu: a mediana é o do meio da lista, então é trinta.",
+          "ancora": "Fácil: a mediana é o número do meio da lista, então é trinta.",
           "alvo": "dede-arquiteto",
-          "pose": "apontar-d"
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Fácil: a mediana é o número do meio da lista, então é trinta.",
+          "alvo": "debinha-arquiteto",
+          "pose": "sentado"
         },
         {
           "ancora": "O do meio da lista escrita resume bem um jogo típico?",
@@ -10621,8 +11319,8 @@
       "clipe": "video-25-aplicar",
       "aula": 25,
       "titulo": "Uma ponta que muda",
-      "duracaoEstimadaS": 109,
-      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+      "duracaoEstimadaS": 112,
+      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-arquiteto": "dede-arquiteto-escola",
@@ -10647,6 +11345,16 @@
           "ancora": "O Dedé refez tudo do zero: pôs em ordem, somou e dividiu.",
           "plano": "comparacao",
           "alvo": "contas-do-dede"
+        },
+        {
+          "ancora": "E se o vinte tivesse virado cinco, em vez de cinquenta?",
+          "plano": "medio",
+          "alvo": "zappy"
+        },
+        {
+          "ancora": "A ideia da Debinha ainda valeria?",
+          "plano": "comparacao",
+          "alvo": "barras-da-debinha"
         },
         {
           "ancora": "Um colega escreveu em linhas: um, antes, dez, quinze e vinte.",
@@ -10701,13 +11409,34 @@
           "detalhe": "Na metade direita, na mesma altura: a barra do meio parada com um cadeado; a ponta cresce +30, e +30 ÷ 3 = +10 aparece ao lado da média."
         },
         {
-          "ancora": "E se o vinte tivesse virado cinco?",
+          "ancora": "E se o vinte tivesse virado cinco, em vez de cinquenta?",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
+          "ancora": "E se o vinte tivesse virado cinco, em vez de cinquenta?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "E se o vinte tivesse virado cinco, em vez de cinquenta?",
+          "alvo": "dede-arquiteto",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "E se o vinte tivesse virado cinco, em vez de cinquenta?",
+          "alvo": "debinha-arquiteto",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "A ideia da Debinha ainda valeria?",
           "alvo": "barras-da-debinha",
           "mecanismo": "lugar-vazio",
           "detalhe": "As duas metades paradas; a barra de 20 pisca entre 50 e 5."
         },
         {
-          "ancora": "E se o vinte tivesse virado cinco?",
+          "ancora": "A ideia da Debinha ainda valeria?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -10788,7 +11517,7 @@
       "clipe": "video-26-ideia",
       "aula": 26,
       "titulo": "Duas condições, duas equações",
-      "duracaoEstimadaS": 88,
+      "duracaoEstimadaS": 84,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -10814,6 +11543,16 @@
           "ancora": "São duas condições ao mesmo tempo: a soma é quarenta, e a diferença é oito.",
           "plano": "detalhe",
           "alvo": "quadro-de-investigacao"
+        },
+        {
+          "ancora": "Tirando os oito e dividindo por dois, você vendeu dezesseis.",
+          "plano": "medio",
+          "alvo": "dede-arquiteto"
+        },
+        {
+          "ancora": "Essa conclusão passa nas duas condições?",
+          "plano": "detalhe",
+          "alvo": "teste"
         },
         {
           "ancora": "Explique em voz alta onde o dezesseis do Dedé entra na resposta certa.",
@@ -10851,15 +11590,21 @@
           "detalhe": "O quadro de investigação ao lado; na área Problema, “soma 40” e “diferença 8”."
         },
         {
-          "ancora": "O Dedé tirou os oito, sobraram trinta e dois, e a metade é dezesseis.",
-          "alvo": "hipotese",
+          "ancora": "Tirando os oito e dividindo por dois, você vendeu dezesseis.",
+          "alvo": "dede-arquiteto",
           "mecanismo": "aparecer",
-          "detalhe": "Na área Hipótese: 40 − 8 = 32, 32 ÷ 2 = 16 e “Debinha: 16”."
+          "detalhe": "Dedé fala, virado para a Debinha; na área Hipótese: 40 − 8 = 32, 32 ÷ 2 = 16 e “Debinha: 16”; nada mais se mexe."
         },
         {
-          "ancora": "O Dedé tirou os oito, sobraram trinta e dois, e a metade é dezesseis.",
+          "ancora": "Tirando os oito e dividindo por dois, você vendeu dezesseis.",
           "alvo": "dede-arquiteto",
-          "pose": "pensar"
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Tirando os oito e dividindo por dois, você vendeu dezesseis.",
+          "alvo": "debinha-arquiteto",
+          "pose": "repouso"
         },
         {
           "ancora": "Essa conclusão passa nas duas condições?",
@@ -11087,7 +11832,7 @@
       "clipe": "video-27-ideia",
       "aula": 27,
       "titulo": "Praia ou serra",
-      "duracaoEstimadaS": 73,
+      "duracaoEstimadaS": 74,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -11110,7 +11855,12 @@
           "alvo": "cena"
         },
         {
-          "ancora": "O Dedé somou: setenta e dois votos.",
+          "ancora": "Quarenta e dois mais trinta: setenta e dois votos, fechou.",
+          "plano": "medio",
+          "alvo": "dede-arquiteto"
+        },
+        {
+          "ancora": "Só que a turma tem sessenta alunos, e cada um votou uma vez.",
           "plano": "detalhe",
           "alvo": "hipotese"
         },
@@ -11144,13 +11894,30 @@
           "pose": "repouso"
         },
         {
-          "ancora": "O Dedé somou: setenta e dois votos.",
-          "alvo": "hipotese",
+          "ancora": "Quarenta e dois mais trinta: setenta e dois votos, fechou.",
+          "alvo": "dede-arquiteto",
           "mecanismo": "aparecer",
-          "detalhe": "Na área Hipótese do quadro de investigação: 42 + 30 = 72; na área Problema, “turma: 60”."
+          "detalhe": "Dedé fala, diante do quadro branco; na área Hipótese do quadro de investigação: 42 + 30 = 72; nada mais se mexe."
         },
         {
-          "ancora": "O Dedé somou: setenta e dois votos.",
+          "ancora": "Quarenta e dois mais trinta: setenta e dois votos, fechou.",
+          "alvo": "dede-arquiteto",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Quarenta e dois mais trinta: setenta e dois votos, fechou.",
+          "alvo": "debinha-arquiteto",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Só que a turma tem sessenta alunos, e cada um votou uma vez.",
+          "alvo": "hipotese",
+          "mecanismo": "aparecer",
+          "detalhe": "Na área Problema, “turma: 60”, ao lado do 72."
+        },
+        {
+          "ancora": "Só que a turma tem sessenta alunos, e cada um votou uma vez.",
           "alvo": "dede-arquiteto",
           "pose": "pensar"
         },
@@ -11374,7 +12141,7 @@
       "clipe": "video-28-ideia",
       "aula": 28,
       "titulo": "Suco e pão de queijo",
-      "duracaoEstimadaS": 81,
+      "duracaoEstimadaS": 79,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -11397,9 +12164,14 @@
           "alvo": "cena"
         },
         {
-          "ancora": "A Debinha chutou: dezenove dividido por três dá uns seis reais cada coisa.",
+          "ancora": "Dezenove dividido por três: uns seis reais cada coisa.",
+          "plano": "medio",
+          "alvo": "debinha-arquiteto"
+        },
+        {
+          "ancora": "Esse chute pode estar certo?",
           "plano": "detalhe",
-          "alvo": "hipotese"
+          "alvo": "teste"
         },
         {
           "ancora": "Explique em voz alta por que tirar uma compra da outra deixa só um suco.",
@@ -11431,15 +12203,21 @@
           "pose": "repouso"
         },
         {
-          "ancora": "A Debinha chutou: dezenove dividido por três dá uns seis reais cada coisa.",
-          "alvo": "hipotese",
+          "ancora": "Dezenove dividido por três: uns seis reais cada coisa.",
+          "alvo": "debinha-arquiteto",
           "mecanismo": "aparecer",
-          "detalhe": "Na área Hipótese do quadro de investigação: 19 ÷ 3 ≈ 6 por item."
+          "detalhe": "Debinha fala, com a bandeja no balcão; na área Hipótese do quadro de investigação: 19 ÷ 3 ≈ 6 por item; nada mais se mexe."
         },
         {
-          "ancora": "A Debinha chutou: dezenove dividido por três dá uns seis reais cada coisa.",
+          "ancora": "Dezenove dividido por três: uns seis reais cada coisa.",
           "alvo": "debinha-arquiteto",
-          "pose": "pensar"
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Dezenove dividido por três: uns seis reais cada coisa.",
+          "alvo": "dede-arquiteto",
+          "pose": "repouso"
         },
         {
           "ancora": "Esse chute pode estar certo?",
@@ -11675,7 +12453,7 @@
       "clipe": "video-29-ideia",
       "aula": 29,
       "titulo": "Do fim para o começo",
-      "duracaoEstimadaS": 82,
+      "duracaoEstimadaS": 81,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -11701,6 +12479,16 @@
           "ancora": "Ela quer saber com quantos pontos entrou.",
           "plano": "detalhe",
           "alvo": "quadro-de-investigacao"
+        },
+        {
+          "ancora": "Eu desfaço na ordem do poder: primeiro divido por quatro.",
+          "plano": "medio",
+          "alvo": "dede-arquiteto"
+        },
+        {
+          "ancora": "Cinquenta e um dividido por quatro não dá um número inteiro.",
+          "plano": "detalhe",
+          "alvo": "hipotese"
         },
         {
           "ancora": "Explique em voz alta por que desfazer na ordem do poder não funcionou.",
@@ -11738,13 +12526,30 @@
           "detalhe": "O quadro de investigação ao lado; na área Problema, uma máquina com duas caixas, “× 4” e “− 9”, a entrada “?” e a saída 51."
         },
         {
-          "ancora": "O Dedé tentou desfazer na ordem do poder, dividindo por quatro primeiro.",
-          "alvo": "hipotese",
+          "ancora": "Eu desfaço na ordem do poder: primeiro divido por quatro.",
+          "alvo": "dede-arquiteto",
           "mecanismo": "aparecer",
-          "detalhe": "Na área Hipótese: 51 ÷ 4 = 12,75, com um ponto de interrogação."
+          "detalhe": "Dedé fala, sentado ao lado da Debinha, olhando o notebook; na área Hipótese aparece “51 ÷ 4”; nada mais se mexe."
         },
         {
-          "ancora": "O Dedé tentou desfazer na ordem do poder, dividindo por quatro primeiro.",
+          "ancora": "Eu desfaço na ordem do poder: primeiro divido por quatro.",
+          "alvo": "dede-arquiteto",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Eu desfaço na ordem do poder: primeiro divido por quatro.",
+          "alvo": "debinha-arquiteto",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Cinquenta e um dividido por quatro não dá um número inteiro.",
+          "alvo": "hipotese",
+          "mecanismo": "aparecer",
+          "detalhe": "Na área Hipótese, a conta se completa: 51 ÷ 4 = 12,75, com um ponto de interrogação."
+        },
+        {
+          "ancora": "Cinquenta e um dividido por quatro não dá um número inteiro.",
           "alvo": "dede-arquiteto",
           "pose": "pensar"
         },
@@ -11974,7 +12779,7 @@
       "clipe": "video-30-ideia",
       "aula": 30,
       "titulo": "A soma que cada linha precisa ter",
-      "duracaoEstimadaS": 78,
+      "duracaoEstimadaS": 79,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -11996,7 +12801,12 @@
           "alvo": "cena"
         },
         {
-          "ancora": "Ela começou pondo às cegas e trocando: depois de dez trocas, uma linha deu certo e as outras não.",
+          "ancora": "Vou pondo e trocando até todas as linhas darem certo.",
+          "plano": "medio",
+          "alvo": "debinha-arquiteto"
+        },
+        {
+          "ancora": "Depois de dez trocas, uma linha deu certo, e as outras não.",
           "plano": "detalhe",
           "alvo": "hipotese"
         },
@@ -12030,13 +12840,30 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Ela começou pondo às cegas e trocando: depois de dez trocas, uma linha deu certo e as outras não.",
+          "ancora": "Vou pondo e trocando até todas as linhas darem certo.",
+          "alvo": "debinha-arquiteto",
+          "mecanismo": "aparecer",
+          "detalhe": "Debinha fala, segurando os cartões sobre a grade; nada mais se mexe."
+        },
+        {
+          "ancora": "Vou pondo e trocando até todas as linhas darem certo.",
+          "alvo": "debinha-arquiteto",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Vou pondo e trocando até todas as linhas darem certo.",
+          "alvo": "dede-arquiteto",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Depois de dez trocas, uma linha deu certo, e as outras não.",
           "alvo": "hipotese",
           "mecanismo": "aparecer",
           "detalhe": "Na área Hipótese do quadro de investigação, a grade bagunçada com uma linha verde e as outras vermelhas."
         },
         {
-          "ancora": "Ela começou pondo às cegas e trocando: depois de dez trocas, uma linha deu certo e as outras não.",
+          "ancora": "Depois de dez trocas, uma linha deu certo, e as outras não.",
           "alvo": "debinha-arquiteto",
           "pose": "pensar"
         },
@@ -12107,8 +12934,8 @@
       "clipe": "video-30-aplicar",
       "aula": 30,
       "titulo": "Todos crescem igual",
-      "duracaoEstimadaS": 93,
-      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+      "duracaoEstimadaS": 96,
+      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-arquiteto": "dede-arquiteto-escola",
@@ -12140,7 +12967,12 @@
           "alvo": "solucao-em-linhas"
         },
         {
-          "ancora": "O atalho do Dedé tem uma condição: todos os números crescem o mesmo tanto.",
+          "ancora": "E se só o noventa crescesse, o atalho ainda funcionava?",
+          "plano": "medio",
+          "alvo": "zappy"
+        },
+        {
+          "ancora": "Boa pergunta, Zappy!",
           "plano": "comparacao",
           "alvo": "duas-estrategias"
         },
@@ -12217,10 +13049,36 @@
           "detalhe": "A linha 2 fica riscada; numa linha da grade, os três cartões mostram “+10” cada um."
         },
         {
-          "ancora": "O atalho do Dedé tem uma condição: todos os números crescem o mesmo tanto.",
+          "ancora": "E se só o noventa crescesse, o atalho ainda funcionava?",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
+          "ancora": "E se só o noventa crescesse, o atalho ainda funcionava?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "E se só o noventa crescesse, o atalho ainda funcionava?",
+          "alvo": "dede-arquiteto",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "E se só o noventa crescesse, o atalho ainda funcionava?",
+          "alvo": "debinha-arquiteto",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Boa pergunta, Zappy!",
           "alvo": "duas-estrategias",
           "mecanismo": "comparar",
           "detalhe": "As duas metades lado a lado; numa grade de exemplo, só o cartão de 90 cresce, e as linhas que passam por ele ficam vermelhas."
+        },
+        {
+          "ancora": "Boa pergunta, Zappy!",
+          "alvo": "zappy",
+          "pose": "pensando"
         },
         {
           "ancora": "Agora é a sua vez.",
@@ -12266,8 +13124,8 @@
       "clipe": "video-31-ideia",
       "aula": 31,
       "titulo": "Triângulos que não se sobrepõem",
-      "duracaoEstimadaS": 99,
-      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+      "duracaoEstimadaS": 108,
+      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-arquiteto": "dede-arquiteto",
@@ -12292,6 +13150,16 @@
           "ancora": "Ele escreveu a solução em linhas para o quadrado.",
           "plano": "detalhe",
           "alvo": "solucao-em-linhas"
+        },
+        {
+          "ancora": "E se um canto do polígono apontar para dentro?",
+          "plano": "medio",
+          "alvo": "zappy"
+        },
+        {
+          "ancora": "Boa pergunta, Zappy!",
+          "plano": "detalhe",
+          "alvo": "limite"
         },
         {
           "ancora": "Explique em voz alta, com o pentágono, por que n menos dois conta os triângulos.",
@@ -12385,10 +13253,36 @@
           "detalhe": "Embaixo do hexágono: (n − 2) × 180°; sob cada símbolo, a legenda: n = lados; n − 2 = triângulos; 180° = soma de um triângulo. No hexágono: (6 − 2) × 180° = 720°."
         },
         {
-          "ancora": "O limite: vale para polígonos convexos, e dividir a soma pelo número de lados só dá cada ângulo quando todos são iguais.",
+          "ancora": "E se um canto do polígono apontar para dentro?",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
+          "ancora": "E se um canto do polígono apontar para dentro?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "E se um canto do polígono apontar para dentro?",
+          "alvo": "dede-arquiteto",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "E se um canto do polígono apontar para dentro?",
+          "alvo": "debinha-arquiteto",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Boa pergunta, Zappy!",
           "alvo": "limite",
           "mecanismo": "aparecer",
-          "detalhe": "Ao lado, um polígono com um canto para dentro e um ponto de interrogação; embaixo, “÷ n só se for regular”."
+          "detalhe": "Ao lado, um polígono com um canto para dentro e uma diagonal tracejada que sai dele, em vermelho; embaixo, “÷ n só se for regular”."
+        },
+        {
+          "ancora": "Boa pergunta, Zappy!",
+          "alvo": "zappy",
+          "pose": "pensando"
         },
         {
           "ancora": "Explique em voz alta, com o pentágono, por que n menos dois conta os triângulos.",
@@ -12420,7 +13314,7 @@
       "clipe": "video-31-aplicar",
       "aula": 31,
       "titulo": "Um lado a mais",
-      "duracaoEstimadaS": 88,
+      "duracaoEstimadaS": 91,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -12482,7 +13376,18 @@
           "detalhe": "Metade esquerda: o heptágono com 4 diagonais e 5 triângulos numerados; embaixo, 5 × 180 = 900°."
         },
         {
-          "ancora": "A Debinha partiu do hexágono: um lado a mais é um triângulo a mais, e cada triângulo soma cento e oitenta graus.",
+          "ancora": "Não vou traçar tudo de novo: eu parto do hexágono.",
+          "alvo": "debinha-arquiteto",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Não vou traçar tudo de novo: eu parto do hexágono.",
+          "alvo": "dede-arquiteto",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Um lado a mais é um triângulo a mais, e cada triângulo soma cento e oitenta graus.",
           "alvo": "estrategia-da-debinha",
           "mecanismo": "separar-juntar",
           "detalhe": "Metade direita, mesma altura: o hexágono e um triângulo novo encostado num lado, que vira heptágono; embaixo, 720 + 180 = 900°."
@@ -12841,7 +13746,7 @@
       "clipe": "video-33-ideia",
       "aula": 33,
       "titulo": "Dois litros e mil e trezentos",
-      "duracaoEstimadaS": 88,
+      "duracaoEstimadaS": 91,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -12863,7 +13768,12 @@
           "alvo": "cena"
         },
         {
-          "ancora": "O Dedé escreveu a conta em linhas: mil trezentos e cinquenta menos dois dá mil trezentos e quarenta e oito.",
+          "ancora": "Moleza: é só fazer mil trezentos e cinquenta menos dois.",
+          "plano": "medio",
+          "alvo": "dede-arquiteto"
+        },
+        {
+          "ancora": "O Dedé escreveu em linhas, e a conta deu mil trezentos e quarenta e oito.",
           "plano": "detalhe",
           "alvo": "solucao-em-linhas"
         },
@@ -12897,13 +13807,24 @@
           "pose": "repouso"
         },
         {
-          "ancora": "O Dedé escreveu a conta em linhas: mil trezentos e cinquenta menos dois dá mil trezentos e quarenta e oito.",
+          "ancora": "Moleza: é só fazer mil trezentos e cinquenta menos dois.",
+          "alvo": "dede-arquiteto",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Moleza: é só fazer mil trezentos e cinquenta menos dois.",
+          "alvo": "debinha-arquiteto",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "O Dedé escreveu em linhas, e a conta deu mil trezentos e quarenta e oito.",
           "alvo": "solucao-em-linhas",
           "mecanismo": "aparecer",
           "detalhe": "Quadro de investigação, área Hipótese: a solução do Dedé em linhas numeradas: 1. A garrafa leva 2 L e já tem 1350 mL. 2. 1350 − 2 = 1348. 3. Cabem mais 1348 mL."
         },
         {
-          "ancora": "O Dedé escreveu a conta em linhas: mil trezentos e cinquenta menos dois dá mil trezentos e quarenta e oito.",
+          "ancora": "O Dedé escreveu em linhas, e a conta deu mil trezentos e quarenta e oito.",
           "alvo": "dede-arquiteto",
           "pose": "pensar"
         },
@@ -13411,7 +14332,7 @@
       "clipe": "video-35-ideia",
       "aula": 35,
       "titulo": "A cerca do canteiro",
-      "duracaoEstimadaS": 103,
+      "duracaoEstimadaS": 102,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -13433,7 +14354,12 @@
           "alvo": "cena"
         },
         {
-          "ancora": "O Dedé achava que o canteiro comprido, de um por trinta e seis, gasta menos cerca, porque é fininho.",
+          "ancora": "Aposto que o canteiro comprido gasta menos cerca, porque é fininho.",
+          "plano": "medio",
+          "alvo": "dede-arquiteto"
+        },
+        {
+          "ancora": "Ele mediu o de um por trinta e seis: setenta e quatro metros.",
           "plano": "detalhe",
           "alvo": "hipotese"
         },
@@ -13467,13 +14393,30 @@
           "pose": "agachado"
         },
         {
-          "ancora": "O Dedé achava que o canteiro comprido, de um por trinta e seis, gasta menos cerca, porque é fininho.",
-          "alvo": "hipotese",
+          "ancora": "Aposto que o canteiro comprido gasta menos cerca, porque é fininho.",
+          "alvo": "dede-arquiteto",
           "mecanismo": "aparecer",
-          "detalhe": "Quadro de investigação, área Hipótese: “o mais comprido gasta menos”; ao lado, a faixa 1 × 36 com o contorno 74 m."
+          "detalhe": "Dedé fala, com a prancheta na mão; no quadro de investigação, área Hipótese: “o mais comprido gasta menos”; nada mais se mexe."
         },
         {
-          "ancora": "O Dedé achava que o canteiro comprido, de um por trinta e seis, gasta menos cerca, porque é fininho.",
+          "ancora": "Aposto que o canteiro comprido gasta menos cerca, porque é fininho.",
+          "alvo": "dede-arquiteto",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Aposto que o canteiro comprido gasta menos cerca, porque é fininho.",
+          "alvo": "debinha-arquiteto",
+          "pose": "agachado"
+        },
+        {
+          "ancora": "Ele mediu o de um por trinta e seis: setenta e quatro metros.",
+          "alvo": "hipotese",
+          "mecanismo": "aparecer",
+          "detalhe": "Ao lado da hipótese, a faixa 1 × 36 com o contorno 74 m."
+        },
+        {
+          "ancora": "Ele mediu o de um por trinta e seis: setenta e quatro metros.",
           "alvo": "dede-arquiteto",
           "pose": "pensar"
         },
@@ -13559,8 +14502,8 @@
       "clipe": "video-35-aplicar",
       "aula": 35,
       "titulo": "Até onde testar",
-      "duracaoEstimadaS": 87,
-      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+      "duracaoEstimadaS": 94,
+      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-arquiteto": "dede-arquiteto-escola",
@@ -13578,6 +14521,16 @@
           "ancora": "O Dedé testou todas as linhas, de uma até trinta e duas: trinta e dois testes, e só três pares fecharam.",
           "plano": "comparacao",
           "alvo": "estrategia-do-dede"
+        },
+        {
+          "ancora": "Mas por que parar no seis, se ainda sobra linha para testar?",
+          "plano": "medio",
+          "alvo": "zappy"
+        },
+        {
+          "ancora": "Boa pergunta, Zappy!",
+          "plano": "comparacao",
+          "alvo": "estrategia-da-debinha"
         },
         {
           "ancora": "Agora é a sua vez.",
@@ -13624,7 +14577,39 @@
           "ancora": "A Debinha testou as linhas uma a uma até elas passarem das colunas.",
           "alvo": "estrategia-da-debinha",
           "mecanismo": "aparecer",
-          "detalhe": "Metade direita, mesma altura: as linhas 1 a 5; 1 × 32, 2 × 16 e 4 × 8 fecham; 3 e 5 não fecham; o 6 aparece com 6 × 6 = 36 > 32 e uma barreira."
+          "detalhe": "Metade direita, mesma altura: as linhas 1 a 5; 1 × 32, 2 × 16 e 4 × 8 fecham; 3 e 5 não fecham."
+        },
+        {
+          "ancora": "Mas por que parar no seis, se ainda sobra linha para testar?",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Mas por que parar no seis, se ainda sobra linha para testar?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Mas por que parar no seis, se ainda sobra linha para testar?",
+          "alvo": "dede-arquiteto",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Mas por que parar no seis, se ainda sobra linha para testar?",
+          "alvo": "debinha-arquiteto",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Boa pergunta, Zappy!",
+          "alvo": "estrategia-da-debinha",
+          "mecanismo": "contorno",
+          "detalhe": "Na metade direita, o 6 aparece com 6 × 6 = 36 > 32 e uma barreira."
+        },
+        {
+          "ancora": "Boa pergunta, Zappy!",
+          "alvo": "zappy",
+          "pose": "pensando"
         },
         {
           "ancora": "O que cada estratégia mostra que a outra não mostra?",
@@ -13693,8 +14678,8 @@
       "clipe": "video-36-ideia",
       "aula": 36,
       "titulo": "A troca que desce em cadeia",
-      "duracaoEstimadaS": 102,
-      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+      "duracaoEstimadaS": 107,
+      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-arquiteto": "dede-arquiteto-escola",
@@ -13718,6 +14703,16 @@
           "ancora": "Ela escreveu em linhas: nas unidades, três menos sete não dá, então sete menos três, quatro.",
           "plano": "detalhe",
           "alvo": "solucao-em-linhas"
+        },
+        {
+          "ancora": "E se a vizinha da esquerda também estiver vazia?",
+          "plano": "medio",
+          "alvo": "zappy"
+        },
+        {
+          "ancora": "O Dedé montou o quadro.",
+          "plano": "detalhe",
+          "alvo": "teste"
         },
         {
           "ancora": "Confira em voz alta: três mil cento e cinquenta e seis mais mil oitocentos e quarenta e sete volta a cinco mil e três?",
@@ -13794,6 +14789,27 @@
           "pose": "surpresa"
         },
         {
+          "ancora": "E se a vizinha da esquerda também estiver vazia?",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
+          "ancora": "E se a vizinha da esquerda também estiver vazia?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "E se a vizinha da esquerda também estiver vazia?",
+          "alvo": "dede-arquiteto",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "E se a vizinha da esquerda também estiver vazia?",
+          "alvo": "debinha-arquiteto",
+          "pose": "pensar"
+        },
+        {
           "ancora": "O Dedé montou o quadro.",
           "alvo": "teste",
           "mecanismo": "troca-estado",
@@ -13803,6 +14819,11 @@
           "ancora": "O Dedé montou o quadro.",
           "alvo": "dede-arquiteto",
           "pose": "apontar-d"
+        },
+        {
+          "ancora": "O Dedé montou o quadro.",
+          "alvo": "zappy",
+          "pose": "pensando"
         },
         {
           "ancora": "A troca não muda o valor: cinco mil e três é quatro mil, mais nove centenas, mais nove dezenas, mais treze.",
@@ -13980,8 +15001,8 @@
       "clipe": "video-37-ideia",
       "aula": 37,
       "titulo": "Os dois pedaços que sumiram",
-      "duracaoEstimadaS": 97,
-      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+      "duracaoEstimadaS": 103,
+      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-arquiteto": "dede-arquiteto",
@@ -14006,6 +15027,16 @@
           "ancora": "Ele escreveu em linhas: quarenta e três é quarenta mais três, doze é dez mais dois; quarenta vezes dez, quatrocentos, e três vezes dois, seis; total, quatrocentos e seis.",
           "plano": "detalhe",
           "alvo": "solucao-em-linhas"
+        },
+        {
+          "ancora": "E se o mapa fosse quadrado, tipo treze por treze?",
+          "plano": "medio",
+          "alvo": "zappy"
+        },
+        {
+          "ancora": "Boa pergunta, Zappy!",
+          "plano": "detalhe",
+          "alvo": "notacao"
         },
         {
           "ancora": "Explique em voz alta, para o Dedé, de onde vêm os dois pedaços que faltaram.",
@@ -14093,10 +15124,36 @@
           "pose": "apontar-d"
         },
         {
-          "ancora": "Quando os dois fatores são iguais, os dois pedaços do meio ficam iguais: treze vezes treze é cem, mais trinta, mais trinta, mais nove.",
+          "ancora": "E se o mapa fosse quadrado, tipo treze por treze?",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
+          "ancora": "E se o mapa fosse quadrado, tipo treze por treze?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "E se o mapa fosse quadrado, tipo treze por treze?",
+          "alvo": "dede-arquiteto",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "E se o mapa fosse quadrado, tipo treze por treze?",
+          "alvo": "debinha-arquiteto",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Boa pergunta, Zappy!",
           "alvo": "notacao",
           "mecanismo": "aparecer",
           "detalhe": "Um quadrado de 10 + 3 por 10 + 3: os pedaços 100, 30, 30 e 9; os dois de 30 ganham a mesma cor; embaixo, (a + b)² = a² + 2ab + b²."
+        },
+        {
+          "ancora": "Boa pergunta, Zappy!",
+          "alvo": "zappy",
+          "pose": "pensando"
         },
         {
           "ancora": "Explique em voz alta, para o Dedé, de onde vêm os dois pedaços que faltaram.",
@@ -14408,7 +15465,7 @@
       "clipe": "video-38-aplicar",
       "aula": 38,
       "titulo": "O que a calculadora esconde",
-      "duracaoEstimadaS": 96,
+      "duracaoEstimadaS": 97,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -14473,10 +15530,33 @@
           "ancora": "A Debinha usou a calculadora: trezentos e oito vírgula três, três, três.",
           "alvo": "estrategia-da-debinha",
           "mecanismo": "aparecer",
-          "detalhe": "Metade esquerda: o visor da calculadora com 308,333…; um balão “resto 33?” riscado; embaixo, 6 × 308 = 1848 e 1850 − 1848 = 2."
+          "detalhe": "Metade esquerda: o visor da calculadora com 308,333…."
         },
         {
-          "ancora": "A Debinha usou a calculadora: trezentos e oito vírgula três, três, três.",
+          "ancora": "Vírgula três, três, três: então sobram trinta e três parafusos.",
+          "alvo": "debinha-arquiteto",
+          "mecanismo": "aparecer",
+          "detalhe": "Debinha fala, com a calculadora na mão; um balão “resto 33?” aparece sobre o visor; nada mais se mexe."
+        },
+        {
+          "ancora": "Vírgula três, três, três: então sobram trinta e três parafusos.",
+          "alvo": "debinha-arquiteto",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Vírgula três, três, três: então sobram trinta e três parafusos.",
+          "alvo": "dede-arquiteto",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Depois ela multiplicou de volta: seis vezes trezentos e oito, mil oitocentos e quarenta e oito, e faltam dois.",
+          "alvo": "estrategia-da-debinha",
+          "mecanismo": "aparecer",
+          "detalhe": "O balão “resto 33?” fica riscado; embaixo, 6 × 308 = 1848 e 1850 − 1848 = 2."
+        },
+        {
+          "ancora": "Depois ela multiplicou de volta: seis vezes trezentos e oito, mil oitocentos e quarenta e oito, e faltam dois.",
           "alvo": "debinha-arquiteto",
           "pose": "pensar"
         },

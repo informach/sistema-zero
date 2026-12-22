@@ -3,12 +3,14 @@
 A fala e a folha nascem juntas, frase a frase, na fonte do curso:
 `docs/aulas-interativas/matematica-olimpica/producao/explorador_video/` (cada segmento `F` é um trecho da fala
 com a sua linha: plano, imagem, atuação, o que fica parado, função, mecanismo, alvo e pausa). Este script só
-lê essa fonte e a fala já gerada (`curso-editorial.json`) e escreve os storyboards e o `cenas.json`.
+lê essa fonte e a fala já gerada (`curso-editorial.json`) e escreve os storyboards, o `cenas.json` e as falas do
+Zappy, do Dedé e da Debinha, cada uma na voz de quem fala, em `../vozes/` (`zappy-videos`, `dede-videos` e
+`debinha-videos.elevenlabs.txt`).
 
     python docs/aulas-interativas/explorador/matematica-olimpica/producao-flat2d/storyboards.py          (escreve)
     python docs/aulas-interativas/explorador/matematica-olimpica/producao-flat2d/storyboards.py --check  (confere)
 
-O `conferir.py` confere âncoras, pausas, falas e o Rever do jogo.
+O `conferir.py` confere âncoras, pausas, falas, as vozes (`vozes_no_video.py`) e o Rever do jogo.
 """
 import json
 import re
@@ -17,18 +19,22 @@ from pathlib import Path
 
 PASTA = Path(__file__).resolve().parent
 CURSO = PASTA.parent
+ROOT = CURSO.parents[3]
 PRODUCAO = CURSO.parents[1] / 'matematica-olimpica' / 'producao'
 sys.path.insert(0, str(PRODUCAO))
 from explorador_video import EXPLORADOR_VIDEO, chaves, montar  # noqa: E402
+sys.path.insert(0, str(ROOT / 'docs/propostas/aulas-animadas-2026-12-21'))
+from zappy_no_video import linha_da_voz, lotes  # noqa: E402
 
 PALAVRAS_POR_SEGUNDO = 2.4
 
-ELENCO = {'helena': 'Helena', 'dede-crianca': 'Dedé criança', 'debinha-crianca': 'Debinha criança'}
-QUEM = {'h': 'Helena', 'd': 'Dedé', 'b': 'Debinha'}
-QUEM_ID = {'h': 'helena', 'd': 'dede-crianca', 'b': 'debinha-crianca'}
+ELENCO = {'helena': 'Helena', 'dede-crianca': 'Dedé criança', 'debinha-crianca': 'Debinha criança', 'zappy': 'Zappy'}
+QUEM = {'h': 'Helena', 'd': 'Dedé', 'b': 'Debinha', 'z': 'Zappy'}
+QUEM_ID = {'h': 'helena', 'd': 'dede-crianca', 'b': 'debinha-crianca', 'z': 'zappy'}
 FIGURINO_DA_PROFESSORA = 'helena-aula'
 
-POSES = ['repouso', 'apontar-e', 'apontar-d', 'apresentar', 'palma', 'maos-ao-alto', 'escuta', 'pensar', 'contar-dedos', 'surpresa', 'comemorar', 'sentado', 'agachado', 'olhos-fechados']
+POSES = ['repouso', 'apontar-e', 'apontar-d', 'apresentar', 'palma', 'maos-ao-alto', 'escuta', 'pensar', 'contar-dedos', 'surpresa', 'comemorar', 'sentado', 'agachado', 'olhos-fechados', 'falando']  # falando: só do Dedé e da Debinha, com a frase inteira como âncora
+POSES_DO_ZAPPY = ['saudacao', 'pensando', 'celebrando', 'dormindo', 'alivio', 'falando']  # arte oficial, sem redesenho
 EXPRESSOES = ['neutra', 'curiosa', 'duvida', 'descoberta', 'atencao', 'satisfeita']
 PLANOS = ['conjunto', 'medio', 'proximo', 'detalhe', 'comparacao', 'superior']
 MECANISMOS = ['aparecer', 'contorno', 'contar', 'mover', 'copiar', 'separar-juntar', 'comparar', 'barra', 'trajeto', 'troca-estado', 'lugar-vazio', 'analogia', 'nenhum']
@@ -116,6 +122,8 @@ def montar_arquivos():
                     eventos.append(dict(ancora=l['ancora'], alvo=l['alvo'], mecanismo=l['mecanismo'], detalhe=l['imagem']))
                 for quem, pose, expr in atores(l['atuacao']):
                     ev = dict(ancora=l['ancora'], alvo=QUEM_ID[quem], pose=pose)
+                    if pose == 'falando' and l.get('tom'):
+                        ev['tom'] = l['tom']
                     if expr:
                         ev['expressao'] = expr
                     if quem == 'h' and l['pausaS']:
@@ -123,6 +131,7 @@ def montar_arquivos():
                     eventos.append(ev)
                 if l['pausaS'] and not any(e.get('pausaS') and e['ancora'] == l['ancora'] for e in eventos):
                     eventos.append(dict(ancora=l['ancora'], alvo='helena', pose='escuta', pausaS=l['pausaS']))
+            md += linha_da_voz(eventos)
             md += ['', f'**Último quadro:** {c["terminaEm"]}.\n',
                    f'**Acervo usado:** {", ".join(f"`{e}`" for e in c["elenco"])}, cenário `{c["cenario"]}`, objetos {", ".join(f"`{o}`" for o in c["objetos"])}. O que falta desenhar está no [README](README.md).\n']
             clipes.append(dict(clipe=chave, aula=n, titulo=parte['titulo'], duracaoEstimadaS=seg, elenco=c['elenco'],
@@ -132,6 +141,8 @@ def montar_arquivos():
     cenas = dict(curso='matematica-olimpica-explorador', versao=1, linguagem='descobrir-fazendo',
                  fonteDaFala='curso-editorial.json (de matematica-olimpica/producao/explorador_video/)', clipes=clipes)
     arquivos['cenas.json'] = json.dumps(cenas, ensure_ascii=False, indent=2) + '\n'
+    for arquivo, texto in lotes(clipes).items():
+        arquivos['../vozes/' + arquivo] = texto
     return arquivos
 
 

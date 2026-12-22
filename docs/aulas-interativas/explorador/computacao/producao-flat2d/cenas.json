@@ -6,11 +6,13 @@
       "clipe": "computacao-explorador-a01-p01",
       "aula": 1,
       "titulo": "O bilhete do caminho",
-      "duracaoEstimadaS": 58,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 90,
+      "elenco": ["helena", "zappy", "dede-crianca"],
       "cenario": "praca-da-feira",
       "objetos": [
         "porta-do-clube",
+        "aparelhos-do-dia-a-dia",
+        "quadrinhos-do-curso",
         "panorama-da-praca",
         "ponte",
         "barraca",
@@ -24,6 +26,31 @@
       "planos": [
         {
           "ancora": "Oi! Eu sou a Helena,",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Comigo está o Zappy, o vaga-lume.",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Sabe o tablet, o computador e o elevador",
+          "plano": "proximo",
+          "alvo": "aparelhos-do-dia-a-dia"
+        },
+        {
+          "ancora": "Eu quero inventar coisas com você no clube!",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "você vai desenhar mapas,",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "depois é você quem brinca.",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Vamos começar?",
           "plano": "medio-da-professora"
         },
         {
@@ -72,6 +99,84 @@
           "ancora": "Oi! Eu sou a Helena,",
           "alvo": "helena",
           "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Comigo está o Zappy, o vaga-lume.",
+          "alvo": "zappy",
+          "mecanismo": "aparecer",
+          "detalhe": "O Zappy entra voando, aceso, e pousa ao lado da placa do clube"
+        },
+        {
+          "ancora": "Comigo está o Zappy, o vaga-lume.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Comigo está o Zappy, o vaga-lume.",
+          "alvo": "zappy",
+          "pose": "saudacao",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Sabe o tablet, o computador e o elevador",
+          "alvo": "aparelhos-do-dia-a-dia",
+          "mecanismo": "contar",
+          "detalhe": "Três desenhos entram um por vez, cada um quando é nomeado: um tablet, um computador e um botão de elevador que acende"
+        },
+        {
+          "ancora": "Sabe o tablet, o computador e o elevador",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Eu quero inventar coisas com você no clube!",
+          "alvo": "zappy",
+          "pose": "falando",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Eu quero inventar coisas com você no clube!",
+          "alvo": "helena",
+          "pose": "repouso",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "você vai desenhar mapas,",
+          "alvo": "quadrinhos-do-curso",
+          "mecanismo": "aparecer",
+          "detalhe": "Três quadrinhos do curso entram um por vez, cada um na sua frase: um mapa pequeno com uma seta tracejada, um robô de papelão com uma seta em cima e uma pasta com um desenho dentro"
+        },
+        {
+          "ancora": "você vai desenhar mapas,",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "depois é você quem brinca.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Vamos começar?",
+          "alvo": "porta-do-clube",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Os quadrinhos saem, o Zappy acena e voa para fora; a porta do clube se abre para a praça"
+        },
+        {
+          "ancora": "Vamos começar?",
+          "alvo": "helena",
+          "pose": "comemorar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Vamos começar?",
+          "alvo": "zappy",
+          "pose": "saudacao",
           "expressao": "satisfeita"
         },
         {
@@ -197,7 +302,7 @@
           "alvo": "bilhete"
         },
         {
-          "ancora": "ela quer levar um copo até a pia.",
+          "ancora": "Agora eu quero levar o meu copo até a pia!",
           "plano": "proximo",
           "alvo": "pia"
         },
@@ -249,15 +354,15 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "ela quer levar um copo até a pia.",
+          "ancora": "Agora eu quero levar o meu copo até a pia!",
           "alvo": "pia",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Debinha com um copo na mão; na planta, a pia ganha um contorno"
+          "detalhe": "A Debinha fala, com um copo na mão; na planta, a pia ganha um contorno"
         },
         {
-          "ancora": "ela quer levar um copo até a pia.",
+          "ancora": "Agora eu quero levar o meu copo até a pia!",
           "alvo": "debinha-crianca",
-          "pose": "apresentar",
+          "pose": "falando",
           "expressao": "curiosa"
         },
         {
@@ -318,7 +423,7 @@
       "clipe": "computacao-explorador-a02-p01",
       "aula": 2,
       "titulo": "Passos de robô",
-      "duracaoEstimadaS": 57,
+      "duracaoEstimadaS": 56,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "cenario": "chao-do-clube",
       "objetos": [
@@ -335,7 +440,7 @@
           "plano": "conjunto"
         },
         {
-          "ancora": "anda um pouquinho.",
+          "ancora": "Robô, anda um pouquinho!",
           "plano": "conjunto"
         },
         {
@@ -389,15 +494,15 @@
           "expressao": "neutra"
         },
         {
-          "ancora": "anda um pouquinho.",
+          "ancora": "Robô, anda um pouquinho!",
           "alvo": "balao-anda",
           "mecanismo": "aparecer",
-          "detalhe": "Balão da Debinha com dois pezinhos andando e reticências"
+          "detalhe": "A Debinha fala, apontando para a frente; ao lado dela, um balão com dois pezinhos andando e reticências"
         },
         {
-          "ancora": "anda um pouquinho.",
+          "ancora": "Robô, anda um pouquinho!",
           "alvo": "debinha-crianca",
-          "pose": "apontar-d",
+          "pose": "falando",
           "expressao": "satisfeita"
         },
         {
@@ -487,8 +592,8 @@
       "clipe": "computacao-explorador-a02-p02",
       "aula": 2,
       "titulo": "A caixa no caminho",
-      "duracaoEstimadaS": 55,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 58,
+      "elenco": ["helena", "dede-crianca", "debinha-crianca", "zappy"],
       "cenario": "chao-do-clube",
       "objetos": [
         "chao-quadriculado",
@@ -514,7 +619,12 @@
           "plano": "superior"
         },
         {
-          "ancora": "joga o plano inteiro fora?",
+          "ancora": "Então eu jogo o plano inteiro fora e começo de novo?",
+          "plano": "proximo",
+          "alvo": "zappy"
+        },
+        {
+          "ancora": "Calma, Zappy, não precisa.",
           "plano": "medio-da-professora"
         },
         {
@@ -574,16 +684,28 @@
           "expressao": "duvida"
         },
         {
-          "ancora": "joga o plano inteiro fora?",
+          "ancora": "Então eu jogo o plano inteiro fora e começo de novo?",
+          "alvo": "zappy",
+          "pose": "falando",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "Então eu jogo o plano inteiro fora e começo de novo?",
+          "alvo": "helena",
+          "pose": "pensar",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "Calma, Zappy, não precisa.",
           "alvo": "lixeira-com-x",
           "mecanismo": "aparecer",
           "detalhe": "A fila de setas continua inteira; ao lado, uma lixeira desenhada com um x por cima"
         },
         {
-          "ancora": "joga o plano inteiro fora?",
+          "ancora": "Calma, Zappy, não precisa.",
           "alvo": "helena",
-          "pose": "pensar",
-          "expressao": "duvida"
+          "pose": "apresentar",
+          "expressao": "satisfeita"
         },
         {
           "ancora": "A gente segue o plano seta por seta,",
@@ -807,8 +929,8 @@
       "clipe": "computacao-explorador-a03-p02",
       "aula": 3,
       "titulo": "Um pedido menor",
-      "duracaoEstimadaS": 54,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 55,
+      "elenco": ["helena", "dede-crianca", "zappy"],
       "cenario": "oficina-do-clube",
       "objetos": [
         "prensa",
@@ -827,6 +949,11 @@
           "ancora": "começando pela nuvem.",
           "plano": "detalhe",
           "alvo": "pedido-nuvem-sol"
+        },
+        {
+          "ancora": "Já sei: é só bater menos vezes!",
+          "plano": "proximo",
+          "alvo": "zappy"
         },
         {
           "ancora": "a faixa vai começar com o quê?",
@@ -879,6 +1006,12 @@
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "atencao"
+        },
+        {
+          "ancora": "Já sei: é só bater menos vezes!",
+          "alvo": "zappy",
+          "pose": "falando",
+          "expressao": "satisfeita"
         },
         {
           "ancora": "a faixa vai começar com o quê?",
@@ -955,7 +1088,7 @@
       "clipe": "computacao-explorador-a04-p01",
       "aula": 4,
       "titulo": "A linha de giz",
-      "duracaoEstimadaS": 56,
+      "duracaoEstimadaS": 58,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "cenario": "patio-do-clube",
       "objetos": ["linha-de-giz", "pegadas-numeradas", "balao-ja-cheguei", "duas-tentativas"],
@@ -965,7 +1098,7 @@
           "plano": "conjunto"
         },
         {
-          "ancora": "dar três passos.",
+          "ancora": "Eu chego na linha com três passos!",
           "plano": "conjunto"
         },
         {
@@ -1012,15 +1145,15 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "dar três passos.",
+          "ancora": "Eu chego na linha com três passos!",
           "alvo": "pegadas-numeradas",
           "mecanismo": "contar",
-          "detalhe": "O Dedé dá três passos, um por vez; cada pegada acende com 1, 2 e 3, e ele para em cima da linha"
+          "detalhe": "O Dedé fala e depois dá três passos, um por vez; cada pegada acende com 1, 2 e 3, e ele para em cima da linha"
         },
         {
-          "ancora": "dar três passos.",
+          "ancora": "Eu chego na linha com três passos!",
           "alvo": "dede-crianca",
-          "pose": "repouso",
+          "pose": "falando",
           "expressao": "satisfeita"
         },
         {
@@ -1109,8 +1242,8 @@
       "clipe": "computacao-explorador-a04-p02",
       "aula": 4,
       "titulo": "Já chegamos?",
-      "duracaoEstimadaS": 54,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 60,
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "patio-do-clube",
       "objetos": [
         "linha-de-giz",
@@ -1125,6 +1258,11 @@
         {
           "ancora": "a Debinha apaga a linha e desenha outra num lugar novo.",
           "plano": "conjunto"
+        },
+        {
+          "ancora": "E se ela der os mesmos três passos de antes?",
+          "plano": "proximo",
+          "alvo": "zappy"
         },
         {
           "ancora": "A regra de contar três passos precisa ser trocada",
@@ -1171,6 +1309,12 @@
           "alvo": "debinha-crianca",
           "pose": "apresentar",
           "expressao": "satisfeita"
+        },
+        {
+          "ancora": "E se ela der os mesmos três passos de antes?",
+          "alvo": "zappy",
+          "pose": "falando",
+          "expressao": "curiosa"
         },
         {
           "ancora": "A regra de contar três passos precisa ser trocada",
@@ -1253,8 +1397,8 @@
       "clipe": "computacao-explorador-a05-p01",
       "aula": 5,
       "titulo": "Detetives da verdade",
-      "duracaoEstimadaS": 53,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 56,
+      "elenco": ["helena", "dede-crianca", "zappy"],
       "cenario": "sala-do-clube",
       "objetos": ["lupa", "cartao-verdadeiro", "cartao-falso", "cesta", "bola", "cadeira", "urso"],
       "planos": [
@@ -1289,7 +1433,11 @@
           "alvo": "cartao-verdadeiro"
         },
         {
-          "ancora": "o urso está na cesta.",
+          "ancora": "Agora eu digo uma: o urso está na cesta!",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Faça o joinha.",
           "plano": "conjunto"
         },
         {
@@ -1387,7 +1535,13 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "o urso está na cesta.",
+          "ancora": "Agora eu digo uma: o urso está na cesta!",
+          "alvo": "zappy",
+          "pose": "falando",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Faça o joinha.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -1430,7 +1584,7 @@
       "clipe": "computacao-explorador-a05-p02",
       "aula": 5,
       "titulo": "A palavrinha não",
-      "duracaoEstimadaS": 53,
+      "duracaoEstimadaS": 56,
       "elenco": ["helena", "dede-crianca"],
       "cenario": "sala-do-clube",
       "objetos": [
@@ -1465,6 +1619,11 @@
           "ancora": "agora é falso,",
           "plano": "detalhe",
           "alvo": "cartao-falso"
+        },
+        {
+          "ancora": "Agora a bola vai passear no chão!",
+          "plano": "proximo",
+          "alvo": "dede-crianca"
         },
         {
           "ancora": "tirou a bola da cesta e colocou no chão.",
@@ -1540,6 +1699,12 @@
           "expressao": "descoberta"
         },
         {
+          "ancora": "Agora a bola vai passear no chão!",
+          "alvo": "dede-crianca",
+          "pose": "falando",
+          "expressao": "satisfeita"
+        },
+        {
           "ancora": "tirou a bola da cesta e colocou no chão.",
           "alvo": "bola",
           "mecanismo": "mover",
@@ -1589,7 +1754,7 @@
       "clipe": "computacao-explorador-a06-p01",
       "aula": 6,
       "titulo": "O sapo na lagoa",
-      "duracaoEstimadaS": 52,
+      "duracaoEstimadaS": 50,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "teatro-de-bolso",
       "objetos": [
@@ -1603,11 +1768,11 @@
       ],
       "planos": [
         {
-          "ancora": "Este é o teatro de bolso do clube,",
+          "ancora": "Este é o teatro de bolso do clube.",
           "plano": "conjunto"
         },
         {
-          "ancora": "um sapo pulando na lagoa.",
+          "ancora": "Eu quero um sapo pulando na lagoa!",
           "plano": "proximo",
           "alvo": "sapo-de-papel"
         },
@@ -1645,27 +1810,27 @@
       ],
       "eventos": [
         {
-          "ancora": "Este é o teatro de bolso do clube,",
+          "ancora": "Este é o teatro de bolso do clube.",
           "alvo": "teatro-de-bolso",
           "mecanismo": "aparecer",
           "detalhe": "Uma caixa de papelão com cortina vermelha que se abre; o palco está vazio"
         },
         {
-          "ancora": "Este é o teatro de bolso do clube,",
+          "ancora": "Este é o teatro de bolso do clube.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "um sapo pulando na lagoa.",
+          "ancora": "Eu quero um sapo pulando na lagoa!",
           "alvo": "sapo-de-papel",
           "mecanismo": "aparecer",
-          "detalhe": "A Debinha mostra um sapo de papel preso numa varetinha"
+          "detalhe": "A Debinha fala e mostra um sapo de papel preso numa varetinha"
         },
         {
-          "ancora": "um sapo pulando na lagoa.",
+          "ancora": "Eu quero um sapo pulando na lagoa!",
           "alvo": "debinha-crianca",
-          "pose": "apresentar",
+          "pose": "falando",
           "expressao": "satisfeita"
         },
         {
@@ -1909,8 +2074,8 @@
       "clipe": "computacao-explorador-a07-p01",
       "aula": 7,
       "titulo": "O que dá para segurar",
-      "duracaoEstimadaS": 61,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 65,
+      "elenco": ["helena", "dede-crianca", "zappy"],
       "cenario": "mesa-do-computador",
       "objetos": [
         "computador",
@@ -1942,7 +2107,12 @@
           "alvo": "tela-corrida"
         },
         {
-          "ancora": "O aparelho continuou o mesmo.",
+          "ancora": "Ué, alguém trocou o computador por outro?",
+          "plano": "proximo",
+          "alvo": "zappy"
+        },
+        {
+          "ancora": "o aparelho continuou o mesmo.",
           "plano": "comparacao"
         },
         {
@@ -2013,13 +2183,19 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "O aparelho continuou o mesmo.",
+          "ancora": "Ué, alguém trocou o computador por outro?",
+          "alvo": "zappy",
+          "pose": "falando",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "o aparelho continuou o mesmo.",
           "alvo": "computador",
           "mecanismo": "comparar-lado-a-lado",
           "detalhe": "O mesmo computador duas vezes, lado a lado: com a música e com a corrida na tela"
         },
         {
-          "ancora": "O aparelho continuou o mesmo.",
+          "ancora": "o aparelho continuou o mesmo.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "descoberta"
@@ -2412,8 +2588,8 @@
       "clipe": "computacao-explorador-a08-p02",
       "aula": 8,
       "titulo": "Para os olhos e os ouvidos",
-      "duracaoEstimadaS": 54,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 59,
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "cozinha-do-clube",
       "objetos": [
         "micro-ondas",
@@ -2426,6 +2602,10 @@
         "campainha"
       ],
       "planos": [
+        {
+          "ancora": "Resposta de máquina é sempre uma luz acendendo, né?",
+          "plano": "medio-da-professora"
+        },
         {
           "ancora": "Olha o micro-ondas da cozinha do clube:",
           "plano": "conjunto"
@@ -2463,6 +2643,18 @@
         }
       ],
       "eventos": [
+        {
+          "ancora": "Resposta de máquina é sempre uma luz acendendo, né?",
+          "alvo": "zappy",
+          "pose": "falando",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Resposta de máquina é sempre uma luz acendendo, né?",
+          "alvo": "helena",
+          "pose": "repouso",
+          "expressao": "curiosa"
+        },
         {
           "ancora": "Olha o micro-ondas da cozinha do clube:",
           "alvo": "micro-ondas",
@@ -2556,7 +2748,7 @@
       "clipe": "computacao-explorador-a09-p01",
       "aula": 9,
       "titulo": "Cinco o quê?",
-      "duracaoEstimadaS": 52,
+      "duracaoEstimadaS": 55,
       "elenco": ["helena", "dede-crianca"],
       "cenario": "cozinha-do-clube",
       "objetos": [
@@ -2585,6 +2777,10 @@
           "ancora": "O cinco é um dado,",
           "plano": "detalhe",
           "alvo": "etiqueta"
+        },
+        {
+          "ancora": "Esse bilhete é meu, eu contei os ovos!",
+          "plano": "conjunto"
         },
         {
           "ancora": "o Dedé escreveu do lado: ovos.",
@@ -2649,6 +2845,18 @@
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "atencao"
+        },
+        {
+          "ancora": "Esse bilhete é meu, eu contei os ovos!",
+          "alvo": "dede-crianca",
+          "mecanismo": "aparecer",
+          "detalhe": "O Dedé entra na cozinha com um lápis e fala, apontando para o bilhete"
+        },
+        {
+          "ancora": "Esse bilhete é meu, eu contei os ovos!",
+          "alvo": "dede-crianca",
+          "pose": "falando",
+          "expressao": "satisfeita"
         },
         {
           "ancora": "o Dedé escreveu do lado: ovos.",
@@ -2887,7 +3095,7 @@
       "clipe": "computacao-explorador-a10-p01",
       "aula": 10,
       "titulo": "O nome na garrafinha",
-      "duracaoEstimadaS": 55,
+      "duracaoEstimadaS": 58,
       "elenco": ["helena", "debinha-crianca", "dede-crianca"],
       "cenario": "achados-e-perdidos",
       "objetos": [
@@ -2902,6 +3110,11 @@
         {
           "ancora": "todas as garrafinhas foram parar na caixa de achados e perdidos.",
           "plano": "conjunto"
+        },
+        {
+          "ancora": "Cadê a minha garrafinha no meio de tantas?",
+          "plano": "proximo",
+          "alvo": "garrafinhas-com-etiqueta"
         },
         {
           "ancora": "Pela etiqueta, que tem o nome dela e um desenho de borboleta.",
@@ -2948,6 +3161,12 @@
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
+        },
+        {
+          "ancora": "Cadê a minha garrafinha no meio de tantas?",
+          "alvo": "debinha-crianca",
+          "pose": "falando",
+          "expressao": "duvida"
         },
         {
           "ancora": "Pela etiqueta, que tem o nome dela e um desenho de borboleta.",
@@ -3036,8 +3255,8 @@
       "clipe": "computacao-explorador-a10-p02",
       "aula": 10,
       "titulo": "A cópia nova",
-      "duracaoEstimadaS": 54,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 60,
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "mesa-do-computador",
       "objetos": [
         "tablet",
@@ -3056,6 +3275,11 @@
           "ancora": "colocar um chapéu de festa no gato,",
           "plano": "proximo",
           "alvo": "balao-de-pensamento"
+        },
+        {
+          "ancora": "Eu desenharia o chapéu direto no gato e pronto!",
+          "plano": "proximo",
+          "alvo": "zappy"
         },
         {
           "ancora": "Ela faz uma cópia.",
@@ -3113,6 +3337,12 @@
           "alvo": "debinha-crianca",
           "pose": "pensar",
           "expressao": "curiosa"
+        },
+        {
+          "ancora": "Eu desenharia o chapéu direto no gato e pronto!",
+          "alvo": "zappy",
+          "pose": "falando",
+          "expressao": "satisfeita"
         },
         {
           "ancora": "Ela faz uma cópia.",
@@ -3209,7 +3439,7 @@
       ],
       "planos": [
         {
-          "ancora": "O Dedé quer saber o que a tartaruga come,",
+          "ancora": "Eu quero saber o que a tartaruga come!",
           "plano": "conjunto"
         },
         {
@@ -3258,15 +3488,15 @@
       ],
       "eventos": [
         {
-          "ancora": "O Dedé quer saber o que a tartaruga come,",
+          "ancora": "Eu quero saber o que a tartaruga come!",
           "alvo": "tartaruga",
           "mecanismo": "aparecer",
-          "detalhe": "Cantinho de leitura do clube com o computador; ao lado, uma tartaruga num aquário raso; o Dedé olha para ela"
+          "detalhe": "Cantinho de leitura do clube com o computador; ao lado, uma tartaruga num aquário raso; o Dedé fala, olhando para ela"
         },
         {
-          "ancora": "O Dedé quer saber o que a tartaruga come,",
+          "ancora": "Eu quero saber o que a tartaruga come!",
           "alvo": "dede-crianca",
-          "pose": "pensar",
+          "pose": "falando",
           "expressao": "curiosa"
         },
         {
@@ -3380,8 +3610,8 @@
       "clipe": "computacao-explorador-a11-p02",
       "aula": 11,
       "titulo": "O palpite da máquina",
-      "duracaoEstimadaS": 60,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 62,
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "cantinho-de-leitura",
       "objetos": [
         "tablet",
@@ -3405,6 +3635,11 @@
         {
           "ancora": "Faça joinha para cima",
           "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Mas a resposta veio com tanta certeza!",
+          "plano": "proximo",
+          "alvo": "zappy"
         },
         {
           "ancora": "junta palavras que costumam aparecer juntas,",
@@ -3475,6 +3710,13 @@
           "pausaS": 3
         },
         {
+          "ancora": "Mas a resposta veio com tanta certeza!",
+          "alvo": "zappy",
+          "pose": "falando",
+          "expressao": "duvida",
+          "tom": "[thoughtful]"
+        },
+        {
           "ancora": "junta palavras que costumam aparecer juntas,",
           "alvo": "palavras-figura",
           "mecanismo": "separar-e-juntar",
@@ -3541,7 +3783,7 @@
       "clipe": "computacao-explorador-a12-p01",
       "aula": 12,
       "titulo": "A foto do Dedé",
-      "duracaoEstimadaS": 58,
+      "duracaoEstimadaS": 61,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "cenario": "sala-do-clube-em-festa",
       "objetos": [
@@ -3573,7 +3815,7 @@
           "alvo": "foto-dede-com-bolo"
         },
         {
-          "ancora": "posso mandar?",
+          "ancora": "Dedé, posso mandar essa foto para o grupo?",
           "plano": "conjunto"
         },
         {
@@ -3649,15 +3891,15 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "posso mandar?",
+          "ancora": "Dedé, posso mandar essa foto para o grupo?",
           "alvo": "balao-posso-mandar",
           "mecanismo": "aparecer",
-          "detalhe": "A Debinha mostra a foto ao Dedé; um balão com a foto e um ponto de interrogação"
+          "detalhe": "A Debinha fala e mostra a foto ao Dedé; acima, um balão com a foto e um ponto de interrogação"
         },
         {
-          "ancora": "posso mandar?",
+          "ancora": "Dedé, posso mandar essa foto para o grupo?",
           "alvo": "debinha-crianca",
-          "pose": "apresentar",
+          "pose": "falando",
           "expressao": "curiosa"
         },
         {

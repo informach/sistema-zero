@@ -5,8 +5,8 @@
     {
       "clipe": "olitef-inventor-fundamentos-a01-p01",
       "aula": 1,
-      "duracaoEstimadaS": 92,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 127,
+      "elenco": ["helena", "dede-inventor", "debinha-inventor", "zappy"],
       "cenario": "sala-clube",
       "objetos": [
         "paginas-fanzine",
@@ -19,9 +19,25 @@
         "cartao-espiral",
         "cartao-grampo",
         "figurante-papeleiro",
-        "figurantes-clube"
+        "figurantes-clube",
+        "abertura-curso",
+        "desenho-prever",
+        "desenho-comparar",
+        "desenho-explicar"
       ],
       "planos": [
+        {
+          "ancora": "Oi, eu sou a Helena",
+          "plano": "médio"
+        },
+        {
+          "ancora": "Você vai prever antes de calcular",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "Primeiro você assiste, e depois é você quem testa no Faça você",
+          "plano": "médio"
+        },
         {
           "ancora": "O clube de criação da escola resolveu lançar um fanzine",
           "plano": "conjunto"
@@ -45,6 +61,66 @@
         }
       ],
       "eventos": [
+        {
+          "ancora": "Oi, eu sou a Helena",
+          "alvo": "abertura-curso",
+          "mecanismo": "aparecer",
+          "detalhe": "Abertura do curso: Helena na bancada de projeto, sobre fundo azul; atrás dela, quatro ícones aparecem um por vez, presos às palavras da fala: o cofrinho da mesada, o lanche, um carrinho de compras e a caixa do clube."
+        },
+        {
+          "ancora": "Oi, eu sou a Helena",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Eu dou o palpite, e você confere a conta!",
+          "alvo": "zappy",
+          "mecanismo": "mover",
+          "detalhe": "O Zappy entra voando e pousa na bancada, longe dos ícones, e fala."
+        },
+        {
+          "ancora": "Eu dou o palpite, e você confere a conta!",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Eu dou o palpite, e você confere a conta!",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Você vai prever antes de calcular",
+          "alvo": "desenho-prever",
+          "mecanismo": "aparecer",
+          "detalhe": "Três desenhos entram um por vez, cada um quando é falado: um balão com ponto de interrogação (prever), duas barras lado a lado (comparar) e uma seta que volta com um visto (explicar), sem nenhum caso da atividade."
+        },
+        {
+          "ancora": "Você vai prever antes de calcular",
+          "alvo": "helena",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "Primeiro você assiste, e depois é você quem testa no Faça você",
+          "alvo": "desenho-comparar",
+          "mecanismo": "separar e juntar",
+          "detalhe": "Os três desenhos se juntam num quadro do Faça você, sem nenhum caso da atividade."
+        },
+        {
+          "ancora": "Primeiro você assiste, e depois é você quem testa no Faça você",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "Vamos começar?",
+          "alvo": "abertura-curso",
+          "mecanismo": "mover",
+          "detalhe": "A abertura sai da tela por fusão; o Zappy voa para fora."
+        },
+        {
+          "ancora": "Vamos começar?",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
         {
           "ancora": "O clube de criação da escola resolveu lançar um fanzine",
           "alvo": "cena",
@@ -153,7 +229,7 @@
     {
       "clipe": "olitef-inventor-fundamentos-a01-p02",
       "aula": 1,
-      "duracaoEstimadaS": 100,
+      "duracaoEstimadaS": 105,
       "elenco": ["helena", "debinha-inventor"],
       "cenario": "quarto-debinha",
       "objetos": [
@@ -252,6 +328,18 @@
           "pose": "pensar"
         },
         {
+          "ancora": "Aposto que dá para gastar cento e cinquenta e dois!",
+          "alvo": "debinha-inventor",
+          "mecanismo": "troca de estado",
+          "detalhe": "Debinha fala, de olho na etiqueta tracejada do limite, que continua fora da caixa da conta."
+        },
+        {
+          "ancora": "Aposto que dá para gastar cento e cinquenta e dois!",
+          "alvo": "debinha-inventor",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
           "ancora": "Dá para somar esse limite ao saldo?",
           "alvo": "etiqueta-limite",
           "mecanismo": "lugar vazio pulsando",
@@ -304,7 +392,7 @@
     {
       "clipe": "olitef-inventor-fundamentos-a02-p01",
       "aula": 2,
-      "duracaoEstimadaS": 85,
+      "duracaoEstimadaS": 86,
       "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "cenario": "estudio-podcast",
       "objetos": [
@@ -332,6 +420,10 @@
           "ancora": "pisca no celular um anúncio de luzes coloridas",
           "plano": "próximo",
           "alvo": "celular"
+        },
+        {
+          "ancora": "Com essas luzes, o podcast vai parecer coisa de profissional!",
+          "plano": "próximo"
         },
         {
           "ancora": "Qual dos dois prazos atrapalha mesmo a gravação?",
@@ -369,6 +461,18 @@
           "alvo": "celular-anuncio",
           "mecanismo": "aparecer",
           "detalhe": "Celular desenhado com o anúncio de luzes e um relógio de promoção, sem marca nem botão; um balão mostra Dedé imaginando o estúdio todo colorido."
+        },
+        {
+          "ancora": "Com essas luzes, o podcast vai parecer coisa de profissional!",
+          "alvo": "dede-inventor",
+          "mecanismo": "troca de estado",
+          "detalhe": "Dedé fala, de olho no balão com o estúdio todo colorido; os dois relógios continuam correndo."
+        },
+        {
+          "ancora": "Com essas luzes, o podcast vai parecer coisa de profissional!",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[excited]"
         },
         {
           "ancora": "Qual dos dois prazos atrapalha mesmo a gravação?",
@@ -445,8 +549,8 @@
     {
       "clipe": "olitef-inventor-fundamentos-a02-p02",
       "aula": 2,
-      "duracaoEstimadaS": 88,
-      "elenco": ["helena", "dede-inventor"],
+      "duracaoEstimadaS": 93,
+      "elenco": ["helena", "dede-inventor", "zappy"],
       "cenario": "escrivaninha-dede",
       "objetos": [
         "folha-colunas",
@@ -539,13 +643,25 @@
           "pose": "apontar-d"
         },
         {
-          "ancora": "E os vinte prometidos entram nessa conta?",
+          "ancora": "Já soma os vinte da tia, que é dinheiro certo!",
+          "alvo": "bilhete-promessa",
+          "mecanismo": "mover",
+          "detalhe": "O Zappy pousa na beirada da folha, longe do cofrinho, e puxa o bilhete tracejado para perto da coluna de março."
+        },
+        {
+          "ancora": "Já soma os vinte da tia, que é dinheiro certo!",
+          "alvo": "zappy",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "e os vinte prometidos entram nessa conta?",
           "alvo": "bilhete-promessa",
           "mecanismo": "lugar vazio pulsando",
           "detalhe": "O bilhete tracejado parado fora da folha. Pausa de 3 s."
         },
         {
-          "ancora": "E os vinte prometidos entram nessa conta?",
+          "ancora": "e os vinte prometidos entram nessa conta?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
@@ -574,8 +690,8 @@
     {
       "clipe": "olitef-inventor-fundamentos-a03-p01",
       "aula": 3,
-      "duracaoEstimadaS": 78,
-      "elenco": ["helena", "debinha-inventor", "dede-inventor"],
+      "duracaoEstimadaS": 80,
+      "elenco": ["helena", "debinha-inventor", "dede-inventor", "zappy"],
       "cenario": "bancada-lojas",
       "objetos": [
         "notebook",
@@ -648,6 +764,17 @@
           "pose": "contar-dedos"
         },
         {
+          "ancora": "Tem jeito de comparar sem arredondar nada?",
+          "alvo": "zappy",
+          "mecanismo": "mover",
+          "detalhe": "O Zappy pousa no canto da bancada, longe das divisões, e fala; os dois resultados continuam à vista."
+        },
+        {
+          "ancora": "Tem jeito de comparar sem arredondar nada?",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
           "ancora": "sessenta adesivos são três pacotes de A ou dois de B",
           "alvo": "grade-sessenta",
           "mecanismo": "contar",
@@ -682,7 +809,7 @@
     {
       "clipe": "olitef-inventor-fundamentos-a03-p02",
       "aula": 3,
-      "duracaoEstimadaS": 90,
+      "duracaoEstimadaS": 94,
       "elenco": ["helena", "dede-inventor"],
       "cenario": "linha-meta",
       "objetos": [
@@ -750,6 +877,18 @@
           "alvo": "bloco-cinco",
           "mecanismo": "troca de estado",
           "detalhe": "O bloco da terceira semana encolhe para 5; um presentinho desenhado aparece ao lado."
+        },
+        {
+          "ancora": "Valeu a pena, o presente do meu amigo vinha primeiro.",
+          "alvo": "dede-inventor",
+          "mecanismo": "troca de estado",
+          "detalhe": "Dedé fala, dando de ombros, ao lado do presentinho desenhado; o bloco de 5 continua na terceira semana."
+        },
+        {
+          "ancora": "Valeu a pena, o presente do meu amigo vinha primeiro.",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
         },
         {
           "ancora": "Os saldos seguintes ficam todos dez reais para trás",
@@ -939,8 +1078,8 @@
     {
       "clipe": "olitef-inventor-fundamentos-a04-p02",
       "aula": 4,
-      "duracaoEstimadaS": 74,
-      "elenco": ["helena", "debinha-inventor"],
+      "duracaoEstimadaS": 78,
+      "elenco": ["helena", "debinha-inventor", "zappy"],
       "cenario": "vitrine-etiquetas",
       "objetos": [
         "fone",
@@ -1004,6 +1143,23 @@
           "pausaS": 3
         },
         {
+          "ancora": "Volta para cem, um desconto cancela o aumento!",
+          "alvo": "seta-desconto",
+          "mecanismo": "separar e juntar",
+          "detalhe": "O Zappy pousa entre as duas setas e as junta com as asas, como se uma apagasse a outra; o lugar vazio continua à vista."
+        },
+        {
+          "ancora": "Volta para cem, um desconto cancela o aumento!",
+          "alvo": "zappy",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Volta para cem, um desconto cancela o aumento!",
+          "alvo": "helena",
+          "pose": "pensar"
+        },
+        {
           "ancora": "sobre o preço que está na etiqueta agora",
           "alvo": "cartao-base",
           "mecanismo": "contorno progressivo",
@@ -1060,8 +1216,8 @@
     {
       "clipe": "olitef-inventor-fundamentos-a05-p01",
       "aula": 5,
-      "duracaoEstimadaS": 74,
-      "elenco": ["helena", "dede-inventor", "debinha-inventor"],
+      "duracaoEstimadaS": 80,
+      "elenco": ["helena", "dede-inventor", "debinha-inventor", "zappy"],
       "cenario": "bancada-juros",
       "objetos": [
         "meme-bicicleta-alugada",
@@ -1153,6 +1309,17 @@
           "ancora": "Repare também nas unidades",
           "alvo": "helena",
           "pose": "apontar-d"
+        },
+        {
+          "ancora": "E se a taxa viesse ao ano, com o prazo em meses?",
+          "alvo": "cartao-unidade",
+          "mecanismo": "troca de estado",
+          "detalhe": "O Zappy pousa ao lado dos cartões e vira o cartão ao mês, que mostra ao ano no verso; o cartão meses fica parado."
+        },
+        {
+          "ancora": "E se a taxa viesse ao ano, com o prazo em meses?",
+          "alvo": "zappy",
+          "pose": "falando"
         },
         {
           "ancora": "os juros passam de vinte reais?",
@@ -1415,7 +1582,7 @@
     {
       "clipe": "olitef-inventor-fundamentos-a06-p02",
       "aula": 6,
-      "duracaoEstimadaS": 78,
+      "duracaoEstimadaS": 83,
       "elenco": ["helena", "dede-inventor"],
       "cenario": "cantina-escola",
       "objetos": [
@@ -1461,6 +1628,17 @@
           "ancora": "A mesada de Dedé subiu dez por cento",
           "alvo": "helena",
           "pose": "apresentar"
+        },
+        {
+          "ancora": "Dez por cento a mais, finalmente uma mesada de respeito!",
+          "alvo": "dede-inventor",
+          "mecanismo": "troca de estado",
+          "detalhe": "Dedé fala, com o celular no alto; a barra de 55 continua à vista."
+        },
+        {
+          "ancora": "Dez por cento a mais, finalmente uma mesada de respeito!",
+          "alvo": "dede-inventor",
+          "pose": "falando"
         },
         {
           "ancora": "o lanche da cantina subiu de cinco para seis",
@@ -1548,8 +1726,8 @@
     {
       "clipe": "olitef-inventor-fundamentos-a07-p01",
       "aula": 7,
-      "duracaoEstimadaS": 86,
-      "elenco": ["helena", "dede-inventor"],
+      "duracaoEstimadaS": 90,
+      "elenco": ["helena", "dede-inventor", "zappy"],
       "cenario": "manchete-copom",
       "objetos": [
         "celular-manchete",
@@ -1648,6 +1826,18 @@
           "ancora": "repare na unidade",
           "alvo": "helena",
           "pose": "apontar-d"
+        },
+        {
+          "ancora": "Então subiu três por cento, simples assim!",
+          "alvo": "zappy",
+          "mecanismo": "aparecer",
+          "detalhe": "O Zappy pousa ao lado do cartão por cento ao ano e escreve 3% num papelzinho, longe da escala."
+        },
+        {
+          "ancora": "Então subiu três por cento, simples assim!",
+          "alvo": "zappy",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
         },
         {
           "ancora": "foram três passos",
@@ -1936,7 +2126,7 @@
     {
       "clipe": "olitef-inventor-fundamentos-a08-p02",
       "aula": 8,
-      "duracaoEstimadaS": 93,
+      "duracaoEstimadaS": 97,
       "elenco": ["helena", "dede-inventor"],
       "cenario": "calendario-festival",
       "objetos": [
@@ -1989,6 +2179,18 @@
           "alvo": "cartao-caixinha",
           "mecanismo": "aparecer",
           "detalhe": "Um terceiro cartão com uma caixinha trancada e um calendário do fim do mês pendurado."
+        },
+        {
+          "ancora": "Aposto nas figurinhas raras, figurinha rara sempre valoriza!",
+          "alvo": "dede-inventor",
+          "mecanismo": "troca de estado",
+          "detalhe": "Dedé fala, segurando o cartão das figurinhas; os três cartões continuam lado a lado."
+        },
+        {
+          "ancora": "Aposto nas figurinhas raras, figurinha rara sempre valoriza!",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
         },
         {
           "ancora": "Qual dessas ideias te deixa mais tranquilo?",
@@ -2182,7 +2384,7 @@
     {
       "clipe": "olitef-inventor-fundamentos-a09-p02",
       "aula": 9,
-      "duracaoEstimadaS": 78,
+      "duracaoEstimadaS": 81,
       "elenco": ["helena", "dede-inventor"],
       "cenario": "anuncio-cdi",
       "objetos": [
@@ -2228,6 +2430,18 @@
           "ancora": "Um anúncio diz: rende cento e cinquenta por cento do CDI!",
           "alvo": "helena",
           "pose": "apresentar"
+        },
+        {
+          "ancora": "Cento e cinquenta por cento, meu dinheiro vai voar!",
+          "alvo": "dede-inventor",
+          "mecanismo": "troca de estado",
+          "detalhe": "Dedé fala, de olhos arregalados diante do anúncio."
+        },
+        {
+          "ancora": "Cento e cinquenta por cento, meu dinheiro vai voar!",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[excited]"
         },
         {
           "ancora": "o dinheiro vai mais que dobrar?",
@@ -2304,8 +2518,8 @@
     {
       "clipe": "olitef-inventor-fundamentos-a10-p01",
       "aula": 10,
-      "duracaoEstimadaS": 86,
-      "elenco": ["helena", "debinha-inventor"],
+      "duracaoEstimadaS": 90,
+      "elenco": ["helena", "debinha-inventor", "zappy"],
       "cenario": "calendario-poupanca",
       "objetos": [
         "cofrinho",
@@ -2391,6 +2605,17 @@
           "ancora": "calculado sobre o menor saldo do período",
           "alvo": "helena",
           "pose": "apontar-d"
+        },
+        {
+          "ancora": "Então o dinheiro fica preso até o aniversário?",
+          "alvo": "zappy",
+          "mecanismo": "mover",
+          "detalhe": "O Zappy pousa no alto do calendário, longe da linha do ciclo, e fala."
+        },
+        {
+          "ancora": "Então o dinheiro fica preso até o aniversário?",
+          "alvo": "zappy",
+          "pose": "falando"
         },
         {
           "ancora": "ela pode sacar no dia vinte de agosto",
@@ -2562,7 +2787,7 @@
     {
       "clipe": "olitef-inventor-fundamentos-a11-p01",
       "aula": 11,
-      "duracaoEstimadaS": 84,
+      "duracaoEstimadaS": 87,
       "elenco": ["helena", "debinha-inventor"],
       "cenario": "sala-avo-app",
       "objetos": [
@@ -2618,6 +2843,18 @@
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
+        },
+        {
+          "ancora": "Aposto que fica tudo com o banco do aplicativo, vó.",
+          "alvo": "debinha-inventor",
+          "mecanismo": "troca de estado",
+          "detalhe": "Debinha fala, apontando o celular da avó; os três cartões continuam sobre a mesa."
+        },
+        {
+          "ancora": "Aposto que fica tudo com o banco do aplicativo, vó.",
+          "alvo": "debinha-inventor",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
         },
         {
           "ancora": "seguir a seta até quem emitiu o papel",
@@ -2833,8 +3070,8 @@
     {
       "clipe": "olitef-inventor-fundamentos-a12-p01",
       "aula": 12,
-      "duracaoEstimadaS": 90,
-      "elenco": ["helena", "dede-inventor"],
+      "duracaoEstimadaS": 94,
+      "elenco": ["helena", "dede-inventor", "zappy"],
       "cenario": "sorveteria",
       "objetos": [
         "meme-pizza",
@@ -2898,6 +3135,23 @@
           "alvo": "etiqueta-cotacao",
           "mecanismo": "aparecer",
           "detalhe": "Uma etiqueta de 45 aparece acima da linha do tempo, num balão de pensamento, sem tocar a carteira."
+        },
+        {
+          "ancora": "Opa, então ele ganhou cinco reais nesse dia!",
+          "alvo": "etiqueta-cotacao",
+          "mecanismo": "troca de estado",
+          "detalhe": "O Zappy pousa na etiqueta de 45 e solta confetes desenhados; a carteira de Dedé continua sem nada novo."
+        },
+        {
+          "ancora": "Opa, então ele ganhou cinco reais nesse dia!",
+          "alvo": "zappy",
+          "pose": "falando",
+          "tom": "[excited]"
+        },
+        {
+          "ancora": "Opa, então ele ganhou cinco reais nesse dia!",
+          "alvo": "helena",
+          "pose": "pensar"
         },
         {
           "ancora": "vendeu por trinta e oito",
@@ -3153,7 +3407,7 @@
     {
       "clipe": "olitef-inventor-fundamentos-a13-p01",
       "aula": 13,
-      "duracaoEstimadaS": 86,
+      "duracaoEstimadaS": 88,
       "elenco": ["helena", "debinha-inventor"],
       "cenario": "quarto-loja-online",
       "objetos": [
@@ -3179,6 +3433,10 @@
           "ancora": "com um relógio piscando: só hoje!",
           "plano": "próximo",
           "alvo": "tela"
+        },
+        {
+          "ancora": "Relógio piscando, eu compro agora mesmo!",
+          "plano": "conjunto"
         },
         {
           "ancora": "Na loja B, cento e quarenta e quatro",
@@ -3224,6 +3482,18 @@
           "alvo": "relogio-contagem",
           "mecanismo": "troca de estado",
           "detalhe": "A página da loja A com o tênis, a etiqueta 140 e um relógio de contagem que pisca, sem marca, link ou botão."
+        },
+        {
+          "ancora": "Relógio piscando, eu compro agora mesmo!",
+          "alvo": "debinha-inventor",
+          "mecanismo": "troca de estado",
+          "detalhe": "Debinha fala, com o dedo já perto do mouse; o relógio continua piscando na tela."
+        },
+        {
+          "ancora": "Relógio piscando, eu compro agora mesmo!",
+          "alvo": "debinha-inventor",
+          "pose": "falando",
+          "tom": "[excited]"
         },
         {
           "ancora": "Na loja B, cento e quarenta e quatro",
@@ -3322,8 +3592,8 @@
     {
       "clipe": "olitef-inventor-fundamentos-a13-p02",
       "aula": 13,
-      "duracaoEstimadaS": 79,
-      "elenco": ["helena", "dede-inventor"],
+      "duracaoEstimadaS": 82,
+      "elenco": ["helena", "dede-inventor", "zappy"],
       "cenario": "mesa-prova",
       "objetos": [
         "balao-pergunta",
@@ -3374,13 +3644,25 @@
           "detalhe": "Dedé à mesa com o celular; um cartão com 30 por mês e a pergunta quanto no ano?, com as palavras ainda sem destaque."
         },
         {
-          "ancora": "Qual é a palavra que decide?",
+          "ancora": "Trinta reais, essa foi fácil!",
+          "alvo": "zappy",
+          "mecanismo": "mover",
+          "detalhe": "O Zappy pousa na borda da mesa, longe do cartão, e fala; o 30 por mês continua sem destaque."
+        },
+        {
+          "ancora": "Trinta reais, essa foi fácil!",
+          "alvo": "zappy",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "qual é a palavra que decide?",
           "alvo": "balao-pergunta",
           "mecanismo": "lugar vazio pulsando",
           "detalhe": "O cartão parado, sem palavra sublinhada. Pausa de 3 s."
         },
         {
-          "ancora": "Qual é a palavra que decide?",
+          "ancora": "qual é a palavra que decide?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3

@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-11-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 11-combinacoes.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Dois avisos iguais em seis ganchos\n\nFala integral e direção visual no roteiro 11-combinacoes.roteiro.md, Parte 1."
     },
     {
       "key": "video-11-ideia-1",
-      "plannedVideo": "Título: Multiplicar escolhas\n\nFala integral e direção visual no roteiro 11-combinacoes.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-11-ideia-2",
-      "plannedVideo": "Título: Ordem importa ou não?\n\nFala integral e direção visual no roteiro 11-combinacoes.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-11-ideia-3",
-      "plannedVideo": "Título: Contar pelo complementar\n\nFala integral e direção visual no roteiro 11-combinacoes.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-11-ideia-4",
-      "plannedVideo": "Título: Repetições e arrumações\n\nFala integral e direção visual no roteiro 11-combinacoes.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-11-ideia-5",
-      "plannedVideo": "Título: Contar com estratégia\n\nFala integral e direção visual no roteiro 11-combinacoes.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Sessões iguais, matérias com nome\n\nFala integral e direção visual no roteiro 11-combinacoes.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,70 +26,76 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: 2 objetos e 2 separadores. Escolher 2 posições em 4: total 6.",
+              "rever": "No vídeo: cada par de ganchos aparece duas vezes na conta com ordem.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Ponha os 2 separadores na fila: toque num separador e depois numa posição.",
-                "hints": ["Ponha os 2 separadores. Cada fila diferente é uma distribuição."],
+                "prompt": "1 objeto e 3 caixas, caixa vazia vale. Ponha os 2 separadores na fila: toque num separador e depois numa posição.",
+                "hints": [
+                  "Cada fila diferente é uma distribuição. Liste todas antes de contar sem listar."
+                ],
                 "config": {
                   "mechanic": "aula_arq_separadores",
                   "momento": 1,
-                  "objetos": 2,
+                  "objetos": 1,
                   "plano": ["Pôr os separadores", "Listar todas", "Contar sem listar"],
                   "tema": "#0b7a3e",
                   "previsao": {
-                    "pergunta": "2 objetos iguais em 3 caixas. Quantas distribuições?",
-                    "opcoes": ["Menos de 9", "9", "Mais de 9"]
+                    "pergunta": "Com 1 objeto, a lista vai ter mais filas que caixas, menos ou o mesmo número?",
+                    "opcoes": ["Mais filas", "O mesmo número", "Menos filas"]
                   },
                   "fronteira": {
-                    "afirmacao": "Distribuir n objetos em 3 caixas dá sempre 3ⁿ maneiras.",
+                    "afirmacao": "Pôr 2 separadores em P posições dá sempre P × (P − 1) filas.",
                     "casos": [
-                      "1 objeto, 3 caixas",
-                      "2 bolas de cores diferentes",
-                      "2 bolas iguais"
+                      "Separadores de cores diferentes",
+                      "Um separador só",
+                      "Separadores iguais, 3 posições"
                     ],
-                    "pergunta": "Para a afirmação valer, o que precisa ser verdade?",
+                    "pergunta": "Para P × (P − 1) contar as filas, o que precisa ser verdade?",
                     "condicoes": [
-                      "Pode haver caixa vazia.",
-                      "Os objetos são todos diferentes entre si.",
-                      "Há menos objetos que caixas."
+                      "Os separadores são diferentes entre si.",
+                      "Há mais posições que separadores.",
+                      "Caixa vazia vale."
                     ]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_arq_separadores",
-                  "filas": 6,
+                  "filas": 3,
                   "registro": [
                     {
-                      "certo": 6,
+                      "certo": 3,
                       "erros": [
                         {
-                          "valor": 12,
-                          "fala": "4 × 3 = 12 conta cada fila 2 vezes: os separadores são iguais. Divida por 2."
+                          "valor": 6,
+                          "fala": "6 conta cada fila duas vezes: trocar os dois separadores de lugar dá a mesma fila."
                         },
                         {
-                          "valor": 9,
-                          "fala": "3 × 3 = 9 trata os 2 objetos como diferentes. Confira na lista."
+                          "valor": 2,
+                          "fala": "2 são os separadores. Conte as filas da sua lista."
+                        },
+                        {
+                          "valor": 1,
+                          "fala": "1 é o objeto. Cada fila da lista é uma distribuição: conte as filas."
                         }
                       ],
-                      "outro": "Faça 4 × 3 e divida por 2. Confira com a lista."
+                      "outro": "Cada fila da lista é uma escolha de 2 posições para os separadores. Confira a conta com a lista."
                     }
                   ],
-                  "explanation": "Isso! 2 separadores em 4 posições: 4 × 3 ÷ 2 = 6 filas.",
-                  "previsao": 0,
+                  "explanation": "Isso! Separadores iguais: 3 × 2 conta cada fila duas vezes, então são 3 × 2 ÷ 2 = 3 filas.",
+                  "previsao": 1,
                   "fronteira": {
                     "caso": 2,
                     "falasCasos": [
-                      "1 objeto: 3 maneiras, e 3¹ = 3. Igual ou diferente, tanto faz. Só confirma.",
-                      "Cada bola escolhe a caixa: 3 × 3 = 9 = 3². Este caso só confirma.",
-                      "2 bolas iguais: são as 6 filas da lista, não 9. A afirmação cai!"
+                      "Com cores diferentes, trocar os dois dá fila nova: 3 × 2 = 6. Este caso só confirma.",
+                      "Com 1 separador o problema é outro: nem testa a afirmação sobre 2.",
+                      "Separadores iguais: a lista tem 3 filas, não 3 × 2 = 6. A afirmação cai!"
                     ],
-                    "certa": 1,
+                    "certa": 0,
                     "falas": [
-                      "Com 2 bolas iguais a caixa vazia vale, e mesmo assim são 6, não 9.",
-                      "Isso! 2 separadores em 4 posições: 4 × 3 ÷ 2 = 6 filas.",
-                      "2 bolas iguais em 3 caixas: menos objetos, e são 6, não 9."
+                      "Isso! Separadores iguais: 3 × 2 conta cada fila duas vezes, então são 3 × 2 ÷ 2 = 3 filas.",
+                      "3 posições e 2 separadores iguais: há mais posições, e são 3 filas, não 6.",
+                      "Aqui caixa vazia vale, e com separadores iguais são 3 filas, não 6."
                     ]
                   }
                 }
@@ -114,89 +104,95 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: 3 objetos, 2 separadores, 2 posições em 5: total 10.",
+              "rever": "No vídeo: cada distribuição vira uma fila de objetos e separadores.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora 4 objetos e 6 posições. Monte uma fila com os 2 separadores.",
-                "hints": ["Cada fila é uma escolha de 2 posições em 6 para os separadores."],
+                "prompt": "Agora 3 objetos e 5 posições. Monte uma fila com os 2 separadores.",
+                "hints": [
+                  "Cada fila é uma escolha de 2 posições, entre todas as da fila, para os separadores."
+                ],
                 "config": {
                   "mechanic": "aula_arq_separadores",
                   "momento": 2,
-                  "objetos": 4,
+                  "objetos": 3,
                   "plano": ["Pôr os separadores", "Contar as filas"],
                   "tema": "#0b7a3e",
                   "previsao": {
-                    "pergunta": "De 2 para 4 objetos. As distribuições...",
-                    "opcoes": ["Dobram", "Mais que dobram", "Menos que dobram"]
+                    "pergunta": "De 1 para 3 objetos. As filas...",
+                    "opcoes": ["Triplicam", "Mais que triplicam", "Menos que triplicam"]
                   },
                   "fronteira": {
-                    "afirmacao": "4 objetos iguais em 3 caixas dão sempre 15 distribuições.",
-                    "casos": ["Nenhuma caixa vazia", "Caixa vazia vale", "5 objetos iguais"],
-                    "pergunta": "Quando as 15 distribuições valem de verdade?",
+                    "afirmacao": "Contar filas de objetos e separadores conta as distribuições de quaisquer 3 objetos.",
+                    "casos": [
+                      "3 balas iguais",
+                      "3 balas de sabores diferentes",
+                      "3 balas iguais em 1 caixa só"
+                    ],
+                    "pergunta": "Quando as filas contam as distribuições certas?",
                     "condicoes": [
-                      "Quando os objetos são iguais.",
-                      "Quando as caixas têm nome.",
-                      "Quando qualquer caixa pode ficar vazia."
+                      "Quando caixa vazia vale.",
+                      "Quando os objetos são iguais entre si.",
+                      "Quando há tantos objetos quanto caixas."
                     ]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_arq_separadores",
-                  "filas": 15,
+                  "filas": 10,
                   "registro": [
                     {
-                      "certo": 15,
+                      "certo": 10,
                       "erros": [
                         {
-                          "valor": 30,
-                          "fala": "6 × 5 = 30 conta cada fila 2 vezes: trocar os separadores dá a mesma fila."
+                          "valor": 20,
+                          "fala": "20 conta cada fila duas vezes: trocar os separadores dá a mesma fila."
                         },
                         {
-                          "valor": 81,
-                          "fala": "3 × 3 × 3 × 3 trata os objetos como diferentes. Aqui eles são iguais."
+                          "valor": 27,
+                          "fala": "3 × 3 × 3 trata os objetos como diferentes. Aqui eles são iguais."
                         },
                         {
-                          "valor": 3,
-                          "fala": "Caixa vazia vale: a fila 4, 0, 0 também conta. 3 é sem caixa vazia."
+                          "valor": 1,
+                          "fala": "Caixa vazia vale: a fila 3, 0, 0 também conta. 1 é sem caixa vazia."
+                        },
+                        {
+                          "valor": 25,
+                          "fala": "5 × 5 deixa os 2 separadores na mesma posição. Não pode."
                         },
                         {
                           "valor": 6,
-                          "fala": "6 era com 2 objetos, em 4 posições. Agora são 6 posições."
+                          "fala": "6 era com 2 objetos, em 4 posições. Esta fila é mais longa."
                         },
                         {
-                          "valor": 10,
-                          "fala": "10 seria com 3 objetos, em 5 posições. Agora são 6 posições."
-                        },
-                        {
-                          "valor": 36,
-                          "fala": "6 × 6 deixa os 2 separadores na mesma posição. Não pode."
+                          "valor": 15,
+                          "fala": "15 seria com 4 objetos, em 6 posições. Conte as posições desta fila."
                         }
                       ],
-                      "outro": "São 6 posições. Escolha 2 para os separadores: 6 × 5, e divida por 2."
+                      "outro": "Cada fila é uma escolha de 2 posições, entre as 5, para os separadores. Trocar os dois não faz fila nova."
                     }
                   ],
                   "realce": [
                     {
                       "lacuna": 0,
-                      "valor": 3,
+                      "valor": 1,
                       "marca": "vazia"
                     }
                   ],
-                  "explanation": "15 filas: 2 separadores em 6 posições, 6 × 5 ÷ 2 = 15.",
+                  "explanation": "Isso! Objetos iguais: cada fila de 5 posições é uma distribuição, e 5 × 4 ÷ 2 = 10.",
                   "previsao": 1,
                   "fronteira": {
-                    "caso": 0,
+                    "caso": 1,
                     "falasCasos": [
-                      "Com 1 em cada caixa, sobra 1 objeto: só 3 filas, não 15. A afirmação cai!",
-                      "Caixa vazia vale: 6 posições, escolha 2, 15 filas. Este caso só confirma.",
-                      "Com 5 objetos o problema é outro: nem testa a afirmação sobre 4."
+                      "Balas iguais: cada fila é uma distribuição, 10 ao todo. Este caso só confirma.",
+                      "Cada bala escolhe a caixa: 3 × 3 × 3 = 27, não 10. A afirmação cai!",
+                      "Com 1 caixa não há separador nem escolha: nem testa a afirmação."
                     ],
-                    "certa": 2,
+                    "certa": 1,
                     "falas": [
-                      "Sem caixa vazia os objetos seguem iguais, e são só 3 filas.",
-                      "Sem caixa vazia as caixas seguem com nome, e são só 3 filas.",
-                      "15 filas: 2 separadores em 6 posições, 6 × 5 ÷ 2 = 15."
+                      "Com sabores diferentes a caixa vazia vale, e são 27, não 10.",
+                      "Isso! Objetos iguais: cada fila de 5 posições é uma distribuição, e 5 × 4 ÷ 2 = 10.",
+                      "3 balas de sabores em 3 caixas: são 27, não 10."
                     ]
                   }
                 }
@@ -208,14 +204,14 @@
     },
     {
       "key": "video-11-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 11-combinacoes.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Prova ou contraexemplo: cada amigo com pelo menos uma\n\nFala integral e direção visual no roteiro 11-combinacoes.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar ordem, repetição e restrições, conferindo condições e resultado.",
+      "title": "Dois avisos iguais em seis ganchos",
+      "objective": "Representar cada distribuição de objetos iguais em três caixas como uma fila de objetos e dois separadores, contar as filas escolhendo as posições dos separadores, justificar a divisão por dois e dizer quando a contagem com ordem ou com objetos diferentes não serve.",
       "intent": "explanation",
       "blockKeys": ["video-11-ideia"],
       "workspaceKey": null,
@@ -228,8 +224,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Multiplicar escolhas",
-      "objective": "Explicar e aplicar ordem, repetição e restrições, conferindo condições e resultado.",
+      "title": "Sessões iguais, matérias com nome",
+      "objective": "Representar cada distribuição de objetos iguais em três caixas como uma fila de objetos e dois separadores, contar as filas escolhendo as posições dos separadores, justificar a divisão por dois e dizer quando a contagem com ordem ou com objetos diferentes não serve.",
       "intent": "explanation",
       "blockKeys": ["video-11-ideia-1"],
       "workspaceKey": null,
@@ -241,65 +237,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Ordem importa ou não?",
-      "objective": "Explicar e aplicar ordem, repetição e restrições, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-11-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-11-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Contar pelo complementar",
-      "objective": "Explicar e aplicar ordem, repetição e restrições, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-11-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-11-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Repetições e arrumações",
-      "objective": "Explicar e aplicar ordem, repetição e restrições, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-11-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-11-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Contar com estratégia",
-      "objective": "Explicar e aplicar ordem, repetição e restrições, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-11-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-11-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar ordem, repetição e restrições, conferindo condições e resultado.",
+      "objective": "Representar cada distribuição de objetos iguais em três caixas como uma fila de objetos e dois separadores, contar as filas escolhendo as posições dos separadores, justificar a divisão por dois e dizer quando a contagem com ordem ou com objetos diferentes não serve.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -312,8 +252,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar ordem, repetição e restrições, conferindo condições e resultado.",
+      "title": "Prova ou contraexemplo: cada amigo com pelo menos uma",
+      "objective": "Representar cada distribuição de objetos iguais em três caixas como uma fila de objetos e dois separadores, contar as filas escolhendo as posições dos separadores, justificar a divisão por dois e dizer quando a contagem com ordem ou com objetos diferentes não serve.",
       "intent": "explanation",
       "blockKeys": ["video-11-conferir"],
       "workspaceKey": null,
@@ -325,5 +265,11 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": [
+    "verificacao",
+    "video-11-ideia-2",
+    "video-11-ideia-3",
+    "video-11-ideia-4",
+    "video-11-ideia-5"
+  ]
 }

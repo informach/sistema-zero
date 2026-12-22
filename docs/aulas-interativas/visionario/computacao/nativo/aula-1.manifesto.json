@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Um alerta reutilizável\n\nReutilizar uma função, adaptar o limite e testar casos de fronteira.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a01-p01"
+      "plannedVideo": "Título: Uma função, quatro metas\n\nReutilizar uma função, adaptar o limite e testar casos de fronteira.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a01-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Da intenção ao teste\n\nReutilizar uma função, adaptar o limite e testar casos de fronteira.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a01-p02"
+      "plannedVideo": "Título: Do objetivo às etapas\n\nReutilizar uma função, adaptar o limite e testar casos de fronteira.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a01-p02"
     },
     {
       "key": "faca-voce",
@@ -26,21 +26,21 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "A • 22%, B • 30%, C • 41%. O viveiro usava 25%. Mantenha uma única regra para os três.",
+              "rever": "Para reaproveitar uma solução, mantenha uma função só e passe o que muda como entrada, como a meta de cada matéria na planilha da Debinha. E teste primeiro o caso exatamente igual ao limite, onde abaixo de e até dão respostas diferentes.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Adapte a função para avisar só abaixo de 30%.",
+                "prompt": "Adapte a função de alerta do viveiro para a horta, com uma regra só para os três canteiros.",
                 "hints": [
-                  "Teste o caso de 30% antes de generalizar.",
-                  "Uma mudança na função comum vale para todos os canteiros."
+                  "Teste o canteiro que está exatamente em 30%. Pela regra da horta, ele deve receber alerta?",
+                  "Se o limite mudar de novo no mês que vem, em quantos lugares você vai ter que mexer?"
                 ],
                 "config": {
                   "mechanic": "aula_vs_computacao",
                   "cena": "limiar",
-                  "historia": "O grêmio cuida de uma horta. Uma função recebe um valor de umidade e decide se há alerta. Já temos uma para o viveiro. Vamos adaptá-la aos três canteiros sem criar três cópias. O limite da horta é trinta por cento. Um valor igual ao limite já é suficiente.",
-                  "titulo": "Um alerta reutilizável",
-                  "quadro": "A • 22%, B • 30%, C • 41%. O viveiro usava 25%. Mantenha uma única regra para os três.",
+                  "historia": "Eu acompanho a turma que cria o Pulso Verde, um painel da horta da escola para o conselho escolar. Antes da horta, um caso de vestibular. Na planilha de estudos da Debinha, uma função manda Matemática para a revisão quando a nota do simulado fica abaixo da meta. Ela quer o mesmo alerta em Redação, Física e Química, cada uma com sua meta. O Dedé sugeriu copiar a fórmula, só que aí cada mudança vira quatro consertos, e um fica esquecido. Reaproveitar bem é manter uma função só e passar a meta como entrada. Em Química, a meta é 60 e ela tirou 60. A matéria volta para a revisão? Polegar. Não volta: abaixo de 60 não inclui o 60. Por que esse caso, igual à meta, é o primeiro teste a fazer? Guarde essa ideia, porque daqui a pouco é você quem vai adaptar o alerta da horta.",
+                  "titulo": "Uma função, quatro metas",
+                  "quadro": "A • 22%, B • 30%, C • 41%. Na horta, 30% ainda é terra boa: o alerta é para o que fica abaixo disso. O viveiro usava 25%.",
                   "grupos": [
                     {
                       "nome": "Limite (%)",
@@ -55,8 +55,9 @@
                       "opcoes": ["Três cópias", "Função comum"]
                     }
                   ],
+                  "exemplo": [2, 0, 0],
                   "previsao": {
-                    "nome": "Com limite de 30%, quantos alertas esperamos?",
+                    "nome": "Com a regra da horta, quantos canteiros recebem alerta?",
                     "opcoes": ["Um", "Dois", "Três"]
                   }
                 },
@@ -64,30 +65,30 @@
                   "mechanic": "aula_vs_computacao",
                   "cena": "limiar",
                   "planos": [[1, 1, 1]],
-                  "ajuste": "O limite anterior era do viveiro. Use a referência da horta.",
-                  "tente": "Compare a fronteira e o número de lugares que precisaria editar.",
-                  "explanation": "Só A pede atenção. A função comum concentra a próxima alteração."
+                  "ajuste": "Esse limite é o do viveiro. Qual é o número da horta?",
+                  "tente": "Compare o canteiro B com a regra e conte quantos lugares mudariam se o limite mudasse.",
+                  "explanation": "Só A recebe alerta: B está em 30%, e 30% ainda é terra boa. Com uma função comum, a próxima mudança de limite se faz num lugar só."
                 }
               }
             },
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "A entrada pode ser 22 ou −4. Valide de 0 a 100. Aplique a função de alerta só em dados válidos.",
+              "rever": "Um objetivo vira programa em refinamentos, até as etapas que o computador segue, e conferir se o dado que entrou é possível é uma etapa própria, como no 650 que o Dedé digitou numa prova de 0 a 100.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Monte a sequência que rejeita leituras impossíveis antes do alerta.",
+                "prompt": "Monte a rotina do alerta para que uma leitura impossível nunca vire alerta.",
                 "hints": [
-                  "De onde vem o número?",
-                  "Valide antes de comparar. Mostre a resposta por último."
+                  "Qual passo produz o número que todos os outros usam?",
+                  "Siga o −4 pela sua rotina. Em que passo ele é barrado: antes ou depois de virar alerta?"
                 ],
                 "config": {
                   "mechanic": "aula_vs_computacao",
                   "cena": "fluxo",
-                  "historia": "Um sensor pode enviar um valor impossível. Se testarmos um número negativo como umidade baixa, o sistema pede água sem necessidade. Vamos detalhar a tarefa em etapas. Primeiro obtenha a leitura. Antes de aplicar a regra, garanta que a medida está no intervalo aceito.",
-                  "titulo": "Da intenção ao teste",
-                  "quadro": "A entrada pode ser 22 ou −4. Valide de 0 a 100. Aplique a função de alerta só em dados válidos.",
+                  "historia": "A planilha da Debinha ganhou um problema novo. O simulado vale de 0 a 100, e as notas de Física eram 60, 70 e 65. Só que o Dedé digitou 650 no lugar de 65. A média de Física foi a 260, e a planilha disse que estava tudo ótimo. “Pronto, Física eu nem preciso mais revisar.” Um objetivo vira programa aos poucos, em refinamentos: do que você quer, avisar quando uma matéria precisa de revisão, até as etapas que o computador segue. E uma dessas etapas é validar o dado que entrou: conferir se ele é possível. Uma nota de 650 existe numa prova de 0 a 100? Polegar. Não existe. Em que momento a conferência precisa acontecer para o 650 nunca chegar à média? E o que fazer com ele? Agora é a sua vez: adapte o alerta para os três canteiros e, depois, monte a rotina que barra uma leitura impossível.",
+                  "titulo": "Do objetivo às etapas",
+                  "quadro": "O sensor pode mandar 22 ou −4. Umidade só existe de 0 a 100%.",
                   "grupos": [
                     {
                       "nome": "1º passo",
@@ -125,14 +126,15 @@
                         "Aplicar função"
                       ]
                     }
-                  ]
+                  ],
+                  "exemplo": [3, 2, 0, 1]
                 },
                 "solution": {
                   "mechanic": "aula_vs_computacao",
                   "cena": "fluxo",
                   "planos": [[2, 1, 3, 0]],
-                  "ajuste": "Você precisa obter a leitura antes de usá-la.",
-                  "tente": "Um número negativo não representa um canteiro seco. Interrompa antes do cálculo.",
+                  "ajuste": "Qual passo traz o número que os outros passos usam?",
+                  "tente": "Siga o −4 pela rotina. Ele chega à função de alerta antes de ser conferido?",
                   "explanation": "22 gera um alerta. −4 exige nova leitura. A mesma rotina trata dois casos diferentes."
                 }
               }
@@ -145,7 +147,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Um alerta reutilizável",
+      "title": "Uma função, quatro metas",
       "objective": "Reutilizar uma função, adaptar o limite e testar casos de fronteira.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
@@ -159,7 +161,7 @@
     },
     {
       "key": "parte-2",
-      "title": "Da intenção ao teste",
+      "title": "Do objetivo às etapas",
       "objective": "Reutilizar uma função, adaptar o limite e testar casos de fronteira.",
       "intent": "explanation",
       "blockKeys": ["video-2"],

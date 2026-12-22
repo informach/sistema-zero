@@ -5,7 +5,7 @@
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Texto na cena só em números, letras de loja, siglas e rótulos curtos (no mínimo 56 px, até seis palavras); a fala explica.
 
 ## Clipe olitef-inventor-fundamentos-a12-p01 · O resultado de uma ação
-Duração estimada: 90 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé Inventor · Cenário: sorveteria da cidade e a linha do tempo da ação
+Duração estimada: 94 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé Inventor, Zappy · Cenário: sorveteria da cidade e a linha do tempo da ação
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -13,20 +13,23 @@ Duração estimada: 90 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé
 | 2 | “Dedé comprou uma ação da sorveteria da cidade por quarenta reais” | conjunto | A fachada da sorveteria vira um quebra-cabeça e um pedaço vai para a mão de Dedé; quarenta reais vão para o balcão. Uma linha do tempo começa embaixo, com a compra. | Helena sai do quadro; Dedé segura o pedaço | sorveteria | situar |
 | 3 | “essa parte do lucro se chama dividendo” | conjunto | Sol e fila de figurantes na porta; três reais entram na carteira de Dedé e a linha do tempo ganha o dividendo. | sem gesto novo | pedaço na mão | nomear |
 | 4 | “a cotação chegou a quarenta e cinco” | comparação | Uma etiqueta de 45 aparece acima da linha do tempo, num balão de pensamento, sem tocar a carteira. | Dedé olha a etiqueta e guarda o pedaço | linha | tentação de contar |
-| 5 | “vendeu por trinta e oito” | comparação | A linha do tempo ganha a venda; o pedaço sai da mão de Dedé e trinta e oito reais entram na carteira. | sem gesto novo | etiqueta | venda |
-| 6 | “Ele perdeu dinheiro?” | comparação | A linha do tempo parada com compra, dividendo e venda. **Pausa de 3 s.** | Helena volta, `escuta` | tudo | participação: prever |
-| 7 | “conte só o dinheiro que passou de verdade pela mão dele” | comparação | Duas barras em escala fixa: o que saiu, 40, e o que voltou, 38 mais 3, que se juntam em 41. Câmera parada. | Helena `contar-dedos` | linha do tempo | fluxos reais |
-| 8 | “Então sobrou um real” | comparação | O pedaço de 1 que passa da barra de 40 ganha contorno. | Helena `apontar-d` | barras | resultado bruto |
-| 9 | “cotação não é dinheiro no bolso” | comparação | A etiqueta de 45 fica apagada e sai da conta. | Helena `pensar` | barras | cotação fora |
-| 10 | “o dividendo não é garantido” | médio | O dividendo na linha do tempo ganha um ponto de interrogação para o ano que vem. | sem gesto novo | barras | sem promessa |
-| 11 | “Agora outra ação” | comparação | Uma linha do tempo nova com compra 80, dividendo 6, venda 76 e uma cotação de 88 num balão, tudo sem barras desenhadas. | Helena `apresentar` | barras anteriores pequenas no canto | nova situação |
-| 12 | “o resultado fica positivo, negativo ou zero?” | comparação | A linha do tempo nova parada, sem contorno e sem barras. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+| 5 | “Opa, então ele ganhou cinco reais nesse dia!” | comparação | O Zappy pousa na etiqueta de 45 e solta confetes desenhados; a carteira de Dedé continua sem nada novo. | Zappy fala, comemorando; Helena `pensar`, de boca parada | carteira | engano comum do Zappy |
+| 6 | “vendeu por trinta e oito” | comparação | A linha do tempo ganha a venda; o pedaço sai da mão de Dedé e trinta e oito reais entram na carteira. | sem gesto novo | etiqueta | venda |
+| 7 | “Ele perdeu dinheiro?” | comparação | A linha do tempo parada com compra, dividendo e venda. **Pausa de 3 s.** | Helena volta, `escuta` | tudo | participação: prever |
+| 8 | “conte só o dinheiro que passou de verdade pela mão dele” | comparação | Duas barras em escala fixa: o que saiu, 40, e o que voltou, 38 mais 3, que se juntam em 41. Câmera parada. | Helena `contar-dedos` | linha do tempo | fluxos reais |
+| 9 | “Então sobrou um real” | comparação | O pedaço de 1 que passa da barra de 40 ganha contorno. | Helena `apontar-d` | barras | resultado bruto |
+| 10 | “cotação não é dinheiro no bolso” | comparação | A etiqueta de 45 fica apagada e sai da conta. | Helena `pensar` | barras | cotação fora |
+| 11 | “o dividendo não é garantido” | médio | O dividendo na linha do tempo ganha um ponto de interrogação para o ano que vem. | sem gesto novo | barras | sem promessa |
+| 12 | “Agora outra ação” | comparação | Uma linha do tempo nova com compra 80, dividendo 6, venda 76 e uma cotação de 88 num balão, tudo sem barras desenhadas. | Helena `apresentar` | barras anteriores pequenas no canto | nova situação |
+| 13 | “o resultado fica positivo, negativo ou zero?” | comparação | A linha do tempo nova parada, sem contorno e sem barras. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+
+**Voz do Zappy:** “Opa, então ele ganhou cinco reais nesse dia!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 2, somando 7 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
 **Último quadro:** A linha do tempo nova com compra, dividendo, venda e a cotação num balão, sem barras e sem resultado.
 
-**Acervo usado:** elenco `helena`, `dede-inventor`; cenário `sorveteria`; objetos `meme-pizza`, `fachada-quebra-cabeca`, `sol`, `linha-tempo`, `etiqueta-cotacao`, `barra-saiu`, `barra-voltou`, `linha-tempo-nova`, `figurantes-fila`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`, `dede-inventor`, `zappy`; cenário `sorveteria`; objetos `meme-pizza`, `fachada-quebra-cabeca`, `sol`, `linha-tempo`, `etiqueta-cotacao`, `barra-saiu`, `barra-voltou`, `linha-tempo-nova`, `figurantes-fila`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-inventor-fundamentos-a12-p02 · A bolsa, o placar e os fundos
 Duração estimada: 77 s (pela fala, com 4 s de pausas) · Elenco: Helena · Cenário: feira dos pedaços de empresa que vira painel fictício

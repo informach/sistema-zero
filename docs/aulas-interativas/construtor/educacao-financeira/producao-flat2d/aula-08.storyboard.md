@@ -5,20 +5,23 @@
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Texto na cena só em números, letras de loja, siglas e rótulos curtos (no mínimo 56 px, até seis palavras); a fala explica.
 
 ## Clipe olitef-construtor-fundamentos-a08-p01 · De onde veio o aumento?
-Duração estimada: 68 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debinha criança · Cenário: casa de Debinha com o extrato e a barra de saldo
+Duração estimada: 71 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debinha criança · Cenário: casa de Debinha com o extrato e a barra de saldo
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Debinha está juntando dinheiro para a excursão” | conjunto | Debinha em casa, de roupa de casa, com o extrato de brincadeira na mesa. Helena entra pela esquerda. | Helena `apresentar` | casa | situar |
 | 2 | “já tinha vinte reais guardados” | comparação | A barra de saldo com vinte preenchidos. | Helena sai do quadro | extrato | saldo inicial |
 | 3 | “Hoje a avó depositou mais quinze” | comparação | Um bloco de quinze entra na barra, com o calendário marcando hoje. | a avó, figurante, entrega o depósito | vinte de antes | aporte |
-| 4 | “rendimento previsto de dois reais” | comparação | Uma etiqueta tracejada de dois fica fora da barra, presa à folha do mês que vem. | sem gesto novo | barra | previsão |
-| 5 | “Quanto ela tem hoje, de verdade?” | comparação | A etiqueta fora da barra. **Pausa de 3 s.** | Helena volta, `escuta` | tudo | participação: calcular |
-| 6 | “Hoje são trinta e cinco” | comparação | Contorno na barra com vinte e quinze e o número 35. | Helena `contar-dedos` | etiqueta | conferir |
-| 7 | “repare que todo o aumento de hoje veio do aporte” | comparação | O bloco de quinze pisca uma vez. | Helena `apontar-d` | barra | origem do aumento |
-| 8 | “O aviso fala de outra coisa, o rendimento” | comparação | A etiqueta tracejada ganha o rótulo rendimento e continua fora. | Helena `apresentar` | barra | nomear |
-| 9 | “Um mês depois, o extrato mostra trinta e sete reais” | comparação | A folha do calendário vira e o extrato mostra 37, sem nenhuma linha nova de depósito. | Helena `pensar` | barra | nova situação |
-| 10 | “De onde veio essa diferença” | comparação | Nenhum bloco destacado. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+| 4 | “Obrigada, vó, a excursão está chegando!” | conjunto | Debinha fala e abraça a avó; o bloco de quinze continua na barra. | Debinha fala, `comemorar` curto | barra | o que ela sente |
+| 5 | “rendimento previsto de dois reais” | comparação | Uma etiqueta tracejada de dois fica fora da barra, presa à folha do mês que vem. | sem gesto novo | barra | previsão |
+| 6 | “Quanto ela tem hoje, de verdade?” | comparação | A etiqueta fora da barra. **Pausa de 3 s.** | Helena volta, `escuta` | tudo | participação: calcular |
+| 7 | “Hoje são trinta e cinco” | comparação | Contorno na barra com vinte e quinze e o número 35. | Helena `contar-dedos` | etiqueta | conferir |
+| 8 | “repare que todo o aumento de hoje veio do aporte” | comparação | O bloco de quinze pisca uma vez. | Helena `apontar-d` | barra | origem do aumento |
+| 9 | “O aviso fala de outra coisa, o rendimento” | comparação | A etiqueta tracejada ganha o rótulo rendimento e continua fora. | Helena `apresentar` | barra | nomear |
+| 10 | “Um mês depois, o extrato mostra trinta e sete reais” | comparação | A folha do calendário vira e o extrato mostra 37, sem nenhuma linha nova de depósito. | Helena `pensar` | barra | nova situação |
+| 11 | “De onde veio essa diferença” | comparação | Nenhum bloco destacado. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+
+**Voz da Debinha:** “Obrigada, vó, a excursão está chegando!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Pausas de participação:** 2, somando 7 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 

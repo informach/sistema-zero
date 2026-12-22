@@ -44,16 +44,19 @@ Duração estimada: 53 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-9-conferir · Olho no engano: balança torta não é igual
 
-Duração estimada: 42 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `feira` · Figurino: Helena `helena-aula`, Dedé criança `dede-feira`
+Duração estimada: 40 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `feira` · Figurino: Helena `helena-aula`, Dedé criança `dede-feira`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “O Dedé pôs um abacaxi num prato da balança e três laranjas no outro.” | conjunto | Banca da feira; balança com um abacaxi num prato e três laranjas no outro. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso` | balança | situar |
-| 2 | “A balança ficou torta, com o abacaxi embaixo.” | detalhe | A balança inclina devagar para o lado do abacaxi e para. | Dedé `apontar-d` | tudo | mostrar o engano |
-| 3 | “Ele pode dizer isso?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar` | tudo | prever |
-| 4 | “Ainda não.” | detalhe | O prato do abacaxi ganha contorno. | só a voz da Helena | balança | explicar o engano |
-| 5 | “Só a balança reta mostra que os dois lados pesam o mesmo.” | medio | Ao lado, desenho pequeno de uma balança reta, para comparar. | Helena `apresentar` (satisfeita); Dedé `surpresa` | balança torta | nomear a ideia |
-| 6 | “Mostre com os braços para que lado a balança do Dedé ficou torta.” | conjunto | A cena parada na balança torta. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
+| 2 | “A balança ficou torta, com o abacaxi embaixo.” | detalhe | A balança inclina devagar para o lado do abacaxi e para. | só a voz da Helena | tudo | mostrar a balança |
+| 3 | “Pronto, o abacaxi vale três laranjas!” | conjunto | Dedé fala, apontando a balança torta; nada mais se mexe. | Dedé `falando` | balança | mostrar o engano |
+| 4 | “Ele pode dizer isso?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar` | tudo | prever |
+| 5 | “Ainda não.” | detalhe | O prato do abacaxi ganha contorno. | só a voz da Helena | balança | explicar o engano |
+| 6 | “Só a balança reta mostra que os dois lados pesam o mesmo.” | medio | Ao lado, desenho pequeno de uma balança reta, para comparar. | Helena `apresentar` (satisfeita); Dedé `surpresa` | balança torta | nomear a ideia |
+| 7 | “Mostre com os braços para que lado a balança do Dedé ficou torta.” | conjunto | A cena parada na balança torta. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
+
+**Voz do Dedé:** “Pronto, o abacaxi vale três laranjas!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** a balança torta, com o prato do abacaxi embaixo, enquanto quem assiste mostra a inclinação com os braços.
 

@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-21-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 21-logica-em.roteiro.md, Parte 1."
+      "plannedVideo": "Título: O regulamento da feira de ciências\n\nFala integral e direção visual no roteiro 21-logica-em.roteiro.md, Parte 1."
     },
     {
       "key": "video-21-ideia-1",
-      "plannedVideo": "Título: Conectivos e valores\n\nFala integral e direção visual no roteiro 21-logica-em.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-21-ideia-2",
-      "plannedVideo": "Título: Todos, algum, nenhum\n\nFala integral e direção visual no roteiro 21-logica-em.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-21-ideia-3",
-      "plannedVideo": "Título: Quem diz a verdade?\n\nFala integral e direção visual no roteiro 21-logica-em.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-21-ideia-4",
-      "plannedVideo": "Título: Deduzir em etapas\n\nFala integral e direção visual no roteiro 21-logica-em.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-21-ideia-5",
-      "plannedVideo": "Título: Argumentos válidos\n\nFala integral e direção visual no roteiro 21-logica-em.roteiro.md, Parte 6."
+      "plannedVideo": "Título: A porta aberta: tabela-verdade ou contraexemplo\n\nFala integral e direção visual no roteiro 21-logica-em.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,21 +26,21 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: todos os triangulares são listrados. Um cartão é triangular: ele é listrado.",
+              "rever": "No vídeo: para todo x do grupo, a propriedade vale. Não sobra nenhum de fora.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Comece pelo plano: toque na placa e leia a regra.",
                 "hints": [
                   "Leia a regra: ela fala de todo triângulo.",
-                  "O cartão é um triângulo. O que a regra diz dele?"
+                  "O cartão é um triângulo. O que a regra garante para ele?"
                 ],
                 "config": {
                   "mechanic": "aula_con_pistas",
                   "momento": 1,
                   "regra": {
                     "forma": "triangulo",
-                    "pintura": "listrado"
+                    "pintura": "liso"
                   },
                   "cartao": "triangulo",
                   "plano": ["Ler a regra", "Olhar o cartão", "Concluir"],
@@ -66,12 +50,12 @@
                     "opcoes": ["Diz", "Não diz"]
                   },
                   "fronteira": {
-                    "afirmacao": "Pela regra, um cartão que não é triângulo é liso.",
-                    "casos": ["Círculo liso", "Triângulo listrado", "Círculo listrado"],
+                    "afirmacao": "Pela regra, um cartão que não é triângulo é listrado.",
+                    "casos": ["Círculo listrado", "Triângulo liso", "Círculo liso"],
                     "pergunta": "Para a afirmação valer, o que a regra teria de dizer?",
                     "condicoes": [
-                      "Só os triângulos são listrados.",
-                      "Todos os triângulos são listrados.",
+                      "Só os triângulos são lisos.",
+                      "Todos os triângulos são lisos.",
                       "Há pelo menos um triângulo na mesa."
                     ]
                   }
@@ -80,46 +64,46 @@
                   "mechanic": "aula_con_pistas",
                   "falas": [
                     "Comece pelo plano: toque na placa e leia a regra.",
-                    "A regra: todo triângulo é listrado. Agora toque no cartão.",
+                    "A regra: todo triângulo é liso. Agora toque no cartão.",
                     "O cartão é um triângulo. Como ele é por dentro?",
                     "Isso! Agora complete o registro: leve o desenho certo para a lacuna."
                   ],
                   "conclusao": {
-                    "certa": "listrado",
+                    "certa": "liso",
                     "erros": [
                       {
-                        "valor": "liso",
-                        "fala": "Liso não pode: a regra vale para todo triângulo."
+                        "valor": "listrado",
+                        "fala": "Listrado contradiz a regra: ela vale para todo triângulo, sem exceção."
                       },
                       {
                         "valor": "nao",
-                        "fala": "Dá para saber, sim. A regra garante: todo triângulo é listrado."
+                        "fala": "Dá para saber, sim: o cartão é triângulo, e a regra não deixa nenhum triângulo de fora."
                       }
                     ]
                   },
                   "desenho": {
-                    "certa": "listrado",
+                    "certa": "liso",
                     "erros": [
                       {
-                        "valor": "liso",
-                        "fala": "Liso não pode: o cartão é triângulo, e todo triângulo é listrado."
+                        "valor": "listrado",
+                        "fala": "Listrado contradiz a regra: o cartão é triângulo, e ela vale para todo triângulo."
                       }
                     ]
                   },
-                  "explanation": "Isso! A regra vale para todo triângulo: esse cartão é listrado.",
+                  "explanation": "Isso! A regra vale para todo triângulo: esse cartão é liso.",
                   "previsao": 1,
                   "fronteira": {
                     "caso": 2,
                     "falasCasos": [
-                      "Não é triângulo e é liso: este caso só confirma.",
+                      "Não é triângulo e é listrado: este caso só confirma.",
                       "É triângulo: a afirmação fala dos outros. Este caso nem testa.",
-                      "Não é triângulo, é listrado e respeita a regra. A afirmação cai!"
+                      "Não é triângulo, é liso e respeita a regra. A afirmação cai!"
                     ],
                     "certa": 0,
                     "falas": [
-                      "Isso! A regra vale para todo triângulo: esse cartão é listrado.",
-                      "Essa é a regra de agora, e o círculo listrado a respeita.",
-                      "Com triângulos na mesa, o círculo listrado ainda respeita a regra."
+                      "Isso! A regra vale para todo triângulo: esse cartão é liso.",
+                      "Essa é a regra de agora, e o círculo liso a respeita.",
+                      "Com triângulos na mesa, o círculo liso ainda respeita a regra."
                     ]
                   }
                 }
@@ -128,64 +112,64 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: confira cada pista sem trocar possível por necessário.",
+              "rever": "No vídeo: se p então q não diz se q então p. Um caso com q e sem p derruba a volta.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Um cartão é listrado. Precisa ser triângulo? Monte cartões e teste a regra.",
+                "prompt": "Um cartão é liso. Precisa ser quadrado? Monte cartões e teste a regra.",
                 "hints": [
-                  "Monte cartões listrados de várias formas e veja a tabela.",
-                  "Procure um cartão listrado que respeite a regra sem ser triângulo."
+                  "Monte cartões lisos de várias formas e veja a tabela.",
+                  "Leia o porquê de cada linha da tabela: o que a regra proíbe de verdade?"
                 ],
                 "config": {
                   "mechanic": "aula_con_pistas",
                   "momento": 2,
                   "regra": {
-                    "forma": "triangulo",
-                    "pintura": "listrado"
+                    "forma": "quadrado",
+                    "pintura": "liso"
                   },
                   "respostaPorRazao": true,
                   "plano": ["Montar cartões", "Conferir a regra", "Concluir"],
                   "tema": "#0b6e8a",
                   "previsao": {
-                    "pergunta": "Um cartão listrado precisa ser triângulo?",
+                    "pergunta": "Um cartão liso precisa ser quadrado?",
                     "opcoes": ["Precisa", "Não precisa"]
                   },
                   "fronteira": {
-                    "afirmacao": "Para negar \"todo triângulo é listrado\", diga \"nenhum é listrado\".",
+                    "afirmacao": "Para negar \"todo quadrado é liso\", diga \"nenhum quadrado é liso\".",
                     "casos": [
-                      "1 triângulo liso, 1 listrado",
-                      "2 triângulos listrados",
-                      "2 triângulos lisos"
+                      "1 quadrado liso, 1 listrado",
+                      "2 quadrados lisos",
+                      "2 quadrados listrados"
                     ],
-                    "pergunta": "Quando \"nenhum é listrado\" nega a regra de verdade?",
+                    "pergunta": "Quando \"nenhum é liso\" nega a regra de verdade?",
                     "condicoes": [
-                      "Quando há triângulos na mesa.",
-                      "Quando todos os cartões são triângulos.",
-                      "Quando há um só triângulo na mesa."
+                      "Quando há quadrados na mesa.",
+                      "Quando todos os cartões são quadrados.",
+                      "Quando há um só quadrado na mesa."
                     ]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_con_pistas",
                   "falas": [
-                    "Um cartão é listrado. Precisa ser triângulo? Monte cartões e teste a regra."
+                    "Um cartão é liso. Precisa ser quadrado? Monte cartões e teste a regra."
                   ],
-                  "dica": "Teste outras formas listradas.",
-                  "explanation": "Não precisa! Um listrado pode ser de outra forma e respeitar a regra.",
+                  "dica": "Teste outras formas lisas.",
+                  "explanation": "Não precisa! Um liso pode ser de outra forma e respeitar a regra.",
                   "previsao": 1,
                   "fronteira": {
                     "caso": 0,
                     "falasCasos": [
-                      "A regra falha, e \"nenhum é listrado\" também: há 1 listrado. A afirmação cai!",
-                      "A regra vale e \"nenhum é listrado\" falha. Este caso só confirma.",
-                      "A regra falha e \"nenhum é listrado\" vale. Também só confirma."
+                      "A regra falha, e \"nenhum é liso\" também: há 1 liso. A afirmação cai!",
+                      "A regra vale e \"nenhum é liso\" falha. Este caso só confirma.",
+                      "A regra falha e \"nenhum é liso\" vale. Também só confirma."
                     ],
                     "certa": 2,
                     "falas": [
-                      "Com 1 liso e 1 listrado há triângulos, e \"nenhum\" não nega a regra.",
-                      "1 liso e 1 listrado são todos triângulos, e \"nenhum\" não nega.",
-                      "Não precisa! Um listrado pode ser de outra forma e respeitar a regra."
+                      "Com 1 liso e 1 listrado há quadrados, e \"nenhum\" não nega a regra.",
+                      "1 liso e 1 listrado são todos quadrados, e \"nenhum\" não nega.",
+                      "Não precisa! Um liso pode ser de outra forma e respeitar a regra."
                     ]
                   }
                 }
@@ -197,14 +181,14 @@
     },
     {
       "key": "video-21-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 21-logica-em.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Prova ou contraexemplo: o livro da biblioteca\n\nFala integral e direção visual no roteiro 21-logica-em.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar argumentos com quantificadores e conectivos, conferindo condições e resultado.",
+      "title": "O regulamento da feira de ciências",
+      "objective": "Tirar de uma regra “para todo” a conclusão que ela garante para um elemento do grupo, derrubar um “para todo” com um único contraexemplo e mostrar que uma implicação não vale ao contrário, achando um caso que respeita a regra e quebra a volta.",
       "intent": "explanation",
       "blockKeys": ["video-21-ideia"],
       "workspaceKey": null,
@@ -217,8 +201,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Conectivos e valores",
-      "objective": "Explicar e aplicar argumentos com quantificadores e conectivos, conferindo condições e resultado.",
+      "title": "A porta aberta: tabela-verdade ou contraexemplo",
+      "objective": "Tirar de uma regra “para todo” a conclusão que ela garante para um elemento do grupo, derrubar um “para todo” com um único contraexemplo e mostrar que uma implicação não vale ao contrário, achando um caso que respeita a regra e quebra a volta.",
       "intent": "explanation",
       "blockKeys": ["video-21-ideia-1"],
       "workspaceKey": null,
@@ -230,65 +214,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Todos, algum, nenhum",
-      "objective": "Explicar e aplicar argumentos com quantificadores e conectivos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-21-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-21-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Quem diz a verdade?",
-      "objective": "Explicar e aplicar argumentos com quantificadores e conectivos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-21-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-21-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Deduzir em etapas",
-      "objective": "Explicar e aplicar argumentos com quantificadores e conectivos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-21-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-21-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Argumentos válidos",
-      "objective": "Explicar e aplicar argumentos com quantificadores e conectivos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-21-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-21-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar argumentos com quantificadores e conectivos, conferindo condições e resultado.",
+      "objective": "Tirar de uma regra “para todo” a conclusão que ela garante para um elemento do grupo, derrubar um “para todo” com um único contraexemplo e mostrar que uma implicação não vale ao contrário, achando um caso que respeita a regra e quebra a volta.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -301,8 +229,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar argumentos com quantificadores e conectivos, conferindo condições e resultado.",
+      "title": "Prova ou contraexemplo: o livro da biblioteca",
+      "objective": "Tirar de uma regra “para todo” a conclusão que ela garante para um elemento do grupo, derrubar um “para todo” com um único contraexemplo e mostrar que uma implicação não vale ao contrário, achando um caso que respeita a regra e quebra a volta.",
       "intent": "explanation",
       "blockKeys": ["video-21-conferir"],
       "workspaceKey": null,
@@ -313,5 +241,11 @@
         "blockIds": ["video-21-conferir"]
       }
     }
+  ],
+  "retireBlockKeys": [
+    "video-21-ideia-2",
+    "video-21-ideia-3",
+    "video-21-ideia-4",
+    "video-21-ideia-5"
   ]
 }

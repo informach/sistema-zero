@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Uma parte de qual total?\n\nRelacionar fração, decimal e porcentagem e identificar a base de cálculo.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a04-p01"
+      "plannedVideo": "Título: Uma parte de qual total?\n\nIdentificar a base de cada porcentagem numa regra em etapas e calcular a participação no total multiplicando as frações de cada etapa.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a04-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Desconto, aumento e nova base\n\nCalcular variações percentuais e verificar a base em mudanças sucessivas.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a04-p02"
+      "plannedVideo": "Título: Desconto, aumento e nova base\n\nAplicar descontos percentuais seguidos, cada um sobre o preço que está valendo, e explicar por que as porcentagens não se somam e os fatores do que fica se multiplicam.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a04-p02"
     },
     {
       "key": "faca-voce",
@@ -32,8 +32,8 @@
                 "kind": "faisca_game",
                 "prompt": "Identifique a base de cada parcela.",
                 "hints": [
-                  "Retire a reserva antes de usar o fator 0,30.",
-                  "Multiplique 0,80 por 0,30 e converta para porcentagem.",
+                  "Os 30% valem sobre qual valor?",
+                  "Com a reserva nova, que fração do orçamento fica disponível? Aplique a ela a regra da criação.",
                   "Compare as bases em reais antes de comparar os percentuais."
                 ],
                 "config": {
@@ -73,8 +73,8 @@
                   "fim": 1,
                   "previsao": 0,
                   "revisao": 2400,
-                  "variacao": "Confira a conta. Multiplique 0,80 por 0,30 e converta para porcentagem.",
-                  "ajuste": "Confira o quadro. Retire a reserva antes de usar o fator 0,30.",
+                  "variacao": "Confira a conta. Com a reserva nova, que fração do orçamento fica disponível? Aplique a ela a regra da criação.",
+                  "ajuste": "Confira o quadro. Os 30% valem sobre qual valor?",
                   "tente": "Compare as bases em reais antes de comparar os percentuais.",
                   "explanation": "A verba inicial é R$ 180, ou 22,5% dos R$ 800. A nova verba é R$ 192, ou 24% do total. A regra de 30% sobre a parte disponível permaneceu igual."
                 }
@@ -89,9 +89,9 @@
                 "kind": "faisca_game",
                 "prompt": "Aplique as reduções em sequência.",
                 "hints": [
-                  "Multiplique por 0,80 e depois por 0,90.",
+                  "Cada desconto usa qual etiqueta? O que fica depois de cada um?",
                   "Compare a economia com os R$ 750 iniciais.",
-                  "Identifique a operação que combina os dois fatores de preço."
+                  "Troque a ordem num exemplo pequeno e compare os preços finais."
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
@@ -131,8 +131,8 @@
                   "previsao": 1,
                   "revisao": 2800,
                   "variacao": "Confira a conta. Compare a economia com os R$ 750 iniciais.",
-                  "ajuste": "Confira o quadro. Multiplique por 0,80 e depois por 0,90.",
-                  "tente": "Identifique a operação que combina os dois fatores de preço.",
+                  "ajuste": "Confira o quadro. Cada desconto usa qual etiqueta? O que fica depois de cada um?",
+                  "tente": "Troque a ordem num exemplo pequeno e compare os preços finais.",
                   "explanation": "Os fatores 0,80 e 0,90 deixam 72% do preço. A economia é de 28%. Inverter a ordem conserva o produto se não houver restrições ou arredondamentos intermediários."
                 }
               }
@@ -146,7 +146,7 @@
     {
       "key": "parte-1",
       "title": "Uma parte de qual total?",
-      "objective": "Relacionar fração, decimal e porcentagem e identificar a base de cálculo.",
+      "objective": "Identificar a base de cada porcentagem numa regra em etapas e calcular a participação no total multiplicando as frações de cada etapa.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -160,7 +160,7 @@
     {
       "key": "parte-2",
       "title": "Desconto, aumento e nova base",
-      "objective": "Calcular variações percentuais e verificar a base em mudanças sucessivas.",
+      "objective": "Aplicar descontos percentuais seguidos, cada um sobre o preço que está valendo, e explicar por que as porcentagens não se somam e os fatores do que fica se multiplicam.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

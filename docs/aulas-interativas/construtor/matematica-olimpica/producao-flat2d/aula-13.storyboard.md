@@ -45,17 +45,19 @@ Duração estimada: 90 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-13-conferir · Olho no engano: aumento e desconto não se anulam
 
-Duração estimada: 73 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `papelaria` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
+Duração estimada: 70 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `papelaria` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Na papelaria, uma caixa grande de lápis de cor custava oitenta reais.” | conjunto | Balcão da papelaria; Debinha e Dedé olham uma caixa de lápis de cor com a etiqueta de R$ 80, que muda para R$ 100 e depois ganha uma faixa de desconto de 25%. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `repouso`; Dedé `repouso` | caixa | situar |
-| 2 | “A Debinha disse: subiu vinte e cinco e desceu vinte e cinco, então voltou para oitenta reais.” | conjunto | Um balão de pensamento sobre a Debinha com a etiqueta de R$ 80. | Debinha `pensar`; Dedé `repouso` | caixa | mostrar o engano |
+| 2 | “Subiu vinte e cinco e desceu vinte e cinco: voltou!” | conjunto | Debinha fala, apontando a etiqueta; um balão de pensamento sobre ela com a etiqueta de R$ 80; nada mais se mexe. | Debinha `falando`; Dedé `repouso` | caixa | mostrar o engano |
 | 3 | “A caixa voltou mesmo a custar oitenta reais?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `repouso`; Dedé `pensar` | tudo | prever |
 | 4 | “Não voltou.” | detalhe | A barra de 80 em quatro partes de 20 ganha mais uma parte e vira 100; depois a barra de 100 é redesenhada inteira, com 100% embaixo. | só a voz da Helena | etiqueta | explicar o engano |
 | 5 | “Um quarto de cem são vinte e cinco.” | detalhe | A barra de 100 em quatro partes de 25; uma parte sai e aparece R$ 75. | só a voz da Helena | barra | contar junto |
 | 6 | “Então, quando vêm duas mudanças, a segunda usa o valor novo como base, e as duas não se anulam.” | medio | O balão da Debinha some; ela faz cara de descoberta. | Helena `apresentar` (satisfeita); Debinha `surpresa`; Dedé `comemorar` | barras | nomear a ideia |
 | 7 | “Explique em voz alta, como se fosse para a Debinha, por que o preço não voltou para oitenta reais.” | medio | A cena parada nas barras, com R$ 75 no fim. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
+
+**Voz da Debinha:** “Subiu vinte e cinco e desceu vinte e cinco: voltou!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Último quadro:** as duas barras, a de oitenta e a de cem, com o preço final de setenta e cinco, enquanto quem assiste explica em voz alta.
 

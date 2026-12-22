@@ -5,23 +5,26 @@
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Texto na cena só em números, letras de loja, siglas e rótulos curtos (no mínimo 56 px, até seis palavras); a fala explica.
 
 ## Clipe olitef-arquiteto-fundamentos-a04-p01 · Uma parte de qual total?
-Duração estimada: 81 s (pela fala, com 4 s de pausas) · Elenco: Helena, Dedé Arquiteto · Cenário: pátio da feira de ciências com as faixas da verba e a mesa de som
+Duração estimada: 85 s (pela fala, com 4 s de pausas) · Elenco: Helena, Dedé Arquiteto, Zappy · Cenário: pátio da feira de ciências com as faixas da verba e a mesa de som
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “A feira de ciências da escola recebeu seiscentos e quarenta reais de verba” | conjunto | Pátio da feira: uma faixa longa de 640 presa entre dois postes; ao lado, a mesa de som e as luzes. | Helena `apresentar` | pátio | situar |
-| 2 | “é uma relação, a parte do som em cada oito partes iguais da verba” | comparação | A faixa se divide em oito partes iguais, sem números; três delas ganham o ícone do som. | Helena `apontar-d`; câmera parada | postes | nomear a ideia |
-| 3 | “Para virar reais, a fração precisa de um total” | detalhe | O cartão 3/8 ao lado de um cartão total, que pisca uma vez. | Helena `pensar` | faixa | condição |
-| 4 | “Quando Dedé divide uma pizza em quatro pedaços iguais” | médio | Meme vetorial de 2 a 3 s: Dedé e dois amigos com uma pizza em quatro pedaços; ele pega o seu e os outros já sumiram. | Helena sorri | faixa pequena no canto | humor da situação |
-| 5 | “um dividido por quatro dá zero vírgula vinte e cinco” | comparação | Três cartões entram um de cada vez, na ordem da fala: 1/4, 0,25 e 25%, ligados por sinais de igual. | Helena `contar-dedos`; câmera parada | pizza | uma representação por vez |
-| 6 | “o valor em reais é que depende do tamanho do total” | comparação | Duas pizzas de tamanhos diferentes, cada uma com um quarto destacado do mesmo jeito. | Helena `apresentar` | cartões | conclusão |
-| 7 | “passa de trinta e cinco por cento do total?” | comparação | A faixa de 640 com os três oitavos do som marcados, sem número, e uma marca tracejada em 35%. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+| 2 | “Três oitavos dá quantos reais, afinal?” | conjunto | O Zappy pousa num dos postes, longe da faixa, e fala. | Zappy fala, curioso; Helena, de boca parada | faixa | a pergunta do Zappy |
+| 3 | “é uma relação, a parte do som em cada oito partes iguais da verba” | comparação | A faixa se divide em oito partes iguais, sem números; três delas ganham o ícone do som. | Helena `apontar-d`; câmera parada | postes | nomear a ideia |
+| 4 | “Para virar reais, a fração precisa de um total” | detalhe | O cartão 3/8 ao lado de um cartão total, que pisca uma vez. | Helena `pensar` | faixa | condição |
+| 5 | “Quando Dedé divide uma pizza em quatro pedaços iguais” | médio | Meme vetorial de 2 a 3 s: Dedé e dois amigos com uma pizza em quatro pedaços; ele pega o seu e os outros já sumiram. | Helena sorri | faixa pequena no canto | humor da situação |
+| 6 | “um dividido por quatro dá zero vírgula vinte e cinco” | comparação | Três cartões entram um de cada vez, na ordem da fala: 1/4, 0,25 e 25%, ligados por sinais de igual. | Helena `contar-dedos`; câmera parada | pizza | uma representação por vez |
+| 7 | “o valor em reais é que depende do tamanho do total” | comparação | Duas pizzas de tamanhos diferentes, cada uma com um quarto destacado do mesmo jeito. | Helena `apresentar` | cartões | conclusão |
+| 8 | “passa de trinta e cinco por cento do total?” | comparação | A faixa de 640 com os três oitavos do som marcados, sem número, e uma marca tracejada em 35%. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+
+**Voz do Zappy:** “Três oitavos dá quantos reais, afinal?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 1, somando 4 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
 **Último quadro:** A faixa de 640 em oito partes, três com o ícone do som, sem valores, e a marca tracejada em 35%.
 
-**Acervo usado:** elenco `helena`, `dede-arquiteto`; cenário `feira-ciencias`; objetos `faixa-verba`, `faixa-oitavos`, `cartao-relacao`, `meme-pizza-quatro`, `cartao-fracao`, `cartao-decimal`, `cartao-porcento`, `marca-trinta-e-cinco`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`, `dede-arquiteto`, `zappy`; cenário `feira-ciencias`; objetos `faixa-verba`, `faixa-oitavos`, `cartao-relacao`, `meme-pizza-quatro`, `cartao-fracao`, `cartao-decimal`, `cartao-porcento`, `marca-trinta-e-cinco`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-arquiteto-fundamentos-a04-p02 · Desconto, aumento e nova base
 Duração estimada: 84 s (pela fala, com 7 s de pausas) · Elenco: Helena · Cenário: mural da comissão com a etiqueta do ingresso e o painel das bases

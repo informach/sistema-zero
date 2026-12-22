@@ -6,7 +6,7 @@
 
 **Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-09.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; toda criança ilustrada é um dos dois. O Zappy entra só nos clipes que o storyboard indica, com uma dúvida curta citada pela Helena, e nunca dá a resposta; na página, ele acompanha o Faça você.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena e, nos clipes que o storyboard indica, dizem uma frase curta com a própria voz; toda criança ilustrada é um dos dois. O Zappy entra só nos clipes que o storyboard indica, com uma dúvida curta dita com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.
 
 **Pausas:** cada `[short pause]` depois de uma pergunta ou de um pedido de gesto é a vez da criança. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
@@ -63,10 +63,10 @@ Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento
 
 **Clipe:** `video-9-conferir`
 
-**Na tela:** No "O Dedé pôs um abacaxi num prato da balança e três laranjas no outro.", banca da feira; balança com um abacaxi num prato e três laranjas no outro. Helena à esquerda. No "A balança ficou torta, com o abacaxi embaixo.", a balança inclina devagar para o lado do abacaxi e para. No "Ele pode dizer isso?", pausa de 3 s: nada se mexe. No "Ainda não.", o prato do abacaxi ganha contorno. No "Só a balança reta mostra que os dois lados pesam o mesmo.", ao lado, desenho pequeno de uma balança reta, para comparar. No "Mostre com os braços para que lado a balança do Dedé ficou torta.", pausa de 3 s: a cena parada na balança torta.
+**Na tela:** No "O Dedé pôs um abacaxi num prato da balança e três laranjas no outro.", banca da feira; balança com um abacaxi num prato e três laranjas no outro. Helena à esquerda. No "A balança ficou torta, com o abacaxi embaixo.", a balança inclina devagar para o lado do abacaxi e para. No "Pronto, o abacaxi vale três laranjas!", Dedé fala, apontando a balança torta; nada mais se mexe. No "Ele pode dizer isso?", pausa de 3 s: nada se mexe. No "Ainda não.", o prato do abacaxi ganha contorno. No "Só a balança reta mostra que os dois lados pesam o mesmo.", ao lado, desenho pequeno de uma balança reta, para comparar. No "Mostre com os braços para que lado a balança do Dedé ficou torta.", pausa de 3 s: a cena parada na balança torta.
 
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] O Dedé pôs um abacaxi num prato da balança e três laranjas no outro. [thoughtful] A balança ficou torta, com o abacaxi embaixo. E o Dedé disse: pronto, o abacaxi vale três laranjas. [curious] Ele pode dizer isso? [short pause] [reassuring, encouraging voice] Ainda não. O prato que desce é o mais pesado, então o abacaxi pesa mais do que três laranjas. [engaging, energetic, conversational voice] Só a balança reta mostra que os dois lados pesam o mesmo. [upbeat, encouraging voice] Mostre com os braços para que lado a balança do Dedé ficou torta. [short pause] Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] O Dedé pôs um abacaxi num prato da balança e três laranjas no outro. [thoughtful] A balança ficou torta, com o abacaxi embaixo. [interested, animated voice] Pronto, o abacaxi vale três laranjas! [curious] Ele pode dizer isso? [short pause] [reassuring, encouraging voice] Ainda não. O prato que desce é o mais pesado, então o abacaxi pesa mais do que três laranjas. [engaging, energetic, conversational voice] Só a balança reta mostra que os dois lados pesam o mesmo. [upbeat, encouraging voice] Mostre com os braços para que lado a balança do Dedé ficou torta. [short pause] Quando terminar, clique em Concluir aula.
 ```

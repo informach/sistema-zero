@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-6-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 06-equacoes-em.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Os cristais dos dois baús\n\nFala integral e direção visual no roteiro 06-equacoes-em.roteiro.md, Parte 1."
     },
     {
       "key": "video-6-ideia-1",
-      "plannedVideo": "Título: Segundo grau e além\n\nFala integral e direção visual no roteiro 06-equacoes-em.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-6-ideia-2",
-      "plannedVideo": "Título: Sistemas\n\nFala integral e direção visual no roteiro 06-equacoes-em.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-6-ideia-3",
-      "plannedVideo": "Título: Módulos e raízes\n\nFala integral e direção visual no roteiro 06-equacoes-em.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-6-ideia-4",
-      "plannedVideo": "Título: Exponenciais e logaritmos\n\nFala integral e direção visual no roteiro 06-equacoes-em.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-6-ideia-5",
-      "plannedVideo": "Título: Inequações e decisões\n\nFala integral e direção visual no roteiro 06-equacoes-em.roteiro.md, Parte 6."
+      "plannedVideo": "Título: A raiz que não volta\n\nFala integral e direção visual no roteiro 06-equacoes-em.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,50 +26,55 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: somam 7, diferença 3. Somando, 2 × maior = 10: o maior é 5.",
+              "rever": "No vídeo: somar as duas equações cancela o y e deixa duas vezes x.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Estes pares somam 7. Toque num par para testar a diferença.",
-                "hints": ["Toque nos pares da tabela e olhe a diferença de cada um."],
+                "hints": ["Toque nos pares da tabela e compare a diferença de cada um com 5."],
                 "config": {
                   "mechanic": "aula_arq_candidatos",
                   "momento": 1,
                   "soma": 7,
-                  "diferenca": 3,
+                  "diferenca": 5,
                   "plano": ["Testar os pares", "Voltar ao enunciado", "Só um par?"],
                   "tema": "#1b5cf3",
                   "previsao": {
-                    "pergunta": "Quantos pares somam 7 e têm diferença 3?",
+                    "pergunta": "Quantos pares somam 7 e têm diferença 5?",
                     "opcoes": ["Nenhum", "Um só", "Vários"]
                   },
                   "fronteira": {
-                    "afirmacao": "Para qualquer soma e diferença, há dois inteiros que as cumprem.",
-                    "casos": ["Soma 9, diferença 3", "Soma 7, diferença 2", "Soma 8, diferença 0"],
-                    "pergunta": "Para haver dois inteiros, o que soma e diferença precisam ter?",
+                    "afirmacao": "Se a soma e a diferença são inteiras, os dois números são inteiros.",
+                    "casos": [
+                      "Soma 11, diferença 5",
+                      "Soma 10, diferença 3",
+                      "Soma 7,5, diferença 2,5"
+                    ],
+                    "pergunta": "Para os dois números serem inteiros, o que soma e diferença precisam ter?",
                     "condicoes": [
-                      "As duas são pares, ou as duas são ímpares.",
-                      "A soma é maior que a diferença.",
-                      "A diferença não é zero."
+                      "A mesma paridade: as duas pares ou as duas ímpares.",
+                      "A soma ímpar.",
+                      "A diferença menor que a soma."
                     ]
-                  }
+                  },
+                  "semAntecipar": true
                 },
                 "solution": {
                   "mechanic": "aula_arq_candidatos",
-                  "maior": 5,
+                  "maior": 6,
                   "registro": [
                     {
                       "certo": 7,
                       "erros": [
                         {
-                          "valor": 3,
-                          "fala": "3 é a diferença. Aqui é a soma: o maior mais o menor."
+                          "valor": 5,
+                          "fala": "5 é a diferença. Aqui é a soma: o maior mais o menor."
                         }
                       ],
-                      "outro": "Some os dois números da linha marcada: 5 e 2."
+                      "outro": "Some os dois números da linha marcada."
                     },
                     {
-                      "certo": 3,
+                      "certo": 5,
                       "erros": [
                         {
                           "valor": 7,
@@ -95,42 +84,42 @@
                       "outro": "Tire o menor do maior, na linha marcada."
                     },
                     {
-                      "certo": 10,
+                      "certo": 12,
                       "erros": [
                         {
-                          "valor": 4,
-                          "fala": "7 − 3 = 4 tira a diferença: dá menor + menor. Aqui é maior + maior."
+                          "valor": 2,
+                          "fala": "7 − 5 tira a diferença: dá menor + menor. Aqui é maior + maior."
                         },
                         {
-                          "valor": 5,
-                          "fala": "5 é um maior só. Aqui são dois: maior + maior."
+                          "valor": 6,
+                          "fala": "Esse é um maior só. Aqui são dois: maior + maior."
                         },
                         {
                           "valor": 7,
-                          "fala": "7 é só a soma. Junte as duas condições: 7 + 3."
+                          "fala": "7 é só a soma. Junte também a outra condição, a diferença."
                         },
                         {
-                          "valor": 21,
+                          "valor": 35,
                           "fala": "Junte as condições somando, não multiplicando."
                         }
                       ],
                       "outro": "Some as duas condições: a soma e a diferença."
                     }
                   ],
-                  "explanation": "Isso! Maior + maior = 10, então o maior é 5. Só o par 5 e 2 serve.",
+                  "explanation": "Isso! Maior + maior = 12, então o maior é 6. Só o par 6 e 1 serve.",
                   "previsao": 1,
                   "fronteira": {
                     "caso": 1,
                     "falasCasos": [
-                      "Maior 6 e menor 3: 6 + 3 = 9 e 6 − 3 = 3. Este caso só confirma.",
-                      "7 + 2 = 9, e o maior seria 9 ÷ 2 = 4,5: não é inteiro. A afirmação cai!",
-                      "Diferença 0: os dois são 4. Inteiros de novo: este caso só confirma."
+                      "Maior 8 e menor 3: 8 + 3 = 11 e 8 − 3 = 5. Este caso só confirma.",
+                      "Maior + maior = 13, e o maior seria 13 ÷ 2 = 6,5: não é inteiro. A afirmação cai!",
+                      "Soma e diferença não são inteiras: fora da hipótese. Nem testa a afirmação."
                     ],
                     "certa": 0,
                     "falas": [
-                      "Isso! Maior + maior = 10, então o maior é 5. Só o par 5 e 2 serve.",
-                      "7 é maior que 2, e o maior daria 9 ÷ 2 = 4,5.",
-                      "A diferença 2 não é zero, e o maior daria 4,5."
+                      "Isso! Maior + maior = 12, então o maior é 6. Só o par 6 e 1 serve.",
+                      "A soma 7 é ímpar, e com diferença 2 o maior daria 4,5.",
+                      "3 é menor que 10, e o maior daria 6,5."
                     ]
                   }
                 }
@@ -139,33 +128,34 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: depois de achar, substitua a resposta nas duas condições.",
+              "rever": "No vídeo: a resposta das equações ainda precisa voltar ao enunciado.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora os pares somam 8 e a diferença é 0. Teste os pares.",
-                "hints": ["Procure o par com diferença 0: o ponto cai no eixo."],
+                "prompt": "Agora os pares somam 5 e a diferença é 3. Teste os pares.",
+                "hints": ["Procure o par com diferença 3: o ponto cai na linha tracejada."],
                 "config": {
                   "mechanic": "aula_arq_candidatos",
                   "momento": 2,
-                  "soma": 8,
-                  "diferenca": 0,
+                  "soma": 5,
+                  "diferenca": 3,
                   "plano": ["Testar os pares", "O maior"],
                   "tema": "#1b5cf3",
                   "previsao": {
-                    "pergunta": "Agora a diferença é 0. Os dois números vão ser…",
-                    "opcoes": ["Iguais", "Diferentes"]
+                    "pergunta": "Soma 5 e diferença 3. Os dois números vão ser inteiros?",
+                    "opcoes": ["Os dois inteiros", "Nenhum inteiro"]
                   },
                   "fronteira": {
-                    "afirmacao": "Se x² = 16, então x = 4.",
-                    "casos": ["x = 4", "x² = 25", "x = −4"],
-                    "pergunta": "Quando x² = 16 dá só x = 4?",
+                    "afirmacao": "Num problema de pessoas, o par que resolve as duas equações sempre serve.",
+                    "casos": ["Soma 5 e diferença 3", "Soma 5 e diferença 7", "Soma 5 e produto 4"],
+                    "pergunta": "Quando o par das equações responde o problema de pessoas?",
                     "condicoes": [
-                      "Quando x é inteiro.",
-                      "Quando x é uma medida: x ≥ 0.",
-                      "Quando conferimos que 4² = 16."
+                      "Quando também cumpre o enunciado: inteiros e não negativos.",
+                      "Quando os dois números são inteiros.",
+                      "Quando a diferença é ímpar."
                     ]
-                  }
+                  },
+                  "semAntecipar": true
                 },
                 "solution": {
                   "mechanic": "aula_arq_candidatos",
@@ -175,31 +165,35 @@
                       "certo": 4,
                       "erros": [
                         {
-                          "valor": 8,
-                          "fala": "8 é a soma dos dois. O maior é um número só."
+                          "valor": 5,
+                          "fala": "5 é a soma dos dois. O maior é um número só."
                         },
                         {
-                          "valor": 0,
-                          "fala": "0 é a diferença. O maior é um dos números do par."
+                          "valor": 3,
+                          "fala": "3 é a diferença. O maior é um dos números do par."
+                        },
+                        {
+                          "valor": 1,
+                          "fala": "Esse é o menor do par. A pergunta pede o maior."
                         }
                       ],
-                      "outro": "Leia o maior na linha com diferença 0."
+                      "outro": "Leia o maior na linha em que as duas condições batem."
                     }
                   ],
-                  "explanation": "O maior é 4: só 4 e 4 somam 8 com diferença 0.",
+                  "explanation": "O maior é 4: só 4 e 1 somam 5 com diferença 3.",
                   "previsao": 0,
                   "fronteira": {
-                    "caso": 2,
+                    "caso": 1,
                     "falasCasos": [
-                      "4² = 16: o 4 resolve. Este caso só confirma.",
-                      "x² = 25 é outra equação: nem testa a afirmação.",
-                      "(−4)² = 16 também: o −4 resolve e não é 4. A afirmação cai!"
+                      "4 e 1 pessoas: resolve as equações e o problema. Este caso só confirma.",
+                      "As equações dão 6 e −1, e não existe −1 pessoa. A afirmação cai!",
+                      "Produto não é diferença: é outro sistema. Nem testa a afirmação."
                     ],
-                    "certa": 1,
+                    "certa": 0,
                     "falas": [
-                      "−4 é inteiro, e (−4)² = 16 também.",
-                      "O maior é 4: só 4 e 4 somam 8 com diferença 0.",
-                      "Conferir o 4 não exclui o −4: (−4)² = 16 também."
+                      "O maior é 4: só 4 e 1 somam 5 com diferença 3.",
+                      "6 e −1 são inteiros, e não existe −1 pessoa.",
+                      "7 é ímpar, e o par 6 e −1 não serve."
                     ]
                   }
                 }
@@ -211,14 +205,14 @@
     },
     {
       "key": "video-6-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 06-equacoes-em.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Prova ou contraexemplo: o placar que não existe\n\nFala integral e direção visual no roteiro 06-equacoes-em.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar equações, restrições e soluções que precisam voltar ao início, conferindo condições e resultado.",
+      "title": "Os cristais dos dois baús",
+      "objective": "Escrever x + y = S e x − y = D a partir de um problema, somar as equações para obter x = (S + D)/2 e y = (S − D)/2, dizer quando os dois números saem inteiros (S e D com a mesma paridade) e voltar ao enunciado para descartar a solução que cumpre as equações e fere uma restrição do contexto.",
       "intent": "explanation",
       "blockKeys": ["video-6-ideia"],
       "workspaceKey": null,
@@ -231,8 +225,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Segundo grau e além",
-      "objective": "Explicar e aplicar equações, restrições e soluções que precisam voltar ao início, conferindo condições e resultado.",
+      "title": "A raiz que não volta",
+      "objective": "Escrever x + y = S e x − y = D a partir de um problema, somar as equações para obter x = (S + D)/2 e y = (S − D)/2, dizer quando os dois números saem inteiros (S e D com a mesma paridade) e voltar ao enunciado para descartar a solução que cumpre as equações e fere uma restrição do contexto.",
       "intent": "explanation",
       "blockKeys": ["video-6-ideia-1"],
       "workspaceKey": null,
@@ -244,65 +238,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Sistemas",
-      "objective": "Explicar e aplicar equações, restrições e soluções que precisam voltar ao início, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-6-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-6-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Módulos e raízes",
-      "objective": "Explicar e aplicar equações, restrições e soluções que precisam voltar ao início, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-6-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-6-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Exponenciais e logaritmos",
-      "objective": "Explicar e aplicar equações, restrições e soluções que precisam voltar ao início, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-6-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-6-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Inequações e decisões",
-      "objective": "Explicar e aplicar equações, restrições e soluções que precisam voltar ao início, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-6-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-6-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar equações, restrições e soluções que precisam voltar ao início, conferindo condições e resultado.",
+      "objective": "Escrever x + y = S e x − y = D a partir de um problema, somar as equações para obter x = (S + D)/2 e y = (S − D)/2, dizer quando os dois números saem inteiros (S e D com a mesma paridade) e voltar ao enunciado para descartar a solução que cumpre as equações e fere uma restrição do contexto.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -315,8 +253,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar equações, restrições e soluções que precisam voltar ao início, conferindo condições e resultado.",
+      "title": "Prova ou contraexemplo: o placar que não existe",
+      "objective": "Escrever x + y = S e x − y = D a partir de um problema, somar as equações para obter x = (S + D)/2 e y = (S − D)/2, dizer quando os dois números saem inteiros (S e D com a mesma paridade) e voltar ao enunciado para descartar a solução que cumpre as equações e fere uma restrição do contexto.",
       "intent": "explanation",
       "blockKeys": ["video-6-conferir"],
       "workspaceKey": null,
@@ -328,5 +266,11 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": [
+    "verificacao",
+    "video-6-ideia-2",
+    "video-6-ideia-3",
+    "video-6-ideia-4",
+    "video-6-ideia-5"
+  ]
 }

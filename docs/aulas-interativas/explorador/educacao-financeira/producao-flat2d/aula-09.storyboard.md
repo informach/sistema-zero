@@ -26,18 +26,20 @@ Duração estimada: 66 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debin
 **Acervo usado:** elenco `helena`, `debinha-crianca`; cenário `mesa-envelopes`; objetos `ficha`, `envelope`, `cartao-taxa`, `cadeado`, `ponteiro`, `legenda-lateral`, `seta-volta`, `interrogacao`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-explorador-fundamentos-a09-p02 · Cartões de preços e de juros
-Duração estimada: 60 s (pela fala, com 4 s de pausas) · Elenco: Helena, Debinha criança · Cenário: mesa com os cartões, a cesta e o ponteiro
+Duração estimada: 59 s (pela fala, com 4 s de pausas) · Elenco: Helena, Debinha criança · Cenário: mesa com os cartões, a cesta e o ponteiro
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “O jornal da Vila trouxe uns cartões com letras juntas” | conjunto | Quatro cartões saem do jornal, misturados: CDI, IPCA, IGP-M e Selic. Debinha segura o jornal. | Helena `apresentar`; Debinha `curiosa` | mesa | situar |
-| 2 | “Parece sopa de letrinhas” | médio | Meme vetorial de 2 s: as letras dos cartões boiando numa tigela de sopa. | Helena sorri, `surpresa` curta | cartões | humor |
+| 2 | “Parece sopa de letrinhas!” | médio | Meme vetorial de 2 s: as letras dos cartões boiando numa tigela de sopa; Debinha fala, olhando a tigela. | Debinha fala; Helena sorri, de boca parada | cartões | humor |
 | 3 | “esses números são de dois tipos” | superior | Dois espaços vazios abrem na mesa, um com a cesta de compras e outro com o ponteiro. | Helena sai do quadro | cartões | organizar |
 | 4 | “Alguns acompanham os preços” | superior | A cesta se enche de desenhos de maçã, pão e passagem de ônibus. | sem personagem no quadro | ponteiro | grupo dos preços |
 | 5 | “Outros acompanham os juros” | superior | O ponteiro oscila. | sem personagem no quadro | cesta | grupo dos juros |
 | 6 | “Ela é do grupo do ponteiro” | superior | Só o cartão Selic desliza para o espaço do ponteiro; os outros três continuam soltos. | Helena volta, `apontar-d` | outros cartões | retomar a aula 7 |
 | 7 | “a legenda fica aberta o tempo todo” | superior | A legenda aparece na lateral, só com os desenhos da cesta e do ponteiro. | Helena `apresentar` | cartões | apoio de consulta |
 | 8 | “Em qual grupo ela deve procurar?” | superior | Os três cartões ainda soltos. **Pausa de 4 s.** | Helena `escuta` | tudo | passar a vez |
+
+**Voz da Debinha:** “Parece sopa de letrinhas!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Pausas de participação:** 1, somando 4 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 

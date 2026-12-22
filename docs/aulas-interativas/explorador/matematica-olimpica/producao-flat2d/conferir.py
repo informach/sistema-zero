@@ -11,12 +11,16 @@
 5. Cada citação do Na tela existe na fala da parte.
 6. Cada "rever" do Faça você (o botão Rever do jogo, catálogo do core) cita frases ditas na aula e não traz
    o número da resposta do momento.
-7. Elenco só Helena, Dedé e Debinha (o Zappy não entra no vídeo), e Dedé ou Debinha em todo clipe;
-   poses, expressões, planos, mecanismos e transições do vocabulário.
+7. Elenco Helena, Dedé e Debinha e, quando tem função, o Zappy; Dedé ou Debinha em todo clipe; poses,
+   expressões, planos, mecanismos e transições do vocabulário; as vozes pelo contrato comum, no cenas.json
+   (`zappy_no_video.py`) e na fonte (`vozes_no_video.py`: a Helena responde ao Zappy pelo nome, o Zappy em um
+   clipe por aula no máximo e fora do palco do jogo, o Dedé ou a Debinha falando em um clipe por aula no máximo,
+   e a abertura do curso com a Helena, o Zappy e “Vamos começar?”).
 8. A fala não tem travessão, não chama quem assiste de "criança", não manda "aperte" nem "pause o vídeo" e
    não usa multiplicação ou divisão como conta pronta ("vezes", "dividido por").
 9. Os manifestos aposentam os vídeos 3 a 6 antigos das aulas 1 a 13 (retireBlockKeys) sem tê-los nos blocos.
-10. Os storyboards e o cenas.json estão em dia com storyboards.py.
+10. Os storyboards, o cenas.json e as falas do Zappy, do Dedé e da Debinha em `../vozes/` estão em dia com
+    storyboards.py.
 """
 import json
 import re
@@ -29,6 +33,8 @@ CURSO = PASTA.parent
 sys.path.insert(0, str(PASTA))
 import storyboards  # noqa: E402
 from explorador_video import EXPLORADOR_VIDEO, aposentados, chaves, montar  # noqa: E402
+from vozes_no_video import conferir_aula, conferir_clipe  # noqa: E402
+from zappy_no_video import POSES as POSES_DO_ZAPPY, conferir_criancas, conferir_zappy  # noqa: E402
 
 erros = []
 CAMPOS_DE_RESPOSTA = ('numero', 'termo', 'resposta', 'total', 'camada', 'area', 'sobra', 'saltos', 'cada', 'estrela', 'lua',
@@ -88,6 +94,16 @@ def main():
         if chave not in clipes:
             erro(f'{chave}: está no cenas.json e não existe nos roteiros')
 
+    # 7b. as vozes na fonte (o Explorador não tem checar.py)
+    quem_id = {'h': 'helena', 'd': 'dede-crianca', 'b': 'debinha-crianca', 'z': 'zappy'}
+    for n, v in sorted(EXPLORADOR_VIDEO.items()):
+        montados = []
+        for i, c in enumerate(v['clipes']):
+            fala_fonte, linhas = montar(c)
+            montados.append((c, linhas))
+            erros.extend(conferir_clipe(f'aula {n}, clipe {i + 1} ({c["titulo"]})', c, fala_fonte, linhas, quem_id, abertura=n == 1 and i == 0))
+        erros.extend(conferir_aula(n, montados))
+
     # 3. fala do roteiro = .elevenlabs.txt = fonte
     for n, (roteiro, falas) in por_aula.items():
         voz = roteiro.with_name(roteiro.name.replace('.roteiro.md', '.elevenlabs.txt')).read_text(encoding='utf-8')
@@ -110,7 +126,7 @@ def main():
             erro(f'{chave}: travessão na fala')
         for padrao, motivo in ((r'\bcrianças?\b', 'chama quem assiste de criança'), (r'\baperte\b', '"aperte" (use clique ou toque)'),
                                (r'\bpause o vídeo\b', '"pause o vídeo" (a pausa é da edição)'), (r'\bvezes\s+(?:\d|um|uma|dois|duas|três|quatro|cinco|seis|sete|oito|nove|dez|cem)\b', 'multiplicação como conta pronta'),
-                               (r'\bdividido por\b', 'divisão como conta pronta'), (r'Zappy', 'o Zappy não fala nem é citado no vídeo')):
+                               (r'\bdividido por\b', 'divisão como conta pronta')):
             if re.search(padrao, sem_tags(fala), re.I):
                 erro(f'{chave}: {motivo}')
         if not re.search(r'\b(Dedé|Debinha)\b', fala):
@@ -145,7 +161,9 @@ def main():
             erro(f'{chave}: o último momento não é uma pausa de participação')
         if not c.get('terminaEm'):
             erro(f'{chave}: sem terminaEm')
-        # 7. elenco e vocabulário
+        # 7. elenco, vozes e vocabulário
+        for problema in conferir_zappy(c, sem_tags(fala)) + conferir_criancas(c, sem_tags(fala)):
+            erro(f'{chave}: {problema}')
         for e in c['elenco']:
             if e not in storyboards.ELENCO:
                 erro(f'{chave}: elenco fora do curso ({e})')
@@ -155,13 +173,13 @@ def main():
             if p['plano'] not in storyboards.PLANOS or p.get('transicao') not in storyboards.TRANSICOES:
                 erro(f'{chave}: plano ou transição fora do vocabulário ({p})')
         for e in c['eventos']:
-            if 'pose' in e and e['pose'] not in storyboards.POSES:
+            if 'pose' in e and e['pose'] not in (POSES_DO_ZAPPY if e['alvo'] == 'zappy' else storyboards.POSES):
                 erro(f'{chave}: pose fora do vocabulário ({e["pose"]})')
             if 'expressao' in e and e['expressao'] not in storyboards.EXPRESSOES:
                 erro(f'{chave}: expressão fora do vocabulário ({e["expressao"]})')
             if 'mecanismo' in e and e['mecanismo'] not in storyboards.MECANISMOS:
                 erro(f'{chave}: mecanismo fora do vocabulário ({e["mecanismo"]})')
-            if e.get('alvo') in ('dede-crianca', 'debinha-crianca') and e['alvo'] not in c['elenco']:
+            if e.get('alvo') in ('dede-crianca', 'debinha-crianca', 'zappy') and e['alvo'] not in c['elenco']:
                 erro(f'{chave}: {e["alvo"]} atua sem estar no elenco')
 
     # 2b. âncoras do storyboard
@@ -217,7 +235,9 @@ def main():
         print('\n'.join(erros))
         print(f'{len(erros)} problema(s).')
         sys.exit(1)
-    print(json.dumps(dict(clipes=len(clipes), ancoras=sum(len(c['planos']) + len(c['eventos']) for c in cenas['clipes']),
+    print(json.dumps(dict(clipes=len(clipes), comZappy=sum('zappy' in c['elenco'] for c in cenas['clipes']),
+                          comDedeOuDebinha=sum(any(e.get('pose') == 'falando' and e['alvo'] != 'zappy' for e in c['eventos']) for c in cenas['clipes']),
+                          ancoras=sum(len(c['planos']) + len(c['eventos']) for c in cenas['clipes']),
                           pausasDeParticipacao=total_pausas, linhasDeStoryboardComPausa=pausas_no_md,
                           segundosEstimados=sum(c['duracaoEstimadaS'] for c in cenas['clipes'])), ensure_ascii=False))
 

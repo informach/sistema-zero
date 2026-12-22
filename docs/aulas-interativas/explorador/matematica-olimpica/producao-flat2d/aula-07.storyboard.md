@@ -44,17 +44,19 @@ Duração estimada: 45 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-7-conferir · Olho no engano: somar peças não conta roupas
 
-Duração estimada: 42 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `quarto-do-dede` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 39 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `quarto-do-dede` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “O Dedé vai viajar e separou três camisetas e duas bermudas.” | conjunto | Quarto do Dedé; três camisetas e duas bermudas em cima da cama. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso` | cama | situar |
-| 2 | “Ele disse: três e dois são cinco, então dá para montar cinco roupas diferentes.” | conjunto | Balão de pensamento com o 5. | Dedé `pensar` | tudo | mostrar o engano |
+| 2 | “Oba, dá para montar cinco roupas diferentes!” | conjunto | Dedé fala, olhando as roupas na cama; um balão de pensamento com 3 + 2 = 5 aparece sobre ele. | Dedé `falando` | tudo | mostrar o engano |
 | 3 | “Será que são cinco?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar` | tudo | prever |
 | 4 | “Somar conta as peças, e não as roupas montadas.” | detalhe | A tabela aparece: camisetas nas linhas, bermudas nas colunas. | só a voz da Helena | peças | explicar o engano |
 | 5 | “Duas roupas para cada camiseta: dois, quatro, seis.” | detalhe | As linhas se enchem e acendem uma de cada vez; o 6 aparece grande. | só a voz da Helena | linhas já contadas | contar junto |
 | 6 | “Então, quando cada coisa combina com cada outra, monte a tabela e conte as casas.” | medio | O balão do 5 some; o Dedé sorri. | Helena `apresentar` (satisfeita); Dedé `comemorar` | tabela | nomear a ideia |
 | 7 | “Diga em voz alta as duas roupas que a primeira camiseta pode formar.” | detalhe | A primeira linha da tabela pulsa. **pausa de 3 s** | Helena `escuta` (atencao) | tudo | passar a vez |
+
+**Voz do Dedé:** “Oba, dá para montar cinco roupas diferentes!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** a tabela de roupas cheia, com o 6, enquanto quem assiste conta as linhas.
 

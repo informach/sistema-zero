@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/25-poligonos.roteiro.md). As
 
 ## Clipe video-25-ideia · Três cantos, meia volta
 
-Duração estimada: 77 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `mesa-de-artes` · Figurino: Helena `helena-aula`, Debinha criança `debinha-escola`
+Duração estimada: 84 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `mesa-de-artes` · Figurino: Helena `helena-aula`, Debinha criança `debinha-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -14,13 +14,17 @@ Duração estimada: 77 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 | 2 | “Cada canto do triângulo tem uma abertura, que a gente chama de ângulo.” | detalhe | Um ponteiro desenhado dá uma volta inteira, com 360° escrito, e depois meia volta, com 180°; em seguida, os três cantos do triângulo ganham arquinhos de três cores. | só a voz da Helena | triângulo | apresentar a medida |
 | 3 | “Os três cantos juntos dão mais ou menos que meia volta?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar` | tudo | prever |
 | 4 | “A Debinha rasgou as três pontas do triângulo e juntou as três, uma do lado da outra, com as pontinhas no mesmo lugar.” | detalhe | As três pontas, cada uma com o seu arquinho, se soltam do triângulo e deslizam até se encostar num ponto. | só a voz da Helena | pontas | mostrar a experiência |
-| 5 | “Olha só: os três cantos formam uma linha reta, que é meia volta.” | detalhe | As três pontas formam uma linha reta e um arco de meia volta com 180° aparece por cima; depois, um triângulo comprido e outro pontudo repetem a mesma junção, rapidinho. | só a voz da Helena | linha reta | nomear a ideia |
-| 6 | “É como dar meia volta no lugar: você estava de frente e fica de costas, girando cento e oitenta graus.” | proximo (corte) | Desenho de 2 a 3 s: uma seta no chão gira meia volta, de frente para trás. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
-| 7 | “Quantos graus somam os quatro cantos do cartão?” | conjunto (corte) | Volta à mesa: um cartão quadrado com uma linha de canto a canto, dividido em dois triângulos. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar` | tudo | passar a vez |
+| 5 | “Olha só: os três cantos formam uma linha reta, que é meia volta.” | detalhe | As três pontas formam uma linha reta e um arco de meia volta com 180° aparece por cima. | só a voz da Helena | linha reta | mostrar o resultado |
+| 6 | “E num triângulo bem comprido e fininho, também dá meia volta?” | detalhe | O Zappy aparece no canto da mesa, longe da linha reta, segurando um triângulo de papel comprido, e fala. | Zappy `falando` | linha reta | propor o caso de fronteira |
+| 7 | “Boa pergunta, Zappy!” | detalhe | Um triângulo comprido e outro pontudo repetem a mesma junção, rapidinho; as pontas de cada um formam a mesma linha reta, com 180° por cima. | Zappy `pensando` | linha reta | nomear a ideia |
+| 8 | “É como dar meia volta no lugar: você estava de frente e fica de costas, girando cento e oitenta graus.” | proximo (corte) | Desenho de 2 a 3 s: uma seta no chão gira meia volta, de frente para trás. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
+| 9 | “Quantos graus somam os quatro cantos do cartão?” | conjunto (corte) | Volta à mesa: um cartão quadrado com uma linha de canto a canto, dividido em dois triângulos. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar` | tudo | passar a vez |
+
+**Voz do Zappy:** “E num triângulo bem comprido e fininho, também dá meia volta?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** o cartão quadrado cortado de canto a canto em dois triângulos, enquanto quem assiste pensa na soma dos quatro cantos.
 
-**Acervo usado:** `helena`, `debinha-crianca`, cenário `mesa-de-artes`, objetos `triangulo-de-papel`, `transferidor-desenhado`, `arco-de-angulo`, `cartao-quadrado`, `analogia-meia-volta`. O que falta desenhar está no [README](README.md).
+**Acervo usado:** `helena`, `debinha-crianca`, `zappy`, cenário `mesa-de-artes`, objetos `triangulo-de-papel`, `transferidor-desenhado`, `arco-de-angulo`, `cartao-quadrado`, `analogia-meia-volta`. O que falta desenhar está no [README](README.md).
 
 ## Clipe video-25-aplicar · De um canto só
 

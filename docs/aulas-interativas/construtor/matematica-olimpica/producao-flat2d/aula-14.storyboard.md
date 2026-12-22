@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/14-proporcao.roteiro.md). As
 
 ## Clipe video-14-ideia · Cada centímetro do mapa vale muito mais
 
-Duração estimada: 69 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `parque-da-cidade` · Figurino: Helena `helena-aula`, Dedé criança `dede-passeio`
+Duração estimada: 76 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `parque-da-cidade` · Figurino: Helena `helena-aula`, Dedé criança `dede-passeio`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -14,13 +14,16 @@ Duração estimada: 69 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 2 | “Isso quer dizer que cada centímetro do mapa vale trezentos centímetros de verdade.” | proximo | Um centímetro do mapa se destaca e, ao lado, uma fita comprida de 300 cm se estende pelo chão do parque. | Helena `apresentar` (curiosa) | mapa | nomear a ideia |
 | 3 | “Por onde ele começa?” | conjunto | No mapa, a trilha até o lago aparece em destaque, ainda sem régua. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar` | tudo | prever |
 | 4 | “Primeiro ele mede no mapa, com a régua.” | detalhe | A régua desliza até o zero encostar no começo da trilha; os centímetros acendem um a um até o 5. | só a voz da Helena | mapa | medir no mapa |
-| 5 | “Depois, cada centímetro vale trezentos: trezentos, seiscentos, novecentos, mil e duzentos, mil e quinhentos.” | detalhe | Cada centímetro medido ganha uma etiqueta de 300 cm, uma de cada vez, e o total 1500 cm aparece grande. | só a voz da Helena | régua | contar junto |
-| 6 | “É como um carrinho em miniatura: cada centímetro do carrinho vale muitos centímetros do carro de verdade, e a escala da caixa diz quantos.” | proximo (corte) | Desenho de 2 a 3 s: um carrinho de brinquedo na palma da mão ao lado de um carro de verdade, com a etiqueta 1 : 40 na caixinha. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
-| 7 | “Com os dedos, mostre o tamanho de cinco centímetros, como na régua do mapa.” | conjunto (corte) | Volta ao mapa com a régua encostada e os cinco centímetros acesos. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
+| 5 | “Então eu chego ao lago com um pulinho só!” | detalhe | O Zappy aparece no canto do mapa, longe da régua e da trilha, e dá um pulinho no ar. | Zappy `falando` | régua | tentar o engano comum |
+| 6 | “Cada centímetro vale trezentos: trezentos, seiscentos, novecentos, mil e duzentos, mil e quinhentos.” | detalhe | Cada centímetro medido ganha uma etiqueta de 300 cm, uma de cada vez, e o total 1500 cm aparece grande. | Zappy `pensando` | régua | contar junto |
+| 7 | “É como um carrinho em miniatura: cada centímetro do carrinho vale muitos centímetros do carro de verdade, e a escala da caixa diz quantos.” | proximo (corte) | Desenho de 2 a 3 s: um carrinho de brinquedo na palma da mão ao lado de um carro de verdade, com a etiqueta 1 : 40 na caixinha. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
+| 8 | “Com os dedos, mostre o tamanho de cinco centímetros, como na régua do mapa.” | conjunto (corte) | Volta ao mapa com a régua encostada e os cinco centímetros acesos. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
+
+**Voz do Zappy:** “Então eu chego ao lago com um pulinho só!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** a régua com o zero no começo da trilha e os cinco centímetros acesos, enquanto quem assiste mostra com os dedos.
 
-**Acervo usado:** `helena`, `dede-crianca`, cenário `parque-da-cidade`, objetos `mapa-das-trilhas`, `regua-de-escola`, `trecho-da-trilha`, `numeral-grande`, `analogia-carrinho-em-miniatura`. O que falta desenhar está no [README](README.md).
+**Acervo usado:** `helena`, `dede-crianca`, `zappy`, cenário `parque-da-cidade`, objetos `mapa-das-trilhas`, `regua-de-escola`, `trecho-da-trilha`, `numeral-grande`, `analogia-carrinho-em-miniatura`. O que falta desenhar está no [README](README.md).
 
 ## Clipe video-14-ideia-1 · De centímetros para metros
 
@@ -43,17 +46,20 @@ Duração estimada: 73 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-14-conferir · Olho no engano: um metro não tem dez centímetros
 
-Duração estimada: 62 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `entrada-do-zoologico` · Figurino: Helena `helena-aula`, Dedé criança `dede-passeio`, Debinha criança `debinha-passeio`
+Duração estimada: 63 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `entrada-do-zoologico` · Figurino: Helena `helena-aula`, Dedé criança `dede-passeio`, Debinha criança `debinha-passeio`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “No zoológico, o mapa tem escala um para mil.” | conjunto | Portão do zoológico; Dedé e Debinha diante do painel com o mapa, 1 : 1000 no canto; o caminho da girafa ao leão em destaque com 7 cm. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso`; Debinha `repouso` | mapa | situar |
-| 2 | “Para passar para metros, o Dedé dividiu por dez e disse: são setecentos metros.” | conjunto | Um balão de pensamento sobre o Dedé com 7000 cm, uma seta e 700 m. | Dedé `pensar`; Debinha `repouso` | mapa | mostrar o engano |
-| 3 | “Setecentos metros parece certo para um caminho dentro do zoológico?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso`; Debinha `pensar` | tudo | prever |
-| 4 | “Parece demais.” | detalhe | Ao lado do balão, sete campos de futebol desenhados em fila; depois uma fita de 1 m com 100 cm marcados ganha contorno. | só a voz da Helena | balão | explicar o engano |
-| 5 | “Então são sete mil centímetros em grupos de cem: setenta metros.” | detalhe | Os 7000 cm se juntam em grupos de 100 cm e aparece 70 m grande. | só a voz da Helena | mapa | contar junto |
-| 6 | “Por isso, depois de converter, pergunte se o tamanho faz sentido: um caminho no zoológico não tem sete campos de futebol.” | medio | O balão do Dedé some; ele faz cara de descoberta e a Debinha sorri. | Helena `apresentar` (satisfeita); Dedé `surpresa`; Debinha `comemorar` | mapa | nomear a ideia |
-| 7 | “Explique em voz alta, como se fosse para o Dedé, quantos centímetros tem um metro e por que isso muda a resposta.” | medio | A cena parada no mapa com 70 m e a fita de um metro. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 2 | “Para passar para metros, o Dedé dividiu por dez.” | conjunto | Um balão de pensamento sobre o Dedé com 7000 cm, uma seta e 700 m. | Dedé `pensar`; Debinha `repouso` | mapa | mostrar o engano |
+| 3 | “Nossa, são setecentos metros de caminho!” | conjunto | Dedé fala, apontando o mapa; nada mais se mexe. | Dedé `falando`; Debinha `repouso` | mapa | mostrar o engano |
+| 4 | “Setecentos metros parece certo para um caminho dentro do zoológico?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso`; Debinha `pensar` | tudo | prever |
+| 5 | “Parece demais.” | detalhe | Ao lado do balão, sete campos de futebol desenhados em fila; depois uma fita de 1 m com 100 cm marcados ganha contorno. | só a voz da Helena | balão | explicar o engano |
+| 6 | “Então são sete mil centímetros em grupos de cem: setenta metros.” | detalhe | Os 7000 cm se juntam em grupos de 100 cm e aparece 70 m grande. | só a voz da Helena | mapa | contar junto |
+| 7 | “Por isso, depois de converter, pergunte se o tamanho faz sentido: um caminho no zoológico não tem sete campos de futebol.” | medio | O balão do Dedé some; ele faz cara de descoberta e a Debinha sorri. | Helena `apresentar` (satisfeita); Dedé `surpresa`; Debinha `comemorar` | mapa | nomear a ideia |
+| 8 | “Explique em voz alta, como se fosse para o Dedé, quantos centímetros tem um metro e por que isso muda a resposta.” | medio | A cena parada no mapa com 70 m e a fita de um metro. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+
+**Voz do Dedé:** “Nossa, são setecentos metros de caminho!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** o mapa do zoológico com o caminho de setenta metros e a fita de um metro, enquanto quem assiste explica em voz alta.
 

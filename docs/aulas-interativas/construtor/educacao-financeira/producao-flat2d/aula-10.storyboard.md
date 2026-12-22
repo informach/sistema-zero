@@ -5,19 +5,22 @@
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Texto na cena só em números, letras de loja, siglas e rótulos curtos (no mínimo 56 px, até seis palavras); a fala explica.
 
 ## Clipe olitef-construtor-fundamentos-a10-p01 · Poupar e poupança
-Duração estimada: 69 s (pela fala, com 4 s de pausas) · Elenco: Helena, Debinha criança · Cenário: casa de Debinha e o calendário de março e abril
+Duração estimada: 71 s (pela fala, com 4 s de pausas) · Elenco: Helena, Debinha criança · Cenário: casa de Debinha e o calendário de março e abril
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Poupar é guardar uma parte do dinheiro para depois” | conjunto | Um cofrinho, uma gaveta e um prédio de banco sem logotipo, lado a lado. Helena entra pela esquerda. | Helena `apresentar` | casa | situar |
 | 2 | “Já a poupança é um lugar do banco” | conjunto | Só o prédio do banco fica em destaque, com uma caderneta desenhada. | Helena `apontar-d` | cofrinho e gaveta | nomear |
 | 3 | “uma é o que você faz, e a outra é onde o dinheiro fica” | comparação | A mão de Debinha põe uma moeda no cofrinho de um lado, e a caderneta fica do outro. | Debinha, de roupa de casa, põe a moeda | caderneta | distinguir |
-| 4 | “guardou dinheiro na poupança no dia cinco de março” | superior | Um calendário de março e abril lado a lado, com o dia 5 de março marcado; a avó, figurante, entrega o depósito. | Helena sai do quadro | abril | depósito |
-| 5 | “cinco de abril” | superior | Um bolo de aniversário pequeno no dia 5 de abril. | sem personagem no quadro | março | aniversário |
-| 6 | “uma linha liga um dia cinco ao outro” | superior | A linha se desenha de um dia 5 ao outro. | sem personagem no quadro | calendário | ciclo |
-| 7 | “no dia vinte de março, a família precisou do dinheiro” | superior | O dia 20 de março pisca uma vez, e a linha se divide em dois caminhos. | Helena volta, `pensar` | bolo | nova situação |
-| 8 | “Ela pode tirar tudo nesse dia” | superior | No caminho de cima, a caderneta abre e o dinheiro sai no dia 20. | Helena `apontar-d` | caminho de baixo | acesso |
-| 9 | “leva o quê para casa?” | superior | Os dois caminhos parados, nada marcado no bolo. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+| 4 | “Até o dinheiro faz aniversário!” | conjunto | Debinha fala, rindo, ao lado da caderneta. | Debinha fala, `surpresa` | cofrinho | o que ela sente |
+| 5 | “guardou dinheiro na poupança no dia cinco de março” | superior | Um calendário de março e abril lado a lado, com o dia 5 de março marcado; a avó, figurante, entrega o depósito. | Helena sai do quadro | abril | depósito |
+| 6 | “cinco de abril” | superior | Um bolo de aniversário pequeno no dia 5 de abril. | sem personagem no quadro | março | aniversário |
+| 7 | “uma linha liga um dia cinco ao outro” | superior | A linha se desenha de um dia 5 ao outro. | sem personagem no quadro | calendário | ciclo |
+| 8 | “no dia vinte de março, a família precisou do dinheiro” | superior | O dia 20 de março pisca uma vez, e a linha se divide em dois caminhos. | Helena volta, `pensar` | bolo | nova situação |
+| 9 | “Ela pode tirar tudo nesse dia” | superior | No caminho de cima, a caderneta abre e o dinheiro sai no dia 20. | Helena `apontar-d` | caminho de baixo | acesso |
+| 10 | “leva o quê para casa?” | superior | Os dois caminhos parados, nada marcado no bolo. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+
+**Voz da Debinha:** “Até o dinheiro faz aniversário!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Pausas de participação:** 1, somando 4 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 

@@ -1,12 +1,12 @@
 [curious] Dedé precisa de uma caixa de tintas para a feira e achou a mesma caixa em duas lojas pela internet. Na loja A, ela custa quarenta reais. Na loja B, quarenta e quatro. Olhando só as etiquetas, qual parece mais barata?
 
-[engaging, energetic, conversational voice] Parece ser a A, mas tem uma letrinha embaixo do preço: a loja A cobra mais seis reais de frete, que é o preço da entrega, e a loja B já entrega sem cobrar a mais. Então, para comparar de verdade, a gente junta tudo o que vai sair do caixa. Quarenta mais seis dão quarenta e seis. Com tudo junto, a loja B sai dois reais mais barata, e é essa conta que explica a escolha.
+[engaging, energetic, conversational voice] Quarenta é menos, vou comprar na loja A! Espera, Dedé, tem uma letrinha embaixo do preço: a loja A cobra mais seis reais de frete, que é o preço da entrega, e a loja B já entrega sem cobrar a mais. Então, para comparar de verdade, a gente junta tudo o que vai sair do caixa. Quarenta mais seis dão quarenta e seis. Com tudo junto, a loja B sai dois reais mais barata, e é essa conta que explica a escolha.
 
 [thoughtful] Repare que a menor etiqueta nem sempre é o menor total. E se, amanhã, a loja A baixar o frete, o que pode mudar nessa comparação?
 
 [long pause]
 
-[upbeat, welcoming voice] Debinha quer um jogo de tabuleiro que custa quarenta reais, e ela já tem dez guardados no cofrinho. Antes de contar semanas, vale descobrir quanto falta. De dez até quarenta, faltam trinta reais.
+[upbeat, welcoming voice] Debinha quer um jogo de tabuleiro que custa quarenta reais, e ela já tem dez guardados no cofrinho. Ih, ainda faltam os quarenta inteiros! Calma, Zappy: antes de contar semanas, vale descobrir quanto falta. De dez até quarenta, faltam trinta reais.
 
 [confident, clear, unhurried voice] O plano dela é guardar dez reais por semana. Cada depósito que faz parte do plano tem um nome: aporte. Então, acompanhe o cofrinho depois de cada aporte: vinte na primeira semana, trinta na segunda e quarenta na terceira. Em três semanas, o jogo cabe. Neste plano o preço não muda e o cofrinho não rende nada: tudo o que cresce vem dos aportes.
 

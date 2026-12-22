@@ -22,21 +22,21 @@
       "O custo de uma oferta inclui o conjunto e aquilo a que se renuncia."
     ],
     [
-      "A personagem tem R$ 1.020 e já comprometeu R$ 510. Uma nova compra custa R$ 515. Sem nova entrada, qual conclusão vale?",
-      "Faltam 5 para essa nova compra.",
+      "Você tem R$ 1.800 e já comprometeu R$ 950 com o aluguel da república. Uma nova compra custa R$ 870. Sem nova entrada, qual conclusão vale?",
+      "Faltam R$ 20 para essa nova compra.",
       "O dinheiro comprometido pode ser usado de novo.",
       "A compra cabe porque o valor inicial era maior.",
-      "Depois do compromisso restam 510; a nova compra supera esse valor em 5."
+      "Depois do compromisso restam R$ 850; a nova compra supera esse valor em R$ 20."
     ],
     [
-      "O pacote de 2 itens custa 69 reais; uma unidade custa 35. A personagem precisa de um único item e não dará uso ao outro. Qual justificativa considera o objetivo?",
-      "Comprar uma unidade gasta 35 reais; o menor preço por item do pacote não reduz esse desembolso.",
+      "O pacote com 2 camisetas custa R$ 119; uma unidade custa R$ 65. Você precisa de uma só e não dará uso à outra. Qual justificativa considera o objetivo?",
+      "Comprar uma unidade gasta R$ 65; o menor preço por item do pacote não reduz esse desembolso.",
       "O pacote é obrigatório porque tem menor preço por unidade.",
       "O item extra não consome dinheiro do orçamento.",
-      "O pacote custa 69, que é maior que 35. A necessidade é de apenas uma unidade."
+      "O pacote custa R$ 119, que é maior que R$ 65. A necessidade é de apenas uma unidade."
     ],
     [
-      "O plano atingia uma meta de 100 com 20 iniciais e depósitos de 20. O preço aumentou 20, e os depósitos ficaram iguais. O que o plano exige?",
+      "O plano atingia uma meta de R$ 900 com R$ 300 iniciais e depósitos de R$ 150. O preço subiu R$ 150, e os depósitos ficaram iguais. O que o plano exige?",
       "Recalcular o prazo ou alterar os aportes; o plano anterior pode não bastar.",
       "Manter a conclusão anterior porque a vontade não mudou.",
       "Tratar o aumento de preço como juro recebido.",
@@ -50,22 +50,22 @@
       "A relação metade fica igual, mas a base da segunda coleção é o dobro."
     ],
     [
-      "Um item de R$ 100,00 aumenta 20% e depois recebe 20% de desconto sobre o novo preço. Quanto custa ao final?",
-      96,
+      "Um fone de R$ 500,00 aumenta 20% e depois recebe 20% de desconto sobre o novo preço. Quanto custa ao final?",
+      480,
       null,
       null,
-      "Multiplique por 1,20 e depois por 0,80. O desconto é de R$ 24 sobre R$ 120."
+      "Multiplique por 1,20 e depois por 0,80. O desconto é de R$ 120 sobre R$ 600."
     ],
     [
-      "Um capital chegou a R$ 130,00 após 3 períodos de 10%, em regime simples. Sem outros movimentos, qual era o capital inicial?",
-      100,
+      "Um capital chegou a R$ 1.560,00 após 3 períodos de 10%, em regime simples. Sem outros movimentos, qual era o capital inicial?",
+      1200,
       null,
       null,
       "Faça o caminho inverso: divida o montante pelo fator total correspondente ao regime e ao prazo."
     ],
     [
-      "Um capital chegou a R$ 133,10 após 3 períodos de 10%, em regime composto. Sem outros movimentos, qual era o capital inicial?",
-      100,
+      "Um capital chegou a R$ 665,50 após 3 períodos de 10%, em regime composto. Sem outros movimentos, qual era o capital inicial?",
+      500,
       null,
       null,
       "Faça o caminho inverso: divida o montante pelo fator total correspondente ao regime e ao prazo."
@@ -155,9 +155,9 @@
       "É necessário considerar o conjunto e também as demais regras de cobertura."
     ],
     [
-      "Uma participação pagou 6 de distribuição. O preço de venda e o valor pago não foram informados. O que podemos concluir?",
+      "Uma participação pagou R$ 30 de distribuição. O preço de venda e o valor pago não foram informados. O que podemos concluir?",
       "A distribuição sozinha não demonstra o retorno total.",
-      "A distribuição prova lucro total de 6.",
+      "A distribuição prova lucro total de R$ 30.",
       "A distribuição impede perda na venda.",
       "O retorno total depende também da variação de preço e dos custos aplicáveis."
     ],
@@ -169,11 +169,11 @@
       "Os nomes se relacionam ao tipo de ativos e à estrutura dos produtos."
     ],
     [
-      "Você aplicou R$ 100 e o saldo bruto chegou a R$ 112. Há uma tarifa de R$ 4. No mesmo período, a cesta de R$ 100 passou a custar R$ 106. Qual foi o ganho real líquido, em porcentagem, com duas casas decimais?",
+      "Você aplicou R$ 2.000 e o saldo bruto chegou a R$ 2.240. Há uma tarifa de R$ 80. No mesmo período, a cesta de R$ 2.000 passou a custar R$ 2.120. Qual foi o ganho real líquido, em porcentagem, com duas casas decimais?",
       1.89,
       null,
       null,
-      "O saldo líquido de R$ 108 compra 108 ÷ 106 cestas. O ganho real é de cerca de 1,89%."
+      "O saldo líquido de R$ 2.160 compra 2.160 ÷ 2.120 cestas. O ganho real é de cerca de 1,89%."
     ],
     [
       "Duas propostas têm o mesmo total, mas uma paga tudo hoje e outra em datas diferentes. Para comparar por valor do dinheiro no tempo, o que falta?",
@@ -295,18 +295,18 @@
       "R$ 1.000.000 − R$ 900.000 = R$ 100.000. No modelo, esse saldo da janela é menor que o teto ordinário. Não transfira o resultado para uma situação real sem conferir todos os requisitos."
     ],
     [
-      "Uma meta de R$ 1.800 tem R$ 200 guardados. Se o prazo for de 12 meses, qual é o menor aporte mensal em reais inteiros, sem juros?",
-      "R$ 134",
-      "R$ 133",
-      "R$ 150",
-      "Faltam R$ 1.600. Doze vezes R$ 133 dão R$ 1.596. Arredonde o aporte para cima."
+      "Uma meta de R$ 3.000 tem R$ 500 guardados. Se o prazo for de 12 meses, qual é o menor aporte mensal em reais inteiros, sem juros?",
+      "R$ 209",
+      "R$ 208",
+      "R$ 250",
+      "Faltam R$ 2.500. Doze vezes R$ 208 dão R$ 2.496. Arredonde o aporte para cima."
     ],
     [
-      "R$ 1.000 rendem 1% ao mês durante seis meses, sem aportes. Quanto os juros compostos superam os simples?",
-      "R$ 1,52",
-      "R$ 61,52",
-      "R$ 60",
-      "O montante composto é R$ 1.061,52 e o simples é R$ 1.060. Compare a diferença."
+      "R$ 5.000 rendem 1% ao mês durante seis meses, sem aportes. Quanto os juros compostos superam os simples?",
+      "R$ 7,60",
+      "R$ 307,60",
+      "R$ 300",
+      "O montante composto é R$ 5.307,60 e o simples é R$ 5.300. Compare a diferença."
     ],
     [
       "Na primeira cesta, 60% do gasto sobe 10% e os outros 40% caem 5%. Qual é a variação do custo?",
@@ -316,25 +316,25 @@
       "O primeiro grupo soma 6 pontos percentuais. O segundo retira 2."
     ],
     [
-      "O projeto precisa de R$ 950 no mês 4. O resgate de R$ 1.050 só é permitido no mês 6. O que falta?",
+      "A matrícula precisa de R$ 1.900 no mês 4. O resgate de R$ 2.100 só é permitido no mês 6. O que falta?",
       "Acesso ao valor no prazo.",
-      "Apenas R$ 100.",
+      "Apenas R$ 200.",
       "Nada. O valor supera a meta.",
       "O valor seria suficiente, mas o recurso chega dois meses tarde."
     ],
     [
-      "Para obter 1.600 g úteis, A entrega 675 g por R$ 12 e B entrega 800 g por R$ 15. O frete por pedido é R$ 4 em A e R$ 8 em B. Qual custa menos?",
-      "B, por R$ 2.",
-      "A, por R$ 3.",
+      "Para obter 1.600 g úteis, A entrega 675 g por R$ 36 e B entrega 800 g por R$ 45. O frete por pedido é R$ 12 em A e R$ 24 em B. Qual custa menos?",
+      "B, por R$ 6.",
+      "A, por R$ 9.",
       "Mesmo custo.",
-      "A exige três pacotes e custa R$ 40. B exige dois e custa R$ 38."
+      "A exige três pacotes e custa R$ 120. B exige dois e custa R$ 114."
     ],
     [
-      "Uma participação de R$ 1.000 sobe 10% e depois cai 5%. Qual é o retorno total, sem outros movimentos?",
+      "Uma participação de R$ 4.000 sobe 10% e depois cai 5%. Qual é o retorno total, sem outros movimentos?",
       "4,5%",
       "5%",
       "15%",
-      "A queda retira R$ 55 dos R$ 1.100. Sobram R$ 1.045. O ganho é de R$ 45 sobre R$ 1.000."
+      "A queda retira R$ 220 dos R$ 4.400. Sobram R$ 4.180. O ganho é de R$ 180 sobre R$ 4.000."
     ]
   ],
   "fontesVA": {

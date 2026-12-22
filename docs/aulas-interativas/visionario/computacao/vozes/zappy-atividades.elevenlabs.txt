@@ -1,0 +1,479 @@
+Eu acompanho a turma que cria o Pulso Verde, um painel da horta da escola para o conselho escolar. Antes da horta, um caso de vestibular. Na planilha de estudos da Debinha, uma função manda Matemática para a revisão quando a nota do simulado fica abaixo da meta. Ela quer o mesmo alerta em Redação, Física e Química, cada uma com sua meta. O Dedé sugeriu copiar a fórmula, só que aí cada mudança vira quatro consertos, e um fica esquecido. Reaproveitar bem é manter uma função só e passar a meta como entrada. Em Química, a meta é 60 e ela tirou 60. A matéria volta para a revisão? Polegar. Não volta: abaixo de 60 não inclui o 60. Por que esse caso, igual à meta, é o primeiro teste a fazer? Guarde essa ideia, porque daqui a pouco é você quem vai adaptar o alerta da horta.
+
+Adapte a função de alerta do viveiro para a horta, com uma regra só para os três canteiros.
+
+Teste o canteiro que está exatamente em 30%. Pela regra da horta, ele deve receber alerta?
+
+Se o limite mudar de novo no mês que vem, em quantos lugares você vai ter que mexer?
+
+Para reaproveitar uma solução, mantenha uma função só e passe o que muda como entrada, como a meta de cada matéria na planilha da Debinha. E teste primeiro o caso exatamente igual ao limite, onde abaixo de e até dão respostas diferentes.
+
+Esse limite é o do viveiro. Qual é o número da horta?
+
+Compare o canteiro B com a regra e conte quantos lugares mudariam se o limite mudasse.
+
+Só A recebe alerta: B está em 30%, e 30% ainda é terra boa. Com uma função comum, a próxima mudança de limite se faz num lugar só.
+
+A planilha da Debinha ganhou um problema novo. O simulado vale de 0 a 100, e as notas de Física eram 60, 70 e 65. Só que o Dedé digitou 650 no lugar de 65. A média de Física foi a 260, e a planilha disse que estava tudo ótimo. “Pronto, Física eu nem preciso mais revisar.” Um objetivo vira programa aos poucos, em refinamentos: do que você quer, avisar quando uma matéria precisa de revisão, até as etapas que o computador segue. E uma dessas etapas é validar o dado que entrou: conferir se ele é possível. Uma nota de 650 existe numa prova de 0 a 100? Polegar. Não existe. Em que momento a conferência precisa acontecer para o 650 nunca chegar à média? E o que fazer com ele? Agora é a sua vez: adapte o alerta para os três canteiros e, depois, monte a rotina que barra uma leitura impossível.
+
+Monte a rotina do alerta para que uma leitura impossível nunca vire alerta.
+
+Qual passo produz o número que todos os outros usam?
+
+Siga o −4 pela sua rotina. Em que passo ele é barrado: antes ou depois de virar alerta?
+
+Um objetivo vira programa em refinamentos, até as etapas que o computador segue, e conferir se o dado que entrou é possível é uma etapa própria, como no 650 que o Dedé digitou numa prova de 0 a 100.
+
+Qual passo traz o número que os outros passos usam?
+
+Siga o −4 pela rotina. Ele chega à função de alerta antes de ser conferido?
+
+22 gera um alerta. −4 exige nova leitura. A mesma rotina trata dois casos diferentes.
+
+Saiu a lista de aprovados do vestibular, com mil nomes em ordem alfabética, e o Dedé procura o nome da prima, Yara. Ele foi descendo do primeiro nome, um por um. Isso é busca sequencial: no pior caso, mil consultas. A Debinha fez diferente. Abriu a lista no meio, viu um nome com M, e como Y vem depois, descartou a primeira metade de uma vez. Depois abriu o meio do que sobrou, e assim por diante. Isso é busca binária, e ela só funciona porque a lista está em ordem. Com mil nomes, quantas consultas, no máximo, até sobrar um só? Diga um número. Dez, porque mil, dividido por dois dez vezes, chega a um. Só que a lista precisou estar em ordem. Quando ordenar antes compensa, e quando não compensa? Guarde essa ideia, porque daqui a pouco é você quem vai procurar um sensor e contar o custo.
+
+Escolha a busca mais barata para achar o sensor 16 e diga quantas consultas ela faz.
+
+Na busca binária, depois de cada consulta, que trecho ainda pode ter o 16?
+
+Na sua contagem, a consulta que encontra o 16 entrou?
+
+Na busca binária, você consulta o meio do trecho que ainda pode ter a resposta e descarta a outra metade, como a Debinha na lista de aprovados: com mil nomes em ordem, dez consultas bastam. Ela só funciona com a lista em ordem.
+
+A busca sequencial percorre os dezesseis itens.
+
+O último índice também precisa ser examinado.
+
+A busca binária visitou 8, 12, 14, 15 e 16. Uma lista desordenada exigiria preparação.
+
+O cursinho popular em que a Debinha é voluntária tem duas versões do site de inscrição. A primeira abre em 2 segundos; a segunda, em 3. A Debinha testou a primeira no notebook, no wi-fi da escola, e a segunda num celular antigo, no 4G do ponto de ônibus. Esse teste compara só as versões? Polegar. Não: mudaram também o aparelho e a rede. Para avaliar software, você fixa os critérios antes e muda uma coisa só. E o critério não é só abrir. Na versão rápida, a data de nascimento se escolhe voltando o calendário mês a mês. “Duzentos toques e eu ainda nem cheguei em 2009!” O Dedé desistiu. Por que o tempo de abertura não basta para dizer qual versão serve melhor a quem se inscreve? Agora é a sua vez: ache o sensor com a busca mais barata e, depois, escolha a versão do painel com um teste justo.
+
+Escolha uma versão acessível em até 2 s e um teste justo.
+
+Se A e B forem testadas em redes diferentes, a diferença de tempo vem da versão ou da rede?
+
+Abrir a tela prova que alguém consegue salvar sem mouse?
+
+Para avaliar software, você fixa os critérios antes, muda uma coisa só e mede a tarefa inteira, e não só a abertura, como no site do cursinho: a versão mais rápida travou a inscrição de quem precisou voltar o calendário mês a mês.
+
+Quem não usa mouse consegue salvar na versão escolhida?
+
+Releia o teste: o que muda entre A e B além da versão? E a tarefa testada é a do critério?
+
+B atende aos dois requisitos. O mesmo ambiente reduz a interferência da rede.
+
+A Debinha joga no time de vôlei da escola e montou um gerador de treino para o cronômetro. Você diz quantas séries quer, e ele escreve os comandos: CORRER 30 segundos, DESCANSAR 15, uma vez por série. O cronômetro executa esses comandos sozinho. Já a primeira versão do Dedé só escrevia na tela: 3 séries. “Mas o meu também está certo, são 3 séries.” Só que o cronômetro não tinha o que executar. Era uma etiqueta, um dado, e não um programa. Qual das duas saídas o cronômetro consegue executar? Aponte. A da Debinha, com os comandos. Quando um programa escreve outro programa, isso se chama metaprogramação. O gerador escreveu os comandos. Por que isso ainda não garante um treino certo? Guarde essa ideia, porque daqui a pouco é você quem vai gerar um programa para o robô da horta.
+
+Gere um programa que avance e leia dois canteiros.
+
+Depois do teste, o robô saiu da base? Se não saiu, o que a sua saída produziu?
+
+Conte as leituras registradas. Elas batem com os canteiros pedidos?
+
+Um gerador escreve instruções que outro programa executa, e isso é metaprogramação, como o gerador de treino da Debinha, que escreve os comandos do cronômetro. Uma etiqueta com um número é um dado: ela não executa nada.
+
+Procure uma saída que contenha instruções.
+
+Compare o número de comandos LER com os dois canteiros pedidos.
+
+O gerador produziu quatro comandos. O executor obteve duas leituras.
+
+O gerador da Debinha ganhou uma versão nova, e o Dedé testou com 3 séries. Saíram seis comandos, o número certo. Só que o treino começou com 15 segundos parada e terminou num tiro de corrida, sem o descanso final: dentro de cada série, a ordem estava trocada. Contar os comandos não pega esse erro. Para testar um gerador, você roda o programa que ele escreveu e confere o registro da execução: o que aconteceu, em que ordem e o que ficou faltando. O programa do Dedé tinha o tamanho certo. Ele estava certo? Responda com o polegar. Não. Tamanho certo com ordem errada é outro treino. Depois de corrigir a ordem, que casos de teste você rodaria, e por que testar também com uma série só? Agora é a sua vez: gere o programa que visita dois canteiros e, depois, corrija o gerador que erra uma leitura.
+
+Registre 1, 2 e 3 uma vez cada, sem ler na base.
+
+Execute e leia a lista de leituras. Falta algum canteiro?
+
+Onde o robô está quando faz a primeira leitura?
+
+Para testar um gerador, rode o programa que ele escreveu e confira o registro da execução, o que aconteceu e em que ordem, como no treino do Dedé: seis comandos, o número certo, e a ordem trocada dentro de cada série.
+
+Conte as leituras: todos os canteiros foram visitados?
+
+Confira onde ocorre a primeira leitura e se a última foi mantida.
+
+A sequência 1, 2, 3 confirma a correção nos três canteiros.
+
+A Debinha é voluntária numa geladeira solidária do bairro. Na segunda, ela começa com 40 marmitas. A cada dia, primeiro chegam 15 doações, depois saem 20 marmitas. A coordenação quer saber se a reserva aguenta até sexta sem ficar abaixo de 10. “Dá para saber antes, sem esperar a semana passar.” Ela montou um modelo: uma planilha que repete a mesma regra, dia após dia, e mostra o saldo num gráfico. Simular é isso, usar um modelo para prever o que pode acontecer. No fim do segundo dia, quantas marmitas sobram? Diga em voz alta. 30: cada dia perde 5, então 35 e depois 30. O modelo diz que a sexta termina acima de 10. Isso é uma promessa? Que hipótese do modelo, se mudar, tira a realidade da previsão? Guarde essa ideia, porque daqui a pouco é você quem vai montar o modelo do tanque da horta.
+
+Monte o modelo do tanque: 3 L de rega por dia, durante três dias, e pelo menos 6 L no fim.
+
+Quanto o tanque ganha ou perde por dia com a sua escolha?
+
+Depois do teste, leia o saldo de cada dia. As plantas receberam o combinado e o fim ficou em 6 L ou mais?
+
+Um modelo repete uma regra sobre hipóteses e mostra o que pode acontecer, como a planilha da geladeira solidária: entram 15, saem 20, e o saldo cai 5 por dia. A previsão vale enquanto as hipóteses valem.
+
+Sem reposição, três regas de três litros deixam só três.
+
+O pedido fixa a rega diária. Compare o saldo final com seis.
+
+Com entrada de um e saída de três, o saldo passa por 10, 8 e 6 litros.
+
+Na aula de programação do Dedé, um corretor automático roda cada programa por até 5 segundos. Se o programa não termina, o corretor marca loop infinito. O programa da Debinha precisava de 7 segundos e foi marcado assim. O programa dela ficava repetindo para sempre? Responda com o polegar. Não. Só precisava de mais tempo. O Zappy entra na conversa. “E se eu esperar para sempre? Uma hora eu descubro, não?” Esperar só responde quando o programa termina. E existe um limite mais fundo: está provado que nenhum algoritmo decide, para todo programa e toda entrada, se ele vai parar. É o problema da parada. Por que aumentar o limite do corretor para 10 segundos não resolve o problema de vez? Agora é a sua vez: modele o tanque da horta e, depois, classifique o que um teste interrompido prova.
+
+Classifique a interrupção e o alcance de um verificador de parada.
+
+Um passo a mais mudaria este teste?
+
+Analisar este contador é o mesmo que decidir, para qualquer programa e qualquer entrada, se ele para?
+
+Um teste com limite de tempo pode acabar antes do programa: tempo esgotado não prova repetição infinita, como no programa da Debinha, que precisava de 7 segundos num corretor de 5. E nenhum algoritmo decide, para todo programa e toda entrada, se ele vai parar.
+
+O limite do teste chegou antes do quarto passo.
+
+Distinga a análise deste contador de uma decisão para qualquer programa.
+
+Faltou tempo neste teste. A impossibilidade de um verificador universal é outra questão.
+
+O Dedé entrou na equipe de robótica da escola. No simulador, o robô anda numa grade de 4 por 4, e cada comando move uma casa: norte, sul, leste ou oeste. A largada fica no canto de baixo, à esquerda, a chegada no canto de cima, à direita, e duas casas do meio têm caixas. O Dedé escreveu o programa de cabeça. “Pode rodar, esse vai direto na chegada.” No terceiro comando, o robô bateu numa caixa. Quantos movimentos, no mínimo, separam a largada da chegada? Mostre com os dedos. Seis: três para cima e três para a direita, em alguma ordem. Só que a ordem dos comandos muda as casas visitadas, e é aí que mora a caixa. Por que simular casa por casa antes de mandar o programa para o robô de verdade? Guarde essa ideia, porque daqui a pouco é você quem vai levar o robô da horta até o sensor.
+
+Chegue ao sensor em quatro movimentos sem passar pelo centro.
+
+Conte, na grade, quantas casas separam a saída do sensor para cima e para a direita.
+
+Depois do teste, veja onde o robô parou. Ele bateu no centro ou saiu da grade?
+
+Num simulador, cada comando move o robô uma casa, e a ordem dos comandos decide as casas visitadas, como na grade de robótica do Dedé: seis movimentos chegam lá, mas uma ordem bate na caixa. Simule casa por casa antes de rodar.
+
+Observe as bordas da grade.
+
+Faça a curva depois de alcançar uma borda livre.
+
+As duas rotas pelas bordas funcionam. A ordem das instruções define as células visitadas.
+
+Na prova de robótica, a pista muda de lugar a cada rodada, e um programa fixo não basta. A equipe pôs um sensor de cor no robô e escreveu uma regra que vale antes de cada movimento: no chão branco, avança; na faixa amarela, avança devagar; na faixa vermelha, para, mesmo que o plano mande seguir. Sensor, regra, ação: a leitura entra, a regra decide e o motor obedece. As leituras foram branco, amarelo e vermelho. Em qual delas o robô para? Aponte. Na terceira, a vermelha, mesmo com o plano mandando seguir. O Zappy aparece com uma dúvida. “E se o sensor estiver sujo e ler vermelho sem motivo?” Que teste mostraria se o robô parou por causa da pista ou por causa do sensor? Agora é a sua vez: leve o robô até o sensor sem passar pelo centro e, depois, programe a parada diante da caixa.
+
+Avance nas casas livres e pare quando o sensor detectar a caixa.
+
+Leia a primeira linha do registro: com a casa livre, o robô saiu do lugar?
+
+Veja a posição final. O robô chegou a encostar na caixa?
+
+Com sensor, a leitura entra, a regra decide e o motor obedece, antes de cada movimento, como no robô da equipe do Dedé: na faixa vermelha ele para, mesmo com o plano mandando seguir.
+
+Verifique o comando executado quando a casa está livre.
+
+A caixa ocupa a próxima casa. Interrompa antes dela.
+
+O robô avançou duas vezes e parou antes da caixa. O sensor mudou a ação.
+
+Dia de resultado do vestibular. O Dedé está no ponto de ônibus, no 4G, e toca em ver resultado. Esse toque vira um pedido que viaja: do celular até a antena da operadora, o provedor dele, depois por outras redes, e daí até o servidor do vestibular. A internet é isso, uma rede de redes. No wi-fi, quem faz o papel da antena é o roteador. No caminho, o pedido segue regras de comunicação entre aparelhos, os protocolos. Um deles, o HTTPS, tranca o conteúdo para ninguém ler no meio. Com HTTPS, alguém no meio do caminho consegue ler a nota que o Dedé abriu? Polegar. Não consegue. Vê que houve conversa, mas não o conteúdo. Se a antena cair, o que para de funcionar no celular, e o que continua? Guarde essa ideia, porque daqui a pouco é você quem vai levar a consulta do painel até o servidor.
+
+Leve o pedido do tablet ao servidor pelo caminho da escola.
+
+O pedido é uma pergunta. Quem pergunta, e onde está quem responde?
+
+Antes de sair da escola, o pedido passa por um aparelho da própria rede. Qual?
+
+Um pedido viaja do aparelho até o servidor passando por várias redes ligadas, a internet, uma rede de redes, como o pedido do Dedé no 4G, do celular à antena, às redes do meio e ao servidor do vestibular. O HTTPS tranca o conteúdo no caminho.
+
+Quem quer ver o painel? O caminho começa em quem pergunta.
+
+Depois do tablet, o pedido ainda está dentro da escola. Que aparelho ele encontra antes de sair?
+
+O pedido percorreu tablet, roteador e provedor até o serviço HTTPS no servidor.
+
+Na formatura do terceiro ano, o grêmio vai transmitir a festa ao vivo pela internet da escola. O link de envio da escola aguenta 10 megabits por segundo. A transmissão precisa de 6, e, ao mesmo tempo, o Dedé quer subir as fotos para a nuvem, que pedem mais 6. Juntas, quanto as duas pedem? Diga em voz alta. 12, acima dos 10 que o link aguenta. E aí a transmissão trava bem na hora do discurso. Toda rede tem uma capacidade, e o que decide é o pico, o momento em que tudo acontece junto. Uma saída é espalhar a carga no tempo: as fotos sobem depois da festa, e o pico cai para 6. E se as fotos não pudessem esperar, o que mais mudaria o resultado, e o que isso custaria? Agora é a sua vez: leve a consulta do tablet até o servidor e, depois, entregue os lotes da horta sem estourar o link.
+
+Entregue os dois lotes sem rejeição com no máximo um crédito.
+
+Some o que sai em cada minuto e compare com a capacidade.
+
+Se você ampliar o link e também separar os lotes, quantos créditos gastou?
+
+Toda rede tem uma capacidade, e o que decide é o pico, o momento em que tudo acontece junto, como na formatura: transmissão e fotos pediam 12 num link de 10. Espalhar a carga no tempo baixa o pico.
+
+Calcule quanto chega no primeiro minuto.
+
+Some o minuto mais carregado e compare com a capacidade escolhida. Conte também os créditos.
+
+O pico cabe na capacidade. As duas estratégias trocam tempo por capacidade.
+
+O grêmio quer saber que horário de intervalo a escola prefere, e o Dedé fez um formulário. “Pedi tudo, vai que um dia precisa.” Ele pede nome completo, turma, celular, perfil na rede social e, no fim, a pergunta do horário. Só que quase nenhum desses dados serve. Cada dado pessoal guardado é mais uma coisa para proteger e mais um jeito de alguém ser exposto. A Lei Geral de Proteção de Dados, a LGPD, pede isso: coletar só o que a finalidade precisa e guardar só enquanto for preciso. Para contar os votos, que campo é necessário? Aponte. A pergunta do horário. O resto pode sair. Terminada a votação, por quanto tempo faz sentido guardar as respostas? E quem pode abrir a planilha enquanto isso? Guarde essa ideia, porque daqui a pouco é você quem vai decidir o que o painel da horta guarda.
+
+Conte visitas sem identificar pessoas e descarte o total no prazo.
+
+É preciso saber quem visitou para contar visitas?
+
+Depois de 4 semanas, para que esse dado ainda serviria?
+
+Colete só o dado que a finalidade precisa e guarde só enquanto ela existir, como pede a LGPD: para contar votos de horário, o formulário do Dedé só precisava da pergunta do horário, e não do nome nem do celular.
+
+O nome não é necessário para contar acessos.
+
+O painel usa só as últimas quatro semanas.
+
+O contador mede visitas, sem criar perfis. O histórico tem prazo definido.
+
+O Dedé está procurando o primeiro emprego e recebeu uma mensagem: vaga de jovem aprendiz, salário ótimo, começa amanhã. Para garantir a vaga, é só mandar foto do documento e o código que chegou por SMS. Uma empresa precisa desse código para contratar alguém? Polegar. Não. Esse código é a chave da sua conta, e quem pede é quem quer entrar nela. O Zappy fica na dúvida. “E se a vaga for de verdade e eu perder a chance?” Uma vaga real continua real depois que você confere. O caminho é parar, não mandar nada, procurar a empresa pelo canal oficial e contar a um adulto de confiança, que ajuda a denunciar. Por que mandar o print da conversa no grupo da turma pode piorar as coisas? Agora é a sua vez: conte as visitas do painel sem identificar ninguém e, depois, responda a um pedido estranho.
+
+Proteja os contatos e encaminhe a suspeita sem expor colegas.
+
+Compare a permissão pedida com o que uma previsão do tempo precisa.
+
+Seu relato vai circular. O que o suporte precisa saber para agir, e o que não pode ir junto?
+
+Pedido inesperado que quer código, senha ou documento merece parada: não mande nada, confira pelo canal oficial e conte a um adulto de confiança, como na vaga falsa que pediu ao Dedé o código que chegou por SMS.
+
+A lista de contatos não é necessária para prever o clima.
+
+Restrinja tanto o canal quanto o conteúdo do relato.
+
+A instalação foi interrompida e o suporte recebeu o sinal relevante.
+
+O professor pôs numa planilha as notas do simulado de três turmas, e a Debinha quer a média da dela, o segundo A. O primeiro passo é uma consulta: filtrar as linhas do segundo A. Lá estão 70, 80, uma célula vazia e 90. A célula vazia é do Dedé, que faltou. A planilha tratou o vazio como zero, e a média despencou. “Minha turma não foi tão mal assim!” Contando o zero, quanto dá a média? Diga em voz alta. 60: a soma é 240, dividida por 4. Só que o Dedé não tirou zero. Ele não fez a prova. Sem a falta, são três notas, e 240 dividido por 3 dá 80. O número que divide, o denominador, é quantas medidas existem de verdade. Por que a média sem a falta também precisa dizer que só três pessoas fizeram a prova? Guarde essa ideia, porque daqui a pouco é você quem vai consultar as leituras da horta.
+
+Calcule a média da manhã a partir das medições válidas.
+
+Confira o turno de cada linha antes de somar.
+
+Depois do teste, veja o denominador. Quantas medições aconteceram de verdade de manhã?
+
+Antes de resumir, filtre as linhas que respondem à pergunta e conte só as medidas que existem: no segundo A da Debinha, o Dedé faltou, e a média é 240 dividido por 3, e não por 4. Ausência não é zero.
+
+O pedido é sobre o turno da manhã.
+
+O sensor mediu alguma coisa na hora vazia? Então ela entra na conta?
+
+A soma é 60 e há duas leituras. A média é 30%.
+
+A Debinha anotou a taxa de acerto dela nos simulados de Matemática: em março, 40%; em abril, 55%; em maio, 50%. Só que a planilha ordenou pela nota, e os meses ficaram embaralhados no gráfico. Para ver uma trajetória, o eixo segue o calendário, e cada ponto, um mês, se liga ao seguinte. Isso é uma série no tempo. Uma tabela mostra o valor exato de cada mês; a linha mostra o caminho, e um mês sozinho é só uma fotografia. De março a maio, quanto a taxa mudou? Diga em voz alta. Subiu 10 pontos percentuais, de 40 para 50, mesmo com a queda em maio. Por que dizer que subiu 10 pontos é diferente de dizer que subiu 10%? Agora é a sua vez: calcule a média das leituras válidas e, depois, mostre a evolução da umidade por dia.
+
+Mostre a evolução por dia e a mudança do primeiro ao último.
+
+Em que ordem os dias aconteceram, e não em que ordem os dados chegaram?
+
+O gráfico precisa mostrar partes de um total ou uma mudança ao longo dos dias?
+
+Para ver uma trajetória, ponha os dados na ordem do calendário e ligue os pontos numa série no tempo, como as taxas da Debinha de março a maio. A mudança entre porcentagens se diz em pontos percentuais: de 40 para 50 são 10 pontos.
+
+Organize o eixo pela data.
+
+Qual dia vem por último no calendário? Compare o primeiro com o último.
+
+De segunda a quarta houve aumento de 25 pontos, com uma queda no último intervalo.
+
+O canal de vídeos do Dedé tem dois filtros de comentários. O primeiro é uma regra escrita por ele: comentário com link vai para revisão. O segundo é um modelo de inteligência artificial, treinado com milhares de comentários marcados como ofensivos ou não. Ele não segue regra: aprendeu padrões com os exemplos. Aí alguém comentou: esse vídeo ficou monstro. A regra deixou passar. O modelo bloqueou. A regra do link pega esse comentário? Polegar. Não pega: não tem link. O Zappy cruza os braços. “Esse modelo é inteligente ou só viu muito comentário?” Nos exemplos, monstro quase sempre vinha num xingamento. Uma pessoa entende a gíria pelo contexto. Quando os dois discordam, o que fazer antes de decidir? Guarde essa ideia, porque daqui a pouco é você quem vai comparar a regra e o modelo da horta.
+
+Reconstrua as duas saídas e decida como verificar o conflito.
+
+A regra olha a medida. O modelo olha a maioria dos exemplos da sombra. O que cada um responde?
+
+Se as duas saídas discordam, regar na hora tira a dúvida ou só escolhe uma delas?
+
+Uma regra explícita faz o que alguém escreveu; um modelo de inteligência artificial aprende padrões com exemplos e erra quando os exemplos enganam, como o filtro do Dedé, que bloqueou o elogio ficou monstro. Quando os dois discordam, procure outra evidência antes de decidir.
+
+Compare 40% com o limite da regra. Ele está abaixo?
+
+Conte os exemplos da sombra e verifique o caso real antes de agir.
+
+A regra não alertou e o modelo indicou seca. A equipe precisa investigar as duas fontes.
+
+O filtro de comentários do Dedé é um classificador: separa ofensivo de não ofensivo. Ele testou em 32 comentários: 20 sem gíria e 12 cheios de gíria. Sem gíria, acertou 19; com gíria, 9. No total, 28 de 32, quase 90%. Parece ótimo. Só que essa média junta dois grupos diferentes. Com gíria, qual foi a taxa de acerto? Diga em voz alta. 75%: 9 de 12. Sem gíria, 95%. A média geral escondia uma diferença de vinte pontos. Por isso, o desempenho de um modelo se olha grupo por grupo, e o erro cai mais sobre quem escreve do jeito que o treino viu menos. “Vou testar de novo com os comentários do treino.” Por que usar comentários que o modelo já viu no treino daria uma nota boa demais? Agora é a sua vez: compare a regra e o modelo da horta e, depois, ache o grupo em que o classificador mais erra.
+
+Encontre o grupo com menor acerto e proponha um novo teste.
+
+Calcule a proporção de acertos em cada grupo.
+
+Uma prova com as mesmas questões que você já estudou mede o quanto você aprendeu?
+
+O desempenho de um classificador se olha grupo por grupo, porque a média geral pode esconder um grupo em que ele erra muito, como o filtro do Dedé: 95% sem gíria e 75% com gíria. E o teste usa exemplos que o modelo nunca viu no treino.
+
+Compare 9 em 10 com 3 em 6.
+
+Divida os acertos pelo total na sombra. E as fotos do novo teste, o modelo já viu?
+
+O acerto caiu de 90% no sol para 50% na sombra. Testar fotos novas mede melhor a generalização.
+
+No grupo da turma circula um post sem autor: a passagem de ônibus explodiu. Tem um gráfico com duas barras, R$ 4,80 antes e R$ 5,00 agora, e a segunda barra parece três vezes maior. O truque está no eixo, que começa em R$ 4,70. A altura que aparece é só o pedaço acima de 4,70: 10 centavos numa barra, 30 na outra. Quanto a passagem subiu de verdade? Diga em voz alta. 20 centavos, um aumento de pouco mais de 4%. O Zappy aponta o celular. “Mas o post tem 50 mil curtidas. Isso não prova nada?” Curtida mede alcance, não verdade. Quem fez o post, com que dados e para quê? A tarifa oficial está no site da prefeitura, com data. Se você refizesse o gráfico, onde começaria o eixo, e o que poria embaixo dele? Guarde essa ideia, porque daqui a pouco é você quem vai refazer o gráfico da horta.
+
+Apresente os volumes totais sem exagerar a diferença e cite a fonte.
+
+Separe a altura que aparece da quantidade de litros.
+
+Uma barra que começa em 97 mostra o volume inteiro ou só um pedaço dele? E qual fonte diz quem mediu?
+
+Antes de acreditar num gráfico, olhe onde o eixo começa e quem publicou, com que dados e para quê, como no post da passagem: o eixo em R$ 4,70 fez 20 centavos parecerem o triplo. Curtida mede alcance, não verdade.
+
+O recorte ampliou visualmente um aumento pequeno.
+
+Quanto o volume mudou em litros de um dia para o outro? Confira na fonte identificada.
+
+A nova escala mostra os volumes totais. A diferença é 1 L, com origem verificável.
+
+A Debinha postou no grupo dos voluntários da geladeira solidária: a campanha arrecadou 1.200 quilos de alimentos. No dia seguinte, conferindo a planilha da coordenação, viu que eram 1.020. Ela tinha trocado dois algarismos. Quantos quilos a mais o post anunciou? Diga em voz alta. 180 quilos a mais. “Vou apagar e postar o número certo, ninguém precisa saber.” Só que o número errado já tinha sido repassado, e quem viu os dois fica sem saber qual vale. Uma correção que funciona é uma errata: diz o que mudou, de quanto para quanto, quando e com base em quê, e chega onde o erro circulou. Por que avisar no mesmo grupo em que o número errado apareceu, e não só num lugar novo? Agora é a sua vez: refaça o gráfico da horta sem exagerar a diferença e, depois, publique a correção do boletim.
+
+Atualize o boletim e avise quem recebeu a primeira versão.
+
+Qual valor a planilha revisada registra?
+
+Quem recebeu a versão com 50% consegue perceber que algo mudou, e por quê?
+
+Corrigir uma publicação é fazer uma errata, que diz o que mudou, de quanto para quanto, quando e com base em quê, e que chega onde o erro circulou, como no post da Debinha: 1.020 quilos, e não 1.200.
+
+O valor antigo já foi corrigido na fonte.
+
+A correção precisa de origem e de público definido.
+
+A turma recebe a versão corrigida, com data e acesso à origem.
+
+O Dedé é jovem aprendiz numa livraria, à tarde, e de manhã estuda. O grupo da equipe manda avisos até depois da meia-noite: troca de escala, foto de prateleira, piada. Ele fica acordado para não perder nada e, de manhã, mal presta atenção na aula. O celular foi feito para avisar na hora. Só que avisar na hora, a toda hora, cobra um preço no sono, na atenção e na saúde de quem recebe. Ontem, depois das 22 horas, chegaram quatro mensagens de rotina e nenhuma urgência. Quantas delas precisavam acordar o Dedé? Responda com os dedos. Nenhuma. Todas podiam esperar a manhã. Que acordo protege o descanso da equipe sem deixar uma emergência de verdade sem resposta? E quem atende uma urgência de madrugada? Guarde essa ideia, porque daqui a pouco é você quem vai organizar os alertas da horta.
+
+Evite alertas noturnos aos estudantes sem ignorar urgências.
+
+Conte quantos avisos o estudante recebe depois das 17 h.
+
+Quem precisa estar acordado para cuidar de uma urgência às 22 h?
+
+Avisar na hora, a toda hora, cobra um preço no sono e na atenção, como os avisos de rotina do grupo da livraria depois da meia-noite. Um bom acordo separa o que pode esperar do que é urgente e diz quem atende a urgência.
+
+Os avisos comuns depois do turno precisam chegar na hora?
+
+Quem está de plantão para responder à urgência?
+
+Dois avisos vão para o resumo. A urgência segue para a equipe responsável.
+
+Na livraria, um sistema passou a montar sozinho o pedido de reposição. Antes, uma funcionária levava 40 minutos contando prateleiras; agora, o pedido sai em 10. Na primeira semana, o sistema pediu 200 exemplares de um livro que vendeu muito por causa do vestibular, que já tinha passado. A funcionária percebeu e corrigiu antes de enviar. Ela conhece a cidade, as escolas e o calendário, e nada disso está no sistema. Com 15 minutos de conferência dela, quanto tempo o pedido leva agora? Diga em voz alta. 25 minutos, e não 10. Ainda assim, bem menos que 40. O que mudou no trabalho dela, e que decisão precisa continuar com uma pessoa, com o direito de discordar do sistema? Agora é a sua vez: organize os alertas da horta e, depois, redesenhe o turno de manutenção sem tirar a revisão.
+
+Reduza o tempo total mantendo revisão humana e direito de contestar.
+
+Compare quanto tempo leva cada forma de registrar.
+
+O total inclui o tempo de alguém conferir e corrigir o que a ferramenta preencheu?
+
+Uma ferramenta pode encurtar um trabalho, mas a conferência humana continua no tempo e na decisão, como na livraria: o pedido automático sai em 10 minutos, a funcionária confere em 15, e é ela quem corrige o que o sistema não sabe.
+
+A tarefa manual já ocupava os trinta minutos.
+
+A equipe precisa de tempo para conferir e corrigir.
+
+O processo leva 15 minutos. A equipe conserva a decisão sobre casos duvidosos.
+
+O Dedé e a Debinha escrevem num documento compartilhado o roteiro do vídeo do cursinho popular. O Dedé mandou o link no grupo dos voluntários, com a opção qualquer pessoa com o link pode editar. O Zappy aprova na hora. “Quanto mais gente editando, melhor, não?” De manhã, a introdução tinha sumido, e ninguém sabia quem apagou. Um espaço de colaboração se configura com papéis, quem edita, quem só comenta e quem só lê, e com o histórico de versões, para voltar atrás e ver quem mudou. Quem precisa poder editar o roteiro? Aponte. Só os dois roteiristas. Os voluntários leem e comentam. A Debinha só consegue revisar à noite, e o Dedé, de manhã. Como os dois revisam um ao outro sem marcar reunião? Guarde essa ideia, porque daqui a pouco é você quem vai configurar o mural da equipe da horta.
+
+Permita revisão assíncrona e recuperação sem edição pública.
+
+Quem precisa mudar o mural, e quem só precisa ver o resultado?
+
+Pense em quem só pode trabalhar à noite. Como essa pessoa revisa sem reunião e desfaz um erro?
+
+Um espaço de colaboração se configura com papéis, quem edita, quem comenta e quem só lê, e com histórico de versões, como no roteiro do cursinho: com o link aberto para todos, a introdução sumiu, e só o histórico a trouxe de volta.
+
+Restrinja a edição às pessoas responsáveis.
+
+Teste com quem trabalha em outro horário e com uma edição errada.
+
+A dupla pode propor, comentar e recuperar alterações. Visitantes não mudam o original.
+
+No grupo da sala, alguém postou a foto de um colega editada para zoar o jeito dele de andar. Teve risada, figurinha, e o colega saiu do grupo. Quando a zoeira tem alvo, se repete e expõe alguém, ela tem nome: cyberbullying. Repostar a montagem em outro grupo, para criticar quem fez, ajuda ou espalha? Polegar para cima, ajuda; para baixo, espalha. Espalha. A intenção é boa, mas a foto circula. O que protege é outro caminho: falar com o colega em particular e perguntar o que ele quer, não repassar e levar o caso a quem pode agir, a moderação da escola ou um adulto de confiança, que pede a remoção. Por que perguntar ao colega o que ele quer, antes de qualquer resposta pública? Agora é a sua vez: configure o mural da equipe e, depois, acolha quem foi atacado no fórum sem ampliar a exposição.
+
+Acolha a pessoa e sinalize o abuso sem ampliar a exposição.
+
+Como a pessoa atingida se sentiria com cada forma de apoio?
+
+Cada escolha faz a agressão circular mais ou menos? Quem na escola pode agir?
+
+Diante de cyberbullying, o que protege é apoiar a pessoa em particular, perguntar o que ela quer, não repassar e levar o caso a quem pode agir, como no meme do grupo da sala: repostar para criticar fazia a foto circular de novo.
+
+O apoio pode começar em particular.
+
+Busque quem pode agir sem fazer a agressão circular de novo.
+
+O canal reservado permite apoio e encaminhamento sem exposição adicional.
+
+O Dedé edita um vídeo para o canal e quer uma trilha. Achou três: uma música famosa, com todos os direitos reservados; uma faixa de uma artista independente, numa licença Creative Commons que permite adaptar com crédito; e um áudio num site qualquer, sem licença informada. O Zappy dá de ombros. “Achei na internet, então é de todo mundo, certo?” Não é. Estar disponível não quer dizer estar autorizado. Dar o crédito autoriza usar a música com todos os direitos reservados? Polegar. Não autoriza. Crédito não substitui permissão. E o áudio sem licença fica de fora enquanto ninguém confirmar a licença. Se o Dedé cortar a faixa Creative Commons, o que a ficha de créditos diz além do nome da artista? Guarde essa ideia, porque daqui a pouco é você quem vai escolher a trilha do boletim da horta.
+
+Escolha uma trilha permitida e o crédito correspondente.
+
+Qual opção tem autorização conhecida?
+
+Atribua a autoria conforme a trilha escolhida.
+
+Estar disponível não quer dizer estar autorizado: o que vale é a licença, como nas três faixas do Dedé. Crédito não substitui permissão, e uma licença que permite adaptar pede o crédito completo da obra e o aviso de que ela foi alterada.
+
+A faixa sem autorização informada precisa de verificação.
+
+A ficha deve corresponder à obra usada e indicar alterações externas.
+
+A trilha e os créditos coincidem. A licença da música não autoriza expor pessoas.
+
+A Debinha fez um vídeo da campanha da geladeira solidária para a plataforma da escola. Tem narração e um gráfico colorido: a arrecadação subiu de 600 para 1.020 quilos. Uma colega assiste no ônibus, sem fone. Outro usa leitor de tela, que lê o texto, mas não o gráfico. Sem som e sem legenda, quem assiste fica sabendo do número? Polegar. Não. Por isso o vídeo leva legenda, e a narração, uma transcrição. E a imagem leva uma descrição em texto. “Na descrição eu ponho gráfico colorido.” Só que isso não diz nada a quem não vê. Que descrição deixa quem não vê o gráfico saber o mesmo que quem vê? E se os voluntários só autorizaram a imagem para a escola, onde o vídeo pode ir? Agora é a sua vez: escolha a trilha do boletim e, depois, publique o boletim com alternativas ao som e à imagem.
+
+Publique no mural simulado com alternativas ao som e à imagem.
+
+Imagine o boletim com o som desligado.
+
+Quem não vê o gráfico consegue saber quanto a rega caiu só pela descrição? E para quem a turma autorizou a divulgação?
+
+Uma publicação acessível leva legenda e transcrição para quem não ouve e uma descrição com os dados para quem não vê, como no vídeo da campanha da Debinha: gráfico colorido não diz nada, e a imagem dos voluntários só vai aonde eles autorizaram.
+
+Sem texto, a narração pode desaparecer para parte da turma.
+
+Leia a descrição sem olhar o gráfico e confira o público autorizado.
+
+O mural entrega a mesma informação por caminhos diferentes e mantém o acesso combinado.
+
+As inscrições do cursinho popular abrem na segunda, e a dupla tem 8 horas no fim de semana para o site. “Sem capa animada, ninguém vai se inscrever.” A capa animada leva 5 horas; a simples, 1. Os textos e o formulário levam 3 horas, e testar com duas pessoas de fora leva 2. Com a capa animada, a conta fecha em 8 horas? Polegar. Não fecha: dá 10, e o que costuma ser cortado é o teste. Planejar um projeto é recortar a ideia numa entrega que cabe no tempo, com o teste dentro do plano e uma margem para o que der errado. Cada parte tem uma pessoa responsável, e quem confere a entrega é alguém que não a fez. Por que cortar o teste para caber a animação é a pior troca? E o que fazer com a capa animada? Guarde essa ideia, porque daqui a pouco é você quem vai planejar a entrega do painel da horta.
+
+Entregue o painel testado, com 1 h de reserva e revisão em dupla.
+
+Quanto tempo sobra para o teste em cada versão do painel?
+
+Depois do teste, leia a margem. Sobrou a hora para imprevistos?
+
+Planejar um projeto é recortar a ideia numa entrega que cabe no tempo, com o teste dentro do plano, uma margem e alguém de fora para conferir, como no site do cursinho: a capa animada não cabia nas 8 horas sem tirar o teste.
+
+O painel animado consome o tempo do teste.
+
+O teste exige duas horas e outra pessoa responsável.
+
+Três horas de construção mais duas de revisão deixam uma de margem.
+
+O grêmio quer intervalos escalonados: metade da escola sai às 10, a outra às 10 e 15. A direção se preocupa com aula atrasada; os estudantes, com a fila. Num teste de dois dias, a fila caiu de 15 para 8 minutos. Dois dias de medição provam que a fila vai cair o ano todo? Polegar. Não provam: mostram só dois dias. O Zappy sugere um atalho. “E se o grêmio prometer que vai dar certo?” Promessa não convence quem tem outra prioridade. O que convence é uma proposta que dá para verificar: um piloto de um mês, que pode ser desfeito, medindo o que cada lado valoriza, com data marcada para rever o acordo. O que a direção precisa ver medido para aceitar, e o que o grêmio precisa ver? Agora é a sua vez: planeje a entrega do painel e, depois, defenda um piloto para o conselho sem prometer demais.
+
+Defenda um piloto verificável sem prometer resultado permanente.
+
+Dois dias de medição permitem prometer o quê?
+
+O que a equipe de cultivo precisa ver medido para aceitar o piloto? E quando o acordo volta a ser discutido?
+
+Uma proposta convence quem tem outra prioridade quando dá para verificar: um piloto que pode ser desfeito, com o que cada lado valoriza medido e data para rever, como no intervalo escalonado do grêmio, que só tinha dois dias de medição.
+
+Os números descrevem dois dias, não o futuro inteiro.
+
+Releia o acordo do ponto de vista do conselho e do cultivo. Os dois sabem o que vai ser medido e quando rever?
+
+O acordo considera os dois interesses. A equipe pode reavaliar a proposta com novas medições.
+
+Na viagem de estudos do terceiro ano, a turma leva uma bateria portátil de 10 mil miliampères-hora. A regra combinada é esta: só carrega quem está abaixo de 20%, cada carga gasta 2.500, e 2.500 ficam guardados para uma emergência. Às três da tarde, os celulares estão com 15%, 18%, 25% e 40%. A Debinha juntou tudo numa simulação: a regra decide quem carrega, cada carga desconta da bateria, e um gráfico mostra o saldo. Quais celulares recebem carga? Aponte. Os de 15 e de 18%. A bateria fica com 5 mil, acima da reserva. Se um terceiro celular cair para 19%, a reserva de emergência continua de pé? Como você conferiria isso antes da viagem, e não no meio da estrada? Guarde essa ideia, porque daqui a pouco é você quem vai regar a horta num dia quente.
+
+Regue os canteiros secos com a mesma dose, de pelo menos 2 L cada, e termine o dia com 4 L ou mais.
+
+Quais canteiros estão abaixo do limite da horta?
+
+Quanto você pode gastar sem baixar de 4 L? Quanto isso dá por canteiro seco?
+
+Num projeto integrado, uma regra decide quem recebe, cada entrega desconta do saldo e a simulação mostra se a reserva fica de pé, como na bateria da viagem: só os celulares abaixo de 20% carregam, e sobram 5 mil, acima dos 2.500 guardados.
+
+Confirme quais leituras estão abaixo do limite combinado.
+
+Faça a conta: 8 L menos as doses dos canteiros secos. Sobram 4 L?
+
+A e B receberam 2 L cada, e sobraram 4 L. C, com 31%, ficou sem rega. Agora o painel precisa funcionar também num dia úmido.
+
+Antes da viagem, a dupla apresenta o plano da bateria à turma e à coordenação. “Um número grande no painel resolve: a bateria dá conta.” A Debinha propôs testar antes duas condições: um dia comum e um dia de chuva, em que todo mundo usa mais o celular. E o painel ganhou o que faltava: a regra explicada, o gráfico dos dois dias, o aviso de que os números vêm de uma simulação e o crédito da calculadora que eles reaproveitaram de outra turma. O plano passou no dia comum. Isso garante o dia de chuva? Polegar. Não garante. Cada condição precisa do próprio teste. Por que um painel feito para outras pessoas decidirem precisa dizer o que é simulação e o que foi reaproveitado? Agora é a sua vez: regue a horta no dia quente e, depois, crie o painel do Pulso Verde para o conselho.
+
+Crie um painel viável para os dois dias, com fonte e ressalva.
+
+Qual dos dois dias gasta mais água? Teste o seu plano primeiro nele.
+
+Quem abrir o painel vai saber que os números vêm de uma simulação, e o que ela não prevê?
+
+Um painel para outras pessoas decidirem mostra a regra, o teste em cada condição, o aviso de que os números vêm de uma simulação e o crédito do que foi reaproveitado, como o plano da bateria da dupla: o dia comum não garantia o dia de chuva.
+
+Mesmo a dose mínima deixaria menos de dois litros no dia quente.
+
+Faça a conta do dia quente com a sua dose e confira se a legenda diz de onde vêm os números.
+
+O painel passou nos dois cenários. Altere uma leitura, compare o resultado e compartilhe a versão com a dupla.

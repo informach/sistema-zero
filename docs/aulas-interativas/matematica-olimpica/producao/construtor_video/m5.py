@@ -1,6 +1,11 @@
 """Construtor, módulo 5: aulas 21 a 25 (divisão em etapas, unidade de massa, tempo até um marco, a melhor escolha,
-ângulos dos polígonos). Dois clipes por aula; o Faça você fecha a aula."""
-from . import B, C, D, F, H, X
+ângulos dos polígonos). Dois clipes por aula; o Faça você fecha a aula.
+
+Vozes (revisão de 22/12/2026): o Zappy entra na aula 22, clipe 1 (compara quatro mil e duzentos com cinco), na
+aula 24, clipe 1 (quer a fila comprida sem olhar as outras) e na aula 25, clipe 1 (o triângulo comprido e fininho).
+O Dedé diz o engano dele com a própria voz na aula 23, clipe 2, e a certeza apressada na aula 24, clipe 2.
+"""
+from . import B, C, D, F, H, V, X, Z, Zp
 
 FIGURINOS = {
     'dede-natacao': ('Dedé', 'Roupão azul-marinho com capuz sobre a sunga de listra vermelha, chinelo vermelho e a touca de natação na mão (os óculos de sempre no rosto)', '**falta**'),
@@ -56,12 +61,13 @@ AULAS = {
  22: dict(
   objetivo='Passar quilos para gramas antes de comparar ou de fazer a conta e descobrir quanto falta para um limite completando até ele.',
   clipes=[
-   C('Tudo na mesma unidade', [H, D], 'quarto-do-dede', {D: 'dede-passeio'},
+   C('Tudo na mesma unidade', [H, D, Zp], 'quarto-do-dede', {D: 'dede-passeio'},
      ['mochila', 'etiqueta-de-limite', 'balanca-digital', 'pacote-de-um-quilo', 'pacotinho-de-cem-gramas', 'barra-em-escala', 'analogia-anos-e-meses'],
      'a mochila na balança, com a etiqueta do limite pulsando, enquanto quem assiste diz quantos gramas tem uma mochila de dois quilos', [
     F('w', 'O Dedé vai acampar com a turma, e a mochila dele pode pesar no máximo cinco quilos.', 'conjunto', 'Quarto do Dedé; ele de boné enche uma mochila sobre a cama; uma etiqueta com 5 kg pendurada na alça. Helena à esquerda.', 'h:apresentar/curiosa d:repouso', 'mochila', 'situar', 'aparecer', 'cena'),
     F('e', 'Ele pôs a mochila na balança, e a balança mostrou quatro mil e duzentos gramas.', 'detalhe', 'Uma balança digital com a mochila em cima e o visor 4200 g.', '', 'mochila', 'apresentar os dados', 'aparecer', 'visor'),
-    F('c', 'Quatro mil e duzentos é um número muito maior que cinco. A mochila passou do limite?', 'comparacao', 'Lado a lado, a etiqueta 5 kg e o visor 4200 g, parados.', '', 'tudo', 'prever', alvo='etiqueta-e-visor', pausa=3, ancora='A mochila passou do limite?'),
+    Z('Quatro mil e duzentos é muito mais que cinco, então passou?', 'comparacao', 'O Zappy aparece no canto do quarto, longe da etiqueta e do visor, e fala.', '', 'etiqueta e visor', 'tentar o engano comum'),
+    F('c', 'Vamos conferir, Zappy. A mochila passou do limite?', 'comparacao', 'Lado a lado, a etiqueta 5 kg e o visor 4200 g, parados.', '', 'tudo', 'prever', alvo='etiqueta-e-visor', pausa=3, ancora='A mochila passou do limite?'),
     F('e', 'Não dá para comparar assim, porque um número está em quilos e o outro em gramas. Antes de comparar, ponha tudo na mesma unidade: um quilo são mil gramas.', 'detalhe', 'Um quadro: um pacote de 1 kg de um lado, dez pacotinhos de 100 g do outro e um sinal de igual entre eles.', '', 'etiqueta e visor', 'nomear a ideia', 'comparar', 'quadro-unidade'),
     F('n', 'Então cinco quilos são cinco mil gramas.', 'detalhe', 'A etiqueta 5 kg vira 5000 g.', '', 'visor', 'converter', 'troca-estado', 'etiqueta'),
     F('p', 'Agora sim: quatro mil e duzentos é menos que cinco mil, e a mochila ainda está dentro do limite. Faltam oitocentos gramas para chegar a ele.', 'detalhe', 'Uma barra em escala de 0 a 5000 g: a parte cheia vai até 4200, e um pedaço tracejado de 800 completa até a linha vermelha do limite.', '', 'escala', 'mostrar o resultado', 'barra', 'barra-do-limite'),
@@ -106,7 +112,8 @@ AULAS = {
      'a linha do tempo do jogo começando às 9h45, com a marca das 10h e os blocos apagados, e o cartão do plano ao lado', [
     F('w', 'O ensaio do coral da Debinha começa às seis e trinta e cinco da tarde e dura oitenta minutos. Às sete em ponto, o portão abre para as famílias.', 'conjunto', 'Auditório da escola; Debinha no palco com a camiseta do coral e Dedé na primeira fileira; o relógio ao lado do palco mostra 6h35. Helena à esquerda.', 'h:apresentar/curiosa b:repouso d:sentado', 'palco', 'situar', 'aparecer', 'cena'),
     F('c', 'Quantos minutos do ensaio passam das sete?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa b:pensar d:pensar', 'tudo', 'prever', alvo='relogio', pausa=3),
-    F('t', 'O Dedé fez oitenta menos trinta e cinco, porque viu o trinta e cinco no relógio.', 'conjunto', 'Um balão de pensamento sobre o Dedé com a conta 80 menos 35.', 'd:pensar', 'palco', 'mostrar o engano', 'aparecer', 'balao'),
+    F('t', 'O Dedé viu o trinta e cinco no relógio.', 'conjunto', 'Dedé olha o relógio ao lado do palco.', 'd:pensar', 'palco', 'situar o engano', 'nenhum', 'relogio'),
+    V('d', 'Fácil: é só fazer oitenta menos trinta e cinco!', 'conjunto', 'Dedé fala, da primeira fileira; um balão de pensamento sobre ele com a conta 80 menos 35; nada mais se mexe.', 'b:repouso', 'palco', 'mostrar o engano', 'aparecer'),
     F('r', 'Mas o trinta e cinco diz onde o ponteiro está, e não quanto falta até as sete. Das seis e trinta e cinco até as sete, são vinte e cinco minutos.', 'detalhe', 'Na linha do tempo, o trecho de 6h35 até a marca das 7h acende com 25 min; o balão do Dedé fica cinza.', '', 'balão', 'explicar o engano', 'trajeto', 'trecho-ate-o-marco'),
     F('e', 'A Debinha andou pela linha e foi contando depois das sete até o fim do ensaio: cinquenta e cinco minutos. O Dedé refez a conta, oitenta menos vinte e cinco, e também chegou a cinquenta e cinco.', 'comparacao', 'Lado a lado: a linha da Debinha com o trecho depois das 7h aceso, 55 min, e a conta nova do Dedé, 80 menos 25 igual a 55.', '', 'trecho até o marco', 'comparar estratégias', 'comparar', 'duas-estrategias'),
     F('p', 'Os dois jeitos funcionam: o que passa do marco é o total menos o pedaço até o marco.', 'medio', 'Helena volta ao quadro; Debinha comemora no palco e Dedé faz cara de descoberta.', 'h:apresentar/satisfeita b:comemorar d:surpresa', 'linha', 'nomear a ideia', 'nenhum', 'cena'),
@@ -121,12 +128,13 @@ AULAS = {
  24: dict(
   objetivo='Listar todos os retângulos que dá para montar com uma quantidade de quadradinhos, medir o contorno de cada um e justificar qual é o menor.',
   clipes=[
-   C('Olhar todas as escolhas', [H, D], 'sala-de-aula', {D: 'dede-escola'},
+   C('Olhar todas as escolhas', [H, D, Zp], 'sala-de-aula', {D: 'dede-escola'},
      ['foto-quadrada', 'mural-de-cortica', 'rolo-de-fita', 'tabela-de-escolhas', 'analogia-chave-perdida'],
      'o mural com as fotos ainda soltas na mesa, enquanto quem assiste mostra a forma com as mãos', [
     F('w', 'O Dedé vai pôr no mural da sala dezoito fotos quadradas, todas do mesmo tamanho, formando um retângulo. Depois, ele vai contornar o retângulo com uma fita.', 'conjunto', 'Sala de aula; Dedé de uniforme diante do mural de cortiça, com dezoito fotos quadradas soltas na mesa e um rolo de fita colorida. Helena à esquerda.', 'h:apresentar/curiosa d:repouso', 'mural', 'situar', 'aparecer', 'cena'),
     F('c', 'Que formato gasta menos fita?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa d:pensar', 'tudo', 'prever', alvo='fotos', pausa=3),
-    F('e', 'Para ter certeza, vamos listar todos os retângulos possíveis, mudando o número de linhas, uma de cada vez.', 'detalhe', 'Uma tabela vazia aparece ao lado, com as colunas linhas, colunas e contorno.', '', 'fotos', 'mostrar a estratégia', 'aparecer', 'tabela'),
+    Z('Eu ponho todas numa fila comprida e pronto!', 'conjunto', 'O Zappy aparece ao lado do mural, longe das fotos, e fala.', 'h:escuta/curiosa d:repouso', 'fotos', 'tentar o engano comum'),
+    F('e', 'Dá para fazer assim, Zappy. Mas, para ter certeza de qual gasta menos, vamos listar todos os retângulos possíveis, mudando o número de linhas, uma de cada vez.', 'detalhe', 'Uma tabela vazia aparece ao lado, com as colunas linhas, colunas e contorno.', '', 'fotos', 'mostrar a estratégia', 'aparecer', 'tabela', ancora='Mas, para ter certeza de qual gasta menos, vamos listar todos os retângulos possíveis, mudando o número de linhas, uma de cada vez.'),
     F('n', 'Uma linha de dezoito. Duas linhas de nove. Três linhas de seis. Com quatro e com cinco linhas, as fotos não fecham um retângulo.', 'superior', 'As fotos se arrumam em cada formato, um de cada vez, e cada formato que fecha entra na tabela; com 4 e com 5 linhas sobram fotos penduradas e o formato fica tracejado.', '', 'tabela', 'listar', 'copiar', 'tabela'),
     F('n', 'Agora o contorno de cada um, somando os quatro lados: o comprido dá trinta e oito lados de foto, o de duas linhas dá vinte e dois, e o de três linhas dá dezoito.', 'detalhe', 'A fita percorre a borda de cada retângulo, um de cada vez, e a coluna do contorno se enche: 38, 22 e 18.', '', 'tabela', 'medir', 'trajeto', 'contornos'),
     F('p', 'O de três linhas gasta menos fita. E só dá para dizer que é o menor depois de olhar todas as escolhas.', 'detalhe', 'O 18 da coluna do contorno ganha contorno; as outras linhas da tabela ficam mais claras.', '', 'tabela', 'nomear a ideia', 'contorno', 'menor-contorno'),
@@ -138,7 +146,8 @@ AULAS = {
      ['vasinho', 'prateleira', 'regador', 'tabela-de-escolhas', 'cartao-do-plano', 'quadradinho-do-jogo'],
      'os doze quadradinhos do jogo soltos e a tabela só com a linha de uma linha de doze, com o cartão do plano ao lado', [
     F('w', 'A Debinha quer arrumar quinze vasinhos iguais numa prateleira, em fileiras certinhas, formando um retângulo.', 'conjunto', 'Varanda; Debinha de jardineira com o regador e quinze vasinhos no chão; Dedé ao lado da prateleira. Helena à esquerda.', 'h:apresentar/curiosa b:repouso d:repouso', 'vasinhos', 'situar', 'aparecer', 'cena'),
-    F('e', 'O Dedé foi arrumando do jeito que vinha na cabeça: achou cinco fileiras de três, depois uma fileira só de quinze, e parou.', 'conjunto', 'Dedé arruma os vasinhos em dois formatos, um depois do outro, sem ordem.', 'd:apontar-d b:repouso', 'vasinhos', 'mostrar a estratégia 1', 'mover', 'vasinhos'),
+    F('e', 'O Dedé foi arrumando do jeito que vinha na cabeça: achou cinco fileiras de três e depois uma fileira só de quinze.', 'conjunto', 'Dedé arruma os vasinhos em dois formatos, um depois do outro, sem ordem.', 'd:apontar-d b:repouso', 'vasinhos', 'mostrar a estratégia 1', 'mover', 'vasinhos'),
+    V('d', 'Achei dois jeitos, então não tem mais nenhum!', 'conjunto', 'Dedé fala, de braços cruzados diante dos vasinhos; nada mais se mexe.', 'b:repouso', 'vasinhos', 'mostrar o limite da estratégia 1'),
     F('c', 'Será que faltou algum formato?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa d:pensar b:pensar', 'tudo', 'prever', alvo='vasinhos', pausa=3),
     F('e', 'A Debinha fez uma lista em ordem, testando uma fileira, duas, três, quatro e cinco. Deu uma de quinze, três de cinco e cinco de três, e com duas e com quatro fileiras sobra vasinho.', 'detalhe', 'Uma tabela cresce linha a linha: 1, 2, 3, 4 e 5 fileiras; as de 2 e de 4 ficam riscadas, com vasinhos sobrando.', '', 'vasinhos', 'mostrar a estratégia 2', 'copiar', 'tabela-da-debinha'),
     F('p', 'E ela sabe quando parar: cinco fileiras de três é o mesmo retângulo que três fileiras de cinco, só que virado. Quando as fileiras passam do tamanho de cada fileira, os retângulos começam a se repetir virados.', 'superior', 'O retângulo de 5 por 3 gira e cai em cima do de 3 por 5: os dois são o mesmo.', '', 'tabela', 'nomear a ideia', 'troca-estado', 'retangulo-virado'),
@@ -154,14 +163,16 @@ AULAS = {
  25: dict(
   objetivo='Achar a soma dos ângulos de um polígono traçando as diagonais de um só canto e contando triângulos de cento e oitenta graus.',
   clipes=[
-   C('Três cantos, meia volta', [H, B], 'mesa-de-artes', {B: 'debinha-escola'},
+   C('Três cantos, meia volta', [H, B, Zp], 'mesa-de-artes', {B: 'debinha-escola'},
      ['triangulo-de-papel', 'transferidor-desenhado', 'arco-de-angulo', 'cartao-quadrado', 'analogia-meia-volta'],
      'o cartão quadrado cortado de canto a canto em dois triângulos, enquanto quem assiste pensa na soma dos quatro cantos', [
     F('w', 'A Debinha está fazendo um mosaico na aula de artes e recortou um triângulo de papel colorido.', 'conjunto', 'Mesa de artes; Debinha de uniforme segura um triângulo de papel laranja; na parede, o mosaico começado. Helena à esquerda.', 'h:apresentar/curiosa b:repouso', 'mesa', 'situar', 'aparecer', 'cena'),
     F('e', 'Cada canto do triângulo tem uma abertura, que a gente chama de ângulo. E o ângulo se mede em graus: uma volta inteira tem trezentos e sessenta graus, e meia volta tem cento e oitenta.', 'detalhe', 'Um ponteiro desenhado dá uma volta inteira, com 360° escrito, e depois meia volta, com 180°; em seguida, os três cantos do triângulo ganham arquinhos de três cores.', '', 'triângulo', 'apresentar a medida', 'contorno', 'angulos'),
     F('c', 'Os três cantos juntos dão mais ou menos que meia volta?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa b:pensar', 'tudo', 'prever', alvo='triangulo', pausa=3),
     F('e', 'A Debinha rasgou as três pontas do triângulo e juntou as três, uma do lado da outra, com as pontinhas no mesmo lugar.', 'detalhe', 'As três pontas, cada uma com o seu arquinho, se soltam do triângulo e deslizam até se encostar num ponto.', '', 'pontas', 'mostrar a experiência', 'separar-juntar', 'pontas'),
-    F('p', 'Olha só: os três cantos formam uma linha reta, que é meia volta. Os três cantos de um triângulo juntos fazem meia volta, cento e oitenta graus, em qualquer triângulo.', 'detalhe', 'As três pontas formam uma linha reta e um arco de meia volta com 180° aparece por cima; depois, um triângulo comprido e outro pontudo repetem a mesma junção, rapidinho.', '', 'linha reta', 'nomear a ideia', 'troca-estado', 'meia-volta'),
+    F('p', 'Olha só: os três cantos formam uma linha reta, que é meia volta.', 'detalhe', 'As três pontas formam uma linha reta e um arco de meia volta com 180° aparece por cima.', '', 'linha reta', 'mostrar o resultado', 'troca-estado', 'meia-volta'),
+    Z('E num triângulo bem comprido e fininho, também dá meia volta?', 'detalhe', 'O Zappy aparece no canto da mesa, longe da linha reta, segurando um triângulo de papel comprido, e fala.', '', 'linha reta', 'propor o caso de fronteira'),
+    F('p', 'Boa pergunta, Zappy! Comprido ou pontudo, os três cantos de um triângulo juntos fazem meia volta, cento e oitenta graus, em qualquer triângulo.', 'detalhe', 'Um triângulo comprido e outro pontudo repetem a mesma junção, rapidinho; as pontas de cada um formam a mesma linha reta, com 180° por cima.', 'z:pensando', 'linha reta', 'nomear a ideia', 'troca-estado', 'meia-volta'),
     F('e', 'É como dar meia volta no lugar: você estava de frente e fica de costas, girando cento e oitenta graus.', 'proximo', 'Desenho de 2 a 3 s: uma seta no chão gira meia volta, de frente para trás.', 'h:repouso/satisfeita', 'nada da cena principal', 'analogia', 'analogia', 'quadro-analogia', transicao='corte'),
     F('c', 'E um cartão quadrado? A Debinha cortou o cartão com uma linha de um canto até o canto do outro lado. Quantos graus somam os quatro cantos do cartão?', 'conjunto', 'Volta à mesa: um cartão quadrado com uma linha de canto a canto, dividido em dois triângulos.', 'h:escuta/curiosa b:pensar', 'tudo', 'passar a vez', 'contorno', 'cartao', pausa=3, transicao='corte', ancora='Quantos graus somam os quatro cantos do cartão?'),
     X('u', 'Agora clique em Próxima parte.'),

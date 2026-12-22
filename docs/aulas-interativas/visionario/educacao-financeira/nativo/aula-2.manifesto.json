@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: O que importa nesta escolha?\n\nComparar necessidades, desejos, contexto e influência da publicidade sem moralizar o consumo.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a02-p01"
+      "plannedVideo": "Título: O que importa nesta escolha?\n\nSeparar a necessidade de uso da pressão do anúncio, comparar comprar e alugar pelo mesmo número de usos e reconhecer o custo de oportunidade de uma escolha.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a02-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Entradas, saídas e saldo\n\nOrganizar receitas e despesas do mesmo período e calcular ou representar o saldo.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a02-p02"
+      "plannedVideo": "Título: Entradas, saídas e saldo\n\nDistinguir orçamento de fluxo de caixa, acompanhar o saldo data a data e localizar o menor saldo do mês, que o fechamento esconde.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a02-p02"
     },
     {
       "key": "faca-voce",
@@ -32,9 +32,9 @@
                 "kind": "faisca_game",
                 "prompt": "Compare os custos para o mesmo uso.",
                 "hints": [
-                  "Multiplique o aluguel por sessão pelo número de usos. Divida o preço de compra pelo valor por sessão para obter o empate.",
-                  "Localize o empate e avance uma sessão para obter vantagem estrita.",
-                  "A urgência do anúncio não aumenta o número de usos confirmados."
+                  "Compare as duas opções para o mesmo número de sessões. A partir de quantas sessões a compra deixa de ser mais cara?",
+                  "Some a manutenção à compra e compare sessão a sessão. A pergunta pede empate ou vantagem?",
+                  "O que o relógio do anúncio muda nos usos confirmados?"
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
@@ -77,9 +77,9 @@
                   "fim": 1,
                   "previsao": 1,
                   "revisao": 1000,
-                  "variacao": "Confira a conta. Localize o empate e avance uma sessão para obter vantagem estrita.",
-                  "ajuste": "Confira o quadro. Multiplique o aluguel por sessão pelo número de usos. Divida o preço de compra pelo valor por sessão para obter o empate.",
-                  "tente": "A urgência do anúncio não aumenta o número de usos confirmados.",
+                  "variacao": "Confira a conta. Some a manutenção à compra e compare sessão a sessão. A pergunta pede empate ou vantagem?",
+                  "ajuste": "Confira o quadro. Compare as duas opções para o mesmo número de sessões. A partir de quantas sessões a compra deixa de ser mais cara?",
+                  "tente": "O que o relógio do anúncio muda nos usos confirmados?",
                   "explanation": "Seis aluguéis custam R$ 270. Sem manutenção, oito empatam com a compra. Com manutenção, comprar custa R$ 405. Nove aluguéis empatam com esse valor. A compra só fica mais barata no décimo uso, sob as hipóteses dadas."
                 }
               }
@@ -94,8 +94,8 @@
                 "prompt": "Reconstrua o caixa na ordem das datas.",
                 "hints": [
                   "O fechamento de uma linha abre a seguinte. Some entradas e retire saídas.",
-                  "Até o dia 10 só o saldo inicial estará disponível.",
-                  "Procure o primeiro compromisso que vence antes de haver recursos suficientes."
+                  "Com a entrada atrasada, o que já entrou até o dia 10?",
+                  "Compare o saldo do fim do mês com o saldo de cada data. O que um esconde do outro?"
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
@@ -134,9 +134,9 @@
                   "fim": 1,
                   "previsao": 1,
                   "revisao": 15000,
-                  "variacao": "Confira a conta. Até o dia 10 só o saldo inicial estará disponível.",
+                  "variacao": "Confira a conta. Com a entrada atrasada, o que já entrou até o dia 10?",
                   "ajuste": "Confira o quadro. O fechamento de uma linha abre a seguinte. Some entradas e retire saídas.",
-                  "tente": "Procure o primeiro compromisso que vence antes de haver recursos suficientes.",
+                  "tente": "Compare o saldo do fim do mês com o saldo de cada data. O que um esconde do outro?",
                   "explanation": "O menor saldo original é R$ 30 no dia 10. Com o atraso, só há R$ 120 para pagar R$ 270. O mês ainda termina com R$ 130 se todos os pagamentos forem feitos sem custo extra. Seria preciso antecipar R$ 150 ou renegociar o prazo para evitar a falta no dia 10."
                 }
               }
@@ -150,7 +150,7 @@
     {
       "key": "parte-1",
       "title": "O que importa nesta escolha?",
-      "objective": "Comparar necessidades, desejos, contexto e influência da publicidade sem moralizar o consumo.",
+      "objective": "Separar a necessidade de uso da pressão do anúncio, comparar comprar e alugar pelo mesmo número de usos e reconhecer o custo de oportunidade de uma escolha.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -164,7 +164,7 @@
     {
       "key": "parte-2",
       "title": "Entradas, saídas e saldo",
-      "objective": "Organizar receitas e despesas do mesmo período e calcular ou representar o saldo.",
+      "objective": "Distinguir orçamento de fluxo de caixa, acompanhar o saldo data a data e localizar o menor saldo do mês, que o fechamento esconde.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

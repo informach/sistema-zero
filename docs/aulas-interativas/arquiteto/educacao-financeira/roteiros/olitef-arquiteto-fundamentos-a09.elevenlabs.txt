@@ -6,7 +6,7 @@
 
 [long pause]
 
-[curious] Dedé viu um anúncio piscando: cento e vinte por cento do CDI! Parece que o dinheiro vai crescer cento e vinte por cento, né? Não é isso. O CDI é uma taxa de referência que muda com o tempo, e a porcentagem do anúncio vale sobre essa taxa. Se o CDI do período for cinco por cento ao ano, cento e vinte por cento dele são cinco mais um quinto de cinco: seis por cento ao ano. Ou seja, é uma porcentagem de uma taxa, e não do dinheiro.
+[curious] Dedé viu um anúncio piscando: cento e vinte por cento do CDI! Com cento e vinte por cento, vou ficar milionário! Não é isso. O CDI é uma taxa de referência que muda com o tempo, e a porcentagem do anúncio vale sobre essa taxa. Se o CDI do período for cinco por cento ao ano, cento e vinte por cento dele são cinco mais um quinto de cinco: seis por cento ao ano. Ou seja, é uma porcentagem de uma taxa, e não do dinheiro.
 
 [confident, clear, unhurried voice] Para comparar com outro título, os dois precisam estar na mesma unidade: taxa ao ano, no mesmo período. Um título que paga cinco e meio por cento prefixados fica nos cinco e meio, aconteça o que acontecer. O do anúncio, com o CDI em cinco, chega a seis. Essa conta proporcional é uma estimativa para comparar, sem custos nem impostos; o contrato real faz a conta com mais detalhe. E repare numa coisa: só um dos dois números depende do CDI.
 

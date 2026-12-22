@@ -1,4 +1,4 @@
-[curious] Debinha deixou duzentos reais aplicados por um ano, o dinheiro que ganhou cuidando dos primos. O extrato mostrou duzentos e trinta: esse é o saldo bruto, antes dos custos. Descontados seis reais de taxas, ficaram duzentos e vinte e quatro, o saldo líquido, que é dela de verdade. Mas ela não guardou dinheiro por guardar: queria um fone que, um ano antes, custava exatamente duzentos. E o fone, agora, custa duzentos e dezesseis. Ela ganhou ou não ganhou?
+[curious] Debinha deixou duzentos reais aplicados por um ano, o dinheiro que ganhou cuidando dos primos. O extrato mostrou duzentos e trinta: esse é o saldo bruto, antes dos custos. Descontados seis reais de taxas, ficaram duzentos e vinte e quatro, o saldo líquido, que é dela de verdade. Mas ela não guardou dinheiro por guardar: queria um fone que, um ano antes, custava exatamente duzentos. E o fone, agora, custa duzentos e dezesseis. Com duzentos e vinte e quatro, o fone novo é meu! Ela ganhou ou não ganhou?
 
 [confident, clear, unhurried voice] Depende do que a gente mede. Em reais, o saldo líquido cresceu doze por cento, e o preço do fone subiu oito. Para saber se ela ganhou poder de compra, a pergunta é quantos fones o dinheiro compra agora. Antes, comprava exatamente um. Agora, duzentos e vinte e quatro divididos por duzentos e dezesseis dá um pouco mais que um: um fone inteiro e uns três vírgula sete por cento de outro. Esse é o ganho real. Repare que ele não é doze menos oito, quatro: subtrair as taxas dá só uma aproximação, porque o preço novo também mudou a base da comparação.
 
@@ -6,7 +6,7 @@
 
 [long pause]
 
-[curious] A dona da padaria fez uma proposta a Dedé: pelas edições de vídeo do mês, ele pode receber cem reais agora ou cento e oito daqui a um ano. Cento e oito é mais que cem, então a resposta parece fácil. Mas dinheiro em datas diferentes não se compara direto, porque o dinheiro de hoje pode render até lá.
+[curious] A dona da padaria fez uma proposta a Dedé: pelas edições de vídeo do mês, ele pode receber cem reais agora ou cento e oito daqui a um ano. Cento e oito é mais que cem, então a resposta parece fácil. E se os cem de hoje ficarem aplicados até lá? Boa, Zappy: dinheiro em datas diferentes não se compara direto, porque o dinheiro de hoje pode render até lá.
 
 [confident, clear, unhurried voice] Por isso, primeiro escolha uma data comum. Imagine que Dedé consiga aplicar o dinheiro a quatro por cento ao ano, sem custos nem risco, só para a conta. Levando os cem de hoje para o fim do ano, quatro por cento de cem são quatro, e eles viram cento e quatro. Na mesma data, cento e oito ganha de cento e quatro, então, nesse modelo, esperar vale mais. Dá para fazer a conta ao contrário também: trazer os cento e oito para hoje, dividindo por um vírgula zero quatro, o que dá cerca de cento e três e oitenta e cinco, ainda mais que cem. Avançar no tempo é multiplicar pelo fator; voltar é dividir por ele.
 

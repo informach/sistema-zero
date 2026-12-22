@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-24-ideia",
-      "plannedVideo": "Título: Equações funcionais: escolhas que revelam a regra\n\nFala integral e direção visual no roteiro 24-funcoes-funcionais.roteiro.md, Parte 1."
+      "plannedVideo": "Título: A regra dos pontos do jogo\n\nFala integral e direção visual no roteiro 24-funcoes-funcionais.roteiro.md, Parte 1."
     },
     {
       "key": "video-24-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 24-funcoes-funcionais.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Um passo de cada vez ou dobrando\n\nFala integral e direção visual no roteiro 24-funcoes-funcionais.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,31 +26,31 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: f(1) = 6. Somar 1 a si mesmo 5 vezes dá f(5) = 5 · f(1) = 30.",
+              "rever": "No vídeo: Cada passo soma f de um ao valor anterior.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "f(x + y) = f(x) + f(y) e f(1) = 6. Escolha x e y para revelar f(5).",
-                "hints": ["Use entradas que a tabela já tem. Com x = 1 e y = 1, sai f(2)."],
+                "prompt": "f(x + y) = f(x) + f(y) e f(1) = 13. Escolha x e y para revelar f(5).",
+                "hints": ["Use só entradas que a tabela já tem: f(x) e f(y) precisam estar lá."],
                 "config": {
                   "mechanic": "aula_vis_funcional",
                   "momento": 1,
-                  "f1": 6,
+                  "f1": 13,
                   "alvo": 5,
                   "plano": ["Escolher x e y", "Registrar o novo", "Chegar a f(5)"],
                   "tema": "#0b6e8a",
                   "previsao": {
-                    "pergunta": "f(1) = 6. Quanto você acha que vale f(5)?",
-                    "opcoes": ["6 + 5 = 11", "5 × 6 = 30", "Não dá para saber"]
+                    "pergunta": "f(1) = 13. Quanto você acha que vale f(5)?",
+                    "opcoes": ["f(1) + 4", "5 vezes f(1)", "Não dá para saber"]
                   },
                   "fronteira": {
-                    "afirmacao": "Se f(1) = 6, então f(5) = 30.",
-                    "casos": ["f(x) = 2x", "f(x) = x + 5", "f(x) = 6x"],
+                    "afirmacao": "Se f(1) = 13, então f(5) = 65.",
+                    "casos": ["f(x) = 13x", "f(x) = x² + 12", "f(x) = 2x + 1"],
                     "pergunta": "Para a afirmação valer, o que f precisa cumprir?",
                     "condicoes": [
-                      "O gráfico de f precisa ser uma reta.",
                       "f(5) precisa ser maior que f(1).",
-                      "f(x + y) = f(x) + f(y) para todos os inteiros."
+                      "f(x + y) = f(x) + f(y) para todos os inteiros.",
+                      "f precisa dar só valores inteiros."
                     ]
                   }
                 },
@@ -61,35 +61,35 @@
                       "certo": 0
                     },
                     {
-                      "certo": 6
+                      "certo": 13
                     },
                     {
-                      "certo": 12
+                      "certo": 26
                     },
                     {
-                      "certo": 18
+                      "certo": 39
                     },
                     {
-                      "certo": 24
+                      "certo": 52
                     },
                     {
-                      "certo": 30
+                      "certo": 65
                     }
                   ],
-                  "explanation": "Isso! f(5) = 30: cada escolha somou saídas que a tabela já tinha.",
+                  "explanation": "Isso! f(5) = 65: cada escolha somou saídas que a tabela já tinha.",
                   "previsao": 1,
                   "fronteira": {
                     "caso": 1,
                     "falasCasos": [
-                      "Em 2x, f(1) = 2, não 6: nem testa a afirmação.",
-                      "x + 5 tem f(1) = 6, mas f(5) = 10. E f(1 + 1) = 7, não 12. A afirmação cai!",
-                      "6x tem f(1) = 6 e f(5) = 30. Este caso só confirma."
+                      "13x tem f(1) = 13 e f(5) = 65. Este caso só confirma.",
+                      "x² + 12 tem f(1) = 13, mas f(5) = 37. E f(1 + 1) = 16, não 26. A afirmação cai!",
+                      "Em 2x + 1, f(1) = 3, não 13: nem testa a afirmação."
                     ],
-                    "certa": 2,
+                    "certa": 1,
                     "falas": [
-                      "x + 5 é uma reta com f(1) = 6, e f(5) = 10.",
-                      "Em x + 5, f(5) = 10 é maior que 6 e não é 30.",
-                      "Isso! f(5) = 30: cada escolha somou saídas que a tabela já tinha."
+                      "Em x² + 12, f(5) = 37 é maior que 13, e não é 65.",
+                      "Isso! f(5) = 65: cada escolha somou saídas que a tabela já tinha.",
+                      "x² + 12 só dá inteiros nos inteiros, e f(5) = 37."
                     ]
                   }
                 }
@@ -98,31 +98,31 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: f(5) = 5 · f(1). Aqui f(1) = 7 e o alvo é f(4).",
+              "rever": "No vídeo: Dobrar é somar um valor conhecido com ele mesmo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora f(1) = 7. Escolha x e y até revelar f(4).",
-                "hints": ["Some saídas que você já conhece até chegar a f(4)."],
+                "prompt": "Agora f(1) = 17. Escolha x e y até revelar f(4).",
+                "hints": ["Some saídas que a tabela já tem até chegar ao alvo."],
                 "config": {
                   "mechanic": "aula_vis_funcional",
                   "momento": 2,
-                  "f1": 7,
+                  "f1": 17,
                   "alvo": 4,
                   "plano": ["Escolher x e y", "Chegar a f(4)"],
                   "tema": "#0b6e8a",
                   "previsao": {
-                    "pergunta": "Agora f(1) vira 7 e o alvo é f(4). Como fica f(4)?",
-                    "opcoes": ["4 × 7 = 28", "7 + 4 = 11", "4 × 6 = 24"]
+                    "pergunta": "Agora f(1) = 17. Quantas escolhas, no mínimo, revelam f(4)?",
+                    "opcoes": ["Uma", "Duas", "Três"]
                   },
                   "fronteira": {
-                    "afirmacao": "Toda escolha de x e y revela um valor novo de f.",
-                    "casos": ["x = 0, y = 4", "x = 2, y = 2", "x = 3, y = 1"],
-                    "pergunta": "Quando uma escolha revela mesmo um valor novo?",
+                    "afirmacao": "Se f(2) = 34, então f(1) = 17.",
+                    "casos": ["f(x) = 2x + 3", "f(x) = 17x", "f(x) = x² + 30"],
+                    "pergunta": "Para f(2) = 34 garantir f(1) = 17, o que f precisa cumprir?",
                     "condicoes": [
-                      "Quando f(x) e f(y) são conhecidos e f(x + y) ainda não.",
-                      "Quando x e y são diferentes.",
-                      "Quando x + y cabe na tabela."
+                      "f(x + y) = f(x) + f(y) para todos os inteiros.",
+                      "f precisa ser crescente.",
+                      "f(0) precisa ser 0."
                     ]
                   }
                 },
@@ -133,35 +133,35 @@
                       "certo": 0
                     },
                     {
-                      "certo": 7
+                      "certo": 17
                     },
                     {
-                      "certo": 14
+                      "certo": 34
                     },
                     {
-                      "certo": 21
+                      "certo": 51
                     },
                     {
-                      "certo": 28
+                      "certo": 68
                     },
                     {
-                      "certo": 35
+                      "certo": 85
                     }
                   ],
-                  "explanation": "f(4) = 28: as escolhas certas revelaram a regra, 4 × 7.",
-                  "previsao": 0,
+                  "explanation": "Isso! f(4) = 68: duas escolhas bastam, f(2) = 17 + 17 e f(4) = 34 + 34.",
+                  "previsao": 1,
                   "fronteira": {
-                    "caso": 0,
+                    "caso": 2,
                     "falasCasos": [
-                      "f(0 + 4) = f(0) + f(4) só repete f(4): nada novo. A afirmação cai!",
-                      "f(2 + 2) = 14 + 14 revela f(4) = 28. Este caso só confirma.",
-                      "f(3 + 1) = 21 + 7 = 28 também revela f(4). Só confirma."
+                      "Em 2x + 3, f(2) = 7, não 34: nem testa a afirmação.",
+                      "17x tem f(2) = 34 e f(1) = 17. Este caso só confirma.",
+                      "x² + 30 tem f(2) = 34, mas f(1) = 31. A afirmação cai!"
                     ],
                     "certa": 0,
                     "falas": [
-                      "f(4) = 28: as escolhas certas revelaram a regra, 4 × 7.",
-                      "0 e 4 são diferentes, e f(0 + 4) só repete f(4).",
-                      "0 + 4 = 4 cabe na tabela e não revela nada."
+                      "Isso! f(4) = 68: duas escolhas bastam, f(2) = 17 + 17 e f(4) = 34 + 34.",
+                      "x² + 30 cresce de f(1) para f(2), e f(1) = 31.",
+                      "x² + 15x tem f(0) = 0 e f(2) = 34, mas f(1) = 16."
                     ]
                   }
                 }
@@ -175,8 +175,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Equações funcionais: escolhas que revelam a regra",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "A regra dos pontos do jogo",
+      "objective": "Escolher entradas x e y que revelam valores novos de uma função com f(x + y) = f(x) + f(y), registrar cada valor como soma de saídas que a tabela já tem até chegar ao alvo, justificar que f(n) = n · f(1) para n inteiro positivo e testar uma função que não cumpre a regra.",
       "intent": "explanation",
       "blockKeys": ["video-24-ideia"],
       "workspaceKey": null,
@@ -189,8 +189,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Um passo de cada vez ou dobrando",
+      "objective": "Escolher entradas x e y que revelam valores novos de uma função com f(x + y) = f(x) + f(y), registrar cada valor como soma de saídas que a tabela já tem até chegar ao alvo, justificar que f(n) = n · f(1) para n inteiro positivo e testar uma função que não cumpre a regra.",
       "intent": "explanation",
       "blockKeys": ["video-24-aplicar"],
       "workspaceKey": null,
@@ -204,7 +204,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Escolher entradas x e y que revelam valores novos de uma função com f(x + y) = f(x) + f(y), registrar cada valor como soma de saídas que a tabela já tem até chegar ao alvo, justificar que f(n) = n · f(1) para n inteiro positivo e testar uma função que não cumpre a regra.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

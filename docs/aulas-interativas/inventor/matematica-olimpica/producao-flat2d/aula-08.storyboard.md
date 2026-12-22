@@ -11,13 +11,16 @@ Duração estimada: 74 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inv
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “No campeonato de skate do bairro, o Dedé e a Debinha fizeram, juntos, trinta pontos, e o Dedé fez oito pontos a mais que ela.” | conjunto | Pista de skate; Dedé e Debinha de capacete, com o skate na mão, diante do placar de pontos. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso`; Debinha `repouso` | placar | situar |
-| 2 | “A primeira aposta da Debinha foi quinze para cada um.” | detalhe | No quadro de investigação, área Hipótese: 15 e 15, com a diferença 0 riscada. | só a voz da Helena | placar | registrar a hipótese |
-| 3 | “Como partir trinta em duas partes com oito de diferença?” | detalhe | Nada se mexe; a área Teste fica vazia. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | prever |
-| 4 | “Desenhe duas barras: a do Dedé é igual à da Debinha, mais um pedaço de oito.” | detalhe | Na área Teste, duas barras: a de cima, do Dedé, um pouco mais comprida, com o pedaço de 8 em outra cor; uma chave junta as duas com 30. | só a voz da Helena | hipótese | representar |
-| 5 | “Tire o pedaço da diferença: sobram vinte e dois, e agora as duas barras são iguais.” | detalhe | O pedaço de 8 sai para o lado; as duas barras ficam do mesmo tamanho, com 11 em cada. | só a voz da Helena | pedaço | tirar e repartir |
-| 6 | “Devolva o pedaço ao maior: o Dedé fez onze mais oito, dezenove, e a Debinha fez onze.” | detalhe | O pedaço de 8 volta para a barra do Dedé: 19; a da Debinha fica com 11; o placar mostra os dois números. | só a voz da Helena | barra da Debinha | conferir |
-| 7 | “Ou seja: tire a diferença, reparta o resto e devolva a diferença ao maior.” | medio | Helena de volta, ao lado do quadro parado; os dois skatistas comemoram. | Helena `apresentar` (satisfeita); Dedé `comemorar`; Debinha `comemorar` | quadro | nomear a ideia |
-| 8 | “Com as mãos, mostre duas barras, uma igual à outra mais um pedaço, e aponte o pedaço que sai primeiro.” | medio | As duas barras paradas no quadro. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 2 | “Aposto em quinze para cada um, metade e metade.” | conjunto | Debinha fala, com o skate debaixo do braço; na área Hipótese do quadro de investigação aparece 15 e 15; nada mais se mexe. | Debinha `falando`; Dedé `repouso` | placar | registrar a hipótese |
+| 3 | “Mas, assim, a diferença seria zero, e não oito.” | detalhe | Na área Hipótese, embaixo de 15 e 15, a diferença 0 aparece riscada. | só a voz da Helena | placar | pôr a hipótese à prova |
+| 4 | “Como partir trinta em duas partes com oito de diferença?” | detalhe | Nada se mexe; a área Teste fica vazia. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | prever |
+| 5 | “Desenhe duas barras: a do Dedé é igual à da Debinha, mais um pedaço de oito.” | detalhe | Na área Teste, duas barras: a de cima, do Dedé, um pouco mais comprida, com o pedaço de 8 em outra cor; uma chave junta as duas com 30. | só a voz da Helena | hipótese | representar |
+| 6 | “Tire o pedaço da diferença: sobram vinte e dois, e agora as duas barras são iguais.” | detalhe | O pedaço de 8 sai para o lado; as duas barras ficam do mesmo tamanho, com 11 em cada. | só a voz da Helena | pedaço | tirar e repartir |
+| 7 | “Devolva o pedaço ao maior: o Dedé fez onze mais oito, dezenove, e a Debinha fez onze.” | detalhe | O pedaço de 8 volta para a barra do Dedé: 19; a da Debinha fica com 11; o placar mostra os dois números. | só a voz da Helena | barra da Debinha | conferir |
+| 8 | “Ou seja: tire a diferença, reparta o resto e devolva a diferença ao maior.” | medio | Helena de volta, ao lado do quadro parado; os dois skatistas comemoram. | Helena `apresentar` (satisfeita); Dedé `comemorar`; Debinha `comemorar` | quadro | nomear a ideia |
+| 9 | “Com as mãos, mostre duas barras, uma igual à outra mais um pedaço, e aponte o pedaço que sai primeiro.” | medio | As duas barras paradas no quadro. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+
+**Voz da Debinha:** “Aposto em quinze para cada um, metade e metade.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Último quadro:** as duas barras iguais de onze e o pedaço de oito de volta na barra do Dedé, paradas, enquanto quem assiste mostra as barras com as mãos.
 

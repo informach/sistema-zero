@@ -25,19 +25,22 @@ Duração estimada: 65 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-23-aplicar · O total menos o pedaço até o marco
 
-Duração estimada: 83 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `auditorio-da-escola` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`, Debinha criança `debinha-coral`
+Duração estimada: 84 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `auditorio-da-escola` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`, Debinha criança `debinha-coral`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “O ensaio do coral da Debinha começa às seis e trinta e cinco da tarde e dura oitenta minutos.” | conjunto | Auditório da escola; Debinha no palco com a camiseta do coral e Dedé na primeira fileira; o relógio ao lado do palco mostra 6h35. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `repouso`; Dedé `sentado` | palco | situar |
 | 2 | “Quantos minutos do ensaio passam das sete?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar`; Dedé `pensar` | tudo | prever |
-| 3 | “O Dedé fez oitenta menos trinta e cinco, porque viu o trinta e cinco no relógio.” | conjunto | Um balão de pensamento sobre o Dedé com a conta 80 menos 35. | Dedé `pensar` | palco | mostrar o engano |
-| 4 | “Mas o trinta e cinco diz onde o ponteiro está, e não quanto falta até as sete.” | detalhe | Na linha do tempo, o trecho de 6h35 até a marca das 7h acende com 25 min; o balão do Dedé fica cinza. | só a voz da Helena | balão | explicar o engano |
-| 5 | “A Debinha andou pela linha e foi contando depois das sete até o fim do ensaio: cinquenta e cinco minutos.” | comparacao | Lado a lado: a linha da Debinha com o trecho depois das 7h aceso, 55 min, e a conta nova do Dedé, 80 menos 25 igual a 55. | só a voz da Helena | trecho até o marco | comparar estratégias |
-| 6 | “Os dois jeitos funcionam: o que passa do marco é o total menos o pedaço até o marco.” | medio | Helena volta ao quadro; Debinha comemora no palco e Dedé faz cara de descoberta. | Helena `apresentar` (satisfeita); Debinha `comemorar`; Dedé `surpresa` | linha | nomear a ideia |
-| 7 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 23; o cartão do plano aparece à direita com duas linhas, acesas uma de cada vez: “Até as 10h”, “O que passa das 10h”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 8 | “O evento começa às nove e quarenta e cinco e dura noventa minutos.” | conjunto | Visual do jogo: a linha do tempo começando às 9h45, com a marca das 10h e os blocos de tempo ainda apagados. | Helena `apontar-d` (atencao) | linha | apresentar o caso |
-| 9 | “Em quantos minutos ele passa das dez?” | conjunto | Nenhum bloco acende. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 3 | “O Dedé viu o trinta e cinco no relógio.” | conjunto | Dedé olha o relógio ao lado do palco. | Dedé `pensar` | palco | situar o engano |
+| 4 | “Fácil: é só fazer oitenta menos trinta e cinco!” | conjunto | Dedé fala, da primeira fileira; um balão de pensamento sobre ele com a conta 80 menos 35; nada mais se mexe. | Dedé `falando`; Debinha `repouso` | palco | mostrar o engano |
+| 5 | “Mas o trinta e cinco diz onde o ponteiro está, e não quanto falta até as sete.” | detalhe | Na linha do tempo, o trecho de 6h35 até a marca das 7h acende com 25 min; o balão do Dedé fica cinza. | só a voz da Helena | balão | explicar o engano |
+| 6 | “A Debinha andou pela linha e foi contando depois das sete até o fim do ensaio: cinquenta e cinco minutos.” | comparacao | Lado a lado: a linha da Debinha com o trecho depois das 7h aceso, 55 min, e a conta nova do Dedé, 80 menos 25 igual a 55. | só a voz da Helena | trecho até o marco | comparar estratégias |
+| 7 | “Os dois jeitos funcionam: o que passa do marco é o total menos o pedaço até o marco.” | medio | Helena volta ao quadro; Debinha comemora no palco e Dedé faz cara de descoberta. | Helena `apresentar` (satisfeita); Debinha `comemorar`; Dedé `surpresa` | linha | nomear a ideia |
+| 8 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 23; o cartão do plano aparece à direita com duas linhas, acesas uma de cada vez: “Até as 10h”, “O que passa das 10h”. | Helena `apresentar` (curiosa) | palco | ponte |
+| 9 | “O evento começa às nove e quarenta e cinco e dura noventa minutos.” | conjunto | Visual do jogo: a linha do tempo começando às 9h45, com a marca das 10h e os blocos de tempo ainda apagados. | Helena `apontar-d` (atencao) | linha | apresentar o caso |
+| 10 | “Em quantos minutos ele passa das dez?” | conjunto | Nenhum bloco acende. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+
+**Voz do Dedé:** “Fácil: é só fazer oitenta menos trinta e cinco!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** a linha do tempo do jogo começando às 9h45, com a marca das 10h e os blocos apagados, e o cartão do plano ao lado.
 

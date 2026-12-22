@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Guardar, investir e ter um objetivo\n\nDistinguir aportes, rendimento e risco e relacionar objetivo, prazo e recurso disponível.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a08-p01"
+      "plannedVideo": "Título: Rendimento ou dinheiro novo?\n\nDistinguir poupar de investir, separar num extrato o dinheiro movido pela pessoa (aporte e saque) do resultado da aplicação (rendimento e custos) e calcular a taxa líquida sobre o saldo que rendeu.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a08-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Risco, retorno, prazo e liquidez\n\nDistinguir riscos de crédito, mercado e liquidez e comparar opções segundo uma finalidade.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a08-p02"
+      "plannedVideo": "Título: Risco, retorno, prazo e liquidez\n\nDistinguir risco de crédito, de mercado e de liquidez em situações concretas e verificar quando o dinheiro fica disponível antes de comparar valores.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a08-p02"
     },
     {
       "key": "faca-voce",
@@ -32,9 +32,9 @@
                 "kind": "faisca_game",
                 "prompt": "Registre os fluxos efetivos do período.",
                 "hints": [
-                  "O aporte e o saque mudam o saldo, mas ocorreram depois do rendimento.",
-                  "Retire R$ 14 dos R$ 42 e use a base antes dos fluxos finais.",
-                  "Separe a movimentação externa do resultado da aplicação."
+                  "Confira de cada linha: o dinheiro já entrou ou saiu? Quem o movimentou, a aplicação ou a pessoa?",
+                  "Só o custo mudou. Quanto a aplicação ganhou agora, e sobre qual saldo?",
+                  "O aporte veio da aplicação ou da própria pessoa?"
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
@@ -74,9 +74,9 @@
                   "fim": 2,
                   "previsao": 1,
                   "revisao": 400,
-                  "variacao": "Confira a conta. Retire R$ 14 dos R$ 42 e use a base antes dos fluxos finais.",
-                  "ajuste": "Confira o quadro. O aporte e o saque mudam o saldo, mas ocorreram depois do rendimento.",
-                  "tente": "Separe a movimentação externa do resultado da aplicação.",
+                  "variacao": "Confira a conta. Só o custo mudou. Quanto a aplicação ganhou agora, e sobre qual saldo?",
+                  "ajuste": "Confira o quadro. Confira de cada linha: o dinheiro já entrou ou saiu? Quem o movimentou, a aplicação ou a pessoa?",
+                  "tente": "O aporte veio da aplicação ou da própria pessoa?",
                   "explanation": "O saldo passa de R$ 700 a R$ 800. A alta de R$ 100 inclui R$ 65 de aporte líquido e R$ 35 de rendimento líquido. Com custos de R$ 14, o retorno líquido é R$ 28 sobre R$ 700, ou 4%. A data dos fluxos importa para escolher a base."
                 }
               }
@@ -91,8 +91,8 @@
                 "prompt": "Ligue o evento ao risco correspondente.",
                 "hints": [
                   "Separe o preço negociado, a capacidade de pagamento e a data de acesso.",
-                  "O valor pode cair R$ 30. A base é o preço de R$ 750.",
-                  "Uma margem admissível não é uma previsão do mercado."
+                  "Quanto o valor de C pode cair e ainda cobrir a conta? Compare com o preço de hoje.",
+                  "Releia a hipótese da mudança: o que ela supôs sobre a venda?"
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
@@ -131,9 +131,9 @@
                   "fim": 0,
                   "previsao": 2,
                   "revisao": 400,
-                  "variacao": "Confira a conta. O valor pode cair R$ 30. A base é o preço de R$ 750.",
+                  "variacao": "Confira a conta. Quanto o valor de C pode cair e ainda cobrir a conta? Compare com o preço de hoje.",
                   "ajuste": "Confira o quadro. Separe o preço negociado, a capacidade de pagamento e a data de acesso.",
-                  "tente": "Uma margem admissível não é uma previsão do mercado.",
+                  "tente": "Releia a hipótese da mudança: o que ela supôs sobre a venda?",
                   "explanation": "A libera a tempo e B só depois do vencimento. Em C, uma queda de 4% deixa exatamente R$ 720. Uma queda maior já cria falta. As datas são parte do problema e a venda a tempo foi uma hipótese."
                 }
               }
@@ -146,8 +146,8 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Guardar, investir e ter um objetivo",
-      "objective": "Distinguir aportes, rendimento e risco e relacionar objetivo, prazo e recurso disponível.",
+      "title": "Rendimento ou dinheiro novo?",
+      "objective": "Distinguir poupar de investir, separar num extrato o dinheiro movido pela pessoa (aporte e saque) do resultado da aplicação (rendimento e custos) e calcular a taxa líquida sobre o saldo que rendeu.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -161,7 +161,7 @@
     {
       "key": "parte-2",
       "title": "Risco, retorno, prazo e liquidez",
-      "objective": "Distinguir riscos de crédito, mercado e liquidez e comparar opções segundo uma finalidade.",
+      "objective": "Distinguir risco de crédito, de mercado e de liquidez em situações concretas e verificar quando o dinheiro fica disponível antes de comparar valores.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

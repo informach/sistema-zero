@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Ofertas, pressão e proteção dos dados\n\nReconhecer custos ocultos, pressão comercial e pedidos de dados e comparar ofertas em simulação.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a14-p01"
+      "plannedVideo": "Título: Ofertas, pressão e proteção dos dados\n\nComparar ofertas pelo custo mínimo confirmado, com assinatura e frete obrigatórios, deixar fora a promessa que pede código, não compartilhar código e saber o que fazer se ele já foi enviado.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a14-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Como pensar e conferir suas respostas\n\nIdentificar o que se pede, selecionar dados, verificar alternativas e planejar a revisão da prova.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a14-p02"
+      "plannedVideo": "Título: Como pensar e conferir suas respostas\n\nIdentificar o que a questão pede e a unidade da resposta, usar o fator do período para achar uma taxa composta e conferir o resultado por outro caminho.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a14-p02"
     },
     {
       "key": "faca-voce",
@@ -32,8 +32,8 @@
                 "kind": "faisca_game",
                 "prompt": "Monte o custo mínimo confirmado de B.",
                 "hints": [
-                  "Inclua as três cobranças obrigatórias e exclua o pedido de código.",
-                  "O custo de A permanece em R$ 278. Use cinco cobranças em B.",
+                  "O que é obrigatório para comprar B? E a mensagem, é uma condição confirmada?",
+                  "Só a duração da assinatura mudou. Refaça B e compare com A.",
                   "Considere o custo recorrente e a origem verificável da oferta."
                 ],
                 "config": {
@@ -80,8 +80,8 @@
                   "fim": 1,
                   "previsao": 1,
                   "revisao": 3200,
-                  "variacao": "Confira a conta. O custo de A permanece em R$ 278. Use cinco cobranças em B.",
-                  "ajuste": "Confira o quadro. Inclua as três cobranças obrigatórias e exclua o pedido de código.",
+                  "variacao": "Confira a conta. Só a duração da assinatura mudou. Refaça B e compare com A.",
+                  "ajuste": "Confira o quadro. O que é obrigatório para comprar B? E a mensagem, é uma condição confirmada?",
                   "tente": "Considere o custo recorrente e a origem verificável da oferta.",
                   "explanation": "No mínimo, B custa R$ 282 e A, R$ 278. Em cinco meses, B chega a R$ 310. Um código de acesso pode autorizar ações na conta. Não o compartilhe."
                 }
@@ -96,9 +96,9 @@
                 "kind": "faisca_game",
                 "prompt": "Teste qual fator repetido duas vezes produz o acumulado.",
                 "hints": [
-                  "Divida 605 por 500. Teste um fator cujo quadrado dê essa razão.",
-                  "Os dois acréscimos usam a mesma base inicial de R$ 500.",
-                  "Confira se o modelo permite dividir a taxa acumulada pelo número de anos."
+                  "Compare o saldo final com o inicial. Que fator anual, usado duas vezes, chega lá?",
+                  "No regime simples, sobre qual valor os juros de cada ano são calculados?",
+                  "Reconstrua o saldo ano a ano com cada alternativa."
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
@@ -137,9 +137,9 @@
                   "fim": 1,
                   "previsao": 2,
                   "revisao": 60000,
-                  "variacao": "Confira a conta. Os dois acréscimos usam a mesma base inicial de R$ 500.",
-                  "ajuste": "Confira o quadro. Divida 605 por 500. Teste um fator cujo quadrado dê essa razão.",
-                  "tente": "Confira se o modelo permite dividir a taxa acumulada pelo número de anos.",
+                  "variacao": "Confira a conta. No regime simples, sobre qual valor os juros de cada ano são calculados?",
+                  "ajuste": "Confira o quadro. Compare o saldo final com o inicial. Que fator anual, usado duas vezes, chega lá?",
+                  "tente": "Reconstrua o saldo ano a ano com cada alternativa.",
                   "explanation": "No composto, R$ 500 vezes 1,10 duas vezes dão R$ 605. No simples, os dois juros de R$ 50 levam a R$ 600. Reconstruir o saldo testa a unidade e o regime escolhidos."
                 }
               }
@@ -153,7 +153,7 @@
     {
       "key": "parte-1",
       "title": "Ofertas, pressão e proteção dos dados",
-      "objective": "Reconhecer custos ocultos, pressão comercial e pedidos de dados e comparar ofertas em simulação.",
+      "objective": "Comparar ofertas pelo custo mínimo confirmado, com assinatura e frete obrigatórios, deixar fora a promessa que pede código, não compartilhar código e saber o que fazer se ele já foi enviado.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -167,7 +167,7 @@
     {
       "key": "parte-2",
       "title": "Como pensar e conferir suas respostas",
-      "objective": "Identificar o que se pede, selecionar dados, verificar alternativas e planejar a revisão da prova.",
+      "objective": "Identificar o que a questão pede e a unidade da resposta, usar o fator do período para achar uma taxa composta e conferir o resultado por outro caminho.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

@@ -5,8 +5,8 @@
     {
       "clipe": "olitef-construtor-fundamentos-a01-p01",
       "aula": 1,
-      "duracaoEstimadaS": 80,
-      "elenco": ["helena", "debinha-crianca", "dede-crianca"],
+      "duracaoEstimadaS": 109,
+      "elenco": ["helena", "debinha-crianca", "dede-crianca", "zappy"],
       "cenario": "sala-turma",
       "objetos": [
         "cartolina",
@@ -17,9 +17,25 @@
         "cadeado-reserva",
         "moeda-centavos",
         "nota-cinquenta",
-        "figurante-papeleiro"
+        "figurante-papeleiro",
+        "abertura-curso",
+        "desenho-somar",
+        "desenho-comparar",
+        "desenho-planejar"
       ],
       "planos": [
+        {
+          "ancora": "Oi! Eu sou a Helena",
+          "plano": "médio"
+        },
+        {
+          "ancora": "Aqui, você vai somar preços com centavos",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "Primeiro a gente assiste, e depois é você quem faz",
+          "plano": "médio"
+        },
         {
           "ancora": "A turma de Debinha e Dedé vai fazer cartazes",
           "plano": "conjunto"
@@ -43,6 +59,66 @@
         }
       ],
       "eventos": [
+        {
+          "ancora": "Oi! Eu sou a Helena",
+          "alvo": "abertura-curso",
+          "mecanismo": "aparecer",
+          "detalhe": "Abertura do curso: Helena em plano médio, sobre um fundo claro; ao lado dela, uma moeda grande de um real."
+        },
+        {
+          "ancora": "Oi! Eu sou a Helena",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Promoção é sempre uma boa?",
+          "alvo": "zappy",
+          "mecanismo": "mover",
+          "detalhe": "O Zappy entra voando, pousa longe da moeda e fala."
+        },
+        {
+          "ancora": "Promoção é sempre uma boa?",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Promoção é sempre uma boa?",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Aqui, você vai somar preços com centavos",
+          "alvo": "desenho-somar",
+          "mecanismo": "aparecer",
+          "detalhe": "Três desenhos entram um por vez, cada um quando é falado: duas moedas que se juntam (somar), duas etiquetas lado a lado (comparar) e um cofrinho com uma faixa de semanas (planejar), sem nenhum caso da atividade."
+        },
+        {
+          "ancora": "Aqui, você vai somar preços com centavos",
+          "alvo": "helena",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "Primeiro a gente assiste, e depois é você quem faz",
+          "alvo": "desenho-comparar",
+          "mecanismo": "separar e juntar",
+          "detalhe": "Os três desenhos se juntam num quadro vazio do Faça você."
+        },
+        {
+          "ancora": "Primeiro a gente assiste, e depois é você quem faz",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "Vamos começar?",
+          "alvo": "abertura-curso",
+          "mecanismo": "mover",
+          "detalhe": "A abertura sai da tela por fusão; o Zappy voa para fora."
+        },
+        {
+          "ancora": "Vamos começar?",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
         {
           "ancora": "A turma de Debinha e Dedé vai fazer cartazes",
           "alvo": "cena",
@@ -295,7 +371,7 @@
     {
       "clipe": "olitef-construtor-fundamentos-a02-p01",
       "aula": 2,
-      "duracaoEstimadaS": 78,
+      "duracaoEstimadaS": 81,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "cenario": "vitrine-papelaria",
       "objetos": [
@@ -317,7 +393,7 @@
           "alvo": "vitrine"
         },
         {
-          "ancora": "a turma já tem lápis para todo mundo",
+          "ancora": "Corre, que a promoção vai acabar!",
           "plano": "conjunto"
         },
         {
@@ -350,6 +426,18 @@
           "alvo": "cartaz-relogio",
           "mecanismo": "troca de estado",
           "detalhe": "O cartaz de lápis, com um relógio de contagem, pisca uma única vez."
+        },
+        {
+          "ancora": "Corre, que a promoção vai acabar!",
+          "alvo": "dede-crianca",
+          "mecanismo": "troca de estado",
+          "detalhe": "Dedé fala, já virando para a porta da papelaria; o cartaz continua parado."
+        },
+        {
+          "ancora": "Corre, que a promoção vai acabar!",
+          "alvo": "dede-crianca",
+          "pose": "falando",
+          "tom": "[excited]"
         },
         {
           "ancora": "a turma já tem lápis para todo mundo",
@@ -426,8 +514,8 @@
     {
       "clipe": "olitef-construtor-fundamentos-a02-p02",
       "aula": 2,
-      "duracaoEstimadaS": 77,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 80,
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "mesa-colunas",
       "objetos": [
         "carteira",
@@ -504,13 +592,25 @@
           "pose": "apontar-d"
         },
         {
-          "ancora": "Ele já entra na coluna do que saiu?",
+          "ancora": "Já vou tirar os quatro do saldo!",
+          "alvo": "zappy",
+          "mecanismo": "mover",
+          "detalhe": "O Zappy pousa na beirada da folha, longe do saldo, e fala; o bilhete do passeio continua fora das colunas."
+        },
+        {
+          "ancora": "Já vou tirar os quatro do saldo!",
+          "alvo": "zappy",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "ele já entra na coluna do que saiu?",
           "alvo": "bilhete-passeio",
           "mecanismo": "lugar vazio pulsando",
           "detalhe": "O bilhete do passeio aparece fora das colunas. Pausa de 3 s."
         },
         {
-          "ancora": "Ele já entra na coluna do que saiu?",
+          "ancora": "ele já entra na coluna do que saiu?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
@@ -550,7 +650,7 @@
     {
       "clipe": "olitef-construtor-fundamentos-a03-p01",
       "aula": 3,
-      "duracaoEstimadaS": 70,
+      "duracaoEstimadaS": 72,
       "elenco": ["helena", "dede-crianca"],
       "cenario": "computador-lojas",
       "objetos": [
@@ -571,6 +671,10 @@
           "ancora": "Na loja A, ela custa quarenta reais",
           "plano": "comparação",
           "alvo": "tela"
+        },
+        {
+          "ancora": "Quarenta é menos, vou comprar na loja A!",
+          "plano": "conjunto"
         },
         {
           "ancora": "tem uma letrinha embaixo do preço",
@@ -619,6 +723,18 @@
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
+        },
+        {
+          "ancora": "Quarenta é menos, vou comprar na loja A!",
+          "alvo": "dede-crianca",
+          "mecanismo": "troca de estado",
+          "detalhe": "Dedé fala, com a mão no mouse, diante das duas páginas."
+        },
+        {
+          "ancora": "Quarenta é menos, vou comprar na loja A!",
+          "alvo": "dede-crianca",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
         },
         {
           "ancora": "tem uma letrinha embaixo do preço",
@@ -676,8 +792,8 @@
     {
       "clipe": "olitef-construtor-fundamentos-a03-p02",
       "aula": 3,
-      "duracaoEstimadaS": 59,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 63,
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "estante-cofrinho",
       "objetos": [
         "jogo-tabuleiro",
@@ -723,6 +839,17 @@
           "alvo": "barra-meta",
           "mecanismo": "barra em escala fixa",
           "detalhe": "O cofrinho transparente e, ao lado, uma barra de quarenta com o trecho de dez preenchido."
+        },
+        {
+          "ancora": "Ih, ainda faltam os quarenta inteiros!",
+          "alvo": "zappy",
+          "mecanismo": "mover",
+          "detalhe": "O Zappy pousa em cima da estante, longe da barra, e fala; o trecho de dez continua preenchido."
+        },
+        {
+          "ancora": "Ih, ainda faltam os quarenta inteiros!",
+          "alvo": "zappy",
+          "pose": "falando"
         },
         {
           "ancora": "faltam trinta reais",
@@ -792,8 +919,8 @@
     {
       "clipe": "olitef-construtor-fundamentos-a04-p01",
       "aula": 4,
-      "duracaoEstimadaS": 65,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 78,
+      "elenco": ["helena", "dede-crianca", "zappy"],
       "cenario": "mesa-faixa",
       "objetos": ["faixa-papel", "etiqueta-porcento"],
       "planos": [
@@ -868,6 +995,17 @@
           "ancora": "vinte e cinco por cento",
           "alvo": "helena",
           "pose": "apontar-d"
+        },
+        {
+          "ancora": "Então um quarto vale vinte e cinco reais?",
+          "alvo": "zappy",
+          "mecanismo": "mover",
+          "detalhe": "O Zappy pousa na ponta da faixa, longe da parte contornada, e fala; a etiqueta 25% e o número 10 continuam à vista."
+        },
+        {
+          "ancora": "Então um quarto vale vinte e cinco reais?",
+          "alvo": "zappy",
+          "pose": "falando"
         },
         {
           "ancora": "Duas partes são a metade",
@@ -1040,7 +1178,7 @@
     {
       "clipe": "olitef-construtor-fundamentos-a05-p01",
       "aula": 5,
-      "duracaoEstimadaS": 72,
+      "duracaoEstimadaS": 74,
       "elenco": ["helena", "dede-crianca"],
       "cenario": "banco-brincadeira",
       "objetos": [
@@ -1081,6 +1219,17 @@
           "alvo": "barra-azul",
           "mecanismo": "mover",
           "detalhe": "Balcão do banco de brincadeira da feira: uma barra azul de oitenta passa para a mão de Dedé; a atendente, figurante, atrás do balcão."
+        },
+        {
+          "ancora": "Oitenta reais, agora estou rico!",
+          "alvo": "dede-crianca",
+          "mecanismo": "troca de estado",
+          "detalhe": "Dedé fala, abraçado à barra azul; a atendente sorri atrás do balcão."
+        },
+        {
+          "ancora": "Oitenta reais, agora estou rico!",
+          "alvo": "dede-crianca",
+          "pose": "falando"
         },
         {
           "ancora": "tem um nome: capital",
@@ -1161,8 +1310,8 @@
     {
       "clipe": "olitef-construtor-fundamentos-a05-p02",
       "aula": 5,
-      "duracaoEstimadaS": 66,
-      "elenco": ["helena"],
+      "duracaoEstimadaS": 69,
+      "elenco": ["helena", "zappy"],
       "cenario": "quadro-planos",
       "objetos": ["meme-bola-neve", "quadro-planos", "seta-base", "selo-brincadeira"],
       "planos": [
@@ -1230,6 +1379,17 @@
           "pose": "apresentar"
         },
         {
+          "ancora": "Juros em cima de juros?",
+          "alvo": "zappy",
+          "mecanismo": "mover",
+          "detalhe": "O Zappy pousa no canto do quadro, longe das colunas, e fala; a bola de neve pequena continua no canto oposto."
+        },
+        {
+          "ancora": "Juros em cima de juros?",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
           "ancora": "Esses planos são de brincadeira",
           "alvo": "selo-brincadeira",
           "mecanismo": "aparecer",
@@ -1258,7 +1418,7 @@
     {
       "clipe": "olitef-construtor-fundamentos-a06-p01",
       "aula": 6,
-      "duracaoEstimadaS": 66,
+      "duracaoEstimadaS": 67,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "vitrine-mochila",
       "objetos": [
@@ -1277,6 +1437,15 @@
         },
         {
           "ancora": "oitenta reais à vista, ou quatro parcelas de vinte e cinco",
+          "plano": "próximo",
+          "alvo": "cartaz"
+        },
+        {
+          "ancora": "Vinte e cinco por mês é baratinho!",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "quanto a família pagaria, ao todo",
           "plano": "próximo",
           "alvo": "cartaz"
         },
@@ -1310,6 +1479,18 @@
           "alvo": "cartaz-parcelas",
           "mecanismo": "comparar lado a lado",
           "detalhe": "O cartaz com a etiqueta 80 de um lado e quatro recibos de 25 do outro."
+        },
+        {
+          "ancora": "Vinte e cinco por mês é baratinho!",
+          "alvo": "debinha-crianca",
+          "mecanismo": "troca de estado",
+          "detalhe": "Debinha fala, apontando um recibo de 25; a avó olha o cartaz."
+        },
+        {
+          "ancora": "Vinte e cinco por mês é baratinho!",
+          "alvo": "debinha-crianca",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
         },
         {
           "ancora": "quanto a família pagaria, ao todo",
@@ -1391,8 +1572,8 @@
     {
       "clipe": "olitef-construtor-fundamentos-a06-p02",
       "aula": 6,
-      "duracaoEstimadaS": 67,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 71,
+      "elenco": ["helena", "dede-crianca", "zappy"],
       "cenario": "banca-cesta",
       "objetos": [
         "pacote-figurinhas",
@@ -1452,6 +1633,17 @@
           "alvo": "foto-moldura",
           "mecanismo": "copiar",
           "detalhe": "A foto da compra de antes fica pequena no canto, e os vinte reais se reagrupam em grupos de cinco."
+        },
+        {
+          "ancora": "Mesmos vinte reais, mesmos cinco pacotes!",
+          "alvo": "zappy",
+          "mecanismo": "mover",
+          "detalhe": "O Zappy pousa no toldo da banca, longe dos pacotes, e fala; os grupos de cinco continuam à vista."
+        },
+        {
+          "ancora": "Mesmos vinte reais, mesmos cinco pacotes!",
+          "alvo": "zappy",
+          "pose": "falando"
         },
         {
           "ancora": "cabem só quatro",
@@ -1522,8 +1714,8 @@
     {
       "clipe": "olitef-construtor-fundamentos-a07-p01",
       "aula": 7,
-      "duracaoEstimadaS": 76,
-      "elenco": ["helena"],
+      "duracaoEstimadaS": 79,
+      "elenco": ["helena", "zappy"],
       "cenario": "jornal-copom",
       "objetos": [
         "jornal",
@@ -1627,6 +1819,17 @@
           "ancora": "de dez até doze são dois passos",
           "alvo": "helena",
           "pose": "contar-dedos"
+        },
+        {
+          "ancora": "Então a Selic subiu dois reais?",
+          "alvo": "zappy",
+          "mecanismo": "mover",
+          "detalhe": "O Zappy pousa no alto da escala, longe dos cartões, e fala; o marcador continua no 12."
+        },
+        {
+          "ancora": "Então a Selic subiu dois reais?",
+          "alvo": "zappy",
+          "pose": "falando"
         },
         {
           "ancora": "não são dois reais",
@@ -1783,7 +1986,7 @@
     {
       "clipe": "olitef-construtor-fundamentos-a08-p01",
       "aula": 8,
-      "duracaoEstimadaS": 68,
+      "duracaoEstimadaS": 71,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "casa-extrato",
       "objetos": [
@@ -1801,6 +2004,14 @@
         },
         {
           "ancora": "já tinha vinte reais guardados",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "Obrigada, vó, a excursão está chegando!",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "rendimento previsto de dois reais",
           "plano": "comparação"
         }
       ],
@@ -1827,6 +2038,18 @@
           "alvo": "bloco-quinze",
           "mecanismo": "mover",
           "detalhe": "Um bloco de quinze entra na barra, com o calendário marcando hoje."
+        },
+        {
+          "ancora": "Obrigada, vó, a excursão está chegando!",
+          "alvo": "debinha-crianca",
+          "mecanismo": "troca de estado",
+          "detalhe": "Debinha fala e abraça a avó; o bloco de quinze continua na barra."
+        },
+        {
+          "ancora": "Obrigada, vó, a excursão está chegando!",
+          "alvo": "debinha-crianca",
+          "pose": "falando",
+          "tom": "[warmly]"
         },
         {
           "ancora": "rendimento previsto de dois reais",
@@ -2016,8 +2239,8 @@
     {
       "clipe": "olitef-construtor-fundamentos-a09-p01",
       "aula": 9,
-      "duracaoEstimadaS": 74,
-      "elenco": ["helena"],
+      "duracaoEstimadaS": 81,
+      "elenco": ["helena", "zappy"],
       "cenario": "mesa-contratos",
       "objetos": [
         "barra-azul",
@@ -2077,6 +2300,17 @@
           "ancora": "quem aplica o dinheiro é quem empresta",
           "alvo": "helena",
           "pose": "apontar-d"
+        },
+        {
+          "ancora": "Então quem aplica vira o banco da história?",
+          "alvo": "zappy",
+          "mecanismo": "mover",
+          "detalhe": "O Zappy pousa na ponta da seta, longe do prédio, e fala; as duas setas continuam à vista."
+        },
+        {
+          "ancora": "Então quem aplica vira o banco da história?",
+          "alvo": "zappy",
+          "pose": "falando"
         },
         {
           "ancora": "Na mesa estão três contratos de brincadeira",
@@ -2279,7 +2513,7 @@
     {
       "clipe": "olitef-construtor-fundamentos-a10-p01",
       "aula": 10,
-      "duracaoEstimadaS": 69,
+      "duracaoEstimadaS": 71,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "casa-calendario",
       "objetos": [
@@ -2301,6 +2535,10 @@
         {
           "ancora": "uma é o que você faz, e a outra é onde o dinheiro fica",
           "plano": "comparação"
+        },
+        {
+          "ancora": "Até o dinheiro faz aniversário!",
+          "plano": "conjunto"
         },
         {
           "ancora": "guardou dinheiro na poupança no dia cinco de março",
@@ -2336,6 +2574,17 @@
           "alvo": "cofrinho",
           "mecanismo": "comparar lado a lado",
           "detalhe": "A mão de Debinha põe uma moeda no cofrinho de um lado, e a caderneta fica do outro."
+        },
+        {
+          "ancora": "Até o dinheiro faz aniversário!",
+          "alvo": "debinha-crianca",
+          "mecanismo": "troca de estado",
+          "detalhe": "Debinha fala, rindo, ao lado da caderneta."
+        },
+        {
+          "ancora": "Até o dinheiro faz aniversário!",
+          "alvo": "debinha-crianca",
+          "pose": "falando"
         },
         {
           "ancora": "guardou dinheiro na poupança no dia cinco de março",
@@ -2634,8 +2883,8 @@
     {
       "clipe": "olitef-construtor-fundamentos-a11-p02",
       "aula": 11,
-      "duracaoEstimadaS": 69,
-      "elenco": ["helena"],
+      "duracaoEstimadaS": 71,
+      "elenco": ["helena", "zappy"],
       "cenario": "vitrine-escudo",
       "objetos": [
         "cartao-cdb",
@@ -2682,12 +2931,12 @@
           "ancora": "E se o banco quebrar e não conseguir devolver?",
           "alvo": "seta-volta",
           "mecanismo": "troca de estado",
-          "detalhe": "A seta de volta se apaga."
+          "detalhe": "O Zappy pousa ao lado do cartão, longe da seta, e fala; a seta de volta se apaga."
         },
         {
           "ancora": "E se o banco quebrar e não conseguir devolver?",
-          "alvo": "helena",
-          "pose": "surpresa"
+          "alvo": "zappy",
+          "pose": "falando"
         },
         {
           "ancora": "existe uma proteção chamada FGC",
@@ -2758,7 +3007,7 @@
     {
       "clipe": "olitef-construtor-fundamentos-a12-p01",
       "aula": 12,
-      "duracaoEstimadaS": 80,
+      "duracaoEstimadaS": 82,
       "elenco": ["helena", "dede-crianca"],
       "cenario": "sorveteria",
       "objetos": [
@@ -2819,6 +3068,17 @@
           "alvo": "linha-tempo",
           "mecanismo": "aparecer",
           "detalhe": "A linha do tempo ganha a venda."
+        },
+        {
+          "ancora": "Ah, não, perdi dois reais!",
+          "alvo": "dede-crianca",
+          "mecanismo": "troca de estado",
+          "detalhe": "Dedé fala, com a mão na testa; a linha do tempo continua parada."
+        },
+        {
+          "ancora": "Ah, não, perdi dois reais!",
+          "alvo": "dede-crianca",
+          "pose": "falando"
         },
         {
           "ancora": "Então ele perdeu dinheiro?",
@@ -3014,7 +3274,7 @@
     {
       "clipe": "olitef-construtor-fundamentos-a13-p01",
       "aula": 13,
-      "duracaoEstimadaS": 78,
+      "duracaoEstimadaS": 80,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "computador-casa",
       "objetos": [
@@ -3043,6 +3303,10 @@
           "ancora": "um anúncio pisca",
           "plano": "próximo",
           "alvo": "tela"
+        },
+        {
+          "ancora": "Corre, vó, antes que acabe!",
+          "plano": "conjunto"
         },
         {
           "ancora": "Na loja B, a mesma mochila custa cinquenta",
@@ -3099,6 +3363,18 @@
           "alvo": "anuncio-mochila",
           "mecanismo": "troca de estado",
           "detalhe": "A página da loja A com a mochila e um relógio de contagem, sem marca, link ou botão."
+        },
+        {
+          "ancora": "Corre, vó, antes que acabe!",
+          "alvo": "debinha-crianca",
+          "mecanismo": "troca de estado",
+          "detalhe": "Debinha fala, apontando o relógio de contagem; a avó continua sentada."
+        },
+        {
+          "ancora": "Corre, vó, antes que acabe!",
+          "alvo": "debinha-crianca",
+          "pose": "falando",
+          "tom": "[excited]"
         },
         {
           "ancora": "Na loja B, a mesma mochila custa cinquenta",
@@ -3191,8 +3467,8 @@
     {
       "clipe": "olitef-construtor-fundamentos-a13-p02",
       "aula": 13,
-      "duracaoEstimadaS": 72,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 77,
+      "elenco": ["helena", "dede-crianca", "zappy"],
       "cenario": "mesa-figurinhas",
       "objetos": [
         "balao-pergunta",
@@ -3246,6 +3522,17 @@
           "alvo": "balao-pergunta",
           "mecanismo": "aparecer",
           "detalhe": "A pergunta num balão grande, com a palavra ganhou sublinhada."
+        },
+        {
+          "ancora": "Trinta mais doze, ele ganhou quarenta e duas!",
+          "alvo": "zappy",
+          "mecanismo": "mover",
+          "detalhe": "O Zappy pousa na borda da mesa, longe das figurinhas, e fala; os montes continuam separados."
+        },
+        {
+          "ancora": "Trinta mais doze, ele ganhou quarenta e duas!",
+          "alvo": "zappy",
+          "pose": "falando"
         },
         {
           "ancora": "qual é a palavra que decide?",

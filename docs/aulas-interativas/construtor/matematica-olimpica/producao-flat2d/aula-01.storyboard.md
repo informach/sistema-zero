@@ -6,23 +6,30 @@ Fala completa e Na tela: [roteiro da aula](../aulas/01-contar-e-comparar.roteiro
 
 ## Clipe video-1-ideia · O zero guarda o lugar
 
-Duração estimada: 84 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `quadra-da-escola` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`
+Duração estimada: 115 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `quadra-da-escola` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Na gincana da escola, cada tarefa vale fichas: a verde vale cem pontos, a azul vale dez e a amarela vale um.” | conjunto | Quadra da escola; Dedé de uniforme segura um pote de fichas. À direita, uma ficha verde, uma azul e uma amarela, grandes, com 100, 10 e 1 embaixo, aparecendo quando nomeadas. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso` | fichas | situar |
-| 2 | “A equipe do Dedé ganhou quatro fichas verdes, nenhuma azul e seis amarelas.” | detalhe | As fichas caem na mesa em três montes: quatro verdes, um lugar vazio no meio e seis amarelas. | só a voz da Helena | montes | apresentar os dados |
-| 3 | “Que número o Dedé escreve no placar?” | conjunto | O placar eletrônico com três casas vazias e os nomes centena, dezena e unidade embaixo; os montes parados na mesa. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar` | tudo | prever |
-| 4 | “Quatro fichas verdes são quatrocentos pontos, por isso o quatro vai na casa das centenas.” | detalhe | O 4 sai do monte verde e acende na casa da esquerda; o 6 sai do monte amarelo e acende na casa da direita; a casa do meio continua vazia. | só a voz da Helena | fichas | contar junto |
-| 5 | “E a casa do meio, que não tem nenhuma ficha azul?” | conjunto | A casa do meio pulsa, vazia. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar` | tudo | prever |
-| 6 | “Ela recebe um zero.” | detalhe | Um 0 grande entra na casa do meio; o placar mostra 406. | só a voz da Helena | casas | nomear a ideia |
-| 7 | “Sem o zero, o placar mostraria quarenta e seis, um número bem menor, porque o quatro passaria a contar dezenas.” | comparacao | Lado a lado, na mesma escala: 406 sobre quatro fichas verdes e seis amarelas; 46 sobre quatro fichas azuis e seis amarelas, bem mais baixo. | só a voz da Helena | os dois números | comparar |
-| 8 | “O zero é como uma poltrona vazia na fila do cinema: ninguém está sentado nela, mas, se você tirar a poltrona, quem estava depois dela muda de lugar.” | proximo (corte) | Desenho de 2 a 3 s no mesmo traço: uma fila de três poltronas de cinema com um balde de pipoca nas duas das pontas e a do meio vazia; a vazia some e a da direita escorrega para o lado. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
-| 9 | “Mostre com a mão quantas fichas azuis a equipe ganhou.” | conjunto (corte) | Volta ao placar com 406; a casa das dezenas pulsa. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
+| 1 | “Oi, eu sou a Helena, e este é o curso Construindo soluções matemáticas: aqui a gente resolve problemas como quem monta um brinquedo de encaixe, peça por peça.” | medio | Fundo claro do curso; Helena de frente, com o título “Construindo soluções matemáticas” ao lado dela; embaixo do título, peças de encaixe se juntam uma a uma. | Helena `apresentar` (curiosa) | título | abrir o curso |
+| 2 | “Posso construir junto com vocês, peça por peça?” | medio | O Zappy entra voando, aceso, e pousa em cima das peças de encaixe, ao lado do título. | Zappy `falando`; Helena `repouso` (curiosa) | título | apresentar o parceiro |
+| 3 | “Pode, Zappy!” | medio | Três desenhos aparecem um de cada vez, quando nomeados: uma balança de dois pratos com uma caixinha fechada e um ponto de interrogação; um mapinha de ruas com dois caminhos coloridos; um balão de fala com um visto. | Helena `apontar-d` (atencao); Zappy `pensando` | título | contar o que vai fazer |
+| 4 | “Primeiro a gente assiste, e depois é você quem brinca no Faça você.” | medio | Os três desenhos ficam pequenos em fila; ao lado, um vídeo e, depois dele, a tela do Faça você. | Helena `apresentar` (satisfeita); Zappy `saudacao` | título | contar como a aula funciona |
+| 5 | “Vamos começar?” | conjunto (iris) | A abertura sai da tela; entra a quadra da escola. | Helena `apresentar` (curiosa) | nada | passar à história |
+| 6 | “Na gincana da escola, cada tarefa vale fichas: a verde vale cem pontos, a azul vale dez e a amarela vale um.” | conjunto | Quadra da escola; Dedé de uniforme segura um pote de fichas. À direita, uma ficha verde, uma azul e uma amarela, grandes, com 100, 10 e 1 embaixo, aparecendo quando nomeadas. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso` | fichas | situar |
+| 7 | “A equipe do Dedé ganhou quatro fichas verdes, nenhuma azul e seis amarelas.” | detalhe | As fichas caem na mesa em três montes: quatro verdes, um lugar vazio no meio e seis amarelas. | só a voz da Helena | montes | apresentar os dados |
+| 8 | “Que número o Dedé escreve no placar?” | conjunto | O placar eletrônico com três casas vazias e os nomes centena, dezena e unidade embaixo; os montes parados na mesa. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar` | tudo | prever |
+| 9 | “Quatro fichas verdes são quatrocentos pontos, por isso o quatro vai na casa das centenas.” | detalhe | O 4 sai do monte verde e acende na casa da esquerda; o 6 sai do monte amarelo e acende na casa da direita; a casa do meio continua vazia. | só a voz da Helena | fichas | contar junto |
+| 10 | “E a casa do meio, que não tem nenhuma ficha azul?” | conjunto | A casa do meio pulsa, vazia. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar` | tudo | prever |
+| 11 | “Ela recebe um zero.” | detalhe | Um 0 grande entra na casa do meio; o placar mostra 406. | só a voz da Helena | casas | nomear a ideia |
+| 12 | “Sem o zero, o placar mostraria quarenta e seis, um número bem menor, porque o quatro passaria a contar dezenas.” | comparacao | Lado a lado, na mesma escala: 406 sobre quatro fichas verdes e seis amarelas; 46 sobre quatro fichas azuis e seis amarelas, bem mais baixo. | só a voz da Helena | os dois números | comparar |
+| 13 | “O zero é como uma poltrona vazia na fila do cinema: ninguém está sentado nela, mas, se você tirar a poltrona, quem estava depois dela muda de lugar.” | proximo (corte) | Desenho de 2 a 3 s no mesmo traço: uma fila de três poltronas de cinema com um balde de pipoca nas duas das pontas e a do meio vazia; a vazia some e a da direita escorrega para o lado. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
+| 14 | “Mostre com a mão quantas fichas azuis a equipe ganhou.” | conjunto (corte) | Volta ao placar com 406; a casa das dezenas pulsa. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
+
+**Voz do Zappy:** “Posso construir junto com vocês, peça por peça?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** o placar com 406 e a casa das dezenas pulsando, enquanto quem assiste mostra com a mão quantas fichas azuis a equipe ganhou.
 
-**Acervo usado:** `helena`, `dede-crianca`, cenário `quadra-da-escola`, objetos `ficha-verde`, `ficha-azul`, `ficha-amarela`, `placar-de-tres-casas`, `numeral-grande`, `analogia-cadeira-do-cinema`. O que falta desenhar está no [README](README.md).
+**Acervo usado:** `helena`, `dede-crianca`, `zappy`, cenário `quadra-da-escola`, objetos `abertura-do-curso`, `ficha-verde`, `ficha-azul`, `ficha-amarela`, `placar-de-tres-casas`, `numeral-grande`, `analogia-cadeira-do-cinema`. O que falta desenhar está no [README](README.md).
 
 ## Clipe video-1-ideia-1 · O cartão maior na casa que vale mais
 
@@ -47,17 +54,20 @@ Duração estimada: 88 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-1-conferir · Olho no engano: somar os algarismos
 
-Duração estimada: 67 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `sala-do-videogame` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
+Duração estimada: 69 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `sala-do-videogame` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “No videogame, a Debinha fez cento e noventa e nove pontos, e o Dedé fez quatrocentos e cinco.” | conjunto | Sala com o sofá e a televisão; Debinha e Dedé de controle na mão; na tela, dois placares: 199 e 405. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `sentado`; Dedé `sentado` | placares | situar |
-| 2 | “A Debinha somou os algarismos de cada número: um mais nove mais nove dá dezenove, e quatro mais zero mais cinco dá nove.” | conjunto | Dois balões de pensamento sobre a Debinha: 1 + 9 + 9 = 19 e 4 + 0 + 5 = 9. Ela levanta os braços. | Debinha `comemorar`; Dedé `surpresa` | placares | mostrar o engano |
-| 3 | “A Debinha ganhou mesmo?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `repouso`; Dedé `pensar` | tudo | prever |
-| 4 | “Não ganhou.” | detalhe | Os dois números um embaixo do outro, casas alinhadas; o 4 e o 1 ganham contorno, com quatro placas de cem embaixo do 4 e uma placa embaixo do 1. | só a voz da Helena | algarismos | explicar o engano |
-| 5 | “Por isso, para comparar números, comece pela casa da esquerda: quem tem mais centenas já é o maior, e as outras casas nem precisam entrar na conta.” | detalhe | Uma seta compara as centenas, 4 e 1; as dezenas e as unidades ficam apagadas. | só a voz da Helena | as outras casas | nomear a ideia |
-| 6 | “Então quem ganhou foi o Dedé.” | conjunto | Os balões da Debinha somem; ela sorri e cumprimenta o Dedé. | Helena `apresentar` (satisfeita); Debinha `surpresa`; Dedé `comemorar` | placares | mostrar o resultado |
-| 7 | “Explique em voz alta, como se fosse para a Debinha, por que quatrocentos e cinco é maior, mesmo com a soma dos algarismos menor.” | medio | A cena parada nos dois placares. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
+| 2 | “A Debinha somou os algarismos de cada número: um mais nove mais nove dá dezenove, e quatro mais zero mais cinco dá nove.” | conjunto | Dois balões de pensamento sobre a Debinha: 1 + 9 + 9 = 19 e 4 + 0 + 5 = 9. | Debinha `pensar`; Dedé `repouso` | placares | mostrar o engano |
+| 3 | “Dezenove é mais que nove, então eu ganhei!” | conjunto | Debinha fala e levanta os braços, com os dois balões ainda sobre ela; nada mais se mexe. | Debinha `falando`; Dedé `surpresa` | placares | mostrar o engano |
+| 4 | “A Debinha ganhou mesmo?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `repouso`; Dedé `pensar` | tudo | prever |
+| 5 | “Não ganhou.” | detalhe | Os dois números um embaixo do outro, casas alinhadas; o 4 e o 1 ganham contorno, com quatro placas de cem embaixo do 4 e uma placa embaixo do 1. | só a voz da Helena | algarismos | explicar o engano |
+| 6 | “Por isso, para comparar números, comece pela casa da esquerda: quem tem mais centenas já é o maior, e as outras casas nem precisam entrar na conta.” | detalhe | Uma seta compara as centenas, 4 e 1; as dezenas e as unidades ficam apagadas. | só a voz da Helena | as outras casas | nomear a ideia |
+| 7 | “Então quem ganhou foi o Dedé.” | conjunto | Os balões da Debinha somem; ela sorri e cumprimenta o Dedé. | Helena `apresentar` (satisfeita); Debinha `surpresa`; Dedé `comemorar` | placares | mostrar o resultado |
+| 8 | “Explique em voz alta, como se fosse para a Debinha, por que quatrocentos e cinco é maior, mesmo com a soma dos algarismos menor.” | medio | A cena parada nos dois placares. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
+
+**Voz da Debinha:** “Dezenove é mais que nove, então eu ganhei!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Último quadro:** os dois placares, 199 e 405, com as casas alinhadas, enquanto quem assiste explica em voz alta.
 

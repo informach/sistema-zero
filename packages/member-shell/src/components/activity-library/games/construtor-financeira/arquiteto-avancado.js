@@ -181,7 +181,7 @@ export function advancedChart(
             btn(
               'set:1:' + (i ? 1 : 2),
               '<b>' +
-                (i ? '2 × R$ 110' : 'À vista') +
+                (i ? '2 × ' + M(110) : 'À vista') +
                 '</b><span>Total ' +
                 M(i ? 220 : 200) +
                 '</span><small>' +
@@ -255,8 +255,8 @@ export function advancedChart(
               ? 'Limite excedido'
               : x + y + ' de até 4 notas'
             : y
-              ? 'Com nota de R$ 20'
-              : 'Inclua R$ 20'
+              ? 'Com nota de ' + M(20)
+              : 'Inclua ' + M(20)
     return (
       '<div class="tradeZone cashDesk"><div class="soldGoods">' +
       [x, y]

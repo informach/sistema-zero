@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Uma parcela faz parte de um compromisso\n\nComparar total, prazo e condições de crédito e distinguir juros de amortização.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a06-p01"
+      "plannedVideo": "Título: Uma parcela faz parte de um compromisso\n\nSomar todas as saídas de uma compra parcelada, reconhecer que a diferença para o preço à vista não é a taxa de juros e separar a parcela em juros e amortização.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a06-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: O mesmo dinheiro compra a mesma coisa?\n\nRelacionar aumento geral de preços e poder de compra, distinguindo preço isolado e índice.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a06-p02"
+      "plannedVideo": "Título: O mesmo dinheiro compra a mesma coisa?\n\nCalcular a variação de uma cesta como média ponderada das variações dos seus grupos, relacionar inflação e poder de compra e reconhecer o IPCA como um índice com cesta e pesos próprios.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a06-p02"
     },
     {
       "key": "faca-voce",
@@ -33,7 +33,7 @@
                 "prompt": "Identifique todas as saídas de dinheiro.",
                 "hints": [
                   "A entrada e a tarifa ocorrem uma vez cada.",
-                  "Calcule 2% de R$ 640 antes de retirar os juros da prestação.",
+                  "Primeiro, os juros do mês sobre o valor financiado. O que sobra da parcela?",
                   "Compare o dinheiro disponibilizado no início com a sequência dos desembolsos."
                 ],
                 "config": {
@@ -77,7 +77,7 @@
                   "fim": 2,
                   "previsao": 0,
                   "revisao": 15720,
-                  "variacao": "Confira a conta. Calcule 2% de R$ 640 antes de retirar os juros da prestação.",
+                  "variacao": "Confira a conta. Primeiro, os juros do mês sobre o valor financiado. O que sobra da parcela?",
                   "ajuste": "Confira o quadro. A entrada e a tarifa ocorrem uma vez cada.",
                   "tente": "Compare o dinheiro disponibilizado no início com a sequência dos desembolsos.",
                   "explanation": "As saídas nominais totalizam R$ 860. Na primeira parcela, R$ 12,80 são juros e R$ 157,20 amortizam a dívida. O custo efetivo considera o fluxo completo, com seus encargos."
@@ -93,9 +93,9 @@
                 "kind": "faisca_game",
                 "prompt": "Calcule cada componente pelo peso inicial.",
                 "hints": [
-                  "As bases são R$ 300 e R$ 200. Aplique 1,10 e 0,95.",
-                  "Use metade de 10% e metade de menos 5%.",
-                  "Compare os pesos antes de comparar taxas e não generalize uma cesta local."
+                  "Quanto da cesta é alimentação e quanto é transporte, em reais? Aplique cada variação só à sua parte.",
+                  "Com pesos iguais, quanto cada grupo vale na cesta? Refaça a conta.",
+                  "O que mudou entre os dois cenários: as variações ou os pesos?"
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
@@ -134,9 +134,9 @@
                   "fim": 0,
                   "previsao": 1,
                   "revisao": 250,
-                  "variacao": "Confira a conta. Use metade de 10% e metade de menos 5%.",
-                  "ajuste": "Confira o quadro. As bases são R$ 300 e R$ 200. Aplique 1,10 e 0,95.",
-                  "tente": "Compare os pesos antes de comparar taxas e não generalize uma cesta local.",
+                  "variacao": "Confira a conta. Com pesos iguais, quanto cada grupo vale na cesta? Refaça a conta.",
+                  "ajuste": "Confira o quadro. Quanto da cesta é alimentação e quanto é transporte, em reais? Aplique cada variação só à sua parte.",
+                  "tente": "O que mudou entre os dois cenários: as variações ou os pesos?",
                   "explanation": "A primeira cesta subiu 4%. Com pesos iguais subiria 2,5%. Um índice depende da cesta e dos pesos. Estes exemplos não medem a inflação nacional."
                 }
               }
@@ -150,7 +150,7 @@
     {
       "key": "parte-1",
       "title": "Uma parcela faz parte de um compromisso",
-      "objective": "Comparar total, prazo e condições de crédito e distinguir juros de amortização.",
+      "objective": "Somar todas as saídas de uma compra parcelada, reconhecer que a diferença para o preço à vista não é a taxa de juros e separar a parcela em juros e amortização.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -164,7 +164,7 @@
     {
       "key": "parte-2",
       "title": "O mesmo dinheiro compra a mesma coisa?",
-      "objective": "Relacionar aumento geral de preços e poder de compra, distinguindo preço isolado e índice.",
+      "objective": "Calcular a variação de uma cesta como média ponderada das variações dos seus grupos, relacionar inflação e poder de compra e reconhecer o IPCA como um índice com cesta e pesos próprios.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

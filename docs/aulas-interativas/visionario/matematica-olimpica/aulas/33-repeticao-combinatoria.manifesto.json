@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-33-ideia",
-      "plannedVideo": "Título: Quando objetos iguais mudam a contagem\n\nFala integral e direção visual no roteiro 33-repeticao-combinatoria.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Bolas iguais em caixas da robótica\n\nFala integral e direção visual no roteiro 33-repeticao-combinatoria.roteiro.md, Parte 1."
     },
     {
       "key": "video-33-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 33-repeticao-combinatoria.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Listar com ordem ou escolher os lugares\n\nFala integral e direção visual no roteiro 33-repeticao-combinatoria.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,86 +26,86 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: 6 peças e duas barras. Escolher 2 lugares em 8: C(8, 2) = 28.",
+              "rever": "No vídeo: cada fila de peças e separadores é uma distribuição, e cada distribuição é uma fila.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "6 peças iguais, 3 caixas. Ponha os 2 separadores: toque num separador e depois numa posição.",
+                "prompt": "4 peças iguais, 3 caixas. Ponha os 2 separadores: toque num separador e depois numa posição.",
                 "hints": ["Ponha os 2 separadores. Cada fila diferente é uma distribuição."],
                 "config": {
                   "mechanic": "aula_vis_separadores",
                   "momento": 1,
-                  "pecas": 6,
+                  "pecas": 4,
                   "listar": 3,
                   "plano": ["Pôr os separadores", "Listar algumas", "Contar sem listar"],
                   "tema": "#3f3fb5",
                   "previsao": {
-                    "pergunta": "6 peças iguais em 3 caixas, vazia vale. Quantas distribuições?",
-                    "opcoes": ["Menos de 20", "De 20 a 40", "Mais de 40"]
+                    "pergunta": "4 peças iguais em 3 caixas, vazia vale. Comparado a 3⁴ = 81, dá...",
+                    "opcoes": ["Menos de 81", "Exatamente 81", "Mais de 81"]
                   },
                   "fronteira": {
-                    "afirmacao": "n peças iguais em 3 caixas dão sempre C(n + 2, 2) jeitos.",
-                    "casos": [
-                      "4 peças, vazia vale",
-                      "6 peças, 1 caixa só",
-                      "6 peças, sem caixa vazia"
-                    ],
-                    "pergunta": "Para a afirmação valer, o que o problema precisa permitir?",
+                    "afirmacao": "Trocar peças iguais por peças diferentes não muda a contagem.",
+                    "casos": ["1 peça, 3 caixas", "4 peças, 3 caixas", "0 peças, 3 caixas"],
+                    "pergunta": "Quando iguais ou diferentes dá a mesma contagem?",
                     "condicoes": [
-                      "As peças serem iguais.",
-                      "Caixa vazia valer.",
-                      "As caixas serem 3."
+                      "Quando caixa vazia vale.",
+                      "Quando há no máximo 1 peça, ou 1 caixa só.",
+                      "Quando são 3 caixas."
                     ]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_vis_separadores",
-                  "filas": 28,
+                  "filas": 15,
                   "registro": [
                     {
-                      "certo": 28,
+                      "certo": 15,
                       "erros": [
                         {
-                          "valor": 56,
-                          "fala": "8 × 7 = 56 conta cada fila 2 vezes: os separadores são iguais. Divida por 2."
+                          "valor": 30,
+                          "fala": "6 × 5 = 30 conta cada fila 2 vezes: os separadores são iguais. Divida por 2."
                         },
                         {
-                          "valor": 10,
-                          "fala": "10 seria sem caixa vazia. Aqui vale: a fila 6, 0, 0 também conta."
+                          "valor": 3,
+                          "fala": "3 seria sem caixa vazia. Aqui vale: a fila 4, 0, 0 também conta."
                         },
                         {
-                          "valor": 15,
-                          "fala": "15 era com 4 peças, em 6 posições. Agora são 8 posições."
+                          "valor": 36,
+                          "fala": "6 × 6 deixa os 2 separadores na mesma posição. Não pode."
                         },
                         {
-                          "valor": 64,
-                          "fala": "8 × 8 deixa os 2 separadores na mesma posição. Não pode."
+                          "valor": 81,
+                          "fala": "81 = 3 × 3 × 3 × 3 seria com peças diferentes, cada uma escolhendo a caixa. Aqui as peças são iguais."
+                        },
+                        {
+                          "valor": 6,
+                          "fala": "6 = 4 × 3 ÷ 2 escolhe entre 4 posições. Os separadores também ocupam lugar: a fila tem 6 posições."
                         }
                       ],
-                      "outro": "Faça 8 × 7 e divida por 2. Cada fila é uma escolha de 2 posições."
+                      "outro": "Cada fila é uma escolha de 2 posições entre 6. Confira a conta da tela."
                     }
                   ],
                   "realce": [
                     {
                       "lacuna": 0,
-                      "valor": 10,
+                      "valor": 3,
                       "marca": "vazia"
                     }
                   ],
-                  "explanation": "Isso! 2 separadores em 8 posições: 8 × 7 ÷ 2 = 28 distribuições.",
-                  "previsao": 1,
+                  "explanation": "Isso! 2 separadores em 6 posições: 6 × 5 ÷ 2 = 15. Com peças diferentes seriam 3⁴ = 81: a fila só conta assim porque as peças são iguais.",
+                  "previsao": 0,
                   "fronteira": {
-                    "caso": 2,
+                    "caso": 1,
                     "falasCasos": [
-                      "C(6, 2) = 15, como no vídeo: 4 peças dão 15 filas. Este caso só confirma.",
-                      "Com 1 caixa só não há separador: é 1 jeito. Nem testa a afirmação.",
-                      "C(8, 2) = 28 conta 6, 0, 0. Sem vazia são só C(5, 2) = 10. A afirmação cai!"
+                      "Iguais ou diferentes, 1 peça tem 3 lugares: 3 jeitos dos dois modos. Só confirma.",
+                      "Iguais: C(6, 2) = 15. Diferentes: cada peça escolhe a caixa, 3⁴ = 81. A afirmação cai!",
+                      "Sem peças não há o que trocar: nem testa a afirmação."
                     ],
                     "certa": 1,
                     "falas": [
-                      "No caso sem caixa vazia as peças são iguais, e 28 ainda erra: são 10.",
-                      "Isso! 2 separadores em 8 posições: 8 × 7 ÷ 2 = 28 distribuições.",
-                      "Eram 3 caixas, e sem caixa vazia o certo é 10, não 28."
+                      "Com caixa vazia valendo, 4 peças dão 15 iguais e 81 diferentes.",
+                      "Isso! 2 separadores em 6 posições: 6 × 5 ÷ 2 = 15. Com peças diferentes seriam 3⁴ = 81: a fila só conta assim porque as peças são iguais.",
+                      "São 3 caixas, e mesmo assim 15 não é 81."
                     ]
                   }
                 }
@@ -114,85 +114,93 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: 4 peças e duas barras em 6 lugares: C(6, 2) = 15.",
+              "rever": "No vídeo: escolher os lugares dos dois separadores conta as filas sem listar.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora 5 peças e 7 posições. Monte uma fila com os 2 separadores.",
-                "hints": ["Cada fila é uma escolha de 2 posições em 7 para os separadores."],
+                "prompt": "Agora 3 peças e 5 posições. Monte uma fila com os 2 separadores.",
+                "hints": ["Cada fila é uma escolha de 2 posições em 5 para os separadores."],
                 "config": {
                   "mechanic": "aula_vis_separadores",
                   "momento": 2,
-                  "pecas": 5,
+                  "pecas": 3,
                   "plano": ["Pôr os separadores", "Contar as filas"],
                   "tema": "#3f3fb5",
                   "previsao": {
-                    "pergunta": "De 6 para 5 peças. As distribuições...",
-                    "opcoes": ["Caem 1", "Caem 7", "Não mudam"]
+                    "pergunta": "De 4 para 3 peças. As distribuições...",
+                    "opcoes": ["Caem 1", "Caem 5", "Não mudam"]
                   },
                   "fronteira": {
-                    "afirmacao": "Para contar as filas de P posições, faça sempre P × (P − 1) ÷ 2.",
-                    "casos": ["5 peças, 3 caixas", "5 peças, 4 caixas", "0 peças, 3 caixas"],
-                    "pergunta": "Quando P × (P − 1) ÷ 2 conta as filas certinho?",
+                    "afirmacao": "A fila de 3 peças e 2 separadores conta 3 peças em 3 caixas, com ou sem caixa vazia.",
+                    "casos": [
+                      "3 peças, vazia vale",
+                      "3 peças, nenhuma caixa vazia",
+                      "3 peças, 2 caixas"
+                    ],
+                    "pergunta": "O que a fila de separadores precisa que o problema permita?",
                     "condicoes": [
-                      "Quando são 3 caixas: 2 separadores.",
-                      "Quando há pelo menos 1 peça.",
-                      "Quando caixa vazia vale."
+                      "Que dois separadores possam ficar lado a lado.",
+                      "Que as peças sejam todas iguais.",
+                      "Que haja pelo menos 3 peças."
                     ]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_vis_separadores",
-                  "filas": 21,
+                  "filas": 10,
                   "registro": [
                     {
-                      "certo": 21,
+                      "certo": 10,
                       "erros": [
                         {
-                          "valor": 42,
-                          "fala": "7 × 6 = 42 conta cada fila 2 vezes: trocar os separadores dá a mesma fila."
+                          "valor": 20,
+                          "fala": "5 × 4 = 20 conta cada fila 2 vezes: trocar os separadores dá a mesma fila."
                         },
                         {
-                          "valor": 6,
-                          "fala": "Caixa vazia vale: a fila 5, 0, 0 também conta. 6 é sem caixa vazia."
+                          "valor": 1,
+                          "fala": "Caixa vazia vale: a fila 3, 0, 0 também conta. 1 é sem caixa vazia."
                         },
                         {
-                          "valor": 28,
-                          "fala": "28 era com 6 peças, em 8 posições. Agora são 7 posições."
+                          "valor": 27,
+                          "fala": "27 = 3 × 3 × 3 seria com peças diferentes. Aqui as peças são iguais."
+                        },
+                        {
+                          "valor": 25,
+                          "fala": "5 × 5 deixa os 2 separadores na mesma posição. Não pode."
                         },
                         {
                           "valor": 15,
-                          "fala": "15 seria com 4 peças, em 6 posições. Agora são 7 posições."
+                          "fala": "15 era com 4 peças, em 6 posições. Agora são 5 posições."
                         },
                         {
-                          "valor": 49,
-                          "fala": "7 × 7 deixa os 2 separadores na mesma posição. Não pode."
+                          "valor": 3,
+                          "fala": "3 = 3 × 2 ÷ 2 escolhe entre as 3 peças. Os separadores também ocupam lugar: são 5 posições."
                         }
                       ],
-                      "outro": "São 7 posições. Escolha 2 para os separadores: 7 × 6, e divida por 2."
+                      "outro": "São 5 posições. Escolha 2 para os separadores e não conte a mesma fila duas vezes."
                     }
                   ],
                   "realce": [
                     {
                       "lacuna": 0,
-                      "valor": 6,
+                      "valor": 1,
                       "marca": "vazia"
                     }
                   ],
-                  "explanation": "21 filas: 2 separadores em 7 posições, 7 × 6 ÷ 2 = 21.",
+                  "explanation": "Isso! 2 separadores em 5 posições: 5 × 4 ÷ 2 = 10. A fila aceita separadores lado a lado, por isso só conta assim quando caixa vazia vale.",
                   "previsao": 1,
                   "fronteira": {
                     "caso": 1,
                     "falasCasos": [
-                      "7 × 6 ÷ 2 = 21, como na fila de 7 posições. Este caso só confirma.",
-                      "4 caixas pedem 3 separadores: 8 × 7 × 6 ÷ 6 = 56, não 28. A afirmação cai!",
-                      "Sem peças, 2 posições: 2 × 1 ÷ 2 = 1, tudo vazio. Também só confirma."
+                      "Cada fila é uma distribuição: 10 filas, 10 jeitos. Este caso só confirma.",
+                      "Ponha 1 peça em cada caixa: não sobra nada, e é 1 jeito só, C(2, 2) = 1, não 10. A afirmação cai!",
+                      "A afirmação fala de 3 caixas: nem testa."
                     ],
                     "certa": 0,
                     "falas": [
-                      "21 filas: 2 separadores em 7 posições, 7 × 6 ÷ 2 = 21.",
-                      "Com 5 peças e 4 caixas a conta dá 28, e são 56 filas.",
-                      "Com 4 caixas, vazia valendo, são 56 filas, não 28."
+                      "Isso! 2 separadores em 5 posições: 5 × 4 ÷ 2 = 10. A fila aceita separadores lado a lado, por isso só conta assim quando caixa vazia vale.",
+                      "As peças eram iguais, e sem caixa vazia é 1 jeito, não 10.",
+                      "Eram 3 peças, e sem caixa vazia a fila conta 10 e só há 1 jeito."
                     ]
                   }
                 }
@@ -206,8 +214,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Quando objetos iguais mudam a contagem",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Bolas iguais em caixas da robótica",
+      "objective": "Representar cada distribuição de peças iguais em caixas diferentes como uma fila de peças e separadores, contar escolhendo as posições dos separadores, C de n mais dois, dois, justificar a correspondência nos dois sentidos e dizer as condições em que a contagem vale: peças iguais, caixas com nome e caixa vazia permitida.",
       "intent": "explanation",
       "blockKeys": ["video-33-ideia"],
       "workspaceKey": null,
@@ -220,8 +228,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Listar com ordem ou escolher os lugares",
+      "objective": "Representar cada distribuição de peças iguais em caixas diferentes como uma fila de peças e separadores, contar escolhendo as posições dos separadores, C de n mais dois, dois, justificar a correspondência nos dois sentidos e dizer as condições em que a contagem vale: peças iguais, caixas com nome e caixa vazia permitida.",
       "intent": "explanation",
       "blockKeys": ["video-33-aplicar"],
       "workspaceKey": null,
@@ -235,7 +243,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Representar cada distribuição de peças iguais em caixas diferentes como uma fila de peças e separadores, contar escolhendo as posições dos separadores, C de n mais dois, dois, justificar a correspondência nos dois sentidos e dizer as condições em que a contagem vale: peças iguais, caixas com nome e caixa vazia permitida.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

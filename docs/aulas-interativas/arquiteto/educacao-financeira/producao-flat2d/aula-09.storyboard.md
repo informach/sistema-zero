@@ -26,18 +26,20 @@ Duração estimada: 103 s (pela fala, com 4 s de pausas) · Elenco: Helena, Debi
 **Acervo usado:** elenco `helena`, `debinha-arquiteto`; cenário `simulador-contratos`; objetos `notebook`, `cartao-renda-fixa`, `cartao-emissor`, `legenda-lateral`, `cadeado`, `ponteiro`, `contratos-exemplo`, `cartoes-contrato`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-arquiteto-fundamentos-a09-p02 · Por cento de uma taxa
-Duração estimada: 95 s (pela fala, com 4 s de pausas) · Elenco: Helena, Dedé Arquiteto · Cenário: anúncio desenhado e a escala de taxas na bancada
+Duração estimada: 94 s (pela fala, com 4 s de pausas) · Elenco: Helena, Dedé Arquiteto · Cenário: anúncio desenhado e a escala de taxas na bancada
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Dedé viu um anúncio piscando” | médio | Um anúncio desenhado, com selo de exemplo, pisca 120% do CDI; Dedé arregala os olhos. | Helena `apresentar`, expressão `curiosa` | fundo | situação do dia a dia |
-| 2 | “Parece que o dinheiro vai crescer cento e vinte por cento” | médio | Meme vetorial de 2 a 3 s: um maço de notas incha até o dobro e estoura como bexiga. | Helena sorri | anúncio | humor da situação |
+| 2 | “Com cento e vinte por cento, vou ficar milionário!” | médio | Dedé fala; meme vetorial de 2 a 3 s: um maço de notas incha até o dobro e estoura como bexiga. | Dedé fala; Helena sorri, de boca parada | anúncio | humor da situação |
 | 3 | “a porcentagem do anúncio vale sobre essa taxa” | comparação | Uma escala de taxas ao ano; o cartão CDI aponta uma marca na escala, e a porcentagem do anúncio se prende a essa marca, não ao dinheiro. | Helena `apontar-d` | anúncio | nomear a ideia |
 | 4 | “cento e vinte por cento dele são cinco mais um quinto de cinco” | detalhe | A barra de 5 na escala ganha um pedaço de um quinto dela mesma, chegando a 6. | Helena `contar-dedos`; câmera parada | escala | método |
 | 5 | “os dois precisam estar na mesma unidade” | comparação | O cartão de um título de 5,5% prefixados ao lado da barra de 6, os dois em ao ano, alinhados pela base. | Helena `apresentar` | escala | comparar |
 | 6 | “Essa conta proporcional é uma estimativa para comparar” | detalhe | Um selo estimativa se prende à barra de 6. | Helena `pensar` | barras | limite da conta |
 | 7 | “Agora dois contratos para o mesmo período” | comparação | Dois cartões novos: A, 90% do CDI, e B, 10% prefixados; ao lado, o cartão CDI 12%. As barras de A e B ficam vazias. | Helena sai do quadro; câmera parada | escala | nova situação |
 | 8 | “qual dos dois rende mais nessa estimativa?” | comparação | As duas barras vazias pulsando na escala. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+
+**Voz do Dedé:** “Com cento e vinte por cento, vou ficar milionário!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 1, somando 4 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 

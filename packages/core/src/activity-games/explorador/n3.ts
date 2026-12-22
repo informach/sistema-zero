@@ -124,6 +124,14 @@ const invarianteConfig = z
      * direto pela sobra que fica, e o plano pula para o último passo (protótipo `V23-Argumento`).
      */
     sobraNoDesenho: z.literal(true).optional(),
+    /**
+     * Opcional, desligado por padrão (o Visionário liga nas aulas 22 e 23, revisão de 22/12/2026).
+     * Com um monte, as falas fixas não dizem a sobra de uma lacuna ainda vazia: depois das jogadas,
+     * não anunciam “todos são ímpares/pares” (o histórico pintado mostra); depois da 1ª sobra
+     * certa, não repetem o número (a 2ª lacuna pede o mesmo). Dizem o que conferir. Os dois montes
+     * não mudam (as falas deles não dizem a soma ainda vazia). Ausente = como antes.
+     */
+    semAntecipar: z.literal(true).optional(),
     ...KIT_CONFIG,
     /** As experiências das aulas não têm cartão A–E. */
     card: z.never().optional(),
@@ -272,7 +280,9 @@ const invariante = defineExplorador(
           if (sobra.tipo === 'errado') return sobra.avaliacao
           if (sobra.tipo === 'falta')
             return xnotYet(
-              `Todos ${invParidade(inicioA, true)}, e ${alvoA} é ${invParidade(alvoA)}! Com +2 ou −2, que sobra fica no monte?`,
+              config.semAntecipar
+                ? 'Olhe o histórico e o alvo. Com +2 ou −2, que sobra fica no monte?'
+                : `Todos ${invParidade(inicioA, true)}, e ${alvoA} é ${invParidade(alvoA)}! Com +2 ou −2, que sobra fica no monte?`,
               summary,
               ['etapa-3'],
             )
@@ -286,7 +296,9 @@ const invariante = defineExplorador(
         if (primeira.tipo === 'falta') {
           if (um)
             return xnotYet(
-              `Olhe o histórico: todos são ${invParidade(inicioA, true)}! E ${alvoA} é ${invParidade(alvoA)}. Registro: ${inicioA} em pares, sobra quanto?`,
+              config.semAntecipar
+                ? `Olhe o histórico: o que todos os números têm em comum? Registro: ${inicioA} em pares, sobra quanto?`
+                : `Olhe o histórico: todos são ${invParidade(inicioA, true)}! E ${alvoA} é ${invParidade(alvoA)}. Registro: ${inicioA} em pares, sobra quanto?`,
               summary,
               ['etapa-2'],
             )
@@ -305,7 +317,9 @@ const invariante = defineExplorador(
           const [certo] = invCertos(config)
           return xnotYet(
             um
-              ? `Isso: sobra ${certo}. E quando a jogada põe ou tira 2, essa sobra muda?`
+              ? config.semAntecipar
+                ? 'Isso. Agora a jogada: quando põe ou tira 2, que sobra fica?'
+                : `Isso: sobra ${certo}. E quando a jogada põe ou tira 2, essa sobra muda?`
               : `Isso: ${certo}. Veja o histórico: toda dupla soma ${certo}. E o alvo, ${alvoA} + ${alvoB}?`,
             summary,
             ['etapa-3'],

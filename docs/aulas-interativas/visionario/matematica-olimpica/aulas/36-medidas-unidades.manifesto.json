@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-36-ideia",
-      "plannedVideo": "Título: Comprimento, massa e capacidade: a unidade importa\n\nFala integral e direção visual no roteiro 36-medidas-unidades.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Número vezes unidade\n\nFala integral e direção visual no roteiro 36-medidas-unidades.roteiro.md, Parte 1."
     },
     {
       "key": "video-36-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 36-medidas-unidades.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Tirar ou completar até o limite\n\nFala integral e direção visual no roteiro 36-medidas-unidades.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,11 +26,11 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: a caixa aguenta 6 kg e já tem 5650 g. O limite é 6000 g: sobram 350 g.",
+              "rever": "No vídeo: a medida é número vezes unidade. Um quilograma é dez elevado a três gramas.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "A caixa aguenta 6 kg e já tem 5650 g. Primeiro, tudo em gramas: 6 kg são quantos gramas?",
+                "prompt": "A caixa aguenta 4 kg e já tem 3235 g. Primeiro, tudo em gramas: 4 kg são quantos gramas?",
                 "hints": [
                   "1 kg são 1000 g.",
                   "Ponha pesos até o ponteiro chegar na linha vermelha."
@@ -38,10 +38,10 @@
                 "config": {
                   "mechanic": "aula_con_unidade",
                   "momento": 1,
-                  "kg": 6,
-                  "ja": 5650,
-                  "escala": 5000,
-                  "pesos": [100, 50],
+                  "kg": 4,
+                  "ja": 3235,
+                  "escala": 3000,
+                  "pesos": [250, 5],
                   "conta": true,
                   "lacunas": [
                     {
@@ -56,17 +56,17 @@
                   "plano": ["Tudo em gramas", "Completar até o limite", "Quanto falta"],
                   "tema": "#3f3fb5",
                   "previsao": {
-                    "pergunta": "A caixa aguenta 6 kg e já tem 5650 g. Ainda cabe mais de 1 kg?",
-                    "opcoes": ["Mais de 1 kg", "Menos de 1 kg"]
+                    "pergunta": "A caixa aguenta 4 kg e já tem 3235 g. Ainda cabe mais de três quartos de quilo?",
+                    "opcoes": ["Mais de 3/4 de quilo", "Menos de 3/4 de quilo"]
                   },
                   "fronteira": {
-                    "afirmacao": "Para passar de kg para g, basta pôr três zeros no fim.",
-                    "casos": ["6 kg", "2,5 kg", "5650 g"],
-                    "pergunta": "Para a afirmação valer, como precisa ser a medida?",
+                    "afirmacao": "Para comparar duas massas, basta comparar os números escritos.",
+                    "casos": ["3235 g e 3500 g", "4 kg e 3235 g", "4 kg e 2 L"],
+                    "pergunta": "Para a afirmação valer, o que as duas medidas precisam ter?",
                     "condicoes": [
-                      "Os quilos são um número inteiro.",
-                      "O número é menor que 10.",
-                      "A medida é de massa, em kg."
+                      "Números inteiros.",
+                      "A mesma unidade.",
+                      "As duas serem de massa."
                     ]
                   }
                 },
@@ -74,52 +74,52 @@
                   "mechanic": "aula_con_unidade",
                   "registro": [
                     {
-                      "certo": 6000,
+                      "certo": 4000,
                       "erros": [
                         {
-                          "valor": 60,
-                          "fala": "1 kg são 1000 g. 60 g não chega nem a 1 kg."
+                          "valor": 40,
+                          "fala": "1 kg são 1000 g. 40 g não chega nem a 1 kg."
                         },
                         {
-                          "valor": 600,
-                          "fala": "1 kg são 1000 g. 600 g não chega nem a 1 kg."
+                          "valor": 400,
+                          "fala": "1 kg são 1000 g. 400 g não chega nem a 1 kg."
                         },
                         {
-                          "valor": 6,
-                          "fala": "6 é em quilos. Aqui vai em gramas: 1 kg são 1000 g."
+                          "valor": 4,
+                          "fala": "4 é em quilos. Aqui vai em gramas: 1 kg são 1000 g."
                         }
                       ],
                       "outro": "Lembre: 1 kg são 1000 g."
                     },
                     {
-                      "certo": 350,
+                      "certo": 765,
                       "erros": [
                         {
-                          "valor": 5994,
-                          "fala": "6 está em quilos e 5650 em gramas."
+                          "valor": 3231,
+                          "fala": "4 está em quilos e 3235 em gramas."
                         },
                         {
-                          "valor": 5644,
-                          "fala": "6 está em quilos e 5650 em gramas."
+                          "valor": 735,
+                          "fala": "Confira somando: 3235 + 735 não chega a 4000."
                         }
                       ],
                       "outro": "Some os pesos que você pôs na caixa."
                     }
                   ],
-                  "explanation": "Isso! 6000 − 5650 = 350. A caixa ainda recebe 350 g.",
-                  "previsao": 1,
+                  "explanation": "Isso! 4 kg = 4 × 10³ g = 4000 g, e 4000 − 3235 = 765. Cabem mais 765 g, pouco mais de três quartos de quilo.",
+                  "previsao": 0,
                   "fronteira": {
                     "caso": 1,
                     "falasCasos": [
-                      "6 com três zeros: 6000 g. E 6 kg são 6000 g mesmo. Este caso só confirma.",
-                      "2,5 com três zeros vira 2,5000, que ainda é 2,5. Mas são 2500 g. A afirmação cai!",
-                      "5650 g já está em gramas: não há kg para passar. Nem testa a afirmação."
+                      "As duas em gramas: 3235 < 3500, e a massa também é menor. Este caso só confirma.",
+                      "4 < 3235, mas 4 kg são 4000 g, mais que 3235 g. A afirmação cai!",
+                      "2 L é capacidade, não massa: nem testa a afirmação."
                     ],
-                    "certa": 0,
+                    "certa": 1,
                     "falas": [
-                      "Isso! 6000 − 5650 = 350. A caixa ainda recebe 350 g.",
-                      "2,5 é menor que 10, e 2,5000 não são 2500 g.",
-                      "2,5 kg é massa em kg, e pôr três zeros não dá 2500 g."
+                      "4 e 3235 são inteiros, e 4 kg pesa mais que 3235 g.",
+                      "Isso! 4 kg = 4 × 10³ g = 4000 g, e 4000 − 3235 = 765. Cabem mais 765 g, pouco mais de três quartos de quilo.",
+                      "4 kg e 3235 g são massas, e mesmo assim 4 < 3235 engana."
                     ]
                   }
                 }
@@ -128,19 +128,19 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: 6 kg viraram 6000 g. Depois, 6000 menos o que já estava na caixa.",
+              "rever": "No vídeo: antes de subtrair, as duas medidas vão para a mesma unidade. Somar tem de dar o limite.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora aguenta 3 kg e já tem 2475 g. Quantos gramas ainda cabem?",
+                "prompt": "Agora aguenta 2 kg e já tem 1160 g. Quantos gramas ainda cabem?",
                 "hints": ["Primeiro passe os quilos para gramas.", "Depois complete até a linha."],
                 "config": {
                   "mechanic": "aula_con_unidade",
                   "momento": 2,
-                  "kg": 3,
-                  "ja": 2475,
-                  "escala": 2000,
-                  "pesos": [100, 25],
+                  "kg": 2,
+                  "ja": 1160,
+                  "escala": 1000,
+                  "pesos": [200, 40],
                   "conta": false,
                   "lacunas": [
                     {
@@ -155,17 +155,21 @@
                   "plano": ["Tudo em gramas", "Completar até o limite", "Quanto falta"],
                   "tema": "#3f3fb5",
                   "previsao": {
-                    "pergunta": "Agora aguenta 3 kg e já tem 2475 g. Cabe mais ou menos que antes (350 g)?",
+                    "pergunta": "Agora aguenta 2 kg e já tem 1160 g. Cabe mais ou menos que antes (765 g)?",
                     "opcoes": ["Mais que antes", "Menos que antes"]
                   },
                   "fronteira": {
-                    "afirmacao": "Multiplicar por 1000 serve para qualquer troca de unidade.",
-                    "casos": ["3 kg em gramas", "2 L em mililitros", "2 m em centímetros"],
-                    "pergunta": "Quando multiplicar por 1000 está certo?",
+                    "afirmacao": "Em notação científica, a massa com o maior expoente é sempre a maior.",
+                    "casos": [
+                      "8,4 × 10² g e 2 × 10⁰ kg",
+                      "8,4 × 10² g e 9 × 10² g",
+                      "8,4 × 10² g e 2 × 10³ g"
+                    ],
+                    "pergunta": "Quando o maior expoente garante a maior massa?",
                     "condicoes": [
-                      "Quando a medida é um número inteiro.",
-                      "Quando 1 da unidade grande vale 1000 da pequena.",
-                      "Quando se passa para uma unidade menor."
+                      "Quando os expoentes não são negativos.",
+                      "Quando os números da frente são diferentes.",
+                      "Na mesma unidade, com o número da frente de 1 até menos de 10."
                     ]
                   }
                 },
@@ -173,52 +177,52 @@
                   "mechanic": "aula_con_unidade",
                   "registro": [
                     {
-                      "certo": 3000,
+                      "certo": 2000,
                       "erros": [
                         {
-                          "valor": 30,
-                          "fala": "1 kg são 1000 g. 30 g não chega nem a 1 kg."
+                          "valor": 20,
+                          "fala": "1 kg são 1000 g. 20 g não chega nem a 1 kg."
                         },
                         {
-                          "valor": 300,
-                          "fala": "1 kg são 1000 g. 300 g não chega nem a 1 kg."
+                          "valor": 200,
+                          "fala": "1 kg são 1000 g. 200 g não chega nem a 1 kg."
                         },
                         {
-                          "valor": 3,
-                          "fala": "3 é em quilos. Aqui vai em gramas: 1 kg são 1000 g."
+                          "valor": 2,
+                          "fala": "2 é em quilos. Aqui vai em gramas: 1 kg são 1000 g."
                         }
                       ],
                       "outro": "Lembre: 1 kg são 1000 g."
                     },
                     {
-                      "certo": 525,
+                      "certo": 840,
                       "erros": [
                         {
-                          "valor": 2997,
-                          "fala": "3 está em quilos e 2475 em gramas."
+                          "valor": 1158,
+                          "fala": "2 está em quilos e 1160 em gramas."
                         },
                         {
-                          "valor": 2472,
-                          "fala": "3 está em quilos e 2475 em gramas."
+                          "valor": 940,
+                          "fala": "Confira somando: 1160 + 940 passa de 2000."
                         }
                       ],
                       "outro": "Some os pesos que você pôs na caixa."
                     }
                   ],
-                  "explanation": "Isso! 3 kg são 3000 g. Cabem mais 525 g.",
+                  "explanation": "Isso! 2 kg são 2000 g, e 1160 + 840 = 2000. Cabem mais 840 g.",
                   "previsao": 0,
                   "fronteira": {
-                    "caso": 2,
+                    "caso": 0,
                     "falasCasos": [
-                      "3 × 1000 = 3000 g, como na caixa. Este caso só confirma.",
-                      "2 × 1000 = 2000 mL: 1 L tem 1000 mL. Também só confirma.",
-                      "2 × 1000 = 2000, mas 1 m tem 100 cm: são 200 cm. A afirmação cai!"
+                      "8,4 × 10² g = 840 g e 2 × 10⁰ kg = 2 kg = 2000 g. O expoente maior perdeu. A afirmação cai!",
+                      "Os dois têm expoente 2: não há expoente maior. Nem testa a afirmação.",
+                      "2 × 10³ g = 2000 g, mais que 840 g: o de expoente maior é o maior. Só confirma."
                     ],
-                    "certa": 1,
+                    "certa": 2,
                     "falas": [
-                      "2 é inteiro, e 2 m são 200 cm, não 2000 cm.",
-                      "Isso! 3 kg são 3000 g. Cabem mais 525 g.",
-                      "O cm é menor que o m, e a troca é de 100, não de 1000."
+                      "2 e 0 não são negativos, e 840 g ainda é menos que 2 kg.",
+                      "8,4 e 2 são diferentes, e o expoente maior perdeu mesmo assim.",
+                      "Isso! 2 kg são 2000 g, e 1160 + 840 = 2000. Cabem mais 840 g."
                     ]
                   }
                 }
@@ -232,8 +236,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Comprimento, massa e capacidade: a unidade importa",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Número vezes unidade",
+      "objective": "Passar duas medidas para a mesma unidade antes de operar, escrevendo a troca como potência de dez (1 kg = 10³ g), e achar quanto ainda cabe até um limite completando e conferindo pela soma.",
       "intent": "explanation",
       "blockKeys": ["video-36-ideia"],
       "workspaceKey": null,
@@ -246,8 +250,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Tirar ou completar até o limite",
+      "objective": "Passar duas medidas para a mesma unidade antes de operar, escrevendo a troca como potência de dez (1 kg = 10³ g), e achar quanto ainda cabe até um limite completando e conferindo pela soma.",
       "intent": "explanation",
       "blockKeys": ["video-36-aplicar"],
       "workspaceKey": null,
@@ -261,7 +265,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Passar duas medidas para a mesma unidade antes de operar, escrevendo a troca como potência de dez (1 kg = 10³ g), e achar quanto ainda cabe até um limite completando e conferindo pela soma.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

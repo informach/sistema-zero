@@ -8,14 +8,15 @@
       "clipe": "video-1-ideia",
       "aula": 1,
       "titulo": "O zero guarda o lugar",
-      "duracaoEstimadaS": 84,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 115,
+      "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-escola"
       },
       "cenario": "quadra-da-escola",
       "objetos": [
+        "abertura-do-curso",
         "ficha-verde",
         "ficha-azul",
         "ficha-amarela",
@@ -25,9 +26,15 @@
       ],
       "planos": [
         {
-          "ancora": "Na gincana da escola, cada tarefa vale fichas: a verde vale cem pontos, a azul vale dez e a amarela vale um.",
+          "ancora": "Oi, eu sou a Helena, e este é o curso Construindo soluções matemáticas: aqui a gente resolve problemas como quem monta um brinquedo de encaixe, peça por peça.",
+          "plano": "medio",
+          "alvo": "abertura"
+        },
+        {
+          "ancora": "Vamos começar?",
           "plano": "conjunto",
-          "alvo": "cena"
+          "alvo": "abertura",
+          "transicao": "iris"
         },
         {
           "ancora": "A equipe do Dedé ganhou quatro fichas verdes, nenhuma azul e seis amarelas.",
@@ -73,6 +80,75 @@
         }
       ],
       "eventos": [
+        {
+          "ancora": "Oi, eu sou a Helena, e este é o curso Construindo soluções matemáticas: aqui a gente resolve problemas como quem monta um brinquedo de encaixe, peça por peça.",
+          "alvo": "abertura",
+          "mecanismo": "aparecer",
+          "detalhe": "Fundo claro do curso; Helena de frente, com o título “Construindo soluções matemáticas” ao lado dela; embaixo do título, peças de encaixe se juntam uma a uma."
+        },
+        {
+          "ancora": "Oi, eu sou a Helena, e este é o curso Construindo soluções matemáticas: aqui a gente resolve problemas como quem monta um brinquedo de encaixe, peça por peça.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Posso construir junto com vocês, peça por peça?",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Posso construir junto com vocês, peça por peça?",
+          "alvo": "helena",
+          "pose": "repouso",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Pode, Zappy!",
+          "alvo": "abertura",
+          "mecanismo": "aparecer",
+          "detalhe": "Três desenhos aparecem um de cada vez, quando nomeados: uma balança de dois pratos com uma caixinha fechada e um ponto de interrogação; um mapinha de ruas com dois caminhos coloridos; um balão de fala com um visto."
+        },
+        {
+          "ancora": "Pode, Zappy!",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Pode, Zappy!",
+          "alvo": "zappy",
+          "pose": "pensando"
+        },
+        {
+          "ancora": "Primeiro a gente assiste, e depois é você quem brinca no Faça você.",
+          "alvo": "abertura",
+          "mecanismo": "aparecer",
+          "detalhe": "Os três desenhos ficam pequenos em fila; ao lado, um vídeo e, depois dele, a tela do Faça você."
+        },
+        {
+          "ancora": "Primeiro a gente assiste, e depois é você quem brinca no Faça você.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Primeiro a gente assiste, e depois é você quem brinca no Faça você.",
+          "alvo": "zappy",
+          "pose": "saudacao"
+        },
+        {
+          "ancora": "Vamos começar?",
+          "alvo": "abertura",
+          "mecanismo": "troca-estado",
+          "detalhe": "A abertura sai da tela; entra a quadra da escola."
+        },
+        {
+          "ancora": "Vamos começar?",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
         {
           "ancora": "Na gincana da escola, cada tarefa vale fichas: a verde vale cem pontos, a azul vale dez e a amarela vale um.",
           "alvo": "cena",
@@ -350,7 +426,7 @@
       "clipe": "video-1-conferir",
       "aula": 1,
       "titulo": "Olho no engano: somar os algarismos",
-      "duracaoEstimadaS": 67,
+      "duracaoEstimadaS": 69,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -415,15 +491,25 @@
           "ancora": "A Debinha somou os algarismos de cada número: um mais nove mais nove dá dezenove, e quatro mais zero mais cinco dá nove.",
           "alvo": "baloes",
           "mecanismo": "aparecer",
-          "detalhe": "Dois balões de pensamento sobre a Debinha: 1 + 9 + 9 = 19 e 4 + 0 + 5 = 9. Ela levanta os braços."
+          "detalhe": "Dois balões de pensamento sobre a Debinha: 1 + 9 + 9 = 19 e 4 + 0 + 5 = 9."
         },
         {
           "ancora": "A Debinha somou os algarismos de cada número: um mais nove mais nove dá dezenove, e quatro mais zero mais cinco dá nove.",
           "alvo": "debinha-crianca",
-          "pose": "comemorar"
+          "pose": "pensar"
         },
         {
           "ancora": "A Debinha somou os algarismos de cada número: um mais nove mais nove dá dezenove, e quatro mais zero mais cinco dá nove.",
+          "alvo": "dede-crianca",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Dezenove é mais que nove, então eu ganhei!",
+          "alvo": "debinha-crianca",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Dezenove é mais que nove, então eu ganhei!",
           "alvo": "dede-crianca",
           "pose": "surpresa"
         },
@@ -792,7 +878,7 @@
       "clipe": "video-2-conferir",
       "aula": 2,
       "titulo": "Olho no engano: setenta minutos não cabem numa hora",
-      "duracaoEstimadaS": 76,
+      "duracaoEstimadaS": 75,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -843,15 +929,26 @@
           "pose": "repouso"
         },
         {
-          "ancora": "O Dedé fez uma conta de menos com as horas e os minutos, como se fossem números comuns, e disse: a viagem dura uma hora e setenta minutos.",
+          "ancora": "O Dedé fez uma conta de menos com as horas e os minutos, como se fossem números comuns.",
           "alvo": "balao",
           "mecanismo": "aparecer",
-          "detalhe": "Um balão de pensamento sobre o Dedé com a conta armada 11:20 menos 9:50 e o resultado 1 h 70 min."
+          "detalhe": "Um balão de pensamento sobre o Dedé com a conta armada 11:20 menos 9:50."
         },
         {
-          "ancora": "O Dedé fez uma conta de menos com as horas e os minutos, como se fossem números comuns, e disse: a viagem dura uma hora e setenta minutos.",
+          "ancora": "O Dedé fez uma conta de menos com as horas e os minutos, como se fossem números comuns.",
           "alvo": "dede-crianca",
           "pose": "pensar"
+        },
+        {
+          "ancora": "Pronto: a viagem dura uma hora e setenta minutos!",
+          "alvo": "dede-crianca",
+          "mecanismo": "aparecer",
+          "detalhe": "Dedé fala, com a folha na mão; no balão aparece o resultado 1 h 70 min; nada mais se mexe."
+        },
+        {
+          "ancora": "Pronto: a viagem dura uma hora e setenta minutos!",
+          "alvo": "dede-crianca",
+          "pose": "falando"
         },
         {
           "ancora": "O que está estranho nessa resposta?",
@@ -913,8 +1010,8 @@
       "clipe": "video-3-ideia",
       "aula": 3,
       "titulo": "Pular de bloco em bloco",
-      "duracaoEstimadaS": 72,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 77,
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-casa"
@@ -989,10 +1086,31 @@
           "pose": "pensar"
         },
         {
+          "ancora": "Vou ter que desenhar as dezoito miçangas, uma por uma?",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Vou ter que desenhar as dezoito miçangas, uma por uma?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Vou ter que desenhar as dezoito miçangas, uma por uma?",
+          "alvo": "debinha-crianca",
+          "pose": "repouso"
+        },
+        {
           "ancora": "Primeiro, ache o bloco que se repete: azul, verde, amarela, rosa.",
           "alvo": "bloco",
           "mecanismo": "contorno",
           "detalhe": "Um arco envolve as quatro primeiras miçangas."
+        },
+        {
+          "ancora": "Primeiro, ache o bloco que se repete: azul, verde, amarela, rosa.",
+          "alvo": "zappy",
+          "pose": "pensando"
         },
         {
           "ancora": "Agora pule de bloco em bloco, sem desenhar todas: quatro, oito, doze, dezesseis.",
@@ -1200,7 +1318,7 @@
       "clipe": "video-3-conferir",
       "aula": 3,
       "titulo": "Olho no engano: sobra zero não é o começo",
-      "duracaoEstimadaS": 64,
+      "duracaoEstimadaS": 61,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -1228,9 +1346,9 @@
           "alvo": "pulos"
         },
         {
-          "ancora": "Aí ele pensou: se não sobrou nenhum, volta para o começo, então o livro quinze é azul.",
+          "ancora": "Deu certinho, então volta para o começo: é azul!",
           "plano": "conjunto",
-          "alvo": "balao"
+          "alvo": "dede-crianca"
         },
         {
           "ancora": "Não é.",
@@ -1268,15 +1386,15 @@
           "detalhe": "Na reta embaixo da estante, arcos de três acendem até o 15."
         },
         {
-          "ancora": "Aí ele pensou: se não sobrou nenhum, volta para o começo, então o livro quinze é azul.",
-          "alvo": "balao",
+          "ancora": "Deu certinho, então volta para o começo: é azul!",
+          "alvo": "dede-crianca",
           "mecanismo": "aparecer",
-          "detalhe": "Um balão de pensamento sobre o Dedé com um livro azul e o numeral 15."
+          "detalhe": "Dedé fala, com um livro azul na mão; um balão de pensamento sobre ele com o livro azul e o numeral 15; nada mais se mexe."
         },
         {
-          "ancora": "Aí ele pensou: se não sobrou nenhum, volta para o começo, então o livro quinze é azul.",
+          "ancora": "Deu certinho, então volta para o começo: é azul!",
           "alvo": "dede-crianca",
-          "pose": "pensar"
+          "pose": "falando"
         },
         {
           "ancora": "O livro quinze é mesmo azul?",
@@ -1475,8 +1593,8 @@
       "clipe": "video-4-ideia-1",
       "aula": 4,
       "titulo": "O resto vira o novo inteiro",
-      "duracaoEstimadaS": 76,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 78,
+      "elenco": ["helena", "dede-crianca", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-cozinha",
@@ -1562,6 +1680,11 @@
           "detalhe": "Os 10 morangos que ficaram na travessa ganham contorno."
         },
         {
+          "ancora": "Ué, metade de quais morangos?",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
           "ancora": "Dos quinze do começo ou dos que sobraram?",
           "alvo": "helena",
           "pose": "escuta",
@@ -1639,7 +1762,7 @@
       "clipe": "video-4-conferir",
       "aula": 4,
       "titulo": "Olho no engano: o terço era do resto",
-      "duracaoEstimadaS": 55,
+      "duracaoEstimadaS": 54,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -1690,17 +1813,27 @@
         },
         {
           "ancora": "Depois, ele quis dar um terço do que sobrou para a Debinha.",
-          "alvo": "balao",
-          "mecanismo": "aparecer",
-          "detalhe": "Um balão de pensamento sobre o Dedé com 30 e uma seta para 10; dez figurinhas se separam do monte."
-        },
-        {
-          "ancora": "Depois, ele quis dar um terço do que sobrou para a Debinha.",
           "alvo": "dede-crianca",
           "pose": "pensar"
         },
         {
           "ancora": "Depois, ele quis dar um terço do que sobrou para a Debinha.",
+          "alvo": "debinha-crianca",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Um terço de trinta é dez: toma, Debinha!",
+          "alvo": "dede-crianca",
+          "mecanismo": "aparecer",
+          "detalhe": "Dedé fala; um balão de pensamento sobre ele com 30 e uma seta para 10; dez figurinhas se separam do monte."
+        },
+        {
+          "ancora": "Um terço de trinta é dez: toma, Debinha!",
+          "alvo": "dede-crianca",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Um terço de trinta é dez: toma, Debinha!",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         },
@@ -2053,7 +2186,7 @@
       "clipe": "video-5-conferir",
       "aula": 5,
       "titulo": "Olho no engano: tirar de um lado só",
-      "duracaoEstimadaS": 68,
+      "duracaoEstimadaS": 67,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -2073,9 +2206,9 @@
           "alvo": "pratos"
         },
         {
-          "ancora": "O Dedé tirou os três pesos só do prato das abóboras e disse: duas abóboras pesam dezessete quilos.",
+          "ancora": "O Dedé tirou os três pesos só do prato das abóboras.",
           "plano": "conjunto",
-          "alvo": "balao"
+          "alvo": "balanca"
         },
         {
           "ancora": "Ele tirou peso de um lado só, e a balança entortou: o que era igual deixou de ser.",
@@ -2113,15 +2246,26 @@
           "detalhe": "Prato da esquerda: 2 abóboras e 3 pesos de 1 kg; prato da direita: 17 pesos de 1 kg; o fiel reto."
         },
         {
-          "ancora": "O Dedé tirou os três pesos só do prato das abóboras e disse: duas abóboras pesam dezessete quilos.",
-          "alvo": "balao",
+          "ancora": "O Dedé tirou os três pesos só do prato das abóboras.",
+          "alvo": "balanca",
           "mecanismo": "troca-estado",
-          "detalhe": "Os 3 pesos saem da esquerda e a balança inclina para a direita; um balão sobre o Dedé mostra 2 abóboras e 17 kg."
+          "detalhe": "Os 3 pesos saem da esquerda e a balança inclina para a direita."
         },
         {
-          "ancora": "O Dedé tirou os três pesos só do prato das abóboras e disse: duas abóboras pesam dezessete quilos.",
+          "ancora": "O Dedé tirou os três pesos só do prato das abóboras.",
           "alvo": "dede-crianca",
           "pose": "apontar-d"
+        },
+        {
+          "ancora": "Achei: duas abóboras pesam dezessete quilos!",
+          "alvo": "dede-crianca",
+          "mecanismo": "aparecer",
+          "detalhe": "Dedé fala, apontando o prato dos pesos; um balão sobre ele mostra 2 abóboras e 17 kg; nada mais se mexe."
+        },
+        {
+          "ancora": "Achei: duas abóboras pesam dezessete quilos!",
+          "alvo": "dede-crianca",
+          "pose": "falando"
         },
         {
           "ancora": "O que o Dedé esqueceu?",
@@ -2553,14 +2697,25 @@
         },
         {
           "ancora": "De frente, ela vê três caixas em cada fileira e duas fileiras.",
-          "alvo": "balao",
-          "mecanismo": "aparecer",
-          "detalhe": "Um balão de pensamento sobre a Debinha com o numeral 6."
+          "alvo": "pilha",
+          "mecanismo": "contar",
+          "detalhe": "Debinha conta com o dedo as caixas da frente, fileira por fileira."
         },
         {
           "ancora": "De frente, ela vê três caixas em cada fileira e duas fileiras.",
           "alvo": "debinha-crianca",
           "pose": "apontar-d"
+        },
+        {
+          "ancora": "Pronto, contei tudo: são seis caixas de leite!",
+          "alvo": "debinha-crianca",
+          "mecanismo": "aparecer",
+          "detalhe": "Debinha fala, apontando a pilha; um balão de pensamento sobre ela com o numeral 6; nada mais se mexe."
+        },
+        {
+          "ancora": "Pronto, contei tudo: são seis caixas de leite!",
+          "alvo": "debinha-crianca",
+          "pose": "falando"
         },
         {
           "ancora": "Será que são só seis?",
@@ -2923,7 +3078,7 @@
       "clipe": "video-7-conferir",
       "aula": 7,
       "titulo": "Olho no engano: um clique não é uma volta",
-      "duracaoEstimadaS": 53,
+      "duracaoEstimadaS": 52,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -2967,15 +3122,26 @@
           "pose": "sentado"
         },
         {
-          "ancora": "Ela deu quinze cliques e disse: dei quinze voltas na chave!",
-          "alvo": "balao",
-          "mecanismo": "aparecer",
-          "detalhe": "Um balão de pensamento sobre a Debinha com quinze círculos completos."
+          "ancora": "Ela deu quinze cliques.",
+          "alvo": "chave",
+          "mecanismo": "contar",
+          "detalhe": "Debinha gira a chave, clique por clique."
         },
         {
-          "ancora": "Ela deu quinze cliques e disse: dei quinze voltas na chave!",
+          "ancora": "Ela deu quinze cliques.",
           "alvo": "debinha-crianca",
-          "pose": "comemorar"
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Oba, dei quinze voltas na chave!",
+          "alvo": "debinha-crianca",
+          "mecanismo": "aparecer",
+          "detalhe": "Debinha fala, comemorando; um balão de pensamento sobre ela com quinze círculos completos; nada mais se mexe."
+        },
+        {
+          "ancora": "Oba, dei quinze voltas na chave!",
+          "alvo": "debinha-crianca",
+          "pose": "falando"
         },
         {
           "ancora": "Foram quinze voltas mesmo?",
@@ -3371,15 +3537,20 @@
           "pose": "repouso"
         },
         {
-          "ancora": "O canteiro tem três linhas de oito quadradinhos.",
+          "ancora": "O canteiro tem três linhas de oito quadradinhos, e o Dedé somou três mais oito.",
           "alvo": "balao",
           "mecanismo": "aparecer",
           "detalhe": "Um balão de pensamento sobre o Dedé com 3 + 8 = 11."
         },
         {
-          "ancora": "O canteiro tem três linhas de oito quadradinhos.",
+          "ancora": "O canteiro tem três linhas de oito quadradinhos, e o Dedé somou três mais oito.",
           "alvo": "dede-crianca",
           "pose": "pensar"
+        },
+        {
+          "ancora": "Fácil, vou precisar de onze mudas!",
+          "alvo": "dede-crianca",
+          "pose": "falando"
         },
         {
           "ancora": "Onze mudas dão para encher o canteiro?",
@@ -3746,7 +3917,7 @@
       "clipe": "video-9-conferir",
       "aula": 9,
       "titulo": "Olho no engano: contar os itens em vez dos pares",
-      "duracaoEstimadaS": 55,
+      "duracaoEstimadaS": 54,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -3806,6 +3977,11 @@
           "ancora": "O Dedé somou: quatro mais três, sete.",
           "alvo": "dede-crianca",
           "pose": "pensar"
+        },
+        {
+          "ancora": "Oba, dá para pedir sete brotinhos diferentes!",
+          "alvo": "dede-crianca",
+          "pose": "falando"
         },
         {
           "ancora": "São sete mesmo?",
@@ -3992,7 +4168,7 @@
       "clipe": "video-10-ideia-1",
       "aula": 10,
       "titulo": "As bordas têm um",
-      "duracaoEstimadaS": 82,
+      "duracaoEstimadaS": 81,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -4021,6 +4197,16 @@
           "ancora": "O Dedé desenhou os caminhos, um de cada cor, até não achar mais nenhum.",
           "plano": "superior",
           "alvo": "caminhos"
+        },
+        {
+          "ancora": "Será que eu esqueci algum caminho?",
+          "plano": "conjunto",
+          "alvo": "dede-crianca"
+        },
+        {
+          "ancora": "A Debinha escreveu números nos pontos.",
+          "plano": "superior",
+          "alvo": "bordas"
         },
         {
           "ancora": "Quatro caminhos, e a Debinha tem certeza de que nenhum ficou de fora, porque a soma conta todos.",
@@ -4084,6 +4270,16 @@
           "alvo": "caminhos",
           "mecanismo": "trajeto",
           "detalhe": "Vista de cima do tabuleiro: quatro caminhos coloridos aparecem um a um."
+        },
+        {
+          "ancora": "Será que eu esqueci algum caminho?",
+          "alvo": "dede-crianca",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Será que eu esqueci algum caminho?",
+          "alvo": "debinha-crianca",
+          "pose": "repouso"
         },
         {
           "ancora": "A Debinha escreveu números nos pontos.",
@@ -4543,7 +4739,7 @@
       "clipe": "video-11-conferir",
       "aula": 11,
       "titulo": "Olho no engano: o meio da lista bagunçada",
-      "duracaoEstimadaS": 56,
+      "duracaoEstimadaS": 52,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -4599,15 +4795,20 @@
           "pose": "repouso"
         },
         {
-          "ancora": "O Dedé olhou o quadro e disse: a mediana é catorze, porque o catorze está no meio da lista.",
-          "alvo": "balao",
+          "ancora": "A mediana é catorze, que está no meio da lista!",
+          "alvo": "dede-crianca",
           "mecanismo": "aparecer",
-          "detalhe": "Dedé aponta o 14 do quadro; um balão de pensamento sobre ele mostra o 14 circulado."
+          "detalhe": "Dedé fala, apontando o 14 do quadro; um balão de pensamento sobre ele mostra o 14 circulado; nada mais se mexe."
         },
         {
-          "ancora": "O Dedé olhou o quadro e disse: a mediana é catorze, porque o catorze está no meio da lista.",
+          "ancora": "A mediana é catorze, que está no meio da lista!",
           "alvo": "dede-crianca",
-          "pose": "apontar-d"
+          "pose": "falando"
+        },
+        {
+          "ancora": "A mediana é catorze, que está no meio da lista!",
+          "alvo": "debinha-crianca",
+          "pose": "repouso"
         },
         {
           "ancora": "O Dedé acertou a mediana?",
@@ -4684,8 +4885,8 @@
       "clipe": "video-12-ideia",
       "aula": 12,
       "titulo": "Uma regra que vale para todos",
-      "duracaoEstimadaS": 72,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 73,
+      "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-festa"
@@ -4768,6 +4969,22 @@
           "ancora": "Dá, sim.",
           "alvo": "dede-crianca",
           "pose": "comemorar"
+        },
+        {
+          "ancora": "E se o Dedé pegar um balão amarelo?",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
+          "ancora": "E se o Dedé pegar um balão amarelo?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "E se o Dedé pegar um balão amarelo?",
+          "alvo": "dede-crianca",
+          "pose": "pensar"
         },
         {
           "ancora": "Tem bala ou não tem?",
@@ -4980,7 +5197,7 @@
       "clipe": "video-12-conferir",
       "aula": 12,
       "titulo": "Olho no engano: a regra virada ao contrário",
-      "duracaoEstimadaS": 57,
+      "duracaoEstimadaS": 56,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -5026,14 +5243,19 @@
         },
         {
           "ancora": "Hoje o Dedé chegou e viu a quadra fechada.",
-          "alvo": "balao",
-          "mecanismo": "aparecer",
-          "detalhe": "O portão com cadeado; um balão de pensamento sobre o Dedé com uma nuvem de chuva."
-        },
-        {
-          "ancora": "Hoje o Dedé chegou e viu a quadra fechada.",
           "alvo": "dede-crianca",
           "pose": "pensar"
+        },
+        {
+          "ancora": "A quadra está fechada, então está chovendo!",
+          "alvo": "dede-crianca",
+          "mecanismo": "aparecer",
+          "detalhe": "Dedé fala, olhando o cadeado; um balão de pensamento sobre ele com uma nuvem de chuva; nada mais se mexe."
+        },
+        {
+          "ancora": "A quadra está fechada, então está chovendo!",
+          "alvo": "dede-crianca",
+          "pose": "falando"
         },
         {
           "ancora": "O Dedé pode ter certeza de que está chovendo?",
@@ -5376,7 +5598,7 @@
       "clipe": "video-13-conferir",
       "aula": 13,
       "titulo": "Olho no engano: aumento e desconto não se anulam",
-      "duracaoEstimadaS": 73,
+      "duracaoEstimadaS": 70,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -5431,18 +5653,18 @@
           "pose": "repouso"
         },
         {
-          "ancora": "A Debinha disse: subiu vinte e cinco e desceu vinte e cinco, então voltou para oitenta reais.",
-          "alvo": "balao",
-          "mecanismo": "aparecer",
-          "detalhe": "Um balão de pensamento sobre a Debinha com a etiqueta de R$ 80."
-        },
-        {
-          "ancora": "A Debinha disse: subiu vinte e cinco e desceu vinte e cinco, então voltou para oitenta reais.",
+          "ancora": "Subiu vinte e cinco e desceu vinte e cinco: voltou!",
           "alvo": "debinha-crianca",
-          "pose": "pensar"
+          "mecanismo": "aparecer",
+          "detalhe": "Debinha fala, apontando a etiqueta; um balão de pensamento sobre ela com a etiqueta de R$ 80; nada mais se mexe."
         },
         {
-          "ancora": "A Debinha disse: subiu vinte e cinco e desceu vinte e cinco, então voltou para oitenta reais.",
+          "ancora": "Subiu vinte e cinco e desceu vinte e cinco: voltou!",
+          "alvo": "debinha-crianca",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Subiu vinte e cinco e desceu vinte e cinco: voltou!",
           "alvo": "dede-crianca",
           "pose": "repouso"
         },
@@ -5521,8 +5743,8 @@
       "clipe": "video-14-ideia",
       "aula": 14,
       "titulo": "Cada centímetro do mapa vale muito mais",
-      "duracaoEstimadaS": 69,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 76,
+      "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-passeio"
@@ -5618,10 +5840,20 @@
           "detalhe": "A régua desliza até o zero encostar no começo da trilha; os centímetros acendem um a um até o 5."
         },
         {
-          "ancora": "Depois, cada centímetro vale trezentos: trezentos, seiscentos, novecentos, mil e duzentos, mil e quinhentos.",
+          "ancora": "Então eu chego ao lago com um pulinho só!",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Cada centímetro vale trezentos: trezentos, seiscentos, novecentos, mil e duzentos, mil e quinhentos.",
           "alvo": "centimetros",
           "mecanismo": "contar",
           "detalhe": "Cada centímetro medido ganha uma etiqueta de 300 cm, uma de cada vez, e o total 1500 cm aparece grande."
+        },
+        {
+          "ancora": "Cada centímetro vale trezentos: trezentos, seiscentos, novecentos, mil e duzentos, mil e quinhentos.",
+          "alvo": "zappy",
+          "pose": "pensando"
         },
         {
           "ancora": "É como um carrinho em miniatura: cada centímetro do carrinho vale muitos centímetros do carro de verdade, e a escala da caixa diz quantos.",
@@ -5818,7 +6050,7 @@
       "clipe": "video-14-conferir",
       "aula": 14,
       "titulo": "Olho no engano: um metro não tem dez centímetros",
-      "duracaoEstimadaS": 62,
+      "duracaoEstimadaS": 63,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -5874,18 +6106,28 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Para passar para metros, o Dedé dividiu por dez e disse: são setecentos metros.",
+          "ancora": "Para passar para metros, o Dedé dividiu por dez.",
           "alvo": "balao",
           "mecanismo": "aparecer",
           "detalhe": "Um balão de pensamento sobre o Dedé com 7000 cm, uma seta e 700 m."
         },
         {
-          "ancora": "Para passar para metros, o Dedé dividiu por dez e disse: são setecentos metros.",
+          "ancora": "Para passar para metros, o Dedé dividiu por dez.",
           "alvo": "dede-crianca",
           "pose": "pensar"
         },
         {
-          "ancora": "Para passar para metros, o Dedé dividiu por dez e disse: são setecentos metros.",
+          "ancora": "Para passar para metros, o Dedé dividiu por dez.",
+          "alvo": "debinha-crianca",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Nossa, são setecentos metros de caminho!",
+          "alvo": "dede-crianca",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Nossa, são setecentos metros de caminho!",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         },
@@ -5964,8 +6206,8 @@
       "clipe": "video-15-ideia",
       "aula": 15,
       "titulo": "Garantir é pensar no pior caso",
-      "duracaoEstimadaS": 71,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 76,
+      "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa"
@@ -5985,7 +6227,7 @@
           "alvo": "cena"
         },
         {
-          "ancora": "Com sorte, três bolinhas já bastam.",
+          "ancora": "Com sorte, Zappy, três bolinhas já bastam.",
           "plano": "detalhe",
           "alvo": "bolinhas"
         },
@@ -6033,7 +6275,23 @@
           "pose": "pensar"
         },
         {
-          "ancora": "Com sorte, três bolinhas já bastam.",
+          "ancora": "Eu tiro três bolinhas e pronto, todas da mesma cor!",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Eu tiro três bolinhas e pronto, todas da mesma cor!",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Eu tiro três bolinhas e pronto, todas da mesma cor!",
+          "alvo": "dede-crianca",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Com sorte, Zappy, três bolinhas já bastam.",
           "alvo": "bolinhas",
           "mecanismo": "troca-estado",
           "detalhe": "Três bolinhas vermelhas saem do saco e depois voltam para dentro."
@@ -6294,18 +6552,29 @@
           "pose": "repouso"
         },
         {
-          "ancora": "O Dedé pensou: para garantir, cada balde precisa de cinco.",
+          "ancora": "Para garantir, cada balde precisa de cinco bolinhas!",
+          "alvo": "dede-crianca",
+          "pose": "falando",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Para garantir, cada balde precisa de cinco bolinhas!",
+          "alvo": "debinha-crianca",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Quatro baldes com cinco, vinte bolinhas.",
           "alvo": "balao",
           "mecanismo": "aparecer",
           "detalhe": "Um balão de pensamento sobre o Dedé com os quatro baldes cheios, cinco em cada, e o número 20."
         },
         {
-          "ancora": "O Dedé pensou: para garantir, cada balde precisa de cinco.",
+          "ancora": "Quatro baldes com cinco, vinte bolinhas.",
           "alvo": "dede-crianca",
           "pose": "pensar"
         },
         {
-          "ancora": "O Dedé pensou: para garantir, cada balde precisa de cinco.",
+          "ancora": "Quatro baldes com cinco, vinte bolinhas.",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         },
@@ -6531,7 +6800,7 @@
       "clipe": "video-16-aplicar",
       "aula": 16,
       "titulo": "O meio não conta duas vezes",
-      "duracaoEstimadaS": 86,
+      "duracaoEstimadaS": 88,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -6560,7 +6829,7 @@
           "alvo": "prancheta"
         },
         {
-          "ancora": "Primeiro, o Dedé somou oito e seis e escreveu catorze.",
+          "ancora": "Primeiro, o Dedé somou os dois grupos.",
           "plano": "conjunto",
           "alvo": "balao"
         },
@@ -6621,18 +6890,28 @@
           "detalhe": "Na prancheta: um gibi com 8, um livro com 6 e os dois juntos com 3, cada um quando é falado."
         },
         {
-          "ancora": "Primeiro, o Dedé somou oito e seis e escreveu catorze.",
+          "ancora": "Primeiro, o Dedé somou os dois grupos.",
           "alvo": "balao",
           "mecanismo": "aparecer",
           "detalhe": "Um balão de pensamento sobre o Dedé com 8 + 6 = 14."
         },
         {
-          "ancora": "Primeiro, o Dedé somou oito e seis e escreveu catorze.",
+          "ancora": "Primeiro, o Dedé somou os dois grupos.",
           "alvo": "dede-crianca",
           "pose": "pensar"
         },
         {
-          "ancora": "Primeiro, o Dedé somou oito e seis e escreveu catorze.",
+          "ancora": "Primeiro, o Dedé somou os dois grupos.",
+          "alvo": "debinha-crianca",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Oito mais seis: catorze colegas leram nas férias!",
+          "alvo": "dede-crianca",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Oito mais seis: catorze colegas leram nas férias!",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         },
@@ -6731,7 +7010,7 @@
       "clipe": "video-17-ideia",
       "aula": 17,
       "titulo": "Tirar o que você já conhece",
-      "duracaoEstimadaS": 74,
+      "duracaoEstimadaS": 77,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -6752,9 +7031,9 @@
           "alvo": "pratos"
         },
         {
-          "ancora": "Quantas bolinhas tem em cada saquinho?",
+          "ancora": "Detetive não abre o saquinho, descobre pela balança!",
           "plano": "conjunto",
-          "alvo": "saquinhos"
+          "alvo": "dede-crianca"
         },
         {
           "ancora": "Lembra da balança da feira de ciências?",
@@ -6810,6 +7089,16 @@
           "alvo": "pratos",
           "mecanismo": "aparecer",
           "detalhe": "Prato da esquerda: 2 saquinhos fechados e 5 bolinhas; prato da direita: 19 bolinhas; o fiel reto."
+        },
+        {
+          "ancora": "Detetive não abre o saquinho, descobre pela balança!",
+          "alvo": "dede-crianca",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Detetive não abre o saquinho, descobre pela balança!",
+          "alvo": "debinha-crianca",
+          "pose": "repouso"
         },
         {
           "ancora": "Quantas bolinhas tem em cada saquinho?",
@@ -7094,8 +7383,8 @@
       "clipe": "video-18-ideia",
       "aula": 18,
       "titulo": "A sobra também precisa de lugar",
-      "duracaoEstimadaS": 61,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 65,
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-junina"
@@ -7189,6 +7478,11 @@
           "alvo": "sobra",
           "mecanismo": "contorno",
           "detalhe": "Três brigadeiros sozinhos na bandeja pulsam."
+        },
+        {
+          "ancora": "Se sobraram três brigadeiros, posso comer esses?",
+          "alvo": "zappy",
+          "pose": "falando"
         },
         {
           "ancora": "E esses três, ficam de fora?",
@@ -7412,7 +7706,7 @@
       "clipe": "video-19-ideia",
       "aula": 19,
       "titulo": "Trocar quando falta",
-      "duracaoEstimadaS": 82,
+      "duracaoEstimadaS": 84,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -7438,6 +7732,16 @@
           "ancora": "A Debinha tem três fichas de cem, cinco de dez e duas de um: trezentos e cinquenta e dois.",
           "plano": "detalhe",
           "alvo": "quadro-de-ordens"
+        },
+        {
+          "ancora": "Mas eu só tenho duas fichas de um!",
+          "plano": "conjunto",
+          "alvo": "debinha-crianca"
+        },
+        {
+          "ancora": "E agora?",
+          "plano": "detalhe",
+          "alvo": "unidades"
         },
         {
           "ancora": "Então, quando falta numa casa, troque uma ficha da casa da esquerda por dez fichas menores, e só depois tire.",
@@ -7478,6 +7782,23 @@
           "alvo": "quadro-de-ordens",
           "mecanismo": "aparecer",
           "detalhe": "Um quadro de três colunas, centenas, dezenas e unidades, com 3 verdes, 5 azuis e 2 amarelas; embaixo, o 127 que ela precisa pagar."
+        },
+        {
+          "ancora": "Ela começa pelas unidades: precisa pagar sete fichas de um.",
+          "alvo": "unidades",
+          "mecanismo": "contorno",
+          "detalhe": "A coluna das unidades ganha contorno, com as 2 amarelas."
+        },
+        {
+          "ancora": "Mas eu só tenho duas fichas de um!",
+          "alvo": "debinha-crianca",
+          "pose": "falando",
+          "tom": "[thoughtful]"
+        },
+        {
+          "ancora": "Mas eu só tenho duas fichas de um!",
+          "alvo": "dede-crianca",
+          "pose": "repouso"
         },
         {
           "ancora": "E agora?",
@@ -7550,8 +7871,8 @@
       "clipe": "video-19-aplicar",
       "aula": 19,
       "titulo": "Trocar em cadeia e conferir somando",
-      "duracaoEstimadaS": 88,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 93,
+      "elenco": ["helena", "dede-crianca", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa",
@@ -7574,9 +7895,9 @@
           "alvo": "quadro-de-ordens"
         },
         {
-          "ancora": "De onde vem a troca?",
+          "ancora": "Nas unidades, quatro não dá para tirar seis.",
           "plano": "detalhe",
-          "alvo": "dezenas"
+          "alvo": "unidades"
         },
         {
           "ancora": "O Dedé, o banqueiro, conferiu de outro jeito: somou o que ficou com o que foi pago, e deu trezentos e quatro, exatamente o que ela tinha.",
@@ -7622,6 +7943,17 @@
           "ancora": "Na rodada seguinte, a Debinha tem três fichas de cem e quatro de um, e nenhuma de dez: trezentos e quatro.",
           "alvo": "debinha-crianca",
           "pose": "pensar"
+        },
+        {
+          "ancora": "Nas unidades, quatro não dá para tirar seis.",
+          "alvo": "unidades",
+          "mecanismo": "contorno",
+          "detalhe": "A coluna das unidades, com 4 amarelas, ganha contorno."
+        },
+        {
+          "ancora": "Então eu troco uma ficha da casa das dezenas!",
+          "alvo": "zappy",
+          "pose": "falando"
         },
         {
           "ancora": "De onde vem a troca?",
@@ -7899,18 +8231,28 @@
           "pose": "repouso"
         },
         {
-          "ancora": "O Dedé começou a contar fileira por fileira, vinte e três de cada vez, e se perdeu na quinta fileira.",
+          "ancora": "O Dedé começou a contar fileira por fileira, vinte e três de cada vez.",
           "alvo": "balao",
           "mecanismo": "aparecer",
-          "detalhe": "Dedé conta nos dedos diante do painel, com cara de confuso; um balão com números riscados."
+          "detalhe": "Dedé conta nos dedos diante do painel; um balão com números que vão sendo riscados."
         },
         {
-          "ancora": "O Dedé começou a contar fileira por fileira, vinte e três de cada vez, e se perdeu na quinta fileira.",
+          "ancora": "O Dedé começou a contar fileira por fileira, vinte e três de cada vez.",
           "alvo": "dede-crianca",
           "pose": "contar-dedos"
         },
         {
-          "ancora": "O Dedé começou a contar fileira por fileira, vinte e três de cada vez, e se perdeu na quinta fileira.",
+          "ancora": "O Dedé começou a contar fileira por fileira, vinte e três de cada vez.",
+          "alvo": "debinha-crianca",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Ih, me perdi na quinta fileira!",
+          "alvo": "dede-crianca",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Ih, me perdi na quinta fileira!",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         },
@@ -8291,8 +8633,8 @@
       "clipe": "video-22-ideia",
       "aula": 22,
       "titulo": "Tudo na mesma unidade",
-      "duracaoEstimadaS": 71,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 72,
+      "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-passeio"
@@ -8319,9 +8661,9 @@
           "alvo": "visor"
         },
         {
-          "ancora": "A mochila passou do limite?",
+          "ancora": "Quatro mil e duzentos é muito mais que cinco, então passou?",
           "plano": "comparacao",
-          "alvo": "etiqueta-e-visor"
+          "alvo": "zappy"
         },
         {
           "ancora": "Não dá para comparar assim, porque um número está em quilos e o outro em gramas.",
@@ -8364,6 +8706,11 @@
           "alvo": "visor",
           "mecanismo": "aparecer",
           "detalhe": "Uma balança digital com a mochila em cima e o visor 4200 g."
+        },
+        {
+          "ancora": "Quatro mil e duzentos é muito mais que cinco, então passou?",
+          "alvo": "zappy",
+          "pose": "falando"
         },
         {
           "ancora": "A mochila passou do limite?",
@@ -8713,7 +9060,7 @@
       "clipe": "video-23-aplicar",
       "aula": 23,
       "titulo": "O total menos o pedaço até o marco",
-      "duracaoEstimadaS": 83,
+      "duracaoEstimadaS": 84,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -8803,15 +9150,25 @@
           "pose": "pensar"
         },
         {
-          "ancora": "O Dedé fez oitenta menos trinta e cinco, porque viu o trinta e cinco no relógio.",
-          "alvo": "balao",
-          "mecanismo": "aparecer",
-          "detalhe": "Um balão de pensamento sobre o Dedé com a conta 80 menos 35."
-        },
-        {
-          "ancora": "O Dedé fez oitenta menos trinta e cinco, porque viu o trinta e cinco no relógio.",
+          "ancora": "O Dedé viu o trinta e cinco no relógio.",
           "alvo": "dede-crianca",
           "pose": "pensar"
+        },
+        {
+          "ancora": "Fácil: é só fazer oitenta menos trinta e cinco!",
+          "alvo": "dede-crianca",
+          "mecanismo": "aparecer",
+          "detalhe": "Dedé fala, da primeira fileira; um balão de pensamento sobre ele com a conta 80 menos 35; nada mais se mexe."
+        },
+        {
+          "ancora": "Fácil: é só fazer oitenta menos trinta e cinco!",
+          "alvo": "dede-crianca",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Fácil: é só fazer oitenta menos trinta e cinco!",
+          "alvo": "debinha-crianca",
+          "pose": "repouso"
         },
         {
           "ancora": "Mas o trinta e cinco diz onde o ponteiro está, e não quanto falta até as sete.",
@@ -8885,8 +9242,8 @@
       "clipe": "video-24-ideia",
       "aula": 24,
       "titulo": "Olhar todas as escolhas",
-      "duracaoEstimadaS": 80,
-      "elenco": ["helena", "dede-crianca"],
+      "duracaoEstimadaS": 87,
+      "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-escola"
@@ -8906,7 +9263,7 @@
           "alvo": "cena"
         },
         {
-          "ancora": "Para ter certeza, vamos listar todos os retângulos possíveis, mudando o número de linhas, uma de cada vez.",
+          "ancora": "Mas, para ter certeza de qual gasta menos, vamos listar todos os retângulos possíveis, mudando o número de linhas, uma de cada vez.",
           "plano": "detalhe",
           "alvo": "tabela"
         },
@@ -8964,7 +9321,23 @@
           "pose": "pensar"
         },
         {
-          "ancora": "Para ter certeza, vamos listar todos os retângulos possíveis, mudando o número de linhas, uma de cada vez.",
+          "ancora": "Eu ponho todas numa fila comprida e pronto!",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Eu ponho todas numa fila comprida e pronto!",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Eu ponho todas numa fila comprida e pronto!",
+          "alvo": "dede-crianca",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Mas, para ter certeza de qual gasta menos, vamos listar todos os retângulos possíveis, mudando o número de linhas, uma de cada vez.",
           "alvo": "tabela",
           "mecanismo": "aparecer",
           "detalhe": "Uma tabela vazia aparece ao lado, com as colunas linhas, colunas e contorno."
@@ -9018,7 +9391,7 @@
       "clipe": "video-24-aplicar",
       "aula": 24,
       "titulo": "Quando a lista termina",
-      "duracaoEstimadaS": 88,
+      "duracaoEstimadaS": 91,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -9091,18 +9464,28 @@
           "pose": "repouso"
         },
         {
-          "ancora": "O Dedé foi arrumando do jeito que vinha na cabeça: achou cinco fileiras de três, depois uma fileira só de quinze, e parou.",
+          "ancora": "O Dedé foi arrumando do jeito que vinha na cabeça: achou cinco fileiras de três e depois uma fileira só de quinze.",
           "alvo": "vasinhos",
           "mecanismo": "mover",
           "detalhe": "Dedé arruma os vasinhos em dois formatos, um depois do outro, sem ordem."
         },
         {
-          "ancora": "O Dedé foi arrumando do jeito que vinha na cabeça: achou cinco fileiras de três, depois uma fileira só de quinze, e parou.",
+          "ancora": "O Dedé foi arrumando do jeito que vinha na cabeça: achou cinco fileiras de três e depois uma fileira só de quinze.",
           "alvo": "dede-crianca",
           "pose": "apontar-d"
         },
         {
-          "ancora": "O Dedé foi arrumando do jeito que vinha na cabeça: achou cinco fileiras de três, depois uma fileira só de quinze, e parou.",
+          "ancora": "O Dedé foi arrumando do jeito que vinha na cabeça: achou cinco fileiras de três e depois uma fileira só de quinze.",
+          "alvo": "debinha-crianca",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Achei dois jeitos, então não tem mais nenhum!",
+          "alvo": "dede-crianca",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Achei dois jeitos, então não tem mais nenhum!",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         },
@@ -9185,8 +9568,8 @@
       "clipe": "video-25-ideia",
       "aula": 25,
       "titulo": "Três cantos, meia volta",
-      "duracaoEstimadaS": 77,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 84,
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-escola"
@@ -9279,7 +9662,23 @@
           "ancora": "Olha só: os três cantos formam uma linha reta, que é meia volta.",
           "alvo": "meia-volta",
           "mecanismo": "troca-estado",
-          "detalhe": "As três pontas formam uma linha reta e um arco de meia volta com 180° aparece por cima; depois, um triângulo comprido e outro pontudo repetem a mesma junção, rapidinho."
+          "detalhe": "As três pontas formam uma linha reta e um arco de meia volta com 180° aparece por cima."
+        },
+        {
+          "ancora": "E num triângulo bem comprido e fininho, também dá meia volta?",
+          "alvo": "zappy",
+          "pose": "falando"
+        },
+        {
+          "ancora": "Boa pergunta, Zappy!",
+          "alvo": "meia-volta",
+          "mecanismo": "troca-estado",
+          "detalhe": "Um triângulo comprido e outro pontudo repetem a mesma junção, rapidinho; as pontas de cada um formam a mesma linha reta, com 180° por cima."
+        },
+        {
+          "ancora": "Boa pergunta, Zappy!",
+          "alvo": "zappy",
+          "pose": "pensando"
         },
         {
           "ancora": "É como dar meia volta no lugar: você estava de frente e fica de costas, girando cento e oitenta graus.",

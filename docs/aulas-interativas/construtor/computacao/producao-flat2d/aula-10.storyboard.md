@@ -6,19 +6,22 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-10.md). 
 
 ## Clipe computacao-construtor-a10-p01 · Quem disse, quando e como sabe
 
-Duração estimada: 66 s (pela fala) · Elenco: Helena, Dedé criança · Cenário: `sala-da-estacao`
+Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé criança · Cenário: `sala-da-estacao`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “No grupo da turma apareceu uma mensagem:” | próximo | O Dedé com o tablet; na tela, uma conversa desenhada com um balão de mensagem: a placa de trilha fechada e três exclamações. | Dedé `surpresa` | sala | situar |
-| 2 | “quem disse, quando disse e como sabe.” | médio da professora | Ao lado da Helena aparecem três cartões, um por vez: uma silhueta de pessoa, um calendário e um olho. | Helena `contar-dedos` | tablet | nomear as perguntas |
-| 3 | “o print de uma notícia do ano passado,” | detalhe | Um recorte de notícia amarelado, com o carimbo de uma data de um ano antes. | Helena `apontar-d` | outras fontes | a primeira fonte |
-| 4 | “a mesma mensagem encaminhada por três colegas,” | detalhe | Três balões iguais, com a mesma placa e as mesmas exclamações, cada um com a setinha de encaminhado. | Helena `apontar-d` | outras fontes | a segunda fonte |
-| 5 | “um aviso da guarda-parque, com a data de hoje,” | detalhe | Um aviso com a figura da guarda-parque de chapéu, o calendário com hoje marcado e um desenho dela na trilha, de manhã. | Helena `apontar-d` | outras fontes | a terceira fonte |
-| 6 | “Qual dessas fontes responde às três perguntas?” | comparação | As três fontes lado a lado, embaixo dos três cartões de pergunta; nada é marcado. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | avaliar as fontes |
-| 7 | “O aviso da guarda-parque:” | detalhe | Os três cartões de pergunta ganham um visto, um por vez, ligados ao aviso da guarda-parque. | Helena `apresentar` | outras fontes | confirmar o aquecimento |
-| 8 | “Elas contam como três confirmações, ou como uma só?” | detalhe | Os três balões encaminhados, parados, sem nenhuma linha entre eles. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | cópia ou nova evidência |
-| 9 | “Guarde essa ideia,” | médio da professora | Helena volta ao primeiro plano; as três fontes ficam ao fundo. | Helena `apresentar` | fontes | passar a vez |
+| 2 | “Vou avisar todo mundo agora mesmo!” | próximo | O Dedé fala, já com o dedo em cima do botão de encaminhar; a mensagem fica parada na tela. | Dedé `falando` | tablet | a pressa dele |
+| 3 | “quem disse, quando disse e como sabe.” | médio da professora | Ao lado da Helena aparecem três cartões, um por vez: uma silhueta de pessoa, um calendário e um olho. | Helena `contar-dedos` | tablet | nomear as perguntas |
+| 4 | “o print de uma notícia do ano passado,” | detalhe | Um recorte de notícia amarelado, com o carimbo de uma data de um ano antes. | Helena `apontar-d` | outras fontes | a primeira fonte |
+| 5 | “a mesma mensagem encaminhada por três colegas,” | detalhe | Três balões iguais, com a mesma placa e as mesmas exclamações, cada um com a setinha de encaminhado. | Helena `apontar-d` | outras fontes | a segunda fonte |
+| 6 | “um aviso da guarda-parque, com a data de hoje,” | detalhe | Um aviso com a figura da guarda-parque de chapéu, o calendário com hoje marcado e um desenho dela na trilha, de manhã. | Helena `apontar-d` | outras fontes | a terceira fonte |
+| 7 | “Qual dessas fontes responde às três perguntas?” | comparação | As três fontes lado a lado, embaixo dos três cartões de pergunta; nada é marcado. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | avaliar as fontes |
+| 8 | “O aviso da guarda-parque:” | detalhe | Os três cartões de pergunta ganham um visto, um por vez, ligados ao aviso da guarda-parque. | Helena `apresentar` | outras fontes | confirmar o aquecimento |
+| 9 | “Elas contam como três confirmações, ou como uma só?” | detalhe | Os três balões encaminhados, parados, sem nenhuma linha entre eles. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | cópia ou nova evidência |
+| 10 | “Guarde essa ideia,” | médio da professora | Helena volta ao primeiro plano; as três fontes ficam ao fundo. | Helena `apresentar` | fontes | passar a vez |
+
+**Voz do Dedé:** “Vou avisar todo mundo agora mesmo!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Termina em:** as três fontes ao fundo, com os balões encaminhados sem ligação entre si; Helena em escuta.
 
@@ -26,7 +29,7 @@ Duração estimada: 66 s (pela fala) · Elenco: Helena, Dedé criança · Cenár
 
 ## Clipe computacao-construtor-a10-p02 · Todos são vacas?
 
-Duração estimada: 65 s (pela fala) · Elenco: Helena, Debinha criança · Cenário: `van-da-expedicao`
+Duração estimada: 66 s (pela fala) · Elenco: Helena, Debinha criança · Cenário: `van-da-expedicao`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

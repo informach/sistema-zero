@@ -6,6 +6,7 @@ import {
   exportarHorta,
 } from '../src/components/activity-library/games/explorador/pulso-projeto'
 import {
+  quadrosDoExemplo,
   quente,
   rega,
   simularPulso,
@@ -107,4 +108,17 @@ test('O obstáculo preserva a posição anterior e o gerador destaca cada comand
       .slice(1)
       .map((q) => q.instrucao),
   ).toEqual([0, 1, 2, 3])
+})
+test('O exemplo monta o plano da cena, uma escolha por quadro, e para antes do resultado', () => {
+  for (let n = 1; n <= 15; n++)
+    for (const j of [0, 1]) {
+      const c = cena(n, j)
+      const exemplo = c.exemplo ?? []
+      expect(exemplo).toHaveLength(c.grupos.length)
+      const quadros = quadrosDoExemplo(c)
+      expect(quadros).toHaveLength(c.grupos.length + 1)
+      expect(quadros.at(-1)?.texto).toBe('Exemplo montado')
+      const resultado = simularPulso(c, exemplo).at(-1)?.texto
+      expect(quadros.map((q) => q.texto)).not.toContain(resultado)
+    }
 })

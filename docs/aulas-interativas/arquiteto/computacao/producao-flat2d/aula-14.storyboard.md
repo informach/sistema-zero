@@ -36,11 +36,14 @@ Duração estimada: 68 s (pela fala) · Elenco: Helena, Dedé Arquiteto · Cená
 | 3 | “o tempo médio caiu de 40 para 30 minutos.” | detalhe | Uma barra de tempo em escala fixa desce de 40 para 30 minutos. | Helena `apresentar`, câmera parada na barra | escala | o ganho |
 | 4 | “o sistema cortou as pausas,” | detalhe | Os blocos de pausa saem da escala, um a um, e a escala se fecha sem intervalos. | Dedé `surpresa` | barra | o custo |
 | 5 | “e não existe botão para contestar a escala.” | detalhe | Embaixo da escala, um espaço vazio pulsa onde caberia um botão de contestar. | Helena `apontar-d` | escala | sem revisão |
-| 6 | “olha mais de uma medida, inclui quem faz o trabalho” | comparação | No quadro de hipótese, duas barras lado a lado: o tempo de entrega e uma barra de pausas, ainda vazia, com um ícone de pessoa ao lado. | Helena `contar-dedos` | escala | teste responsável |
-| 7 | “o aplicativo vê que o primo do Dedé não parou para almoçar?” | detalhe | Só a barra de tempo à vista, com a escala sem pausas atrás; câmera parada. **Pausa de 3 s.** | Helena `escuta`; Dedé `pensar`, boca em repouso | tudo | o que uma medida esconde |
-| 8 | “Não vê.” | detalhe | A barra de tempo continua igual; atrás dela, a escala sem pausas fica em sombra. | Helena `apresentar`, `joinha-baixo` | escala | confirmar o aquecimento |
-| 9 | “Que outra medida você poria ao lado do tempo de entrega?” | comparação | As duas barras lado a lado, a de pausas ainda vazia, e o espaço do botão de contestar pulsando. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | medidas e participação |
-| 10 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, o painel de avisos da feira e a fila do atendimento com dois atendentes no balcão. | Helena `apresentar` | fila | passar a vez |
+| 6 | “Meu primo chega em casa moído, e o aplicativo comemora.” | próximo | O Dedé fala, com o celular na mão e a foto do primo em silhueta; a escala fica parada. | Dedé `falando` | escala | o que o número não mostra |
+| 7 | “olha mais de uma medida, inclui quem faz o trabalho” | comparação | No quadro de hipótese, duas barras lado a lado: o tempo de entrega e uma barra de pausas, ainda vazia, com um ícone de pessoa ao lado. | Helena `contar-dedos` | escala | teste responsável |
+| 8 | “o aplicativo vê que o primo do Dedé não parou para almoçar?” | detalhe | Só a barra de tempo à vista, com a escala sem pausas atrás; câmera parada. **Pausa de 3 s.** | Helena `escuta`; Dedé `pensar`, boca em repouso | tudo | o que uma medida esconde |
+| 9 | “Não vê.” | detalhe | A barra de tempo continua igual; atrás dela, a escala sem pausas fica em sombra. | Helena `apresentar` e `joinha-baixo` | escala | confirmar o aquecimento |
+| 10 | “Que outra medida você poria ao lado do tempo de entrega?” | comparação | As duas barras lado a lado, a de pausas ainda vazia, e o espaço do botão de contestar pulsando. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | medidas e participação |
+| 11 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, o painel de avisos da feira e a fila do atendimento com dois atendentes no balcão. | Helena `apresentar` | fila | passar a vez |
+
+**Voz do Dedé:** “Meu primo chega em casa moído, e o aplicativo comemora.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Termina em:** as duas barras com a de pausas vazia, o espaço do botão de contestar e a fila do atendimento da feira ao fundo; Helena em escuta.
 

@@ -11,6 +11,18 @@ leitura que falha guarda a janela e tenta de novo. O Esc só fecha a recusa. "Ca
 avisa quem monta (não há rota para a criança cancelar). Não está montado em lugar nenhum: a tela do
 convite é da MP-45. Testes: `tests/multiplayer-pedido.test.tsx` (+ o fixture de DOM).
 
+## A escala do dinheiro nos laboratórios do Visionário (22/12/2026)
+
+`construtor-financeira/escala-do-dinheiro.js`: o `M` das duas calculadoras (`arquiteto-calculos.js` e
+`arquiteto-intermediario-calculos.js`, que o avançado usa) multiplica pela escala do jogo aberto. Quem
+define: `usarEscalaDoJogo(host.tier, m.kind, n)` no `enter()` de `arquiteto.js` e de
+`arquiteto-intermediario.js` (só o laboratório do Visionário sai de 1, pela tabela do core
+`visionario-laboratorios.ts`). ⚠️ Valor em reais escrito na calculadora ou no player vai por `M(...)`,
+nunca `'R$ 20'` literal (o teste reprova). Os casos próprios do Visionário (`visionario-*-casos.js`) usam
+`comEscala(1, ...)`: os números deles nunca escalam. Teste: `tests/visionario-laboratorios.test.ts` (toda
+posição dos controles de cada laboratório; o Ouvir do conteúdo igual ao que a tela lê; a meta da
+investigação do avançado no índice do gabarito).
+
 ## O Faça você das aulas da Faísca (22/12/2026)
 
 - `faisca-game-lesson.tsx`: as mecânicas de `DA_FAISCA` não mostram "Ouvir a história" (era a fala do

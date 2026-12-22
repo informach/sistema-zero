@@ -6,7 +6,7 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-5.md). V
 
 ## Clipe computacao-explorador-a05-p01 · Detetives da verdade
 
-Duração estimada: 53 s (pela fala) · Elenco: Helena, Dedé criança · Cenário: `sala-do-clube`
+Duração estimada: 56 s (pela fala) · Elenco: Helena, Dedé criança, Zappy · Cenário: `sala-do-clube`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -17,18 +17,21 @@ Duração estimada: 53 s (pela fala) · Elenco: Helena, Dedé criança · Cenár
 | 5 | “Olha a sala do clube.” | conjunto | Sala com uma cesta de vime no chão, com a bola dentro, e uma cadeira com um urso de pelúcia; o Dedé ao lado. | Dedé `apresentar` | sala | situar |
 | 6 | “A bola está na cesta.” | próximo | A cesta com a bola, tudo parado. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | conferir |
 | 7 | “Isso, é verdade:” | detalhe | A bola dentro da cesta ganha um contorno; o cartão do visto aparece ao lado. | Helena `comemorar` | urso | confirmar o aquecimento |
-| 8 | “o urso está na cesta.” | conjunto | Nada muda na sala. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | conferir |
-| 9 | “o urso está sentado na cadeira,” | detalhe | Contorno no urso na cadeira e na cesta sem urso; o cartão do x aparece ao lado. | Helena `apontar-d` | bola | explicar o falso |
-| 10 | “quem decide se a frase é verdadeira não sou eu, é a cena.” | médio da professora | A sala fica ao fundo, com os dois cartões. | Helena `apontar-d` | sala | nomear a ideia |
-| 11 | “Guarde essa ideia,” | médio da professora | Helena se aproxima da câmera; a sala ao fundo. | Helena `apresentar` | sala | passar a vez |
+| 8 | “Agora eu digo uma: o urso está na cesta!” | conjunto | O Zappy entra voando e fala, pousado num canto da sala, longe da cesta e da cadeira; nada muda na sala. | Zappy `falando` | cesta e cadeira | o engano bobo |
+| 9 | “Faça o joinha.” | conjunto | Nada muda na sala; o Zappy fica parado no canto. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | conferir |
+| 10 | “o urso está sentado na cadeira,” | detalhe | Contorno no urso na cadeira e na cesta sem urso; o cartão do x aparece ao lado. | Helena `apontar-d` | bola | explicar o falso |
+| 11 | “quem decide se a frase é verdadeira não sou eu, é a cena.” | médio da professora | A sala fica ao fundo, com os dois cartões. | Helena `apontar-d` | sala | nomear a ideia |
+| 12 | “Guarde essa ideia,” | médio da professora | Helena se aproxima da câmera; a sala ao fundo. | Helena `apresentar` | sala | passar a vez |
+
+**Voz do Zappy:** “Agora eu digo uma: o urso está na cesta!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Termina em:** sala do clube com a bola na cesta e o urso na cadeira, os dois cartões ao lado; Helena em escuta.
 
-**Acervo usado:** `helena`, `dede-crianca`; cenário `sala-do-clube`; objetos `lupa`, `cartao-verdadeiro`, `cartao-falso`, `cesta`, `bola`, `cadeira`, `urso`.
+**Acervo usado:** `helena`, `dede-crianca`, `zappy`; cenário `sala-do-clube`; objetos `lupa`, `cartao-verdadeiro`, `cartao-falso`, `cesta`, `bola`, `cadeira`, `urso`.
 
 ## Clipe computacao-explorador-a05-p02 · A palavrinha não
 
-Duração estimada: 53 s (pela fala) · Elenco: Helena, Dedé criança · Cenário: `sala-do-clube`
+Duração estimada: 56 s (pela fala) · Elenco: Helena, Dedé criança · Cenário: `sala-do-clube`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -37,10 +40,13 @@ Duração estimada: 53 s (pela fala) · Elenco: Helena, Dedé criança · Cenár
 | 3 | “a bola não está na cesta,” | detalhe | Acima da cesta, a frase desenhada com figuras (bola, cesta) recebe o cartão NÃO entre elas; a bola não se mexe. | Helena `apontar-d` | bola | mostrar a negação |
 | 4 | “Faça o joinha.” | próximo | Tudo parado. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | conferir |
 | 5 | “agora é falso,” | detalhe | Contorno na bola lá dentro; o cartão do visto vira o cartão do x. | Helena `apresentar` | cesta | confirmar o aquecimento |
-| 6 | “tirou a bola da cesta e colocou no chão.” | conjunto | O Dedé pega a bola e a põe no chão, ao lado da cesta vazia. | Dedé `apresentar` | frase | mudar a cena |
-| 7 | “E agora, joinha para cima ou para baixo?” | comparação | A frase com o NÃO acima; a cesta vazia e a bola no chão; nenhum cartão aparece. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | reavaliar |
-| 8 | “quando a cena muda, a resposta também pode mudar.” | comparação | As duas cenas lado a lado: bola na cesta com o cartão do x, e bola no chão com um ponto de interrogação. | Helena `apresentar` | as duas cenas | nomear a ideia |
-| 9 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; as duas cenas ficam ao fundo. | Helena `apresentar` | cenas | passar a vez |
+| 6 | “Agora a bola vai passear no chão!” | próximo | O Dedé fala, com as mãos na bola, ainda dentro da cesta. | Dedé `falando` | frase | a brincadeira |
+| 7 | “tirou a bola da cesta e colocou no chão.” | conjunto | O Dedé pega a bola e a põe no chão, ao lado da cesta vazia. | Dedé `apresentar` | frase | mudar a cena |
+| 8 | “E agora, joinha para cima ou para baixo?” | comparação | A frase com o NÃO acima; a cesta vazia e a bola no chão; nenhum cartão aparece. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | reavaliar |
+| 9 | “quando a cena muda, a resposta também pode mudar.” | comparação | As duas cenas lado a lado: bola na cesta com o cartão do x, e bola no chão com um ponto de interrogação. | Helena `apresentar` | as duas cenas | nomear a ideia |
+| 10 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; as duas cenas ficam ao fundo. | Helena `apresentar` | cenas | passar a vez |
+
+**Voz do Dedé:** “Agora a bola vai passear no chão!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Termina em:** as duas cenas lado a lado, a segunda ainda com o ponto de interrogação; Helena em escuta.
 

@@ -10,7 +10,7 @@ Duração estimada: 65 s (pela fala) · Elenco: Helena, Dedé criança · Cenár
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “O Dedé quer saber o que a tartaruga come,” | conjunto | Cantinho de leitura do clube com o computador; ao lado, uma tartaruga num aquário raso; o Dedé olha para ela. | Dedé `pensar` | cantinho | situar |
+| 1 | “Eu quero saber o que a tartaruga come!” | conjunto | Cantinho de leitura do clube com o computador; ao lado, uma tartaruga num aquário raso; o Dedé fala, olhando para ela. | Dedé `falando` | cantinho | situar |
 | 2 | “um adulto fica junto” | médio da professora | Helena senta ao lado do Dedé, diante da tela. | Helena `apresentar` | tartaruga | pesquisar acompanhado |
 | 3 | “Primeiro o Dedé escreveu só tartaruga,” | detalhe | A caixa de busca com o desenho de uma tartaruga e a palavra tartaruga. | Dedé `apontar-d` | resto da tela | primeira busca |
 | 4 | “tartaruga de brinquedo, desenho de tartaruga e até um bolo” | detalhe | Três resultados entram um por vez como cartões com figura: o brinquedo, o desenho e o bolo em forma de tartaruga. | Helena `surpresa` | caixa de busca | humor |
@@ -21,25 +21,30 @@ Duração estimada: 65 s (pela fala) · Elenco: Helena, Dedé criança · Cenár
 | 9 | “como o guia de animais que eu escolhi.” | detalhe | Um guia de animais com uma tartaruga na capa aparece ao lado da tela. | Helena `apontar-d` | tela | fonte combinada |
 | 10 | “Guarde essa ideia,” | médio da professora | Helena volta ao primeiro plano; o computador e o guia ao fundo. | Helena `apresentar` | computador | passar a vez |
 
+**Voz do Dedé:** “Eu quero saber o que a tartaruga come!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
+
 **Termina em:** caixa de busca vazia e o guia de animais ao lado da tela; Helena em escuta.
 
 **Acervo usado:** `helena`, `dede-crianca`; cenário `cantinho-de-leitura`; objetos `computador`, `tartaruga`, `caixa-de-busca`, `resultados-tartaruga`, `bolo-tartaruga`, `icone-prato`, `guia-de-animais`.
 
 ## Clipe computacao-explorador-a11-p02 · O palpite da máquina
 
-Duração estimada: 60 s (pela fala) · Elenco: Helena, Debinha criança · Cenário: `cantinho-de-leitura`
+Duração estimada: 62 s (pela fala) · Elenco: Helena, Debinha criança, Zappy · Cenário: `cantinho-de-leitura`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “perguntou para um programa de inteligência artificial,” | conjunto | A Debinha com o tablet; na tela, um robozinho de palpites com um balão de resposta. | Debinha `apresentar` | cantinho | situar |
 | 2 | “sim, o pinguim voa bem alto.” | detalhe | O balão do palpite mostra um pinguim voando entre nuvens. | Helena `pensar` | tablet | ver o palpite |
 | 3 | “Faça joinha para cima” | médio da professora | O balão do palpite ao lado da Helena, parado. **Pausa de 3 s.** | Helena mostra `joinha-cima` e `joinha-baixo` e fica em `escuta`, boca em repouso | balão | julgar o palpite |
-| 4 | “junta palavras que costumam aparecer juntas,” | detalhe | Figuras de asa, pássaro e voar se juntam num balão, e o pinguim entra no meio por engano. | Helena `apresentar` | tablet | como a máquina erra |
-| 5 | “procurou pinguim no índice” | detalhe | O livro aberto no índice com figuras; o dedo da Debinha desce até o pinguim. | Debinha `apontar-d` | palpite | consultar a fonte |
-| 6 | “o pinguim tem asas, mas não voa.” | detalhe | A página do livro: o pinguim nadando debaixo d'água. | Helena `apresentar` | índice | conferir |
-| 7 | “o palpite e o livro disseram coisas diferentes,” | comparação | O palpite e a página do livro lado a lado; a página ganha um visto. | Helena `apresentar` | os dois | nomear a ideia |
-| 8 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; o livro fechado ao fundo. | Helena `apresentar` | livro | passar a vez |
+| 4 | “Mas a resposta veio com tanta certeza!” | próximo | O Zappy fala, olhando de longe o balão do palpite; o balão fica parado. | Zappy `falando` | balão do palpite | o engano comum |
+| 5 | “junta palavras que costumam aparecer juntas,” | detalhe | Figuras de asa, pássaro e voar se juntam num balão, e o pinguim entra no meio por engano. | Helena `apresentar` | tablet | como a máquina erra |
+| 6 | “procurou pinguim no índice” | detalhe | O livro aberto no índice com figuras; o dedo da Debinha desce até o pinguim. | Debinha `apontar-d` | palpite | consultar a fonte |
+| 7 | “o pinguim tem asas, mas não voa.” | detalhe | A página do livro: o pinguim nadando debaixo d'água. | Helena `apresentar` | índice | conferir |
+| 8 | “o palpite e o livro disseram coisas diferentes,” | comparação | O palpite e a página do livro lado a lado; a página ganha um visto. | Helena `apresentar` | os dois | nomear a ideia |
+| 9 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; o livro fechado ao fundo. | Helena `apresentar` | livro | passar a vez |
+
+**Voz do Zappy:** “Mas a resposta veio com tanta certeza!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Termina em:** livro de animais fechado ao fundo e o tablet apagado; Helena em escuta.
 
-**Acervo usado:** `helena`, `debinha-crianca`; cenário `cantinho-de-leitura`; objetos `tablet`, `balao-de-palpite`, `pinguim-voando`, `palavras-figura`, `livro-de-animais`, `indice-com-figuras`, `pinguim-nadando`.
+**Acervo usado:** `helena`, `debinha-crianca`, `zappy`; cenário `cantinho-de-leitura`; objetos `tablet`, `balao-de-palpite`, `pinguim-voando`, `palavras-figura`, `livro-de-animais`, `indice-com-figuras`, `pinguim-nadando`.

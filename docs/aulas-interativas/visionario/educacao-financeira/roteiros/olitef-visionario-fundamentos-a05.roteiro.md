@@ -4,36 +4,36 @@ Fonte de produção. Depois dos dois vídeos, o estudante participa da seção F
 
 ## Parte 1. O valor inicial como referência
 
-**Objetivo:** Distinguir capital, juros e montante e calcular crescimento simples com taxa e prazo compatíveis.
+**Objetivo:** Distinguir capital, juros e montante, converter a taxa para a unidade do prazo e calcular juros simples sobre a base fixa, reconhecendo o crescimento linear.
 
 **Clipe:** `olitef-visionario-fundamentos-a05-p01`
 
-**Na tela:** No "A taxa é anual e o prazo vem em meses", sublinhe a unidade da taxa e a do prazo em um contrato de exemplo. No "No regime simples, a base permanece fixa", desdobre um ano em doze meses e mostre a parcela de juros sobre o capital inicial. No "Oito meses geram noventa e seis reais de juros", marque capital e montante em alturas distintas e estenda a reta com o mesmo acréscimo mensal.
+**Na tela:** No "Dedé quer uma guitarra usada de mil reais", loja de instrumentos usados: Dedé olha a guitarra na parede, com a etiqueta 1.000; o vendedor, figurante, mostra uma proposta. Helena entra pela direita. No "Vinte e quatro por cento de mil, duzentos e quarenta de juros!", dedé fala, de olhos arregalados; no papel da proposta, a conta 24% de 1.000 = 240 aparece rabiscada. No "Será que é isso?", o papel parado com a conta rabiscada. Pausa de três segundos. No "as duas precisam falar a mesma língua antes da conta", duas réguas lado a lado: a da taxa, marcada ao ano, e a do prazo, em meses; a régua do ano se divide em doze partes. No "Nos juros simples, a base fica fixa", o bloco do capital, 1.000, fica parado; a cada mês, um bloco de juros de 20 sai dele e empilha ao lado. No "os saldos de cada mês ficam numa reta", os saldos 1.020, 1.040 e 1.060 viram pontos num gráfico e se ligam numa reta, com degraus iguais. No "Agora um contrato de exemplo cobra juros simples de dezoito por cento ao ano sobre oitocentos reais", fusão para o cartão do contrato: 800, 18% ao ano, 8 meses; as réguas do ano e dos meses aparecem vazias. No "os juros passam de cem reais?", o cartão parado com as réguas vazias e uma marca tracejada em 100. Pausa de quatro segundos.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] A taxa é anual e o prazo vem em meses. Antes de calcular juros, alinhe as unidades e identifique o regime. Os juros remuneram o uso de recursos ao longo do tempo.
+[curious] Dedé quer uma guitarra usada de mil reais, e o vendedor topou receber em três meses, com juros simples de vinte e quatro por cento ao ano. Dedé fez a conta rápida e se assustou. Vinte e quatro por cento de mil, duzentos e quarenta de juros! Será que é isso?
 
-[engaging, conversational voice] No regime simples, a base permanece fixa. Dezoito por cento ao ano correspondem a um e meio por cento por mês. Sobre oitocentos reais, isso gera doze reais a cada mês.
+[confident, clear, unhurried voice] Não é, porque a taxa é ao ano e o prazo é de três meses: as duas precisam falar a mesma língua antes da conta. Juros são o aluguel do dinheiro. O valor emprestado é o capital, o aluguel são os juros, e capital mais juros é o montante. Nos juros simples, a base fica fixa: todo mês a conta volta ao capital do começo. Então vinte e quatro por cento ao ano viram dois por cento ao mês, a décima segunda parte. Dois por cento de mil são vinte reais por mês, e em três meses, sessenta. O montante é de mil e sessenta. Num gráfico, os saldos de cada mês ficam numa reta, porque todo mês soma o mesmo valor, como numa progressão aritmética.
 
-[engaging, conversational voice] Oito meses geram noventa e seis reais de juros. O montante inclui também os oitocentos do começo. Represente isso numa reta e prolongue o prazo. Essa mesma reta serviria se cada juro passasse a render?
+[curious] Agora um contrato de exemplo cobra juros simples de dezoito por cento ao ano sobre oitocentos reais, por oito meses, sem outros custos e com o ano de doze meses. Antes de converter a taxa, um palpite: os juros passam de cem reais?
 ```
 
 ## Parte 2. Quando os juros entram na base
 
-**Objetivo:** Acompanhar crescimento composto por períodos e explicar a mudança da base.
+**Objetivo:** Comparar numa planilha juros simples e compostos pela fórmula de cada coluna e explicar a diferença entre crescer por acréscimos iguais e crescer por fatores iguais.
 
 **Clipe:** `olitef-visionario-fundamentos-a05-p02`
 
-**Na tela:** No "Comece duas colunas com seiscentos reais", monte uma planilha com período zero e período um, ainda com valores coincidentes. No "Observe a fórmula seguinte", revele as referências de cada célula e a diferença entre seiscentos e sessenta e seiscentos e sessenta e um reais e cinquenta centavos. No "Copie as fórmulas por mais uma linha", arraste as duas fórmulas e diferencie o valor armazenado do valor exibido.
+**Na tela:** No "Debinha abriu uma planilha no estágio", escritório do estágio: Debinha ao computador; a planilha desenhada ocupa a tela grande, com duas colunas, simples e composta. Helena entra pela esquerda. No "Na primeira linha, as duas mostram mil e cem", as duas células da primeira linha acendem com 1.100, iguais. No "Se as duas colunas começam iguais, como saber qual é a composta?", as duas colunas paradas, a primeira linha acesa, as fórmulas escondidas. Pausa de três segundos. No "Na coluna simples, a fórmula soma sempre cem", a fórmula da coluna simples aparece na barra: soma 100; a coluna desce 1.100, 1.200 e 1.300. No "Na coluna composta, a fórmula multiplica o saldo da linha anterior por um vírgula um", a fórmula da coluna composta aparece com uma seta para a célula de cima: vezes 1,1; a coluna desce 1.100, 1.210 e 1.331. No "Os dez reais a mais da segunda linha são juros sobre os primeiros cem de juros", os 10 a mais se destacam e ganham uma seta que volta aos primeiros 100 de juros. No "arredonde para centavos só no final", uma célula mostra 2 casas; a barra de fórmula mostra o valor com mais casas guardado. No "Agora duas simulações começam com seiscentos reais a cinco por cento por período", fusão para uma planilha nova: colunas A, simples, e B, composta, com 600 no período zero e as linhas seguintes vazias. No "em qual período B começa a passar A?", a planilha parada com as células vazias pulsando de leve. Pausa de quatro segundos.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Comece duas colunas com seiscentos reais. A cinco por cento por período, ambas chegam a seiscentos e trinta na primeira linha. Como descobrir se o modelo é simples ou composto?
+[curious] Debinha abriu uma planilha no estágio para simular uma aplicação de mil reais a dez por cento por período, em duas colunas: uma com juros simples e outra com juros compostos. Na primeira linha, as duas mostram mil e cem. Se as duas colunas começam iguais, como saber qual é a composta?
 
-[engaging, conversational voice] Observe a fórmula seguinte. Na primeira coluna acrescente sempre trinta reais. Na segunda multiplique o saldo anterior por um vírgula zero cinco. Na segunda linha, os juros incorporados já produzem mais um real e cinquenta centavos.
+[confident, clear, unhurried voice] A diferença está no que cada fórmula usa como base. Na coluna simples, a fórmula soma sempre cem, os juros sobre o capital do começo: mil e cem, mil e duzentos, mil e trezentos. É crescimento linear, por acréscimos iguais. Na coluna composta, a fórmula multiplica o saldo da linha anterior por um vírgula um: mil e cem, depois mil duzentos e dez, depois mil trezentos e trinta e um. Os dez reais a mais da segunda linha são juros sobre os primeiros cem de juros. É crescimento exponencial, por fatores iguais, como numa progressão geométrica. E um cuidado de planilha: o valor guardado na célula pode ter mais casas do que o valor que aparece, então arredonde para centavos só no final.
 
-[engaging, conversational voice] Copie as fórmulas por mais uma linha. Uma sequência soma uma constante. A outra cresce por um fator constante, de forma exponencial. Preserve as casas decimais e arredonde para centavos só no final.
+[curious] Agora duas simulações começam com seiscentos reais a cinco por cento por período: A com juros simples e B com juros compostos, sem aportes nem custos. Antes de preencher a planilha, um palpite: em qual período B começa a passar A?
 ```

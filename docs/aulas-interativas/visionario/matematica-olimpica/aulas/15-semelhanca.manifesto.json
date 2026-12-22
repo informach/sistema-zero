@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-15-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 15-semelhanca.roteiro.md, Parte 1."
+      "plannedVideo": "Título: A imagem do projetor na parede\n\nFala integral e direção visual no roteiro 15-semelhanca.roteiro.md, Parte 1."
     },
     {
       "key": "video-15-ideia-1",
-      "plannedVideo": "Título: Figuras com a mesma forma\n\nFala integral e direção visual no roteiro 15-semelhanca.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-15-ideia-2",
-      "plannedVideo": "Título: Razão de semelhança e medidas\n\nFala integral e direção visual no roteiro 15-semelhanca.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-15-ideia-3",
-      "plannedVideo": "Título: Triângulos que se repetem\n\nFala integral e direção visual no roteiro 15-semelhanca.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-15-ideia-4",
-      "plannedVideo": "Título: Áreas de figuras semelhantes\n\nFala integral e direção visual no roteiro 15-semelhanca.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-15-ideia-5",
-      "plannedVideo": "Título: Semelhança para argumentar\n\nFala integral e direção visual no roteiro 15-semelhanca.roteiro.md, Parte 6."
+      "plannedVideo": "Título: A vela da maquete: medir de novo ou usar a razão\n\nFala integral e direção visual no roteiro 15-semelhanca.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,44 +26,48 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: razão 2, área do menor 6. A razão das áreas é 2 × 2 = 4: área 24.",
+              "rever": "No vídeo: se o lado fica k vezes maior, a área fica k vezes k maior, porque a base e a altura crescem juntas.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "O maior é o menor ampliado e girado. Toque num lado do menor e no lado que corresponde a ele no maior.",
+                "prompt": "O maior é o menor, de área 30, ampliado e girado. Toque num lado do menor e no lado que corresponde a ele no maior.",
                 "hints": ["Ligue cada lado do menor ao lado do maior que é o dobro dele."],
                 "config": {
                   "mechanic": "aula_arq_semelhanca",
                   "momento": 1,
-                  "figura": "retangulo",
+                  "figura": "retangulo-5-12-13",
                   "plano": ["Ligar os lados", "Cobrir com cópias", "Área do maior"],
                   "tema": "#7036a7",
                   "previsao": {
-                    "pergunta": "O lado dobra. Quantas cópias do menor cobrem o maior?",
-                    "opcoes": ["2 cópias", "4 cópias", "8 cópias"]
+                    "pergunta": "A área do menor é 30. Com o lado dobrado, a do maior passa de 100?",
+                    "opcoes": ["Passa", "Não passa"]
                   },
                   "fronteira": {
-                    "afirmacao": "Dobrar os lados dobra qualquer medida da figura.",
+                    "afirmacao": "Dobrar os lados de um triângulo multiplica qualquer medida dele por 4.",
                     "casos": [
-                      "Um lado: 3 vira 6",
-                      "Perímetro: 12 vira 24",
-                      "Área do triângulo de 6"
+                      "Área: 30 vira 120",
+                      "Perímetro: 30 vira 60",
+                      "Lados 6, 8, 10 e 5, 12, 13"
                     ],
-                    "pergunta": "Para a afirmação valer, que medida pode ser?",
+                    "pergunta": "Para \"vezes 4\" valer, de que medida se fala?",
                     "condicoes": [
-                      "Só medidas de triângulos.",
-                      "Só comprimentos: lados e perímetro.",
-                      "Só figuras com ângulo reto."
+                      "Só triângulos com ângulo reto.",
+                      "Só medidas de área.",
+                      "Só lados inteiros."
                     ]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_arq_semelhanca",
-                  "areaMaior": 24,
+                  "areaMaior": 120,
                   "registro": [
                     {
                       "certo": 4,
                       "erros": [
+                        {
+                          "valor": 2,
+                          "fala": "2 é o fator do lado. Conte as cópias que cobrem o maior."
+                        },
                         {
                           "valor": 8,
                           "fala": "Conte só as cópias dentro do maior."
@@ -88,38 +76,38 @@
                       "outro": "O lado é que dobrou. Conte as cópias que cobrem o maior."
                     },
                     {
-                      "certo": 24,
+                      "certo": 120,
                       "erros": [
                         {
-                          "valor": 12,
-                          "fala": "12 = 6 × 2 usa o fator do lado. São 4 cópias de 6."
+                          "valor": 60,
+                          "fala": "60 = 30 × 2 usa o fator do lado. A área segue as cópias que cobrem o maior."
                         },
                         {
-                          "valor": 10,
-                          "fala": "6 + 4 soma. São 4 cópias, cada uma de área 6."
+                          "valor": 34,
+                          "fala": "30 + 4 soma. Cada cópia tem a área inteira do menor."
                         },
                         {
-                          "valor": 36,
-                          "fala": "36 = 6 × 6. São 4 cópias de 6."
+                          "valor": 900,
+                          "fala": "900 = 30 × 30 multiplica a área por ela mesma. Use o número de cópias."
                         }
                       ],
-                      "outro": "Cada cópia tem área 6. Junte as 4."
+                      "outro": "Cada cópia tem a área do menor. Junte todas as que cobrem o maior."
                     }
                   ],
-                  "explanation": "Isso! Área 24: o lado dobrou e a área ficou 4 vezes maior.",
-                  "previsao": 1,
+                  "explanation": "Isso! Lado × 2, área × 4: 4 cópias de 30 dão 120. O perímetro, que também era 30, só dobra.",
+                  "previsao": 0,
                   "fronteira": {
-                    "caso": 2,
+                    "caso": 1,
                     "falasCasos": [
-                      "Um lado é comprimento: 3 vira 6, dobra. Este caso só confirma.",
-                      "O perímetro soma os lados: 12 vira 24, dobra. Também só confirma.",
-                      "No maior cabem 4 cópias: a área vai de 6 a 24, não 12. A afirmação cai!"
+                      "4 cópias de 30 cobrem o maior: 120, 4 vezes. Este caso só confirma.",
+                      "5 + 12 + 13 = 30 vira 10 + 24 + 26 = 60: só 2 vezes. A afirmação cai!",
+                      "Esses dois nem têm a mesma forma: não é ampliação. Nem testa a afirmação."
                     ],
                     "certa": 1,
                     "falas": [
-                      "O 3-4-5 é triângulo, e a área foi de 6 a 24, não 12.",
-                      "Isso! Área 24: o lado dobrou e a área ficou 4 vezes maior.",
-                      "O 3-4-5 tem ângulo reto, e a área foi de 6 a 24, não 12."
+                      "O 5-12-13 tem ângulo reto, e o perímetro foi de 30 a 60, só 2 vezes.",
+                      "Isso! Lado × 2, área × 4: 4 cópias de 30 dão 120. O perímetro, que também era 30, só dobra.",
+                      "5, 12 e 13 são inteiros, e o perímetro só dobrou: de 30 a 60."
                     ]
                   }
                 }
@@ -128,70 +116,74 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: razão 2 e área 9 → 36. A área multiplica por 4, não por 2.",
+              "rever": "No vídeo: a razão ao quadrado vale para qualquer figura com a mesma forma, até para uma vela de borda curva.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora o menor tem área 12. Ligue cada lado do menor ao lado correspondente do maior.",
-                "hints": ["O lado dobrou. Quantas cópias do menor cobrem o maior?"],
+                "prompt": "Agora o menor tem área 84. Ligue cada lado do menor ao lado correspondente do maior.",
+                "hints": ["Os lados dobraram. Pense nas cópias do menor que cobririam o maior."],
                 "config": {
                   "mechanic": "aula_arq_semelhanca",
                   "momento": 2,
-                  "figura": "isosceles",
+                  "figura": "escaleno-13-14-15",
                   "plano": ["Ligar os lados", "Área do maior"],
                   "tema": "#7036a7",
                   "previsao": {
-                    "pergunta": "Agora o menor tem área 12. O número de cópias muda?",
-                    "opcoes": ["Continua 4", "Vira 8"]
+                    "pergunta": "Agora um triângulo sem ângulo reto. Com os lados dobrados, a área...",
+                    "opcoes": ["Fica 4 vezes", "Fica 2 vezes", "Depende da forma"]
                   },
                   "fronteira": {
-                    "afirmacao": "Se um lado dobra, a área fica 4 vezes maior.",
+                    "afirmacao": "Lados proporcionais na razão 2 sempre multiplicam a área por 4.",
                     "casos": [
-                      "Quadrado de lado 3 → 6",
-                      "Retângulo 2 × 3 → 4 × 3",
-                      "Triângulo de área 12"
+                      "13-14-15 e 26-28-30",
+                      "Quadrado de lado 2 e losango de lado 4",
+                      "13-14-15 e 5-12-13"
                     ],
-                    "pergunta": "Quando dobrar o lado multiplica a área por 4?",
+                    "pergunta": "Para lados proporcionais garantirem área × 4, o que mais precisa valer?",
                     "condicoes": [
-                      "Quando a figura é um retângulo.",
-                      "Quando o lado que dobra é a base.",
-                      "Quando todos os lados dobram: a mesma forma."
+                      "Os ângulos correspondentes são iguais: a mesma forma.",
+                      "As figuras têm lados inteiros.",
+                      "As figuras têm 4 lados."
                     ]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_arq_semelhanca",
-                  "areaMaior": 48,
+                  "areaMaior": 336,
                   "registro": [
                     {
-                      "certo": 48,
+                      "certo": 336,
                       "erros": [
                         {
-                          "valor": 24,
-                          "fala": "24 = 12 × 2 usa o fator do lado. Veja: 2 cópias cobrem só metade."
+                          "valor": 168,
+                          "fala": "168 = 84 × 2 usa o fator do lado. Veja quantas cópias cabem no maior."
                         },
                         {
-                          "valor": 36,
-                          "fala": "36 = 12 × 3: três cópias ainda não cobrem o maior."
+                          "valor": 252,
+                          "fala": "252 = 84 × 3: três cópias ainda não cobrem o maior."
+                        },
+                        {
+                          "valor": 88,
+                          "fala": "84 + 4 soma. Cada cópia tem a área inteira do menor."
                         }
                       ],
-                      "outro": "O lado dobrou. Quantas cópias de área 12 cobrem o maior?"
+                      "outro": "Os lados dobraram. Quantas cópias de área 84 cobririam o maior?"
                     }
                   ],
-                  "explanation": "Área 48: o lado dobrou e cabem 4 cópias de área 12.",
+                  "explanation": "Isso! Lados × 2 com a mesma forma: área × 4, de 84 para 336.",
                   "previsao": 0,
                   "fronteira": {
                     "caso": 1,
                     "falasCasos": [
-                      "Os 2 lados dobram: 9 vira 36, 4 vezes. Este caso só confirma.",
-                      "Só a base dobra: 6 vira 12, só 2 vezes. A afirmação cai!",
-                      "Todos os lados dobram: 12 vira 48, 4 vezes. Também só confirma."
+                      "Triângulos com lados proporcionais têm a mesma forma: 84 vira 336. Só confirma.",
+                      "Os 4 lados dobram, mas o losango com ângulo de 30° tem área 8, não 4 × 4 = 16. A afirmação cai!",
+                      "Os lados não são proporcionais: nem testa a afirmação."
                     ],
-                    "certa": 2,
+                    "certa": 0,
                     "falas": [
-                      "2 × 3 virou 4 × 3, é retângulo, e a área só dobrou: 12.",
-                      "No 2 × 3 a base dobrou, e a área foi de 6 a 12, não 24.",
-                      "Área 48: o lado dobrou e cabem 4 cópias de área 12."
+                      "Isso! Lados × 2 com a mesma forma: área × 4, de 84 para 336.",
+                      "O quadrado de lado 2 e o losango de lado 4 têm lados inteiros, e a área é 8, não 16.",
+                      "Quadrado e losango têm 4 lados, e a área é 8, não 16."
                     ]
                   }
                 }
@@ -203,14 +195,14 @@
     },
     {
       "key": "video-15-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 15-semelhanca.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Prova ou contraexemplo: perímetro dobrado, área vezes quatro\n\nFala integral e direção visual no roteiro 15-semelhanca.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar mesma forma, medidas que mudam por fatores, conferindo condições e resultado.",
+      "title": "A imagem do projetor na parede",
+      "objective": "Reconhecer figuras semelhantes pela razão entre os lados e pelos ângulos iguais, justificar por que a razão k multiplica os comprimentos por k e as áreas por k ao quadrado, e dizer quando lados proporcionais ou ângulos iguais bastam para garantir a mesma forma.",
       "intent": "explanation",
       "blockKeys": ["video-15-ideia"],
       "workspaceKey": null,
@@ -223,8 +215,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Figuras com a mesma forma",
-      "objective": "Explicar e aplicar mesma forma, medidas que mudam por fatores, conferindo condições e resultado.",
+      "title": "A vela da maquete: medir de novo ou usar a razão",
+      "objective": "Reconhecer figuras semelhantes pela razão entre os lados e pelos ângulos iguais, justificar por que a razão k multiplica os comprimentos por k e as áreas por k ao quadrado, e dizer quando lados proporcionais ou ângulos iguais bastam para garantir a mesma forma.",
       "intent": "explanation",
       "blockKeys": ["video-15-ideia-1"],
       "workspaceKey": null,
@@ -236,65 +228,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Razão de semelhança e medidas",
-      "objective": "Explicar e aplicar mesma forma, medidas que mudam por fatores, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-15-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-15-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Triângulos que se repetem",
-      "objective": "Explicar e aplicar mesma forma, medidas que mudam por fatores, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-15-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-15-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Áreas de figuras semelhantes",
-      "objective": "Explicar e aplicar mesma forma, medidas que mudam por fatores, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-15-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-15-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Semelhança para argumentar",
-      "objective": "Explicar e aplicar mesma forma, medidas que mudam por fatores, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-15-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-15-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar mesma forma, medidas que mudam por fatores, conferindo condições e resultado.",
+      "objective": "Reconhecer figuras semelhantes pela razão entre os lados e pelos ângulos iguais, justificar por que a razão k multiplica os comprimentos por k e as áreas por k ao quadrado, e dizer quando lados proporcionais ou ângulos iguais bastam para garantir a mesma forma.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -307,8 +243,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar mesma forma, medidas que mudam por fatores, conferindo condições e resultado.",
+      "title": "Prova ou contraexemplo: perímetro dobrado, área vezes quatro",
+      "objective": "Reconhecer figuras semelhantes pela razão entre os lados e pelos ângulos iguais, justificar por que a razão k multiplica os comprimentos por k e as áreas por k ao quadrado, e dizer quando lados proporcionais ou ângulos iguais bastam para garantir a mesma forma.",
       "intent": "explanation",
       "blockKeys": ["video-15-conferir"],
       "workspaceKey": null,
@@ -320,5 +256,11 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": [
+    "verificacao",
+    "video-15-ideia-2",
+    "video-15-ideia-3",
+    "video-15-ideia-4",
+    "video-15-ideia-5"
+  ]
 }

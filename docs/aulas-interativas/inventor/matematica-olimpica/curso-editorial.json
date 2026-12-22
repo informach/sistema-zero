@@ -11,7 +11,7 @@
   "slug": "matematica-olimpica-inventor",
   "estado": "autoria-local",
   "pasta": "docs/aulas-interativas/inventor/matematica-olimpica",
-  "apresentador": "Helena, desenhada em flat 2D e com a voz do ElevenLabs; Dedé e Debinha atuam sem voz própria.",
+  "apresentador": "Helena, desenhada em flat 2D e com a voz do ElevenLabs; Dedé, Debinha e o Zappy dizem frases curtas com a própria voz.",
   "aulas": [
     {
       "id": "contar-e-comparar",
@@ -24,8 +24,25 @@
         {
           "key": "ideia",
           "titulo": "Uma regra para o adversário",
-          "fala": "[upbeat, welcoming voice] O Dedé está programando um jogo de cartas no Estúdio, e o adversário é o computador: com três cartas, ele precisa montar o maior número. [engaging, energetic, conversational voice] Para isso, o Dedé precisa de uma regra que funcione com quaisquer cartas. [curious] Que regra você colocaria no programa? [short pause] [engaging, energetic, conversational voice] A hipótese do Dedé: o maior algarismo vai na casa que vale mais, e assim por diante. [confident, clear, unhurried voice] Ele testou com seis, um e oito e chegou a oitocentos e sessenta e um. [curious] Um teste que deu certo prova que a regra vale sempre? [short pause] [thoughtful] Ainda não: o teste mostra um caso, e a regra precisa de um porquê. Repare no que cada casa vale: oitocentos e sessenta e um é oito vezes cem, mais seis vezes dez, mais um. [confident, clear, unhurried voice] Agora troque o oito e o seis de lugar: seiscentos e oitenta e um. A centena perdeu duzentos, e a dezena ganhou só vinte. [pleased, lively voice] Por isso a regra vale para quaisquer cartas: uma centena a mais vale mais do que tudo o que cabe nas duas casas de trás, que chegam no máximo a noventa e nove. [upbeat, encouraging voice] Escolha três cartas quaisquer, monte o maior número e explique em voz alta por que nenhuma troca melhora. [short pause] Agora clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] Oi, eu sou a Helena, e este é o curso Estratégias para problemas novos: problemas de olimpíada que você nunca viu, como a primeira fase de um jogo novo. [curious] É tipo jogo novo, quando eu pulo o tutorial e vou testando? [pleased, lively voice] Quase isso, Zappy! Você vai levantar hipóteses, pôr cada uma à prova e explicar por que a estratégia funciona. [engaging, energetic, conversational voice] Em cada aula, primeiro você assiste; depois, no Faça você, aposta, resolve e explica o porquê. [curious] Vamos começar? [upbeat, welcoming voice] O Dedé está programando um jogo de cartas no Estúdio, e o adversário é o computador: com três cartas, ele precisa montar o maior número. [engaging, energetic, conversational voice] Para isso, o Dedé precisa de uma regra que funcione com quaisquer cartas. [curious] Que regra você colocaria no programa? [short pause] [engaging, energetic, conversational voice] A hipótese do Dedé: o maior algarismo vai na casa que vale mais, e assim por diante. [confident, clear, unhurried voice] Ele testou com seis, um e oito e chegou a oitocentos e sessenta e um. [curious] Um teste que deu certo prova que a regra vale sempre? [short pause] [thoughtful] Ainda não: o teste mostra um caso, e a regra precisa de um porquê. Repare no que cada casa vale: oitocentos e sessenta e um é oito vezes cem, mais seis vezes dez, mais um. [confident, clear, unhurried voice] Agora troque o oito e o seis de lugar: seiscentos e oitenta e um. A centena perdeu duzentos, e a dezena ganhou só vinte. [pleased, lively voice] Por isso a regra vale para quaisquer cartas: uma centena a mais vale mais do que tudo o que cabe nas duas casas de trás, que chegam no máximo a noventa e nove. [upbeat, encouraging voice] Escolha três cartas quaisquer, monte o maior número e explique em voz alta por que nenhuma troca melhora. [short pause] Agora clique em Próxima parte.",
           "naTela": [
+            [
+              "Oi, eu sou a Helena, e este é o curso Estratégias para problemas novos: problemas de olimpíada que você nunca viu, como a primeira fase de um jogo novo.",
+              "fundo claro do curso; Helena de frente, com o título “Estratégias para problemas novos” ao lado dela"
+            ],
+            [
+              "É tipo jogo novo, quando eu pulo o tutorial e vou testando?",
+              "o Zappy entra voando, aceso, e pousa ao lado do título, do outro lado da Helena"
+            ],
+            [
+              "Quase isso, Zappy!",
+              "três desenhos aparecem um de cada vez, quando nomeados: um balão com um ponto de interrogação; um quadro com um teste e um visto; uma seta com a palavra “porquê”"
+            ],
+            [
+              "Em cada aula, primeiro você assiste; depois, no Faça você, aposta, resolve e explica o porquê.",
+              "os três desenhos ficam pequenos em fila; ao lado, um vídeo e, depois dele, a tela do Faça você"
+            ],
+            ["Vamos começar?", "a abertura sai da tela; entra o quarto do Dedé"],
             [
               "O Dedé está programando um jogo de cartas no Estúdio, e o adversário é o computador: com três cartas, ele precisa montar o maior número.",
               "quarto do Dedé; ele sentado à escrivaninha, de frente para o notebook; na tela, três cartas viradas e a palavra “Adversário”. Helena à esquerda"
@@ -118,15 +135,15 @@
         {
           "key": "conferir",
           "titulo": "Olho no raciocínio: setenta e cinco contra oito",
-          "fala": "[upbeat, welcoming voice] Na educação física, a turma cronometrou uma volta na quadra. A Debinha fez em nove vírgula oito segundos, e o Dedé, em nove vírgula setenta e cinco. [thoughtful] O Dedé ficou chateado: setenta e cinco é maior que oito, então o tempo dele foi maior, e ele perdeu. [curious] Onde está a falha no raciocínio do Dedé? [short pause] [reassuring, encouraging voice] Depois da vírgula, cada casa também vale pela posição. O sete de nove vírgula setenta e cinco está na casa dos décimos, e o cinco, na dos centésimos. Comparar setenta e cinco com oito mistura casas diferentes. [confident, clear, unhurried voice] Comparando casa por casa, da esquerda para a direita: os dois têm nove inteiros, e nos décimos o Dedé tem sete e a Debinha tem oito. Então o tempo do Dedé é menor. [pleased, lively voice] E, numa corrida, o menor tempo vence. O Dedé foi o mais rápido e nem tinha percebido. [engaging, energetic, conversational voice] É a mesma ideia das cartas: a casa da esquerda decide, e as de trás só desempatam. [upbeat, encouraging voice] Explique em voz alta, como se fosse para o Dedé, por que nove vírgula setenta e cinco é menor que nove vírgula oito. [short pause] Quando terminar, clique em Concluir aula.",
+          "fala": "[upbeat, welcoming voice] Na educação física, a turma cronometrou uma volta na quadra. A Debinha fez em nove vírgula oito segundos, e o Dedé, em nove vírgula setenta e cinco. [thoughtful] Perdi: setenta e cinco é maior que oito, então meu tempo foi maior. [curious] Onde está a falha no raciocínio do Dedé? [short pause] [reassuring, encouraging voice] Depois da vírgula, cada casa também vale pela posição. O sete de nove vírgula setenta e cinco está na casa dos décimos, e o cinco, na dos centésimos. Comparar setenta e cinco com oito mistura casas diferentes. [confident, clear, unhurried voice] Comparando casa por casa, da esquerda para a direita: os dois têm nove inteiros, e nos décimos o Dedé tem sete e a Debinha tem oito. Então o tempo do Dedé é menor. [pleased, lively voice] E, numa corrida, o menor tempo vence. O Dedé foi o mais rápido e nem tinha percebido. [engaging, energetic, conversational voice] É a mesma ideia das cartas: a casa da esquerda decide, e as de trás só desempatam. [upbeat, encouraging voice] Explique em voz alta, como se fosse para o Dedé, por que nove vírgula setenta e cinco é menor que nove vírgula oito. [short pause] Quando terminar, clique em Concluir aula.",
           "naTela": [
             [
               "Na educação física, a turma cronometrou uma volta na quadra.",
               "quadra da escola; Dedé e Debinha de camiseta de time, ofegantes, ao lado da arquibancada; no placar eletrônico, dois tempos: 9,8 s e 9,75 s. Helena à esquerda"
             ],
             [
-              "O Dedé ficou chateado: setenta e cinco é maior que oito, então o tempo dele foi maior, e ele perdeu.",
-              "um balão de pensamento sobre o Dedé com 75 > 8; ele de ombros caídos"
+              "Perdi: setenta e cinco é maior que oito, então meu tempo foi maior.",
+              "Dedé fala, de ombros caídos; um balão de pensamento sobre ele com 75 > 8; nada mais se mexe"
             ],
             ["Onde está a falha no raciocínio do Dedé?", "pausa de 3 s: nada se mexe"],
             [
@@ -383,15 +400,19 @@
         {
           "key": "conferir",
           "titulo": "Olho no raciocínio: o terço de quê?",
-          "fala": "[upbeat, welcoming voice] A Debinha ganhou uma caixa com trinta bombons. Deu um terço para o time de vôlei e, depois, metade do que sobrou para a família. [thoughtful] O Dedé fez a conta de cabeça: um terço de trinta são dez, metade de trinta são quinze, então saíram vinte e cinco, e sobraram só cinco. [curious] Em que passo o raciocínio do Dedé escorregou? [short pause] [reassuring, encouraging voice] No segundo passo. A metade era do que sobrou, e não da caixa inteira. Depois que dez bombons saíram, o novo inteiro passou a ser vinte. [confident, clear, unhurried voice] Metade de vinte são dez para a família, e sobram dez bombons, um terço da caixa. [engaging, energetic, conversational voice] Para conferir, some as três partes: dez, mais dez, mais dez dá trinta, a caixa toda. Na conta do Dedé, a soma passava da caixa sem ninguém perceber. [upbeat, encouraging voice] Explique em voz alta, como se fosse para o Dedé, qual era o inteiro em cada passo. [short pause] Quando terminar, clique em Concluir aula.",
+          "fala": "[upbeat, welcoming voice] A Debinha ganhou uma caixa com trinta bombons. Deu um terço para o time de vôlei e, depois, metade do que sobrou para a família. [thoughtful] O Dedé fez a conta de cabeça: um terço de trinta são dez, e metade de trinta são quinze. [confident, clear, unhurried voice] Moleza: saíram vinte e cinco, então sobraram só cinco bombons. [curious] Em que passo o raciocínio do Dedé escorregou? [short pause] [reassuring, encouraging voice] No segundo passo. A metade era do que sobrou, e não da caixa inteira. Depois que dez bombons saíram, o novo inteiro passou a ser vinte. [confident, clear, unhurried voice] Metade de vinte são dez para a família, e sobram dez bombons, um terço da caixa. [engaging, energetic, conversational voice] Para conferir, some as três partes: dez, mais dez, mais dez dá trinta, a caixa toda. Na conta do Dedé, a soma passava da caixa sem ninguém perceber. [upbeat, encouraging voice] Explique em voz alta, como se fosse para o Dedé, qual era o inteiro em cada passo. [short pause] Quando terminar, clique em Concluir aula.",
           "naTela": [
             [
               "A Debinha ganhou uma caixa com trinta bombons.",
               "cozinha; Debinha com a caixa aberta de 30 bombons em cinco fileiras de 6; Dedé apoiado na bancada. Helena à esquerda"
             ],
             [
-              "O Dedé fez a conta de cabeça: um terço de trinta são dez, metade de trinta são quinze, então saíram vinte e cinco, e sobraram só cinco.",
-              "um balão de pensamento sobre o Dedé com 10 + 15 = 25 e 30 − 25 = 5"
+              "O Dedé fez a conta de cabeça: um terço de trinta são dez, e metade de trinta são quinze.",
+              "um balão de pensamento sobre o Dedé com 10 + 15 = 25"
+            ],
+            [
+              "Moleza: saíram vinte e cinco, então sobraram só cinco bombons.",
+              "Dedé fala, apontando a caixa; no balão, embaixo, 30 − 25 = 5; nada mais se mexe"
             ],
             ["Em que passo o raciocínio do Dedé escorregou?", "pausa de 3 s: nada se mexe"],
             [
@@ -641,15 +662,15 @@
         {
           "key": "conferir",
           "titulo": "Olho no raciocínio: desconto em cima de desconto",
-          "fala": "[upbeat, welcoming voice] Numa loja de esportes, um tênis de cem reais tinha dez por cento de desconto na etiqueta e mais dez por cento no caixa. [thoughtful] A Debinha comemorou: dez mais dez, são vinte por cento de desconto, vinte reais a menos. [curious] O tênis vai mesmo sair vinte reais mais barato? [short pause] [reassuring, encouraging voice] Não vai. O primeiro desconto é de dez por cento de cem: dez reais, e o tênis vai para noventa. O segundo desconto já é de dez por cento de noventa: nove reais. [confident, clear, unhurried voice] Então o tênis sai por oitenta e um. O desconto total foi de dezenove reais, um pouco menos do que vinte, porque o segundo desconto foi calculado sobre uma base menor. [engaging, energetic, conversational voice] Porcentagens seguidas não se somam, porque cada uma tem a sua base. [upbeat, encouraging voice] Explique em voz alta, como se fosse para a Debinha, por que o segundo desconto foi de nove reais, e não de dez. [short pause] Quando terminar, clique em Concluir aula.",
+          "fala": "[upbeat, welcoming voice] Numa loja de esportes, um tênis de cem reais tinha dez por cento de desconto na etiqueta e mais dez por cento no caixa. [interested, animated voice] Dez mais dez: vinte por cento de desconto, vinte reais a menos! [curious] O tênis vai mesmo sair vinte reais mais barato? [short pause] [reassuring, encouraging voice] Não vai. O primeiro desconto é de dez por cento de cem: dez reais, e o tênis vai para noventa. O segundo desconto já é de dez por cento de noventa: nove reais. [confident, clear, unhurried voice] Então o tênis sai por oitenta e um. O desconto total foi de dezenove reais, um pouco menos do que vinte, porque o segundo desconto foi calculado sobre uma base menor. [engaging, energetic, conversational voice] Porcentagens seguidas não se somam, porque cada uma tem a sua base. [upbeat, encouraging voice] Explique em voz alta, como se fosse para a Debinha, por que o segundo desconto foi de nove reais, e não de dez. [short pause] Quando terminar, clique em Concluir aula.",
           "naTela": [
             [
               "Numa loja de esportes, um tênis de cem reais tinha dez por cento de desconto na etiqueta e mais dez por cento no caixa.",
               "loja de esportes; Debinha segura um tênis com a etiqueta 100 e dois selos de −10%; Dedé olha a vitrine. Helena à esquerda"
             ],
             [
-              "A Debinha comemorou: dez mais dez, são vinte por cento de desconto, vinte reais a menos.",
-              "um balão de pensamento sobre a Debinha com 10% + 10% = 20% e − R$ 20"
+              "Dez mais dez: vinte por cento de desconto, vinte reais a menos!",
+              "Debinha fala, comemorando com o tênis na mão; um balão de pensamento sobre ela com 10% + 10% = 20% e − R$ 20; nada mais se mexe"
             ],
             ["O tênis vai mesmo sair vinte reais mais barato?", "pausa de 3 s: nada se mexe"],
             [
@@ -807,7 +828,7 @@
         {
           "key": "ideia",
           "titulo": "Um centímetro no mapa",
-          "fala": "[upbeat, welcoming voice] A Debinha vai correr uma prova de orientação no parque, com mapa e pontos de controle. [engaging, energetic, conversational voice] No mapa, da largada até o primeiro ponto, a régua mede quatro centímetros, e no canto está escrito: escala um para cinco mil. [curious] Aposte antes de calcular: esse trecho tem mais ou menos que um quilômetro? [short pause] [confident, clear, unhurried voice] Um para cinco mil quer dizer que cada centímetro do mapa vale cinco mil centímetros de verdade: o segundo número da escala diz quanto vale cada centímetro. São quatro centímetros, então o trecho tem quatro vezes cinco mil: vinte mil centímetros. Ninguém mede um parque em centímetros. Cem centímetros fazem um metro, então vinte mil centímetros são duzentos metros. [pleased, lively voice] Duzentos metros é pouco mais que duas voltas numa quadra de futebol de salão: faz sentido para o primeiro ponto. Conferir a ordem de grandeza evita um resultado absurdo. [upbeat, encouraging voice] Mostre com os dedos o tamanho de um centímetro e diga quantos metros ele vale nesse mapa. [short pause] Agora clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] A Debinha vai correr uma prova de orientação no parque, com mapa e pontos de controle. [engaging, energetic, conversational voice] No mapa, da largada até o primeiro ponto, a régua mede quatro centímetros, e no canto está escrito: escala um para cinco mil. [curious] Aposte antes de calcular: esse trecho tem mais ou menos que um quilômetro? [short pause] [confident, clear, unhurried voice] Um para cinco mil quer dizer que cada centímetro do mapa vale cinco mil centímetros de verdade: o segundo número da escala diz quanto vale cada centímetro. São quatro centímetros, então o trecho tem quatro vezes cinco mil: vinte mil centímetros. [curious] Então a Debinha vai correr vinte quilômetros até o primeiro ponto? [confident, clear, unhurried voice] Calma, Zappy: são centímetros, e ninguém mede um parque em centímetros. Cem centímetros fazem um metro, então vinte mil centímetros são duzentos metros. [pleased, lively voice] Duzentos metros é pouco mais que duas voltas numa quadra de futebol de salão: faz sentido para o primeiro ponto. Conferir a ordem de grandeza evita um resultado absurdo. [upbeat, encouraging voice] Mostre com os dedos o tamanho de um centímetro e diga quantos metros ele vale nesse mapa. [short pause] Agora clique em Próxima parte.",
           "naTela": [
             [
               "A Debinha vai correr uma prova de orientação no parque, com mapa e pontos de controle.",
@@ -830,7 +851,11 @@
               "os 4 cm da régua acendem um a um, cada um com 5000 em cima; embaixo, 4 × 5000 = 20000 cm"
             ],
             [
-              "Ninguém mede um parque em centímetros.",
+              "Então a Debinha vai correr vinte quilômetros até o primeiro ponto?",
+              "o Zappy aparece no canto do mapa, longe da régua e da conta, e fala"
+            ],
+            [
+              "Cem centímetros fazem um metro, então vinte mil centímetros são duzentos metros.",
               "20000 cm se transforma em 200 m; o rótulo “100 cm = 1 m” aparece ao lado"
             ],
             [
@@ -890,15 +915,19 @@
         {
           "key": "conferir",
           "titulo": "Olho no raciocínio: um quarto do tamanho de uma piscina",
-          "fala": "[upbeat, welcoming voice] A Debinha vai mudar os móveis do quarto e pegou a planta do apartamento, na escala um para cinquenta. Na planta, o quarto mede oito centímetros de comprimento. [thoughtful] Ela fez oito vezes cinquenta, quatrocentos, e depois tirou um zero, como faz às vezes: quarenta metros. [curious] O que está estranho nesse resultado? [short pause] [reassuring, encouraging voice] Quarenta metros é quase o comprimento de uma piscina olímpica: nenhum quarto tem esse tamanho. A ordem de grandeza já avisa que alguma passagem falhou. [confident, clear, unhurried voice] Os quatrocentos estão em centímetros, porque a escala diz que cada centímetro da planta vale cinquenta centímetros do quarto. Tirar um zero divide por dez, mas um metro tem cem centímetros. [pleased, lively voice] Quatrocentos centímetros são quatro metros: agora, sim, um quarto de verdade. [upbeat, encouraging voice] Explique em voz alta, como se fosse para a Debinha, por que tirar um zero não passa centímetros para metros. [short pause] Quando terminar, clique em Concluir aula.",
+          "fala": "[upbeat, welcoming voice] A Debinha vai mudar os móveis do quarto e pegou a planta do apartamento, na escala um para cinquenta. Na planta, o quarto mede oito centímetros de comprimento. [thoughtful] Ela fez oito vezes cinquenta, quatrocentos, e depois tirou um zero, como faz às vezes. [confident, clear, unhurried voice] Quarenta metros: dá para pôr a cama em qualquer canto. [curious] O que está estranho nesse resultado? [short pause] [reassuring, encouraging voice] Quarenta metros é quase o comprimento de uma piscina olímpica: nenhum quarto tem esse tamanho. A ordem de grandeza já avisa que alguma passagem falhou. [confident, clear, unhurried voice] Os quatrocentos estão em centímetros, porque a escala diz que cada centímetro da planta vale cinquenta centímetros do quarto. Tirar um zero divide por dez, mas um metro tem cem centímetros. [pleased, lively voice] Quatrocentos centímetros são quatro metros: agora, sim, um quarto de verdade. [upbeat, encouraging voice] Explique em voz alta, como se fosse para a Debinha, por que tirar um zero não passa centímetros para metros. [short pause] Quando terminar, clique em Concluir aula.",
           "naTela": [
             [
               "A Debinha vai mudar os móveis do quarto e pegou a planta do apartamento, na escala um para cinquenta.",
               "quarto da Debinha; ela com a planta do apartamento aberta na escrivaninha e a régua sobre o quarto: 8 cm; no canto, “1 : 50”. Dedé encostado na porta. Helena à esquerda"
             ],
             [
-              "Ela fez oito vezes cinquenta, quatrocentos, e depois tirou um zero, como faz às vezes: quarenta metros.",
+              "Ela fez oito vezes cinquenta, quatrocentos, e depois tirou um zero, como faz às vezes.",
               "um balão de pensamento sobre a Debinha com 8 × 50 = 400 → 40 m"
+            ],
+            [
+              "Quarenta metros: dá para pôr a cama em qualquer canto.",
+              "Debinha fala, animada, apontando a planta; nada mais se mexe"
             ],
             ["O que está estranho nesse resultado?", "pausa de 3 s: nada se mexe"],
             [
@@ -1147,15 +1176,19 @@
         {
           "key": "conferir",
           "titulo": "Olho no raciocínio: o último algarismo",
-          "fala": "[upbeat, welcoming voice] Na excursão ao parque de diversões, cada carrinho da montanha-russa leva três pessoas, e a turma tem vinte e dois alunos. [thoughtful] A Debinha nem fez conta: vinte e dois termina em dois, então vão sobrar duas pessoas para o último carrinho. [curious] Onde está a falha nesse atalho? [short pause] [reassuring, encouraging voice] O último algarismo conta o que sobra em grupos de dez, e não de três. Em grupos de três, vinte e dois é igual a três vezes sete, mais um: sete carrinhos cheios, e sobra uma pessoa. [confident, clear, unhurried voice] O atalho funciona para grupos de dez, de cinco e de dois, porque esses grupos cabem certinho em dez. Para grupos de três, não cabem. [pleased, lively voice] No fim, a pessoa que sobrou foi no carrinho seguinte, com outra turma. [upbeat, encouraging voice] Explique em voz alta, como se fosse para a Debinha, por que terminar em dois não diz a sobra em grupos de três. [short pause] Quando terminar, clique em Concluir aula.",
+          "fala": "[upbeat, welcoming voice] Na excursão ao parque de diversões, cada carrinho da montanha-russa leva três pessoas, e a turma tem vinte e dois alunos. [thoughtful] A Debinha nem fez conta. [confident, clear, unhurried voice] Vinte e dois termina em dois: sobram duas pessoas para o último carrinho. [curious] Onde está a falha nesse atalho? [short pause] [reassuring, encouraging voice] O último algarismo conta o que sobra em grupos de dez, e não de três. Em grupos de três, vinte e dois é igual a três vezes sete, mais um: sete carrinhos cheios, e sobra uma pessoa. [confident, clear, unhurried voice] O atalho funciona para grupos de dez, de cinco e de dois, porque esses grupos cabem certinho em dez. Para grupos de três, não cabem. [pleased, lively voice] No fim, a pessoa que sobrou foi no carrinho seguinte, com outra turma. [upbeat, encouraging voice] Explique em voz alta, como se fosse para a Debinha, por que terminar em dois não diz a sobra em grupos de três. [short pause] Quando terminar, clique em Concluir aula.",
           "naTela": [
             [
               "Na excursão ao parque de diversões, cada carrinho da montanha-russa leva três pessoas, e a turma tem vinte e dois alunos.",
               "plataforma da montanha-russa; Dedé e Debinha na fila, com a turma desenhada como silhuetas atrás; os carrinhos de três lugares parados. Helena à esquerda"
             ],
             [
-              "A Debinha nem fez conta: vinte e dois termina em dois, então vão sobrar duas pessoas para o último carrinho.",
+              "A Debinha nem fez conta.",
               "um balão de pensamento sobre a Debinha: 22 termina em 2 → sobram 2"
+            ],
+            [
+              "Vinte e dois termina em dois: sobram duas pessoas para o último carrinho.",
+              "Debinha fala, apontando os carrinhos; nada mais se mexe"
             ],
             ["Onde está a falha nesse atalho?", "pausa de 3 s: nada se mexe"],
             [
@@ -1399,15 +1432,19 @@
         {
           "key": "conferir",
           "titulo": "Olho no raciocínio: quadrado não é o motivo",
-          "fala": "[upbeat, welcoming voice] O Dedé está criando as salas de um jogo, e o chão de cada sala é coberto por placas do tamanho de duas casas. [thoughtful] Depois do tabuleiro de três por três, ele anotou uma regra para o jogo: sala quadrada não dá para cobrir. [curious] Essa regra se sustenta? [short pause] [reassuring, encouraging voice] A Debinha desenhou uma sala de quatro por quatro: são dezesseis casas, e oito placas cobrem tudo, duas em cada fileira. Um único caso assim, que derruba a regra, se chama contraexemplo. [confident, clear, unhurried voice] O que impedia no três por três não era ser quadrado, e sim ter nove casas, um número ímpar. O motivo é a conta das casas, e não a forma da sala. [pleased, lively voice] O Dedé riscou a regra e escreveu outra: com um número ímpar de casas, não dá. [upbeat, encouraging voice] Explique em voz alta, como se fosse para o Dedé, por que um único contraexemplo basta para derrubar a regra dele. [short pause] Quando terminar, clique em Concluir aula.",
+          "fala": "[upbeat, welcoming voice] O Dedé está criando as salas de um jogo, e o chão de cada sala é coberto por placas do tamanho de duas casas. [thoughtful] Depois do tabuleiro de três por três, o Dedé anotou uma regra para o jogo. [confident, clear, unhurried voice] Sala quadrada nunca dá para cobrir: o três por três provou. [curious] Essa regra se sustenta? [short pause] [reassuring, encouraging voice] A Debinha desenhou uma sala de quatro por quatro: são dezesseis casas, e oito placas cobrem tudo, duas em cada fileira. Um único caso assim, que derruba a regra, se chama contraexemplo. [confident, clear, unhurried voice] O que impedia no três por três não era ser quadrado, e sim ter nove casas, um número ímpar. O motivo é a conta das casas, e não a forma da sala. [pleased, lively voice] O Dedé riscou a regra e escreveu outra: com um número ímpar de casas, não dá. [upbeat, encouraging voice] Explique em voz alta, como se fosse para o Dedé, por que um único contraexemplo basta para derrubar a regra dele. [short pause] Quando terminar, clique em Concluir aula.",
           "naTela": [
             [
               "O Dedé está criando as salas de um jogo, e o chão de cada sala é coberto por placas do tamanho de duas casas.",
               "quarto do Dedé; no notebook, a planta de uma sala quadriculada e uma placa de duas casas; Debinha sentada ao lado. Helena à esquerda"
             ],
             [
-              "Depois do tabuleiro de três por três, ele anotou uma regra para o jogo: sala quadrada não dá para cobrir.",
+              "Depois do tabuleiro de três por três, o Dedé anotou uma regra para o jogo.",
               "um balão de pensamento sobre o Dedé: “sala quadrada → não dá”"
+            ],
+            [
+              "Sala quadrada nunca dá para cobrir: o três por três provou.",
+              "Dedé fala, digitando a regra no notebook; nada mais se mexe"
             ],
             ["Essa regra se sustenta?", "pausa de 3 s: nada se mexe"],
             [
@@ -1579,7 +1616,7 @@
         {
           "key": "ideia",
           "titulo": "O primeiro número das duas listas",
-          "fala": "[upbeat, welcoming voice] No ensaio da banda da escola, há um trecho em que o prato do Dedé soa a cada seis segundos e o gongo da Debinha, a cada dez. No começo do trecho, os dois soam juntos. [curious] Depois de quantos segundos eles voltam a soar juntos? [short pause] [thoughtful] A hipótese do Dedé: seis vezes dez, sessenta segundos. [confident, clear, unhurried voice] Para testar, a Debinha fez as duas listas. O prato soa aos seis, doze, dezoito, vinte e quatro e trinta segundos. O gongo, aos dez, vinte e trinta. [pleased, lively voice] Os dois aparecem juntos no trinta, antes do sessenta. O primeiro encontro é o menor número que está nas duas listas. [confident, clear, unhurried voice] Esse número tem nome: mínimo múltiplo comum. Múltiplo, porque está na lista de cada um; comum, porque está nas duas; e mínimo, porque é o primeiro. [upbeat, encouraging voice] Bata na mesa com uma mão a cada dois tempos e com a outra a cada três, e descubra em que tempo as duas batem juntas. [short pause] Agora clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] No ensaio da banda da escola, há um trecho em que o prato do Dedé soa a cada seis segundos e o gongo da Debinha, a cada dez. No começo do trecho, os dois soam juntos. [curious] Depois de quantos segundos eles voltam a soar juntos? [short pause] [confident, clear, unhurried voice] Aposto em seis vezes dez: sessenta segundos. Para testar, a Debinha fez as duas listas. O prato soa aos seis, doze, dezoito, vinte e quatro e trinta segundos. O gongo, aos dez, vinte e trinta. [pleased, lively voice] Os dois aparecem juntos no trinta, antes do sessenta. O primeiro encontro é o menor número que está nas duas listas. [confident, clear, unhurried voice] Esse número tem nome: mínimo múltiplo comum. Múltiplo, porque está na lista de cada um; comum, porque está nas duas; e mínimo, porque é o primeiro. [upbeat, encouraging voice] Bata na mesa com uma mão a cada dois tempos e com a outra a cada três, e descubra em que tempo as duas batem juntas. [short pause] Agora clique em Próxima parte.",
           "naTela": [
             [
               "No ensaio da banda da escola, há um trecho em que o prato do Dedé soa a cada seis segundos e o gongo da Debinha, a cada dez.",
@@ -1590,8 +1627,8 @@
               "pausa de 3 s: o quadro de investigação; na área Problema, um prato com “a cada 6 s” e um gongo com “a cada 10 s”"
             ],
             [
-              "A hipótese do Dedé: seis vezes dez, sessenta segundos.",
-              "na área Hipótese: 6 × 10 = 60?"
+              "Aposto em seis vezes dez: sessenta segundos.",
+              "Dedé fala, atrás da bateria, girando uma baqueta; ao lado, na área Hipótese, aparece 6 × 10 = 60?; nada mais se mexe"
             ],
             [
               "Para testar, a Debinha fez as duas listas.",
@@ -1819,15 +1856,19 @@
         {
           "key": "ideia",
           "titulo": "Tirar a diferença primeiro",
-          "fala": "[upbeat, welcoming voice] No campeonato de skate do bairro, o Dedé e a Debinha fizeram, juntos, trinta pontos, e o Dedé fez oito pontos a mais que ela. [thoughtful] A primeira aposta da Debinha foi quinze para cada um. Mas, assim, a diferença seria zero, e não oito. [curious] Como partir trinta em duas partes com oito de diferença? [short pause] [confident, clear, unhurried voice] Desenhe duas barras: a do Dedé é igual à da Debinha, mais um pedaço de oito. Juntas, as duas valem trinta. Tire o pedaço da diferença: sobram vinte e dois, e agora as duas barras são iguais. Repartindo, onze para cada uma. [pleased, lively voice] Devolva o pedaço ao maior: o Dedé fez onze mais oito, dezenove, e a Debinha fez onze. Conferindo: dezenove mais onze dá trinta, e a diferença é oito. [engaging, energetic, conversational voice] Ou seja: tire a diferença, reparta o resto e devolva a diferença ao maior. [upbeat, encouraging voice] Com as mãos, mostre duas barras, uma igual à outra mais um pedaço, e aponte o pedaço que sai primeiro. [short pause] Agora clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] No campeonato de skate do bairro, o Dedé e a Debinha fizeram, juntos, trinta pontos, e o Dedé fez oito pontos a mais que ela. [confident, clear, unhurried voice] Aposto em quinze para cada um, metade e metade. [thoughtful] Mas, assim, a diferença seria zero, e não oito. [curious] Como partir trinta em duas partes com oito de diferença? [short pause] [confident, clear, unhurried voice] Desenhe duas barras: a do Dedé é igual à da Debinha, mais um pedaço de oito. Juntas, as duas valem trinta. Tire o pedaço da diferença: sobram vinte e dois, e agora as duas barras são iguais. Repartindo, onze para cada uma. [pleased, lively voice] Devolva o pedaço ao maior: o Dedé fez onze mais oito, dezenove, e a Debinha fez onze. Conferindo: dezenove mais onze dá trinta, e a diferença é oito. [engaging, energetic, conversational voice] Ou seja: tire a diferença, reparta o resto e devolva a diferença ao maior. [upbeat, encouraging voice] Com as mãos, mostre duas barras, uma igual à outra mais um pedaço, e aponte o pedaço que sai primeiro. [short pause] Agora clique em Próxima parte.",
           "naTela": [
             [
               "No campeonato de skate do bairro, o Dedé e a Debinha fizeram, juntos, trinta pontos, e o Dedé fez oito pontos a mais que ela.",
               "pista de skate; Dedé e Debinha de capacete, com o skate na mão, diante do placar de pontos. Helena à esquerda"
             ],
             [
-              "A primeira aposta da Debinha foi quinze para cada um.",
-              "no quadro de investigação, área Hipótese: 15 e 15, com a diferença 0 riscada"
+              "Aposto em quinze para cada um, metade e metade.",
+              "Debinha fala, com o skate debaixo do braço; na área Hipótese do quadro de investigação aparece 15 e 15; nada mais se mexe"
+            ],
+            [
+              "Mas, assim, a diferença seria zero, e não oito.",
+              "na área Hipótese, embaixo de 15 e 15, a diferença 0 aparece riscada"
             ],
             [
               "Como partir trinta em duas partes com oito de diferença?",
@@ -2075,7 +2116,7 @@
         {
           "key": "ideia",
           "titulo": "A cor do segundo cinquenta",
-          "fala": "[upbeat, welcoming voice] O Dedé instalou no quarto uma fita de LED que troca de cor a cada segundo, sempre na mesma ordem: azul, verde, roxo e amarelo. [engaging, energetic, conversational voice] Ele quer programar um efeito para o segundo cinquenta e precisa saber que cor vai estar acesa nessa hora. [curious] Que cor você aposta para o segundo cinquenta? [short pause] [engaging, energetic, conversational voice] O Dedé apostou no azul, porque cinquenta é um número redondo. Para testar sem esperar cinquenta segundos, ache o bloco que se repete, pule de bloco em bloco e veja quanto sobra. [confident, clear, unhurried voice] O bloco tem quatro cores, então os blocos fecham no quatro, no oito, no doze, e assim por diante. O último que cabe antes do cinquenta fecha no quarenta e oito, depois de doze blocos. Do quarenta e oito até o cinquenta, sobram dois segundos: a segunda cor do bloco, o verde. Dá para escrever tudo numa linha: cinquenta é igual a doze vezes quatro, mais dois. O doze conta os blocos inteiros, o quatro é o tamanho do bloco, e o dois é a sobra, que diz o lugar dentro do bloco. [thoughtful] A aposta no azul não resistiu ao teste: número redondo não decide nada, quem decide é a sobra. [upbeat, encouraging voice] Diga em voz alta que cor vai estar acesa no segundo cinquenta e três. [short pause] Agora clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] O Dedé instalou no quarto uma fita de LED que troca de cor a cada segundo, sempre na mesma ordem: azul, verde, roxo e amarelo. [engaging, energetic, conversational voice] Ele quer programar um efeito para o segundo cinquenta e precisa saber que cor vai estar acesa nessa hora. [curious] Que cor você aposta para o segundo cinquenta? [short pause] [confident, clear, unhurried voice] Aposto no azul: cinquenta é um número redondo. [engaging, energetic, conversational voice] Para testar sem esperar cinquenta segundos, ache o bloco que se repete, pule de bloco em bloco e veja quanto sobra. [confident, clear, unhurried voice] O bloco tem quatro cores, então os blocos fecham no quatro, no oito, no doze, e assim por diante. O último que cabe antes do cinquenta fecha no quarenta e oito, depois de doze blocos. Do quarenta e oito até o cinquenta, sobram dois segundos: a segunda cor do bloco, o verde. Dá para escrever tudo numa linha: cinquenta é igual a doze vezes quatro, mais dois. O doze conta os blocos inteiros, o quatro é o tamanho do bloco, e o dois é a sobra, que diz o lugar dentro do bloco. [thoughtful] A aposta no azul não resistiu ao teste: número redondo não decide nada, quem decide é a sobra. [upbeat, encouraging voice] Diga em voz alta que cor vai estar acesa no segundo cinquenta e três. [short pause] Agora clique em Próxima parte.",
           "naTela": [
             [
               "O Dedé instalou no quarto uma fita de LED que troca de cor a cada segundo, sempre na mesma ordem: azul, verde, roxo e amarelo.",
@@ -2090,8 +2131,12 @@
               "pausa de 3 s: nada se mexe; a área Hipótese, vazia, pulsa"
             ],
             [
-              "O Dedé apostou no azul, porque cinquenta é um número redondo.",
-              "na área Hipótese, “azul?”; embaixo da fita, um arco envolve as quatro primeiras cores"
+              "Aposto no azul: cinquenta é um número redondo.",
+              "Dedé fala, virado para a fita; na área Hipótese aparece “azul?”; nada mais se mexe"
+            ],
+            [
+              "Para testar sem esperar cinquenta segundos, ache o bloco que se repete, pule de bloco em bloco e veja quanto sobra.",
+              "embaixo da fita, um arco envolve as quatro primeiras cores"
             ],
             [
               "O bloco tem quatro cores, então os blocos fecham no quatro, no oito, no doze, e assim por diante.",
@@ -2118,7 +2163,7 @@
         {
           "key": "ideia-1",
           "titulo": "Quando não sobra nada",
-          "fala": "[upbeat, welcoming voice] No ônibus da excursão, a Debinha pôs a playlist da turma para repetir: são cinco músicas, sempre na mesma ordem. [curious] A viagem vai durar trinta e cinco músicas. Qual música vai tocar por último, quando o ônibus chegar? [short pause] [engaging, energetic, conversational voice] O Dedé contou de cinco em cinco nos dedos: cinco, dez, quinze, até trinta e cinco. Cada número desses fecha um bloco, então a música trinta e cinco é a última do bloco, a quinta. A Debinha dividiu: trinta e cinco dividido por cinco dá sete, e não sobra nada. [curious] Sobrar zero quer dizer que a música é a primeira do bloco, ou a última? [short pause] [pleased, lively voice] A última. Resto zero quer dizer que o bloco fechou, então a posição cai no último do bloco. [engaging, energetic, conversational voice] A contagem do Dedé mostra o porquê, e a divisão da Debinha é mais rápida com números grandes. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: achar o bloco, pular blocos e ver a sobra. [engaging, energetic, conversational voice] A fila é estrela, círculo e quadrado, e a pergunta é a posição cinquenta e dois. [curious] Antes de pular, aposte: a posição cinquenta e dois cai no começo, no meio ou no fim de um bloco? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] No ônibus da excursão, a Debinha pôs a playlist da turma para repetir: são cinco músicas, sempre na mesma ordem. [curious] A viagem vai durar trinta e cinco músicas. Qual música vai tocar por último, quando o ônibus chegar? [short pause] [engaging, energetic, conversational voice] O Dedé contou de cinco em cinco nos dedos: cinco, dez, quinze, até trinta e cinco. Cada número desses fecha um bloco, então a música trinta e cinco é a última do bloco, a quinta. A Debinha dividiu: trinta e cinco dividido por cinco dá sete, e não sobra nada. [curious] Não sobrou nada, então vai tocar a música número zero? Não existe música zero, Zappy. Sobrar zero quer dizer que a música é a primeira do bloco, ou a última? [short pause] [pleased, lively voice] A última. Resto zero quer dizer que o bloco fechou, então a posição cai no último do bloco. [engaging, energetic, conversational voice] A contagem do Dedé mostra o porquê, e a divisão da Debinha é mais rápida com números grandes. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: achar o bloco, pular blocos e ver a sobra. [engaging, energetic, conversational voice] A fila é estrela, círculo e quadrado, e a pergunta é a posição cinquenta e dois. [curious] Antes de pular, aposte: a posição cinquenta e dois cai no começo, no meio ou no fim de um bloco? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.",
           "naTela": [
             [
               "No ônibus da excursão, a Debinha pôs a playlist da turma para repetir: são cinco músicas, sempre na mesma ordem.",
@@ -2135,6 +2180,10 @@
             [
               "A Debinha dividiu: trinta e cinco dividido por cinco dá sete, e não sobra nada.",
               "na metade direita, na mesma altura, a folha de contas da Debinha com 35 = 7 × 5 + 0; o 0 ganha contorno"
+            ],
+            [
+              "Não sobrou nada, então vai tocar a música número zero?",
+              "o Zappy aparece no encosto do banco da frente, longe da reta e da conta, e fala"
             ],
             [
               "Sobrar zero quer dizer que a música é a primeira do bloco, ou a última?",
@@ -2334,7 +2383,7 @@
         {
           "key": "ideia",
           "titulo": "O voo do drone",
-          "fala": "[upbeat, welcoming voice] No clube de robótica, a Debinha testa um drone de entrega sobre um tapete quadriculado. [confident, clear, unhurried voice] No programa, cada lugar tem um endereço com dois números: a base é o ponto zero, zero, e a casa de entrega é o ponto três, quatro. O primeiro número diz quanto andar para a direita, e o segundo, quanto subir. [engaging, energetic, conversational voice] Um robô preso às linhas do tapete anda três e depois quatro: sete quadrados. O drone voa reto. [curious] O voo em linha reta tem quantos quadrados? Faça a sua aposta. [short pause] [confident, clear, unhurried voice] A Debinha esticou um barbante da base até a casa e o deitou na borda do tapete: cinco quadrados. [pleased, lively voice] A reta é mais curta que o caminho pela malha: cinco contra sete, porque ela corta o canto. [interested, animated voice] E uma curiosidade: desenhe um quadrado em cada lado do triângulo. Nove quadradinhos e dezesseis quadradinhos, juntos, dão vinte e cinco, exatamente o quadrado do lado inclinado. [thoughtful] Isso vale em todo triângulo com um canto reto, e você vai estudar essa relação com calma mais adiante. [upbeat, encouraging voice] Com o dedo no ar, mostre o caminho do robô e o voo do drone, e diga qual é mais curto. [short pause] Agora clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] No clube de robótica, a Debinha testa um drone de entrega sobre um tapete quadriculado. [confident, clear, unhurried voice] No programa, cada lugar tem um endereço com dois números: a base é o ponto zero, zero, e a casa de entrega é o ponto três, quatro. O primeiro número diz quanto andar para a direita, e o segundo, quanto subir. [engaging, energetic, conversational voice] Um robô preso às linhas do tapete anda três e depois quatro: sete quadrados. O drone voa reto. [curious] O voo em linha reta tem quantos quadrados? Faça a sua aposta. [short pause] [confident, clear, unhurried voice] A Debinha esticou um barbante da base até a casa e o deitou na borda do tapete: cinco quadrados. [pleased, lively voice] A reta é mais curta que o caminho pela malha: cinco contra sete, porque ela corta o canto. [interested, animated voice] E uma curiosidade: desenhe um quadrado em cada lado do triângulo. Nove quadradinhos e dezesseis quadradinhos, juntos, dão vinte e cinco, exatamente o quadrado do lado inclinado. [curious] Isso funciona em qualquer triângulo, ou só nesse do drone? [thoughtful] Boa pergunta, Zappy! Vale em todo triângulo com um canto reto, e você vai estudar essa relação com calma mais adiante. [upbeat, encouraging voice] Com o dedo no ar, mostre o caminho do robô e o voo do drone, e diga qual é mais curto. [short pause] Agora clique em Próxima parte.",
           "naTela": [
             [
               "No clube de robótica, a Debinha testa um drone de entrega sobre um tapete quadriculado.",
@@ -2365,7 +2414,11 @@
               "sobre cada lado do triângulo nasce um quadrado quadriculado; os quadradinhos se contam, 9 e 16, e depois os 25 do quadrado inclinado"
             ],
             [
-              "Isso vale em todo triângulo com um canto reto, e você vai estudar essa relação com calma mais adiante.",
+              "Isso funciona em qualquer triângulo, ou só nesse do drone?",
+              "o Zappy pousa no drone, longe dos quadrados, e fala"
+            ],
+            [
+              "Boa pergunta, Zappy!",
               "Helena de volta; atrás dela, o triângulo com os três quadrados, parado"
             ],
             [
@@ -2414,15 +2467,19 @@
         {
           "key": "conferir",
           "titulo": "Olho no raciocínio: a vareta da pipa grande",
-          "fala": "[upbeat, welcoming voice] A Debinha fez uma pipa com uma vareta atravessada de canto a canto, de cinquenta centímetros. Agora ela quer uma pipa maior, com a largura e a altura dobradas. [thoughtful] Ela pensou: quando o tamanho dobra, a área fica quatro vezes maior, então a vareta também precisa ser quatro vezes maior. Dois metros. [curious] Será que a vareta de dois metros serve na pipa nova? [short pause] [reassuring, encouraging voice] Não serve. Numa ampliação, todo comprimento dobra junto: a largura, a altura e também a vareta de canto a canto. Quem fica quatro vezes maior é o papel, porque ele cobre uma área. [confident, clear, unhurried voice] Então a vareta nova tem cem centímetros, um metro. A de dois metros sairia muito para fora da pipa. [pleased, lively voice] Comprimento dobra, área quadruplica: são medidas diferentes, que crescem de jeitos diferentes. [upbeat, encouraging voice] Explique em voz alta, como se fosse para a Debinha, por que a vareta dobra e o papel fica quatro vezes maior. [short pause] Quando terminar, clique em Concluir aula.",
+          "fala": "[upbeat, welcoming voice] A Debinha fez uma pipa com uma vareta atravessada de canto a canto, de cinquenta centímetros. Agora ela quer uma pipa maior, com a largura e a altura dobradas. [thoughtful] Ela lembrou que, quando o tamanho dobra, a área fica quatro vezes maior. [confident, clear, unhurried voice] Então a vareta também quadruplica: vou comprar uma de dois metros. [curious] Será que a vareta de dois metros serve na pipa nova? [short pause] [reassuring, encouraging voice] Não serve. Numa ampliação, todo comprimento dobra junto: a largura, a altura e também a vareta de canto a canto. Quem fica quatro vezes maior é o papel, porque ele cobre uma área. [confident, clear, unhurried voice] Então a vareta nova tem cem centímetros, um metro. A de dois metros sairia muito para fora da pipa. [pleased, lively voice] Comprimento dobra, área quadruplica: são medidas diferentes, que crescem de jeitos diferentes. [upbeat, encouraging voice] Explique em voz alta, como se fosse para a Debinha, por que a vareta dobra e o papel fica quatro vezes maior. [short pause] Quando terminar, clique em Concluir aula.",
           "naTela": [
             [
               "A Debinha fez uma pipa com uma vareta atravessada de canto a canto, de cinquenta centímetros.",
               "praça do bairro; Debinha no banco com uma pipa pronta e varetas soltas; Dedé segura o carretel. Helena à esquerda"
             ],
             [
-              "Ela pensou: quando o tamanho dobra, a área fica quatro vezes maior, então a vareta também precisa ser quatro vezes maior.",
-              "um balão de pensamento sobre a Debinha com 50 cm × 4 = 2 m"
+              "Ela lembrou que, quando o tamanho dobra, a área fica quatro vezes maior.",
+              "um balão de pensamento sobre a Debinha com “área × 4”"
+            ],
+            [
+              "Então a vareta também quadruplica: vou comprar uma de dois metros.",
+              "Debinha fala, segurando a vareta velha; no balão aparece 50 cm × 4 = 2 m; nada mais se mexe"
             ],
             ["Será que a vareta de dois metros serve na pipa nova?", "pausa de 3 s: nada se mexe"],
             [
@@ -2592,7 +2649,7 @@
         {
           "key": "ideia",
           "titulo": "Medir ou provar",
-          "fala": "[upbeat, welcoming voice] O time de vôlei da Debinha vai ter um escudo novo, de quatro lados, com os quatro cantos diferentes. [curious] Quanto dá a soma dos quatro ângulos do escudo? Faça a sua aposta. [short pause] [engaging, energetic, conversational voice] O Dedé mediu cada canto com o transferidor e somou: trezentos e sessenta e dois graus. Só que todo transferidor tem um errinho de leitura. [confident, clear, unhurried voice] Para ter certeza, a Debinha traçou uma diagonal, de um canto até o canto oposto, e o escudo virou dois triângulos. A soma dos três ângulos de um triângulo é sempre cento e oitenta graus, meia volta. Dá para ver recortando os três cantos e juntando: eles formam uma linha reta. Os cantos dos dois triângulos, juntos, formam exatamente os quatro cantos do escudo. Por isso a soma é duas vezes cento e oitenta, trezentos e sessenta graus. [pleased, lively voice] A medida do Dedé chegou perto, e a diagonal mostra o valor exato. Medir parece, mas não prova. [upbeat, encouraging voice] Desenhe no ar um quadrilátero qualquer e mostre a diagonal que o divide em dois triângulos. [short pause] Agora clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] O time de vôlei da Debinha vai ter um escudo novo, de quatro lados, com os quatro cantos diferentes. [curious] Quanto dá a soma dos quatro ângulos do escudo? Faça a sua aposta. [short pause] [engaging, energetic, conversational voice] O Dedé mediu cada canto com o transferidor e somou. [confident, clear, unhurried voice] Medi canto por canto: deu trezentos e sessenta e dois graus. Só que todo transferidor tem um errinho de leitura. Para ter certeza, a Debinha traçou uma diagonal, de um canto até o canto oposto, e o escudo virou dois triângulos. A soma dos três ângulos de um triângulo é sempre cento e oitenta graus, meia volta. Dá para ver recortando os três cantos e juntando: eles formam uma linha reta. Os cantos dos dois triângulos, juntos, formam exatamente os quatro cantos do escudo. Por isso a soma é duas vezes cento e oitenta, trezentos e sessenta graus. [pleased, lively voice] A medida do Dedé chegou perto, e a diagonal mostra o valor exato. Medir parece, mas não prova. [upbeat, encouraging voice] Desenhe no ar um quadrilátero qualquer e mostre a diagonal que o divide em dois triângulos. [short pause] Agora clique em Próxima parte.",
           "naTela": [
             [
               "O time de vôlei da Debinha vai ter um escudo novo, de quatro lados, com os quatro cantos diferentes.",
@@ -2603,8 +2660,12 @@
               "pausa de 3 s: nada se mexe; a área Hipótese do quadro de investigação, ao lado, pulsa"
             ],
             [
-              "O Dedé mediu cada canto com o transferidor e somou: trezentos e sessenta e dois graus.",
-              "o transferidor passa pelos quatro cantos do escudo, que ganham 88°, 97°, 71° e 106°; a soma 362° vai para a área Teste"
+              "O Dedé mediu cada canto com o transferidor e somou.",
+              "o transferidor passa pelos quatro cantos do escudo, que ganham 88°, 97°, 71° e 106°"
+            ],
+            [
+              "Medi canto por canto: deu trezentos e sessenta e dois graus.",
+              "Dedé fala, segurando o transferidor; a soma 362° vai para a área Teste; nada mais se mexe"
             ],
             [
               "Para ter certeza, a Debinha traçou uma diagonal, de um canto até o canto oposto, e o escudo virou dois triângulos.",
@@ -2852,7 +2913,7 @@
         {
           "key": "ideia",
           "titulo": "Menos palco, mais fita",
-          "fala": "[upbeat, welcoming voice] O grêmio vai reformar o palco da escola: o chão é um retângulo de oito placas por seis, e uma fita de LED vai contornar a borda. [engaging, energetic, conversational voice] Só que a escada vai ficar num recorte de duas placas por duas, no meio da frente do palco. [curious] O palco perdeu placas. A fita da borda também vai diminuir? A hipótese do Dedé é que sim: menos palco, menos fita. E a sua? [short pause] [confident, clear, unhurried voice] A área diminuiu, sim: a área é a área toda menos o pedaço que saiu. Oito vezes seis são quarenta e oito placas, menos quatro do recorte, quarenta e quatro. Agora siga a borda. A frente do palco perdeu dois lados de placa, mas a borda passou a entrar no recorte e ganhou seis: dois de cada lado e dois no fundo. A fita aumentou de vinte e oito para trinta e dois. [pleased, lively voice] A hipótese do Dedé não resistiu: área e contorno são perguntas diferentes. A área conta as placas por dentro, e o contorno mede a borda. [upbeat, encouraging voice] Com o dedo no ar, percorra a borda do palco com o recorte e conte os lados novos. [short pause] Agora clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] O grêmio vai reformar o palco da escola: o chão é um retângulo de oito placas por seis, e uma fita de LED vai contornar a borda. [engaging, energetic, conversational voice] Só que a escada vai ficar num recorte de duas placas por duas, no meio da frente do palco. [curious] O palco perdeu placas. A fita da borda também vai diminuir? [confident, clear, unhurried voice] Aposto que sim: menos palco, menos fita. [curious] E você, o que aposta? [short pause] [confident, clear, unhurried voice] A área diminuiu, sim: a área é a área toda menos o pedaço que saiu. Oito vezes seis são quarenta e oito placas, menos quatro do recorte, quarenta e quatro. Agora siga a borda. A frente do palco perdeu dois lados de placa, mas a borda passou a entrar no recorte e ganhou seis: dois de cada lado e dois no fundo. A fita aumentou de vinte e oito para trinta e dois. [pleased, lively voice] A hipótese do Dedé não resistiu: área e contorno são perguntas diferentes. A área conta as placas por dentro, e o contorno mede a borda. [upbeat, encouraging voice] Com o dedo no ar, percorra a borda do palco com o recorte e conte os lados novos. [short pause] Agora clique em Próxima parte.",
           "naTela": [
             [
               "O grêmio vai reformar o palco da escola: o chão é um retângulo de oito placas por seis, e uma fita de LED vai contornar a borda.",
@@ -2863,9 +2924,14 @@
               "vista de cima do chão do palco, em malha de 8 por 6 placas; um recorte de 2 por 2 no meio da frente fica cinza"
             ],
             [
-              "E a sua?",
-              "pausa de 3 s: nada se mexe; a área Hipótese do quadro de investigação mostra “menos fita?”"
+              "A fita da borda também vai diminuir?",
+              "o recorte cinza parado na malha; a borda ainda apagada"
             ],
+            [
+              "Aposto que sim: menos palco, menos fita.",
+              "Dedé fala, com a prancheta na mão; na área Hipótese do quadro de investigação aparece “menos fita?”; nada mais se mexe"
+            ],
+            ["E você, o que aposta?", "pausa de 3 s: nada se mexe; a área Hipótese pulsa"],
             [
               "A área diminuiu, sim: a área é a área toda menos o pedaço que saiu.",
               "a malha inteira acende linha por linha; embaixo, 8 × 6 − 2 × 2 = 48 − 4 = 44, cada parte com um rótulo: área toda, pedaço, o que sobra"
@@ -3097,7 +3163,7 @@
         {
           "key": "ideia",
           "titulo": "Camadas e uma rampa de areia",
-          "fala": "[upbeat, welcoming voice] Na feira de ciências, o estande do Dedé e da Debinha compara sólidos enchendo cada um de areia. [confident, clear, unhurried voice] A caixa tem o fundo de três por quatro cubinhos: doze cubinhos por camada. Com três camadas, são três vezes doze, trinta e seis cubinhos. O volume do bloco é a área da base vezes a altura. A área da base diz quantos cubinhos cabem numa camada, e a altura diz quantas camadas cabem. [engaging, energetic, conversational voice] Agora a rampa: ela tem o mesmo fundo e a mesma altura da caixa, mas é cortada na diagonal. [curious] Quantas rampas cheias de areia você acha que enchem a caixa? [short pause] [pleased, lively voice] O teste: a Debinha encheu a rampa de areia e despejou na caixa duas vezes. Na segunda, a caixa ficou cheia. Então a rampa ocupa metade da caixa: dezoito cubinhos. [thoughtful] Mas atenção: a metade vale para essa rampa. Um sólido com outro formato, de mesmo fundo e mesma altura, pode ocupar outra fração, e só o teste diz qual. [upbeat, encouraging voice] Com as mãos, mostre o espaço da caixa inteira e, depois, o espaço da rampa. [short pause] Agora clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] Na feira de ciências, o estande do Dedé e da Debinha compara sólidos enchendo cada um de areia. [confident, clear, unhurried voice] A caixa tem o fundo de três por quatro cubinhos: doze cubinhos por camada. Com três camadas, são três vezes doze, trinta e seis cubinhos. O volume do bloco é a área da base vezes a altura. A área da base diz quantos cubinhos cabem numa camada, e a altura diz quantas camadas cabem. [engaging, energetic, conversational voice] Agora a rampa: ela tem o mesmo fundo e a mesma altura da caixa, mas é cortada na diagonal. [curious] Quantas rampas cheias de areia você acha que enchem a caixa? [short pause] [pleased, lively voice] O teste: a Debinha encheu a rampa de areia e despejou na caixa duas vezes. Na segunda, a caixa ficou cheia. Então a rampa ocupa metade da caixa: dezoito cubinhos. [curious] Então qualquer sólido com o mesmo fundo e a mesma altura vale metade? [thoughtful] Calma, Zappy: a metade vale para essa rampa. Um sólido com outro formato, de mesmo fundo e mesma altura, pode ocupar outra fração, e só o teste diz qual. [upbeat, encouraging voice] Com as mãos, mostre o espaço da caixa inteira e, depois, o espaço da rampa. [short pause] Agora clique em Próxima parte.",
           "naTela": [
             [
               "Na feira de ciências, o estande do Dedé e da Debinha compara sólidos enchendo cada um de areia.",
@@ -3124,7 +3190,11 @@
               "a areia da rampa cai na caixa até a marca da metade; a segunda leva até a borda; o rótulo 36 ÷ 2 = 18 aparece"
             ],
             [
-              "Mas atenção: a metade vale para essa rampa.",
+              "Então qualquer sólido com o mesmo fundo e a mesma altura vale metade?",
+              "o Zappy aparece na ponta da bancada, longe da caixa e da areia, e fala"
+            ],
+            [
+              "Calma, Zappy: a metade vale para essa rampa.",
               "Helena de volta; atrás dela, na bancada, uma pirâmide oca ainda vazia ao lado da caixa"
             ],
             [
@@ -3176,15 +3246,19 @@
         {
           "key": "conferir",
           "titulo": "Olho no raciocínio: faltou a altura",
-          "fala": "[upbeat, welcoming voice] A Debinha vai fazer velas numa forma de pirâmide. A base da forma tem nove centímetros quadrados, e a altura é seis centímetros. [thoughtful] Ela lembrou que a pirâmide é um terço do prisma e fez a conta: nove dividido por três, três centímetros cúbicos de parafina. [curious] O que ficou de fora dessa conta? [short pause] [reassuring, encouraging voice] A altura. A pirâmide é um terço do prisma, mas o prisma não é só a base: são seis camadas de nove, cinquenta e quatro centímetros cúbicos. [confident, clear, unhurried voice] Um terço de cinquenta e quatro são dezoito. A vela gasta dezoito centímetros cúbicos, seis vezes mais do que a conta dela. [engaging, energetic, conversational voice] A fração vem depois: primeiro a área da base vezes a altura, e só então o terço. [upbeat, encouraging voice] Explique em voz alta, como se fosse para a Debinha, por que nove dividido por três não é o volume da vela. [short pause] Quando terminar, clique em Concluir aula.",
+          "fala": "[upbeat, welcoming voice] A Debinha vai fazer velas numa forma de pirâmide. A base da forma tem nove centímetros quadrados, e a altura é seis centímetros. [thoughtful] Ela lembrou que a pirâmide é um terço do prisma. [confident, clear, unhurried voice] Então é nove dividido por três: três centímetros cúbicos de parafina. [curious] O que ficou de fora dessa conta? [short pause] [reassuring, encouraging voice] A altura. A pirâmide é um terço do prisma, mas o prisma não é só a base: são seis camadas de nove, cinquenta e quatro centímetros cúbicos. [confident, clear, unhurried voice] Um terço de cinquenta e quatro são dezoito. A vela gasta dezoito centímetros cúbicos, seis vezes mais do que a conta dela. [engaging, energetic, conversational voice] A fração vem depois: primeiro a área da base vezes a altura, e só então o terço. [upbeat, encouraging voice] Explique em voz alta, como se fosse para a Debinha, por que nove dividido por três não é o volume da vela. [short pause] Quando terminar, clique em Concluir aula.",
           "naTela": [
             [
               "A Debinha vai fazer velas numa forma de pirâmide.",
               "cozinha; Debinha com uma forma de vela em pirâmide e um pote de parafina; Dedé ao lado. Na forma, “base 9” e “altura 6”. Helena à esquerda"
             ],
             [
-              "Ela lembrou que a pirâmide é um terço do prisma e fez a conta: nove dividido por três, três centímetros cúbicos de parafina.",
-              "um balão de pensamento sobre a Debinha com 9 ÷ 3 = 3"
+              "Ela lembrou que a pirâmide é um terço do prisma.",
+              "um balão de pensamento sobre a Debinha com “pirâmide = ⅓ do prisma”"
+            ],
+            [
+              "Então é nove dividido por três: três centímetros cúbicos de parafina.",
+              "Debinha fala, já abrindo o pote de parafina; no balão aparece 9 ÷ 3 = 3; nada mais se mexe"
             ],
             ["O que ficou de fora dessa conta?", "pausa de 3 s: nada se mexe"],
             [
@@ -3424,15 +3498,15 @@
         {
           "key": "conferir",
           "titulo": "Olho no raciocínio: somar não faz pares",
-          "fala": "[upbeat, welcoming voice] No jogo do Dedé, o avatar escolhe um boné e uma jaqueta. Ele desenhou três bonés e quatro jaquetas. [thoughtful] Ele anunciou no grupo da turma: três mais quatro, sete visuais diferentes para o avatar. [curious] O que a conta do Dedé está contando? [short pause] [reassuring, encouraging voice] Três mais quatro conta as peças que ele desenhou, e não os visuais. Um visual é um par, um boné com uma jaqueta. [confident, clear, unhurried voice] Cada boné vai com as quatro jaquetas: são três linhas de quatro, doze visuais. [pleased, lively voice] A Debinha gostou: com doze visuais, quase ninguém da turma vai ficar igual. [upbeat, encouraging voice] Explique em voz alta, como se fosse para o Dedé, por que juntar boné com jaqueta é multiplicar, e não somar. [short pause] Quando terminar, clique em Concluir aula.",
+          "fala": "[upbeat, welcoming voice] No jogo do Dedé, o avatar escolhe um boné e uma jaqueta. Ele desenhou três bonés e quatro jaquetas. [interested, animated voice] Três bonés mais quatro jaquetas: sete visuais diferentes para o avatar! [curious] O que a conta do Dedé está contando? [short pause] [reassuring, encouraging voice] Três mais quatro conta as peças que ele desenhou, e não os visuais. Um visual é um par, um boné com uma jaqueta. [confident, clear, unhurried voice] Cada boné vai com as quatro jaquetas: são três linhas de quatro, doze visuais. [pleased, lively voice] A Debinha gostou: com doze visuais, quase ninguém da turma vai ficar igual. [upbeat, encouraging voice] Explique em voz alta, como se fosse para o Dedé, por que juntar boné com jaqueta é multiplicar, e não somar. [short pause] Quando terminar, clique em Concluir aula.",
           "naTela": [
             [
               "No jogo do Dedé, o avatar escolhe um boné e uma jaqueta.",
               "quarto do Dedé; no notebook, um avatar com 3 bonés de um lado e 4 jaquetas do outro; Debinha sentada ao lado. Helena à esquerda"
             ],
             [
-              "Ele anunciou no grupo da turma: três mais quatro, sete visuais diferentes para o avatar.",
-              "um balão de pensamento sobre o Dedé com 3 + 4 = 7"
+              "Três bonés mais quatro jaquetas: sete visuais diferentes para o avatar!",
+              "Dedé fala, digitando no grupo da turma pelo celular; um balão sobre ele com 3 + 4 = 7; nada mais se mexe"
             ],
             ["O que a conta do Dedé está contando?", "pausa de 3 s: nada se mexe"],
             [
@@ -3602,7 +3676,7 @@
         {
           "key": "ideia",
           "titulo": "Meias no escuro",
-          "fala": "[upbeat, welcoming voice] No acampamento da escola, a lanterna do Dedé apagou. Na sacola, há meias pretas e brancas misturadas, e ele precisa de duas da mesma cor. [curious] Quantas meias ele precisa tirar, sem ver, para ter certeza de um par da mesma cor? [short pause] [thoughtful] Duas podem dar certo, se ele tiver sorte. Mas pode vir uma preta e uma branca. [confident, clear, unhurried voice] Esse é o pior caso: espalhar o máximo sem chegar lá. A terceira meia vai ser preta ou branca, e as duas cores já estão na mão. Três meias garantem um par. [pleased, lively voice] Garantir é vencer o pior caso: espalhe o máximo sem chegar lá e ponha mais uma. [curious] E se o Dedé quisesse três meias da mesma cor? Qual é o pior caso agora? [short pause] [confident, clear, unhurried voice] Duas pretas e duas brancas: quatro meias sem conseguir. A quinta garante. [upbeat, encouraging voice] Mostre nos dedos o pior caso das três meias e, depois, a que garante. [short pause] Agora clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] No acampamento da escola, a lanterna do Dedé apagou. Na sacola, há meias pretas e brancas misturadas, e ele precisa de duas da mesma cor. [curious] Quantas meias ele precisa tirar, sem ver, para ter certeza de um par da mesma cor? [short pause] Fácil: e se ele tirar a sacola inteira de uma vez? [thoughtful] Garante, Zappy, mas a graça é achar o menor número que dá certeza. Duas podem dar certo, se ele tiver sorte. Mas pode vir uma preta e uma branca. [confident, clear, unhurried voice] Esse é o pior caso: espalhar o máximo sem chegar lá. A terceira meia vai ser preta ou branca, e as duas cores já estão na mão. Três meias garantem um par. [pleased, lively voice] Garantir é vencer o pior caso: espalhe o máximo sem chegar lá e ponha mais uma. [curious] E se o Dedé quisesse três meias da mesma cor? Qual é o pior caso agora? [short pause] [confident, clear, unhurried voice] Duas pretas e duas brancas: quatro meias sem conseguir. A quinta garante. [upbeat, encouraging voice] Mostre nos dedos o pior caso das três meias e, depois, a que garante. [short pause] Agora clique em Próxima parte.",
           "naTela": [
             [
               "No acampamento da escola, a lanterna do Dedé apagou.",
@@ -3611,6 +3685,10 @@
             [
               "Quantas meias ele precisa tirar, sem ver, para ter certeza de um par da mesma cor?",
               "pausa de 3 s: nada se mexe; a área Hipótese do quadro de investigação pulsa"
+            ],
+            [
+              "Fácil: e se ele tirar a sacola inteira de uma vez?",
+              "o Zappy aparece no alto da barraca, longe da sacola, e fala"
             ],
             [
               "Duas podem dar certo, se ele tiver sorte.",
@@ -3678,15 +3756,19 @@
         {
           "key": "conferir",
           "titulo": "Olho no raciocínio: uma regra que bateu por acaso",
-          "fala": "[upbeat, welcoming voice] No torneio de pingue-pongue, as bolinhas ficam num saco escuro, laranjas e brancas. Para garantir duas da mesma cor, três bolinhas bastam. [thoughtful] A Debinha criou uma regra: é sempre o número de cores mais um. E usou para garantir três bolinhas da mesma cor: duas cores mais um, três bolinhas. [curious] Três bolinhas garantem mesmo três da mesma cor? [short pause] [reassuring, encouraging voice] Não garantem: pode vir laranja, branca e laranja, só duas iguais. A regra bateu no primeiro caso porque ele pedia duas; ela não diz o porquê. [confident, clear, unhurried voice] O pior caso para três iguais é duas de cada cor: quatro bolinhas sem conseguir. A quinta garante. [engaging, energetic, conversational voice] Uma conta que deu certo num caso ainda é uma hipótese. A regra segura vem do pior caso. [upbeat, encouraging voice] Explique em voz alta, como se fosse para a Debinha, por que três bolinhas não garantem três da mesma cor. [short pause] Quando terminar, clique em Concluir aula.",
+          "fala": "[upbeat, welcoming voice] No torneio de pingue-pongue, as bolinhas ficam num saco escuro, laranjas e brancas. Para garantir duas da mesma cor, três bolinhas bastam. [confident, clear, unhurried voice] Achei a regra: é sempre o número de cores mais um. [thoughtful] Ela usou a regra para garantir três bolinhas da mesma cor: duas cores mais um, três bolinhas. [curious] Três bolinhas garantem mesmo três da mesma cor? [short pause] [reassuring, encouraging voice] Não garantem: pode vir laranja, branca e laranja, só duas iguais. A regra bateu no primeiro caso porque ele pedia duas; ela não diz o porquê. [confident, clear, unhurried voice] O pior caso para três iguais é duas de cada cor: quatro bolinhas sem conseguir. A quinta garante. [engaging, energetic, conversational voice] Uma conta que deu certo num caso ainda é uma hipótese. A regra segura vem do pior caso. [upbeat, encouraging voice] Explique em voz alta, como se fosse para a Debinha, por que três bolinhas não garantem três da mesma cor. [short pause] Quando terminar, clique em Concluir aula.",
           "naTela": [
             [
               "No torneio de pingue-pongue, as bolinhas ficam num saco escuro, laranjas e brancas.",
               "pátio coberto; Debinha e Dedé de roupa de time junto à mesa, com o saco de bolinhas pendurado na rede. Helena à esquerda"
             ],
             [
-              "A Debinha criou uma regra: é sempre o número de cores mais um.",
-              "um balão de pensamento sobre a Debinha com “cores + 1” e 2 + 1 = 3"
+              "Achei a regra: é sempre o número de cores mais um.",
+              "Debinha fala, com uma bolinha em cada mão; um balão de pensamento sobre ela com “cores + 1”; nada mais se mexe"
+            ],
+            [
+              "Ela usou a regra para garantir três bolinhas da mesma cor: duas cores mais um, três bolinhas.",
+              "no balão, embaixo de “cores + 1”, aparece 2 + 1 = 3"
             ],
             ["Três bolinhas garantem mesmo três da mesma cor?", "pausa de 3 s: nada se mexe"],
             [
@@ -3895,7 +3977,7 @@
         {
           "key": "ideia-1",
           "titulo": "Todos os casos ou uma fração da fração",
-          "fala": "[upbeat, welcoming voice] Num saquinho, há quatro fichas: duas douradas e duas cinzas. Tirando duas, sem devolver, qual é a chance de as duas serem douradas? [engaging, energetic, conversational voice] A Debinha escreveu todos os casos numa tabela: a primeira ficha nas linhas, a segunda nas colunas, sem a mesma ficha duas vezes. São doze casos, e só dois têm as duas douradas. O Dedé foi por etapas: a primeira dourada sai em metade das vezes. Depois, sobram três fichas, e uma é dourada: um terço. Então as duas juntas são um terço da metade. [curious] Um terço da metade é a mesma coisa que dois em doze? [short pause] [pleased, lively voice] É: os dois dão um sexto. A tabela mostra cada caso, e a barra mostra o motivo: a chance das duas juntas é uma fração da chance da primeira. [thoughtful] E por que o Dedé usou um em três, e não de novo metade? Porque a urna mudou depois da primeira retirada. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: a primeira retirada, a segunda retirada e as duas juntas. [engaging, energetic, conversational voice] Na urna há duas peças A e cinco peças B. [curious] Antes de tirar, aposte: tirar duas A seguidas é mais ou menos provável do que tirar uma A só? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] Num saquinho, há quatro fichas: duas douradas e duas cinzas. Tirando duas, sem devolver, qual é a chance de as duas serem douradas? [engaging, energetic, conversational voice] A Debinha escreveu todos os casos numa tabela: a primeira ficha nas linhas, a segunda nas colunas, sem a mesma ficha duas vezes. São doze casos, e só dois têm as duas douradas. O Dedé foi por etapas: a primeira dourada sai em metade das vezes. Depois, sobram três fichas, e uma é dourada: um terço. Então as duas juntas são um terço da metade. [curious] Um terço da metade é a mesma coisa que dois em doze? [short pause] [pleased, lively voice] É: os dois dão um sexto. A tabela mostra cada caso, e a barra mostra o motivo: a chance das duas juntas é uma fração da chance da primeira. [curious] Por que na segunda o Dedé usou um terço, e não metade de novo? [thoughtful] Boa pergunta, Zappy: porque a urna mudou depois da primeira retirada. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: a primeira retirada, a segunda retirada e as duas juntas. [engaging, energetic, conversational voice] Na urna há duas peças A e cinco peças B. [curious] Antes de tirar, aposte: tirar duas A seguidas é mais ou menos provável do que tirar uma A só? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.",
           "naTela": [
             [
               "Num saquinho, há quatro fichas: duas douradas e duas cinzas.",
@@ -3918,7 +4000,11 @@
               "o 2/12 da tabela vira 1/6; na barra, o pedaço mais forte ganha o rótulo 1/6; os dois rótulos acendem juntos"
             ],
             [
-              "E por que o Dedé usou um em três, e não de novo metade?",
+              "Por que na segunda o Dedé usou um terço, e não metade de novo?",
+              "o Zappy aparece no canto da barra do Dedé, longe da tabela e dos rótulos, e fala"
+            ],
+            [
+              "Boa pergunta, Zappy: porque a urna mudou depois da primeira retirada.",
               "a urna de 4 fichas vira uma urna de 3, com 1 dourada"
             ],
             [
@@ -3938,15 +4024,19 @@
         {
           "key": "conferir",
           "titulo": "Olho no raciocínio: metade vezes metade",
-          "fala": "[upbeat, welcoming voice] O Dedé tem seis figurinhas viradas para baixo: três raras e três comuns. Ele vai tirar duas, sem devolver. [thoughtful] Ele calculou a chance de tirar duas raras: metade são raras, então é metade vezes metade, um quarto. [curious] Em que retirada a conta do Dedé escorregou? [short pause] [reassuring, encouraging voice] Na segunda. A primeira rara sai mesmo em metade das vezes. Mas, depois que ela sai, sobram cinco figurinhas, e só duas são raras: dois quintos, que é menos que metade. [confident, clear, unhurried voice] As duas raras juntas são dois quintos da metade: um quinto, um pouco menos que o um quarto do Dedé. [engaging, energetic, conversational voice] Metade vezes metade só valeria se ele devolvesse a primeira figurinha. Sem devolver, a urna muda. [upbeat, encouraging voice] Explique em voz alta, como se fosse para o Dedé, por que a segunda chance não é mais metade. [short pause] Quando terminar, clique em Concluir aula.",
+          "fala": "[upbeat, welcoming voice] O Dedé tem seis figurinhas viradas para baixo: três raras e três comuns. Ele vai tirar duas, sem devolver. [thoughtful] Ele quer saber a chance de tirar duas raras. [confident, clear, unhurried voice] Moleza: metade são raras, então é metade vezes metade, um quarto. [curious] Em que retirada a conta do Dedé escorregou? [short pause] [reassuring, encouraging voice] Na segunda. A primeira rara sai mesmo em metade das vezes. Mas, depois que ela sai, sobram cinco figurinhas, e só duas são raras: dois quintos, que é menos que metade. [confident, clear, unhurried voice] As duas raras juntas são dois quintos da metade: um quinto, um pouco menos que o um quarto do Dedé. [engaging, energetic, conversational voice] Metade vezes metade só valeria se ele devolvesse a primeira figurinha. Sem devolver, a urna muda. [upbeat, encouraging voice] Explique em voz alta, como se fosse para o Dedé, por que a segunda chance não é mais metade. [short pause] Quando terminar, clique em Concluir aula.",
           "naTela": [
             [
               "O Dedé tem seis figurinhas viradas para baixo: três raras e três comuns.",
               "quarto do Dedé; 6 figurinhas viradas na escrivaninha; Dedé de mão estendida; Debinha observando. Helena à esquerda"
             ],
             [
-              "Ele calculou a chance de tirar duas raras: metade são raras, então é metade vezes metade, um quarto.",
-              "um balão de pensamento sobre o Dedé com ½ × ½ = ¼"
+              "Ele quer saber a chance de tirar duas raras.",
+              "Dedé olha as seis figurinhas viradas, pensando"
+            ],
+            [
+              "Moleza: metade são raras, então é metade vezes metade, um quarto.",
+              "Dedé fala, com a mão sobre as figurinhas; um balão de pensamento sobre ele com ½ × ½ = ¼; nada mais se mexe"
             ],
             ["Em que retirada a conta do Dedé escorregou?", "pausa de 3 s: nada se mexe"],
             [
@@ -4116,7 +4206,7 @@
         {
           "key": "ideia",
           "titulo": "O que a placa garante",
-          "fala": "[upbeat, welcoming voice] Na feira cultural, a turma da Debinha montou uma sala de fuga, e na parede tem uma placa: toda porta com cadeado vermelho abre com a chave dourada. [curious] A Debinha está diante da porta de cadeado vermelho, com a chave dourada na mão. Essa chave vai abrir a porta, com certeza? [short pause] [confident, clear, unhurried voice] Vai. A placa fala de toda porta com cadeado vermelho, e essa é uma delas. Dá para escrever a regra com uma seta: cadeado vermelho, seta, chave dourada. A seta se lê assim: se o cadeado é vermelho, então a chave dourada abre. [curious] E as portas de cadeado azul? O que a regra diz delas? [short pause] [pleased, lively voice] Nada. A placa só fala das vermelhas, então a chave dourada pode abrir uma porta azul ou não, e só testando para saber. Uma regra com todo vale para cada um daquele tipo e não diz nada dos outros. [engaging, energetic, conversational voice] É como o aviso da piscina: todo mundo que entra na água usa touca. O aviso não diz nada de quem fica sentado na beira. [upbeat, encouraging voice] Invente uma regra com todo e diga em voz alta uma coisa que ela garante e uma que ela não diz. [short pause] Agora clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] Na feira cultural, a turma da Debinha montou uma sala de fuga, e na parede tem uma placa: toda porta com cadeado vermelho abre com a chave dourada. [curious] A Debinha está diante da porta de cadeado vermelho, com a chave dourada na mão. Essa chave vai abrir a porta, com certeza? [short pause] [confident, clear, unhurried voice] Vai. A placa fala de toda porta com cadeado vermelho, e essa é uma delas. Dá para escrever a regra com uma seta: cadeado vermelho, seta, chave dourada. A seta se lê assim: se o cadeado é vermelho, então a chave dourada abre. [curious] E as portas de cadeado azul? Então a chave dourada não abre nenhuma porta azul, né? Vamos conferir, Zappy: o que a regra diz delas? [short pause] [pleased, lively voice] Nada. A placa só fala das vermelhas, então a chave dourada pode abrir uma porta azul ou não, e só testando para saber. Uma regra com todo vale para cada um daquele tipo e não diz nada dos outros. [engaging, energetic, conversational voice] É como o aviso da piscina: todo mundo que entra na água usa touca. O aviso não diz nada de quem fica sentado na beira. [upbeat, encouraging voice] Invente uma regra com todo e diga em voz alta uma coisa que ela garante e uma que ela não diz. [short pause] Agora clique em Próxima parte.",
           "naTela": [
             [
               "Na feira cultural, a turma da Debinha montou uma sala de fuga, e na parede tem uma placa: toda porta com cadeado vermelho abre com a chave dourada.",
@@ -4131,9 +4221,14 @@
               "Dá para escrever a regra com uma seta: cadeado vermelho, seta, chave dourada.",
               "embaixo da placa aparece o cadeado vermelho → a chave dourada; a seta pisca uma vez, da esquerda para a direita"
             ],
+            ["E as portas de cadeado azul?", "as duas portas de cadeado azul ganham contorno"],
             [
-              "O que a regra diz delas?",
-              "pausa de 3 s: as duas portas de cadeado azul ganham contorno; a área Hipótese pulsa"
+              "Então a chave dourada não abre nenhuma porta azul, né?",
+              "o Zappy aparece no alto, perto da placa e longe das portas azuis, e fala; nada mais se mexe"
+            ],
+            [
+              "o que a regra diz delas?",
+              "pausa de 3 s: as portas azuis com contorno; a área Hipótese pulsa"
             ],
             [
               "Nada.",
@@ -4193,15 +4288,19 @@
         {
           "key": "conferir",
           "titulo": "Olho no raciocínio: a seta ao contrário",
-          "fala": "[upbeat, welcoming voice] O clube de ciclismo do bairro tem uma regra: todo mundo que vai ao passeio de domingo usa capacete. [thoughtful] Aí o Dedé apareceu de capacete, e a Debinha concluiu: então ele vai ao passeio. [curious] Onde está a falha nessa conclusão? [short pause] [reassuring, encouraging voice] A regra vai num sentido só: de quem vai ao passeio para o capacete. A Debinha usou a seta ao contrário, do capacete para o passeio, e a regra não garante isso. [confident, clear, unhurried voice] E o próprio Dedé é o contraexemplo: ele usa capacete porque anda de skate, e nem tem bicicleta. [engaging, energetic, conversational voice] Uma regra com todo funciona no sentido da seta. Ao contrário, ela não garante nada. [upbeat, encouraging voice] Explique em voz alta, como se fosse para a Debinha, por que o capacete do Dedé não prova que ele vai ao passeio. [short pause] Quando terminar, clique em Concluir aula.",
+          "fala": "[upbeat, welcoming voice] O clube de ciclismo do bairro tem uma regra: todo mundo que vai ao passeio de domingo usa capacete. [thoughtful] Aí o Dedé apareceu de capacete. [interested, animated voice] Olha o Dedé de capacete: então ele vai no passeio de domingo! [curious] Onde está a falha nessa conclusão? [short pause] [reassuring, encouraging voice] A regra vai num sentido só: de quem vai ao passeio para o capacete. A Debinha usou a seta ao contrário, do capacete para o passeio, e a regra não garante isso. [confident, clear, unhurried voice] E o próprio Dedé é o contraexemplo: ele usa capacete porque anda de skate, e nem tem bicicleta. [engaging, energetic, conversational voice] Uma regra com todo funciona no sentido da seta. Ao contrário, ela não garante nada. [upbeat, encouraging voice] Explique em voz alta, como se fosse para a Debinha, por que o capacete do Dedé não prova que ele vai ao passeio. [short pause] Quando terminar, clique em Concluir aula.",
           "naTela": [
             [
               "O clube de ciclismo do bairro tem uma regra: todo mundo que vai ao passeio de domingo usa capacete.",
               "praça com a pista de skate; Debinha sentada num banco perto do cartaz do passeio de bicicleta, com a regra do capacete. Helena à esquerda"
             ],
             [
-              "Aí o Dedé apareceu de capacete, e a Debinha concluiu: então ele vai ao passeio.",
-              "Dedé chega de capacete, com o skate debaixo do braço; um balão de pensamento sobre a Debinha: capacete → passeio"
+              "Aí o Dedé apareceu de capacete.",
+              "Dedé chega de capacete, com o skate debaixo do braço"
+            ],
+            [
+              "Olha o Dedé de capacete: então ele vai no passeio de domingo!",
+              "Debinha fala, apontando o capacete do Dedé; um balão de pensamento sobre ela: capacete → passeio; nada mais se mexe"
             ],
             ["Onde está a falha nessa conclusão?", "pausa de 3 s: nada se mexe"],
             [
@@ -4370,7 +4469,7 @@
         {
           "key": "ideia",
           "titulo": "O que nenhuma jogada muda",
-          "fala": "[upbeat, welcoming voice] O grêmio inventou um jogo de tabuleiro: o peão começa na casa sete, e cada carta manda andar duas casas para frente ou duas para trás. [curious] O Dedé quer cair na casa dez, que dá prêmio. Aposte: com as cartas certas, ele chega lá? [short pause] [engaging, energetic, conversational voice] Ele jogou várias vezes e passou pelo nove, pelo onze, voltou ao nove, ao sete, desceu ao cinco. Nunca caiu no dez. [thoughtful] Mas cinco tentativas não provam nada: talvez a sexta desse certo. Por isso, procure o que nenhuma jogada consegue mudar. [confident, clear, unhurried voice] Veja o sete como pares de bolinhas: três pares e uma bolinha sozinha. Andar duas casas põe ou tira um par inteiro, e a bolinha sozinha continua lá. [pleased, lively voice] Ou seja, o peão está sempre numa casa ímpar, e o dez é par. Nenhuma sequência de cartas leva até lá. Uma propriedade que nenhuma jogada muda se chama invariante. [thoughtful] Repare no limite: se existisse uma carta de andar uma casa só, o argumento deixaria de valer. [upbeat, encouraging voice] Diga em voz alta uma casa onde o peão pode cair e uma onde ele nunca cai, com o porquê. [short pause] Agora clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] O grêmio inventou um jogo de tabuleiro: o peão começa na casa sete, e cada carta manda andar duas casas para frente ou duas para trás. [curious] O Dedé quer cair na casa dez, que dá prêmio. Aposte: com as cartas certas, ele chega lá? [short pause] [engaging, energetic, conversational voice] Ele jogou várias vezes e passou pelo nove, pelo onze, voltou ao nove, ao sete, desceu ao cinco. Nunca caiu no dez. [curious] E se ele jogar cem vezes e nunca cair no dez, aí prova? [thoughtful] Boa pergunta, Zappy! Nem cem tentativas provam: talvez a próxima desse certo. Por isso, procure o que nenhuma jogada consegue mudar. [confident, clear, unhurried voice] Veja o sete como pares de bolinhas: três pares e uma bolinha sozinha. Andar duas casas põe ou tira um par inteiro, e a bolinha sozinha continua lá. [pleased, lively voice] Ou seja, o peão está sempre numa casa ímpar, e o dez é par. Nenhuma sequência de cartas leva até lá. Uma propriedade que nenhuma jogada muda se chama invariante. [thoughtful] Repare no limite: se existisse uma carta de andar uma casa só, o argumento deixaria de valer. [upbeat, encouraging voice] Diga em voz alta uma casa onde o peão pode cair e uma onde ele nunca cai, com o porquê. [short pause] Agora clique em Próxima parte.",
           "naTela": [
             [
               "O grêmio inventou um jogo de tabuleiro: o peão começa na casa sete, e cada carta manda andar duas casas para frente ou duas para trás.",
@@ -4385,7 +4484,11 @@
               "o peão pula de duas em duas casas; cada casa visitada fica marcada: 9, 11, 9, 7, 5"
             ],
             [
-              "Mas cinco tentativas não provam nada: talvez a sexta desse certo.",
+              "E se ele jogar cem vezes e nunca cair no dez, aí prova?",
+              "o Zappy aparece no canto da mesa, longe da casa 10, e fala; nada mais se mexe"
+            ],
+            [
+              "Boa pergunta, Zappy!",
               "Helena de volta; atrás dela, o tabuleiro com as casas visitadas marcadas"
             ],
             [
@@ -4446,15 +4549,15 @@
         {
           "key": "conferir",
           "titulo": "Olho no raciocínio: o invariante errado",
-          "fala": "[upbeat, welcoming voice] No celular, o Dedé achou um jogo de números: começa no quatro, e cada jogada soma três. A Debinha perguntou se dá para chegar ao onze. [thoughtful] O Dedé respondeu rápido: o quatro é par, o jogo conserva a paridade, então fica sempre par e nunca chega ao onze, que é ímpar. [curious] A conclusão até pode estar certa. Mas onde o argumento do Dedé falha? [short pause] [reassuring, encouraging voice] Ele não conferiu uma jogada. Quatro mais três dá sete, que é ímpar: somar três troca a paridade. Antes de usar um invariante, teste se cada jogada permitida conserva mesmo a propriedade. [confident, clear, unhurried voice] Aqui, o que não muda é outra coisa: o resto na divisão por três. Quatro deixa resto um, sete deixa resto um, dez deixa resto um. E onze deixa resto dois, por isso nunca aparece. [pleased, lively voice] A resposta do Dedé estava certa, mas o porquê estava errado, e num argumento é o porquê que convence. [upbeat, encouraging voice] Explique em voz alta, como se fosse para o Dedé, como conferir se uma propriedade é mesmo um invariante. [short pause] Quando terminar, clique em Concluir aula.",
+          "fala": "[upbeat, welcoming voice] No celular, o Dedé achou um jogo de números: começa no quatro, e cada jogada soma três. A Debinha quer chegar ao onze. [confident, clear, unhurried voice] Fácil: o quatro é par, fica sempre par, e o onze é ímpar. [curious] A conclusão até pode estar certa. Mas onde o argumento do Dedé falha? [short pause] [reassuring, encouraging voice] Ele não conferiu uma jogada. Quatro mais três dá sete, que é ímpar: somar três troca a paridade. Antes de usar um invariante, teste se cada jogada permitida conserva mesmo a propriedade. [confident, clear, unhurried voice] Aqui, o que não muda é outra coisa: o resto na divisão por três. Quatro deixa resto um, sete deixa resto um, dez deixa resto um. E onze deixa resto dois, por isso nunca aparece. [pleased, lively voice] A resposta do Dedé estava certa, mas o porquê estava errado, e num argumento é o porquê que convence. [upbeat, encouraging voice] Explique em voz alta, como se fosse para o Dedé, como conferir se uma propriedade é mesmo um invariante. [short pause] Quando terminar, clique em Concluir aula.",
           "naTela": [
             [
               "No celular, o Dedé achou um jogo de números: começa no quatro, e cada jogada soma três.",
               "quarto do Dedé; ele e a Debinha olhando o celular; na tela, o número 4 e a jogada “+3”. Helena à esquerda"
             ],
             [
-              "O Dedé respondeu rápido: o quatro é par, o jogo conserva a paridade, então fica sempre par e nunca chega ao onze, que é ímpar.",
-              "um balão de pensamento sobre o Dedé: 4 par → sempre par → 11 nunca"
+              "Fácil: o quatro é par, fica sempre par, e o onze é ímpar.",
+              "Dedé fala, mostrando o celular; um balão de pensamento sobre ele: 4 par → sempre par → 11 nunca; nada mais se mexe"
             ],
             ["Mas onde o argumento do Dedé falha?", "pausa de 3 s: nada se mexe"],
             [
@@ -4623,7 +4726,7 @@
         {
           "key": "ideia",
           "titulo": "Tirar o que você já conhece",
-          "fala": "[upbeat, welcoming voice] O clube de enigmas da escola deixou um desafio na bancada: uma balança reta, com três caixas iguais e quatro pesinhos de um lado, e vinte e cinco pesinhos do outro. [curious] Quantos pesinhos tem em cada caixa? [short pause] [thoughtful] A primeira ideia do Dedé foi repartir os vinte e cinco em três, e não deu um número inteiro. Só que, assim, os quatro pesinhos soltos também foram repartidos, como se estivessem dentro das caixas. [confident, clear, unhurried voice] A Debinha fez diferente: primeiro tire dos dois lados o que você já conhece, depois reparta o que sobrou. Saem quatro pesinhos de cada prato, e a balança continua reta: três caixas contra vinte e um. Repartindo vinte e um em três grupos iguais, dá sete em cada caixa. [pleased, lively voice] E a conferência é na balança do começo: sete, mais sete, mais sete, mais quatro dá vinte e cinco. Os dois pratos batem. [engaging, energetic, conversational voice] Dá para escrever o enigma com uma letra, o c, que guarda o lugar do número escondido em cada caixa: três c mais quatro é igual a vinte e cinco. [upbeat, encouraging voice] Com o dedo no ar, desenhe a balança e mostre o que sai de cada prato primeiro. [short pause] Agora clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] O clube de enigmas da escola deixou um desafio na bancada: uma balança reta, com três caixas iguais e quatro pesinhos de um lado, e vinte e cinco pesinhos do outro. [curious] Quantos pesinhos tem em cada caixa? [short pause] [confident, clear, unhurried voice] É só repartir os vinte e cinco pesinhos pelas três caixas. [thoughtful] Só que vinte e cinco em três não dá um número inteiro. E, assim, os quatro pesinhos soltos também seriam repartidos, como se estivessem dentro das caixas. [confident, clear, unhurried voice] A Debinha fez diferente: primeiro tire dos dois lados o que você já conhece, depois reparta o que sobrou. Saem quatro pesinhos de cada prato, e a balança continua reta: três caixas contra vinte e um. Repartindo vinte e um em três grupos iguais, dá sete em cada caixa. [pleased, lively voice] E a conferência é na balança do começo: sete, mais sete, mais sete, mais quatro dá vinte e cinco. Os dois pratos batem. [engaging, energetic, conversational voice] Dá para escrever o enigma com uma letra, o c, que guarda o lugar do número escondido em cada caixa: três c mais quatro é igual a vinte e cinco. [upbeat, encouraging voice] Com o dedo no ar, desenhe a balança e mostre o que sai de cada prato primeiro. [short pause] Agora clique em Próxima parte.",
           "naTela": [
             [
               "O clube de enigmas da escola deixou um desafio na bancada: uma balança reta, com três caixas iguais e quatro pesinhos de um lado, e vinte e cinco pesinhos do outro.",
@@ -4634,8 +4737,12 @@
               "pausa de 3 s: nada se mexe; na área Problema do quadro de investigação, uma caixa com um ponto de interrogação"
             ],
             [
-              "A primeira ideia do Dedé foi repartir os vinte e cinco em três, e não deu um número inteiro.",
-              "um balão de pensamento sobre o Dedé com 25 ÷ 3; os 4 pesinhos soltos piscam no prato"
+              "É só repartir os vinte e cinco pesinhos pelas três caixas.",
+              "Dedé fala, apontando os pratos; um balão de pensamento sobre ele com 25 ÷ 3; nada mais se mexe"
+            ],
+            [
+              "Só que vinte e cinco em três não dá um número inteiro.",
+              "os 4 pesinhos soltos piscam no prato"
             ],
             [
               "A Debinha fez diferente: primeiro tire dos dois lados o que você já conhece, depois reparta o que sobrou.",
@@ -4662,7 +4769,7 @@
         {
           "key": "aplicar",
           "titulo": "Começar pela pista mais simples",
-          "fala": "[upbeat, welcoming voice] O clube mandou para a Debinha uma mensagem cifrada com três pistas. Coração mais coração vale doze. Coração mais sol vale dez. E sol mais sol mais coração vale catorze. [engaging, energetic, conversational voice] A Debinha chutou os dois de uma vez: cinco e cinco. Deu certo na segunda pista, mas na primeira deu dez, e não doze. O Dedé começou pela primeira pista, que tem um símbolo só: dois corações valem doze, então cada coração vale seis. [curious] E o sol, quanto vale? [short pause] [confident, clear, unhurried voice] Na segunda pista, coração mais sol vale dez. Com o coração valendo seis, sobram quatro para o sol. E ainda falta conferir a terceira: quatro, mais quatro, mais seis dá catorze. [pleased, lively voice] O chute pode até acertar uma pista por sorte. Por isso, comece pela pista que tem um símbolo só e confira os valores em todas as pistas. [upbeat, encouraging voice] Agora é a sua vez, com a balança. O plano tem três passos: tirar o nove, repartir e conferir. [engaging, energetic, conversational voice] As duas peças são iguais, e com nove cubinhos elas equilibram dezessete. [curious] Antes de tirar qualquer cubinho, aposte: cada peça vale mais ou menos que nove? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] O clube mandou para a Debinha uma mensagem cifrada com três pistas. Coração mais coração vale doze. Coração mais sol vale dez. E sol mais sol mais coração vale catorze. [engaging, energetic, conversational voice] A Debinha chutou os dois de uma vez: cinco e cinco. Deu certo na segunda pista, mas na primeira deu dez, e não doze. O Dedé começou pela primeira pista, que tem um símbolo só: dois corações valem doze, então cada coração vale seis. [curious] E o sol, quanto vale? [short pause] [confident, clear, unhurried voice] Na segunda pista, coração mais sol vale dez. Com o coração valendo seis, sobram quatro para o sol. [curious] Se já passou na segunda pista, precisa mesmo conferir a terceira? [confident, clear, unhurried voice] Precisa, Zappy: o chute da Debinha também passou numa pista só. Quatro, mais quatro, mais seis dá catorze. [pleased, lively voice] O chute pode até acertar uma pista por sorte. Por isso, comece pela pista que tem um símbolo só e confira os valores em todas as pistas. [upbeat, encouraging voice] Agora é a sua vez, com a balança. O plano tem três passos: tirar o nove, repartir e conferir. [engaging, energetic, conversational voice] As duas peças são iguais, e com nove cubinhos elas equilibram dezessete. [curious] Antes de tirar qualquer cubinho, aposte: cada peça vale mais ou menos que nove? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.",
           "naTela": [
             [
               "O clube mandou para a Debinha uma mensagem cifrada com três pistas.",
@@ -4677,9 +4784,14 @@
               "na metade direita, na mesma altura: dois corações = 12 e, embaixo, um coração = 6"
             ],
             ["E o sol, quanto vale?", "pausa de 3 s: nada se mexe; a pista 2 pulsa"],
+            ["Na segunda pista, coração mais sol vale dez.", "na metade direita, sol = 4"],
             [
-              "Na segunda pista, coração mais sol vale dez.",
-              "na metade direita, sol = 4; depois a pista 3 acende com 4 + 4 + 6 = 14 e um sinal de certo"
+              "Se já passou na segunda pista, precisa mesmo conferir a terceira?",
+              "o Zappy aparece no canto do notebook, longe das contas, e fala; nada mais se mexe"
+            ],
+            [
+              "Precisa, Zappy: o chute da Debinha também passou numa pista só.",
+              "a pista 3 acende com 4 + 4 + 6 = 14 e um sinal de certo"
             ],
             [
               "O chute pode até acertar uma pista por sorte.",
@@ -4856,10 +4968,10 @@
         {
           "key": "ideia",
           "titulo": "Duas condições ao mesmo tempo",
-          "fala": "[upbeat, welcoming voice] No campeonato interclasse, o sexto ano A e o sexto ano B fizeram juntos dezenove gols, e o A fez cinco gols a mais que o B. [engaging, energetic, conversational voice] São duas condições ao mesmo tempo: a soma é dezenove, e a diferença é cinco. [thoughtful] A Debinha arriscou: metade de dezenove dá nove e meio, então arredonda para dez e nove. [curious] Essa hipótese passa no teste das duas condições? [short pause] [confident, clear, unhurried voice] Dez mais nove dá dezenove, então a soma confere. Mas dez menos nove dá um, e não cinco: a hipótese falha na segunda condição. [engaging, energetic, conversational voice] Lembra das barras da aula oito? A barra do A é do tamanho da barra do B, mais um pedaço de cinco. [confident, clear, unhurried voice] Tire a diferença primeiro, e as duas barras ficam iguais: dezenove menos cinco, catorze, sete em cada. Depois o pedaço volta para o A: doze para o A e sete para o B. [pleased, lively voice] E agora o teste passa nas duas: doze mais sete dá dezenove, e doze menos sete dá cinco. Uma resposta só vale quando confere todas as condições. [upbeat, encouraging voice] Diga em voz alta por que dez e nove pareciam certos e onde eles falharam. [short pause] Agora clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] No campeonato interclasse, a Debinha torce pelo sexto ano A. O A e o sexto ano B fizeram juntos dezenove gols, e o A fez cinco gols a mais que o B. [engaging, energetic, conversational voice] São duas condições ao mesmo tempo: a soma é dezenove, e a diferença é cinco. [confident, clear, unhurried voice] Metade de dezenove dá nove e meio; arredondo para dez e nove. [curious] Essa hipótese passa no teste das duas condições? [short pause] [confident, clear, unhurried voice] Dez mais nove dá dezenove, então a soma confere. Mas dez menos nove dá um, e não cinco: a hipótese falha na segunda condição. [engaging, energetic, conversational voice] Lembra das barras da aula oito? A barra do A é do tamanho da barra do B, mais um pedaço de cinco. [confident, clear, unhurried voice] Tire a diferença primeiro, e as duas barras ficam iguais: dezenove menos cinco, catorze, sete em cada. Depois o pedaço volta para o A: doze para o A e sete para o B. [pleased, lively voice] E agora o teste passa nas duas: doze mais sete dá dezenove, e doze menos sete dá cinco. Uma resposta só vale quando confere todas as condições. [upbeat, encouraging voice] Diga em voz alta por que dez e nove pareciam certos e onde eles falharam. [short pause] Agora clique em Próxima parte.",
           "naTela": [
             [
-              "No campeonato interclasse, o sexto ano A e o sexto ano B fizeram juntos dezenove gols, e o A fez cinco gols a mais que o B.",
+              "No campeonato interclasse, a Debinha torce pelo sexto ano A.",
               "quadra da escola; no placar eletrônico, “6º A ? × ? 6º B” e, embaixo, “juntos: 19” e “A: +5”; Dedé e Debinha de camiseta de time na arquibancada. Helena à esquerda"
             ],
             [
@@ -4867,8 +4979,8 @@
               "o quadro de investigação ao lado do placar; na área Problema, “soma 19” e “diferença 5”"
             ],
             [
-              "A Debinha arriscou: metade de dezenove dá nove e meio, então arredonda para dez e nove.",
-              "na área Hipótese: 19 ÷ 2 = 9,5 → 10 e 9"
+              "Metade de dezenove dá nove e meio; arredondo para dez e nove.",
+              "Debinha fala, da arquibancada; na área Hipótese aparece 19 ÷ 2 = 9,5 → 10 e 9; nada mais se mexe"
             ],
             [
               "Essa hipótese passa no teste das duas condições?",
@@ -4982,15 +5094,19 @@
         {
           "key": "ideia",
           "titulo": "Contado duas vezes",
-          "fala": "[upbeat, welcoming voice] O grêmio da escola fez uma pesquisa sobre o intervalo: dezessete colegas jogam futebol, oito jogam xadrez, e seis fazem as duas coisas. [thoughtful] O Dedé escreveu no relatório: vinte e cinco colegas participam de alguma atividade. [curious] São mesmo vinte e cinco pessoas diferentes? O que você acha? [short pause] [engaging, energetic, conversational voice] A Debinha testou com um desenho: dois aros que se cruzam, um para o futebol e outro para o xadrez. [confident, clear, unhurried voice] Quem está nos dois grupos fica no meio, dentro dos dois aros. Os seis entram lá, e por isso foram contados no dezessete e também no oito. Então só futebol são onze, só xadrez são dois, e o meio tem seis: dezenove pessoas diferentes. [interested, animated voice] Na conta, isso fica dezessete mais oito, menos seis. O menos seis tira a segunda contagem do meio. [upbeat, encouraging voice] Com as duas mãos, faça os dois aros e aponte onde ficam os colegas que foram contados duas vezes. [short pause] Agora clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] O grêmio da escola fez uma pesquisa sobre o intervalo: dezessete colegas jogam futebol, oito jogam xadrez, e seis fazem as duas coisas. [thoughtful] O Dedé já começou o relatório. [confident, clear, unhurried voice] Fechou: dezessete mais oito, vinte e cinco colegas em alguma atividade. [curious] São mesmo vinte e cinco pessoas diferentes? O que você acha? [short pause] [engaging, energetic, conversational voice] A Debinha testou com um desenho: dois aros que se cruzam, um para o futebol e outro para o xadrez. [confident, clear, unhurried voice] Quem está nos dois grupos fica no meio, dentro dos dois aros. Os seis entram lá, e por isso foram contados no dezessete e também no oito. Então só futebol são onze, só xadrez são dois, e o meio tem seis: dezenove pessoas diferentes. [interested, animated voice] Na conta, isso fica dezessete mais oito, menos seis. O menos seis tira a segunda contagem do meio. [upbeat, encouraging voice] Com as duas mãos, faça os dois aros e aponte onde ficam os colegas que foram contados duas vezes. [short pause] Agora clique em Próxima parte.",
           "naTela": [
             [
               "O grêmio da escola fez uma pesquisa sobre o intervalo: dezessete colegas jogam futebol, oito jogam xadrez, e seis fazem as duas coisas.",
               "pátio; mesa do grêmio com a faixa; Dedé e Debinha de uniforme com uma prancheta; no mural, 17 ao lado de uma bola, 8 ao lado de um peão de xadrez e 6 ao lado dos dois juntos, cada um quando é falado. Helena à esquerda"
             ],
             [
-              "O Dedé escreveu no relatório: vinte e cinco colegas participam de alguma atividade.",
-              "na área Hipótese do quadro de investigação, ao lado do mural: 17 + 8 = 25"
+              "O Dedé já começou o relatório.",
+              "Dedé escreve na prancheta; o quadro de investigação aparece ao lado do mural"
+            ],
+            [
+              "Fechou: dezessete mais oito, vinte e cinco colegas em alguma atividade.",
+              "Dedé fala, batendo a caneta na prancheta; na área Hipótese aparece 17 + 8 = 25; nada mais se mexe"
             ],
             ["São mesmo vinte e cinco pessoas diferentes?", "pausa de 3 s: nada se mexe"],
             [
@@ -5018,7 +5134,7 @@
         {
           "key": "aplicar",
           "titulo": "Tirar o meio uma vez só",
-          "fala": "[upbeat, welcoming voice] Na semana cultural, catorze colegas se inscreveram no teatro, dez na música, e sete nas duas oficinas. [engaging, energetic, conversational voice] O Dedé foi pela conta: catorze mais dez, vinte e quatro, menos os sete do meio: dezessete. A Debinha foi pelas regiões: só teatro são sete, só música são três, e o meio tem sete. Sete, mais três, mais sete: dezessete também. [curious] Na conta do Dedé, por que tirar o meio uma vez só, e não duas? [short pause] [reassuring, encouraging voice] Porque a soma dos dois grupos conta o meio duas vezes, então tire o meio uma vez só. Tirando duas vezes, os sete colegas das duas oficinas sumiriam da contagem. [pleased, lively voice] A conta é mais rápida, e o desenho mostra cada pessoa no lugar dela. Quando os dois concordam, a resposta fica segura. [upbeat, encouraging voice] Agora é a sua vez, com dois aros. O plano tem três passos: os dois juntos, só A e só B, e todos. [engaging, energetic, conversational voice] Vinte e seis pessoas usam A, dezoito usam B, e seis usam os dois. [curious] Onde ficam os seis que usam os dois, e quantas pessoas usam pelo menos um? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] Na semana cultural, catorze colegas se inscreveram no teatro, dez na música, e sete nas duas oficinas. [engaging, energetic, conversational voice] O Dedé foi pela conta: catorze mais dez, vinte e quatro, menos os sete do meio: dezessete. A Debinha foi pelas regiões: só teatro são sete, só música são três, e o meio tem sete. Sete, mais três, mais sete: dezessete também. [curious] Na conta do Dedé, por que tirar o meio uma vez só, e não duas? [short pause] [interested, animated voice] Se o meio foi contado duas vezes, eu tiraria duas vezes! [reassuring, encouraging voice] Boa tentativa, Zappy. A soma dos dois grupos conta o meio duas vezes, então tire o meio uma vez só. Tirando duas vezes, os sete colegas das duas oficinas sumiriam da contagem. [pleased, lively voice] A conta é mais rápida, e o desenho mostra cada pessoa no lugar dela. Quando os dois concordam, a resposta fica segura. [upbeat, encouraging voice] Agora é a sua vez, com dois aros. O plano tem três passos: os dois juntos, só A e só B, e todos. [engaging, energetic, conversational voice] Vinte e seis pessoas usam A, dezoito usam B, e seis usam os dois. [curious] Onde ficam os seis que usam os dois, e quantas pessoas usam pelo menos um? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.",
           "naTela": [
             [
               "Na semana cultural, catorze colegas se inscreveram no teatro, dez na música, e sete nas duas oficinas.",
@@ -5037,7 +5153,11 @@
               "pausa de 3 s: as duas metades paradas; o − 7 da conta pulsa"
             ],
             [
-              "Porque a soma dos dois grupos conta o meio duas vezes, então tire o meio uma vez só.",
+              "Se o meio foi contado duas vezes, eu tiraria duas vezes!",
+              "o Zappy aparece no canto do quadro branco, longe das contas e dos aros, e fala; nada mais se mexe"
+            ],
+            [
+              "Boa tentativa, Zappy.",
               "o meio aparece dentro do 14 e dentro do 10; um dos dois brilhos some; ao lado, a conta 24 − 7 − 7 = 10 aparece riscada, e o meio dos aros fica vazio por um instante"
             ],
             [
@@ -5140,14 +5260,18 @@
         {
           "key": "aplicar",
           "titulo": "Conferir somando",
-          "fala": "[upbeat, welcoming voice] No campeonato de jogos da escola, o time da Debinha tem cinco mil e dois pontos, e o do Dedé, dois mil setecentos e trinta e seis. Quanto falta para o time do Dedé empatar? [thoughtful] O Dedé foi rápido: em cada casa, tirou o número menor do maior e chegou a três mil trezentos e setenta e quatro. [engaging, energetic, conversational voice] A Debinha fez com as trocas, como no jogo das moedas, e chegou a dois mil duzentos e sessenta e seis. [curious] As duas respostas não podem estar certas. Como decidir sem refazer tudo? [short pause] [confident, clear, unhurried voice] Some o resultado com o que foi tirado: tem de voltar ao número de cima. Com o resultado do Dedé, a soma passa de seis mil. Com o da Debinha, volta exatamente a cinco mil e dois. [reassuring, encouraging voice] O atalho do Dedé esqueceu que, em três casas, o número de cima era o menor. Ali precisava de troca, e não de inverter a conta. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: trocar quando falta, tirar por ordem e conferir somando. [curious] A conta é cinco mil e sete menos mil trezentos e oitenta e dois. Antes de começar, aposte: o resultado dá mais ou menos que quatro mil? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] No campeonato de jogos da escola, o time da Debinha tem cinco mil e dois pontos, e o do Dedé, dois mil setecentos e trinta e seis. Quanto falta para o time do Dedé empatar? [confident, clear, unhurried voice] Vou no atalho: em cada casa, tiro o menor do maior. [thoughtful] Com esse atalho, ele chegou a três mil trezentos e setenta e quatro. [engaging, energetic, conversational voice] A Debinha fez com as trocas, como no jogo das moedas, e chegou a dois mil duzentos e sessenta e seis. [curious] As duas respostas não podem estar certas. Como decidir sem refazer tudo? [short pause] [confident, clear, unhurried voice] Some o resultado com o que foi tirado: tem de voltar ao número de cima. Com o resultado do Dedé, a soma passa de seis mil. Com o da Debinha, volta exatamente a cinco mil e dois. [reassuring, encouraging voice] O atalho do Dedé esqueceu que, em três casas, o número de cima era o menor. Ali precisava de troca, e não de inverter a conta. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: trocar quando falta, tirar por ordem e conferir somando. [curious] A conta é cinco mil e sete menos mil trezentos e oitenta e dois. Antes de começar, aposte: o resultado dá mais ou menos que quatro mil? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.",
           "naTela": [
             [
               "No campeonato de jogos da escola, o time da Debinha tem cinco mil e dois pontos, e o do Dedé, dois mil setecentos e trinta e seis.",
               "sala do clube; no telão, o ranking com 5002 e 2736; Dedé e Debinha de uniforme diante dos notebooks. Helena à esquerda"
             ],
             [
-              "O Dedé foi rápido: em cada casa, tirou o número menor do maior e chegou a três mil trezentos e setenta e quatro.",
+              "Vou no atalho: em cada casa, tiro o menor do maior.",
+              "Dedé fala, já com a conta armada na metade esquerda; nada mais se mexe"
+            ],
+            [
+              "Com esse atalho, ele chegou a três mil trezentos e setenta e quatro.",
               "na metade esquerda, a conta armada do Dedé, coluna por coluna: 4, 3, 7 e 3; 3374 embaixo"
             ],
             [
@@ -5338,7 +5462,7 @@
         {
           "key": "ideia",
           "titulo": "Grupos grandes primeiro",
-          "fala": "[upbeat, welcoming voice] O clube de robótica do Dedé e da Debinha recebeu seiscentos e oitenta e três parafusos, e cada kit de montagem leva quatro. [curious] Quantos kits completos dá para montar, e sobra algum parafuso? [short pause] [engaging, energetic, conversational voice] Separar de quatro em quatro levaria a tarde inteira. Então tire primeiro os grupos grandes e depois os menores. [confident, clear, unhurried voice] Cem kits usam quatrocentos parafusos, e sobram duzentos e oitenta e três. Mais cem kits já não cabem, mas setenta cabem: usam duzentos e oitenta, e sobram três. [curious] Dá para montar mais um kit com esses três parafusos? [short pause] [pleased, lively voice] Não dá, porque um kit precisa de quatro. São cento e setenta kits, e o resto é três. [confident, clear, unhurried voice] Dá para escrever tudo numa linha só: seiscentos e oitenta e três é igual a quatro vezes cento e setenta, mais três. Cada número conta uma coisa: o total, o tamanho do kit, quantos kits e o que sobrou. [engaging, energetic, conversational voice] É como pagar uma compra com as notas maiores primeiro: só no fim entram as moedas. [upbeat, encouraging voice] Aponte cada número da conta e diga em voz alta o que ele conta: o total, o kit, os kits ou a sobra. [short pause] Agora clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] O clube de robótica do Dedé e da Debinha recebeu seiscentos e oitenta e três parafusos, e cada kit de montagem leva quatro. [curious] Quantos kits completos dá para montar, e sobra algum parafuso? [short pause] [interested, animated voice] Eu separo de quatro em quatro; só vai levar a tarde inteira! [engaging, energetic, conversational voice] Tem jeito mais rápido, Zappy: tire primeiro os grupos grandes e depois os menores. [confident, clear, unhurried voice] Cem kits usam quatrocentos parafusos, e sobram duzentos e oitenta e três. Mais cem kits já não cabem, mas setenta cabem: usam duzentos e oitenta, e sobram três. [curious] Dá para montar mais um kit com esses três parafusos? [short pause] [pleased, lively voice] Não dá, porque um kit precisa de quatro. São cento e setenta kits, e o resto é três. [confident, clear, unhurried voice] Dá para escrever tudo numa linha só: seiscentos e oitenta e três é igual a quatro vezes cento e setenta, mais três. Cada número conta uma coisa: o total, o tamanho do kit, quantos kits e o que sobrou. [engaging, energetic, conversational voice] É como pagar uma compra com as notas maiores primeiro: só no fim entram as moedas. [upbeat, encouraging voice] Aponte cada número da conta e diga em voz alta o que ele conta: o total, o kit, os kits ou a sobra. [short pause] Agora clique em Próxima parte.",
           "naTela": [
             [
               "O clube de robótica do Dedé e da Debinha recebeu seiscentos e oitenta e três parafusos, e cada kit de montagem leva quatro.",
@@ -5349,7 +5473,11 @@
               "pausa de 3 s: na área Problema do quadro de investigação: 683 parafusos, kits de 4; a área Hipótese pulsa"
             ],
             [
-              "Separar de quatro em quatro levaria a tarde inteira.",
+              "Eu separo de quatro em quatro; só vai levar a tarde inteira!",
+              "o Zappy aparece ao lado do pote, longe do quadro de investigação, e fala; nada mais se mexe"
+            ],
+            [
+              "Tem jeito mais rápido, Zappy: tire primeiro os grupos grandes e depois os menores.",
               "um quadro de registro aparece embaixo do pote, com três linhas vazias"
             ],
             [
@@ -5381,7 +5509,7 @@
         {
           "key": "aplicar",
           "titulo": "Um resto grande demais",
-          "fala": "[upbeat, welcoming voice] No dia da corrida da escola, o Dedé e a Debinha precisavam guardar quinhentas e trinta garrafinhas de água em caixas de nove. [engaging, energetic, conversational voice] O Dedé foi de dez em dez caixas: cinquenta caixas usaram quatrocentas e cinquenta garrafinhas, e sobraram oitenta. Depois, mais sete caixas usaram sessenta e três, e sobraram dezessete. Ele anotou: resto dezessete. A Debinha também começou com cinquenta caixas e as oitenta que sobraram. Depois, oito caixas usaram setenta e duas, e sobraram oito. [curious] Os dois partiram do mesmo começo e chegaram a sobras diferentes. Qual sobra pode ser o resto, e como dá para saber sem refazer a conta? [short pause] [reassuring, encouraging voice] Dezessete garrafinhas ainda enchem mais uma caixa de nove. Por isso, o resto é sempre menor que o tamanho do grupo: se sobrar nove ou mais, ainda cabe mais um grupo. [pleased, lively voice] O Dedé acrescentou a caixa que faltava, e as duas pranchetas passaram a dizer a mesma coisa. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: grupos grandes, grupos menores e o que sobra. [engaging, energetic, conversational voice] O estoque tem mil seiscentos e quarenta e sete peças, e cada grupo leva oito. [curious] Antes de tirar, aposte: cabem mais ou menos que duzentos grupos? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] No dia da corrida da escola, o Dedé e a Debinha precisavam guardar quinhentas e trinta garrafinhas de água em caixas de nove. [engaging, energetic, conversational voice] O Dedé foi de dez em dez caixas: cinquenta caixas usaram quatrocentas e cinquenta garrafinhas, e sobraram oitenta. Depois, mais sete caixas usaram sessenta e três, e sobraram dezessete. [confident, clear, unhurried voice] Sobraram dezessete, então anoto aqui: resto dezessete. [engaging, energetic, conversational voice] A Debinha também começou com cinquenta caixas e as oitenta que sobraram. Depois, oito caixas usaram setenta e duas, e sobraram oito. [curious] Os dois partiram do mesmo começo e chegaram a sobras diferentes. Qual sobra pode ser o resto, e como dá para saber sem refazer a conta? [short pause] [reassuring, encouraging voice] Dezessete garrafinhas ainda enchem mais uma caixa de nove. Por isso, o resto é sempre menor que o tamanho do grupo: se sobrar nove ou mais, ainda cabe mais um grupo. [pleased, lively voice] O Dedé acrescentou a caixa que faltava, e as duas pranchetas passaram a dizer a mesma coisa. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: grupos grandes, grupos menores e o que sobra. [engaging, energetic, conversational voice] O estoque tem mil seiscentos e quarenta e sete peças, e cada grupo leva oito. [curious] Antes de tirar, aposte: cabem mais ou menos que duzentos grupos? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.",
           "naTela": [
             [
               "No dia da corrida da escola, o Dedé e a Debinha precisavam guardar quinhentas e trinta garrafinhas de água em caixas de nove.",
@@ -5389,7 +5517,11 @@
             ],
             [
               "O Dedé foi de dez em dez caixas: cinquenta caixas usaram quatrocentas e cinquenta garrafinhas, e sobraram oitenta.",
-              "na metade esquerda, a prancheta do Dedé, uma linha de cada vez: 50 caixas → 450, sobram 80; 7 caixas → 63, sobram 17; o 17 circulado"
+              "na metade esquerda, a prancheta do Dedé, uma linha de cada vez: 50 caixas → 450, sobram 80; 7 caixas → 63, sobram 17"
+            ],
+            [
+              "Sobraram dezessete, então anoto aqui: resto dezessete.",
+              "Dedé fala e circula o 17 na prancheta; nada mais se mexe"
             ],
             [
               "A Debinha também começou com cinquenta caixas e as oitenta que sobraram.",
@@ -5464,7 +5596,7 @@
         {
           "key": "ideia",
           "titulo": "Triângulos a partir de um canto",
-          "fala": "[upbeat, welcoming voice] O Dedé está desenhando o emblema da guilda do jogo dele, e o emblema tem dez lados: é um decágono. [engaging, energetic, conversational voice] Ele quer saber quanto somam os dez ângulos de dentro do emblema, sem medir um por um. Lembra do pentágono? De um canto, as diagonais cortam o polígono em triângulos, e cada triângulo soma cento e oitenta graus. [curious] A hipótese do Dedé foi: cada lado faz um triângulo, então são dez. Você concorda? [short pause] [confident, clear, unhurried voice] O teste é traçar. Do canto amarelo saem diagonais para todos os cantos que não são vizinhos dele, e aparecem oito triângulos. [pleased, lively voice] Oito triângulos de cento e oitenta graus: oito vezes cento e oitenta, mil quatrocentos e quarenta graus. Os ângulos dos triângulos juntos cobrem exatamente os ângulos do emblema. [thoughtful] Só cuidado: cento e oitenta graus é a soma de um triângulo inteiro, e não o tamanho de um canto do emblema. [upbeat, encouraging voice] Com o dedo na tela, conte os triângulos que saem do canto amarelo e diga quantos são. [short pause] Agora clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] O Dedé está desenhando o emblema da guilda do jogo dele, e o emblema tem dez lados: é um decágono. [engaging, energetic, conversational voice] Ele quer saber quanto somam os dez ângulos de dentro do emblema, sem medir um por um. Lembra do pentágono? De um canto, as diagonais cortam o polígono em triângulos, e cada triângulo soma cento e oitenta graus. [confident, clear, unhurried voice] Aposto que cada lado faz um triângulo, então são dez. [curious] Você concorda? [short pause] [confident, clear, unhurried voice] O teste é traçar. Do canto amarelo saem diagonais para todos os cantos que não são vizinhos dele, e aparecem oito triângulos. [pleased, lively voice] Oito triângulos de cento e oitenta graus: oito vezes cento e oitenta, mil quatrocentos e quarenta graus. Os ângulos dos triângulos juntos cobrem exatamente os ângulos do emblema. [thoughtful] Só cuidado: cento e oitenta graus é a soma de um triângulo inteiro, e não o tamanho de um canto do emblema. [upbeat, encouraging voice] Com o dedo na tela, conte os triângulos que saem do canto amarelo e diga quantos são. [short pause] Agora clique em Próxima parte.",
           "naTela": [
             [
               "O Dedé está desenhando o emblema da guilda do jogo dele, e o emblema tem dez lados: é um decágono.",
@@ -5476,9 +5608,10 @@
             ],
             ["Lembra do pentágono?", "um canto do decágono fica amarelo"],
             [
-              "Você concorda?",
-              "pausa de 3 s: na área Hipótese, “10 lados → 10 triângulos?”; o decágono parado"
+              "Aposto que cada lado faz um triângulo, então são dez.",
+              "Dedé fala, olhando o emblema; na área Hipótese aparece “10 lados → 10 triângulos?”; nada mais se mexe"
             ],
+            ["Você concorda?", "pausa de 3 s: o decágono e a hipótese parados"],
             [
               "O teste é traçar.",
               "do canto amarelo saem sete diagonais, uma de cada vez; os oito triângulos ganham cores diferentes e um número cada, de 1 a 8"
@@ -5580,7 +5713,7 @@
         {
           "key": "ideia",
           "titulo": "A soma de todos, repartida",
-          "fala": "[upbeat, welcoming voice] No mural do intervalo, o desafio da semana é um quadrado mágico: os números de zero a oito, cada um uma vez, numa grade de três por três. [engaging, energetic, conversational voice] A regra é que todas as linhas, todas as colunas e as duas diagonais tenham a mesma soma. [curious] Antes de preencher, quanto você aposta que cada linha vai somar? [short pause] [thoughtful] A Debinha começou testando números às cegas, e cada troca desmanchava outra linha. [confident, clear, unhurried voice] Então o Dedé sugeriu olhar só as linhas. As três linhas usam todos os números, uma vez cada, então a soma de todos se reparte igualmente entre elas. De zero a oito, a soma de todos é trinta e seis. Repartido em três linhas iguais, dá doze para cada uma. [pleased, lively voice] A Debinha testou numa linha: sete, zero e cinco somam doze. [thoughtful] Mas uma linha certa é só um caso. O que garante as três é a conta da soma de todos. [upbeat, encouraging voice] Explique em voz alta por que a conta da soma de todos vale para as três linhas ao mesmo tempo. [short pause] Agora clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] No mural do intervalo, o desafio da semana é um quadrado mágico: os números de zero a oito, cada um uma vez, numa grade de três por três. [engaging, energetic, conversational voice] A regra é que todas as linhas, todas as colunas e as duas diagonais tenham a mesma soma. [curious] Antes de preencher, quanto você aposta que cada linha vai somar? [short pause] [confident, clear, unhurried voice] Vou chutando números até encaixar, uma hora dá certo. [thoughtful] Só que cada troca desmanchava outra linha. [confident, clear, unhurried voice] Então o Dedé sugeriu olhar só as linhas. As três linhas usam todos os números, uma vez cada, então a soma de todos se reparte igualmente entre elas. De zero a oito, a soma de todos é trinta e seis. Repartido em três linhas iguais, dá doze para cada uma. [pleased, lively voice] A Debinha testou numa linha: sete, zero e cinco somam doze. [thoughtful] Mas uma linha certa é só um caso. O que garante as três é a conta da soma de todos. [upbeat, encouraging voice] Explique em voz alta por que a conta da soma de todos vale para as três linhas ao mesmo tempo. [short pause] Agora clique em Próxima parte.",
           "naTela": [
             [
               "No mural do intervalo, o desafio da semana é um quadrado mágico: os números de zero a oito, cada um uma vez, numa grade de três por três.",
@@ -5595,7 +5728,11 @@
               "pausa de 3 s: nada se mexe; a área Hipótese do quadro de investigação pulsa"
             ],
             [
-              "A Debinha começou testando números às cegas, e cada troca desmanchava outra linha.",
+              "Vou chutando números até encaixar, uma hora dá certo.",
+              "Debinha fala, destampando a caneta diante da grade; nada mais se mexe"
+            ],
+            [
+              "Só que cada troca desmanchava outra linha.",
               "Debinha escreve e apaga números na grade; uma linha fica certa e outra fica errada"
             ],
             [
@@ -5746,14 +5883,18 @@
         {
           "key": "aplicar",
           "titulo": "Testar entradas ou desfazer",
-          "fala": "[upbeat, welcoming voice] No laboratório, o desafio do quadro era uma máquina que soma dois e depois multiplica por quatro. A saída foi trinta e seis. [thoughtful] A Debinha desfez rápido, mas na ordem em que a máquina fez: trinta e seis menos dois, trinta e quatro, dividido por quatro, oito e meio. [engaging, energetic, conversational voice] O Dedé fez uma tabela testando entradas: seis dá trinta e dois, sete dá trinta e seis. [curious] As duas respostas não batem. Como saber qual está certa? [short pause] [reassuring, encouraging voice] Confira voltando pela máquina. Oito e meio mais dois, dez e meio, vezes quatro, quarenta e dois: não é trinta e seis. A Debinha desfez o primeiro passo antes do último. [confident, clear, unhurried voice] Ela refez do último para o primeiro: trinta e seis dividido por quatro, nove; nove menos dois, sete. Agora as duas estratégias concordam. [pleased, lively voice] A tabela do Dedé acha a entrada testando, mas fica longa quando os números crescem. Desfazer vai direto, desde que a ordem esteja certa. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: desfazer o último, desfazer o primeiro e conferir. [engaging, energetic, conversational voice] A máquina dobra e depois soma cinco. Saiu dezessete. [curious] Qual era a entrada? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] No laboratório, o desafio do quadro era uma máquina que soma dois e depois multiplica por quatro. A saída foi trinta e seis. [confident, clear, unhurried voice] Deixa comigo: desfaço na mesma ordem, primeiro o dois, depois o quatro. [thoughtful] Trinta e seis menos dois, trinta e quatro, dividido por quatro, oito e meio. [engaging, energetic, conversational voice] O Dedé fez uma tabela testando entradas: seis dá trinta e dois, sete dá trinta e seis. [curious] As duas respostas não batem. Como saber qual está certa? [short pause] [reassuring, encouraging voice] Confira voltando pela máquina. Oito e meio mais dois, dez e meio, vezes quatro, quarenta e dois: não é trinta e seis. A Debinha desfez o primeiro passo antes do último. [confident, clear, unhurried voice] Ela refez do último para o primeiro: trinta e seis dividido por quatro, nove; nove menos dois, sete. Agora as duas estratégias concordam. [pleased, lively voice] A tabela do Dedé acha a entrada testando, mas fica longa quando os números crescem. Desfazer vai direto, desde que a ordem esteja certa. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: desfazer o último, desfazer o primeiro e conferir. [engaging, energetic, conversational voice] A máquina dobra e depois soma cinco. Saiu dezessete. [curious] Qual era a entrada? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.",
           "naTela": [
             [
               "No laboratório, o desafio do quadro era uma máquina que soma dois e depois multiplica por quatro.",
               "bancada do laboratório; no quadro, a máquina com “+ 2” e “× 4” e a saída 36; Debinha e Dedé de frente para ela. Helena à esquerda"
             ],
             [
-              "A Debinha desfez rápido, mas na ordem em que a máquina fez: trinta e seis menos dois, trinta e quatro, dividido por quatro, oito e meio.",
+              "Deixa comigo: desfaço na mesma ordem, primeiro o dois, depois o quatro.",
+              "Debinha fala, pegando a folha; nada mais se mexe"
+            ],
+            [
+              "Trinta e seis menos dois, trinta e quatro, dividido por quatro, oito e meio.",
               "na metade esquerda, a folha da Debinha: 36 − 2 = 34 e 34 ÷ 4 = 8,5"
             ],
             [
@@ -5830,7 +5971,7 @@
         {
           "key": "ideia",
           "titulo": "A sobra também viaja",
-          "fala": "[upbeat, welcoming voice] A Debinha ajuda a organizar a excursão do sexto ano: são trinta e oito pessoas, e cada van leva oito. [curious] Quantas vans a escola precisa contratar? [short pause] [confident, clear, unhurried voice] Encha as vans de oito em oito: quatro vans levam trinta e duas pessoas, e a quinta já passaria do total. Sobram seis pessoas na calçada. Dá para escrever isso numa linha: trinta e oito é igual a quatro vezes oito, mais seis. O trinta e oito é o total, o oito é o tamanho do grupo, o quatro conta os grupos cheios e o seis é a sobra. [curious] E as seis pessoas que sobraram ficam na escola? [short pause] [pleased, lively voice] Claro que não: elas pedem mais uma van, mesmo que vá com lugar vazio. São cinco vans. O quociente conta só os grupos cheios, e a sobra também precisa de lugar. [thoughtful] Mas a pergunta manda. Se alguém perguntasse quantas vans saem lotadas, a resposta seria quatro: a mesma conta, com outra pergunta, dá outra resposta. [upbeat, encouraging voice] Diga em voz alta uma situação em que a sobra pede mais um grupo e outra em que ela fica de fora. [short pause] Agora clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] A Debinha ajuda a organizar a excursão do sexto ano: são trinta e oito pessoas, e cada van leva oito. [curious] Quantas vans a escola precisa contratar? [short pause] [confident, clear, unhurried voice] Encha as vans de oito em oito: quatro vans levam trinta e duas pessoas, e a quinta já passaria do total. Sobram seis pessoas na calçada. Dá para escrever isso numa linha: trinta e oito é igual a quatro vezes oito, mais seis. O trinta e oito é o total, o oito é o tamanho do grupo, o quatro conta os grupos cheios e o seis é a sobra. [curious] E as seis pessoas que sobraram ficam na escola? [short pause] [pleased, lively voice] Claro que não: elas pedem mais uma van, mesmo que vá com lugar vazio. São cinco vans. O quociente conta só os grupos cheios, e a sobra também precisa de lugar. [curious] Então é só arredondar sempre para cima? [thoughtful] Nem sempre, Zappy: a pergunta manda. Se alguém perguntasse quantas vans saem lotadas, a resposta seria quatro: a mesma conta, com outra pergunta, dá outra resposta. [upbeat, encouraging voice] Diga em voz alta uma situação em que a sobra pede mais um grupo e outra em que ela fica de fora. [short pause] Agora clique em Próxima parte.",
           "naTela": [
             [
               "A Debinha ajuda a organizar a excursão do sexto ano: são trinta e oito pessoas, e cada van leva oito.",
@@ -5857,7 +5998,11 @@
               "uma quinta van chega; as seis bolinhas entram nela, com dois bancos vazios"
             ],
             [
-              "Mas a pergunta manda.",
+              "Então é só arredondar sempre para cima?",
+              "o Zappy aparece em cima de uma van estacionada, longe da quinta van, e fala; nada mais se mexe"
+            ],
+            [
+              "Nem sempre, Zappy: a pergunta manda.",
               "Helena de volta; atrás dela, quatro vans com o selo “lotada” e a quinta sem selo"
             ],
             [
@@ -5949,15 +6094,15 @@
         {
           "key": "ideia",
           "titulo": "Quilos e gramas na mesma conta",
-          "fala": "[upbeat, welcoming voice] A Debinha está arrumando a mochila do acampamento da escola. O limite é de cinco quilos, e a balança de mão já marca quatro mil e duzentos gramas. [thoughtful] O Dedé olhou os dois números e brincou: quatro mil e duzentos já passou muito de cinco, então não cabe mais nada. [curious] Cabe mais alguma coisa? Mais ou menos que um quilo? [short pause] [confident, clear, unhurried voice] O cinco conta quilos, e o quatro mil e duzentos conta gramas. É como comparar cinco notas com quatro mil e duzentas moedas sem saber quanto vale cada uma. O quilo, que se escreve com as letras k e g, quer dizer mil gramas. Então o limite é de cinco mil gramas. Agora, sim, as duas medidas falam a mesma língua: de quatro mil e duzentos até cinco mil faltam oitocentos gramas. [pleased, lively voice] Cabem oitocentos gramas, menos que um quilo, e mais que nada. Só dá para subtrair quando as duas medidas estão na mesma unidade. [upbeat, encouraging voice] Diga em voz alta quantos gramas tem um quilo e por que o Dedé não podia comparar cinco com quatro mil e duzentos. [short pause] Agora clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] A Debinha está arrumando a mochila do acampamento da escola. O limite é de cinco quilos, e a balança de mão já marca quatro mil e duzentos gramas. [interested, animated voice] Quatro mil e duzentos já passou muito de cinco, não cabe mais nada! [curious] Cabe mais alguma coisa? Mais ou menos que um quilo? [short pause] [confident, clear, unhurried voice] O cinco conta quilos, e o quatro mil e duzentos conta gramas. É como comparar cinco notas com quatro mil e duzentas moedas sem saber quanto vale cada uma. O quilo, que se escreve com as letras k e g, quer dizer mil gramas. Então o limite é de cinco mil gramas. Agora, sim, as duas medidas falam a mesma língua: de quatro mil e duzentos até cinco mil faltam oitocentos gramas. [pleased, lively voice] Cabem oitocentos gramas, menos que um quilo, e mais que nada. Só dá para subtrair quando as duas medidas estão na mesma unidade. [upbeat, encouraging voice] Diga em voz alta quantos gramas tem um quilo e por que o Dedé não podia comparar cinco com quatro mil e duzentos. [short pause] Agora clique em Próxima parte.",
           "naTela": [
             [
               "A Debinha está arrumando a mochila do acampamento da escola.",
               "quarto da Debinha; ela segura a mochila pendurada numa balança de mão com o visor 4200 g; na mochila, a etiqueta “máximo 5 kg”; Dedé sentado na cama. Helena à esquerda"
             ],
             [
-              "O Dedé olhou os dois números e brincou: quatro mil e duzentos já passou muito de cinco, então não cabe mais nada.",
-              "um balão de pensamento sobre o Dedé com 4200 > 5"
+              "Quatro mil e duzentos já passou muito de cinco, não cabe mais nada!",
+              "Dedé fala da cama, rindo; um balão de pensamento sobre ele com 4200 > 5; nada mais se mexe"
             ],
             [
               "Mais ou menos que um quilo?",
@@ -6071,7 +6216,7 @@
         {
           "key": "ideia",
           "titulo": "O marco corta o intervalo",
-          "fala": "[upbeat, welcoming voice] O Dedé vai fazer uma live do jogo dele: começa às sete e quarenta da noite e dura setenta minutos. Só que, às oito em ponto, a família senta para jantar. [curious] A live passa das oito por mais ou menos de meia hora? [short pause] [confident, clear, unhurried voice] Desenhe a live como uma linha do tempo, das sete e quarenta até o fim, e finque uma bandeirinha nas oito horas. O marco corta o intervalo em dois pedaços, o de antes e o de depois. Antes das oito, a live tem vinte minutos, de sete e quarenta até a hora cheia. Os dois pedaços juntos dão a live inteira: setenta é igual a vinte mais o pedaço de depois. Então, depois das oito, sobram cinquenta minutos. [pleased, lively voice] Cinquenta minutos é bem mais que meia hora: o jantar vai esperar, ou a live vai ter de mudar de horário. [upbeat, encouraging voice] Com as mãos, mostre onde fica o marco na linha e qual pedaço passa das oito. [short pause] Agora clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] O Dedé vai fazer uma live do jogo dele: começa às sete e quarenta da noite e dura setenta minutos. Só que, às oito em ponto, a família senta para jantar. [curious] A live passa das oito por mais ou menos de meia hora? [short pause] [confident, clear, unhurried voice] Desenhe a live como uma linha do tempo, das sete e quarenta até o fim, e finque uma bandeirinha nas oito horas. [curious] Para que a bandeirinha, se a live nem para às oito? [confident, clear, unhurried voice] Boa pergunta, Zappy! O marco corta o intervalo em dois pedaços, o de antes e o de depois. Antes das oito, a live tem vinte minutos, de sete e quarenta até a hora cheia. Os dois pedaços juntos dão a live inteira: setenta é igual a vinte mais o pedaço de depois. Então, depois das oito, sobram cinquenta minutos. [pleased, lively voice] Cinquenta minutos é bem mais que meia hora: o jantar vai esperar, ou a live vai ter de mudar de horário. [upbeat, encouraging voice] Com as mãos, mostre onde fica o marco na linha e qual pedaço passa das oito. [short pause] Agora clique em Próxima parte.",
           "naTela": [
             [
               "O Dedé vai fazer uma live do jogo dele: começa às sete e quarenta da noite e dura setenta minutos.",
@@ -6086,9 +6231,10 @@
               "uma linha do tempo horizontal começando em 19h40, com uma bandeirinha vermelha em 20h; o fim da linha ainda sem rótulo"
             ],
             [
-              "O marco corta o intervalo em dois pedaços, o de antes e o de depois.",
-              "o trecho de 19h40 até 20h acende com 20 min em cima"
+              "Para que a bandeirinha, se a live nem para às oito?",
+              "o Zappy aparece no canto do quarto, longe da linha do tempo, e fala; nada mais se mexe"
             ],
+            ["Boa pergunta, Zappy!", "o trecho de 19h40 até 20h acende com 20 min em cima"],
             [
               "Os dois pedaços juntos dão a live inteira: setenta é igual a vinte mais o pedaço de depois.",
               "aparece 70 = 20 + ?; o trecho depois da bandeirinha acende e o ponto de interrogação vira 50"
@@ -6190,14 +6336,18 @@
         {
           "key": "ideia",
           "titulo": "Quando a lista está completa",
-          "fala": "[upbeat, welcoming voice] A Debinha organiza o palco da banda da escola com dez placas quadradas iguais, e vai passar uma fita de luz em volta. A fita é cara, então ela quer o palco com o menor contorno. [thoughtful] O Dedé apostou numa passarela comprida, de uma placa de largura. [curious] E você, que formato aposta? [short pause] [confident, clear, unhurried voice] Para testar, a Debinha fez uma lista em ordem pelo número de linhas: uma linha de dez, duas de cinco. [curious] Com três ou quatro linhas não dá, porque sobram placas. E com cinco linhas de duas? [short pause] [pleased, lively voice] É o dois por cinco virado. Por isso, liste em ordem, linha por linha, até os retângulos começarem a se repetir virados: aí todos já apareceram. [confident, clear, unhurried voice] O contorno tem dois lados de cada tamanho, então é duas vezes a soma dos lados. A passarela tem vinte e dois, e o dois por cinco tem catorze. [engaging, energetic, conversational voice] A passarela do Dedé teve o maior contorno. E, como a lista está completa, a Debinha sabe que não existe palco com menos fita. [upbeat, encouraging voice] Explique em voz alta como a Debinha soube que a lista tinha acabado. [short pause] Agora clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] A Debinha organiza o palco da banda da escola com dez placas quadradas iguais, e vai passar uma fita de luz em volta. A fita é cara, então ela quer o palco com o menor contorno. [confident, clear, unhurried voice] Minha aposta: uma passarela comprida, com uma placa só de largura. [thoughtful] Assim, as dez placas ficariam numa fila só. [curious] E você, que formato aposta? [short pause] [confident, clear, unhurried voice] Para testar, a Debinha fez uma lista em ordem pelo número de linhas: uma linha de dez, duas de cinco. [curious] Com três ou quatro linhas não dá, porque sobram placas. E com cinco linhas de duas? [short pause] [pleased, lively voice] É o dois por cinco virado. Por isso, liste em ordem, linha por linha, até os retângulos começarem a se repetir virados: aí todos já apareceram. [confident, clear, unhurried voice] O contorno tem dois lados de cada tamanho, então é duas vezes a soma dos lados. A passarela tem vinte e dois, e o dois por cinco tem catorze. [engaging, energetic, conversational voice] A passarela do Dedé teve o maior contorno. E, como a lista está completa, a Debinha sabe que não existe palco com menos fita. [upbeat, encouraging voice] Explique em voz alta como a Debinha soube que a lista tinha acabado. [short pause] Agora clique em Próxima parte.",
           "naTela": [
             [
               "A Debinha organiza o palco da banda da escola com dez placas quadradas iguais, e vai passar uma fita de luz em volta.",
               "pátio da escola; Debinha com o crachá de organização ao lado da pilha de 10 placas e do rolo de fita de LED; Dedé carrega uma caixa de som. Helena à esquerda"
             ],
             [
-              "O Dedé apostou numa passarela comprida, de uma placa de largura.",
+              "Minha aposta: uma passarela comprida, com uma placa só de largura.",
+              "Dedé fala, abrindo os braços na direção do pátio; nada mais se mexe"
+            ],
+            [
+              "Assim, as dez placas ficariam numa fila só.",
               "vista de cima: as 10 placas numa fila só, comprida; a área Hipótese do quadro de investigação mostra “a passarela?”"
             ],
             ["E você, que formato aposta?", "pausa de 3 s: nada se mexe"],

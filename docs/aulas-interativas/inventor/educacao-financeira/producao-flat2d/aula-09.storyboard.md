@@ -26,18 +26,21 @@ Duração estimada: 86 s (pela fala, com 4 s de pausas) · Elenco: Helena, Debin
 **Acervo usado:** elenco `helena`, `debinha-inventor`, `dede-inventor`; cenário `simulador-contratos`; objetos `meme-bicicleta-alugada`, `seta-emprestimo`, `cartao-contrato`, `legenda-lateral`, `cadeado`, `ponteiro`, `seta-volta`, `contratos-novos`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-inventor-fundamentos-a09-p02 · Cento e dez por cento de quê?
-Duração estimada: 78 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé Inventor · Cenário: anúncio desenhado e a escala de taxas na bancada
+Duração estimada: 81 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé Inventor · Cenário: anúncio desenhado e a escala de taxas na bancada
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Um anúncio diz: rende cento e cinquenta por cento do CDI!” | próximo | Um anúncio desenhado com 150% do CDI em letras grandes, sem marca nem botão. | Helena `apresentar`; Dedé, expressão `surpresa` | bancada | situar |
-| 2 | “o dinheiro vai mais que dobrar?” | médio | Meme de 2 s no balão de Dedé: notas se multiplicando, e então o balão para. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | participação: duvidar |
-| 3 | “Se o CDI do período foi doze por cento” | comparação | Uma escala de taxas com o CDI em 12%; três marcadores aparecem nela, um por vez, em 6%, 12% e 18%. Câmera parada. | Helena `contar-dedos` | anúncio | calcular sobre a taxa |
-| 4 | “A porcentagem vale sobre a taxa” | comparação | Uma barra de dinheiro aplicado fica parada ao lado, do mesmo tamanho; só a escala de taxas muda. | Helena `apontar-d` para a escala | barra de dinheiro | taxa e dinheiro são coisas diferentes |
-| 5 | “Essa é uma estimativa simples” | médio | Um selo de estimativa no canto da escala. | Helena `pensar` | escala | limite do exemplo |
-| 6 | “o IPCA, que mede preços, fica separado” | comparação | O cartão IPCA, com uma cesta, fica num canto próprio, fora da escala. | sem gesto novo | escala | separar referências |
-| 7 | “Agora o CDI do período é dez por cento” | comparação | A escala volta com o CDI em 10%; dois cartões de contrato, 90% do CDI e 110% do CDI, ao lado, sem marcador na escala. | Helena sai do quadro | cartão IPCA no canto | nova situação |
-| 8 | “E quanto fica cada um?” | comparação | Os dois cartões e a escala sem marcadores, com o 10% em destaque. **Pausa de 4 s.** | Helena volta, `escuta` | tudo | passar a vez |
+| 2 | “Cento e cinquenta por cento, meu dinheiro vai voar!” | próximo | Dedé fala, de olhos arregalados diante do anúncio. | Dedé fala, `surpresa` | anúncio | a aposta dele |
+| 3 | “o dinheiro vai mais que dobrar?” | médio | Meme de 2 s no balão de Dedé: notas se multiplicando, e então o balão para. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | participação: duvidar |
+| 4 | “Se o CDI do período foi doze por cento” | comparação | Uma escala de taxas com o CDI em 12%; três marcadores aparecem nela, um por vez, em 6%, 12% e 18%. Câmera parada. | Helena `contar-dedos` | anúncio | calcular sobre a taxa |
+| 5 | “A porcentagem vale sobre a taxa” | comparação | Uma barra de dinheiro aplicado fica parada ao lado, do mesmo tamanho; só a escala de taxas muda. | Helena `apontar-d` para a escala | barra de dinheiro | taxa e dinheiro são coisas diferentes |
+| 6 | “Essa é uma estimativa simples” | médio | Um selo de estimativa no canto da escala. | Helena `pensar` | escala | limite do exemplo |
+| 7 | “o IPCA, que mede preços, fica separado” | comparação | O cartão IPCA, com uma cesta, fica num canto próprio, fora da escala. | sem gesto novo | escala | separar referências |
+| 8 | “Agora o CDI do período é dez por cento” | comparação | A escala volta com o CDI em 10%; dois cartões de contrato, 90% do CDI e 110% do CDI, ao lado, sem marcador na escala. | Helena sai do quadro | cartão IPCA no canto | nova situação |
+| 9 | “E quanto fica cada um?” | comparação | Os dois cartões e a escala sem marcadores, com o 10% em destaque. **Pausa de 4 s.** | Helena volta, `escuta` | tudo | passar a vez |
+
+**Voz do Dedé:** “Cento e cinquenta por cento, meu dinheiro vai voar!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 2, somando 7 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 

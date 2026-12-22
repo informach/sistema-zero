@@ -6,19 +6,21 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-12.md). 
 
 ## Clipe computacao-arquiteto-a12-p01 · Antes de repassar
 
-Duração estimada: 63 s (pela fala) · Elenco: Helena, Dedé Arquiteto · Cenário: `corredor-da-escola`
+Duração estimada: 62 s (pela fala) · Elenco: Helena, Dedé Arquiteto · Cenário: `corredor-da-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “No grupo da turma apareceu um print:” | conjunto | Corredor da escola no fim da aula: o Dedé encostado na parede olhando o celular; na tela, o grupo da turma com balões cinza ilegíveis e um print novo. | Helena `apresentar`; Dedé `surpresa` | corredor | situar |
 | 2 | “O pedaço com a data foi cortado,” | detalhe | O print aparece grande: um aviso com um ícone de torneira seca; a faixa de cima, onde ficariam a data e o autor, está rasgada e some. | Helena `apontar-d`, câmera parada no print | grupo | o que falta |
-| 3 | “O Dedé já ia repassar no grupo da família,” | detalhe | O dedo do Dedé arrasta o print em direção ao ícone do grupo da família e para no meio do caminho. | Dedé `apontar-d` | print | o impulso |
+| 3 | “Vou mandar no grupo da família, só por garantia.” | detalhe | O Dedé fala, e o dedo dele arrasta o print em direção ao ícone do grupo da família e para no meio do caminho. | Dedé `falando` | print | o impulso |
 | 4 | “A fonte que resolve é o canal oficial,” | comparação | Lado a lado: o print sem data e a página da escola com o ícone oficial, a data de hoje e um visto: aula normal. | Helena `apresentar` | print | conferir a fonte |
 | 5 | “E cada reenvio leva a mensagem para gente que nem estava na conversa.” | superior | Vista de cima: o print se copia de um grupo para outro, em leque, e cada cópia chega a mais silhuetas; o original continua no grupo da turma. | Helena `apontar-d` | grupos | alcance do reenvio |
 | 6 | “O que falta no print para alguém confiar nele?” | detalhe | O print com a faixa rasgada; câmera parada. **Pausa de 3 s.** | Helena `escuta`; Dedé `pensar`, boca em repouso | tudo | autoria e data |
 | 7 | “A data e quem escreveu.” | detalhe | O espaço da faixa rasgada pulsa, com dois ícones apagados: calendário e pessoa. | Helena `apontar-d` | print | confirmar o aquecimento |
 | 8 | “Se o print era falso, por que repassar por garantia piora a situação?” | superior | O leque de cópias parado, com o grupo da turma no centro; nenhuma correção aparece. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | onde corrigir |
 | 9 | “Guarde essa ideia,” | médio da professora | Helena volta ao primeiro plano; ao fundo, um recorte de aviso sobre a feira, sem data, num celular. | Helena `apresentar` | aviso | passar a vez |
+
+**Voz do Dedé:** “Vou mandar no grupo da família, só por garantia.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Termina em:** o leque de reenvios parado e o recorte sem data sobre a feira ao fundo; Helena em escuta.
 
@@ -37,7 +39,7 @@ Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé Arquiteto · Cená
 | 5 | “Autorização de imagem tem alcance:” | comparação | Dois círculos lado a lado: o grupo do time, pequeno, e a internet, grande; a foto do goleiro fica dentro do pequeno. | Helena `apresentar` | cartões | alcance |
 | 6 | “o crédito diz quem fez, a autorização diz onde pode aparecer.” | comparação | No quadro de hipótese, dois cartões lado a lado: uma etiqueta de nome e um mapa com uma cerca. | Helena `apontar-d` | círculos | duas coisas diferentes |
 | 7 | “Pôr o nome do goleiro embaixo da foto libera o perfil aberto?” | detalhe | A foto com o nome embaixo e o círculo pequeno em volta; câmera parada. **Pausa de 3 s.** | Helena `escuta`; Dedé `pensar`, boca em repouso | tudo | crédito não amplia |
-| 8 | “Não libera.” | detalhe | A foto continua dentro do círculo pequeno; um ícone de pedido de autorização aparece ao lado. | Helena `apresentar`, `joinha-baixo` | círculos | confirmar o aquecimento |
+| 8 | “Não libera.” | detalhe | A foto continua dentro do círculo pequeno; um ícone de pedido de autorização aparece ao lado. | Helena `apresentar` e `joinha-baixo` | círculos | confirmar o aquecimento |
 | 9 | “Por que a licença do ilustrador pede o crédito,” | detalhe | O desenho da bola com uma ficha de crédito vazia pulsando embaixo. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | justificar o crédito |
 | 10 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, a página pública da feira com um espaço de imagem vazio e um campo de crédito vazio. | Helena `apresentar` | página | passar a vez |
 

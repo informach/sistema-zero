@@ -26,12 +26,12 @@ Fonte de produção. Depois dos dois vídeos, a criança participa da seção Fa
 
 **Clipe:** `olitef-explorador-fundamentos-a09-p02`
 
-**Na tela:** No "O jornal da Vila trouxe uns cartões com letras juntas", quatro cartões saem do jornal, misturados: CDI, IPCA, IGP-M e Selic. No "Parece sopa de letrinhas", meme vetorial de dois segundos: as letras dos cartões boiando numa tigela de sopa. No "esses números são de dois tipos", dois espaços vazios abrem na mesa, um com a cesta de compras e outro com o ponteiro. No "Alguns acompanham os preços", a cesta se enche de desenhos de maçã, pão e passagem de ônibus. No "Outros acompanham os juros", o ponteiro oscila. No "Ela é do grupo do ponteiro", só o cartão Selic desliza para o espaço do ponteiro; os outros três continuam soltos. No "a legenda fica aberta o tempo todo", a legenda aparece na lateral, só com os desenhos da cesta e do ponteiro. No "Em qual grupo ela deve procurar?", pausa final de quatro segundos com os três cartões ainda soltos.
+**Na tela:** No "O jornal da Vila trouxe uns cartões com letras juntas", quatro cartões saem do jornal, misturados: CDI, IPCA, IGP-M e Selic. No "Parece sopa de letrinhas!", a Debinha fala; meme vetorial de dois segundos: as letras dos cartões boiando numa tigela de sopa. No "esses números são de dois tipos", dois espaços vazios abrem na mesa, um com a cesta de compras e outro com o ponteiro. No "Alguns acompanham os preços", a cesta se enche de desenhos de maçã, pão e passagem de ônibus. No "Outros acompanham os juros", o ponteiro oscila. No "Ela é do grupo do ponteiro", só o cartão Selic desliza para o espaço do ponteiro; os outros três continuam soltos. No "a legenda fica aberta o tempo todo", a legenda aparece na lateral, só com os desenhos da cesta e do ponteiro. No "Em qual grupo ela deve procurar?", pausa final de quatro segundos com os três cartões ainda soltos.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] O jornal da Vila trouxe uns cartões com letras juntas, como IPCA e CDI. Parece sopa de letrinhas, né? Mas cada cartão é o nome de um número que alguém acompanha, e esses números são de dois tipos.
+[curious] O jornal da Vila trouxe uns cartões com letras juntas, como IPCA e CDI. Parece sopa de letrinhas! Mas cada cartão é o nome de um número que alguém acompanha, e esses números são de dois tipos.
 
 [engaging, energetic, conversational voice] Alguns acompanham os preços, como o da maçã, o do pão e o da passagem de ônibus. Na legenda, eles ficam com o desenho de uma cesta de compras. Outros acompanham os juros e ficam com o desenho de um ponteiro. Lembra da Selic, da notícia do Copom? Ela é do grupo do ponteiro.
 

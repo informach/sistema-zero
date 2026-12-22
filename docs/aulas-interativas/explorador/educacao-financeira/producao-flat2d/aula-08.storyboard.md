@@ -26,19 +26,22 @@ Duração estimada: 61 s (pela fala, com 6 s de pausas) · Elenco: Helena, Debin
 **Acervo usado:** elenco `helena`, `debinha-crianca`; cenário `mesa-cofrinho`; objetos `cofrinho`, `ficha`, `meme-cofrinho-cartola`, `extrato-tres-linhas`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-explorador-fundamentos-a08-p02 · Dá para usar a tempo?
-Duração estimada: 54 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé criança · Cenário: mesa com as caixas A e B e a faixa de calendário
+Duração estimada: 56 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé criança · Cenário: mesa com as caixas A e B e a faixa de calendário
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Dedé vai precisar de fichas amanhã” | conjunto | Dedé com o bilhete do passeio, desenhado com um ônibus. Helena entra pela esquerda. | Helena `apresentar`; Dedé de mochila | mesa | situar |
-| 2 | “Ele guardou fichas em duas caixas” | comparação | Duas caixas iguais: a A com a tampa aberta e a letra A, a B com cadeado e a letra B. | Helena sai do quadro | bilhete | as opções |
-| 3 | “hoje ainda é dia um” | comparação | Faixa de calendário com hoje, amanhã e dia cinco; hoje destacado. | sem personagem no quadro | caixas | o tempo |
-| 4 | “qual caixa ajuda Dedé?” | comparação | O destaque passa para amanhã; as caixas paradas. **Pausa de 3 s.** | Helena volta, `escuta` | tudo | participação: escolher |
-| 5 | “A caixa A, porque ela já abre” | conjunto | Dedé tira fichas da caixa A. | Dedé `comemorar` curto | caixa B | conferir |
-| 6 | “As fichas da caixa B existem, mas ainda estão presas” | próximo | As fichas aparecem por uma janelinha da caixa B, com o cadeado fechado. | Helena `apontar-d` para o cadeado | caixa A | distinguir |
-| 7 | “tem um nome: liquidez” | comparação | A palavra liquidez aparece junto da caixa A. | Helena `apresentar` | calendário | nomear a ideia |
-| 8 | “imagine que o passeio foi adiado para o dia cinco” | comparação | O bilhete do passeio desliza no calendário até o dia cinco. | Helena `pensar` | caixas | mudar uma condição |
-| 9 | “quais caixas servem?” | comparação | Calendário no dia cinco e o cadeado da B ainda fechado. **Pausa de 4 s.** | Helena `escuta` | tudo | passar a vez |
+| 2 | “Oba, amanhã tem passeio!” | conjunto | Dedé fala e mostra o bilhete do passeio. | Dedé fala, `comemorar` curto | mesa | mostrar o que ele sente |
+| 3 | “Ele guardou fichas em duas caixas” | comparação | Duas caixas iguais: a A com a tampa aberta e a letra A, a B com cadeado e a letra B. | Helena sai do quadro | bilhete | as opções |
+| 4 | “hoje ainda é dia um” | comparação | Faixa de calendário com hoje, amanhã e dia cinco; hoje destacado. | sem personagem no quadro | caixas | o tempo |
+| 5 | “qual caixa ajuda Dedé?” | comparação | O destaque passa para amanhã; as caixas paradas. **Pausa de 3 s.** | Helena volta, `escuta` | tudo | participação: escolher |
+| 6 | “A caixa A, porque ela já abre” | conjunto | Dedé tira fichas da caixa A. | Dedé `comemorar` curto | caixa B | conferir |
+| 7 | “As fichas da caixa B existem, mas ainda estão presas” | próximo | As fichas aparecem por uma janelinha da caixa B, com o cadeado fechado. | Helena `apontar-d` para o cadeado | caixa A | distinguir |
+| 8 | “tem um nome: liquidez” | comparação | A palavra liquidez aparece junto da caixa A. | Helena `apresentar` | calendário | nomear a ideia |
+| 9 | “imagine que o passeio foi adiado para o dia cinco” | comparação | O bilhete do passeio desliza no calendário até o dia cinco. | Helena `pensar` | caixas | mudar uma condição |
+| 10 | “quais caixas servem?” | comparação | Calendário no dia cinco e o cadeado da B ainda fechado. **Pausa de 4 s.** | Helena `escuta` | tudo | passar a vez |
+
+**Voz do Dedé:** “Oba, amanhã tem passeio!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 2, somando 7 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 

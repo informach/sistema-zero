@@ -6,12 +6,12 @@ Fala completa e Na tela: [roteiro da aula](../aulas/13-funcoes.roteiro.md). As �
 
 ## Clipe video-13-ideia · Dois planos, um empate
 
-Duração estimada: 107 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `quarto-da-debinha-arquiteto` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto`, Debinha Arquiteto `debinha-arquiteto`
+Duração estimada: 104 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `quarto-da-debinha-arquiteto` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto`, Debinha Arquiteto `debinha-arquiteto`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “O Dedé e a Debinha estão escolhendo planos de celular.” | conjunto | Quarto da Debinha; no notebook, dois cartões de plano: “R$ 10 + R$ 2 por GB” e “R$ 16 + R$ 1 por GB”. Dedé sentado ao lado com o celular. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `sentado`; Debinha `sentado` | notebook | situar |
-| 2 | “A hipótese do Dedé: o plano dele é sempre mais barato, porque começa em dez, e não em dezesseis.” | detalhe | O quadro de investigação; na área Hipótese, “o plano de R$ 10 é sempre mais barato?”. | só a voz da Helena | notebook | registrar a hipótese |
+| 2 | “O meu plano começa em dez, então sai sempre mais barato.” | detalhe | Dedé fala, mostrando o celular; o quadro de investigação aparece com “o plano de R$ 10 é sempre mais barato?” na área Hipótese. | Dedé `falando`; Helena `repouso` (curiosa); Debinha `sentado` | notebook | a aposta que a cena vai conferir |
 | 3 | “E você, o que aposta?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `pensar` | tudo | levantar uma hipótese |
 | 4 | “Escreva cada plano como uma regra de entrada e saída.” | detalhe | f(x) = 2x + 10 e g(x) = x + 16; embaixo de x, “gigas: a entrada”; embaixo de f(x), “preço do plano do Dedé: a saída”; embaixo de 2x, “2 reais por giga”. | só a voz da Helena | quadro | notação com significado |
 | 5 | “Na tabela, x anda de um em um.” | detalhe | Uma tabela deitada com x de 0 a 8 e as linhas f e g; as colunas acendem uma a uma: 10 e 16, 12 e 17, 14 e 18… e a distância embaixo: 6, 5, 4… | só a voz da Helena | regras | ligar regra e tabela |
@@ -19,6 +19,8 @@ Duração estimada: 107 s (pela fala, com as pausas) · Elenco: Helena, Dedé Ar
 | 7 | “A expressão confirma a tabela.” | detalhe | 2x + 10 = x + 16; um x some dos dois lados: x + 10 = 16; o 10 some dos dois lados: x = 6. | só a voz da Helena | tabela | conferir pela expressão |
 | 8 | “No gráfico, as retas se cruzam no ponto seis, vinte e dois.” | detalhe | Um gráfico com eixo x “gigas” e eixo y “reais”; as duas retas se cruzam em (6, 22); o 6 do eixo x acende; o 22 do eixo y fica cinza. | só a voz da Helena | tabela e expressão | ligar ao gráfico |
 | 9 | “Diga em voz alta o que o seis e o vinte e dois querem dizer no ponto do cruzamento.” | conjunto | O gráfico parado, com o ponto do cruzamento marcado. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+
+**Voz do Dedé:** “O meu plano começa em dez, então sai sempre mais barato.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** o gráfico com as duas retas e o ponto do empate, parado, enquanto quem assiste diz qual número é a entrada e qual é a saída.
 

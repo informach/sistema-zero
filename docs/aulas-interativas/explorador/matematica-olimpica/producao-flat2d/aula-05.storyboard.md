@@ -6,22 +6,25 @@ Fala completa e Na tela: [roteiro da aula](../aulas/05-medir-e-comparar.roteiro.
 
 ## Clipe video-5-ideia · Conte os espaços, não o número do fim
 
-Duração estimada: 49 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `mesa-da-cozinha` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 51 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `mesa-da-cozinha` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “A régua do Dedé quebrou bem no começo e agora ela começa no dois.” | conjunto | Dedé à mesa com uma régua quebrada que começa no 2 e um lápis. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `sentado` | régua | situar |
 | 2 | “Ele pôs o lápis em cima: o lápis começa no dois e termina no sete.” | detalhe | O lápis sobre a régua, com a ponta de trás no 2 e a ponta de grafite no 7. | só a voz da Helena | régua | apresentar a medida |
 | 3 | “Quanto mede o lápis?” | detalhe | Nada se mexe. **pausa de 3 s** | Dedé `pensar` | tudo | prever |
-| 4 | “O Dedé quase disse sete.” | detalhe | O 7 ganha um contorno e depois apaga. | só a voz da Helena | lápis | apontar a armadilha |
-| 5 | “Vamos contar os espaços entre o começo e o fim: um, dois, três, quatro, cinco.” | detalhe | Cada espaço de um centímetro acende sob o lápis, com o numeral grande. | só a voz da Helena | régua | contar junto |
-| 6 | “O lápis mede cinco centímetros.” | detalhe | O 5 aparece grande sobre o lápis. | só a voz da Helena | tudo | mostrar o resultado |
-| 7 | “É como subir do segundo ao sétimo andar no elevador: você sobe cinco andares, e não sete.” | proximo (corte) | Desenho de 2 a 3 s: o painel do elevador com o 2 e o 7 acesos e cinco andares entre eles. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
-| 8 | “Passe o dedo no ar de um tracinho a outro, contando os espaços.” | detalhe (corte) | Volta à régua; os espaços acesos parados. **pausa de 3 s** | Helena `escuta` (atencao) | tudo | passar a vez |
+| 4 | “Termina no sete, então mede sete!” | detalhe | O Zappy aparece no canto da mesa, longe do lápis e da régua, e fala. | Zappy `falando` | régua e lápis | tentar o engano comum |
+| 5 | “Boa tentativa, Zappy.” | detalhe | O 7 ganha um contorno e depois apaga. | Zappy `pensando` | lápis | apontar a armadilha |
+| 6 | “Vamos contar os espaços entre o começo e o fim: um, dois, três, quatro, cinco.” | detalhe | Cada espaço de um centímetro acende sob o lápis, com o numeral grande. | só a voz da Helena | régua | contar junto |
+| 7 | “O lápis mede cinco centímetros.” | detalhe | O 5 aparece grande sobre o lápis. | só a voz da Helena | tudo | mostrar o resultado |
+| 8 | “É como subir do segundo ao sétimo andar no elevador: você sobe cinco andares, e não sete.” | proximo (corte) | Desenho de 2 a 3 s: o painel do elevador com o 2 e o 7 acesos e cinco andares entre eles. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
+| 9 | “Passe o dedo no ar de um tracinho a outro, contando os espaços.” | detalhe (corte) | Volta à régua; os espaços acesos parados. **pausa de 3 s** | Helena `escuta` (atencao) | tudo | passar a vez |
+
+**Voz do Zappy:** “Termina no sete, então mede sete!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** a régua com os espaços entre o 2 e o 7 marcados, enquanto quem assiste passa o dedo de um tracinho a outro.
 
-**Acervo usado:** `helena`, `dede-crianca`, cenário `mesa-da-cozinha`, objetos `regua-quebrada`, `lapis`, `tracinho-de-centimetro`, `numeral-grande`, `analogia-elevador`. O que falta desenhar está no [README](README.md).
+**Acervo usado:** `helena`, `dede-crianca`, `zappy`, cenário `mesa-da-cozinha`, objetos `regua-quebrada`, `lapis`, `tracinho-de-centimetro`, `numeral-grande`, `analogia-elevador`. O que falta desenhar está no [README](README.md).
 
 ## Clipe video-5-ideia-1 · Mesma unidade para comparar
 
@@ -45,16 +48,18 @@ Duração estimada: 54 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-5-conferir · Olho no engano: a mesa não cresceu
 
-Duração estimada: 42 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `mesa-da-cozinha` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 40 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `mesa-da-cozinha` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “O Dedé mediu a mesa com palmos e contou seis.” | conjunto | A mesa da cozinha; palmos desenhados sobre a borda, uma fila pequena do Dedé (6) e uma fila grande da Helena (4). | Helena `apresentar` (curiosa); Dedé `apontar-d` | mesa | situar |
-| 2 | “Aí o Dedé disse: a mesa ficou maior quando eu medi!” | conjunto | Dedé com cara de espanto. | Dedé `surpresa` | tudo | mostrar o engano |
+| 2 | “A mesa ficou maior quando eu medi!” | conjunto | Dedé fala, com cara de espanto, olhando a mesa; nada mais se mexe. | Dedé `falando` | tudo | mostrar o engano |
 | 3 | “A mesa cresceu?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar` | tudo | prever |
 | 4 | “A mesa é a mesma.” | comparacao | As duas filas de palmos lado a lado, na mesma escala, cobrindo a mesma borda. | só a voz da Helena | mesa | explicar o engano |
 | 5 | “Quando a unidade muda, o número da medida muda junto, mas o tamanho da mesa não.” | medio | A mesa parada; o Dedé sorri. | Helena `apresentar` (satisfeita); Dedé `comemorar` | mesa | nomear a ideia |
 | 6 | “Meça alguma coisa perto de você com o seu palmo e conte quantos cabem.” | medio | A cena parada nos palmos. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
+
+**Voz do Dedé:** “A mesa ficou maior quando eu medi!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** a mesa com as duas medições lado a lado, enquanto quem assiste mede alguma coisa com o próprio palmo.
 

@@ -6,18 +6,20 @@ Fala completa e Na tela: [roteiro da aula](../aulas/30-medidas-unidades.roteiro.
 
 ## Clipe video-30-ideia · Quilos e gramas na mesma conta
 
-Duração estimada: 82 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `quarto-da-debinha-inventor` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
+Duração estimada: 78 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `quarto-da-debinha-inventor` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “A Debinha está arrumando a mochila do acampamento da escola.” | conjunto | Quarto da Debinha; ela segura a mochila pendurada numa balança de mão com o visor 4200 g; na mochila, a etiqueta “máximo 5 kg”; Dedé sentado na cama. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `repouso`; Dedé `sentado` | mochila | situar |
-| 2 | “O Dedé olhou os dois números e brincou: quatro mil e duzentos já passou muito de cinco, então não cabe mais nada.” | conjunto | Um balão de pensamento sobre o Dedé com 4200 > 5. | Dedé `pensar`; Debinha `repouso` | mochila | mostrar uma hipótese |
+| 2 | “Quatro mil e duzentos já passou muito de cinco, não cabe mais nada!” | conjunto | Dedé fala da cama, rindo; um balão de pensamento sobre ele com 4200 > 5; nada mais se mexe. | Dedé `falando`; Debinha `repouso` | mochila | apostar, brincando |
 | 3 | “Mais ou menos que um quilo?” | conjunto | Nada se mexe; a área Hipótese do quadro de investigação pulsa. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso`; Debinha `pensar` | tudo | levantar uma hipótese |
 | 4 | “O cinco conta quilos, e o quatro mil e duzentos conta gramas.” | detalhe | O 5 ganha o rótulo “kg” e o 4200, o rótulo “g”; os dois rótulos piscam. | só a voz da Helena | números | mostrar as unidades |
 | 5 | “O quilo, que se escreve com as letras k e g, quer dizer mil gramas.” | detalhe | Aparece 1 kg = 1000 g e, embaixo, 5 kg = 5000 g; o “k” de “kg” ganha o rótulo “mil”. | só a voz da Helena | mochila | notação com significado |
 | 6 | “Agora, sim, as duas medidas falam a mesma língua: de quatro mil e duzentos até cinco mil faltam oitocentos gramas.” | detalhe | Uma barra em escala fixa de 0 a 5000 g; o trecho até 4200 fica cinza e o trecho até 5000 acende com 800. | só a voz da Helena | barra cinza | contar junto |
 | 7 | “Cabem oitocentos gramas, menos que um quilo, e mais que nada.” | medio | Helena de volta; o balão do Dedé some e ele faz cara de descoberta. | Helena `apresentar` (satisfeita); Dedé `surpresa`; Debinha `comemorar` | barra | nomear a ideia |
 | 8 | “Diga em voz alta quantos gramas tem um quilo e por que o Dedé não podia comparar cinco com quatro mil e duzentos.” | detalhe | A barra parada, com o trecho de 800 aceso. **pausa de 3 s** | Helena `escuta` (atencao) | tudo | passar a vez |
+
+**Voz do Dedé:** “Quatro mil e duzentos já passou muito de cinco, não cabe mais nada!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** a barra de cinco mil gramas com o trecho de oitocentos aceso, enquanto quem assiste explica quantos gramas tem um quilo.
 

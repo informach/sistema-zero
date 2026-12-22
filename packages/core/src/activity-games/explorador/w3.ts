@@ -385,6 +385,13 @@ const entreConfig = z
     momento,
     /** Os quadradinhos do alvo (não é um quadrado perfeito; o 1º quadrado que passa cabe na malha). */
     numero: xint(5, VIS_ENTRE_MAX * VIS_ENTRE_MAX - 1),
+    /**
+     * `true` (o caso próprio do Visionário, revisão de 22/12/2026): depois da raiz do quadrado que
+     * cabe, a fala que pede o intervalo não diz as duas contas (“10 × 10 = 100 cabe e 11 × 11 =
+     * 121 passa”), que já são os dois inteiros do cartão certo; diz o que comparar. Ausente = como
+     * antes (o Realizador continua igual).
+     */
+    semAntecipar: z.literal(true).optional(),
     card: z.never().optional(),
     ...KIT_CONFIG,
   })
@@ -463,6 +470,9 @@ export const visEntreFala = {
     const l = visEntreMenor(config.numero)
     return `Isso: ${l} × ${l} = ${l * l} cabe e ${l + 1} × ${l + 1} = ${(l + 1) * (l + 1)} passa. Entre quais inteiros fica √${config.numero}?`
   },
+  /** Momento 1 com `semAntecipar`: o lado certo; aponta o que comparar, sem os dois inteiros. */
+  cabeSemAntecipar: (config: EntreBase) =>
+    `Isso. Agora compare ${config.numero} com o quadrado que cabe e com o que passou: entre quais inteiros fica √${config.numero}?`,
   naoCabe: 'Não cabe mais nada aqui. Tire uma borda.',
   menor: 'Já é o menor quadrado: 1 quadradinho.',
   parado: (config: EntreBase) => `O quadrado já passou de ${config.numero}. Agora siga o plano.`,
@@ -545,7 +555,13 @@ const entre = defineExplorador(
         if (lado.tipo === 'errado') return lado.avaliacao
         if (config.momento === 1) {
           if (play.intervalo === null)
-            return xnotYet(visEntreFala.cabe(config), summary, ['etapa-3'])
+            return xnotYet(
+              config.semAntecipar
+                ? visEntreFala.cabeSemAntecipar(config)
+                : visEntreFala.cabe(config),
+              summary,
+              ['etapa-3'],
+            )
           if (play.intervalo !== 'entre')
             return xnotYet(
               (play.intervalo === 'abaixo' ? solution.abaixo : solution.acima) ??

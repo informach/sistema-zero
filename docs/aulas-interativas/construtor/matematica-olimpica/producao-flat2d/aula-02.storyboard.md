@@ -47,17 +47,20 @@ Duração estimada: 90 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-2-conferir · Olho no engano: setenta minutos não cabem numa hora
 
-Duração estimada: 76 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `patio-da-escola` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`
+Duração estimada: 75 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `patio-da-escola` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “O ônibus da excursão da escola sai às nove e cinquenta e chega no museu às onze e vinte.” | conjunto | Pátio da escola com o ônibus; Dedé de uniforme e mochila, com uma folha na mão; dois relógios pequenos no alto: 9h50 e 11h20. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso` | ônibus | situar |
-| 2 | “O Dedé fez uma conta de menos com as horas e os minutos, como se fossem números comuns, e disse: a viagem dura uma hora e setenta minutos.” | conjunto | Um balão de pensamento sobre o Dedé com a conta armada 11:20 menos 9:50 e o resultado 1 h 70 min. | Dedé `pensar` | relógios | mostrar o engano |
-| 3 | “O que está estranho nessa resposta?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso` | tudo | prever |
-| 4 | “Setenta minutos já passam de uma hora, então essa resposta não pode estar certa.” | detalhe | O 70 min do balão ganha contorno; ao lado, um relógio mostra o ponteiro grande fechando uma volta em 60 minutos. | só a voz da Helena | balão | explicar o engano |
-| 5 | “Pela linha do tempo fica fácil: das nove e cinquenta às dez, dez minutos; das dez às onze, sessenta; e mais vinte até as onze e vinte.” | detalhe | A linha do tempo acende os três trechos, 10, 60 e 20; o 90 min aparece no fim. | só a voz da Helena | trechos acesos | contar junto |
-| 6 | “Então, quando a conta der mais de cinquenta e nove minutos, desconfie e volte para a linha do tempo.” | medio | O balão do Dedé some; ele faz cara de descoberta. | Helena `apresentar` (satisfeita); Dedé `surpresa` | linha | nomear a ideia |
-| 7 | “Explique em voz alta, como se fosse para o Dedé, por que uma hora e setenta minutos não aparece no relógio.” | medio | A cena parada na linha do tempo com 90 min. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
+| 2 | “O Dedé fez uma conta de menos com as horas e os minutos, como se fossem números comuns.” | conjunto | Um balão de pensamento sobre o Dedé com a conta armada 11:20 menos 9:50. | Dedé `pensar` | relógios | mostrar o engano |
+| 3 | “Pronto: a viagem dura uma hora e setenta minutos!” | conjunto | Dedé fala, com a folha na mão; no balão aparece o resultado 1 h 70 min; nada mais se mexe. | Dedé `falando` | relógios | mostrar o engano |
+| 4 | “O que está estranho nessa resposta?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso` | tudo | prever |
+| 5 | “Setenta minutos já passam de uma hora, então essa resposta não pode estar certa.” | detalhe | O 70 min do balão ganha contorno; ao lado, um relógio mostra o ponteiro grande fechando uma volta em 60 minutos. | só a voz da Helena | balão | explicar o engano |
+| 6 | “Pela linha do tempo fica fácil: das nove e cinquenta às dez, dez minutos; das dez às onze, sessenta; e mais vinte até as onze e vinte.” | detalhe | A linha do tempo acende os três trechos, 10, 60 e 20; o 90 min aparece no fim. | só a voz da Helena | trechos acesos | contar junto |
+| 7 | “Então, quando a conta der mais de cinquenta e nove minutos, desconfie e volte para a linha do tempo.” | medio | O balão do Dedé some; ele faz cara de descoberta. | Helena `apresentar` (satisfeita); Dedé `surpresa` | linha | nomear a ideia |
+| 8 | “Explique em voz alta, como se fosse para o Dedé, por que uma hora e setenta minutos não aparece no relógio.” | medio | A cena parada na linha do tempo com 90 min. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
+
+**Voz do Dedé:** “Pronto: a viagem dura uma hora e setenta minutos!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Último quadro:** a linha do tempo da excursão com 90 min no fim, enquanto quem assiste explica em voz alta.
 

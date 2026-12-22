@@ -25,7 +25,7 @@ Duração estimada: 83 s (pela fala, com 4 s de pausas) · Elenco: Helena, Dedé
 **Acervo usado:** elenco `helena`, `dede-arquiteto`, `debinha-arquiteto`; cenário `bancada-juros`; objetos `meme-patinete-alugado`, `barra-azul`, `barra-dourada`, `rotulos-capital-juros-montante`, `cartoes-unidade`, `barra-centesimos`, `linha-meses-vazia`, `seta-base`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-arquiteto-fundamentos-a05-p02 · Quando os juros entram na base
-Duração estimada: 96 s (pela fala, com 7 s de pausas) · Elenco: Helena · Cenário: quadro de dois caminhos, simples em cima e compostos embaixo
+Duração estimada: 100 s (pela fala, com 7 s de pausas) · Elenco: Helena, Zappy · Cenário: quadro de dois caminhos, simples em cima e compostos embaixo
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -33,15 +33,18 @@ Duração estimada: 96 s (pela fala, com 7 s de pausas) · Elenco: Helena · Cen
 | 2 | “Imagine trezentos reais a vinte por cento por período” | comparação | Quadro de duas linhas, simples em cima e compostos embaixo, com as colunas começo, primeiro e segundo período; 300 no começo das duas. | Helena sai do quadro | quadro | situar |
 | 3 | “os dois rendem sessenta e chegam a trezentos e sessenta” | comparação | As duas linhas preenchem o primeiro período com 360, uma de cada vez. | sem personagem no quadro; câmera parada | começo | primeiro período |
 | 4 | “os dois caminhos somam o mesmo valor?” | comparação | A coluna do segundo período vazia nas duas linhas. **Pausa de 3 s.** | Helena volta, `escuta`, boca em repouso | tudo | participação: prever |
-| 5 | “Nos juros simples, a conta volta aos trezentos do começo” | comparação | Uma seta sai do 300 da linha de cima até o segundo período, que recebe 420. | Helena `apontar-d` | linha de baixo | base fixa |
-| 6 | “Nos juros compostos, a base passa a ser os trezentos e sessenta” | comparação | Uma seta sai do 360 da linha de baixo até o segundo período, que recebe 432. | Helena `apresentar` | linha de cima | base que muda |
-| 7 | “Esses doze a mais são juros sobre juros” | comparação | Os 12 de diferença entre 420 e 432 ganham contorno dourado, com o rótulo juros sobre juros. | Helena `pensar` | quadro | nomear |
-| 8 | “numa dívida que fica parada sem pagamento” | médio | Um envelope de conta esquecido na gaveta cresce um pouco a cada virada de página do calendário. | Helena `pensar`, expressão `atencao` | quadro | o outro lado |
-| 9 | “Agora dois caminhos começam com quatrocentos reais” | comparação | Um quadro novo de duas linhas com 400 no começo e as colunas do primeiro e do segundo período vazias. | Helena sai do quadro | quadro de 300 pequeno no canto | nova situação |
-| 10 | “de quanto será a diferença no fim, e de onde ela vem?” | comparação | As colunas vazias pulsando nas duas linhas. **Pausa de 4 s.** | Helena volta, `escuta`, boca em repouso | tudo | passar a vez |
+| 5 | “Sessenta de novo nos dois, deu empate!” | comparação | O Zappy pousa no quadro e escreve 420 nas duas linhas do segundo período, com um sinal de igual. | Zappy fala, seguro; Helena `pensar`, de boca parada | coluna do primeiro período | engano comum do Zappy |
+| 6 | “Nos juros simples, a conta volta aos trezentos do começo” | comparação | Uma seta sai do 300 da linha de cima até o segundo período, que recebe 420. | Helena `apontar-d` | linha de baixo | base fixa |
+| 7 | “Nos juros compostos, a base passa a ser os trezentos e sessenta” | comparação | Uma seta sai do 360 da linha de baixo até o segundo período, que recebe 432. | Helena `apresentar` | linha de cima | base que muda |
+| 8 | “Esses doze a mais são juros sobre juros” | comparação | Os 12 de diferença entre 420 e 432 ganham contorno dourado, com o rótulo juros sobre juros. | Helena `pensar` | quadro | nomear |
+| 9 | “numa dívida que fica parada sem pagamento” | médio | Um envelope de conta esquecido na gaveta cresce um pouco a cada virada de página do calendário. | Helena `pensar`, expressão `atencao` | quadro | o outro lado |
+| 10 | “Agora dois caminhos começam com quatrocentos reais” | comparação | Um quadro novo de duas linhas com 400 no começo e as colunas do primeiro e do segundo período vazias. | Helena sai do quadro | quadro de 300 pequeno no canto | nova situação |
+| 11 | “de quanto será a diferença no fim, e de onde ela vem?” | comparação | As colunas vazias pulsando nas duas linhas. **Pausa de 4 s.** | Helena volta, `escuta`, boca em repouso | tudo | passar a vez |
+
+**Voz do Zappy:** “Sessenta de novo nos dois, deu empate!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 2, somando 7 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
 **Último quadro:** O quadro dos dois caminhos com 400 no começo e as colunas do primeiro e do segundo período vazias.
 
-**Acervo usado:** elenco `helena`; cenário `quadro-caminhos`; objetos `meme-video-compartilhado`, `quadro-caminhos`, `seta-base`, `cartao-juros-sobre-juros`, `envelope-divida`, `quadro-caminhos-vazio`. O que ainda falta desenhar está no [README](README.md).
+**Acervo usado:** elenco `helena`, `zappy`; cenário `quadro-caminhos`; objetos `meme-video-compartilhado`, `quadro-caminhos`, `seta-base`, `cartao-juros-sobre-juros`, `envelope-divida`, `quadro-caminhos-vazio`. O que ainda falta desenhar está no [README](README.md).
