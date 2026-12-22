@@ -10,20 +10,12 @@
       "aula": 1,
       "titulo": "Um ursinho em cada cadeira",
       "duracaoEstimadaS": 51,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "dede-crianca": "dede-casa"
       },
       "cenario": "sala-tapete",
-      "objetos": [
-        "cadeirinha",
-        "ursinho",
-        "linha-de-par",
-        "analogia-danca-das-cadeiras"
-      ],
+      "objetos": ["cadeirinha", "ursinho", "linha-de-par", "analogia-danca-das-cadeiras"],
       "planos": [
         {
           "ancora": "O Dedé está arrumando um lanche de faz de conta.",
@@ -181,20 +173,12 @@
       "aula": 1,
       "titulo": "Contar cada um uma vez",
       "duracaoEstimadaS": 51,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "dede-crianca": "dede-casa"
       },
       "cenario": "sala-tapete",
-      "objetos": [
-        "ursinho",
-        "numeral-grande",
-        "peca-colorida",
-        "lugar-tracejado"
-      ],
+      "objetos": ["ursinho", "numeral-grande", "peca-colorida", "lugar-tracejado"],
       "planos": [
         {
           "ancora": "Depois do lanche, o Dedé espalhou os ursinhos pelo tapete.",
@@ -370,18 +354,12 @@
       "aula": 2,
       "titulo": "Chegaram mais patinhos",
       "duracaoEstimadaS": 43,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "debinha-crianca": "debinha-praca"
       },
       "cenario": "lagoa-da-praca",
-      "objetos": [
-        "patinho",
-        "numeral-grande"
-      ],
+      "objetos": ["patinho", "numeral-grande"],
       "planos": [
         {
           "ancora": "Na lagoa da praça, a Debinha está olhando os patinhos.",
@@ -535,20 +513,12 @@
       "aula": 2,
       "titulo": "Saíram dois patinhos",
       "duracaoEstimadaS": 39,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "debinha-crianca": "debinha-praca"
       },
       "cenario": "lagoa-da-praca",
-      "objetos": [
-        "patinho",
-        "ninho",
-        "pedra-do-lago",
-        "carrinho-de-pedras"
-      ],
+      "objetos": ["patinho", "ninho", "pedra-do-lago", "carrinho-de-pedras"],
       "planos": [
         {
           "ancora": "Ficou tarde, e dois patinhos voltaram para o ninho.",
@@ -693,10 +663,7 @@
       "aula": 3,
       "titulo": "Quem sobra sem par",
       "duracaoEstimadaS": 41,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "dede-crianca": "dede-casa"
       },
@@ -860,10 +827,7 @@
       "aula": 3,
       "titulo": "Passar um deixa igual",
       "duracaoEstimadaS": 45,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "dede-crianca": "dede-casa"
       },
@@ -1050,10 +1014,7 @@
       "aula": 4,
       "titulo": "O pedacinho que volta",
       "duracaoEstimadaS": 47,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "debinha-crianca": "debinha-casa"
       },
@@ -1250,19 +1211,12 @@
       "aula": 4,
       "titulo": "Um ritmo com o corpo",
       "duracaoEstimadaS": 30,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "debinha-crianca": "debinha-casa"
       },
       "cenario": "mesa-da-cozinha",
-      "objetos": [
-        "figura-palma",
-        "figura-toque",
-        "lugar-tracejado"
-      ],
+      "objetos": ["figura-palma", "figura-toque", "lugar-tracejado"],
       "planos": [
         {
           "ancora": "Agora a Debinha inventou um ritmo com o corpo",
@@ -1359,20 +1313,12 @@
       "aula": 5,
       "titulo": "Contar os lados com o dedo",
       "duracaoEstimadaS": 37,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "dede-crianca": "dede-casa"
       },
       "cenario": "mesa-da-cozinha",
-      "objetos": [
-        "quadrado-de-papel",
-        "tesoura-sem-ponta",
-        "ponto-de-canto",
-        "numeral-grande"
-      ],
+      "objetos": ["quadrado-de-papel", "tesoura-sem-ponta", "ponto-de-canto", "numeral-grande"],
       "planos": [
         {
           "ancora": "O Dedé recortou um quadrado de papel para fazer uma pipa.",
@@ -1493,10 +1439,7 @@
       "aula": 5,
       "titulo": "Girou e continua quadrado",
       "duracaoEstimadaS": 41,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "dede-crianca": "dede-casa"
       },
@@ -1651,20 +1594,12 @@
       "aula": 6,
       "titulo": "A casa do começo não é passo",
       "duracaoEstimadaS": 43,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "debinha-crianca": "debinha-casa"
       },
       "cenario": "tabuleiro-de-trilha",
-      "objetos": [
-        "tabuleiro-de-trilha",
-        "pino",
-        "dado",
-        "numeral-grande"
-      ],
+      "objetos": ["tabuleiro-de-trilha", "pino", "dado", "numeral-grande"],
       "planos": [
         {
           "ancora": "A Debinha está jogando um jogo de trilha.",
@@ -1810,18 +1745,12 @@
       "aula": 6,
       "titulo": "Pedra por pedra",
       "duracaoEstimadaS": 34,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "debinha-crianca": "debinha-jardim"
       },
       "cenario": "palco-do-jogo",
-      "objetos": [
-        "pedra-do-jardim",
-        "mao-de-helena"
-      ],
+      "objetos": ["pedra-do-jardim", "mao-de-helena"],
       "planos": [
         {
           "ancora": "No jardim, tem uma fila de pedras",
@@ -1919,18 +1848,12 @@
       "aula": 7,
       "titulo": "Sem buraco e sem peça em cima",
       "duracaoEstimadaS": 45,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "dede-crianca": "dede-pijama"
       },
       "cenario": "quarto-do-dede",
-      "objetos": [
-        "peca-de-encaixe",
-        "contorno-tracejado"
-      ],
+      "objetos": ["peca-de-encaixe", "contorno-tracejado"],
       "planos": [
         {
           "ancora": "O Dedé está montando o tapete de encaixe do quarto.",
@@ -2073,10 +1996,7 @@
       "aula": 7,
       "titulo": "Girar para caber",
       "duracaoEstimadaS": 38,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "dede-crianca": "dede-pijama"
       },
@@ -2225,22 +2145,13 @@
       "aula": 8,
       "titulo": "Começar na mesma linha",
       "duracaoEstimadaS": 44,
-      "elenco": [
-        "helena",
-        "debinha-crianca",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca", "dede-crianca"],
       "figurino": {
         "debinha-crianca": "debinha-avental",
         "dede-crianca": "dede-avental"
       },
       "cenario": "mesa-da-cozinha",
-      "objetos": [
-        "cobrinha-rosa",
-        "cobrinha-azul",
-        "linha-de-partida",
-        "analogia-largada"
-      ],
+      "objetos": ["cobrinha-rosa", "cobrinha-azul", "linha-de-partida", "analogia-largada"],
       "planos": [
         {
           "ancora": "A Debinha e o Dedé fizeram cobrinhas de massinha.",
@@ -2406,11 +2317,7 @@
       "aula": 8,
       "titulo": "Medir com blocos iguais",
       "duracaoEstimadaS": 49,
-      "elenco": [
-        "helena",
-        "debinha-crianca",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca", "dede-crianca"],
       "figurino": {
         "debinha-crianca": "debinha-avental",
         "dede-crianca": "dede-avental"
@@ -2598,21 +2505,12 @@
       "aula": 9,
       "titulo": "Primeiro a meia, depois o tênis",
       "duracaoEstimadaS": 34,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "dede-crianca": "dede-sair"
       },
       "cenario": "porta-de-casa",
-      "objetos": [
-        "meia",
-        "tenis",
-        "cadarco",
-        "quadro-de-sequencia",
-        "analogia-tenis-e-meia"
-      ],
+      "objetos": ["meia", "tenis", "cadarco", "quadro-de-sequencia", "analogia-tenis-e-meia"],
       "planos": [
         {
           "ancora": "O Dedé vai sair para brincar e precisa se calçar.",
@@ -2764,10 +2662,7 @@
       "aula": 9,
       "titulo": "Os dias que passaram",
       "duracaoEstimadaS": 38,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "dede-crianca": "dede-sair"
       },
@@ -2960,22 +2855,13 @@
       "aula": 10,
       "titulo": "Uma pista ajuda a escolher",
       "duracaoEstimadaS": 38,
-      "elenco": [
-        "helena",
-        "debinha-crianca",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca", "dede-crianca"],
       "figurino": {
         "debinha-crianca": "debinha-casa",
         "dede-crianca": "dede-casa"
       },
       "cenario": "mesa-da-cozinha",
-      "objetos": [
-        "dado",
-        "bola-lisa",
-        "livro",
-        "cartao-pista-redondo"
-      ],
+      "objetos": ["dado", "bola-lisa", "livro", "cartao-pista-redondo"],
       "planos": [
         {
           "ancora": "A Debinha está brincando de adivinha com o Dedé.",
@@ -3115,10 +3001,7 @@
       "aula": 10,
       "titulo": "Duas pistas, as duas valem",
       "duracaoEstimadaS": 43,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "debinha-crianca": "debinha-casa"
       },
@@ -3305,10 +3188,7 @@
       "aula": 11,
       "titulo": "O que está lá dentro",
       "duracaoEstimadaS": 42,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "dede-crianca": "dede-casa"
       },
@@ -3471,10 +3351,7 @@
       "aula": 11,
       "titulo": "Quando só tem um tipo",
       "duracaoEstimadaS": 40,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "dede-crianca": "dede-casa"
       },
@@ -3661,21 +3538,13 @@
       "aula": 12,
       "titulo": "Fila comprida engana",
       "duracaoEstimadaS": 42,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "dede-crianca": "dede-casa",
         "debinha-crianca": "debinha-casa"
       },
       "cenario": "sala-tapete",
-      "objetos": [
-        "carrinho-de-brinquedo",
-        "boneca",
-        "linha-de-par"
-      ],
+      "objetos": ["carrinho-de-brinquedo", "boneca", "linha-de-par"],
       "planos": [
         {
           "ancora": "O Dedé enfileirou os carrinhos bem separados, numa fila comprida.",
@@ -3839,10 +3708,7 @@
       "aula": 12,
       "titulo": "Mostrar como descobriu",
       "duracaoEstimadaS": 43,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "debinha-crianca": "debinha-casa"
       },

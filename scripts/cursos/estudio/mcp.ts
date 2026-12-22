@@ -169,7 +169,12 @@ export function reuse(e: Entry) {
     (t: any) =>
       t.sha256Texto === e.hash &&
       voices[e.c.locutor] ===
-        ({ HelenaPro: voices.helena, JulioPlus: voices.julio, ViviPro: voices.vivi } as Record<string, string>)[t.voz],
+        (
+          { HelenaPro: voices.helena, JulioPlus: voices.julio, ViviPro: voices.vivi } as Record<
+            string,
+            string
+          >
+        )[t.voz],
   )
   if (!old) return false
   const src = join(work, old.arquivo)

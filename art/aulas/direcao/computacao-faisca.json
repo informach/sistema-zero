@@ -10,10 +10,7 @@
       "aula": 1,
       "titulo": "Duas figuras, um ritmo",
       "duracaoEstimadaS": 48,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "cenario": "jardim-cordao",
       "objetos": [
         "cordao-seis-lugares",
@@ -212,10 +209,7 @@
       "aula": 1,
       "titulo": "Quando escurece",
       "duracaoEstimadaS": 56,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "cenario": "ceu-noturno-cordao",
       "objetos": [
         "cordao-seis-lugares",
@@ -383,9 +377,7 @@
       "aula": 2,
       "titulo": "Plantas e bichos",
       "duracaoEstimadaS": 52,
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "jardim-casinhas",
       "objetos": [
         "prateleira-duas-caixas",
@@ -560,9 +552,7 @@
       "aula": 2,
       "titulo": "A regra mudou",
       "duracaoEstimadaS": 56,
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "jardim-casinhas-alto-e-chao",
       "objetos": [
         "cartao-passarinho",
@@ -793,10 +783,7 @@
       "aula": 3,
       "titulo": "Uma flor no vaso",
       "duracaoEstimadaS": 50,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "cenario": "varanda-vaso",
       "objetos": [
         "pe-meia-tenis",
@@ -974,18 +961,9 @@
       "aula": 3,
       "titulo": "Um copo de suco",
       "duracaoEstimadaS": 45,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "cenario": "cozinha-bancada",
-      "objetos": [
-        "copo-de-suco",
-        "bigode-de-suco",
-        "laranja-inteira",
-        "espremedor",
-        "bancada"
-      ],
+      "objetos": ["copo-de-suco", "bigode-de-suco", "laranja-inteira", "espremedor", "bancada"],
       "planos": [
         {
           "ancora": "Olha quem apareceu com um copo de suco de laranja:",
@@ -1124,9 +1102,7 @@
       "aula": 4,
       "titulo": "Para onde aponta a seta?",
       "duracaoEstimadaS": 52,
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "jardim-tabuleiro-superior",
       "objetos": [
         "tabuleiro-2x3",
@@ -1334,9 +1310,7 @@
       "aula": 4,
       "titulo": "A flor mais distante",
       "duracaoEstimadaS": 51,
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "jardim-tabuleiro-superior",
       "objetos": [
         "tabuleiro-2x3",
@@ -1495,10 +1469,7 @@
       "aula": 5,
       "titulo": "Uma pedra no caminho",
       "duracaoEstimadaS": 48,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "cenario": "jardim-tabuleiro-superior",
       "objetos": [
         "torre-de-blocos",
@@ -1689,9 +1660,7 @@
       "aula": 5,
       "titulo": "Outro lugar para a pedra",
       "duracaoEstimadaS": 52,
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "jardim-tabuleiro-superior",
       "objetos": [
         "tabuleiro-2x3",
@@ -1856,10 +1825,7 @@
       "aula": 6,
       "titulo": "Olhe o céu",
       "duracaoEstimadaS": 54,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "cenario": "porta-do-quintal",
       "objetos": [
         "sinal-de-pedestre",
@@ -2088,10 +2054,7 @@
       "aula": 6,
       "titulo": "Piquenique no jardim",
       "duracaoEstimadaS": 56,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "cenario": "jardim-piquenique",
       "objetos": [
         "gramado-com-arvore",
@@ -2295,10 +2258,7 @@
       "aula": 7,
       "titulo": "Um quarto iluminado",
       "duracaoEstimadaS": 44,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "cenario": "quarto-da-debinha",
       "objetos": [
         "interruptor",
@@ -2499,10 +2459,7 @@
       "aula": 7,
       "titulo": "A caixinha de música",
       "duracaoEstimadaS": 56,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "cenario": "sala-caixinha-de-musica",
       "objetos": [
         "caixinha-de-musica",
@@ -2729,18 +2686,9 @@
       "aula": 8,
       "titulo": "Meu desenho",
       "duracaoEstimadaS": 44,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "cenario": "mesa-de-desenho",
-      "objetos": [
-        "folha-flor",
-        "folha-abelha",
-        "album",
-        "miniatura",
-        "miniaturas-variadas"
-      ],
+      "objetos": ["folha-flor", "folha-abelha", "album", "miniatura", "miniaturas-variadas"],
       "planos": [
         {
           "ancora": "A Debinha fez dois desenhos,",
@@ -2870,10 +2818,7 @@
       "aula": 8,
       "titulo": "Uma marca para a caixa",
       "duracaoEstimadaS": 52,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "cenario": "corredor-da-escola",
       "objetos": [
         "cabides-com-mochilas",
@@ -3028,11 +2973,7 @@
       "aula": 9,
       "titulo": "O desenho da Debinha",
       "duracaoEstimadaS": 54,
-      "elenco": [
-        "helena",
-        "debinha-crianca",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca", "dede-crianca"],
       "cenario": "sala-de-brincar",
       "objetos": [
         "folha-desenho-debinha",
@@ -3225,17 +3166,9 @@
       "aula": 9,
       "titulo": "Hora de pedir ajuda",
       "duracaoEstimadaS": 57,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "cenario": "sala-com-janela",
-      "objetos": [
-        "tablet",
-        "aviso-desenhado-camera",
-        "janela",
-        "mesa"
-      ],
+      "objetos": ["tablet", "aviso-desenhado-camera", "janela", "mesa"],
       "planos": [
         {
           "ancora": "Às vezes a tela mostra uma coisa que a gente não esperava,",

@@ -5,15 +5,10 @@
   "papel": "aluno",
   "pasta": "arquiteto/educacao-financeira/roteiros",
   "locutor": "julio",
-  "elenco": [
-    "julio"
-  ],
+  "elenco": ["julio"],
   "excecoes": {
     "olitef-arquiteto-fundamentos-a01-p01": {
-      "elenco": [
-        "julio",
-        "debinha-arquiteto"
-      ]
+      "elenco": ["julio", "debinha-arquiteto"]
     }
   }
 }

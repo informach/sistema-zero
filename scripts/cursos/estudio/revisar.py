@@ -12,7 +12,14 @@ def read(p):return p.read_text(encoding='utf8')
 def publish_json(path, data):
  # Cada montagem deve ler uma versão completa, mesmo com dois lotes em paralelo.
  content=json.dumps(data,ensure_ascii=False,indent=2)+'\n'
- if path.exists() and read(path)==content:return
+ # Não regrave a direção só porque o formatador compactou as listas.
+ if path.exists():
+  current=read(path)
+  if current==content:return
+  try:
+   if json.dumps(json.loads(current),ensure_ascii=False,indent=2)+'\n'==content:return
+  except json.JSONDecodeError:
+   pass
  with NamedTemporaryFile(dir=path.parent,suffix='.tmp',delete=False) as stream:
   temp=Path(stream.name)
  try:
