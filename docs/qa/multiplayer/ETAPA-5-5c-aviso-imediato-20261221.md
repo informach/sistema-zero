@@ -63,6 +63,40 @@ num serviço sem branch publica a cabeça da `main`: republicar o SHA da staging
 - Auth: `tests/unit/admin-users.test.ts` e `tests/unit/multiplayer-revocation-notice.test.ts`.
 - `scripts/ci/railway-config.test.ts`: as variáveis declaradas.
 
+## Correção depois da ativação (22/12)
+
+A prova de dentro do Railway (do members para o multiplayer, com o token do ambiente) deu 404: a
+rota do aviso e a operação entre os nós ficaram fora de `ROOMS_HTTP_ROUTES`, a tabela do roteador
+do servidor, e o teste da API (que chama a API direto) não pegava isso. Conserto `fd28263230` +
+`3fb76f9e09`: as duas rotas na tabela, o teste da tabela pela constante do contrato, o token nos
+testes de integração e um teste que manda o aviso pelo servidor de verdade.
+
+O fim de assinatura do comércio da Família não ganhou aviso: ele não corta o acesso na hora, só
+marca o fim no fim do período pago, que a sala já recebe como prazo na reconferência periódica.
+
 ## CI
 
-- Preenchido na integração.
+- 5.5c: CI completo `50902435452` (segunda tentativa das partes com prazo estourado do banco do
+  Members e do e2e do Estúdio verde; o e2e do Pensa é de outra frente). Integrado em `b1f2118cc3`.
+- 5.5d: CI focado `50936460915` verde.
+- Rotas: CI completo `50951400759` verde sobre `3fb76f9e09`.
+- Integração da 5.5d + rotas + 6.5b na origin/staging: `189d2581a0` (22/12).
+
+## Ativação na staging (22/12)
+
+- Token novo gerado e guardado fora da conversa; variáveis criadas com `--skip-deploys`:
+  `MP_REVOCATION_TOKEN` (multiplayer), `MULTIPLAYER_REVOCATION_TOKEN` e
+  `MULTIPLAYER_REVOCATION_URL=http://multiplayer.railway.internal:3019` (members e auth).
+- `railway redeploy` (a mesma versão, sem buscar código) nos três serviços: SUCCESS em `fb5b690283`.
+- A primeira prova (de dentro do members, contra o endereço privado) deu 404: as rotas do aviso
+  estavam fora de `ROOMS_HTTP_ROUTES`. Corrigido (ver "Correção depois da ativação").
+- CI completo da staging `189d2581a0` (run 50958230484) verde; deploy automático SUCCESS em
+  `189d2581a0` no multiplayer, no members e no auth.
+- Prova repetida de dentro do members (`railway ssh`, `bun` com `fetch` no endereço privado, conta
+  inexistente, `reason: account_status`):
+
+  | Pedido | Resposta |
+  | --- | --- |
+  | com o token | `200 {"rooms":0}` |
+  | sem token | `401 {"error":{"code":"UNAUTHENTICATED"}}` |
+  | token errado | `401 {"error":{"code":"UNAUTHENTICATED"}}` |

@@ -69,4 +69,6 @@ retirada: uma conta suspensa no meio da partida continuava hospedando ou jogando
 
 ## CI
 
-- Ref `qa/multiplayer-etapa5-5b3-20261221` (preenchido na integração).
+- CI completo `50897330894` sobre `85d6262eb1`: tudo verde menos o e2e do Pensa "quadro da Faísca"
+  (community-kids, de outra frente, que falha igual na staging).
+- Integrado na origin/staging em `ffe290227b` (21/12); publicado na staging `fb5b690283`.

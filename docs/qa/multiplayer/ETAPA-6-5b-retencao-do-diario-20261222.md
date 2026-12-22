@@ -54,4 +54,5 @@ upload".
 
 ## CI
 
-- Preenchido na integração.
+- CI completo `50939889374` verde sobre `d6e96c8a9b`; integrado na origin/staging em `189d2581a0`
+  (22/12), junto com a 5.5d e a correção das rotas do aviso.

@@ -66,4 +66,5 @@ O Core não mudou. Os textos do contrato são os de `INVITE_INVALID`.
 
 ## CI
 
-- Ref `qa/multiplayer-etapa5-5a2-20261221`, CI completo `50868427541` sobre `c0d1aba42c`.
+- CI completo `50875707639` verde sobre `46371b5a07` (ref `qa/multiplayer-etapa5-5a3-20261221`).
+- Integrado na origin/staging em `9bdb51b3ac` (21/12).
