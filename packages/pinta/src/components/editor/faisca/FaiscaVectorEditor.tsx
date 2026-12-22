@@ -510,22 +510,25 @@ function CartaDeOpcoes({
   tool,
   cor,
   grossura,
+  formas,
+  linhaAtiva,
+  onLinha,
   onGrossura,
   onForma,
   onPeca,
   onMexer,
-  liberada,
 }: {
   levar: boolean
   tool: TrilhoTool
   cor: string
   grossura: number
+  formas: readonly FaiscaForma[]
+  linhaAtiva: boolean
+  onLinha?: () => void
   onGrossura: (width: number) => void
   onForma: (forma: FaiscaForma) => void
   onPeca: (peca: FaiscaPeca) => void
   onMexer: (acao: FaiscaMexerAcao) => void
-  /** Na aula, só as formas das ferramentas liberadas (`formaLiberada`). */
-  liberada: (toolId: string) => boolean
 }): JSX.Element | null {
   if (tool === 'lapis' || tool === 'apagar')
     return (
@@ -549,8 +552,22 @@ function CartaDeOpcoes({
     )
   if (tool === 'formas')
     return (
-      <fieldset aria-label={COPY.faisca.shapes} className="pin-faisca-carta">
-        {FAISCA_FORMAS.filter((forma) => formaLiberada(forma, liberada)).map((forma) => (
+      <fieldset
+        aria-label={COPY.faisca.shapes}
+        className="pin-faisca-carta pin-faisca-carta--formas"
+      >
+        {onLinha ? (
+          <button
+            type="button"
+            className="pin-faisca-ib"
+            aria-label={COPY.tools.line}
+            aria-pressed={linhaAtiva}
+            onClick={onLinha}
+          >
+            <IconeInstrumento tool="linha" />
+          </button>
+        ) : null}
+        {formas.map((forma) => (
           <button
             key={forma}
             type="button"
@@ -951,9 +968,23 @@ function EditorDasFaixas({
   // enviando o bloco. Fora da aula tudo é como antes (`liberada` sempre verdadeiro).
   const aula = useFaixaNaAula()
   const { liberada } = aula
-  const ferramentas = useMemo(
-    () => toolsDaFaixa(band).filter((info) => instrumentoLiberado(band, info, liberada)),
+  const formasDaFaisca = useMemo(
+    () =>
+      band === 'faisca' && liberada('select')
+        ? FAISCA_FORMAS.filter((forma) => formaLiberada(forma, liberada))
+        : [],
     [band, liberada],
+  )
+  const ferramentas = useMemo(
+    () =>
+      toolsDaFaixa(band)
+        .filter((info) => instrumentoLiberado(band, info, liberada))
+        .map((info) =>
+          band === 'faisca' && info.id === 'formas' && formasDaFaisca.length === 0
+            ? { ...info, vectorTool: 'line' as const }
+            : info,
+        ),
+    [band, liberada, formasDaFaisca],
   )
   // O instrumento que escolhe e muda (Mexer na Faísca, Escolher no Explorador e no Construtor).
   const mexerTool: TrilhoTool = band === 'faisca' ? 'mexer' : 'escolher'
@@ -995,6 +1026,7 @@ function EditorDasFaixas({
   })
   const [cor, setCor] = useState(FAISCA_START_COLOR)
   const [grossura, setGrossura] = useState(construtor ? 6 : FAISCA_START_WIDTH)
+  const linhaNasFormas = band === 'faisca' && tool === 'formas' && vectorTool === 'line'
   const { pronto, finishing, festa, fecharFesta } = useProntoDaFaixa()
   // Explorador e Construtor: a frase do momento (uma ação, uma parte, um quadro) por cima da do
   // instrumento; trocar de instrumento volta para a dele. A Faísca não usa.
@@ -1195,6 +1227,13 @@ function EditorDasFaixas({
       setSelectedIds([])
       armarTraco(cor, grossura)
     }
+    if (band === 'faisca' && next === 'formas') armarTraco(cor, grossura)
+  }
+
+  function escolherLinha(): void {
+    setSelectedIds([])
+    armarTraco(cor, grossura)
+    setTool('line')
   }
 
   function escolherCor(hex: string): void {
@@ -1207,7 +1246,13 @@ function EditorDasFaixas({
       armarFormas(hex, preenchimento, grossura)
       return
     }
-    if (tool === 'lapis' || tool === 'linha' || tool === 'balde' || tool === 'apagar')
+    if (
+      tool === 'lapis' ||
+      tool === 'linha' ||
+      tool === 'balde' ||
+      tool === 'apagar' ||
+      (band === 'faisca' && tool === 'formas')
+    )
       armarTraco(hex, grossura)
   }
 
@@ -1683,7 +1728,8 @@ function EditorDasFaixas({
   const fala =
     levar && selected.length > 0
       ? COPY.faisca.destino
-      : (recado ??
+      : ((linhaNasFormas ? COPY.explorador.fala.linha : null) ??
+        recado ??
         (voltarParaCena
           ? explorador
             ? 'Toque em Novo quadro e mude um detalhe.'
@@ -1776,11 +1822,13 @@ function EditorDasFaixas({
                 tool={tool}
                 cor={cor}
                 grossura={grossura}
+                formas={formasDaFaisca}
+                linhaAtiva={linhaNasFormas}
+                onLinha={liberada('line') ? escolherLinha : undefined}
                 onGrossura={escolherGrossura}
                 onForma={(item) => inserir([construirForma(item, doc, cor)])}
                 onPeca={(peca) => inserir(construirPeca(peca, doc))}
                 onMexer={mexer}
-                liberada={liberada}
               />
             )}
           </div>
