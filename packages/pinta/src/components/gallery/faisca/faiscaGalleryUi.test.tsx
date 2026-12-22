@@ -270,6 +270,33 @@ describe('a galeria da Faísca: as marcas do host (lote 2)', () => {
     expect(screen.getByRole('button', { name: 'gato' }) !== null).toBe(true)
   })
 
+  test.each([
+    'personagem',
+    'cenario',
+  ] as const)('Desenhar numera %s mesmo com o original tirado', async (tipo) => {
+    const nome = tipo === 'personagem' ? 'personagem' : 'cenário'
+    const base = `meu-${tipo}`
+    const original = (tipo === 'personagem' ? personagem : cenario)(base)
+    const { adapter } = marcas({
+      removed: [{ id: 'm1', itemId: original.id, expiresAt: '2099-01-01T00:00:00.000Z' }],
+    })
+    const persistence = await galeria([original], { drawingMarks: adapter })
+    await waitFor(() =>
+      expect(screen.queryByRole('button', { name: `meu ${nome}` }) === null).toBe(true),
+    )
+
+    for (const number of [2, 3]) {
+      fireEvent.click(await screen.findByRole('button', { name: T.desenhar }))
+      const dialog = screen.getByRole('dialog', { name: T.desenharJanela.pergunta })
+      fireEvent.click(within(dialog).getByRole('button', { name: T.desenharJanela[tipo] }))
+      const voltar = await screen.findByRole('button', { name: COPY.faisca.back })
+      const nomes = (await persistence.listAllAssets()).map((asset) => asset.name).sort()
+      expect(nomes).toEqual(number === 2 ? [base, `${base}-2`] : [base, `${base}-2`, `${base}-3`])
+      fireEvent.click(voltar)
+      await screen.findByRole('button', { name: `meu ${nome} ${number}` })
+    }
+  })
+
   test('com as marcas, "Tirar daqui" guarda a marca e o desenho fica no aparelho', async () => {
     const { adapter, gravadas } = marcas({})
     const persistence = await galeria([personagem('gato'), cenario('praia')], {

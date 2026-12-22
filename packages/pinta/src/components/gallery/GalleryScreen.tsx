@@ -696,11 +696,8 @@ export function GalleryScreen(): JSX.Element {
     if (creating) return
     setCreating(true)
     if (selectionMode) exitSelection()
-    const names = new Set(assets.map((asset) => asset.name))
     // O cenário nasce "meu-cenario" (19/12/2026: a galeria mostra "meu cenário").
-    const base = what === 'personagem' ? 'meu-personagem' : 'meu-cenario'
-    let name = base
-    for (let number = 2; names.has(name); number += 1) name = `${base}-${number}`
+    const name = what === 'personagem' ? 'meu-personagem' : 'meu-cenario'
     const { width, height } = newDrawingSizeOf(adapter.newDrawingSize)
     try {
       const asset = await gallery
@@ -709,6 +706,7 @@ export function GalleryScreen(): JSX.Element {
           what === 'personagem'
             ? { kind: 'vector-sprite', name, frameSize: FAISCA_CHARACTER_SIZE }
             : { kind: 'vector-background', name, width, height },
+          { autoName: true },
         )
       if (asset) openAsset(asset.id)
       else showToast(gallery.getState().mutateError ?? COPY.editor.saveError)
@@ -893,12 +891,12 @@ export function GalleryScreen(): JSX.Element {
           setIntent(null)
           setCreateOpen(false)
         }}
-        onCreate={(input) => {
+        onCreate={(input, autoName) => {
           setCreating(true)
           const projectRef = intent?.projectRef
           void gallery
             .getState()
-            .create(projectRef ? { ...input, projectRef } : input)
+            .create(projectRef ? { ...input, projectRef } : input, { autoName })
             .then((asset) => {
               setCreating(false)
               if (asset) {

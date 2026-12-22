@@ -86,8 +86,8 @@ export interface PintaGalleryState {
   lastStyle: PintaAssetStyle
 
   load(): Promise<void>
-  /** Cria e persiste; devolve o asset novo ou null (nome inválido/duplicado/cota). */
-  create(input: NewAssetInput): Promise<PintaAsset | null>
+  /** Cria e persiste. Nomes gerados pela galeria ganham sufixo em caso de colisão. */
+  create(input: NewAssetInput, options?: { autoName?: boolean }): Promise<PintaAsset | null>
   /**
    * Cria um cenário grande (mapa por regiões, nativo 8) que só ocupa espaço onde a criança pinta.
    * Só um armazenamento da oficina (`workshopReader`) guarda esse formato; os outros recusam.
@@ -272,17 +272,18 @@ export function createGalleryStore(
       }
     },
 
-    async create(input) {
-      const name = normalizeAssetName(input.name)
-      if (!name) {
+    async create(input, { autoName = false } = {}) {
+      const base = normalizeAssetName(input.name)
+      if (!base) {
         set({ mutateError: COPY.newAsset.nameInvalid })
         return null
       }
-      if (names().has(name)) {
+      const taken = names()
+      if (!autoName && taken.has(base)) {
         set({ mutateError: COPY.newAsset.nameTaken })
         return null
       }
-      const asset = createAsset(input, name)
+      const asset = createAsset(input, autoName ? uniqueName(base, taken) : base)
       try {
         await persistOne(asset)
         set((state) => ({
@@ -331,13 +332,11 @@ export function createGalleryStore(
 
     async createPrepared(prepared) {
       const base = normalizeAssetName(prepared.name)
-      // Nome já usado por outro desenho: entra com sufixo (`molde-geladeira-2`), como o import.
-      const name = base ? uniqueName(base, names()) : null
-      if (!name) {
-        set({ mutateError: base ? COPY.newAsset.nameTaken : COPY.newAsset.nameInvalid })
+      if (!base) {
+        set({ mutateError: COPY.newAsset.nameInvalid })
         return null
       }
-      const asset = { ...prepared, name }
+      const asset = { ...prepared, name: uniqueName(base, names()) }
       try {
         await persistOne(asset)
         set((state) => ({ assets: upsertSorted(state.assets, asset), mutateError: null }))
@@ -370,10 +369,6 @@ export function createGalleryStore(
         if (!asset) continue
         const desired = i === built.primaryIndex ? chosen : asset.name
         const name = uniqueName(desired, taken)
-        if (!name) {
-          set({ mutateError: COPY.newAsset.nameTaken })
-          return null
-        }
         taken.add(name)
         prepared.push(projectRef ? { ...asset, name, projectRef } : { ...asset, name })
       }
@@ -434,10 +429,6 @@ export function createGalleryStore(
         const asset = await displayedAsset(id)
         if (!asset) return null
         const name = uniqueName(asset.name, names())
-        if (!name) {
-          set({ mutateError: COPY.newAsset.nameTaken })
-          return null
-        }
         let copy: PintaWorkshopAsset = cloneWithNewIds(pintaWorkshopBody(asset), name)
         const originalBook = copiedBook(asset)
         if (originalBook) {
@@ -633,7 +624,9 @@ export function createGalleryStore(
   const actions = store.getState()
   store.setState({
     load: () => enqueueMutation(actions.load),
-    create: (input) => enqueueMutation(() => actions.create(input)),
+    create: (input, options) => enqueueMutation(() => actions.create(input, options)),
+    createPrepared: (asset) => enqueueMutation(() => actions.createPrepared(asset)),
+    createRegionMap: (input) => enqueueMutation(() => actions.createRegionMap(input)),
     createFromTemplate: (input) => enqueueMutation(() => actions.createFromTemplate(input)),
     rename: (id, name) => enqueueMutation(() => actions.rename(id, name)),
     duplicate: (id) => enqueueMutation(() => actions.duplicate(id)),
