@@ -38,10 +38,10 @@ O que ajuda a distribuir tarefas na feira da escola também serviria para organi
 
 Resposta A. A dica fez parte dessa tentativa.
 
-**O grupo dividiu a pesquisa, mas dois colegas pesquisaram Marte. E agora?**
+**Na feira de ciências, o grupo dividiu as tarefas, mas duas pessoas fizeram o mesmo cartaz. E agora?**
 
 - A. Concluir que dividir nunca ajuda.
-- B. Combinar um planeta por pessoa e conferir o resultado.
+- B. Combinar quem faz cada cartaz e conferir o resultado.
 
 Resposta B. A nova situação pediu uma adaptação. Vale testar se ela resolve a repetição.
 

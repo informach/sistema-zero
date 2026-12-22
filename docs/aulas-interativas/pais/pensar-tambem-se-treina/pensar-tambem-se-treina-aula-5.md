@@ -32,19 +32,19 @@ Escolha um projeto que tenha público, como um vídeo para a feira da escola. An
 
 ## Desafio rápido opcional
 
-**O cartaz é para amanhã e o ensaio para segunda. Por onde começar?**
+**A lembrancinha da festa da escola precisa ser entregue na quinta, e a decoração fica para sábado. Por onde começar?**
 
-- A. Pelos efeitos da apresentação.
-- B. Pelo que o cartaz precisa conter.
+- A. Pela decoração da festa.
+- B. Pelo que a lembrancinha precisa ter.
 
-Resposta B. O prazo e os requisitos ajudam a escolher o primeiro passo.
+Resposta B. O prazo e o que foi pedido ajudam a escolher o primeiro passo.
 
-**Debinha quer mostrar o jogo só em casa. Como treinar a apresentação?**
+**O Dedé fez um vídeo curto e quer mostrar só para a família. Como treinar a apresentação?**
 
-- A. Convidá-la a explicar uma escolha a alguém que ela escolher.
+- A. Convidá-lo a explicar uma escolha a alguém que ele escolher.
 - B. Exigir uma publicação para fechar o projeto.
 
-Resposta A. É possível explicar, receber uma pergunta e rever o jogo sem expor a criação.
+Resposta A. É possível explicar, receber uma pergunta e rever o vídeo sem expor a criação.
 
 ## Para consultar
 

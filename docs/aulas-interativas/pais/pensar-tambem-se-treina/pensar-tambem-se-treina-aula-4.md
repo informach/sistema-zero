@@ -43,12 +43,12 @@ Uma prova vale o dobro da outra. Com notas 6 e 9, qual é a média se a segunda 
 
 Resposta A. Uma demonstração breve pode permitir a próxima tentativa.
 
-**O placar foi de zero a um. Como saber se soma um ponto a cada coleta?**
+**O alarme novo tocou certo na segunda-feira. Como saber se ele vai tocar todos os dias de aula?**
 
-- A. Recomeçar e pegar só a primeira moeda.
-- B. Pegar uma segunda moeda na mesma partida e prever dois pontos.
+- A. Concluir que funciona, porque tocou uma vez.
+- B. Conferir na terça se ele toca de novo.
 
-Resposta B. Se o programa só escreve 1, a segunda coleta revela a falha.
+Resposta B. Um dia só não separa o alarme que toca uma vez do que toca todos os dias. O segundo teste pode mudar a conclusão.
 
 ## Para consultar
 

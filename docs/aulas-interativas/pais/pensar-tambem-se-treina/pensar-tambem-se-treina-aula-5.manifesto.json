@@ -38,27 +38,27 @@
         "questions": [
           {
             "id": "q1",
-            "prompt": "O cartaz é para amanhã e o ensaio para segunda. Por onde começar?",
+            "prompt": "A lembrancinha da festa da escola precisa ser entregue na quinta, e a decoração fica para sábado. Por onde começar?",
             "choices": [
               {
                 "id": "a",
-                "label": "Pelos efeitos da apresentação."
+                "label": "Pela decoração da festa."
               },
               {
                 "id": "b",
-                "label": "Pelo que o cartaz precisa conter."
+                "label": "Pelo que a lembrancinha precisa ter."
               }
             ],
             "correctChoiceIds": ["b"],
-            "explanation": "O prazo e os requisitos ajudam a escolher o primeiro passo."
+            "explanation": "O prazo e o que foi pedido ajudam a escolher o primeiro passo."
           },
           {
             "id": "q2",
-            "prompt": "Debinha quer mostrar o jogo só em casa. Como treinar a apresentação?",
+            "prompt": "O Dedé fez um vídeo curto e quer mostrar só para a família. Como treinar a apresentação?",
             "choices": [
               {
                 "id": "a",
-                "label": "Convidá-la a explicar uma escolha a alguém que ela escolher."
+                "label": "Convidá-lo a explicar uma escolha a alguém que ele escolher."
               },
               {
                 "id": "b",
@@ -66,7 +66,7 @@
               }
             ],
             "correctChoiceIds": ["a"],
-            "explanation": "É possível explicar, receber uma pergunta e rever o jogo sem expor a criação."
+            "explanation": "É possível explicar, receber uma pergunta e rever o vídeo sem expor a criação."
           }
         ]
       }

@@ -1,6 +1,10 @@
 [upbeat, welcoming voice] Chegamos à última aula. Se o seu plano começa com “a partir de amanhã vamos fazer tudo diferente”, vamos experimentar uma versão menor? Pegue uma folha ou abra a última página da apostila. Vamos montar uma semana juntos.
 
-[warmly] Comece perguntando ao seu filho “O que você gostaria que ficasse um pouco mais fácil?” A Debinha quer brincar de manhã antes de ir para a escola. Eu quero parar de procurar a garrafinha no último minuto. Nós duas escolhemos preparar a mochila na noite anterior.
+[warmly] Comece perguntando ao seu filho “O que você gostaria que ficasse um pouco mais fácil?” Aqui em casa, a resposta veio rápido.
+
+[pleased, lively voice] Eu quero brincar um pouco antes da escola!
+
+[warmly] E eu quero parar de procurar a garrafinha no último minuto. Nós duas escolhemos preparar a mochila na noite anterior.
 
 [curious] Como a gente vai saber se ajudou? A Debinha sugeriu desenhar três coisas que costuma esquecer. O caderno, a garrafinha e o estojo. Com o desenho ao lado da mochila, ela vai conferir o que já está lá e apontar o que falta. É uma ação que nós duas conseguimos ver.
 
@@ -24,13 +28,13 @@
 
 [engaging, energetic, conversational voice] No fim de semana, a Debinha quis levar um livro e os lápis para a casa da avó. Eu perguntei se o desenho da mochila podia ajudar. A Debinha fez outro desenho. Essa tentativa precisou de uma dica. Dá para anotar exatamente assim, sem transformar em nota.
 
-[thoughtful] E o Dedé? Ele escolheu começar o trabalho seguinte no dia em que recebeu o pedido. Na primeira semana, só abriu o arquivo e deu um nome. Falou que tinha começado. Eu achei pouco. Antes de discutir, ele mostrou a parte que estava difícil. Não sabia se podia escolher o tema.
+[thoughtful] E o Dedé? Ele escolheu começar o trabalho seguinte no dia em que recebeu o pedido. Na primeira semana, só abriu o arquivo e deu um nome. Para ele, aquilo já era começar. Eu achei pouco. Antes de discutir, ele mostrou a parte que estava difícil. Não sabia se podia escolher o tema.
 
 [warmly] Nós combinamos que o primeiro passo seria mandar uma pergunta ao professor. Dias depois, o Dedé separou a pesquisa em três partes e me pediu para ouvir o ensaio. Na outra semana, esqueceu uma entrega. Quis experimentar um alarme. São duas coisas diferentes, começar e lembrar do prazo.
 
-[confident, clear, unhurried voice] Para rever o seu plano, procure uma cena concreta. O que seu filho fez? Com que apoio? Vocês querem manter, mudar ou parar? Se o esforço está trazendo sofrimento ou a dificuldade atrapalha o cotidiano, vale levar exemplos para a escola e para a equipe de saúde. Não é preciso esperar um mês para pedir ajuda.
+[confident, clear, unhurried voice] Para rever o seu plano, procure uma cena concreta. O que seu filho fez? Com que apoio? Vocês querem manter, mudar ou parar? [short pause] [confident, clear, unhurried voice] Se o esforço está trazendo sofrimento ou a dificuldade atrapalha o cotidiano, vale levar exemplos para a escola e para a equipe de saúde. Não é preciso esperar um mês para pedir ajuda.
 
-[engaging, energetic, conversational voice] Se quiser continuar, procure na área dos pais, entre os cursos disponíveis, o de apoio à preparação matemática ou o de educação financeira para responsáveis. Ou volte à aula que mais ajudou a sua família. A escolha de continuar é sua.
+[engaging, energetic, conversational voice] Se quiser continuar, procure, entre os cursos disponíveis para você, o de apoio à preparação matemática ou o de educação financeira para responsáveis. Ou volte à aula que mais ajudou a sua família. A escolha de continuar é sua.
 
 [reassuring, encouraging voice] O certificado registra a sua participação neste curso. Para concluir, acompanhe a indicação na tela. Você pode guardar o plano só com a sua família. Não precisa enviar as respostas nem mostrar o que seu filho fez.
 

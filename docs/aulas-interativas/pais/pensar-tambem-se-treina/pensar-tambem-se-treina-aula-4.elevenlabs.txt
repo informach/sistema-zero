@@ -1,6 +1,6 @@
-[upbeat, welcoming voice] Lembra da Debinha fechando o caderno e dizendo “Esse eu não aprendi”? Propus que a gente lesse juntas. Quando chegamos ao fim, a Debinha perguntou “Mas qual é a conta?” Vamos descobrir por onde começar quando a conta ainda não está clara.
+[upbeat, welcoming voice] Lembra da Debinha, que leu o problema uma vez e fechou o caderno? Eu propus que a gente lesse juntas. Quando chegamos ao fim, ela ainda queria saber qual era a conta. [engaging, energetic, conversational voice] Vamos descobrir por onde começar quando a conta ainda não está clara.
 
-[engaging, energetic, conversational voice] Numa fazenda só tem galinhas e vacas. São cinco cabeças e catorze patas. Quantas são as vacas? Antes de ouvir o jeito da Debinha, separe cinco tampinhas ou faça cinco bolinhas num papel. Como você usaria isso para descobrir? Se quiser, pause o vídeo.
+[engaging, energetic, conversational voice] Numa fazenda só tem galinhas e vacas. São cinco cabeças e catorze patas. Quantas são as vacas? Antes de ouvir o jeito da Debinha, separe cinco tampinhas ou faça cinco bolinhas num papel. Como você usaria isso para descobrir? Se quiser, pause o vídeo. [short pause]
 
 [confident, clear, unhurried voice] A Debinha fez de conta que todos os bichos eram galinhas. Desenhou duas patas em cada bolinha. Já tinha dez patas. Para chegar a catorze faltavam quatro. Cada vez que uma galinha vira vaca, entram mais duas patas. Quantas trocas ela fez? [short pause] Duas. Ficou com duas vacas e três galinhas.
 
@@ -10,17 +10,17 @@
 
 [engaging, energetic, conversational voice] Em problemas de olimpíadas de matemática, às vezes a gente conhece as contas, mas precisa descobrir como usá-las. Se o seu filho encontrou um jeito diferente, comparem os dois desenhos. Onde aparecem as mesmas quatro patas que faltavam?
 
-[warmly] E repara no que mudou na frase da Debinha. Esse eu não aprendi pode ser verdade. Mas não quer dizer esse eu não consigo. [upbeat, encouraging voice] Na próxima parte, a gente fala do momento em que a tentativa dá errado. Clique em Próxima parte.
+[warmly] E repara: ainda não ter aprendido um jeito não quer dizer não conseguir. Às vezes falta só o primeiro desenho. [upbeat, encouraging voice] Na próxima parte, a gente fala do momento em que a tentativa dá errado. Clique em Próxima parte.
 
 [long pause]
 
 [engaging, energetic, conversational voice] Agora olha o que aconteceu com o Dedé. Ele estava montando um jogo de pegar moedas, e o placar não subia: o personagem pegava a moeda e o placar continuava no zero. [thoughtful] Ele ficou bravo, e fez o que muita gente faz quando fica brava. Mudou três coisas de uma vez. Testou. E aí o personagem parou de andar.
 
-[curious] Agora ficou difícil descobrir o efeito de cada mudança. O Dedé decidiu voltar à última versão em que conseguia andar. Antes de mexer no placar, escreveu o que esperava ver. “Quando eu pegar uma moeda, quero que o zero vire um.”
+[curious] Agora ficou difícil descobrir o efeito de cada mudança. O Dedé decidiu voltar à última versão em que conseguia andar. Antes de mexer no placar, escreveu num papel o que esperava ver: pegou uma moeda, o zero vira um.
 
 [engaging, energetic, conversational voice] Isso tem nome na plataforma: testar e corrigir. E criar jogos é um treino ótimo para essa habilidade, porque o jogo responde na hora. Rodou, o personagem fez alguma coisa. E essa coisa é uma pista. [pleased, lively voice] O Dedé desfez as três mudanças, mexeu só no bloco do placar, testou, e funcionou.
 
-[curious] Funcionou mesmo? Ele pegou outra moeda. Agora o placar tinha que ir para dois. Se voltasse para um, o jogo estaria escrevendo o número um em vez de somar um ponto. Um segundo teste pode mudar a conclusão.
+[curious] Funcionou mesmo? Como você conferiria? [short pause] [engaging, energetic, conversational voice] Ele pegou outra moeda. Agora o placar tinha que ir para dois. Se voltasse para um, o jogo estaria escrevendo o número um em vez de somar um ponto. Um segundo teste pode mudar a conclusão.
 
 [engaging, energetic, conversational voice] Isso vale também para a lição de casa. Às vezes a conta está toda certinha e a resposta diz que a Debinha vai levar quarenta anos para juntar o dinheiro de um brinquedo. [curious] Isso faz sentido? [engaging, energetic, conversational voice] Conferir se a resposta faz sentido também é testar e corrigir. É olhar para o resultado com olhos de detetive antes de entregar.
 
@@ -30,9 +30,13 @@
 
 [long pause]
 
-[thoughtful] Teve uma noite em que o Dedé largou o caderno e disse: eu não sou bom em matemática. [engaging, energetic, conversational voice] Repara como essa frase é diferente da frase da Debinha. Esse eu não aprendi fala de um problema. Eu não sou bom fala da pessoa. [confident, clear, unhurried voice] E, quando a criança acredita que o problema é ela, desistir parece a única saída.
+[engaging, energetic, conversational voice] Teve uma noite em que o Dedé largou o caderno no meio da lição.
 
-[warmly] Sentei perto dele. “Isso foi bem frustrante. Quer que eu fique aqui ou prefere parar um pouco?” O Dedé escolheu parar. Quando ele voltou, perguntei o que ele já tinha entendido. Falar em “ainda não” só fez sentido quando ele viu uma próxima ação possível.
+[thoughtful] Eu não sou bom em matemática.
+
+[engaging, energetic, conversational voice] Repara como essa frase fala da pessoa, e não do problema. [confident, clear, unhurried voice] E, quando a criança acredita que o problema é ela, desistir parece a única saída.
+
+[curious] O que você costuma dizer numa hora assim? [short pause] [warmly] Eu sentei perto dele. “Isso foi bem frustrante. Quer que eu fique aqui ou prefere parar um pouco?” O Dedé escolheu parar. Quando ele voltou, perguntei o que ele já tinha entendido. Falar em “ainda não” só fez sentido quando ele viu uma próxima ação possível.
 
 [thoughtful] Se a criança não sabe começar, uma pergunta pode ajudar. “O que você já sabe?” Se ela continuar perdida, mostre um passo pensando em voz alta. “Vou desenhar uma cabeça para cada bicho, assim não perco a conta.” Façam o segundo passo juntos. Depois convide a criança a escolher o terceiro. Ensinar também faz parte.
 

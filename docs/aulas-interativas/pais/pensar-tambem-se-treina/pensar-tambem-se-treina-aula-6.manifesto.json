@@ -20,7 +20,7 @@
       "key": "atividade-a6",
       "content": {
         "kind": "rich_text",
-        "markdown": "## Para fazer em casa\n\n**Escolher com um limite**\n\nSimulem uma loja com seis fichas. O adesivo custa duas e a bola, cinco. Tentem comprar um item e contem o que sobra. As duas compras juntas exigiriam sete fichas.\n\nCom os maiores, comparem o fone de R$ 70 com frete de R$ 15 e o de R$ 80 com frete grátis. De R$ 100, reservem R$ 30 para o passeio. Qual cabe nos R$ 70 restantes? Nenhum. Que opção vocês procurariam agora?\n\nFaçam um combinado. “Se aparecer uma oferta, então vou anotar o preço total e conferir o que sobra.” Ensaiem com outra oferta. Para uma meta sem dinheiro, usem três tardes para criar uma história. Se uma tarde ficar ocupada, refaçam o calendário."
+        "markdown": "## Para fazer em casa\n\n**Escolher com um limite**\n\nSimulem uma loja com seis fichas. O adesivo custa duas e a bola, cinco. Tentem comprar um item e contem o que sobra. As duas compras juntas exigiriam sete fichas.\n\nCom os maiores, comparem um livro de R$ 38 com frete de R$ 14 e o mesmo livro por R$ 49 com retirada grátis na loja. De R$ 80, reservem R$ 30 para o lanche da excursão. Qual cabe nos R$ 50 restantes? O que mais vocês confeririam antes de escolher?\n\nFaçam um combinado. “Se aparecer uma oferta, então vou anotar o preço total e conferir o que sobra.” Ensaiem com outra oferta. Para uma meta sem dinheiro, usem três tardes para criar uma história. Se uma tarde ficar ocupada, refaçam o calendário."
       }
     },
     {
@@ -38,19 +38,19 @@
         "questions": [
           {
             "id": "q1",
-            "prompt": "Com R$ 100 e R$ 30 reservados, cabe um fone de R$ 70 mais R$ 15 de entrega?",
+            "prompt": "Com R$ 80 e R$ 30 reservados, cabe um livro de R$ 38 mais R$ 14 de entrega?",
             "choices": [
               {
                 "id": "a",
-                "label": "Não. Ficariam só R$ 15 para o passeio."
+                "label": "Não. O total passa do que sobra depois da reserva."
               },
               {
                 "id": "b",
-                "label": "Sim, porque o produto custa R$ 70."
+                "label": "Sim, porque o livro custa R$ 38."
               }
             ],
             "correctChoiceIds": ["a"],
-            "explanation": "O custo final é R$ 85. Para preservar o passeio, o limite é R$ 70."
+            "explanation": "O custo final é R$ 52. Para preservar a reserva, o limite é R$ 50."
           },
           {
             "id": "q2",
