@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Um contador discreto\n\nReduzir a coleta e escolher uma resposta segura a um pedido suspeito.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a07-p01"
+      "plannedVideo": "Título: Só o que a finalidade pede\n\nReduzir a coleta e escolher uma resposta segura a um pedido suspeito.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a07-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Uma nova integração\n\nReduzir a coleta e escolher uma resposta segura a um pedido suspeito.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a07-p02"
+      "plannedVideo": "Título: Uma vaga que pede demais\n\nReduzir a coleta e escolher uma resposta segura a um pedido suspeito.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a07-p02"
     },
     {
       "key": "faca-voce",
@@ -26,21 +26,21 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "A escola usa só o total por semana e o descarta após 4 semanas. A mesma pessoa pode visitar mais de uma vez.",
+              "rever": "Colete só o dado que a finalidade precisa e guarde só enquanto ela existir, como pede a LGPD: para contar votos de horário, o formulário do Dedé só precisava da pergunta do horário, e não do nome nem do celular.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Conte visitas sem identificar pessoas e descarte o total no prazo.",
                 "hints": [
-                  "É preciso saber quem visitou?",
-                  "Considere o último dia de uso previsto."
+                  "É preciso saber quem visitou para contar visitas?",
+                  "Depois de 4 semanas, para que esse dado ainda serviria?"
                 ],
                 "config": {
                   "mechanic": "aula_vs_computacao",
                   "cena": "coleta",
-                  "historia": "A escola quer saber o total de visitas semanais ao painel. Uma visita não é a mesma coisa que uma pessoa única. Um contador agregado atende ao pedido. A equipe precisa justificar quem acessa os dados e por quanto tempo eles ficam guardados.",
-                  "titulo": "Um contador discreto",
-                  "quadro": "A escola usa só o total por semana e o descarta após 4 semanas. A mesma pessoa pode visitar mais de uma vez.",
+                  "historia": "O grêmio quer saber que horário de intervalo a escola prefere, e o Dedé fez um formulário. Ele pede nome completo, turma, celular, perfil na rede social e, no fim, a pergunta do horário. Só que, para contar votos, quase nenhum desses dados serve. Cada dado pessoal guardado é mais uma coisa para proteger e mais um jeito de alguém ser exposto. A Lei Geral de Proteção de Dados, a LGPD, pede isso: coletar só o que a finalidade precisa e guardar só enquanto for preciso. Para contar os votos, que campo é necessário? Aponte. A pergunta do horário. O resto pode sair. Terminada a votação, por quanto tempo faz sentido guardar as respostas? E quem pode abrir a planilha enquanto isso? Guarde essa ideia, porque daqui a pouco é você quem vai decidir o que o painel da horta guarda.",
+                  "titulo": "Só o que a finalidade pede",
+                  "quadro": "A escola quer o total de visitas por semana, para comparar as últimas 4 semanas. A mesma pessoa pode visitar mais de uma vez.",
                   "grupos": [
                     {
                       "nome": "Dado",
@@ -50,7 +50,8 @@
                       "nome": "Retenção",
                       "opcoes": ["4 semanas", "Sem prazo"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 1]
                 },
                 "solution": {
                   "mechanic": "aula_vs_computacao",
@@ -65,20 +66,20 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "A previsão precisa apenas da cidade. A nova versão solicita a lista de contatos. Todas as opções são simuladas.",
+              "rever": "Pedido inesperado que quer código, senha ou documento merece parada: não mande nada, confira pelo canal oficial e conte a um adulto de confiança, como na vaga falsa que pediu ao Dedé o código que chegou por SMS.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Proteja os contatos e encaminhe a suspeita sem expor colegas.",
                 "hints": [
-                  "Compare a permissão com a finalidade.",
-                  "Relate o pedido pelo canal oficial, sem anexar dados pessoais."
+                  "Compare a permissão pedida com o que uma previsão do tempo precisa.",
+                  "Seu relato vai circular. O que o suporte precisa saber para agir, e o que não pode ir junto?"
                 ],
                 "config": {
                   "mechanic": "aula_vs_computacao",
                   "cena": "aviso",
-                  "historia": "Uma extensão que promete prever a chuva pede acesso aos contatos da turma. Um pedido inesperado merece verificação. Interrompa a instalação e peça apoio pelo canal oficial da escola. Registre os sinais observados sem copiar listas de contatos nem credenciais.",
-                  "titulo": "Uma nova integração",
+                  "historia": "O Dedé está procurando o primeiro emprego e recebeu uma mensagem: vaga de jovem aprendiz, salário ótimo, começa amanhã. Para garantir a vaga, é só mandar foto do documento e o código que chegou por SMS. Uma empresa precisa desse código para contratar alguém? Polegar. Não. Esse código é a chave da sua conta, e quem pede é quem quer entrar nela. O Zappy fica na dúvida. “E se a vaga for de verdade e eu perder a chance?” Uma vaga real continua real depois que você confere. O caminho é parar, não mandar nada, procurar a empresa pelo canal oficial e contar a um adulto de confiança, que ajuda a denunciar. Por que mandar o print da conversa no grupo da turma pode piorar as coisas? Agora é a sua vez: conte as visitas do painel sem identificar ninguém e, depois, responda a um pedido estranho.",
+                  "titulo": "Uma vaga que pede demais",
                   "quadro": "A previsão precisa apenas da cidade. A nova versão solicita a lista de contatos. Todas as opções são simuladas.",
                   "grupos": [
                     {
@@ -93,7 +94,8 @@
                       "nome": "Relato",
                       "opcoes": ["Permissão solicitada", "Dados da turma"]
                     }
-                  ]
+                  ],
+                  "exemplo": [1, 0, 1]
                 },
                 "solution": {
                   "mechanic": "aula_vs_computacao",
@@ -113,7 +115,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Um contador discreto",
+      "title": "Só o que a finalidade pede",
       "objective": "Reduzir a coleta e escolher uma resposta segura a um pedido suspeito.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
@@ -127,7 +129,7 @@
     },
     {
       "key": "parte-2",
-      "title": "Uma nova integração",
+      "title": "Uma vaga que pede demais",
       "objective": "Reduzir a coleta e escolher uma resposta segura a um pedido suspeito.",
       "intent": "explanation",
       "blockKeys": ["video-2"],

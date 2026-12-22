@@ -4,29 +4,29 @@ Programar um robô simulado com deslocamento, sensor e condição de segurança.
 
 EM13CO16 · EM13CO02 · EM13CO11
 
-## Entre os canteiros
+## Mais de um caminho
 
 computacao-visionario-a05-p01
 
-Um robô se desloca numa grade. Norte significa uma casa para cima e leste uma casa para a direita. O centro está interditado. A sequência deve evitar o obstáculo e chegar ao sensor no canto oposto. Você pode distribuir os movimentos de mais de uma maneira.
+[engaging, energetic, conversational voice] O Dedé entrou na equipe de robótica da escola, que treina para uma olimpíada. No simulador, o robô anda numa grade de 4 por 4, e cada comando move uma casa: norte, sul, leste ou oeste. A largada fica no canto de baixo, à esquerda, a chegada no canto de cima, à direita, e duas casas do meio têm caixas. [curious] O Dedé escreveu o programa de cabeça e mandou rodar. No terceiro comando, o robô bateu numa caixa. [interested, animated voice] Quantos movimentos, no mínimo, separam a largada da chegada? Mostre com os dedos. [short pause] [pleased, lively voice] Seis: três para cima e três para a direita, em alguma ordem. [engaging, energetic, conversational voice] Só que a ordem dos comandos muda as casas visitadas, e é aí que mora a caixa. [thoughtful] Por que simular casa por casa antes de mandar o programa para o robô de verdade? [short pause] [upbeat, encouraging voice] Guarde essa ideia, porque daqui a pouco é você quem vai levar o robô da horta até o sensor.
 
-**Na tela.** Acender cada célula visitada e parar em colisões.
+**Na tela.** No "O Dedé entrou na equipe de robótica da escola", sala de robótica: uma arena de treino no chão e um notebook com o simulador; o Dedé com o crachá da equipe, a Debinha ao lado com o robô nas mãos. No "No simulador, o robô anda numa grade de 4 por 4", vista de cima da grade de 4 por 4 no simulador, com uma rosa dos ventos no canto: norte, sul, leste e oeste. No "A largada fica no canto de baixo, à esquerda", uma bandeira de largada acende no canto de baixo à esquerda, e uma de chegada no canto de cima à direita. No "e duas casas do meio têm caixas.", duas caixas aparecem em casas do meio da grade, com textura listrada de obstáculo. No "O Dedé escreveu o programa de cabeça e mandou rodar.", o robô sai da largada seguindo uma fila de setas; no terceiro passo, encosta numa caixa e para com um pequeno solavanco. No "Quantos movimentos, no mínimo, separam a largada da chegada?", a grade com as duas bandeiras e as duas caixas, sem caminho desenhado; câmera parada, e a cena espera. No "Seis: três para cima e três para a direita", ao lado da grade, três setas para cima e três para a direita acendem uma a uma, soltas, sem formar caminho. No "Só que a ordem dos comandos muda as casas visitadas", duas grades iguais lado a lado, cada uma com as mesmas seis setas soltas embaixo, em ordens diferentes; nenhum caminho é traçado. No "Por que simular casa por casa antes de mandar o programa para o robô de verdade?", as duas grades paradas e, ao fundo, o robô de verdade na arena; câmera parada, e a cena espera. No "Guarde essa ideia", corte para a sala de projetos: Helena volta ao primeiro plano; na tela grande, uma grade pequena da horta com o centro interditado e o sensor num canto, sem caminho. Plano a plano em [aula-5.storyboard.md](../producao-flat2d/aula-5.storyboard.md).
 
 **Faça você.** Chegue ao sensor em quatro movimentos sem passar pelo centro.
 
-**Pistas.** A primeira curva não pode levar ao centro. Use duas casas para cima e duas para a direita.
+**Pistas.** Conte, na grade, quantas casas separam a saída do sensor para cima e para a direita. Depois do teste, veja onde o robô parou. Ele bateu no centro ou saiu da grade?
 
-## Pare antes do obstáculo
+## O sensor decide
 
 computacao-visionario-a05-p02
 
-O caminho pode mudar. Agora o robô usa um sensor antes de cada avanço. Com uma casa livre ele anda. Diante de um obstáculo precisa parar, mesmo quando o plano original mandava continuar. Teste a regra em três leituras sucessivas.
+[curious] Na prova de robótica, a pista muda de lugar a cada rodada, e um programa fixo não basta. A equipe pôs um sensor de cor no robô e escreveu uma regra que vale antes de cada movimento: no chão branco, avança; na faixa amarela, avança devagar; na faixa vermelha, para, mesmo que o plano mande seguir. [engaging, energetic, conversational voice] Sensor, regra, ação: a leitura entra, a regra decide e o motor obedece. [interested, animated voice] As leituras foram branco, amarelo e vermelho. Em qual delas o robô para? Aponte. [short pause] [pleased, lively voice] Na terceira, a vermelha, mesmo com o plano mandando seguir. [engaging, energetic, conversational voice] O Zappy aparece com uma dúvida. [playful] E se o sensor estiver sujo e ler vermelho sem motivo? [thoughtful] Que teste mostraria se o robô parou por causa da pista ou por causa do sensor? [short pause] [upbeat, encouraging voice] Agora é a sua vez: leve o robô até o sensor sem passar pelo centro e, depois, programe a parada diante da caixa.
 
-**Na tela.** Mostrar sinal, decisão e posição para cada leitura em uma pista reta.
+**Na tela.** No "Na prova de robótica, a pista muda de lugar a cada rodada", a arena de treino: as faixas coloridas da pista trocam de lugar de uma rodada para outra; a Debinha e o Dedé ajoelhados na borda. No "A equipe pôs um sensor de cor no robô", close no robô: um sensor de cor embaixo, apontado para o chão, com uma luz acesa. No "no chão branco, avança; na faixa amarela, avança devagar", no quadro da direita da bancada, a tabela da regra: branco com seta cheia, amarelo com seta tracejada, vermelho com sinal de parar; cada linha tem forma própria, além da cor. No "Sensor, regra, ação", esquema em três áreas: o sensor à esquerda, a tabela da regra no meio e o motor à direita; uma bolinha de leitura viaja da esquerda para a direita. No "As leituras foram branco, amarelo e vermelho.", uma fileira de três leituras, branco, amarelo e vermelho, cada uma com a sua forma, acende ao lado da tabela; a coluna de ações fica vazia. No "Em qual delas o robô para?", as três leituras e a coluna de ações vazia; câmera parada, e a cena espera. No "Na terceira, a vermelha", a coluna de ações se preenche: avança, avança devagar, para; o robô na arena para diante da faixa vermelha. No "O Zappy aparece com uma dúvida.", o Zappy aparece no canto oposto à tabela, longe da arena. No "E se o sensor estiver sujo e ler vermelho sem motivo?", o Zappy fala, segurando um paninho; o sensor do robô ganha uma mancha cinza, e a arena continua parada. No "Que teste mostraria se o robô parou por causa da pista ou por causa do sensor?", duas arenas lado a lado, uma com a faixa vermelha e outra sem nenhuma faixa, e uma ficha de teste vazia pulsando entre elas; o Zappy já saiu pelo canto, e a cena espera. No "Agora é a sua vez", Helena volta ao primeiro plano; na tela grande, a grade da horta com o centro interditado e uma pista reta com uma caixa no fim, sem leituras. Plano a plano em [aula-5.storyboard.md](../producao-flat2d/aula-5.storyboard.md).
 
 **Faça você.** Avance nas casas livres e pare quando o sensor detectar a caixa.
 
-**Pistas.** A primeira leitura permite andar. O robô precisa ficar na posição 2.
+**Pistas.** Leia a primeira linha do registro: com a casa livre, o robô saiu do lugar? Veja a posição final. O robô chegou a encostar na caixa?
 
 ## Para observar
 

@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Uma barra parece o dobro\n\nReconstruir um gráfico e publicar uma correção rastreável para o público original.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a10-p01"
+      "plannedVideo": "Título: Uma barra parece o triplo\n\nReconstruir um gráfico e publicar uma correção rastreável para o público original.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a10-p01"
     },
     {
       "key": "video-2",
@@ -26,20 +26,20 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Volume em dois dias • 98 L e 99 L. O boletim da horta identifica a medição. Uma captura anônima corta o eixo em 97.",
+              "rever": "Antes de acreditar num gráfico, olhe onde o eixo começa e quem publicou, com que dados e para quê, como no post da passagem: o eixo em R$ 4,70 fez 20 centavos parecerem o triplo. Curtida mede alcance, não verdade.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Apresente os volumes totais sem exagerar a diferença e cite a fonte.",
                 "hints": [
-                  "Separe altura visível e volume real.",
-                  "Em barras de volume total, use a origem zero e procure o registro."
+                  "Separe a altura que aparece da quantidade de litros.",
+                  "Uma barra que começa em 97 mostra o volume inteiro ou só um pedaço dele? E qual fonte diz quem mediu?"
                 ],
                 "config": {
                   "mechanic": "aula_vs_computacao",
                   "cena": "escala",
-                  "historia": "Uma publicação sem fonte mostra barras de noventa e oito e noventa e nove litros. O eixo começa em noventa e sete. A parte visível da segunda barra mede o dobro da primeira, mas o volume cresceu só um litro. Refaça o gráfico de barras com uma base comum e confira o registro.",
-                  "titulo": "Uma barra parece o dobro",
+                  "historia": "No grupo da turma circula um post sem autor: a passagem de ônibus explodiu. Tem um gráfico com duas barras, R$ 4,80 antes e R$ 5,00 agora, e a segunda barra parece três vezes maior. O truque está no eixo, que começa em R$ 4,70. A altura que aparece é só o pedaço acima de 4,70: 10 centavos numa barra, 30 na outra. Quanto a passagem subiu de verdade? Diga em voz alta. 20 centavos, um aumento de pouco mais de 4%. O Zappy aponta o celular. “Mas o post tem 50 mil curtidas. Isso não prova nada?” Curtida mede alcance, não verdade. Quem fez o post, com que dados e para quê? A tarifa oficial está no site da prefeitura, com data. Se você refizesse o gráfico, onde começaria o eixo, e o que poria embaixo dele? Guarde essa ideia, porque daqui a pouco é você quem vai refazer o gráfico da horta.",
+                  "titulo": "Uma barra parece o triplo",
                   "quadro": "Volume em dois dias • 98 L e 99 L. O boletim da horta identifica a medição. Uma captura anônima corta o eixo em 97.",
                   "grupos": [
                     {
@@ -54,14 +54,15 @@
                       "nome": "Diferença",
                       "opcoes": ["1 L", "Dobrou"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 1, 1]
                 },
                 "solution": {
                   "mechanic": "aula_vs_computacao",
                   "cena": "escala",
                   "planos": [[1, 0, 0]],
                   "ajuste": "O recorte ampliou visualmente um aumento pequeno.",
-                  "tente": "A variação é 99 menos 98. Confira no boletim identificado.",
+                  "tente": "Quanto o volume mudou em litros de um dia para o outro? Confira na fonte identificada.",
                   "explanation": "A nova escala mostra os volumes totais. A diferença é 1 L, com origem verificável."
                 }
               }
@@ -69,19 +70,19 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "A turma recebeu v1 com 50%. A planilha revisada de hoje registra 45%. Preserve a referência da correção.",
+              "rever": "Corrigir uma publicação é fazer uma errata, que diz o que mudou, de quanto para quanto, quando e com base em quê, e que chega onde o erro circulou, como no post da Debinha: 1.020 quilos, e não 1.200.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Atualize o boletim e avise quem recebeu a primeira versão.",
                 "hints": [
-                  "Procure o valor revisado.",
-                  "Torne a mudança visível onde a primeira versão circulou."
+                  "Qual valor a planilha revisada registra?",
+                  "Quem recebeu a versão com 50% consegue perceber que algo mudou, e por quê?"
                 ],
                 "config": {
                   "mechanic": "aula_vs_computacao",
                   "cena": "errata",
-                  "historia": "A equipe descobriu uma correção no registro da horta. A terceira leitura era quarenta e cinco, e não cinquenta. Quem recebeu o resumo anterior precisa conseguir localizar a mudança e conferir a fonte. Apagar silenciosamente o arquivo quebra esse caminho.",
+                  "historia": "A Debinha postou no grupo dos voluntários da geladeira solidária: a campanha arrecadou 1.200 quilos de alimentos. No dia seguinte, conferindo a planilha da coordenação, viu que eram 1.020. Ela tinha trocado dois algarismos. Quantos quilos a mais o post anunciou? Diga em voz alta. 180 quilos a mais. O primeiro impulso foi apagar o post e publicar outro, quieta. Só que o número errado já tinha sido repassado, e quem viu os dois fica sem saber qual vale. Uma correção que funciona é uma errata: diz o que mudou, de quanto para quanto, quando e com base em quê, e chega onde o erro circulou. Por que avisar no mesmo grupo em que o número errado apareceu, e não só num lugar novo? Agora é a sua vez: refaça o gráfico da horta sem exagerar a diferença e, depois, publique a correção do boletim.",
                   "titulo": "Uma versão corrigida",
                   "quadro": "A turma recebeu v1 com 50%. A planilha revisada de hoje registra 45%. Preserve a referência da correção.",
                   "grupos": [
@@ -97,7 +98,8 @@
                       "nome": "Avisar",
                       "opcoes": ["Turma original", "Público externo"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 0, 1]
                 },
                 "solution": {
                   "mechanic": "aula_vs_computacao",
@@ -117,7 +119,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Uma barra parece o dobro",
+      "title": "Uma barra parece o triplo",
       "objective": "Reconstruir um gráfico e publicar uma correção rastreável para o público original.",
       "intent": "explanation",
       "blockKeys": ["video-1"],

@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Um dia de calor\n\nCriar, testar e entregar um painel interativo com regras, gráfico, créditos e limites do modelo.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a15-p01"
+      "plannedVideo": "Título: Uma bateria para a viagem\n\nCriar, testar e entregar um painel interativo com regras, gráfico, créditos e limites do modelo.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a15-p01"
     },
     {
       "key": "video-2",
@@ -26,21 +26,21 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Dia quente • A 18%, B 28%, C 31%. Tanque com 8 L. O limite é estrito. Preserve pelo menos 4 L.",
+              "rever": "Num projeto integrado, uma regra decide quem recebe, cada entrega desconta do saldo e a simulação mostra se a reserva fica de pé, como na bateria da viagem: só os celulares abaixo de 20% carregam, e sobram 5 mil, acima dos 2.500 guardados.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Regue só abaixo de 30%, com 2 L por canteiro e reserva de 4 L.",
+                "prompt": "Regue os canteiros secos com a mesma dose, de pelo menos 2 L cada, e termine o dia com 4 L ou mais.",
                 "hints": [
-                  "A e B precisam receber água.",
-                  "Divida o gasto permitido entre os dois canteiros."
+                  "Quais canteiros estão abaixo do limite da horta?",
+                  "Quanto você pode gastar sem baixar de 4 L? Quanto isso dá por canteiro seco?"
                 ],
                 "config": {
                   "mechanic": "aula_vs_computacao",
                   "cena": "balanco",
-                  "historia": "A turma reuniu três leituras abaixo e acima do limite. O programa deve entregar dois litros a cada canteiro abaixo de trinta por cento. Começamos com oito litros e precisamos terminar com quatro ou mais. Compare o resultado do dia com o gráfico das leituras.",
-                  "titulo": "Um dia de calor",
-                  "quadro": "Dia quente • A 18%, B 28%, C 31%. Tanque com 8 L. O limite é estrito. Preserve pelo menos 4 L.",
+                  "historia": "Na viagem de estudos do terceiro ano, a turma leva uma bateria portátil de 10 mil miliampères-hora. A regra combinada é esta: só carrega quem está abaixo de 20%, cada carga gasta 2.500, e 2.500 ficam guardados para uma emergência. Às três da tarde, os celulares estão com 15%, 18%, 25% e 40%. A Debinha juntou tudo numa simulação: a regra decide quem carrega, cada carga desconta da bateria, e um gráfico mostra o saldo. Quais celulares recebem carga? Aponte. Os de 15 e de 18%. A bateria fica com 5 mil, acima da reserva. Se um terceiro celular cair para 19%, a reserva de emergência continua de pé? Como você conferiria isso antes da viagem, e não no meio da estrada? Guarde essa ideia, porque daqui a pouco é você quem vai regar a horta num dia quente.",
+                  "titulo": "Uma bateria para a viagem",
+                  "quadro": "Dia quente • A 18%, B 28%, C 31%. Tanque com 8 L. Na horta, seco é abaixo de 30%; de 30% em diante, sem rega.",
                   "grupos": [
                     {
                       "nome": "Limite",
@@ -51,6 +51,7 @@
                       "opcoes": ["1 L", "2 L", "3 L"]
                     }
                   ],
+                  "exemplo": [2, 0],
                   "previsao": {
                     "nome": "Se B subisse a 30%, mantendo as regras da missão, quanto sobraria?",
                     "opcoes": ["4 L", "6 L", "8 L"]
@@ -61,27 +62,27 @@
                   "cena": "balanco",
                   "planos": [[1, 1]],
                   "ajuste": "Confirme quais leituras estão abaixo do limite combinado.",
-                  "tente": "O gasto planejado é quatro litros para dois canteiros.",
-                  "explanation": "A e B receberam dois litros cada. Quatro sobraram. Agora vamos testar outra condição."
+                  "tente": "Faça a conta: 8 L menos as doses dos canteiros secos. Sobram 4 L?",
+                  "explanation": "A e B receberam 2 L cada, e sobraram 4 L. C, com 31%, ficou sem rega. Agora o painel precisa funcionar também num dia úmido."
                 }
               }
             },
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Abaixo de 30% • quente 18, 28, 31 e úmido 26, 38, 52. Dose mínima de 2 L. Reserva final mínima de 2 L. Dados fictícios.",
+              "rever": "Um painel para outras pessoas decidirem mostra a regra, o teste em cada condição, o aviso de que os números vêm de uma simulação e o crédito do que foi reaproveitado, como o plano da bateria da dupla: o dia comum não garantia o dia de chuva.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Crie um painel viável para os dois dias, com fonte e ressalva.",
                 "hints": [
-                  "O dia quente exige duas doses. Some também os dois litros de reserva.",
-                  "Com seis litros, cada dose pode ter dois. Com oito, pode testar também três. Identifique a simulação."
+                  "Qual dos dois dias gasta mais água? Teste o seu plano primeiro nele.",
+                  "Quem abrir o painel vai saber que os números vêm de uma simulação, e o que ela não prevê?"
                 ],
                 "config": {
                   "mechanic": "aula_vs_computacao",
                   "cena": "painel",
-                  "historia": "Gere um painel que a dupla possa experimentar sem internet. Escolha uma reserva inicial e uma dose. O dia quente exige duas regas e o dia úmido exige uma. Garanta pelo menos dois litros por canteiro seco e deixe pelo menos dois no tanque. Inclua o contexto junto dos números.",
+                  "historia": "Antes da viagem, a dupla apresenta o plano da bateria à turma e à coordenação. O Dedé fez um painel bonito, com um número grande: a bateria dá conta. A Debinha propôs testar antes duas condições: um dia comum e um dia de chuva, em que todo mundo usa mais o celular. E o painel ganhou o que faltava: a regra explicada, o gráfico dos dois dias, o aviso de que os números vêm de uma simulação e o crédito da calculadora que eles reaproveitaram de outra turma. O plano passou no dia comum. Isso garante o dia de chuva? Polegar. Não garante. Cada condição precisa do próprio teste. Por que um painel feito para outras pessoas decidirem precisa dizer o que é simulação e o que foi reaproveitado? Agora é a sua vez: regue a horta no dia quente e, depois, crie o painel do Pulso Verde para o conselho.",
                   "titulo": "Sua entrega ao conselho",
                   "quadro": "Abaixo de 30% • quente 18, 28, 31 e úmido 26, 38, 52. Dose mínima de 2 L. Reserva final mínima de 2 L. Dados fictícios.",
                   "grupos": [
@@ -97,14 +98,15 @@
                       "nome": "Legenda",
                       "opcoes": ["Só o resultado", "Dados simulados e limite do modelo"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 0, 0]
                 },
                 "solution": {
                   "mechanic": "aula_vs_computacao",
                   "cena": "painel",
                   "planos": [[1, 1, 1], [2, 1, 1], [2, 2, 1]],
                   "ajuste": "Mesmo a dose mínima deixaria menos de dois litros no dia quente.",
-                  "tente": "Calcule início menos duas doses. Não omita a origem e o limite da estimativa.",
+                  "tente": "Faça a conta do dia quente com a sua dose e confira se a legenda diz de onde vêm os números.",
                   "explanation": "O painel passou nos dois cenários. Altere uma leitura, compare o resultado e compartilhe a versão com a dupla."
                 }
               }
@@ -117,7 +119,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Um dia de calor",
+      "title": "Uma bateria para a viagem",
       "objective": "Criar, testar e entregar um painel interativo com regras, gráfico, créditos e limites do modelo.",
       "intent": "explanation",
       "blockKeys": ["video-1"],

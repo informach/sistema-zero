@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Até encontrar o último\n\nComparar custo de busca e qualidade de uso sob condições equivalentes.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a02-p01"
+      "plannedVideo": "Título: Metade de cada vez\n\nComparar custo de busca e qualidade de uso sob condições equivalentes.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a02-p01"
     },
     {
       "key": "video-2",
@@ -26,21 +26,21 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Sensores 1 a 16 em ordem. Uma consulta custa uma unidade. Use o menor dos dois índices centrais.",
+              "rever": "Na busca binária, você consulta o meio do trecho que ainda pode ter a resposta e descarta a outra metade, como a Debinha na lista de aprovados: com mil nomes em ordem, dez consultas bastam. Ela só funciona com a lista em ordem.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Encontre o sensor 16 em até cinco consultas e indique o custo.",
+                "prompt": "Escolha a busca mais barata para achar o sensor 16 e diga quantas consultas ela faz.",
                 "hints": [
-                  "Após consultar 8, restrinja o intervalo a 9 até 16.",
-                  "Conte também a consulta em que encontra o sensor."
+                  "Na busca binária, depois de cada consulta, que trecho ainda pode ter o 16?",
+                  "Na sua contagem, a consulta que encontra o 16 entrou?"
                 ],
                 "config": {
                   "mechanic": "aula_vs_computacao",
                   "cena": "custos",
-                  "historia": "Imagine uma lista ordenada de sensores. A busca sequencial testa uma posição por vez. Outra estratégia testa o centro e elimina metade do trecho. Em trechos pares, use o centro da esquerda. Observe quantas consultas cada estratégia faz até achar o último sensor.",
-                  "titulo": "Até encontrar o último",
-                  "quadro": "Sensores 1 a 16 em ordem. Uma consulta custa uma unidade. Use o menor dos dois índices centrais.",
+                  "historia": "Saiu a lista de aprovados do vestibular, com mil nomes em ordem alfabética, e o Dedé procura o nome da prima, Yara. Ele foi descendo do primeiro nome, um por um. Isso é busca sequencial: no pior caso, mil consultas. A Debinha fez diferente. Abriu a lista no meio, viu um nome com M, e como Y vem depois, descartou a primeira metade de uma vez. Depois abriu o meio do que sobrou, e assim por diante. Isso é busca binária, e ela só funciona porque a lista está em ordem. Com mil nomes, quantas consultas, no máximo, até sobrar um só? Diga um número. Dez, porque mil, dividido por dois dez vezes, chega a um. Só que a lista precisou estar em ordem. Quando ordenar antes compensa, e quando não compensa? Guarde essa ideia, porque daqui a pouco é você quem vai procurar um sensor e contar o custo.",
+                  "titulo": "Metade de cada vez",
+                  "quadro": "Sensores 1 a 16 em ordem. Cada consulta custa uma unidade. Na busca binária, quando há dois centrais, use o menor.",
                   "grupos": [
                     {
                       "nome": "Busca",
@@ -51,8 +51,9 @@
                       "opcoes": ["4", "5", "16"]
                     }
                   ],
+                  "exemplo": [0, 0],
                   "previsao": {
-                    "nome": "Se dobrarmos a lista ordenada para 32, a busca binária pelo último faz quantas consultas?",
+                    "nome": "Se a lista ordenada dobrar para 32, a busca binária pelo último faz quantas consultas?",
                     "opcoes": ["6", "10", "32"]
                   }
                 },
@@ -69,16 +70,19 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "A abre em 1 s e exige mouse. B abre em 1,8 s e aceita teclado. Critério • salvar sem mouse em até 2 s de abertura.",
+              "rever": "Para avaliar software, você fixa os critérios antes, muda uma coisa só e mede a tarefa inteira, e não só a abertura, como no site do cursinho: a versão mais rápida travou a inscrição de quem precisou voltar o calendário mês a mês.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Escolha uma versão acessível em até 2 s e um teste justo.",
-                "hints": ["Separe tempo de abertura de conclusão da tarefa.", "Varie só a versão."],
+                "hints": [
+                  "Se A e B forem testadas em redes diferentes, a diferença de tempo vem da versão ou da rede?",
+                  "Abrir a tela prova que alguém consegue salvar sem mouse?"
+                ],
                 "config": {
                   "mechanic": "aula_vs_computacao",
                   "cena": "versao",
-                  "historia": "O painel antigo abria depressa, mas era impossível confirmar uma leitura sem mouse. Avalie duas versões no mesmo aparelho e na mesma conexão. Fixe os critérios antes de decidir. O tempo de abertura sozinho pode esconder uma tarefa impossível de concluir.",
+                  "historia": "O cursinho popular em que a Debinha é voluntária tem duas versões do site de inscrição. A primeira abre em 2 segundos; a segunda, em 3. A Debinha testou a primeira no notebook, no wi-fi da escola, e a segunda num celular antigo, no 4G do ponto de ônibus. Esse teste compara só as versões? Polegar. Não: mudaram também o aparelho e a rede. Para avaliar software, você fixa os critérios antes e muda uma coisa só. E o critério não é só abrir. Na versão rápida, a data de nascimento se escolhe voltando o calendário mês a mês. O Dedé chegou a 2009 depois de duzentos toques e desistiu. Por que o tempo de abertura não basta para dizer qual versão serve melhor a quem se inscreve? Agora é a sua vez: ache o sensor com a busca mais barata e, depois, escolha a versão do painel com um teste justo.",
                   "titulo": "Rápido para quem?",
                   "quadro": "A abre em 1 s e exige mouse. B abre em 1,8 s e aceita teclado. Critério • salvar sem mouse em até 2 s de abertura.",
                   "grupos": [
@@ -94,14 +98,15 @@
                       "nome": "Tarefa",
                       "opcoes": ["Apenas abrir", "Salvar com teclado"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 1, 0]
                 },
                 "solution": {
                   "mechanic": "aula_vs_computacao",
                   "cena": "versao",
                   "planos": [[1, 0, 1]],
-                  "ajuste": "A mais rápida impede uma parte do público de salvar.",
-                  "tente": "Mantenha o ambiente igual e tente concluir a ação.",
+                  "ajuste": "Quem não usa mouse consegue salvar na versão escolhida?",
+                  "tente": "Releia o teste: o que muda entre A e B além da versão? E a tarefa testada é a do critério?",
                   "explanation": "B atende aos dois requisitos. O mesmo ambiente reduz a interferência da rede."
                 }
               }
@@ -114,7 +119,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Até encontrar o último",
+      "title": "Metade de cada vez",
       "objective": "Comparar custo de busca e qualidade de uso sob condições equivalentes.",
       "intent": "explanation",
       "blockKeys": ["video-1"],

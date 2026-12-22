@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: O que podemos remixar?\n\nEscolher material autorizado e compor uma publicação acessível em ambiente restrito.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a13-p01"
+      "plannedVideo": "Título: O que dá para remixar?\n\nEscolher material autorizado e compor uma publicação acessível em ambiente restrito.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a13-p01"
     },
     {
       "key": "video-2",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Original do grupo ou faixa Chuva de Lia sob CC BY 4.0. O remix deve citar a obra, a fonte, a licença e a edição. A terceira faixa não informa direitos.",
+              "rever": "Estar disponível não quer dizer estar autorizado: o que vale é a licença, como nas três faixas do Dedé. Crédito não substitui permissão, e uma licença que permite adaptar pede o crédito completo da obra e o aviso de que ela foi alterada.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -38,8 +38,8 @@
                 "config": {
                   "mechanic": "aula_vs_computacao",
                   "cena": "licenca",
-                  "historia": "O grupo quer uma trilha para o boletim audiovisual. Há uma gravação própria sem vozes identificáveis, uma faixa de Lia que permite adaptação com crédito e um áudio sem licença informada. A ficha deve indicar a escolha real e registrar a adaptação.",
-                  "titulo": "O que podemos remixar?",
+                  "historia": "O Dedé edita um vídeo para o canal e quer uma trilha. Achou três: uma música famosa, com todos os direitos reservados; uma faixa de uma artista independente, numa licença Creative Commons que permite adaptar com crédito; e um áudio num site qualquer, sem licença informada. O Zappy dá de ombros. “Achei na internet, então é de todo mundo, certo?” Não é. Estar disponível não quer dizer estar autorizado. Dar o crédito autoriza usar a música com todos os direitos reservados? Polegar. Não autoriza. Crédito não substitui permissão. E o áudio sem licença fica de fora enquanto ninguém confirmar a licença. Se o Dedé cortar a faixa Creative Commons, o que a ficha de créditos diz além do nome da artista? Guarde essa ideia, porque daqui a pouco é você quem vai escolher a trilha do boletim da horta.",
+                  "titulo": "O que dá para remixar?",
                   "quadro": "Original do grupo ou faixa Chuva de Lia sob CC BY 4.0. O remix deve citar a obra, a fonte, a licença e a edição. A terceira faixa não informa direitos.",
                   "grupos": [
                     {
@@ -54,7 +54,8 @@
                         "Omitir crédito"
                       ]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 2]
                 },
                 "solution": {
                   "mechanic": "aula_vs_computacao",
@@ -69,19 +70,19 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "A turma precisa saber que a rega caiu de 9 para 6 L. A divulgação foi autorizada só na sala virtual.",
+              "rever": "Uma publicação acessível leva legenda e transcrição para quem não ouve e uma descrição com os dados para quem não vê, como no vídeo da campanha da Debinha: gráfico colorido não diz nada, e a imagem dos voluntários só vai aonde eles autorizaram.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Publique no mural simulado com alternativas ao som e à imagem.",
                 "hints": [
-                  "Imagine o som desligado.",
-                  "A descrição deve permitir recuperar o dado. Respeite o público combinado."
+                  "Imagine o boletim com o som desligado.",
+                  "Quem não vê o gráfico consegue saber quanto a rega caiu só pela descrição? E para quem a turma autorizou a divulgação?"
                 ],
                 "config": {
                   "mechanic": "aula_vs_computacao",
                   "cena": "midia",
-                  "historia": "O boletim inclui narração e um gráfico de consumo. Para funcionar sem som, precisa de transcrição. Para quem não vê a imagem, a descrição deve trazer números e tendência. O grupo recebeu permissão para compartilhar apenas com a turma.",
+                  "historia": "A Debinha fez um vídeo da campanha da geladeira solidária para a plataforma da escola. Tem narração e um gráfico colorido: a arrecadação subiu de 600 para 1.020 quilos. Uma colega assiste no ônibus, sem fone. Outro usa leitor de tela, que lê em voz alta o texto da página, mas não enxerga o gráfico. Sem som e sem legenda, quem assiste fica sabendo do número? Polegar. Não. Por isso o vídeo leva legenda, e a narração, uma transcrição. E a imagem leva uma descrição em texto. Só que escrever gráfico colorido não diz nada a quem não vê. Que descrição deixa quem não vê o gráfico saber o mesmo que quem vê? E se os voluntários só autorizaram a imagem para a escola, onde o vídeo pode ir? Agora é a sua vez: escolha a trilha do boletim e, depois, publique o boletim com alternativas ao som e à imagem.",
                   "titulo": "Uma publicação acessível",
                   "quadro": "A turma precisa saber que a rega caiu de 9 para 6 L. A divulgação foi autorizada só na sala virtual.",
                   "grupos": [
@@ -97,14 +98,15 @@
                       "nome": "Público",
                       "opcoes": ["Turma", "Aberto"]
                     }
-                  ]
+                  ],
+                  "exemplo": [1, 0, 1]
                 },
                 "solution": {
                   "mechanic": "aula_vs_computacao",
                   "cena": "midia",
                   "planos": [[0, 1, 0]],
                   "ajuste": "Sem texto, a narração pode desaparecer para parte da turma.",
-                  "tente": "A cor não informa a variação. A autorização é restrita à sala.",
+                  "tente": "Leia a descrição sem olhar o gráfico e confira o público autorizado.",
                   "explanation": "O mural entrega a mesma informação por caminhos diferentes e mantém o acesso combinado."
                 }
               }
@@ -117,7 +119,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "O que podemos remixar?",
+      "title": "O que dá para remixar?",
       "objective": "Escolher material autorizado e compor uma publicação acessível em ambiente restrito.",
       "intent": "explanation",
       "blockKeys": ["video-1"],

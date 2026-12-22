@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Três dias de reserva\n\nConstruir um modelo de saldo e reconhecer limites de uma simulação e de uma decisão automática.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a04-p01"
+      "plannedVideo": "Título: Quanto dura a reserva?\n\nConstruir um modelo de saldo e reconhecer limites de uma simulação e de uma decisão automática.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a04-p01"
     },
     {
       "key": "video-2",
@@ -26,20 +26,20 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Começo • 12 L. Reposição diária de até 1 L. Sem chuva e sem perdas adicionais.",
+              "rever": "Um modelo repete uma regra sobre hipóteses e mostra o que pode acontecer, como a planilha da geladeira solidária: entram 15, saem 20, e o saldo cai 5 por dia. A previsão vale enquanto as hipóteses valem.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Garanta 3 L por dia e reserve ao menos 6 L no fim do terceiro dia.",
+                "prompt": "Monte o modelo do tanque: 3 L de rega por dia, durante três dias, e pelo menos 6 L no fim.",
                 "hints": [
-                  "Calcule a diferença entre entrada e saída por dia.",
-                  "Preservar a reserva com rega insuficiente não atende ao pedido."
+                  "Quanto o tanque ganha ou perde por dia com a sua escolha?",
+                  "Depois do teste, leia o saldo de cada dia. As plantas receberam o combinado e o fim ficou em 6 L ou mais?"
                 ],
                 "config": {
                   "mechanic": "aula_vs_computacao",
                   "cena": "tanque",
-                  "historia": "Um reservatório começa com doze litros. Em cada dia do modelo, primeiro entra a reposição, depois sai a água da rega. O plano deve entregar três litros por dia durante três dias e preservar pelo menos seis no fim. Um modelo representa essas hipóteses.",
-                  "titulo": "Três dias de reserva",
+                  "historia": "A Debinha é voluntária numa geladeira solidária do bairro. Na segunda, ela começa com 40 marmitas. A cada dia, primeiro chegam 15 doações, depois saem 20 marmitas. A coordenação quer saber se a reserva aguenta até sexta sem ficar abaixo de 10. Para responder sem esperar a semana passar, a Debinha montou um modelo: uma planilha que repete a mesma regra, dia após dia, e mostra o saldo num gráfico. Simular é isso, usar um modelo para prever o que pode acontecer. No fim do segundo dia, quantas marmitas sobram? Diga em voz alta. 30: cada dia perde 5, então 35 e depois 30. O modelo diz que a sexta termina acima de 10. Isso é uma promessa? Que hipótese do modelo, se mudar, tira a realidade da previsão? Guarde essa ideia, porque daqui a pouco é você quem vai montar o modelo do tanque da horta.",
+                  "titulo": "Quanto dura a reserva?",
                   "quadro": "Começo • 12 L. Reposição diária de até 1 L. Sem chuva e sem perdas adicionais.",
                   "grupos": [
                     {
@@ -51,6 +51,7 @@
                       "opcoes": ["2 L", "3 L", "4 L"]
                     }
                   ],
+                  "exemplo": [0, 2],
                   "previsao": {
                     "nome": "Se apenas a segunda reposição faltar, qual será o saldo final?",
                     "opcoes": ["5 L", "6 L", "7 L"]
@@ -69,19 +70,19 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "O teste para após 3 passos. O contador precisa de 4. Considere também programas arbitrários e qualquer entrada.",
+              "rever": "Um teste com limite de tempo pode acabar antes do programa: tempo esgotado não prova repetição infinita, como no programa da Debinha, que precisava de 7 segundos num corretor de 5. E nenhum algoritmo decide, para todo programa e toda entrada, se ele vai parar.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Classifique a interrupção e o alcance de um verificador de parada.",
                 "hints": [
                   "Um passo a mais mudaria este teste?",
-                  "Uma rotina específica pode ser analisada mesmo sem uma solução universal."
+                  "Analisar este contador é o mesmo que decidir, para qualquer programa e qualquer entrada, se ele para?"
                 ],
                 "config": {
                   "mechanic": "aula_vs_computacao",
                   "cena": "limite",
-                  "historia": "Uma rotina pode demorar para terminar. Definir um limite de passos evita travar o painel, mas ultrapassar o limite não prova um ciclo infinito. Existe também um limite teórico. Nenhum algoritmo decide corretamente, para todos os programas e entradas, se eles vão parar.",
+                  "historia": "Na aula de programação do Dedé, um corretor automático roda cada programa por até 5 segundos. Se o programa não termina, o corretor marca loop infinito. O programa da Debinha precisava de 7 segundos e foi marcado assim. O programa dela ficava repetindo para sempre? Responda com o polegar. Não. Só precisava de mais tempo. O Zappy entra na conversa. “E se eu esperar para sempre? Uma hora eu descubro, não?” Esperar só responde quando o programa termina. E existe um limite mais fundo: está provado que nenhum algoritmo decide, para todo programa e toda entrada, se ele vai parar. É o problema da parada. Por que aumentar o limite do corretor para 10 segundos não resolve o problema de vez? Agora é a sua vez: modele o tanque da horta e, depois, classifique o que um teste interrompido prova.",
                   "titulo": "O que o teste prova",
                   "quadro": "O teste para após 3 passos. O contador precisa de 4. Considere também programas arbitrários e qualquer entrada.",
                   "grupos": [
@@ -93,14 +94,15 @@
                       "nome": "Verificador universal",
                       "opcoes": ["Sempre possível", "Impossível em geral"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 0]
                 },
                 "solution": {
                   "mechanic": "aula_vs_computacao",
                   "cena": "limite",
                   "planos": [[1, 1]],
                   "ajuste": "O limite do teste chegou antes do quarto passo.",
-                  "tente": "Distingua a análise deste contador de uma decisão para qualquer programa.",
+                  "tente": "Distinga a análise deste contador de uma decisão para qualquer programa.",
                   "explanation": "Faltou tempo neste teste. A impossibilidade de um verificador universal é outra questão."
                 }
               }
@@ -113,7 +115,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Três dias de reserva",
+      "title": "Quanto dura a reserva?",
       "objective": "Construir um modelo de saldo e reconhecer limites de uma simulação e de uma decisão automática.",
       "intent": "explanation",
       "blockKeys": ["video-1"],

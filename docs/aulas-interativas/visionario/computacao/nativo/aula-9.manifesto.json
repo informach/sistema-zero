@@ -10,7 +10,7 @@
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: O placar por ambiente\n\nComparar uma regra explícita com um modelo treinado e avaliar erros por condição de luz.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a09-p02"
+      "plannedVideo": "Título: O placar por grupo\n\nComparar uma regra explícita com um modelo treinado e avaliar erros por condição de luz.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a09-p02"
     },
     {
       "key": "faca-voce",
@@ -26,19 +26,19 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Sensor • 40%. Regra alerta abaixo de 30%. O modelo vota pela maioria na sombra • 3 secas e 1 úmida.",
+              "rever": "Uma regra explícita faz o que alguém escreveu; um modelo de inteligência artificial aprende padrões com exemplos e erra quando os exemplos enganam, como o filtro do Dedé, que bloqueou o elogio ficou monstro. Quando os dois discordam, procure outra evidência antes de decidir.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Reconstrua as duas saídas e decida como verificar o conflito.",
                 "hints": [
-                  "Use a medida para a regra e a maioria para o modelo.",
-                  "A divergência pede outra evidência."
+                  "A regra olha a medida. O modelo olha a maioria dos exemplos da sombra. O que cada um responde?",
+                  "Se as duas saídas discordam, regar na hora tira a dúvida ou só escolhe uma delas?"
                 ],
                 "config": {
                   "mechanic": "aula_vs_computacao",
                   "cena": "modelo",
-                  "historia": "Uma regra escrita por alguém dispara um alerta abaixo de trinta por cento. Outro sistema aprende o padrão mais frequente em exemplos de folhas. Na sombra, três fotos foram marcadas como secas e uma como úmida. Vamos comparar as respostas diante de uma planta à sombra com umidade de quarenta por cento.",
+                  "historia": "O canal de vídeos do Dedé tem dois filtros de comentários. O primeiro é uma regra escrita por ele: comentário com link vai para revisão. O segundo é um modelo de inteligência artificial, treinado com milhares de comentários marcados como ofensivos ou não. Ele não segue regra: aprendeu padrões com os exemplos. Aí alguém comentou: esse vídeo ficou monstro. A regra deixou passar. O modelo bloqueou. A regra do link pega esse comentário? Polegar. Não pega: não tem link. O Zappy cruza os braços. “Esse modelo é inteligente ou só viu muito comentário?” Nos exemplos, monstro quase sempre vinha num xingamento. Uma pessoa entende a gíria pelo contexto. Quando os dois discordam, o que fazer antes de decidir? Guarde essa ideia, porque daqui a pouco é você quem vai comparar a regra e o modelo da horta.",
                   "titulo": "Dois modos de decidir",
                   "quadro": "Sensor • 40%. Regra alerta abaixo de 30%. O modelo vota pela maioria na sombra • 3 secas e 1 úmida.",
                   "grupos": [
@@ -54,13 +54,14 @@
                       "nome": "Revisão",
                       "opcoes": ["Regar sem verificar", "Conferir solo e sensor"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 1, 0]
                 },
                 "solution": {
                   "mechanic": "aula_vs_computacao",
                   "cena": "modelo",
                   "planos": [[1, 0, 1]],
-                  "ajuste": "Quarenta não está abaixo de trinta.",
+                  "ajuste": "Compare 40% com o limite da regra. Ele está abaixo?",
                   "tente": "Conte os exemplos da sombra e verifique o caso real antes de agir.",
                   "explanation": "A regra não alertou e o modelo indicou seca. A equipe precisa investigar as duas fontes."
                 }
@@ -69,20 +70,20 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Sol • 9 acertos em 10. Sombra • 3 acertos em 6. As imagens são simuladas e não identificam pessoas.",
+              "rever": "O desempenho de um classificador se olha grupo por grupo, porque a média geral pode esconder um grupo em que ele erra muito, como o filtro do Dedé: 95% sem gíria e 75% com gíria. E o teste usa exemplos que o modelo nunca viu no treino.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Encontre o grupo com menor acerto e proponha um novo teste.",
                 "hints": [
-                  "Calcule a proporção em cada grupo.",
-                  "Reserve imagens que o modelo nunca viu."
+                  "Calcule a proporção de acertos em cada grupo.",
+                  "Uma prova com as mesmas questões que você já estudou mede o quanto você aprendeu?"
                 ],
                 "config": {
                   "mechanic": "aula_vs_computacao",
                   "cena": "vies",
-                  "historia": "No teste do classificador, nove em dez imagens ao sol foram identificadas corretamente. Na sombra, foram três em seis. A média geral esconde uma diferença de desempenho. Compare as taxas por ambiente e planeje uma nova avaliação com imagens separadas do treino.",
-                  "titulo": "O placar por ambiente",
+                  "historia": "O filtro de comentários do Dedé é um classificador: separa ofensivo de não ofensivo. Ele testou em 32 comentários: 20 sem gíria e 12 cheios de gíria. Sem gíria, acertou 19; com gíria, 9. No total, 28 de 32, quase 90%. Parece ótimo. Só que essa média junta dois grupos bem diferentes. Com gíria, qual foi a taxa de acerto? Diga em voz alta. 75%: 9 de 12. Sem gíria, 95%. A média geral escondia uma diferença de vinte pontos. Por isso, o desempenho de um modelo se olha grupo por grupo, e o erro cai mais sobre quem escreve do jeito que o treino viu menos. O Dedé quer testar de novo. Por que usar comentários que o modelo já viu no treino daria uma nota boa demais? Agora é a sua vez: compare a regra e o modelo da horta e, depois, ache o grupo em que o classificador mais erra.",
+                  "titulo": "O placar por grupo",
                   "quadro": "Sol • 9 acertos em 10. Sombra • 3 acertos em 6. As imagens são simuladas e não identificam pessoas.",
                   "grupos": [
                     {
@@ -97,14 +98,15 @@
                       "nome": "Nova avaliação",
                       "opcoes": ["Mesmas fotos do treino", "Fotos inéditas nas duas condições"]
                     }
-                  ]
+                  ],
+                  "exemplo": [1, 0, 0]
                 },
                 "solution": {
                   "mechanic": "aula_vs_computacao",
                   "cena": "vies",
                   "planos": [[0, 1, 1]],
                   "ajuste": "Compare 9 em 10 com 3 em 6.",
-                  "tente": "Metade das seis fotos foi identificada. Evite avaliar com as imagens do treino.",
+                  "tente": "Divida os acertos pelo total na sombra. E as fotos do novo teste, o modelo já viu?",
                   "explanation": "O acerto caiu de 90% no sol para 50% na sombra. Testar fotos novas mede melhor a generalização."
                 }
               }
@@ -131,7 +133,7 @@
     },
     {
       "key": "parte-2",
-      "title": "O placar por ambiente",
+      "title": "O placar por grupo",
       "objective": "Comparar uma regra explícita com um modelo treinado e avaliar erros por condição de luz.",
       "intent": "explanation",
       "blockKeys": ["video-2"],

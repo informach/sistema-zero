@@ -10,7 +10,7 @@
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Onde ficou a terceira leitura?\n\nGerar instruções executáveis, distinguir dados de programa e testar uma alteração.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a03-p02"
+      "plannedVideo": "Título: Tamanho certo, treino errado\n\nGerar instruções executáveis, distinguir dados de programa e testar uma alteração.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a03-p02"
     },
     {
       "key": "faca-voce",
@@ -26,21 +26,21 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "O robô sai da base. Cada par AVANÇAR e LER visita um canteiro. Uma etiqueta apenas armazena um valor.",
+              "rever": "Um gerador escreve instruções que outro programa executa, e isso é metaprogramação, como o gerador de treino da Debinha, que escreve os comandos do cronômetro. Uma etiqueta com um número é um dado: ela não executa nada.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Gere um programa que avance e leia dois canteiros.",
                 "hints": [
-                  "O cartão sozinho não movimenta o robô.",
-                  "Cada visita exige dois comandos."
+                  "Depois do teste, o robô saiu da base? Se não saiu, o que a sua saída produziu?",
+                  "Conte as leituras registradas. Elas batem com os canteiros pedidos?"
                 ],
                 "config": {
                   "mechanic": "aula_vs_computacao",
                   "cena": "gerador",
-                  "historia": "Podemos escrever uma etiqueta com um número ou produzir um programa que move o robô. Um gerador recebe o número de canteiros e cria comandos de avanço e leitura. Isso é metaprogramação. Acompanhe o que foi produzido e depois o que o robô executa.",
+                  "historia": "A Debinha joga no time de vôlei da escola e montou um gerador de treino para o cronômetro do celular. Você diz quantas séries quer, e ele escreve os comandos: CORRER 30 segundos, DESCANSAR 15, e de novo, uma vez por série. O cronômetro executa esses comandos sozinho. Já a primeira versão do Dedé só escrevia na tela: 3 séries. A informação estava certa, mas o cronômetro não tinha o que executar. Era uma etiqueta, um dado, e não um programa. Qual das duas saídas o cronômetro consegue executar? Aponte. A da Debinha, com os comandos. Quando um programa escreve outro programa, isso se chama metaprogramação. O gerador escreveu os comandos. Por que isso ainda não garante um treino certo? Guarde essa ideia, porque daqui a pouco é você quem vai gerar um programa para o robô da horta.",
                   "titulo": "Código ou etiqueta?",
-                  "quadro": "O robô sai da base. Cada par AVANÇAR e LER visita um canteiro. Uma etiqueta apenas armazena um valor.",
+                  "quadro": "O gerador recebe o número de canteiros. A saída pode ser uma etiqueta com esse número ou um programa com comandos AVANÇAR e LER.",
                   "grupos": [
                     {
                       "nome": "Saída",
@@ -51,6 +51,7 @@
                       "opcoes": ["1", "2", "3"]
                     }
                   ],
+                  "exemplo": [0, 2],
                   "previsao": {
                     "nome": "Ao pedir três visitas, quantos comandos saem do gerador?",
                     "opcoes": ["3", "4", "6"]
@@ -69,20 +70,20 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Base na posição 0. A cada ciclo, um avanço soma 1 à posição e uma leitura registra a posição atual.",
+              "rever": "Para testar um gerador, rode o programa que ele escreveu e confira o registro da execução, o que aconteceu e em que ordem, como no treino do Dedé: seis comandos, o número certo, e a ordem trocada dentro de cada série.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Registre 1, 2 e 3 uma vez cada, sem ler na base.",
                 "hints": [
-                  "Três canteiros exigem três avanços.",
-                  "Na primeira leitura, a posição deve ser 1."
+                  "Execute e leia a lista de leituras. Falta algum canteiro?",
+                  "Onde o robô está quando faz a primeira leitura?"
                 ],
                 "config": {
                   "mechanic": "aula_vs_computacao",
                   "cena": "depurar",
-                  "historia": "Uma versão do gerador esqueceu a leitura no último canteiro. Outro ajuste possível troca a ordem dos comandos, mas aí a primeira leitura ocorre na base. Teste a lista de posições registradas, não apenas o tamanho do programa.",
-                  "titulo": "Onde ficou a terceira leitura?",
+                  "historia": "O gerador da Debinha ganhou uma versão nova, e o Dedé testou com 3 séries. Saíram seis comandos, o número certo. Só que o treino começou com 15 segundos parada e terminou num tiro de corrida, sem o descanso final: dentro de cada série, a ordem estava trocada. Contar os comandos não pega esse erro. Para testar um gerador, você roda o programa que ele escreveu e confere o registro da execução: o que aconteceu, em que ordem e o que ficou faltando. O programa do Dedé tinha o tamanho certo. Ele estava certo? Responda com o polegar. Não. Tamanho certo com ordem errada é outro treino. Depois de corrigir a ordem, que casos de teste você rodaria, e por que testar também com uma série só? Agora é a sua vez: gere o programa que visita dois canteiros e, depois, corrija o gerador que erra uma leitura.",
+                  "titulo": "Tamanho certo, treino errado",
                   "quadro": "Base na posição 0. A cada ciclo, um avanço soma 1 à posição e uma leitura registra a posição atual.",
                   "grupos": [
                     {
@@ -97,13 +98,14 @@
                       "nome": "Última leitura",
                       "opcoes": ["Manter", "Omitir"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 0, 1]
                 },
                 "solution": {
                   "mechanic": "aula_vs_computacao",
                   "cena": "depurar",
                   "planos": [[1, 1, 0]],
-                  "ajuste": "Falta uma visita.",
+                  "ajuste": "Conte as leituras: todos os canteiros foram visitados?",
                   "tente": "Confira onde ocorre a primeira leitura e se a última foi mantida.",
                   "explanation": "A sequência 1, 2, 3 confirma a correção nos três canteiros."
                 }
@@ -131,7 +133,7 @@
     },
     {
       "key": "parte-2",
-      "title": "Onde ficou a terceira leitura?",
+      "title": "Tamanho certo, treino errado",
       "objective": "Gerar instruções executáveis, distinguir dados de programa e testar uma alteração.",
       "intent": "explanation",
       "blockKeys": ["video-2"],

@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Um plano que cabe no turno\n\nDelimitar uma entrega, compor uma proposta com evidências e negociar compromissos.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a14-p01"
+      "plannedVideo": "Título: Um plano que cabe no prazo\n\nDelimitar uma entrega, compor uma proposta com evidências e negociar compromissos.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a14-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Dois públicos, um dado\n\nDelimitar uma entrega, compor uma proposta com evidências e negociar compromissos.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a14-p02"
+      "plannedVideo": "Título: Dois lados, um dado\n\nDelimitar uma entrega, compor uma proposta com evidências e negociar compromissos.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a14-p02"
     },
     {
       "key": "faca-voce",
@@ -26,20 +26,20 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Prazo • 6 h. Painel simples 3 h ou animado 5 h. Teste e revisão levam 2 h.",
+              "rever": "Planejar um projeto é recortar a ideia numa entrega que cabe no tempo, com o teste dentro do plano, uma margem e alguém de fora para conferir, como no site do cursinho: a capa animada não cabia nas 8 horas sem tirar o teste.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Entregue o painel testado, com 1 h de reserva e revisão em dupla.",
                 "hints": [
-                  "Reserve o tempo da avaliação antes do acabamento.",
-                  "Some painel e teste e deixe uma hora livre."
+                  "Quanto tempo sobra para o teste em cada versão do painel?",
+                  "Depois do teste, leia a margem. Sobrou a hora para imprevistos?"
                 ],
                 "config": {
                   "mechanic": "aula_vs_computacao",
                   "cena": "escopo",
-                  "historia": "Restam seis horas de trabalho para a equipe. Um painel simples custa três horas. O teste com usuário e a revisão do texto juntos exigem mais duas. Compare as propostas e deixe uma hora para imprevistos. O projeto precisa ter uma pessoa responsável por validar a entrega.",
-                  "titulo": "Um plano que cabe no turno",
+                  "historia": "As inscrições do cursinho popular abrem na segunda, e a dupla tem 8 horas no fim de semana para pôr o site no ar. O Dedé quer uma capa animada, de 5 horas; uma capa simples leva 1. Os textos e o formulário levam 3 horas, e testar com duas pessoas de fora leva 2. Com a capa animada, a conta fecha em 8 horas? Polegar. Não fecha: dá 10, e o que costuma ser cortado é o teste. Planejar um projeto é recortar a ideia numa entrega que cabe no tempo, com o teste dentro do plano e uma margem para o que der errado. Cada parte tem uma pessoa responsável, e quem confere a entrega é alguém que não a fez. Por que cortar o teste para caber a animação é a pior troca? E o que fazer com a capa animada? Guarde essa ideia, porque daqui a pouco é você quem vai planejar a entrega do painel da horta.",
+                  "titulo": "Um plano que cabe no prazo",
                   "quadro": "Prazo • 6 h. Painel simples 3 h ou animado 5 h. Teste e revisão levam 2 h.",
                   "grupos": [
                     {
@@ -54,7 +54,8 @@
                       "nome": "Validação",
                       "opcoes": ["Só autor", "Colega da dupla"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 1, 0]
                 },
                 "solution": {
                   "mechanic": "aula_vs_computacao",
@@ -69,20 +70,20 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Dois dias comparáveis • 9 L e 6 L. Conselho prioriza consumo. Cultivo prioriza umidade. A amostra é curta.",
+              "rever": "Uma proposta convence quem tem outra prioridade quando dá para verificar: um piloto que pode ser desfeito, com o que cada lado valoriza medido e data para rever, como no intervalo escalonado do grêmio, que só tinha dois dias de medição.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Defenda um piloto verificável sem prometer resultado permanente.",
                 "hints": [
-                  "Limite a conclusão ao período observado.",
-                  "Cada parte precisa de um indicador e de uma data de revisão."
+                  "Dois dias de medição permitem prometer o quê?",
+                  "O que a equipe de cultivo precisa ver medido para aceitar o piloto? E quando o acordo volta a ser discutido?"
                 ],
                 "config": {
                   "mechanic": "aula_vs_computacao",
                   "cena": "defesa",
-                  "historia": "O conselho quer economizar água. A equipe de cultivo quer manter as plantas saudáveis. Uma comparação de dois dias sugere economia, mas não mostra o efeito de longo prazo. O grupo decide propor um piloto reversível e acompanhar também a umidade.",
-                  "titulo": "Dois públicos, um dado",
+                  "historia": "O grêmio quer intervalos escalonados: metade da escola sai às 10, a outra às 10 e 15. A direção se preocupa com aula atrasada; os estudantes, com a fila. Num teste de dois dias, a fila caiu de 15 para 8 minutos. Dois dias de medição provam que a fila vai cair o ano todo? Polegar. Não provam: mostram só dois dias. O Zappy sugere um atalho. “E se o grêmio prometer que vai dar certo?” Promessa não convence quem tem outra prioridade. O que convence é uma proposta que dá para verificar: um piloto de um mês, que pode ser desfeito, medindo o que cada lado valoriza, com data marcada para rever o acordo. O que a direção precisa ver medido para aceitar, e o que o grêmio precisa ver? Agora é a sua vez: planeje a entrega do painel e, depois, defenda um piloto para o conselho sem prometer demais.",
+                  "titulo": "Dois lados, um dado",
                   "quadro": "Dois dias comparáveis • 9 L e 6 L. Conselho prioriza consumo. Cultivo prioriza umidade. A amostra é curta.",
                   "grupos": [
                     {
@@ -97,14 +98,15 @@
                       "nome": "Prazo",
                       "opcoes": ["Piloto com revisão", "Mudança definitiva"]
                     }
-                  ]
+                  ],
+                  "exemplo": [1, 0, 1]
                 },
                 "solution": {
                   "mechanic": "aula_vs_computacao",
                   "cena": "defesa",
                   "planos": [[0, 1, 0]],
                   "ajuste": "Os números descrevem dois dias, não o futuro inteiro.",
-                  "tente": "Inclua a umidade e uma oportunidade de rever o acordo.",
+                  "tente": "Releia o acordo do ponto de vista do conselho e do cultivo. Os dois sabem o que vai ser medido e quando rever?",
                   "explanation": "O acordo considera os dois interesses. A equipe pode reavaliar a proposta com novas medições."
                 }
               }
@@ -117,7 +119,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Um plano que cabe no turno",
+      "title": "Um plano que cabe no prazo",
       "objective": "Delimitar uma entrega, compor uma proposta com evidências e negociar compromissos.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
@@ -131,7 +133,7 @@
     },
     {
       "key": "parte-2",
-      "title": "Dois públicos, um dado",
+      "title": "Dois lados, um dado",
       "objective": "Delimitar uma entrega, compor uma proposta com evidências e negociar compromissos.",
       "intent": "explanation",
       "blockKeys": ["video-2"],

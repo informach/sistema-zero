@@ -26,21 +26,21 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Manhã • 20%, sem leitura, 40%. Tarde • 50%, 70%. Um campo vazio não é zero.",
+              "rever": "Antes de resumir, filtre as linhas que respondem à pergunta e conte só as medidas que existem: no segundo A da Debinha, o Dedé faltou, e a média é 240 dividido por 3, e não por 4. Ausência não é zero.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Calcule a média da manhã a partir das medições válidas.",
                 "hints": [
-                  "Selecione as linhas da manhã.",
-                  "Divida a soma pela quantidade de medições que realmente ocorreram."
+                  "Confira o turno de cada linha antes de somar.",
+                  "Depois do teste, veja o denominador. Quantas medições aconteceram de verdade de manhã?"
                 ],
                 "config": {
                   "mechanic": "aula_vs_computacao",
                   "cena": "consulta",
-                  "historia": "Há medições de manhã e à tarde. Um campo vazio indica que o sensor não respondeu. Escolha o turno e filtre as leituras válidas antes de resumir. Tratar ausência como zero criaria uma seca que ninguém observou.",
+                  "historia": "O professor pôs numa planilha as notas do simulado de três turmas, e a Debinha quer a média da dela, o segundo A. O primeiro passo é uma consulta: filtrar só as linhas do segundo A. Lá estão 70, 80, uma célula vazia e 90. A célula vazia é do Dedé, que faltou. A planilha dela tratou o vazio como zero, e a média despencou. Contando o zero, quanto dá a média? Diga em voz alta. 60: a soma é 240, dividida por 4. Só que o Dedé não tirou zero. Ele não fez a prova. Sem a falta, são três notas, e 240 dividido por 3 dá 80. O número que divide, o denominador, é quantas medidas existem de verdade. Por que a média sem a falta também precisa dizer que só três pessoas fizeram a prova? Guarde essa ideia, porque daqui a pouco é você quem vai consultar as leituras da horta.",
                   "titulo": "Uma pergunta aos dados",
-                  "quadro": "Manhã • 20%, sem leitura, 40%. Tarde • 50%, 70%. Um campo vazio não é zero.",
+                  "quadro": "Manhã • 20%, vazio, 40%. Tarde • 50%, 70%. O vazio é a hora em que o sensor não respondeu.",
                   "grupos": [
                     {
                       "nome": "Turno",
@@ -55,6 +55,7 @@
                       "opcoes": ["20%", "30%", "60%"]
                     }
                   ],
+                  "exemplo": [0, 1, 2],
                   "previsao": {
                     "nome": "Quanto daria a média da manhã se o vazio virasse zero?",
                     "opcoes": ["20%", "30%", "40%"]
@@ -65,7 +66,7 @@
                   "cena": "consulta",
                   "planos": [[1, 0, 1]],
                   "ajuste": "O pedido é sobre o turno da manhã.",
-                  "tente": "Sem leitura, a célula não entra na soma nem na contagem.",
+                  "tente": "O sensor mediu alguma coisa na hora vazia? Então ela entra na conta?",
                   "explanation": "A soma é 60 e há duas leituras. A média é 30%."
                 }
               }
@@ -73,19 +74,19 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Dados da tarde em ordem de chegada • quarta 45%, segunda 20%, terça 50%. Use pontos percentuais.",
+              "rever": "Para ver uma trajetória, ponha os dados na ordem do calendário e ligue os pontos numa série no tempo, como as taxas da Debinha de março a maio. A mudança entre porcentagens se diz em pontos percentuais: de 40 para 50 são 10 pontos.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Mostre a evolução por dia e a mudança do primeiro ao último.",
                 "hints": [
-                  "Localize segunda e quarta antes de subtrair.",
-                  "As medições não são partes de um mesmo total."
+                  "Em que ordem os dias aconteceram, e não em que ordem os dados chegaram?",
+                  "O gráfico precisa mostrar partes de um total ou uma mudança ao longo dos dias?"
                 ],
                 "config": {
                   "mechanic": "aula_vs_computacao",
                   "cena": "serie",
-                  "historia": "A umidade da tarde mudou ao longo de três dias. Um gráfico com datas em ordem permite ver essa trajetória. Uma tabela pode mostrar os valores exatos. Observe a diferença entre uma leitura isolada e uma variação em pontos percentuais.",
+                  "historia": "A Debinha anotou a taxa de acerto dela nos simulados de Matemática: em março, 40%; em abril, 55%; em maio, 50%. Só que a planilha ordenou pela nota, e os meses ficaram embaralhados no gráfico. Para ver uma trajetória, o eixo segue o calendário, e cada ponto, um mês, se liga ao seguinte. Isso é uma série no tempo. Uma tabela mostra o valor exato de cada mês; a linha mostra o caminho, e um mês sozinho é só uma fotografia. De março a maio, quanto a taxa mudou? Diga em voz alta. Subiu 10 pontos percentuais, de 40 para 50, mesmo com a queda em maio. Por que dizer que subiu 10 pontos é diferente de dizer que subiu 10%? Agora é a sua vez: calcule a média das leituras válidas e, depois, mostre a evolução da umidade por dia.",
                   "titulo": "Tendência ou fotografia?",
                   "quadro": "Dados da tarde em ordem de chegada • quarta 45%, segunda 20%, terça 50%. Use pontos percentuais.",
                   "grupos": [
@@ -101,14 +102,15 @@
                       "nome": "Mudança",
                       "opcoes": ["+25 pontos", "+30 pontos", "−5 pontos"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 1, 1]
                 },
                 "solution": {
                   "mechanic": "aula_vs_computacao",
                   "cena": "serie",
                   "planos": [[1, 0, 0]],
                   "ajuste": "Organize o eixo pela data.",
-                  "tente": "Subtraia 20 de 45. A terça não é o fim da série.",
+                  "tente": "Qual dia vem por último no calendário? Compare o primeiro com o último.",
                   "explanation": "De segunda a quarta houve aumento de 25 pontos, com uma queda no último intervalo."
                 }
               }

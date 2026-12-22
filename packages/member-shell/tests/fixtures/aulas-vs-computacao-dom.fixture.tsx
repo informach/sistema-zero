@@ -62,6 +62,16 @@ for (let aula = 1; aula <= 15; aula++) {
       await act(async () => render())
 
       try {
+        // O "Ver exemplo" monta o plano da cena e para antes do teste: nada é avaliado e a
+        // montagem do estudante volta como estava.
+        const inicio = JSON.stringify(state)
+        await toque('.ea-cab button')
+        await toque('.ea-ajuda button')
+        for (let i = 0; i < 12 && el.querySelector('.ea-play'); i++)
+          await toque('.ea-play button', 1)
+        expect(el.querySelector('.ea-play') === null).toBe(true)
+        expect(results).toHaveLength(0)
+        expect(JSON.stringify(state)).toBe(inicio)
         const plano = solution.planos[0]!
         const fila = ['fluxo', 'pedido'].includes(config.cena)
         const escolher = (i: number) =>

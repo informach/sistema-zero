@@ -26,19 +26,19 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Uma dupla precisa de edição e comentários em horários diferentes. Visitantes recebem só a versão final.",
+              "rever": "Um espaço de colaboração se configura com papéis, quem edita, quem comenta e quem só lê, e com histórico de versões, como no roteiro do cursinho: com o link aberto para todos, a introdução sumiu, e só o histórico a trouxe de volta.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Permita revisão assíncrona e recuperação sem edição pública.",
                 "hints": [
-                  "Quem realmente precisa editar?",
-                  "Quem chega depois precisa de comentários e versões."
+                  "Quem precisa mudar o mural, e quem só precisa ver o resultado?",
+                  "Pense em quem só pode trabalhar à noite. Como essa pessoa revisa sem reunião e desfaz um erro?"
                 ],
                 "config": {
                   "mechanic": "aula_vs_computacao",
                   "cena": "equipe",
-                  "historia": "A equipe organiza um mural virtual. Qualquer pessoa com o endereço não precisa poder editar. Uma pessoa prepara, outra revisa. Guardar versões permite voltar atrás e explicar decisões. O espaço deve funcionar também para quem contribui em outro horário.",
+                  "historia": "O Dedé e a Debinha escrevem num documento compartilhado o roteiro do vídeo do cursinho popular. O Dedé mandou o link no grupo dos voluntários, com a opção qualquer pessoa com o link pode editar. O Zappy aprova na hora. “Quanto mais gente editando, melhor, não?” De manhã, a introdução tinha sumido, e ninguém sabia quem apagou. Um espaço de colaboração se configura com papéis, quem edita, quem só comenta e quem só lê, e com o histórico de versões, para voltar atrás e ver quem mudou. Quem precisa poder editar o roteiro? Aponte. Só os dois roteiristas. Os voluntários leem e comentam. A Debinha só consegue revisar à noite, e o Dedé, de manhã. Como os dois revisam um ao outro sem marcar reunião? Guarde essa ideia, porque daqui a pouco é você quem vai configurar o mural da equipe da horta.",
                   "titulo": "Revisão em dupla",
                   "quadro": "Uma dupla precisa de edição e comentários em horários diferentes. Visitantes recebem só a versão final.",
                   "grupos": [
@@ -54,14 +54,15 @@
                       "nome": "Histórico",
                       "opcoes": ["Desativado", "Versões salvas"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 1, 0]
                 },
                 "solution": {
                   "mechanic": "aula_vs_computacao",
                   "cena": "equipe",
                   "planos": [[1, 0, 1]],
                   "ajuste": "Restrinja a edição às pessoas responsáveis.",
-                  "tente": "Uma reunião única exclui horários diferentes. Preserve a versão anterior.",
+                  "tente": "Teste com quem trabalha em outro horário e com uma edição errada.",
                   "explanation": "A dupla pode propor, comentar e recuperar alterações. Visitantes não mudam o original."
                 }
               }
@@ -69,19 +70,19 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "O fórum tem moderação escolar e canal reservado. Nenhuma mensagem real é enviada.",
+              "rever": "Diante de cyberbullying, o que protege é apoiar a pessoa em particular, perguntar o que ela quer, não repassar e levar o caso a quem pode agir, como no meme do grupo da sala: repostar para criticar fazia a foto circular de novo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Acolha a pessoa e sinalize o abuso sem ampliar a exposição.",
                 "hints": [
-                  "Evite obrigar a pessoa a se expor.",
-                  "Use o canal de proteção e limite o registro."
+                  "Como a pessoa atingida se sentiria com cada forma de apoio?",
+                  "Cada escolha faz a agressão circular mais ou menos? Quem na escola pode agir?"
                 ],
                 "config": {
                   "mechanic": "aula_vs_computacao",
                   "cena": "respeito",
-                  "historia": "No fórum da turma, uma contribuição recebe comentários ofensivos sobre o jeito de falar de um colega. A equipe pode acolher em particular, reduzir a exposição e usar a moderação da escola. Repetir a agressão em outro grupo amplia o dano, mesmo com boa intenção.",
+                  "historia": "No grupo da sala, alguém postou a foto de um colega editada para zoar o jeito dele de andar. Teve risada, figurinha, e o colega saiu do grupo. Quando a zoeira tem alvo, se repete e expõe alguém, ela tem nome: cyberbullying. Repostar a montagem em outro grupo, para criticar quem fez, ajuda ou espalha? Polegar para cima, ajuda; para baixo, espalha. Espalha. A intenção é boa, mas a foto circula. O que protege é outro caminho: falar com o colega em particular e perguntar o que ele quer, não repassar e levar o caso a quem pode agir, a moderação da escola ou um adulto de confiança, que pede a remoção. Por que perguntar ao colega o que ele quer, antes de qualquer resposta pública? Agora é a sua vez: configure o mural da equipe e, depois, acolha quem foi atacado no fórum sem ampliar a exposição.",
                   "titulo": "Uma resposta que protege",
                   "quadro": "O fórum tem moderação escolar e canal reservado. Nenhuma mensagem real é enviada.",
                   "grupos": [
@@ -97,14 +98,15 @@
                       "nome": "Registro",
                       "opcoes": ["Só o necessário", "Divulgar o perfil"]
                     }
-                  ]
+                  ],
+                  "exemplo": [1, 0, 1]
                 },
                 "solution": {
                   "mechanic": "aula_vs_computacao",
                   "cena": "respeito",
                   "planos": [[0, 1, 0]],
                   "ajuste": "O apoio pode começar em particular.",
-                  "tente": "Busque ajuda pela moderação sem fazer a agressão circular.",
+                  "tente": "Busque quem pode agir sem fazer a agressão circular de novo.",
                   "explanation": "O canal reservado permite apoio e encaminhamento sem exposição adicional."
                 }
               }
