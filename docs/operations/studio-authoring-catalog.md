@@ -53,6 +53,17 @@ O seletor não altera direitos por conta, conquistas, privilégios de admin ou c
 
 ## Catálogos empacotados
 
+- **Turtle online em staging (22/12/2026)**. A política
+  `0e98dc50150533c005a61567b929f9633d1fee84a6005be9f5e65e317f4330f2`
+  inclui os 47 blocos de Multiplayer da versão `2026-12-22-multiplayer-1`. O Worker usa
+  o seletor `d114555304c2fda9c4a3976e5abff67c9dcbcf86da603c138022143ea799ae3c`.
+  Mantenha os oito hosts para abrir também os projetos salvos com `2026-12-12-objectives-1`.
+  A política anterior é `fb64348b44f6c0e23b840829e9345e1474482b4d7594d3531122e1b4c3d4dafc`.
+  Consulte o [roteiro de ativação e reversão](../plans/evidencias/2026-12-22-python-multiplayer/README.md),
+  a [imagem](https://github.com/informach/sistema-zero/actions/runs/51138997704),
+  os [cenários](https://github.com/informach/sistema-zero/actions/runs/51145416245) e o
+  [plano de staging](https://github.com/informach/sistema-zero/actions/runs/51145425325).
+
 - **Áreas do projeto no Python + regiões do Raylib 3D (22/11/2026; ATIVO no staging desde
   23/11/2026, produção não):**
   `01c079c1b34563d23b93c57d4ad88eb3b932fd5de75ef699675d254ec6729eee`, 191.810 bytes. Release

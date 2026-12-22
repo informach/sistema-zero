@@ -125,7 +125,7 @@
         "PUBLICATION_CLEANUP_ADULT_URL": "https://community-staging-66f2.up.railway.app/api/internal/studio-publication-cleanup",
         "PUBLICATION_CLEANUP_URL": "https://community-kids-staging.up.railway.app/api/internal/studio-publication-cleanup",
         "STUDIO_CHECK_WARMING_ENABLED": "1",
-        "STUDIO_PYTHON_DISTRIBUTIONS_SHA256": "ed5bd7f7fbfaaf04e4de9ea9423a0874d3fb315a2f74e7f7be7c573d9e9ab03d",
+        "STUDIO_PYTHON_DISTRIBUTIONS_SHA256": "d114555304c2fda9c4a3976e5abff67c9dcbcf86da603c138022143ea799ae3c",
         "STUDIO_PYTHON_PREVIEW_ORIGIN": "https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev"
       },
       "r2_buckets": [
