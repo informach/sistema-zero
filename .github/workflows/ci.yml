@@ -1658,7 +1658,8 @@ jobs:
     needs: [multiplayer-kernel]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    # O Turtle (MP-22) monta a distribuição Python das provas e roda em dois navegadores.
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v5
 
@@ -1708,12 +1709,26 @@ jobs:
           E2E_PORT: '5196'
         run: bunx playwright test --config playwright.multiplayer-online.config.ts
 
+      # MP-22: o CPython exato do analisador Python, que o serviço de salas do ensaio usa.
+      - uses: actions/setup-python@v5
+        id: python-analisador
+        with:
+          python-version: '3.14.2'
+
+      - name: Sala online do Turtle com duas pessoas e o Python de verdade
+        working-directory: packages/studio
+        env:
+          STUDIO_MULTIPLAYER_PYTHON: ${{ steps.python-analisador.outputs.python-path }}
+        run: bunx playwright test --config playwright.python-turtle-online.config.ts
+
       - name: Publicar diagnóstico Playwright
         if: failure()
         uses: actions/upload-artifact@v4
         with:
           name: multiplayer-online-browser
-          path: packages/studio/.cache/multiplayer-online-results
+          path: |
+            packages/studio/.cache/multiplayer-online-results
+            packages/studio/.cache/python-turtle-online-results
           retention-days: 7
           include-hidden-files: true
 

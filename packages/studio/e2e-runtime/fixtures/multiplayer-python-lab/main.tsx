@@ -11,6 +11,7 @@ import {
   StudioRuntimeReleaseSchema,
 } from '@sistemazero/core/studio/runtime-catalog'
 import { createRoot } from 'react-dom/client'
+import { createPlaygroundMultiplayerOnline } from '../../../playground/multiplayerOnline'
 import { EditorMultiplayerPanel } from '../../../src/official-extensions/multiplayer/editorHost/EditorMultiplayerPanel'
 import type { StudioRuntimeEnvironment } from '../../../src/runtime/environment'
 import { createPythonRuntimeProvider } from '../../../src/runtime/python/provider'
@@ -18,6 +19,7 @@ import { createStudioRuntimeRegistry } from '../../../src/runtime/registry'
 import { refinePythonProjectDocument } from '../../../src/state/pythonProjectValidation'
 import { StudioStoresContext } from '../../../src/state/storesContext'
 import { createStudioStores } from '../../../src/state/studioStores'
+import { StudioMultiplayerOnlineProvider } from '../../../src/studio/multiplayer-online'
 import { StudioRuntimeEnvironmentProvider } from '../../../src/studio/runtime-environment'
 import source from './source.json'
 import '../../../playground/styles.css'
@@ -38,7 +40,14 @@ async function main() {
     json('/distribution'),
     json('/project.json'),
   ])
-  const mode = new URL(location.href).searchParams.get('mode') ?? 'bridge'
+  const query = new URL(location.href).searchParams
+  const mode = query.get('mode') ?? 'bridge'
+  // A sala online (MP-22): `?online=<sala do ensaio>&pessoa=a` liga o painel ao BFF do ensaio,
+  // como o host da equipe liga às rotas do app.
+  const onlineBase = query.get('online')
+  const online = onlineBase
+    ? createPlaygroundMultiplayerOnline({ base: onlineBase, person: query.get('pessoa') ?? '' })
+    : null
   const release = StudioRuntimeReleaseSchema.parse(distribution.release)
   const catalog = await createStudioRuntimeCatalog({
     releases: [release],
@@ -107,6 +116,8 @@ async function main() {
   // A prova de "mudou o código": a store muda como a edição do editor mudaria.
   Object.assign(globalThis, {
     labBench: {
+      /** O projeto aberto, para o ensaio guardar na conta (o salvamento do editor). */
+      project: () => JSON.parse(JSON.stringify(stores.project.getState().project)),
       edit() {
         const current = stores.project.getState().project as typeof project
         stores.project.getState().setProject({
@@ -119,7 +130,9 @@ async function main() {
   createRoot(document.getElementById('lab')!).render(
     <StudioStoresContext.Provider value={stores}>
       <StudioRuntimeEnvironmentProvider value={environment}>
-        <EditorMultiplayerPanel />
+        <StudioMultiplayerOnlineProvider value={online}>
+          <EditorMultiplayerPanel />
+        </StudioMultiplayerOnlineProvider>
       </StudioRuntimeEnvironmentProvider>
     </StudioStoresContext.Provider>,
   )

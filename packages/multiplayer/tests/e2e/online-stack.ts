@@ -67,7 +67,9 @@ if (!process.env.MP_TEST_DATABASE_URL) {
 const objects = new Map<string, Uint8Array>()
 const storage = startSealedStorage(objects)
 cleanups.push(() => storage.stop())
-const rooms = await startRooms({ savedProjectStorageBaseUrl: storage.base })
+// O Python do analisador (MP-22), quando o ensaio é de um projeto Python.
+const pythonExecutable = process.env.STUDIO_MULTIPLAYER_PYTHON || undefined
+const rooms = await startRooms({ savedProjectStorageBaseUrl: storage.base, pythonExecutable })
 cleanups.push(() => rooms.dispose())
 let gateway = await startGateway(rooms.endpoint, { socketOrigins: [editorOrigin] })
 cleanups.push(() => gateway.stop())
@@ -105,11 +107,19 @@ const people: Record<string, MultiplayerActor> = Object.fromEntries(
  * deu): a nuvem guarda o projeto aberto na conta de quem o abriu.
  */
 const saved = new Map<string, SealedProject>()
+/**
+ * O que o editor guardou na nuvem (`/ensaio/guardar`): a bancada do Turtle manda o projeto aberto,
+ * como o salvamento do editor. Sem isso, a cópia é o projeto Jogo 2D do laboratório.
+ */
+const uploaded = new Map<
+  string,
+  { formatVersion: number; assets?: unknown[] } & Record<string, unknown>
+>()
 function savedCopy(actor: MultiplayerActor, itemId: string): SealedProject {
   const known = saved.get(`${actor.subjectId}:${itemId}`)
   if (known) return known
   const sealed = sealProject(
-    { ...labProject(), id: itemId },
+    uploaded.get(`${actor.subjectId}:${itemId}`) ?? { ...labProject(), id: itemId },
     { userId: actor.subjectId, audience: 'kids', itemId },
   )
   for (const [key, bytes] of sealed.objects) objects.set(key, bytes)
@@ -233,6 +243,25 @@ const server = Bun.serve({
       if (!Number.isInteger(ms) || ms < 0 || ms > 55_000) return new Response('ms', { status: 400 })
       dropGateway(ms)
       return new Response('caiu')
+    }
+    if (url.pathname === '/ensaio/guardar' && request.method === 'POST') {
+      const body = (await request.json().catch(() => null)) as {
+        pessoa?: string
+        project?: { id?: unknown; formatVersion?: unknown } & Record<string, unknown>
+      } | null
+      const actor = people[body?.pessoa ?? '']
+      const project = body?.project
+      if (
+        !actor ||
+        !project ||
+        typeof project.id !== 'string' ||
+        typeof project.formatVersion !== 'number'
+      )
+        return new Response('projeto', { status: 400 })
+      const key = `${actor.subjectId}:${project.id}`
+      uploaded.set(key, project as { formatVersion: number } & Record<string, unknown>)
+      saved.delete(key)
+      return new Response('guardado')
     }
     if (url.pathname === '/ensaio/borda' && request.method === 'GET')
       return new Response(outage ? 'fora' : 'no-ar')
