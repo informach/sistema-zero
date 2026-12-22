@@ -680,7 +680,7 @@ describe.skipIf(!enabled)('Etapa 6.4: a sala online do projeto salvo, pela borda
       params(roomId),
     )
     expect(stranger.status).toBe(403)
-    // Quem não é da equipe nem chega ao serviço (a borda recusa).
+    // Quem não é da equipe chega ao serviço (sem a trava desde 22/12), mas sem lugar não lê o jogo.
     const customer = teamActor('customer')
     const direct = await fetch(`${gateway.url}/multiplayer/v1/rooms/${roomId}/artifact`, {
       headers: { authorization: `Bearer ${jwtFor(customer)}` },
