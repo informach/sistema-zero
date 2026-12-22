@@ -25,6 +25,18 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
+        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+      }
+    },
+    {
+      "key": "video-3",
+      "plannedVideo": "Título: Em casa: o combinado de segurança\n\nCombinar em família o que fazer diante de um pedido de código ou senha, com a regra de nunca mandar e de contar sem medo de castigo.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-responsaveis-casa-a14"
+    },
+    {
+      "key": "ponte-3",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
         "text": "Na seção Faça você, formule uma hipótese, explore o apoio e aplique a ideia em outro caso."
       }
     },
@@ -38,26 +50,26 @@
         "required": true,
         "activity": {
           "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n[data-cenario][aria-pressed=true]{background:#d7e6ff;border-color:#235ac5}\n[data-cenario]{margin:.3rem .3rem .3rem 0}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Uma mensagem que parece vir do banco exige código de acesso em cinco minutos para liberar um saldo. Qual é a primeira ação adequada?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Enviar parte do código antes de conferir</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Não compartilhar o código e verificar pelo canal oficial</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Confirmar pelos contatos indicados na própria mensagem</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<div id=\"apoio\" hidden><p>Separe a urgência alegada da possibilidade de verificar no canal oficial já conhecido.</p><fieldset><legend>Compare as duas condições</legend>\n    <button type=\"button\" data-cenario=\"0\" aria-pressed=\"false\" aria-controls=\"resultado-0\">Contato na mensagem</button>\n    <div role=\"status\"><p id=\"resultado-0\" hidden>O contato indicado pelo remetente pode fazer parte do próprio golpe e não confirma a origem.</p></div>\n    <button type=\"button\" data-cenario=\"1\" aria-pressed=\"false\" aria-controls=\"resultado-1\">Canal conhecido</button>\n    <div role=\"status\"><p id=\"resultado-1\" hidden>Um canal oficial que você já usa permite conferir a alegação sem seguir o contato da mensagem.</p></div></fieldset></div>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst cenarios = Array.from(document.querySelectorAll('[data-cenario]'))\nlet cenario = ''\nfunction selecionarCenario(id) {\n  cenario = cenarios.some((botao) => botao.dataset.cenario === id) ? id : ''\n  for (const botao of cenarios) {\n    const selecionado = botao.dataset.cenario === cenario\n    botao.setAttribute('aria-pressed', String(selecionado))\n    document.getElementById(botao.getAttribute('aria-controls')).hidden = !selecionado\n  }\n}\nfor (const botao of cenarios) botao.addEventListener('click', () => {\n  selecionarCenario(botao.dataset.cenario)\n  gravar()\n})\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden, cenario })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  selecionarCenario(evento.detail?.cenario)\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n[data-cenario][aria-pressed=true]{background:#d7e6ff;border-color:#235ac5}\n[data-cenario]{margin:.3rem .3rem .3rem 0}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>A cobra R$ 320 com entrega. B cobra R$ 270, frete de R$ 12 e assinatura mínima de três meses a R$ 15 por mês. Um link promete R$ 40 de desconto se você enviar um código de acesso. Qual oferta confirmada custa menos?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>B</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>A</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Empate</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<div id=\"apoio\" hidden><p>Uma compra de R$ 90 com duas mensalidades obrigatórias de R$ 8 custa pelo menos R$ 106. Verifique a renovação antes de decidir.</p><fieldset><legend>Compare as duas condições</legend>\n    <button type=\"button\" data-cenario=\"0\" aria-pressed=\"false\" aria-controls=\"resultado-0\">Contato na mensagem</button>\n    <div role=\"status\"><p id=\"resultado-0\" hidden>O contato indicado pelo remetente pode fazer parte do próprio golpe e não confirma a origem.</p></div>\n    <button type=\"button\" data-cenario=\"1\" aria-pressed=\"false\" aria-controls=\"resultado-1\">Canal conhecido</button>\n    <div role=\"status\"><p id=\"resultado-1\" hidden>Um canal oficial que você já usa permite conferir a alegação sem seguir o contato da mensagem.</p></div></fieldset></div>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst cenarios = Array.from(document.querySelectorAll('[data-cenario]'))\nlet cenario = ''\nfunction selecionarCenario(id) {\n  cenario = cenarios.some((botao) => botao.dataset.cenario === id) ? id : ''\n  for (const botao of cenarios) {\n    const selecionado = botao.dataset.cenario === cenario\n    botao.setAttribute('aria-pressed', String(selecionado))\n    document.getElementById(botao.getAttribute('aria-controls')).hidden = !selecionado\n  }\n}\nfor (const botao of cenarios) botao.addEventListener('click', () => {\n  selecionarCenario(botao.dataset.cenario)\n  gravar()\n})\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden, cenario })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  selecionarCenario(evento.detail?.cenario)\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
         },
         "checkpoint": {
-          "prompt": "Uma mensagem que parece vir do banco exige código de acesso em cinco minutos para liberar um saldo. Qual é a primeira ação adequada?",
+          "prompt": "A cobra R$ 320 com entrega. B cobra R$ 270, frete de R$ 12 e assinatura mínima de três meses a R$ 15 por mês. Um link promete R$ 40 de desconto se você enviar um código de acesso. Qual oferta confirmada custa menos?",
           "choices": [
             {
               "id": "a",
-              "label": "Enviar parte do código antes de conferir"
+              "label": "B"
             },
             {
               "id": "b",
-              "label": "Não compartilhar o código e verificar pelo canal oficial"
+              "label": "A"
             },
             {
               "id": "c",
-              "label": "Confirmar pelos contatos indicados na própria mensagem"
+              "label": "Empate"
             }
           ],
           "correctChoiceId": "b",
-          "explanation": "O código pode autorizar acesso. A confirmação deve ocorrer por um canal independente da mensagem."
+          "explanation": "B custa pelo menos R$ 327: R$ 270 + R$ 12 + três mensalidades de R$ 15. A custa R$ 320. O desconto do link não conta: ele pede um código, e código não se manda."
         }
       }
     },
@@ -66,31 +78,31 @@
       "content": {
         "kind": "interactive",
         "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo. Ensaie com o jovem uma frase para interromper a urgência e pedir ajuda por um canal conhecido.",
+        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo. Em casa, combine uma frase de família para pedidos de código ou senha e diga que contar nunca dá castigo.",
         "hints": [],
         "required": true,
         "activity": {
           "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Uma oferta parece mais barata porque diz «R$ 79 por mês». A pergunta pede o custo em um ano com taxa inicial, sem reajuste. O que registrar antes de escolher?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Apenas a primeira mensalidade</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>A taxa inicial dividida por 12, sem mensalidades</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Taxa inicial mais 12 mensalidades</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Use uma linha para a taxa inicial e outra para o total das 12 mensalidades.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Um capital de R$ 400 vira R$ 484 após dois períodos completos em regime composto, sem outros fluxos. A taxa por período é constante. A questão pede a taxa por período. Qual resposta reproduz o saldo?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>21%</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>10,5%</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>10%</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Se um valor dobra em dois períodos, a alta acumulada é 100%. No regime simples, são 50% sobre o capital inicial em cada período. Em outro regime, valide pela fórmula correspondente.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
         },
         "checkpoint": {
-          "prompt": "Uma oferta parece mais barata porque diz «R$ 79 por mês». A pergunta pede o custo em um ano com taxa inicial, sem reajuste. O que registrar antes de escolher?",
+          "prompt": "Um capital de R$ 400 vira R$ 484 após dois períodos completos em regime composto, sem outros fluxos. A taxa por período é constante. A questão pede a taxa por período. Qual resposta reproduz o saldo?",
           "choices": [
             {
               "id": "a",
-              "label": "Apenas a primeira mensalidade"
+              "label": "21%"
             },
             {
               "id": "b",
-              "label": "A taxa inicial dividida por 12, sem mensalidades"
+              "label": "10,5%"
             },
             {
               "id": "c",
-              "label": "Taxa inicial mais 12 mensalidades"
+              "label": "10%"
             }
           ],
           "correctChoiceId": "c",
-          "explanation": "Ler o período e separar cobranças únicas de recorrentes evita responder outra pergunta."
+          "explanation": "No composto, R$ 400 a 10% viram R$ 440 e depois R$ 484. 21% é a taxa acumulada dos dois períodos, e 10,5% sai da divisão simples."
         }
       }
     }
@@ -122,6 +134,20 @@
       "completion": {
         "version": 1,
         "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "parte-3",
+      "title": "Em casa: o combinado de segurança",
+      "objective": "Combinar em família o que fazer diante de um pedido de código ou senha, com a regra de nunca mandar e de contar sem medo de castigo.",
+      "intent": "explanation",
+      "blockKeys": ["video-3", "ponte-3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3"]
       }
     },
     {

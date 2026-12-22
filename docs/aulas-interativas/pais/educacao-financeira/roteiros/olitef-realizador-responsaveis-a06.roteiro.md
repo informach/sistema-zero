@@ -1,49 +1,49 @@
-# Lidar com expectativas de resultado / Montar o plano de acompanhamento
+# Rotina, olimpíada e plano da família
 
 Fonte de produção. A aula combina videoaulas e prática no player.
 
-## Parte 1. Lidar com expectativas de resultado
+## Parte 1. Rotina possível e olimpíada sem promessa
 
-**Objetivo:** Usar domínio como meta de treino sem prometer medalha.
+**Objetivo:** Organizar uma rotina curta de estudo que sobrevive a uma semana ruim e preparar uma prova como a OLITEF sem prometer resultado.
 
 **Clipe:** `olitef-realizador-responsaveis-a06-p01`
 
-**Na tela:** No "Queremos uma preparação que dê condições de compreender todos os assuntos e resolver questões exigentes", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Uma resposta depende de conhecimento e também de interpretação, cálculo, condições de acesso e atenção naquele momento", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Converse sobre o resultado como informação", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Um treino teve acerto total, mas todos os itens eram conhecidos", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Para conferir a ideia: Um acerto total numa lista repetida garante o mesmo desempenho na prova? Não", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Na nossa família, a semana quase nunca sai como planejada", um calendário da semana com rabiscos e mudanças; três momentos curtos se destacam em três dias. No "Se uma semana falhar, o plano recomeça do último registro", uma semana fica cinza; a seta volta para a última linha do registro e continua dali. No "vale separar treino de simulado", duas colunas: treino, com explicação, consulta e nova tentativa; simulado, com relógio e um envelope fechado da correção. No "E resultado não se promete", uma medalha e um placar de irmãos aparecem e saem do quadro; fica só a meta de estudo. No "Que meta de estudo faria sentido para o seu filho, sem falar em nota?", o cartão da pergunta mostra a meta de estudo em branco. Pausa de quatro segundos. No "Nesta semana, escolha com seu filho três momentos curtos e um assunto", o cartão Nesta semana entra ao lado da Helena, com um ícone da ação e uma linha em branco embaixo. O ícone são três marcas na semana e um assunto em branco.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Queremos uma preparação que dê condições de compreender todos os assuntos e resolver questões exigentes. Podemos usar acertar tudo como meta de treino. Isso pede cobertura do conteúdo, boa explicação, prática variada e revisão das dúvidas. Não permite prometer que toda criança terá uma pontuação específica no dia da prova.
+[engaging, energetic, conversational voice] Na nossa família, a semana quase nunca sai como planejada. A rotina de estudo que funcionou foi pequena: três momentos curtos. No primeiro, assistir a uma parte do curso e conversar sobre o exemplo. No segundo, tentar poucas atividades. No terceiro, voltar à dúvida da semana com um caso novo.
 
-[engaging, conversational voice] Uma resposta depende de conhecimento e também de interpretação, cálculo, condições de acesso e atenção naquele momento. Observe esses componentes sem atribuir um erro a falta de vontade. Se o estudo só treina reconhecimento de frases, a pessoa pode se surpreender quando o mesmo conceito aparecer de outra forma. Por isso, as bibliotecas incluem aplicação e variação.
+[confident, clear, unhurried voice] Rotina possível é a que cabe na vida da família e continua depois de uma semana ruim. O tempo de cada sessão não mede a maturidade de ninguém, e pausa também faz parte do plano. Se uma semana falhar, o plano recomeça do último registro, sem drama.
 
-[engaging, conversational voice] Converse sobre o resultado como informação. A criança pode dizer o que aprendeu, o que ainda precisa retomar e que apoio ajudou. Não use medalha ou comparação pública como medida de valor pessoal. Um objetivo ambicioso de aprendizagem cabe junto com o direito de perguntar, revisar e precisar de tempo.
+[engaging, energetic, conversational voice] Se o seu filho for participar da OLITEF, a olimpíada de educação financeira, vale separar treino de simulado. No treino, dá para explicar, consultar e tentar de novo. No simulado, primeiro vem a tentativa, nas condições combinadas, e a explicação fica para a correção. Quem pode participar, e em que nível, depende do regulamento e da escola. Nos anos iniciais, a participação oficial começa no terceiro ano.
 
-[engaging, conversational voice] Um treino teve acerto total, mas todos os itens eram conhecidos. Antes de concluir que o assunto está dominado, ofereça uma situação nova. Se aparecer dúvida, o registro fica mais preciso: houve domínio daquele conjunto e ainda falta generalizar a relação.
+[thoughtful] E resultado não se promete. Acertar tudo pode ser uma meta de treino, mas a nota do dia depende de muita coisa. Medalha e comparação com irmãos ou colegas não medem o valor de ninguém. Que meta de estudo faria sentido para o seu filho, sem falar em nota?
 
-[engaging, conversational voice] Para conferir a ideia: Um acerto total numa lista repetida garante o mesmo desempenho na prova? Não. A prontidão precisa incluir situações novas e condições de aplicação; não é garantia de resultado.
+[upbeat, encouraging voice] Nesta semana, escolha com seu filho três momentos curtos e um assunto. No fim da semana, olhem juntos o que ficou claro e o que volta na semana seguinte.
 ```
 
-## Parte 2. Montar o plano de acompanhamento
+## Parte 2. O plano da família
 
-**Objetivo:** Integrar vídeos, atividades, registros e revisão final.
+**Objetivo:** Montar um plano de acompanhamento com quatro movimentos e um registro curto, sem dados da família e sem comparar irmãos.
 
 **Clipe:** `olitef-realizador-responsaveis-a06-p02`
 
-**Na tela:** No "Agora podemos organizar o acompanhamento em quatro movimentos", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "O plano pode escolher poucos assuntos por vez", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Seu papel é criar condições, ajudar a acessar e preservar a decisão da criança", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "No plano fictício, preços já foi aplicado bem, juros compostos ainda depende de copiar a tabela e liquidez foi compreendida com cartões de prazo", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Para conferir a ideia: Que evidência deve orientar a revisão? A compreensão observada por tópico e numa situação nova, com o apoio utilizado registrado", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "o Júlio e eu sentamos à mesa com uma folha", mesa da cozinha; Helena e Júlio com uma folha em branco; Debinha puxa uma cadeira. No "Eu quero escrever a minha meta também!", debinha pega um lápis colorido. No "O plano tem quatro movimentos", quatro cartões em sequência, ligados por setas: conhecer, assistir junto, praticar e próximo passo. No "O registro é curto", a folha vira uma tabela de quatro colunas: assunto, dúvida, apoio e tentativa seguinte, todas em branco. No "qual seria o primeiro assunto, e qual o primeiro apoio?", o cartão da pergunta mostra a primeira linha da tabela em branco. Pausa de quatro segundos. No "Nesta semana, preencha com seu filho a primeira linha do registro", o cartão Nesta semana entra ao lado da Helena, com um ícone da ação e uma linha em branco embaixo. O ícone é a tabela de quatro colunas com a primeira linha pulsando.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Agora podemos organizar o acompanhamento em quatro movimentos. Primeiro, conheça o curso e os apoios da faixa. Depois, ofereça a explicação em vídeo e uma conversa curta sobre o exemplo. Em seguida, use as três bibliotecas para observar reconhecimento, aplicação e combinação. Por fim, faça a avaliação adequada e transforme a correção num plano de revisão.
+[engaging, energetic, conversational voice] No fim deste curso, o Júlio e eu sentamos à mesa com uma folha para montar o plano de acompanhamento da casa. A Debinha viu a folha e puxou uma cadeira. Eu quero escrever a minha meta também!
 
-[engaging, conversational voice] O plano pode escolher poucos assuntos por vez. Não precisa expor dados financeiros da família nem comprar materiais. Use os exemplos fictícios e os meios de comunicação da criança. Para cada dúvida, procure a parte de vídeo ligada ao tópico e uma nova situação de prática. Um registro curto evita repetir tudo sem saber o que está sendo retomado.
+[confident, clear, unhurried voice] O plano tem quatro movimentos. Primeiro, conhecer o curso da faixa do seu filho e os apoios que ele usa. Depois, assistir junto à explicação e conversar sobre o exemplo. Em seguida, usar as atividades para ver se ele reconhece, aplica e combina a ideia. Por fim, transformar cada correção num próximo passo.
 
-[engaging, conversational voice] Seu papel é criar condições, ajudar a acessar e preservar a decisão da criança. Se ela pedir uma explicação que você ainda não sabe dar, consulte o curso comum de fundamentos financeiros. Aprender junto é possível. O que dá confiança ao acompanhamento é conseguir mostrar uma relação, reconhecer um limite e escolher um próximo passo compreensível.
+[engaging, energetic, conversational voice] O registro é curto: o assunto, a dúvida, o apoio que ajudou e o resultado da tentativa seguinte. São quatro colunas, sem nenhum dado da família e sem comparação entre irmãos. E, quando o seu filho perguntar algo que você ainda não sabe, vale dizer: vamos descobrir juntos. Os vídeos de fundamentos deste curso estão aqui para isso, e dá para voltar a eles sempre.
 
-[engaging, conversational voice] No plano fictício, preços já foi aplicado bem, juros compostos ainda depende de copiar a tabela e liquidez foi compreendida com cartões de prazo. A semana seguinte retoma a mudança de base e mantém uma pequena variação de preços e liquidez, em vez de reiniciar todo o curso.
+[curious] No seu plano, qual seria o primeiro assunto, e qual o primeiro apoio?
 
-[engaging, conversational voice] Para conferir a ideia: Que evidência deve orientar a revisão? A compreensão observada por tópico e numa situação nova, com o apoio utilizado registrado.
+[upbeat, encouraging voice] Nesta semana, preencha com seu filho a primeira linha do registro: um assunto, um apoio e uma próxima tentativa. O resto do plano cresce a partir daí.
 ```
 
 ## Faça você nas aulas
@@ -52,11 +52,11 @@ Após a segunda videoaula, peça uma hipótese antes da consulta ao apoio. Em se
 
 ### Explore o caso
 
-Num simulado houve quatro erros. Três envolviam a base de uma porcentagem. Qual meta de retomada é observável?
+O jovem vai experimentar um simulado cronometrado pela primeira vez. O que preparar?
 
-**Apoio.** O número de acertos resume o resultado. O padrão dos erros revela um ponto de ensino.
+**Apoio.** A família quer ensaiar organização. O regulamento oficial informa o que é permitido.
 
-**Resposta e devolutiva.** Identificar a base e explicá-la em dois problemas novos. A meta associa o padrão observado a uma ação verificável.
+**Resposta e devolutiva.** Sugerir uso de materiais sem verificar o regulamento. Condições claras permitem praticar tempo e retomada sem transformar o ensaio em pressão.
 
 ### Aplique em outro caso
 

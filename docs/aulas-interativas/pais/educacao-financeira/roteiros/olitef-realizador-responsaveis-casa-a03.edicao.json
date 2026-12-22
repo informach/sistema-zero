@@ -1,0 +1,23 @@
+{
+  "lessonKey": "olitef-realizador-responsaveis-casa-a03",
+  "clips": [
+    {
+      "clipKey": "olitef-realizador-responsaveis-casa-a03",
+      "interventions": [
+        {
+          "id": "K01",
+          "clipe": "olitef-realizador-responsaveis-casa-a03",
+          "personagem": "Dedé",
+          "falaPrincipal": "Eu vou guardando o que sobrar, uma hora chega.",
+          "falaPersonagem": "Eu vou guardando o que sobrar, uma hora chega.",
+          "ancoraAntes": "Ele já tem os cento e vinte do aniversário.",
+          "ancoraDepois": "Guardar o que sobrar é um plano sem número.",
+          "ocorrencia": 1,
+          "tags": ["[confident, clear, unhurried voice]"]
+        }
+      ]
+    }
+  ],
+  "characters": ["Dedé"],
+  "state": "texto-sem-audio-gerado"
+}

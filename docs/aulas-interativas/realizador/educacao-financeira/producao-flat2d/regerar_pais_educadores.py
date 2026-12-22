@@ -7,12 +7,16 @@ os do Realizador. Quando a fonte do Realizador muda (roteiros/curso.json), as du
 regeradas pelo mesmo caminho do gerador oficial, em duas etapas:
 1. nativo.courses(), só para as duas formações: manifestos das 20 aulas, modulos.md, curso.json, fontes.md e as
    entradas delas em _producao/catalogo-nativo.json;
-2. _producao/praticas-adultos/gerar.ts: as práticas "Faça você" de cada aula e o certificado separado.
+2. _producao/praticas-adultos/fundamentos.py: a prática das aulas 1 a 14, que resolve os dois casos que os vídeos
+   do Realizador deixam em aberto (os do Faça você dele, roteiros/faca-voce.json);
+3. _producao/praticas-adultos/gerar.ts: as práticas "Faça você" de cada aula e o certificado separado.
+Nos pais, cada aula de fundação tem ainda um terceiro vídeo próprio, Em casa (foundationModule.homeParts do curso.json
+dos pais, gerado por pais/educacao-financeira/producao-flat2d/gerar.py).
 
 Uso, na raiz do repositório:
     python docs/aulas-interativas/realizador/educacao-financeira/producao-flat2d/regerar_pais_educadores.py [--check]
-Com --check nada é gravado: a etapa 1 é comparada sem as partes que a etapa 2 escreve (blocos e seção do Faça
-você, a fala da ponte 2 e o certificado), e a etapa 2 roda com --check.
+Com --check nada é gravado: a etapa 1 é comparada sem as partes que a etapa 3 escreve (blocos e seção do Faça
+você, a fala da última ponte e o certificado), e as etapas 2 e 3 rodam com --check.
 """
 import json
 import subprocess
@@ -49,8 +53,10 @@ def sem_pratica(manifesto):
     m = json.loads(json.dumps(manifesto))
     m.pop('retireBlockKeys', None)
     m['blocks'] = [b for b in m['blocks'] if b['key'] not in DA_PRATICA and b['key'] != 'certificado']
+    # A prática reescreve a fala da última ponte (a 2 ou, nas aulas de fundação dos pais, a 3, depois do Em casa).
+    ultima = 'ponte-' + str(sum('plannedVideo' in b for b in m['blocks']))
     for b in m['blocks']:
-        if b['key'] == 'ponte-2':
+        if b['key'] == ultima:
             b['content'].pop('text', None)
     m['sections'] = [s for s in m['sections'] if s['key'] != 'faca-voce']
     for s in m['sections']:
@@ -79,6 +85,11 @@ for caminho, texto in sorted(capturas.items()):
         velho = json.loads(antigo) if antigo is not None else None
         if caminho.name.endswith('.manifesto.json') and velho is not None:
             igual = sem_pratica(velho) == sem_pratica(novo)
+            # O certificado já saiu da última aula para o simulado final (gerar.ts, separarCertificado): a marca de
+            # retirada é histórica e o gerador não a refaz, então passa do manifesto antigo para o novo.
+            if not igual and velho.get('retireBlockKeys') and 'retireBlockKeys' not in novo:
+                novo['retireBlockKeys'] = velho['retireBlockKeys']
+                texto = dump(novo)
         else:
             igual = velho == novo
     else:
@@ -109,6 +120,8 @@ if not biome.exists():
 jsons = [f for f in fora if f.endswith('.json')]
 if jsons and biome.exists():
     subprocess.run([str(biome), 'format', '--write', *jsons], cwd=RAIZ, check=True, capture_output=True, shell=sys.platform == 'win32')
+subprocess.run([sys.executable, 'docs/aulas-interativas/educacao-financeira/_producao/praticas-adultos/fundamentos.py', *(['--check'] if CHECK else [])],
+               cwd=RAIZ, check=True)
 pratica = ['bun', 'docs/aulas-interativas/educacao-financeira/_producao/praticas-adultos/gerar.ts', *(['--check'] if CHECK else [])]
 subprocess.run(pratica, cwd=RAIZ, check=True, shell=sys.platform == 'win32')
 print('Fundação das formações em dia com o Realizador.' if CHECK else f'{len(fora)} arquivo(s) da fundação atualizado(s).')

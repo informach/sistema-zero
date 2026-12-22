@@ -1,0 +1,23 @@
+{
+  "lessonKey": "olitef-realizador-responsaveis-casa-a01",
+  "clips": [
+    {
+      "clipKey": "olitef-realizador-responsaveis-casa-a01",
+      "interventions": [
+        {
+          "id": "K01",
+          "clipe": "olitef-realizador-responsaveis-casa-a01",
+          "personagem": "Debinha",
+          "falaPrincipal": "Mãe, por que você não paga tudo com o celular?",
+          "falaPersonagem": "Mãe, por que você não paga tudo com o celular?",
+          "ancoraAntes": "No mercado, a Debinha me viu pagar a compra encostando o celular na maquininha.",
+          "ancoraDepois": "Para ela, o dinheiro do celular não acaba, porque nenhuma nota sai da carteira.",
+          "ocorrencia": 1,
+          "tags": ["[curious]"]
+        }
+      ]
+    }
+  ],
+  "characters": ["Debinha"],
+  "state": "texto-sem-audio-gerado"
+}

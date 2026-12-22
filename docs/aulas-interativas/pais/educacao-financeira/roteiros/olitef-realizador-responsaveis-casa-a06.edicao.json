@@ -1,0 +1,23 @@
+{
+  "lessonKey": "olitef-realizador-responsaveis-casa-a06",
+  "clips": [
+    {
+      "clipKey": "olitef-realizador-responsaveis-casa-a06",
+      "interventions": [
+        {
+          "id": "K01",
+          "clipe": "olitef-realizador-responsaveis-casa-a06",
+          "personagem": "Dedé",
+          "falaPrincipal": "Mãe, a mesada não dá mais para os lanches da semana.",
+          "falaPersonagem": "Mãe, a mesada não dá mais para os lanches da semana.",
+          "ancoraAntes": "Em março, o lanche da cantina passou de seis para sete reais.",
+          "ancoraDepois": "Com vinte e cinco reais por semana, antes dava para quatro lanches.",
+          "ocorrencia": 1,
+          "tags": ["[thoughtful]"]
+        }
+      ]
+    }
+  ],
+  "characters": ["Dedé"],
+  "state": "texto-sem-audio-gerado"
+}

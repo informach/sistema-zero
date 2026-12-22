@@ -3,13 +3,25 @@
   "clips": [
     {
       "clipKey": "olitef-realizador-responsaveis-a02-p01",
-      "interventions": []
+      "interventions": [
+        {
+          "id": "K01",
+          "clipe": "olitef-realizador-responsaveis-a02-p01",
+          "personagem": "Debinha",
+          "falaPrincipal": "Mãe, só dessa vez, me dá o dinheiro do brinquedo?",
+          "falaPersonagem": "Mãe, só dessa vez, me dá o dinheiro do brinquedo?",
+          "ancoraAntes": "Na quarta, viu um brinquedo que queria muito, e o dinheiro tinha acabado.",
+          "ancoraDepois": "Mesada não é obrigatória para aprender educação financeira.",
+          "ocorrencia": 1,
+          "tags": ["[curious]"]
+        }
+      ]
     },
     {
       "clipKey": "olitef-realizador-responsaveis-a02-p02",
       "interventions": []
     }
   ],
-  "characters": [],
+  "characters": ["Debinha"],
   "state": "texto-sem-audio-gerado"
 }

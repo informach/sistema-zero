@@ -3,13 +3,25 @@
   "clips": [
     {
       "clipKey": "olitef-realizador-responsaveis-a03-p01",
-      "interventions": []
+      "interventions": [
+        {
+          "id": "K01",
+          "clipe": "olitef-realizador-responsaveis-a03-p01",
+          "personagem": "Debinha",
+          "falaPrincipal": "Eu quero esse, mãe, por favor, só esse!",
+          "falaPersonagem": "Eu quero esse, mãe, por favor, só esse!",
+          "ancoraAntes": "Ao lado, uma prateleira de chocolates e brinquedos pequenos, bem na altura dos olhos da Debinha.",
+          "ancoraDepois": "Aquela prateleira foi pensada para o impulso: a vontade chega antes de qualquer conta.",
+          "ocorrencia": 1,
+          "tags": ["[excited]"]
+        }
+      ]
     },
     {
       "clipKey": "olitef-realizador-responsaveis-a03-p02",
       "interventions": []
     }
   ],
-  "characters": [],
+  "characters": ["Debinha"],
   "state": "texto-sem-audio-gerado"
 }

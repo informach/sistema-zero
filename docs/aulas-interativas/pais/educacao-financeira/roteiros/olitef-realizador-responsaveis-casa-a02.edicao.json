@@ -1,0 +1,23 @@
+{
+  "lessonKey": "olitef-realizador-responsaveis-casa-a02",
+  "clips": [
+    {
+      "clipKey": "olitef-realizador-responsaveis-casa-a02",
+      "interventions": [
+        {
+          "id": "K01",
+          "clipe": "olitef-realizador-responsaveis-casa-a02",
+          "personagem": "Dedé",
+          "falaPrincipal": "É só hoje, mãe, se eu não comprar agora, eu perco.",
+          "falaPersonagem": "É só hoje, mãe, se eu não comprar agora, eu perco.",
+          "ancoraAntes": "Ele tinha guardado cento e vinte reais do aniversário.",
+          "ancoraDepois": "A placa fala do prazo da loja, e não da vontade dele.",
+          "ocorrencia": 1,
+          "tags": ["[excited]"]
+        }
+      ]
+    }
+  ],
+  "characters": ["Dedé"],
+  "state": "texto-sem-audio-gerado"
+}

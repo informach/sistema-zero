@@ -1,0 +1,23 @@
+{
+  "lessonKey": "olitef-realizador-responsaveis-casa-a07",
+  "clips": [
+    {
+      "clipKey": "olitef-realizador-responsaveis-casa-a07",
+      "interventions": [
+        {
+          "id": "K01",
+          "clipe": "olitef-realizador-responsaveis-casa-a07",
+          "personagem": "Dedé",
+          "falaPrincipal": "Se os juros subiram, a gente ficou mais pobre?",
+          "falaPersonagem": "Se os juros subiram, a gente ficou mais pobre?",
+          "ancoraAntes": "O Dedé parou o garfo no ar.",
+          "ancoraDepois": "Você não precisa saber explicar a economia inteira para conversar.",
+          "ocorrencia": 1,
+          "tags": ["[curious]"]
+        }
+      ]
+    }
+  ],
+  "characters": ["Dedé"],
+  "state": "texto-sem-audio-gerado"
+}

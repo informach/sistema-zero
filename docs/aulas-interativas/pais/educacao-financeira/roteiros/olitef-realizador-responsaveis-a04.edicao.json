@@ -7,9 +7,21 @@
     },
     {
       "clipKey": "olitef-realizador-responsaveis-a04-p02",
-      "interventions": []
+      "interventions": [
+        {
+          "id": "K01",
+          "clipe": "olitef-realizador-responsaveis-a04-p02",
+          "personagem": "Dedé",
+          "falaPrincipal": "Eu sou ruim em porcentagem, não adianta.",
+          "falaPersonagem": "Eu sou ruim em porcentagem, não adianta.",
+          "ancoraAntes": "Todas falavam de desconto.",
+          "ancoraDepois": "Um erro diz mais do que certo ou errado.",
+          "ocorrencia": 1,
+          "tags": ["[thoughtful]"]
+        }
+      ]
     }
   ],
-  "characters": [],
+  "characters": ["Dedé"],
   "state": "texto-sem-audio-gerado"
 }

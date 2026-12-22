@@ -2,11 +2,11 @@
   "version": 5,
   "courseSlug": "educacao-financeira-realizador-responsaveis",
   "lessonSlug": "educacao-financeira-realizador-responsaveis-aula-20",
-  "title": "Lidar com expectativas de resultado / Montar o plano de acompanhamento",
+  "title": "Rotina, olimpíada e plano da família",
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Lidar com expectativas de resultado\n\nUsar domínio como meta de treino sem prometer medalha.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-responsaveis-a06-p01"
+      "plannedVideo": "Título: Rotina possível e olimpíada sem promessa\n\nOrganizar uma rotina curta de estudo que sobrevive a uma semana ruim e preparar uma prova como a OLITEF sem prometer resultado.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-responsaveis-a06-p01"
     },
     {
       "key": "ponte-1",
@@ -18,7 +18,7 @@
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Montar o plano de acompanhamento\n\nIntegrar vídeos, atividades, registros e revisão final.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-responsaveis-a06-p02"
+      "plannedVideo": "Título: O plano da família\n\nMontar um plano de acompanhamento com quatro movimentos e um registro curto, sem dados da família e sem comparar irmãos.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-responsaveis-a06-p02"
     },
     {
       "key": "ponte-2",
@@ -38,26 +38,26 @@
         "required": true,
         "activity": {
           "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Num simulado houve quatro erros. Três envolviam a base de uma porcentagem. Qual meta de retomada é observável?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Exigir quatro acertos a mais na próxima prova</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Identificar a base e explicá-la em dois problemas novos</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Refazer todos os módulos na mesma tarde</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>O número de acertos resume o resultado. O padrão dos erros revela um ponto de ensino.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>O jovem vai experimentar um simulado cronometrado pela primeira vez. O que preparar?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Prometer um prêmio condicionado ao número de acertos</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Sugerir uso de materiais sem verificar o regulamento</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Conferir regras e combinar como marcar itens para voltar depois</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>A família quer ensaiar organização. O regulamento oficial informa o que é permitido.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
         },
         "checkpoint": {
-          "prompt": "Num simulado houve quatro erros. Três envolviam a base de uma porcentagem. Qual meta de retomada é observável?",
+          "prompt": "O jovem vai experimentar um simulado cronometrado pela primeira vez. O que preparar?",
           "choices": [
             {
               "id": "a",
-              "label": "Exigir quatro acertos a mais na próxima prova"
+              "label": "Prometer um prêmio condicionado ao número de acertos"
             },
             {
               "id": "b",
-              "label": "Identificar a base e explicá-la em dois problemas novos"
+              "label": "Sugerir uso de materiais sem verificar o regulamento"
             },
             {
               "id": "c",
-              "label": "Refazer todos os módulos na mesma tarde"
+              "label": "Conferir regras e combinar como marcar itens para voltar depois"
             }
           ],
           "correctChoiceId": "b",
-          "explanation": "A meta associa o padrão observado a uma ação verificável."
+          "explanation": "Condições claras permitem praticar tempo e retomada sem transformar o ensaio em pressão."
         }
       }
     },
@@ -98,8 +98,8 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Lidar com expectativas de resultado",
-      "objective": "Usar domínio como meta de treino sem prometer medalha.",
+      "title": "Rotina possível e olimpíada sem promessa",
+      "objective": "Organizar uma rotina curta de estudo que sobrevive a uma semana ruim e preparar uma prova como a OLITEF sem prometer resultado.",
       "intent": "explanation",
       "blockKeys": ["video-1", "ponte-1"],
       "workspaceKey": null,
@@ -112,8 +112,8 @@
     },
     {
       "key": "parte-2",
-      "title": "Montar o plano de acompanhamento",
-      "objective": "Integrar vídeos, atividades, registros e revisão final.",
+      "title": "O plano da família",
+      "objective": "Montar um plano de acompanhamento com quatro movimentos e um registro curto, sem dados da família e sem comparar irmãos.",
       "intent": "explanation",
       "blockKeys": ["video-2", "ponte-2"],
       "workspaceKey": null,
