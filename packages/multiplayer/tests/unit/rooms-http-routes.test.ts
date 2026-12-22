@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test'
+import { PROFILE_REVOCATION_PATH } from '@sistemazero/core/multiplayer/profile-revocation'
 import { ROOMS_HTTP_ROUTES } from '../../src/infrastructure/colyseus/server'
 
 // O roteador do Colyseus só repassa à API o que está em `ROOMS_HTTP_ROUTES`: uma rota da API fora
@@ -28,6 +29,9 @@ const SERVED: readonly (readonly ['GET' | 'POST', string])[] = [
   ['POST', `/internal/v1/rooms/${ID}/recover`],
   ['POST', `/internal/v1/rooms/${ID}/shutdown`],
   ['POST', `/internal/v1/rooms/${ID}/remove`],
+  // 5.5c: o aviso imediato ficou fora da tabela e respondia 404 no servidor de verdade.
+  ['POST', PROFILE_REVOCATION_PATH],
+  ['POST', `/internal/v1/rooms/${ID}/recheck`],
 ]
 
 const matches = (pattern: string, path: string) =>

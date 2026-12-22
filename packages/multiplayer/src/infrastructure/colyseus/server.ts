@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { createEndpoint, createRouter, matchMaker, Server } from '@colyseus/core'
+import { PROFILE_REVOCATION_PATH } from '@sistemazero/core/multiplayer/profile-revocation'
 import { AUTHORITATIVE_ROOM_NAME } from '@sistemazero/multiplayer-client/room-protocol'
 import { z } from 'zod'
 import type { RoomRuntimeStore } from '../../application/rooms/room-runtime.store'
@@ -222,6 +223,9 @@ export const ROOMS_HTTP_ROUTES: readonly (readonly [string, 'GET' | 'POST'])[] =
   ['/internal/v1/rooms/:roomId/recover', 'POST'],
   ['/internal/v1/rooms/:roomId/shutdown', 'POST'],
   ['/internal/v1/rooms/:roomId/remove', 'POST'],
+  // Aviso imediato (5.5c): do Members e do Auth (token próprio) e o repasse ao nó dono da sala.
+  [PROFILE_REVOCATION_PATH, 'POST'],
+  ['/internal/v1/rooms/:roomId/recheck', 'POST'],
 ] as const)
 
 /**

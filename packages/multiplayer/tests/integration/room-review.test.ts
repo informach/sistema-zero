@@ -12,6 +12,7 @@ import {
   manifestFor,
   Player,
   post,
+  REVOCATION_TOKEN,
   type RoomsHarness,
   startRooms,
   until,
@@ -428,6 +429,33 @@ dbTest(
     expect(await hostOf(harness, roomId)).toBe(host.actor.subjectId)
     await newcomer.join(roomId, generation)
     expect(newcomer.closedWith).toBeNull()
+  },
+  60_000,
+)
+
+dbTest(
+  '5.5c: o aviso imediato chega pelo servidor de verdade (a rota está na tabela do roteador)',
+  async () => {
+    const harness = await rooms()
+    const { host, roomId, generation } = await openRoom(harness)
+    await host.join(roomId, generation)
+    const send = (token: string) =>
+      fetch(`${harness.endpoint}/internal/v1/revocations`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'x-multiplayer-revocation-token': token },
+        body: JSON.stringify({
+          accountId: host.actor.accountId,
+          profileIds: [],
+          reason: 'account_status',
+        }),
+      })
+    const ok = await send(REVOCATION_TOKEN)
+    expect(ok.status).toBe(200)
+    expect(await ok.json()).toEqual({ rooms: 1 })
+    expect((await send(INTERNAL_TOKEN)).status).toBe(401)
+    // A sala da equipe (sem prazo nem reconferência) segue aberta: o aviso não tira ninguém.
+    await Bun.sleep(1_500)
+    expect(host.closedWith).toBeNull()
   },
   60_000,
 )

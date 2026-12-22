@@ -31,6 +31,8 @@ import { createMultiplayerRig, type MultiplayerRig } from './rig'
 import { publicationBinding, teamActor } from './room-service'
 
 export const INTERNAL_TOKEN = 'token-interno-de-teste-sala-0001'
+/** O token do aviso imediato (5.5c), diferente do interno entre os nós. */
+export const REVOCATION_TOKEN = 'r'.repeat(48)
 export const TEST_ORIGIN = 'https://kids.staging.sistemazero.test'
 
 /**
@@ -198,6 +200,7 @@ export async function startRooms(
       MP_REDIS_NAMESPACE: 'mp',
       MP_HOSTING_POLICY: 'construction',
       MP_DRAIN_GRACE_MS: 20_000,
+      MP_REVOCATION_TOKEN: REVOCATION_TOKEN,
       ...(options.savedProjectStorageBaseUrl
         ? { MP_SAVED_PROJECT_STORAGE_BASE_URL: options.savedProjectStorageBaseUrl }
         : {}),
