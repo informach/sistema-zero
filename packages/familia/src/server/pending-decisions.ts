@@ -7,6 +7,7 @@ import {
 import {
   consentDecisions,
   guardianDecisions,
+  jogoDecisions,
   muralDecisions,
   type PendingChild,
   type PendingDecision,
@@ -19,6 +20,7 @@ import {
   guardianManagement,
   parentMuralPedidos,
 } from '@/server/guardian-management'
+import { multiplayerControlsOffered } from '@/server/multiplayer-controls'
 import { readParentLearnerDirectory } from '@/server/parent-learner-directory'
 import { getSession } from '@/server/session'
 
@@ -77,8 +79,9 @@ export async function lerRota(
 
 /**
  * As decisões que esperam pela pessoa, de todas as crianças: aparelhos, pedidos do Mural,
- * autorizações que mudaram e quem aceitou acompanhar. Lido pelo menu (o número em "Minha família")
- * e pelo Início.
+ * autorizações que mudaram, quem aceitou acompanhar e, com o Multiplayer aberto para as famílias
+ * (`MULTIPLAYER_FAMILY_CONTROLS=on`), os pedidos de jogo de outra família. Lido pelo menu (o número
+ * em "Minha família"), pelo Início e por Minha família.
  */
 export async function readPendingDecisions(request: Request): Promise<PendingDecisions | null> {
   const session = await getSession()
@@ -90,15 +93,20 @@ export async function readPendingDecisions(request: Request): Promise<PendingDec
   if (criancas.length === 0) return { count: 0, items: [] }
   const children = criancas.map((child) => ({ id: child.id, name: child.name }))
   const now = Date.now()
+  const jogos = multiplayerControlsOffered()
+    ? (await import('@/server/shell')).shell.routes.multiplayer.guardianAdmissions.GET
+    : null
   const [aparelhos, ...porFilho] = await Promise.all([
     aparelhosPendentes(children).catch(() => []),
     ...children.map(async (child) => {
-      const [mural, consents, guardians] = await Promise.all([
+      const [mural, consents, guardians, pedidosDeJogo] = await Promise.all([
         lerRota(request, parentMuralPedidos.lista.GET, child, 'mural-pedidos'),
         lerRota(request, familyConsentChanges.GET, child, 'consents/changes'),
         lerRota(request, guardianManagement.management.GET, child, 'guardians?limit=50'),
+        jogos ? lerRota(request, jogos, child, 'multiplayer/pedidos') : null,
       ])
       return [
+        ...jogoDecisions(child, pedidosDeJogo),
         ...muralDecisions(child, mural),
         ...consentDecisions(child, consents),
         ...guardianDecisions(child, guardians, now),

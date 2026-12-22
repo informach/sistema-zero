@@ -3,6 +3,7 @@ import { GuardianManagementViewSchema } from '@sistemazero/core/family-identity/
 import { maskFamilyInvitationEmail } from '@sistemazero/core/family-membership/nickname'
 import { PedidosMuralDoResponsavelSchema } from '@sistemazero/core/mural/pedidos'
 import { z } from 'zod'
+import { lerPedidosDeJogo } from './multiplayer-responsavel'
 
 /**
  * As decisões que esperam pelo responsável (Mesa da família, 15/12/2026): o número amarelo de
@@ -29,6 +30,16 @@ export const PendingDecisionSchema = z.discriminatedUnion('kind', [
     profileId: z.string(),
     name: z.string(),
     purpose: z.string(),
+  }),
+  z.strictObject({
+    /** Multiplayer (5.3b): a criança foi chamada para a sala de outra família. */
+    kind: z.literal('jogo'),
+    profileId: z.string(),
+    name: z.string(),
+    pedidoId: z.string(),
+    hostLabel: z.string(),
+    audience: z.enum(['kids', 'adult']),
+    expiresAt: z.string(),
   }),
   z.strictObject({
     kind: z.literal('responsavel'),
@@ -100,4 +111,17 @@ export function guardianDecisions(
       name: child.name,
       email: maskFamilyInvitationEmail(invitation.recipientEmail),
     }))
+}
+
+/** Os pedidos de jogo de outra família que esperam o responsável da criança (Multiplayer, 5.3b). */
+export function jogoDecisions(child: PendingChild, body: unknown): PendingDecision[] {
+  return lerPedidosDeJogo(child.id, body).map((pedido) => ({
+    kind: 'jogo',
+    profileId: child.id,
+    name: child.name,
+    pedidoId: pedido.id,
+    hostLabel: pedido.hostLabel,
+    audience: pedido.audience,
+    expiresAt: pedido.expiresAt,
+  }))
 }
