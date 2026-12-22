@@ -87,6 +87,15 @@ export class MultiplayerHostingService {
     if ('allowed' in actor) return actor
     // Reconferência (5.5): a sala pela condição do autor; o lugar pela sessão de quem o ocupa.
     if (request.edge === null && !(await this.stillHolds(request))) return deny('session')
+    // Abertura e entrada do adulto (5.5e): a borda confere o token, que segue válido até vencer
+    // depois de a conta ser suspensa ou entrar em remoção; a sessão da criança a borda confere no
+    // Auth a cada pedido. Sem esta pergunta, quem a reconferência tirou voltava pelo mesmo token.
+    if (
+      request.edge !== null &&
+      subject.audience === 'adult' &&
+      !(await this.deps.standing(subject))
+    )
+      return deny('session')
     let accessEnd: Date | null = null
     if (request.purpose === 'host') {
       try {

@@ -957,6 +957,7 @@ export async function createApplication(env: Env): Promise<Application> {
     adultRemovalOperations: new AdultRemovalOperationService(
       new DrizzleAdultRemovalOperationRepository(db, () => new Date()),
       adultRemovalSoleGuardian,
+      (accountId) => multiplayerNotice({ accountId, profileIds: [], reason: 'account_removed' }),
     ),
     adultRemovalPurpose: new ReadAdultRemovalPurposeService(
       new DrizzleAdultRemovalPurposeRepository(db, () => new Date()),

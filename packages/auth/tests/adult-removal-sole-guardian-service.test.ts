@@ -71,4 +71,38 @@ describe('remoção adulta: o único responsável ativo não é removido', () =>
     await new AdultRemovalOperationService(repository as never, passing).confirm(request)
     expect(confirmed).toHaveLength(1)
   })
+
+  test('Multiplayer 5.5e: a confirmação avisa as salas da conta só depois de gravar', async () => {
+    const notices: string[] = []
+    const request = {
+      actor,
+      command: {
+        operationId: randomUUID(),
+        caseId: randomUUID(),
+        target: { kind: 'adult_account' as const, accountId },
+        expectedCaptureHash: 'a'.repeat(64),
+        expectedScopeHash: 'b'.repeat(64),
+        reason: 'Confirmo a análise administrativa e a remoção exclusiva da conta adulta.',
+      },
+    }
+    const failing = {
+      confirm: async () => {
+        throw new Error('caso mudou')
+      },
+    }
+    const notice = (id: string) => notices.push(id)
+    await new AdultRemovalOperationService(failing as never, passing, notice)
+      .confirm(request)
+      .catch(() => undefined)
+    await new AdultRemovalOperationService({ confirm: async () => ({}) } as never, blocking, notice)
+      .confirm(request)
+      .catch(() => undefined)
+    expect(notices).toEqual([])
+    await new AdultRemovalOperationService(
+      { confirm: async () => ({ ok: true }) } as never,
+      passing,
+      notice,
+    ).confirm(request)
+    expect(notices).toEqual([accountId])
+  })
 })

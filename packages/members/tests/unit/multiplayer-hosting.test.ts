@@ -316,6 +316,39 @@ describe('quem pode hospedar, pela regra do editor', () => {
     expect(auth.asked).toEqual([])
   })
 
+  test('5.5e: o adulto só abre ou entra com a conta em condição no Auth (o token segue válido)', async () => {
+    const adult = { accountId: ACCOUNT, profileId: ACCOUNT, audience: 'adult' } as const
+    const adultEdge = {
+      'x-auth-user-id': ACCOUNT,
+      'x-auth-user-role': 'customer',
+      'x-auth-user-status': 'active',
+    }
+    const host = () => ask({ author: adult, edge: adultEdge })
+    const enter = () => ({ purpose: 'participate', participant: adult, edge: adultEdge })
+    const { service, calls } = setup({ coverageEnd: null })
+    expect(await service.decide(host())).toMatchObject({ allowed: true })
+    expect(await service.decide(enter())).toMatchObject({ allowed: true })
+    expect(auth.asked).toEqual([
+      { kind: 'standing', input: adult },
+      { kind: 'standing', input: adult },
+    ])
+    // Conta suspensa ou em remoção: nem abre nem entra, e o editor nem é consultado.
+    auth.holds = false
+    calls.length = 0
+    expect(await service.decide(host())).toEqual({ allowed: false, reason: 'session' })
+    expect(await service.decide(enter())).toEqual({ allowed: false, reason: 'session' })
+    expect(calls).toEqual([])
+    // Auth fora do ar: sobe (indisponível no Multiplayer), nunca vira liberado.
+    auth.down = true
+    await expect(service.decide(enter())).rejects.toThrow('Auth fora do ar')
+    // A criança não pergunta: a borda confere a sessão de estudo no Auth a cada pedido.
+    auth.down = false
+    auth.holds = true
+    auth.asked = []
+    expect(await service.decide(ask())).toMatchObject({ allowed: true })
+    expect(auth.asked).toEqual([])
+  })
+
   test('a prévia da equipe não tem fim nem reconferência (sem sessão ela não seria reconhecida)', async () => {
     const { service } = setup({ coverageEnd: null })
     const staff = {

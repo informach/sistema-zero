@@ -235,8 +235,16 @@ Nada no Core é importado pelo índice `@sistemazero/core/multiplayer` no editor
   arquivado, guarda retirada) ao Multiplayer, que manda reconferir na hora as salas e os lugares
   dessas pessoas. Variáveis: `MP_REVOCATION_TOKEN` no multiplayer e `MULTIPLAYER_REVOCATION_URL` +
   `MULTIPLAYER_REVOCATION_TOKEN` no members e no auth. 5.5d: também ao sair da conta e na exclusão
-  pelo Admin. Ainda sem aviso (cobertos pela reconferência periódica): o fim de assinatura do
-  comércio da Família e a remoção adulta V2.
+  pelo Admin.
+- **5.5e (22/12):** a confirmação da remoção adulta V2 (que bloqueia a conta) avisa com
+  `account_removed`. Na abertura e na entrada do ADULTO, o Members pergunta ao Auth a condição
+  da conta (`subject-standing`), porque o token da borda continua válido até 15 min depois do
+  bloqueio e quem a reconferência tirou voltava por ele. A criança não precisa: a borda confere a
+  sessão de estudo no Auth a cada pedido. O fim de assinatura e a saída antecipada do comércio da
+  Família mexem só nas fontes do modelo novo de direitos (`access_grant_sources`), que ainda
+  roda em sombra: não mudam o direito do editor e não pedem aviso. Quando o modelo novo passar a
+  decidir o editor, `FulfillPurchasedComponentsService.endSubscription` e `endLicenseEarly`
+  passam a avisar pela conta da compra.
 - **A trava sai:** a `TEAM_ROLES` deixa as rotas `/multiplayer/*` do gateway, e a `HostingPolicy`
   vira a única regra.
 - **Antes de a trava sair (achado da revisão da 5.3c parte 2):** a sala sem anfitrião grava esse

@@ -48,6 +48,10 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   reconferir já (`/internal/v1/rooms/:id/recheck` → `recheckNow` → `RightsWatch.demand`). O aviso
   não tira ninguém: a regra de sempre decide. Falha do aviso só registra; a reconferência
   periódica continua valendo. Sala da equipe (sem prazo nem reconferência) não reconfere.
+  5.5d: sair da conta (`session_ended`) e a exclusão pelo Admin (`account_removed`). 5.5e: a
+  confirmação da remoção adulta V2 (`account_removed`), e o Members pergunta a condição do
+  ADULTO no Auth também na abertura e na entrada (o token da borda segue válido até 15 min
+  depois de a conta ser bloqueada; a sessão da criança a borda já confere no Auth).
 - **Retenção do diário (6.5b, migration 0015).** Só com armazenamento que lista por prefixo (R2 ou
   diretório local). (1) Sala ABERTA: o nó dono compacta logo depois de cada checkpoint
   (`afterCheckpoint` → `compactRoom`): ficam os dois checkpoints mais novos (a retomada usa só o
