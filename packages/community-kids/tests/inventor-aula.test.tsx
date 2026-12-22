@@ -34,6 +34,16 @@ const props = {
   voz: false,
 }
 
+test('o diário respeita a pontuação dos objetivos que já terminam em ponto ou pergunta', () => {
+  for (const label of ['Recolha o regador.', 'A flor abriu?']) {
+    const resultado = verificacao(false)
+    const objectives = resultado.objectives.map((caso) => ({ ...caso, label }))
+    expect(resultadoDaVerificacao({ ...resultado, objectives }).texto).toBe(
+      `O jogo passou em 1 de 2 testes. Falta conferir “${label}”`,
+    )
+  }
+})
+
 test('o resultado da verificação vira texto do diário', () => {
   expect(resultadoDaVerificacao(verificacao(true))).toEqual({
     estado: 'confirmada',
@@ -41,7 +51,7 @@ test('o resultado da verificação vira texto do diário', () => {
   })
   expect(resultadoDaVerificacao(verificacao(false))).toEqual({
     estado: 'ainda-nao',
-    texto: '1 de 2 casos bateram. Ainda falha: O drone vira antes da parede.',
+    texto: 'O jogo passou em 1 de 2 testes. Falta conferir “O drone vira antes da parede.”',
   })
 })
 
