@@ -2,7 +2,7 @@
 
 Contrato único dos storyboards das aulas animadas em flat 2D, para todos os cursos e faixas. A direção visual e pedagógica está na [proposta](index.html); este arquivo diz como ela vira cena. Revisto em 22/12/2026, junto com a segunda revisão dos três cursos da Faísca.
 
-**Vale para todas as faixas.** O Zappy, o Dedé e a Debinha falam com a própria voz da Faísca ao Visionário (decisão de 22/12/2026, aplicada primeiro na Faísca e depois do Explorador ao Visionário). O Realizador entra quando o curso dele for revisto.
+**Vale para todas as faixas.** O Zappy, o Dedé e a Debinha falam com a própria voz da Faísca ao Visionário (decisão de 22/12/2026, aplicada primeiro na Faísca e depois do Explorador ao Visionário). No Realizador, quem fala além da Helena e do Zappy são o André e a Débora, as versões adultas do Dedé e da Debinha, com a mesma regra e com mais parcimônia: para 18 anos ou mais, personagem só quando ajuda.
 
 ## O que cada storyboard precisa respeitar
 
@@ -91,6 +91,7 @@ Quando a fala pede que alguém aponte, conte, faça um gesto ou responda, o stor
 - **Eles podem dizer uma frase curta com a própria voz, em todas as faixas.** Dizem o que querem, o que sentem ou o que estão fazendo ("Cadê o meu ursinho?"). Podem também ter uma opinião que a cena vai conferir ("A minha é a mais comprida!"). Do Inventor em diante, a frase é de adolescente: uma aposta, uma objeção ou um plano ("Aposto que a mais barata sai mais cara."), nunca a resposta.
   - Uma frase por clipe, com até 10 palavras até o Construtor e até 14 do Inventor em diante, e no máximo um clipe por aula.
   - Nunca no clipe em que o Zappy fala, nem na abertura do curso, nem na pausa. Assim a criança ouve no máximo duas vozes por clipe.
+  - No Realizador, a mesma regra vale para o André e a Débora (até 14 palavras, voz adulta jovem, lotes `vozes/andre-videos.elevenlabs.txt` e `vozes/debora-videos.elevenlabs.txt`); a frase é de adulto: uma decisão, uma dúvida prática ou um atalho tentador.
   - A frase não responde à pergunta do vídeo nem à do Faça você. A Helena não repete nem conta o que eles disseram.
   - No `cenas.json`, a âncora é a frase inteira, com `pose: falando`. A Helena grava o clipe completo, e o Estúdio troca o trecho (`dialogos`). As falas estão em `vozes/debinha-videos.elevenlabs.txt` e `vozes/dede-videos.elevenlabs.txt`. O tom de cada fala no lote sai da frase (pergunta é `[curious]`; "Ih," e "Ah, não" são `[thoughtful]`; o resto, `[pleased, lively voice]`). Quando a frase é uma objeção, um desânimo ou um plano, o evento leva `"tom"` com uma direção da lista da casa (`[thoughtful]`, `[confident, clear, unhurried voice]`…). Vale também para o Zappy.
   - A voz tem a idade da faixa: criança de 5 a 10 anos até o Construtor, adolescente de 11 a 12, 13 a 14 e 15 a 17 anos nas versões Inventor, Arquiteto e Visionário. Ouvir um teste antes de gravar o curso; se soar como adulto imitando criança ou adolescente, a frase volta para a narração da Helena.

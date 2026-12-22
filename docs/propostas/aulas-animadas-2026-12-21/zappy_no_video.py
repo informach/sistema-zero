@@ -14,18 +14,21 @@ POSES = {'saudacao', 'pensando', 'celebrando', 'dormindo', 'alivio', 'falando'}
 MAX_PALAVRAS = 14
 VERSOES = ('crianca', 'inventor', 'arquiteto', 'visionario')
 # Cada curso é de uma faixa, então cada personagem tem um lote só por curso, qualquer que seja a versão do acervo.
+# No Realizador, o Dedé e a Debinha adultos são o André e a Débora (acervo `andre`, `debora`).
 LOTES = {'zappy': 'zappy-videos.elevenlabs.txt',
          **{f'debinha-{v}': 'debinha-videos.elevenlabs.txt' for v in VERSOES},
-         **{f'dede-{v}': 'dede-videos.elevenlabs.txt' for v in VERSOES}}
-DE_QUEM = {'zappy': 'do Zappy', **{f'debinha-{v}': 'da Debinha' for v in VERSOES}, **{f'dede-{v}': 'do Dedé' for v in VERSOES}}
+         **{f'dede-{v}': 'dede-videos.elevenlabs.txt' for v in VERSOES},
+         'andre': 'andre-videos.elevenlabs.txt', 'debora': 'debora-videos.elevenlabs.txt'}
+DE_QUEM = {'zappy': 'do Zappy', **{f'debinha-{v}': 'da Debinha' for v in VERSOES}, **{f'dede-{v}': 'do Dedé' for v in VERSOES},
+           'andre': 'do André', 'debora': 'da Débora'}
 MAX_PALAVRAS_CRIANCA = 10
 MAX_PALAVRAS_ADOLESCENTE = 14
 
 
 def maximo_do_personagem(quem):
-    """Até 10 palavras na versão criança; até 14 do Inventor em diante (STORYBOARD-EDISVG.md, Elenco)."""
+    """Até 10 palavras na versão criança; até 14 do Inventor em diante e no André e na Débora (STORYBOARD-EDISVG.md, Elenco)."""
     return MAX_PALAVRAS_CRIANCA if quem.endswith('-crianca') else MAX_PALAVRAS_ADOLESCENTE
-CRIANCA_CITADA = re.compile(r'\b(?:Debinha|Dedé|[Ee]la|[Ee]le) (?:\w+ )?(?:perguntou|disse|falou|respondeu)\b')
+CRIANCA_CITADA = re.compile(r'\b(?:Debinha|Dedé|André|Débora|[Ee]la|[Ee]le) (?:\w+ )?(?:perguntou|disse|falou|respondeu)\b')
 CITADO = re.compile(r'\bZappy (?:\w+ )?(?:perguntou|disse|falou|achou|estranhou|pensou|respondeu|ficou pensando|ficou curioso)\b')
 
 
@@ -41,7 +44,7 @@ def falas_do_elenco(eventos):
 
 def linha_da_voz(eventos):
     ditas = falas_do_elenco(eventos)
-    return ['', *[f'**Voz {DE_QUEM[quem]}:** “{f}” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz {"dela" if quem.startswith("debinha") else "dele"} entra no lugar.'
+    return ['', *[f'**Voz {DE_QUEM[quem]}:** “{f}” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz {"dela" if quem.startswith(("debinha", "debora")) else "dele"} entra no lugar.'
                   for quem, f in ditas]] if ditas else []
 
 
