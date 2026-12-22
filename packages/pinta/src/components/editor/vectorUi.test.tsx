@@ -4423,7 +4423,7 @@ describe('desenhar formas pequenas: a régua é em px de tela', () => {
     // Um ÚNICO move e o solto no mesmo turno: a forma sai do gesto, não do render.
     fireEvent.pointerDown(stage, { isPrimary: true, pointerId: 1, clientX: 80, clientY: 80 })
     fireEvent.pointerMove(stage, { pointerId: 1, clientX: 92, clientY: 80 })
-    fireEvent.pointerUp(stage, { pointerId: 1 })
+    fireEvent.pointerUp(stage, { pointerId: 1, clientX: 92, clientY: 80 })
     await waitFor(() => {
       const line = stage.querySelector('line[x1="10"]')
       expect(line?.getAttribute('x2')).toBe('11.5')
@@ -4438,7 +4438,7 @@ describe('desenhar formas pequenas: a régua é em px de tela', () => {
     const antes = stage.querySelectorAll('line').length
     fireEvent.pointerDown(stage, { isPrimary: true, pointerId: 1, clientX: 80, clientY: 80 })
     fireEvent.pointerMove(stage, { pointerId: 1, clientX: 81, clientY: 80 })
-    fireEvent.pointerUp(stage, { pointerId: 1 })
+    fireEvent.pointerUp(stage, { pointerId: 1, clientX: 81, clientY: 80 })
     await Promise.resolve()
     expect(stage.querySelectorAll('line').length).toBe(antes)
     expect(undoButton().disabled).toBe(true)
@@ -4476,7 +4476,7 @@ describe('desenhar formas pequenas: a régua é em px de tela', () => {
     // O começo fica na grade; o fim escapa dela, porque a mão andou.
     fireEvent.pointerDown(stage, { isPrimary: true, pointerId: 1, clientX: 30, clientY: 30 })
     fireEvent.pointerMove(stage, { pointerId: 1, clientX: 34, clientY: 30 })
-    fireEvent.pointerUp(stage, { pointerId: 1 })
+    fireEvent.pointerUp(stage, { pointerId: 1, clientX: 34, clientY: 30 })
     await waitFor(() => {
       const line = stage.querySelector('line[x1="32"]')
       expect(line?.getAttribute('y1')).toBe('32')
@@ -4495,7 +4495,7 @@ describe('desenhar formas pequenas: a régua é em px de tela', () => {
     fireEvent.click(screen.getByRole('button', { name: COPY.tools.line }))
     fireEvent.pointerDown(stage, { isPrimary: true, pointerId: 1, clientX: 100, clientY: 100 })
     fireEvent.pointerMove(stage, { pointerId: 1, clientX: 104, clientY: 100 })
-    fireEvent.pointerUp(stage, { pointerId: 1 })
+    fireEvent.pointerUp(stage, { pointerId: 1, clientX: 104, clientY: 100 })
     await waitFor(() => {
       const line = stage.querySelector('line[x1="6.25"]')
       expect(line?.getAttribute('x2')).toBe('6.5')
@@ -4508,7 +4508,7 @@ describe('desenhar formas pequenas: a régua é em px de tela', () => {
     fireEvent.click(screen.getByRole('button', { name: COPY.tools.line }))
     fireEvent.pointerDown(stage, { isPrimary: true, pointerId: 1, clientX: 100, clientY: 100 })
     fireEvent.pointerMove(stage, { pointerId: 1, clientX: 112, clientY: 100 })
-    fireEvent.pointerUp(stage, { pointerId: 1 })
+    fireEvent.pointerUp(stage, { pointerId: 1, clientX: 112, clientY: 100 })
     await waitFor(() => expect(stage.querySelectorAll('line[x1="100"]').length).toBe(1))
     // Selecionada (moldura) mas sem as oito alças nem a de girar: 12 px é menor que 40.
     expect(stage.querySelectorAll('[data-handle]').length).toBe(0)
@@ -4516,7 +4516,7 @@ describe('desenhar formas pequenas: a régua é em px de tela', () => {
     // O segundo gesto começa onde uma alça estaria (5 px abaixo do meio da linha).
     fireEvent.pointerDown(stage, { isPrimary: true, pointerId: 1, clientX: 106, clientY: 105 })
     fireEvent.pointerMove(stage, { pointerId: 1, clientX: 118, clientY: 105 })
-    fireEvent.pointerUp(stage, { pointerId: 1 })
+    fireEvent.pointerUp(stage, { pointerId: 1, clientX: 118, clientY: 105 })
     await waitFor(() => expect(stage.querySelectorAll('line[y1="105"]').length).toBe(1))
     expect(stage.querySelectorAll('line[x1="100"]').length).toBe(1)
   })
