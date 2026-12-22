@@ -549,6 +549,18 @@ describe('configuração', () => {
       }).PORT,
     ).toBe(3019)
   })
+
+  test('o Python do analisador (MP-22) é opcional e só por caminho absoluto', () => {
+    const base = { MP_DATABASE_URL: 'postgres://x' }
+    expect(loadEnv(base).MP_PYTHON_EXECUTABLE).toBeUndefined()
+    expect(
+      loadEnv({ ...base, MP_PYTHON_EXECUTABLE: '/opt/python/bin/python3.14' }).MP_PYTHON_EXECUTABLE,
+    ).toBe('/opt/python/bin/python3.14')
+    // Nada de procurar no PATH: o executável vem só da configuração confiável.
+    expect(() => loadEnv({ ...base, MP_PYTHON_EXECUTABLE: 'python3' })).toThrow(
+      'MP_PYTHON_EXECUTABLE',
+    )
+  })
 })
 
 describe('HTTP dos convites (5.3a)', () => {

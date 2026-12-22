@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { COMMITTED_KERNEL_HASH } from '@sistemazero/multiplayer-sim/committed-kernel'
 import { compileSavedMultiplayerProject } from '@sistemazero/studio/multiplayer-saved-project'
+import { createServerPythonParser } from '@sistemazero/studio/server-python-parser'
 import { drizzle } from 'drizzle-orm/postgres-js'
 import postgres from 'postgres'
 import { z } from 'zod'
@@ -199,12 +200,17 @@ export function createApplication(
   // conferida e compilada aqui. Sem a base do armazenamento, o tipo fica recusado. A publicação
   // não tem fonte até a MP-27.
   const savedArtifacts = new SavedProjectArtifacts()
+  // MP-22: o analisador Python confiável (só a árvore do programa); sem ele, Python é recusado.
+  const pythonParser = env.MP_PYTHON_EXECUTABLE
+    ? createServerPythonParser({ executable: env.MP_PYTHON_EXECUTABLE })
+    : undefined
   const savedProject = env.MP_SAVED_PROJECT_STORAGE_BASE_URL
     ? new SavedProjectResolver({
         storageBase: new URL(env.MP_SAVED_PROJECT_STORAGE_BASE_URL),
         allowLoopbackHttp: env.NODE_ENV !== 'production',
         kernelHash: COMMITTED_KERNEL_HASH,
-        compile: compileSavedMultiplayerProject,
+        compile: (raw, kernelHash, signal) =>
+          compileSavedMultiplayerProject(raw, kernelHash, signal, { pythonParser }),
         artifacts: savedArtifacts,
         onUnavailable: (name) => log('origin.saved_project_unavailable', { name }),
       })

@@ -1680,6 +1680,13 @@ jobs:
         working-directory: packages/studio
         run: bunx playwright install --with-deps chromium firefox
 
+      # MP-22: a imagem do serviço de salas traz o CPython 3.14.2 do analisador Python. A etapa
+      # `analisador` não lê o repositório (contexto vazio); o build falha se a versão divergir.
+      - name: Imagem do serviço de salas com o Python do analisador
+        run: |
+          docker build --target analisador -t sz-mp-analisador -f packages/multiplayer/Dockerfile "$(mktemp -d)"
+          docker run --rm sz-mp-analisador sh -c '"$MP_PYTHON_EXECUTABLE" -I -B -c "import ast, json, sys; assert sys.version_info[:3] == (3, 14, 2)"'
+
       - uses: actions/download-artifact@v4
         with:
           name: multiplayer-kernel-${{ github.sha }}

@@ -4,17 +4,30 @@
  * chama esta entrada. Mesmo compilador, mesmo descritor do motor e mesmo kernel do laboratório do
  * editor (`editorHost/labCompile.ts`), então a sala online e a local rodam as mesmas regras.
  *
- * Só motores JavaScript: o Python precisa do quadro de análise da distribuição do projeto, que
- * não existe no servidor (fica para quando houver a rota do studio-runtime). Sem DOM
- * (`savedProjectRules.test.ts` confere num processo sem `document`).
+ * Motores JavaScript e, com o analisador Python confiável do serviço (MP-22), o Turtle: o
+ * `analyzer.py` roda no CPython 3.14.2 que a configuração do serviço aponta e só devolve a árvore,
+ * sem executar o programa da criança (plano, `00-contratos-e-decisoes.md`). O descritor do Turtle
+ * é o mesmo do laboratório (`labTurtleDescriptor`, o hash da distribuição Python do projeto); a
+ * tela confere de novo a release pelo catálogo antes de rodar. Sem o analisador, o Python é
+ * recusado como antes. Sem DOM (`savedProjectRules.test.ts` confere num processo sem `document`).
  */
-import type { MultiplayerManifest, RulesArtifact } from '@sistemazero/core/multiplayer'
+import type {
+  EngineDescriptor,
+  MultiplayerManifest,
+  RulesArtifact,
+} from '@sistemazero/core/multiplayer'
 import { ZodError } from 'zod'
 import { ProjectDocumentError } from '../../../core/projectDocumentGuards'
 import type { ServerPythonParser } from '../../../python/language/serverSyntaxError'
 import { prepareEditableStudioProject } from '../../../state/editableProjectValidation'
 import { compileMultiplayerProject } from '../compiler'
-import { isLabPythonEngine, labEngineDescriptor, labSupport } from '../editorHost/labInputs'
+import {
+  isLabPythonEngine,
+  LabProblem,
+  labEngineDescriptor,
+  labSupport,
+} from '../editorHost/labInputs'
+import { labTurtleDescriptor } from '../editorHost/labPython'
 
 export type SavedProjectRules =
   | {
@@ -41,6 +54,10 @@ export async function compileSavedMultiplayerProject(
   raw: unknown,
   kernelHash: string,
   signal: AbortSignal,
+  options: {
+    /** O analisador Python do serviço (`createServerPythonParser`); sem ele, Python é recusado. */
+    readonly pythonParser?: ServerPythonParser
+  } = {},
 ): Promise<SavedProjectRules> {
   let project: Awaited<ReturnType<typeof prepareEditableStudioProject>>
   try {
@@ -59,14 +76,24 @@ export async function compileSavedMultiplayerProject(
       ok: false,
       reason: support.code === 'python' || support.code === 'python-pro' ? 'python' : 'engine',
     }
-  if (isLabPythonEngine(support.engineId)) return { ok: false, reason: 'python' }
+  const python = isLabPythonEngine(support.engineId)
+  if (python && !options.pythonParser) return { ok: false, reason: 'python' }
   const installed = project.installedExtensions?.find((item) => item.id === support.engineId)
   if (!installed?.version) return { ok: false, reason: 'engine', detail: 'Motor sem versão.' }
-  const descriptor = await labEngineDescriptor(support.engineId, installed.version)
+  let descriptor: EngineDescriptor
+  if (python) {
+    const runtime = (project as { readonly runtime?: { readonly manifestSha256?: string } }).runtime
+    try {
+      descriptor = labTurtleDescriptor(installed.version, runtime?.manifestSha256 ?? '')
+    } catch (error) {
+      if (error instanceof LabProblem) return { ok: false, reason: 'engine', detail: error.message }
+      throw error
+    }
+  } else descriptor = await labEngineDescriptor(support.engineId, installed.version)
   signal.throwIfAborted()
   const result = await compileMultiplayerProject(
     { project, descriptor, kernelHash, minimumPlayers: 2 },
-    { signal, pythonParser: NO_PYTHON },
+    { signal, pythonParser: (python && options.pythonParser) || NO_PYTHON },
   )
   if (!result.ok)
     return {

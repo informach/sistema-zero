@@ -2,8 +2,12 @@
  * A sala online do laboratório (Etapa 6.4), na aba "Quatro jogadores": só aparece quando o host
  * passou o adaptador (`multiplayerOnline`, só a equipe). Abre a sala do projeto salvo na conta,
  * mostra o código para as outras pessoas da equipe e monta a tela do jogo da sala com a execução
- * online, no mesmo documento da prévia que a sala local usa.
+ * online, no mesmo documento da prévia que a sala local usa. O Turtle (MP-22) roda na execução
+ * Python protegida, com a admissão da partida online.
  */
+
+import type { StudioRuntimeSelection } from '@sistemazero/core/studio/project-environment'
+import type { BridgeCloseReason } from '@sistemazero/multiplayer-client/bridge'
 import {
   createGatewayJoin,
   createHostSession,
@@ -11,13 +15,15 @@ import {
 } from '@sistemazero/multiplayer-client/host'
 import { type JSX, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { Button } from '#ui'
-import { javaScriptProject } from '../../../core/editableProject'
+import { isPythonProject, javaScriptProject } from '../../../core/editableProject'
 import { buildSavedMultiplayerDocument } from '../../../runtime/javascript/multiplayerDocument'
+import type { PythonMultiplayerAdmission } from '../../../runtime/python/multiplayer/admission'
 import { prepareEditableStudioProject } from '../../../state/editableProjectValidation'
 import { StudioStoresContext } from '../../../state/storesContext'
 import { useStudioConfig } from '../../../studio/config'
 import type { StudioMultiplayerOnline } from '../../../studio/multiplayer-online'
 import { useStudioExecution } from '../../../studio/observation'
+import { useStudioRuntimeEnvironment } from '../../../studio/runtime-environment'
 import type { LocalMultiplayerExecution } from '../bridge/localExecution'
 import { createOnlineMultiplayerExecution } from '../bridge/onlineExecution'
 import { bindLoadedMultiplayerFrame } from '../bridge/window'
@@ -30,6 +36,9 @@ import {
   type OnlineLabState,
   OnlineRoomRefusal,
 } from './labOnline'
+import { labTurtlePresentation, pythonReleaseOpensMultiplayer } from './labPython'
+import { attachedExecution } from './labSession'
+import { createPythonMultiplayerScreen } from './pythonScreen'
 
 const t = simulatorCopy('pt-BR')
 const KNOWN = new Set(simulatorCopyKeys('pt-BR'))
@@ -102,6 +111,9 @@ export function OnlineRoomSection({
   const screen = useRef<HTMLDivElement | null>(null)
   const security = useRef(previewSecurity)
   security.current = previewSecurity
+  const environment = useStudioRuntimeEnvironment()
+  const runtime = useRef({ environment, execution })
+  runtime.current = { environment, execution }
 
   const session = useMemo<OnlineLabSession | null>(() => {
     if (!stores) return null
@@ -120,7 +132,9 @@ export function OnlineRoomSection({
         if (!target) throw new OnlineRoomRefusal('screen')
         const prepared = await prepareEditableStudioProject(artifact.project)
         if (!prepared) throw new OnlineRoomRefusal('document')
-        // A sala online abre só motores JavaScript (o servidor compila só eles).
+        // MP-22: o Turtle roda na execução Python protegida, com a admissão da partida online.
+        if (isPythonProject(prepared))
+          return presentPython(target, prepared, host, artifact, signal)
         const project = javaScriptProject(prepared)
         if (!project) throw new OnlineRoomRefusal('engine')
         const support = labSupport(project)
@@ -163,6 +177,84 @@ export function OnlineRoomSection({
       unmount: () => screen.current?.replaceChildren(),
       onChange: setState,
     })
+
+    /**
+     * A tela Turtle da sala online (MP-22): o projeto que o SERVIDOR conferiu e compilou, na
+     * execução Python protegida, com a release do projeto aprovada pelo catálogo do editor. A
+     * admissão confere que o programa que vai rodar é o mesmo que a sala compilou (projeto e
+     * revisão da fonte) e entrega a execução online, a mesma interface da sala local.
+     */
+    async function presentPython(
+      target: HTMLElement,
+      project: { readonly id: string; readonly runtime?: StudioRuntimeSelection },
+      host: HostSession,
+      artifact: { readonly rules: unknown; readonly declarationRules: unknown },
+      signal: AbortSignal,
+    ): Promise<{ close(reason: BridgeCloseReason): Promise<void> }> {
+      const support = labSupport(project)
+      if (!support.ok || !isLabPythonEngine(support.engineId)) throw new OnlineRoomRefusal('engine')
+      if (!pythonReleaseOpensMultiplayer(runtime.current.environment?.catalog, project.runtime))
+        throw new OnlineRoomRefusal('python-runtime')
+      const { preparePythonExecutionSnapshot } = await import('../../../runtime/python/snapshot')
+      const expected = (await preparePythonExecutionSnapshot(project as never, { signal })).revision
+      let made: LocalMultiplayerExecution | null = null
+      let settle: { resolve(): void; reject(error: unknown): void } = {
+        resolve() {},
+        reject() {},
+      }
+      const attached = new Promise<void>((resolve, reject) => {
+        settle = { resolve, reject }
+      })
+      const admission: PythonMultiplayerAdmission = {
+        signal,
+        async prepare(snapshot, identity, prepareSignal) {
+          if (
+            snapshot.projectId !== project.id ||
+            snapshot.revision !== expected ||
+            identity.revision !== snapshot.revision
+          )
+            throw new OnlineRoomRefusal('changed')
+          const execution = await createOnlineMultiplayerExecution({
+            session: host,
+            rules: artifact.rules,
+            signal: prepareSignal,
+          })
+          made = execution
+          return {
+            execution: attachedExecution(execution, () => settle.resolve()),
+            declarationRules: artifact.declarationRules,
+            presentation: labTurtlePresentation(execution.rules),
+          }
+        },
+      }
+      target.replaceChildren()
+      const controller = await createPythonMultiplayerScreen({
+        screen: target,
+        instanceId: 'multiplayer-online',
+        title: t('online.screen'),
+        dataset: { onlineScreen: '' },
+        project,
+        environment: () => runtime.current.environment,
+        canExecute: () => runtime.current.execution.editingAccess === 'author',
+        writerEpoch: () => runtime.current.execution.writerEpoch ?? null,
+        admission,
+        onFailed: (error) => settle.reject(error),
+      })
+      if (!controller) throw new OnlineRoomRefusal('loading')
+      void controller.run().catch((error) => settle.reject(error))
+      try {
+        await attached
+      } catch (error) {
+        await controller.dispose().catch(() => undefined)
+        throw error
+      }
+      return {
+        async close(reason) {
+          await (made as LocalMultiplayerExecution | null)?.close(reason)
+          await controller.dispose()
+        },
+      }
+    }
   }, [stores, online])
 
   // Sair do painel encerra; perder a autoria (aula ao vivo) também.

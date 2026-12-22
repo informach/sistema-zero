@@ -133,6 +133,8 @@ const ptBR = {
   'online.problem.failed': 'A sala online parou. Seu projeto foi preservado.',
   'online.problem.document': 'O jogo da sala não abriu neste editor. Seu projeto foi preservado.',
   'online.problem.engine': 'Este motor ainda não abre a sala online.',
+  'online.problem.python-runtime':
+    'O ambiente Python deste projeto ainda não abre a sala online. Seu projeto foi preservado.',
   'online.problem.loading': 'O editor ainda está carregando. Tente de novo em alguns segundos.',
   'online.problem.screen': 'A tela da sala não está aberta.',
   'online.problem.OWNERSHIP_UNRESOLVED':
@@ -309,6 +311,8 @@ const en: Record<SimulatorCopyKey, string> = {
   'online.problem.failed': 'The online room stopped. Your project was kept.',
   'online.problem.document': 'The room game did not open in this editor. Your project was kept.',
   'online.problem.engine': 'This engine does not open the online room yet.',
+  'online.problem.python-runtime':
+    'The Python environment of this project does not open the online room yet. Your project was kept.',
   'online.problem.loading': 'The editor is still loading. Try again in a few seconds.',
   'online.problem.screen': 'The room screen is not open.',
   'online.problem.OWNERSHIP_UNRESOLVED':
