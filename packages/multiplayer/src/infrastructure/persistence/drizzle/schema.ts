@@ -594,6 +594,20 @@ export const roomInputBatches = multiplayer.table(
   ],
 )
 
+/**
+ * Retenção do diário (6.5): a sala fechada há mais de um dia teve os objetos privados (checkpoints,
+ * lotes de entrada, regras e órfãos) e as linhas do diário apagados. Uma linha por sala; sem ela,
+ * a limpeza tenta de novo na volta seguinte. A sala fechada não muda (gatilho), por isso o registro
+ * mora aqui.
+ */
+export const roomJournalPurges = multiplayer.table('room_journal_purges', {
+  roomId: uuid('room_id')
+    .primaryKey()
+    .references(() => rooms.id, { onDelete: 'cascade' }),
+  purgedAt: instant('purged_at').notNull(),
+  objects: integer('objects').notNull(),
+})
+
 export const roomEvents = multiplayer.table(
   'room_events',
   {

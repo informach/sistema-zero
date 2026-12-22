@@ -47,7 +47,14 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   salas abertas da conta ou com lugar das pessoas (pela sessão gravada) e manda o nó dono
   reconferir já (`/internal/v1/rooms/:id/recheck` → `recheckNow` → `RightsWatch.demand`). O aviso
   não tira ninguém: a regra de sempre decide. Falha do aviso só registra; a reconferência
-  periódica continua valendo. Sala da equipe (sem prazo nem reconferência) não reconfere. A troca de anfitrião
+  periódica continua valendo. Sala da equipe (sem prazo nem reconferência) não reconfere.
+- **Retenção do diário (6.5, migration 0015).** A cada 10 min (só com armazenamento que lista por
+  prefixo: R2 ou diretório local), o `JournalRetentionService`: (1) sala FECHADA há mais de 24 h
+  (`CLOSED_ROOM_RETENTION_MS`) perde as linhas do diário (comandos, checkpoints, lotes) e todos os
+  objetos do prefixo `rooms/{id}/`, inclusive órfãos e a cópia das regras, e ganha a linha em
+  `room_journal_purges` (a sala fechada não muda, por gatilho); (2) sala ABERTA guarda os dois
+  checkpoints mais novos e perde os mais antigos e os lotes que terminam até o de reserva, a linha
+  antes do objeto. Os comandos da sala aberta ficam (deduplicação). Tudo idempotente entre réplicas. A troca de anfitrião
   apaga o estado na mesma transação, a volta de quem hospedava também, e a sala retomada continua o
   prazo pelo começo gravado. Erro na gravação: a limpeza tenta de novo a cada segundo.
 - **Quem pode jogar** é só a porta `HostingPolicy`. Na construção, `ConstructionTeamPolicy` (só a
