@@ -357,8 +357,9 @@ describe('ProjectList × faixa', () => {
     expect(screen.queryByRole('menuitem', { name: t('projects.delete') })).toBeNull()
     // A cópia ganha o próximo número livre, não "(cópia)".
     fireEvent.click(screen.getByRole('button', { name: 'Fazer uma cópia' }))
-    await waitFor(() => expect(screen.getByRole('button', { name: 'Nave 2' })).toBeTruthy())
-    expect(screen.getByText('Pronto! Fiz uma cópia.')).toBeTruthy()
+    // Espere a gravação antes de calcular os nomes acessíveis de todos os cartões.
+    expect(await screen.findByText('Pronto! Fiz uma cópia.', {}, { timeout: 5000 })).toBeTruthy()
+    expect(await screen.findByRole('button', { name: 'Nave 2' }, { timeout: 5000 })).toBeTruthy()
   })
 
   it('Faísca: "Tirar daqui" some na hora, "Desfazer" devolve e fechar o aviso apaga', async () => {
