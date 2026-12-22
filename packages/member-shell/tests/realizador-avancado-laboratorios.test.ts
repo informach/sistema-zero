@@ -26,7 +26,7 @@ type Rodada = {
   init?: number[]
   speech?: string[]
   proof?: string[]
-  visual: { controls?: { values: unknown[] }[]; opening?: unknown }
+  visual: { controls?: { values: unknown[] }[]; opening?: number }
 }
 type Jogo = { rounds: Rodada[] }
 const jogos = realizadorAdvancedGames as unknown as Jogo[]

@@ -97,8 +97,8 @@ for (const [nivel, jogos] of niveis)
         if (cena.kind !== 'lab') return
         const { m, ler } = montar(nivel, jogos, n, r)
         for (const s of posicoes(cena.visual.controls ?? [])) {
-          const arquiteto: string[] = comEscala(1, () => textos(m.read(s))),
-            visionario: string[] = comEscala(k, () => textos(m.read(s)))
+          const arquiteto = comEscala(1, () => textos(m.read(s))),
+            visionario = comEscala(k, () => textos(m.read(s)))
           const esperado = arquiteto.map((t) => reaisNaEscala(t, k))
           const errado = visionario.findIndex((t, j) => !mesmaConta(t, arquiteto[j] ?? '', k))
           if (errado >= 0 || visionario.length !== esperado.length)
@@ -134,6 +134,7 @@ test('avançado · a meta de cada investigação está no índice que o gabarito
     const valores = EXPERIMENTOS_VA[n as keyof typeof EXPERIMENTOS_VA]?.[1]
     const meta = (METAS_VA as Record<number, unknown>)[n]
     if (meta === undefined) return
+    if (typeof meta !== 'number') throw new Error(`Meta inválida no jogo ${n}`)
     if (!Array.isArray(valores) || valores.indexOf(meta) !== guardado)
       errados.push(
         `jogo ${n}: meta ${String(meta)} no índice ${Array.isArray(valores) ? valores.indexOf(meta) : 'ausente'}, gabarito ${guardado}`,

@@ -491,6 +491,7 @@ export const TESTES_R = {
   ],
 }
 
+/** @type {Record<number, [number, string]>} */
 export const PRATICA_R = {
   1: [350, 'Teste a compra com cada mesa a R$ 350.'],
   2: [300, 'Simule uma devolução de R$ 300 e confira o que saiu da conta de Renata.'],

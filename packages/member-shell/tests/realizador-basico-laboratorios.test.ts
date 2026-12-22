@@ -50,7 +50,7 @@ const textos = (valor: unknown): string[] =>
 
 const VALOR = /R\$\s?(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d{1,2}))?/g
 const valores = (t: string) =>
-  [...t.matchAll(VALOR)].map((v) => Number(v[1].replace(/\./g, '')) + Number(`0.${v[2] ?? 0}`))
+  [...t.matchAll(VALOR)].map((v) => Number(v[1]!.replace(/\./g, '')) + Number(`0.${v[2] ?? 0}`))
 // A conta sem R$ ("40 ÷ 160") também segue a escala no Realizador.
 const CONTA = /^([\d.]+) ÷ ([\d.]+)$/
 const numero = (t: string) => Number(t.replace(/\./g, ''))
