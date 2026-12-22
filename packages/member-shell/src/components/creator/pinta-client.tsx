@@ -25,7 +25,13 @@ import type { CreationsCloud } from '../../lib/creations-cloud'
 import { creatorStorageNamespace } from '../../lib/creator-storage-namespace'
 import type { EmbeddedCreationControl } from '../../lib/embedded-creation-control'
 import type { HostEditorFrameData } from '../../lib/host-chrome'
+import { pensaIdeaBoardPath } from '../../lib/pensa-idea'
 import { navigatePensaMission } from '../../lib/pensa-next-mission'
+import {
+  openPensaSketchInPinta,
+  pintaReturnToPensaPlan,
+  readPensaPolishBoardId,
+} from '../../lib/pensa-pinta-sketch'
 import {
   createCloudMirroredPintaPersistence,
   type PintaPersistenceLike,
@@ -65,6 +71,7 @@ type PintaLoad =
       mod: PintaModule
       cloud: CreationsCloud | null
       persistence: PintaPersistenceLike<PintaWorkshopAsset>
+      pensaDrawingId?: string
     }
   | { key: string; status: 'error' }
 
@@ -91,6 +98,7 @@ export function PintaClient({
   band,
   creationSource,
   studioAvailable,
+  allowPensaSketch = false,
   narrationEnabled = false,
   onCompletionControlChange,
   initialCanvas,
@@ -110,6 +118,8 @@ export function PintaClient({
   /** Virada, lote V6: onde as criações moram, pela leitura de acesso da página (o servidor decide). */
   creationSource?: ServerCreationSource
   studioAvailable: boolean
+  /** O Kids oferece a cópia editável só na Faísca, na sessão com acesso ao Pinta. */
+  allowPensaSketch?: boolean
   narrationEnabled?: boolean
   onCompletionControlChange?: (control: EmbeddedCreationControl | null) => void
   /** O molde de um objeto do Arquipélago: o Pinta abre (ou reabre) a planificação dele. */
@@ -250,13 +260,29 @@ export function PintaClient({
   const [poseDrawingId] = useState(() =>
     !taskId && searchParams.get('pose') === '1' ? searchParams.get('desenho') : null,
   )
-  const [initialAssetId] = useState(() => searchParams.get('desenho'))
+  const [requestedDrawingId] = useState(() => searchParams.get('desenho'))
+  const [requestedPensaBoard] = useState(() =>
+    readPensaPolishBoardId(searchParams.get('caprichar')),
+  )
+  const pensaBoardId =
+    allowPensaSketch && audience === 'kids' && !taskId && !requestedDrawingId && !initialCanvas
+      ? requestedPensaBoard
+      : null
+  const initialAssetId = requestedDrawingId ?? session?.pensaDrawingId
+  const pensaPlanReturn = useMemo(
+    () =>
+      session?.pensaDrawingId && viewerId && pensaBoardId
+        ? pintaReturnToPensaPlan(viewerId, pensaBoardId, localNamespace, session.pensaDrawingId)
+        : undefined,
+    [session?.pensaDrawingId, viewerId, pensaBoardId, localNamespace],
+  )
   useEffect(() => {
-    if (initialAssetId && !taskId) router.replace('/pinta')
-  }, [initialAssetId, taskId, router])
+    if (requestedDrawingId && !taskId) router.replace('/pinta')
+  }, [requestedDrawingId, taskId, router])
 
   useEffect(() => {
     let retired = false
+    const request = new AbortController()
     let cloud: CreationsCloud | null = null
     let persistence: PintaPersistenceLike<PintaWorkshopAsset> | null = null
     async function loadWorkshop() {
@@ -322,7 +348,30 @@ export function PintaClient({
             })
           }
         }
-        setLoad({ key: loadKey, status: 'ready', mod: m, cloud, persistence })
+        const pensaDrawingId =
+          pensaBoardId && viewerId
+            ? await openPensaSketchInPinta({
+                boardId: pensaBoardId,
+                viewerId,
+                persistence,
+                signal: request.signal,
+                existsInAccount: async (id) => {
+                  if (persistence?.accountConfirmation)
+                    return Boolean(await persistence.accountConfirmation.download(id))
+                  if (!cloud?.supported) return false
+                  return Boolean(await cloud.peek(id, { signal: request.signal }))
+                },
+              })
+            : undefined
+        if (!retired)
+          setLoad({
+            key: loadKey,
+            status: 'ready',
+            mod: m,
+            cloud,
+            persistence,
+            ...(pensaDrawingId ? { pensaDrawingId } : {}),
+          })
       } catch {
         if (retired) return
         setLoad({ key: loadKey, status: 'error' })
@@ -331,11 +380,12 @@ export function PintaClient({
     void loadWorkshop()
     return () => {
       retired = true
+      request.abort()
       persistence?.dispose?.()
       // The old profile's documents and outbox stay in its database for the next session.
       cloud?.dispose({ abort: true })
     }
-  }, [audience, loadKey, localNamespace, account, viewerId, source])
+  }, [audience, loadKey, localNamespace, account, viewerId, source, pensaBoardId])
 
   // O selo acompanha a descida (a galeria já abriu com o local; os desenhos de outro aparelho
   // vão chegando). Ao trocar de persistência (perfil), a antiga desliga o que escutava por fora.
@@ -473,6 +523,7 @@ export function PintaClient({
       ...(recordImageExports ? { onImageExported: recordPintaImageExport } : {}),
       // Missão de arte do Pensa: abre a criação pré-configurada (1x no mount).
       ...(initialIntent ? { initialIntent } : {}),
+      ...(pensaPlanReturn ? { pensaPlanReturn } : {}),
       ...(initialCanvas ? { initialCanvas } : {}),
       ...(taskSession ? { taskSession } : {}),
       // Botão "Editar" do Estúdio: abre direto o desenho pedido (1x no mount).
@@ -495,6 +546,7 @@ export function PintaClient({
     router,
     handoff,
     initialAssetId,
+    pensaPlanReturn,
     poseDrawingId,
     missionSession,
     localNamespace,
@@ -515,6 +567,11 @@ export function PintaClient({
     askGuidance,
     frame,
     hostBack,
+    ...(pensaBoardId
+      ? {
+          resolveBack: () => ({ href: pensaIdeaBoardPath(pensaBoardId), label: 'Voltar ao Pensa' }),
+        }
+      : {}),
   })
   // O "Preciso de ajuda" do aviso de recuperação da galeria: o canal de recados do aluno, ligado
   // só com a conta do Pinta dele (o aviso só existe com a nuvem da conta).
@@ -551,11 +608,18 @@ export function PintaClient({
       ) : current?.status === 'error' ? (
         <NaoAbriuDaFaixa
           ferramenta="pinta"
+          {...(pensaBoardId
+            ? { titulo: 'Seu desenho não veio', detalhe: 'Seu desenho continua no Pensa.' }
+            : {})}
           tentarDeNovo={() => setAttempt((value) => value + 1)}
           padrao={
             <div className="grid flex-1 place-items-center p-6 text-center">
               <div className="flex max-w-sm flex-col items-center gap-3">
-                <p className="font-semibold">Não consegui carregar o Pinta.</p>
+                <p className="font-semibold">
+                  {pensaBoardId
+                    ? 'Seu desenho continua no Pensa.'
+                    : 'Não consegui carregar o Pinta.'}
+                </p>
                 <button
                   type="button"
                   onClick={() => setAttempt((value) => value + 1)}

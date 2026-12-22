@@ -27,6 +27,8 @@ import {
   type PensaBoardNode,
   pensaBoardNode,
 } from '@sistemazero/core/pensa'
+import { isFaiscaPintaSketchId } from '@sistemazero/core/pensa/faisca'
+import type { PensaPintaSketchOrigin } from '../../core/types'
 
 export const FAISCA_SLOT_IDS = PENSA_FAISCA_SLOTS
 export type FaiscaSlotId = (typeof FAISCA_SLOT_IDS)[number]
@@ -197,6 +199,23 @@ export interface FaiscaItem {
 export interface FaiscaBoardView {
   groups: Record<FaiscaSlotId, string>
   items: Record<FaiscaSlotId, FaiscaItem | null>
+}
+
+/** Caprichar pode reabrir o desenho que voltou deste quadro. */
+export function faiscaPolishOrigin(
+  doc: PensaBoardDocument,
+  view: FaiscaBoardView,
+  boardId: string,
+): PensaPintaSketchOrigin | null {
+  const who = view.items.quem
+  if (!who) return null
+  if (who.strokes?.length) return { nodeId: who.nodeId, art: JSON.stringify(who.strokes) }
+  const node = who.image && doc.nodes.find((node) => node.id === who.nodeId)
+  const source = node && labelValue(node, PINTA_PREFIX)
+  if (who.image && source && isFaiscaPintaSketchId(boardId, source)) {
+    return { nodeId: who.nodeId, art: who.image }
+  }
+  return null
 }
 
 const SLOT_LABEL = (id: FaiscaSlotId) => `faisca:${id}`

@@ -199,6 +199,8 @@ function Barra({
   closing,
   onDone,
   finishing,
+  onUseInPlan,
+  usingInPlan = false,
   painel = null,
   onPainel,
   naAula = false,
@@ -208,6 +210,8 @@ function Barra({
   closing: boolean
   onDone: () => void
   finishing: boolean
+  onUseInPlan?: (() => void) | undefined
+  usingInPlan?: boolean
   /** O Construtor: o painel aberto e a troca (Plano, Versões, Apoios, Conferir). */
   painel?: PainelDoConstrutor | null
   onPainel?: (painel: PainelDoConstrutor) => void
@@ -230,7 +234,7 @@ function Barra({
           type="button"
           className="pin-faisca-ib"
           aria-label={construtor ? COPY.construtor.voltar : COPY.faisca.back}
-          disabled={closing}
+          disabled={closing || usingInPlan}
           aria-busy={closing}
           onClick={onBack}
         >
@@ -249,7 +253,7 @@ function Barra({
         type="button"
         className="pin-faisca-ib"
         aria-label={COPY.faisca.undo}
-        disabled={!canUndo}
+        disabled={!canUndo || usingInPlan}
         onClick={() => editor.getState().undo()}
       >
         <IconeDesfazer />
@@ -331,7 +335,7 @@ function Barra({
         <button
           type="button"
           className="pin-faisca-pronto"
-          disabled={finishing}
+          disabled={finishing || usingInPlan}
           aria-busy={finishing}
           onClick={onDone}
         >
@@ -339,6 +343,18 @@ function Barra({
           {COPY.faisca.done}
         </button>
       )}
+      {onUseInPlan ? (
+        <button
+          type="button"
+          className="pin-faisca-pronto pin-faisca-usar-no-plano"
+          disabled={closing || finishing || usingInPlan}
+          aria-busy={usingInPlan}
+          onClick={onUseInPlan}
+        >
+          <Traco d="M4 3h12l4 4v14H4z M8 12l3 3 5-5" size={22} />
+          {usingInPlan ? 'Levando seu desenho…' : 'Usar no meu plano'}
+        </button>
+      ) : null}
     </header>
   )
 }
@@ -1024,7 +1040,7 @@ function EditorDasFaixas({
   // O instrumento que escolhe e muda (Mexer na Faísca, Escolher no Explorador e no Construtor).
   const mexerTool: TrilhoTool = band === 'faisca' ? 'mexer' : 'escolher'
   const { editor, session } = useEditorStores()
-  const { adapter, gallery } = usePintaApp()
+  const { adapter, gallery, applyDrawingToPlan } = usePintaApp()
   const { showToast } = useToast()
   const {
     doc,
@@ -1063,6 +1079,32 @@ function EditorDasFaixas({
   const [grossura, setGrossura] = useState(construtor ? 6 : FAISCA_START_WIDTH)
   const linhaNasFormas = band === 'faisca' && tool === 'formas' && vectorTool === 'line'
   const { pronto, finishing, festa, fecharFesta } = useProntoDaFaixa()
+  const sendingPlan = useRef<AbortController | null>(null)
+  const [usingInPlan, setUsingInPlan] = useState(false)
+  useEffect(() => () => sendingPlan.current?.abort(), [])
+
+  async function applyToPlan() {
+    if (!applyDrawingToPlan || sendingPlan.current || closing || finishing) return
+    const request = new AbortController()
+    sendingPlan.current = request
+    setUsingInPlan(true)
+    try {
+      const saved = await editor.getState().flush()
+      const current = editor.getState()
+      if (!saved.ok || current.asset !== current.savedAsset) {
+        if (!request.signal.aborted) showToast('Não consegui guardar seu desenho. Tente de novo.')
+        return
+      }
+      request.signal.throwIfAborted()
+      await applyDrawingToPlan(request.signal)
+    } catch {
+      if (!request.signal.aborted)
+        showToast('Seu desenho está no Pinta. Tente levar ao plano de novo.')
+    } finally {
+      sendingPlan.current = null
+      if (!request.signal.aborted) setUsingInPlan(false)
+    }
+  }
   // Explorador e Construtor: a frase do momento (uma ação, uma parte, um quadro) por cima da do
   // instrumento; trocar de instrumento volta para a dele. A Faísca não usa.
   const [recado, setRecado] = useState<string | null>(null)
@@ -1130,8 +1172,8 @@ function EditorDasFaixas({
     animationId,
     frameIndex,
     gallery,
-    // Na aula não há jogo para reenviar (o bloco é a entrega).
-    send: aula.naAula ? undefined : adapter.resyncToStudio,
+    // A edição iniciada pelo Pensa volta ao plano pela ação explícita do editor.
+    send: aula.naAula || applyDrawingToPlan ? undefined : adapter.resyncToStudio,
     onFailure: (message) => showToast(message ?? COPY.editor.studioSyncFailed),
   })
 
@@ -1793,11 +1835,13 @@ function EditorDasFaixas({
         closing={closing}
         onDone={pronto}
         finishing={finishing}
+        onUseInPlan={band === 'faisca' && applyDrawingToPlan ? applyToPlan : undefined}
+        usingInPlan={usingInPlan}
         painel={painel}
         onPainel={construtor ? trocarPainel : undefined}
         naAula={aula.naAula}
       />
-      <div className="pin-faisca-linha">
+      <div className="pin-faisca-linha" inert={usingInPlan}>
         <Trilho ferramentas={ferramentas} tool={tool} onPick={escolher_} />
         <div className="pin-faisca-centro">
           <div className="pin-faisca-opcoes">

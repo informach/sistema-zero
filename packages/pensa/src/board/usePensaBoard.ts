@@ -148,16 +148,17 @@ export function usePensaBoard(
     return () => clearTimeout(timer)
   }, [board, dirty, readOnly, busy, error, conflict, save])
   function change(next: PensaBoardDocument) {
-    if (readOnly || lock.current || pending.current || conflict || !board) return
+    if (readOnly || lock.current || pending.current || conflict || !board) return false
     const checked = PensaBoardDocumentSchema.safeParse(next)
     if (!checked.success) {
       setError('Este quadro ficou grande. Reduza uma imagem ou alguns registros.')
-      return
+      return false
     }
     setError(null)
     setUndo((stack) => [...stack.slice(-19), board.document])
     setRedo([])
     setBoard({ ...board, document: checked.data })
+    return true
   }
   async function open(id: string) {
     if (dirty || lock.current || (singleBoard && id !== initialId)) return

@@ -1,3 +1,4 @@
+import { isReadonlyImpersonation } from '@sistemazero/member-shell/lib/act'
 import { getEnv } from '@sistemazero/member-shell/lib/env'
 import {
   hasTool,
@@ -78,6 +79,9 @@ export default async function PintaPage() {
       authorNickname={inventor.authorNickname}
       viewerId={session?.id ?? null}
       studioAvailable={studioAvailable}
+      allowPensaSketch={
+        tools.band === 'faisca' && Boolean(session?.id) && !isReadonlyImpersonation(session)
+      }
       narrationEnabled={Boolean(getEnv().ELEVENLABS_API_KEY)}
       // O Pinta essencial nas faixas sem o Pinta completo (Faísca e Explorador).
       allowTools={pintaAllowToolsFromTools(tools)}
