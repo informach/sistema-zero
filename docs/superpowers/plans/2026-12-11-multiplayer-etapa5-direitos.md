@@ -189,6 +189,13 @@ Nada no Core é importado pelo índice `@sistemazero/core/multiplayer` no editor
 - **5.3b:**
   - outra família e convidado: o apelido público do Auth no lugar do nome, a aprovação do responsável daquela criança (por pedido) ou o vínculo de confiança (`trusted_play_links`, revogável);
   - a tela do responsável vai com a proposta das telas (MP-46).
+- **5.3b, servidor feito (22/12, Core aprovado por ela):** o pedido de outra família espera o
+  responsável daquela criança (`guardian_pending`), quem hospeda vê só o apelido público, o
+  responsável aprova ou recusa e pode marcar a criança amiga (vínculo de confiança, desfeito na
+  hora com reconferência dos lugares). Members responde o apelido e a guarda pela rota privada
+  `play-people`. Borda e BFF do Família com a trava da equipe mantida. Adulto de outra conta segue
+  recusado. Ficam para depois: as telas (proposta), os convidados gratuitos (5.4) e a saída da
+  trava (5.5).
 - **5.3c:**
   - expulsar com bloqueio na sala e giro do convite;
   - reações prontas e silenciar;
