@@ -31,7 +31,7 @@ const scenes: Record<string, string[][]> = {
     ['abelha direita cima flor', 'borboleta esquerda cima flor'],
     ['abelha direita pedra flor', 'borboleta pedra cima flor'],
     ['sol chuva guarda', 'sol chuva casa'],
-    ['botao lampada ursinho', 'botao musica'],
+    ['botao lampada ursinho', 'botao toque-ventilador'],
     ['tablet flor album', 'sol peixe barco'],
     ['folha-flor pergunta-fala', 'tablet camera'],
   ],
@@ -96,7 +96,7 @@ export function sparkModel(e: Entry) {
   )
   const props = names.map((name, i) => {
     const step = Math.min(282, 920 / names.length)
-    const scale = (step - 16) / (name === 'tablet' ? 800 : 200)
+    const scale = (step - 16) / (name === 'tablet' ? 800 : name === 'toque-ventilador' ? 350 : 200)
     return {
       id: name + '-' + i,
       arte: ['flor', 'abelha', 'lua', 'estrela', 'lugar', 'cadeirinha', 'vazio'].includes(name)

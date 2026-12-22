@@ -2281,7 +2281,7 @@
       "clipe": "computacao-faisca-a07-p01",
       "aula": 7,
       "titulo": "Um quarto iluminado",
-      "duracaoEstimadaS": 44,
+      "duracaoEstimadaS": 64,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "quarto-da-debinha",
       "objetos": [
@@ -2290,7 +2290,8 @@
         "lampada-acesa",
         "ursinho",
         "cama",
-        "linha-de-ligacao"
+        "linha-de-ligacao",
+        "botao-ligar"
       ],
       "planos": [
         {
@@ -2299,39 +2300,54 @@
         },
         {
           "ancora": "Cadê o meu ursinho?",
+          "plano": "proximo"
+        },
+        {
+          "ancora": "Na parede tem um botão.",
+          "plano": "detalhe"
+        },
+        {
+          "ancora": "quando ela aperta.",
+          "plano": "detalhe"
+        },
+        {
+          "ancora": "A lâmpada acendeu",
           "plano": "conjunto"
         },
         {
-          "ancora": "ela aperta o interruptor na parede",
-          "plano": "detalhe",
-          "alvo": "interruptor"
-        },
-        {
-          "ancora": "a lâmpada acendeu!",
+          "ancora": "Você consegue ver onde está o ursinho?",
           "plano": "conjunto"
         },
         {
-          "ancora": "A mão aperta aqui embaixo,",
+          "ancora": "Ali, em cima da cama!",
+          "plano": "detalhe"
+        },
+        {
+          "ancora": "Ela apertou o botão aqui embaixo,",
           "plano": "conjunto"
         },
         {
-          "ancora": "aperte um interruptor no ar com o dedo.",
+          "ancora": "Vamos brincar com outra lâmpada?",
           "plano": "medio-da-professora"
         },
         {
-          "ancora": "Achou o ursinho!",
+          "ancora": "Aperte o botão no ar com o dedo.",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Acendeu!",
           "plano": "conjunto"
         },
         {
-          "ancora": "a luz precisa apagar.",
+          "ancora": "o que vai acontecer?",
           "plano": "conjunto"
         },
         {
-          "ancora": "O que você acha?",
+          "ancora": "Vamos ver?",
           "plano": "conjunto"
         },
         {
-          "ancora": "Daqui a pouco você vai testar isso com outra luz.",
+          "ancora": "O mesmo botão serve para acender e apagar a luz.",
           "plano": "medio-da-professora"
         }
       ],
@@ -2339,355 +2355,380 @@
         {
           "ancora": "Está escuro no quarto da Debinha.",
           "alvo": "quarto-da-debinha",
-          "mecanismo": "aparecer",
-          "detalhe": "Quarto azul-escuro; Debinha na porta; interruptor na parede; o ursinho é só uma silhueta na cama."
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O quarto está escuro. A porta e o interruptor ficam visíveis. Na cama só aparece uma silhueta."
         },
         {
           "ancora": "Está escuro no quarto da Debinha.",
           "alvo": "debinha-crianca",
           "pose": "pensar",
-          "expressao": "duvida"
+          "expressao": "atencao"
         },
         {
           "ancora": "Cadê o meu ursinho?",
-          "alvo": "debinha-crianca",
+          "alvo": "quarto-da-debinha",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Debinha fala da porta, olhando para dentro do quarto escuro."
+          "detalhe": "A Debinha procura o ursinho e faz a pergunta com a própria voz."
         },
         {
           "ancora": "Cadê o meu ursinho?",
           "alvo": "debinha-crianca",
           "pose": "falando",
-          "expressao": "duvida"
+          "expressao": "curiosa"
         },
         {
-          "ancora": "ela aperta o interruptor na parede",
-          "alvo": "interruptor",
+          "ancora": "Na parede tem um botão.",
+          "alvo": "quarto-da-debinha",
           "mecanismo": "troca-de-estado",
-          "detalhe": "A mão de Debinha aperta o interruptor; ele muda de posição."
+          "detalhe": "A câmera aproxima a Debinha e o interruptor. O botão ganha um contorno."
         },
         {
-          "ancora": "ela aperta o interruptor na parede",
+          "ancora": "Na parede tem um botão.",
+          "alvo": "debinha-crianca",
+          "pose": "olhar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "quando ela aperta.",
+          "alvo": "quarto-da-debinha",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O indicador encosta no interruptor e o clique acompanha o contato."
+        },
+        {
+          "ancora": "quando ela aperta.",
           "alvo": "debinha-crianca",
           "pose": "apontar-d",
           "expressao": "atencao"
         },
         {
-          "ancora": "a lâmpada acendeu!",
-          "alvo": "lampada",
+          "ancora": "A lâmpada acendeu",
+          "alvo": "quarto-da-debinha",
           "mecanismo": "troca-de-estado",
-          "detalhe": "A lâmpada acende e o quarto clareia."
+          "detalhe": "O quarto clareia e a cama fica visível. O ursinho continua no lugar."
         },
         {
-          "ancora": "a lâmpada acendeu!",
+          "ancora": "A lâmpada acendeu",
           "alvo": "debinha-crianca",
           "pose": "surpresa",
-          "expressao": "descoberta"
+          "expressao": "atencao"
         },
         {
-          "ancora": "A mão aperta aqui embaixo,",
-          "alvo": "linha-de-ligacao",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "Uma linha tracejada sobe do interruptor até a lâmpada; os dois recebem contorno."
+          "ancora": "Você consegue ver onde está o ursinho?",
+          "alvo": "quarto-da-debinha",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O quarto permanece aceso. A Debinha espera sem apontar a resposta."
         },
         {
-          "ancora": "A mão aperta aqui embaixo,",
+          "ancora": "Você consegue ver onde está o ursinho?",
+          "alvo": "debinha-crianca",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3
+        },
+        {
+          "ancora": "Ali, em cima da cama!",
+          "alvo": "quarto-da-debinha",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A câmera aproxima o ursinho sobre a cama e só então mostra a Debinha abraçando o brinquedo."
+        },
+        {
+          "ancora": "Ali, em cima da cama!",
+          "alvo": "debinha-crianca",
+          "pose": "comemorar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Ela apertou o botão aqui embaixo,",
+          "alvo": "lampada",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A Helena acompanha a linha do interruptor à lâmpada. A Debinha continua com o ursinho no colo."
+        },
+        {
+          "ancora": "Ela apertou o botão aqui embaixo,",
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "atencao"
         },
         {
-          "ancora": "aperte um interruptor no ar com o dedo.",
-          "alvo": "helena",
+          "ancora": "Vamos brincar com outra lâmpada?",
+          "alvo": "lampada",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Helena aperta no ar."
+          "detalhe": "Em outro cenário, a Helena apresenta uma lâmpada apagada com um botão de ligar."
         },
         {
-          "ancora": "aperte um interruptor no ar com o dedo.",
+          "ancora": "Vamos brincar com outra lâmpada?",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Aperte o botão no ar com o dedo.",
+          "alvo": "lampada",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A Helena faz o gesto. A lâmpada fica apagada durante a espera."
+        },
+        {
+          "ancora": "Aperte o botão no ar com o dedo.",
           "alvo": "helena",
           "pose": "apertar-no-ar",
-          "expressao": "satisfeita"
+          "expressao": "atencao"
         },
         {
-          "ancora": "aperte um interruptor no ar com o dedo.",
+          "ancora": "Aperte o botão no ar com o dedo.",
           "alvo": "cena",
           "mecanismo": "pausa",
           "pausaS": 2,
           "detalhe": "gesto parado à espera da criança; boca em repouso"
         },
         {
-          "ancora": "Achou o ursinho!",
-          "alvo": "ursinho",
+          "ancora": "Acendeu!",
+          "alvo": "lampada",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Debinha abraça o ursinho."
+          "detalhe": "O clique marca o botão pressionado e a lâmpada se ilumina."
         },
         {
-          "ancora": "Achou o ursinho!",
-          "alvo": "debinha-crianca",
-          "pose": "comemorar",
-          "expressao": "satisfeita"
+          "ancora": "Acendeu!",
+          "alvo": "helena",
+          "pose": "surpresa",
+          "expressao": "atencao"
         },
         {
-          "ancora": "a luz precisa apagar.",
-          "alvo": "debinha-crianca",
-          "mecanismo": "mover",
-          "detalhe": "Debinha vai até a parede; a lâmpada continua acesa."
+          "ancora": "o que vai acontecer?",
+          "alvo": "lampada",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A Helena espera, com o botão no mesmo lugar e a luz ainda acesa."
         },
         {
-          "ancora": "a luz precisa apagar.",
-          "alvo": "debinha-crianca",
-          "pose": "pensar",
-          "expressao": "duvida"
-        },
-        {
-          "ancora": "O que você acha?",
-          "alvo": "interruptor",
-          "mecanismo": "lugar-vazio-pulsando",
-          "detalhe": "Nada se move."
-        },
-        {
-          "ancora": "O que você acha?",
+          "ancora": "o que vai acontecer?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         },
         {
-          "ancora": "Daqui a pouco você vai testar isso com outra luz.",
-          "alvo": "helena",
-          "mecanismo": "aparecer",
-          "detalhe": "Helena volta ao primeiro plano; o quarto aceso ao fundo."
+          "ancora": "Vamos ver?",
+          "alvo": "lampada",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A Helena toca de novo. O clique acompanha a luz se apagando."
         },
         {
-          "ancora": "Daqui a pouco você vai testar isso com outra luz.",
+          "ancora": "Vamos ver?",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "O mesmo botão serve para acender e apagar a luz.",
+          "alvo": "lampada",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A Helena retoma os dois efeitos ao lado da lâmpada apagada."
+        },
+        {
+          "ancora": "O mesmo botão serve para acender e apagar a luz.",
           "alvo": "helena",
           "pose": "apresentar",
-          "expressao": "satisfeita"
+          "expressao": "atencao"
         }
       ],
-      "terminaEm": "quarto iluminado, Debinha com a mão perto do interruptor, lâmpada ainda acesa; Helena em escuta"
+      "terminaEm": "Helena ao lado da lâmpada apagada após o segundo toque"
     },
     {
       "clipe": "computacao-faisca-a07-p02",
       "aula": 7,
-      "titulo": "A caixinha de música",
-      "duracaoEstimadaS": 65,
+      "titulo": "O ventilador do Dedé",
+      "duracaoEstimadaS": 68,
       "elenco": ["helena", "dede-crianca", "zappy"],
-      "cenario": "sala-caixinha-de-musica",
-      "objetos": [
-        "caixinha-de-musica",
-        "botao-ligar",
-        "botao-mais",
-        "notas-musicais",
-        "televisao-pequena",
-        "ventilador-pequeno",
-        "computador-pequeno"
-      ],
+      "cenario": "sala-do-dede",
+      "objetos": ["lampada", "ventilador", "botao-ligar", "botao-mais", "helices", "fita"],
       "planos": [
         {
-          "ancora": "O Dedé ganhou uma caixinha de música",
+          "ancora": "No quarto da Debinha,",
           "plano": "conjunto"
         },
         {
-          "ancora": "Esses desenhos contam o que o botão faz.",
-          "plano": "detalhe",
-          "alvo": "botoes"
+          "ancora": "A bolinha com um risquinho",
+          "plano": "detalhe"
         },
         {
-          "ancora": "Esta bolinha com um risquinho em cima é o desenho de ligar,",
-          "plano": "detalhe",
-          "alvo": "botao-ligar"
-        },
-        {
-          "ancora": "muitos aparelhos da sua casa.",
+          "ancora": "também no ventilador do Dedé.",
           "plano": "conjunto"
         },
         {
-          "ancora": "Quando o Dedé toca nela,",
+          "ancora": "a fitinha nem se mexe.",
+          "plano": "detalhe"
+        },
+        {
+          "ancora": "Tem dois botões.",
+          "plano": "detalhe"
+        },
+        {
+          "ancora": "Aponte no ar qual deles faz o ventilador começar a girar.",
           "plano": "conjunto"
         },
         {
-          "ancora": "E este outro é o sinal de mais,",
-          "plano": "detalhe",
-          "alvo": "botao-mais"
-        },
-        {
-          "ancora": "Toque nele no ar comigo!",
-          "plano": "medio-da-professora"
-        },
-        {
-          "ancora": "Repare nas notinhas crescendo!",
+          "ancora": "O Dedé apertou o de ligar.",
           "plano": "conjunto"
         },
         {
-          "ancora": "E se a caixinha estivesse desligada, o sinal de mais ia funcionar?",
+          "ancora": "E se eu quiser mais vento?",
           "plano": "conjunto"
         },
         {
-          "ancora": "O que você acha?",
-          "plano": "comparacao",
-          "alvo": "duas-caixinhas"
+          "ancora": "Qual botão pode ajudar o Dedé agora?",
+          "plano": "conjunto"
         },
         {
-          "ancora": "Agora é a sua vez:",
+          "ancora": "Ele tocou no sinal de mais!",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Agora é a sua vez!",
           "plano": "medio-da-professora"
         }
       ],
       "eventos": [
         {
-          "ancora": "O Dedé ganhou uma caixinha de música",
-          "alvo": "caixinha-de-musica",
-          "mecanismo": "aparecer",
-          "detalhe": "Dedé na sala com a caixinha fechada; dois botões grandes na frente dela."
+          "ancora": "No quarto da Debinha,",
+          "alvo": "quarto-da-debinha",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O quarto clareia no primeiro toque e escurece no segundo, sem mudar de lugar o interruptor."
         },
         {
-          "ancora": "O Dedé ganhou uma caixinha de música",
-          "alvo": "dede-crianca",
-          "pose": "apresentar",
-          "expressao": "satisfeita"
-        },
-        {
-          "ancora": "Esses desenhos contam o que o botão faz.",
-          "alvo": "botoes",
-          "mecanismo": "aparecer",
-          "detalhe": "Os dois botões em detalhe, lado a lado."
-        },
-        {
-          "ancora": "Esses desenhos contam o que o botão faz.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "curiosa"
-        },
-        {
-          "ancora": "Esta bolinha com um risquinho em cima é o desenho de ligar,",
-          "alvo": "botao-ligar",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "O botão de ligar recebe contorno e o desenho aparece grande ao lado."
-        },
-        {
-          "ancora": "Esta bolinha com um risquinho em cima é o desenho de ligar,",
+          "ancora": "No quarto da Debinha,",
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "atencao"
         },
         {
-          "ancora": "muitos aparelhos da sua casa.",
-          "alvo": "aparelhos-da-casa",
-          "mecanismo": "aparecer",
-          "detalhe": "Televisão, computador e ventilador pequenos aparecem em fila, cada um com o mesmo desenho de ligar destacado."
+          "ancora": "A bolinha com um risquinho",
+          "alvo": "ventilador",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A lâmpada surge ao lado do símbolo de ligar e desligar."
         },
         {
-          "ancora": "muitos aparelhos da sua casa.",
+          "ancora": "A bolinha com um risquinho",
           "alvo": "helena",
           "pose": "apresentar",
-          "expressao": "descoberta"
-        },
-        {
-          "ancora": "Quando o Dedé toca nela,",
-          "alvo": "caixinha-de-musica",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Dedé toca o botão de ligar; a música começa e três notinhas saem da caixinha."
-        },
-        {
-          "ancora": "Quando o Dedé toca nela,",
-          "alvo": "dede-crianca",
-          "pose": "apontar-d",
-          "expressao": "satisfeita"
-        },
-        {
-          "ancora": "E este outro é o sinal de mais,",
-          "alvo": "botao-mais",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "O botão de mais recebe contorno."
-        },
-        {
-          "ancora": "E este outro é o sinal de mais,",
-          "alvo": "helena",
-          "pose": "apontar-d",
           "expressao": "atencao"
         },
         {
-          "ancora": "Toque nele no ar comigo!",
-          "alvo": "helena",
+          "ancora": "também no ventilador do Dedé.",
+          "alvo": "ventilador",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Helena toca no ar."
+          "detalhe": "O Dedé aparece com o ventilador desligado. O desenho de ligar é o mesmo da lâmpada."
         },
         {
-          "ancora": "Toque nele no ar comigo!",
+          "ancora": "também no ventilador do Dedé.",
           "alvo": "helena",
-          "pose": "apertar-no-ar",
-          "expressao": "satisfeita"
+          "pose": "olhar",
+          "expressao": "atencao"
         },
         {
-          "ancora": "Toque nele no ar comigo!",
-          "alvo": "dede-crianca",
-          "pose": "apontar-d",
-          "expressao": "satisfeita"
-        },
-        {
-          "ancora": "Toque nele no ar comigo!",
-          "alvo": "cena",
-          "mecanismo": "pausa",
-          "pausaS": 2,
-          "detalhe": "gesto parado à espera da criança; boca em repouso"
-        },
-        {
-          "ancora": "Repare nas notinhas crescendo!",
-          "alvo": "notas-musicais",
+          "ancora": "a fitinha nem se mexe.",
+          "alvo": "ventilador",
           "mecanismo": "troca-de-estado",
-          "detalhe": "As notinhas ficam maiores e passam de três para cinco."
+          "detalhe": "A fita presa ao suporte está caída e as hélices estão paradas."
         },
         {
-          "ancora": "Repare nas notinhas crescendo!",
+          "ancora": "a fitinha nem se mexe.",
           "alvo": "dede-crianca",
-          "pose": "comemorar",
-          "expressao": "satisfeita"
+          "pose": "olhar",
+          "expressao": "atencao"
         },
         {
-          "ancora": "E se a caixinha estivesse desligada, o sinal de mais ia funcionar?",
+          "ancora": "Tem dois botões.",
+          "alvo": "ventilador",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O painel mostra o mais à esquerda e o botão de ligar à direita. Cada desenho recebe um contorno quando é nomeado."
+        },
+        {
+          "ancora": "Tem dois botões.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Aponte no ar qual deles faz o ventilador começar a girar.",
+          "alvo": "ventilador",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Os dois controles ficam à vista sem destaque. A fita e as hélices continuam paradas."
+        },
+        {
+          "ancora": "Aponte no ar qual deles faz o ventilador começar a girar.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 2
+        },
+        {
+          "ancora": "O Dedé apertou o de ligar.",
+          "alvo": "ventilador",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O indicador do Dedé toca o botão de ligar. As hélices começam a girar e a fita balança de leve."
+        },
+        {
+          "ancora": "O Dedé apertou o de ligar.",
+          "alvo": "dede-crianca",
+          "pose": "apontar-e",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "E se eu quiser mais vento?",
           "alvo": "zappy",
-          "mecanismo": "aparecer",
-          "detalhe": "O Zappy aparece no canto, longe dos botões, e fala."
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O Zappy pergunta enquanto o ventilador gira devagar. A Helena escuta."
         },
         {
-          "ancora": "E se a caixinha estivesse desligada, o sinal de mais ia funcionar?",
+          "ancora": "E se eu quiser mais vento?",
           "alvo": "zappy",
           "pose": "falando",
           "expressao": "curiosa"
         },
         {
-          "ancora": "E se a caixinha estivesse desligada, o sinal de mais ia funcionar?",
+          "ancora": "E se eu quiser mais vento?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa"
         },
         {
-          "ancora": "O que você acha?",
-          "alvo": "duas-caixinhas",
-          "mecanismo": "comparar-lado-a-lado",
-          "detalhe": "Ao lado aparece a mesma caixinha apagada, sem notinhas; um ponto de interrogação sobre o sinal de mais dela. Nada é tocado."
+          "ancora": "Qual botão pode ajudar o Dedé agora?",
+          "alvo": "ventilador",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A imagem para com o aparelho ligado e a fita levemente levantada. Os botões ficam sem indicação da resposta."
         },
         {
-          "ancora": "O que você acha?",
+          "ancora": "Qual botão pode ajudar o Dedé agora?",
           "alvo": "helena",
           "pose": "escuta",
-          "expressao": "duvida",
+          "expressao": "curiosa",
           "pausaS": 3
         },
         {
-          "ancora": "Agora é a sua vez:",
-          "alvo": "helena",
-          "mecanismo": "aparecer",
-          "detalhe": "Helena volta ao primeiro plano; as duas caixinhas ao fundo."
+          "ancora": "Ele tocou no sinal de mais!",
+          "alvo": "ventilador",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O Dedé toca o mais. As hélices aceleram e a fita sobe com o vento."
         },
         {
-          "ancora": "Agora é a sua vez:",
+          "ancora": "Ele tocou no sinal de mais!",
+          "alvo": "dede-crianca",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Agora é a sua vez!",
+          "alvo": "ventilador",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A Helena convida a acender e apagar a luz e depois a ligar o ventilador e aumentar o vento. A lâmpada e o ventilador ficam visíveis."
+        },
+        {
+          "ancora": "Agora é a sua vez!",
           "alvo": "helena",
           "pose": "apresentar",
-          "expressao": "satisfeita"
+          "expressao": "atencao"
         }
       ],
-      "terminaEm": "caixinha tocando com notinhas grandes e, ao lado, a mesma caixinha apagada com um ponto de interrogação sobre o sinal de mais; Helena convidando"
+      "terminaEm": "Helena apresenta a lâmpada e o ventilador do Dedé, com os dois símbolos à vista"
     },
     {
       "clipe": "computacao-faisca-a08-p01",

@@ -14,7 +14,7 @@ infantil={
 'Manter a porta fixa e variar o céu. Deslocar os olhos da Debinha para as nuvens e esperar.',
 'Mostrar o céu mudando acima da cesta. Suspender Dedé no centro, sem apontar para abrigo ou jardim.',
 'Isolar o interruptor com um contorno. Alternar a luminosidade da sala mantendo os móveis no mesmo lugar.',
-'Associar notas visíveis ao som e interromper as duas pistas juntas. Comparar os estados da caixinha sem depender da audição.',
+'Mostrar o ventilador parado, girando e soprando mais forte. Manter o mais à esquerda e ligar à direita. A fita mostra a força do vento.',
 'Reduzir o desenho a uma miniatura na tela do álbum, diante da criança. Abrir o álbum sem acender a resposta.',
 'Manter a etiqueta presa à caixa enquanto ela muda de lugar. Desligar o movimento antes de procurar.',
 'Mostrar as duas folhas juntas. Preservar a autoria com a mão de cada criança na borda da própria folha.',

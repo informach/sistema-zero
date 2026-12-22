@@ -6,47 +6,51 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-7.md). V
 
 ## Clipe computacao-faisca-a07-p01 · Um quarto iluminado
 
-Duração estimada: 44 s (pela fala) · Elenco: Helena, Debinha criança · Cenário: `quarto-da-debinha`
+Duração estimada: 64 s (pela fala) · Elenco: Helena, Debinha criança · Cenário: `quarto-da-debinha`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Está escuro no quarto da Debinha.” | conjunto | Quarto azul-escuro; Debinha na porta; interruptor na parede; o ursinho é só uma silhueta na cama. | Debinha procura com o olhar | quarto | situar |
-| 2 | “Cadê o meu ursinho?” | conjunto | Debinha fala da porta, olhando para dentro do quarto escuro. | Debinha fala | quarto | mostrar o que ela quer |
-| 3 | “ela aperta o interruptor na parede” | detalhe | A mão de Debinha aperta o interruptor; ele muda de posição. | Debinha aperta | lâmpada | ação |
-| 4 | “a lâmpada acendeu!” | conjunto | A lâmpada acende e o quarto clareia. | Debinha `surpresa` | interruptor | efeito |
-| 5 | “A mão aperta aqui embaixo,” | conjunto | Uma linha tracejada sobe do interruptor até a lâmpada; os dois recebem contorno. | Helena, pequena no canto, aponta embaixo e depois em cima | quarto | ligar controle e efeito |
-| 6 | “aperte um interruptor no ar com o dedo.” | médio da professora | Helena aperta no ar. **Pausa de 2 s.** | Helena `apertar-no-ar` e espera | quarto ao fundo | participar com o corpo |
-| 7 | “Achou o ursinho!” | conjunto | Debinha abraça o ursinho. | Debinha `comemorar` com o ursinho | lâmpada acesa | resultado |
-| 8 | “a luz precisa apagar.” | conjunto | Debinha vai até a parede; a lâmpada continua acesa. | Debinha `pensar` perto do interruptor | lâmpada | abrir a pergunta |
-| 9 | “O que você acha?” | conjunto | Nada se move. **Pausa de 3 s.** | Helena `escuta` | tudo | prever |
-| 10 | “Daqui a pouco você vai testar isso com outra luz.” | médio da professora | Helena volta ao primeiro plano; o quarto aceso ao fundo. | Helena `apresentar` para a câmera | quarto | passar a vez |
+| 1 | “Está escuro no quarto da Debinha.” | conjunto | O quarto está escuro. A porta e o interruptor ficam visíveis. Na cama só aparece uma silhueta. | Debinha `pensar` | cenário | situar |
+| 2 | “Cadê o meu ursinho?” | próximo | A Debinha procura o ursinho e faz a pergunta com a própria voz. | Debinha `falando` | cenário | apresentar o problema |
+| 3 | “Na parede tem um botão.” | detalhe | A câmera aproxima a Debinha e o interruptor. O botão ganha um contorno. | Debinha `olhar` | cenário | nomear o interruptor |
+| 4 | “quando ela aperta.” | detalhe | O indicador encosta no interruptor e o clique acompanha o contato. | Debinha `apontar-d` | cenário | ligar a luz |
+| 5 | “A lâmpada acendeu” | conjunto | O quarto clareia e a cama fica visível. O ursinho continua no lugar. | Debinha `surpresa` | cenário | perceber o efeito |
+| 6 | “Você consegue ver onde está o ursinho?” | conjunto | O quarto permanece aceso. A Debinha espera sem apontar a resposta. **Pausa de 3 s.** | Debinha `escuta` | tudo | procurar o ursinho |
+| 7 | “Ali, em cima da cama!” | detalhe | A câmera aproxima o ursinho sobre a cama e só então mostra a Debinha abraçando o brinquedo. | Debinha `comemorar` | cenário | resolver a história |
+| 8 | “Ela apertou o botão aqui embaixo,” | conjunto | A Helena acompanha a linha do interruptor à lâmpada. A Debinha continua com o ursinho no colo. | Helena `apontar-d` | cenário | relacionar causa e efeito |
+| 9 | “Vamos brincar com outra lâmpada?” | médio da professora | Em outro cenário, a Helena apresenta uma lâmpada apagada com um botão de ligar. | Helena `apresentar` | cenário | separar a brincadeira da história |
+| 10 | “Aperte o botão no ar com o dedo.” | médio da professora | A Helena faz o gesto. A lâmpada fica apagada durante a espera. **Pausa de 2 s.** | Helena `apertar-no-ar` | tudo | imitar o gesto |
+| 11 | “Acendeu!” | conjunto | O clique marca o botão pressionado e a lâmpada se ilumina. | Helena `surpresa` | cenário | mostrar o resultado da brincadeira |
+| 12 | “o que vai acontecer?” | conjunto | A Helena espera, com o botão no mesmo lugar e a luz ainda acesa. **Pausa de 3 s.** | Helena `escuta` | tudo | prever antes do novo toque |
+| 13 | “Vamos ver?” | conjunto | A Helena toca de novo. O clique acompanha a luz se apagando. | Helena `apontar-d` | cenário | confirmar a previsão |
+| 14 | “O mesmo botão serve para acender e apagar a luz.” | médio da professora | A Helena retoma os dois efeitos ao lado da lâmpada apagada. | Helena `apresentar` | cenário | concluir |
 
 **Voz da Debinha:** “Cadê o meu ursinho?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
-**Termina em:** quarto iluminado, Debinha com a mão perto do interruptor, lâmpada ainda acesa; Helena em escuta.
+**Termina em:** Helena ao lado da lâmpada apagada após o segundo toque.
 
-**Acervo usado:** `helena`, `debinha-crianca`; cenário `quarto-da-debinha`; objetos `interruptor`, `lampada-apagada`, `lampada-acesa`, `ursinho`, `cama`, `linha-de-ligacao`.
+**Acervo usado:** `helena`, `debinha-crianca`; cenário `quarto-da-debinha`; objetos `interruptor`, `lampada-apagada`, `lampada-acesa`, `ursinho`, `cama`, `linha-de-ligacao`, `botao-ligar`.
 
-## Clipe computacao-faisca-a07-p02 · A caixinha de música
+## Clipe computacao-faisca-a07-p02 · O ventilador do Dedé
 
-Duração estimada: 65 s (pela fala) · Elenco: Helena, Dedé criança, Zappy · Cenário: `sala-caixinha-de-musica`
+Duração estimada: 68 s (pela fala) · Elenco: Helena, Dedé criança, Zappy · Cenário: `sala-do-dede`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “O Dedé ganhou uma caixinha de música” | conjunto | Dedé na sala com a caixinha fechada; dois botões grandes na frente dela. | Dedé `apresentar` a caixinha | sala | situar |
-| 2 | “Esses desenhos contam o que o botão faz.” | detalhe | Os dois botões em detalhe, lado a lado. | Helena pequena no canto | caixinha | nomear a ideia |
-| 3 | “Esta bolinha com um risquinho em cima é o desenho de ligar,” | detalhe | O botão de ligar recebe contorno e o desenho aparece grande ao lado. | Helena aponta o desenho | botão de mais | ler o símbolo |
-| 4 | “muitos aparelhos da sua casa.” | conjunto | Televisão, computador e ventilador pequenos aparecem em fila, cada um com o mesmo desenho de ligar destacado. | Helena `apresentar` a fila | caixinha | ligar ao cotidiano |
-| 5 | “Quando o Dedé toca nela,” | conjunto | Dedé toca o botão de ligar; a música começa e três notinhas saem da caixinha. | Dedé toca o botão | aparelhos somem | efeito |
-| 6 | “E este outro é o sinal de mais,” | detalhe | O botão de mais recebe contorno. | Helena aponta | notinhas | ler o símbolo |
-| 7 | “Toque nele no ar comigo!” | médio da professora | Helena toca no ar. **Pausa de 2 s.** | Helena `apertar-no-ar`; Dedé toca o botão de mais | caixinha | participar com o corpo |
-| 8 | “Repare nas notinhas crescendo!” | conjunto | As notinhas ficam maiores e passam de três para cinco. | Dedé `comemorar` curto | botões | efeito |
-| 9 | “E se a caixinha estivesse desligada, o sinal de mais ia funcionar?” | conjunto | O Zappy aparece no canto, longe dos botões, e fala. | Zappy fala; Helena olha para ele, de boca parada | caixinha e botões | pergunta curta do Zappy |
-| 10 | “O que você acha?” | comparação | Ao lado aparece a mesma caixinha apagada, sem notinhas; um ponto de interrogação sobre o sinal de mais dela. Nada é tocado. **Pausa de 3 s.** | Helena `escuta` | tudo | prever |
-| 11 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; as duas caixinhas ao fundo. | Helena `apresentar` para a câmera | caixinhas | passar a vez |
+| 1 | “No quarto da Debinha,” | conjunto | O quarto clareia no primeiro toque e escurece no segundo, sem mudar de lugar o interruptor. | Helena `apontar-d` | cenário | retomar os dois estados da luz |
+| 2 | “A bolinha com um risquinho” | detalhe | A lâmpada surge ao lado do símbolo de ligar e desligar. | Helena `apresentar` | cenário | ligar o símbolo à luz |
+| 3 | “também no ventilador do Dedé.” | conjunto | O Dedé aparece com o ventilador desligado. O desenho de ligar é o mesmo da lâmpada. | Helena `olhar` | cenário | ligar os exemplos |
+| 4 | “a fitinha nem se mexe.” | detalhe | A fita presa ao suporte está caída e as hélices estão paradas. | Dedé `olhar` | cenário | observar antes do toque |
+| 5 | “Tem dois botões.” | detalhe | O painel mostra o mais à esquerda e o botão de ligar à direita. Cada desenho recebe um contorno quando é nomeado. | Helena `apresentar` | cenário | reconhecer os símbolos |
+| 6 | “Aponte no ar qual deles faz o ventilador começar a girar.” | conjunto | Os dois controles ficam à vista sem destaque. A fita e as hélices continuam paradas. **Pausa de 2 s.** | Helena `escuta` | tudo | prever a primeira ação |
+| 7 | “O Dedé apertou o de ligar.” | conjunto | O indicador do Dedé toca o botão de ligar. As hélices começam a girar e a fita balança de leve. | Dedé `apontar-e` | cenário | relacionar ligar e girar |
+| 8 | “E se eu quiser mais vento?” | conjunto | O Zappy pergunta enquanto o ventilador gira devagar. A Helena escuta. | Zappy `falando` | cenário | perguntar como mudar a intensidade |
+| 9 | “Qual botão pode ajudar o Dedé agora?” | conjunto | A imagem para com o aparelho ligado e a fita levemente levantada. Os botões ficam sem indicação da resposta. **Pausa de 3 s.** | Helena `escuta` | tudo | prever a segunda ação |
+| 10 | “Ele tocou no sinal de mais!” | conjunto | O Dedé toca o mais. As hélices aceleram e a fita sobe com o vento. | Dedé `apontar-d` | cenário | distinguir ligar de aumentar |
+| 11 | “Agora é a sua vez!” | médio da professora | A Helena convida a acender e apagar a luz e depois a ligar o ventilador e aumentar o vento. A lâmpada e o ventilador ficam visíveis. | Helena `apresentar` | cenário | passar a vez |
 
-**Voz do Zappy:** “E se a caixinha estivesse desligada, o sinal de mais ia funcionar?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
+**Voz do Zappy:** “E se eu quiser mais vento?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Termina em:** caixinha tocando com notinhas grandes e, ao lado, a mesma caixinha apagada com um ponto de interrogação sobre o sinal de mais; Helena convidando.
+**Termina em:** Helena apresenta a lâmpada e o ventilador do Dedé, com os dois símbolos à vista.
 
-**Acervo usado:** `helena`, `dede-crianca`, `zappy`; cenário `sala-caixinha-de-musica`; objetos `caixinha-de-musica`, `botao-ligar`, `botao-mais`, `notas-musicais`, `televisao-pequena`, `ventilador-pequeno`, `computador-pequeno`.
+**Acervo usado:** `helena`, `dede-crianca`, `zappy`; cenário `sala-do-dede`; objetos `lampada`, `ventilador`, `botao-ligar`, `botao-mais`, `helices`, `fita`.

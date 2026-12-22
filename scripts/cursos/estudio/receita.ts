@@ -43,6 +43,10 @@ const artItem = z.strictObject({
   pulsar: z.array(time).default([]),
   frente: z.boolean().default(false),
   fundoIntegral: z.literal(true).optional(),
+  giro: z
+    .array(z.strictObject({ de: time, ate: time, voltasPorSegundo: z.number().positive().max(3) }))
+    .min(1)
+    .optional(),
   entradaX: z.number().optional(),
   entrada: z.enum(['fixa', 'crescer']).optional(),
   tracarS: z.number().positive().optional(),
@@ -89,6 +93,7 @@ export const recipe = z.strictObject({
               'chuva',
               'clique',
               'caixinha',
+              'vento',
             ]),
             volume: z.number().min(0).max(1),
           }),
@@ -579,6 +584,32 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
         continue
       }
       if (obj.arte === 'abelha' && !obj.silenciosa) cue('abelha', start, r.som.abelha)
+      if (obj.giro) {
+        if (
+          obj.entrada !== 'fixa' ||
+          obj.mover.length ||
+          obj.oscilar ||
+          obj.fundoIntegral ||
+          obj.pegada
+        )
+          throw Error('Separe o rotor da base e fixe sua posição em ' + obj.id)
+        let angle = 0
+        let last = start
+        for (const faixa of obj.giro) {
+          const a = time(faixa.de)
+          const z = time(faixa.ate)
+          if (a < last || z > end) throw Error('Giro fora de cena ou sobreposto em ' + obj.id)
+          check(a, z, obj.id)
+          const next = angle + (z - a) * 360 * faixa.voltasPorSegundo
+          if (next > 10000) throw Error('Divida o giro em trechos menores')
+          api.key(node, 'rotation', [
+            [a, angle],
+            [z, next],
+          ])
+          last = z
+          angle = next
+        }
+      }
       if (obj.entrada === 'crescer') {
         if (
           obj.mover.length ||
