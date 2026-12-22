@@ -206,6 +206,36 @@ export function multiplayerGatewayFromEnv(
         pathPattern: '/multiplayer/v1/admissions/:requestId',
         rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
       },
+      // O responsável da criança de outra família (Etapa 5.3b): os pedidos que esperam por ele e
+      // os vínculos de confiança de uma criança, a decisão de um pedido e o desfazer de um
+      // vínculo. Quem confere a guarda é o serviço (pelo Members); a trava da equipe vale aqui
+      // também até sair, por decisão própria, com as outras rotas.
+      {
+        ...room,
+        id: 'multiplayer-guardian-admissions',
+        methods: ['GET'],
+        pathPattern: '/multiplayer/v1/guardian/children/:profileId/admissions',
+        rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+      },
+      {
+        ...room,
+        id: 'multiplayer-guardian-trusted-links',
+        methods: ['GET'],
+        pathPattern: '/multiplayer/v1/guardian/children/:profileId/trusted-links',
+        rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+      },
+      {
+        ...room,
+        id: 'multiplayer-guardian-admission-decide',
+        pathPattern: '/multiplayer/v1/guardian/admissions/:requestId/:verdict',
+        rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      },
+      {
+        ...room,
+        id: 'multiplayer-guardian-trusted-link-revoke',
+        pathPattern: '/multiplayer/v1/guardian/trusted-links/:linkId/revoke',
+        rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      },
     ],
     socket: {
       id: 'multiplayer-socket',
