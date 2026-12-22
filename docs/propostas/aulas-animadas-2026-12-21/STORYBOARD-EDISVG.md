@@ -87,6 +87,8 @@ Quando a fala pede que alguém aponte, conte, faça um gesto ou responda, o stor
 ## Elenco
 
 - **Professora: Helena, em todas as faixas.** Entra no começo, sai quando o conteúdo precisa da tela inteira (a voz continua) e volta para passar a vez. Na primeira aula do curso ela se apresenta.
+- **Nas formações para professores e educadores, quem conduz os clipes próprios é o Júlio** (decisão de 22/12/2026); os vídeos reaproveitados do Realizador continuam com a Helena. A conferência do curso trata o Júlio como condutor (resposta ao Zappy pelo nome, pausa dele).
+- **Curso que atravessa várias faixas** (formações com uma turma por aula): Dedé e Debinha aparecem na versão da faixa da turma, e cada versão tem o próprio lote de voz (`dede-crianca-videos`, `debinha-arquiteto-videos`…), porque a voz tem a idade da faixa.
 - **Dedé e Debinha** têm a idade da faixa: criança até o Construtor, depois Inventor, Arquiteto e Visionário; no Realizador, André e Débora. Nos cursos para pais, Debinha criança e Dedé Inventor.
 - **Eles podem dizer uma frase curta com a própria voz, em todas as faixas.** Dizem o que querem, o que sentem ou o que estão fazendo ("Cadê o meu ursinho?"). Podem também ter uma opinião que a cena vai conferir ("A minha é a mais comprida!"). Do Inventor em diante, a frase é de adolescente: uma aposta, uma objeção ou um plano ("Aposto que a mais barata sai mais cara."), nunca a resposta.
   - Uma frase por clipe, com até 10 palavras até o Construtor e até 14 do Inventor em diante, e no máximo um clipe por aula.
