@@ -186,7 +186,13 @@ export function OnlineRoomSection({
      */
     async function presentPython(
       target: HTMLElement,
-      project: { readonly id: string; readonly runtime?: StudioRuntimeSelection },
+      project: {
+        readonly id: string
+        readonly kind?: string
+        readonly programmingLanguage?: string
+        readonly installedExtensions?: readonly { readonly id: string }[]
+        readonly runtime?: StudioRuntimeSelection
+      },
       host: HostSession,
       artifact: { readonly rules: unknown; readonly declarationRules: unknown },
       signal: AbortSignal,
