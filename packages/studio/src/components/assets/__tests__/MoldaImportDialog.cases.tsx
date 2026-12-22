@@ -437,6 +437,10 @@ describe('régua pura', () => {
 })
 
 describe('Cenários na mesma galeria do Molda', () => {
+  // A importação monta e verifica o pacote 3D real antes de confirmar a entrada na galeria.
+  const esperarCenario = (nome = 'Praça da Faísca') =>
+    screen.findByText(`Cenário “${nome}” adicionado ao projeto.`, {}, { timeout: 10000 })
+
   const abrir = async (fonte: NonNullable<MoldaLibraryAdapter['cenarios']>) => {
     await openDialog(fakeAdapter({ cenarios: fonte }))
     await click(await screen.findByRole('button', { name: 'Cenários' }))
@@ -448,7 +452,7 @@ describe('Cenários na mesma galeria do Molda', () => {
       antes = { ...useProjectStore.getState().project!.files }
     await abrir(fonte)
     await click(screen.getByRole('button', { name: 'Adicionar ao projeto' }))
-    await screen.findByText('Cenário “Praça da Faísca” adicionado ao projeto.')
+    await esperarCenario()
     const projeto = useProjectStore.getState().project!
     expect(projeto.files).toEqual(antes)
     expect(projeto.assets?.filter((a) => a.kind === 'scene3d')).toHaveLength(1)
@@ -481,7 +485,7 @@ describe('Cenários na mesma galeria do Molda', () => {
     await click(screen.getByRole('button', { name: 'Atualizar cenários' }))
     await screen.findByText(/Revisão 1/)
     await click(screen.getByRole('button', { name: 'Adicionar ao projeto' }))
-    await screen.findByText(/adicionado ao projeto\./)
+    await esperarCenario('Praça revisada')
     const cena = useProjectStore.getState().project?.assets?.find((a) => a.kind === 'scene3d')
     expect(cena).toBeDefined()
   })
@@ -539,7 +543,7 @@ describe('Cenários na mesma galeria do Molda', () => {
       useProjectStore.setState({ project, isDirty: false })
       await abrir(fonte)
       await click(screen.getByRole('button', { name: 'Adicionar ao projeto' }))
-      await screen.findByText('Cenário “Praça da Faísca” adicionado ao projeto.')
+      await esperarCenario()
       const atual = useProjectStore.getState().project!
       if (atual.programmingLanguage !== 'python') throw Error('fixture')
       expect(
@@ -624,11 +628,7 @@ describe('Cenários na mesma galeria do Molda', () => {
     expect(useProjectStore.getState().project?.assets).toEqual([])
     expect(escolhas).toEqual([false])
     await click(juntar)
-    await screen.findByText(
-      'Cenário “Praça da Faísca” adicionado ao projeto.',
-      {},
-      { timeout: 10000 },
-    )
+    await esperarCenario()
     expect(escolhas).toEqual([false, true])
     expect(screen.getByText('Aventura · licença restrita')).not.toBeNull()
     expect(JSON.stringify(await host.abrirCenario(resumo.id))).toBe(antes)
