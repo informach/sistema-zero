@@ -1,5 +1,28 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## Convidado gratuito do Multiplayer (22/12/2026, Etapa 5.4)
+
+- **Claim `guest`** (`{sessionId, accountId, nickname}`, `parseGuestSessionClaim` do core): o
+  `jwt.strategy` recusa (401) a claim junto de `kids`, `pfl`, `act`, `desktop`, `sid` ou `email`, ou
+  fora da forma; aplica `guestMayAccess` (`application/auth/guest-access-policy.ts`) ANTES da ida
+  ao Auth (403 `GUEST_CONTEXT_FORBIDDEN`) e confere a sessão no Auth a cada pedido
+  (`validateGuestSession` → `POST /auth/guest/session/validate`; fora do ar = 503; sem a opção,
+  nenhum convidado vale).
+- **`guestMayAccess`**, caminho a caminho com o método: `GET /auth/guest/me`,
+  `POST /multiplayer/v1/invitations/{resolve,request}`, `GET /multiplayer/v1/admissions/:id`,
+  `POST /multiplayer/v1/rooms/:id/{seats,connect,reports}` e `GET …/rooms/:id/artifact`. Fora:
+  curso, editor, publicação, recompensas, compras, área dos pais, abrir/fechar sala, convite,
+  decisão, expulsão e as rotas do responsável. O socket entra pelo bilhete do `connect`.
+- **Resolvedor:** o convidado vira `{id: sub, role: 'customer', status: 'active', accountId,
+  profileName: apelido, guestSessionId}` (o papel do token nunca vale). Cabeçalho de identidade
+  novo `x-auth-guest-session-id` (removido da entrada, redigido no log), só com a conta e sem
+  outro contexto.
+- **Rotas** (`sponsored-play-routes.ts`): `auth-family-guests-list|guest-create|guest-delete|
+  guest-code` (JWT de conta ativa, `authInternalTransforms`, trilha nas escritas),
+  `auth-guest-session-exchange` (pública, 10/min por IP, código no corpo) e `auth-guest-me`.
+- ⚠️ A trava da equipe (`TEAM_ROLES` nas rotas `/multiplayer/*`) continua: até a 5.5 o convidado
+  passa na política e para no RBAC (403). Teste: `tests/unit/guest-access.test.ts`.
+
 ## O Simulado do Realizador (19/12/2026)
 
 Em `activity-player-routes.ts` (JWT de conta ativa, `membersInternalTransforms`):

@@ -66,6 +66,12 @@ export interface AuthenticatedUser {
   /** ID da sessão Kids assinada; não é a entidade familiar. */
   readonly kidsSessionId?: string
   /**
+   * Multiplayer 5.4: a sessão do CONVIDADO gratuito (claim `guest`) → `x-auth-guest-session-id`.
+   * Vem com `accountId` (o responsável que o criou) e `profileName` (o apelido montado); nunca
+   * com sessão regular, Kids ou desktop.
+   */
+  readonly guestSessionId?: string
+  /**
    * Vínculos ATIVOS com instituições (claim `inst`, Famílias e Escolas, lote 10): os da conta
    * (equipe) ou, na sessão de perfil, os da criança (aluno). Vira `x-auth-institutions`.
    * Ausente = nenhum.
