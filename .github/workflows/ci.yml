@@ -1650,7 +1650,7 @@ jobs:
           path: packages/studio/.cache/playwright-results
           retention-days: 7
 
-  # A sala online do Jogo 2D no editor de verdade: duas janelas do editor (Chromium) jogam a mesma
+  # A sala online do Jogo 2D no editor de verdade: duas janelas do editor (Chromium e Firefox) jogam a mesma
   # sala pelo BFF, pela borda e pelo serviço de salas reais, com Postgres e Redis descartáveis em
   # Docker (`packages/studio/playwright.multiplayer-online.config.ts`).
   multiplayer-online-browser:
@@ -1676,9 +1676,9 @@ jobs:
         with:
           node-version: '24'
 
-      - name: Instalar Chromium do Playwright
+      - name: Instalar Chromium e Firefox do Playwright
         working-directory: packages/studio
-        run: bunx playwright install --with-deps chromium
+        run: bunx playwright install --with-deps chromium firefox
 
       - uses: actions/download-artifact@v4
         with:
