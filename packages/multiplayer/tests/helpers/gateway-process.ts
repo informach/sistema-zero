@@ -87,9 +87,10 @@ export interface GatewayProcess {
  */
 export async function startGateway(
   serviceEndpoint: string,
-  options: { socketOrigins?: readonly string[] } = {},
+  options: { socketOrigins?: readonly string[]; port?: number } = {},
 ): Promise<GatewayProcess> {
-  const port = await availablePort()
+  // `port`: a mesma borda de volta no mesmo endereço (o ensaio da queda no navegador).
+  const port = options.port ?? (await availablePort())
   const child = Bun.spawn([process.execPath, '--no-env-file', 'src/index.ts'], {
     cwd: resolve(import.meta.dir, '../../../api-gateway'),
     // Só o que a config real exige para subir (como o teste de boot do gateway) e o Multiplayer.

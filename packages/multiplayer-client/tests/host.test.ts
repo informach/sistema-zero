@@ -202,6 +202,28 @@ describe('host do navegador (MP-21): a sala online pela borda', () => {
     expect(r.waits).toEqual([10, 20, 40])
   })
 
+  test('sem lista própria, a volta tenta até o prazo de volta da sala (60 s), não só 8 s', async () => {
+    const { reconnectDelaysMs: _lista, ...semLista } = rig().config
+    const r = rig({
+      refuse: (attempt) => (attempt > 1 ? new RoomJoinError('SERVICE_UNAVAILABLE') : null),
+    })
+    const session = await createHostSession({
+      ...semLista,
+      admit: r.config.admit,
+      join: r.config.join,
+      sleep: r.config.sleep,
+    })
+    r.connections[0]!.drop(1006)
+    expect(await session.closed).toBe('transport')
+    const total = r.waits.reduce((sum, ms) => sum + ms, 0)
+    // A sala guarda o lugar por `reconnectMs` (60 s): o navegador tenta durante quase todo o prazo,
+    // começando rápido (queda curta volta logo) e sem passar do prazo do servidor.
+    expect(r.waits.slice(0, 3)).toEqual([250, 500, 1_000])
+    expect(total).toBeGreaterThan(50_000)
+    expect(total).toBeLessThan(60_000)
+    expect(Math.max(...r.waits)).toBeLessThanOrEqual(5_000)
+  })
+
   test('a sala que encerra, troca a conexão ou recusa o protocolo não volta sozinha', async () => {
     for (const [code, reason] of [
       [ROOM_CLOSE_CODES.ended, 'ended'],

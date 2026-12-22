@@ -69,8 +69,27 @@ const storage = startSealedStorage(objects)
 cleanups.push(() => storage.stop())
 const rooms = await startRooms({ savedProjectStorageBaseUrl: storage.base })
 cleanups.push(() => rooms.dispose())
-const gateway = await startGateway(rooms.endpoint, { socketOrigins: [editorOrigin] })
+let gateway = await startGateway(rooms.endpoint, { socketOrigins: [editorOrigin] })
 cleanups.push(() => gateway.stop())
+const gatewayPort = Number(new URL(gateway.url).port)
+
+/**
+ * A queda da borda no meio da partida: o processo da borda sai (os sockets caem como numa queda de
+ * rede) e volta no MESMO endereço depois de `ms`. A sala guarda os lugares por 60 s.
+ */
+let outage: Promise<void> | null = null
+function dropGateway(ms: number) {
+  outage ??= (async () => {
+    await gateway.stop()
+    await Bun.sleep(ms)
+    gateway = await startGateway(rooms.endpoint, {
+      socketOrigins: [editorOrigin],
+      port: gatewayPort,
+    })
+  })().finally(() => {
+    outage = null
+  })
+}
 
 /**
  * As pessoas da equipe do ensaio. Cada navegador usa a sua dupla (Chromium `a`/`b`, Firefox
@@ -209,6 +228,14 @@ const server = Bun.serve({
   async fetch(request) {
     const url = new URL(request.url)
     if (url.pathname === '/healthz') return new Response('ok')
+    if (url.pathname === '/ensaio/borda/cair' && request.method === 'POST') {
+      const ms = Number(url.searchParams.get('ms') ?? '0')
+      if (!Number.isInteger(ms) || ms < 0 || ms > 55_000) return new Response('ms', { status: 400 })
+      dropGateway(ms)
+      return new Response('caiu')
+    }
+    if (url.pathname === '/ensaio/borda' && request.method === 'GET')
+      return new Response(outage ? 'fora' : 'no-ar')
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors })
     if (request.headers.get('origin') !== editorOrigin)
       return new Response('origem', { status: 403 })
@@ -227,15 +254,24 @@ const server = Bun.serve({
     const match = ROOM.exec(url.pathname)
     const context = { params: Promise.resolve({ roomId: decodeURIComponent(match?.[1] ?? '') }) }
     let response: Response
-    if (url.pathname === '/api/multiplayer/salas' && request.method === 'POST')
-      response = await person.rooms.POST(forwarded)
-    else if (match?.[2] === 'entrada' && request.method === 'POST')
-      response = await person.admission.POST(forwarded, context)
-    else if (match?.[2] === 'jogo' && request.method === 'GET')
-      response = await person.artifact.GET(forwarded, context)
-    else if (match?.[2] === 'fim' && request.method === 'POST')
-      response = await person.close.POST(forwarded, context)
-    else return new Response('rota', { status: 404, headers: cors })
+    try {
+      if (url.pathname === '/api/multiplayer/salas' && request.method === 'POST')
+        response = await person.rooms.POST(forwarded)
+      else if (match?.[2] === 'entrada' && request.method === 'POST')
+        response = await person.admission.POST(forwarded, context)
+      else if (match?.[2] === 'jogo' && request.method === 'GET')
+        response = await person.artifact.GET(forwarded, context)
+      else if (match?.[2] === 'fim' && request.method === 'POST')
+        response = await person.close.POST(forwarded, context)
+      else return new Response('rota', { status: 404, headers: cors })
+    } catch (error) {
+      // A borda fora do ar (a queda do ensaio): o BFF do app responde 503, e o navegador tenta de novo.
+      console.error('[ensaio online] o BFF falhou', error)
+      return Response.json(
+        { error: { code: 'SERVICE_UNAVAILABLE' } },
+        { status: 503, headers: cors },
+      )
+    }
     const headers = new Headers(response.headers)
     for (const [name, value] of Object.entries(cors)) headers.set(name, value)
     return new Response(response.body, { status: response.status, headers })
