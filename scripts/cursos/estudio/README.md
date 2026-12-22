@@ -189,3 +189,9 @@ Pedido e estimar operam sobre um clipe. O transporte MCP direto da CLI usa ELEVE
 Para regenerar os desenhos, edite as fontes em art/aulas/flat-2d. Execute gerar-prototipos.py, preparar-edisvg.ts e depois python -B scripts/cursos/estudio/cenas.py. Esta última etapa também gera as peças de arte.py. Os dois HTML da proposta possuem SVGs incorporados. Proteja alterações manuais antes de regenerar pelos scripts gerar-html.py e gerar-revisao.py. O comando bun scripts/cursos/estudio/perfis.ts atualiza a galeria de perfis.
 
 O alinhamento usa MFA 3.3.7 e os [modelos de português](https://github.com/MontrealCorpusTools/mfa-models/releases) de McAuliffe e Sonderegger, v2.0.0a, CC BY 4.0. Na pasta .cache/estudio-aulas ficam acoustic-portuguese_mfa.zip, dictionary-portuguese_brazil_mfa.dict e g2p-portuguese_brazil_mfa.zip. O ambiente local pt usa MAMBA_ROOT_PREFIX em mfa-edi no perfil do usuário. Preserve os arquivos de voz e os registros de geração ao transferir a produção.
+
+### Gravações para responsáveis
+
+O catálogo usa a ordem e a numeração de cada `producao-flat2d/cenas.json`. A chave do clipe identifica a fala. Em Finanças, os 14 clipes **Em casa** vêm antes das 12 partes das aulas 15 a 20. O prefixo do roteiro próprio reinicia em `a01` na aula 15. Preserve as chaves ao editar a formação.
+
+Para atualizar os quatro cursos, deixe `EDISVG_SOMENTE_FAISCA` desativado, rode `python -B scripts/cursos/estudio/revisar.py` e formate os JSON alterados em `art/aulas/direcao` com o Biome do repositório. Repita a geração e confira que os arquivos continuam iguais. Antes de gravar, confira a receita da abertura de **Pensar também se treina** com a intervenção do Zappy e compare os tempos com o roteiro novo. Preserve os vídeos já editados.

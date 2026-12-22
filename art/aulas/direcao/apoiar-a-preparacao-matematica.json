@@ -8,1344 +8,3551 @@
     {
       "clipe": "video-1-ideia",
       "aula": 1,
-      "titulo": "Preparar sem transformar a casa em uma prova",
-      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-01-preparar-sem-transformar-a-casa-em-uma-prova.roteiro.md",
-      "hashFala": "e1e87ed035b0be1f9548aa001222e5f1f8a852a7023c44eabaef8f007962e4e4",
-      "locutor": "helena",
-      "elenco": ["helena"],
-      "cenario": "mesa-de-estudo",
-      "direcao": "Contrapor uma medalha ao registro das estratégias tentadas.",
+      "titulo": "Uma pilha de problemas no sábado",
+      "duracaoEstimadaS": 101,
+      "elenco": ["helena", "julio", "debinha-crianca", "dede-inventor", "zappy"],
+      "figurino": {
+        "helena": "helena-aula",
+        "julio": "julio-casa",
+        "debinha-crianca": "debinha-pijama",
+        "dede-inventor": "dede-pijama"
+      },
+      "cenario": "sala-da-familia",
+      "objetos": [
+        "abertura-do-curso",
+        "bilhete-da-escola",
+        "pilha-de-problemas",
+        "relogio-de-cozinha",
+        "tres-etiquetas"
+      ],
       "planos": [
         {
-          "ancora": "A meta é ampliar repertório, autonomia e capacidade de lidar",
+          "ancora": "Oi, eu sou a Helena.",
           "plano": "medio-da-professora",
-          "alvo": "helena",
-          "transicao": "corte"
+          "alvo": "abertura",
+          "transicao": "continuidade"
         },
         {
-          "ancora": "Comece pelo que a pessoa já consegue mostrar, e ensine",
-          "plano": "detalhe",
-          "alvo": "exemplo",
-          "transicao": "corte"
-        },
-        {
-          "ancora": "Separe esses dois mapas.",
-          "plano": "comparacao",
-          "alvo": "exemplo",
-          "transicao": "corte"
-        },
-        {
-          "ancora": "Combine um objetivo concreto, como organizar os casos de um",
+          "ancora": "Vamos começar?",
           "plano": "conjunto",
-          "alvo": "exemplo",
-          "transicao": "corte"
+          "alvo": "abertura",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Se você estivesse ali, o que faria com aquela pilha de problemas?",
+          "plano": "medio-da-professora",
+          "alvo": "pilha-de-problemas",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "E, antes de concluir que ele não sabe, separe três coisas: ler o enunciado, entender a situação e fazer a conta.",
+          "plano": "detalhe",
+          "alvo": "tres-etiquetas",
+          "transicao": "continuidade"
         }
       ],
       "eventos": [
         {
-          "ancora": "A meta é ampliar repertório, autonomia e capacidade de lidar",
-          "alvo": "helena",
-          "pose": "apresentar"
+          "ancora": "Oi, eu sou a Helena.",
+          "alvo": "abertura",
+          "mecanismo": "aparecer",
+          "detalhe": "Fundo claro do curso; Helena de frente. A Debinha e o Dedé entram ao lado dela quando nomeados, cada um com um cartão discreto de nome e idade."
         },
         {
-          "ancora": "Comece pelo que a pessoa já consegue mostrar, e ensine",
+          "ancora": "Oi, eu sou a Helena.",
           "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Este curso é para quando a escola avisa que vai ter olimpíada de matemática, e você quer ajudar em casa.",
+          "alvo": "abertura",
+          "mecanismo": "aparecer",
+          "detalhe": "Um bilhete da escola aparece ao lado da Helena, com o título “Olimpíada de matemática” e uma data."
+        },
+        {
+          "ancora": "Este curso é para quando a escola avisa que vai ter olimpíada de matemática, e você quer ajudar em casa.",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "E se eu não souber resolver os problemas deles?",
+          "alvo": "zappy",
+          "pose": "falando",
+          "funcao": "fazer a pergunta de quem assiste"
+        },
+        {
+          "ancora": "E se eu não souber resolver os problemas deles?",
+          "alvo": "helena",
+          "pose": "repouso",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Boa pergunta, Zappy!",
+          "alvo": "abertura",
+          "mecanismo": "aparecer",
+          "detalhe": "Três desenhos aparecem um de cada vez, quando nomeados: um balão de pergunta; uma folha com um erro circulado e uma lupa; um calendário com dois dias marcados."
+        },
+        {
+          "ancora": "Boa pergunta, Zappy!",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Boa pergunta, Zappy!",
+          "alvo": "zappy",
+          "pose": "pensando"
+        },
+        {
+          "ancora": "Em cada aula, primeiro você assiste a uma cena aqui de casa, e depois decide o que faria em dois casos.",
+          "alvo": "abertura",
+          "mecanismo": "aparecer",
+          "detalhe": "Os três desenhos ficam pequenos, em fila; ao lado, um vídeo e, depois dele, a tela do Faça você com dois cartões."
+        },
+        {
+          "ancora": "Em cada aula, primeiro você assiste a uma cena aqui de casa, e depois decide o que faria em dois casos.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Em cada aula, primeiro você assiste a uma cena aqui de casa, e depois decide o que faria em dois casos.",
+          "alvo": "zappy",
+          "pose": "saudacao"
+        },
+        {
+          "ancora": "Vamos começar?",
+          "alvo": "abertura",
+          "mecanismo": "troca-estado",
+          "detalhe": "A abertura sai da tela; entra a sala de casa num sábado de manhã."
+        },
+        {
+          "ancora": "Vamos começar?",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Sábado de manhã, o Júlio imprimiu cinquenta problemas de provas antigas, pôs tudo na mesa e marcou uma hora no relógio.",
+          "alvo": "pilha-de-problemas",
+          "mecanismo": "aparecer",
+          "detalhe": "Sala; o Júlio põe uma pilha alta de folhas na mesa de jantar e um relógio de cozinha ao lado; a Debinha e o Dedé chegam de pijama."
+        },
+        {
+          "ancora": "Sábado de manhã, o Júlio imprimiu cinquenta problemas de provas antigas, pôs tudo na mesa e marcou uma hora no relógio.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Sábado de manhã, o Júlio imprimiu cinquenta problemas de provas antigas, pôs tudo na mesa e marcou uma hora no relógio.",
+          "alvo": "julio",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "Sábado de manhã, o Júlio imprimiu cinquenta problemas de provas antigas, pôs tudo na mesa e marcou uma hora no relógio.",
+          "alvo": "debinha-crianca",
+          "pose": "surpresa"
+        },
+        {
+          "ancora": "Sábado de manhã, o Júlio imprimiu cinquenta problemas de provas antigas, pôs tudo na mesa e marcou uma hora no relógio.",
+          "alvo": "dede-inventor",
           "pose": "repouso"
         },
         {
-          "ancora": "Comece pelo que a pessoa já consegue mostrar, e ensine",
-          "alvo": "exemplo",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Contrapor uma medalha ao registro das estratégias tentadas."
+          "ancora": "No terceiro problema, a Debinha começou a chorar.",
+          "alvo": "pilha-de-problemas",
+          "mecanismo": "troca-estado",
+          "detalhe": "A Debinha com a mão no rosto diante da folha; o Dedé larga o lápis e sai pela porta; o relógio continua correndo."
         },
         {
-          "ancora": "Separe esses dois mapas.",
+          "ancora": "No terceiro problema, a Debinha começou a chorar.",
           "alvo": "helena",
+          "pose": "pensar",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "No terceiro problema, a Debinha começou a chorar.",
+          "alvo": "julio",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "No terceiro problema, a Debinha começou a chorar.",
+          "alvo": "debinha-crianca",
+          "pose": "olhos-fechados"
+        },
+        {
+          "ancora": "No terceiro problema, a Debinha começou a chorar.",
+          "alvo": "dede-inventor",
           "pose": "repouso"
         },
         {
-          "ancora": "Combine um objetivo concreto, como organizar os casos de um",
+          "ancora": "Se você estivesse ali, o que faria com aquela pilha de problemas?",
+          "alvo": "pilha-de-problemas",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "A pilha de folhas parada no meio da mesa."
+        },
+        {
+          "ancora": "Se você estivesse ali, o que faria com aquela pilha de problemas?",
           "alvo": "helena",
-          "pose": "escuta"
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Se você estivesse ali, o que faria com aquela pilha de problemas?",
+          "alvo": "julio",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Eu guardei quarenta e nove.",
+          "alvo": "pilha-de-problemas",
+          "mecanismo": "troca-estado",
+          "detalhe": "A pilha some; fica uma folha só no centro da mesa."
+        },
+        {
+          "ancora": "Eu guardei quarenta e nove.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "E, antes de concluir que ele não sabe, separe três coisas: ler o enunciado, entender a situação e fazer a conta.",
+          "alvo": "tres-etiquetas",
+          "mecanismo": "aparecer",
+          "detalhe": "Ao lado da folha, três etiquetas acendem quando nomeadas: “Ler”, “Entender”, “Calcular”."
+        },
+        {
+          "ancora": "Na sua casa, qual dessas três costuma travar primeiro?",
+          "alvo": "tres-etiquetas",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "As três etiquetas paradas, nenhuma marcada."
+        },
+        {
+          "ancora": "Na sua casa, qual dessas três costuma travar primeiro?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
         }
       ],
-      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+      "terminaEm": "a folha única no centro da mesa e as três etiquetas Ler, Entender e Calcular, nenhuma marcada, enquanto quem assiste pensa em qual trava primeiro na sua casa",
+      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-01-preparar-sem-transformar-a-casa-em-uma-prova.roteiro.md",
+      "hashFala": "6ce961d1e4dedc8723ed632a6e1eed33a2a99e3aad09bd9663a5d69acbbd8ab4",
+      "locutor": "helena",
+      "direcao": "a folha única no centro da mesa e as três etiquetas Ler, Entender e Calcular, nenhuma marcada, enquanto quem assiste pensa em qual trava primeiro na sua casa"
     },
     {
       "clipe": "video-1-caso",
       "aula": 1,
-      "titulo": "Uma situação para analisar",
-      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-01-preparar-sem-transformar-a-casa-em-uma-prova.roteiro.md",
-      "hashFala": "1a30954a8ee3949ef79f77b40f99b1b6528bf827c48943411b0b49e100532097",
-      "locutor": "helena",
-      "elenco": ["helena"],
-      "cenario": "mesa-de-estudo",
-      "direcao": "Mostrar o mesmo enunciado ouvido e lido. Preservar o raciocínio da criança.",
+      "titulo": "A fila da merenda",
+      "duracaoEstimadaS": 90,
+      "elenco": ["helena", "debinha-crianca"],
+      "figurino": {
+        "helena": "helena-casa",
+        "debinha-crianca": "debinha-crianca"
+      },
+      "cenario": "mesa-da-cozinha",
+      "objetos": [
+        "folha-do-problema",
+        "fila-de-bonequinhos",
+        "tres-cartoes",
+        "caderno-tres-linhas",
+        "tres-etiquetas"
+      ],
       "planos": [
         {
-          "ancora": "Seu filho resolve um problema quando você lê,",
-          "plano": "medio-da-professora",
-          "alvo": "helena",
-          "transicao": "corte"
+          "ancora": "No domingo, eu sentei com a Debinha e um problema só, de uma prova antiga para o terceiro ano.",
+          "plano": "conjunto",
+          "alvo": "cena",
+          "transicao": "continuidade"
         },
         {
-          "ancora": "mas erra quando precisa ler sozinho.",
-          "plano": "conjunto",
-          "alvo": "exemplo",
-          "transicao": "corte"
+          "ancora": "Na fila da merenda, a Ana ocupa a quarta posição contando da frente, e a sexta posição contando de trás.",
+          "plano": "detalhe",
+          "alvo": "folha-do-problema",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Ela leu sozinha, parou na palavra posição e empurrou a folha.",
+          "plano": "medio-da-professora",
+          "alvo": "folha-do-problema",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Ela pegou o lápis e desenhou a fila: três bonequinhos na frente, a Ana, e cinco atrás.",
+          "plano": "detalhe",
+          "alvo": "fila-de-bonequinhos",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "O problema não era de matemática, era uma palavra.",
+          "plano": "medio-da-professora",
+          "alvo": "tres-cartoes",
+          "transicao": "continuidade"
         }
       ],
       "eventos": [
         {
-          "ancora": "Seu filho resolve um problema quando você lê,",
-          "alvo": "helena",
-          "pose": "apresentar"
+          "ancora": "No domingo, eu sentei com a Debinha e um problema só, de uma prova antiga para o terceiro ano.",
+          "alvo": "cena",
+          "mecanismo": "aparecer",
+          "detalhe": "Mesa da cozinha; Helena e Debinha sentadas lado a lado; uma folha com um problema e um lápis."
         },
         {
-          "ancora": "mas erra quando precisa ler sozinho.",
+          "ancora": "No domingo, eu sentei com a Debinha e um problema só, de uma prova antiga para o terceiro ano.",
           "alvo": "helena",
-          "pose": "escuta"
+          "pose": "sentado",
+          "expressao": "curiosa"
         },
         {
-          "ancora": "mas erra quando precisa ler sozinho.",
-          "alvo": "exemplo",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Mostrar o mesmo enunciado ouvido e lido. Preservar o raciocínio da criança."
+          "ancora": "No domingo, eu sentei com a Debinha e um problema só, de uma prova antiga para o terceiro ano.",
+          "alvo": "debinha-crianca",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Na fila da merenda, a Ana ocupa a quarta posição contando da frente, e a sexta posição contando de trás.",
+          "alvo": "folha-do-problema",
+          "mecanismo": "aparecer",
+          "detalhe": "O enunciado escrito na folha, em letra grande, com uma fila de bonequinhos só de contorno ao lado, sem números."
+        },
+        {
+          "ancora": "Ela leu sozinha, parou na palavra posição e empurrou a folha.",
+          "alvo": "folha-do-problema",
+          "mecanismo": "troca-estado",
+          "detalhe": "A Debinha afasta a folha com as duas mãos; a palavra “posição” fica sublinhada a lápis."
+        },
+        {
+          "ancora": "Ela leu sozinha, parou na palavra posição e empurrou a folha.",
+          "alvo": "helena",
+          "pose": "sentado",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Ela leu sozinha, parou na palavra posição e empurrou a folha.",
+          "alvo": "debinha-crianca",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Esse eu não sei fazer, mãe.",
+          "alvo": "debinha-crianca",
+          "pose": "falando",
+          "funcao": "o que ela sente",
+          "tom": "[thoughtful]"
+        },
+        {
+          "ancora": "Esse eu não sei fazer, mãe.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "O que você faria agora: explicaria a conta, trocaria por um problema mais fácil, ou leria junto com ela?",
+          "alvo": "tres-cartoes",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "Três cartões aparecem ao lado da mesa: “Explicar a conta”, “Problema mais fácil”, “Ler junto”."
+        },
+        {
+          "ancora": "O que você faria agora: explicaria a conta, trocaria por um problema mais fácil, ou leria junto com ela?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "O que você faria agora: explicaria a conta, trocaria por um problema mais fácil, ou leria junto com ela?",
+          "alvo": "debinha-crianca",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Eu li junto, devagar, sem apertar a voz em nenhum número.",
+          "alvo": "tres-cartoes",
+          "mecanismo": "contorno",
+          "detalhe": "O cartão “Ler junto” ganha contorno; o dedo da Helena acompanha a linha, no mesmo ritmo."
+        },
+        {
+          "ancora": "Eu li junto, devagar, sem apertar a voz em nenhum número.",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Eu li junto, devagar, sem apertar a voz em nenhum número.",
+          "alvo": "debinha-crianca",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Ela pegou o lápis e desenhou a fila: três bonequinhos na frente, a Ana, e cinco atrás.",
+          "alvo": "fila-de-bonequinhos",
+          "mecanismo": "contar",
+          "detalhe": "O desenho da Debinha aparece traço a traço: três bonequinhos, a Ana de laço, cinco bonequinhos; cada um acende quando é contado, até o 9.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "No caderno, eu anotei três linhas.",
+          "alvo": "caderno-tres-linhas",
+          "mecanismo": "aparecer",
+          "detalhe": "Um caderninho com três linhas, escritas uma de cada vez: “Ler: parou em posição”, “Entender: desenhou a fila”, “Conta: um por um”."
+        },
+        {
+          "ancora": "O problema não era de matemática, era uma palavra.",
+          "alvo": "tres-cartoes",
+          "mecanismo": "troca-estado",
+          "detalhe": "O cartão “Problema mais fácil” ganha um X discreto, sem sumir; o desenho da fila fica ao lado."
+        },
+        {
+          "ancora": "O problema não era de matemática, era uma palavra.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "O problema não era de matemática, era uma palavra.",
+          "alvo": "debinha-crianca",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "E na sua casa: quando a lição trava, você já sabe se foi a leitura, o entendimento ou a conta?",
+          "alvo": "tres-etiquetas",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "Volta às três etiquetas “Ler”, “Entender”, “Calcular”, paradas."
+        },
+        {
+          "ancora": "E na sua casa: quando a lição trava, você já sabe se foi a leitura, o entendimento ou a conta?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "atencao",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
         }
       ],
-      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+      "terminaEm": "as três etiquetas Ler, Entender e Calcular paradas, enquanto quem assiste pensa na última lição que travou em casa",
+      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-01-preparar-sem-transformar-a-casa-em-uma-prova.roteiro.md",
+      "hashFala": "adb21b9fefb0ba9919bfe84bb3070891f661b204c9b4f72ce419d7aadb58c856",
+      "locutor": "helena",
+      "direcao": "as três etiquetas Ler, Entender e Calcular paradas, enquanto quem assiste pensa na última lição que travou em casa"
     },
     {
       "clipe": "video-1-aplicar",
       "aula": 1,
-      "titulo": "Leve a ideia para sua prática",
-      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-01-preparar-sem-transformar-a-casa-em-uma-prova.roteiro.md",
-      "hashFala": "68d4e5f22ed19713dc7fbdd037e7b99bf74eef5d62f23f237edfa1ba12bd3cbb",
-      "locutor": "helena",
+      "titulo": "Nesta semana: um problema, três linhas",
+      "duracaoEstimadaS": 57,
       "elenco": ["helena"],
-      "cenario": "mesa-de-estudo",
-      "direcao": "Separar leitura, compreensão e cálculo em três campos.",
+      "figurino": {
+        "helena": "helena-casa"
+      },
+      "cenario": "quadro-da-helena",
+      "objetos": [
+        "folha-do-problema",
+        "provas-antigas",
+        "caderno-tres-linhas",
+        "calendario-da-semana"
+      ],
       "planos": [
         {
-          "ancora": "Escolha um problema, leia sem enfatizar pistas e registre separadamente",
+          "ancora": "Nesta semana, faça como eu fiz no domingo, com uma diferença: quem escolhe o problema é você, e ele precisa ser da idade do seu filho.",
           "plano": "medio-da-professora",
-          "alvo": "helena",
-          "transicao": "corte"
+          "alvo": "cena",
+          "transicao": "continuidade"
         },
         {
-          "ancora": "Confira sua proposta por este critério: Distingue apoio de leitura",
+          "ancora": "Pode ser um problema da lição de casa, ou das provas antigas da OBMEP, que ficam no site oficial junto com as soluções.",
           "plano": "detalhe",
-          "alvo": "exemplo",
-          "transicao": "corte"
+          "alvo": "provas-antigas",
+          "transicao": "continuidade"
         },
         {
-          "ancora": "Quando terminar, clique em Concluir aula.",
-          "plano": "conjunto",
-          "alvo": "exemplo",
-          "transicao": "corte"
+          "ancora": "Se faltar tempo, um problema só já basta.",
+          "plano": "medio-da-professora",
+          "alvo": "caderno-tres-linhas",
+          "transicao": "continuidade"
         }
       ],
       "eventos": [
         {
-          "ancora": "Escolha um problema, leia sem enfatizar pistas e registre separadamente",
-          "alvo": "helena",
-          "pose": "apresentar"
+          "ancora": "Nesta semana, faça como eu fiz no domingo, com uma diferença: quem escolhe o problema é você, e ele precisa ser da idade do seu filho.",
+          "alvo": "cena",
+          "mecanismo": "aparecer",
+          "detalhe": "Helena de frente; a folha do problema e o caderninho de três linhas, pequenos, no canto."
         },
         {
-          "ancora": "Confira sua proposta por este critério: Distingue apoio de leitura",
+          "ancora": "Nesta semana, faça como eu fiz no domingo, com uma diferença: quem escolhe o problema é você, e ele precisa ser da idade do seu filho.",
           "alvo": "helena",
-          "pose": "repouso"
+          "pose": "apresentar",
+          "expressao": "curiosa"
         },
         {
-          "ancora": "Confira sua proposta por este critério: Distingue apoio de leitura",
-          "alvo": "exemplo",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Separar leitura, compreensão e cálculo em três campos."
+          "ancora": "Pode ser um problema da lição de casa, ou das provas antigas da OBMEP, que ficam no site oficial junto com as soluções.",
+          "alvo": "provas-antigas",
+          "mecanismo": "aparecer",
+          "detalhe": "Uma folha de prova antiga e uma folha de soluções, lado a lado, sem texto legível."
         },
         {
-          "ancora": "Quando terminar, clique em Concluir aula.",
+          "ancora": "Leia junto, sem apertar a voz nas pistas, e anote três linhas separadas: o que aconteceu na leitura, no entendimento e na conta.",
+          "alvo": "caderno-tres-linhas",
+          "mecanismo": "aparecer",
+          "detalhe": "O caderninho com as três linhas vazias: “Ler”, “Entender”, “Conta”."
+        },
+        {
+          "ancora": "Se faltar tempo, um problema só já basta.",
           "alvo": "helena",
-          "pose": "escuta"
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Pense agora: em que dia desta semana cabe esse problema?",
+          "alvo": "calendario-da-semana",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "Um calendário da semana aparece ao lado do caderninho, com os dias sem marca."
+        },
+        {
+          "ancora": "Pense agora: em que dia desta semana cabe esse problema?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
         }
       ],
-      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+      "terminaEm": "o calendário da semana sem nenhum dia marcado, ao lado do caderninho de três linhas vazias, enquanto quem assiste escolhe o dia",
+      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-01-preparar-sem-transformar-a-casa-em-uma-prova.roteiro.md",
+      "hashFala": "c8382070e3578d5aee96a3d3cd26404357f723b91b29d6c98c9ad18b7f42ac98",
+      "locutor": "helena",
+      "direcao": "o calendário da semana sem nenhum dia marcado, ao lado do caderninho de três linhas vazias, enquanto quem assiste escolhe o dia"
     },
     {
       "clipe": "video-2-ideia",
       "aula": 2,
-      "titulo": "Perguntas que ajudam sem entregar a resposta",
-      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-02-perguntas-que-ajudam-sem-entregar-a-resposta.roteiro.md",
-      "hashFala": "4ae2f779ce11ae67bef38971d141924acfca7da14f28b7130747950b28f90fa5",
-      "locutor": "helena",
-      "elenco": ["helena"],
-      "cenario": "mesa-de-estudo",
-      "direcao": "Mostrar a pergunta do adulto e esperar uma decisão.",
+      "titulo": "Pai, fala logo a conta",
+      "duracaoEstimadaS": 73,
+      "elenco": ["helena", "julio", "dede-inventor"],
+      "figurino": {
+        "helena": "helena-casa",
+        "julio": "julio-casa",
+        "dede-inventor": "dede-inventor"
+      },
+      "cenario": "mesa-da-cozinha",
+      "objetos": ["caderno-do-dede", "balao-de-pergunta", "escada-de-ajudas"],
       "planos": [
         {
-          "ancora": "Uma boa intervenção devolve uma decisão ao estudante.",
-          "plano": "medio-da-professora",
-          "alvo": "helena",
-          "transicao": "corte"
-        },
-        {
-          "ancora": "Dê tempo para pensar; preencher cada silêncio com uma pista",
-          "plano": "detalhe",
-          "alvo": "exemplo",
-          "transicao": "corte"
-        },
-        {
-          "ancora": "Evite perguntar de um jeito que já sinaliza a alternativa",
-          "plano": "comparacao",
-          "alvo": "exemplo",
-          "transicao": "corte"
-        },
-        {
-          "ancora": "A ajuda foi útil se, depois dela, a pessoa consegue",
+          "ancora": "Terça à noite, o Dedé estava com um problema da lista da olimpíada, e o Júlio sentou para ajudar.",
           "plano": "conjunto",
-          "alvo": "exemplo",
-          "transicao": "corte"
+          "alvo": "cena",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "No problema seguinte, que era parecido, ele parou de novo, no mesmo lugar.",
+          "plano": "medio-da-professora",
+          "alvo": "caderno-do-dede",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Pense numa escada de três degraus.",
+          "plano": "detalhe",
+          "alvo": "escada-de-ajudas",
+          "transicao": "continuidade"
         }
       ],
       "eventos": [
         {
-          "ancora": "Uma boa intervenção devolve uma decisão ao estudante.",
-          "alvo": "helena",
-          "pose": "apresentar"
+          "ancora": "Terça à noite, o Dedé estava com um problema da lista da olimpíada, e o Júlio sentou para ajudar.",
+          "alvo": "cena",
+          "mecanismo": "aparecer",
+          "detalhe": "Mesa da cozinha à noite; o Dedé com o caderno aberto e o Júlio puxando uma cadeira; Helena à esquerda."
         },
         {
-          "ancora": "Dê tempo para pensar; preencher cada silêncio com uma pista",
+          "ancora": "Terça à noite, o Dedé estava com um problema da lista da olimpíada, e o Júlio sentou para ajudar.",
           "alvo": "helena",
-          "pose": "repouso"
+          "pose": "apresentar",
+          "expressao": "curiosa"
         },
         {
-          "ancora": "Dê tempo para pensar; preencher cada silêncio com uma pista",
-          "alvo": "exemplo",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Mostrar a pergunta do adulto e esperar uma decisão."
+          "ancora": "Terça à noite, o Dedé estava com um problema da lista da olimpíada, e o Júlio sentou para ajudar.",
+          "alvo": "julio",
+          "pose": "sentado"
         },
         {
-          "ancora": "Evite perguntar de um jeito que já sinaliza a alternativa",
-          "alvo": "helena",
-          "pose": "repouso"
+          "ancora": "Terça à noite, o Dedé estava com um problema da lista da olimpíada, e o Júlio sentou para ajudar.",
+          "alvo": "dede-inventor",
+          "pose": "sentado"
         },
         {
-          "ancora": "A ajuda foi útil se, depois dela, a pessoa consegue",
+          "ancora": "Pai, fala logo a conta, que eu tenho jogo às oito.",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "funcao": "o atalho que ele pede",
+          "tom": "[thoughtful]"
+        },
+        {
+          "ancora": "Pai, fala logo a conta, que eu tenho jogo às oito.",
           "alvo": "helena",
-          "pose": "escuta"
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Pai, fala logo a conta, que eu tenho jogo às oito.",
+          "alvo": "julio",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "O Júlio leu o problema, mostrou qual era a conta, e o Dedé copiou e acertou.",
+          "alvo": "caderno-do-dede",
+          "mecanismo": "troca-estado",
+          "detalhe": "O Júlio escreve no caderno do Dedé; o Dedé copia; um visto aparece no problema."
+        },
+        {
+          "ancora": "O Júlio leu o problema, mostrou qual era a conta, e o Dedé copiou e acertou.",
+          "alvo": "helena",
+          "pose": "repouso",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "O Júlio leu o problema, mostrou qual era a conta, e o Dedé copiou e acertou.",
+          "alvo": "julio",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "O Júlio leu o problema, mostrou qual era a conta, e o Dedé copiou e acertou.",
+          "alvo": "dede-inventor",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "No problema seguinte, que era parecido, ele parou de novo, no mesmo lugar.",
+          "alvo": "caderno-do-dede",
+          "mecanismo": "troca-estado",
+          "detalhe": "A página seguinte do caderno; o Dedé parado com o lápis no ar."
+        },
+        {
+          "ancora": "No problema seguinte, que era parecido, ele parou de novo, no mesmo lugar.",
+          "alvo": "helena",
+          "pose": "pensar",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "No problema seguinte, que era parecido, ele parou de novo, no mesmo lugar.",
+          "alvo": "julio",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "No problema seguinte, que era parecido, ele parou de novo, no mesmo lugar.",
+          "alvo": "dede-inventor",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Por que a ajuda do Júlio não serviu para o problema seguinte?",
+          "alvo": "caderno-do-dede",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "O caderno parado entre os dois."
+        },
+        {
+          "ancora": "Por que a ajuda do Júlio não serviu para o problema seguinte?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Por que a ajuda do Júlio não serviu para o problema seguinte?",
+          "alvo": "julio",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Por que a ajuda do Júlio não serviu para o problema seguinte?",
+          "alvo": "dede-inventor",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Porque quem decidiu o caminho foi o Júlio.",
+          "alvo": "balao-de-pergunta",
+          "mecanismo": "mover",
+          "detalhe": "Helena de frente; ao lado, um balão de pergunta passa de uma mão adulta para a mão do Dedé.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Porque quem decidiu o caminho foi o Júlio.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Pense numa escada de três degraus.",
+          "alvo": "escada-de-ajudas",
+          "mecanismo": "aparecer",
+          "detalhe": "Uma escada de três degraus é desenhada, um degrau por vez, com os rótulos “O que pede?”, “Como desenhar?”, “Uma pista”."
+        },
+        {
+          "ancora": "E, entre um degrau e outro, silêncio.",
+          "alvo": "escada-de-ajudas",
+          "mecanismo": "aparecer",
+          "detalhe": "A escada parada; uma ampulheta pequena ao lado do primeiro degrau."
+        },
+        {
+          "ancora": "Em qual degrau costuma começar a ajuda na sua casa?",
+          "alvo": "escada-de-ajudas",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "A escada parada, nenhum degrau marcado."
+        },
+        {
+          "ancora": "Em qual degrau costuma começar a ajuda na sua casa?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
         }
       ],
-      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+      "terminaEm": "a escada de três degraus parada, nenhum degrau marcado, enquanto quem assiste pensa em qual degrau começa a ajuda na sua casa",
+      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-02-perguntas-que-ajudam-sem-entregar-a-resposta.roteiro.md",
+      "hashFala": "f907ab4e24aaca5f665abd643d6864c8cbba825302a8ebf410fd89b5ca7f2220",
+      "locutor": "helena",
+      "direcao": "a escada de três degraus parada, nenhum degrau marcado, enquanto quem assiste pensa em qual degrau começa a ajuda na sua casa"
     },
     {
       "clipe": "video-2-caso",
       "aula": 2,
-      "titulo": "Uma situação para analisar",
-      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-02-perguntas-que-ajudam-sem-entregar-a-resposta.roteiro.md",
-      "hashFala": "83bd134488c8f93c0a016634bc1baeba4c2764fa0ac93da6ac4b7ad067702f94",
-      "locutor": "helena",
-      "elenco": ["helena"],
-      "cenario": "mesa-de-estudo",
-      "direcao": "Percorrer a borda e depois preencher a superfície da mesma figura.",
+      "titulo": "O caderno e a caneta",
+      "duracaoEstimadaS": 82,
+      "elenco": ["helena", "dede-inventor"],
+      "figurino": {
+        "helena": "helena-casa",
+        "dede-inventor": "dede-inventor"
+      },
+      "cenario": "mesa-da-cozinha",
+      "objetos": ["folha-do-problema", "rascunho-do-dede", "barras-do-preco"],
       "planos": [
         {
-          "ancora": "Ao confundir área e perímetro,",
-          "plano": "medio-da-professora",
-          "alvo": "helena",
-          "transicao": "corte"
+          "ancora": "Na quinta, o Dedé travou neste aqui, de uma prova para o sétimo ano.",
+          "plano": "conjunto",
+          "alvo": "cena",
+          "transicao": "continuidade"
         },
         {
-          "ancora": "pergunte se a pergunta quer a borda ou a superfície",
-          "plano": "conjunto",
-          "alvo": "exemplo",
-          "transicao": "corte"
+          "ancora": "Um caderno e uma caneta custam, juntos, catorze reais.",
+          "plano": "detalhe",
+          "alvo": "folha-do-problema",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Eu subi um degrau por vez.",
+          "plano": "medio-da-professora",
+          "alvo": "rascunho-do-dede",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Ele desenhou duas barras: a da caneta, e a do caderno, do mesmo tamanho e mais um pedaço de oito.",
+          "plano": "detalhe",
+          "alvo": "barras-do-preco",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Ele chegou lá sem eu dizer a conta.",
+          "plano": "medio-da-professora",
+          "alvo": "barras-do-preco",
+          "transicao": "continuidade"
         }
       ],
       "eventos": [
         {
-          "ancora": "Ao confundir área e perímetro,",
-          "alvo": "helena",
-          "pose": "apresentar"
+          "ancora": "Na quinta, o Dedé travou neste aqui, de uma prova para o sétimo ano.",
+          "alvo": "cena",
+          "mecanismo": "aparecer",
+          "detalhe": "Mesa da cozinha; Helena sentada ao lado do Dedé; a folha do problema no meio."
         },
         {
-          "ancora": "pergunte se a pergunta quer a borda ou a superfície",
+          "ancora": "Na quinta, o Dedé travou neste aqui, de uma prova para o sétimo ano.",
           "alvo": "helena",
-          "pose": "escuta"
+          "pose": "sentado",
+          "expressao": "curiosa"
         },
         {
-          "ancora": "pergunte se a pergunta quer a borda ou a superfície",
-          "alvo": "exemplo",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Percorrer a borda e depois preencher a superfície da mesma figura."
+          "ancora": "Na quinta, o Dedé travou neste aqui, de uma prova para o sétimo ano.",
+          "alvo": "dede-inventor",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Um caderno e uma caneta custam, juntos, catorze reais.",
+          "alvo": "folha-do-problema",
+          "mecanismo": "aparecer",
+          "detalhe": "O enunciado na folha, com um caderno e uma caneta desenhados e as etiquetas “R$ 14 juntos” e “caderno: R$ 8 a mais”."
+        },
+        {
+          "ancora": "Ele escreveu seis, porque catorze menos oito dá seis.",
+          "alvo": "rascunho-do-dede",
+          "mecanismo": "aparecer",
+          "detalhe": "No rascunho do Dedé: “14 − 8 = 6”; nada é riscado."
+        },
+        {
+          "ancora": "Ele escreveu seis, porque catorze menos oito dá seis.",
+          "alvo": "helena",
+          "pose": "sentado",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Ele escreveu seis, porque catorze menos oito dá seis.",
+          "alvo": "dede-inventor",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Qual pergunta você faria agora, sem dizer a conta?",
+          "alvo": "rascunho-do-dede",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "O rascunho parado."
+        },
+        {
+          "ancora": "Qual pergunta você faria agora, sem dizer a conta?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Qual pergunta você faria agora, sem dizer a conta?",
+          "alvo": "dede-inventor",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Eu subi um degrau por vez.",
+          "alvo": "rascunho-do-dede",
+          "mecanismo": "aparecer",
+          "detalhe": "Helena aponta a folha; o Dedé escreve “caneta 6”, “caderno 14”, “juntos 20”, uma coisa de cada vez."
+        },
+        {
+          "ancora": "Eu subi um degrau por vez.",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Eu subi um degrau por vez.",
+          "alvo": "dede-inventor",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Ele mesmo viu que não batia com os catorze.",
+          "alvo": "rascunho-do-dede",
+          "mecanismo": "contorno",
+          "detalhe": "O “juntos 20” ganha um contorno; o Dedé franze a testa."
+        },
+        {
+          "ancora": "Ele mesmo viu que não batia com os catorze.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Ele mesmo viu que não batia com os catorze.",
+          "alvo": "dede-inventor",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Ele desenhou duas barras: a da caneta, e a do caderno, do mesmo tamanho e mais um pedaço de oito.",
+          "alvo": "barras-do-preco",
+          "mecanismo": "separar-juntar",
+          "detalhe": "O desenho do Dedé, traço a traço: duas barras iguais, uma com um pedaço a mais marcado “8”; o pedaço sai; o 6 restante se divide em duas partes de 3."
+        },
+        {
+          "ancora": "Ele chegou lá sem eu dizer a conta.",
+          "alvo": "barras-do-preco",
+          "mecanismo": "aparecer",
+          "detalhe": "As barras ficam paradas; ao lado, o balão “Como você desenharia?”."
+        },
+        {
+          "ancora": "Ele chegou lá sem eu dizer a conta.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Ele chegou lá sem eu dizer a conta.",
+          "alvo": "dede-inventor",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Se ele tivesse ficado em silêncio depois da primeira pergunta, quanto tempo você esperaria?",
+          "alvo": "barras-do-preco",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "As barras paradas."
+        },
+        {
+          "ancora": "Se ele tivesse ficado em silêncio depois da primeira pergunta, quanto tempo você esperaria?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
         }
       ],
-      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+      "terminaEm": "as duas barras do desenho do Dedé paradas, com o balão Como você desenharia, enquanto quem assiste decide quanto tempo esperaria",
+      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-02-perguntas-que-ajudam-sem-entregar-a-resposta.roteiro.md",
+      "hashFala": "1587bede8ca8dce70fd2963d5fd6773428fe4f4f2429ba83379be08d31851026",
+      "locutor": "helena",
+      "direcao": "as duas barras do desenho do Dedé paradas, com o balão Como você desenharia, enquanto quem assiste decide quanto tempo esperaria"
     },
     {
       "clipe": "video-2-aplicar",
       "aula": 2,
-      "titulo": "Leve a ideia para sua prática",
-      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-02-perguntas-que-ajudam-sem-entregar-a-resposta.roteiro.md",
-      "hashFala": "3e951330464663e7101884d0eb6c24f387432c8ea146c4f3d4f8790558a4d084",
-      "locutor": "helena",
+      "titulo": "Nesta semana: três perguntas no papel",
+      "duracaoEstimadaS": 49,
       "elenco": ["helena"],
-      "cenario": "mesa-de-estudo",
-      "direcao": "Distribuir as perguntas em tarefa, desenho e conferência.",
+      "figurino": {
+        "helena": "helena-casa"
+      },
+      "cenario": "quadro-da-helena",
+      "objetos": ["bloco-de-perguntas"],
       "planos": [
         {
-          "ancora": "Escreva três perguntas: uma sobre a tarefa, uma sobre representação",
+          "ancora": "Nesta semana, antes de sentar para ajudar, escreva três perguntas num papel.",
           "plano": "medio-da-professora",
-          "alvo": "helena",
-          "transicao": "corte"
+          "alvo": "bloco-de-perguntas",
+          "transicao": "continuidade"
         },
         {
-          "ancora": "Confira sua proposta por este critério: As perguntas preservam a",
+          "ancora": "Uma sobre o que o problema pede: o que a pergunta quer saber?",
           "plano": "detalhe",
-          "alvo": "exemplo",
-          "transicao": "corte"
+          "alvo": "bloco-de-perguntas",
+          "transicao": "continuidade"
         },
         {
-          "ancora": "Quando terminar, clique em Concluir aula.",
-          "plano": "conjunto",
-          "alvo": "exemplo",
-          "transicao": "corte"
+          "ancora": "E combine com você mesmo: depois de cada pergunta, contar até dez em silêncio antes de falar de novo.",
+          "plano": "medio-da-professora",
+          "alvo": "bloco-de-perguntas",
+          "transicao": "continuidade"
         }
       ],
       "eventos": [
         {
-          "ancora": "Escreva três perguntas: uma sobre a tarefa, uma sobre representação",
-          "alvo": "helena",
-          "pose": "apresentar"
+          "ancora": "Nesta semana, antes de sentar para ajudar, escreva três perguntas num papel.",
+          "alvo": "bloco-de-perguntas",
+          "mecanismo": "aparecer",
+          "detalhe": "Helena de frente; um bloquinho de papel ao lado."
         },
         {
-          "ancora": "Confira sua proposta por este critério: As perguntas preservam a",
+          "ancora": "Nesta semana, antes de sentar para ajudar, escreva três perguntas num papel.",
           "alvo": "helena",
-          "pose": "repouso"
+          "pose": "apresentar",
+          "expressao": "curiosa"
         },
         {
-          "ancora": "Confira sua proposta por este critério: As perguntas preservam a",
-          "alvo": "exemplo",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Distribuir as perguntas em tarefa, desenho e conferência."
+          "ancora": "Uma sobre o que o problema pede: o que a pergunta quer saber?",
+          "alvo": "bloco-de-perguntas",
+          "mecanismo": "aparecer",
+          "detalhe": "No bloquinho, as três perguntas aparecem uma de cada vez: “O que a pergunta quer saber?”, “Como você desenharia?”, “Como você confere?”."
         },
         {
-          "ancora": "Quando terminar, clique em Concluir aula.",
+          "ancora": "E combine com você mesmo: depois de cada pergunta, contar até dez em silêncio antes de falar de novo.",
+          "alvo": "bloco-de-perguntas",
+          "mecanismo": "contar",
+          "detalhe": "Os dedos de uma mão adulta batem devagar na mesa, sem números escritos.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "E combine com você mesmo: depois de cada pergunta, contar até dez em silêncio antes de falar de novo.",
           "alvo": "helena",
-          "pose": "escuta"
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Evite as perguntas que já apontam o caminho, como: não é para dividir?",
+          "alvo": "bloco-de-perguntas",
+          "mecanismo": "troca-estado",
+          "detalhe": "Um balão “Não é para dividir?” aparece e ganha um X discreto, sem sumir."
+        },
+        {
+          "ancora": "Evite as perguntas que já apontam o caminho, como: não é para dividir?",
+          "alvo": "helena",
+          "pose": "pensar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Qual das três vai ser a mais difícil de fazer sem completar com a resposta?",
+          "alvo": "bloco-de-perguntas",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "O bloquinho com as três perguntas parado."
+        },
+        {
+          "ancora": "Qual das três vai ser a mais difícil de fazer sem completar com a resposta?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
         }
       ],
-      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+      "terminaEm": "o bloquinho com as três perguntas parado, enquanto quem assiste escolhe a pergunta mais difícil de fazer sem completar",
+      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-02-perguntas-que-ajudam-sem-entregar-a-resposta.roteiro.md",
+      "hashFala": "656e63b4c271107a9232c657e33a518285a3560a472cbf80dc86a0c959a1f3de",
+      "locutor": "helena",
+      "direcao": "o bloquinho com as três perguntas parado, enquanto quem assiste escolhe a pergunta mais difícil de fazer sem completar"
     },
     {
       "clipe": "video-3-ideia",
       "aula": 3,
-      "titulo": "Usar a tecnologia para enxergar e depois dispensar o apoio",
-      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-03-usar-a-tecnologia-para-enxergar-e-depois-dispensar-o-apoio.roteiro.md",
-      "hashFala": "88d07e41e12b1a844904ddd46e4d127b01a735632dc9dfba601c47e993a443ad",
-      "locutor": "helena",
-      "elenco": ["helena"],
-      "cenario": "mesa-de-estudo",
-      "direcao": "Manter a previsão ao lado da torre em rotação.",
+      "titulo": "O aplicativo que resolve",
+      "duracaoEstimadaS": 51,
+      "elenco": ["helena", "dede-inventor", "zappy"],
+      "figurino": {
+        "helena": "helena-casa",
+        "dede-inventor": "dede-inventor"
+      },
+      "cenario": "quarto-do-dede",
+      "objetos": ["celular-do-dede", "duas-telas"],
       "planos": [
         {
-          "ancora": "Uma ferramenta tem valor quando torna uma relação visível e",
-          "plano": "medio-da-professora",
-          "alvo": "helena",
-          "transicao": "corte"
-        },
-        {
-          "ancora": "Peça a previsão antes de acionar a ferramenta.",
-          "plano": "detalhe",
-          "alvo": "exemplo",
-          "transicao": "corte"
-        },
-        {
-          "ancora": "Termine com outro problema, em desenho estático ou no papel,",
-          "plano": "comparacao",
-          "alvo": "exemplo",
-          "transicao": "corte"
-        },
-        {
-          "ancora": "Apoios de toque e teclado podem continuar disponíveis conforme a",
+          "ancora": "Na semana passada, eu encontrei o Dedé fazendo a lista da olimpíada em dez minutos.",
           "plano": "conjunto",
-          "alvo": "exemplo",
-          "transicao": "corte"
+          "alvo": "cena",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "O segredo era um aplicativo: ele fotografava o problema, e a tela mostrava a solução inteira.",
+          "plano": "detalhe",
+          "alvo": "celular-do-dede",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Então é só proibir o celular?",
+          "plano": "medio-da-professora",
+          "alvo": "zappy",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "E atrapalha quando entrega a resposta pronta, porque pula justamente o que a olimpíada pede: pensar num problema novo.",
+          "plano": "detalhe",
+          "alvo": "duas-telas",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "O recurso que seu filho usa hoje mostra a relação ou entrega a resposta?",
+          "plano": "medio-da-professora",
+          "alvo": "duas-telas",
+          "transicao": "continuidade"
         }
       ],
       "eventos": [
         {
-          "ancora": "Uma ferramenta tem valor quando torna uma relação visível e",
-          "alvo": "helena",
-          "pose": "apresentar"
+          "ancora": "Na semana passada, eu encontrei o Dedé fazendo a lista da olimpíada em dez minutos.",
+          "alvo": "cena",
+          "mecanismo": "aparecer",
+          "detalhe": "Quarto do Dedé; ele na escrivaninha, com o celular apontado para a folha; Helena na porta."
         },
         {
-          "ancora": "Peça a previsão antes de acionar a ferramenta.",
+          "ancora": "Na semana passada, eu encontrei o Dedé fazendo a lista da olimpíada em dez minutos.",
           "alvo": "helena",
-          "pose": "repouso"
+          "pose": "apresentar",
+          "expressao": "curiosa"
         },
         {
-          "ancora": "Peça a previsão antes de acionar a ferramenta.",
-          "alvo": "exemplo",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Manter a previsão ao lado da torre em rotação."
+          "ancora": "Na semana passada, eu encontrei o Dedé fazendo a lista da olimpíada em dez minutos.",
+          "alvo": "dede-inventor",
+          "pose": "sentado"
         },
         {
-          "ancora": "Termine com outro problema, em desenho estático ou no papel,",
-          "alvo": "helena",
-          "pose": "repouso"
+          "ancora": "O segredo era um aplicativo: ele fotografava o problema, e a tela mostrava a solução inteira.",
+          "alvo": "celular-do-dede",
+          "mecanismo": "troca-estado",
+          "detalhe": "Na tela do celular, a foto do problema e, embaixo, linhas de solução desfocadas; o lápis do Dedé copiando."
         },
         {
-          "ancora": "Apoios de toque e teclado podem continuar disponíveis conforme a",
+          "ancora": "Então é só proibir o celular?",
+          "alvo": "zappy",
+          "pose": "falando",
+          "funcao": "levantar a objeção"
+        },
+        {
+          "ancora": "Então é só proibir o celular?",
           "alvo": "helena",
-          "pose": "escuta"
+          "pose": "repouso",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Então é só proibir o celular?",
+          "alvo": "dede-inventor",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Boa pergunta, Zappy!",
+          "alvo": "duas-telas",
+          "mecanismo": "aparecer",
+          "detalhe": "Helena de frente; ao lado, duas telas desenhadas: uma com um botão “Resolver” e outra com peças que se movem."
+        },
+        {
+          "ancora": "Boa pergunta, Zappy!",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Boa pergunta, Zappy!",
+          "alvo": "zappy",
+          "pose": "pensando"
+        },
+        {
+          "ancora": "E atrapalha quando entrega a resposta pronta, porque pula justamente o que a olimpíada pede: pensar num problema novo.",
+          "alvo": "duas-telas",
+          "mecanismo": "troca-estado",
+          "detalhe": "A tela com o botão “Resolver” ganha um X discreto; a tela das peças ganha contorno."
+        },
+        {
+          "ancora": "O recurso que seu filho usa hoje mostra a relação ou entrega a resposta?",
+          "alvo": "duas-telas",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "As duas telas paradas."
+        },
+        {
+          "ancora": "O recurso que seu filho usa hoje mostra a relação ou entrega a resposta?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
         }
       ],
-      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+      "terminaEm": "as duas telas paradas, a do botão Resolver com o X e a das peças com contorno, enquanto quem assiste pensa no recurso que o filho usa",
+      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-03-usar-a-tecnologia-para-enxergar-e-depois-dispensar-o-apoio.roteiro.md",
+      "hashFala": "0551f42714ab8ff6958a5aeeeeb4ef68a14701435c501f010daf612a828d63b5",
+      "locutor": "helena",
+      "direcao": "as duas telas paradas, a do botão Resolver com o X e a das peças com contorno, enquanto quem assiste pensa no recurso que o filho usa"
     },
     {
       "clipe": "video-3-caso",
       "aula": 3,
-      "titulo": "Uma situação para analisar",
-      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-03-usar-a-tecnologia-para-enxergar-e-depois-dispensar-o-apoio.roteiro.md",
-      "hashFala": "53194461830a041f781c57dceec3e0e58828c2d329f229ec04d4ab6b7e937450",
-      "locutor": "helena",
-      "elenco": ["helena"],
-      "cenario": "mesa-de-estudo",
-      "direcao": "Trocar por uma torre estática e retirar a indicação de camadas.",
+      "titulo": "A balança no tablet",
+      "duracaoEstimadaS": 79,
+      "elenco": ["helena", "debinha-crianca"],
+      "figurino": {
+        "helena": "helena-casa",
+        "debinha-crianca": "debinha-crianca"
+      },
+      "cenario": "sala-da-familia",
+      "objetos": ["tablet", "balanca-no-tablet", "cartao-da-aposta", "folha-em-branco"],
       "planos": [
         {
-          "ancora": "Depois de girar uma torre,",
-          "plano": "medio-da-professora",
-          "alvo": "helena",
-          "transicao": "corte"
+          "ancora": "Com a Debinha, eu usei um aplicativo de balança, com um problema de prova para o terceiro ano.",
+          "plano": "conjunto",
+          "alvo": "cena",
+          "transicao": "continuidade"
         },
         {
-          "ancora": "Mostre outra torre estática e peça que indique como organizaria",
-          "plano": "conjunto",
-          "alvo": "exemplo",
-          "transicao": "corte"
+          "ancora": "Um gato pesa o mesmo que três coelhos.",
+          "plano": "detalhe",
+          "alvo": "balanca-no-tablet",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Antes de mexer, eu pedi uma aposta.",
+          "plano": "medio-da-professora",
+          "alvo": "cartao-da-aposta",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Aí, uma mudança por vez.",
+          "plano": "detalhe",
+          "alvo": "balanca-no-tablet",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Deixa eu trocar tudo de novo!",
+          "plano": "medio-da-professora",
+          "alvo": "debinha-crianca",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "No papel, um caso novo: um cachorro pesa o mesmo que dois gatos.",
+          "plano": "detalhe",
+          "alvo": "folha-em-branco",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Na sua casa, qual recurso dá para usar assim: prever, mexer uma coisa, explicar e depois guardar?",
+          "plano": "medio-da-professora",
+          "alvo": "folha-em-branco",
+          "transicao": "continuidade"
         }
       ],
       "eventos": [
         {
-          "ancora": "Depois de girar uma torre,",
-          "alvo": "helena",
-          "pose": "apresentar"
+          "ancora": "Com a Debinha, eu usei um aplicativo de balança, com um problema de prova para o terceiro ano.",
+          "alvo": "cena",
+          "mecanismo": "aparecer",
+          "detalhe": "Sala; a Debinha no sofá com um tablet; Helena sentada ao lado."
         },
         {
-          "ancora": "Mostre outra torre estática e peça que indique como organizaria",
+          "ancora": "Com a Debinha, eu usei um aplicativo de balança, com um problema de prova para o terceiro ano.",
           "alvo": "helena",
-          "pose": "escuta"
+          "pose": "sentado",
+          "expressao": "curiosa"
         },
         {
-          "ancora": "Mostre outra torre estática e peça que indique como organizaria",
-          "alvo": "exemplo",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Trocar por uma torre estática e retirar a indicação de camadas."
+          "ancora": "Com a Debinha, eu usei um aplicativo de balança, com um problema de prova para o terceiro ano.",
+          "alvo": "debinha-crianca",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Um gato pesa o mesmo que três coelhos.",
+          "alvo": "balanca-no-tablet",
+          "mecanismo": "aparecer",
+          "detalhe": "Na tela do tablet, uma balança de dois pratos: um gato de um lado, três coelhos do outro, em equilíbrio; ao lado, “1 coelho = 2 ratinhos”."
+        },
+        {
+          "ancora": "Antes de mexer, eu pedi uma aposta.",
+          "alvo": "cartao-da-aposta",
+          "mecanismo": "aparecer",
+          "detalhe": "A balança parada; um cartão “Aposta: 3” aparece ao lado."
+        },
+        {
+          "ancora": "Antes de mexer, eu pedi uma aposta.",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Antes de mexer, eu pedi uma aposta.",
+          "alvo": "debinha-crianca",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Aí, uma mudança por vez.",
+          "alvo": "balanca-no-tablet",
+          "mecanismo": "troca-estado",
+          "detalhe": "Cada coelho sai do prato e entram dois ratinhos; a balança fica parada no equilíbrio a cada troca; o cartão da aposta continua ao lado."
+        },
+        {
+          "ancora": "Deixa eu trocar tudo de novo!",
+          "alvo": "debinha-crianca",
+          "pose": "falando",
+          "funcao": "o que ela quer fazer"
+        },
+        {
+          "ancora": "Deixa eu trocar tudo de novo!",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Antes de guardar o tablet, o que você pediria para ela explicar?",
+          "alvo": "balanca-no-tablet",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "O tablet com a balança equilibrada, parado."
+        },
+        {
+          "ancora": "Antes de guardar o tablet, o que você pediria para ela explicar?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Antes de guardar o tablet, o que você pediria para ela explicar?",
+          "alvo": "debinha-crianca",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Eu pedi: por que a balança não mexeu quando você trocou?",
+          "alvo": "folha-em-branco",
+          "mecanismo": "mover",
+          "detalhe": "O tablet entra na gaveta; na mesa, uma folha em branco e um lápis.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Eu pedi: por que a balança não mexeu quando você trocou?",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Eu pedi: por que a balança não mexeu quando você trocou?",
+          "alvo": "debinha-crianca",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "No papel, um caso novo: um cachorro pesa o mesmo que dois gatos.",
+          "alvo": "folha-em-branco",
+          "mecanismo": "troca-estado",
+          "detalhe": "Na folha, o desenho da Debinha: um cachorro, dois gatos, e cada gato vira um grupo de ratinhos desenhados à mão."
+        },
+        {
+          "ancora": "Na sua casa, qual recurso dá para usar assim: prever, mexer uma coisa, explicar e depois guardar?",
+          "alvo": "folha-em-branco",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "A folha com o desenho e, ao lado, a gaveta entreaberta com o tablet."
+        },
+        {
+          "ancora": "Na sua casa, qual recurso dá para usar assim: prever, mexer uma coisa, explicar e depois guardar?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
         }
       ],
-      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+      "terminaEm": "a folha com o desenho da Debinha e o tablet na gaveta entreaberta, parados, enquanto quem assiste escolhe o recurso de casa",
+      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-03-usar-a-tecnologia-para-enxergar-e-depois-dispensar-o-apoio.roteiro.md",
+      "hashFala": "c2ee4a718ba499458dfe8aa4257a20ae8ba0f3c5d57d68dc2c88c694fc916850",
+      "locutor": "helena",
+      "direcao": "a folha com o desenho da Debinha e o tablet na gaveta entreaberta, parados, enquanto quem assiste escolhe o recurso de casa"
     },
     {
       "clipe": "video-3-aplicar",
       "aula": 3,
-      "titulo": "Leve a ideia para sua prática",
-      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-03-usar-a-tecnologia-para-enxergar-e-depois-dispensar-o-apoio.roteiro.md",
-      "hashFala": "37322a828ec6230e379e7d35d8dc96769e96402df715d4af36db2f134ea84bc6",
-      "locutor": "helena",
+      "titulo": "Nesta semana: prever, mexer, explicar, guardar",
+      "duracaoEstimadaS": 47,
       "elenco": ["helena"],
-      "cenario": "mesa-de-estudo",
-      "direcao": "Comparar tentativa com apoio e novo caso sem giro.",
+      "figurino": {
+        "helena": "helena-casa"
+      },
+      "cenario": "quadro-da-helena",
+      "objetos": ["icones-de-recursos", "quatro-passos"],
       "planos": [
         {
-          "ancora": "Faça previsão, exploração, explicação e novo caso, registrando onde houve",
+          "ancora": "Nesta semana, escolha um recurso que seu filho já usa: um aplicativo, a calculadora, um vídeo, ou objetos de casa, como tampinhas.",
           "plano": "medio-da-professora",
-          "alvo": "helena",
-          "transicao": "corte"
+          "alvo": "icones-de-recursos",
+          "transicao": "continuidade"
         },
         {
-          "ancora": "Confira sua proposta por este critério: O novo caso mobiliza",
+          "ancora": "Combine a ordem antes de começar: prever, mudar uma coisa só, explicar o que mudou.",
           "plano": "detalhe",
-          "alvo": "exemplo",
-          "transicao": "corte"
+          "alvo": "quatro-passos",
+          "transicao": "continuidade"
         },
         {
-          "ancora": "Quando terminar, clique em Concluir aula.",
-          "plano": "conjunto",
-          "alvo": "exemplo",
-          "transicao": "corte"
+          "ancora": "A calculadora segue a mesma regra.",
+          "plano": "medio-da-professora",
+          "alvo": "quatro-passos",
+          "transicao": "continuidade"
         }
       ],
       "eventos": [
         {
-          "ancora": "Faça previsão, exploração, explicação e novo caso, registrando onde houve",
-          "alvo": "helena",
-          "pose": "apresentar"
+          "ancora": "Nesta semana, escolha um recurso que seu filho já usa: um aplicativo, a calculadora, um vídeo, ou objetos de casa, como tampinhas.",
+          "alvo": "icones-de-recursos",
+          "mecanismo": "aparecer",
+          "detalhe": "Helena de frente; ao lado, quatro ícones aparecem quando nomeados: tablet, calculadora, vídeo e tampinhas."
         },
         {
-          "ancora": "Confira sua proposta por este critério: O novo caso mobiliza",
+          "ancora": "Nesta semana, escolha um recurso que seu filho já usa: um aplicativo, a calculadora, um vídeo, ou objetos de casa, como tampinhas.",
           "alvo": "helena",
-          "pose": "repouso"
+          "pose": "apresentar",
+          "expressao": "curiosa"
         },
         {
-          "ancora": "Confira sua proposta por este critério: O novo caso mobiliza",
-          "alvo": "exemplo",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Comparar tentativa com apoio e novo caso sem giro."
+          "ancora": "Combine a ordem antes de começar: prever, mudar uma coisa só, explicar o que mudou.",
+          "alvo": "quatro-passos",
+          "mecanismo": "aparecer",
+          "detalhe": "Quatro etiquetas em fila, acesas uma de cada vez: “Prever”, “Mudar uma coisa”, “Explicar”, “Guardar e refazer”."
         },
         {
-          "ancora": "Quando terminar, clique em Concluir aula.",
+          "ancora": "A calculadora segue a mesma regra.",
+          "alvo": "quatro-passos",
+          "mecanismo": "troca-estado",
+          "detalhe": "A calculadora ao lado das etiquetas, primeiro acesa, depois guardada."
+        },
+        {
+          "ancora": "A calculadora segue a mesma regra.",
           "alvo": "helena",
-          "pose": "escuta"
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Qual recurso você vai usar, e com que caso novo vai fechar no papel?",
+          "alvo": "quatro-passos",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "As quatro etiquetas paradas."
+        },
+        {
+          "ancora": "Qual recurso você vai usar, e com que caso novo vai fechar no papel?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
         }
       ],
-      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+      "terminaEm": "as quatro etiquetas Prever, Mudar uma coisa, Explicar e Guardar e refazer paradas, enquanto quem assiste escolhe o recurso e o caso novo",
+      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-03-usar-a-tecnologia-para-enxergar-e-depois-dispensar-o-apoio.roteiro.md",
+      "hashFala": "a2fad918e9f43bad93b2ae051fd84272b2c2263086795b43e77fe9a86ca2478b",
+      "locutor": "helena",
+      "direcao": "as quatro etiquetas Prever, Mudar uma coisa, Explicar e Guardar e refazer paradas, enquanto quem assiste escolhe o recurso e o caso novo"
     },
     {
       "clipe": "video-4-ideia",
       "aula": 4,
-      "titulo": "Erro como informação para o próximo ensino",
-      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-04-erro-como-informacao-para-o-proximo-ensino.roteiro.md",
-      "hashFala": "4b325edd4ba0a2d79c259b420ed4f84bb5ddc3fcca97a675ac1f004c9ff0a9fb",
-      "locutor": "helena",
-      "elenco": ["helena"],
-      "cenario": "mesa-de-estudo",
-      "direcao": "Isolar o primeiro passo divergente, mantendo as tentativas.",
+      "titulo": "Foi só falta de atenção",
+      "duracaoEstimadaS": 63,
+      "elenco": ["helena", "julio", "dede-inventor"],
+      "figurino": {
+        "helena": "helena-casa",
+        "julio": "julio-casa",
+        "dede-inventor": "dede-inventor"
+      },
+      "cenario": "mesa-da-cozinha",
+      "objetos": ["folha-do-simulado", "carimbo-desatencao", "quatro-gavetas"],
       "planos": [
         {
-          "ancora": "O mesmo resultado errado pode nascer de leitura, representação, cálculo,",
-          "plano": "medio-da-professora",
-          "alvo": "helena",
-          "transicao": "corte"
-        },
-        {
-          "ancora": "Um exemplo: somar denominadores pode indicar que ela ainda não",
-          "plano": "detalhe",
-          "alvo": "exemplo",
-          "transicao": "corte"
-        },
-        {
-          "ancora": "Repetir imediatamente o mesmo item pode medir memória da resposta.",
-          "plano": "comparacao",
-          "alvo": "exemplo",
-          "transicao": "corte"
-        },
-        {
-          "ancora": "Evite transformar a correção em uma explicação longa de vários",
+          "ancora": "O Dedé fez um simulado de olimpíada na escola e trouxe a folha: doze acertos em vinte.",
           "plano": "conjunto",
-          "alvo": "exemplo",
-          "transicao": "corte"
+          "alvo": "folha-do-simulado",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "O Júlio concordou: era só prestar mais atenção.",
+          "plano": "medio-da-professora",
+          "alvo": "carimbo-desatencao",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Um erro conta onde está a dificuldade, se a gente pergunta antes de corrigir.",
+          "plano": "detalhe",
+          "alvo": "quatro-gavetas",
+          "transicao": "continuidade"
         }
       ],
       "eventos": [
         {
-          "ancora": "O mesmo resultado errado pode nascer de leitura, representação, cálculo,",
-          "alvo": "helena",
-          "pose": "apresentar"
+          "ancora": "O Dedé fez um simulado de olimpíada na escola e trouxe a folha: doze acertos em vinte.",
+          "alvo": "folha-do-simulado",
+          "mecanismo": "aparecer",
+          "detalhe": "Mesa da cozinha; o Dedé põe a folha do simulado na mesa; o Júlio e a Helena olham."
         },
         {
-          "ancora": "Um exemplo: somar denominadores pode indicar que ela ainda não",
+          "ancora": "O Dedé fez um simulado de olimpíada na escola e trouxe a folha: doze acertos em vinte.",
           "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "O Dedé fez um simulado de olimpíada na escola e trouxe a folha: doze acertos em vinte.",
+          "alvo": "julio",
           "pose": "repouso"
         },
         {
-          "ancora": "Um exemplo: somar denominadores pode indicar que ela ainda não",
-          "alvo": "exemplo",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Isolar o primeiro passo divergente, mantendo as tentativas."
-        },
-        {
-          "ancora": "Repetir imediatamente o mesmo item pode medir memória da resposta.",
-          "alvo": "helena",
+          "ancora": "O Dedé fez um simulado de olimpíada na escola e trouxe a folha: doze acertos em vinte.",
+          "alvo": "dede-inventor",
           "pose": "repouso"
         },
         {
-          "ancora": "Evite transformar a correção em uma explicação longa de vários",
+          "ancora": "Foi falta de atenção, mãe, eu sabia fazer tudo.",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "funcao": "o rótulo que ele dá ao erro",
+          "tom": "[thoughtful]"
+        },
+        {
+          "ancora": "Foi falta de atenção, mãe, eu sabia fazer tudo.",
           "alvo": "helena",
-          "pose": "escuta"
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Foi falta de atenção, mãe, eu sabia fazer tudo.",
+          "alvo": "julio",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "O Júlio concordou: era só prestar mais atenção.",
+          "alvo": "carimbo-desatencao",
+          "mecanismo": "aparecer",
+          "detalhe": "Um carimbo “Desatenção” aparece sobre a folha inteira, cobrindo os oito erros."
+        },
+        {
+          "ancora": "O Júlio concordou: era só prestar mais atenção.",
+          "alvo": "helena",
+          "pose": "pensar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "O Júlio concordou: era só prestar mais atenção.",
+          "alvo": "julio",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "O Júlio concordou: era só prestar mais atenção.",
+          "alvo": "dede-inventor",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Um erro conta onde está a dificuldade, se a gente pergunta antes de corrigir.",
+          "alvo": "quatro-gavetas",
+          "mecanismo": "aparecer",
+          "detalhe": "O carimbo sai; quatro gavetas aparecem, rotuladas quando nomeadas: “Leitura”, “Ideia”, “Conta”, “Caso esquecido”."
+        },
+        {
+          "ancora": "Cada tipo pede uma ajuda diferente.",
+          "alvo": "quatro-gavetas",
+          "mecanismo": "aparecer",
+          "detalhe": "Embaixo de três gavetas, aparece um desenho pequeno: um livro aberto, um lápis desenhando, um visto de conferência."
+        },
+        {
+          "ancora": "Quando seu filho erra, qual dessas gavetas você costuma abrir primeiro?",
+          "alvo": "quatro-gavetas",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "As quatro gavetas paradas, fechadas."
+        },
+        {
+          "ancora": "Quando seu filho erra, qual dessas gavetas você costuma abrir primeiro?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
         }
       ],
-      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+      "terminaEm": "as quatro gavetas Leitura, Ideia, Conta e Caso esquecido paradas, todas fechadas, enquanto quem assiste pensa em qual abre primeiro",
+      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-04-erro-como-informacao-para-o-proximo-ensino.roteiro.md",
+      "hashFala": "f27be3b274a059995a6362240f666feb1c65e71e3d2c268f42e7fffd60379cd9",
+      "locutor": "helena",
+      "direcao": "as quatro gavetas Leitura, Ideia, Conta e Caso esquecido paradas, todas fechadas, enquanto quem assiste pensa em qual abre primeiro"
     },
     {
       "clipe": "video-4-caso",
       "aula": 4,
-      "titulo": "Uma situação para analisar",
-      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-04-erro-como-informacao-para-o-proximo-ensino.roteiro.md",
-      "hashFala": "bc955183c298e64e4b7a4cbebc2eb4f5d4e4edb378739f3b58a87bbaed18282a",
-      "locutor": "helena",
-      "elenco": ["helena"],
-      "cenario": "mesa-de-estudo",
-      "direcao": "Partir barras de mesmo comprimento em sextos e recompor as duas parcelas.",
+      "titulo": "O número que faltou",
+      "duracaoEstimadaS": 70,
+      "elenco": ["helena", "dede-inventor"],
+      "figurino": {
+        "helena": "helena-casa",
+        "dede-inventor": "dede-inventor"
+      },
+      "cenario": "mesa-da-cozinha",
+      "objetos": ["folha-do-problema", "lista-do-dede", "quatro-gavetas"],
       "planos": [
         {
-          "ancora": "O aluno marca 1 dividido por 2 mais 1 dividido",
-          "plano": "medio-da-professora",
-          "alvo": "helena",
-          "transicao": "corte"
-        },
-        {
-          "ancora": "Construa sextos,",
-          "plano": "detalhe",
-          "alvo": "exemplo",
-          "transicao": "corte"
-        },
-        {
-          "ancora": "com outra barra.",
+          "ancora": "Um dos erros do Dedé foi neste problema.",
           "plano": "conjunto",
-          "alvo": "exemplo",
-          "transicao": "corte"
+          "alvo": "cena",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Quantos números de dois algarismos têm a soma dos algarismos igual a cinco?",
+          "plano": "detalhe",
+          "alvo": "folha-do-problema",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "A leitura estava certa, a ideia estava certa, as contas também.",
+          "plano": "medio-da-professora",
+          "alvo": "quatro-gavetas",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Eu perguntei: como você pode arrumar a lista para ter certeza de que não faltou nenhum?",
+          "plano": "detalhe",
+          "alvo": "lista-do-dede",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Se eu tivesse corrigido direto, o que ele teria aprendido?",
+          "plano": "medio-da-professora",
+          "alvo": "lista-do-dede",
+          "transicao": "continuidade"
         }
       ],
       "eventos": [
         {
-          "ancora": "O aluno marca 1 dividido por 2 mais 1 dividido",
-          "alvo": "helena",
-          "pose": "apresentar"
+          "ancora": "Um dos erros do Dedé foi neste problema.",
+          "alvo": "cena",
+          "mecanismo": "aparecer",
+          "detalhe": "Mesa da cozinha; Helena sentada ao lado do Dedé, com a folha do simulado aberta."
         },
         {
-          "ancora": "Construa sextos,",
+          "ancora": "Um dos erros do Dedé foi neste problema.",
           "alvo": "helena",
+          "pose": "sentado",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Um dos erros do Dedé foi neste problema.",
+          "alvo": "dede-inventor",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Quantos números de dois algarismos têm a soma dos algarismos igual a cinco?",
+          "alvo": "folha-do-problema",
+          "mecanismo": "aparecer",
+          "detalhe": "O enunciado na folha, em letra grande."
+        },
+        {
+          "ancora": "Ele marcou quatro.",
+          "alvo": "folha-do-problema",
+          "mecanismo": "aparecer",
+          "detalhe": "Ao lado do enunciado, a resposta “4” marcada; nada riscado."
+        },
+        {
+          "ancora": "Ele marcou quatro.",
+          "alvo": "helena",
+          "pose": "sentado",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Ele marcou quatro.",
+          "alvo": "dede-inventor",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Ele foi listando: catorze, vinte e três, trinta e dois, quarenta e um.",
+          "alvo": "lista-do-dede",
+          "mecanismo": "aparecer",
+          "detalhe": "No rascunho, os números aparecem quando falados: 14, 23, 32, 41."
+        },
+        {
+          "ancora": "Ouvindo o caminho dele, de que tipo é esse erro?",
+          "alvo": "lista-do-dede",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "A lista parada; as quatro gavetas pequenas no canto, fechadas."
+        },
+        {
+          "ancora": "Ouvindo o caminho dele, de que tipo é esse erro?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Ouvindo o caminho dele, de que tipo é esse erro?",
+          "alvo": "dede-inventor",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "A leitura estava certa, a ideia estava certa, as contas também.",
+          "alvo": "quatro-gavetas",
+          "mecanismo": "contorno",
+          "detalhe": "A gaveta “Caso esquecido” se abre; as outras três ficam fechadas."
+        },
+        {
+          "ancora": "A leitura estava certa, a ideia estava certa, as contas também.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "A leitura estava certa, a ideia estava certa, as contas também.",
+          "alvo": "dede-inventor",
           "pose": "repouso"
         },
         {
-          "ancora": "Construa sextos,",
-          "alvo": "exemplo",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Partir barras de mesmo comprimento em sextos e recompor as duas parcelas."
+          "ancora": "Eu perguntei: como você pode arrumar a lista para ter certeza de que não faltou nenhum?",
+          "alvo": "lista-do-dede",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "A lista se reorganiza pelas dezenas: 14, 23, 32, 41 e uma quinta linha vazia, que pulsa quando a fala chega ao cinco."
         },
         {
-          "ancora": "com outra barra.",
+          "ancora": "No cinco, ele parou e sorriu: cinquenta.",
+          "alvo": "lista-do-dede",
+          "mecanismo": "aparecer",
+          "detalhe": "A quinta linha ganha o 50; o zero ganha um contorno."
+        },
+        {
+          "ancora": "No cinco, ele parou e sorriu: cinquenta.",
           "alvo": "helena",
-          "pose": "escuta"
+          "pose": "sentado",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "No cinco, ele parou e sorriu: cinquenta.",
+          "alvo": "dede-inventor",
+          "pose": "comemorar"
+        },
+        {
+          "ancora": "Se eu tivesse corrigido direto, o que ele teria aprendido?",
+          "alvo": "lista-do-dede",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "A lista completa parada."
+        },
+        {
+          "ancora": "Se eu tivesse corrigido direto, o que ele teria aprendido?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
         }
       ],
-      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+      "terminaEm": "a lista completa do Dedé, organizada pelas dezenas, parada, enquanto quem assiste pensa no que ele teria aprendido com a correção direta",
+      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-04-erro-como-informacao-para-o-proximo-ensino.roteiro.md",
+      "hashFala": "d2d385feec19148f60814d7b4e57cd9083e1165badf88398330c74296638bcf8",
+      "locutor": "helena",
+      "direcao": "a lista completa do Dedé, organizada pelas dezenas, parada, enquanto quem assiste pensa no que ele teria aprendido com a correção direta"
     },
     {
       "clipe": "video-4-aplicar",
       "aula": 4,
-      "titulo": "Leve a ideia para sua prática",
-      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-04-erro-como-informacao-para-o-proximo-ensino.roteiro.md",
-      "hashFala": "16dd344863175f82dade126b7918cdc185f85a68ceac1c138dd458290820df22",
-      "locutor": "helena",
+      "titulo": "Nesta semana: pergunte antes de corrigir",
+      "duracaoEstimadaS": 44,
       "elenco": ["helena"],
-      "cenario": "mesa-de-estudo",
-      "direcao": "Vincular o erro observado ao desenho escolhido para retomar.",
+      "figurino": {
+        "helena": "helena-casa"
+      },
+      "cenario": "quadro-da-helena",
+      "objetos": ["folha-com-erro", "quatro-gavetas", "duas-folhas"],
       "planos": [
         {
-          "ancora": "Escolha um erro e planeje uma retomada com mudança de",
+          "ancora": "Nesta semana, no primeiro erro que aparecer, segure a correção por um minuto.",
           "plano": "medio-da-professora",
-          "alvo": "helena",
-          "transicao": "corte"
+          "alvo": "folha-com-erro",
+          "transicao": "continuidade"
         },
         {
-          "ancora": "Confira sua proposta por este critério: Relaciona a intervenção ao",
+          "ancora": "Peça: me conta como você pensou.",
           "plano": "detalhe",
-          "alvo": "exemplo",
-          "transicao": "corte"
+          "alvo": "quatro-gavetas",
+          "transicao": "continuidade"
         },
         {
-          "ancora": "Quando terminar, clique em Concluir aula.",
-          "plano": "conjunto",
-          "alvo": "exemplo",
-          "transicao": "corte"
+          "ancora": "Se ele não quiser explicar na hora, tudo bem.",
+          "plano": "medio-da-professora",
+          "alvo": "duas-folhas",
+          "transicao": "continuidade"
         }
       ],
       "eventos": [
         {
-          "ancora": "Escolha um erro e planeje uma retomada com mudança de",
-          "alvo": "helena",
-          "pose": "apresentar"
+          "ancora": "Nesta semana, no primeiro erro que aparecer, segure a correção por um minuto.",
+          "alvo": "folha-com-erro",
+          "mecanismo": "aparecer",
+          "detalhe": "Helena de frente; uma folha com um erro circulado ao lado."
         },
         {
-          "ancora": "Confira sua proposta por este critério: Relaciona a intervenção ao",
+          "ancora": "Nesta semana, no primeiro erro que aparecer, segure a correção por um minuto.",
           "alvo": "helena",
-          "pose": "repouso"
+          "pose": "apresentar",
+          "expressao": "curiosa"
         },
         {
-          "ancora": "Confira sua proposta por este critério: Relaciona a intervenção ao",
-          "alvo": "exemplo",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Vincular o erro observado ao desenho escolhido para retomar."
+          "ancora": "Peça: me conta como você pensou.",
+          "alvo": "quatro-gavetas",
+          "mecanismo": "aparecer",
+          "detalhe": "As quatro gavetas aparecem embaixo da folha."
         },
         {
-          "ancora": "Quando terminar, clique em Concluir aula.",
+          "ancora": "E feche com outro caso parecido, com números diferentes, para ver se a ideia ficou.",
+          "alvo": "duas-folhas",
+          "mecanismo": "aparecer",
+          "detalhe": "Uma segunda folha entra ao lado da primeira, com números diferentes."
+        },
+        {
+          "ancora": "Se ele não quiser explicar na hora, tudo bem.",
           "alvo": "helena",
-          "pose": "escuta"
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Qual vai ser a sua primeira frase quando o erro aparecer?",
+          "alvo": "duas-folhas",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "As duas folhas paradas."
+        },
+        {
+          "ancora": "Qual vai ser a sua primeira frase quando o erro aparecer?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
         }
       ],
-      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+      "terminaEm": "as duas folhas paradas, a do erro e a do caso novo, enquanto quem assiste prepara a primeira frase",
+      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-04-erro-como-informacao-para-o-proximo-ensino.roteiro.md",
+      "hashFala": "13418bf3f94237378128eba4d298f0073019eec773cbd74971415a68fcd571f9",
+      "locutor": "helena",
+      "direcao": "as duas folhas paradas, a do erro e a do caso novo, enquanto quem assiste prepara a primeira frase"
     },
     {
       "clipe": "video-5-ideia",
       "aula": 5,
-      "titulo": "Organizar uma rotina que pode ser retomada",
-      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-05-organizar-uma-rotina-que-pode-ser-retomada.roteiro.md",
-      "hashFala": "4f7fb4c019dbc464ad8341e98007d9eca5bec3f18234c03741bde8c53fdbc5c0",
-      "locutor": "helena",
-      "elenco": ["helena"],
-      "cenario": "mesa-de-estudo",
-      "direcao": "Abrir a trilha de estudo e mostrar o retorno a uma ideia anterior.",
+      "titulo": "O plano de uma hora por dia",
+      "duracaoEstimadaS": 65,
+      "elenco": ["helena", "julio", "debinha-crianca"],
+      "figurino": {
+        "helena": "helena-casa",
+        "julio": "julio-casa",
+        "debinha-crianca": "debinha-crianca"
+      },
+      "cenario": "sala-da-familia",
+      "objetos": ["cartaz-da-rotina", "cartaz-curto"],
       "planos": [
         {
-          "ancora": "A trilha oferece curso, prática básica, intermediária, avançada e simulado.",
-          "plano": "medio-da-professora",
-          "alvo": "helena",
-          "transicao": "corte"
-        },
-        {
-          "ancora": "Distribua encontros possíveis para a família e combine uma tarefa",
-          "plano": "detalhe",
-          "alvo": "exemplo",
-          "transicao": "corte"
-        },
-        {
-          "ancora": "O tempo sugerido é uma decisão de planejamento, não uma",
-          "plano": "comparacao",
-          "alvo": "exemplo",
-          "transicao": "corte"
-        },
-        {
-          "ancora": "Concluir atividades não deve ser confundido com resolver de forma",
+          "ancora": "Em março, a gente fez um plano lindo: uma hora de matemática por dia, todo dia, até a prova.",
           "plano": "conjunto",
-          "alvo": "exemplo",
-          "transicao": "corte"
+          "alvo": "cartaz-da-rotina",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Na semana seguinte, o plano inteiro parecia perdido.",
+          "plano": "medio-da-professora",
+          "alvo": "cartaz-da-rotina",
+          "transicao": "continuidade"
         }
       ],
       "eventos": [
         {
-          "ancora": "A trilha oferece curso, prática básica, intermediária, avançada e simulado.",
-          "alvo": "helena",
-          "pose": "apresentar"
+          "ancora": "Em março, a gente fez um plano lindo: uma hora de matemática por dia, todo dia, até a prova.",
+          "alvo": "cartaz-da-rotina",
+          "mecanismo": "aparecer",
+          "detalhe": "Sala; na porta da geladeira, um cartaz com uma tabela de uma hora por dia, todos os dias marcados."
         },
         {
-          "ancora": "Distribua encontros possíveis para a família e combine uma tarefa",
+          "ancora": "Em março, a gente fez um plano lindo: uma hora de matemática por dia, todo dia, até a prova.",
           "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Em março, a gente fez um plano lindo: uma hora de matemática por dia, todo dia, até a prova.",
+          "alvo": "julio",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "Em março, a gente fez um plano lindo: uma hora de matemática por dia, todo dia, até a prova.",
+          "alvo": "debinha-crianca",
           "pose": "repouso"
         },
         {
-          "ancora": "Distribua encontros possíveis para a família e combine uma tarefa",
-          "alvo": "exemplo",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Abrir a trilha de estudo e mostrar o retorno a uma ideia anterior."
+          "ancora": "Durou três dias.",
+          "alvo": "cartaz-da-rotina",
+          "mecanismo": "troca-estado",
+          "detalhe": "Os quadradinhos do cartaz ficam vazios a partir de quinta; no sábado, a Debinha aparece na porta."
         },
         {
-          "ancora": "O tempo sugerido é uma decisão de planejamento, não uma",
+          "ancora": "Durou três dias.",
           "alvo": "helena",
+          "pose": "pensar",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "Durou três dias.",
+          "alvo": "julio",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Durou três dias.",
+          "alvo": "debinha-crianca",
           "pose": "repouso"
         },
         {
-          "ancora": "Concluir atividades não deve ser confundido com resolver de forma",
+          "ancora": "Hoje não dá, mãe, tem aniversário da vovó!",
+          "alvo": "debinha-crianca",
+          "pose": "falando",
+          "funcao": "o motivo do dia"
+        },
+        {
+          "ancora": "Hoje não dá, mãe, tem aniversário da vovó!",
           "alvo": "helena",
-          "pose": "escuta"
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Hoje não dá, mãe, tem aniversário da vovó!",
+          "alvo": "julio",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Na semana seguinte, o plano inteiro parecia perdido.",
+          "alvo": "cartaz-da-rotina",
+          "mecanismo": "mover",
+          "detalhe": "O cartaz desliza da geladeira, de leve, e fica no chão.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Na semana seguinte, o plano inteiro parecia perdido.",
+          "alvo": "helena",
+          "pose": "pensar",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "Na semana seguinte, o plano inteiro parecia perdido.",
+          "alvo": "julio",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "O que fez esse plano acabar: a falta de vontade ou o tamanho dele?",
+          "alvo": "cartaz-da-rotina",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "O cartaz caído, parado."
+        },
+        {
+          "ancora": "O que fez esse plano acabar: a falta de vontade ou o tamanho dele?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "O tamanho.",
+          "alvo": "cartaz-curto",
+          "mecanismo": "troca-estado",
+          "detalhe": "Um cartaz novo, pequeno, com só dois dias marcados na semana e um relógio de quinze minutos.",
+          "ocorrencia": 2
+        },
+        {
+          "ancora": "O tamanho.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao",
+          "ocorrencia": 2
+        },
+        {
+          "ancora": "E, quando a semana aperta, encurte o encontro em vez de cancelar.",
+          "alvo": "cartaz-curto",
+          "mecanismo": "troca-estado",
+          "detalhe": "No cartaz curto, um dos encontros fica menor, mas continua marcado."
+        },
+        {
+          "ancora": "E, quando a semana aperta, encurte o encontro em vez de cancelar.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Quais dois dias da semana da sua família aguentam quinze minutos?",
+          "alvo": "cartaz-curto",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "O cartaz curto parado."
+        },
+        {
+          "ancora": "Quais dois dias da semana da sua família aguentam quinze minutos?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
         }
       ],
-      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+      "terminaEm": "o cartaz curto, com dois dias marcados e um deles menor, parado, enquanto quem assiste escolhe os dois dias da própria casa",
+      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-05-organizar-uma-rotina-que-pode-ser-retomada.roteiro.md",
+      "hashFala": "3cbbcec3c9385019ffb63d2639b4d0873724f29901d516817c4e70ebf670d2d5",
+      "locutor": "helena",
+      "direcao": "o cartaz curto, com dois dias marcados e um deles menor, parado, enquanto quem assiste escolhe os dois dias da própria casa"
     },
     {
       "clipe": "video-5-caso",
       "aula": 5,
-      "titulo": "Uma situação para analisar",
-      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-05-organizar-uma-rotina-que-pode-ser-retomada.roteiro.md",
-      "hashFala": "761001dfd2133dbde612f72e5e6ba85993d5b6f5609775fa668a47b1c45420f8",
-      "locutor": "helena",
-      "elenco": ["helena"],
-      "cenario": "mesa-de-estudo",
-      "direcao": "Reencontrar a mesma relação em duas representações afastadas no calendário.",
+      "titulo": "O colar que ficou pela metade",
+      "duracaoEstimadaS": 78,
+      "elenco": ["helena", "debinha-crianca"],
+      "figurino": {
+        "helena": "helena-casa",
+        "debinha-crianca": "debinha-crianca"
+      },
+      "cenario": "mesa-da-cozinha",
+      "objetos": ["colar", "caderno-tres-colunas", "calendario-da-semana"],
       "planos": [
         {
-          "ancora": "Em vez de resolver vinte questões seguidas de um modelo,",
-          "plano": "medio-da-professora",
-          "alvo": "helena",
-          "transicao": "corte"
+          "ancora": "Na terça, no encontro de quinze minutos, a Debinha pegou este problema.",
+          "plano": "conjunto",
+          "alvo": "cena",
+          "transicao": "continuidade"
         },
         {
-          "ancora": "o estudante faz poucas,",
-          "plano": "conjunto",
-          "alvo": "exemplo",
-          "transicao": "corte"
+          "ancora": "Um colar tem duas contas vermelhas e uma azul, e depois repete: vermelha, vermelha, azul.",
+          "plano": "detalhe",
+          "alvo": "colar",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "O que você faria com o problema pela metade?",
+          "plano": "medio-da-professora",
+          "alvo": "colar",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "A gente não esticou o tempo.",
+          "plano": "detalhe",
+          "alvo": "caderno-tres-colunas",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Na semana seguinte, sem avisar, eu trouxe o mesmo colar com outra pergunta: a trigésima primeira conta.",
+          "plano": "medio-da-professora",
+          "alvo": "calendario-da-semana",
+          "transicao": "continuidade"
         }
       ],
       "eventos": [
         {
-          "ancora": "Em vez de resolver vinte questões seguidas de um modelo,",
-          "alvo": "helena",
-          "pose": "apresentar"
+          "ancora": "Na terça, no encontro de quinze minutos, a Debinha pegou este problema.",
+          "alvo": "cena",
+          "mecanismo": "aparecer",
+          "detalhe": "Mesa da cozinha; a Debinha com o caderno de três colunas; Helena ao lado."
         },
         {
-          "ancora": "o estudante faz poucas,",
+          "ancora": "Na terça, no encontro de quinze minutos, a Debinha pegou este problema.",
           "alvo": "helena",
-          "pose": "escuta"
+          "pose": "sentado",
+          "expressao": "curiosa"
         },
         {
-          "ancora": "o estudante faz poucas,",
-          "alvo": "exemplo",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Reencontrar a mesma relação em duas representações afastadas no calendário."
+          "ancora": "Na terça, no encontro de quinze minutos, a Debinha pegou este problema.",
+          "alvo": "debinha-crianca",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Um colar tem duas contas vermelhas e uma azul, e depois repete: vermelha, vermelha, azul.",
+          "alvo": "colar",
+          "mecanismo": "aparecer",
+          "detalhe": "O colar desenhado com contas de contorno grosso: as vermelhas com um círculo, as azuis com um losango; o colar some na metade."
+        },
+        {
+          "ancora": "Ela começou a desenhar conta por conta, chegou na décima segunda, e o tempo acabou.",
+          "alvo": "colar",
+          "mecanismo": "contar",
+          "detalhe": "O desenho da Debinha vai até a conta 12; o relógio da cozinha marca o fim dos quinze minutos.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "O que você faria com o problema pela metade?",
+          "alvo": "colar",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "O desenho até a conta 12, parado."
+        },
+        {
+          "ancora": "O que você faria com o problema pela metade?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "O que você faria com o problema pela metade?",
+          "alvo": "debinha-crianca",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "A gente não esticou o tempo.",
+          "alvo": "caderno-tres-colunas",
+          "mecanismo": "aparecer",
+          "detalhe": "O caderno de três colunas, preenchido uma coluna de cada vez: “Problema: colar”, “Tentei: desenhar até 12”, “Próxima: jeito mais curto”."
+        },
+        {
+          "ancora": "Na quinta, ela começou pela última coluna.",
+          "alvo": "colar",
+          "mecanismo": "trajeto",
+          "detalhe": "No desenho, as contas azuis ganham os números 3, 6, 9 e 12, e a sequência continua só com números, em pulos de três, até o 18; o 20 aparece em vermelho.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Na semana seguinte, sem avisar, eu trouxe o mesmo colar com outra pergunta: a trigésima primeira conta.",
+          "alvo": "calendario-da-semana",
+          "mecanismo": "troca-estado",
+          "detalhe": "Uma semana passa no calendário; o colar volta com a pergunta “conta 31?”."
+        },
+        {
+          "ancora": "Na semana seguinte, sem avisar, eu trouxe o mesmo colar com outra pergunta: a trigésima primeira conta.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Na semana seguinte, sem avisar, eu trouxe o mesmo colar com outra pergunta: a trigésima primeira conta.",
+          "alvo": "debinha-crianca",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Que problema da semana passada você poderia trazer de volta, com números novos?",
+          "alvo": "caderno-tres-colunas",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "O caderno de três colunas e o colar parados."
+        },
+        {
+          "ancora": "Que problema da semana passada você poderia trazer de volta, com números novos?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
         }
       ],
-      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+      "terminaEm": "o caderno de três colunas e o colar parados, enquanto quem assiste escolhe um problema antigo para trazer de volta",
+      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-05-organizar-uma-rotina-que-pode-ser-retomada.roteiro.md",
+      "hashFala": "e16ddca2fb21f2b44203025c39cbc2ffa04a55b786953c9f8e2d78e9e3b58dba",
+      "locutor": "helena",
+      "direcao": "o caderno de três colunas e o colar parados, enquanto quem assiste escolhe um problema antigo para trazer de volta"
     },
     {
       "clipe": "video-5-aplicar",
       "aula": 5,
-      "titulo": "Leve a ideia para sua prática",
-      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-05-organizar-uma-rotina-que-pode-ser-retomada.roteiro.md",
-      "hashFala": "1e3eaf3c7f485e413b5f28abf73c2731e7aa34bbf8cc7ef1a62668085a92abfb",
-      "locutor": "helena",
+      "titulo": "Nesta semana: dois encontros e um caderno",
+      "duracaoEstimadaS": 43,
       "elenco": ["helena"],
-      "cenario": "mesa-de-estudo",
-      "direcao": "Reservar uma janela de retomada e um dia livre.",
+      "figurino": {
+        "helena": "helena-casa"
+      },
+      "cenario": "quadro-da-helena",
+      "objetos": ["calendario-da-semana", "caderno-tres-colunas"],
       "planos": [
         {
-          "ancora": "Monte uma semana com teoria, prática variada, retomada e um",
+          "ancora": "Nesta semana, marque dois encontros curtos, em dias que a sua família aguenta.",
           "plano": "medio-da-professora",
-          "alvo": "helena",
-          "transicao": "corte"
+          "alvo": "calendario-da-semana",
+          "transicao": "continuidade"
         },
         {
-          "ancora": "Confira sua proposta por este critério: O plano é viável",
+          "ancora": "Separe um caderno com três colunas: o problema, o que tentou e a próxima tentativa.",
           "plano": "detalhe",
-          "alvo": "exemplo",
-          "transicao": "corte"
+          "alvo": "caderno-tres-colunas",
+          "transicao": "continuidade"
         },
         {
-          "ancora": "Quando terminar, clique em Concluir aula.",
-          "plano": "conjunto",
-          "alvo": "exemplo",
-          "transicao": "corte"
+          "ancora": "E, na outra semana, traga de volta um problema antigo, com números novos.",
+          "plano": "medio-da-professora",
+          "alvo": "calendario-da-semana",
+          "transicao": "continuidade"
         }
       ],
       "eventos": [
         {
-          "ancora": "Monte uma semana com teoria, prática variada, retomada e um",
-          "alvo": "helena",
-          "pose": "apresentar"
+          "ancora": "Nesta semana, marque dois encontros curtos, em dias que a sua família aguenta.",
+          "alvo": "calendario-da-semana",
+          "mecanismo": "aparecer",
+          "detalhe": "Helena de frente; um calendário da semana com dois dias marcados."
         },
         {
-          "ancora": "Confira sua proposta por este critério: O plano é viável",
+          "ancora": "Nesta semana, marque dois encontros curtos, em dias que a sua família aguenta.",
           "alvo": "helena",
-          "pose": "repouso"
+          "pose": "apresentar",
+          "expressao": "curiosa"
         },
         {
-          "ancora": "Confira sua proposta por este critério: O plano é viável",
-          "alvo": "exemplo",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Reservar uma janela de retomada e um dia livre."
+          "ancora": "Separe um caderno com três colunas: o problema, o que tentou e a próxima tentativa.",
+          "alvo": "caderno-tres-colunas",
+          "mecanismo": "aparecer",
+          "detalhe": "O caderno de três colunas com os títulos “Problema”, “Tentei”, “Próxima”."
         },
         {
-          "ancora": "Quando terminar, clique em Concluir aula.",
+          "ancora": "E, na outra semana, traga de volta um problema antigo, com números novos.",
+          "alvo": "calendario-da-semana",
+          "mecanismo": "troca-estado",
+          "detalhe": "O calendário avança uma semana; uma folha antiga volta com os números trocados."
+        },
+        {
+          "ancora": "E, na outra semana, traga de volta um problema antigo, com números novos.",
           "alvo": "helena",
-          "pose": "escuta"
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Onde esse caderno vai ficar, para ninguém precisar procurar?",
+          "alvo": "caderno-tres-colunas",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "O caderno parado na mesa."
+        },
+        {
+          "ancora": "Onde esse caderno vai ficar, para ninguém precisar procurar?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
         }
       ],
-      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+      "terminaEm": "o caderno de três colunas parado na mesa, enquanto quem assiste decide onde ele vai ficar",
+      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-05-organizar-uma-rotina-que-pode-ser-retomada.roteiro.md",
+      "hashFala": "799e17ca6e1606ffe9ca33da13821e7ad34bf5eaaa3f7b1c4bd9546bb92d14ea",
+      "locutor": "helena",
+      "direcao": "o caderno de três colunas parado na mesa, enquanto quem assiste decide onde ele vai ficar"
     },
     {
       "clipe": "video-6-ideia",
       "aula": 6,
-      "titulo": "Acompanhar frustração, comparação e pedido de ajuda",
-      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-06-acompanhar-frustracao-comparacao-e-pedido-de-ajuda.roteiro.md",
-      "hashFala": "0df7cf8c8d2a2e3af4d2fd915ebbfddee6f39f9a80d55ebb2c180674b9f08e3a",
-      "locutor": "helena",
-      "elenco": ["helena"],
-      "cenario": "mesa-de-estudo",
-      "direcao": "Trocar julgamento por descrição do caso contado duas vezes.",
+      "titulo": "O colega fez em cinco minutos",
+      "duracaoEstimadaS": 66,
+      "elenco": ["helena", "dede-inventor"],
+      "figurino": {
+        "helena": "helena-casa",
+        "dede-inventor": "dede-inventor"
+      },
+      "cenario": "quarto-do-dede",
+      "objetos": ["mochila", "relogio-de-parede", "dois-cadernos"],
       "planos": [
         {
-          "ancora": "Uma dificuldade matemática não define valor pessoal.",
-          "plano": "medio-da-professora",
-          "alvo": "helena",
-          "transicao": "corte"
-        },
-        {
-          "ancora": "Permita pedir pausa, ajuda ou outra forma de responder.",
-          "plano": "detalhe",
-          "alvo": "exemplo",
-          "transicao": "corte"
-        },
-        {
-          "ancora": "Depois da pausa, retome por um caso acessível e volte",
-          "plano": "comparacao",
-          "alvo": "exemplo",
-          "transicao": "corte"
-        },
-        {
-          "ancora": "O relato do estudante também ajuda a ajustar a atividade.",
+          "ancora": "Na quarta, o Dedé voltou do clube de matemática da escola e jogou a mochila no chão.",
           "plano": "conjunto",
-          "alvo": "exemplo",
-          "transicao": "corte"
+          "alvo": "cena",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "A minha vontade era abrir o caderno e mostrar que ele sabia, sim.",
+          "plano": "medio-da-professora",
+          "alvo": "cena",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "E a comparação com o colega só mede velocidade.",
+          "plano": "detalhe",
+          "alvo": "dois-cadernos",
+          "transicao": "continuidade"
         }
       ],
       "eventos": [
         {
-          "ancora": "Uma dificuldade matemática não define valor pessoal.",
-          "alvo": "helena",
-          "pose": "apresentar"
+          "ancora": "Na quarta, o Dedé voltou do clube de matemática da escola e jogou a mochila no chão.",
+          "alvo": "cena",
+          "mecanismo": "aparecer",
+          "detalhe": "Quarto do Dedé; a mochila caída; o Dedé sentado na cama, de braços cruzados; Helena na porta."
         },
         {
-          "ancora": "Permita pedir pausa, ajuda ou outra forma de responder.",
+          "ancora": "Na quarta, o Dedé voltou do clube de matemática da escola e jogou a mochila no chão.",
           "alvo": "helena",
-          "pose": "repouso"
+          "pose": "apresentar",
+          "expressao": "curiosa"
         },
         {
-          "ancora": "Permita pedir pausa, ajuda ou outra forma de responder.",
-          "alvo": "exemplo",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Trocar julgamento por descrição do caso contado duas vezes."
+          "ancora": "Na quarta, o Dedé voltou do clube de matemática da escola e jogou a mochila no chão.",
+          "alvo": "dede-inventor",
+          "pose": "sentado"
         },
         {
-          "ancora": "Depois da pausa, retome por um caso acessível e volte",
-          "alvo": "helena",
-          "pose": "repouso"
+          "ancora": "Eu sou ruim nisso, o Lucas fez em cinco minutos.",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "funcao": "o que ele sente",
+          "tom": "[thoughtful]"
         },
         {
-          "ancora": "O relato do estudante também ajuda a ajustar a atividade.",
+          "ancora": "Eu sou ruim nisso, o Lucas fez em cinco minutos.",
           "alvo": "helena",
-          "pose": "escuta"
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "A minha vontade era abrir o caderno e mostrar que ele sabia, sim.",
+          "alvo": "helena",
+          "pose": "pensar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "A minha vontade era abrir o caderno e mostrar que ele sabia, sim.",
+          "alvo": "dede-inventor",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "O que você diria agora, nessa porta?",
+          "alvo": "cena",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "O quarto parado; Helena na porta, o Dedé na cama."
+        },
+        {
+          "ancora": "O que você diria agora, nessa porta?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "O que você diria agora, nessa porta?",
+          "alvo": "dede-inventor",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Eu falei só: chateia mesmo, quando parece que todo mundo foi mais rápido.",
+          "alvo": "cena",
+          "mecanismo": "troca-estado",
+          "detalhe": "Helena se senta na beira da cama, a uma distância confortável; o Dedé descruza os braços."
+        },
+        {
+          "ancora": "Eu falei só: chateia mesmo, quando parece que todo mundo foi mais rápido.",
+          "alvo": "helena",
+          "pose": "sentado",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Eu falei só: chateia mesmo, quando parece que todo mundo foi mais rápido.",
+          "alvo": "dede-inventor",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Acolher primeiro não é passar a mão na cabeça.",
+          "alvo": "relogio-de-parede",
+          "mecanismo": "troca-estado",
+          "detalhe": "O relógio de parede avança até depois do jantar."
+        },
+        {
+          "ancora": "E a comparação com o colega só mede velocidade.",
+          "alvo": "dois-cadernos",
+          "mecanismo": "troca-estado",
+          "detalhe": "Dois cronômetros lado a lado ganham um X discreto; no lugar, aparecem o caderno do Dedé de um mês atrás e o de hoje."
+        },
+        {
+          "ancora": "Com quem seu filho costuma se comparar?",
+          "alvo": "dois-cadernos",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "Os dois cadernos lado a lado, parados."
+        },
+        {
+          "ancora": "Com quem seu filho costuma se comparar?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
         }
       ],
-      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+      "terminaEm": "os dois cadernos do Dedé lado a lado, o de um mês atrás e o de hoje, parados, enquanto quem assiste pensa com quem o filho se compara",
+      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-06-acompanhar-frustracao-comparacao-e-pedido-de-ajuda.roteiro.md",
+      "hashFala": "c599ce4e13dbe4ae629faa7a64728375d4d7a0eb797d60460a44161d79299ba8",
+      "locutor": "helena",
+      "direcao": "os dois cadernos do Dedé lado a lado, o de um mês atrás e o de hoje, parados, enquanto quem assiste pensa com quem o filho se compara"
     },
     {
       "clipe": "video-6-caso",
       "aula": 6,
-      "titulo": "Uma situação para analisar",
-      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-06-acompanhar-frustracao-comparacao-e-pedido-de-ajuda.roteiro.md",
-      "hashFala": "a45ec456d7c20111be78a535b1e31d358f95958c3a402f9f48b5e7a60f112052",
-      "locutor": "helena",
+      "titulo": "Depois do jantar: até onde você foi?",
+      "duracaoEstimadaS": 81,
       "elenco": ["helena", "dede-inventor"],
-      "cenario": "mesa-de-estudo",
-      "direcao": "Dedé deixa uma marca na pista descoberta antes de parar.",
+      "figurino": {
+        "helena": "helena-casa",
+        "dede-inventor": "dede-inventor"
+      },
+      "cenario": "mesa-da-cozinha",
+      "objetos": ["folha-do-problema", "barra-da-mesada", "caderno-do-dede", "balao-do-pedido"],
       "planos": [
         {
-          "ancora": "Depois de uma tentativa longa,",
-          "plano": "medio-da-professora",
-          "alvo": "helena",
-          "transicao": "corte"
-        },
-        {
-          "ancora": "Registrem a pista descoberta e combinem voltar a partir dela,",
-          "plano": "detalhe",
-          "alvo": "exemplo",
-          "transicao": "corte"
-        },
-        {
-          "ancora": "sem reiniciar toda a tarefa.",
+          "ancora": "Depois do jantar, o Dedé trouxe o problema do clube.",
           "plano": "conjunto",
-          "alvo": "exemplo",
-          "transicao": "corte"
+          "alvo": "cena",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Um menino gastou um terço da mesada no lanche e um quarto no cinema.",
+          "plano": "detalhe",
+          "alvo": "barra-da-mesada",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Ele já tinha tentado duas vezes.",
+          "plano": "medio-da-professora",
+          "alvo": "caderno-do-dede",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Ele tinha somado um terço com um quarto e achado sete doze avos.",
+          "plano": "detalhe",
+          "alvo": "caderno-do-dede",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Repare no pedido que funcionou: eu tentei isto, parei aqui.",
+          "plano": "medio-da-professora",
+          "alvo": "balao-do-pedido",
+          "transicao": "continuidade"
         }
       ],
       "eventos": [
         {
-          "ancora": "Depois de uma tentativa longa,",
-          "alvo": "helena",
-          "pose": "apresentar"
+          "ancora": "Depois do jantar, o Dedé trouxe o problema do clube.",
+          "alvo": "cena",
+          "mecanismo": "aparecer",
+          "detalhe": "Mesa da cozinha à noite; o Dedé com o caderno; Helena ao lado."
         },
         {
-          "ancora": "Registrem a pista descoberta e combinem voltar a partir dela,",
+          "ancora": "Depois do jantar, o Dedé trouxe o problema do clube.",
           "alvo": "helena",
+          "pose": "sentado",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Depois do jantar, o Dedé trouxe o problema do clube.",
+          "alvo": "dede-inventor",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Um menino gastou um terço da mesada no lanche e um quarto no cinema.",
+          "alvo": "barra-da-mesada",
+          "mecanismo": "aparecer",
+          "detalhe": "O enunciado na folha; ao lado, uma barra da mesada, inteira, sem divisões."
+        },
+        {
+          "ancora": "Ele já tinha tentado duas vezes.",
+          "alvo": "caderno-do-dede",
+          "mecanismo": "aparecer",
+          "detalhe": "O caderno do Dedé com duas tentativas riscadas."
+        },
+        {
+          "ancora": "Ele já tinha tentado duas vezes.",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Ele já tinha tentado duas vezes.",
+          "alvo": "dede-inventor",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Ele tinha somado um terço com um quarto e achado sete doze avos.",
+          "alvo": "caderno-do-dede",
+          "mecanismo": "aparecer",
+          "detalhe": "No caderno: “1/3 + 1/4 = 7/12” e, embaixo, “25 ?”."
+        },
+        {
+          "ancora": "Com essa informação, qual seria a sua pergunta?",
+          "alvo": "caderno-do-dede",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "O caderno parado no “25 ?”."
+        },
+        {
+          "ancora": "Com essa informação, qual seria a sua pergunta?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Com essa informação, qual seria a sua pergunta?",
+          "alvo": "dede-inventor",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Eu perguntei: na barra da mesada, onde ficam os vinte e cinco?",
+          "alvo": "barra-da-mesada",
+          "mecanismo": "separar-juntar",
+          "detalhe": "A barra se divide em 12 partes; 7 ficam cinzas e pintadas; as 5 restantes ganham a etiqueta “R$ 25”."
+        },
+        {
+          "ancora": "Cinco partes, vinte e cinco reais: cada parte vale cinco.",
+          "alvo": "barra-da-mesada",
+          "mecanismo": "aparecer",
+          "detalhe": "Cada parte ganha “R$ 5”; a barra inteira ganha “R$ 60”."
+        },
+        {
+          "ancora": "Cinco partes, vinte e cinco reais: cada parte vale cinco.",
+          "alvo": "helena",
+          "pose": "sentado",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Cinco partes, vinte e cinco reais: cada parte vale cinco.",
+          "alvo": "dede-inventor",
+          "pose": "comemorar"
+        },
+        {
+          "ancora": "Repare no pedido que funcionou: eu tentei isto, parei aqui.",
+          "alvo": "balao-do-pedido",
+          "mecanismo": "aparecer",
+          "detalhe": "Um balão com duas linhas: “Tentei…” e “Parei em…”."
+        },
+        {
+          "ancora": "Repare no pedido que funcionou: eu tentei isto, parei aqui.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Repare no pedido que funcionou: eu tentei isto, parei aqui.",
+          "alvo": "dede-inventor",
           "pose": "repouso"
         },
         {
-          "ancora": "Registrem a pista descoberta e combinem voltar a partir dela,",
-          "alvo": "exemplo",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Dedé deixa uma marca na pista descoberta antes de parar."
+          "ancora": "Como seu filho pede ajuda hoje, quando trava?",
+          "alvo": "balao-do-pedido",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "O balão parado ao lado da barra."
         },
         {
-          "ancora": "sem reiniciar toda a tarefa.",
+          "ancora": "Como seu filho pede ajuda hoje, quando trava?",
           "alvo": "helena",
-          "pose": "escuta"
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
         }
       ],
-      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+      "terminaEm": "o balão com Tentei e Parei em, parado ao lado da barra resolvida, enquanto quem assiste pensa em como o filho pede ajuda hoje",
+      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-06-acompanhar-frustracao-comparacao-e-pedido-de-ajuda.roteiro.md",
+      "hashFala": "d09fe51c87f2f5a80cb85406047352cb7f0ef42561ee500f08f5804345fd025b",
+      "locutor": "helena",
+      "direcao": "o balão com Tentei e Parei em, parado ao lado da barra resolvida, enquanto quem assiste pensa em como o filho pede ajuda hoje"
     },
     {
       "clipe": "video-6-aplicar",
       "aula": 6,
-      "titulo": "Leve a ideia para sua prática",
-      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-06-acompanhar-frustracao-comparacao-e-pedido-de-ajuda.roteiro.md",
-      "hashFala": "b8619b07592686a83a4a816ea3d1002baeaae0e05a4d0f64eb0df472fb1f3202",
-      "locutor": "helena",
+      "titulo": "Nesta semana: a frase do pedido de ajuda",
+      "duracaoEstimadaS": 46,
       "elenco": ["helena"],
-      "cenario": "mesa-de-estudo",
-      "direcao": "Revelar uma descrição de ação por vez, com espaço para a próxima tentativa.",
+      "figurino": {
+        "helena": "helena-casa"
+      },
+      "cenario": "quadro-da-helena",
+      "objetos": ["balao-do-pedido", "caderno-do-dede", "relogio-de-parede", "dois-cadernos"],
       "planos": [
         {
-          "ancora": "Troque três frases de julgamento por descrições de ação e",
+          "ancora": "Nesta semana, num momento calmo, combine com seu filho a frase do pedido de ajuda: eu tentei isto, parei aqui.",
           "plano": "medio-da-professora",
-          "alvo": "helena",
-          "transicao": "corte"
+          "alvo": "balao-do-pedido",
+          "transicao": "continuidade"
         },
         {
-          "ancora": "Confira sua proposta por este critério: A linguagem respeita o",
+          "ancora": "Escreva a frase num papel e deixe junto do caderno.",
           "plano": "detalhe",
-          "alvo": "exemplo",
-          "transicao": "corte"
+          "alvo": "caderno-do-dede",
+          "transicao": "continuidade"
         },
         {
-          "ancora": "Quando terminar, clique em Concluir aula.",
-          "plano": "conjunto",
-          "alvo": "exemplo",
-          "transicao": "corte"
+          "ancora": "Se a frustração vier forte, acolha e combine a pausa.",
+          "plano": "medio-da-professora",
+          "alvo": "relogio-de-parede",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "E, se a comparação aparecer, abra o caderno de umas semanas atrás e compare com ele mesmo.",
+          "plano": "detalhe",
+          "alvo": "dois-cadernos",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Em que momento calmo desta semana dá para combinar essa frase?",
+          "plano": "medio-da-professora",
+          "alvo": "caderno-do-dede",
+          "transicao": "continuidade"
         }
       ],
       "eventos": [
         {
-          "ancora": "Troque três frases de julgamento por descrições de ação e",
-          "alvo": "helena",
-          "pose": "apresentar"
+          "ancora": "Nesta semana, num momento calmo, combine com seu filho a frase do pedido de ajuda: eu tentei isto, parei aqui.",
+          "alvo": "balao-do-pedido",
+          "mecanismo": "aparecer",
+          "detalhe": "Helena de frente; o balão do pedido ao lado."
         },
         {
-          "ancora": "Confira sua proposta por este critério: A linguagem respeita o",
+          "ancora": "Nesta semana, num momento calmo, combine com seu filho a frase do pedido de ajuda: eu tentei isto, parei aqui.",
           "alvo": "helena",
-          "pose": "repouso"
+          "pose": "apresentar",
+          "expressao": "curiosa"
         },
         {
-          "ancora": "Confira sua proposta por este critério: A linguagem respeita o",
-          "alvo": "exemplo",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Revelar uma descrição de ação por vez, com espaço para a próxima tentativa."
+          "ancora": "Escreva a frase num papel e deixe junto do caderno.",
+          "alvo": "caderno-do-dede",
+          "mecanismo": "aparecer",
+          "detalhe": "O papel com a frase, preso na capa do caderno."
         },
         {
-          "ancora": "Quando terminar, clique em Concluir aula.",
+          "ancora": "Se a frustração vier forte, acolha e combine a pausa.",
+          "alvo": "relogio-de-parede",
+          "mecanismo": "troca-estado",
+          "detalhe": "O relógio de parede avança; o caderno fechado espera."
+        },
+        {
+          "ancora": "Se a frustração vier forte, acolha e combine a pausa.",
           "alvo": "helena",
-          "pose": "escuta"
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "E, se a comparação aparecer, abra o caderno de umas semanas atrás e compare com ele mesmo.",
+          "alvo": "dois-cadernos",
+          "mecanismo": "aparecer",
+          "detalhe": "Os dois cadernos lado a lado, o antigo e o de hoje."
+        },
+        {
+          "ancora": "Em que momento calmo desta semana dá para combinar essa frase?",
+          "alvo": "caderno-do-dede",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "O papel com a frase parado no caderno."
+        },
+        {
+          "ancora": "Em que momento calmo desta semana dá para combinar essa frase?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
         }
       ],
-      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+      "terminaEm": "o papel com a frase do pedido preso no caderno, parado, enquanto quem assiste escolhe o momento calmo",
+      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-06-acompanhar-frustracao-comparacao-e-pedido-de-ajuda.roteiro.md",
+      "hashFala": "bf864761d4758b5eb7021dcf191d8744e64f4d5e76a9522f98258a7663ac6216",
+      "locutor": "helena",
+      "direcao": "o papel com a frase do pedido preso no caderno, parado, enquanto quem assiste escolhe o momento calmo"
     },
     {
       "clipe": "video-7-ideia",
       "aula": 7,
-      "titulo": "Preparar uma tentativa de prova",
-      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-07-preparar-uma-tentativa-de-prova.roteiro.md",
-      "hashFala": "9e8a96214949fa6e3433de7f2b1623d3925bdd5acd4e83d58182406b9406c094",
-      "locutor": "helena",
-      "elenco": ["helena"],
-      "cenario": "mesa-de-estudo",
-      "direcao": "Isolar nível e formato no regulamento da edição correspondente.",
+      "titulo": "A véspera da prova",
+      "duracaoEstimadaS": 71,
+      "elenco": ["helena", "julio", "dede-inventor"],
+      "figurino": {
+        "helena": "helena-casa",
+        "julio": "julio-casa",
+        "dede-inventor": "dede-inventor"
+      },
+      "cenario": "sala-da-familia",
+      "objetos": ["pilha-de-problemas", "cronometro", "tres-cartoes", "fichas-das-provas"],
       "planos": [
         {
-          "ancora": "Confira o regulamento da edição, a matrícula e o nível.",
-          "plano": "medio-da-professora",
-          "alvo": "helena",
-          "transicao": "corte"
-        },
-        {
-          "ancora": "Ensine essas diferenças com calma e com o material atual.",
-          "plano": "detalhe",
-          "alvo": "exemplo",
-          "transicao": "corte"
-        },
-        {
-          "ancora": "Treine deixar uma questão e voltar, estimar se uma alternativa",
-          "plano": "comparacao",
-          "alvo": "exemplo",
-          "transicao": "corte"
-        },
-        {
-          "ancora": "Condições de acessibilidade e atendimento precisam ser conferidas pela escola",
+          "ancora": "Faltando uma semana para a primeira fase da OBMEP, o Júlio teve uma ideia: na véspera, uma prova completa em casa, de três horas, para o Dedé treinar.",
           "plano": "conjunto",
-          "alvo": "exemplo",
-          "transicao": "corte"
+          "alvo": "pilha-de-problemas",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Faz sentido uma prova longa na véspera?",
+          "plano": "medio-da-professora",
+          "alvo": "pilha-de-problemas",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Primeiro, como funciona.",
+          "plano": "detalhe",
+          "alvo": "tres-cartoes",
+          "transicao": "continuidade"
         }
       ],
       "eventos": [
         {
-          "ancora": "Confira o regulamento da edição, a matrícula e o nível.",
-          "alvo": "helena",
-          "pose": "apresentar"
+          "ancora": "Faltando uma semana para a primeira fase da OBMEP, o Júlio teve uma ideia: na véspera, uma prova completa em casa, de três horas, para o Dedé treinar.",
+          "alvo": "pilha-de-problemas",
+          "mecanismo": "aparecer",
+          "detalhe": "Sala; o Júlio com uma pilha de folhas e um cronômetro; o Dedé no sofá; Helena à esquerda."
         },
         {
-          "ancora": "Ensine essas diferenças com calma e com o material atual.",
+          "ancora": "Faltando uma semana para a primeira fase da OBMEP, o Júlio teve uma ideia: na véspera, uma prova completa em casa, de três horas, para o Dedé treinar.",
           "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Faltando uma semana para a primeira fase da OBMEP, o Júlio teve uma ideia: na véspera, uma prova completa em casa, de três horas, para o Dedé treinar.",
+          "alvo": "julio",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "Faltando uma semana para a primeira fase da OBMEP, o Júlio teve uma ideia: na véspera, uma prova completa em casa, de três horas, para o Dedé treinar.",
+          "alvo": "dede-inventor",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Faz sentido uma prova longa na véspera?",
+          "alvo": "pilha-de-problemas",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "A pilha e o cronômetro parados."
+        },
+        {
+          "ancora": "Faz sentido uma prova longa na véspera?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Faz sentido uma prova longa na véspera?",
+          "alvo": "julio",
           "pose": "repouso"
         },
         {
-          "ancora": "Ensine essas diferenças com calma e com o material atual.",
-          "alvo": "exemplo",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Isolar nível e formato no regulamento da edição correspondente."
+          "ancora": "Faz sentido uma prova longa na véspera?",
+          "alvo": "dede-inventor",
+          "pose": "sentado"
         },
         {
-          "ancora": "Treine deixar uma questão e voltar, estimar se uma alternativa",
-          "alvo": "helena",
-          "pose": "repouso"
+          "ancora": "Na véspera, não: ele chegaria cansado.",
+          "alvo": "tres-cartoes",
+          "mecanismo": "troca-estado",
+          "detalhe": "A pilha some; aparecem três cartões quando nomeados: “Como funciona”, “Ensaio curto”, “Véspera leve”."
         },
         {
-          "ancora": "Condições de acessibilidade e atendimento precisam ser conferidas pela escola",
+          "ancora": "Na véspera, não: ele chegaria cansado.",
           "alvo": "helena",
-          "pose": "escuta"
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Na véspera, não: ele chegaria cansado.",
+          "alvo": "julio",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Primeiro, como funciona.",
+          "alvo": "tres-cartoes",
+          "mecanismo": "aparecer",
+          "detalhe": "O cartão “Como funciona” cresce; dentro, um prédio de escola com um visto e um bilhete com a data."
+        },
+        {
+          "ancora": "Depois, leia com seu filho o que a prova pede.",
+          "alvo": "fichas-das-provas",
+          "mecanismo": "comparar",
+          "detalhe": "Duas fichas lado a lado: “OBMEP 1ª fase: 20 questões, 2h30” e “OBMEP Mirim: 15 questões, 1h30”; embaixo, um celular com um X."
+        },
+        {
+          "ancora": "Você sabe se a escola do seu filho está inscrita este ano?",
+          "alvo": "fichas-das-provas",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "As duas fichas paradas."
+        },
+        {
+          "ancora": "Você sabe se a escola do seu filho está inscrita este ano?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
         }
       ],
-      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+      "terminaEm": "as duas fichas da OBMEP e da OBMEP Mirim paradas, com o celular riscado, enquanto quem assiste pensa se a escola está inscrita",
+      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-07-preparar-uma-tentativa-de-prova.roteiro.md",
+      "hashFala": "4e319e2e2f4715d7a73d00efdb94a7241be9aabcc09f389d3957e9a6c29f1d87",
+      "locutor": "helena",
+      "direcao": "as duas fichas da OBMEP e da OBMEP Mirim paradas, com o celular riscado, enquanto quem assiste pensa se a escola está inscrita"
     },
     {
       "clipe": "video-7-caso",
       "aula": 7,
-      "titulo": "Uma situação para analisar",
-      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-07-preparar-uma-tentativa-de-prova.roteiro.md",
-      "hashFala": "2e072f8a543dff1dcf3c2d3125215dd5132a5fcfcf69b8e65ab32c3c39416e5e",
-      "locutor": "helena",
-      "elenco": ["helena"],
-      "cenario": "mesa-de-estudo",
-      "direcao": "Separar análise da estratégia e gestão do tempo em duas tentativas.",
+      "titulo": "O ensaio de trinta minutos",
+      "duracaoEstimadaS": 72,
+      "elenco": ["helena", "dede-inventor"],
+      "figurino": {
+        "helena": "helena-casa",
+        "dede-inventor": "dede-inventor"
+      },
+      "cenario": "mesa-da-cozinha",
+      "objetos": ["folha-do-ensaio", "cronometro"],
       "planos": [
         {
-          "ancora": "Um simulado primeiro sem tempo mostra dificuldades de estratégia;",
-          "plano": "medio-da-professora",
-          "alvo": "helena",
-          "transicao": "corte"
+          "ancora": "Duas semanas antes, a gente fez um ensaio curto: quatro questões de provas antigas, em trinta minutos.",
+          "plano": "conjunto",
+          "alvo": "folha-do-ensaio",
+          "transicao": "continuidade"
         },
         {
-          "ancora": "uma tentativa posterior,",
-          "plano": "conjunto",
-          "alvo": "exemplo",
-          "transicao": "corte"
+          "ancora": "Quatro questões em trinta minutos é o ritmo da prova de verdade: vinte questões em duas horas e meia.",
+          "plano": "detalhe",
+          "alvo": "folha-do-ensaio",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Vou fazer a segunda até o fim, nem que demore.",
+          "plano": "medio-da-professora",
+          "alvo": "dede-inventor",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Ele ficou vinte minutos na questão dois.",
+          "plano": "detalhe",
+          "alvo": "folha-do-ensaio",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "O que você combinaria com ele para o próximo ensaio?",
+          "plano": "medio-da-professora",
+          "alvo": "folha-do-ensaio",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "No ensaio seguinte, ele marcou a dois, fez a três e a quatro, e voltou para a dois com dez minutos sobrando.",
+          "plano": "detalhe",
+          "alvo": "folha-do-ensaio",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Na sua casa, o ensaio já cabe em trinta minutos, ou começa com duas questões?",
+          "plano": "medio-da-professora",
+          "alvo": "folha-do-ensaio",
+          "transicao": "continuidade"
         }
       ],
       "eventos": [
         {
-          "ancora": "Um simulado primeiro sem tempo mostra dificuldades de estratégia;",
-          "alvo": "helena",
-          "pose": "apresentar"
+          "ancora": "Duas semanas antes, a gente fez um ensaio curto: quatro questões de provas antigas, em trinta minutos.",
+          "alvo": "folha-do-ensaio",
+          "mecanismo": "aparecer",
+          "detalhe": "Mesa da cozinha; o Dedé com quatro questões na folha; um cronômetro de cozinha; Helena ao lado."
         },
         {
-          "ancora": "uma tentativa posterior,",
+          "ancora": "Duas semanas antes, a gente fez um ensaio curto: quatro questões de provas antigas, em trinta minutos.",
           "alvo": "helena",
-          "pose": "escuta"
+          "pose": "sentado",
+          "expressao": "curiosa"
         },
         {
-          "ancora": "uma tentativa posterior,",
-          "alvo": "exemplo",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Separar análise da estratégia e gestão do tempo em duas tentativas."
+          "ancora": "Duas semanas antes, a gente fez um ensaio curto: quatro questões de provas antigas, em trinta minutos.",
+          "alvo": "dede-inventor",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Quatro questões em trinta minutos é o ritmo da prova de verdade: vinte questões em duas horas e meia.",
+          "alvo": "folha-do-ensaio",
+          "mecanismo": "comparar",
+          "detalhe": "Na folha: “4 questões, 30 min” ao lado de “20 questões, 2h30”."
+        },
+        {
+          "ancora": "Vou fazer a segunda até o fim, nem que demore.",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "funcao": "o plano dele",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Vou fazer a segunda até o fim, nem que demore.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Ele ficou vinte minutos na questão dois.",
+          "alvo": "folha-do-ensaio",
+          "mecanismo": "troca-estado",
+          "detalhe": "O cronômetro avança; a questão 2 cheia de rabiscos; as questões 3 e 4 intocadas, em cinza."
+        },
+        {
+          "ancora": "O que você combinaria com ele para o próximo ensaio?",
+          "alvo": "folha-do-ensaio",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "A folha parada, com as questões 3 e 4 em cinza."
+        },
+        {
+          "ancora": "O que você combinaria com ele para o próximo ensaio?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "O que você combinaria com ele para o próximo ensaio?",
+          "alvo": "dede-inventor",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "A gente combinou uma estratégia: leu e não viu um caminho em alguns minutos, marca a questão, segue para a próxima e volta no fim.",
+          "alvo": "folha-do-ensaio",
+          "mecanismo": "trajeto",
+          "detalhe": "Na questão 2 aparece uma marquinha; uma seta pula para a 3, e outra volta para a 2 no fim.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "A gente combinou uma estratégia: leu e não viu um caminho em alguns minutos, marca a questão, segue para a próxima e volta no fim.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "A gente combinou uma estratégia: leu e não viu um caminho em alguns minutos, marca a questão, segue para a próxima e volta no fim.",
+          "alvo": "dede-inventor",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "No ensaio seguinte, ele marcou a dois, fez a três e a quatro, e voltou para a dois com dez minutos sobrando.",
+          "alvo": "folha-do-ensaio",
+          "mecanismo": "troca-estado",
+          "detalhe": "A segunda folha de ensaio: marquinha na 2, vistos na 3 e na 4, a seta de volta para a 2 e o cronômetro com 10 min."
+        },
+        {
+          "ancora": "Na sua casa, o ensaio já cabe em trinta minutos, ou começa com duas questões?",
+          "alvo": "folha-do-ensaio",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "As duas folhas de ensaio paradas lado a lado."
+        },
+        {
+          "ancora": "Na sua casa, o ensaio já cabe em trinta minutos, ou começa com duas questões?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
         }
       ],
-      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+      "terminaEm": "as duas folhas de ensaio lado a lado, a primeira com as questões três e quatro em cinza e a segunda com a volta para a dois, paradas",
+      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-07-preparar-uma-tentativa-de-prova.roteiro.md",
+      "hashFala": "b2ff4efd7490124a53735ff8bc7dc73f890fd4cdc090acab344251b6a0085008",
+      "locutor": "helena",
+      "direcao": "as duas folhas de ensaio lado a lado, a primeira com as questões três e quatro em cinza e a segunda com a volta para a dois, paradas"
     },
     {
       "clipe": "video-7-aplicar",
       "aula": 7,
-      "titulo": "Leve a ideia para sua prática",
-      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-07-preparar-uma-tentativa-de-prova.roteiro.md",
-      "hashFala": "042b5d1978fa596eaf637987402955c9804286dcabc5d12f8be4d3f6946ec7b1",
-      "locutor": "helena",
+      "titulo": "Nesta semana: escola, ensaio e véspera",
+      "duracaoEstimadaS": 43,
       "elenco": ["helena"],
-      "cenario": "mesa-de-estudo",
-      "direcao": "Manter materiais e apoios previstos junto ao nível conferido.",
+      "figurino": {
+        "helena": "helena-casa"
+      },
+      "cenario": "quadro-da-helena",
+      "objetos": ["bilhete-da-escola", "folha-do-ensaio", "vespera"],
       "planos": [
         {
-          "ancora": "Prepare uma lista com nível, formato, materiais, regras e apoios",
+          "ancora": "Nesta semana, comece pela escola: pergunte se ela está inscrita, qual é a data e o que seu filho precisa levar.",
           "plano": "medio-da-professora",
-          "alvo": "helena",
-          "transicao": "corte"
+          "alvo": "bilhete-da-escola",
+          "transicao": "continuidade"
         },
         {
-          "ancora": "Confira sua proposta por este critério: Diferencia prática apoiada de",
+          "ancora": "Depois, um ensaio curto, com tempo, para treinar marcar, seguir e voltar.",
           "plano": "detalhe",
-          "alvo": "exemplo",
-          "transicao": "corte"
+          "alvo": "folha-do-ensaio",
+          "transicao": "continuidade"
         },
         {
-          "ancora": "Quando terminar, clique em Concluir aula.",
-          "plano": "conjunto",
-          "alvo": "exemplo",
-          "transicao": "corte"
+          "ancora": "E a véspera fica leve: material separado, horário de dormir de sempre, o caminho até a escola combinado.",
+          "plano": "medio-da-professora",
+          "alvo": "vespera",
+          "transicao": "continuidade"
         }
       ],
       "eventos": [
         {
-          "ancora": "Prepare uma lista com nível, formato, materiais, regras e apoios",
-          "alvo": "helena",
-          "pose": "apresentar"
+          "ancora": "Nesta semana, comece pela escola: pergunte se ela está inscrita, qual é a data e o que seu filho precisa levar.",
+          "alvo": "bilhete-da-escola",
+          "mecanismo": "aparecer",
+          "detalhe": "Helena de frente; o bilhete da escola com a data e uma lista curta: “lápis, borracha, caneta”."
         },
         {
-          "ancora": "Confira sua proposta por este critério: Diferencia prática apoiada de",
+          "ancora": "Nesta semana, comece pela escola: pergunte se ela está inscrita, qual é a data e o que seu filho precisa levar.",
           "alvo": "helena",
-          "pose": "repouso"
+          "pose": "apresentar",
+          "expressao": "curiosa"
         },
         {
-          "ancora": "Confira sua proposta por este critério: Diferencia prática apoiada de",
-          "alvo": "exemplo",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Manter materiais e apoios previstos junto ao nível conferido."
+          "ancora": "Depois, um ensaio curto, com tempo, para treinar marcar, seguir e voltar.",
+          "alvo": "folha-do-ensaio",
+          "mecanismo": "comparar",
+          "detalhe": "Duas folhas: uma de quatro questões com cronômetro; outra de duas questões com desenhos, sem relógio."
         },
         {
-          "ancora": "Quando terminar, clique em Concluir aula.",
+          "ancora": "E a véspera fica leve: material separado, horário de dormir de sempre, o caminho até a escola combinado.",
+          "alvo": "vespera",
+          "mecanismo": "aparecer",
+          "detalhe": "Uma mochila com o estojo, uma cama arrumada e um mapinha da casa à escola, um de cada vez."
+        },
+        {
+          "ancora": "E a véspera fica leve: material separado, horário de dormir de sempre, o caminho até a escola combinado.",
           "alvo": "helena",
-          "pose": "escuta"
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "O que da véspera você já pode deixar combinado hoje?",
+          "alvo": "vespera",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "Os três desenhos da véspera parados."
+        },
+        {
+          "ancora": "O que da véspera você já pode deixar combinado hoje?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
         }
       ],
-      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+      "terminaEm": "os três desenhos da véspera parados, a mochila, a cama e o mapinha, enquanto quem assiste escolhe o que já pode combinar",
+      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-07-preparar-uma-tentativa-de-prova.roteiro.md",
+      "hashFala": "8ef2b7598364d14281d5f4f98dce4f689879bf6e451443c81cca35867d12d4f7",
+      "locutor": "helena",
+      "direcao": "os três desenhos da véspera parados, a mochila, a cama e o mapinha, enquanto quem assiste escolhe o que já pode combinar"
     },
     {
       "clipe": "video-8-ideia",
       "aula": 8,
-      "titulo": "Ler o resultado e escolher a próxima etapa",
-      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-08-ler-o-resultado-e-escolher-a-proxima-etapa.roteiro.md",
-      "hashFala": "672f58ef41f5191941c549f73c67a31327090df8c5467b75a1ae100dbdd85dae",
-      "locutor": "helena",
-      "elenco": ["helena"],
-      "cenario": "mesa-de-estudo",
-      "direcao": "Desagrupar o total por tipo de problema.",
+      "titulo": "Nove acertos em vinte",
+      "duracaoEstimadaS": 55,
+      "elenco": ["helena", "julio", "dede-inventor", "debinha-crianca"],
+      "figurino": {
+        "helena": "helena-casa",
+        "julio": "julio-casa",
+        "dede-inventor": "dede-inventor",
+        "debinha-crianca": "debinha-crianca"
+      },
+      "cenario": "sala-da-familia",
+      "objetos": ["celular-com-a-nota", "vagas-da-escola", "prova-em-quadradinhos"],
       "planos": [
         {
-          "ancora": "Depois do simulado, olhe para cada tipo de problema.",
-          "plano": "medio-da-professora",
-          "alvo": "helena",
-          "transicao": "corte"
-        },
-        {
-          "ancora": "Separe acerto independente, acerto com pista, erro e questão não",
-          "plano": "detalhe",
-          "alvo": "exemplo",
-          "transicao": "corte"
-        },
-        {
-          "ancora": "Inclua uma conferência posterior.",
-          "plano": "comparacao",
-          "alvo": "exemplo",
-          "transicao": "corte"
-        },
-        {
-          "ancora": "Combine o próximo passo com o estudante e preserve também",
+          "ancora": "Saiu o resultado da primeira fase.",
           "plano": "conjunto",
-          "alvo": "exemplo",
-          "transicao": "corte"
+          "alvo": "celular-com-a-nota",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Ninguém perdeu.",
+          "plano": "medio-da-professora",
+          "alvo": "vagas-da-escola",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "O número nove diz pouco sobre o que fazer depois.",
+          "plano": "detalhe",
+          "alvo": "prova-em-quadradinhos",
+          "transicao": "continuidade"
         }
       ],
       "eventos": [
         {
-          "ancora": "Depois do simulado, olhe para cada tipo de problema.",
-          "alvo": "helena",
-          "pose": "apresentar"
+          "ancora": "Saiu o resultado da primeira fase.",
+          "alvo": "celular-com-a-nota",
+          "mecanismo": "aparecer",
+          "detalhe": "Sala; o Dedé com o celular mostrando a nota; o Júlio e a Debinha em volta; Helena à esquerda."
         },
         {
-          "ancora": "Separe acerto independente, acerto com pista, erro e questão não",
+          "ancora": "Saiu o resultado da primeira fase.",
           "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Saiu o resultado da primeira fase.",
+          "alvo": "julio",
           "pose": "repouso"
         },
         {
-          "ancora": "Separe acerto independente, acerto com pista, erro e questão não",
-          "alvo": "exemplo",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Desagrupar o total por tipo de problema."
-        },
-        {
-          "ancora": "Inclua uma conferência posterior.",
-          "alvo": "helena",
+          "ancora": "Saiu o resultado da primeira fase.",
+          "alvo": "dede-inventor",
           "pose": "repouso"
         },
         {
-          "ancora": "Combine o próximo passo com o estudante e preserve também",
+          "ancora": "Saiu o resultado da primeira fase.",
+          "alvo": "debinha-crianca",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "O Júlio já começou a planejar mais horas de estudo.",
+          "alvo": "cena",
+          "mecanismo": "troca-estado",
+          "detalhe": "O Júlio rabisca um quadro de horas; o Dedé guarda o celular no bolso."
+        },
+        {
+          "ancora": "O Júlio já começou a planejar mais horas de estudo.",
           "alvo": "helena",
-          "pose": "escuta"
+          "pose": "pensar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "O Júlio já começou a planejar mais horas de estudo.",
+          "alvo": "julio",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "O Júlio já começou a planejar mais horas de estudo.",
+          "alvo": "dede-inventor",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "O Dedé perdeu? Mas ele estudou tanto!",
+          "alvo": "debinha-crianca",
+          "pose": "falando",
+          "funcao": "o que ela entende do resultado"
+        },
+        {
+          "ancora": "O Dedé perdeu? Mas ele estudou tanto!",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "O Dedé perdeu? Mas ele estudou tanto!",
+          "alvo": "julio",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "O Dedé perdeu? Mas ele estudou tanto!",
+          "alvo": "dede-inventor",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Ninguém perdeu.",
+          "alvo": "vagas-da-escola",
+          "mecanismo": "aparecer",
+          "detalhe": "Um desenho simples: a escola com poucas cadeiras marcadas “2ª fase”; ao lado, o caderno do Dedé, cheio."
+        },
+        {
+          "ancora": "Ninguém perdeu.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Ninguém perdeu.",
+          "alvo": "dede-inventor",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Ninguém perdeu.",
+          "alvo": "debinha-crianca",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "O número nove diz pouco sobre o que fazer depois.",
+          "alvo": "prova-em-quadradinhos",
+          "mecanismo": "aparecer",
+          "detalhe": "A prova aparece como vinte quadradinhos: nove com visto, onze vazios."
+        },
+        {
+          "ancora": "Quando chega uma nota na sua casa, qual é a primeira pergunta que vocês fazem?",
+          "alvo": "prova-em-quadradinhos",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "Os quadradinhos parados."
+        },
+        {
+          "ancora": "Quando chega uma nota na sua casa, qual é a primeira pergunta que vocês fazem?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
         }
       ],
-      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+      "terminaEm": "os vinte quadradinhos da prova parados, nove com visto e onze vazios, enquanto quem assiste pensa na primeira pergunta que a família faz diante de uma nota",
+      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-08-ler-o-resultado-e-escolher-a-proxima-etapa.roteiro.md",
+      "hashFala": "e491d6a3752767d5a49ca0aa83d32317481e4fe36511d96324efae41827e98c3",
+      "locutor": "helena",
+      "direcao": "os vinte quadradinhos da prova parados, nove com visto e onze vazios, enquanto quem assiste pensa na primeira pergunta que a família faz diante de uma nota"
     },
     {
       "clipe": "video-8-caso",
       "aula": 8,
-      "titulo": "Uma situação para analisar",
-      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-08-ler-o-resultado-e-escolher-a-proxima-etapa.roteiro.md",
-      "hashFala": "8e3160f9e1db9ddfa0db96fb99ab3ffc6851882e4cfb05f7de13496c5fafcdf4",
-      "locutor": "helena",
-      "elenco": ["helena"],
-      "cenario": "mesa-de-estudo",
-      "direcao": "Conservar o mesmo total e contrastar geometria com leitura de condições.",
+      "titulo": "Onze erros, três causas",
+      "duracaoEstimadaS": 79,
+      "elenco": ["helena", "dede-inventor"],
+      "figurino": {
+        "helena": "helena-casa",
+        "dede-inventor": "dede-inventor"
+      },
+      "cenario": "mesa-da-cozinha",
+      "objetos": ["prova-em-quadradinhos", "folha-de-solucoes", "quatro-gavetas"],
       "planos": [
         {
-          "ancora": "Dois alunos acertam o mesmo total.",
-          "plano": "medio-da-professora",
-          "alvo": "helena",
-          "transicao": "corte"
+          "ancora": "No domingo, com a prova e as soluções oficiais, eu e o Dedé separamos os onze erros.",
+          "plano": "conjunto",
+          "alvo": "cena",
+          "transicao": "continuidade"
         },
         {
-          "ancora": "Eles precisam de próximos passos diferentes.",
-          "plano": "conjunto",
-          "alvo": "exemplo",
-          "transicao": "corte"
+          "ancora": "Cinco eram de geometria, e em quatro delas ele tinha lido a figura errado, trocando um lado pelo outro.",
+          "plano": "detalhe",
+          "alvo": "prova-em-quadradinhos",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "A gente escolheu a leitura das figuras: é o que mais se repete, e dá para treinar.",
+          "plano": "medio-da-professora",
+          "alvo": "prova-em-quadradinhos",
+          "transicao": "continuidade"
         }
       ],
       "eventos": [
         {
-          "ancora": "Dois alunos acertam o mesmo total.",
-          "alvo": "helena",
-          "pose": "apresentar"
+          "ancora": "No domingo, com a prova e as soluções oficiais, eu e o Dedé separamos os onze erros.",
+          "alvo": "cena",
+          "mecanismo": "aparecer",
+          "detalhe": "Mesa da cozinha; a prova do Dedé e a folha de soluções; Helena e o Dedé sentados."
         },
         {
-          "ancora": "Eles precisam de próximos passos diferentes.",
+          "ancora": "No domingo, com a prova e as soluções oficiais, eu e o Dedé separamos os onze erros.",
           "alvo": "helena",
-          "pose": "escuta"
+          "pose": "sentado",
+          "expressao": "curiosa"
         },
         {
-          "ancora": "Eles precisam de próximos passos diferentes.",
-          "alvo": "exemplo",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Conservar o mesmo total e contrastar geometria com leitura de condições."
+          "ancora": "No domingo, com a prova e as soluções oficiais, eu e o Dedé separamos os onze erros.",
+          "alvo": "dede-inventor",
+          "pose": "sentado"
+        },
+        {
+          "ancora": "Cinco eram de geometria, e em quatro delas ele tinha lido a figura errado, trocando um lado pelo outro.",
+          "alvo": "prova-em-quadradinhos",
+          "mecanismo": "separar-juntar",
+          "detalhe": "Os onze quadradinhos vazios se agrupam: cinco ganham um triângulo desenhado; quatro deles, também uma lupa."
+        },
+        {
+          "ancora": "Quatro ficaram em branco no fim, porque acabou o tempo.",
+          "alvo": "prova-em-quadradinhos",
+          "mecanismo": "separar-juntar",
+          "detalhe": "Outros quatro quadradinhos ganham um relógio; os dois restantes, a gaveta “Caso esquecido”."
+        },
+        {
+          "ancora": "Se você pudesse escolher um foco só para o próximo mês, qual seria?",
+          "alvo": "prova-em-quadradinhos",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "Os três grupos parados: triângulos com lupa, relógios, gavetas."
+        },
+        {
+          "ancora": "Se você pudesse escolher um foco só para o próximo mês, qual seria?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Se você pudesse escolher um foco só para o próximo mês, qual seria?",
+          "alvo": "dede-inventor",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "A gente escolheu a leitura das figuras: é o que mais se repete, e dá para treinar.",
+          "alvo": "prova-em-quadradinhos",
+          "mecanismo": "contorno",
+          "detalhe": "O grupo dos triângulos com lupa ganha contorno; os outros ficam parados, sem X."
+        },
+        {
+          "ancora": "A gente escolheu a leitura das figuras: é o que mais se repete, e dá para treinar.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "A gente escolheu a leitura das figuras: é o que mais se repete, e dá para treinar.",
+          "alvo": "dede-inventor",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "O tempo melhora junto, com o marcar e voltar do ensaio.",
+          "alvo": "prova-em-quadradinhos",
+          "mecanismo": "aparecer",
+          "detalhe": "O grupo dos relógios ganha uma setinha para o ensaio; o das gavetas, uma etiqueta “mês que vem”."
+        },
+        {
+          "ancora": "E a gente comemorou uma coisa: nas duas questões de contagem que ele acertou, ele tinha organizado a lista, como aprendeu em casa.",
+          "alvo": "prova-em-quadradinhos",
+          "mecanismo": "aparecer",
+          "detalhe": "Dois quadradinhos com visto ganham uma estrelinha; o Dedé sorri."
+        },
+        {
+          "ancora": "E a gente comemorou uma coisa: nas duas questões de contagem que ele acertou, ele tinha organizado a lista, como aprendeu em casa.",
+          "alvo": "helena",
+          "pose": "sentado",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "E a gente comemorou uma coisa: nas duas questões de contagem que ele acertou, ele tinha organizado a lista, como aprendeu em casa.",
+          "alvo": "dede-inventor",
+          "pose": "comemorar"
+        },
+        {
+          "ancora": "Na última prova do seu filho, que estratégia apareceu e vale comemorar?",
+          "alvo": "prova-em-quadradinhos",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "A prova com os grupos e as estrelinhas, parada."
+        },
+        {
+          "ancora": "Na última prova do seu filho, que estratégia apareceu e vale comemorar?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
         }
       ],
-      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+      "terminaEm": "a prova em quadradinhos com os três grupos, o foco contornado e as duas estrelinhas, parada, enquanto quem assiste lembra uma estratégia para comemorar",
+      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-08-ler-o-resultado-e-escolher-a-proxima-etapa.roteiro.md",
+      "hashFala": "e70bacba7084099fc97804e7e93a5f2821933f3b4b4552ae63aab5e7faaee761",
+      "locutor": "helena",
+      "direcao": "a prova em quadradinhos com os três grupos, o foco contornado e as duas estrelinhas, parada, enquanto quem assiste lembra uma estratégia para comemorar"
     },
     {
       "clipe": "video-8-aplicar",
       "aula": 8,
-      "titulo": "Leve a ideia para sua prática",
-      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-08-ler-o-resultado-e-escolher-a-proxima-etapa.roteiro.md",
-      "hashFala": "dd24a722498e44565f6ae26379c1cee383fc4b479632ec815239811e41ebe4cb",
-      "locutor": "helena",
+      "titulo": "Nesta semana: um foco para quatro semanas",
+      "duracaoEstimadaS": 48,
       "elenco": ["helena"],
-      "cenario": "mesa-de-estudo",
-      "direcao": "Relacionar um tema observado a uma ação possível na semana.",
+      "figurino": {
+        "helena": "helena-casa"
+      },
+      "cenario": "quadro-da-helena",
+      "objetos": ["prova-corrigida", "caderno-tres-colunas", "percurso-do-curso"],
       "planos": [
         {
-          "ancora": "Analise um resultado por tema, apoio e tipo de erro",
+          "ancora": "Nesta semana, sente com seu filho e com a última prova ou lição corrigida.",
           "plano": "medio-da-professora",
-          "alvo": "helena",
-          "transicao": "corte"
+          "alvo": "prova-corrigida",
+          "transicao": "continuidade"
         },
         {
-          "ancora": "Confira sua proposta por este critério: O próximo passo é",
+          "ancora": "Separe os erros pela causa, escolha um foco só para as próximas quatro semanas e escreva no caderno de três colunas.",
           "plano": "detalhe",
-          "alvo": "exemplo",
-          "transicao": "corte"
+          "alvo": "caderno-tres-colunas",
+          "transicao": "continuidade"
         },
         {
-          "ancora": "Quando terminar, clique em Concluir aula.",
-          "plano": "conjunto",
-          "alvo": "exemplo",
-          "transicao": "corte"
+          "ancora": "Se seu filho quiser tentar de novo no ano que vem, o caminho é o deste curso: um problema por vez, perguntas em vez de respostas, o erro como informação e uma rotina que aguenta a semana.",
+          "plano": "medio-da-professora",
+          "alvo": "percurso-do-curso",
+          "transicao": "continuidade"
         }
       ],
       "eventos": [
         {
-          "ancora": "Analise um resultado por tema, apoio e tipo de erro",
-          "alvo": "helena",
-          "pose": "apresentar"
+          "ancora": "Nesta semana, sente com seu filho e com a última prova ou lição corrigida.",
+          "alvo": "prova-corrigida",
+          "mecanismo": "aparecer",
+          "detalhe": "Helena de frente; uma prova corrigida ao lado."
         },
         {
-          "ancora": "Confira sua proposta por este critério: O próximo passo é",
+          "ancora": "Nesta semana, sente com seu filho e com a última prova ou lição corrigida.",
           "alvo": "helena",
-          "pose": "repouso"
+          "pose": "apresentar",
+          "expressao": "curiosa"
         },
         {
-          "ancora": "Confira sua proposta por este critério: O próximo passo é",
-          "alvo": "exemplo",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Relacionar um tema observado a uma ação possível na semana."
+          "ancora": "Separe os erros pela causa, escolha um foco só para as próximas quatro semanas e escreva no caderno de três colunas.",
+          "alvo": "caderno-tres-colunas",
+          "mecanismo": "aparecer",
+          "detalhe": "O caderno de três colunas com uma linha no topo: “Foco: ler a figura”."
         },
         {
-          "ancora": "Quando terminar, clique em Concluir aula.",
+          "ancora": "Se seu filho quiser tentar de novo no ano que vem, o caminho é o deste curso: um problema por vez, perguntas em vez de respostas, o erro como informação e uma rotina que aguenta a semana.",
+          "alvo": "percurso-do-curso",
+          "mecanismo": "aparecer",
+          "detalhe": "Os desenhos das aulas aparecem em fila: o balão de pergunta, a escada, as gavetas, o caderno de três colunas, o calendário."
+        },
+        {
+          "ancora": "Se seu filho quiser tentar de novo no ano que vem, o caminho é o deste curso: um problema por vez, perguntas em vez de respostas, o erro como informação e uma rotina que aguenta a semana.",
           "alvo": "helena",
-          "pose": "escuta"
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Qual ideia deste curso mais mudou alguma coisa na sua casa?",
+          "alvo": "percurso-do-curso",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "Os desenhos parados em fila."
+        },
+        {
+          "ancora": "Qual ideia deste curso mais mudou alguma coisa na sua casa?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
         }
       ],
-      "terminaEm": "Resultado do exemplo em repouso. Manter disponível a pergunta ou a próxima ação da fala."
+      "terminaEm": "os desenhos das aulas em fila, parados, enquanto quem assiste escolhe a ideia que mais mudou alguma coisa em casa",
+      "origem": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-08-ler-o-resultado-e-escolher-a-proxima-etapa.roteiro.md",
+      "hashFala": "16acd0b8b497119727e039392ffb459bf62816cfb874982e1c97dffb3ded606b",
+      "locutor": "helena",
+      "direcao": "os desenhos das aulas em fila, parados, enquanto quem assiste escolhe a ideia que mais mudou alguma coisa em casa"
     }
   ]
 }
