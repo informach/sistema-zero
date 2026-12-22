@@ -12,13 +12,11 @@ import type { LiveCatalogView } from '@sistemazero/core/live'
 import { isParentDailyLimit, type ParentControls } from '@sistemazero/core/parent-controls'
 import type { ChildUsageView } from '@sistemazero/core/usage-time'
 import { studyCourseOf, studyCoursesOf } from '@sistemazero/member-shell/lib/course-view'
-import { readParentSession } from '@sistemazero/member-shell/lib/parent-session'
 import {
   canAddProfile,
   resolveProfileAllowance,
 } from '@sistemazero/member-shell/lib/profile-allowance'
 import type { SessionUser } from '@sistemazero/member-shell/lib/types'
-import { headers } from 'next/headers'
 import { z } from 'zod'
 import type { ChildSchoolThread } from '@/lib/child-school'
 import { nextLessonOf } from '@/lib/course-outline'
@@ -59,6 +57,9 @@ import { readPublicIdentityReadonly } from '@/server/public-identity'
 import { childSchoolRoutes, readChildrenSchoolsReadonly } from '@/server/school-routes'
 import { shell } from '@/server/shell-context'
 import { readShowcasePage } from '@/server/showcase'
+import { readAccountCreations } from './account-creations'
+
+export { homeRequest } from './home-request'
 
 /**
  * O Início do Família (Mesa da família, lote 2): tudo o que a página mostra, lido no servidor e em
@@ -80,22 +81,6 @@ const SETE_DIAS = 7 * 24 * 60 * 60 * 1000
 /** Quantos canais do fórum adulto e quantas conversas por canal o cartão "Na comunidade" lê. */
 const CANAIS_LIDOS = 8
 const CONVERSAS_POR_CANAL = 20
-
-/**
- * O pedido que as rotas BFF da criança esperam, montado no render da página: os cabeçalhos do
- * documento (cookies, `x-forwarded-*`) mais `x-sz-session` com a sessão do responsável (sem ela,
- * as rotas recusam e cada leitura da criança vira `falhou`).
- */
-export async function homeRequest(session: SessionUser | null): Promise<Request> {
-  const incoming = await headers()
-  const forwarded = new Headers(incoming)
-  forwarded.delete('x-sz-session')
-  const parent = session ? readParentSession(session) : null
-  if (parent?.ok) forwarded.set('x-sz-session', parent.parent.sessionId)
-  const host = incoming.get('x-forwarded-host') ?? incoming.get('host') ?? 'localhost'
-  const proto = incoming.get('x-forwarded-proto')?.split(',')[0]?.trim() || 'http'
-  return new Request(new URL('/', `${proto}://${host}`), { headers: forwarded })
-}
 
 /** Uma leitura em melhor esforço: o que lança ou não passa em `pick` vira `falhou`. */
 async function ler<R, T>(call: () => Promise<R>, pick: (result: R) => Read<T>): Promise<Read<T>> {
@@ -367,8 +352,8 @@ async function readSchoolOnly(
 }
 
 /** "Seu jogo em andamento": a criação do Estúdio salva por último (a primeira página do índice). */
-async function readCreation(): Promise<Read<HomeCreation | null>> {
-  const response = await shell.members.listCreationsReadonly('studio').catch(() => null)
+async function readCreation(session: SessionUser | null): Promise<Read<HomeCreation | null>> {
+  const response = await readAccountCreations(session, 'studio').catch(() => null)
   const items = response?.status === 200 ? response.body?.items : null
   if (!Array.isArray(items)) return FALHOU
   let last: HomeCreation | null = null
@@ -554,7 +539,7 @@ export async function readHome(
 async function readSemCrianca(session: SessionUser | null, now: Date) {
   const [identity, criacao, mural] = await Promise.all([
     readPublicIdentityReadonly().catch(() => null),
-    readCreation().catch(() => FALHOU),
+    readCreation(session).catch(() => FALHOU),
     readMural(session?.id ?? null, now).catch(() => FALHOU),
   ])
   return { boasVindas: identity?.welcomeAudience ?? null, criacao, mural }

@@ -87,6 +87,9 @@ mock.module('next/headers', () => ({
       'x-sz-session': 'forjada',
     }),
 }))
+mock.module('@/server/creative-tools', () => ({
+  getCreativeToolsState: async () => ({ kind: 'ready', session: { id: 'adulto' } }),
+}))
 mock.module('@/server/session', () => ({ getSession: async () => ({ id: 'adulto' }) }))
 mock.module('@/server/family-children', () => ({
   readFamilyChildren: async () => criancas,
@@ -331,7 +334,7 @@ type Home = Extract<Awaited<ReturnType<typeof readHome>>, { kind: 'inicio' }>
 const REQUEST = new Request('https://familia.test/', { headers: { 'x-sz-session': SESSAO } })
 
 async function inicio(): Promise<Home> {
-  const home = await readHome(REQUEST, null, NOW)
+  const home = await readHome(REQUEST, { id: 'adulto' } as never, NOW)
   if (home.kind !== 'inicio') throw new Error(`Esperava o Início, veio ${home.kind}.`)
   return home
 }

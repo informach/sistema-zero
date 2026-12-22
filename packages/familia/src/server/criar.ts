@@ -33,13 +33,14 @@ import { toolLockReason } from '@/lib/tool-lock'
 import type { CourseCollectionPreviewEntry, HubPage, HubThreadView } from '@/lib/types'
 import { getCreativeToolsState } from '@/server/creative-tools'
 import { readFrameChildren } from '@/server/family-children'
-import { homeRequest } from '@/server/home'
 import { readHomeChannels } from '@/server/home-channels'
 import { kidsBaseUrl } from '@/server/kids-url'
 import { listMyCourses } from '@/server/members'
 import { lerRota } from '@/server/pending-decisions'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell-context'
+import { adultCreationRoutes, readAccountCreations } from './account-creations'
+import { homeRequest } from './home-request'
 
 /**
  * As leituras de Criar e do Tema do mês (Mesa da família, lote 5). Tudo em paralelo e em melhor
@@ -66,21 +67,23 @@ const DA_CONTA: Record<Exclude<FerramentaDeCriar, 'pensa'>, FerramentaDaConta> =
 type Sessao = Awaited<ReturnType<typeof getSession>>
 
 /** A lista comum é cercada quando o Pinta passa a sincronizar pela galeria causal. */
-async function lerPintaCausal(session: NonNullable<Sessao>): Promise<Read<ResumoDaFerramenta>> {
-  const [base, routes] = await Promise.all([
-    homeRequest(session),
-    import('@/server/shell').then((module) => module.shell.routes),
-  ])
-  const headers = new Headers(base.headers)
-  headers.set('x-sz-viewer', session.id)
-  headers.set('x-sz-viewer-audience', 'adult')
-  const request = (path: string) => new Request(new URL(path, base.url), { headers })
-  let response = await routes.pintaCausalGallery.GET(request('/api/pinta/causal/gallery'))
-  // Só a própria fonte pode mandar reabrir a galeria pelo endereço canônico.
-  if (response.status === 409 && (await response.json())?.reason === 'source-canonical')
-    response = await routes.canonicalPintaCausalGallery.GET(
-      request('/api/criacoes/livres/pinta/causal/gallery'),
-    )
+async function lerPintaCausal(
+  session: NonNullable<Sessao>,
+  canonical: boolean,
+): Promise<Read<ResumoDaFerramenta>> {
+  const { routes, request } = await adultCreationRoutes(session)
+  const canonicalGallery = () =>
+    routes.canonicalPintaCausalGallery.GET(request('/api/criacoes/livres/pinta/causal/gallery'))
+  let response = canonical
+    ? await canonicalGallery()
+    : await routes.pintaCausalGallery.GET(request('/api/pinta/causal/gallery'))
+  // A conta pode ter sido migrada entre a consulta do acesso e a da galeria.
+  if (
+    !canonical &&
+    response.status === 409 &&
+    (await response.json())?.reason === 'source-canonical'
+  )
+    response = await canonicalGallery()
   if (response.status !== 200) return FALHOU
   const page = PintaCausalGalleryPageSchema.safeParse(await response.json())
   if (!page.success) return FALHOU
@@ -101,12 +104,12 @@ async function lerPintaCausal(session: NonNullable<Sessao>): Promise<Read<Resumo
  */
 async function lerCriacoes(
   key: Exclude<FerramentaDeCriar, 'pensa'>,
-  session: Sessao = null,
+  session: Sessao,
 ): Promise<Read<ResumoDaFerramenta>> {
   try {
-    const reply = await shell.members.listCreationsReadonly(DA_CONTA[key])
+    const reply = await readAccountCreations(session, DA_CONTA[key])
     if (key === 'pinta' && session && reply.status === 409) {
-      const body: unknown = reply.body
+      const body: unknown = 'problem' in reply ? reply.problem : reply.body
       if (
         body &&
         typeof body === 'object' &&
@@ -118,7 +121,7 @@ async function lerCriacoes(
         'message' in body.error &&
         body.error.message === 'protocol-required'
       )
-        return await lerPintaCausal(session)
+        return await lerPintaCausal(session, 'problem' in reply)
     }
     if (reply.status !== 200 || !reply.body || !Array.isArray(reply.body.items)) return FALHOU
     const itens: ItemCriado[] = reply.body.items
@@ -145,19 +148,33 @@ async function lerCriacoes(
 /** Os planos ativos do Pensa (a leitura somente leitura do member-shell; `null` = falhou). */
 function lerPlanos(): Promise<Read<ResumoDaFerramenta>> {
   return ler(
-    () => shell.members.listPensaProjectsReadonly(),
-    (projetos) => {
-      if (!projetos) return FALHOU
-      const itens: ItemCriado[] = projetos
-        .filter((item) => item.project.status === 'active')
-        .map((item) => ({
-          ferramenta: 'pensa' as const,
-          id: item.project.id,
-          nome: item.project.name,
-          mudouEm: item.project.updatedAt,
-          href: `${FERRAMENTA.pensa.href}?${new URLSearchParams({ plano: item.project.id })}`,
-        }))
-        .sort((a, b) => b.mudouEm.localeCompare(a.mudouEm))
+    () =>
+      Promise.all([
+        shell.members.listPensaProjectsReadonly(),
+        shell.members.listPensaBoardsReadonly(),
+      ]),
+    ([projetos, quadros]) => {
+      if (!projetos || !quadros) return FALHOU
+      const itens: ItemCriado[] = [
+        ...quadros
+          .filter((q) => q.plan || q.cards)
+          .map((q) => ({
+            ferramenta: 'pensa' as const,
+            id: q.id,
+            nome: q.title,
+            mudouEm: q.updatedAt,
+            href: `${FERRAMENTA.pensa.href}?${new URLSearchParams({ quadro: q.id })}`,
+          })),
+        ...projetos
+          .filter((item) => item.project.status === 'active')
+          .map((item) => ({
+            ferramenta: 'pensa' as const,
+            id: item.project.id,
+            nome: item.project.name,
+            mudouEm: item.project.updatedAt,
+            href: `${FERRAMENTA.pensa.href}?${new URLSearchParams({ plano: item.project.id })}`,
+          })),
+      ].sort((a, b) => b.mudouEm.localeCompare(a.mudouEm))
       return lido({ total: itens.length, mais: false, itens })
     },
   )
@@ -280,8 +297,8 @@ export async function readCriar(): Promise<CriarRead> {
       readFrameChildren(session).catch(() => null),
       lerPlanos(),
       lerCriacoes('pinta', session),
-      lerCriacoes('molda'),
-      lerCriacoes('estudio'),
+      lerCriacoes('molda', session),
+      lerCriacoes('estudio', session),
       lerPublicados(),
     ])
   const criancas = frame?.criancas ?? []
