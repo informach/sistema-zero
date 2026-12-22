@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'f33ff308148b959ccc362982d43606edcc99296f'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'eb2bc55d01d05f4f3d883cdba905b0c4adbc72c4'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -34,7 +34,7 @@ jobs:
             /docs/aulas-interativas/**/*.manifesto.json
             /docs/aulas-interativas/**/*.biblioteca.json
       - uses: ./.github/actions/setup-railway
-      - name: lib3
+      - name: libcheck
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
@@ -683,39 +683,10 @@ jobs:
            if(item.status!=='create'&&(!prev||!prev.original||prev.id!==item.draftId||prev.version!==item.draftVersion||prev.aid!==item.activityId))throw Error('rascunho independente')
            if(!prev.rid||item.status==='update'&&!prev.same)throw Error('rascunho pendente')
            }
-           phase='importar'
-           const result=await call('/activity-manifests/apply','POST',{manifest:m,targetLibraryId:null,operationId:crypto.randomUUID(),expectedFingerprint:view.fingerprint,resolutions:[]})
-           if(result.libraryId!==id||result.items.length!==view.items.length)throw Error('recibo')
-           const after=await stamp()
-           const verify=await check()
-           if(verify.items.some(x=>x.status!=='unchanged')||verify.library.status!=='unchanged')throw Error('importacao divergente')
-           for(const item of result.items){
-           phase='rascunho'
-           const entry=m.activities.find(x=>x.key===item.key&&x.sourceNamespace===item.sourceNamespace)
-           const d=after.find(x=>x.aid===item.activityId&&x.id===item.draftId&&x.key===item.key)
-           const old=prior.find(x=>x.aid===item.activityId)
-           if(!entry||!d?.original||d.rid!==(old?.rid??null))throw Error('concorrencia')
-           if(d.same){kept++;continue}
-           const draft=await call('/activity-drafts/'+item.draftId)
-           if(draft.state!=='active'||draft.version!==d.version||draft.libraryId!==id||draft.activityId!==item.activityId)throw Error('versao')
-           phase='visualizar'
-           const preview=await call('/activity-drafts/'+d.id+'/previews','POST',{requestId:crypto.randomUUID(),draftId:d.id,expectedVersion:d.version})
-           if(!preview.ready||preview.draftVersion!==d.version)throw Error('previa incompleta')
-           const {content}=await call('/activity-previews/'+preview.id)
-           if(content.title!==entry.content.title||content.record.ageBand!==entry.content.record.ageBand)throw Error('conteudo')
-           if(preview.contentSha256===d.previous){kept++;continue}
-           phase='revisao'
-           const review=await call('/activity-previews/'+preview.id+'/reviews','POST',{requestId:crypto.randomUUID(),previewId:preview.id,contentSha256:preview.contentSha256,decision:'approved',summary:'Homologação de atualização do catálogo em staging. Manifesto, faixa, versão e validações nativas conferidos. Sem revisão independente nem teste com estudantes.',criteria:content.variants.flatMap(v=>content.criteria.map(c=>({variantId:v.id,criterionId:c.id,baseline:'not_met',solution:'met',note:'Conferência para homologação do manifesto. As respostas abertas continuam sujeitas à análise humana.'})))})
-           phase='publicacao'
-           const revision=await call('/activity-drafts/'+d.id+'/publish','POST',{requestId:crypto.randomUUID(),draftId:d.id,expectedVersion:d.version,expectedCurrentRevisionId:d.rid,previewId:preview.id,contentSha256:preview.contentSha256,reviewId:review.id})
-           if(revision.approvedBy!==p.actorId||revision.publishedBy!==p.actorId||revision.contentSha256!==preview.contentSha256)throw Error('recibo')
-           updated++
-           }
-           phase='conferencia'
-           const final=await stamp()
-           if(!result.items.every(i=>final.some(x=>x.aid===i.activityId&&x.rid&&x.same&&x.original)))throw Error('revisao divergente')
+          if(view.items.some(x=>x.status!=='unchanged'||!prior.some(y=>y.aid===x.activityId&&y.same&&y.original&&y.rid))||view.library.status!=='unchanged')throw Error('divergente')
+           kept=view.items.filter(x=>x.status==='unchanged').length;updated=view.items.length-kept;
            return {slug,updated,kept}
-           }catch(e){return {slug,phase,updated,kept,error:String(e.message).split(',"details"')[0].replace(/[a-f0-9-]{25,}/g,'*').slice(0,265)}}
+           }catch(e){return {slug,phase,updated,kept,error:String(e.message).split(':')[0].replace(/[a-f0-9-]{25,}/g,'*').slice(0,50)}}
           }
           const fin=read(dir+'educacao-financeira/_producao/catalogo-nativo.json')
           const mt=read(math+'catalogo-staging.json')
@@ -729,7 +700,27 @@ jobs:
           }
           const approved=fin.libraries.flatMap(l=>l.files).filter(x=>libs.includes(x))
           if(approved.length!==18||!approved.every(x=>x.endsWith('-jogos-03.biblioteca.json')))throw Error('escopo')
-          const selected=approved.filter(file=>/(arquiteto|visionario|realizador)-basico-jogos-03/.test(file))
-          if(selected.length!==3)throw Error('selecao')
-          for(const file of selected){publish(file);if(process.exitCode)break}
+          for(const file of approved){publish(file);if(process.exitCode)break}
+          const linked=request('',async(p,payload)=>{
+           const sql=new Bun.SQL(process.env.DATABASE_URL)
+           try{
+           return await sql.begin('read only',async tx=>tx`with linked as (
+           select distinct coalesce(l.slug,la.slug) as slug
+           from members.editorial_track_items i join members.editorial_tracks t on t.id=i.track_id
+           left join members.activity_libraries l on l.id=i.library_id left join members.activities a on a.id=i.activity_id
+           left join members.activity_libraries la on la.id=a.library_id
+           where t.status='published' and t.archived_at is null and t.area_slug='educacao-financeira')
+           select l.slug, count(*)::int as live, bool_and(d.content_sha256=m.last_imported_sha256 and r.content_sha256=d.content_sha256) as synced, linked.slug is not null as available
+           from members.activity_libraries l join members.activities a on a.library_id=l.id
+           join members.activity_revisions r on r.id=a.current_revision_id
+           left join members.activity_revision_withdrawals w on w.revision_id=r.id
+           left join members.activity_manifest_activities m on m.activity_id=a.id
+           left join members.activity_drafts d on d.activity_id=a.id
+           left join linked on linked.slug=l.slug
+           where w.revision_id is null and l.slug ~ '^educacao-financeira-(explorador|construtor|inventor|arquiteto|visionario|realizador)-(basico|intermediario|avancado)$' and l.state='published'
+           group by l.slug,linked.slug`)
+           }finally{await sql.close()}
+          },{})
+          console.log('CATALOGO trilhas '+JSON.stringify(linked))
+          if(approved.some(file=>!linked.some(x=>x.slug===read(file).library.slug&&x.available&&x.synced&&x.live===read(file).activities.length)))process.exitCode=1
           NODE
