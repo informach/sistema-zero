@@ -64,3 +64,23 @@ test('Faísca • cada parte inclui as pausas uma vez e reserva 45 quadros em ca
     rmSync(dir, { recursive: true, force: true })
   }
 }, 90000)
+
+test('Faísca • voo até a flor preserva o desafio e termina a instrução antes da espera', () => {
+  const partes = clips.filter((e) => e.curso === 'computacao-faisca' && e.c.aula === 4)
+  expect(partes).toHaveLength(2)
+  const [inicio, fim] = partes.map((e) => recipe.parse(JSON.parse(read(e.file))))
+  const convites = partes.flatMap((e) =>
+    e.c.eventos
+      .filter((v: { pausaS?: number }) => v.pausaS === 3)
+      .map((v: { ancora: string }) => v.ancora),
+  )
+  expect(convites).toEqual([
+    'Com o dedo, faça no ar o caminho que você acha que ela pode voar.',
+    'Com o dedo, faça no ar um caminho até a flor.',
+  ])
+  expect(inicio!.pecas.filter((p) => p.mover.length).map((p) => p.id)).toEqual(['voo'])
+  expect(inicio!.pecas.some((p) => p.tracarS)).toBe(false)
+  expect(fim!.pecas.filter((p) => p.tracarS).map((p) => p.id)).toEqual(['praca', 'padaria'])
+  expect(fim!.pecas.some((p) => p.mover.length)).toBe(false)
+  expect(fim!.dialogos.map((d) => d.ator)).toEqual(['zappy'])
+})

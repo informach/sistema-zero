@@ -41,6 +41,8 @@ const artItem = z.strictObject({
   pulsar: z.array(time).default([]),
   frente: z.boolean().default(false),
   entradaX: z.number().optional(),
+  entrada: z.enum(['fixa', 'crescer']).optional(),
+  tracarS: z.number().positive().optional(),
   textoPx: z.number().positive().optional(),
   silenciosa: z.boolean().optional(),
   // A arte em primeiro plano inclui os dedos que envolvem o objeto.
@@ -77,6 +79,8 @@ export const recipe = z.strictObject({
               'tecido',
               'gole',
               'vidro',
+              'trilha',
+              'sinal',
             ]),
             volume: z.number().min(0).max(1),
           }),
@@ -299,6 +303,8 @@ type Hands = {
     s: number,
     start: number,
     end: number,
+    deslizar?: boolean,
+    tracarS?: number,
   ) => string
   gesture: (
     t: number,
@@ -475,7 +481,22 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
         }
         continue
       }
-      const node = api.draw(obj.id, xml, b.x, b.y, obj.escala, start, end)
+      const trace = actor ? undefined : obj.tracarS
+      if (trace) {
+        if (start + trace > end - 0.18) throw Error('Traçado fora da cena em ' + obj.id)
+        check(start, start + trace, obj.id)
+      }
+      const node = api.draw(
+        obj.id,
+        xml,
+        b.x,
+        b.y,
+        obj.escala,
+        start,
+        end,
+        actor || (!obj.entrada && !trace),
+        trace,
+      )
       if (actor) {
         // Entrada curta, com desaceleração, pouso e asas independentes da boca.
         if (
@@ -515,6 +536,35 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
         continue
       }
       if (obj.arte === 'abelha' && !obj.silenciosa) cue('abelha', start, r.som.abelha)
+      if (obj.entrada === 'crescer') {
+        if (
+          obj.mover.length ||
+          obj.entradaX !== undefined ||
+          obj.oscilar ||
+          obj.pegada ||
+          trace ||
+          start + 0.38 > end - 0.18
+        )
+          throw Error('Separe a entrada em escala do movimento em ' + obj.id)
+        check(start, start + 0.38, obj.id)
+        // A origem importada fica no canto superior. Compensar a escala mantém o centro fixo.
+        const sizes: Key[] = [
+          [start, 0.52],
+          [start + 0.23, 1.06],
+          [start + 0.38, 1],
+        ]
+        for (const [axis, size] of [
+          ['x', b.width],
+          ['y', b.height],
+        ] as const) {
+          api.key(node, 's' + axis, sizes)
+          api.key(
+            node,
+            axis,
+            sizes.map(([t, s]) => [t, ((1 - s) * size) / 2]),
+          )
+        }
+      }
       const grip = obj.pegada
       if (grip) {
         const person = boxes.get(grip.ator)
