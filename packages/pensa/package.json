@@ -12,7 +12,7 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "typecheck:e2e": "tsc --noEmit -p tsconfig.e2e.json",
+    "typecheck:e2e": "node --max-old-space-size=6144 ./node_modules/typescript/bin/tsc --noEmit -p tsconfig.e2e.json",
     "test": "bun test src",
     "e2e": "playwright test",
     "e2e:native": "playwright test --config playwright.native.config.ts",
