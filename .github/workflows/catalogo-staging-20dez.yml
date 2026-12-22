@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'd2e65d911ec55ec450562f9799f8f4b594c4c47c'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'a3d61e71a3c1336c58db215e5aae03f104924e18'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -34,7 +34,7 @@ jobs:
             /docs/aulas-interativas/**/*.manifesto.json
             /docs/aulas-interativas/**/*.biblioteca.json
       - uses: ./.github/actions/setup-railway
-      - name: audit
+      - name: check
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
@@ -308,57 +308,46 @@ jobs:
           const digest=obj=>createHash('sha256').update(clean(obj)).digest('hex')
           const groups=Object.groupBy(files.filter(x=>x.endsWith('.manifesto.json')),x=>read(x).courseSlug)
           const libs=files.filter(x=>x.endsWith('.biblioteca.json'))
-          async function inspect(p,call){
-           const out={}
+          function withMaterials(document,first){
+           if(!first)return document
+           const key='apoios-opcionais-matematica'
+           return {...document,blocks:[...document.blocks,{key,content:{kind:'materials',title:'Apoios opcionais do curso',items:[]}}],sections:[...document.sections,{key,title:'Consultar e relembrar',objective:'Consultar o apoio quando precisar; a prática principal é interativa.',intent:'explanation',blockKeys:[key],workspaceKey:null,externalTool:null,pendingMedia:[],completion:{version:1,blockIds:[]}}]}
+          }
+          async function assess(p,call){
+           const {slug,docs}=p.payload
            const clean=obj=>JSON.stringify(obj,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a.localeCompare(b))):v)
-           const digest=obj=>new Bun.CryptoHasher('sha256').update(clean(obj)).digest('hex')
-           const sql=new Bun.SQL(process.env.DATABASE_URL)
-           try{
-           const seen=await sql.begin('read only',tx=>tx`select distinct l.id from members.lessons l join members.courses c on c.id=l.course_id where c.slug=any(${Object.keys(p.payload)}::text[]) and (exists (select from members.lesson_progress x where x.lesson_id=l.id) or exists (select from members.lesson_completions x where x.lesson_id=l.id) or exists (select from members.lesson_block_progress x where x.lesson_id=l.id) or exists (select from members.learning_attempts x where x.lesson_id=l.id) or exists (select from members.quiz_attempts x where x.lesson_id=l.id))`)
-           for(const [slug,docs] of Object.entries(p.payload)){
+           const same=(a,b)=>clean(a)===clean(b)
+           const sameAttachments=(a,b)=>{const normalized=arr=>arr.map(x=>({...x,zappyStudentNotebook:x.zappyStudentNotebook??false}));return same(normalized(a),normalized(b))}
            const list=await call('/courses?q='+slug+'&limit=100&offset=0')
            const selected=list.items.filter(c=>c.slug===slug)
-           if(selected.length!==1){out[slug]={absent:true};continue}
+           if(selected.length!==1)throw Error('curso')
            const course=await call('/courses/'+selected[0].id)
-           const lessons=course.modules.flatMap(m=>m.lessons)
-           const sum=out[slug]={state:course.status,count:docs.length}
-           const add=(key)=>sum[key]=(sum[key]??0)+1
-           for(const {lessonSlug,old,fresh} of docs){
-           const l=lessons.find(x=>x.slug===lessonSlug)
-           if(!l?.isPublished){add('missing');continue}
+           if(course.status!=='published'||course.slug!==slug)throw Error('curso')
+           const items=course.modules.flatMap(m=>m.lessons)
+           const report=[]
+           for(const [prev,doc] of docs){
+           const l=items.find(x=>x.slug===doc.lessonSlug)
+           if(!l?.isPublished||doc.courseSlug!==slug||prev.courseSlug!==slug||prev.lessonSlug!==l.slug)throw Error('aula')
            const path='/lessons/'+l.id+'/draft'
-           const draft=await call(path),a=draft.document,b=(await call(path+'/published')).document
-           if(seen.some(x=>x.id===l.id))add('progress')
-           if(draft.canUndoRestore)add('undo')
-           const videos=b.blocks.filter(x=>x.content.kind==='video')
-           if(videos.length!==fresh.n)add('resize')
-           if(!videos.length||videos.some(v=>v.content.durationSeconds!==2||!v.content.src))add('otherVideo')
-           const grab=t=>({n:t.blocks.filter(x=>x.content.kind==='video').length,title:digest(t.title),practice:digest(t.blocks.filter(x=>['interactive','rich_text','quiz'].includes(x.content.kind)).map(x=>x.content)),plan:digest(t.plannedVideos.map(v=>v.instructions))})
-           const A=grab(a),B=grab(b)
-           for(const k of ['title','practice','plan','n']){
-           if(k!=='plan'&&A[k]!==B[k])add(k+'Split')
-           if(A[k]!==fresh[k])add(k+(A[k]===old[k]?'Old':'Other'))
+           let draft=await call(path)
+           const a=draft.document,b=(await call(path+'/published')).document
+           const preview=document=>call('/lessons/'+l.id+'/import-preview','POST',{document,mode:'preserve'})
+           const old=await preview(prev),diff=await preview(doc)
+           const vids=t=>t.blocks.filter(x=>x.content.kind==='video')
+           const pending=a.plannedVideos,live=vids(b)
+           const stats={old:old.blocks.filter(x=>x.action!=='preserve').map(x=>x.action),oldsections:same(old.sections,a.sections),oldremoved:old.removedSections.length,actions:diff.blocks.filter(x=>x.action!=='preserve').map(x=>x.action+'-'+(a.blocks.find(b=>b.id===x.id)?.content.kind??'')).sort(),rm:diff.removedSections.length,extra:diff.removedExamples.length,attach:sameAttachments(a.attachments,b.attachments),mid:pending.every((v,i)=>v.videoId===null&&live.some(x=>x.id===v.blockId)&&!a.blocks.find(x=>x.id===v.blockId).content.src),num:new Set(live.map(x=>x.content.src)).size,optional:a.sections.filter(s=>!s.completion?.blockIds.length).map(x=>x.title),sameSec:same(a.sections,b.sections)}
+           report.push(stats)
            }
-           if(a.blocks.some(x=>x.content.kind!=='video'&&!b.blocks.some(y=>y.id===x.id&&digest(x.content)===digest(y.content))))add('different')
-           }
-           }
-           return out
-           }finally{await sql.close()}
+           return report
           }
-          const grab=t=>({n:t.blocks.filter(x=>x.plannedVideo).length,title:digest(t.title),practice:digest(t.blocks.filter(x=>['interactive','rich_text','quiz'].includes(x.content?.kind)).map(x=>x.content)),plan:digest(t.blocks.filter(x=>x.plannedVideo).map(v=>v.plannedVideo))})
-          const source=original.replace('return perform(p, call)','return inspect(p,call)')+'\n'+inspect.toString()
+          const source=original.replace('return perform(p, call)','return assess(p,call)')+'\n'+assess.toString()
           for(const [slug,paths] of Object.entries(groups)){
-           const docs=paths.map(x=>({lessonSlug:read(x).lessonSlug,old:grab(read('anterior/'+x)),fresh:grab(read(x))}))
-           console.log('CATALOGO '+JSON.stringify(request(source,async (p,payload)=>run({...p,payload}),{[slug]:docs})))
+           const stats={}
+           for(let i=0;i<paths.length;i+=8){
+           const docs=paths.slice(i,i+8).map(x=>['anterior/',''].map(base=>withMaterials(read(base+x),slug.startsWith('matematica-')&&x.endsWith('/aula-1.manifesto.json'))))
+           const res=request(source,async(p,payload)=>run({...p,payload}),{slug,docs})
+           for(const row of res){const k=JSON.stringify(row);stats[k]=(stats[k]??0)+1}
+           }
+           for(const [key,n] of Object.entries(stats))console.log('CATALOGO '+slug+' '+n+' '+key)
           }
-          async function library(p,call){
-           const manifest=p.payload
-           const view=await call('/activity-manifests/preview','POST',{manifest,targetLibraryId:null})
-           const l=await call('/activity-libraries/'+view.library.libraryId)
-           const out={slug:l.slug,state:l.state}
-           for(const x of view.items)out[x.status]=(out[x.status]??0)+1
-           return out
-          }
-          const libsource=original.replace('return perform(p, call)','return library(p,call)')+'\n'+library.toString()
-          for(const f of libs)console.log('CATALOGO '+JSON.stringify(request(libsource,async(p,payload)=>run({...p,payload}),read(f))))
           NODE
