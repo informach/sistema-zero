@@ -179,6 +179,8 @@ export async function startRooms(
     checkpoints?: CheckpointBlobStore
     /** O anel de chaves do diário (`MP_JOURNAL_KEYS`); o padrão é uma chave de teste. */
     journalKeys?: string
+    /** MP-22: o CPython 3.14.2 do analisador Python (`MP_PYTHON_EXECUTABLE`). */
+    pythonExecutable?: string
   } = {},
 ): Promise<RoomsHarness> {
   const shared = options.rig
@@ -204,6 +206,7 @@ export async function startRooms(
       ...(options.savedProjectStorageBaseUrl
         ? { MP_SAVED_PROJECT_STORAGE_BASE_URL: options.savedProjectStorageBaseUrl }
         : {}),
+      ...(options.pythonExecutable ? { MP_PYTHON_EXECUTABLE: options.pythonExecutable } : {}),
     },
     {
       ...(options.savedProjectStorageBaseUrl

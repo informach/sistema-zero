@@ -1,3 +1,4 @@
+import { GUEST_SESSION_VALIDATE_PATH } from '@sistemazero/core/family-identity/sponsored-play'
 import { createLogger, type Logger } from '@sistemazero/core/logging'
 import { type AuthStrategyMap, createAuthChain } from './application/auth/auth-chain'
 import { createClaimsUserResolver } from './application/auth/claims-user-resolver'
@@ -166,6 +167,18 @@ export async function createApplication(
         if (response.ok) return true
         if (response.status === 401 || response.status === 403) return false
         throw new Error(`Validação desktop indisponível: ${response.status}`)
+      },
+      validateGuestSession: async (token) => {
+        const target = targetsByGroup.get('auth:default')?.[0]
+        if (!target) throw new Error('Auth indisponível para validar o convidado')
+        const response = await fetch(new URL(GUEST_SESSION_VALIDATE_PATH, target.baseUrl), {
+          method: 'POST',
+          headers: { authorization: `Bearer ${token}`, 'cache-control': 'no-store' },
+          signal: AbortSignal.timeout(5000),
+        })
+        if (response.ok) return true
+        if (response.status === 401 || response.status === 403) return false
+        throw new Error(`Auth indisponível para validar o convidado: ${response.status}`)
       },
       validateKidsSession: async (token) => {
         const target = targetsByGroup.get('auth:default')?.[0]

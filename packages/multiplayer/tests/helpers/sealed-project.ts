@@ -65,10 +65,12 @@ export function sealProject(
       storageKey,
     })
   }
+  // Python declara a linguagem nos requisitos, como o selador do Estúdio (JavaScript omite).
   const requirements = {
     envelopeVersion: STUDIO_SEALED_PARTS_VERSION,
     projectFormat: project.formatVersion,
     materials: 'legacy',
+    ...(project.programmingLanguage === 'python' ? { programmingLanguage: 'python' } : {}),
   } as const
   const manifest = StudioSealedManifestSchema.parse({
     format: 'sz-studio-parts',

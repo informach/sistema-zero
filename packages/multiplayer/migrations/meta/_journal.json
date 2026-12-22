@@ -113,6 +113,27 @@
       "when": 1797900802342,
       "tag": "0015_journal_retention",
       "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1797954116162,
+      "tag": "0016_drop_unused_trusted_play_links",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1797954148530,
+      "tag": "0017_trusted_play_links_and_guardian_admission",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1797957271414,
+      "tag": "0018_sponsored_play_guests",
+      "breakpoints": true
     }
   ]
 }

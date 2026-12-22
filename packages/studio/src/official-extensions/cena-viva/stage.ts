@@ -55,12 +55,19 @@ export type CenaStoredMember = CenaCastMember
 export interface CenaStageData {
   palco: CenaStageKind
   inicio: string
-  /** As casas guardadas, por ator, na ordem da fileira. */
+  /** Ordem da fileira e, no palco 2D, de desenho (do fundo para a frente). */
   casas: CenaStoredMember[]
   /** O personagem escolhido na fileira do palco: é o que nasce nos "Quando" da paleta. */
   escolhido?: string
   /** Os cenários tirados da fileira (sem o `inicio`, sem repetir); a chave some vazia. */
   fora?: string[]
+}
+
+/** Na mesa não há camadas. No palco, a última figura da casa cobre as anteriores. */
+export function cenaLayers(stage: CenaStageData, quem: string): CenaStoredMember[] {
+  if (stage.palco !== '2d') return []
+  const home = stage.casas.find((m) => m.quem === quem)
+  return home ? stage.casas.filter((m) => m.coluna === home.coluna && m.linha === home.linha) : []
 }
 
 export function defaultCenaStageData(): CenaStageData {

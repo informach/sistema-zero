@@ -66,6 +66,36 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   espera 1 h. Tudo idempotente entre réplicas. A troca de anfitrião
   apaga o estado na mesma transação, a volta de quem hospedava também, e a sala retomada continua o
   prazo pelo começo gravado. Erro na gravação: a limpeza tenta de novo a cada segundo.
+- **Outra família (5.3b, migrations 0016 e 0017).** A criança de OUTRA conta (só na sessão de
+  estudante) pede só com apelido público: quem hospeda vê o apelido (`display_label`) e
+  `otherFamily`, nunca o nome da sessão. Sem apelido, `SPACE_FORBIDDEN` com `reason:
+  'public_nickname_required'`; adulto de outra conta, `reason: 'other_family_adult'` (convidado
+  adulto não existe). O pedido nasce `guardian_pending` (quem hospeda não vê nem decide) e o
+  responsável DAQUELA criança aprova (vira `pending`, `guardian_via = 'guardian'`) ou recusa,
+  pelas rotas `/v1/guardian/*`; o prazo é o mesmo do pedido. Quem decide: a conta adulta na
+  própria sessão regular, conferida como responsável vigente pelo Members
+  (`MembersPlayPeople` → `/members/internal/multiplayer/play-people`, o token da
+  `hosting-decision`; o Members pergunta o `subject-standing` da criança ao Auth). Responsável
+  de outra criança recebe o mesmo que nada existir. Sem a regra do Members (`MP_HOSTING_POLICY`
+  da construção), outra família fica indisponível.
+- **Vínculo de confiança (`trusted_play_links`, 5.3b).** O responsável da criança A marca, ao
+  aprovar um pedido (`trust`), quem hospedava (B) como criança amiga; os próximos pedidos de A
+  para as salas de B nascem `pending` (`guardian_via = 'trusted_link'`). Vale só nesse sentido.
+  Desfazer: os pedidos que ele pulou e ainda esperam voltam a `guardian_pending`, o aviso da 5.5c
+  manda reconferir os lugares de A na hora, e o lugar aprovado só pelo vínculo desfeito sai
+  (`seatStanding` = `removed`, `admitted` = falso). A trava `mp.trust:<criança>` serializa o
+  pedido e o desfazer. A 0016 tirou a `trusted_play_links` da fundação (modelo de token, sem uso).
+- **Convidado gratuito (5.4, migration 0018).** A borda o identifica pela sessão de convidado
+  (`x-auth-guest-session-id`, com `x-auth-account-id` = o responsável que o criou e
+  `x-auth-profile-name` = o apelido montado): `actor.session.kind = 'guest'`, sessão delegada.
+  Pede SEMPRE como criança de outra família (nasce `guardian_pending`, `participant_audience =
+  'guest'`; vale o vínculo de confiança), mesmo quando o responsável é da família da sala; quem
+  hospeda vê o apelido do token, conferido na forma exata (`parseSponsoredGuestNickname`; fora
+  dela, `public_nickname_required`). O Members decide o `participate` dele (perfil vivo e sessão de
+  convidado; sem licença nem chave dos pais) e o lugar grava `session_kind = 'guest'`. Nunca
+  hospeda: `MembersHostingPolicy.authorizeRoom` recusa sem perguntar, a construção recusa a sessão
+  delegada e `transferHost` pula o lugar de convidado. Apagar o convidado (Auth) manda o aviso
+  `profile_archived` pelo convidado e a reconferência do lugar o tira.
 - **Quem pode jogar** é só a porta `HostingPolicy`. Na construção, `ConstructionTeamPolicy` (só a
   equipe, falando por si mesma). Não espalhe regra de direito pelos serviços.
 - **Identidade** só dos `x-auth-*` da borda e do `x-internal-token`. Na sessão de perfil,

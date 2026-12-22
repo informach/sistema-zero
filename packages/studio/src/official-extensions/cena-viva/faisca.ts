@@ -235,6 +235,11 @@ export function cenaDrawerCss(): string {
     '.sz-cv-menu .blocklyMenuItemContent{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0!important}',
     '.sz-cv-menu .blocklyMenuItem img{display:block;max-width:92px;max-height:56px}',
     `.sz-cv-menu-palavra{font:800 14px/1 ${MENU_FONT};color:#0f1a33;white-space:nowrap}`,
+    // Os nomes do Pinta e do Molda podem ter 48 letras, inclusive sem espaços.
+    '.sz-cv-menu--atores .blocklyMenu{max-width:min(380px,calc(100vw - 48px));max-height:60vh;overflow-y:auto}',
+    '.sz-cv-menu--atores .blocklyMenuItem{width:116px;height:auto;min-height:98px}',
+    '.sz-cv-menu--atores .blocklyMenuItemContent{width:calc(100% - 12px);min-width:0;margin:8px 0}',
+    '.sz-cv-menu--atores .sz-cv-menu-palavra{width:100%;white-space:normal;overflow-wrap:anywhere;text-align:center;line-height:1.1;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}',
     '.sz-cv-menu .blocklyMenuItemCheckbox{display:none!important}',
     '.sz-cv-menu .blocklyMenuItemSelected{outline:4px solid #2f6fe0;outline-offset:-4px;background:#eaf1ff}',
     '.sz-cv-menu .blocklyMenuItemHighlight{background:#f2f6ff}',

@@ -113,6 +113,66 @@ describe('adaptador da sala online do laboratório (BFF do app)', () => {
     }
   })
 
+  test('convite e pedidos pelas rotas do app: gerar, ler só o apelido e decidir', async () => {
+    const base = `/api/multiplayer/salas/${ROOM}`
+    const f = fake({
+      [`POST ${base}/convite`]: {
+        status: 201,
+        body: {
+          invitation: {
+            id: 'a0000000-0000-4000-8000-0000000000bb',
+            code: 'c'.repeat(43),
+            expiresAt: '2026-12-23T14:10:00.000Z',
+          },
+        },
+      },
+      [`GET ${base}/pedidos`]: {
+        status: 200,
+        body: {
+          requests: [
+            {
+              id: 'a0000000-0000-4000-8000-0000000000cc',
+              label: 'Tigre Azul 12',
+              createdAt: '2026-12-22T14:00:00.000Z',
+              extra: 'não passa',
+            },
+          ],
+        },
+      },
+      [`POST ${base}/pedidos/a0000000-0000-4000-8000-0000000000cc/aprovar`]: {
+        status: 200,
+        body: {},
+      },
+      [`POST ${base}/pedidos/a0000000-0000-4000-8000-0000000000cc/recusar`]: {
+        status: 200,
+        body: {},
+      },
+    })
+    const online = createMultiplayerOnlineAdapter(f.request)
+    expect(await online.issueInvitation({ roomId: ROOM, signal: signal() })).toEqual({
+      code: 'c'.repeat(43),
+      expiresAt: '2026-12-23T14:10:00.000Z',
+    })
+    expect(await online.pendingRequests({ roomId: ROOM, signal: signal() })).toEqual([
+      {
+        id: 'a0000000-0000-4000-8000-0000000000cc',
+        label: 'Tigre Azul 12',
+        createdAt: '2026-12-22T14:00:00.000Z',
+      },
+    ])
+    for (const approve of [true, false])
+      await online.decideRequest({
+        roomId: ROOM,
+        requestId: 'a0000000-0000-4000-8000-0000000000cc',
+        approve,
+        signal: signal(),
+      })
+    expect(f.calls.map((call) => `${call.init.method ?? 'GET'} ${call.url}`).slice(2)).toEqual([
+      `POST ${base}/pedidos/a0000000-0000-4000-8000-0000000000cc/aprovar`,
+      `POST ${base}/pedidos/a0000000-0000-4000-8000-0000000000cc/recusar`,
+    ])
+  })
+
   test('a admissão leva só a reserva, o bilhete e o endereço do socket', async () => {
     const f = fake({
       [`POST /api/multiplayer/salas/${ROOM}/entrada`]: {

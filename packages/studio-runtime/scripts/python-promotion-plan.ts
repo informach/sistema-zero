@@ -1,5 +1,6 @@
 import { resolve } from 'node:path'
 import { canonicalJson, sha256Hex } from '@sistemazero/core/creations'
+import { MULTIPLAYER_AUTHORING_VERSION } from '@sistemazero/core/multiplayer/compiler-contract'
 import { StudioAuthoringCatalogSchema } from '@sistemazero/core/studio/authoring-catalog'
 import {
   StudioCatalogIdSchema,
@@ -14,6 +15,7 @@ import {
 import {
   PYTHON_BINDING_EVIDENCE_FEATURE,
   PYTHON_BOUND_MEMBER_EVIDENCE_FEATURE,
+  PYTHON_MULTIPLAYER_TURTLE_FEATURE,
   PYTHON_PUBLIC_NAMESPACE_FEATURE,
   PYTHON_SOURCE_ANALYSIS_FEATURE,
 } from '@sistemazero/core/studio/python-runtime-features'
@@ -27,6 +29,7 @@ import { createStudioAuthoringPolicy } from '../../members/src/domain/studio/aut
 import { createStudioRuntimeHosts } from '../../members/src/domain/studio/runtime-hosts'
 import { PYTHON_PROGRAMMING_CODECS } from '../../studio/src/python/blocks/catalog'
 import { describePythonCatalog } from '../../studio/src/python/blocks/selection'
+import { PYTHON_MULTIPLAYER_CODECS } from '../../studio/src/python/extensions/multiplayer/catalog'
 import {
   PYTHON_PGZERO_CODECS,
   PYTHON_PGZERO_PINTA_SCENE_CODECS,
@@ -114,6 +117,11 @@ export const PythonPromotionInputSchema = z
         .min(1)
         .max(7)
         .refine((values) => new Set(values).size === values.length),
+      /**
+       * Declara o complemento Multiplayer (Turtle online) nesta release. Opcional: sem o campo a
+       * entrada, o manifesto e o plano ficam exatamente como antes (produção não muda).
+       */
+      multiplayer: z.literal(true).optional(),
     }),
     baseline: configurationSchema,
   })
@@ -129,6 +137,10 @@ export const PythonPromotionInputSchema = z
       message: 'Direitos incompatíveis com o propósito da promoção.',
     },
   )
+  .refine(({ purpose, release }) => !(purpose === 'source-analysis' && release.multiplayer), {
+    path: ['release', 'multiplayer'],
+    message: 'O compilador privado não declara o Multiplayer.',
+  })
   .refine(
     ({ environment, target }) =>
       target.bucketName ===
@@ -222,6 +234,12 @@ export async function preparePythonPromotion(raw: unknown, baseDirectory = proce
     ].some((feature) => !distribution.features.includes(feature))
   )
     throw new Error('A distribuição não contém todos os recursos de análise privada.')
+  const { multiplayer, ...releaseIdentity } = input.release
+  // O complemento só é declarado sobre bytes que trazem a ponte Python do Multiplayer.
+  if (multiplayer && !distribution.features.includes(PYTHON_MULTIPLAYER_TURTLE_FEATURE))
+    throw new Error(
+      `A distribuição não contém o recurso Python do Multiplayer (${PYTHON_MULTIPLAYER_TURTLE_FEATURE}).`,
+    )
   const distributedPaths = new Set(distribution.files.map(({ path }) => path))
   for (const path of PYGAME_MODULE_FILES)
     if (!distributedPaths.has(`pygame/${path}`))
@@ -238,7 +256,7 @@ export async function preparePythonPromotion(raw: unknown, baseDirectory = proce
   const release = StudioRuntimeReleaseSchema.parse(
     await createStudioRuntimeRelease({
       manifestVersion: 1,
-      ...input.release,
+      ...releaseIdentity,
       programmingLanguage: 'python',
       kinds: ['classic', 'pro'],
       modes: ['blocks', 'bridge', 'code'],
@@ -248,6 +266,7 @@ export async function preparePythonPromotion(raw: unknown, baseDirectory = proce
         { id: PYGAME_EXTENSION.id, versions: [PYGAME_EXTENSION.version] },
         { id: RAYLIB_2D_EXTENSION.id, versions: [RAYLIB_2D_EXTENSION.version] },
         { id: RAYLIB_3D_EXTENSION.id, versions: [RAYLIB_3D_EXTENSION.version] },
+        ...(multiplayer ? [{ id: 'multiplayer', versions: [MULTIPLAYER_AUTHORING_VERSION] }] : []),
       ],
       sourceTargets: ['browser', 'desktop'],
       requiredBrowserFeatures: ['wasm', 'worker', 'jspi', 'trusted-types'],
@@ -312,6 +331,9 @@ export async function preparePythonPromotion(raw: unknown, baseDirectory = proce
     ...PYTHON_RAYLIB_2D_CODECS,
     ...PYTHON_RAYLIB_2D_PINTA_SCENE_CODECS,
     ...PYTHON_RAYLIB_3D_CODECS,
+    // Os blocos do Multiplayer só entram quando a release declara o complemento. Ficam no fim
+    // para não mudar as dependências que os blocos anteriores resolvem no catálogo.
+    ...(multiplayer ? PYTHON_MULTIPLAYER_CODECS : []),
   ].filter((codec) =>
     (codec.requiredRuntimeFeatures ?? []).every((feature) =>
       distribution.features.includes(feature),

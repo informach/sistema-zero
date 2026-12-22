@@ -1,5 +1,28 @@
 # CLAUDE.md — @sistemazero/core
 
+## Convidados gratuitos do Multiplayer (22/12/2026, Etapa 5.4, MP-15)
+
+- Subpath `@sistemazero/core/family-identity/sponsored-play` (purpose `sponsored-play`): até
+  `SPONSORED_GUESTS_MAX` (3) convidados por responsável, código de entrada de 32 bytes em base64url
+  (`SponsoredGuestCodeSchema`, vale `SPONSORED_GUEST_CODE_TTL_MS` = 24 h, uso único), os contratos
+  de criar/listar/apagar/gerar código/trocar pela sessão (`SponsoredGuest*Schema`), o próprio perfil
+  do convidado (`SponsoredGuestSelfSchema`), a prova S2S da sessão (`GuestSessionProof*Schema`) e
+  as rotas do Auth (`SPONSORED_GUESTS_PATH`, `GUEST_SESSION_*_PATH`, `GUEST_SELF_PATH`).
+- O apelido é montado (`sponsored-play-nickname.ts`, SEM zod e sem imports: a borda e o navegador
+  leem): bicho (`SPONSORED_GUEST_ANIMALS`, com gênero) + cor (`SPONSORED_GUEST_COLORS`, concordando)
+  + número 1..99, "Raposa Roxa 14". `sponsoredGuestNickname(parts)` lança fora das listas;
+  `parseSponsoredGuestNickname(texto)` só aceita a forma exata. Lista inicial; a equipe pedagógica
+  revisa. Id novo entra no fim; nunca renomear nem tirar (convidados e tokens vivos guardam).
+- `security/guest-session.ts`: a claim `guest` do token (`{sessionId, accountId, nickname}`, sem
+  campo a mais; `parseGuestSessionClaim`) e o cabeçalho `x-auth-guest-session-id`
+  (`GUEST_IDENTITY_HEADERS`).
+- Multiplayer: `HOSTING_EDGE_IDENTITY_HEADERS` ganhou `x-auth-guest-session-id`;
+  `HostingSessionSchema.kind` ganhou `guest`; o `participate` usa `HostingParticipantSchema`
+  (`audience` `kids|adult|guest`), e o `HostingAuthorSchema` (autor, `host`) continua sem `guest`:
+  convidado nunca hospeda. `SubjectStandingRequestSchema.audience` ganhou `guest` (o convidado
+  existe, é desta conta e a conta está ativa). ⚠️ Estritos: Members, Multiplayer e Auth sobem na
+  mesma onda. Teste: `tests/sponsored-play.test.ts`.
+
 ## Os jogos de Matemática do Arquiteto com caso próprio (22/12/2026)
 
 `activity-games/aulas-arquiteto.ts` tem DOIS catálogos. `AULAS_ARQUITETO_BASE` são os protótipos de

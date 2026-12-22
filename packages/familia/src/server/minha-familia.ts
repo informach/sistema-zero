@@ -25,6 +25,7 @@ import type { PendingDecision } from '@/lib/pending-decisions'
 import { listFamilyGrantsReadonly } from '@/server/family-access'
 import { guardianManagement } from '@/server/guardian-management'
 import { getProfileAllowanceReadonly, listChildAvatarsReadonly } from '@/server/members'
+import { multiplayerControlsOffered } from '@/server/multiplayer-controls'
 import { requireParentGateAccountOnly } from '@/server/parent-gate'
 import { readParentLearnerDirectory } from '@/server/parent-learner-directory'
 import { lerRota, readPendingDecisions } from '@/server/pending-decisions'
@@ -332,6 +333,7 @@ export async function readFamilyOverview(
         : { kind: 'plano', allowance, usados: legacy.length },
       adultos,
       arquipelago: guarded.length === 0,
+      multiplayer: multiplayerControlsOffered(),
       ...(aluno ? { aluno } : {}),
     },
   }

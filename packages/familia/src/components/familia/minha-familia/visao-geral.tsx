@@ -17,6 +17,7 @@ import {
 import { BandLabel, ChildAvatar, ChildTone, useChildTone } from '@/components/familia/child-tone'
 import { FalhaParcial } from '@/components/familia/estados/falha-parcial'
 import { PrecisaDeVoce } from '@/components/familia/home/precisa-de-voce'
+import { ConvidadosParaJogar } from '@/components/familia/multiplayer/convidados'
 import { KidsHandoffButton } from '@/components/familia/parents/kids-handoff-button'
 import { cn } from '@/lib/cn'
 import { juntarNomes } from '@/lib/home-summary'
@@ -65,6 +66,9 @@ export function VisaoGeralFamilia({ visao }: { visao: VisaoGeral }) {
         )}
         <LinhaDaVaga visao={visao} />
       </section>
+      {visao.multiplayer ? (
+        <ConvidadosParaJogar criancas={criancas.map((crianca) => crianca.name)} />
+      ) : null}
       {temCrianca ? (
         <div className="grid items-start gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(27rem,100%),1fr))]">
           <AdultosResumo visao={visao} />

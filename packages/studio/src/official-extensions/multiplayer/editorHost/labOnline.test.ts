@@ -120,6 +120,20 @@ function rig(overrides: Partial<OnlineLabDeps> = {}) {
         return { project: { id: PROJECT }, rules: { r: 1 }, declarationRules: { d: 1 } }
       },
       async close() {},
+      async issueInvitation() {
+        return { code: 'c'.repeat(43), expiresAt: '2026-12-23T14:10:00.000Z' }
+      },
+      async pendingRequests() {
+        return [{ id: 'p1', label: 'Tigre Azul 12', createdAt: '2026-12-22T14:00:00.000Z' }]
+      },
+      async decideRequest() {},
+      async participants() {
+        return [
+          { slot: 1, profileId: 'h', label: null, host: true, you: true },
+          { slot: 2, profileId: 'k', label: 'Coruja Verde 7', host: false, you: false },
+        ]
+      },
+      async removeParticipant() {},
     },
     async openSession() {
       const fake = fakeSession()
@@ -351,6 +365,90 @@ describe('laboratório online no editor (só a equipe): abrir, entrar, jogar e r
     fake.end('ended')
     await settle()
     expect(session.state).toMatchObject({ phase: 'failed', problem: { code: 'ended' } })
+  })
+
+  test('convite e pedidos: só quem hospeda gera, lê e decide; sair limpa os dois', async () => {
+    const decisions: unknown[] = []
+    const invites: string[] = []
+    const r = rig({
+      online: {
+        ...rig().deps.online,
+        async issueInvitation(input) {
+          invites.push(input.roomId)
+          return { code: 'c'.repeat(43), expiresAt: '2026-12-23T14:10:00.000Z' }
+        },
+        async decideRequest(input) {
+          decisions.push({ requestId: input.requestId, approve: input.approve })
+        },
+      },
+    })
+    const session = createOnlineLabSession(r.deps)
+    await session.open()
+    const fake = r.sessions[0]!
+    // Quem só joga não gera convite nem lê pedidos.
+    fake.room({ hostSlot: 2, you: { slot: 1, seatEpoch: 1 } })
+    await session.invite()
+    await session.refreshRequests()
+    expect(invites).toEqual([])
+    expect(session.state).toMatchObject({ invitation: null, requests: [] })
+    fake.room({ hostSlot: 1, you: { slot: 1, seatEpoch: 1 } })
+    await session.invite()
+    expect(invites).toEqual([ROOM])
+    expect(session.state.invitation).toEqual({
+      code: 'c'.repeat(43),
+      expiresAt: '2026-12-23T14:10:00.000Z',
+    })
+    await session.refreshRequests()
+    expect(session.state.requests.map((request) => request.label)).toEqual(['Tigre Azul 12'])
+    expect(session.state.participants.map((item) => item.label)).toEqual([null, 'Coruja Verde 7'])
+    await session.decide('p1', true)
+    expect(decisions).toEqual([{ requestId: 'p1', approve: true }])
+    await session.leave()
+    expect(session.state).toMatchObject({ invitation: null, requests: [] })
+  })
+
+  test('tirar da sala: só quem hospeda, pelo perfil da pessoa', async () => {
+    const removed: string[] = []
+    const r = rig({
+      online: {
+        ...rig().deps.online,
+        async removeParticipant(input) {
+          removed.push(input.profileId)
+        },
+      },
+    })
+    const session = createOnlineLabSession(r.deps)
+    await session.open()
+    const fake = r.sessions[0]!
+    fake.room({ hostSlot: 2, you: { slot: 1, seatEpoch: 1 } })
+    await session.remove('k')
+    expect(removed).toEqual([])
+    fake.room({ hostSlot: 1, you: { slot: 1, seatEpoch: 1 } })
+    await session.remove('k')
+    expect(removed).toEqual(['k'])
+    await session.leave()
+    expect(session.state.participants).toEqual([])
+  })
+
+  test('convite recusado pelo servidor fica como problema, sem tirar ninguém da sala', async () => {
+    const r = rig({
+      online: {
+        ...rig().deps.online,
+        async issueInvitation() {
+          throw new OnlineRoomRefusal('SPACE_FORBIDDEN')
+        },
+      },
+    })
+    const session = createOnlineLabSession(r.deps)
+    await session.open()
+    r.sessions[0]!.room({ hostSlot: 1, you: { slot: 1, seatEpoch: 1 } })
+    await session.invite()
+    expect(session.state).toMatchObject({
+      phase: 'lobby',
+      invitation: null,
+      problem: { code: 'SPACE_FORBIDDEN' },
+    })
+    await session.leave()
   })
 
   test('trocar de projeto ou de fontes revoga: sai da sala e tira a tela', async () => {

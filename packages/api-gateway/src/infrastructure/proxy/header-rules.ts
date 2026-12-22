@@ -5,6 +5,7 @@ import {
   type InstitutionLinkClaim,
 } from '@sistemazero/core/institutions'
 import {
+  GUEST_IDENTITY_HEADERS,
   KIDS_IDENTITY_HEADERS,
   REGULAR_SESSION_AUTH_TIME_HEADER,
   REGULAR_SESSION_HEADER,
@@ -105,6 +106,9 @@ export const IDENTITY_HEADERS = {
   // E5: a escola da sessão do crachá (claim `kids.school`). De IDENTIDADE: o que o navegador mandar
   // é removido; o serviço das escolas lê o aluno por ela, nunca pela URL.
   kidsInstitutionId: KIDS_IDENTITY_HEADERS.institutionId,
+  // 5.4: a sessão do convidado gratuito do Multiplayer (claim `guest`). De IDENTIDADE: o que o
+  // navegador mandar é removido; o Multiplayer e o Members reconhecem o convidado por ela.
+  guestSessionId: GUEST_IDENTITY_HEADERS.sessionId,
   regularSessionId: REGULAR_SESSION_HEADER,
   // Hora (segundos) da autenticação da sessão REGULAR (claim `auth_time`). Só acompanha o
   // `x-auth-regular-session-id`; o Auth exige login recente do responsável por ela. De
@@ -143,6 +147,7 @@ export interface IdentityHeaderInput {
   kidsInstitutionId?: string
   desktopDeviceId?: string
   kidsSessionId?: string
+  guestSessionId?: string
   institutions?: readonly InstitutionLinkClaim[]
   app?: SessionApp
 }
@@ -234,6 +239,9 @@ export function injectIdentityHeaders(headers: Headers, user: IdentityHeaderInpu
   if (user.kidsContext && user.kidsSessionId)
     headers.set(IDENTITY_HEADERS.kidsSessionId, user.kidsSessionId)
   if (user.desktopDeviceId) headers.set(IDENTITY_HEADERS.desktopDeviceId, user.desktopDeviceId)
+  // O convidado: só junto da conta do responsável e nunca com outro contexto de sessão.
+  if (user.guestSessionId && user.accountId && !user.kidsContext && !user.desktopDeviceId)
+    headers.set(IDENTITY_HEADERS.guestSessionId, user.guestSessionId)
   if (user.kidsContext === 'school' && user.kidsInstitutionId)
     headers.set(IDENTITY_HEADERS.kidsInstitutionId, user.kidsInstitutionId)
   // Vínculos com instituições: só quando há algum (o formato do core já descarta o inválido).

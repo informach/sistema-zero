@@ -211,11 +211,17 @@ export const ROOMS_HTTP_ROUTES: readonly (readonly [string, 'GET' | 'POST'])[] =
   ['/v1/rooms/:roomId/invitations', 'POST'],
   ['/v1/rooms/:roomId/admissions', 'GET'],
   ['/v1/rooms/:roomId/admissions/:requestId/:verdict', 'POST'],
+  ['/v1/rooms/:roomId/participants', 'GET'],
   ['/v1/rooms/:roomId/participants/:profileId/kick', 'POST'],
   ['/v1/rooms/:roomId/reports', 'POST'],
   ['/v1/invitations/resolve', 'POST'],
   ['/v1/invitations/request', 'POST'],
   ['/v1/admissions/:requestId', 'GET'],
+  // O responsável da criança de outra família (Etapa 5.3b).
+  ['/v1/guardian/children/:profileId/admissions', 'GET'],
+  ['/v1/guardian/children/:profileId/trusted-links', 'GET'],
+  ['/v1/guardian/admissions/:requestId/:verdict', 'POST'],
+  ['/v1/guardian/trusted-links/:linkId/revoke', 'POST'],
   // Entre os nós do serviço e da borda (6.6), só com o token interno.
   ['/internal/v1/socket-route', 'POST'],
   ['/internal/v1/node', 'GET'],

@@ -1,5 +1,23 @@
 # CLAUDE.md — @sistemazero/familia
 
+## Multiplayer: pedidos de outra família, amigos de jogo e convidados (22/12/2026)
+
+Telas aprovadas no canvas "Multiplayer: convites, outra família e convidados". Tudo só com
+`MULTIPLAYER_FAMILY_CONTROLS=on` (`server/multiplayer-controls.ts`, lido no servidor); sem a chave,
+nada aparece nem é lido. As rotas são os atalhos de `api/multiplayer/responsavel/**` (5.3b e 5.4).
+- **Regras e frases:** `lib/multiplayer-responsavel.ts` (endereços, hora e dia de São Paulo,
+  `textoDosConvidados`, `sortearNumero`, `rotuloDaCor`, `fraseDaRecusa`).
+- **"Precisa de você":** `PendingDecision` ganhou `kind: 'jogo'` (`jogoDecisions`); o
+  `readPendingDecisions` lê `shell.routes.multiplayer.guardianAdmissions` em processo, só com a
+  chave. "Responder" leva à aba Autorizações.
+- **Telas** (`components/familia/multiplayer/`): `PedidosDeJogo` (Autorizações; "outras vezes sem
+  me perguntar" aprova com `{trust: true}`), `AmigosDeJogo` (Limites, ao lado das chaves da 5.2, com
+  "Desfazer") e `ConvidadosParaJogar` (Minha família: lista, "Código de entrada", "Apagar" e a
+  janela "Criar convidado" com bicho + cor + número das listas do Core). O 404 da borda (o
+  Multiplayer ainda fechado para a conta) esconde a parte.
+- Sem o nome do jogo da sala no pedido (o contrato não traz): o cartão diz "abriu uma sala de jogo".
+- Testes: `tests/multiplayer-responsavel.test.tsx`.
+
 ## Os modelos do Molda e as ideias do Pensa na aba Criações (19/12/2026)
 
 `JogosDoEstudio` ganhou `ferramenta` `molda` (prévia "Fica assim no Molda: …", `moldaModelName`) e

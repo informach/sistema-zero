@@ -35,6 +35,56 @@ export interface StudioMultiplayerOnline {
     readonly generation: number
     readonly signal: AbortSignal
   }): Promise<void>
+  /** Quem hospeda gera o convite da sala (gerar outro cancela o anterior). */
+  issueInvitation(input: {
+    readonly roomId: string
+    readonly signal: AbortSignal
+  }): Promise<OnlineInvitation>
+  /** Os pedidos para entrar que esperam quem hospeda (só o apelido ou o nome de quem pediu). */
+  pendingRequests(input: {
+    readonly roomId: string
+    readonly signal: AbortSignal
+  }): Promise<readonly OnlineAdmissionRequest[]>
+  /** Quem está na sala agora (só quem hospeda vê), com o perfil para tirar da sala. */
+  participants(input: {
+    readonly roomId: string
+    readonly signal: AbortSignal
+  }): Promise<readonly OnlineParticipant[]>
+  /** Quem hospeda tira uma pessoa da sala (ela não volta por este convite). */
+  removeParticipant(input: {
+    readonly roomId: string
+    readonly profileId: string
+    readonly signal: AbortSignal
+  }): Promise<void>
+  /** Quem hospeda aprova ou recusa um pedido. */
+  decideRequest(input: {
+    readonly roomId: string
+    readonly requestId: string
+    readonly approve: boolean
+    readonly signal: AbortSignal
+  }): Promise<void>
+}
+
+/** O convite da sala: o código (só quem hospeda vê) e até quando vale. */
+export interface OnlineInvitation {
+  readonly code: string
+  readonly expiresAt: string
+}
+
+/** Uma pessoa na sala, vista por quem hospeda (o rótulo é o do pedido aprovado, ou nenhum). */
+export interface OnlineParticipant {
+  readonly slot: number
+  readonly profileId: string
+  readonly label: string | null
+  readonly host: boolean
+  readonly you: boolean
+}
+
+/** Um pedido para entrar, visto por quem hospeda. */
+export interface OnlineAdmissionRequest {
+  readonly id: string
+  readonly label: string
+  readonly createdAt: string
 }
 
 /** Recusa do host ou do servidor, no código que veio (a tela escolhe a frase). */

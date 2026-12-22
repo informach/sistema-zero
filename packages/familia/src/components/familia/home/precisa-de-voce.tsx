@@ -13,6 +13,7 @@ import { PURPOSE_LABELS } from '@/app/(app)/minha-familia/_components/consent-ca
 import { childHref } from '@/app/(app)/minha-familia/parent-routes'
 import { ChildAvatar } from '@/components/familia/child-tone'
 import { responsaveisHref } from '@/lib/familia-routes'
+import { ateQuando, quemChamou } from '@/lib/multiplayer-responsavel'
 import type { PendingDecision } from '@/lib/pending-decisions'
 
 export interface AparelhoPendente {
@@ -333,6 +334,18 @@ function linhaDe(item: PendingDecision): {
         acao: 'Ver o pedido',
         // A Semana da criança abre o diálogo do pedido (prancha PedidoMural).
         href: childHref(item.profileId, 'semana', undefined, { pedido: item.pedidoId }),
+      }
+    case 'jogo':
+      return {
+        key: `jogo-${item.profileId}-${item.pedidoId}`,
+        frase: (
+          <>
+            {item.hostLabel} chamou <b>{item.name}</b> para jogar.
+          </>
+        ),
+        apoio: `${quemChamou(item.audience)} O pedido vale ${ateQuando(item.expiresAt)}.`,
+        acao: 'Responder',
+        href: childHref(item.profileId, 'autorizacoes'),
       }
     case 'autorizacao':
       return {

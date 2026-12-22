@@ -1,5 +1,6 @@
 export * from './desktop-session'
 export * from './guardian-session-carrier'
+export * from './guest-session'
 export * from './hash'
 export * from './hmac'
 export * from './ip'

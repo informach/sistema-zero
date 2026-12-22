@@ -9,7 +9,7 @@ import { ensureBlocklyInitialized } from '../../../blockly/setup'
 import { buildInputBridgeRuntime } from '../../../preview/inputBridge'
 import { CENA_STAGE_DATA_KEY } from '../areas'
 import { cenaVivaBlocks } from '../blocks'
-import { applyCenaStageRequest, readCenaStageMessage } from '../stageRequests'
+import { applyCenaStageRequest, moveCenaLayer, readCenaStageMessage } from '../stageRequests'
 import { applyCenaStageRequestToWorkspace } from '../stageWorkspace'
 
 beforeAll(() => {
@@ -53,7 +53,7 @@ describe('o pedido muda o palco arrumado', () => {
     ],
   }
 
-  test('a casa nova vale; casa ocupada por outro é recusada', () => {
+  test('a mesma casa pode receber mais de um desenho só no palco 2D', () => {
     const moved = applyCenaStageRequest(stage, {
       acao: 'casa',
       quem: 'pronta:gato',
@@ -61,13 +61,46 @@ describe('o pedido muda o palco arrumado', () => {
       linha: 0,
     })
     expect(moved.casas[0]).toEqual({ quem: 'pronta:gato', coluna: 3, linha: 0 })
-    const refused = applyCenaStageRequest(moved, {
+    const shared = applyCenaStageRequest(moved, {
       acao: 'casa',
       quem: 'pronta:peixe',
       coluna: 3,
       linha: 0,
     })
-    expect(refused).toEqual(moved)
+    expect(shared.casas).toEqual([
+      { quem: 'pronta:gato', coluna: 3, linha: 0 },
+      { quem: 'pronta:peixe', coluna: 3, linha: 0 },
+    ])
+    const table = { ...moved, palco: '3d' as const }
+    expect(
+      applyCenaStageRequest(table, { acao: 'casa', quem: 'pronta:peixe', coluna: 3, linha: 0 }),
+    ).toEqual(table)
+  })
+
+  test('o último a chegar cobre os outros e só as figuras da mesma casa mudam de ordem', () => {
+    const extras = ['lua', 'moita'].map((quem) => ({ quem, coluna: 4, linha: 1 }))
+    const stacked = applyCenaStageRequest(
+      { ...stage, casas: [...stage.casas, { quem: 'sol', coluna: 2, linha: 2 }, ...extras] },
+      { acao: 'casa', quem: 'pronta:gato', coluna: 4, linha: 1 },
+    )
+    expect(stacked.casas.map((m) => m.quem)).toEqual([
+      'pronta:peixe',
+      'lua',
+      'sol',
+      'moita',
+      'pronta:gato',
+    ])
+    const back = moveCenaLayer(stacked, 'pronta:gato', 'tras')
+    expect(back.casas.map((m) => m.quem)).toEqual([
+      'pronta:gato',
+      'pronta:peixe',
+      'sol',
+      'lua',
+      'moita',
+    ])
+    expect(moveCenaLayer(back, 'pronta:gato', 'frente')).toEqual(stacked)
+    const table = { ...stacked, palco: '3d' as const }
+    expect(moveCenaLayer(table, 'pronta:gato', 'tras')).toEqual(table)
   })
 
   test('arrastar quem entrou sozinho grava a casa como escolha da criança', () => {

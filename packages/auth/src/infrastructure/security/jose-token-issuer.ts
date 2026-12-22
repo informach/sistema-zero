@@ -198,6 +198,9 @@ function toClaims(payload: JWTPayload): AccessTokenClaims | null {
   // único JWT emitido, mas qualquer tipo futuro (ex.: verificação de e-mail)
   // assinado pela mesma chave NÃO pode ser replayado como access token.
   if (payload.typ !== 'access') return null
+  // 5.4: o token do convidado gratuito tem leitor próprio (`guest-token-issuer.ts`) e nunca vale
+  // aqui (nas outras rotas do Auth ele não é ninguém).
+  if (payload.guest !== undefined) return null
   const sub = asString(payload.sub)
   const email = asString(payload.email)
   const firstName = asString(payload.firstName)

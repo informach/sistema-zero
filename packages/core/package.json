@@ -72,6 +72,7 @@
     "./family-identity/parent-directory": "./src/family-identity/parent-directory.ts",
     "./family-identity/parent-progress": "./src/family-identity/parent-progress.ts",
     "./family-identity/parent-dashboard": "./src/family-identity/parent-dashboard.ts",
+    "./family-identity/sponsored-play": "./src/family-identity/sponsored-play.ts",
     "./learning-identity": "./src/learning-identity/index.ts",
     "./learning-identity/tool-usage": "./src/learning-identity/tool-usage.ts",
     "./learning-identity/legacy-access-origin": "./src/learning-identity/legacy-access-origin.ts",

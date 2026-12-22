@@ -1,3 +1,4 @@
+import { isAbsolute } from 'node:path'
 import { z } from 'zod'
 import { parseJournalKeys } from '../storage/journal-cipher'
 
@@ -34,6 +35,16 @@ const EnvSchema = z
      * origem "projeto salvo" fica recusada. https; http só em loopback fora da produção.
      */
     MP_SAVED_PROJECT_STORAGE_BASE_URL: z.string().url().max(2048).optional(),
+    /**
+     * MP-22: o CPython 3.14.2 do analisador Python (o `analyzer.py` confiável do Estúdio, que só
+     * devolve a árvore; nada do projeto executa). Caminho absoluto, posto pela imagem do serviço.
+     * Sem ele, a sala de projeto Python é recusada (`ADAPTER_UNSUPPORTED`).
+     */
+    MP_PYTHON_EXECUTABLE: z
+      .string()
+      .trim()
+      .refine(isAbsolute, 'MP_PYTHON_EXECUTABLE precisa ser um caminho absoluto')
+      .optional(),
     /**
      * Etapa 5.1: a regra de quem abre sala. `construction` (padrão) = só a equipe, como na
      * construção; `members` = a regra do editor, perguntada ao Members pela rota privada com o

@@ -16,6 +16,7 @@ import {
   SalvoComDesfazer,
   useSalvoComDesfazer,
 } from '@/components/familia/estados'
+import { AmigosDeJogo } from '@/components/familia/multiplayer/amigos-de-jogo'
 import { SchoolZappyState } from '@/components/familia/school/school-agreements'
 import { schoolTurnsZappyOff, schoolZappyUnconfirmed } from '@/lib/child-school'
 import { cn } from '@/lib/cn'
@@ -109,6 +110,7 @@ export function ChildLimits({
         {leitura.state === 'ok' ? (
           <div className="flex min-w-0 flex-col gap-5">
             <ChavesDaCrianca chaves={chaves} name={name} multiplayer={multiplayerControls} />
+            {multiplayerControls ? <AmigosDeJogo profileId={profileId} name={name} /> : null}
             <div className="flex items-start gap-3.5 rounded-[20px] bg-(--ok-suave) p-5 max-md:p-4">
               <ShieldCheck className="size-7 shrink-0 text-(--ok)" aria-hidden />
               <p className="text-[0.85rem]">
@@ -542,14 +544,14 @@ function ChavesDaCrianca({
               'multiplayerParticipate',
               'Entrar em salas de jogo de outras pessoas',
               `Deixar ${name} entrar em salas de jogo de outras pessoas`,
-              'Ligado: só com convite, e a conversa é só com reações prontas.',
+              'Ligado: só com convite. Quando quem chama é de outra família, você aprova antes, a não ser que vocês já sejam amigos de jogo. A conversa é só com reações prontas.',
               'Desligado.',
             )}
             {chave(
               'multiplayerHost',
               'Abrir salas com os jogos que criou',
               `Deixar ${name} abrir salas com os jogos que criou`,
-              'Ligado: até 4 pessoas por sala.',
+              'Ligado: até 4 pessoas por sala. Quem é de outra família só entra depois que o responsável dele aprova.',
               'Desligado. Ligado, até 4 pessoas por sala.',
             )}
           </>

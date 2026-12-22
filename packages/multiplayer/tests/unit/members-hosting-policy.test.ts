@@ -495,3 +495,99 @@ describe('reconferência por lugar (5.3c)', () => {
     })
   })
 })
+
+describe('convidado gratuito (5.4)', () => {
+  const GUEST = '77777777-7777-4777-a777-777777777777'
+  const SESSION = '88888888-8888-4888-a888-888888888888'
+  const guest = actorFromGateway(
+    new Headers({
+      'x-auth-user-id': GUEST,
+      'x-auth-account-id': ACCOUNT,
+      'x-auth-user-role': 'customer',
+      'x-auth-user-status': 'active',
+      'x-auth-profile-name': 'Raposa Roxa 14',
+      'x-auth-guest-session-id': SESSION,
+    }),
+  )
+
+  test('a borda identifica o convidado pela sessão de convidado, da conta do responsável', () => {
+    expect(guest).toMatchObject({
+      subjectId: GUEST,
+      accountId: ACCOUNT,
+      delegatedSession: true,
+      session: { kind: 'guest', sessionId: SESSION, accountId: ACCOUNT },
+    })
+    expect(guest.edge?.['x-auth-guest-session-id']).toBe(SESSION)
+    // Misturado com o contexto Kids ou sem a conta, não vira sessão.
+    const mixed: Record<string, string>[] = [
+      { 'x-auth-kids-context': 'student' },
+      { 'x-auth-account-id': '' },
+    ]
+    for (const extra of mixed)
+      expect(
+        actorFromGateway(
+          new Headers({
+            'x-auth-user-id': GUEST,
+            'x-auth-account-id': ACCOUNT,
+            'x-auth-user-role': 'customer',
+            'x-auth-user-status': 'active',
+            'x-auth-guest-session-id': SESSION,
+            ...extra,
+          }),
+        ).session,
+      ).toBeUndefined()
+  })
+
+  test('o convidado não abre sala: recusa sem perguntar ao Members (nem a da construção)', async () => {
+    const { policy, seen } = policyWith(() => {
+      throw new Error('não deveria perguntar')
+    })
+    const own: RoomOrigin = { ...saved, accountId: ACCOUNT, profileId: GUEST }
+    expect(
+      await policy.authorizeRoom({ actor: guest, origin: own, language: 'javascript', now: NOW }),
+    ).toEqual({ allowed: false, reason: 'HOSTING_UNAVAILABLE' })
+    expect(seen).toEqual([])
+    expect(
+      (
+        await new ConstructionTeamPolicy().authorizeRoom({
+          actor: { ...guest, role: 'admin' },
+          origin: own,
+          now: NOW,
+        })
+      ).allowed,
+    ).toBe(false)
+  })
+
+  test('participar pergunta como convidado, com a borda dele', async () => {
+    const { policy, seen } = policyWith(() =>
+      json({
+        allowed: true,
+        accessEnd: '2027-01-10T00:15:00.000Z',
+        recheckAt: '2027-01-10T00:05:00.000Z',
+        policyVersion: 2,
+        rightsEpoch: 0,
+      }),
+    )
+    expect((await policy.authorizeParticipation({ actor: guest, now: NOW })).allowed).toBe(true)
+    expect(seen[0]?.body).toMatchObject({
+      purpose: 'participate',
+      participant: { accountId: ACCOUNT, profileId: GUEST, audience: 'guest' },
+      edge: { 'x-auth-guest-session-id': SESSION },
+    })
+  })
+
+  test('convidado apagado: a reconferência do lugar é negada e a pessoa sai', async () => {
+    const { policy, seen } = policyWith(() => json({ allowed: false, reason: 'session' }))
+    expect(
+      await policy.authorizeParticipationContinuation({
+        participant: { accountId: ACCOUNT, profileId: GUEST, audience: 'guest' },
+        session: { kind: 'guest', sessionId: SESSION, accountId: ACCOUNT },
+        now: NOW,
+      }),
+    ).toEqual({ allowed: false, reason: 'SPACE_FORBIDDEN' })
+    expect(seen[0]?.body).toMatchObject({
+      edge: null,
+      session: { kind: 'guest', sessionId: SESSION, accountId: ACCOUNT },
+    })
+  })
+})

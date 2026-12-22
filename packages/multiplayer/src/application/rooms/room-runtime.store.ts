@@ -1,10 +1,11 @@
 import { MULTIPLAYER_LIMITS_V1, type MultiplayerManifest } from '@sistemazero/core/multiplayer'
 import type { RoomOrigin } from '@sistemazero/core/multiplayer/room-origin'
-import { and, asc, desc, eq, gt, inArray } from 'drizzle-orm'
+import { and, asc, desc, eq, gt, inArray, isNull, ne, or } from 'drizzle-orm'
 import { RoomRefusal } from '../../domain/room-refusal'
 import { RoomRepository } from '../../infrastructure/persistence/drizzle/room.repository'
 import { roomOriginOf } from '../../infrastructure/persistence/drizzle/room-origin'
 import {
+  admissionRequests,
   hostRoomLeases,
   roomBlocks,
   roomCheckpoints,
@@ -720,7 +721,8 @@ export class RoomRuntimeStore implements JournalStore {
 
   /**
    * Passa a vez de anfitrião (5.3c) quando quem hospeda sai de vez: a pessoa conectada há mais
-   * tempo (`joinedAt`, depois `profileId`), que não foi expulsa e não hospeda outra sala (a vaga de
+   * tempo (`joinedAt`, depois `profileId`), que não é convidado gratuito (5.4, sessão `guest`),
+   * que não foi expulsa e não hospeda outra sala (a vaga de
    * anfitrião acompanha a sala em cascata; a chave primária barra quem já hospeda). Autor, slot e
    * cota não mudam. Só conta quem a sala tem conectado agora (`present`): o banco pode ainda não
    * ter a saída de quem acabou de sair.
@@ -749,6 +751,8 @@ export class RoomRuntimeStore implements JournalStore {
           eq(roomParticipants.roomId, roomId.toLowerCase()),
           eq(roomParticipants.status, 'connected'),
           inArray(roomParticipants.profileId, eligible),
+          // 5.4: o convidado gratuito nunca recebe a vez de anfitrião.
+          or(isNull(roomParticipants.sessionKind), ne(roomParticipants.sessionKind, 'guest')),
         ),
       )
       .orderBy(asc(roomParticipants.joinedAt), asc(roomParticipants.profileId))
@@ -779,7 +783,7 @@ export class RoomRuntimeStore implements JournalStore {
             )
           if (still && still.status !== 'left') return 'stop' as const
           const [seat] = await context.db
-            .select({ status: roomParticipants.status })
+            .select({ status: roomParticipants.status, sessionKind: roomParticipants.sessionKind })
             .from(roomParticipants)
             .where(
               and(eq(roomParticipants.roomId, room.id), eq(roomParticipants.profileId, profileId)),
@@ -792,7 +796,28 @@ export class RoomRuntimeStore implements JournalStore {
             .select({ roomId: hostRoomLeases.roomId })
             .from(hostRoomLeases)
             .where(eq(hostRoomLeases.hostProfileId, profileId))
-          if (seat?.status !== 'connected' || blocked || hosting) return 'skip' as const
+          // Revisão da 5.3b: quem entrou como outra família (pela aprovação do responsável dela ou
+          // pelo vínculo de confiança) nunca hospeda: quem hospeda lê os pedidos e o "Na sala" com o
+          // nome de quem é da família, e o vínculo de confiança vale para a sala de quem hospeda.
+          const [otherFamily] = await context.db
+            .select({ id: admissionRequests.id })
+            .from(admissionRequests)
+            .where(
+              and(
+                eq(admissionRequests.roomId, room.id),
+                eq(admissionRequests.profileId, profileId),
+                inArray(admissionRequests.guardianVia, ['guardian', 'trusted_link']),
+              ),
+            )
+            .limit(1)
+          if (
+            seat?.status !== 'connected' ||
+            seat.sessionKind === 'guest' ||
+            otherFamily ||
+            blocked ||
+            hosting
+          )
+            return 'skip' as const
           await context.db
             .update(rooms)
             .set({ hostProfileId: profileId, hostlessSince: null, updatedAt: this.deps.clock() })

@@ -18,6 +18,11 @@ import {
   type ProfileGuardianPermission,
 } from '@sistemazero/core/family-identity'
 import {
+  SPONSORED_GUEST_ANIMAL_IDS,
+  SPONSORED_GUEST_COLOR_IDS,
+  SPONSORED_GUESTS_MAX,
+} from '@sistemazero/core/family-identity/sponsored-play'
+import {
   ADULT_NICKNAME_MAX,
   ADULT_NICKNAME_MIN,
   FAMILY_EXIT_KINDS,
@@ -2852,6 +2857,105 @@ export const profileMergeRuns = auth.table(
   ],
 )
 
+/**
+ * Convidados gratuitos do Multiplayer (Etapa 5.4, MP-15, purpose `sponsored-play`). O responsável
+ * (conta adulta) cria até três: a vaga (`slot` 1 a 3, única entre os vivos) é o limite, no banco.
+ * O convidado tem SÓ o apelido montado (bicho, cor e número, das listas do core): nada de nome
+ * real, nascimento, escola ou foto. Apagar grava `deleted_at` (a vaga volta) e revoga os códigos e
+ * as sessões na mesma transação.
+ */
+export const sponsoredPlayGuests = auth.table(
+  'sponsored_play_guests',
+  {
+    id: uuid('id').primaryKey(),
+    sponsorUserId: uuid('sponsor_user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    slot: integer('slot').notNull(),
+    animal: text('animal').notNull(),
+    color: text('color').notNull(),
+    number: integer('number').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    deletedAt: timestamp('deleted_at', { withTimezone: true }),
+  },
+  (t) => [
+    uniqueIndex('sponsored_play_guests_live_slot_uq')
+      .on(t.sponsorUserId, t.slot)
+      .where(sql`${t.deletedAt} is null`),
+    index('sponsored_play_guests_sponsor_idx').on(t.sponsorUserId),
+    check(
+      'sponsored_play_guests_slot',
+      sql`${t.slot} between 1 and ${sql.raw(String(SPONSORED_GUESTS_MAX))}`,
+    ),
+    check('sponsored_play_guests_number', sql`${t.number} between 1 and 99`),
+    check(
+      'sponsored_play_guests_animal',
+      sql`${t.animal} in (${sql.raw(SPONSORED_GUEST_ANIMAL_IDS.map((id) => `'${id}'`).join(','))})`,
+    ),
+    check(
+      'sponsored_play_guests_color',
+      sql`${t.color} in (${sql.raw(SPONSORED_GUEST_COLOR_IDS.map((id) => `'${id}'`).join(','))})`,
+    ),
+    check(
+      'sponsored_play_guests_deleted_after_created',
+      sql`${t.deletedAt} is null or ${t.deletedAt} >= ${t.createdAt}`,
+    ),
+  ],
+)
+
+/**
+ * Código de entrada do convidado (5.4): só o hash (sha256), uso único, vale 24 h. Gerar outro
+ * cancela (`revoked_at`) o que ainda não foi usado. Um vivo por convidado (índice parcial).
+ */
+export const sponsoredPlayGuestCodes = auth.table(
+  'sponsored_play_guest_codes',
+  {
+    id: uuid('id').primaryKey(),
+    guestId: uuid('guest_id')
+      .notNull()
+      .references(() => sponsoredPlayGuests.id, { onDelete: 'cascade' }),
+    tokenHash: text('token_hash').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+    consumedAt: timestamp('consumed_at', { withTimezone: true }),
+    revokedAt: timestamp('revoked_at', { withTimezone: true }),
+  },
+  (t) => [
+    uniqueIndex('sponsored_play_guest_codes_hash_uq').on(t.tokenHash),
+    uniqueIndex('sponsored_play_guest_codes_live_uq')
+      .on(t.guestId)
+      .where(sql`${t.consumedAt} is null and ${t.revokedAt} is null`),
+    index('sponsored_play_guest_codes_expires_idx').on(t.expiresAt),
+    check('sponsored_play_guest_codes_window', sql`${t.expiresAt} > ${t.createdAt}`),
+  ],
+)
+
+/**
+ * Sessão de convidado (5.4): nasce da troca do código e vale no máximo até o fim dele. A borda a
+ * confere a cada pedido (`/auth/guest/session/validate`); revogada ao apagar o convidado.
+ */
+export const sponsoredPlayGuestSessions = auth.table(
+  'sponsored_play_guest_sessions',
+  {
+    id: uuid('id').primaryKey(),
+    guestId: uuid('guest_id')
+      .notNull()
+      .references(() => sponsoredPlayGuests.id, { onDelete: 'cascade' }),
+    codeId: uuid('code_id')
+      .notNull()
+      .references(() => sponsoredPlayGuestCodes.id, { onDelete: 'cascade' }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+    revokedAt: timestamp('revoked_at', { withTimezone: true }),
+  },
+  (t) => [
+    uniqueIndex('sponsored_play_guest_sessions_code_uq').on(t.codeId),
+    index('sponsored_play_guest_sessions_guest_idx').on(t.guestId),
+    index('sponsored_play_guest_sessions_expires_idx').on(t.expiresAt),
+    check('sponsored_play_guest_sessions_window', sql`${t.expiresAt} > ${t.createdAt}`),
+  ],
+)
+
 export const schema = {
   closedProfileRequests,
   profileAdmissionAttempts,
@@ -2915,4 +3019,7 @@ export const schema = {
   institutionBadges,
   institutionSchoolSessions,
   profileMergeRuns,
+  sponsoredPlayGuests,
+  sponsoredPlayGuestCodes,
+  sponsoredPlayGuestSessions,
 }

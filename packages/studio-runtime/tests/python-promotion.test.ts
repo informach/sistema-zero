@@ -4,9 +4,11 @@ import { tmpdir } from 'node:os'
 import { dirname, join, resolve, sep } from 'node:path'
 import { gzipSync } from 'node:zlib'
 import { canonicalJson, sha256Hex } from '@sistemazero/core/creations'
+import { MULTIPLAYER_AUTHORING_VERSION } from '@sistemazero/core/multiplayer/compiler-contract'
 import {
   PYTHON_BINDING_EVIDENCE_FEATURE,
   PYTHON_BOUND_MEMBER_EVIDENCE_FEATURE,
+  PYTHON_MULTIPLAYER_TURTLE_FEATURE,
   PYTHON_PINTA_REGIONS_FEATURE,
   PYTHON_PINTA_SCENE_MODULE_PATHS,
   PYTHON_PUBLIC_NAMESPACE_FEATURE,
@@ -24,6 +26,8 @@ import {
   studioAuthoringChoices,
 } from '../../studio/src/core/authoringOptions'
 import { PYGAME_GAME_EXAMPLES } from '../../studio/src/examples/python/pygameGames'
+import { pythonReleaseOpensMultiplayer } from '../../studio/src/official-extensions/multiplayer/editorHost/labPython'
+import { PYTHON_MULTIPLAYER_CODECS } from '../../studio/src/python/extensions/multiplayer/catalog'
 import { PGZERO_MODULE_FILES } from '../../studio/src/runtime/python/pgzero/contract'
 import {
   PYGAME_CE_WHEEL,
@@ -308,6 +312,64 @@ test('a product promotion exposes Pygame-ce, the two Raylib extensions and their
   const blocks = plan.configuration.members.releases[0]!.blockIds
   expect(blocks.some((id) => id.startsWith('sz_py_rl2d_'))).toBe(true)
   expect(blocks.some((id) => id.startsWith('sz_py_rl3d_'))).toBe(true)
+  expect(plan.input.release).not.toHaveProperty('multiplayer')
+  expect(blocks.some((id) => multiplayerBlockIds.has(id))).toBe(false)
+})
+
+const multiplayerBlockIds = new Set(PYTHON_MULTIPLAYER_CODECS.map(({ id }) => id))
+
+test('a release that asks for Multiplayer declares it and approves exactly its blocks', async () => {
+  const features = ['turtle-compound-shapes', PYTHON_MULTIPLAYER_TURTLE_FEATURE] as const
+  const f = await fixture('staging', features)
+  const without = await preparePythonPromotion(f.input)
+  const input = { ...f.input, release: { ...f.input.release, multiplayer: true } }
+  const plan = await preparePythonPromotion(input)
+  expect(plan.deployment.release.manifest.extensions).toEqual([
+    ...without.deployment.release.manifest.extensions,
+    { id: 'multiplayer', versions: [MULTIPLAYER_AUTHORING_VERSION] },
+  ])
+  // O mesmo SDK: só o manifesto (e por isso a identidade) muda.
+  expect(plan.deployment.distribution).toEqual(without.deployment.distribution)
+  expect(plan.deployment.release.manifestSha256).not.toBe(without.deployment.release.manifestSha256)
+  const before = without.configuration.members.releases[0]!
+  const after = plan.configuration.members.releases[0]!
+  expect(after.blockIds.filter((id) => !before.blockIds.includes(id))).toEqual(
+    [...multiplayerBlockIds].sort(),
+  )
+  expect(before.blockIds.filter((id) => !after.blockIds.includes(id))).toEqual([])
+  expect(after.runtime.manifestSha256).toBe(plan.deployment.release.manifestSha256)
+  expect(pythonReleaseOpensMultiplayer(plan.configuration.members.catalog, after.runtime)).toBe(
+    true,
+  )
+  expect(pythonReleaseOpensMultiplayer(without.configuration.members.catalog, before.runtime)).toBe(
+    false,
+  )
+  expect(await verifyPythonPromotionPlan(plan, plan.planSha256)).toEqual(plan)
+})
+
+test('Multiplayer is refused on bytes without the Python bridge and in the private compiler', async () => {
+  const f = await fixture()
+  await expect(
+    preparePythonPromotion({ ...f.input, release: { ...f.input.release, multiplayer: true } }),
+  ).rejects.toThrow(
+    `A distribuição não contém o recurso Python do Multiplayer (${PYTHON_MULTIPLAYER_TURTLE_FEATURE}).`,
+  )
+  const compiler = await fixture('staging', [
+    ...analysisFeatures,
+    PYTHON_MULTIPLAYER_TURTLE_FEATURE,
+  ])
+  await expect(
+    preparePythonPromotion({
+      ...compiler.input,
+      purpose: 'source-analysis',
+      release: {
+        profileId: 'python-objective-compiler',
+        releaseId: '2026-12-22-1',
+        capabilities: ['execute'],
+        multiplayer: true,
+      },
+    }),
+  ).rejects.toThrow('O compilador privado não declara o Multiplayer.')
 })
 
 test.each([
@@ -582,6 +644,57 @@ test.each([
   const old = await preparePythonPromotion({ ...f.input, baseline: next.configuration })
   expect(old.configuration).toEqual(next.configuration)
   expect(await verifyPythonPromotionPlan(next, next.planSha256)).toEqual(next)
+})
+
+test('the pinned staging baseline promotes to the reviewed Multiplayer release, keeping history', async () => {
+  const root = resolve(import.meta.dir, '../../..')
+  const baseline = JSON.parse(
+    await readFile(join(root, 'scripts/release/objectives-python-baselines/staging.json'), 'utf8'),
+  )
+  const entry = JSON.parse(
+    await readFile(join(root, 'scripts/release/objectives-python-releases.json'), 'utf8'),
+  ).staging
+  const previous = baseline.worker.deployments.find(
+    (item: { status: string; deployment: { release: { profileId: string } } }) =>
+      item.status === 'active' && item.deployment.release.profileId === 'python-browser',
+  )
+  const f = await fixture('staging', [
+    ...previous.deployment.distribution.features,
+  ] as StudioPythonRuntimeFeature[])
+  const plan = await preparePythonPromotion({
+    ...f.input,
+    target: {
+      ...f.input.target,
+      runtimeOrigin: baseline.previewOrigin,
+      parentOrigins: baseline.worker.parentOrigins,
+    },
+    release: {
+      profileId: 'python-browser',
+      releaseId: entry.releaseId,
+      capabilities: previous.deployment.release.manifest.capabilities,
+      multiplayer: entry.multiplayer,
+    },
+    baseline,
+  })
+  const { worker, members, hosts } = plan.configuration
+  expect(worker.deployments).toHaveLength(baseline.worker.deployments.length + 1)
+  expect(worker.deployments.filter(({ status }) => status === 'active')).toEqual([
+    { status: 'active', deployment: plan.deployment },
+  ])
+  // Só a ativa anterior se aposenta; o resto do histórico fica com os mesmos bytes.
+  for (const [index, original] of baseline.worker.deployments.entries())
+    expect(worker.deployments[index]).toEqual(
+      original === previous ? { ...original, status: 'retired' } : original,
+    )
+  expect(plan.deployment.release.releaseId).toBe(entry.releaseId)
+  expect(plan.deployment.release.manifest.extensions).toContainEqual({
+    id: 'multiplayer',
+    versions: [MULTIPLAYER_AUTHORING_VERSION],
+  })
+  expect(members.catalog.releases).toHaveLength(baseline.members.catalog.releases.length + 1)
+  expect(hosts.slice(0, baseline.hosts.length)).toEqual(baseline.hosts)
+  expect(hosts.at(-1)?.origin).toBe(baseline.previewOrigin)
+  expect(plan.configuration.frameOrigins).toEqual(baseline.frameOrigins)
 })
 
 test('production reuses immutable release bytes with its own origins and catalog', async () => {

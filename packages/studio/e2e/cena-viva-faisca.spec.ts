@@ -168,6 +168,49 @@ for (const comando of ['som("palma")', 'som("sino")', 'som("bicho")', 'nota("do"
   })
 }
 
+test('na mesma casa, tocar na moita revela o bichinho e só o próximo toque conta o ponto', async ({
+  page,
+}) => {
+  await page.addScriptTag({
+    content: `
+      ${CENA_VIVA_FAISCA_HINT}
+      const tile = document.createElement('canvas')
+      tile.width = tile.height = 64
+      const paint = tile.getContext('2d')
+      function figura(cor) {
+        paint.fillStyle = cor
+        paint.fillRect(0,0,64,64)
+        return tile.toDataURL()
+      }
+      window.__SZGAME_ASSETS = { bichinho: figura('red'), moita: figura('lime') };
+      ${runtimeFaisca()}
+      SZCenaViva.cena({
+        palco:"2d", inicio:"pronta:praia", escolhido:"bichinho",
+        elenco:[{quem:"bichinho",coluna:1,linha:2},{quem:"moita",coluna:1,linha:2}],
+        roteiros:[
+          {quando:"tocar",quem:"bichinho",com:[],fazer:function(eu){ eu.estrela() }},
+          {quando:"tocar",quem:"moita",com:[],fazer:function(eu){ eu.mostrar("sumir") }}
+        ]
+      });`,
+  })
+  const canvas = page.locator('canvas#tela')
+  const center = () =>
+    canvas.evaluate((node: HTMLCanvasElement) =>
+      Array.from(node.getContext('2d')!.getImageData(295, 375, 1, 1).data),
+    )
+  await expect.poll(center).toEqual([0, 255, 0, 255])
+  const bounds = await canvas.boundingBox()
+  if (!bounds) throw new Error('O palco não abriu')
+  const touch = () =>
+    canvas.click({ position: { x: bounds.width / 4, y: (bounds.height * 5) / 8 } })
+  await touch()
+  await expect.poll(center).toEqual([255, 0, 0, 255])
+  const stars = () => page.evaluate('SZCenaViva.estado().estrelas')
+  expect(await stars()).toBe(0)
+  await touch()
+  await expect.poll(stars).toBe(1)
+})
+
 test('Ao tocar em 2D esconde a imagem, ignora o lugar vazio e faz reaparecer na mesma casa', async ({
   page,
 }) => {

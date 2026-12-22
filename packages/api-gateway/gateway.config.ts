@@ -65,6 +65,7 @@ import { lessonCurriculumRefsGatewayRoutes } from './src/infrastructure/config/s
 import { schoolOriginLessonCreationsGatewayRoutes } from './src/infrastructure/config/school-origin-lesson-creations-routes'
 import { schoolOriginLessonDeliveriesGatewayRoutes } from './src/infrastructure/config/school-origin-lesson-deliveries-routes'
 import { schoolWallRuntimeGatewayRoutes } from './src/infrastructure/config/school-wall-routes'
+import { sponsoredPlayGatewayRoutes } from './src/infrastructure/config/sponsored-play-routes'
 import { subscriptionRecoveryRoutes } from './src/infrastructure/config/subscription-recovery-routes'
 import {
   supportChannelsHelpdeskRoutes,
@@ -1747,6 +1748,8 @@ const config: GatewayConfigInput = {
     // com `/auth/admin/*`. PR2 fará o auth recusar a gestão em sessão DE PERFIL.
     ...familyIdentityGatewayRoutes(authInternalTransforms),
     ...familyMembershipGatewayRoutes(authInternalTransforms),
+    // Multiplayer 5.4: os convidados gratuitos do responsável e a sessão de convidado.
+    ...sponsoredPlayGatewayRoutes(authInternalTransforms),
     ...adultRemovalAdminGatewayRoutes(authInternalTransforms),
     // Lote M do Sistema Zero Escola: a junção do perfil da escola no da família.
     ...profileMergeGatewayRoutes(authInternalTransforms),

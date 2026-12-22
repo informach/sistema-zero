@@ -1,5 +1,31 @@
 # CLAUDE.md — @sistemazero/auth
 
+## Convidados gratuitos do Multiplayer (22/12/2026, Etapa 5.4, MP-15)
+
+- Purpose `sponsored-play` (`@sistemazero/core/family-identity/sponsored-play`). Migration `0065`:
+  `sponsored_play_guests` (o apelido em partes, `animal`/`color`/`number` com CHECK das listas do
+  core; `slot` 1 a 3, único entre os vivos: o limite mora no banco; apagar grava `deleted_at`),
+  `sponsored_play_guest_codes` (só o hash, um vivo por convidado, uso único, 24 h) e
+  `sponsored_play_guest_sessions` (uma por código, vale até o fim do código).
+- `SponsoredPlayService` + `DrizzleSponsoredPlayRepository`: criar/listar/apagar/gerar código pela
+  sessão do responsável (`resolveParentGatewaySession`, só `kind: 'adult'`; perfil, suporte, Kids e
+  computador não), a troca pública do código (`POST /auth/guest/session`, limite de 10 por IP em
+  10 min aqui e o da borda), a validação que a borda faz a CADA pedido
+  (`POST /auth/guest/session/validate`, Bearer), o próprio perfil (`GET /auth/guest/me`) e a prova
+  S2S da sessão para o Members (`POST /auth/internal/multiplayer/guest-session`, origem interna).
+  Criar, gerar código e trocar travam a conta (`lockActiveAccounts`, também contra a remoção).
+  Apagar revoga códigos e sessões na mesma transação e avisa o Multiplayer
+  (`profile_archived` pelo convidado). Convidado de outra conta = `SPONSORED_GUEST_NOT_FOUND` (404).
+- O token do convidado (`createGuestTokenIssuer`, `guest-token-issuer.ts`): `sub` = convidado,
+  `role: customer`, claim `guest` (sessão, conta e apelido), SEM e-mail, nome, `pfl`, `kids`,
+  `act`, `sid`, `inst` ou `app`; prazo = o da sessão (sem refresh: a borda confere a sessão no
+  Auth a cada pedido). ⚠️ O `verifyAccessToken` comum RECUSA a claim `guest` (o convidado não é
+  ninguém nas outras rotas do Auth).
+- `subject-standing` com `audience: 'guest'`: o convidado vivo desta conta ativa.
+- Testes: `tests/unit/sponsored-play.test.ts` e `tests/db/sponsored-play.test.ts` (opt-in,
+  `TEST_DATABASE_URL`: 4º recusado e corrida da última vaga, código cancelado/usado/vencido,
+  apagar corta sessão e condição, outra conta não vê nem apaga).
+
 ## A família de quem vê a cobrança: `billing_view_scope` (16/12/2026, Mesa da família, lote 6)
 
 `POST /auth/internal/family-commerce-authority` ganhou `op: 'billing_view_scope'` `{accountId}`

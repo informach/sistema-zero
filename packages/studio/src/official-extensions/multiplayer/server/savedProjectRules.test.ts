@@ -1,7 +1,12 @@
 import { describe, expect, test } from 'bun:test'
 import { COMMITTED_KERNEL_HASH } from '@sistemazero/multiplayer-sim/committed-kernel'
 import { familyProject } from '../../../../tests/multiplayer/fixtures'
+import {
+  pythonDocument,
+  pythonParser,
+} from '../../../python/extensions/multiplayer/__tests__/harness'
 import { prepareEditableStudioProject } from '../../../state/editableProjectValidation'
+import { turtleProjectSource } from '../adapters/__fixtures__/turtle/rules'
 import { compileForLab } from '../editorHost/labCompile'
 import { compileSavedMultiplayerProject } from './savedProjectRules'
 
@@ -51,6 +56,48 @@ describe('regras do projeto salvo, compiladas no servidor (sala online, Etapa 6.
         signal(),
       ),
     ).toMatchObject({ ok: false, reason: 'rules' })
+  })
+
+  test('o Turtle salvo compila no servidor com o analisador confiável e o mesmo resultado do laboratório (MP-22)', async () => {
+    const raw = pythonDocument(turtleProjectSource('cooperative'), 'python-turtle', 'bridge')
+    const result = await compileSavedMultiplayerProject(raw, COMMITTED_KERNEL_HASH, signal(), {
+      pythonParser,
+    })
+    if (!result.ok) throw new Error(`recusado: ${result.reason} ${result.detail ?? ''}`)
+    const lab = await compileForLab(
+      await prepareEditableStudioProject(raw),
+      COMMITTED_KERNEL_HASH,
+      signal(),
+      undefined,
+      pythonParser,
+    )
+    expect(result.manifest.rulesHash).toBe(lab.rulesHash)
+    expect(result.manifest.engine).toMatchObject({ engineId: 'python-turtle', language: 'python' })
+    expect(result.rules.entities.some((entity) => entity.owner === 'player')).toBe(true)
+  })
+
+  test('sem o analisador no servidor, com erro de sintaxe ou noutro motor Python, a sala não abre', async () => {
+    const turtle = pythonDocument(turtleProjectSource('cooperative'), 'python-turtle', 'bridge')
+    // O serviço sem o Python configurado recusa como antes (`ADAPTER_UNSUPPORTED`).
+    expect(
+      await compileSavedMultiplayerProject(turtle, COMMITTED_KERNEL_HASH, signal()),
+    ).toMatchObject({ ok: false, reason: 'python' })
+    const broken = pythonDocument(
+      `${turtleProjectSource('cooperative')}\ndef quebrado(:\n`,
+      'python-turtle',
+      'bridge',
+    )
+    expect(
+      await compileSavedMultiplayerProject(broken, COMMITTED_KERNEL_HASH, signal(), {
+        pythonParser,
+      }),
+    ).toMatchObject({ ok: false, reason: 'rules' })
+    const pgzero = pythonDocument(turtleProjectSource('cooperative'), 'python-pgzero', 'bridge')
+    expect(
+      await compileSavedMultiplayerProject(pgzero, COMMITTED_KERNEL_HASH, signal(), {
+        pythonParser,
+      }),
+    ).toMatchObject({ ok: false, reason: 'python' })
   })
 
   test('documento que não abre, Python, motor sem porta e regras quebradas são recusados com o motivo', async () => {

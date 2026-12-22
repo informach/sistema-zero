@@ -1009,3 +1009,171 @@ describe('BFF da denúncia (Etapa 5.3c, só a equipe)', () => {
     ])
   })
 })
+
+describe('BFF do responsável da criança de outra família (Etapa 5.3b, só a equipe)', () => {
+  const child = 'd0000000-0000-4000-8000-0000000000dd'
+  const requestId = 'b0000000-0000-4000-8000-0000000000bb'
+  const linkId = 'e0000000-0000-4000-8000-0000000000ee'
+  const childCtx = (id = child) => ({ params: Promise.resolve({ id }) })
+  const decision = (verb: string, request = requestId) => ({
+    params: Promise.resolve({ requestId: request, decision: verb }),
+  })
+  const linkCtx = (id = linkId) => ({ params: Promise.resolve({ linkId: id }) })
+  /** O pedido do documento da Família, que prova a mesma sessão (`x-sz-session`). */
+  const write = (session: SessionUser, body: unknown = {}, sid = session.regularSessionId) =>
+    new Request('https://familia.test/api/multiplayer/responsavel', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', ...(sid ? { 'x-sz-session': sid } : {}) },
+      body: JSON.stringify(body),
+    })
+
+  test('cada rota segue para a borda certa, pela sessão adulta própria', async () => {
+    const s = setup()
+    const me = s.session as SessionUser
+    await s.routes.guardianAdmissions.GET(post({}), childCtx())
+    await s.routes.guardianTrustedLinks.GET(post({}), childCtx())
+    await s.routes.guardianDecideAdmission.POST(write(me, { trust: true }), decision('aprovar'))
+    await s.routes.guardianDecideAdmission.POST(write(me), decision('recusar'))
+    await s.routes.guardianRevokeTrustedLink.POST(write(me), linkCtx())
+    expect(s.calls.map((call) => [call.kind, call.opts.method, call.path, call.opts.body])).toEqual(
+      [
+        ['jwt', 'GET', `/multiplayer/v1/guardian/children/${child}/admissions`, undefined],
+        ['jwt', 'GET', `/multiplayer/v1/guardian/children/${child}/trusted-links`, undefined],
+        [
+          'jwt',
+          'POST',
+          `/multiplayer/v1/guardian/admissions/${requestId}/approve`,
+          { trust: true },
+        ],
+        ['jwt', 'POST', `/multiplayer/v1/guardian/admissions/${requestId}/deny`, {}],
+        ['jwt', 'POST', `/multiplayer/v1/guardian/trusted-links/${linkId}/revoke`, {}],
+      ],
+    )
+  })
+
+  test('identidade no corpo, verbo ou id inválidos e outra sessão no documento não chegam', async () => {
+    const s = setup()
+    const me = s.session as SessionUser
+    for (const body of [{ trust: 'sim' }, { profileId: child }, { guardianAccountId: me.id }])
+      expect(
+        (await s.routes.guardianDecideAdmission.POST(write(me, body), decision('aprovar'))).status,
+      ).toBe(400)
+    for (const verb of ['approve', 'Aprovar', 'confiar'])
+      expect((await s.routes.guardianDecideAdmission.POST(write(me), decision(verb))).status).toBe(
+        400,
+      )
+    expect((await s.routes.guardianAdmissions.GET(post({}), childCtx('x'))).status).toBe(400)
+    expect((await s.routes.guardianRevokeTrustedLink.POST(write(me), linkCtx('x'))).status).toBe(
+      400,
+    )
+    // O documento de outra aba (outra sessão) não decide nem desfaz nada.
+    const stale = write(me, {}, randomUUID())
+    expect((await s.routes.guardianDecideAdmission.POST(stale, decision('aprovar'))).status).toBe(
+      409,
+    )
+    expect(
+      (await s.routes.guardianRevokeTrustedLink.POST(write(me, {}, randomUUID()), linkCtx()))
+        .status,
+    ).toBe(409)
+    expect(s.calls).toEqual([])
+  })
+
+  test('a criança, o suporte e a sessão sem o SID regular não decidem pela criança', async () => {
+    for (const session of [learner(), ...sessionsWithoutDeliveryActor()]) {
+      const s = setup({ session })
+      expect((await s.routes.guardianAdmissions.GET(post({}), childCtx())).status).toBe(403)
+      expect(
+        (await s.routes.guardianDecideAdmission.POST(write(session), decision('aprovar'))).status,
+      ).toBe(403)
+      expect(s.calls).toEqual([])
+    }
+  })
+
+  test('fora da equipe (a trava da construção), as rotas nem existem', async () => {
+    const s = setup({ session: user('customer') })
+    const me = s.session as SessionUser
+    expect((await s.routes.guardianAdmissions.GET(post({}), childCtx())).status).toBe(404)
+    expect((await s.routes.guardianRevokeTrustedLink.POST(write(me), linkCtx())).status).toBe(404)
+    expect(s.calls).toEqual([])
+  })
+})
+
+describe('BFF dos convidados gratuitos do responsável (Etapa 5.4, só a equipe)', () => {
+  const guestId = 'f0000000-0000-4000-8000-0000000000ff'
+  const guestCtx = (id = guestId) => ({ params: Promise.resolve({ guestId: id }) })
+  const nickname = { animal: 'raposa', color: 'roxo', number: 14 }
+  /** O pedido do documento da Família, que prova a mesma sessão (`x-sz-session`). */
+  const write = (
+    session: SessionUser,
+    body: unknown = {},
+    sid = session.regularSessionId,
+    method = 'POST',
+  ) =>
+    new Request('https://familia.test/api/multiplayer/responsavel/convidados', {
+      method,
+      headers: { 'content-type': 'application/json', ...(sid ? { 'x-sz-session': sid } : {}) },
+      ...(method === 'DELETE' ? {} : { body: JSON.stringify(body) }),
+    })
+
+  test('listar, criar, apagar e gerar o código seguem para o Auth pela sessão adulta própria', async () => {
+    const s = setup()
+    const me = s.session as SessionUser
+    await s.routes.guests.GET()
+    await s.routes.guests.POST(write(me, { nickname }))
+    await s.routes.guest.DELETE(write(me, {}, me.regularSessionId, 'DELETE'), guestCtx())
+    await s.routes.guestCode.POST(write(me), guestCtx())
+    expect(s.calls.map((call) => [call.kind, call.opts.method, call.path, call.opts.body])).toEqual(
+      [
+        ['jwt', 'GET', '/auth/family/guests', undefined],
+        ['jwt', 'POST', '/auth/family/guests', { nickname }],
+        ['jwt', 'DELETE', `/auth/family/guests/${guestId}`, undefined],
+        ['jwt', 'POST', `/auth/family/guests/${guestId}/code`, {}],
+      ],
+    )
+  })
+
+  test('apelido fora da forma, nome real, id inválido e outra sessão no documento não chegam', async () => {
+    const s = setup()
+    const me = s.session as SessionUser
+    for (const body of [
+      { nickname: { ...nickname, number: 100 } },
+      { nickname: { ...nickname, animal: 'dragao' } },
+      { nickname: 'Raposa Roxa 14' },
+      { nickname, name: 'Ana Souza' },
+      { nickname, birthDate: '2018-01-01' },
+    ])
+      expect((await s.routes.guests.POST(write(me, body))).status).toBe(400)
+    expect((await s.routes.guestCode.POST(write(me), guestCtx('x'))).status).toBe(400)
+    expect(
+      (await s.routes.guest.DELETE(write(me, {}, me.regularSessionId, 'DELETE'), guestCtx('x')))
+        .status,
+    ).toBe(400)
+    // O documento de outra aba (outra sessão) não cria, não apaga nem gera código.
+    expect((await s.routes.guests.POST(write(me, { nickname }, randomUUID()))).status).toBe(409)
+    expect((await s.routes.guestCode.POST(write(me, {}, randomUUID()), guestCtx())).status).toBe(
+      409,
+    )
+    expect(
+      (await s.routes.guest.DELETE(write(me, {}, randomUUID(), 'DELETE'), guestCtx())).status,
+    ).toBe(409)
+    expect(s.calls).toEqual([])
+  })
+
+  test('a criança, o suporte e a sessão sem o SID regular não gerem convidados', async () => {
+    for (const session of [learner(), ...sessionsWithoutDeliveryActor()]) {
+      const s = setup({ session })
+      expect((await s.routes.guests.GET()).status).toBe(403)
+      expect((await s.routes.guests.POST(write(session, { nickname }))).status).toBe(403)
+      expect((await s.routes.guestCode.POST(write(session), guestCtx())).status).toBe(403)
+      expect(s.calls).toEqual([])
+    }
+  })
+
+  test('fora da equipe (a trava da construção), as rotas nem existem', async () => {
+    const s = setup({ session: user('customer') })
+    const me = s.session as SessionUser
+    expect((await s.routes.guests.GET()).status).toBe(404)
+    expect((await s.routes.guestCode.POST(write(me), guestCtx())).status).toBe(404)
+    expect(s.calls).toEqual([])
+  })
+})
