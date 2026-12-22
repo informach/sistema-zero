@@ -1473,6 +1473,11 @@
 [data-pinta-theme] .pin-faisca-carta--mexer {
   padding: 0.75rem 1.125rem 0.625rem;
 }
+[data-pinta-theme] .pin-faisca-carta--formas {
+  max-width: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+}
 [data-pinta-theme] .pin-faisca-ponto {
   border-radius: 50%;
   box-shadow: inset 0 0 0 2px rgb(15 26 51 / 0.25);
@@ -5704,6 +5709,9 @@
     min-width: max-content;
     padding: 0.5rem 0.75rem;
     box-shadow: var(--pfx-botao);
+  }
+  [data-pinta-theme] .pin-faisca[data-pin-faixa="faisca"] .pin-faisca-carta--formas {
+    min-width: 0;
   }
   [data-pinta-theme] .pin-faisca[data-pin-faixa="faisca"] .pin-faisca-folha {
     flex: none;
