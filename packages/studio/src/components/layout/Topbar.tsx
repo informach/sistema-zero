@@ -597,6 +597,8 @@ export function Topbar({ onExit, onPromoteToPro, canToggleTheme }: TopbarProps):
   // internet, erro), o selo dela volta a aparecer ao lado.
   const hostStatus = hostChrome?.status ?? null
   const hostSealVisible = Boolean(hostStatus && hostStatus.tone !== 'ok')
+  // O visto verde do disco não pode antecipar a confirmação da conta.
+  const showCloudSave = !saveError && !isDirty && hostStatus?.icon === 'upload'
 
   // As peças da direita, iguais na barra de sempre e na barra branca da moldura (mesmo DOM).
   const zappyButton =
@@ -724,16 +726,20 @@ export function Topbar({ onExit, onPromoteToPro, canToggleTheme }: TopbarProps):
             />
             {showBrand ? <span aria-hidden="true" className="sz-bar-divider" /> : null}
             <ProjectNameField name={projectName} onRename={rename} iconOnly={compactBar} />
-            <SavePill
-              tone={saveTone}
-              label={saveStatusLabel}
-              error={saveError}
-              hint={hostStatus && !hostSealVisible ? hostStatus.text : null}
-              dot={compactBar}
-            />
+            {showCloudSave ? (
+              <HostStatusSeal status={hostStatus} dot={compactBar} />
+            ) : (
+              <SavePill
+                tone={saveTone}
+                label={saveStatusLabel}
+                error={saveError}
+                hint={hostStatus && !hostSealVisible ? hostStatus.text : null}
+                dot={compactBar}
+              />
+            )}
             {/* A nuvem do host só quando tem o que contar: a frase curta no largo, a bolinha
               abaixo dele. Em repouso a frase dela está na dica do "Salvo". */}
-            {hostStatus && hostSealVisible ? (
+            {hostStatus && hostSealVisible && !showCloudSave ? (
               // Com Rodar / Parar e os modos na barra, a frase da nuvem só cabe a partir de 1600px;
               // abaixo, a bolinha com a frase no nome acessível e na dica.
               <HostStatusSeal status={hostStatus} dot={zappyIconOnly} />

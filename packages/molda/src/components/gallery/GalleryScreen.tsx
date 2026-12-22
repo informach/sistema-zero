@@ -401,9 +401,10 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
       : null)
   // O cartão lilás diz ONDE as criações estão: na conta (com a nuvem ligada) ou só neste
   // aparelho. Nunca promete a nuvem que não existe.
-  const savedText = hostChrome?.account
-    ? GALLERY_SHELL_COPY.savedAccount(assets.length)
-    : GALLERY_SHELL_COPY.savedDevice(assets.length)
+  const savedText =
+    hostChrome?.account && headerPill?.tone === 'ok'
+      ? GALLERY_SHELL_COPY.savedAccount(assets.length)
+      : GALLERY_SHELL_COPY.savedDevice(assets.length)
   const canDownloadAll = !adultFiles && (assets.length > 0 || packing)
   // Só a primeira leitura da conta pode confirmar que ainda não há criações.
   const ready = loaded && !error && (!syncing || assets.length > 0)

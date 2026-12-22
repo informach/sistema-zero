@@ -23,6 +23,7 @@ import { createMemorySyncedMarks } from '../src/lib/creations-sync'
 import {
   buildStudioCloudSnapshot,
   createStudioCloudSync,
+  guardStudioUpload,
   isStudioPartsManifest,
   resolveStudioCloudDocument,
   type StudioCloudModule,
@@ -391,6 +392,43 @@ const summaryOf = (
 const remoteOf = (projects: StudioProjectLike[]) =>
   new Map(projects.map((p) => [p.id, { json: JSON.stringify(p), summary: summaryOf(p) }]))
 
+test('o aviso de saída acompanha só o jogo aberto e sai após a confirmação ou ao desmontar', () => {
+  const { cloud } = fakeCloud(new Map())
+  let refresh = () => {}
+  let pending = 'outro'
+  cloud.subscribeItems = (listener) => {
+    refresh = listener
+    return () => {
+      refresh = () => {}
+    }
+  }
+  cloud.getItemState = (id) => ({
+    status: id === pending ? 'saving' : 'saved',
+    lastError: null,
+    code: null,
+  })
+  const stop = guardStudioUpload(cloud, 'jogo', window)
+  const prevented = () => {
+    const event = new Event('beforeunload', { cancelable: true })
+    window.dispatchEvent(event)
+    return event.defaultPrevented
+  }
+  try {
+    expect(prevented()).toBe(false)
+    pending = 'jogo'
+    refresh()
+    expect(prevented()).toBe(true)
+    pending = ''
+    refresh()
+    expect(prevented()).toBe(false)
+    pending = 'jogo'
+    refresh()
+  } finally {
+    stop()
+  }
+  expect(prevented()).toBe(false)
+})
+
 describe('createStudioCloudSync — attach', () => {
   test('toda gravação local enfileira o projeto INTEIRO relido do disco, com o nome cortado em 120; a marca só avança no commit', async () => {
     const longName = 'N'.repeat(200)
@@ -398,6 +436,7 @@ describe('createStudioCloudSync — attach', () => {
     const { cloud, uploads } = fakeCloud(new Map())
     const marks = createMemorySyncedMarks()
     const sync = createStudioCloudSync({ studio: fake.studio, cloud, viewerId: 'v1', marks })
+    const scheduled = spyOn(cloud, 'enqueueUpload')
     const detach = sync.attach()
     expect(fake.mirror()).not.toBeNull()
     fake.mirror()?.onChanged('p1')
@@ -412,6 +451,9 @@ describe('createStudioCloudSync — attach', () => {
     expect(marks.get('p1')).toBeUndefined()
     job?.onUploaded?.({ itemId: 'p1', updatedAt: 1000, revision: 1 })
     expect(marks.get('p1')).toBe(1000)
+    expect(scheduled.mock.calls[0]?.[4]).toBe('immediate')
+    fake.mirror()?.onChanged('p1')
+    expect(scheduled.mock.calls[1]?.[4]).toBe('idle')
     // Projeto que sumiu antes de subir: nada sobe.
     fake.mirror()?.onChanged('nao-existe')
     expect(await uploads.get('nao-existe')?.produce()).toBeNull()

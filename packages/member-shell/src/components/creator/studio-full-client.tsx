@@ -48,7 +48,7 @@ import {
 } from '../../lib/pensa-studio-link'
 import { pintaHiddenDrawings } from '../../lib/pinta-hidden-drawings'
 import { resumeExistingCreation } from '../../lib/resume-creation'
-import { createStudioCloudSync } from '../../lib/studio-cloud'
+import { createStudioCloudSync, guardStudioUpload } from '../../lib/studio-cloud'
 import { createStudioCloudTransport } from '../../lib/studio-cloud-transport'
 import { watchStudioGallery } from '../../lib/studio-gallery-refresh'
 import { createStudioGameMarks } from '../../lib/studio-game-marks'
@@ -284,6 +284,12 @@ export function StudioFullClient({
     cancelPull: () => void
   } | null>(null)
   const cloud = cloudSync?.cloud ?? null
+  const editingId = view.name === 'editor' ? view.projectId : null
+  useEffect(() => {
+    if (!cloud?.supported || !editingId) return
+    return guardStudioUpload(cloud, editingId, window)
+  }, [cloud, editingId])
+
   useEffect(() => {
     if (!cloudSync?.cloud.supported || view.name !== 'list' || taskId || initialProjectId) return
     return watchStudioGallery(cloudSync.pullMissing)

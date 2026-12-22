@@ -235,7 +235,7 @@ describe('ProjectList × chrome do host', () => {
       unmount()
     }
 
-    // Anti-vácuo: guardando (tom neutro) a nuvem está funcionando, e a frase segue "na sua conta".
+    // Com a fila pendente, a cópia garantida é a do aparelho até a confirmação.
     render(
       <StudioHostChromeProvider
         value={comStatus({
@@ -250,7 +250,7 @@ describe('ProjectList × chrome do host', () => {
     )
     await waitFor(() => {
       expect(
-        screen.getByRole('heading', { name: '2 projetos guardados na sua conta' }),
+        screen.getByRole('heading', { name: '2 projetos guardados neste aparelho' }),
       ).toBeTruthy()
     })
   })
