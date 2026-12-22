@@ -35,7 +35,12 @@ export const DIARIO_MAX = 60
 const texto = z.string().max(CAMPO_MAX)
 
 export const EntradaDoDiarioSchema = z.object({
-  id: z.string().min(1).max(80),
+  // Aula:parte:teste. Os dois primeiros são UUIDs. O último é o horário em
+  // milissegundos no aparelho (87 caracteres no total) ou outro UUID na conta.
+  id: z
+    .string()
+    .min(1)
+    .max(3 * 36 + 2),
   /** ISO 8601 de quando a entrada foi criada ou atualizada. */
   quando: z.string().min(1).max(40),
   /** O título da aula ou do projeto onde a investigação aconteceu. */

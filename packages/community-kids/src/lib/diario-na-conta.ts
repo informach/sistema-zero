@@ -92,7 +92,10 @@ export function sincronizarDiario(
     apiSend(endereco, 'PUT', corpo, { 'x-sz-viewer': perfil ?? '' }),
 ): Promise<'ok' | 'falhou'> {
   if (!perfil) return Promise.resolve('ok')
-  emAndamento ??= (async () => {
+  // Um resultado pode chegar enquanto a hipótese aberta ainda está subindo.
+  // Releia os pendentes após o envio anterior, inclusive se o perfil mudou.
+  if (emAndamento) return emAndamento.then(() => sincronizarDiario(perfil, enviar))
+  emAndamento = (async () => {
     const confirmadas = lerConfirmadas(perfil)
     for (const entrada of pendentesDoAparelho(perfil)) {
       const aula = aulaDoTeste(entrada.id)
