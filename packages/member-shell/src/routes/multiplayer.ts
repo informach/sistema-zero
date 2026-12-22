@@ -4,6 +4,10 @@ import {
   StudioSealedReceiptSchema,
 } from '@sistemazero/core/creations/studio-sealed-storage'
 import {
+  CreateSponsoredGuestSchema,
+  SPONSORED_GUESTS_PATH,
+} from '@sistemazero/core/family-identity/sponsored-play'
+import {
   GuardianAdmissionDecisionSchema,
   RoomReportSchema,
 } from '@sistemazero/core/multiplayer/invitation'
@@ -110,6 +114,7 @@ type KickContext = { params: Promise<{ roomId: string; profileId: string }> }
 type ChildContext = { params: Promise<{ id: string }> }
 type GuardianDecisionContext = { params: Promise<{ requestId: string; decision: string }> }
 type LinkContext = { params: Promise<{ linkId: string }> }
+type GuestContext = { params: Promise<{ guestId: string }> }
 /** Convites (5.3a): o código só segue para a borda, nunca é guardado aqui. */
 const CodeInput = z.strictObject({ code: z.string().regex(/^[A-Za-z0-9_-]{43}$/) })
 /** Os verbos da tela em português viram os da borda; outro valor não decide nada. */
@@ -734,6 +739,64 @@ export function createMultiplayerRoutes(deps: MultiplayerRoutesDeps) {
         return passthrough(
           await deps.gateway.gatewayFetch(
             `/multiplayer/v1/guardian/trusted-links/${link.data.toLowerCase()}/revoke`,
+            { method: 'POST', body: {} },
+          ),
+        )
+      },
+    },
+    /**
+     * Os convidados gratuitos do responsável (5.4, purpose `sponsored-play`, no Auth): listar e
+     * criar (só as partes do apelido no corpo: bicho, cor e número). A mesma conferência de sessão
+     * da 5.3b; o Auth confere de novo a sessão regular própria e a conta adulta.
+     */
+    guests: {
+      async GET() {
+        const session = await guardianSession()
+        if (session !== true) return session
+        return passthrough(
+          await deps.gateway.gatewayFetch(SPONSORED_GUESTS_PATH, { method: 'GET' }),
+        )
+      },
+      async POST(request: Request) {
+        const session = await guardianSession(request)
+        if (session !== true) return session
+        const body = CreateSponsoredGuestSchema.safeParse(await readJson(request))
+        if (!body.success) return invalid()
+        return passthrough(
+          await deps.gateway.gatewayFetch(SPONSORED_GUESTS_PATH, {
+            method: 'POST',
+            body: body.data,
+          }),
+        )
+      },
+    },
+    /** Apaga o convidado: o Auth revoga os códigos e as sessões e a sala o tira na reconferência. */
+    guest: {
+      async DELETE(request: Request, context: GuestContext) {
+        const guest = RoomId.safeParse((await context.params).guestId)
+        if (!guest.success) return invalid()
+        const session = await guardianSession(request)
+        if (session !== true) return session
+        return passthrough(
+          await deps.gateway.gatewayFetch(`${SPONSORED_GUESTS_PATH}/${guest.data.toLowerCase()}`, {
+            method: 'DELETE',
+          }),
+        )
+      },
+    },
+    /**
+     * Gera o código de entrada do convidado (vale 24 h, gerar outro cancela o anterior). O código
+     * só passa por aqui na resposta, uma vez; nada é guardado no BFF.
+     */
+    guestCode: {
+      async POST(request: Request, context: GuestContext) {
+        const guest = RoomId.safeParse((await context.params).guestId)
+        if (!guest.success) return invalid()
+        const session = await guardianSession(request)
+        if (session !== true) return session
+        return passthrough(
+          await deps.gateway.gatewayFetch(
+            `${SPONSORED_GUESTS_PATH}/${guest.data.toLowerCase()}/code`,
             { method: 'POST', body: {} },
           ),
         )

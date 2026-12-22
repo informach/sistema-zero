@@ -1097,3 +1097,83 @@ describe('BFF do responsável da criança de outra família (Etapa 5.3b, só a e
     expect(s.calls).toEqual([])
   })
 })
+
+describe('BFF dos convidados gratuitos do responsável (Etapa 5.4, só a equipe)', () => {
+  const guestId = 'f0000000-0000-4000-8000-0000000000ff'
+  const guestCtx = (id = guestId) => ({ params: Promise.resolve({ guestId: id }) })
+  const nickname = { animal: 'raposa', color: 'roxo', number: 14 }
+  /** O pedido do documento da Família, que prova a mesma sessão (`x-sz-session`). */
+  const write = (
+    session: SessionUser,
+    body: unknown = {},
+    sid = session.regularSessionId,
+    method = 'POST',
+  ) =>
+    new Request('https://familia.test/api/multiplayer/responsavel/convidados', {
+      method,
+      headers: { 'content-type': 'application/json', ...(sid ? { 'x-sz-session': sid } : {}) },
+      ...(method === 'DELETE' ? {} : { body: JSON.stringify(body) }),
+    })
+
+  test('listar, criar, apagar e gerar o código seguem para o Auth pela sessão adulta própria', async () => {
+    const s = setup()
+    const me = s.session as SessionUser
+    await s.routes.guests.GET()
+    await s.routes.guests.POST(write(me, { nickname }))
+    await s.routes.guest.DELETE(write(me, {}, me.regularSessionId, 'DELETE'), guestCtx())
+    await s.routes.guestCode.POST(write(me), guestCtx())
+    expect(s.calls.map((call) => [call.kind, call.opts.method, call.path, call.opts.body])).toEqual(
+      [
+        ['jwt', 'GET', '/auth/family/guests', undefined],
+        ['jwt', 'POST', '/auth/family/guests', { nickname }],
+        ['jwt', 'DELETE', `/auth/family/guests/${guestId}`, undefined],
+        ['jwt', 'POST', `/auth/family/guests/${guestId}/code`, {}],
+      ],
+    )
+  })
+
+  test('apelido fora da forma, nome real, id inválido e outra sessão no documento não chegam', async () => {
+    const s = setup()
+    const me = s.session as SessionUser
+    for (const body of [
+      { nickname: { ...nickname, number: 100 } },
+      { nickname: { ...nickname, animal: 'dragao' } },
+      { nickname: 'Raposa Roxa 14' },
+      { nickname, name: 'Ana Souza' },
+      { nickname, birthDate: '2018-01-01' },
+    ])
+      expect((await s.routes.guests.POST(write(me, body))).status).toBe(400)
+    expect((await s.routes.guestCode.POST(write(me), guestCtx('x'))).status).toBe(400)
+    expect(
+      (await s.routes.guest.DELETE(write(me, {}, me.regularSessionId, 'DELETE'), guestCtx('x')))
+        .status,
+    ).toBe(400)
+    // O documento de outra aba (outra sessão) não cria, não apaga nem gera código.
+    expect((await s.routes.guests.POST(write(me, { nickname }, randomUUID()))).status).toBe(409)
+    expect((await s.routes.guestCode.POST(write(me, {}, randomUUID()), guestCtx())).status).toBe(
+      409,
+    )
+    expect(
+      (await s.routes.guest.DELETE(write(me, {}, randomUUID(), 'DELETE'), guestCtx())).status,
+    ).toBe(409)
+    expect(s.calls).toEqual([])
+  })
+
+  test('a criança, o suporte e a sessão sem o SID regular não gerem convidados', async () => {
+    for (const session of [learner(), ...sessionsWithoutDeliveryActor()]) {
+      const s = setup({ session })
+      expect((await s.routes.guests.GET()).status).toBe(403)
+      expect((await s.routes.guests.POST(write(session, { nickname }))).status).toBe(403)
+      expect((await s.routes.guestCode.POST(write(session), guestCtx())).status).toBe(403)
+      expect(s.calls).toEqual([])
+    }
+  })
+
+  test('fora da equipe (a trava da construção), as rotas nem existem', async () => {
+    const s = setup({ session: user('customer') })
+    const me = s.session as SessionUser
+    expect((await s.routes.guests.GET()).status).toBe(404)
+    expect((await s.routes.guestCode.POST(write(me), guestCtx())).status).toBe(404)
+    expect(s.calls).toEqual([])
+  })
+})
