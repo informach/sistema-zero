@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Monte a lista dos postos que precisam de reposição antes de a feira abrir.",
+                "prompt": "Monte a lista dos postos que precisam de reposição.",
                 "hints": [
                   "Leia a regra escolhida com o posto C, que tem exatamente três. Ele precisa de reposição?",
                   "Quem vai levar os kits precisa saber aonde ir. O que a lista deve guardar?"
@@ -62,7 +62,7 @@
                   "cena": "estoque",
                   "planos": [[1, 0]],
                   "ajuste": "C tem exatamente três. Examine se a comparação inclui o limite.",
-                  "tente": "Você encontrou valores baixos. Agora identifique os postos.",
+                  "tente": "A regra está certa. Agora pense em quem vai levar os kits: o que a lista precisa guardar?",
                   "explanation": "B e D precisam de kits. C tem exatamente três e já pode abrir, por isso ficou fora."
                 }
               }
@@ -74,7 +74,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Chegaram dois kits para o posto B. Atualize a lista sem mexer nos outros postos.",
+                "prompt": "Chegaram dois kits para o posto B. Atualize o saldo dele.",
                 "hints": [
                   "Em que posição da lista o posto B está?",
                   "Depois do teste, compare o saldo de B antes e depois. O kit que já estava lá continua contado?"
@@ -106,7 +106,7 @@
                   "cena": "editar",
                   "planos": [[1, 1]],
                   "ajuste": "O saldo mudou no posto errado. Compare a coluna destacada com a etiqueta B.",
-                  "tente": "A operação precisa considerar o kit que já estava lá.",
+                  "tente": "A posição está certa. Agora a operação: o kit que já estava em B continua contado?",
                   "explanation": "Só B mudou, de um para três. Conferir as demais posições ajuda a detectar alterações indevidas."
                 }
               }

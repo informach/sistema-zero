@@ -12,7 +12,7 @@ computacao-arquiteto-a13-p01
 
 **Na tela.** No "A escola conseguiu alguns notebooks para emprestar", sala de projetos: uma pilha de notebooks fechados na área do objeto; o Dedé e a Debinha olham uma planilha ao lado da Helena. No "No oitavo A, 10 de 40 estudantes não têm computador em casa", no painel de estado, uma grade de 40 silhuetas com 10 destacadas e a etiqueta 8º A; uma etiqueta pequena de simulação no canto. No "no oitavo B, 9 de 20.", ao lado, uma grade de 20 silhuetas com 9 destacadas e a etiqueta 8º B. No "Pelo número de pessoas, o A parece precisar mais: 10 contra 9.", duas barras na mesma escala de pessoas: 10 e 9. No "Dentro do A, 10 em 40 é um em cada quatro, 25%.", as barras mudam para uma escala de 0 a 100%: a do A fica em 25. No "Dentro do B, 9 em 20 é quase metade, 45%.", a barra do B sobe até 45 na mesma escala. No "Em número de pessoas, qual turma tem mais estudantes sem computador?", as duas grades de silhuetas lado a lado, sem barras; câmera parada, e a cena espera. No "O oitavo A, com 10.", as 10 silhuetas destacadas do 8º A ganham contorno. No "Se a pergunta é onde a falta pesa mais", as duas escalas lado a lado, de pessoas e de proporção, com um cartão de critério em branco entre elas; nada é escolhido, e a cena espera. No "Guarde essa ideia", Helena volta ao primeiro plano; ao fundo, um mapa com dois bairros e um micro-ônibus parado entre eles. Plano a plano em [aula-13.storyboard.md](../producao-flat2d/aula-13.storyboard.md).
 
-**Faça você.** Priorize o bairro com maior proporção de pessoas sem transporte.
+**Faça você.** Decida qual bairro recebe o transporte primeiro.
 
 **Pistas.** Cada bairro tem o seu próprio total. Quantos de cada dez inscritos do Vale precisam de transporte?
 

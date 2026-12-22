@@ -1,5 +1,28 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## O Faça você da Computação, Explorador ao Realizador, no tablet deitado (22/12/2026)
+
+Régua: `docs/aulas-interativas/REVISAO-DAS-EXPERIENCIAS.md`. Cada faixa tem o seu componente em
+`activity-library/games/explorador/aula-<exp|ct|iv|aq|vs|rl>-computacao.tsx`; todas viram duas colunas
+(desenho/painel de um lado, escolhas, status e Testar do outro) com o palco largo, e ficam numa coluna só no
+estreito, como antes:
+- Explorador (`faisca-aula-exp-computacao.css`): `@container (min-width: 640px)` põe o desenho
+  (`.ix-praca`, `.ix-mapa`, `.ix-prensa`, `.ix-trem`, `.ix-paisagem`) na coluna 1 e o resto na 2, por linha
+  (`.ix-previsao` é o status do trem). O "Ver como" usa a peça de `EXEMPLO` por cena, fora da resposta (a
+  fixture confere); a obra não tem "Ver como" (o plano já vem montado). A peça da campainha é "Botão".
+- Construtor e Inventor: `.mt-corpo`/`.mt-lado` e `.au-corpo`/`.au-mesa`/`.au-lado` (`display: contents` no
+  estreito; duas colunas a partir de `@container (min-width: 660px)`). O título do clipe fica só para o leitor
+  de tela e o quadro vai ao topo (menos no fórum, na ajuda e no sinal do Inventor). O "Ver exemplo" usa o
+  `config.exemplo`; sem ele, volta o exemplo antigo.
+- Arquiteto e Visionário: `.ea-corpo` > `.ea-mesa` + `.ea-comandos` (CSS no fim de
+  `faisca-aula-aq-computacao.css`, que o Visionário também usa), a partir de 660 px; `data-curtas` na
+  `.ea-blocos` põe nome e opções numa linha. A árvore da cena `arvore` (`estacao-painel.tsx`) tem o Sim e o Não
+  de cada pergunta.
+- Realizador: `ofc-mesa`/`ofc-palco`/`ofc-comandos` (a partir de 660 px); com `passo-k` (k > 0), os grupos antes
+  de k ganham `data-certo` e o status diz "O começo está certo. Revise • …".
+- Medido na prévia (`community-kids/e2e-scenes/fixtures/serve.ts`) em 1024 × 768 e 1180 × 820: a pergunta,
+  o jogo e os controles cabem sem rolar. Testes: `tests/aulas-<faixa>-computacao.test.ts` (fixtures DOM).
+
 ## A Oficina do Bairro (Computação do Realizador): exemplo e números próprios (22/12/2026)
 
 - `explorador/aula-rl-computacao.tsx`: o "Ver exemplo" usa o plano da cena (`config.exemplo`, conferido no

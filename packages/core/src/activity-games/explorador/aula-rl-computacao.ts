@@ -207,11 +207,14 @@ const logica = defineExplorador(
       let candidatos = s.planos
       for (const [i, v] of p.passos.entries()) {
         candidatos = candidatos.filter((plano) => plano[i] === v)
+        // Com a primeira escolha aceita, o erro numa escolha seguinte é avanço, não engano: a
+        // marca `avancou` deixa a tela mostrar isso (o `tente` já começa pelo que está certo).
         if (!candidatos.length)
-          return xnotYet(i === 0 ? s.ajuste : s.tente, 'Rever a escolha ' + (i + 1) + '.', [
-            'ajustar',
-            'passo-' + i,
-          ])
+          return xnotYet(
+            i === 0 ? s.ajuste : s.tente,
+            'Rever a escolha ' + (i + 1) + '.',
+            i === 0 ? ['ajustar', 'passo-0'] : ['ajustar', 'passo-' + i, 'avancou'],
+          )
       }
       return xok(s.explanation, 'Projeto testado em ' + c.titulo + '.')
     },

@@ -26,7 +26,7 @@ computacao-explorador-a10-p02
 
 **Faça você.** Escolha um desenho para ganhar uma estrela.
 
-**Pistas.** Os dois desenhos aceitam a mudança. Procure a versão nova.
+**Pistas.** Os dois desenhos aceitam a mudança. Qual cópia ganhou a estrela?
 
 ## Para observar
 

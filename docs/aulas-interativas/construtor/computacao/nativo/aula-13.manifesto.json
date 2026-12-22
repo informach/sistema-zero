@@ -50,14 +50,15 @@
                       "nome": "Motivo",
                       "opcoes": ["Grava no aparelho", "Usa papel e lápis", "Envia na hora"]
                     }
-                  ]
+                  ],
+                  "exemplo": [2, 2]
                 },
                 "solution": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "campo",
                   "planos": [[0, 1], [1, 0]],
-                  "ajuste": "Esse formulário exige sinal. Escolha o caderno ou o editor local.",
-                  "tente": "O caderno usa papel. O editor local grava no aparelho. Confira sua dupla.",
+                  "ajuste": "Essa ferramenta precisa de sinal, e no vale não há.",
+                  "tente": "A ferramenta funciona sem sinal. Agora o motivo: onde ela guarda a anotação?",
                   "explanation": "Sua escolha funciona nas condições do vale. Outra solução também serve se o motivo combinar."
                 }
               }
@@ -69,7 +70,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Permita que só as duas equipes editem o mesmo mapa.",
+                "prompt": "As duas equipes vão mexer no mesmo mapa, cada uma de um lugar. Prepare o mapa.",
                 "hints": [
                   "Procure a ferramenta que permite mudar o mesmo documento à distância.",
                   "Quem precisa editar? Quem não precisa ter acesso?"
@@ -89,14 +90,15 @@
                       "nome": "Acesso",
                       "opcoes": ["Público", "Só para ver", "Edição para as equipes"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 0]
                 },
                 "solution": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "equipe",
                   "planos": [[1, 2]],
                   "ajuste": "Uma imagem ou um caderno separado não permite a edição simultânea.",
-                  "tente": "Restrinja a edição às duas equipes, sem abrir ao público.",
+                  "tente": "A ferramenta deixa editar junto. Agora o acesso: quem pode mudar o mapa?",
                   "explanation": "A rede permite trabalhar em conjunto. A permissão limita quem pode mudar o mapa."
                 }
               }

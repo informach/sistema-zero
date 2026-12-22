@@ -29,7 +29,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Confirme presença sem coletar dados além do necessário.",
+                "prompt": "Monte a ficha de presença e diga quem pode consultá-la.",
                 "hints": [
                   "Para conferir a entrada, o que a recepção precisa saber de cada pessoa?",
                   "Quem precisa ver a lista para conferir a entrada?"
@@ -39,7 +39,7 @@
                   "cena": "minimo",
                   "historia": "O grupo de caminhada do bairro abriu inscrições numa planilha online. Os campos pedem nome, telefone, endereço, número do documento e os remédios que a pessoa usa, sem dizer para quê. E o link circula no grupo de mensagens, aberto para qualquer um ver. Para avisar o horário da caminhada, o número do documento ajuda em quê? Pense e responda. Em nada. Para avisar, basta um jeito de contato. A Lei Geral de Proteção de Dados, a LGPD, pede isto: que cada dado tenha uma finalidade, e que se colete só o necessário para ela. Remédio é dado de saúde, um dado sensível, que exige ainda mais cuidado. E proteger também é decidir quem consegue ver. Quem precisa ver essa planilha, e quem não precisa? Guarde essa ideia, porque daqui a pouco é você quem vai montar a ficha de presença da oficina.",
                   "titulo": "Cada dado com uma finalidade",
-                  "quadro": "A senha de atendimento é o número do pedido. A equipe da recepção precisa conferir o turno. Não há finalidade definida para outros campos.",
+                  "quadro": "A senha é o número do pedido. A recepção confere o turno na entrada.",
                   "grupos": [
                     {
                       "nome": "Ficha",
@@ -56,8 +56,8 @@
                   "mechanic": "aula_rl_computacao",
                   "cena": "minimo",
                   "planos": [[0, 1]],
-                  "ajuste": "A senha e o turno resolvem a tarefa.",
-                  "tente": "Mesmo uma ficha curta precisa de acesso controlado.",
+                  "ajuste": "Para que a recepção usaria o documento e a saúde na entrada?",
+                  "tente": "A ficha está certa. Com o acesso que você escolheu, quem mais consegue ver a lista?",
                   "explanation": "A recepção usa apenas a senha e o turno. A consulta fica restrita à equipe."
                 }
               }
@@ -69,7 +69,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Proteja a conta e confira o pedido por um caminho independente.",
+                "prompt": "Responda a um pedido de código que chegou sem você pedir.",
                 "hints": [
                   "Quem precisa conhecer esse código para você entrar na sua conta?",
                   "Como você chegaria ao suporte se essa mensagem nunca tivesse chegado?"
@@ -96,8 +96,8 @@
                   "mechanic": "aula_rl_computacao",
                   "cena": "apoio",
                   "planos": [[1, 0]],
-                  "ajuste": "O código não deve ser compartilhado.",
-                  "tente": "Procure ajuda dentro do aplicativo que já conhece.",
+                  "ajuste": "Com o código na mão, o que essa pessoa consegue fazer na sua conta?",
+                  "tente": "O código ficou com você, bom começo. O link da mensagem veio de quem?",
                   "explanation": "O código continua privado. A equipe pode avaliar o relato pelo canal oficial."
                 }
               }

@@ -66,7 +66,7 @@
                   "cena": "pedido",
                   "planos": [[3, 1, 2, 0]],
                   "ajuste": "Quem quer ver o painel? O caminho começa em quem pergunta.",
-                  "tente": "Depois do tablet, o pedido ainda está dentro da escola. Que aparelho ele encontra antes de sair?",
+                  "tente": "O pedido começa no tablet. Depois dele, ainda dentro da escola, que aparelho ele encontra antes de sair?",
                   "explanation": "O pedido percorreu tablet, roteador e provedor até o serviço HTTPS no servidor."
                 }
               }
@@ -110,7 +110,7 @@
                   "cena": "carga",
                   "planos": [[0, 1], [1, 0]],
                   "ajuste": "Calcule quanto chega no primeiro minuto.",
-                  "tente": "Some o minuto mais carregado e compare com a capacidade escolhida. Conte também os créditos.",
+                  "tente": "Essa capacidade pode funcionar. Agora some o minuto mais carregado e compare com ela. Conte também os créditos.",
                   "explanation": "O pico cabe na capacidade. As duas estratégias trocam tempo por capacidade."
                 }
               }

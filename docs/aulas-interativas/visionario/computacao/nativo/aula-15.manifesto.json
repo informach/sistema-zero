@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Regue os canteiros secos com a mesma dose, de pelo menos 2 L cada, e termine o dia com 4 L ou mais.",
+                "prompt": "Programe a rega do dia quente.",
                 "hints": [
                   "Quais canteiros estão abaixo do limite da horta?",
                   "Quanto você pode gastar sem baixar de 4 L? Quanto isso dá por canteiro seco?"
@@ -40,7 +40,7 @@
                   "cena": "balanco",
                   "historia": "Na viagem de estudos do terceiro ano, a turma leva uma bateria portátil de 10 mil miliampères-hora. A regra combinada é esta: só carrega quem está abaixo de 20%, cada carga gasta 2.500, e 2.500 ficam guardados para uma emergência. Às três da tarde, os celulares estão com 15%, 18%, 25% e 40%. A Debinha juntou tudo numa simulação: a regra decide quem carrega, cada carga desconta da bateria, e um gráfico mostra o saldo. Quais celulares recebem carga? Aponte. Os de 15 e de 18%. A bateria fica com 5 mil, acima da reserva. Se um terceiro celular cair para 19%, a reserva de emergência continua de pé? Como você conferiria isso antes da viagem, e não no meio da estrada? Guarde essa ideia, porque daqui a pouco é você quem vai regar a horta num dia quente.",
                   "titulo": "Uma bateria para a viagem",
-                  "quadro": "Dia quente • A 18%, B 28%, C 31%. Tanque com 8 L. Na horta, seco é abaixo de 30%; de 30% em diante, sem rega.",
+                  "quadro": "A • 18%, B • 28%, C • 31%. Seco é abaixo de 30%. Tanque com 8 L. Cada canteiro seco recebe a mesma dose, de pelo menos 2 L, e o dia termina com 4 L ou mais.",
                   "grupos": [
                     {
                       "nome": "Limite",
@@ -62,7 +62,7 @@
                   "cena": "balanco",
                   "planos": [[1, 1]],
                   "ajuste": "Confirme quais leituras estão abaixo do limite combinado.",
-                  "tente": "Faça a conta: 8 L menos as doses dos canteiros secos. Sobram 4 L?",
+                  "tente": "O limite está certo. Agora a conta: 8 L menos as doses dos canteiros secos. Sobram 4 L?",
                   "explanation": "A e B receberam 2 L cada, e sobraram 4 L. C, com 31%, ficou sem rega. Agora o painel precisa funcionar também num dia úmido."
                 }
               }
@@ -74,7 +74,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Crie um painel viável para os dois dias, com fonte e ressalva.",
+                "prompt": "Crie o painel de rega para os dois dias.",
                 "hints": [
                   "Qual dos dois dias gasta mais água? Teste o seu plano primeiro nele.",
                   "Quem abrir o painel vai saber que os números vêm de uma simulação, e o que ela não prevê?"
@@ -84,7 +84,7 @@
                   "cena": "painel",
                   "historia": "Antes da viagem, a dupla apresenta o plano da bateria à turma e à coordenação. “Um número grande no painel resolve: a bateria dá conta.” A Debinha propôs testar antes duas condições: um dia comum e um dia de chuva, em que todo mundo usa mais o celular. E o painel ganhou o que faltava: a regra explicada, o gráfico dos dois dias, o aviso de que os números vêm de uma simulação e o crédito da calculadora que eles reaproveitaram de outra turma. O plano passou no dia comum. Isso garante o dia de chuva? Polegar. Não garante. Cada condição precisa do próprio teste. Por que um painel feito para outras pessoas decidirem precisa dizer o que é simulação e o que foi reaproveitado? Agora é a sua vez: regue a horta no dia quente e, depois, crie o painel do Pulso Verde para o conselho.",
                   "titulo": "Sua entrega ao conselho",
-                  "quadro": "Abaixo de 30% • quente 18, 28, 31 e úmido 26, 38, 52. Dose mínima de 2 L. Reserva final mínima de 2 L. Dados fictícios.",
+                  "quadro": "Abaixo de 30% • quente 18, 28, 31 e úmido 26, 38, 52. Dose mínima de 2 L. Reserva final mínima de 2 L. Dados fictícios: quem lê precisa saber disso.",
                   "grupos": [
                     {
                       "nome": "Início",
@@ -106,7 +106,7 @@
                   "cena": "painel",
                   "planos": [[1, 1, 1], [2, 1, 1], [2, 2, 1]],
                   "ajuste": "Mesmo a dose mínima deixaria menos de dois litros no dia quente.",
-                  "tente": "Faça a conta do dia quente com a sua dose e confira se a legenda diz de onde vêm os números.",
+                  "tente": "Esse início pode funcionar. Agora faça a conta do dia quente com a sua dose e confira se a legenda diz de onde vêm os números.",
                   "explanation": "O painel passou nos dois cenários. Altere uma leitura, compare o resultado e compartilhe a versão com a dupla."
                 }
               }

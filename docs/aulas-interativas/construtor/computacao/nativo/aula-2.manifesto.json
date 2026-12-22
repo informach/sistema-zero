@@ -30,17 +30,17 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Retire a lanterna. Ponha o rádio antes da água e deixe o mapa por último.",
+                "prompt": "A trilha é de dia, e o rádio precisa estar à mão. Arrume a mochila.",
                 "hints": [
-                  "Use o sinal de menos para tirar a lanterna.",
-                  "Quem vai precisar do rádio deve alcançá-lo primeiro."
+                  "De dia, que item sobra? Que botão tira um item da lista?",
+                  "Um item novo entra no fim. Onde fica o que precisa estar à mão?"
                 ],
                 "config": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "lista",
                   "historia": "Na van, a caminho da reserva, a turma montou uma lista de músicas para a viagem. Uma lista guarda coisas em sequência: cada música tem a sua posição, primeira, segunda, terceira, e a lista pode crescer ou encolher. A lista começou com quatro músicas. Aí o Dedé fez careta para a primeira. “Tira essa, que eu já enjoei dela!” Repare no que aconteceu com as outras: todas subiram uma posição, e a lista ficou com três. A música que era a terceira, em que posição ela está agora? Mostre com os dedos. Isso, agora ela é a segunda. Só que a Debinha quer pôr a música dela bem no começo da lista. O que acontece com a posição de todas as outras, e com o tamanho da lista? Guarde essa ideia, porque daqui a pouco é você quem vai arrumar uma lista da expedição.",
                   "titulo": "A lista de músicas",
-                  "quadro": "Use as setas para mudar a ordem.",
+                  "quadro": "Mochila da trilha • cabem três itens, e a água vai antes do mapa.",
                   "grupos": [
                     {
                       "nome": "Primeiro",
@@ -54,14 +54,15 @@
                       "nome": "Terceiro",
                       "opcoes": ["Água", "Lanterna", "Mapa", "Rádio"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 2, 1]
                 },
                 "solution": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "lista",
                   "planos": [[3, 0, 2]],
-                  "ajuste": "O rádio ficou longe do começo. Mova-o para a primeira posição.",
-                  "tente": "A água fica entre o rádio e o mapa.",
+                  "ajuste": "Olhe o primeiro item da lista. É o que precisa estar à mão?",
+                  "tente": "O rádio está à mão. Agora confira o resto: o item que sobra de dia saiu? A água vai antes do mapa?",
                   "explanation": "A lista encolheu, cresceu e mudou de ordem sem perder a água e o mapa."
                 }
               }
@@ -73,10 +74,10 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Ligue o mirante à rede e chegue lá com uma parada.",
+                "prompt": "Construa uma ponte e leve a equipe da base ao mirante, com uma parada no caminho.",
                 "hints": [
-                  "A ponte nova precisa tocar o mirante.",
-                  "Passe pelo ponto que acabou de ganhar uma ponte até o mirante."
+                  "Olhe o mapa: que ponto ainda não tem nenhuma ponte?",
+                  "A parada fica na outra ponta da ponte nova."
                 ],
                 "config": {
                   "mechanic": "aula_ct_computacao",
@@ -93,14 +94,15 @@
                       "nome": "Parada",
                       "opcoes": ["Lago", "Torre"]
                     }
-                  ]
+                  ],
+                  "exemplo": [1, 0]
                 },
                 "solution": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "rede",
                   "planos": [[0, 0], [2, 1]],
                   "ajuste": "Essa ponte une dois pontos já ligados à base. O mirante ficou de fora.",
-                  "tente": "A primeira parte funciona, mas falta a ligação da parada ao mirante. Troque a parada ou a ponte.",
+                  "tente": "A ponte chega ao mirante. Agora a parada: a ponte nova sai dela?",
                   "explanation": "Você criou um caminho com duas ligações. Há outra ponte que também resolve."
                 }
               }

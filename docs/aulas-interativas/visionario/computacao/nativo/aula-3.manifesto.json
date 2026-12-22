@@ -62,7 +62,7 @@
                   "cena": "gerador",
                   "planos": [[1, 1]],
                   "ajuste": "Procure uma saída que contenha instruções.",
-                  "tente": "Compare o número de comandos LER com os dois canteiros pedidos.",
+                  "tente": "A saída certa é um programa. Agora conte os comandos LER: eles batem com os dois canteiros pedidos?",
                   "explanation": "O gerador produziu quatro comandos. O executor obteve duas leituras."
                 }
               }
@@ -106,7 +106,7 @@
                   "cena": "depurar",
                   "planos": [[1, 1, 0]],
                   "ajuste": "Conte as leituras: todos os canteiros foram visitados?",
-                  "tente": "Confira onde ocorre a primeira leitura e se a última foi mantida.",
+                  "tente": "O número de ciclos está certo. Agora confira onde o robô está na primeira leitura e se a última ficou.",
                   "explanation": "A sequência 1, 2, 3 confirma a correção nos três canteiros."
                 }
               }

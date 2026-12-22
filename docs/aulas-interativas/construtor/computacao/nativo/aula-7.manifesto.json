@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Monte o caminho para captar, processar, guardar e ouvir.",
+                "prompt": "Monte o caminho do canto da ave: captar, processar, guardar e ouvir.",
                 "hints": [
                   "Qual peça recebe o canto da ave?",
                   "O arquivo fica guardado antes de ser ouvido."
@@ -40,7 +40,7 @@
                   "cena": "som",
                   "historia": "O Dedé fotografou uma borboleta com o tablet da estação, e essa foto fez uma viagem por dentro do aparelho. Primeiro, a câmera captou a imagem: ela é uma peça de entrada, porque leva a informação para dentro. Depois, o processador, que trabalha como o cérebro do tablet, transformou a imagem em números. Em seguida, o armazenamento guardou a foto, para ela continuar lá mesmo com o tablet desligado. Por fim, a tela mostrou a borboleta: a tela é uma peça de saída. Com o dedo, aponte as quatro paradas na ordem da viagem. “Então a foto mora dentro da tela?” Boa pergunta, Zappy. Imagine que a tela do tablet quebrou. A foto da borboleta ainda pode estar guardada? Por quê? Guarde essa ideia, porque daqui a pouco é você quem vai montar o caminho de outro registro da expedição.",
                   "titulo": "A viagem da foto",
-                  "quadro": "Toque nas peças na ordem do percurso.",
+                  "quadro": "O canto da ave vai virar um arquivo para ouvir depois.",
                   "grupos": [
                     {
                       "nome": "Captar",
@@ -82,14 +82,15 @@
                         "Alto-falante"
                       ]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 3, 4, 2]
                 },
                 "solution": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "som",
                   "planos": [[1, 2, 3, 4]],
                   "ajuste": "Comece na peça que recebe som do ambiente.",
-                  "tente": "Compare a função marcada com a peça escolhida. Para ouvir, precisamos de uma saída de som.",
+                  "tente": "O começo do caminho está certo. Compare a etapa marcada com a peça escolhida: ela faz esse trabalho?",
                   "explanation": "A gravação entrou pelo microfone, foi processada, guardada e saiu pelo alto-falante."
                 }
               }
@@ -101,10 +102,10 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Ligue o gravador à caixa de som da turma.",
+                "prompt": "Faça o som do gravador sair para a turma toda ouvir.",
                 "hints": [
-                  "O arquivo guarda dados. Quem gerencia os dispositivos?",
-                  "Todos querem ouvir juntos."
+                  "O arquivo guarda dados. Quem cuida dos aparelhos ligados ao computador?",
+                  "Todos querem ouvir juntos. Que saída faz isso?"
                 ],
                 "config": {
                   "mechanic": "aula_ct_computacao",
@@ -121,14 +122,15 @@
                       "nome": "Nova saída",
                       "opcoes": ["Fones", "Monitor sem áudio", "Caixa de som"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 0]
                 },
                 "solution": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "sistema",
                   "planos": [[1, 2]],
                   "ajuste": "O pedido precisa de uma camada que gerencia programas e dispositivos.",
-                  "tente": "A saída escolhida ainda não leva o som à turma.",
+                  "tente": "O pedido chegou a quem organiza os aparelhos. Agora a saída: ela leva o som à turma toda?",
                   "explanation": "O sistema operacional encaminhou o som do aplicativo à caixa escolhida."
                 }
               }

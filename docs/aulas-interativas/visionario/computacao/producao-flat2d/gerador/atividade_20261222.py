@@ -213,13 +213,145 @@ ATIVIDADE = {
     ),
 }
 
+# Passada da régua da Faísca (22/12/2026, docs/aulas-interativas/REVISAO-DAS-EXPERIENCIAS.md), por
+# cima da revisão acima: o pedido é uma ação só, curta (ele aparece no balão do Zappy, em letra
+# grande), sem o dado que decide uma escolha. A especificação da missão (os números da aula 4, da
+# 14 e da 15) continua na tela, agora no quadro, que é o lugar do contexto; o que só estava no
+# pedido e decidia uma escolha ("sem ler na base" fica, é a especificação; "pare quando o sensor
+# detectar a caixa" sai, era a regra pedida) deixa de estar. O `tente` é o retorno de quem acertou
+# a primeira escolha e errou uma das outras: começa reconhecendo o avanço e diz onde olhar. Vale
+# por último.
+REGUA_FAISCA = {
+    (1, 0): dict(
+        prompt='Adapte a função de alerta do viveiro para a horta.',
+        quadro='A • 22%, B • 30%, C • 41%. Na horta, 30% ainda é terra boa: o alerta é para o que fica abaixo disso. O viveiro usava 25%, e o limite ainda pode mudar.',
+        tente='O limite da horta está certo. Agora teste o B, que está em 30%, e pense: se o limite mudar, em quantos lugares você mexe?',
+    ),
+    (1, 1): dict(
+        prompt='Monte a rotina do alerta, passo a passo.',
+        quadro='O sensor pode mandar 22 ou −4. Umidade só existe de 0 a 100%, e uma leitura impossível nunca pode virar alerta.',
+        tente='A rotina começa no passo certo. Agora siga o −4: ele chega à função de alerta antes de ser conferido?',
+    ),
+    (2, 0): dict(
+        prompt='Ache o sensor 16 gastando o mínimo de consultas.',
+        tente='Essa é a busca mais barata aqui. Agora conte as consultas: a que encontra o 16 entrou na conta?',
+    ),
+    (2, 1): dict(
+        prompt='Escolha a versão do app e como testá-la.',
+        tente='A versão escolhida atende o critério. Agora o teste: o que muda entre A e B além da versão? E a tarefa testada é a do critério?',
+    ),
+    (3, 0): dict(
+        tente='A saída certa é um programa. Agora conte os comandos LER: eles batem com os dois canteiros pedidos?',
+    ),
+    (3, 1): dict(
+        tente='O número de ciclos está certo. Agora confira onde o robô está na primeira leitura e se a última ficou.',
+    ),
+    (4, 0): dict(
+        prompt='Monte o modelo do tanque para os três dias.',
+        quadro='Começo • 12 L. As plantas precisam de 3 L de rega por dia. Reposição diária de até 1 L. No fim do terceiro dia, pelo menos 6 L. Sem chuva e sem perdas.',
+        tente='A reposição está certa. Agora a rega: quanto as plantas precisam por dia, segundo o quadro?',
+    ),
+    (4, 1): dict(
+        tente='Este teste acabou por tempo, certo. Agora: decidir isso para qualquer programa e qualquer entrada é a mesma coisa?',
+    ),
+    (5, 0): dict(
+        quadro='Saída embaixo à esquerda, sensor em cima à direita e o centro interditado, como na grade. Norte sobe e leste vai à direita.',
+        tente='O primeiro movimento serve. Agora veja onde o robô parou: ele bateu no centro ou saiu da grade?',
+    ),
+    (5, 1): dict(
+        prompt='Programe o robô para chegar perto da caixa sem bater nela.',
+        tente='Com a casa livre, o robô anda. Agora: o que ele faz quando o sensor lê bloqueada?',
+    ),
+    (6, 0): dict(
+        tente='O pedido começa no tablet. Depois dele, ainda dentro da escola, que aparelho ele encontra antes de sair?',
+    ),
+    (6, 1): dict(
+        tente='Essa capacidade pode funcionar. Agora some o minuto mais carregado e compare com ela. Conte também os créditos.',
+    ),
+    (7, 0): dict(
+        prompt='Monte a coleta do painel de visitas.',
+        tente='O contador basta para a finalidade. Agora o prazo: depois de 4 semanas, para que o dado ainda serviria?',
+    ),
+    (7, 1): dict(
+        prompt='Decida o que fazer com a nova versão do app.',
+        tente='A permissão ficou bloqueada. Agora a ajuda: por onde o relato vai, e o que vai nele?',
+    ),
+    (8, 0): dict(
+        prompt='Calcule a média de umidade da manhã.',
+        tente='O turno está certo. Agora a hora vazia: o sensor mediu alguma coisa nela? Então ela entra na conta?',
+    ),
+    (8, 1): dict(
+        prompt='Monte o gráfico da tarde e diga quanto a umidade mudou.',
+        tente='A ordem pela data está certa. Agora: que dia vem por último no calendário? Compare o primeiro com o último.',
+    ),
+    (9, 0): dict(
+        prompt='Compare a resposta da regra com a do modelo.',
+        tente='A saída da regra está certa. Agora conte os exemplos da sombra e pense no que fazer quando as duas discordam.',
+    ),
+    (9, 1): dict(
+        prompt='Compare o acerto nos dois grupos e proponha um teste novo.',
+        tente='O grupo está certo. Agora divida os acertos pelo total na sombra. E as fotos do novo teste, o modelo já viu?',
+    ),
+    (10, 0): dict(
+        prompt='Monte o gráfico dos dois dias para o boletim.',
+        tente='O eixo está certo. Agora: quanto o volume mudou em litros? Confira na fonte que diz quem mediu.',
+    ),
+    (10, 1): dict(
+        prompt='Corrija o boletim.',
+        tente='O valor certo é o da planilha. Agora: quem recebeu a versão antiga percebe que algo mudou, e por quê?',
+    ),
+    (11, 0): dict(
+        prompt='Organize os avisos que chegam fora do turno.',
+        tente='Os avisos comuns estão resolvidos. Agora a urgência: quem está de plantão para responder?',
+    ),
+    (11, 1): dict(
+        prompt='Redesenhe o turno de registro com a ferramenta nova.',
+        tente='O registro automático está certo. Agora: o total inclui o tempo de alguém conferir e corrigir o que ela preencheu?',
+    ),
+    (12, 0): dict(
+        prompt='Configure o mural da dupla.',
+        tente='A edição está com quem deve. Agora pense em quem trabalha em outro horário e em uma edição errada.',
+    ),
+    (12, 1): dict(
+        prompt='Ajude quem foi atacado no fórum.',
+        quadro='Um colega foi exposto numa montagem no fórum da turma. O fórum tem moderação escolar e canal reservado. Nenhuma mensagem real é enviada.',
+        tente='O apoio começou bem. Agora: quem pode agir sem fazer a montagem circular de novo?',
+    ),
+    (13, 0): dict(
+        tente='Essa trilha pode ser usada. Agora a ficha: ela é a da trilha que você escolheu?',
+    ),
+    (13, 1): dict(
+        prompt='Publique o boletim da rega no mural.',
+        tente='O áudio ficou acessível. Agora leia a descrição sem olhar o gráfico e confira o público autorizado.',
+    ),
+    (14, 0): dict(
+        prompt='Planeje a entrega do painel dentro do prazo.',
+        quadro='Prazo • 6 h, com 1 h de reserva. Painel simples 3 h ou animado 5 h. Teste e revisão levam 2 h, e quem revisa é outra pessoa da dupla.',
+        tente='O painel cabe no prazo. Agora: o teste entrou no plano? E quem confere o trabalho?',
+    ),
+    (14, 1): dict(
+        prompt='Monte a proposta para o conselho e o cultivo.',
+        tente='A evidência está certa. Agora releia o acordo pelos dois lados: os dois sabem o que vai ser medido e quando rever?',
+    ),
+    (15, 0): dict(
+        prompt='Programe a rega do dia quente.',
+        quadro='A • 18%, B • 28%, C • 31%. Seco é abaixo de 30%. Tanque com 8 L. Cada canteiro seco recebe a mesma dose, de pelo menos 2 L, e o dia termina com 4 L ou mais.',
+        tente='O limite está certo. Agora a conta: 8 L menos as doses dos canteiros secos. Sobram 4 L?',
+    ),
+    (15, 1): dict(
+        prompt='Crie o painel de rega para os dois dias.',
+        quadro='Abaixo de 30% • quente 18, 28, 31 e úmido 26, 38, 52. Dose mínima de 2 L. Reserva final mínima de 2 L. Dados fictícios: quem lê precisa saber disso.',
+        tente='Esse início pode funcionar. Agora faça a conta do dia quente com a sua dose e confira se a legenda diz de onde vêm os números.',
+    ),
+}
+
 mudou = 0
 for n in range(1, 16):
     arq = CURSO / 'nativo' / f'aula-{n}.manifesto.json'
     texto = arq.read_text(encoding='utf-8')
     m = json.loads(texto)
     for j, mo in enumerate(m['blocks'][-1]['content']['activity']['momentos']):
-        novo = ATIVIDADE.get((n, j), {})
+        novo = {**ATIVIDADE.get((n, j), {}), **REGUA_FAISCA.get((n, j), {})}
         i = mo['interaction']
         cfg, sol = i['config'], i['solution']
         for campo, valor in novo.items():

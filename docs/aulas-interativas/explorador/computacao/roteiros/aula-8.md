@@ -14,7 +14,7 @@ computacao-explorador-a08-p01
 
 **Faça você.** Envie a letra A para a placa.
 
-**Pistas.** Procure a tecla com a letra A. Em que parte a letra pode aparecer?
+**Pistas.** Por qual peça uma letra entra? Em que parte a letra pode aparecer?
 
 ## Para os olhos e os ouvidos
 
@@ -26,7 +26,7 @@ computacao-explorador-a08-p02
 
 **Faça você.** Envie o toque para a campainha.
 
-**Pistas.** Um botão recebe o toque. Qual peça toca o sino?
+**Pistas.** Qual peça recebe o seu dedo? Qual peça toca o sino?
 
 ## Para observar
 

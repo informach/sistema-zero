@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "A árvore de luz precisa de três níveis de ramos. Programe a parada e o nível que cada ponta recebe.",
+                "prompt": "Programe a função que desenha a árvore de luz.",
                 "hints": [
                   "Teste e conte os níveis desenhados. São três?",
                   "Escreva o nível que cada chamada recebe, a partir do 3. Em qual delas não sobra nada para desenhar?"
@@ -40,7 +40,7 @@
                   "cena": "ramos",
                   "historia": "O Dedé está desenhando a estampa da camiseta da feira: um triângulo com triângulos menores nos cantos, e esses com outros ainda menores. Ele escreveu uma regra só: se o nível ainda não chegou a zero, desenha o triângulo e chama a mesma regra três vezes, uma por canto, com o nível menos 1. No nível zero, não desenha nada e para. Uma regra que chama a si mesma num problema menor se chama recursão, e o zero é o caso de parada. Na primeira versão, sem a parada, o notebook ficou desenhando até o limite de segurança cortar. Com nível 2, quantos triângulos aparecem? Mostre com os dedos. Quatro: o grande e os três do nível 1. E se cada chamada recebesse o mesmo nível, o desenho terminaria? Por quê? Guarde essa ideia, porque daqui a pouco é você quem vai programar a árvore de luz da feira.",
                   "titulo": "A regra que chama a si mesma",
-                  "quadro": "A função começa em 3. Cada ramo gera duas chamadas. O simulador limita a exibição a quatro níveis.",
+                  "quadro": "A árvore tem três níveis de ramos. A função começa no nível 3, e cada ramo chama a função duas vezes.",
                   "grupos": [
                     {
                       "nome": "Parar quando",
@@ -62,7 +62,7 @@
                   "cena": "ramos",
                   "planos": [[1, 1]],
                   "ajuste": "Parar em um corta o último nível.",
-                  "tente": "Observe se o próximo nível diminui de um em um. O limite de exibição protege o simulador.",
+                  "tente": "A parada está certa. Agora siga os níveis a partir do 3: a árvore desenhou os três?",
                   "explanation": "Um ramo gerou dois, depois quatro. O caso zero encerrou as chamadas. São sete segmentos."
                 }
               }
@@ -106,7 +106,7 @@
                   "cena": "soma",
                   "planos": [[0, 1]],
                   "ajuste": "A chamada precisa diminuir e visitar todas as fileiras.",
-                  "tente": "Devolver só o tamanho da fileira perde os subtotais anteriores.",
+                  "tente": "A chamada está certa. Agora olhe a volta: soma(4) contou as cadeiras das fileiras de baixo?",
                   "explanation": "Ao voltar do zero, os subtotais foram um, três, seis e dez."
                 }
               }

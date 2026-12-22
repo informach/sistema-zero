@@ -92,7 +92,9 @@ export function AulaCtComputacao({ config, play, onPlay, onDecide, marks, disabl
   const executado = fim || erro >= 0 || (disabled && pronto)
   q.n = passo || (executado ? total : 0)
   if (demo) {
-    q.p = exemplo(q)
+    // O exemplo da cena (config.exemplo) mostra o gesto sem passar por uma escolha aceita; o
+    // manifesto antigo, sem ele, cai no exemplo montado a partir do plano da criança.
+    q.p = config.exemplo ?? exemplo(q)
     q.erro = -1
     q.n = 0
   }
@@ -133,8 +135,11 @@ export function AulaCtComputacao({ config, play, onPlay, onDecide, marks, disabl
           : 'Testar'
   return (
     <div className="mt-estacao" data-cena={config.cena}>
+      {/* O título é o do clipe do vídeo (a comparação que a Helena fez); na tela, o que conta é o
+          quadro, que diz a situação do jogo. O título fica para o leitor de tela. */}
       <div className="mt-topo">
-        <strong>{config.titulo}</strong>
+        <strong className="mt-titulo">{config.titulo}</strong>
+        <p className="mt-quadro">{config.quadro}</p>
         {!fim && (
           <button
             type="button"
@@ -149,121 +154,129 @@ export function AulaCtComputacao({ config, play, onPlay, onDecide, marks, disabl
       </div>
       {ajuda && !fim && (
         <div className="mt-ajuda">
-          <span>{dica}</span>
+          <span>{dica} O exemplo mostra o gesto, sem dizer qual escolha está certa.</span>
           <button type="button" disabled={trava} onClick={() => ensinar(true)}>
             {demo ? 'Seu plano volta em instantes' : 'Ver exemplo'}
           </button>
         </div>
       )}
-      <div className="mt-visor">
-        <p>{config.quadro}</p>
-        <PainelMata {...q} />
-      </div>
-      {!especial && !fim && (
-        <div className="mt-grupos">
-          {config.grupos.map((g, i) => (
-            <div
-              role="group"
-              key={g.nome}
-              aria-label={g.nome}
-              data-falha={q.erro === i}
-              data-vez={passo === i + 1 && total === config.grupos.length}
-            >
-              <b>{g.nome}</b>
-              <div>
-                {g.opcoes.map((op, j) => (
-                  <button
-                    type="button"
-                    data-grupo={i}
-                    data-op={j}
-                    key={op}
-                    aria-pressed={q.p[i] === j}
-                    disabled={trava}
-                    onClick={() => trocar(p.map((v, k) => (i === k ? j : v)))}
-                  >
-                    {q.p[i] === j && <Check />}
-                    {op}
-                  </button>
-                ))}
-              </div>
+      {/* Com largura (tablet deitado, computador), o painel fica de um lado e as escolhas, o retorno
+          e o Testar do outro: a pergunta, o jogo e os controles cabem sem rolar. Estreito, as duas
+          caixas somem do layout e a ordem é a de antes. */}
+      <div className="mt-corpo">
+        <div className="mt-visor">
+          <PainelMata {...q} />
+        </div>
+        <div className="mt-lado">
+          {!especial && !fim && (
+            <div className="mt-grupos">
+              {config.grupos.map((g, i) => (
+                <div
+                  role="group"
+                  key={g.nome}
+                  aria-label={g.nome}
+                  data-falha={q.erro === i}
+                  data-vez={passo === i + 1 && total === config.grupos.length}
+                >
+                  <b>{g.nome}</b>
+                  <div>
+                    {g.opcoes.map((op, j) => (
+                      <button
+                        type="button"
+                        data-grupo={i}
+                        data-op={j}
+                        key={op}
+                        aria-pressed={q.p[i] === j}
+                        disabled={trava}
+                        onClick={() => trocar(p.map((v, k) => (i === k ? j : v)))}
+                      >
+                        {q.p[i] === j && <Check />}
+                        {op}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
-      )}
-      {fim && !especial && (
-        <div className="mt-resumo">
-          {config.grupos.map((g, i) => (
-            <span key={g.nome}>
-              <Check />
-              {g.opcoes[p[i]!]}
-            </span>
-          ))}
-        </div>
-      )}
-      {!fim && (
-        <>
-          <div role="status" className="mt-retorno">
-            {demo
-              ? 'Exemplo em andamento. Seu plano volta em seguida.'
-              : passo
-                ? 'Testando… ' + passo + ' de ' + total
-                : erro >= 0
-                  ? 'Reveja a parte marcada. ' + (especial ? '' : (config.grupos[erro]?.nome ?? ''))
-                  : editando
-                    ? 'Você mudou o plano. Teste e compare.'
-                    : pronto
-                      ? 'Confira sua ideia antes de testar.'
-                      : config.cena === 'lista'
-                        ? 'Ajuste a lista para três itens.'
-                        : config.cena === 'grade'
-                          ? 'Marque ou retire um ponto no mapa.'
-                          : config.cena === 'som'
-                            ? 'Ligue uma peça por vez.'
-                            : 'Escolha uma opção em cada grupo.'}
-          </div>
-          {editando && !passo && !demo && (
-            <details className="mt-anterior">
-              <summary>Comparar com meu teste anterior</summary>
-              <small>Antes → Agora</small>
-              <div>
-                {ultimo.map((v, i) => (
-                  <span className="mt-par" key={config.grupos[i]!.nome}>
-                    <b>{config.grupos[i]!.nome}</b>
-                    {config.grupos[i]!.opcoes[v]} → {config.grupos[i]!.opcoes[p[i] ?? -1] ?? '…'}
-                  </span>
-                ))}
-              </div>
-            </details>
           )}
-          <div className="mt-comandos">
-            <button
-              type="button"
-              disabled={!historico.length || trava}
-              onClick={() => {
-                const a = historico.at(-1)
-                if (!a) return
-                registrar((h) => h.slice(0, -1))
-                onPlay({ ...play, passos: a })
-              }}
-            >
-              <Undo2 />
-              Desfazer
-            </button>
-            <button
-              type="button"
-              className="mt-testar"
-              disabled={trava || !pronto}
-              onClick={() => {
-                abrir(false)
-                animar(1)
-              }}
-            >
-              <Play />
-              {nome}
-            </button>
-          </div>
-        </>
-      )}
+          {fim && !especial && (
+            <div className="mt-resumo">
+              {config.grupos.map((g, i) => (
+                <span key={g.nome}>
+                  <Check />
+                  {g.opcoes[p[i]!]}
+                </span>
+              ))}
+            </div>
+          )}
+          {!fim && (
+            <>
+              <div role="status" className="mt-retorno">
+                {demo
+                  ? 'Exemplo em andamento. Seu plano volta em seguida.'
+                  : passo
+                    ? 'Testando… ' + passo + ' de ' + total
+                    : erro >= 0
+                      ? 'Reveja a parte marcada. ' +
+                        (especial ? '' : (config.grupos[erro]?.nome ?? ''))
+                      : editando
+                        ? 'Você mudou o plano. Teste e compare.'
+                        : pronto
+                          ? 'Confira sua ideia antes de testar.'
+                          : config.cena === 'lista'
+                            ? 'Ajuste a lista para três itens.'
+                            : config.cena === 'grade'
+                              ? 'Marque ou retire um ponto no mapa.'
+                              : config.cena === 'som'
+                                ? 'Ligue uma peça por vez.'
+                                : 'Escolha uma opção em cada grupo.'}
+              </div>
+              {editando && !passo && !demo && (
+                <details className="mt-anterior">
+                  <summary>Comparar com meu teste anterior</summary>
+                  <small>Antes → Agora</small>
+                  <div>
+                    {ultimo.map((v, i) => (
+                      <span className="mt-par" key={config.grupos[i]!.nome}>
+                        <b>{config.grupos[i]!.nome}</b>
+                        {config.grupos[i]!.opcoes[v]} →{' '}
+                        {config.grupos[i]!.opcoes[p[i] ?? -1] ?? '…'}
+                      </span>
+                    ))}
+                  </div>
+                </details>
+              )}
+              <div className="mt-comandos">
+                <button
+                  type="button"
+                  disabled={!historico.length || trava}
+                  onClick={() => {
+                    const a = historico.at(-1)
+                    if (!a) return
+                    registrar((h) => h.slice(0, -1))
+                    onPlay({ ...play, passos: a })
+                  }}
+                >
+                  <Undo2 />
+                  Desfazer
+                </button>
+                <button
+                  type="button"
+                  className="mt-testar"
+                  disabled={trava || !pronto}
+                  onClick={() => {
+                    abrir(false)
+                    animar(1)
+                  }}
+                >
+                  <Play />
+                  {nome}
+                </button>
+              </div>
+            </>
+          )}
+        </div>
+      </div>
     </div>
   )
 }

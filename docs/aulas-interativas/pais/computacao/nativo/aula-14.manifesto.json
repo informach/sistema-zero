@@ -29,7 +29,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Escolha um recurso autorizado e indique a autoria correspondente.",
+                "prompt": "Escolha uma imagem para o aviso e dê o crédito dela.",
                 "hints": [
                   "Qual material ainda não tem autorização de uso?",
                   "A ficha de crédito descreve o mesmo material que você escolheu?"
@@ -56,8 +56,8 @@
                   "mechanic": "aula_rl_computacao",
                   "cena": "autoria",
                   "planos": [[1, 0], [2, 1]],
-                  "ajuste": "A fotografia exige autorização antes da publicação.",
-                  "tente": "Uma obra da associação e uma obra externa precisam de créditos diferentes.",
+                  "ajuste": "Quem aparece na foto autorizou o uso? Dar crédito resolve isso?",
+                  "tente": "O material pode ser usado. O crédito que você escolheu fala desse mesmo material?",
                   "explanation": "O crédito corresponde ao material autorizado. Uma nova adaptação também precisa ser indicada."
                 }
               }
@@ -69,7 +69,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Publique a correção do horário para quem recebeu a primeira versão, de um jeito que todas as inscritas consigam entender.",
+                "prompt": "Publique a correção do horário do evento.",
                 "hints": [
                   "Qual documento diz o horário certo hoje?",
                   "Quem não ouve áudio recebe a correção completa? E quem recebeu a primeira versão?"
@@ -100,8 +100,8 @@
                   "mechanic": "aula_rl_computacao",
                   "cena": "boletim",
                   "planos": [[1, 0, 1]],
-                  "ajuste": "O primeiro horário foi substituído na ata.",
-                  "tente": "A informação precisa estar acessível sem som e chegar ao público original.",
+                  "ajuste": "O horário publicado é o da ata de hoje?",
+                  "tente": "O horário está certo. Agora confira quem a correção alcança e em que formato.",
                   "explanation": "O grupo recebe a correção das dez horas, com texto, fonte e data. Esta é uma prévia local."
                 }
               }

@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Entregue o painel testado, com 1 h de reserva e revisão em dupla.",
+                "prompt": "Planeje a entrega do painel dentro do prazo.",
                 "hints": [
                   "Quanto tempo sobra para o teste em cada versão do painel?",
                   "Depois do teste, leia a margem. Sobrou a hora para imprevistos?"
@@ -40,7 +40,7 @@
                   "cena": "escopo",
                   "historia": "As inscrições do cursinho popular abrem na segunda, e a dupla tem 8 horas no fim de semana para o site. “Sem capa animada, ninguém vai se inscrever.” A capa animada leva 5 horas; a simples, 1. Os textos e o formulário levam 3 horas, e testar com duas pessoas de fora leva 2. Com a capa animada, a conta fecha em 8 horas? Polegar. Não fecha: dá 10, e o que costuma ser cortado é o teste. Planejar um projeto é recortar a ideia numa entrega que cabe no tempo, com o teste dentro do plano e uma margem para o que der errado. Cada parte tem uma pessoa responsável, e quem confere a entrega é alguém que não a fez. Por que cortar o teste para caber a animação é a pior troca? E o que fazer com a capa animada? Guarde essa ideia, porque daqui a pouco é você quem vai planejar a entrega do painel da horta.",
                   "titulo": "Um plano que cabe no prazo",
-                  "quadro": "Prazo • 6 h. Painel simples 3 h ou animado 5 h. Teste e revisão levam 2 h.",
+                  "quadro": "Prazo • 6 h, com 1 h de reserva. Painel simples 3 h ou animado 5 h. Teste e revisão levam 2 h, e quem revisa é outra pessoa da dupla.",
                   "grupos": [
                     {
                       "nome": "Painel",
@@ -62,7 +62,7 @@
                   "cena": "escopo",
                   "planos": [[1, 0, 1]],
                   "ajuste": "O painel animado consome o tempo do teste.",
-                  "tente": "O teste exige duas horas e outra pessoa responsável.",
+                  "tente": "O painel cabe no prazo. Agora: o teste entrou no plano? E quem confere o trabalho?",
                   "explanation": "Três horas de construção mais duas de revisão deixam uma de margem."
                 }
               }
@@ -74,7 +74,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Defenda um piloto verificável sem prometer resultado permanente.",
+                "prompt": "Monte a proposta para o conselho e o cultivo.",
                 "hints": [
                   "Dois dias de medição permitem prometer o quê?",
                   "O que a equipe de cultivo precisa ver medido para aceitar o piloto? E quando o acordo volta a ser discutido?"
@@ -106,7 +106,7 @@
                   "cena": "defesa",
                   "planos": [[0, 1, 0]],
                   "ajuste": "Os números descrevem dois dias, não o futuro inteiro.",
-                  "tente": "Releia o acordo do ponto de vista do conselho e do cultivo. Os dois sabem o que vai ser medido e quando rever?",
+                  "tente": "A evidência está certa. Agora releia o acordo pelos dois lados: os dois sabem o que vai ser medido e quando rever?",
                   "explanation": "O acordo considera os dois interesses. A equipe pode reavaliar a proposta com novas medições."
                 }
               }

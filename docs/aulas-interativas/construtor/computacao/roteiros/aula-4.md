@@ -12,7 +12,7 @@ computacao-construtor-a04-p01
 
 **Na tela.** No "No lago da reserva", deque de madeira na beira do lago, com um barco a remo amarrado; a Debinha de colete salva-vidas laranja e a Helena ao lado dela. No "com colete salva-vidas E com um adulto junto.", dois cartões desenhados, um com o colete e outro com a silhueta de um adulto, se juntam por um cartão do meio com a letra E. No "as duas precisam valer ao mesmo tempo.", os dois cartões ganham um visto juntos, e só então o cartão do barco ganha um contorno. No "Já estou de colete, posso entrar no barco?", a Debinha fala, já de colete, na ponta do deque; a Helena chega ao lado dela. No "joinha para baixo se não pode.", a Debinha de colete e a Helena ao lado dela no deque, paradas; nenhum cartão aparece, e a cena espera. No "Pode, sim", os dois cartões com visto e o cartão do barco com um joinha para cima. No "ela tirou o colete e deixou no banco. E agora?", a Debinha sem colete, ao lado da Helena; o colete laranja dobrado no banco do deque. Nenhum cartão muda, e a cena espera. No "Não pode, porque falta o colete", o cartão do colete ganha um x; o do adulto continua com o visto; o cartão do barco mostra um joinha para baixo. No "basta faltar uma condição para a resposta virar não.", os dois casos lado a lado, ao fundo: dois vistos e o barco liberado; um x e o barco parado. No "de quantos jeitos diferentes dá para combinar colete e adulto", os dois casos já conferidos e, ao lado, um espaço com um ponto de interrogação; nada se acrescenta, e a cena espera. No "Guarde essa ideia", Helena volta ao primeiro plano; o deque e os cartões ao fundo. Plano a plano em [aula-4.storyboard.md](../producao-flat2d/aula-4.storyboard.md).
 
-**Faça você.** Abra só quando há sol E o solo está seco.
+**Faça você.** Decida o que a porta faz em cada caso. Ela só abre com sol E solo seco.
 
 **Pistas.** Compare os dois sinais da primeira linha. Nas outras linhas, qual sinal está faltando?
 
@@ -26,7 +26,7 @@ computacao-construtor-a04-p02
 
 **Faça você.** Ative o alerta se há vento OU se NÃO há luz.
 
-**Pistas.** Com vento, o alerta já pode tocar. Escuro significa que não há luz. O que acontece se as duas pistas valerem?
+**Pistas.** Leia a regra em duas partes: o vento e o escuro. Cada uma sozinha basta? Escuro quer dizer sem luz. E quando as duas partes valem juntas?
 
 ## Para observar
 

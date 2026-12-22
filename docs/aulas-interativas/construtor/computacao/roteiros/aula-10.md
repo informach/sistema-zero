@@ -14,7 +14,7 @@ computacao-construtor-a10-p01
 
 **Faça você.** Encontre a inspeção de hoje e uma confirmação independente.
 
-**Pistas.** Procure quem esteve na ponte hoje. Uma segunda equipe precisa ter conferido por conta própria.
+**Pistas.** Leia a data e quem escreveu cada aviso. Uma segunda equipe precisa ter conferido a ponte por conta própria.
 
 ## Todos são vacas?
 
@@ -26,7 +26,7 @@ computacao-construtor-a10-p02
 
 **Faça você.** Confira o palpite e monte uma conclusão com a origem da ideia.
 
-**Pistas.** Que registro tem outra cor? Conte o que foi observado e indique quem revisou.
+**Pistas.** Compare cada registro com o palpite da ferramenta. Conte o que foi observado e diga quem revisou.
 
 ## Para observar
 

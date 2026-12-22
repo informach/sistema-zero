@@ -32,8 +32,8 @@
                 "kind": "faisca_game",
                 "prompt": "Leve o robô até a bandeira com três setas.",
                 "hints": [
-                  "Conte as casas à direita e a subida.",
-                  "Use duas setas para a direita e uma para cima."
+                  "Ponha o dedo no robô e conte as casas até a bandeira.",
+                  "Quantas casas o robô precisa subir? E quantas andar para o lado?"
                 ],
                 "config": {
                   "mechanic": "aula_exp_computacao",
@@ -60,8 +60,8 @@
                 "kind": "faisca_game",
                 "prompt": "Conserte a entrega. Desvie da pedra.",
                 "hints": [
-                  "Troque a primeira seta que bate na pedra.",
-                  "Experimente subir logo na saída."
+                  "Teste e veja em qual seta o robô para.",
+                  "Olhe as casas em volta da pedra: por qual fileira o robô passa livre?"
                 ],
                 "config": {
                   "mechanic": "aula_exp_computacao",
@@ -73,8 +73,8 @@
                   "mechanic": "aula_exp_computacao",
                   "cena": "obra",
                   "planos": [[1, 0, 0]],
-                  "ajuste": "A pedra bloqueia a direita. Troque o começo.",
-                  "tente": "Depois de subir, siga pela fileira de cima.",
+                  "ajuste": "A pedra está logo depois da saída. Troque a seta marcada.",
+                  "tente": "Siga o robô casa por casa até a bandeira.",
                   "explanation": "Você achou o bloqueio e mudou o caminho até a bandeira."
                 }
               }

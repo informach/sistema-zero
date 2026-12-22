@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Apresente os volumes totais sem exagerar a diferença e cite a fonte.",
+                "prompt": "Monte o gráfico dos dois dias para o boletim.",
                 "hints": [
                   "Separe a altura que aparece da quantidade de litros.",
                   "Uma barra que começa em 97 mostra o volume inteiro ou só um pedaço dele? E qual fonte diz quem mediu?"
@@ -62,7 +62,7 @@
                   "cena": "escala",
                   "planos": [[1, 0, 0]],
                   "ajuste": "O recorte ampliou visualmente um aumento pequeno.",
-                  "tente": "Quanto o volume mudou em litros de um dia para o outro? Confira na fonte identificada.",
+                  "tente": "O eixo está certo. Agora: quanto o volume mudou em litros? Confira na fonte que diz quem mediu.",
                   "explanation": "A nova escala mostra os volumes totais. A diferença é 1 L, com origem verificável."
                 }
               }
@@ -74,7 +74,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Atualize o boletim e avise quem recebeu a primeira versão.",
+                "prompt": "Corrija o boletim.",
                 "hints": [
                   "Qual valor a planilha revisada registra?",
                   "Quem recebeu a versão com 50% consegue perceber que algo mudou, e por quê?"
@@ -106,7 +106,7 @@
                   "cena": "errata",
                   "planos": [[1, 1, 0]],
                   "ajuste": "O valor antigo já foi corrigido na fonte.",
-                  "tente": "A correção precisa de origem e de público definido.",
+                  "tente": "O valor certo é o da planilha. Agora: quem recebeu a versão antiga percebe que algo mudou, e por quê?",
                   "explanation": "A turma recebe a versão corrigida, com data e acesso à origem."
                 }
               }

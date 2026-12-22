@@ -32,15 +32,15 @@
                 "kind": "faisca_game",
                 "prompt": "Plante duas fileiras com três mudas em cada uma.",
                 "hints": [
-                  "Conte primeiro as linhas de cima para baixo.",
-                  "Em cada linha, conte os espaços da esquerda para a direita."
+                  "Qual número diz quantas fileiras a máquina faz?",
+                  "E qual diz o que acontece dentro de cada fileira?"
                 ],
                 "config": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "viveiro",
                   "historia": "Hoje à noite tem apresentação no pátio da estação, e o Dedé ficou de arrumar as cadeiras. Ele faz assim: põe uma cadeira, mais uma, mais uma, mais uma, até completar a fileira. Depois volta para o começo, uma fileira atrás, e repete tudo de novo. Repare que tem uma repetição dentro da outra: a de dentro põe as cadeiras de uma fileira, e a de fora começa uma fileira nova. Conte comigo: quantas fileiras ele fez, e quantas cadeiras em cada uma? Três fileiras de quatro cadeiras: doze ao todo. Agora pense: se ele fizesse quatro fileiras de três, ainda seriam doze cadeiras? E a plateia ficaria com o mesmo desenho? Guarde essa ideia, porque daqui a pouco é você quem vai programar a máquina que planta as mudas do viveiro.",
                   "titulo": "Fileiras de cadeiras",
-                  "quadro": "Observe a forma do canteiro, além do total.",
+                  "quadro": "A máquina repete uma fileira de mudas. Você escolhe quantas fileiras e quantas mudas em cada uma.",
                   "grupos": [
                     {
                       "nome": "Repetir a fileira",
@@ -50,14 +50,15 @@
                       "nome": "Mudas por fileira",
                       "opcoes": ["1", "2", "3", "4"]
                     }
-                  ]
+                  ],
+                  "exemplo": [2, 0]
                 },
                 "solution": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "viveiro",
                   "planos": [[1, 2]],
-                  "ajuste": "Confira quantas fileiras a máquina começou.",
-                  "tente": "A quantidade de fileiras está certa. Ajuste só as mudas de cada uma.",
+                  "ajuste": "Depois do teste, conte as fileiras plantadas. São as que o pedido pede?",
+                  "tente": "As fileiras estão certas. Agora conte as mudas dentro de uma delas.",
                   "explanation": "A repetição de fora criou duas fileiras. A de dentro plantou três mudas em cada uma."
                 }
               }
@@ -69,17 +70,17 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Encha as duas fileiras sem tocar na cerca. Preveja o total.",
+                "prompt": "Escolha uma regra que encha as duas fileiras sem tocar na cerca. Depois, preveja o total.",
                 "hints": [
-                  "Uma quantidade fixa pode deixar espaço ou passar da cerca.",
-                  "Conte as casas livres nas duas fileiras."
+                  "Uma quantidade fixa serve para as duas fileiras?",
+                  "Conte as casas livres antes da cerca, em cada fileira."
                 ],
                 "config": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "limite",
                   "historia": "Só que a mesa do som ficou ali do lado, e na terceira fileira cabem menos cadeiras. A regra de pôr sempre quatro não serve mais. “Ih, a última cadeira vai bater na mesa!” A Debinha inventou outra regra: antes de cada cadeira, olhar o próximo lugar. Se ainda tem espaço, põe a cadeira e anda; se chegou na mesa, para e começa a fileira seguinte. É como pôr livros numa prateleira: você não conta antes, vai pondo até encostar no fim. Nessa fileira, a mesa fica logo depois do terceiro lugar. Quantas cadeiras a regra da Debinha põe? Mostre com os dedos. Três, e ela para sozinha, sem ninguém contar antes. Por que essa regra serve para qualquer fileira, curta ou comprida, e a de sempre quatro não serve? Agora é a sua vez: plante o canteiro do viveiro e, depois, faça a máquina parar na cerca.",
                   "titulo": "Até a mesa do som",
-                  "quadro": "A cerca está depois de 2 espaços e depois de 4.",
+                  "quadro": "As duas fileiras terminam numa cerca, cada uma num lugar.",
                   "grupos": [
                     {
                       "nome": "Regra de cada linha",
@@ -89,14 +90,15 @@
                       "nome": "Previsão",
                       "opcoes": ["4 mudas", "5 mudas", "6 mudas"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 0]
                 },
                 "solution": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "limite",
                   "planos": [[1, 2]],
-                  "ajuste": "Compare o fim das linhas. A posição da cerca muda.",
-                  "tente": "A regra usou todas as casas livres. Conte as mudas das duas linhas.",
+                  "ajuste": "Olhe onde cada fileira termina. A cerca está no mesmo lugar nas duas?",
+                  "tente": "A regra está certa. Agora a previsão: conte as mudas de cada fileira e junte.",
                   "explanation": "A mesma regra produziu duas e quatro mudas. O sensor decidiu quando parar."
                 }
               }

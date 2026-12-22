@@ -54,14 +54,15 @@
                         "Adulto pelo canal da escola"
                       ]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 0]
                 },
                 "solution": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "sinal",
                   "planos": [[1, 2]],
-                  "ajuste": "O código é particular. Interrompa a conversa sem repassar o pedido.",
-                  "tente": "Escolha um contato da escola que você já conhece e procure apoio.",
+                  "ajuste": "O código é só seu, e repassar espalha o golpe. Que ação faz a conversa parar aqui?",
+                  "tente": "Você parou a conversa. Agora a conferência: o link e a mensagem vêm de quem pediu. Que caminho não depende deles?",
                   "explanation": "O código continuou privado. A escola pode verificar e denunciar o perfil sem espalhar a mensagem."
                 }
               }
@@ -97,14 +98,15 @@
                       "nome": "Ao terminar",
                       "opcoes": ["Deixar aberto", "Revogar acesso"]
                     }
-                  ]
+                  ],
+                  "exemplo": [1, 0, 0]
                 },
                 "solution": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "acesso",
                   "planos": [[0, 1, 1]],
-                  "ajuste": "Use o microfone apenas durante a gravação.",
-                  "tente": "Confira os acessos extras e o que ficará aberto ao terminar.",
+                  "ajuste": "O gravador precisa do microfone o tempo todo ou só enquanto grava?",
+                  "tente": "O microfone está certo. Agora os acessos extras e o fim: algo fica aberto sem precisar?",
                   "explanation": "Só o microfone foi autorizado durante a tarefa. Nenhum acesso ficou ativo."
                 }
               }

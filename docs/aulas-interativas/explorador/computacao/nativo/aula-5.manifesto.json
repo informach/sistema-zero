@@ -46,8 +46,8 @@
                   "mechanic": "aula_exp_computacao",
                   "cena": "dentro",
                   "planos": [[0, 1]],
-                  "ajuste": "Veja o robô dentro da caixa. Confira a primeira frase.",
-                  "tente": "Ele continua dentro. A frase com não diz o contrário.",
+                  "ajuste": "Olhe onde o robô está e leia a frase de novo.",
+                  "tente": "O robô não saiu do lugar. O que a palavra NÃO faz com a frase?",
                   "explanation": "A primeira frase era verdadeira. Com o não, ficou falsa."
                 }
               }
@@ -75,8 +75,8 @@
                   "mechanic": "aula_exp_computacao",
                   "cena": "fora",
                   "planos": [[1, 0]],
-                  "ajuste": "A caixa está vazia. O robô está do lado de fora.",
-                  "tente": "O robô está fora. A frase com não combina com a cena.",
+                  "ajuste": "Olhe a caixa: o robô está lá dentro?",
+                  "tente": "Leia a frase com NÃO e olhe a cena de novo.",
                   "explanation": "A cena mudou. Agora a frase com não é verdadeira."
                 }
               }

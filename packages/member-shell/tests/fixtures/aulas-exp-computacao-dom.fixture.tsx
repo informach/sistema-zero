@@ -54,6 +54,41 @@ for (let aula = 1; aula <= 12; aula++) {
           />,
         )
       }
+      // O "Ver como" mostra o gesto com uma peça que não é o começo da resposta (régua da Faísca).
+      // Na obra o plano já vem montado (o conserto): ali não há "Ver como".
+      if (!config.depois && config.cena !== 'obra') {
+        const demo = document.createElement('div')
+        document.body.append(demo)
+        const raiz = createRoot(demo)
+        await act(async () =>
+          raiz.render(
+            <FaiscaGameFields
+              id="demo"
+              config={config}
+              state={createFaiscaGameState(config)}
+              disabled={false}
+              marks={new Set()}
+              onChange={() => {}}
+              onSay={() => {}}
+            />,
+          ),
+        )
+        const ver = Array.from(demo.querySelectorAll<HTMLButtonElement>('button')).find(
+          (b) => b.textContent?.trim() === 'Ver como',
+        )
+        if (!ver) throw Error('Ver como: ' + config.cena)
+        await act(async () => ver.click())
+        const marcada = demo.querySelector<HTMLElement>(
+          '.ix-pecas [data-destaque="true"], [data-grupo="0"][data-destaque="true"]',
+        )
+        const op = Number(marcada?.dataset.op ?? -1)
+        expect(op >= 0).toBe(true)
+        const mapa = config.cena === 'ponte' || config.cena === 'flor'
+        const usadas = solution!.planos.flatMap((p) => (mapa ? p : [p[0]]))
+        if (config.cena !== 'entrega') expect(usadas.includes(op)).toBe(false)
+        await act(async () => raiz.unmount())
+        demo.remove()
+      }
       async function toque(selector: string, i = 0) {
         const b = el.querySelectorAll<HTMLButtonElement>(selector)[i]
         if (!b || b.disabled) throw Error(selector)
@@ -79,7 +114,7 @@ for (let aula = 1; aula <= 12; aula++) {
             pintar: ['Tablet', 'Pintura'],
             gravar: ['Microfone', 'Gravador'],
             letra: ['Tecla A', 'Tela'],
-            som: ['Apertar botão', 'Caixa de som'],
+            som: ['Botão', 'Caixa de som'],
             folhas: ['Número 3', 'Folhas'],
             canto: ['Gravação', 'Sabiá'],
             capa: ['Sol', 'Sol'],

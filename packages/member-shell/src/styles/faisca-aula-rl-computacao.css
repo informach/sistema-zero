@@ -329,3 +329,98 @@
     min-height: 0;
   }
 }
+/*
+ * A mesa da Oficina (22/12/2026, régua da Faísca): o quadro, a previsão e o painel à esquerda; as
+ * escolhas, o estado e o Testar à direita. Estreito, as caixas somem do layout e tudo segue numa
+ * coluna, como antes. Com largura (tablet deitado de 1024 px, computador), ficam lado a lado, e a
+ * pergunta, o jogo e os botões cabem sem rolar. Os números acompanham a mesa do Arquiteto e do
+ * Visionário (`.ea-corpo` em faisca-aula-aq-computacao.css).
+ */
+.ofc-mesa,
+.ofc-palco,
+.ofc-comandos {
+  display: contents;
+}
+.ea.ofc {
+  max-width: 940px;
+}
+@container (min-width: 660px) {
+  .ofc-mesa {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+  .ofc-palco,
+  .ofc-comandos {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    align-content: start;
+  }
+  .ofc-palco .ea-painel {
+    min-height: 0;
+    padding: 14px;
+    gap: 12px;
+  }
+  /* Na coluna das escolhas, o nome do grupo vai em cima e as opções ganham a largura toda. */
+  .ofc-comandos .ea-blocos {
+    gap: 10px;
+  }
+  .ofc-comandos .ea-blocos > div {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 7px;
+    padding: 9px 10px 10px;
+  }
+  .ofc-comandos .ea-blocos > div > b {
+    flex: auto;
+  }
+  .ofc-comandos .ea-blocos button {
+    flex-basis: 30%;
+    min-height: 44px;
+    padding: 8px 10px;
+  }
+  /* Na fila, vagas e peças em duas colunas: o nome da etapa não quebra no meio da palavra. */
+  .ofc-comandos .ea-fila > div {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .ofc-comandos .ea-fila button {
+    overflow-wrap: normal;
+    min-height: 48px;
+  }
+  .ofc-palco .ea-dados > div {
+    flex-basis: 72px;
+  }
+  .ofc-comandos .ea-acoes button {
+    max-width: none;
+    min-height: 48px;
+  }
+  .ofc-comandos .ea-concluido {
+    justify-content: flex-start;
+  }
+  /* A agenda editável do fim da aula 15 é o projeto: ocupa a largura toda. */
+  .ofc-mesa[data-projeto="true"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ofc-mesa[data-projeto="true"] .ea-concluido {
+    justify-content: center;
+  }
+}
+/* Avanço: com a primeira escolha aceita, as escolhas antes do erro aparecem como certas. */
+.ofc .ea-blocos > div[data-certo="true"],
+.ofc .ea-fila [data-slot][data-certo="true"] {
+  box-shadow: inset 0 0 0 2px #2b9a6a;
+  background: #e6f7ee;
+}
+.ofc .ea-fila [data-slot][data-certo="true"]:enabled {
+  color: #0b5a3b;
+  background: #d5f3e3;
+  border-color: #2b9a6a;
+}
+.ofc .ea-blocos > div[data-certo="true"] > b::after {
+  content: " ✓";
+  color: #1f7a52;
+}

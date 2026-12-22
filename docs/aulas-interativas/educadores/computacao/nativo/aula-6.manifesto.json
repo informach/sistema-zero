@@ -39,7 +39,7 @@
                   "cena": "rede",
                   "historia": "A Débora tenta marcar uma consulta no aplicativo do posto de saúde, em casa, e a tela fica girando. “Se o wi-fi está com todos os risquinhos, a internet está funcionando, certo?” Boa pergunta, Zappy, porque os risquinhos medem só um pedaço do caminho. O pedido sai do celular, vai pelo wi-fi até o roteador, e o roteador liga a casa ao provedor, a empresa da internet. Dali, atravessa outras redes até o servidor, o computador com a agenda do posto, e a resposta volta pelo caminho. A internet é uma rede de redes, com regras combinadas, os protocolos. Os risquinhos mostram o sinal até onde? Aponte na tela. Só até o roteador. Que teste simples mostraria em que parte do caminho está o problema? Guarde essa ideia, porque daqui a pouco é você quem vai montar o caminho de uma consulta da oficina.",
                   "titulo": "O caminho de um pedido",
-                  "quadro": "O aparelho usa a rede da associação. O roteador se conecta ao provedor. O servidor da agenda está fora da associação.",
+                  "quadro": "A recepção usa a rede da associação. A agenda fica num servidor fora dela.",
                   "grupos": [
                     {
                       "nome": "1º passo",
@@ -65,7 +65,7 @@
                   "cena": "rede",
                   "planos": [[2, 3, 0, 1]],
                   "ajuste": "Quem quer ver a agenda? O caminho começa em quem pergunta.",
-                  "tente": "Depois do aparelho, o pedido ainda está dentro da associação. Que equipamento ele encontra antes de sair?",
+                  "tente": "O começo está certo. Siga o pedido no painel: onde ele parou, e o que falta para sair da associação e chegar ao servidor?",
                   "explanation": "O pedido saiu do aparelho, passou pelo roteador e pelo provedor e chegou ao servidor."
                 }
               }
@@ -77,7 +77,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Preserve o pedido durante a queda sem confirmar uma vaga incerta.",
+                "prompt": "Atenda um pedido que chegou durante a queda do serviço.",
                 "hints": [
                   "O outro balcão usa qual serviço para reservar?",
                   "Anotar o pedido já garante a vaga? E o saldo das 9 h ainda vale às 11 h?"
@@ -104,8 +104,8 @@
                   "mechanic": "aula_rl_computacao",
                   "cena": "falha",
                   "planos": [[1, 0]],
-                  "ajuste": "O outro terminal também depende do serviço indisponível.",
-                  "tente": "A cópia antiga pode indicar uma vaga já ocupada.",
+                  "ajuste": "O outro terminal conseguiu reservar? Veja de que serviço ele depende.",
+                  "tente": "O pedido ficou guardado, bom começo. Desde as 9 h, alguém pode ter ocupado a vaga?",
                   "explanation": "O pedido ficou pendente. Ao voltar a rede, a equipe consulta o saldo antes de confirmar."
                 }
               }

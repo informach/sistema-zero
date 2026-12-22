@@ -92,10 +92,21 @@ for (const [i, par] of planos.entries()) {
           (lista, g) => lista.flatMap((k) => g.opcoes.map((_, i) => k + i)),
           [''],
         )
+        const gabarito = m.interaction.solution
+        if (gabarito?.mechanic !== 'aula_rl_computacao') throw Error('Solução ausente')
         for (const codigo of todas) {
           const r = avaliar(codigo.split('').map(Number))
           expect(r.momento?.result === 'passed').toBe(boas.includes(codigo))
           expect(r.passed).toBe(j === 1 && boas.includes(codigo))
+          // Na fila (sequência e rede) uma peça não se repete: esse plano nem chega a ser jogado.
+          const repetida =
+            ['sequencia', 'rede'].includes(c.cena) && new Set(codigo).size < codigo.length
+          if (boas.includes(codigo) || repetida) continue
+          // Primeira escolha aceita e erro adiante: o retorno é o `tente` e a marca `avancou`
+          // mostra o avanço; primeira escolha recusada: o `ajuste`, sem a marca.
+          const avancou = boas.some((b) => b[0] === codigo[0])
+          expect(r.momento?.feedback).toBe(avancou ? gabarito.tente : gabarito.ajuste)
+          expect(r.momento?.marks?.includes('avancou') ?? false).toBe(avancou)
         }
         if (boas.length > 1) {
           const copia = structuredClone(block.activity)

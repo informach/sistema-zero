@@ -425,7 +425,6 @@ export function Painel({ q, exemplo }: { q: PainelAurora; exemplo: boolean }) {
   const fala = simular(config, p, passo)
   return (
     <div className="au-visor" data-cena={config.cena}>
-      {!['forum', 'ajuda', 'sinal'].includes(config.cena) && <p>{config.quadro}</p>}
       {exemplo && <strong className="au-amostra">Exemplo em execução • observe o resultado</strong>}
       <Mostrador {...q} />
       <div role="status" className="au-saida" data-ok={fim} data-alerta={erro >= 0}>

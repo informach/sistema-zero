@@ -14,7 +14,7 @@ computacao-explorador-a12-p01
 
 **Faça você.** Sua colega aparece na foto. O que fazer antes do mural?
 
-**Pistas.** Ouça sua colega primeiro. Respeite o não e escolha o desenho do clube.
+**Pistas.** A foto é um pouco da sua colega. Quem decide se ela aparece? Ela disse não. O que pode ir no lugar da foto?
 
 ## Pedido inesperado
 
@@ -26,7 +26,7 @@ computacao-explorador-a12-p02
 
 **Faça você.** Uma mensagem pediu a senha. O que você faz?
 
-**Pistas.** Deixe a senha em segredo. Peça ajuda a um adulto de confiança.
+**Pistas.** Senha é para mostrar ou para guardar? Quem cuida de você na internet?
 
 ## Para observar
 

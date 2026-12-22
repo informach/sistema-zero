@@ -12,9 +12,9 @@ computacao-explorador-a04-p01
 
 **Na tela.** No "a Debinha desenhou uma linha de giz no chão", pátio de cimento; a Debinha termina de traçar uma linha de giz amarela, larga e tracejada nas pontas. No "Eu chego na linha com três passos!", o Dedé fala e depois dá três passos, um por vez; cada pegada acende com 1, 2 e 3, e ele para em cima da linha. No "passou do ponto!", o Dedé começa mais perto, dá três passos contados e para depois da linha; a linha pisca atrás dele. No "contar passos só funciona quando a gente sabe a distância antes.", as duas tentativas lado a lado: na primeira o Dedé parou na linha, na segunda passou dela. No "antes de cada passo, perguntar: já cheguei na linha?", balão com a linha e um ponto de interrogação acima do Dedé; ele olha para o chão antes de dar o passo. No "Se já cheguei, eu paro.", o Dedé anda passo a passo, com o balão a cada passo, e para em cima da linha. No "pergunte baixinho: já cheguei?", Helena em pé, parada, com a mão perto da orelha, e a cena espera. No "essa regra para no lugar certo, de perto ou de longe.", dois Dedés, um longe e um perto da linha; os dois param em cima dela com o balão da pergunta. No "Guarde essa ideia", Helena volta ao primeiro plano; o pátio com a linha ao fundo. Plano a plano em [aula-4.storyboard.md](../producao-flat2d/aula-4.storyboard.md).
 
-**Faça você.** Pare na bandeira. Escolha a regra e preveja quantos passos dará.
+**Faça você.** Faça o trem parar na bandeira. Escolha a regra e preveja os passos.
 
-**Pistas.** Três passos podem levar o trem longe demais. Conte os espaços entre o trem e a bandeira.
+**Pistas.** Imagine o trem andando com cada regra. Onde ele para? Conte os espaços entre o trem e a bandeira.
 
 ## Já chegamos?
 
@@ -26,7 +26,7 @@ computacao-explorador-a04-p02
 
 **Faça você.** A bandeira está na partida. Faça o trem parar lá.
 
-**Pistas.** Procure a regra que olha antes de andar. Se já chegou, precisa sair do lugar?
+**Pistas.** Com cada regra, o trem sai do lugar? Se já chegou, precisa sair do lugar?
 
 ## Para observar
 

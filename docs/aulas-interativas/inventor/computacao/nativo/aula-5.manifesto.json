@@ -50,7 +50,8 @@
                       "nome": "Definir carga",
                       "opcoes": ["3 unidades", "5 unidades", "1 unidade"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 0]
                 },
                 "solution": {
                   "mechanic": "aula_iv_computacao",
@@ -80,6 +81,10 @@
                   "historia": "A dupla quer uma fonte de cura no jogo: cada personagem com vida até 3 ganha mais 4. A Debinha percorre a lista e, em cada posição, faz a mesma pergunta: a vida está em até 3? Se estiver, soma 4; se não, deixa como está. É a mesma decisão, repetida ficha por ficha. “Então todo mundo fica com 4?” Cuidado, Zappy: é somar, e não trocar. O Raio tinha 2 e fica com 6, porque o que já tinha continua contando. A Brisa, com 8, passa direto. E o Tora, que tinha exatamente 3: com quanto ele fica? Diga em voz alta. Fica com 7, porque até 3 inclui o próprio 3. Imagine que alguém troque a pergunta para vida menor que 3. Quem ficaria sem cura sem merecer, e por quê? Agora é a sua vez: atualize a ficha certa da frota e, depois, recarregue só os veículos que precisam de energia.",
                   "titulo": "A fonte de cura",
                   "quadro": "Cargas iniciais de Sol, Lua e Íris • 1, 4 e 2.",
+                  "previsao": {
+                    "nome": "Quantos veículos serão recarregados?",
+                    "opcoes": ["1", "2", "3"]
+                  },
                   "grupos": [
                     {
                       "nome": "Para cada ficha",
@@ -90,17 +95,14 @@
                       "opcoes": ["Substituir por 2", "Somar 2", "Subtrair 1"]
                     }
                   ],
-                  "previsao": {
-                    "nome": "Quantos veículos serão recarregados?",
-                    "opcoes": ["1", "2", "3"]
-                  }
+                  "exemplo": [2, 0]
                 },
                 "solution": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "vetor",
                   "planos": [[0, 1]],
-                  "ajuste": "Confira se a comparação inclui um e dois, mas preserva quatro.",
-                  "tente": "Observe a primeira ficha. O valor anterior precisa entrar na conta.",
+                  "ajuste": "Depois do teste, veja quais fichas mudaram. São só as de até 2 unidades?",
+                  "tente": "A comparação está certa. Agora olhe a primeira ficha: a carga que ela tinha continua contada?",
                   "explanation": "A lista terminou com três, quatro e quatro. Só a primeira e a última fichas receberam energia."
                 }
               }

@@ -66,7 +66,7 @@
                   "cena": "rede",
                   "planos": [[2, 3, 0, 1]],
                   "ajuste": "O serviço responde a um pedido iniciado no celular.",
-                  "tente": "Localize a ligação que falta entre duas redes. Confira o sentido do pedido.",
+                  "tente": "O pedido começa no lugar certo. Agora olhe onde a ligação caiu: a rede do pavilhão alcança o serviço sozinha?",
                   "explanation": "O celular pediu o mapa através de redes conectadas. A resposta pode seguir outro caminho."
                 }
               }
@@ -106,7 +106,7 @@
                   "cena": "replica",
                   "planos": [[1, 1]],
                   "ajuste": "A cópia local abre sem rede, mas é anterior à mudança.",
-                  "tente": "A ligação direta caiu. A existência de uma cópia não garante acesso a ela.",
+                  "tente": "A réplica tem a mudança de hoje. Agora: por qual conexão o pedido chega até ela?",
                   "explanation": "A réplica atual chegou pela rede alternativa. Sem rede, restaria o mapa anterior, com aviso de data."
                 }
               }

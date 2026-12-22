@@ -54,14 +54,15 @@
                       "nome": "Mostrar",
                       "opcoes": ["Ficha completa", "Somente o total"]
                     }
-                  ]
+                  ],
+                  "exemplo": [1, 0, 0]
                 },
                 "solution": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "dados",
                   "planos": [[0, 1, 1]],
                   "ajuste": "Esse campo identifica uma pessoa e não ajuda na contagem.",
-                  "tente": "Guarde a ficha com a equipe e mostre apenas o total.",
+                  "tente": "A coleta está certa. Agora: quem pode abrir a ficha? E o mural precisa de tudo ou só do resultado?",
                   "explanation": "Você reduziu a coleta, protegeu a ficha e compartilhou só o resultado."
                 }
               }
@@ -93,14 +94,15 @@
                       "nome": "Crédito",
                       "opcoes": ["Som da Lia", "Som da turma", "Sem crédito"]
                     }
-                  ]
+                  ],
+                  "exemplo": [2, 2]
                 },
                 "solution": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "credito",
                   "planos": [[0, 1], [1, 0]],
                   "ajuste": "Não sabemos se esse arquivo pode ser usado. Procure uma autorização.",
-                  "tente": "A licença pede crédito. Faça o nome combinar com o arquivo.",
+                  "tente": "Esse som pode ser usado. Agora o crédito: o nome é de quem fez esse som?",
                   "explanation": "A obra escolhida tem autorização e a apresentação identifica a autoria."
                 }
               }

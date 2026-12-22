@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Programe a corrida pela descrição do jogo: quanto vale cada coisa e quando a partida termina.",
+                "prompt": "Programe a corrida como diz a descrição do jogo.",
                 "hints": [
                   "Teste e olhe o placar a cada coluna: ele muda só quando deve?",
                   "Imagine uma partida em que você só pega rochas. Com que placar ela deveria terminar?"
@@ -54,14 +54,15 @@
                       "nome": "Encerrar ao atingir",
                       "opcoes": ["1 ponto", "2 pontos", "3 pontos"]
                     }
-                  ]
+                  ],
+                  "exemplo": [1, 1, 0]
                 },
                 "solution": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "jogo",
                   "planos": [[0, 0, 1]],
-                  "ajuste": "Uma estrela precisa acrescentar exatamente um ponto.",
-                  "tente": "Observe o placar ao passar pela rocha e o instante em que a corrida deve parar.",
+                  "ajuste": "Releia a descrição do jogo: quanto vale cada estrela?",
+                  "tente": "A estrela está certa. Agora olhe o placar na rocha e o momento em que a corrida para.",
                   "explanation": "O placar distingue estrelas de rochas e a partida termina ao atingir dois pontos. Jogue outra rota."
                 }
               }
@@ -73,7 +74,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Execute a fase montada, descubra qual peça faz a corrida acabar antes e mude só essa.",
+                "prompt": "Execute a fase montada e mude só a peça que impede a corrida mais longa.",
                 "hints": [
                   "Execute a fase como está. Com quantos pontos ela termina?",
                   "Das três peças da regra, qual decide quando a partida acaba? As outras já funcionavam?"
@@ -84,6 +85,10 @@
                   "historia": "A turma pediu uma fase mais difícil do Pega-Pipoca, que só termina com 8 pontos. O Dedé mudou o título para fase dois e chamou a turma. Só que a partida acabou de novo no quinto ponto. Antes de mudar tudo, a Debinha seguiu um método: reproduzir o erro, jogando até o quinto ponto, pensar em qual peça da regra fez a partida acabar antes, mudar só essa peça e testar de novo. “E se a pipoca valer 2, para chegar mais rápido?” Aí seria outro jogo, Zappy. Responda com o polegar: a peça que diz quanto vale a pipoca está errada? Não está: cada pipoca soma 1, como deveria. Então, qual peça da regra você mudaria, e como testaria se a fase dois termina na hora certa? Agora é a sua vez: programe a corrida com placar e meta e, depois, ajuste a regra para uma fase mais longa.",
                   "titulo": "A fase mais longa",
                   "quadro": "Pedido da turma • a mesma corrida, só que mais longa: vence quem pegar 3 estrelas.",
+                  "previsao": {
+                    "nome": "A fase inicial já permite obter 3 pontos?",
+                    "opcoes": ["Sim", "Não"]
+                  },
                   "grupos": [
                     {
                       "nome": "Ao tocar uma estrela",
@@ -98,17 +103,14 @@
                       "opcoes": ["1 ponto", "2 pontos", "3 pontos"]
                     }
                   ],
-                  "previsao": {
-                    "nome": "A fase inicial já permite obter 3 pontos?",
-                    "opcoes": ["Sim", "Não"]
-                  }
+                  "exemplo": [1, 1, 0]
                 },
                 "solution": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "ajustar",
                   "planos": [[0, 0, 2]],
                   "ajuste": "O valor da estrela já funcionava. Preserve a mesma pontuação.",
-                  "tente": "Faça a rocha valer zero e confira o limite que encerra esta fase.",
+                  "tente": "A estrela continua certa. Agora: a rocha muda o placar? E em quantos pontos a fase termina?",
                   "explanation": "A mesma regra serve a duas fases. Alterar a meta mudou quando o jogo termina."
                 }
               }

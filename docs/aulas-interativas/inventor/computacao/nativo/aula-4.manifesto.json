@@ -41,6 +41,10 @@
                   "historia": "No lanche do laboratório, cada pessoa ganha 3 pães de queijo. O Dedé fez uma regra rápida: pedir 12. Para a equipe dele, de 4 pessoas, deu certo. Só que a equipe da Debinha tem 5 pessoas, e uma ficou olhando os outros comerem. A regra de sempre 12 só acertou por coincidência. O jeito é separar o que muda do que fica igual. Muda o tamanho da equipe; fica igual a conta, 3 por pessoa. Quando a regra recebe o valor que muda, esse valor se chama parâmetro, e a regra serve para qualquer equipe. Para a equipe de 5, quantos pães de queijo a regra pede? Diga em voz alta. São 15, cinco vezes três. Que terceiro tamanho de equipe você testaria para ter certeza de que não sobrou número fixo na regra? Guarde essa ideia, porque daqui a pouco é você quem vai calcular a energia de estações diferentes.",
                   "titulo": "Pão de queijo para a equipe",
                   "quadro": "Teste a regra com 2 e 4 painéis.",
+                  "previsao": {
+                    "nome": "Com 4 painéis, quantas unidades?",
+                    "opcoes": ["4", "6", "8"]
+                  },
                   "grupos": [
                     {
                       "nome": "Valor que entra",
@@ -51,17 +55,14 @@
                       "opcoes": ["Somar 2", "Multiplicar por 2", "Manter o valor"]
                     }
                   ],
-                  "previsao": {
-                    "nome": "Com 4 painéis, quantas unidades?",
-                    "opcoes": ["4", "6", "8"]
-                  }
+                  "exemplo": [0, 0]
                 },
                 "solution": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "dobro",
                   "planos": [[1, 1]],
                   "ajuste": "Usar sempre dois esconde a diferença entre as estações.",
-                  "tente": "Cada painel rende duas unidades. Confira se ambas as estações recebem o dobro.",
+                  "tente": "A entrada está certa. Agora o cálculo: com quatro painéis, sai o dobro?",
                   "explanation": "O parâmetro mudou. A operação continuou a mesma e produziu quatro e oito unidades."
                 }
               }
@@ -84,6 +85,10 @@
                   "historia": "O cartão de ônibus da Debinha começa a semana com 20 reais, e cada passagem custa 4. Quanto sobra depende de quantas viagens ela faz: esse é o parâmetro. “Minha regra é simples: o saldo é 20 menos 4.” Com uma viagem, a regra do Dedé acertou. Com três, continuava dizendo 16, como se as outras viagens fossem de graça. O gasto da semana inteira é o número de viagens vezes o preço de uma. E o saldo é o que tinha menos esse gasto, porque gastar faz o saldo diminuir. Com duas viagens, quanto sobra no cartão? Diga em voz alta. Sobram 12, porque o gasto foi 8. Agora pense: por que a regra de tirar 4 uma vez só acertou justamente no teste com uma viagem? Agora é a sua vez: produza a energia dos painéis em qualquer estação e, depois, calcule quanto sobra numa viagem de vários trechos.",
                   "titulo": "Quanto sobra no cartão",
                   "quadro": "Comece com 12. Cada trecho consome 3.",
+                  "previsao": {
+                    "nome": "Quanto sobra após 3 trechos?",
+                    "opcoes": ["3", "6", "9"]
+                  },
                   "grupos": [
                     {
                       "nome": "Gasto",
@@ -94,17 +99,14 @@
                       "opcoes": ["12 menos gasto", "12 mais gasto"]
                     }
                   ],
-                  "previsao": {
-                    "nome": "Quanto sobra após 3 trechos?",
-                    "opcoes": ["3", "6", "9"]
-                  }
+                  "exemplo": [0, 1]
                 },
                 "solution": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "custo",
                   "planos": [[2, 0]],
                   "ajuste": "Compare o gasto de um trecho com o gasto de três.",
-                  "tente": "Você já achou o gasto. Confira o sinal da operação final.",
+                  "tente": "O gasto está certo. Agora o saldo: depois de gastar, sobra mais ou menos que 12?",
                   "explanation": "Com um trecho sobram nove unidades. Com três, sobram três."
                 }
               }

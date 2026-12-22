@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Escolha a busca mais barata para achar o sensor 16 e diga quantas consultas ela faz.",
+                "prompt": "Ache o sensor 16 gastando o mínimo de consultas.",
                 "hints": [
                   "Na busca binária, depois de cada consulta, que trecho ainda pode ter o 16?",
                   "Na sua contagem, a consulta que encontra o 16 entrou?"
@@ -62,7 +62,7 @@
                   "cena": "custos",
                   "planos": [[1, 1]],
                   "ajuste": "A busca sequencial percorre os dezesseis itens.",
-                  "tente": "O último índice também precisa ser examinado.",
+                  "tente": "Essa é a busca mais barata aqui. Agora conte as consultas: a que encontra o 16 entrou na conta?",
                   "explanation": "A busca binária visitou 8, 12, 14, 15 e 16. Uma lista desordenada exigiria preparação."
                 }
               }
@@ -74,7 +74,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Escolha uma versão acessível em até 2 s e um teste justo.",
+                "prompt": "Escolha a versão do app e como testá-la.",
                 "hints": [
                   "Se A e B forem testadas em redes diferentes, a diferença de tempo vem da versão ou da rede?",
                   "Abrir a tela prova que alguém consegue salvar sem mouse?"
@@ -106,7 +106,7 @@
                   "cena": "versao",
                   "planos": [[1, 0, 1]],
                   "ajuste": "Quem não usa mouse consegue salvar na versão escolhida?",
-                  "tente": "Releia o teste: o que muda entre A e B além da versão? E a tarefa testada é a do critério?",
+                  "tente": "A versão escolhida atende o critério. Agora o teste: o que muda entre A e B além da versão? E a tarefa testada é a do critério?",
                   "explanation": "B atende aos dois requisitos. O mesmo ambiente reduz a interferência da rede."
                 }
               }

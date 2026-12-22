@@ -561,3 +561,81 @@
     animation: none !important;
   }
 }
+
+/* O título é o do clipe do vídeo: fica só para o leitor de tela. No alto, o quadro diz a situação
+   do jogo, ao lado do Como fazer (na conversa, o quadro é a mensagem e fica no painel). */
+.au .au-titulo {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.au .au-topo {
+  justify-content: space-between;
+  gap: 12px;
+}
+.au-topo:not(:has(.au-quadro)) {
+  justify-content: flex-end;
+}
+.au-quadro {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  text-wrap: balance;
+}
+
+/*
+ * Mesa e comandos. Estreito, as caixas `.au-corpo`, `.au-mesa` e `.au-lado` somem do layout e a
+ * ordem é a de sempre (previsão, painel, blocos, Testar). Com largura (tablet deitado de 1024 px,
+ * computador), a previsão e o painel ficam de um lado e os blocos, o retorno e o Testar do outro: a
+ * pergunta, o jogo e os controles cabem sem rolar. Os números acompanham a mesa do Arquiteto
+ * (`.ea-corpo`).
+ */
+.au-corpo,
+.au-mesa,
+.au-lado {
+  display: contents;
+}
+@media (min-width: 900px) {
+  .au {
+    max-width: 940px;
+    gap: 10px;
+  }
+}
+@container (min-width: 660px) {
+  .au-corpo {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 16px;
+    align-items: center;
+  }
+  .au-mesa,
+  .au-lado {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    align-content: center;
+  }
+  /* Na coluna dos blocos, o nome do grupo vai em cima e as opções ganham a largura toda. */
+  .au-lado .au-blocos {
+    gap: 7px;
+  }
+  .au-lado .au-blocos > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
+    padding: 7px 9px 9px;
+  }
+  .au-lado .au-blocos button {
+    min-height: 44px;
+    padding: 6px 8px;
+  }
+  .au-lado .au-acoes button {
+    min-height: 50px;
+  }
+  .au-mesa .au-visor {
+    padding: 12px;
+    gap: 10px;
+  }
+}

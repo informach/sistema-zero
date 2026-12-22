@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Conte visitas sem identificar pessoas e descarte o total no prazo.",
+                "prompt": "Monte a coleta do painel de visitas.",
                 "hints": [
                   "É preciso saber quem visitou para contar visitas?",
                   "Depois de 4 semanas, para que esse dado ainda serviria?"
@@ -58,7 +58,7 @@
                   "cena": "coleta",
                   "planos": [[1, 0]],
                   "ajuste": "O nome não é necessário para contar acessos.",
-                  "tente": "O painel usa só as últimas quatro semanas.",
+                  "tente": "O contador basta para a finalidade. Agora o prazo: depois de 4 semanas, para que o dado ainda serviria?",
                   "explanation": "O contador mede visitas, sem criar perfis. O histórico tem prazo definido."
                 }
               }
@@ -70,7 +70,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Proteja os contatos e encaminhe a suspeita sem expor colegas.",
+                "prompt": "Decida o que fazer com a nova versão do app.",
                 "hints": [
                   "Compare a permissão pedida com o que uma previsão do tempo precisa.",
                   "Seu relato vai circular. O que o suporte precisa saber para agir, e o que não pode ir junto?"
@@ -102,7 +102,7 @@
                   "cena": "aviso",
                   "planos": [[0, 1, 0]],
                   "ajuste": "A lista de contatos não é necessária para prever o clima.",
-                  "tente": "Restrinja tanto o canal quanto o conteúdo do relato.",
+                  "tente": "A permissão ficou bloqueada. Agora a ajuda: por onde o relato vai, e o que vai nele?",
                   "explanation": "A instalação foi interrompida e o suporte recebeu o sinal relevante."
                 }
               }

@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Proteja a lista guardada no aparelho da feira e decida quem pode abri-la.",
+                "prompt": "Proteja a lista guardada no aparelho da feira.",
                 "hints": [
                   "O que muda no conteúdo do arquivo quando ele troca de nome?",
                   "Depois que o aparelho é desbloqueado, quem precisa mesmo abrir a lista?"
@@ -58,7 +58,7 @@
                   "cena": "arquivo",
                   "planos": [[1, 0]],
                   "ajuste": "Procure a opção que protege o conteúdo em repouso.",
-                  "tente": "Depois do desbloqueio, o controle de acesso ainda importa.",
+                  "tente": "O disco está protegido. Mas, depois do desbloqueio, quem consegue abrir a lista?",
                   "explanation": "O disco protegido reduz a exposição em caso de perda. As permissões restringem a leitura durante o uso."
                 }
               }
@@ -70,7 +70,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Escolha por onde o relatório vai e quem o recebe.",
+                "prompt": "Envie o relatório com segurança.",
                 "hints": [
                   "No caminho até a escola, quem poderia ler um relatório enviado sem proteção?",
                   "O cadeado protege o caminho. Quem vai estar do outro lado?"
@@ -102,7 +102,7 @@
                   "cena": "canal",
                   "planos": [[1, 1]],
                   "ajuste": "Use a conexão protegida oferecida pelo serviço oficial.",
-                  "tente": "Mesmo um canal protegido pode entregar o arquivo ao público errado.",
+                  "tente": "O caminho está protegido. Agora o destino: quem vai estar do outro lado?",
                   "explanation": "O canal protege o trânsito. O destinatário autorizado ainda lê o conteúdo e precisa cuidar da cópia."
                 }
               }

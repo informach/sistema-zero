@@ -1,5 +1,21 @@
 # CLAUDE.md — @sistemazero/core
 
+## O Faça você da Computação, Explorador ao Realizador, pela régua da Faísca (22/12/2026)
+
+Régua: `docs/aulas-interativas/REVISAO-DAS-EXPERIENCIAS.md`. Mudanças no core, só por acréscimo (campo
+ausente = como antes):
+- `aula_ct_computacao` e `aula_iv_computacao` (`explorador/aula-ct-computacao.ts`, `aula-iv-computacao.ts`)
+  ganharam `config.exemplo` (o plano do "Ver exemplo"), como o Arquiteto, o Visionário e o Realizador. O
+  `solutionIssue` recusa exemplo igual a um plano aceito (menos quando toda combinação é aceita) e exige
+  opção recusada em cada grupo que tem opção errada. Um manifesto com `exemplo` num core antigo é recusado:
+  deploy do core antes de reimportar.
+- `aula_rl_computacao`: quando a primeira escolha é aceita e o erro vem depois, o `evaluate` devolve também a
+  marca `avancou` (o retorno é o `tente`); erro na primeira continua `['ajustar', 'passo-0']`.
+- Em todas essas mecânicas, o `ajuste` responde à primeira escolha errada e o `tente` a quem acertou a
+  primeira: o texto do `tente` começa pelo avanço e nunca diz a escolha. Os textos moram nos manifestos, com o
+  registro `producao-flat2d/gerador/atividade_20261222.py` de cada faixa.
+- Testes: `tests/aulas-{explorador,construtor,inventor,arquiteto,visionario,realizador}-computacao.test.ts`.
+
 ## Os jogos de Matemática do Realizador com caso próprio (22/12/2026)
 
 `activity-games/aulas-realizador.ts` tem DOIS catálogos, no molde do Visionário. `AULAS_REALIZADOR_BASE`

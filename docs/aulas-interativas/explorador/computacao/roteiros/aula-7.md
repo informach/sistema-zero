@@ -14,7 +14,7 @@ computacao-explorador-a07-p01
 
 **Faça você.** Pegue o aparelho para desenhar com o dedo.
 
-**Pistas.** A caixa de som não tem tela. Veja qual programa tem um pincel.
+**Pistas.** Para desenhar com o dedo, o aparelho precisa de quê? Veja qual programa tem um pincel.
 
 ## A peça que enxerga
 

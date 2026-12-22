@@ -1,6 +1,6 @@
 Eu acompanho a Oficina do Bairro, uma associação que conserta coisas da vizinhança e organiza as inscrições das oficinas. Antes dela, uma cena que você talvez conheça. Você chega à entrada do estádio com o ingresso guardado num link do e-mail. Com milhares de celulares no mesmo lugar, a internet não carrega, e a fila atrás de você só cresce. Sem sinal, o link abre o ingresso? Responda em voz alta. Não abre. O link guarda só o caminho até o site, e o caminho precisa de internet. Já o arquivo baixado, um PDF ou uma imagem, guarda o conteúdo dentro do aparelho e abre mesmo sem rede. E que documento seu você precisaria abrir num lugar sem sinal? Guarde essa ideia, porque daqui a pouco é você quem vai guardar o aviso da oficina.
 
-Guarde o aviso dos horários de um jeito que funcione na recepção, onde o sinal oscila, e escolha como conferir isso.
+Guarde o aviso dos horários para a recepção, onde o sinal oscila, e diga como vai conferir.
 
 Se a rede cair agora, qual das duas opções ainda mostra os horários?
 
@@ -8,15 +8,15 @@ Ver o arquivo listado na pasta é o mesmo que ver o aviso aberto?
 
 Um link guarda só o caminho até um site, e esse caminho precisa de internet. Um arquivo baixado, como um PDF, leva o conteúdo para dentro do aparelho, como o ingresso que abre na catraca do estádio mesmo sem sinal.
 
-O endereço ainda precisa do site.
+Sem rede, o link não mostrou os horários. O que leva o conteúdo para dentro do aparelho?
 
-Simule a queda da rede e tente ler o conteúdo.
+O começo está certo: o aviso está no aparelho. Ver o nome dele na lista prova que ele abre?
 
 A cópia abriu no aparelho sem internet. Confira a data antes de reutilizá-la.
 
 A Débora tem dois arquivos do currículo: o texto, que ela edita, e o PDF, que ela manda para as vagas. Para uma vaga nova, ela apagou do texto o emprego antigo na padaria. “Salva por cima mesmo, ninguém vai querer a versão velha.” Só que a vaga seguinte pedia experiência com atendimento, e a padaria era isso. O PDF antigo ainda tem a padaria. Ele serve para editar o currículo como o arquivo de texto? Pense e responda. Não do mesmo jeito: o PDF é para ler e enviar, e o que se edita é o texto. Por isso vale guardar os dois, e cada mudança como uma versão nova, com nome e data, em vez de salvar por cima. Que nome você daria aos arquivos para achar a versão certa daqui a um mês? Agora é a sua vez: guarde o aviso da oficina para a recepção e, depois, recupere a agenda que perdeu o sábado.
 
-Recupere a agenda com sexta e sábado numa versão que a equipe ainda consiga editar, sem perder nenhuma versão anterior.
+Recupere o sábado que sumiu da agenda, numa versão que a equipe ainda consiga editar.
 
 Qual das três fontes tem os dois dias e ainda deixa editar?
 
@@ -24,15 +24,15 @@ Se a correção der errado, ainda vai existir uma versão para comparar?
 
 Guarde a fonte que se edita, como o texto do currículo da Débora, e a versão para ler e enviar, como o PDF. Cada mudança vira uma versão nova, com nome e data, para você ainda achar o que apagou.
 
-A fonte precisa permitir edição e conter o sábado.
+Confira no painel: essa fonte tem o sábado? Ela deixa editar?
 
-Mantenha a v1 disponível para conferência.
+O começo está certo: a fonte tem os dois dias e deixa editar. Se a correção der errado, com que versão você compara?
 
 A v3 contém os dois dias. As duas versões anteriores continuam disponíveis.
 
 No prédio da Débora, duas famílias reservaram o salão de festas para o mesmo sábado, e a discussão foi parar no grupo dos moradores. A síndica respondeu que, daqui em diante, a portaria vai organizar melhor as reservas. Organizar melhor é uma regra que o porteiro consegue seguir e alguém consegue conferir? Diga em voz alta. Não é. Cada pessoa entende de um jeito, e nenhum sistema automatiza uma intenção. Para virar regra, a intenção precisa de fatos que qualquer um confere: que dado entra, o que a regra decide e o que sai para cada pessoa, inclusive para quem não ficou com a data. Se a regra fosse dar o salão para quem precisa mais, que dado o porteiro teria para decidir? Guarde essa ideia, porque daqui a pouco é você quem vai transformar um pedido parecido numa regra para a oficina.
 
-Transforme o pedido de organizar melhor a fila numa regra que a recepção consiga conferir, com três pedidos e duas vagas.
+Transforme “organizar melhor a fila” numa regra que a recepção consiga conferir.
 
 Que fato de cada pedido qualquer pessoa da recepção consegue conferir depois?
 
@@ -40,15 +40,15 @@ Quando as vagas acabam, o que acontece com o terceiro pedido?
 
 Uma intenção como organizar melhor não é regra: cada pessoa entende de um jeito, e nenhum sistema automatiza isso. Para virar regra, diga que dado entra, o que a regra decide e o que sai para cada pessoa, inclusive para quem não conseguiu, como no salão de festas do prédio da Débora.
 
-Reveja qual senha entra antes.
+Com a sua regra, quem chegou primeiro ficou em espera. Que fato do pedido a recepção consegue conferir depois?
 
-O terceiro pedido precisa continuar visível.
+O começo está certo: A e B têm vaga. E o pedido C, onde ele ficou registrado?
 
 A e B têm vaga. C está em espera e pode ser chamado se houver desistência.
 
 O André vende marmitas pelo celular. Na sexta, ele faz dez de feijoada, e os pedidos chegam todos ao mesmo tempo. “Confirmo logo, depois eu vejo se tem.” Ele mandou confirmado a cada mensagem e, no fim, contou: doze feijoadas prometidas para dez marmitas. Com dez na panela e doze confirmações, quantas pessoas ficam sem a marmita prometida? Diga o número. Duas. E o problema não foi a feijoada, foi a ordem. Um atendimento tem etapas, e trocar a ordem muda o resultado: o André fez tudo o que precisava, só que confirmou antes de olhar a panela. Em que ponto da conversa a panela precisa ser conferida, e em que ponto a venda precisa ser anotada? Agora é a sua vez: transforme o pedido da fila numa regra e, depois, monte o atendimento da oficina na ordem que não promete vaga a mais.
 
-Monte o atendimento até emitir uma confirmação válida.
+Monte, passo a passo, o atendimento de um pedido até o comprovante.
 
 Que informação você precisa ter antes de consultar quantas vagas restam?
 
@@ -56,9 +56,9 @@ Quando o comprovante chega à pessoa, o sistema já mostra a vaga como ocupada?
 
 Um atendimento tem etapas, e a ordem decide se a promessa é verdadeira. O André confirmou doze feijoadas antes de olhar a panela que tinha dez: fez todas as etapas, só que na ordem errada.
 
-Sem o turno, que saldo você consulta?
+Releia o primeiro passo: ele já tem tudo de que precisa para acontecer?
 
-Releia a sua ordem: em que passo alguém poderia receber uma promessa que o sistema ainda não registrou?
+O começo está certo. Em que passo alguém receberia uma promessa que o sistema ainda não registrou?
 
 A reserva foi registrada antes da confirmação. A próxima consulta já encontra zero vagas.
 
@@ -72,9 +72,9 @@ A mesma regra serve para salas de tamanhos diferentes? Teste nas duas.
 
 A regra de vagas livres é uma só, lugares menos ocupados, e serve para tamanhos diferentes: no estacionamento do mercado, o térreo e o subsolo usam a mesma conta, e só os números de entrada mudam.
 
-Somar as reservas faria a sala parecer maior.
+Veja no painel: a conta deu mais vagas livres do que lugares na sala. Isso pode estar certo?
 
-Qual turno ficou com saldo zero? Ele ainda pode receber alguém?
+A conta está certa. Qual turno ficou com saldo zero? Ele ainda pode receber alguém?
 
 Sobra uma vaga de manhã e nenhuma à tarde. A regra funciona para os dois tamanhos.
 
@@ -88,9 +88,9 @@ Quando B consulta o saldo, a vaga de A já foi descontada?
 
 O erro de uma regra de vagas costuma morar no limite, onde a resposta muda: na van de 16 lugares, a regra até 16 aceitou a décima sétima pessoa. Teste primeiro o caso de fronteira, com uma vaga e com nenhuma.
 
-Com zero vagas o primeiro sinal ainda permite entrada.
+Siga o saldo no painel: com zero vagas, a sua condição ainda aceitou alguém?
 
-Adiar a atualização faz as duas pessoas enxergarem a mesma vaga.
+A condição está certa. Quando B consultou o saldo, a vaga de A já aparecia como ocupada?
 
 A recebeu a vaga e o saldo passou a zero. B foi para a espera.
 
@@ -104,9 +104,9 @@ Duas linhas com o mesmo código são duas pessoas ou o mesmo pedido enviado duas
 
 Contar com confiança é fazer uma consulta aos dados: escolher o que vale e contar identificadores diferentes, não linhas. Na vaquinha do futebol, o mesmo Pix enviado duas vezes era um pagamento só, e o devolvido não entrava na conta.
 
-Uma reserva cancelada não ocupa lugar.
+Veja o que passou pelo filtro: o pedido 32 continua na conta. Ele ocupa lugar?
 
-Um segundo envio não cria uma nova pessoa. Conte os códigos diferentes.
+O filtro está certo. Olhe o código 31 e confira o total: quantas pessoas a lista tem?
 
 31 e 33 são as duas reservas ativas. A linha duplicada não aumenta a ocupação.
 
@@ -120,9 +120,9 @@ Qual campo precisa mudar para a pessoa trocar de turno, e qual precisa continuar
 
 A posição de uma linha muda quando você ordena a planilha; o que identifica o registro é o código. O André ordenou os clientes por bairro e trocou o endereço de outra pessoa. Na hora de alterar, mude só o campo que precisa.
 
-Confira a primeira coluna antes de editar.
+A linha alterada era a 32. O que identifica uma reserva: a posição na tabela ou o código?
 
-O pedido continua ativo. Altere o turno.
+A reserva certa foi encontrada. Depois da mudança, a pessoa continua inscrita e está na tarde?
 
 A reserva 33 passou para a tarde. As outras duas fichas foram preservadas.
 
@@ -136,15 +136,15 @@ Com quatro linhas, quanto custa cada rotina? O que muda com oito?
 
 Comparar cada item com todos os outros cresce muito depressa: na lista de convidados da Débora, dez nomes davam cem comparações, e vinte davam quatrocentas. Uma passagem pela lista cresce junto com ela, no mesmo passo. O custo pesa mais quanto maior a lista.
 
-Comparar cada linha com todas cria uma grade de oito por oito.
+Veja no painel: quantas operações a grade fez com oito linhas?
 
-Confira a quantidade de vezes que a lista é percorrida.
+A rotina está certa. Quantas vezes ela percorre as oito linhas?
 
 Com oito linhas são 16 visitas em duas passagens e 64 comparações na grade.
 
 O André vai se inscrever num curso de manipulação de alimentos, e o formulário tem vinte campos. Ele testou dois aplicativos. O primeiro abre em 2 segundos e não guarda nada até o fim. O segundo abre em 6 e salva cada campo preenchido. “Fico com o rápido, tempo é dinheiro.” Ele preenche no ônibus, e o sinal cai no meio do caminho. Se o sinal cair no campo quinze, quanto o aplicativo rápido guarda? Pense e responda. Nada. Ele começa do zero, e os 4 segundos ganhos na abertura viram minutos de retrabalho. Avaliar um programa é medir a tarefa inteira, nas condições reais de quem usa, e não só o número mais fácil. Além da abertura, que medida você anotaria para comparar os dois? Agora é a sua vez: escolha a rotina mais econômica e, depois, a ferramenta que aguenta a conexão da oficina.
 
-Escolha a opção que recupera o trabalho e um teste que comprove isso.
+Escolha a ferramenta para uma rede instável e o teste que comprova a escolha.
 
 Quando a rede cai, o que acontece com o que já foi digitado em cada ferramenta?
 
@@ -152,9 +152,9 @@ Medir só a abertura mostra o retrabalho depois da queda?
 
 Avaliar um programa é medir a tarefa inteira, nas condições reais de quem usa. O aplicativo que o André achou mais rápido abria em 2 segundos, mas perdia tudo quando o sinal caía no ônibus.
 
-Qual versão guarda um rascunho?
+Depois da queda, os campos de X voltaram vazios. Abrir um segundo mais rápido compensa refazer tudo?
 
-Sem interromper, a recuperação fica sem teste.
+A ferramenta está certa. O teste que você escolheu chega a mostrar o que acontece na queda?
 
 Y recuperou dois campos. A equipe só precisou concluir o último.
 
@@ -170,13 +170,13 @@ A internet é uma rede de redes: um pedido sai do aparelho, atravessa vários eq
 
 Quem quer ver a agenda? O caminho começa em quem pergunta.
 
-Depois do aparelho, o pedido ainda está dentro da associação. Que equipamento ele encontra antes de sair?
+O começo está certo. Siga o pedido no painel: onde ele parou, e o que falta para sair da associação e chegar ao servidor?
 
 O pedido saiu do aparelho, passou pelo roteador e pelo provedor e chegou ao servidor.
 
 Sábado de feira, e o André vende marmitas na barraca. Às onze, a maquininha de cartão para de aprovar os pagamentos: o problema é no sistema do banco. A barraca do lado oferece a maquininha dela. Se as duas dependem do mesmo sistema que caiu, trocar de maquininha resolve? O que você acha? Não resolve. Trocar de aparelho só ajuda quando o problema está no aparelho. O que o André pode fazer é separar duas coisas: anotar a venda no caderno, como pendente, e só considerar paga quando o pagamento aparecer confirmado. Anotar guarda o pedido; não garante o dinheiro. Por que entregar a marmita como paga, só porque a venda foi anotada, pode dar prejuízo? Agora é a sua vez: monte o caminho da consulta e, depois, mantenha o atendimento da oficina quando o serviço de reservas cair.
 
-Preserve o pedido durante a queda sem confirmar uma vaga incerta.
+Atenda um pedido que chegou durante a queda do serviço.
 
 O outro balcão usa qual serviço para reservar?
 
@@ -184,15 +184,15 @@ Anotar o pedido já garante a vaga? E o saldo das 9 h ainda vale às 11 h?
 
 Trocar de aparelho só ajuda quando o problema está no aparelho: na feira, as duas maquininhas dependiam do mesmo sistema do banco. Anotar um pedido como pendente guarda o pedido, mas não garante o pagamento.
 
-O outro terminal também depende do serviço indisponível.
+O outro terminal conseguiu reservar? Veja de que serviço ele depende.
 
-A cópia antiga pode indicar uma vaga já ocupada.
+O pedido ficou guardado, bom começo. Desde as 9 h, alguém pode ter ocupado a vaga?
 
 O pedido ficou pendente. Ao voltar a rede, a equipe consulta o saldo antes de confirmar.
 
 O grupo de caminhada do bairro abriu inscrições numa planilha online. Os campos pedem nome, telefone, endereço, número do documento e os remédios que a pessoa usa, sem dizer para quê. E o link circula no grupo de mensagens, aberto para qualquer um ver. Para avisar o horário da caminhada, o número do documento ajuda em quê? Pense e responda. Em nada. Para avisar, basta um jeito de contato. A Lei Geral de Proteção de Dados, a LGPD, pede isto: que cada dado tenha uma finalidade, e que se colete só o necessário para ela. Remédio é dado de saúde, um dado sensível, que exige ainda mais cuidado. E proteger também é decidir quem consegue ver. Quem precisa ver essa planilha, e quem não precisa? Guarde essa ideia, porque daqui a pouco é você quem vai montar a ficha de presença da oficina.
 
-Confirme presença sem coletar dados além do necessário.
+Monte a ficha de presença e diga quem pode consultá-la.
 
 Para conferir a entrada, o que a recepção precisa saber de cada pessoa?
 
@@ -200,15 +200,15 @@ Quem precisa ver a lista para conferir a entrada?
 
 A LGPD pede que cada dado tenha uma finalidade e que se colete só o necessário para ela; dados de saúde pedem ainda mais cuidado. Na planilha da caminhada, o documento não ajudava a avisar o horário, e o link aberto deixava qualquer um ver.
 
-A senha e o turno resolvem a tarefa.
+Para que a recepção usaria o documento e a saúde na entrada?
 
-Mesmo uma ficha curta precisa de acesso controlado.
+A ficha está certa. Com o acesso que você escolheu, quem mais consegue ver a lista?
 
 A recepção usa apenas a senha e o turno. A consulta fica restrita à equipe.
 
 A Débora recebe uma mensagem de um número novo, que diz ser o sobrinho dela: troquei de número e preciso de um Pix urgente. Vem com a foto dele e o jeito dele de escrever. “Tem a foto do meu sobrinho, então posso fazer o Pix agora?” A pressa é parte do golpe: quem pede quer que você decida antes de conferir. Uma foto de perfil prova quem está do outro lado? Pense e responda. Não prova. Qualquer pessoa copia uma foto. O seguro é conferir por um canal que você já conhecia antes da mensagem: ligar para o número antigo dele ou para alguém da família. Se for golpe, avise o banco pelo aplicativo oficial. Por que conferir na própria conversa não serve, e ligar para o número antigo, sim? Agora é a sua vez: monte a ficha de presença da oficina e, depois, responda a uma mensagem que pede um código.
 
-Proteja a conta e confira o pedido por um caminho independente.
+Responda a um pedido de código que chegou sem você pedir.
 
 Quem precisa conhecer esse código para você entrar na sua conta?
 
@@ -216,9 +216,9 @@ Como você chegaria ao suporte se essa mensagem nunca tivesse chegado?
 
 Num pedido com pressa, confira por um canal que você já conhecia antes da mensagem, como o número antigo do sobrinho da Débora, e nunca pela própria conversa. Uma foto de perfil não prova quem está do outro lado.
 
-O código não deve ser compartilhado.
+Com o código na mão, o que essa pessoa consegue fazer na sua conta?
 
-Procure ajuda dentro do aplicativo que já conhece.
+O código ficou com você, bom começo. O link da mensagem veio de quem?
 
 O código continua privado. A equipe pode avaliar o relato pelo canal oficial.
 
@@ -232,15 +232,15 @@ Anote a ocupação a cada mudança, na ordem em que as mudanças acontecem.
 
 Um modelo de ocupação segue os fatos na ordem e registra o estado a cada mudança. No restaurante por quilo, a anotação do fim da hora dizia 7, mas logo depois das chegadas havia 27 pessoas para 25 cadeiras.
 
-Medir apenas no fim esconde o momento mais cheio.
+O painel mostrou só o fim de cada intervalo. Em que momento a sala ficou mais cheia?
 
-Conte quem ficou, quem chegou e por último quem saiu.
+O momento da medição está certo. Refaça a conta no painel, na ordem: quem ficou, quem chegou e quem saiu.
 
 O pico foi de sete pessoas. Restaram quatro ao final.
 
 Na lotérica do bairro, o caixa atende 20 pessoas a cada meia hora, e 80 pessoas aparecem na manhã de quinta. Se elas chegarem espalhadas, 20 em cada meia hora, ninguém espera. Mas quinta é dia de pagamento, e 50 chegam logo na abertura. Se 50 chegam juntas e o caixa atende 20, quantas ficam na fila depois da primeira meia hora? Diga o número. Trinta. E quem ficou na fila entra na conta da meia hora seguinte, junto com quem chega. O total da manhã é o mesmo, 80, mas a fila depende de como as chegadas se distribuem no tempo. Por isso um modelo de fila precisa de uma hipótese sobre as chegadas, e ela precisa estar escrita. Que dado, além do total do dia, você pediria para prever a fila de amanhã? Agora é a sua vez: encontre o pico da sala e, depois, a maior fila do dia de evento na oficina.
 
-Simule o evento e estime a maior fila que sobra após uma rodada de atendimento.
+Simule o dia do evento e estime a maior fila.
 
 Na primeira meia hora do evento, chegam mais pessoas do que a equipe atende?
 
@@ -248,9 +248,9 @@ Quem sobra na primeira meia hora entra na conta da segunda?
 
 O total do dia não diz sozinho qual será a maior fila: depende de como as chegadas se distribuem. Na lotérica, 80 pessoas espalhadas não formavam fila, e 50 chegando juntas na abertura deixavam 30 esperando. Quem espera entra na conta da meia hora seguinte.
 
-A rotina divide a procura igualmente e esconde o pico.
+Você simulou a rotina. Qual das duas distribuições é a do dia do evento?
 
-A fila surge antes do segundo intervalo. Reveja a hipótese de distribuição.
+Você simulou o evento. Olhe a fila no fim da primeira meia hora: o que ela diz sobre quando as pessoas chegam?
 
 Duas pessoas aguardaram. No fim do segundo intervalo a fila zerou, embora tenha existido um pico.
 
@@ -264,15 +264,15 @@ A busca não achou o registro. Isso prova o quê, exatamente?
 
 Compartilhamentos mostram só que muita gente repassou. Para conferir, procure quem tem autoridade sobre o assunto e veja quem publicou, quando e com base em quê. Enquanto nada confirma, como na mensagem do benefício no grupo da família, é só uma alegação.
 
-Procure uma fonte independente da oferta.
+Os comentários são de quem? Eles conseguem confirmar um registro oficial?
 
-A busca não confirmou a informação. Isso não basta para acusar a instituição.
+A fonte está certa. Releia a conclusão: o que a busca mostrou de fato, e o que ela não mostrou?
 
 O reconhecimento segue em aberto. A equipe pode pedir o registro antes de divulgar.
 
 A Débora pediu a um assistente de inteligência artificial um resumo da conta de luz, para o grupo da casa. O texto ficou claro e diz que a conta vence no dia 15. Na conta, é dia 10. “Escreveu tão bem que deve estar certo, não?” Não necessariamente, Zappy. Um assistente desses gera o texto mais provável a partir de muitos exemplos, e escrever bem não garante acertar o dado. Entre o resumo e a conta, qual é a fonte da data? Pense e responda. A conta. O resumo ajuda a escrever; o dado se confere no documento. E quem lê merece saber como ele foi feito: com uma ferramenta, e conferido por quem. Por que contar no grupo que o resumo teve ajuda de uma ferramenta? Agora é a sua vez: decida o que dá para afirmar sobre o anúncio e, depois, corrija o aviso preparado com inteligência artificial.
 
-Corrija o número disponível e deixe claro como o aviso foi preparado.
+Corrija o número de vagas do aviso e diga como ele foi preparado.
 
 Qual dos dois textos você consegue conferir com um registro?
 
@@ -280,9 +280,9 @@ Oito lugares são oito vagas livres? E quem ler o aviso vai saber como ele foi f
 
 Um assistente de inteligência artificial gera o texto mais provável, e escrever bem não garante acertar o dado: o resumo da conta de luz da Débora dizia dia 15, e a conta dizia 10. O dado se confere no documento, e quem lê merece saber como o texto foi feito.
 
-O resumo não é a fonte do saldo.
+O resumo diz dez vagas numa sala de oito lugares. Qual dos dois textos dá para conferir?
 
-Refaça a conta com o registro de hoje. Quem ler o aviso vai saber como ele foi preparado?
+A fonte está certa. Refaça a conta no painel e veja se quem lê o aviso sabe como ele foi feito.
 
 O aviso revisado informa seis vagas, identifica a fonte e reconhece o apoio da inteligência artificial.
 
@@ -296,9 +296,9 @@ Quantas senhas o pedido lista? Cada uma precisa de quê?
 
 Um programa pode produzir instruções para outro executar, e isso se chama metaprogramação: o aplicativo de lembretes da Débora criou a lista de alarmes que o relógio do celular toca. Um bilhete com um número é só um dado e não executa nada.
 
-Escolha uma saída que contenha comandos executáveis.
+A etiqueta saiu, e nenhuma senha foi emitida. O que consegue executar uma emissão?
 
-Conte as três senhas solicitadas.
+O programa está certo. Quantas senhas saíram, e quantas o pedido lista?
 
 O gerador produziu três comandos. A execução emitiu 41, 42 e 43 sem repetir.
 
@@ -312,9 +312,9 @@ O que esta execução mostra sobre outros programas, com outras entradas?
 
 Parar num limite de tempo não prova que um programa nunca terminaria: a atualização do celular do André, parada em 99 por cento, podia estar só demorando. E não existe um vigia que decida sempre, para qualquer programa e qualquer entrada, se ele vai terminar.
 
-O teste precisa permitir o sexto passo.
+O lote parou com um pedido na fila. Quantos passos ele precisa ao todo?
 
-O corte foi do verificador. Limite sua conclusão ao lote observado.
+O lote terminou, bom avanço. Releia as conclusões: o que a primeira parada prova, e sobre quais programas?
 
 Com seis passos, o lote terminou. Interromper cedo não prova repetição infinita.
 
@@ -328,15 +328,15 @@ Depois do primeiro movimento, onde o carrinho está? Confira antes de escolher o
 
 Uma rota é um programa: uma sequência de movimentos em que a ordem decide por onde o robô passa. Na planta da sala do André, ir reto batia no sofá, e os mesmos movimentos em outra ordem contornavam. Teste a sequência na simulação antes de soltar o robô.
 
-A casa à direita da saída está bloqueada.
+O primeiro movimento bateu no bloqueio. Olhe as casas vizinhas da saída.
 
-A linha de cima tem um caminho livre até a bancada.
+O primeiro movimento está certo. Siga o carrinho no painel: de onde ele parte para o segundo?
 
 O carrinho contornou a caixa e chegou à bancada sem atravessar o bloqueio.
 
 No prédio da Débora, o portão da garagem fecha sozinho. Ele tem um sensor perto do chão: enquanto fecha, a cada movimento, confere se tem algo no caminho. “Desliga esse sensor, ele vive parando o portão à toa.” O portão está fechando e um carro entra na frente. Com o sensor ligado, o que o portão faz? Pense e responda. Para. Em muitos modelos, ainda volta a abrir. É uma regra com decisão: se o caminho está livre, continua; se não está, para. E a conferência acontece de novo a cada movimento, porque o mundo muda enquanto o portão anda. Uma lista fixa de movimentos não percebe isso. Por que o portão confere o sensor a cada movimento, e não só uma vez, no começo? Agora é a sua vez: leve o carrinho até a bancada e, depois, programe o que ele faz quando o sensor encontra uma caixa.
 
-Avance nas três casas livres e evite a colisão na quarta.
+Programe o sensor para o carrinho percorrer a pista sem bater.
 
 O que o carrinho deve fazer quando a próxima casa está livre?
 
@@ -344,15 +344,15 @@ E quando o sensor encontra a caixa? Há mais de um jeito seguro?
 
 Um sensor permite uma regra com decisão: se o caminho está livre, segue; se não está, para. No portão da garagem do prédio da Débora, a conferência acontece a cada movimento, porque o mundo muda enquanto o portão anda.
 
-A pista começa livre. Use as três casas disponíveis.
+O carrinho nem saiu da base, com a pista livre à frente. Releia a regra da casa livre.
 
-Se a caixa aparecer, não avance. Decida se quer emitir o aviso.
+Ele avança bem nas casas livres. Veja o que a sua regra faz quando o sensor encontra a caixa.
 
 O carrinho parou na posição três, antes da caixa. O alerta é opcional e o sensor protegeu o percurso.
 
 Todo mês, o André passa a limpo, numa planilha, os gastos e as vendas das marmitas. Levava uma hora. Agora o banco exporta o extrato, e a planilha importa tudo e separa por tipo em 5 minutos. “A planilha classificou sozinha, pode mandar para o contador assim.” Só que ela classificou como venda o Pix da irmã dele, que pagou um empréstimo. Conferir os casos estranhos leva mais 15 minutos. Com 5 minutos de importação e 15 de conferência, quanto leva o fechamento agora? Diga o número. Vinte minutos. A automação mudou o trabalho do André: tirou a parte repetitiva e deixou com ele o que pede conhecer a própria vida. Em que tipo de lançamento você não deixaria a planilha decidir sozinha? Guarde essa ideia, porque daqui a pouco é você quem vai redesenhar o registro de pedidos da oficina.
 
-Escolha como registrar os dez pedidos dentro do prazo, sem perder a chance de corrigir um erro, e diga quanto tempo leva.
+Monte a rotina dos dez pedidos dentro do prazo e diga quanto tempo ela leva.
 
 Quanto tempo leva cada etapa da sua rotina? Some todas.
 
@@ -360,15 +360,15 @@ Se o lote trouxer uma duplicação, quem percebe e corrige?
 
 A automação muda o trabalho: tira a parte repetitiva, e a conferência continua com quem conhece o caso. A planilha do André importava o extrato em 5 minutos, mas classificou o Pix da irmã como venda, e a conferência levava mais 15.
 
-O registro manual sozinho já passa do prazo.
+Compare no painel o tempo do registro com o prazo de 30 minutos.
 
-Some as etapas da rotina que você escolheu. Alguém confere as duplicações?
+O registro está certo. Alguém confere as duplicações? Some as etapas da rotina que você montou.
 
 A nova rotina leva 22 minutos. A decisão sobre duplicações continua com a equipe.
 
 A associação de moradores escreve a ata das reuniões num documento online. A Débora, da diretoria, trabalha no turno da noite e não vai às reuniões, mas precisa revisar a ata. O documento estava com a opção qualquer pessoa com o link pode editar, e um parágrafo sumiu. Com essa opção, quem consegue mudar a ata? Pense e responda. Qualquer pessoa com o link, até quem não é da diretoria. Colaborar num documento é combinar três coisas: quem pode editar, como cada um deixa a sua revisão, mesmo em outro horário, e como voltar a uma versão anterior. E precisa funcionar para todo mundo, inclusive para quem não usa mouse. Como a Débora revisa a ata no turno dela, sem que ninguém perca o que ela sugeriu? Agora é a sua vez: redesenhe o registro de pedidos e, depois, a revisão da agenda da oficina.
 
-Permita revisar em outro horário, com teclado e sem edição pública.
+Combine como a equipe revisa a agenda.
 
 Quem precisa de permissão para editar?
 
@@ -376,9 +376,9 @@ Como alguém que não pôde ir à reunião vê o que mudou e deixa a sua opiniã
 
 Colaborar num documento é combinar quem pode editar, como cada pessoa deixa a revisão, mesmo em outro horário, e como voltar a uma versão anterior. Na ata da associação, o link aberto para editar fez sumir um parágrafo, e a Débora, que trabalha à noite, precisava revisar sem ir à reunião.
 
-A edição aberta expõe o documento a alterações externas.
+Com essa permissão, quem mais consegue mudar a agenda?
 
-Comentários registram a revisão. Os botões também precisam aceitar teclado.
+A permissão está certa. Quem não foi à reunião consegue revisar? E quem usa só o teclado?
 
 A agenda pode ser revisada em outro horário, com acesso restrito e alternativa ao mouse.
 
@@ -392,15 +392,15 @@ Que dados a moderação precisa para analisar o caso, e quais não precisa?
 
 Repassar uma ofensa, mesmo para criticar, expõe a pessoa de novo. Uma resposta que protege apoia em particular, sem pedir explicação, e leva o caso a quem pode agir, com só o necessário, como no grupo do trabalho do André, quando zombaram do sotaque de uma colega.
 
-O apoio não exige exposição pública.
+Releia o apoio: ele deixa a colega mais exposta ou menos?
 
-Encaminhe à moderação sem repassar a lista do grupo.
+O apoio está certo. Quem pode agir sobre o caso, e o que essa pessoa precisa receber?
 
 O caso foi encaminhado na simulação sem expor novamente a pessoa atingida.
 
 O André recebe pedidos de marmita pelo celular a qualquer hora, e responde até meia-noite. Dorme mal e começa o dia cansado na cozinha. Um pedido para amanhã, mandado às onze da noite, precisa de resposta na hora? Pense e responda. Não precisa. Pode esperar a manhã. Estar disponível o tempo todo tem preço no sono, na atenção e na saúde. Um jeito de cuidar disso é combinar regras claras: um horário de atendimento, uma resposta automática que diz quando os pedidos serão lidos e uma anotação do que ficou pendente, para retomar de manhã sem depender da memória. E se aparecer um caso que não pode esperar, como alguém consegue avisar sem que o André fique de plantão todas as noites? Agora é a sua vez: apoie a pessoa atingida na reunião e, depois, organize os avisos da equipe fora do horário.
 
-Preserve o descanso da equipe e a continuidade do atendimento.
+Decida o que fazer com os avisos que chegam às 20 h.
 
 Qual dos três avisos não pode esperar até a manhã?
 
@@ -408,15 +408,15 @@ Depois da pausa, quem assume sabe o que ficou pendente?
 
 Estar disponível o tempo todo tem preço no sono e na atenção. Separe o que não pode esperar do que espera a manhã, combine um horário e anote o que ficou pendente, como o André com os pedidos de marmita que chegavam às onze da noite.
 
-Os avisos comuns podem aguardar o novo turno.
+Dois avisos comuns tocaram fora do expediente. Eles precisam chegar agora?
 
-Quem precisa ser acordado por uma urgência? E o próximo turno, onde encontra o que falta?
+Os avisos comuns estão certos. Quem precisa ser acordado por uma urgência? E o próximo turno, onde encontra o que falta?
 
 O plantão recebe a urgência. A equipe retoma com o resumo e uma pendência registrada.
 
 A Débora organiza um bazar beneficente na igreja e está montando o cartaz. Numa busca de imagens, encontrou uma foto linda de roupas penduradas. “Pego a foto da busca e escrevo imagem da internet embaixo.” Escrever o nome de quem fez a foto, ou de onde ela veio, já autoriza usar? Pense e responda. Não autoriza. Crédito não é permissão. Toda obra tem autor, e quem decide como ela pode ser usada é o autor, pela licença. Algumas licenças, como as Creative Commons, já dão permissão de uso, desde que você cite a obra, o autor e a licença. Outras não dão permissão nenhuma. E uma foto feita por alguém do bazar é de quem fez. Onde você procuraria uma imagem que pode usar, e o que anotaria junto dela? Guarde essa ideia, porque daqui a pouco é você quem vai escolher o que entra no aviso da oficina.
 
-Escolha um recurso autorizado e indique a autoria correspondente.
+Escolha uma imagem para o aviso e dê o crédito dela.
 
 Qual material ainda não tem autorização de uso?
 
@@ -424,15 +424,15 @@ A ficha de crédito descreve o mesmo material que você escolheu?
 
 Crédito não é permissão: quem decide como uma obra pode ser usada é o autor, pela licença. Algumas licenças, como as Creative Commons, permitem o uso com o crédito da obra, do autor e da licença; outras não permitem. A foto do bazar da Débora vinha de uma busca, sem permissão conhecida.
 
-A fotografia exige autorização antes da publicação.
+Quem aparece na foto autorizou o uso? Dar crédito resolve isso?
 
-Uma obra da associação e uma obra externa precisam de créditos diferentes.
+O material pode ser usado. O crédito que você escolheu fala desse mesmo material?
 
 O crédito corresponde ao material autorizado. Uma nova adaptação também precisa ser indicada.
 
 Um folheto da campanha de vacinação do bairro circulou com o endereço errado: dizia rua das Flores, 120, e o certo é 210. Quem fez o folheto apagou a imagem do grupo onde postou. Apagar o folheto errado avisa quem já tinha repassado? Responda em voz alta. Não avisa. Quem repassou continua com o endereço errado. Uma boa correção diz o que mudou, de quanto para quanto, quando e com base em quê, e vai pelos mesmos caminhos por onde o erro andou. E precisa chegar a todo mundo: o endereço escrito em texto, e não só dentro da imagem, chega também a quem usa leitor de tela, que lê o texto em voz alta. Que frase curta você mandaria para corrigir, sem deixar dúvida sobre qual endereço vale? Agora é a sua vez: monte o aviso com o material certo e, depois, publique a correção do horário da oficina.
 
-Publique a correção do horário para quem recebeu a primeira versão, de um jeito que todas as inscritas consigam entender.
+Publique a correção do horário do evento.
 
 Qual documento diz o horário certo hoje?
 
@@ -440,17 +440,17 @@ Quem não ouve áudio recebe a correção completa? E quem recebeu a primeira ve
 
 Apagar um aviso errado não avisa quem já repassou. Uma correção diz o que mudou, de quanto para quanto, quando e com base em quê, e vai pelos mesmos caminhos do erro, como no folheto da vacinação com o endereço trocado. Em texto, ela chega também a quem usa leitor de tela.
 
-O primeiro horário foi substituído na ata.
+O horário publicado é o da ata de hoje?
 
-A informação precisa estar acessível sem som e chegar ao público original.
+O horário está certo. Agora confira quem a correção alcança e em que formato.
 
 O grupo recebe a correção das dez horas, com texto, fonte e data. Esta é uma prévia local.
 
 O posto de saúde do bairro tem 12 consultas por dia, entre manhã e tarde. Pelos registros, a procura é de 9 pessoas de manhã e 3 à tarde. “Seis e seis é o mais justo, ninguém pode reclamar.” Dividindo seis e seis, quantas pessoas da manhã ficam sem consulta? Diga o número. Três, e à tarde sobram três vagas vazias. São 12 vagas para 12 pessoas, e mesmo assim gente fica sem atendimento, porque a vaga só serve no horário em que a pessoa pode ir. Uma boa divisão nasce dos dados da procura, e não da conta mais simples. E nem sempre é você quem decide: às vezes, é preciso negociar. Se a direção só aceitar até 8 consultas de manhã, que proposta você levaria, e que dado usaria para defendê-la? Guarde essa ideia, porque daqui a pouco é você quem vai dividir as vagas da oficina.
 
-Atenda cinco pedidos de manhã e três à tarde sem aumentar a capacidade.
+Divida as oito vagas do dia entre manhã e tarde e estime a espera.
 
-O total de vagas não indica se elas estão no horário necessário.
+Quantas pessoas pediram cada turno?
 
 Compare, turno a turno, a procura com as vagas.
 
@@ -458,13 +458,13 @@ O total de vagas não diz se elas estão no horário em que as pessoas podem ir.
 
 Compare a procura de cada turno com as vagas nesse horário.
 
-Em algum turno sobrou vaga enquanto alguém esperava no outro?
+A divisão está certa. Confira no painel quantas pessoas ficaram em espera.
 
 Com cinco vagas de manhã e três à tarde, não há espera nem ociosidade.
 
 O André vai contratar uma ajudante e precisa decidir quantas marmitas fazer para o almoço e quantas para o jantar. A procura muda: na segunda, os pedidos se concentram no almoço; na sexta, no jantar. Ele montou uma divisão olhando só a segunda. Uma divisão que funciona na segunda serve também para a sexta? Pense e responda. Nem sempre. A procura mudou, e a mesma divisão pode sobrar num turno e faltar no outro. Um plano bom é testado em mais de um cenário, e os resultados ficam guardados lado a lado. Ao apresentar, você diz a escolha, o que ela resolve e o que o teste não cobriu. Ao apresentar a sua escolha à equipe, que limite do seu teste você contaria junto? Agora é a sua vez: divida as vagas da oficina entre os turnos e, depois, monte a agenda que aguenta os dois cenários.
 
-Planeje 10 vagas para os dois cenários com no máximo uma pessoa em espera por cenário.
+Divida 10 vagas para que, nos dois cenários, no máximo uma pessoa espere.
 
 Teste primeiro a maior procura de manhã e depois a maior procura da tarde.
 
@@ -472,8 +472,8 @@ Qual divisão deixa no máximo uma pessoa esperando em A? E em B?
 
 Um plano bom é testado em mais de um cenário, com os resultados guardados lado a lado. A divisão que o André fez olhando só a segunda sobrava no almoço e faltava no jantar da sexta. Ao apresentar, diga a escolha, o que ela resolve e o que o teste não cobriu.
 
-Uma distribuição extrema deixa duas pessoas em espera em um dos dias.
+Veja nos dois cenários quantas pessoas ficaram esperando com essa divisão.
 
-Deixe a espera explícita e mantenha os dois resultados para comparação.
+A divisão funciona nos dois cenários. Quem espera aparece na agenda? E os dois testes ficaram guardados?
 
 O plano limita a espera nos dois cenários. Compare agora o efeito de mudar uma vaga de turno.

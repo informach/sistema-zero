@@ -54,7 +54,8 @@
                       "nome": "Fundo",
                       "opcoes": ["Céu", "Areia", "Hortelã"]
                     }
-                  ]
+                  ],
+                  "exemplo": [1, 2, 1]
                 },
                 "solution": {
                   "mechanic": "aula_ct_computacao",
@@ -121,7 +122,8 @@
                       "nome": "Convite",
                       "opcoes": ["Faça menos barulho", "Leve o lixo de volta"]
                     }
-                  ]
+                  ],
+                  "exemplo": [1, 0]
                 },
                 "solution": {
                   "mechanic": "aula_ct_computacao",

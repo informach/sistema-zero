@@ -30,9 +30,9 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Pare na bandeira. Escolha a regra e preveja quantos passos dará.",
+                "prompt": "Faça o trem parar na bandeira. Escolha a regra e preveja os passos.",
                 "hints": [
-                  "Três passos podem levar o trem longe demais.",
+                  "Imagine o trem andando com cada regra. Onde ele para?",
                   "Conte os espaços entre o trem e a bandeira."
                 ],
                 "config": {
@@ -45,7 +45,7 @@
                   "mechanic": "aula_exp_computacao",
                   "cena": "parada",
                   "planos": [[1, 2]],
-                  "ajuste": "Três passos passam da bandeira. Teste a regra que olha o sinal.",
+                  "ajuste": "Com três passos, o trem passou da bandeira. Qual regra para no lugar certo?",
                   "tente": "Conte as mudanças de casa, sem contar a partida.",
                   "explanation": "O trem andou duas casas. A bandeira fez o trem parar."
                 }
@@ -60,7 +60,7 @@
                 "kind": "faisca_game",
                 "prompt": "A bandeira está na partida. Faça o trem parar lá.",
                 "hints": [
-                  "Procure a regra que olha antes de andar.",
+                  "Com cada regra, o trem sai do lugar?",
                   "Se já chegou, precisa sair do lugar?"
                 ],
                 "config": {
@@ -73,8 +73,8 @@
                   "mechanic": "aula_exp_computacao",
                   "cena": "partida",
                   "planos": [[1, 0]],
-                  "ajuste": "Com três passos o trem sai da estação. Use o sinal.",
-                  "tente": "O trem já chegou. Tente zero passos.",
+                  "ajuste": "Com três passos, o trem sai da bandeira. Qual regra olha antes de andar?",
+                  "tente": "Quantos passos o trem dá se já começa na bandeira?",
                   "explanation": "Zero passos! O trem viu a bandeira antes de andar."
                 }
               }

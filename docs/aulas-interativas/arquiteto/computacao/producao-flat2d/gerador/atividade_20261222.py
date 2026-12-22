@@ -196,13 +196,136 @@ ATIVIDADE = {
     ),
 }
 
+# Passada da régua da Faísca (22/12/2026, docs/aulas-interativas/REVISAO-DAS-EXPERIENCIAS.md), por
+# cima da revisão acima: o pedido é uma ação só, curta (ele aparece no balão do Zappy, em letra
+# grande), sem o dado que decide uma escolha; o que é dado ou regra do mundo vai para o quadro, e a
+# regra obrigatória que só estava numa pista (o minuto por caixa da aula 6, o portão da aula 15)
+# entra no quadro. O `tente` é o retorno de quem acertou a primeira escolha e errou uma das outras:
+# começa reconhecendo o avanço e diz onde olhar, sem dar a escolha. Vale por último.
+REGUA_FAISCA = {
+    (1, 0): dict(
+        prompt='Monte a lista dos postos que precisam de reposição.',
+        tente='A regra está certa. Agora pense em quem vai levar os kits: o que a lista precisa guardar?',
+    ),
+    (1, 1): dict(
+        prompt='Chegaram dois kits para o posto B. Atualize o saldo dele.',
+        tente='A posição está certa. Agora a operação: o kit que já estava em B continua contado?',
+    ),
+    (2, 0): dict(
+        tente='O primeiro código está certo. Leia a fila da esquerda para a direita: onde um código é maior que o seguinte?',
+    ),
+    (2, 1): dict(
+        tente='O primeiro meio está certo. Agora: que trecho ainda pode ter o 12? O meio dele é a próxima consulta.',
+    ),
+    (3, 0): dict(
+        prompt='Programe a função que desenha a árvore de luz.',
+        quadro='A árvore tem três níveis de ramos. A função começa no nível 3, e cada ramo chama a função duas vezes.',
+        tente='A parada está certa. Agora siga os níveis a partir do 3: a árvore desenhou os três?',
+    ),
+    (3, 1): dict(
+        tente='A chamada está certa. Agora olhe a volta: soma(4) contou as cadeiras das fileiras de baixo?',
+    ),
+    (4, 0): dict(
+        prompt='Programe o totem para levar cada visitante ao lugar certo.',
+        tente='Quem veio passear está no lugar certo. Siga o ramo de quem tem oficina: o lugar escolhido combina com som ou sem som?',
+    ),
+    (4, 1): dict(
+        tente='O primeiro trecho está certo. Agora confira onde o segundo trecho termina.',
+    ),
+    (5, 0): dict(
+        tente='O ingresso já abre a catraca. Mas o segundo visitante passou sem ingresso: o que acontece depois da passagem?',
+    ),
+    (5, 1): dict(
+        tente='A entrada com ingresso continua certa. Agora o fim do prazo: em que estado a catraca fica?',
+    ),
+    (6, 0): dict(
+        prompt='Conte as quatro caixas em dois minutos e registre o total.',
+        quadro='Fila de caixas com 2, 5, 4 e 1 kits. O balcão A conta as primeiras da fila, e o B, as outras, ao mesmo tempo. Cada caixa leva um minuto.',
+        hints=['Quantos minutos o balcão mais carregado vai levar?',
+               'Depois do teste, o registro bate com o total das quatro caixas?'],
+        tente='A divisão cabe nos dois minutos. Agora o registro: ele junta o que os dois balcões contaram?',
+    ),
+    (6, 1): dict(
+        tente='Começar por uma leitura está certo. Agora acompanhe o saldo: quando o segundo balcão lê, a primeira retirada já foi gravada?',
+    ),
+    (7, 0): dict(
+        tente='O pedido começa no lugar certo. Agora olhe onde a ligação caiu: a rede do pavilhão alcança o serviço sozinha?',
+    ),
+    (7, 1): dict(
+        tente='A réplica tem a mudança de hoje. Agora: por qual conexão o pedido chega até ela?',
+    ),
+    (8, 0): dict(
+        prompt='Decida o que fazer com essa mensagem.',
+        tente='O anexo ficou seguro. Falta a confirmação: se a mensagem for falsa, quem responde ao remetente fala com quem?',
+    ),
+    (8, 1): dict(
+        prompt='Decida o que fazer com o computador da feira.',
+        tente='Parar de usar foi a escolha certa. Agora o relato: conte ao suporte o que você viu, não o que acha.',
+    ),
+    (9, 0): dict(
+        prompt='Proteja a lista guardada no aparelho da feira.',
+        tente='O disco está protegido. Mas, depois do desbloqueio, quem consegue abrir a lista?',
+    ),
+    (9, 1): dict(
+        prompt='Envie o relatório com segurança.',
+        tente='O caminho está protegido. Agora o destino: quem vai estar do outro lado?',
+    ),
+    (10, 0): dict(
+        tente='A origem está certa. Agora os contatos: eles mudam alguma coisa na rota?',
+    ),
+    (10, 1): dict(
+        prompt='Leia a cláusula e decida o que fazer com os lembretes.',
+        tente='Você achou o uso a mais. Agora releia a pergunta e a decisão: elas tratam do que ainda falta saber?',
+    ),
+    (11, 0): dict(
+        prompt='Confira se o resumo da IA está certo.',
+        tente='A conta está certa. Agora: quem respondeu à pergunta? E o que fazer antes de falar pela cidade?',
+    ),
+    (11, 1): dict(
+        prompt='Analise o vídeo antes de acreditar na promessa.',
+        tente='A finalidade está certa. Agora: que dado mostraria se a fila ficou mesmo menor? Esse dado já existe?',
+    ),
+    (12, 0): dict(
+        prompt='O boato chegou ao grupo dos inscritos. Corrija o aviso.',
+        tente='A fonte está certa. Agora a mensagem e o público: quem recebeu o boato vai ver a correção?',
+    ),
+    (12, 1): dict(
+        prompt='Escolha a imagem da página pública da feira e o crédito dela.',
+        tente='Essa imagem pode ir para a página pública. Agora o crédito: ele é o da imagem que você escolheu?',
+    ),
+    (13, 0): dict(
+        prompt='Decida qual bairro recebe o transporte primeiro.',
+        quadro='Sem transporte • Centro, 20 de 100 pessoas. Vale, 12 de 30. A prioridade é do bairro em que a parcela sem transporte é maior.',
+        tente='A parcela do Centro está certa. Agora o Vale: quantos de cada cem precisam de transporte?',
+    ),
+    (13, 1): dict(
+        tente='A versão digital cabe no plano. Agora: como se inscreve quem está sem internet nenhuma?',
+    ),
+    (14, 0): dict(
+        prompt='Programe o painel de avisos do bairro.',
+        tente='O horário cabe no limite de energia. Agora: quem pode propor avisos e questionar as escolhas?',
+    ),
+    (14, 1): dict(
+        prompt='Decida a nova escala da fila e como acompanhá-la.',
+        tente='A escala escolhida preserva as pausas. Agora: o que a equipe faz se ela falhar, e o que vale acompanhar?',
+    ),
+    (15, 0): dict(
+        prompt='Entregue a bateria ao Palco.',
+        quadro='Energia inicial • 5. Estação → Oficina custa 3. Estação → Solar custa 1 e recupera 2. Solar → Oficina custa 2. Oficina → Palco custa 2. O Palco só recebe entregas com bateria.',
+        tente='A rota chega ao Palco. Agora a bateria: ela vai com você? E o portão recusa quem chega sem ela?',
+    ),
+    (15, 1): dict(
+        tente='A energia inicial pode funcionar. Agora some energia e recarga: dá para a rota? E o portão barra quem chega sem bateria?',
+    ),
+}
+
 mudou = 0
 for n in range(1, 16):
     arq = CURSO / 'nativo' / f'aula-{n}.manifesto.json'
     texto = arq.read_text(encoding='utf-8')
     m = json.loads(texto)
     for j, mo in enumerate(m['blocks'][-1]['content']['activity']['momentos']):
-        novo = ATIVIDADE.get((n, j), {})
+        novo = {**ATIVIDADE.get((n, j), {}), **REGUA_FAISCA.get((n, j), {})}
         i = mo['interaction']
         cfg, sol = i['config'], i['solution']
         for campo, valor in novo.items():

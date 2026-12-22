@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Priorize o bairro com maior proporção de pessoas sem transporte.",
+                "prompt": "Decida qual bairro recebe o transporte primeiro.",
                 "hints": [
                   "Cada bairro tem o seu próprio total.",
                   "Quantos de cada dez inscritos do Vale precisam de transporte?"
@@ -40,7 +40,7 @@
                   "cena": "bairro",
                   "historia": "A escola conseguiu alguns notebooks para emprestar e precisa decidir por qual turma começar. No oitavo A, 10 de 40 estudantes não têm computador em casa; no oitavo B, 9 de 20. Pelo número de pessoas, o A parece precisar mais: 10 contra 9. Mas cada turma tem um total diferente. Dentro do A, 10 em 40 é um em cada quatro, 25%. Dentro do B, 9 em 20 é quase metade, 45%. Número absoluto e proporção respondem perguntas diferentes, e o critério escolhido muda quem vem primeiro. Em número de pessoas, qual turma tem mais estudantes sem computador? Aponte. O oitavo A, com 10. Se a pergunta é onde a falta pesa mais, que número você usaria? E quem ficaria para depois olhando só o total? Guarde essa ideia, porque daqui a pouco é você quem vai decidir onde a feira testa primeiro um transporte de apoio.",
                   "titulo": "Número ou proporção?",
-                  "quadro": "Centro • 20 de 100. Vale • 12 de 30. Compare a parcela dentro de cada bairro.",
+                  "quadro": "Sem transporte • Centro, 20 de 100 pessoas. Vale, 12 de 30. A prioridade é do bairro em que a parcela sem transporte é maior.",
                   "grupos": [
                     {
                       "nome": "Centro",
@@ -66,7 +66,7 @@
                   "cena": "bairro",
                   "planos": [[0, 2, 1]],
                   "ajuste": "O Centro já tem base de cem pessoas.",
-                  "tente": "Use a proporção dentro do Vale. Depois compare as barras, não os números absolutos.",
+                  "tente": "A parcela do Centro está certa. Agora o Vale: quantos de cada cem precisam de transporte?",
                   "explanation": "O Vale tem quarenta por cento contra vinte do Centro. O critério escolhido muda a prioridade."
                 }
               }
@@ -106,7 +106,7 @@
                   "cena": "acesso",
                   "planos": [[1, 1]],
                   "ajuste": "Trinta megabytes ultrapassam o plano disponível.",
-                  "tente": "Sem rede, o formulário não abre. Mantenha uma opção presencial de igual valor.",
+                  "tente": "A versão digital cabe no plano. Agora: como se inscreve quem está sem internet nenhuma?",
                   "explanation": "Texto leve e atendimento presencial cobrem os três perfis simulados. A turma ainda precisa ouvir quem usa cada opção."
                 }
               }
