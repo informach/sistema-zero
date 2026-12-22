@@ -7,6 +7,7 @@ import {
   PINTA_LIMITS,
 } from '../core/project'
 import { clearIdbMock, setIdbWriteGuard } from '../testing/idbMock'
+import { uniqueName } from './importPlan'
 
 const { createGalleryStore } = await import('./galleryStore')
 const { setPintaStorageNamespace, listAllAssets, persistAssets } = await import('./persistence')
@@ -139,6 +140,27 @@ describe('galleryStore — CRUD sobre o IndexedDB local', () => {
         .create({ kind: 'pixel-background', name: 'Heroi', width: 8, height: 8 }),
     ).toBeNull()
     expect(store.getState().mutateError).toBe(COPY.newAsset.nameTaken)
+  })
+
+  it('numera criações automáticas simultâneas na ordem em que são salvas', async () => {
+    const store = createGalleryStore()
+    const { create, createPrepared } = store.getState()
+    const prepared = createPixelBackgroundAsset({ name: 'meu-desenho', width: 8, height: 8 })
+    const input = { kind: 'pixel-sprite', name: 'meu-desenho', frameSize: 16 } as const
+    const saved = await Promise.all([
+      createPrepared(prepared),
+      create(input, { autoName: true }),
+      create(input, { autoName: true }),
+    ])
+    const names = ['meu-desenho', 'meu-desenho-2', 'meu-desenho-3']
+    expect(saved.map((asset) => asset?.name)).toEqual(names)
+    expect((await listAllAssets()).map((asset) => asset.name).sort()).toEqual(names)
+  })
+
+  it('continua numerando depois do sufixo 999', () => {
+    const base = 'meu-personagem'
+    const taken = new Set([base, ...Array.from({ length: 998 }, (_, i) => `${base}-${i + 2}`)])
+    expect(uniqueName(base, taken)).toBe(`${base}-1000`)
   })
 
   it('rename valida unicidade e persiste', async () => {

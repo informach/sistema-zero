@@ -6,7 +6,12 @@ import { BUILTIN_ART } from '@sistemazero/edisvg/builtins'
 import { PrivateZappyVoice } from '@sistemazero/member-shell/components/private-zappy-voice'
 import { VoiceInputButton } from '@sistemazero/member-shell/components/voice-input/voice-input-button'
 import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
-import { PensaApiError, type PensaHostAdapter, type PensaTransport } from '@sistemazero/pensa'
+import {
+  PensaApiError,
+  type PensaHostAdapter,
+  PensaStudioOpenError,
+  type PensaTransport,
+} from '@sistemazero/pensa'
 import {
   CreatorPresentationActionsProvider,
   CreatorPresentationProvider,
@@ -240,6 +245,8 @@ export function PensaClient({
                     return (
                       (await cloud.peek(projectId, { signal: AbortSignal.timeout(12000) })) !== null
                     )
+                  } catch (cause) {
+                    throw new PensaStudioOpenError('cloud-check', { cause })
                   } finally {
                     cloud.dispose()
                   }

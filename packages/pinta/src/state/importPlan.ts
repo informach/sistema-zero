@@ -13,16 +13,14 @@ import { isObjectLayer, isTilesetKind, PINTA_LIMITS, type PintaAsset } from '../
 import { pintaDoorBinding } from '../core/sceneMapClosure'
 
 /** Nome único por sufixo numérico (`heroi` → `heroi-2`), respeitando o teto. */
-export function uniqueName(base: string, taken: Set<string>): string | null {
+export function uniqueName(base: string, taken: ReadonlySet<string>): string {
   if (!taken.has(base)) return base
-  // Sem teto de desenhos na galeria, o sufixo vai até 999 antes de desistir.
-  for (let n = 2; n <= 999; n += 1) {
+  for (let n = 2; ; n += 1) {
     const suffix = `-${n}`
     const prefix = base.slice(0, PINTA_LIMITS.maxNameChars - suffix.length).replace(/-+$/, '')
     const candidate = `${prefix}${suffix}`
     if (!taken.has(candidate)) return candidate
   }
-  return null
 }
 
 export interface ImportCopyIdentity {
@@ -95,11 +93,6 @@ export function planImport<Asset extends PintaWorkshopAsset>(
       continue
     }
     const name = uniqueName(nameForCopy(asset), taken)
-    if (!name) {
-      skipped += 1
-      error ??= COPY.newAsset.nameTaken
-      continue
-    }
     const clone = cloneWithNewIds(asset, name, identities.get(asset.id))
     if (
       (asset.kind === 'pixel-sprite' || asset.kind === 'vector-sprite') &&

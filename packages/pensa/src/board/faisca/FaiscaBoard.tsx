@@ -21,14 +21,13 @@ import {
   useRef,
   useState,
 } from 'react'
-import type { PensaHostAdapter } from '../../core/types'
+import { type PensaHostAdapter, PensaStudioOpenError } from '../../core/types'
 import { ItemArt, MiniArt } from './FaiscaArt'
 import {
-  ESTUDIO_NAO_ABRIU,
+  ESTUDIO_FALHA,
   FICAR_NO_PENSA,
   FxNaoVeio,
   FxPassagemIndo,
-  IDEIA_CONTINUA_NO_PENSA,
   PASSAGEM_INDO_ESTUDIO,
 } from './FaiscaPassagem'
 import { ActionsSheet, BridgeSheet, ChooseSheet, DrawSheet, FiguresSheet } from './FaiscaSheets'
@@ -147,7 +146,8 @@ export function FaiscaBoard({
   const [bridge, setBridge] = useState(false)
   const [naming, setNaming] = useState(false)
   const [history, setHistory] = useState(false)
-  const [studio, setStudio] = useState<'idle' | 'opening' | 'failed'>('idle')
+  const [studio, setStudio] = useState<'idle' | 'opening' | keyof typeof ESTUDIO_FALHA>('idle')
+  const studioFailure = studio === 'idle' || studio === 'opening' ? null : ESTUDIO_FALHA[studio]
   const storyButton = useRef<HTMLButtonElement | null>(null)
   const studioButton = useRef<HTMLButtonElement | null>(null)
   const opener = useRef<HTMLElement | null>(null)
@@ -155,6 +155,8 @@ export function FaiscaBoard({
   const who = view.items.quem
   const next = faiscaNextSlot(view)
   const complete = next === null
+  // Uma gravação falha trava a edição do quadro, mas a nova tentativa precisa poder concluí-la.
+  const canTryStudio = !readOnly && (complete || linked) && balloon === null && studio !== 'opening'
   const pintaDrawings = adapter.pintaDrawings
   const mascot = adapter.mascotImages
   const zappyTalk = mascot?.speaking ?? mascot?.happy
@@ -202,15 +204,15 @@ export function FaiscaBoard({
   }
 
   async function openStudio() {
-    if (!onOpenStudio || studio === 'opening') return
+    if (!onOpenStudio || !canTryStudio) return
     setSelected(null)
     setStudio('opening')
     try {
       await onOpenStudio()
       setStudio('idle')
       setBridge(false)
-    } catch {
-      setStudio('failed')
+    } catch (error) {
+      setStudio(error instanceof PensaStudioOpenError ? error.reason : 'failed')
     }
   }
 
@@ -391,7 +393,7 @@ export function FaiscaBoard({
             ref={studioButton}
             type="button"
             className="pz-fx-cta pz-fx-cta--studio"
-            disabled={blocked || balloon !== null || studio === 'opening'}
+            disabled={blocked || !canTryStudio}
             onClick={() => {
               setSelected(null)
               if (linked) void openStudio()
@@ -413,13 +415,13 @@ export function FaiscaBoard({
       {studio === 'opening' && !bridge ? (
         <FxPassagemIndo frase={PASSAGEM_INDO_ESTUDIO} de="ideia" para="estudio" />
       ) : null}
-      {studio === 'failed' && !bridge ? (
+      {studioFailure && !bridge ? (
         <FxNaoVeio
-          titulo={ESTUDIO_NAO_ABRIU}
-          detalhe={IDEIA_CONTINUA_NO_PENSA}
+          {...studioFailure}
           zappy={zappyThinking}
           listen={listen}
           onRetry={() => void openStudio()}
+          retryDisabled={!canTryStudio}
           ficar={{ rotulo: FICAR_NO_PENSA, onClick: () => setStudio('idle') }}
         />
       ) : null}
@@ -483,7 +485,8 @@ export function FaiscaBoard({
           zappy={mascot?.happy}
           listen={listen}
           opening={studio === 'opening'}
-          failed={studio === 'failed'}
+          failure={studioFailure}
+          hasPinta={Boolean(pintaDrawings)}
           zappyThinking={zappyThinking}
           onStay={() => setStudio('idle')}
           returnFocusTo={studioButton}
