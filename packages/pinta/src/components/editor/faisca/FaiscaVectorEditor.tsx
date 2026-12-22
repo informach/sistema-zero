@@ -1172,8 +1172,8 @@ function EditorDasFaixas({
     animationId,
     frameIndex,
     gallery,
-    // Na aula não há jogo para reenviar (o bloco é a entrega).
-    send: aula.naAula ? undefined : adapter.resyncToStudio,
+    // A edição iniciada pelo Pensa volta ao plano pela ação explícita do editor.
+    send: aula.naAula || applyDrawingToPlan ? undefined : adapter.resyncToStudio,
     onFailure: (message) => showToast(message ?? COPY.editor.studioSyncFailed),
   })
 

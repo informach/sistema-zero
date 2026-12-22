@@ -7,6 +7,11 @@ type Point = Strokes[number][number]
 export const FAISCA_SKETCH_SPRITE_SIZE = 256
 export const FAISCA_SKETCH_INK = { color: '#0f1a33', width: 10 } as const
 
+/** Identifica a cópia editável criada pelo Caprichar para este quadro. */
+export function faiscaPintaSketchId(boardId: string): string {
+  return `pensa-${boardId.toLowerCase()}`
+}
+
 export function strokePath(stroke: readonly Point[]): string {
   const first = stroke[0]
   if (stroke.length === 1 && first) return `M${first.x} ${first.y}l.1 .1`

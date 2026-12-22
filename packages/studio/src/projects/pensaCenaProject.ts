@@ -8,7 +8,11 @@
  * criança já programou. O palco nunca é sobrescrito por aqui (mudar o quadro depois não apaga os
  * blocos); a faixa "Minha ideia" do editor lê a história de novo a cada abertura.
  */
-import { type PensaFaiscaStory, pensaIdeaProjectId } from '@sistemazero/core/pensa/faisca'
+import {
+  faiscaPintaSketchId,
+  type PensaFaiscaStory,
+  pensaIdeaProjectId,
+} from '@sistemazero/core/pensa/faisca'
 import type { CenaStageKind } from '../official-extensions/cena-viva/stage'
 import { readAllKeys } from '../state/idbTransaction'
 import { loadProjectSummaryById } from '../state/projectListStorage'
@@ -72,10 +76,11 @@ export async function openCenaProjectFromPensaStory(
   signal?.throwIfAborted()
   // Os jogos existentes conservam seus blocos e materiais. Na primeira criação,
   // a cópia do quadro continua funcionando sem Pinta, sem rede ou com a arte alterada.
+  // O Caprichar leva ao Estúdio a imagem confirmada no quadro como material independente.
   const source = story.personagemPintaId
   const image = story.imagens?.quem
   const actor =
-    source && image && options.loadActor
+    source && source !== faiscaPintaSketchId(options.boardId) && image && options.loadActor
       ? await options.loadActor(source, image).catch(() => null)
       : null
   signal?.throwIfAborted()

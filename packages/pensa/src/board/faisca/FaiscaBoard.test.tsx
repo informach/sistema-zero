@@ -507,15 +507,21 @@ describe('o quadro da Faísca', () => {
 })
 
 describe('no PensaBoardApp', () => {
-  test('aplica o desenho do Pinta no mesmo quadro e desfaz a troca', async () => {
+  test.each([
+    'rascunho',
+    'arte que já voltou',
+  ] as const)('aplica o desenho do Pinta e restaura %s ao desfazer', async (previous) => {
     const boardId = '00000000-0000-4000-8000-000000000009'
     const start = faiscaEmptyBoard()
     const view = faiscaSlots(start)
     if (!view) throw Error('Faltam os lugares')
     const strokes = [[{ x: 20, y: 30 }]]
-    const original = setFaiscaItem(start, view, 'quem', { strokes, caption: 'Meu amigo' })
     const image = 'data:image/webp;base64,UklGRgAAAA'
     const source = `pensa-${boardId}`
+    const previousImage = 'data:image/webp;base64,UklGRgBBBB'
+    const previousArt = previous === 'rascunho' ? { strokes } : { image: previousImage, source }
+    const original = setFaiscaItem(start, view, 'quem', { ...previousArt, caption: 'Meu amigo' })
+    const art = previous === 'rascunho' ? JSON.stringify(strokes) : previousImage
     const host = adapter()
     let returned = true
     let document = original.doc
@@ -524,7 +530,7 @@ describe('no PensaBoardApp', () => {
     host.takePintaSketchReturn = (id) => {
       if (id !== boardId || !returned) return null
       returned = false
-      return { nodeId: original.nodeId, strokes: JSON.stringify(strokes), source, image }
+      return { nodeId: original.nodeId, art, source, image }
     }
     host.transport = {
       async request<T>(
@@ -563,8 +569,8 @@ describe('no PensaBoardApp', () => {
     fireEvent.click(undo)
     await waitFor(() =>
       expect(faiscaSlots(document)?.items.quem).toMatchObject({
-        strokes,
-        image: null,
+        strokes: previous === 'rascunho' ? strokes : null,
+        image: previous === 'rascunho' ? null : previousImage,
         caption: 'Meu amigo',
       }),
     )

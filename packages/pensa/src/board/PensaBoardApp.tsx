@@ -51,7 +51,7 @@ import {
   quadroDaHistoria,
 } from './faisca/historiasProntas'
 import { usePensaIdeaMarks } from './faisca/ideaMarks'
-import { faiscaSlots, setFaiscaItem, upgradeFaiscaBoard } from './faisca/model'
+import { faiscaPolishOrigin, faiscaSlots, setFaiscaItem, upgradeFaiscaBoard } from './faisca/model'
 import { faiscaStarterBoard } from './faiscaStarterBoard'
 import { inventorStarterBoard } from './inventorStarterBoard'
 import { NodeEditor } from './NodeEditor'
@@ -201,19 +201,39 @@ function BoardWorkspace({
     [doc, bandVisual],
   )
   const faiscaView = useMemo(() => (faiscaDoc ? faiscaSlots(faiscaDoc) : null), [faiscaDoc])
-  const faiscaOn = faiscaView !== null && freeBoard !== (state.board?.id ?? null)
+  const boardId = state.board?.id
+  const faiscaOn = faiscaView !== null && freeBoard !== (boardId ?? null)
+  const polishOrigin = useMemo(
+    () =>
+      faiscaDoc && faiscaView && boardId
+        ? faiscaPolishOrigin(faiscaDoc, faiscaView, boardId)
+        : null,
+    [faiscaDoc, faiscaView, boardId],
+  )
   // As telas da Faísca (galeria e quadro) têm o cabeçalho e o apoio delas (canvas "Pensa Faísca").
   const faiscaScreen = (faiscaGallery && !doc) || faiscaOn
   useEffect(() => {
-    const boardId = state.board?.id
-    if (lesson || blocked || editing || !boardId || !faiscaOn || !faiscaDoc || !faiscaView) return
+    if (
+      lesson ||
+      adapter.readOnly ||
+      blocked ||
+      editing ||
+      !boardId ||
+      !faiscaOn ||
+      !faiscaDoc ||
+      !faiscaView
+    )
+      return
     if (checkedPintaReturn.current === boardId) return
     checkedPintaReturn.current = boardId
     const returned = adapter.takePintaSketchReturn?.(boardId)
     if (!returned) return
-    const who = faiscaView.items.quem
-    if (who?.nodeId !== returned.nodeId || JSON.stringify(who.strokes) !== returned.strokes) {
+    if (polishOrigin?.nodeId !== returned.nodeId || polishOrigin.art !== returned.art) {
       setNotice('Quem? mudou enquanto você desenhava. Seu desenho está guardado no Pinta.')
+      return
+    }
+    if (faiscaView.items.quem?.image === returned.image) {
+      setNotice('Seu desenho já está em Quem?')
       return
     }
     const { doc: next } = setFaiscaItem(faiscaDoc, faiscaView, 'quem', {
@@ -224,12 +244,13 @@ function BoardWorkspace({
   }, [
     adapter,
     blocked,
+    boardId,
     editing,
     faiscaDoc,
     faiscaOn,
     faiscaView,
     lesson,
-    state.board?.id,
+    polishOrigin,
     state.change,
   ])
   // "Fazer no Estúdio": grava o quadro ANTES de sair (o Estúdio relê a ideia do servidor) e só
@@ -943,18 +964,14 @@ function BoardWorkspace({
             {...(!lesson && adapter.onOpenStudio && state.board
               ? { onOpenStudio: () => openInStudio(adapter.onOpenStudio, state.board?.id) }
               : {})}
-            {...(!lesson && adapter.onOpenPintaSketch && state.board
+            {...(!lesson && adapter.onOpenPintaSketch && boardId && polishOrigin
               ? {
                   onOpenPinta: async () => {
-                    const boardId = state.board?.id
                     const saved = await state.flush()
-                    const who = saved && faiscaSlots(saved)?.items.quem
-                    if (!boardId || !who?.strokes?.length)
-                      throw new Error('O quadro não foi guardado')
-                    adapter.onOpenPintaSketch?.(boardId, {
-                      nodeId: who.nodeId,
-                      strokes: JSON.stringify(who.strokes),
-                    })
+                    const view = saved && faiscaSlots(saved)
+                    const origin = saved && view && faiscaPolishOrigin(saved, view, boardId)
+                    if (!origin) throw new Error('O quadro não foi guardado')
+                    adapter.onOpenPintaSketch?.(boardId, origin)
                   },
                 }
               : {})}
