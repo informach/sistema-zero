@@ -1939,7 +1939,7 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
       ) : (
         <div ref={blocklyRef} className="h-full w-full" />
       )}
-      <ZappyDicaDaFaixa />
+      <ZappyDicaDaFaixa workspace={workspace} />
       {/* O Inventor vê as outras pilhas que usam o nome do bloco escolhido (prancha P5). */}
       {inventor && workspace && !restoreFailed ? (
         <InventorQuemMaisUsa workspace={workspace} />
