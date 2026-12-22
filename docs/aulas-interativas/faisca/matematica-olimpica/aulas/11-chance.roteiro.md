@@ -1,12 +1,14 @@
 # Aula 11 · Pode, não pode, vai acontecer
 
-**Objetivo observável:** Mostrar a relação por uma escolha, construção ou previsão.
+**Objetivo observável:** Dizer o que pode sair, o que não pode e o que vai sair, olhando o que tem dentro.
 
 **Pré-requisitos e apoio:** Observar o repertório antes de apresentar números, formas e instruções novos. Fala, gesto, objetos grandes e apontamento. Uma relação por vez; leitura pelo adulto. A manipulação faz parte da explicação.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-11.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; toda criança ilustrada é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
+
+**Pausas:** cada `[short pause]` depois de uma pergunta ou de um pedido de gesto é a vez da criança. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -14,46 +16,45 @@
 
 **Modelo:** Demonstrar uma ação e deixar o efeito visível. Relacionar a palavra falada ao objeto; não exigir que leia o comando.
 
-**Participacao:** A criança escolhe, monta, aponta ou fala. O adulto pode operar o aparelho enquanto ela toma a decisão.
+**Participação:** A criança escolhe, monta, aponta ou fala. O adulto pode operar o aparelho enquanto ela toma a decisão.
 
 **Retirada:** Repetir com uma pequena mudança, mantendo o modelo visível se necessário. A ajuda operacional continua disponível.
 
-**Evidencia:** Mostrar a relação e aplicá-la em outro caso pequeno. Não exigir escrita, rapidez, arrasto fino ou explicação formal.
+**Evidência:** Mostrar a relação e aplicá-la em outro caso pequeno. Não exigir escrita, rapidez, arrasto fino ou explicação formal.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · Uma descoberta para observar
+## Parte 1 · O que está lá dentro
 
 **Clipe:** `video-11-ideia`
 
-**Na tela:** No "Uma previsão pode ser certa, possível ou impossível", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "O Dedé tem uma caixa com carrinhos e bolas.", a caixa aberta, em corte, mostra os carrinhos e as bolas; Dedé de olhos fechados com a mão em cima. No "Pode sair um carrinho?", pausa com um cartão de carrinho ao lado da caixa. No "E uma boneca, pode sair?", pausa com um cartão de boneca ao lado da caixa. No "Não pode: não tem nenhuma boneca lá dentro.", o cartão da boneca ganha um contorno tracejado e fica de fora. No "pode sair uma bola?", pausa com um cartão de bola; Helena faz sim e não com a cabeça, devagar, sem responder.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Uma previsão pode ser certa, possível ou impossível. Em uma caixa que só tem peças redondas, tirar uma peça redonda é certo. Tirar uma peça quadrada dali é impossível. Se a caixa tem redondas e quadradas, tirar uma redonda é possível, mas não garantido. A gente compara situações pequenas que dá para ver por completo. Depois faz uma retirada e observa. Acontecer uma vez não quer dizer que acontecerá sempre. Você pode apontar, falar ou escolher uma imagem para registrar a previsão.
+[upbeat, welcoming voice] O Dedé tem uma caixa com carrinhos e bolas. Ele vai pegar um brinquedo sem olhar. [curious] Pode sair um carrinho? [short pause] [engaging, energetic, conversational voice] Pode, porque tem carrinho na caixa. [curious] E uma boneca, pode sair? [short pause] [engaging, energetic, conversational voice] Não pode: não tem nenhuma boneca lá dentro. Antes de dizer o que pode sair, a gente olha o que tem dentro. O que não está lá dentro não pode sair. [upbeat, encouraging voice] Responda com a cabeça, sim ou não: pode sair uma bola? [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Veja uma possibilidade
+## Parte 2 · Quando só tem um tipo
 
 **Clipe:** `video-11-exemplo`
 
-**Na tela:** No "Uma sacola transparente tem três peças com estrela e nenhuma com lua", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "guardou só bolas num saco", o saco em corte mostra só bolas. No "o que vai sair?", pausa com a mão do Dedé parada na boca do saco. No "Uma bola, com certeza", sai uma bola. No "Mas na caixa misturada", comparação: o saco só com bolas e a caixa misturada, lado a lado. No "A sacola tem três estrelas.", troca para o visual do jogo: a sacola com três estrelas e os dois cestos vazios. No "O que pode sair dela, e o que não pode?", pausa final; nenhum cartão vai para os cestos.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Uma sacola transparente tem três peças com estrela e nenhuma com lua. Sair uma lua é impossível nessa situação. Vamos olhar tudo o que pode sair. Tirar uma estrela uma vez não mostra que sempre vai sair estrela. Você pode mostrar sua ideia com peças, desenho ou apontamento. Quando terminar, clique em Próxima parte.
+[engaging, energetic, conversational voice] Agora o Dedé guardou só bolas num saco. [curious] Se ele pegar um brinquedo sem olhar, o que vai sair? [short pause] [engaging, energetic, conversational voice] Uma bola, com certeza, porque só tem bola. Quando só tem um tipo, vai sair esse tipo, com certeza. Mas na caixa misturada, a bola pode sair e pode não sair: é possível, mas não é certeza. [upbeat, encouraging voice] Agora é a sua vez. A sacola tem três estrelas. O que pode sair dela, e o que não pode? [short pause] Para descobrir, clique em Próxima parte.
 ```
 
-## Verificação formativa
+## Faça você
 
-Uma caixa tem somente três peças com estrela. Tirar uma peça com lua é certo, possível ou impossível?
+Depois do vídeo 2, o jogo da Faísca, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois.
 
-**Referência para quem acompanha:** Impossível, pois nenhuma peça tem lua.
+1. **Como no vídeo:** A sacola tem três estrelas. Leve cada cartão para o cesto certo: pode sair, ou não pode sair. Rever: “No vídeo: o que não está lá dentro não pode sair.”
+2. **Agora outro caso:** Leve cada caixa para o cesto certo: vai acontecer, pode acontecer, ou não pode acontecer. Rever: “No vídeo: quando só tem um tipo, vai sair esse tipo, com certeza.”
 
-## Experiência ou aplicação breve
-
-Manipulação breve com peças e representação grande; o adulto lê sem escolher a resposta.
+**Na apostila (Sua vez de descobrir):** Uma caixa tem somente três peças com estrela. Tirar uma peça com lua é certo, possível ou impossível? Referência para quem acompanha: Impossível, pois nenhuma peça tem lua.
 
 **Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

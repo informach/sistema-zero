@@ -1,12 +1,14 @@
 # Aula 1 · Contar, comparar e transformar quantidades
 
-**Objetivo observável:** Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado.
+**Objetivo observável:** Juntar de dez em dez e dizer quanto vale cada algarismo pela casa em que ele está.
 
 **Pré-requisitos e apoio:** Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade. Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-01.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; toda criança ilustrada é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
+
+**Pausas:** cada `[short pause]` depois de uma pergunta ou de um pedido de gesto é a vez da criança. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -14,106 +16,57 @@
 
 **Modelo:** Objeto ou desenho primeiro; explicar cada marca antes do símbolo. Mostrar uma resolução e perguntar o que cada passo representa.
 
-**Participacao:** Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.
+**Participação:** Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.
 
 **Retirada:** Mudar um dado ou uma condição e convidar a escolher o próximo passo. Retirar pistas matemáticas gradualmente, mantendo apoio de acesso.
 
-**Evidencia:** Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática.
+**Evidência:** Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · A ideia que organiza a solução
+## Parte 1 · Dez soltas viram um pacote
 
 **Clipe:** `video-1-ideia`
 
-**Na tela:** No "As peças ficaram espalhadas", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "O Dedé coleciona figurinhas e espalhou todas na mesa da sala.", Dedé sentado à mesa com figurinhas soltas espalhadas e uma caixinha fechada ao lado. Helena em pé à esquerda. No "Como dá para contar mais rápido?", pausa de 3 s: nada se mexe. No "O Dedé faz montinhos de dez e prende cada um com um elástico.", dez figurinhas deslizam para um montinho, uma de cada vez, e um elástico vermelho prende o montinho; depois forma-se outro igual. No "quando junta dez pacotes, eles cabem numa caixa de cem", dez pacotes entram na caixinha, que fecha e ganha o numeral 100 grande na tampa. No "Quantas figurinhas ele tem?", pausa de 3 s: a caixa, os dois pacotes e as quatro soltas em fila, da esquerda para a direita, parados. No "Vamos contar começando pelo maior: cem, cento e dez, cento e vinte.", cada grupo acende quando é contado: a caixa no cem, cada pacote na dezena seguinte e as quatro soltas juntas no fim; o numeral grande muda junto. No "Escrito com algarismos, fica assim.", o número 124 aparece grande embaixo da fila, e uma linha liga cada algarismo ao seu grupo, uma de cada vez. No "É como dinheiro: uma nota de dez reais vale o mesmo que dez moedas de um real.", desenho de 2 a 3 s no mesmo traço: uma nota de dez de um lado, dez moedas de um real em fila do outro e um sinal de igual entre elas. No "Mostre nos dedos quantos pacotes de dez o Dedé tem.", pausa de 3 s: volta à coleção; os dois pacotes pulsam.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] As peças ficaram espalhadas. Qual grupo tem mais? Eu vou fazer um par de cada vez, pegando uma peça de cada grupo. O que sobrou mostra a diferença. Para contar, separo as peças que já contei. Se eu mudar tudo de lugar, sem colocar nem tirar nada, a quantidade continua igual. Dez peças juntas formam uma dezena. Três grupos de dez e duas soltas são trinta e duas. Antes da conta, mostre o que aconteceu: chegaram peças, saíram peças ou queremos comparar os grupos?
+[upbeat, welcoming voice] O Dedé coleciona figurinhas e espalhou todas na mesa da sala. [curious] Contar uma por uma ia demorar, e é fácil se perder no meio. Como dá para contar mais rápido? [short pause] [engaging, energetic, conversational voice] O Dedé faz montinhos de dez e prende cada um com um elástico. Dez soltas viram um pacote. E, quando junta dez pacotes, eles cabem numa caixa de cem. [curious] Agora o Dedé tem uma caixa, dois pacotes e quatro figurinhas soltas. Quantas figurinhas ele tem? [short pause] [confident, clear, unhurried voice] Vamos contar começando pelo maior: cem, cento e dez, cento e vinte. E mais as quatro soltas: cento e vinte e quatro. [engaging, energetic, conversational voice] Escrito com algarismos, fica assim. Repare: cada algarismo fica embaixo do que ele conta. O um conta caixas de cem, o dois conta pacotes de dez e o quatro conta as soltas. É como dinheiro: uma nota de dez reais vale o mesmo que dez moedas de um real. [upbeat, encouraging voice] Mostre nos dedos quantos pacotes de dez o Dedé tem. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Quantos são?
+## Parte 2 · A casa da esquerda vale mais
 
 **Clipe:** `video-1-ideia-1`
 
-**Na tela:** No "Eu mostro uma maneira de começar", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Um número tem 5 centenas, 3 dezenas e 2 unidades. Qual é ele? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Relacione cada algarismo ao valor da posição que ocupa.].
+**Na tela:** No "A Debinha e o Dedé estão jogando cartas: ganha quem formar o maior número com três cartas.", Debinha e Dedé sentados no tapete, de frente para nós, cada um com três cartas na mão. Helena à esquerda. No "Os dois tiraram as mesmas cartas: um, três e seis.", três cartas grandes viradas para cima: 1, 3 e 6. No "A Debinha montou cento e trinta e seis.", lado a lado, na mesma escala: 136 embaixo da Debinha e 631 embaixo do Dedé, cada carta numa casa tracejada. No "Quem ganhou?", pausa de 3 s: os dois números parados. No "Ganhou o Dedé, e não foi sorte.", Dedé comemora; Debinha olha para as próprias cartas. No "A casa da esquerda é a das centenas, e ela vale mais do que as outras duas juntas.", a casa da esquerda dos dois números ganha contorno; embaixo do 6 aparecem seis caixas de cem e embaixo do 1, uma caixa de cem. No "Por isso, para fazer o maior número, o cartão maior vai para a casa que vale mais.", uma seta leva o 6 até a casa da esquerda. No "Agora é a sua vez, com placas, barras e cubinhos.", fusão para o palco do jogo da aula 1; uma placa, uma barra e um cubinho aparecem com 100, 10 e 1 ao lado. No "Tem cinco placas, três barras e dois cubinhos, e os cartões dois, cinco e três.", visual do jogo: o material em três montes e três casas vazias com os cartões 2, 5 e 3 fora delas, aparecendo quando nomeados. No "Qual cartão vai para cada casa?", pausa de 3 s: nenhum cartão entra nas casas.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Eu mostro uma maneira de começar. Acompanhe as marcas do desenho. Relacione cada algarismo ao valor da posição que ocupa. Um número tem 5 centenas, 3 dezenas e 2 unidades. Qual é ele? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 5 vezes 100 mais 3 vezes 10 mais 2 é igual a 532. Agora a conta precisa combinar com o que aconteceu com as peças.
+[upbeat, welcoming voice] A Debinha e o Dedé estão jogando cartas: ganha quem formar o maior número com três cartas. [engaging, energetic, conversational voice] Os dois tiraram as mesmas cartas: um, três e seis. A Debinha montou cento e trinta e seis. O Dedé montou seiscentos e trinta e um. [curious] As cartas são as mesmas. Quem ganhou? [short pause] [pleased, lively voice] Ganhou o Dedé, e não foi sorte. [engaging, energetic, conversational voice] A casa da esquerda é a das centenas, e ela vale mais do que as outras duas juntas. O Dedé pôs o seis lá, e a Debinha pôs o um. Por isso, para fazer o maior número, o cartão maior vai para a casa que vale mais. [upbeat, encouraging voice] Agora é a sua vez, com placas, barras e cubinhos. Cada placa vale cem, cada barra vale dez e cada cubinho vale um. [engaging, energetic, conversational voice] Tem cinco placas, três barras e dois cubinhos, e os cartões dois, cinco e três. [curious] Qual cartão vai para cada casa? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Parte 3 · Mais ou menos?
+## Faça você
 
-**Clipe:** `video-1-ideia-2`
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
-**Na tela:** No "Vamos completar uma parte juntos", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: 6+□=10. Qual é o número escondido? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Mostre o que os dois lados representam e preserve a equivalência.].
+1. **Como no vídeo:** Leve cada cartão para a sua casa. Conte as placas, as barras e os cubinhos. Rever: “No vídeo: cada placa vale cem, cada barra vale dez e cada cubinho vale um.”
+2. **Agora outro caso:** Agora sem peças: forme o maior número com 0, 4 e 5. Rever: “No vídeo: para fazer o maior número, o cartão maior vai para a casa que vale mais.”
 
-**Fala para ElevenLabs:**
+**Verificação da apostila:** Forme o maior número de três algarismos usando uma vez cada um: 0, 4, 5. Referência para quem acompanha: A maior ordem recebe 5, depois 4; zero fica na unidade.
 
-```text
-[engaging, energetic, conversational voice] Vamos completar uma parte juntos. Antes de ouvir a resposta, mostre o próximo passo. Mostre o que os dois lados representam e preserve a equivalência. 6 mais um número escondido é igual a 10. Qual é o número escondido? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 10 menos 6 é igual a 4. Compare esse passo com a sua escolha. Mostre o que ele representa.
-```
+**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
 
-## Parte 4 · Juntar e separar
-
-**Clipe:** `video-1-ideia-3`
-
-**Na tela:** No "A pergunta mudou", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Há 12 pessoas em fila. Uma está em terceiro lugar da esquerda. Quantas estão antes dela? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] A pergunta mudou. Diga o que ficou igual e escolha onde começar. Identifique os dados, a condição e a pergunta antes de decidir. Há 12 pessoas em fila. Uma está em terceiro lugar da esquerda. Quantas estão antes dela? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Antes da terceira posição existem duas posições. Volte à pergunta e confira se a resposta fala da quantidade pedida.
-```
-
-## Parte 5 · Dobro, metade e grupos
-
-**Clipe:** `video-1-ideia-4`
-
-**Na tela:** No "Use o modelo se precisar", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Um número tem 3 centenas, 6 dezenas e 2 unidades. Qual é ele? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Relacione cada algarismo ao valor da posição que ocupa.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Use o modelo se precisar. Faça uma previsão e teste sua ideia antes de continuar. Relacione cada algarismo ao valor da posição que ocupa. Um número tem 3 centenas, 6 dezenas e 2 unidades. Qual é ele? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 3 vezes 100 mais 6 vezes 10 mais 2 é igual a 362. Se sua ideia foi diferente, compare as duas com as mesmas peças ou marcas.
-```
-
-## Parte 6 · Pensar antes de contar
-
-**Clipe:** `video-1-ideia-5`
-
-**Na tela:** No "Tente mostrar sua estratégia neste novo caso", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: 4+□=7. Qual é o número escondido? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Mostre o que os dois lados representam e preserve a equivalência.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Tente mostrar sua estratégia neste novo caso. Você pode falar, desenhar ou apontar. Mostre o que os dois lados representam e preserve a equivalência. 4 mais um número escondido é igual a 7. Qual é o número escondido? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 7 menos 4 é igual a 3. Explique o que ajudou a decidir. Depois tente outro caso na biblioteca.
-```
-
-## Parte 7 · Uma escolha sua
+## Parte 3 · Olho no engano: o que cada número conta
 
 **Clipe:** `video-1-conferir`
 
-**Na tela:** No "Somar os números escritos sem descobrir o que cada número representa", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "O Dedé está ajudando a arrumar a festa e contou as balas: quatro pacotes de dez e mais três balas soltas.", mesa de festa com bexigas ao fundo; Dedé ao lado de quatro pacotinhos de dez balas e três balas soltas. Helena à esquerda. No "Aí ele pensou: quatro e três são sete.", um balão de pensamento sobre o Dedé com o número 7. No "O que o Dedé esqueceu?", pausa de 3 s: nada se mexe. No "Ele juntou os números sem pensar no que cada um conta.", o 4 se liga aos pacotes e o 3 às balas soltas. No "Dez, vinte, trinta, quarenta, e mais três: quarenta e três balas.", cada pacote acende no número falado, depois as três soltas; o numeral 43 aparece grande. No "Então, antes de juntar números, pergunte: esse número conta o quê?", o balão do 7 some; o Dedé sorri. No "Explique em voz alta, como se fosse para o Dedé, por que não são sete balas.", pausa de 3 s: a cena parada nos pacotes e no 43.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Somar os números escritos sem descobrir o que cada número representa. Compare também a pergunta: ela pede o total, a sobra ou a diferença? Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] O Dedé está ajudando a arrumar a festa e contou as balas: quatro pacotes de dez e mais três balas soltas. [thoughtful] Aí ele pensou: quatro e três são sete. Sete balas. [curious] O que o Dedé esqueceu? [short pause] [reassuring, encouraging voice] Ele juntou os números sem pensar no que cada um conta. O quatro conta pacotes de dez, e o três conta balas soltas. [confident, clear, unhurried voice] Dez, vinte, trinta, quarenta, e mais três: quarenta e três balas. [engaging, energetic, conversational voice] Então, antes de juntar números, pergunte: esse número conta o quê? [upbeat, encouraging voice] Explique em voz alta, como se fosse para o Dedé, por que não são sete balas. [short pause] Quando terminar, clique em Concluir aula.
 ```
-
-## Verificação formativa
-
-Forme o maior número de três algarismos usando uma vez cada um: 0, 4, 5.
-
-**Referência para quem acompanha:** A maior ordem recebe 5, depois 4; zero fica na unidade.
-
-## Experiência ou aplicação breve
-
-Coleções movíveis e agrupamentos: prever a quantidade, rearranjar sem acrescentar peças e explicar o que permaneceu igual.
-
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-4-ideia",
-      "plannedVideo": "Título: Uma descoberta para observar\n\nFala integral e direção visual no roteiro 04-bloco.roteiro.md, Parte 1."
+      "plannedVideo": "Título: O pedacinho que volta\n\nFala integral e direção visual no roteiro 04-bloco.roteiro.md, Parte 1."
     },
     {
       "key": "video-4-exemplo",
-      "plannedVideo": "Título: Veja uma possibilidade\n\nFala integral e direção visual no roteiro 04-bloco.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Um ritmo com o corpo\n\nFala integral e direção visual no roteiro 04-bloco.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: palma, toque na mesa, palma, toque na mesa. O quinto gesto é palma.",
+              "rever": "No vídeo: falar e fazer junto ajuda a sentir o pedacinho que volta.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -53,7 +53,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: bola, cubo, bola, cubo. A parte que recomeça tem uma bola e um cubo.",
+              "rever": "No vídeo: a parte que recomeça é o pedacinho que volta sempre igual, na mesma ordem.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -86,8 +86,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Uma descoberta para observar",
-      "objective": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "title": "O pedacinho que volta",
+      "objective": "Encontrar a parte que recomeça numa sequência e dizer o que vem depois.",
       "intent": "explanation",
       "blockKeys": ["video-4-ideia"],
       "workspaceKey": null,
@@ -100,8 +100,8 @@
     },
     {
       "key": "exemplo",
-      "title": "Veja uma possibilidade",
-      "objective": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "title": "Um ritmo com o corpo",
+      "objective": "Encontrar a parte que recomeça numa sequência e dizer o que vem depois.",
       "intent": "explanation",
       "blockKeys": ["video-4-exemplo"],
       "workspaceKey": null,
@@ -115,7 +115,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "objective": "Encontrar a parte que recomeça numa sequência e dizer o que vem depois.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

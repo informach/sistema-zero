@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-10-ideia",
-      "plannedVideo": "Título: Uma descoberta para observar\n\nFala integral e direção visual no roteiro 10-pistas.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Uma pista ajuda a escolher\n\nFala integral e direção visual no roteiro 10-pistas.roteiro.md, Parte 1."
     },
     {
       "key": "video-10-exemplo",
-      "plannedVideo": "Título: Veja uma possibilidade\n\nFala integral e direção visual no roteiro 10-pistas.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Duas pistas, as duas valem\n\nFala integral e direção visual no roteiro 10-pistas.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: entre círculo, quadrado e triângulo, a pista tem três lados escolhe o triângulo.",
+              "rever": "No vídeo: a gente olha cada coisa e vê se combina com a pista.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -64,7 +64,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: confira esta pista. Agora confira a outra. A peça precisa combinar com as duas.",
+              "rever": "No vídeo: confira uma pista, depois a outra.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -115,8 +115,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Uma descoberta para observar",
-      "objective": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "title": "Uma pista ajuda a escolher",
+      "objective": "Escolher o que combina com uma pista e depois com duas pistas ao mesmo tempo.",
       "intent": "explanation",
       "blockKeys": ["video-10-ideia"],
       "workspaceKey": null,
@@ -129,8 +129,8 @@
     },
     {
       "key": "exemplo",
-      "title": "Veja uma possibilidade",
-      "objective": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "title": "Duas pistas, as duas valem",
+      "objective": "Escolher o que combina com uma pista e depois com duas pistas ao mesmo tempo.",
       "intent": "explanation",
       "blockKeys": ["video-10-exemplo"],
       "workspaceKey": null,
@@ -144,7 +144,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "objective": "Escolher o que combina com uma pista e depois com duas pistas ao mesmo tempo.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

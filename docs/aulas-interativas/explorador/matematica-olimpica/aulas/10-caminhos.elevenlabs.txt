@@ -1,25 +1,9 @@
-[engaging, energetic, conversational voice] Há mais de um caminho até o destino. Primeiro confira quais passos são permitidos. Um caminho curto pode ter curvas; o que importa é a distância combinada na pergunta. Para não esquecer uma possibilidade, marque os caminhos já testados. Se uma casa estiver bloqueada, aquela passagem não pode ser usada. Antes de mover, acompanhe o trajeto com o dedo. Depois explique por que ele respeita a regra.
+[upbeat, welcoming voice] O Dedé vai da casa dele até a padaria. [engaging, energetic, conversational voice] No mapa do bairro, ele pode andar dois quarteirões para a direita e um para cima, ou subir primeiro e depois ir para a direita. [curious] Qual dos dois caminhos é mais curto? [short pause] [confident, clear, unhurried voice] Vamos contar os quarteirões. No azul: um, dois, três. No laranja: um, dois, três. [pleased, lively voice] Os dois têm três quarteirões! [engaging, energetic, conversational voice] Fazer curva não deixa o caminho mais longo. O que conta é quantos quarteirões você anda. [upbeat, encouraging voice] Desenhe no ar o caminho que tem curva. [short pause] Agora clique em Próxima parte.
 
 [long pause]
 
-[engaging, energetic, conversational voice] Eu mostro uma maneira de começar. Acompanhe as marcas do desenho. Marque partida, destino e movimentos permitidos antes de contar. Um trajeto tem 4 passos para a direita e 2 para cima, sem voltas. Quantos passos tem? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 4 mais 2 é igual a 6. Agora a conta precisa combinar com o que aconteceu com as peças.
+[upbeat, welcoming voice] A Debinha vai até a praça, andando dois quarteirões para a direita e um para cima, em qualquer ordem. [curious] Quantos caminhos diferentes ela pode fazer? [short pause] [engaging, energetic, conversational voice] Para não esquecer nenhum, eu penso em quando ela sobe: logo no começo, no meio ou no fim. E cada caminho que eu já testei fica guardado aqui do lado, para eu não repetir. [pleased, lively voice] São três caminhos, e todos têm três quarteirões. [upbeat, encouraging voice] Agora é a sua vez. Leve o lápis até a estrela, só para a direita ou para cima. [curious] Quantos passos tem o seu caminho? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 
 [long pause]
 
-[engaging, energetic, conversational voice] Vamos completar uma parte juntos. Antes de ouvir a resposta, mostre o próximo passo. Marque partida, destino e movimentos permitidos antes de contar. Um trajeto tem 2 passos para a direita e 2 para cima, sem voltas. Quantos passos tem? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 2 mais 2 é igual a 4. Compare esse passo com a sua escolha. Mostre o que ele representa.
-
-[long pause]
-
-[engaging, energetic, conversational voice] A pergunta mudou. Diga o que ficou igual e escolha onde começar. Marque partida, destino e movimentos permitidos antes de contar. Um trajeto tem 3 passos para a direita e 2 para cima, sem voltas. Quantos passos tem? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 3 mais 2 é igual a 5. Volte à pergunta e confira se a resposta fala da quantidade pedida.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Use o modelo se precisar. Faça uma previsão e teste sua ideia antes de continuar. Marque partida, destino e movimentos permitidos antes de contar. Um trajeto tem 4 passos para a direita e 2 para cima, sem voltas. Quantos passos tem? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 4 mais 2 é igual a 6. Se sua ideia foi diferente, compare as duas com as mesmas peças ou marcas.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Tente mostrar sua estratégia neste novo caso. Você pode falar, desenhar ou apontar. Marque partida, destino e movimentos permitidos antes de contar. Um trajeto tem 2 passos para a direita e 2 para cima, sem voltas. Quantos passos tem? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 2 mais 2 é igual a 4. Explique o que ajudou a decidir. Depois tente outro caso na biblioteca.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Confundir distância com número de curvas ou usar uma fórmula para rotas que têm obstáculos ignorados. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] O Dedé desenhou um caminho na malha de pontos e contou os passos. [thoughtful] Ele contou um, dois, três, quatro, cinco, tocando em cada bolinha do caminho, e disse: cinco passos. [curious] O que o Dedé contou? [short pause] [reassuring, encouraging voice] Ele contou as bolinhas, até a bolinha de onde saiu. Um passo é o risco entre duas bolinhas. [confident, clear, unhurried voice] Um, dois, três, quatro: quatro passos. [engaging, energetic, conversational voice] Então, num caminho, conte os riscos, e não as bolinhas. [upbeat, encouraging voice] Conte em voz alta os riscos do caminho do Dedé. [short pause] Quando terminar, clique em Concluir aula.

@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-8-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 08-tabelas.roteiro.md, Parte 1."
+      "plannedVideo": "Título: O nome diz o que a barra conta\n\nFala integral e direção visual no roteiro 08-tabelas.roteiro.md, Parte 1."
     },
     {
       "key": "video-8-ideia-1",
-      "plannedVideo": "Título: Linhas e colunas\n\nFala integral e direção visual no roteiro 08-tabelas.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-8-ideia-2",
-      "plannedVideo": "Título: Totais e diferenças\n\nFala integral e direção visual no roteiro 08-tabelas.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-8-ideia-3",
-      "plannedVideo": "Título: Barras que contam\n\nFala integral e direção visual no roteiro 08-tabelas.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-8-ideia-4",
-      "plannedVideo": "Título: Completar a tabela\n\nFala integral e direção visual no roteiro 08-tabelas.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-8-ideia-5",
-      "plannedVideo": "Título: Perguntas para a tabela\n\nFala integral e direção visual no roteiro 08-tabelas.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Só muda a barra que mudou\n\nFala integral e direção visual no roteiro 08-tabelas.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: as frequências são 5, 3 e 3. Somando as três: 11.",
+              "rever": "No vídeo: primeiro eu leio o nome de cada barra, para saber o que ela conta.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -90,7 +74,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: eu leio o nome de cada linha para saber o que estou contando.",
+              "rever": "No vídeo: quando chega um dado novo, leia o nome e mude só a barra dele.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -145,14 +129,14 @@
     },
     {
       "key": "video-8-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 08-tabelas.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Olho no engano: contar duas vezes\n\nFala integral e direção visual no roteiro 08-tabelas.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar ler dados antes de calcular, conferindo condições e resultado.",
+      "title": "O nome diz o que a barra conta",
+      "objective": "Ler o nome de cada barra antes de contar, juntar as barras e mudar só a barra que mudou.",
       "intent": "explanation",
       "blockKeys": ["video-8-ideia"],
       "workspaceKey": null,
@@ -165,8 +149,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Linhas e colunas",
-      "objective": "Explicar e aplicar ler dados antes de calcular, conferindo condições e resultado.",
+      "title": "Só muda a barra que mudou",
+      "objective": "Ler o nome de cada barra antes de contar, juntar as barras e mudar só a barra que mudou.",
       "intent": "explanation",
       "blockKeys": ["video-8-ideia-1"],
       "workspaceKey": null,
@@ -178,65 +162,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Totais e diferenças",
-      "objective": "Explicar e aplicar ler dados antes de calcular, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-8-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-8-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Barras que contam",
-      "objective": "Explicar e aplicar ler dados antes de calcular, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-8-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-8-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Completar a tabela",
-      "objective": "Explicar e aplicar ler dados antes de calcular, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-8-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-8-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Perguntas para a tabela",
-      "objective": "Explicar e aplicar ler dados antes de calcular, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-8-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-8-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar ler dados antes de calcular, conferindo condições e resultado.",
+      "objective": "Ler o nome de cada barra antes de contar, juntar as barras e mudar só a barra que mudou.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -249,8 +177,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar ler dados antes de calcular, conferindo condições e resultado.",
+      "title": "Olho no engano: contar duas vezes",
+      "objective": "Ler o nome de cada barra antes de contar, juntar as barras e mudar só a barra que mudou.",
       "intent": "explanation",
       "blockKeys": ["video-8-conferir"],
       "workspaceKey": null,
@@ -262,5 +190,11 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": [
+    "verificacao",
+    "video-8-ideia-2",
+    "video-8-ideia-3",
+    "video-8-ideia-4",
+    "video-8-ideia-5"
+  ]
 }

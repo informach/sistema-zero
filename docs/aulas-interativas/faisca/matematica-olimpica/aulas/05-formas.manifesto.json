@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-5-ideia",
-      "plannedVideo": "Título: Uma descoberta para observar\n\nFala integral e direção visual no roteiro 05-formas.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Contar os lados com o dedo\n\nFala integral e direção visual no roteiro 05-formas.roteiro.md, Parte 1."
     },
     {
       "key": "video-5-exemplo",
-      "plannedVideo": "Título: Veja uma possibilidade\n\nFala integral e direção visual no roteiro 05-formas.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Girou e continua quadrado\n\nFala integral e direção visual no roteiro 05-formas.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: vire a ponta do triângulo para outro lado. Ele continua com três lados retos e três cantos.",
+              "rever": "No vídeo: a gente conta os lados e os cantos, passando o dedo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -52,7 +52,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: gire um quadrado e passe o dedo pelos quatro lados. Girar não muda os lados.",
+              "rever": "No vídeo: a ponta mudou de lugar, mas a forma continua a mesma.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -117,8 +117,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Uma descoberta para observar",
-      "objective": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "title": "Contar os lados com o dedo",
+      "objective": "Reconhecer uma forma pelos lados e pelos cantos, mesmo quando ela gira.",
       "intent": "explanation",
       "blockKeys": ["video-5-ideia"],
       "workspaceKey": null,
@@ -131,8 +131,8 @@
     },
     {
       "key": "exemplo",
-      "title": "Veja uma possibilidade",
-      "objective": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "title": "Girou e continua quadrado",
+      "objective": "Reconhecer uma forma pelos lados e pelos cantos, mesmo quando ela gira.",
       "intent": "explanation",
       "blockKeys": ["video-5-exemplo"],
       "workspaceKey": null,
@@ -146,7 +146,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "objective": "Reconhecer uma forma pelos lados e pelos cantos, mesmo quando ela gira.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

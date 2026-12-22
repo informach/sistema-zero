@@ -1,12 +1,14 @@
 # Aula 4 · Desenhar a relação que importa
 
-**Objetivo observável:** Explicar e aplicar desenhar a relação que importa, conferindo condições e resultado.
+**Objetivo observável:** Desenhar barras alinhadas para achar a parte que falta e o valor de partes iguais.
 
 **Pré-requisitos e apoio:** Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade. Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-04.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; toda criança ilustrada é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
+
+**Pausas:** cada `[short pause]` depois de uma pergunta ou de um pedido de gesto é a vez da criança. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -14,106 +16,57 @@
 
 **Modelo:** Objeto ou desenho primeiro; explicar cada marca antes do símbolo. Mostrar uma resolução e perguntar o que cada passo representa.
 
-**Participacao:** Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.
+**Participação:** Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.
 
 **Retirada:** Mudar um dado ou uma condição e convidar a escolher o próximo passo. Retirar pistas matemáticas gradualmente, mantendo apoio de acesso.
 
-**Evidencia:** Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática.
+**Evidência:** Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · A ideia que organiza a solução
+## Parte 1 · O pedaço que falta
 
 **Clipe:** `video-4-ideia`
 
-**Na tela:** No "A pergunta trouxe várias informações", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "A Debinha ganhou nove adesivos para colar no álbum, e já colou seis.", Debinha sentada na cama com o álbum aberto e uma cartela de adesivos. Helena à esquerda. No "Quantos adesivos ainda faltam colar?", pausa de 3 s: nada se mexe. No "Vamos desenhar.", uma barra de 9 quadradinhos aparece em cima e, embaixo, uma barra de 6, alinhadas pelo começo, em escala fixa. No "Repare no pedaço vazio no fim da barra de baixo.", o espaço vazio no fim da barra de baixo fica tracejado e pulsa. No "Do seis até o nove: sete, oito, nove.", três quadradinhos preenchem o pedaço vazio, um a cada número falado. No "Três adesivos, e as duas barras ficam do mesmo tamanho.", as barras alinhadas, do mesmo tamanho. No "É como a barrinha de carregar do videogame: dá para ver quanto falta para encher.", desenho de 2 a 3 s: uma barra de carregamento quase cheia, com o pedaço vazio no fim. No "Passe o dedo no ar pelo pedaço que faltava.", pausa de 3 s: volta às barras; o pedaço completado pulsa.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] A pergunta trouxe várias informações. Vamos desenhar só o que ajuda a entender. Uma marca pode valer uma peça; uma barra pode mostrar uma quantidade. Eu digo o que cada marca representa antes de usar o desenho. Se uma pessoa tem três peças a mais, deixo as barras alinhadas para ver a parte que sobra. Depois da conta, volto à história: essa resposta respeita tudo que foi contado?
+[upbeat, welcoming voice] A Debinha ganhou nove adesivos para colar no álbum, e já colou seis. [curious] Quantos adesivos ainda faltam colar? [short pause] [engaging, energetic, conversational voice] Vamos desenhar. Em cima, uma barra com os nove adesivos. Embaixo, uma barra com os seis que ela já colou, começando no mesmo lugar. Repare no pedaço vazio no fim da barra de baixo. É ele que falta. [confident, clear, unhurried voice] Do seis até o nove: sete, oito, nove. Faltam três. [pleased, lively voice] Três adesivos, e as duas barras ficam do mesmo tamanho. [engaging, energetic, conversational voice] É como a barrinha de carregar do videogame: dá para ver quanto falta para encher. [upbeat, encouraging voice] Passe o dedo no ar pelo pedaço que faltava. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Desenhar para entender
+## Parte 2 · Partes iguais e as soltas
 
 **Clipe:** `video-4-ideia-1`
 
-**Na tela:** No "Eu mostro uma maneira de começar", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: 5+□=8. Qual é o número escondido? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Mostre o que os dois lados representam e preserve a equivalência.].
+**Na tela:** No "O Dedé tem dois potes iguais de bolinhas de gude e mais três bolinhas soltas.", Dedé à mesa com dois potes fechados iguais e três bolinhas soltas. Helena à esquerda. No "Quantas bolinhas tem em cada pote?", pausa de 3 s: nada se mexe. No "No desenho, uma barra grande mostra as treze.", barra de 13 em cima; embaixo, dois pedaços iguais tracejados e um pedaço de 3, alinhados. No "Primeiro eu tiro as três soltas.", o pedaço de 3 sai das duas barras; restam 10 em cima e os dois pedaços iguais embaixo. No "Dez repartido igual em dois: cinco e cinco.", os dois pedaços iguais se enchem com 5 cada. No "Cada pote tem cinco bolinhas.", as barras completas e alinhadas. No "Agora é a sua vez.", fusão para o palco do jogo da aula 4: o trilho de 8 e a barra de 5 fora dele. No "Qual peça completa a barra de baixo, sem passar e sem sobrar espaço?", pausa de 3 s: as peças 2, 3 e 4 ao lado; nenhuma se mexe.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Eu mostro uma maneira de começar. Acompanhe as marcas do desenho. Mostre o que os dois lados representam e preserve a equivalência. 5 mais um número escondido é igual a 8. Qual é o número escondido? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 8 menos 5 é igual a 3. Agora a conta precisa combinar com o que aconteceu com as peças.
+[upbeat, welcoming voice] O Dedé tem dois potes iguais de bolinhas de gude e mais três bolinhas soltas. Ao todo, são treze bolinhas. [curious] Quantas bolinhas tem em cada pote? [short pause] [engaging, energetic, conversational voice] No desenho, uma barra grande mostra as treze. Embaixo, um pedaço para cada pote, iguaizinhos, e um pedaço pequeno para as três soltas. Primeiro eu tiro as três soltas. Sobram dez para os dois potes. [confident, clear, unhurried voice] Dez repartido igual em dois: cinco e cinco. [pleased, lively voice] Cada pote tem cinco bolinhas. E, para conferir, cinco, mais cinco, mais três dá treze. [upbeat, encouraging voice] Agora é a sua vez. A barra de cima tem oito, e a barra de baixo começa com cinco. [curious] Qual peça completa a barra de baixo, sem passar e sem sobrar espaço? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Parte 3 · Repartir igualmente
+## Faça você
 
-**Clipe:** `video-4-ideia-2`
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
-**Na tela:** No "Vamos completar uma parte juntos", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Todos os cartões triangulares são listrados. Um cartão é triangular. O que se pode concluir? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Confira cada pista sem trocar possível por necessário.].
+1. **Como no vídeo:** A barra de cima tem 8. Leve a barra de 5 para o começo do trilho. Rever: “No vídeo: repare no pedaço vazio no fim da barra de baixo. É ele que falta.”
+2. **Agora outro caso:** Duas peças iguais e mais 4 somam 12. Tire as 4 unidades. Rever: “No vídeo: primeiro eu tiro as três soltas. Dez repartido igual em dois: cinco e cinco.”
 
-**Fala para ElevenLabs:**
+**Verificação da apostila:** Duas peças iguais e mais 4 unidades somam 12. Quanto vale cada peça? Referência para quem acompanha: Retire 4: sobram 8; divida por duas peças: 4.
 
-```text
-[engaging, energetic, conversational voice] Vamos completar uma parte juntos. Antes de ouvir a resposta, mostre o próximo passo. Confira cada pista sem trocar possível por necessário. Todos os cartões triangulares são listrados. Um cartão é triangular. O que se pode concluir? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Ele é listrado. Compare esse passo com a sua escolha. Mostre o que ele representa.
-```
+**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
 
-## Parte 4 · Quem é maior? Quem vem antes?
-
-**Clipe:** `video-4-ideia-3`
-
-**Na tela:** No "A pergunta mudou", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: 2+□=7. Qual é o número escondido? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Mostre o que os dois lados representam e preserve a equivalência.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] A pergunta mudou. Diga o que ficou igual e escolha onde começar. Mostre o que os dois lados representam e preserve a equivalência. 2 mais um número escondido é igual a 7. Qual é o número escondido? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 7 menos 2 é igual a 5. Volte à pergunta e confira se a resposta fala da quantidade pedida.
-```
-
-## Parte 5 · Tentar e conferir
-
-**Clipe:** `video-4-ideia-4`
-
-**Na tela:** No "Use o modelo se precisar", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Todos os cartões triangulares são listrados. Um cartão é triangular. O que se pode concluir? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Confira cada pista sem trocar possível por necessário.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Use o modelo se precisar. Faça uma previsão e teste sua ideia antes de continuar. Confira cada pista sem trocar possível por necessário. Todos os cartões triangulares são listrados. Um cartão é triangular. O que se pode concluir? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Ele é listrado. Se sua ideia foi diferente, compare as duas com as mesmas peças ou marcas.
-```
-
-## Parte 6 · Explicar a resposta
-
-**Clipe:** `video-4-ideia-5`
-
-**Na tela:** No "Tente mostrar sua estratégia neste novo caso", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: 4+□=7. Qual é o número escondido? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Mostre o que os dois lados representam e preserve a equivalência.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Tente mostrar sua estratégia neste novo caso. Você pode falar, desenhar ou apontar. Mostre o que os dois lados representam e preserve a equivalência. 4 mais um número escondido é igual a 7. Qual é o número escondido? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 7 menos 4 é igual a 3. Explique o que ajudou a decidir. Depois tente outro caso na biblioteca.
-```
-
-## Parte 7 · Uma escolha sua
+## Parte 3 · Olho no engano: o desenho que não mostra
 
 **Clipe:** `video-4-conferir`
 
-**Na tela:** No "Fazer um desenho decorativo que não representa a relação ou desfazer as operações na mesma ordem", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "A Debinha tem três figurinhas a mais que o Dedé, e o Dedé quis desenhar isso.", Dedé e Debinha à mesa, com uma folha de desenho. Helena à esquerda. No "Ele fez duas barras do mesmo tamanho, bem bonitas, com estrelinhas.", na folha, duas barras iguais enfeitadas com estrelinhas. No "Esse desenho ajuda a resolver?", pausa de 3 s: nada se mexe. No "Ainda não, porque as barras iguais dizem que os dois têm o mesmo tanto.", as estrelinhas somem e as barras ficam lisas. No "Então a barra da Debinha fica mais comprida, alinhada no começo, com um pedaço de três a mais no fim.", a barra de cima cresce e o pedaço de 3 a mais ganha contorno. No "Um bom desenho de matemática não precisa ser bonito.", as duas barras paradas; o Dedé faz cara de descoberta. No "Mostre com as mãos, uma em cima da outra, qual barra é mais comprida.", pausa de 3 s: a cena parada nas barras.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Fazer um desenho decorativo que não representa a relação ou desfazer as operações na mesma ordem em que aconteceram. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] A Debinha tem três figurinhas a mais que o Dedé, e o Dedé quis desenhar isso. [thoughtful] Ele fez duas barras do mesmo tamanho, bem bonitas, com estrelinhas. [curious] Esse desenho ajuda a resolver? [short pause] [reassuring, encouraging voice] Ainda não, porque as barras iguais dizem que os dois têm o mesmo tanto. O desenho precisa mostrar a relação. [engaging, energetic, conversational voice] Então a barra da Debinha fica mais comprida, alinhada no começo, com um pedaço de três a mais no fim. Um bom desenho de matemática não precisa ser bonito. Ele precisa mostrar o que importa. [upbeat, encouraging voice] Mostre com as mãos, uma em cima da outra, qual barra é mais comprida. [short pause] Quando terminar, clique em Concluir aula.
 ```
-
-## Verificação formativa
-
-Duas peças iguais e mais 4 unidades somam 12. Quanto vale cada peça?
-
-**Referência para quem acompanha:** Retire 4: sobram 8; divida por duas peças: 4.
-
-## Experiência ou aplicação breve
-
-Barras e malha: registrar um esquema antes da conta e comparar dois esquemas que representam a mesma situação.
-
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

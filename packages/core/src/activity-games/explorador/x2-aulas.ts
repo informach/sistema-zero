@@ -14,7 +14,7 @@ export const X2_AULAS: AulasFaiscaDoGrupo = {
         'Conte os espaços de 1 cm entre o começo e o fim da fita.',
         'Olhe onde a fita começa. Ela não começa no zero.',
       ],
-      rever: 'No vídeo: a fita começa no 5 e termina no 8. 8 menos 5 é igual a 3 cm.',
+      rever: 'No vídeo: vamos contar os espaços entre o começo e o fim.',
       config: {
         mechanic: 'aula_exp_regua',
         momento: 1,
@@ -39,7 +39,8 @@ export const X2_AULAS: AulasFaiscaDoGrupo = {
         'Toque em cada metro para trocar por 100 cm.',
         'Depois olhe o pedaço que sobra na fita de baixo.',
       ],
-      rever: 'No vídeo: use a mesma unidade e observe a diferença entre início e fim.',
+      rever:
+        'No vídeo: para comparar medidas, deixe as duas na mesma unidade. Um metro tem cem centímetros.',
       config: {
         mechanic: 'aula_exp_regua',
         momento: 2,
@@ -69,7 +70,7 @@ export const X2_AULAS: AulasFaiscaDoGrupo = {
         'Ande para a direita até ficar embaixo da estrela. Depois suba.',
         'Conte os números do caminho.',
       ],
-      rever: 'No vídeo: 4 passos para a direita e 2 para cima. 4 mais 2 é igual a 6.',
+      rever: 'No vídeo: um passo é ir de um quadradinho para o vizinho.',
       config: {
         mechanic: 'aula_exp_direita',
         momento: 1,
@@ -96,7 +97,8 @@ export const X2_AULAS: AulasFaiscaDoGrupo = {
         'Imagine que você é o Dedé. Olhe para onde ele olha.',
         'Ele vira para um lado: não segue reto.',
       ],
-      rever: 'No vídeo: a direita da página pode ser diferente da direita de quem está andando.',
+      rever:
+        'No vídeo: para achar a direita de alguém, imagine você no lugar dele, olhando para onde ele olha.',
       config: { mechanic: 'aula_exp_direita', momento: 2, pedidos: ['frente', 'costas'] },
       solution: {
         mechanic: 'aula_exp_direita',
@@ -112,8 +114,7 @@ export const X2_AULAS: AulasFaiscaDoGrupo = {
         'Toque num símbolo: ele testa cada moldura. Depois troque o símbolo.',
         'Cada linha tem 3 pares. Conte linha por linha.',
       ],
-      rever:
-        'No vídeo: 5 símbolos e 3 molduras. Para cada símbolo há 3 molduras: 5 vezes 3 é igual a 15.',
+      rever: 'No vídeo: eu escolho um sabor e testo cada cobertura. Só depois troco o sabor.',
       config: {
         mechanic: 'aula_exp_tabela',
         momento: 1,
@@ -134,7 +135,7 @@ export const X2_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'Agora 4 símbolos e 4 molduras. O par do cadeado é proibido.',
       hints: ['Faça linha por linha. Pule só a casa do cadeado.', 'Conte os pares de cada linha.'],
-      rever: 'No vídeo: se uma combinação não pode ser usada, marque qual é e retire só ela.',
+      rever: 'No vídeo: monte a tabela toda e tire só a combinação que não pode.',
       config: {
         mechanic: 'aula_exp_tabela',
         momento: 2,
@@ -165,7 +166,7 @@ export const X2_AULAS: AulasFaiscaDoGrupo = {
         'Toque numa barra de cada vez. Cada barra conta uma fruta diferente.',
         'Some as três barras.',
       ],
-      rever: 'No vídeo: as frequências são 5, 3 e 3. Somando as três: 11.',
+      rever: 'No vídeo: primeiro eu leio o nome de cada barra, para saber o que ela conta.',
       config: {
         mechanic: 'aula_exp_grafico',
         momento: 1,
@@ -192,7 +193,7 @@ export const X2_AULAS: AulasFaiscaDoGrupo = {
         'Leia o nome da fruta que chegou. Só a barra dela muda.',
         'Toque +1 uma vez para cada banana que chegou.',
       ],
-      rever: 'No vídeo: eu leio o nome de cada linha para saber o que estou contando.',
+      rever: 'No vídeo: quando chega um dado novo, leia o nome e mude só a barra dele.',
       config: {
         mechanic: 'aula_exp_grafico',
         momento: 2,
@@ -225,7 +226,7 @@ export const X2_AULAS: AulasFaiscaDoGrupo = {
         'Conte as pequenas que equilibram o grande.',
       ],
       rever:
-        'No vídeo: duas peças grandes podem valer seis pequenas. Cada grande vale três pequenas.',
+        'No vídeo: se eu tiro um melão de um lado, preciso tirar a parte dele do outro lado, para a balança continuar reta.',
       config: {
         mechanic: 'aula_exp_balanca',
         momento: 1,
@@ -252,7 +253,7 @@ export const X2_AULAS: AulasFaiscaDoGrupo = {
         'Tire uma pequena de um lado e uma do outro, até sobrar só as caixas.',
         'Reparta as pequenas que sobraram entre as duas caixas.',
       ],
-      rever: 'No vídeo: se eu retiro uma peça igual de cada lado, eles continuam iguais.',
+      rever: 'No vídeo: se eu tiro uma peça igual de cada lado, a balança continua reta.',
       config: {
         mechanic: 'aula_exp_balanca',
         momento: 2,

@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-4-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 04-problemas-com-desenho.roteiro.md, Parte 1."
+      "plannedVideo": "Título: O pedaço que falta\n\nFala integral e direção visual no roteiro 04-problemas-com-desenho.roteiro.md, Parte 1."
     },
     {
       "key": "video-4-ideia-1",
-      "plannedVideo": "Título: Desenhar para entender\n\nFala integral e direção visual no roteiro 04-problemas-com-desenho.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-4-ideia-2",
-      "plannedVideo": "Título: Repartir igualmente\n\nFala integral e direção visual no roteiro 04-problemas-com-desenho.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-4-ideia-3",
-      "plannedVideo": "Título: Quem é maior? Quem vem antes?\n\nFala integral e direção visual no roteiro 04-problemas-com-desenho.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-4-ideia-4",
-      "plannedVideo": "Título: Tentar e conferir\n\nFala integral e direção visual no roteiro 04-problemas-com-desenho.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-4-ideia-5",
-      "plannedVideo": "Título: Explicar a resposta\n\nFala integral e direção visual no roteiro 04-problemas-com-desenho.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Partes iguais e as soltas\n\nFala integral e direção visual no roteiro 04-problemas-com-desenho.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: 5 mais um número escondido é igual a 8. 8 menos 5 é igual a 3.",
+              "rever": "No vídeo: repare no pedaço vazio no fim da barra de baixo. É ele que falta.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -78,7 +62,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: uma barra mostra uma quantidade. As barras alinhadas mostram a parte que sobra.",
+              "rever": "No vídeo: primeiro eu tiro as três soltas. Dez repartido igual em dois: cinco e cinco.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -118,14 +102,14 @@
     },
     {
       "key": "video-4-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 04-problemas-com-desenho.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Olho no engano: o desenho que não mostra\n\nFala integral e direção visual no roteiro 04-problemas-com-desenho.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar desenhar a relação que importa, conferindo condições e resultado.",
+      "title": "O pedaço que falta",
+      "objective": "Desenhar barras alinhadas para achar a parte que falta e o valor de partes iguais.",
       "intent": "explanation",
       "blockKeys": ["video-4-ideia"],
       "workspaceKey": null,
@@ -138,8 +122,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Desenhar para entender",
-      "objective": "Explicar e aplicar desenhar a relação que importa, conferindo condições e resultado.",
+      "title": "Partes iguais e as soltas",
+      "objective": "Desenhar barras alinhadas para achar a parte que falta e o valor de partes iguais.",
       "intent": "explanation",
       "blockKeys": ["video-4-ideia-1"],
       "workspaceKey": null,
@@ -151,65 +135,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Repartir igualmente",
-      "objective": "Explicar e aplicar desenhar a relação que importa, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-4-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-4-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Quem é maior? Quem vem antes?",
-      "objective": "Explicar e aplicar desenhar a relação que importa, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-4-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-4-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Tentar e conferir",
-      "objective": "Explicar e aplicar desenhar a relação que importa, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-4-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-4-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Explicar a resposta",
-      "objective": "Explicar e aplicar desenhar a relação que importa, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-4-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-4-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar desenhar a relação que importa, conferindo condições e resultado.",
+      "objective": "Desenhar barras alinhadas para achar a parte que falta e o valor de partes iguais.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -222,8 +150,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar desenhar a relação que importa, conferindo condições e resultado.",
+      "title": "Olho no engano: o desenho que não mostra",
+      "objective": "Desenhar barras alinhadas para achar a parte que falta e o valor de partes iguais.",
       "intent": "explanation",
       "blockKeys": ["video-4-conferir"],
       "workspaceKey": null,
@@ -235,5 +163,11 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": [
+    "verificacao",
+    "video-4-ideia-2",
+    "video-4-ideia-3",
+    "video-4-ideia-4",
+    "video-4-ideia-5"
+  ]
 }

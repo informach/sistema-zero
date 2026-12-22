@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-10-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 10-caminhos.roteiro.md, Parte 1."
+      "plannedVideo": "Título: A curva não deixa mais longe\n\nFala integral e direção visual no roteiro 10-caminhos.roteiro.md, Parte 1."
     },
     {
       "key": "video-10-ideia-1",
-      "plannedVideo": "Título: Quantos caminhos?\n\nFala integral e direção visual no roteiro 10-caminhos.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-10-ideia-2",
-      "plannedVideo": "Título: O caminho mais curto\n\nFala integral e direção visual no roteiro 10-caminhos.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-10-ideia-3",
-      "plannedVideo": "Título: Caminhos com regras\n\nFala integral e direção visual no roteiro 10-caminhos.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-10-ideia-4",
-      "plannedVideo": "Título: Labirintos e becos\n\nFala integral e direção visual no roteiro 10-caminhos.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-10-ideia-5",
-      "plannedVideo": "Título: Escolher o caminho\n\nFala integral e direção visual no roteiro 10-caminhos.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Todos os caminhos, sem esquecer nenhum\n\nFala integral e direção visual no roteiro 10-caminhos.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: 2 passos para a direita e 2 para cima. 2 mais 2 é igual a 4.",
+              "rever": "No vídeo: fazer curva não deixa o caminho mais longo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -83,7 +67,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: um caminho curto pode ter curvas. Marque os caminhos já testados.",
+              "rever": "No vídeo: para não esquecer nenhum, eu penso em quando ela sobe: logo no começo, no meio ou no fim.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -112,14 +96,14 @@
     },
     {
       "key": "video-10-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 10-caminhos.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Olho no engano: bolinhas ou riscos?\n\nFala integral e direção visual no roteiro 10-caminhos.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar caminhos possíveis, curtos e permitidos, conferindo condições e resultado.",
+      "title": "A curva não deixa mais longe",
+      "objective": "Contar os passos de um caminho curto e achar todos os caminhos, guardando cada um que já testou.",
       "intent": "explanation",
       "blockKeys": ["video-10-ideia"],
       "workspaceKey": null,
@@ -132,8 +116,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Quantos caminhos?",
-      "objective": "Explicar e aplicar caminhos possíveis, curtos e permitidos, conferindo condições e resultado.",
+      "title": "Todos os caminhos, sem esquecer nenhum",
+      "objective": "Contar os passos de um caminho curto e achar todos os caminhos, guardando cada um que já testou.",
       "intent": "explanation",
       "blockKeys": ["video-10-ideia-1"],
       "workspaceKey": null,
@@ -145,65 +129,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "O caminho mais curto",
-      "objective": "Explicar e aplicar caminhos possíveis, curtos e permitidos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-10-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-10-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Caminhos com regras",
-      "objective": "Explicar e aplicar caminhos possíveis, curtos e permitidos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-10-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-10-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Labirintos e becos",
-      "objective": "Explicar e aplicar caminhos possíveis, curtos e permitidos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-10-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-10-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Escolher o caminho",
-      "objective": "Explicar e aplicar caminhos possíveis, curtos e permitidos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-10-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-10-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar caminhos possíveis, curtos e permitidos, conferindo condições e resultado.",
+      "objective": "Contar os passos de um caminho curto e achar todos os caminhos, guardando cada um que já testou.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -216,8 +144,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar caminhos possíveis, curtos e permitidos, conferindo condições e resultado.",
+      "title": "Olho no engano: bolinhas ou riscos?",
+      "objective": "Contar os passos de um caminho curto e achar todos os caminhos, guardando cada um que já testou.",
       "intent": "explanation",
       "blockKeys": ["video-10-conferir"],
       "workspaceKey": null,
@@ -229,5 +157,11 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": [
+    "verificacao",
+    "video-10-ideia-2",
+    "video-10-ideia-3",
+    "video-10-ideia-4",
+    "video-10-ideia-5"
+  ]
 }

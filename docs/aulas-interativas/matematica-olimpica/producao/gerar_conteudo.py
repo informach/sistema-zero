@@ -1,7 +1,7 @@
 from pathlib import Path
 from copy import deepcopy
 from collections import Counter, defaultdict
-import csv, hashlib, json, re, unicodedata
+import csv, hashlib, json, re, sys, unicodedata
 from editorial import BANDS, CURRICULA, THEORY, SUPPLEMENTS
 from pedagogia import FAISCA, PARENTS, TEACHERS
 from bancos import TOPICS, SKILL_TOPIC, problem, J
@@ -18,10 +18,21 @@ LABEL=['Básico','Intermediário','Avançado']
 AGES={'faisca':(5,6),'explorador':(7,8),'construtor':(9,10),'inventor':(11,12),'arquiteto':(13,14),'visionario':(15,17),'realizador':(18,24)}
 GRADES={'faisca':(0,1),'explorador':(2,3),'construtor':(4,5),'inventor':(6,7),'arquiteto':(8,9),'visionario':(10,12),'realizador':(2,12)}
 
+# Faixas cujos vídeos são aulas animadas em flat 2D (fala, Na tela e storyboard da revisão de 22/12/2026).
+FLAT2D=('faisca','explorador')
+# Na conferência (`--check`), dump e write não escrevem: guardam aqui os arquivos que ficariam diferentes.
+CHECK=None
+
 def dump(path,data):
+    if CHECK is not None:
+        if not path.exists() or json.loads(path.read_text(encoding='utf-8'))!=json.loads(json.dumps(data,ensure_ascii=False)):CHECK.append(path)
+        return
     path.parent.mkdir(parents=True,exist_ok=True)
     path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
 def write(path,text):
+    if CHECK is not None:
+        if not path.exists() or path.read_text(encoding='utf-8')!=text.rstrip()+'\n':CHECK.append(path)
+        return
     path.parent.mkdir(parents=True,exist_ok=True);path.write_text(text.rstrip()+'\n',encoding='utf-8',newline='\n')
 def slug(s):
     return re.sub('[^a-z0-9]+','-',unicodedata.normalize('NFKD',s).encode('ascii','ignore').decode().lower()).strip('-')
@@ -63,9 +74,12 @@ def make_course(band):
             q=problem(related.get(key,'f-forma'),2 if key in ['igual-diferente','mostrar'] else 0,3)
             if key=='tempo':q=J('f-tempo','Mostre: primeiro a semente, depois o broto, por último a planta. O que ajuda a ordenar?','Ordenar os três estados pelo crescimento observado e apontar uma mudança.',['Ordena os estados.','Mostra uma mudança.'])
             if key=='montagem':q=J('f-montagem','Junte as duas peças para cobrir o quadrado. Ficou algum buraco?','Duas peças retangulares de dois quadradinhos cobrem o quadrado de quatro quadradinhos, sem sobreposição.',['Usa as duas peças.','Confere buracos e sobreposições.'])
-            from pedagogia import FAISCA_CONFERIR
-            p=[make_part('ideia','Uma descoberta para observar',th),make_part('exemplo','Veja uma possibilidade',example+' '+FAISCA_CONFERIR[key]+' Você pode mostrar sua ideia com peças, desenho ou apontamento. Quando terminar, clique em Próxima parte.')]
-            lessons.append(dict(id=key,numero=i,titulo=t,assunto=topic,teoria=th,erro=error,partes=p,experiencia='Manipulação breve com peças e representação grande; o adulto lê sem escolher a resposta.',verificacao=q,objetivo='Mostrar a relação por uma escolha, construção ou previsão.',prerequisitos='Observar o repertório antes de apresentar números, formas e instruções novos.'))
+            # Os dois vídeos de cada aula (situação com Dedé ou Debinha, pergunta e pausa) e o Na tela
+            # preso à fala vêm de FAISCA_VIDEO; a teoria continua como resumo editorial da relação.
+            from pedagogia import FAISCA_VIDEO
+            video=FAISCA_VIDEO[key]
+            p=[make_part(k,parte['titulo'],parte['fala'],parte['naTela']) for k,parte in zip(['ideia','exemplo'],video['partes'])]
+            lessons.append(dict(id=key,numero=i,titulo=t,assunto=topic,teoria=th,erro=error,partes=p,experiencia='Manipulação breve com peças e representação grande; o adulto lê sem escolher a resposta.',verificacao=q,objetivo=video['objetivo'],prerequisitos='Observar o repertório antes de apresentar números, formas e instruções novos.'))
     else:
         skills=CURRICULA[band] if band!='realizador' else list(dict.fromkeys(k for b in ['explorador','construtor','inventor','arquiteto','visionario'] for k in CURRICULA[b]))
         for i,k in enumerate(skills,1):
@@ -98,7 +112,17 @@ def make_course(band):
             th=adapt_theory(band,k,th)
             q=problem(SKILL_TOPIC[k][0],1,14)
             lessons.append(dict(id=k,numero=len(lessons)+1,titulo=t,assunto=k,teoria=th,erro='Conferir domínio, unidade, condições e a validade da transformação usada.',partes=[make_part('ideia',t,th),make_part('aplicar','Um exemplo para conferir',q['prompt']+' '+q['solution']+' Quando terminar, clique em Concluir aula.')],unidades=[],experiencia=tech,verificacao=q,objetivo='Aplicar e justificar a relação apresentada no complemento.',prerequisitos='Conferir o domínio dos fundamentos indicados no mapa do curso.'))
-    meta['apresentador']='A definir pela direção: Helena ou Júlio. Avatar em vídeo; nenhuma voz foi atribuída.'
+        if band=='explorador':
+            # Os vídeos do Explorador (revisão de 22/12/2026, flat 2D): fala, objetivo, títulos e Na tela vêm de
+            # explorador_video/, frase a frase com a folha do storyboard. Teoria, unidades e verificação continuam
+            # como resumo editorial e fonte da apostila; `falaDoVideo` impede o enrich de reescrever as partes.
+            from explorador_video import EXPLORADOR_VIDEO,montar,na_tela,chaves
+            for a in lessons:
+                v=EXPLORADOR_VIDEO[a['numero']];partes=[]
+                for key,clipe in zip(chaves(a['numero']),v['clipes']):
+                    fala,linhas=montar(clipe);partes.append(make_part(key,clipe['titulo'],fala,na_tela(linhas)))
+                a.update(partes=partes,objetivo=v['objetivo'],falaDoVideo=True)
+    meta['apresentador']='Helena, desenhada em flat 2D e com a voz do ElevenLabs; Dedé e Debinha atuam sem voz própria.' if band in FLAT2D else 'A definir pela direção: Helena ou Júlio. Avatar em vídeo; nenhuma voz foi atribuída.'
     meta['aulas']=lessons
     return meta
 
@@ -110,7 +134,8 @@ def adult_course(kind,rows):
         d['aulas'].append(dict(id=slug(t),numero=i,titulo=t,assunto=kind,teoria=th,erro='Não inferir capacidade, domínio ou causa de erro com uma observação isolada.',partes=[make_part('ideia',t,th),make_part('caso','Uma situação para analisar',case),make_part('aplicar','Leve a ideia para sua prática',task+' Confira sua proposta por este critério: '+rubric+' Quando terminar, clique em Concluir aula.')],unidades=[],experiencia=task,verificacao=dict(kind='justification',prompt=task,answer=rubric,solution=rubric,rubric=[rubric]),objetivo=rubric,prerequisitos='Conhecer o papel de mediação e a faixa acompanhada; não exige formação matemática avançada.'))
     return d
 
-def export_course(c):
+def export_course(c,so_aulas=False):
+    """Escreve curso-editorial, roteiros, falas e manifestos. `so_aulas` deixa README, modulos e fontes como estão."""
     if c['band']=='pais':
         def normalize_parent(v):
             if isinstance(v,str):return v.replace('–',' a ').replace(chr(0x2014),', ')
@@ -121,7 +146,15 @@ def export_course(c):
     c=enrich(c)
     for a in c['aulas']:
         for p in a['partes']:p['fala']=speech(p['fala'])
-    out=ROOT/c['pasta'];dump(out/'curso-editorial.json',c)
+    out=ROOT/c['pasta']
+    faisca=c['band'] in FLAT2D
+    if faisca and (out/'curso-editorial.json').exists():
+        # A ilustração de cada aula vem depois, do ilustracoes.py; regerar só a faixa não a perde.
+        before={a['id']:a for a in json.loads((out/'curso-editorial.json').read_text(encoding='utf-8'))['aulas']}
+        for a in c['aulas']:
+            for k in ['ilustracao','descricaoIlustracao']:
+                if k in before.get(a['id'],{}) and k not in a:a[k]=before[a['id']][k]
+    dump(out/'curso-editorial.json',c)
     index=[f'# {c["curso"]}',f'\n{c["nome"]} · {c["idade"]}\n',c['provas'],'\n## Como ensinar\n',c['apoio'],c['evidencia'],'\n## Aulas\n']
     for lesson in c['aulas']:
         number=lesson['numero'];stem=f'{number:02d}-{lesson["id"]}'
@@ -129,20 +162,43 @@ def export_course(c):
         ref=str(path.relative_to(out)).replace('\\','/')
         index.append(f'- {number}. [{lesson["titulo"]}]({ref}.roteiro.md)')
         script=[f'# Aula {number} · {lesson["titulo"]}\n',f'**Objetivo observável:** {lesson["objetivo"]}\n',f'**Pré-requisitos e apoio:** {lesson["prerequisitos"]} {c["apoio"]}\n','**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.\n','**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.\n']
+        if faisca:
+            script[3:5]=[f'**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-{number:02d}.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.\n','**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; toda criança ilustrada é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.\n','**Pausas:** cada `[short pause]` depois de uma pergunta ou de um pedido de gesto é a vez da criança. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.\n']
         if c['band'] in ['inventor','arquiteto','visionario']:
             script.append('**Evolução dos personagens:** usar Dedé e Debinha em transição ou versão adolescente adequada a esta faixa. Preservar a fisionomia reconhecível dos originais; amadurecer proporções, postura, expressão e figurino. Conferir lado a lado com as referências oficiais antes de aprovar a arte.\n')
         if c['band'] in ['realizador','pais','professores']:
             script.append('**Personagens adultos:** usar André e Débora como evoluções adultas do Dedé e da Debinha, mantendo fisionomia reconhecível. No Realizador aluno, representar adultos jovens de 18 a 24 anos; nos casos de mediação, ajustar ao papel da cena. A escolha do avatar docente Helena ou Júlio permanece independente.\n')
         if lesson.get('planoDidatico'):
-            script+=['## Como ensinar nesta faixa\n']+[f'**{k.capitalize()}:** {v}\n' for k,v in lesson['planoDidatico'].items() if k not in ['perfil','objetivoDaAula']]
+            labels=dict(entrada='Entrada',modelo='Modelo',participacao='Participação',retirada='Retirada',evidencia='Evidência',formaDeRegistro='Forma de registro') if faisca else {}
+            script+=['## Como ensinar nesta faixa\n']+[f'**{labels.get(k,k.capitalize())}:** {v}\n' for k,v in lesson['planoDidatico'].items() if k not in ['perfil','objetivoDaAula']]
         blocks=[];sections=[];audio=[]
+        old_manifest=path.with_suffix('.manifesto.json')
+        old_manifest=json.loads(old_manifest.read_text(encoding='utf-8')) if old_manifest.exists() else {}
+        game=next((b['content']['activity'] for b in old_manifest.get('blocks',[]) if b.get('key')=='faca-voce' and b.get('content',{}).get('activity',{}).get('type')=='faisca-game'),None)
+        facavoce=None
+        if faisca and game:
+            # O "Faça você" é o jogo do catálogo do core (AULAS_FAISCA ou AULAS_EXPLORADOR), posto no manifesto pelo faca-voce-<faixa>.ts.
+            antes='Depois do vídeo 2, o jogo da '+('Faísca' if c['band']=='faisca' else 'aula')+', acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois.'
+            if c['band']=='explorador' and any(p['key']=='conferir' for p in lesson['partes']):antes+=' Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.'
+            apostila='\n**Na apostila (Sua vez de descobrir):** ' if c['band']=='faisca' else '\n**Verificação da apostila:** '
+            facavoce=['## Faça você\n',antes+'\n']+[f'{k}. **{m["title"]}:** {m["interaction"]["prompt"]} Rever: “{m["rever"]}”' for k,m in enumerate(game['momentos'],1)]+[apostila+lesson['verificacao']['prompt']+' Referência para quem acompanha: '+lesson['verificacao']['solution']+'\n','**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.\n']
         for j,part in enumerate(lesson['partes'],1):
+            if facavoce and part['key']=='conferir':script.extend(facavoce);facavoce=[]
             clip='video-'+str(number)+'-'+part['key'];text=part['fala'];anchor=' '.join(text.split('.')[0].split()[:16]).replace('"','').replace('“','').replace('”','')
-            script.extend([f'## Parte {j} · {part["titulo"]}\n',f'**Clipe:** `{clip}`\n',f'**Na tela:** No "{anchor}", apresentar a relação desta parte [na edição: {part["naTela"]}].\n',f'**Fala para ElevenLabs:**\n\n```text\n[engaging, energetic, conversational voice] {text}\n```\n'])
-            audio.append('[engaging, energetic, conversational voice] '+text)
+            if isinstance(part['naTela'],list):
+                # Faísca: cada imagem presa a um trecho literal da fala desta parte.
+                for quote,_ in part['naTela']:
+                    if quote not in text:raise ValueError(f'{stem}/{clip}: o Na tela cita "{quote}", que não está na fala.')
+                screen=' '.join(f'No "{quote}", {what}.' for quote,what in part['naTela'])
+            else:screen=f'No "{anchor}", apresentar a relação desta parte [na edição: {part["naTela"]}].'
+            spoken=text if text.startswith('[') else '[engaging, energetic, conversational voice] '+text
+            script.extend([f'## Parte {j} · {part["titulo"]}\n',f'**Clipe:** `{clip}`\n',f'**Na tela:** {screen}\n',f'**Fala para ElevenLabs:**\n\n```text\n{spoken}\n```\n'])
+            audio.append(spoken)
             blocks.append(dict(key=clip,plannedVideo='Título: '+part['titulo']+'\n\nFala integral e direção visual no roteiro '+path.name+'.roteiro.md, Parte '+str(j)+'.'))
             sections.append(dict(key=part['key'],title=part['titulo'],objective=lesson['objetivo'],intent='explanation',blockKeys=[clip],workspaceKey=None,externalTool=None,pendingMedia=[],completion=dict(version=1,blockIds=[clip])))
-        script.extend(['## Verificação formativa\n',lesson['verificacao']['prompt'],'\n**Referência para quem acompanha:** '+lesson['verificacao']['solution'],'\n## Experiência ou aplicação breve\n',lesson['experiencia'],'\n**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.\n'])
+        if facavoce:script.extend(facavoce)
+        elif facavoce is None:
+            script.extend(['## Verificação formativa\n',lesson['verificacao']['prompt'],'\n**Referência para quem acompanha:** '+lesson['verificacao']['solution'],'\n## Experiência ou aplicação breve\n',lesson['experiencia'],'\n**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.\n'])
         # Quiz fechado somente quando há resposta verificável; as justificativas permanecem revisão humana.
         q=lesson['verificacao']
         # Faísca, Explorador, Construtor, Inventor, Arquiteto, Visionário e Realizador: sem pergunta
@@ -159,7 +215,20 @@ def export_course(c):
             sections[-1]['blockKeys'].append('verificacao')
         write(path.with_suffix('.roteiro.md'),'\n'.join(script))
         write(path.with_suffix('.elevenlabs.txt'),'\n\n[long pause]\n\n'.join(audio)+'\n')
-        dump(path.with_suffix('.manifesto.json'),dict(version=5,courseSlug=c['slug'],lessonSlug=c['slug']+'-'+stem,title=lesson['titulo'],blocks=blocks,sections=sections))
+        manifest=dict(version=5,courseSlug=c['slug'],lessonSlug=c['slug']+'-'+stem,title=lesson['titulo'],blocks=blocks,sections=sections)
+        # Faísca e Explorador: a aposentadoria da pergunta antiga continua; o faca-voce-<faixa>.ts põe o jogo depois.
+        retire=list(old_manifest.get('retireBlockKeys',[])) if faisca else []
+        if c['band']=='explorador':
+            # Os exemplos resolvidos que saíram na revisão de 22/12/2026 (vídeos 3 a 6 das aulas 1 a 13).
+            from explorador_video import aposentados
+            retire+=[k for k in aposentados(number) if k not in retire]
+        if retire:manifest['retireBlockKeys']=retire
+        if CHECK is not None and path.with_suffix('.manifesto.json').exists():
+            # Conferência: o jogo do Faça você é do faca-voce-<faixa>.ts (que tem o próprio --check).
+            sem_jogo=dict(old_manifest,blocks=[b for b in old_manifest['blocks'] if b['key']!='faca-voce'],sections=[s for s in old_manifest['sections'] if s['key']!='faca-voce'])
+            if sem_jogo!=json.loads(json.dumps(manifest,ensure_ascii=False)):CHECK.append(path.with_suffix('.manifesto.json'))
+        else:dump(path.with_suffix('.manifesto.json'),manifest)
+    if so_aulas:return c
     index+=['\n## Materiais\n','- [Apostila em Word](materiais/apostila.docx) · [PDF](materiais/apostila.pdf)','- [Fonte editorial completa](curso-editorial.json)','\n## Estado de produção\n','Conteúdo e manifestos locais. Gravação de voz, vídeos, importação no Admin, ensaio com alunos e publicação não foram executados. As experiências executáveis e os desafios nativos estão no pacote; a matriz distingue cada formato.','\nO certificado, a carga horária oficial e o ministrante não foram inventados. A duração de fala pode ser estimada pelo texto, mas precisa de ensaio na voz selecionada.']
     write(out/'README.md','\n'.join(index)+'\n')
     modules=[f'# {c["curso"]}\n',f'**Título do curso:** {c["curso"]}\n',f'**Descrição curta:** {COURSE_INTROS[c["band"]]}\n',f'**Descrição longa:** {c["provas"]} {c["evidencia"]} Todo o conteúdo necessário é ensinado nos vídeos; a apostila é apoio opcional.\n',f'**Para quem:** {c["nome"]}, {c["idade"]}.\n']
@@ -227,6 +296,47 @@ def curate():
     dump(COMMON/'pesquisa/quarentena-e-exclusoes.json',excluded)
     return result
 
+def regerar_faixa(band,check=False):
+    """Só as aulas de uma faixa em flat 2D (Faísca ou Explorador): curso-editorial, roteiros, falas e manifestos; a
+    linha da faixa no catálogo comum recebe os metadados novos. Roda o faca-voce-<faixa>.ts (o jogo do catálogo do
+    core volta aos manifestos), escreve os roteiros de novo para o Faça você deles citar o jogo de agora e formata os
+    JSON com o Biome. Não mexe nas outras faixas, na apostila nem em README, modulos e fontes.
+    Com `check`, não escreve nada: confere que os arquivos da faixa estão em dia com a fonte e roda o
+    faca-voce-<faixa>.ts --check."""
+    global CHECK
+    import subprocess
+    facavoce=['bun',str(Path(__file__).with_name(f'faca-voce-{band}.ts'))]
+    linha=lambda c:{k:v for k,v in c.items() if k!='aulas'}|dict(aulas=len(c['aulas']),partes=sum(len(a['partes']) for a in c['aulas']))
+    if check:
+        CHECK=[]
+        try:
+            c=export_course(make_course(band),so_aulas=True)
+            catalog=json.loads((COMMON/'catalogo-cursos.json').read_text(encoding='utf-8'))
+            if next(r for r in catalog if r.get('band')==band)!=json.loads(json.dumps(linha(c),ensure_ascii=False)):CHECK.append(COMMON/'catalogo-cursos.json')
+            diferentes=[str(p.relative_to(ROOT)).replace('\\','/') for p in CHECK]
+        finally:
+            CHECK=None
+        jogo=subprocess.run([*facavoce,'--check'],cwd=ROOT).returncode
+        if diferentes:print('Fora da fonte (rode sem --check):','\n  '+'\n  '.join(diferentes))
+        if diferentes or jogo:sys.exit(1)
+        print(json.dumps(dict(faixa=band,conferido=True,aulas=len(c['aulas']),partes=sum(len(a['partes']) for a in c['aulas'])),ensure_ascii=False))
+        return
+    for _ in range(2):
+        c=export_course(make_course(band),so_aulas=True)
+        subprocess.run(facavoce,cwd=ROOT,check=True)
+    catalog=json.loads((COMMON/'catalogo-cursos.json').read_text(encoding='utf-8'))
+    for i,row in enumerate(catalog):
+        if row.get('band')==band:catalog[i]=linha(c)
+    dump(COMMON/'catalogo-cursos.json',catalog)
+    out=ROOT/c['pasta']
+    jsons=[str(p.relative_to(ROOT)) for p in sorted((out/'aulas').glob('*.manifesto.json'))]+[str((out/'curso-editorial.json').relative_to(ROOT)),str((COMMON/'catalogo-cursos.json').relative_to(ROOT))]
+    subprocess.run(['bunx','biome','format','--write',*jsons],cwd=ROOT,check=True,shell=__import__('os').name=='nt')
+    print(json.dumps(dict(faixa=band,aulas=len(c['aulas']),partes=sum(len(a['partes']) for a in c['aulas'])),ensure_ascii=False))
+
+def regerar_faisca():
+    """Atalho de antes: `--so-faisca` é `--faixa faisca`."""
+    regerar_faixa('faisca')
+
 def main():
     courses=[make_course(b) for b in BANDS]+[adult_course('pais',PARENTS),adult_course('professores',TEACHERS)]
     for c in courses:export_course(c)
@@ -278,4 +388,8 @@ def main():
         w=csv.DictWriter(f,fieldnames=list(rows[0]),delimiter=';');w.writeheader();w.writerows(rows)
     print(json.dumps(dict(cursos=len(courses),aulas=sum(len(c['aulas']) for c in courses),partes=sum(len(a['partes']) for c in courses for a in c['aulas']),novas=len(bank),curadas=sum(len(x) for x in old.values())),ensure_ascii=False))
 
-if __name__=='__main__':main()
+if __name__=='__main__':
+    # --faixa faisca|explorador  regera só essa faixa (--so-faisca = --faixa faisca); com --check, só confere.
+    faixa='faisca' if '--so-faisca' in sys.argv else sys.argv[sys.argv.index('--faixa')+1] if '--faixa' in sys.argv else None
+    if faixa and faixa not in FLAT2D:sys.exit(f'--faixa aceita {", ".join(FLAT2D)}; as outras faixas regeram com o gerador completo.')
+    regerar_faixa(faixa,'--check' in sys.argv) if faixa else main()

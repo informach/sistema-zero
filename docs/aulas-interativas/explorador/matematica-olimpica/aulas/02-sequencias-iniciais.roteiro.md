@@ -1,12 +1,14 @@
 # Aula 2 · Blocos repetidos e sequências que crescem
 
-**Objetivo observável:** Explicar e aplicar blocos repetidos e sequências que crescem, conferindo condições e resultado.
+**Objetivo observável:** Contar os saltos entre dois números de uma sequência e achar uma figura distante pelo bloco que se repete.
 
 **Pré-requisitos e apoio:** Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade. Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-02.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; toda criança ilustrada é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
+
+**Pausas:** cada `[short pause]` depois de uma pergunta ou de um pedido de gesto é a vez da criança. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -14,106 +16,57 @@
 
 **Modelo:** Objeto ou desenho primeiro; explicar cada marca antes do símbolo. Mostrar uma resolução e perguntar o que cada passo representa.
 
-**Participacao:** Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.
+**Participação:** Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.
 
 **Retirada:** Mudar um dado ou uma condição e convidar a escolher o próximo passo. Retirar pistas matemáticas gradualmente, mantendo apoio de acesso.
 
-**Evidencia:** Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática.
+**Evidência:** Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · A ideia que organiza a solução
+## Parte 1 · Entre os números ficam os saltos
 
 **Clipe:** `video-2-ideia`
 
-**Na tela:** No "Olhe para a parte que recomeça: estrela, bola, bola", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "A Debinha sobe a escada do prédio de dois em dois degraus.", escada vista de lado, com os degraus numerados; Debinha no degrau 1. Helena à esquerda. No "Ela começa no degrau um, depois pisa no três, no cinco e no sete.", a Debinha pula de degrau em degrau; cada degrau pisado acende com o numeral grande (1, 3, 5, 7) e um arco marca cada pulo. No "Do primeiro número até o quarto, quantos pulos ela deu?", pausa de 3 s: os quatro números acesos e os arcos apagados. No "Muita gente responde quatro.", o degrau 1 fica cinza. No "Um pulo até o três, outro até o cinco, outro até o sete: três pulos.", cada arco acende quando é contado. No "Entre quatro números cabem três pulos, sempre um a menos.", os três arcos acesos. No "É igual aos dedos da mão: são cinco dedos e quatro espacinhos entre eles.", desenho de 2 a 3 s: uma mão aberta com os quatro espacinhos entre os dedos destacados. No "Abra a sua mão e conte os espacinhos entre os dedos.", pausa de 3 s: a mão desenhada parada.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Olhe para a parte que recomeça: estrela, bola, bola. Depois vem outra estrela e mais duas bolas. Eu marco cada grupo para acompanhar a regra. Três lugares não significam três figuras diferentes: aqui há dois tipos de figura. Para descobrir uma figura escondida, acompanhe sua posição no grupo. Se a sequência cresce, mostre quais peças chegaram de uma figura para a seguinte. A regra precisa estar combinada para a gente saber o que procurar.
+[upbeat, welcoming voice] A Debinha sobe a escada do prédio de dois em dois degraus. [confident, clear, unhurried voice] Ela começa no degrau um, depois pisa no três, no cinco e no sete. [curious] Do primeiro número até o quarto, quantos pulos ela deu? [short pause] [engaging, energetic, conversational voice] Muita gente responde quatro. Mas olha só: o um é onde ela já estava, não é pulo. [confident, clear, unhurried voice] Um pulo até o três, outro até o cinco, outro até o sete: três pulos. [pleased, lively voice] Entre quatro números cabem três pulos, sempre um a menos. [engaging, energetic, conversational voice] É igual aos dedos da mão: são cinco dedos e quatro espacinhos entre eles. [upbeat, encouraging voice] Abra a sua mão e conte os espacinhos entre os dedos. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · O que se repete
+## Parte 2 · O bloco que volta
 
 **Clipe:** `video-2-ideia-1`
 
-**Na tela:** No "Eu mostro uma maneira de começar", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: A sequência começa em 5 e aumenta sempre de 3 em 3. Qual é o quarto termo? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque o bloco declarado e relacione a posição ao lugar dentro dele.].
+**Na tela:** No "O Dedé está pendurando bandeirinhas para a festa junina: vermelha, amarela, azul, vermelha, amarela, azul.", quintal com um barbante esticado; o Dedé pendura as bandeirinhas na ordem falada. Helena à esquerda. No "Repare no pedacinho que volta: vermelha, amarela, azul.", um arco envolve cada grupo de três bandeirinhas. No "Qual vai ser a cor da bandeirinha número doze?", pausa de 3 s: um lugar vazio com o numeral 12 pulsa no fim do barbante. No "Dá para descobrir sem pendurar todas.", as bandeirinhas azuis ganham os numerais 3, 6 e 9. No "Contando de três em três: três, seis, nove, doze.", os numerais acendem na contagem e o 12 se liga às azuis. No "Então a bandeirinha doze é azul.", o lugar 12 recebe uma bandeirinha azul. No "Agora é a sua vez, com o sapo.", fusão para o palco do jogo da aula 2: a reta de casas numeradas e o sapo no 5. No "Em que número ele chega no quarto número da sequência?", pausa de 3 s: o sapo parado no 5; nenhum arco desenhado.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Eu mostro uma maneira de começar. Acompanhe as marcas do desenho. Marque o bloco declarado e relacione a posição ao lugar dentro dele. A sequência começa em 5 e aumenta sempre de 3 em 3. Qual é o quarto termo? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Existem três saltos: 5 mais 3 vezes 3 é igual a 14. Agora a conta precisa combinar com o que aconteceu com as peças.
+[upbeat, welcoming voice] O Dedé está pendurando bandeirinhas para a festa junina: vermelha, amarela, azul, vermelha, amarela, azul. [engaging, energetic, conversational voice] Repare no pedacinho que volta: vermelha, amarela, azul. É um bloco de três. [curious] A fila vai crescer muito. Qual vai ser a cor da bandeirinha número doze? [short pause] [engaging, energetic, conversational voice] Dá para descobrir sem pendurar todas. Olha onde fica a azul: no três, no seis, no nove. Ela fecha cada bloco. [confident, clear, unhurried voice] Contando de três em três: três, seis, nove, doze. O doze também fecha um bloco. [pleased, lively voice] Então a bandeirinha doze é azul. [upbeat, encouraging voice] Agora é a sua vez, com o sapo. Ele está no cinco e pula de três em três. [curious] Em que número ele chega no quarto número da sequência? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Parte 3 · De 2 em 2, de 5 em 5
+## Faça você
 
-**Clipe:** `video-2-ideia-2`
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
-**Na tela:** No "Vamos completar uma parte juntos", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: A sequência começa em 6 e aumenta sempre de 3 em 3. Qual é o quarto termo? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque o bloco declarado e relacione a posição ao lugar dentro dele.].
+1. **Como no vídeo:** O sapo está no 5. Toque em +3 ou arraste o sapo para onde ele chega. Rever: “No vídeo: entre quatro números cabem três pulos, sempre um a menos.”
+2. **Agora outro caso:** Estrela, círculo, quadrado... Toque no bloco que se repete. Rever: “No vídeo: contando de três em três: três, seis, nove, doze. O doze também fecha um bloco.”
 
-**Fala para ElevenLabs:**
+**Verificação da apostila:** Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 30? Explique. Referência para quem acompanha: quadrado; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.
 
-```text
-[engaging, energetic, conversational voice] Vamos completar uma parte juntos. Antes de ouvir a resposta, mostre o próximo passo. Marque o bloco declarado e relacione a posição ao lugar dentro dele. A sequência começa em 6 e aumenta sempre de 3 em 3. Qual é o quarto termo? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Existem três saltos: 6 mais 3 vezes 3 é igual a 15. Compare esse passo com a sua escolha. Mostre o que ele representa.
-```
+**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
 
-## Parte 4 · Sequências que crescem
-
-**Clipe:** `video-2-ideia-3`
-
-**Na tela:** No "A pergunta mudou", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: A sequência começa em 2 e aumenta sempre de 3 em 3. Qual é o quarto termo? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque o bloco declarado e relacione a posição ao lugar dentro dele.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] A pergunta mudou. Diga o que ficou igual e escolha onde começar. Marque o bloco declarado e relacione a posição ao lugar dentro dele. A sequência começa em 2 e aumenta sempre de 3 em 3. Qual é o quarto termo? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Existem três saltos: 2 mais 3 vezes 3 é igual a 11. Volte à pergunta e confira se a resposta fala da quantidade pedida.
-```
-
-## Parte 5 · Figuras que crescem
-
-**Clipe:** `video-2-ideia-4`
-
-**Na tela:** No "Use o modelo se precisar", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: A sequência começa em 3 e aumenta sempre de 3 em 3. Qual é o quarto termo? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque o bloco declarado e relacione a posição ao lugar dentro dele.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Use o modelo se precisar. Faça uma previsão e teste sua ideia antes de continuar. Marque o bloco declarado e relacione a posição ao lugar dentro dele. A sequência começa em 3 e aumenta sempre de 3 em 3. Qual é o quarto termo? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Existem três saltos: 3 mais 3 vezes 3 é igual a 12. Se sua ideia foi diferente, compare as duas com as mesmas peças ou marcas.
-```
-
-## Parte 6 · Achar o que falta
-
-**Clipe:** `video-2-ideia-5`
-
-**Na tela:** No "Tente mostrar sua estratégia neste novo caso", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: A sequência começa em 4 e aumenta sempre de 3 em 3. Qual é o quarto termo? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque o bloco declarado e relacione a posição ao lugar dentro dele.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Tente mostrar sua estratégia neste novo caso. Você pode falar, desenhar ou apontar. Marque o bloco declarado e relacione a posição ao lugar dentro dele. A sequência começa em 4 e aumenta sempre de 3 em 3. Qual é o quarto termo? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Existem três saltos: 4 mais 3 vezes 3 é igual a 13. Explique o que ajudou a decidir. Depois tente outro caso na biblioteca.
-```
-
-## Parte 7 · Uma escolha sua
+## Parte 3 · Olho no engano: dois tipos, três no bloco
 
 **Clipe:** `video-2-conferir`
 
-**Na tela:** No "Confundir a quantidade de figuras diferentes com o comprimento do bloco ou tratar uma continuação possível", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "A Debinha fez um colar: estrela, bola, bola, estrela, bola, bola.", Debinha à mesa com o colar estendido; Dedé ao lado. Helena à esquerda. No "O Dedé olhou e disse: o bloco tem duas contas, porque só tem estrela e bola.", Dedé aponta para o colar com cara de certeza. No "O Dedé tem razão?", pausa de 3 s: nada se mexe. No "Tem dois tipos de conta, é verdade.", um arco envolve cada grupo de três contas, uma de cada vez. No "Então, para achar o bloco, procure onde a fila recomeça igual, e não quantos tipos de figura aparecem.", os arcos parados; Dedé faz cara de descoberta. No "Bata palmas no ritmo do colar: uma palma para cada conta, e uma pausa quando o bloco recomeça.", pausa de 3 s: as contas acendem uma a uma, no ritmo das palmas da Helena.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Confundir a quantidade de figuras diferentes com o comprimento do bloco ou tratar uma continuação possível como obrigatória. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] A Debinha fez um colar: estrela, bola, bola, estrela, bola, bola. [thoughtful] O Dedé olhou e disse: o bloco tem duas contas, porque só tem estrela e bola. [curious] O Dedé tem razão? [short pause] [reassuring, encouraging voice] Tem dois tipos de conta, é verdade. Mas o pedaço que volta tem três: estrela, bola, bola. [engaging, energetic, conversational voice] Então, para achar o bloco, procure onde a fila recomeça igual, e não quantos tipos de figura aparecem. [upbeat, encouraging voice] Bata palmas no ritmo do colar: uma palma para cada conta, e uma pausa quando o bloco recomeça. [short pause] Quando terminar, clique em Concluir aula.
 ```
-
-## Verificação formativa
-
-Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 30? Explique.
-
-**Referência para quem acompanha:** quadrado; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.
-
-## Experiência ou aplicação breve
-
-Padrões com cartões: ocultar uma posição, registrar previsão e revelar; mudar o bloco e pedir outra previsão.
-
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

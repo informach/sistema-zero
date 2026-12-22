@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-6-ideia",
-      "plannedVideo": "Título: Uma descoberta para observar\n\nFala integral e direção visual no roteiro 06-caminho.roteiro.md, Parte 1."
+      "plannedVideo": "Título: A casa do começo não é passo\n\nFala integral e direção visual no roteiro 06-caminho.roteiro.md, Parte 1."
     },
     {
       "key": "video-6-exemplo",
-      "plannedVideo": "Título: Veja uma possibilidade\n\nFala integral e direção visual no roteiro 06-caminho.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Pedra por pedra\n\nFala integral e direção visual no roteiro 06-caminho.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: este é o começo, ainda não dei nenhum passo. Avancei dois espaços e cheguei ao terceiro lugar.",
+              "rever": "No vídeo: cada pulo para a casa vizinha é um passo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -52,7 +52,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: a pedra do começo não conta. Cada pulo para a pedra vizinha é um passo.",
+              "rever": "No vídeo: a casa onde o pino está não conta.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -83,8 +83,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Uma descoberta para observar",
-      "objective": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "title": "A casa do começo não é passo",
+      "objective": "Avançar um número de passos sem contar o lugar do começo.",
       "intent": "explanation",
       "blockKeys": ["video-6-ideia"],
       "workspaceKey": null,
@@ -97,8 +97,8 @@
     },
     {
       "key": "exemplo",
-      "title": "Veja uma possibilidade",
-      "objective": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "title": "Pedra por pedra",
+      "objective": "Avançar um número de passos sem contar o lugar do começo.",
       "intent": "explanation",
       "blockKeys": ["video-6-exemplo"],
       "workspaceKey": null,
@@ -112,7 +112,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "objective": "Avançar um número de passos sem contar o lugar do começo.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

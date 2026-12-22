@@ -11,7 +11,7 @@
   "slug": "matematica-olimpica-faisca",
   "estado": "autoria-local",
   "pasta": "docs/aulas-interativas/faisca/matematica-olimpica",
-  "apresentador": "A definir pela direção: Helena ou Júlio. Avatar em vídeo; nenhuma voz foi atribuída.",
+  "apresentador": "Helena, desenhada em flat 2D e com a voz do ElevenLabs; Dedé e Debinha atuam sem voz própria.",
   "aulas": [
     {
       "id": "um-a-um",
@@ -23,15 +23,54 @@
       "partes": [
         {
           "key": "ideia",
-          "titulo": "Uma descoberta para observar",
-          "fala": "Coloque uma peça em cada lugar. Encostar uma peça em outra ajuda a descobrir se os dois grupos têm a mesma quantidade, mesmo quando estão espalhados. Eu separo o que já contei para não contar de novo. O último número que falo diz quantas peças há. Se eu só mudar os objetos de lugar, sem colocar nem tirar nenhum, a quantidade continua a mesma. Você pode mostrar sua resposta com os dedos, com peças ou apontando.",
-          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+          "titulo": "Um ursinho em cada cadeira",
+          "fala": "[upbeat, welcoming voice] O Dedé está arrumando um lanche de faz de conta. Ele colocou três cadeirinhas e trouxe os ursinhos. [curious] Será que tem uma cadeira para cada ursinho? [short pause] [engaging, energetic, conversational voice] Para descobrir, nem precisa contar. É só pôr um ursinho em cada cadeira, um de cada vez. [confident, clear, unhurried voice] Um ursinho aqui, outro aqui e mais um aqui. [pleased, lively voice] Olha só: as cadeiras ficaram cheias, mas sobrou um ursinho em pé. [engaging, energetic, conversational voice] Então tem mais ursinhos do que cadeiras. É igual à dança das cadeiras: quem fica sem lugar mostra que faltou cadeira. Um em cada lugar mostra se sobra ou se falta. [upbeat, encouraging voice] Aponte para o ursinho que ficou sem cadeira. [short pause] Achou? Então clique em Próxima parte.",
+          "naTela": [
+            [
+              "O Dedé está arrumando um lanche",
+              "Dedé no tapete, com três cadeirinhas em fila e quatro ursinhos num montinho; Helena à esquerda"
+            ],
+            ["Será que tem uma cadeira para cada ursinho?", "pausa: Helena escuta e nada se mexe"],
+            ["Um ursinho aqui", "cada ursinho vai para uma cadeira quando a fala diz aqui"],
+            ["sobrou um ursinho em pé", "o ursinho sem cadeira ganha um contorno que pulsa"],
+            [
+              "É igual à dança das cadeiras",
+              "desenho de 2 a 3 segundos: a roda da dança das cadeiras com um ursinho sem lugar"
+            ],
+            [
+              "Aponte para o ursinho que ficou sem cadeira.",
+              "pausa com a cena parada no ursinho em pé"
+            ]
+          ]
         },
         {
           "key": "exemplo",
-          "titulo": "Veja uma possibilidade",
-          "fala": "Monte quatro lugares e três peças. Falta uma peça para que cada lugar receba uma. Depois espalhe as três peças e confira que continuam sendo três. Já contei esta peça. Vou separar para não contar de novo. Espalhar as peças não coloca nenhuma peça nova. Você pode mostrar sua ideia com peças, desenho ou apontamento. Quando terminar, clique em Próxima parte.",
-          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+          "titulo": "Contar cada um uma vez",
+          "fala": "[engaging, energetic, conversational voice] Depois do lanche, o Dedé espalhou os ursinhos pelo tapete. [curious] Agora que estão longe uns dos outros, será que ficaram mais ursinhos? [short pause] [engaging, energetic, conversational voice] Vamos contar juntos, tocando em cada ursinho uma vez só. Repare: o ursinho que eu já contei vai para o lado, assim eu não conto de novo. [confident, clear, unhurried voice] Conte comigo: um, dois, três, quatro. [engaging, energetic, conversational voice] O último número que eu falo diz quantos ursinhos tem: quatro, os mesmos de antes. Espalhar não traz ursinho novo e não leva nenhum embora. [upbeat, encouraging voice] Agora é a sua vez, com as peças coloridas. Tem quatro lugares e três peças. Será que dá uma peça para cada lugar? [short pause] Para descobrir, clique em Próxima parte.",
+          "naTela": [
+            ["espalhou os ursinhos pelo tapete", "os quatro ursinhos se espalham pelo tapete"],
+            ["será que ficaram mais ursinhos?", "pausa com os ursinhos espalhados"],
+            [
+              "o ursinho que eu já contei vai para o lado",
+              "o dedo de Helena toca um ursinho e ele vai para uma fileira ao lado"
+            ],
+            [
+              "Conte comigo: um, dois, três, quatro.",
+              "cada ursinho acende e ganha o seu número quando a fala diz o número"
+            ],
+            [
+              "Espalhar não traz ursinho novo",
+              "os ursinhos voltam a se espalhar e continuam quatro"
+            ],
+            [
+              "Tem quatro lugares e três peças.",
+              "troca para o visual do jogo: quatro lugares tracejados e três peças coloridas fora deles"
+            ],
+            [
+              "Será que dá uma peça para cada lugar?",
+              "pausa final com as peças paradas fora dos lugares"
+            ]
+          ]
         }
       ],
       "experiencia": "Manipulação breve com peças e representação grande; o adulto lê sem escolher a resposta.",
@@ -48,7 +87,7 @@
         ],
         "unit": null
       },
-      "objetivo": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "objetivo": "Descobrir se sobra ou se falta pondo um em cada lugar, e contar tocando cada peça uma vez.",
       "prerequisitos": "Observar o repertório antes de apresentar números, formas e instruções novos.",
       "planoDidatico": {
         "perfil": "faisca",
@@ -57,7 +96,7 @@
         "participacao": "A criança escolhe, monta, aponta ou fala. O adulto pode operar o aparelho enquanto ela toma a decisão.",
         "retirada": "Repetir com uma pequena mudança, mantendo o modelo visível se necessário. A ajuda operacional continua disponível.",
         "evidencia": "Mostrar a relação e aplicá-la em outro caso pequeno. Não exigir escrita, rapidez, arrasto fino ou explicação formal.",
-        "objetivoDaAula": "Mostrar a relação por uma escolha, construção ou previsão.",
+        "objetivoDaAula": "Descobrir se sobra ou se falta pondo um em cada lugar, e contar tocando cada peça uma vez.",
         "formaDeRegistro": "Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente."
       },
       "ilustracao": "materiais/ilustracoes/01-um-a-um.png",
@@ -73,15 +112,46 @@
       "partes": [
         {
           "key": "ideia",
-          "titulo": "Uma descoberta para observar",
-          "fala": "Uma coleção pode mudar. Juntar traz peças para ela; retirar leva peças embora. Eu deixo as peças que chegaram separadas por um instante para você ver a mudança. Depois junto tudo e conto. Para conferir uma retirada, posso recolocar as peças e reconstruir a coleção inicial. A história ajuda a escolher a ação: quantos ficaram é diferente de quantos chegaram. Antes de contar, mostre com a mão ou com uma peça o que aconteceu.",
-          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+          "titulo": "Chegaram mais patinhos",
+          "fala": "[upbeat, welcoming voice] Na lagoa da praça, a Debinha está olhando os patinhos. Tem três patinhos nadando. [curious] E olha quem vem chegando: mais dois! [engaging, energetic, conversational voice] Antes de contar tudo, eu deixo os que chegaram um pouquinho separados, para a gente ver o que mudou. [curious] Quantos patinhos tem na lagoa agora? [short pause] [confident, clear, unhurried voice] Vamos contar todos: um, dois, três, quatro, cinco. [pleased, lively voice] Cinco patinhos! [engaging, energetic, conversational voice] Quando chega alguém, a turma fica maior. Por isso a gente conta todos, os que já estavam e os que chegaram. [upbeat, encouraging voice] Mostre com os dedos quantos patinhos chegaram. [short pause] Agora clique em Próxima parte.",
+          "naTela": [
+            ["Na lagoa da praça", "Debinha na beira da lagoa; três patinhos nadando no meio"],
+            ["mais dois!", "dois patinhos entram pela direita e param um pouco afastados"],
+            ["Quantos patinhos tem na lagoa agora?", "pausa com os dois grupos separados"],
+            [
+              "Vamos contar todos",
+              "os dois patinhos novos nadam até a turma; cada patinho acende quando o número é falado"
+            ],
+            ["Quando chega alguém, a turma fica maior.", "a turma de cinco fica parada"],
+            [
+              "Mostre com os dedos quantos patinhos chegaram.",
+              "pausa; os dois que chegaram ganham contorno"
+            ]
+          ]
         },
         {
           "key": "exemplo",
-          "titulo": "Veja uma possibilidade",
-          "fala": "Havia quatro pedras e chegaram duas: agora são seis. Se saírem duas, voltamos a quatro. Primeiro mostre o que chegou. Depois mostre o que saiu. Agora confira as peças que ficaram. Você pode mostrar sua ideia com peças, desenho ou apontamento. Quando terminar, clique em Próxima parte.",
-          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+          "titulo": "Saíram dois patinhos",
+          "fala": "[engaging, energetic, conversational voice] Ficou tarde, e dois patinhos voltaram para o ninho. [curious] Quantos ficaram na lagoa? [short pause] [engaging, energetic, conversational voice] Repare: saíram dois, e a lagoa voltou a ficar como era no começo, com três patinhos. Quando alguém sai, a turma fica menor. E se os mesmos que chegaram vão embora, volta a ser como era antes. [upbeat, encouraging voice] Agora é a sua vez, no lago das pedras. Tem quatro pedras, e o carrinho trouxe mais duas. Quantas pedras vão ficar no lago? [short pause] Para descobrir, clique em Próxima parte.",
+          "naTela": [
+            [
+              "dois patinhos voltaram para o ninho",
+              "dois patinhos saem nadando até o ninho na margem; a origem fica marcada"
+            ],
+            ["Quantos ficaram na lagoa?", "pausa com três patinhos na lagoa e dois no ninho"],
+            [
+              "Quando alguém sai, a turma fica menor.",
+              "comparação: a lagoa com cinco, apagada, e a lagoa com três"
+            ],
+            [
+              "Tem quatro pedras, e o carrinho trouxe mais duas.",
+              "troca para o visual do jogo: o lago com quatro pedras e o carrinho com duas, parado na beira"
+            ],
+            [
+              "Quantas pedras vão ficar no lago?",
+              "pausa final; as pedras do carrinho não entram no lago"
+            ]
+          ]
         }
       ],
       "experiencia": "Manipulação breve com peças e representação grande; o adulto lê sem escolher a resposta.",
@@ -98,7 +168,7 @@
         ],
         "unit": null
       },
-      "objetivo": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "objetivo": "Mostrar o que chegou e o que saiu antes de contar quantos ficaram.",
       "prerequisitos": "Observar o repertório antes de apresentar números, formas e instruções novos.",
       "planoDidatico": {
         "perfil": "faisca",
@@ -107,7 +177,7 @@
         "participacao": "A criança escolhe, monta, aponta ou fala. O adulto pode operar o aparelho enquanto ela toma a decisão.",
         "retirada": "Repetir com uma pequena mudança, mantendo o modelo visível se necessário. A ajuda operacional continua disponível.",
         "evidencia": "Mostrar a relação e aplicá-la em outro caso pequeno. Não exigir escrita, rapidez, arrasto fino ou explicação formal.",
-        "objetivoDaAula": "Mostrar a relação por uma escolha, construção ou previsão.",
+        "objetivoDaAula": "Mostrar o que chegou e o que saiu antes de contar quantos ficaram.",
         "formaDeRegistro": "Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente."
       },
       "ilustracao": "materiais/ilustracoes/02-juntar-retirar.png",
@@ -123,15 +193,53 @@
       "partes": [
         {
           "key": "ideia",
-          "titulo": "Uma descoberta para observar",
-          "fala": "Compare duas coleções fazendo pares, com uma peça de cada lado. Quando um lado fica com uma peça sem par, ele tem uma a mais. Para igualar, você pode acrescentar no lado menor ou retirar no maior. Mudar uma peça de um grupo para outro faz duas mudanças: um perde e o outro ganha. Vamos acompanhar isso com as peças, sem precisar guardar tudo na cabeça. Você pode explicar apontando para os pares e para o que sobrou.",
-          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+          "titulo": "Quem sobra sem par",
+          "fala": "[upbeat, welcoming voice] O Dedé guardou os carrinhos em duas garagens. [curious] Qual garagem tem mais carrinhos? [short pause] [engaging, energetic, conversational voice] Dá para descobrir fazendo pares: um carrinho de cada garagem, lado a lado. [confident, clear, unhurried voice] Um par, mais um par. [pleased, lively voice] Olha só: dois carrinhos ficaram sem par, e os dois são da garagem azul. [engaging, energetic, conversational voice] Quem sobra sem par mostra o lado que tem mais. É como dar as mãos para atravessar a rua: quem fica sem mão para dar sobrou. [upbeat, encouraging voice] Aponte para os carrinhos que ficaram sem par. [short pause] Agora clique em Próxima parte.",
+          "naTela": [
+            [
+              "O Dedé guardou os carrinhos em duas garagens",
+              "Dedé entre duas garagens de brinquedo, uma azul com quatro carrinhos e uma amarela com dois"
+            ],
+            ["Qual garagem tem mais carrinhos?", "pausa com as garagens paradas"],
+            [
+              "Um par, mais um par.",
+              "os carrinhos saem em pares, um de cada garagem, e uma linha liga cada par"
+            ],
+            [
+              "dois carrinhos ficaram sem par",
+              "os dois carrinhos da garagem azul sem par ganham contorno"
+            ],
+            [
+              "É como dar as mãos para atravessar a rua",
+              "desenho de 2 a 3 segundos: Dedé e Debinha de mãos dadas e um ursinho sem mão para dar"
+            ],
+            [
+              "Aponte para os carrinhos que ficaram sem par.",
+              "pausa com os carrinhos sem par em destaque"
+            ]
+          ]
         },
         {
           "key": "exemplo",
-          "titulo": "Veja uma possibilidade",
-          "fala": "Um grupo tem cinco peças e outro tem três. Passar uma do grupo maior para o menor deixa quatro em cada grupo. Uma peça saiu daqui e chegou ali. Vamos conferir os dois grupos de novo, fazendo pares. Você pode mostrar sua ideia com peças, desenho ou apontamento. Quando terminar, clique em Próxima parte.",
-          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+          "titulo": "Passar um deixa igual",
+          "fala": "[engaging, energetic, conversational voice] O Dedé quer as duas garagens com o mesmo tanto de carrinhos. [curious] O que ele pode fazer? [short pause] [engaging, energetic, conversational voice] Ele pega um carrinho da garagem que tem mais e leva para a outra. Repare: uma garagem perde um e a outra ganha um. Por isso, uma mudança só já mexe nos dois lados. [confident, clear, unhurried voice] Vamos conferir com pares: um par, dois pares, três pares. [pleased, lively voice] Nenhum sobrou, então ficaram iguais. [upbeat, encouraging voice] Agora é a sua vez, com morangos. Um prato tem cinco, o outro tem três. Como deixar os dois pratos iguais? [short pause] Para descobrir, clique em Próxima parte.",
+          "naTela": [
+            ["O que ele pode fazer?", "pausa com as duas garagens"],
+            [
+              "leva para a outra",
+              "um carrinho vai da garagem azul para a amarela, com a origem marcada"
+            ],
+            [
+              "uma garagem perde um e a outra ganha um",
+              "um sinal de menos aparece sobre a azul e um de mais sobre a amarela, desenhados como setas, sem números"
+            ],
+            ["um par, dois pares, três pares.", "três linhas ligam os pares, uma de cada vez"],
+            [
+              "Um prato tem cinco, o outro tem três.",
+              "troca para o visual do jogo: dois pratos de morangos, cinco e três"
+            ],
+            ["Como deixar os dois pratos iguais?", "pausa final; nenhum morango se mexe"]
+          ]
         }
       ],
       "experiencia": "Manipulação breve com peças e representação grande; o adulto lê sem escolher a resposta.",
@@ -151,7 +259,7 @@
           "Explique por que a ideia funciona para todos os casos permitidos."
         ]
       },
-      "objetivo": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "objetivo": "Comparar dois grupos fazendo pares e deixá-los iguais passando uma peça de um lado para o outro.",
       "prerequisitos": "Observar o repertório antes de apresentar números, formas e instruções novos.",
       "planoDidatico": {
         "perfil": "faisca",
@@ -160,7 +268,7 @@
         "participacao": "A criança escolhe, monta, aponta ou fala. O adulto pode operar o aparelho enquanto ela toma a decisão.",
         "retirada": "Repetir com uma pequena mudança, mantendo o modelo visível se necessário. A ajuda operacional continua disponível.",
         "evidencia": "Mostrar a relação e aplicá-la em outro caso pequeno. Não exigir escrita, rapidez, arrasto fino ou explicação formal.",
-        "objetivoDaAula": "Mostrar a relação por uma escolha, construção ou previsão.",
+        "objetivoDaAula": "Comparar dois grupos fazendo pares e deixá-los iguais passando uma peça de um lado para o outro.",
         "formaDeRegistro": "Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente."
       },
       "ilustracao": "materiais/ilustracoes/03-igual-diferente.png",
@@ -176,15 +284,37 @@
       "partes": [
         {
           "key": "ideia",
-          "titulo": "Uma descoberta para observar",
-          "fala": "Uma sequência pode ter uma parte que se repete. Olhe: bola, cubo, bola, cubo. A parte que recomeça tem uma bola e um cubo. Eu separo cada par com um espaço para a regra ficar visível. Depois escondo uma peça, mas deixo as vizinhas aparecerem. Você pode descobrir a que falta acompanhando o bloco desde o começo. Também pode inventar sua sequência e mostrar qual parte se repete. A regra precisa estar combinada; só algumas figuras não dizem tudo que pode acontecer depois.",
-          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+          "titulo": "O pedacinho que volta",
+          "fala": "[upbeat, welcoming voice] A Debinha está fazendo um colar. Ela põe duas contas redondas e uma quadrada. Depois, de novo: duas redondas e uma quadrada. [curious] Percebeu o pedacinho que volta? [short pause] [engaging, energetic, conversational voice] A parte que recomeça é o pedacinho que volta sempre igual, na mesma ordem. É como o refrão de uma música, que volta do mesmo jeitinho. [confident, clear, unhurried voice] Vamos contar as contas desse pedacinho: redonda, redonda, quadrada. Três contas. [curious] E qual conta vem agora? [short pause] [pleased, lively voice] Uma redonda, porque o pedacinho começa de novo. [upbeat, encouraging voice] Passe o dedo no ar mostrando o pedacinho que volta. [short pause] Agora clique em Próxima parte.",
+          "naTela": [
+            [
+              "A Debinha está fazendo um colar.",
+              "Debinha à mesa com um fio e uma tigela de contas"
+            ],
+            ["duas contas redondas e uma quadrada", "as contas entram no fio na ordem falada"],
+            ["Percebeu o pedacinho que volta?", "pausa com o fio parado"],
+            ["A parte que recomeça", "um arco envolve cada pedacinho de três contas"],
+            ["Três contas.", "as três contas do primeiro pedacinho acendem uma de cada vez"],
+            ["E qual conta vem agora?", "pausa com um lugar vazio pulsando no fim do fio"],
+            ["Uma redonda", "a conta redonda entra no lugar vazio"]
+          ]
         },
         {
           "key": "exemplo",
-          "titulo": "Veja uma possibilidade",
-          "fala": "Repita palma, toque na mesa, palma, toque na mesa. O quinto gesto, mantendo essa regra, é palma. Vamos manter o combinado: palma, toque, palma, toque. Mostre a parte que recomeça. Você pode mostrar sua ideia com peças, desenho ou apontamento. Quando terminar, clique em Próxima parte.",
-          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+          "titulo": "Um ritmo com o corpo",
+          "fala": "[engaging, energetic, conversational voice] Agora a Debinha inventou um ritmo com o corpo: bate palma e depois toca na mesa. Falar e fazer junto ajuda a sentir o pedacinho que volta. [upbeat, encouraging voice] Faça comigo: [confident, clear, unhurried voice] palma, toque na mesa, palma, toque na mesa. [curious] E agora, qual é o próximo gesto? [short pause] [upbeat, encouraging voice] Guarde o seu palpite. Agora é a sua vez de descobrir, com as figuras dos gestos. Clique em Próxima parte.",
+          "naTela": [
+            ["inventou um ritmo com o corpo", "Debinha de pé ao lado da mesa"],
+            [
+              "Faça comigo",
+              "Helena e Debinha fazem cada gesto quando ele é falado; a figura do gesto aparece numa fila"
+            ],
+            [
+              "qual é o próximo gesto?",
+              "pausa: Helena escuta, a fila tem quatro figuras e um lugar vazio pulsando"
+            ],
+            ["Guarde o seu palpite.", "o lugar vazio continua vazio até o fim"]
+          ]
         }
       ],
       "experiencia": "Manipulação breve com peças e representação grande; o adulto lê sem escolher a resposta.",
@@ -201,7 +331,7 @@
         ],
         "unit": null
       },
-      "objetivo": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "objetivo": "Encontrar a parte que recomeça numa sequência e dizer o que vem depois.",
       "prerequisitos": "Observar o repertório antes de apresentar números, formas e instruções novos.",
       "planoDidatico": {
         "perfil": "faisca",
@@ -210,7 +340,7 @@
         "participacao": "A criança escolhe, monta, aponta ou fala. O adulto pode operar o aparelho enquanto ela toma a decisão.",
         "retirada": "Repetir com uma pequena mudança, mantendo o modelo visível se necessário. A ajuda operacional continua disponível.",
         "evidencia": "Mostrar a relação e aplicá-la em outro caso pequeno. Não exigir escrita, rapidez, arrasto fino ou explicação formal.",
-        "objetivoDaAula": "Mostrar a relação por uma escolha, construção ou previsão.",
+        "objetivoDaAula": "Encontrar a parte que recomeça numa sequência e dizer o que vem depois.",
         "formaDeRegistro": "Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente."
       },
       "ilustracao": "materiais/ilustracoes/04-bloco.png",
@@ -226,15 +356,49 @@
       "partes": [
         {
           "key": "ideia",
-          "titulo": "Uma descoberta para observar",
-          "fala": "Pegue um triângulo e vire a ponta para outro lado. Ele continua com três lados retos e três cantos. A posição mudou, mas a forma continua. Compare quadrado, triângulo, retângulo e círculo usando seus contornos. Você pode passar o dedo, montar com peças ou escolher a figura que combina. Um quadrado tem quatro lados iguais e quatro cantos retos; um retângulo também tem quatro cantos retos. Não é preciso decorar essas palavras para começar: a gente mostra e compara.",
-          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+          "titulo": "Contar os lados com o dedo",
+          "fala": "[upbeat, welcoming voice] O Dedé recortou um quadrado de papel para fazer uma pipa. [curious] Como a gente sabe que é um quadrado? [short pause] [engaging, energetic, conversational voice] Eu passo o dedo pela borda e conto os lados retos. [confident, clear, unhurried voice] Um, dois, três, quatro lados, todos do mesmo tamanho. E quatro cantos. [engaging, energetic, conversational voice] Para saber que forma é, a gente conta os lados e os cantos, passando o dedo. [upbeat, encouraging voice] Passe o dedo no ar junto comigo: um, dois, três, quatro. [short pause] Agora clique em Próxima parte.",
+          "naTela": [
+            [
+              "O Dedé recortou um quadrado de papel",
+              "Dedé com a tesoura sem ponta e o quadrado de papel na mesa"
+            ],
+            ["Como a gente sabe que é um quadrado?", "pausa com o quadrado parado"],
+            [
+              "Um, dois, três, quatro lados",
+              "o dedo de Helena percorre a borda e cada lado acende quando o número é falado"
+            ],
+            ["E quatro cantos.", "os quatro cantos ganham um ponto"],
+            [
+              "Passe o dedo no ar junto comigo",
+              "Helena faz o gesto no ar; o quadrado continua com os lados acesos"
+            ]
+          ]
         },
         {
           "key": "exemplo",
-          "titulo": "Veja uma possibilidade",
-          "fala": "Gire um quadrado. Confira que os quatro lados continuam com o mesmo tamanho. A ponta mudou de lugar. Passe o dedo pelos quatro lados: eles continuam iguais. Você pode mostrar sua ideia com peças, desenho ou apontamento. Quando terminar, clique em Próxima parte.",
-          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+          "titulo": "Girou e continua quadrado",
+          "fala": "[engaging, energetic, conversational voice] Aí o Dedé girou o papel, com a ponta para baixo, e achou que tinha virado outra forma. [curious] Será que virou mesmo? [short pause] [confident, clear, unhurried voice] Vamos contar de novo: um, dois, três, quatro lados, todos do mesmo tamanho. [pleased, lively voice] A ponta mudou de lugar, mas a forma continua a mesma: ainda é um quadrado. [engaging, energetic, conversational voice] É como você dando uma cambalhota: de cabeça para baixo, continua sendo você. [upbeat, encouraging voice] Agora é a sua vez, com um triângulo. Quantos lados ele tem? E se ele girar? [short pause] Para descobrir, clique em Próxima parte.",
+          "naTela": [
+            [
+              "Aí o Dedé girou o papel",
+              "o quadrado gira devagar até ficar com a ponta para baixo; Dedé faz cara de surpresa"
+            ],
+            ["Será que virou mesmo?", "pausa com o quadrado girado"],
+            ["Vamos contar de novo", "os lados acendem de novo, um de cada vez"],
+            [
+              "A ponta mudou de lugar",
+              "comparação: o quadrado deitado e o girado lado a lado, do mesmo tamanho"
+            ],
+            [
+              "É como você dando uma cambalhota",
+              "desenho de 2 a 3 segundos: Dedé de cabeça para baixo, sorrindo"
+            ],
+            [
+              "Agora é a sua vez, com um triângulo.",
+              "troca para o visual do jogo: um triângulo grande, parado, sem números"
+            ]
+          ]
         }
       ],
       "experiencia": "Manipulação breve com peças e representação grande; o adulto lê sem escolher a resposta.",
@@ -251,7 +415,7 @@
         ],
         "unit": null
       },
-      "objetivo": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "objetivo": "Reconhecer uma forma pelos lados e pelos cantos, mesmo quando ela gira.",
       "prerequisitos": "Observar o repertório antes de apresentar números, formas e instruções novos.",
       "planoDidatico": {
         "perfil": "faisca",
@@ -260,7 +424,7 @@
         "participacao": "A criança escolhe, monta, aponta ou fala. O adulto pode operar o aparelho enquanto ela toma a decisão.",
         "retirada": "Repetir com uma pequena mudança, mantendo o modelo visível se necessário. A ajuda operacional continua disponível.",
         "evidencia": "Mostrar a relação e aplicá-la em outro caso pequeno. Não exigir escrita, rapidez, arrasto fino ou explicação formal.",
-        "objetivoDaAula": "Mostrar a relação por uma escolha, construção ou previsão.",
+        "objetivoDaAula": "Reconhecer uma forma pelos lados e pelos cantos, mesmo quando ela gira.",
         "formaDeRegistro": "Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente."
       },
       "ilustracao": "materiais/ilustracoes/05-formas.png",
@@ -276,15 +440,40 @@
       "partes": [
         {
           "key": "ideia",
-          "titulo": "Uma descoberta para observar",
-          "fala": "Um caminho precisa de um começo, um destino e referências. Eu coloco uma marca no ponto de partida. Depois mostro um passo de cada vez: ir até a árvore, virar e seguir até a casa. Perto da árvore é uma referência que você pode ver. Direita e esquerda precisam de alguém ou de uma posição como referência; a gente aprende experimentando no corpo antes de usar na tela. Primeiro você pode mostrar o caminho com o dedo. Depois mova a peça e confira onde chegou.",
-          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+          "titulo": "A casa do começo não é passo",
+          "fala": "[upbeat, welcoming voice] A Debinha está jogando um jogo de trilha. O pino dela está na casa do começo, e ela tirou três no dado. [curious] Até onde o pino vai? [short pause] [engaging, energetic, conversational voice] Repare: a casa onde o pino está não conta. Ela é o começo, e ali ainda não teve nenhum passo. Cada pulo para a casa vizinha é um passo. [confident, clear, unhurried voice] Um, dois, três. [pleased, lively voice] Olha só onde o pino parou: três pulos, três passos. [upbeat, encouraging voice] Mostre com o dedo: pule de casa em casa e conte junto, um, dois, três. [short pause] Agora clique em Próxima parte.",
+          "naTela": [
+            [
+              "A Debinha está jogando um jogo de trilha.",
+              "vista de cima do tabuleiro de trilha, com a casa do começo marcada e Debinha ao lado"
+            ],
+            ["ela tirou três no dado", "o dado mostra três pintas"],
+            ["Até onde o pino vai?", "pausa com o pino parado na casa do começo"],
+            ["a casa onde o pino está não conta", "a casa do começo fica cinza e não ganha número"],
+            [
+              "Um, dois, três.",
+              "o pino dá um pulo em arco a cada número, e cada casa de chegada ganha o seu número"
+            ],
+            ["Mostre com o dedo", "pausa com o trajeto dos três pulos visível"]
+          ]
         },
         {
           "key": "exemplo",
-          "titulo": "Veja uma possibilidade",
-          "fala": "Em uma fileira, comece no primeiro lugar e avance dois espaços. Você chega ao terceiro lugar. Este é o começo. Ainda não dei nenhum passo. Agora vou ao lugar vizinho: dei um passo. Você pode mostrar sua ideia com peças, desenho ou apontamento. Quando terminar, clique em Próxima parte.",
-          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+          "titulo": "Pedra por pedra",
+          "fala": "[engaging, energetic, conversational voice] No jardim, tem uma fila de pedras, e a Debinha está na primeira, a pedra do começo. Ela vai avançar pulando de pedra em pedra. Para não se perder, dá para pular com o dedo e contar cada pulo. Onde o último pulo para, é ali que ela chega. [upbeat, encouraging voice] Agora é a sua vez. A Debinha vai avançar dois espaços. [curious] Até onde ela chega? Mostre com o dedo. [short pause] Para descobrir, clique em Próxima parte.",
+          "naTela": [
+            [
+              "No jardim, tem uma fila de pedras",
+              "visual do jogo: a fila de pedras no jardim, com Debinha na pedra do começo"
+            ],
+            ["dá para pular com o dedo", "a mão de Helena aparece ao lado da fila, sem pular"],
+            ["Onde o último pulo para", "a pedra do começo continua marcada como começo"],
+            [
+              "A Debinha vai avançar dois espaços.",
+              "as pedras ficam paradas; nenhuma ganha número"
+            ],
+            ["Até onde ela chega?", "pausa final com Debinha na pedra do começo"]
+          ]
         }
       ],
       "experiencia": "Manipulação breve com peças e representação grande; o adulto lê sem escolher a resposta.",
@@ -301,7 +490,7 @@
         ],
         "unit": null
       },
-      "objetivo": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "objetivo": "Avançar um número de passos sem contar o lugar do começo.",
       "prerequisitos": "Observar o repertório antes de apresentar números, formas e instruções novos.",
       "planoDidatico": {
         "perfil": "faisca",
@@ -310,7 +499,7 @@
         "participacao": "A criança escolhe, monta, aponta ou fala. O adulto pode operar o aparelho enquanto ela toma a decisão.",
         "retirada": "Repetir com uma pequena mudança, mantendo o modelo visível se necessário. A ajuda operacional continua disponível.",
         "evidencia": "Mostrar a relação e aplicá-la em outro caso pequeno. Não exigir escrita, rapidez, arrasto fino ou explicação formal.",
-        "objetivoDaAula": "Mostrar a relação por uma escolha, construção ou previsão.",
+        "objetivoDaAula": "Avançar um número de passos sem contar o lugar do começo.",
         "formaDeRegistro": "Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente."
       },
       "ilustracao": "materiais/ilustracoes/06-caminho.png",
@@ -326,15 +515,48 @@
       "partes": [
         {
           "key": "ideia",
-          "titulo": "Uma descoberta para observar",
-          "fala": "Duas peças podem se juntar para cobrir uma forma maior. Para conferir, olhe se alguma parte ficou vazia, se uma peça saiu da borda ou se duas ficaram uma em cima da outra. Você pode girar uma peça e testar novamente. Uma tentativa mostra alguma coisa: talvez aquele canto precise de outra ponta. Guarde essa descoberta e experimente uma mudança. Eu posso ajudar a segurar ou mover a peça, mas a escolha do encaixe continua sua.",
-          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+          "titulo": "Sem buraco e sem peça em cima",
+          "fala": "[upbeat, welcoming voice] O Dedé está montando o tapete de encaixe do quarto. Ele quer cobrir o cantinho todo com as peças. [engaging, energetic, conversational voice] Ele encaixou uma peça aqui e outra ali. [curious] Ficou bom? [short pause] [engaging, energetic, conversational voice] Repare: ficou um buraco no meio, dá para ver o chão. Então ele empurra a peça até encostar. E se uma peça ficar em cima da outra? Também não vale, porque sobra um pedaço sem cobrir. [pleased, lively voice] Pronto: o cantinho ficou todo coberto. Para cobrir direitinho: nenhum buraco e nenhuma peça em cima da outra. [upbeat, encouraging voice] Aponte onde estava o buraco. [short pause] Agora clique em Próxima parte.",
+          "naTela": [
+            [
+              "O Dedé está montando o tapete de encaixe",
+              "vista de cima do canto do quarto, com o contorno tracejado do tapete e Dedé agachado ao lado"
+            ],
+            ["Ele encaixou uma peça aqui e outra ali.", "duas peças entram, com um vão entre elas"],
+            ["Ficou bom?", "pausa com o vão visível"],
+            ["ficou um buraco no meio", "o vão ganha contorno pulsante"],
+            ["ele empurra a peça até encostar", "a peça desliza e fecha o vão"],
+            [
+              "E se uma peça ficar em cima da outra?",
+              "uma peça sobe em cima da outra, aparece um pedaço vazio e a peça volta"
+            ],
+            [
+              "Aponte onde estava o buraco.",
+              "pausa com o tapete coberto e uma marca leve onde era o vão"
+            ]
+          ]
         },
         {
           "key": "exemplo",
-          "titulo": "Veja uma possibilidade",
-          "fala": "Duas peças retangulares iguais lado a lado podem formar um retângulo maior sem buracos. Vamos olhar por dentro também. Ficou algum buraco? Uma peça ficou em cima de outra? Você pode mostrar sua ideia com peças, desenho ou apontamento. Quando terminar, clique em Próxima parte.",
-          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+          "titulo": "Girar para caber",
+          "fala": "[engaging, energetic, conversational voice] Sobrou um lugar comprido em pé, e a última peça estava deitada. [curious] Ela cabe assim? [short pause] [engaging, energetic, conversational voice] Deitada, não cabe: fica sobrando para fora. Então o Dedé gira a peça e testa de novo. [pleased, lively voice] Em pé, ela encaixa certinho! Quando a peça não cabe deitada, dá para girar e testar em pé. [upbeat, encouraging voice] Agora é a sua vez. Tem um quadrado tracejado e duas peças. Será que as duas cobrem o quadrado, sem buraco? [short pause] Para descobrir, clique em Próxima parte.",
+          "naTela": [
+            [
+              "Sobrou um lugar comprido em pé",
+              "o lugar vazio, alto e estreito, pulsa; a peça deitada espera ao lado"
+            ],
+            ["Ela cabe assim?", "pausa com a peça deitada sobre o lugar, sobrando para fora"],
+            ["Então o Dedé gira a peça", "a peça gira um quarto de volta em torno do centro"],
+            ["Em pé, ela encaixa certinho!", "a peça desce no lugar"],
+            [
+              "Tem um quadrado tracejado e duas peças.",
+              "troca para o visual do jogo: o quadrado tracejado na grade e as duas peças fora dele"
+            ],
+            [
+              "Será que as duas cobrem o quadrado, sem buraco?",
+              "pausa final; as peças não se mexem"
+            ]
+          ]
         }
       ],
       "experiencia": "Manipulação breve com peças e representação grande; o adulto lê sem escolher a resposta.",
@@ -350,7 +572,7 @@
           "Explique por que a ideia funciona para todos os casos permitidos."
         ]
       },
-      "objetivo": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "objetivo": "Cobrir uma figura com peças, sem buraco e sem uma peça em cima da outra, girando a peça quando precisar.",
       "prerequisitos": "Observar o repertório antes de apresentar números, formas e instruções novos.",
       "planoDidatico": {
         "perfil": "faisca",
@@ -359,7 +581,7 @@
         "participacao": "A criança escolhe, monta, aponta ou fala. O adulto pode operar o aparelho enquanto ela toma a decisão.",
         "retirada": "Repetir com uma pequena mudança, mantendo o modelo visível se necessário. A ajuda operacional continua disponível.",
         "evidencia": "Mostrar a relação e aplicá-la em outro caso pequeno. Não exigir escrita, rapidez, arrasto fino ou explicação formal.",
-        "objetivoDaAula": "Mostrar a relação por uma escolha, construção ou previsão.",
+        "objetivoDaAula": "Cobrir uma figura com peças, sem buraco e sem uma peça em cima da outra, girando a peça quando precisar.",
         "formaDeRegistro": "Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente."
       },
       "ilustracao": "materiais/ilustracoes/07-montagem.png",
@@ -375,15 +597,53 @@
       "partes": [
         {
           "key": "ideia",
-          "titulo": "Uma descoberta para observar",
-          "fala": "Vamos descobrir qual fita é mais comprida. Coloque as duas começando na mesma linha. Agora compare até onde cada uma chega. Se uma fita estiver mais para a frente, ela pode parecer maior sem ser. Também podemos medir com blocos iguais, colocando um depois do outro sem espaços e sem sobrepor. A unidade precisa ser a mesma para comparar as contagens. Medir com a mão de pessoas diferentes pode produzir números diferentes para a mesma mesa.",
-          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+          "titulo": "Começar na mesma linha",
+          "fala": "[upbeat, welcoming voice] A Debinha e o Dedé fizeram cobrinhas de massinha. A da Debinha parece mais comprida. [curious] Mas será que é mesmo? [short pause] [engaging, energetic, conversational voice] Repare: a cobrinha dela começa mais para a frente. Assim não dá para comparar. É como numa corrida: todo mundo sai da mesma linha. [confident, clear, unhurried voice] Então eu encosto as duas cobrinhas na beirada da mesa. [pleased, lively voice] Olha só: agora a do Dedé vai mais longe. [engaging, energetic, conversational voice] Para comparar, as duas começam na mesma linha. Aí é só olhar qual vai mais longe. [upbeat, encouraging voice] Aponte para a cobrinha mais comprida. [short pause] Agora clique em Próxima parte.",
+          "naTela": [
+            [
+              "fizeram cobrinhas de massinha",
+              "vista de cima da mesa: a cobrinha rosa da Debinha começa mais à direita que a azul do Dedé"
+            ],
+            ["Mas será que é mesmo?", "pausa com as cobrinhas paradas"],
+            [
+              "começa mais para a frente",
+              "os dois começos ganham uma marca, em lugares diferentes"
+            ],
+            [
+              "É como numa corrida",
+              "desenho de 2 a 3 segundos: Dedé e Debinha lado a lado na linha de largada"
+            ],
+            [
+              "eu encosto as duas cobrinhas na beirada da mesa",
+              "as cobrinhas deslizam até a beirada, que vira uma linha forte"
+            ],
+            ["agora a do Dedé vai mais longe", "a ponta da cobrinha azul ganha contorno"],
+            ["Aponte para a cobrinha mais comprida.", "pausa com as cobrinhas alinhadas"]
+          ]
         },
         {
           "key": "exemplo",
-          "titulo": "Veja uma possibilidade",
-          "fala": "Uma fita cobre quatro blocos iguais e outra cobre seis: a segunda é mais comprida. Vou alinhar os começos. As duas fitas serão medidas com blocos do mesmo tamanho. Você pode mostrar sua ideia com peças, desenho ou apontamento. Quando terminar, clique em Próxima parte.",
-          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+          "titulo": "Medir com blocos iguais",
+          "fala": "[engaging, energetic, conversational voice] Agora a Debinha quer saber quanto uma cobrinha é maior que a outra. Ela mede com blocos de montar, todos do mesmo tamanho. [confident, clear, unhurried voice] Os blocos vão um do lado do outro, sem espaço e sem ficar um em cima do outro. [engaging, energetic, conversational voice] A cobrinha da Debinha cobre três blocos. [curious] E a do Dedé? [short pause] [confident, clear, unhurried voice] Um, dois, três, quatro. [pleased, lively voice] Quatro blocos: a do Dedé tem um bloco a mais. [engaging, energetic, conversational voice] Blocos iguais, um do lado do outro, sem espaço: assim a medida fica justa. [upbeat, encouraging voice] Agora é a sua vez. Tem duas fitas, cada uma começando num lugar. Qual é a mais comprida? [short pause] Para descobrir, clique em Próxima parte.",
+          "naTela": [
+            [
+              "Ela mede com blocos de montar",
+              "blocos iguais aparecem ao lado das cobrinhas alinhadas"
+            ],
+            ["um do lado do outro", "os blocos se encaixam embaixo da cobrinha rosa, sem vão"],
+            [
+              "A cobrinha da Debinha cobre três blocos.",
+              "os três blocos da rosa acendem um de cada vez"
+            ],
+            ["E a do Dedé?", "pausa com os blocos da azul ainda apagados"],
+            ["Um, dois, três, quatro.", "os blocos da azul acendem quando o número é falado"],
+            ["a do Dedé tem um bloco a mais", "o quarto bloco ganha contorno"],
+            [
+              "Tem duas fitas, cada uma começando num lugar.",
+              "troca para o visual do jogo: duas fitas com começos diferentes e a linha de partida"
+            ],
+            ["Qual é a mais comprida?", "pausa final; as fitas não se mexem"]
+          ]
         }
       ],
       "experiencia": "Manipulação breve com peças e representação grande; o adulto lê sem escolher a resposta.",
@@ -400,7 +660,7 @@
         ],
         "unit": null
       },
-      "objetivo": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "objetivo": "Comparar comprimentos com o mesmo começo e medir com blocos iguais.",
       "prerequisitos": "Observar o repertório antes de apresentar números, formas e instruções novos.",
       "planoDidatico": {
         "perfil": "faisca",
@@ -409,7 +669,7 @@
         "participacao": "A criança escolhe, monta, aponta ou fala. O adulto pode operar o aparelho enquanto ela toma a decisão.",
         "retirada": "Repetir com uma pequena mudança, mantendo o modelo visível se necessário. A ajuda operacional continua disponível.",
         "evidencia": "Mostrar a relação e aplicá-la em outro caso pequeno. Não exigir escrita, rapidez, arrasto fino ou explicação formal.",
-        "objetivoDaAula": "Mostrar a relação por uma escolha, construção ou previsão.",
+        "objetivoDaAula": "Comparar comprimentos com o mesmo começo e medir com blocos iguais.",
         "formaDeRegistro": "Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente."
       },
       "ilustracao": "materiais/ilustracoes/08-comprimento.png",
@@ -425,15 +685,43 @@
       "partes": [
         {
           "key": "ideia",
-          "titulo": "Uma descoberta para observar",
-          "fala": "Acontecimentos podem ser colocados em ordem. Primeiro preparamos as peças, depois montamos e ao final guardamos. Uma imagem pode ajudar a lembrar cada etapa. O calendário organiza dias que se repetem em semanas. Vamos procurar um dia conhecido e acompanhar o que vem depois, sem exigir que você leia os nomes sozinho. Para comparar a duração de duas ações, combinamos um começo e um fim. Sentir que algo demorou mais é uma previsão; observar um marcador ajuda a conferir.",
-          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+          "titulo": "Primeiro a meia, depois o tênis",
+          "fala": "[upbeat, welcoming voice] O Dedé vai sair para brincar e precisa se calçar. [curious] Já pensou calçar o tênis primeiro e a meia depois? [short pause] [engaging, energetic, conversational voice] Não dá certo, né? Algumas coisas têm uma ordem certa: o que vem antes e o que vem depois. [confident, clear, unhurried voice] Primeiro a meia. Depois o tênis. Por último, amarrar o cadarço. [upbeat, encouraging voice] Mostre nos dedos: um, a meia. Dois, o tênis. Três, o cadarço. [short pause] Agora clique em Próxima parte.",
+          "naTela": [
+            [
+              "O Dedé vai sair para brincar",
+              "Dedé sentado no degrau da porta, com a meia e o tênis do lado"
+            ],
+            [
+              "Já pensou calçar o tênis primeiro e a meia depois?",
+              "desenho de 2 a 3 segundos: o pé do Dedé com o tênis e a meia por cima, e a cara de espanto dele; depois pausa"
+            ],
+            [
+              "Primeiro a meia.",
+              "três quadros aparecem em fila, um a cada frase: a meia, o tênis, o cadarço"
+            ],
+            ["Mostre nos dedos", "Helena conta nos dedos; pausa com os três quadros parados"]
+          ]
         },
         {
           "key": "exemplo",
-          "titulo": "Veja uma possibilidade",
-          "fala": "Ordene as imagens de uma semente sendo plantada, regada e germinando. A ordem precisa respeitar o acontecimento. Qual imagem mostra o que aconteceu antes? Para saber quantos dias passaram, precisamos marcar os dias. Você pode mostrar sua ideia com peças, desenho ou apontamento. Quando terminar, clique em Próxima parte.",
-          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+          "titulo": "Os dias que passaram",
+          "fala": "[engaging, energetic, conversational voice] No jardim, o Dedé achou um casulo no dia um e marcou no calendário. A borboleta saiu no dia três. [curious] Quantos dias passaram? [short pause] [engaging, energetic, conversational voice] Repare: o dia do começo ainda não passou. Então a gente conta os dias depois dele. [confident, clear, unhurried voice] Dia dois, um dia. Dia três, dois dias. [pleased, lively voice] Passaram dois dias até a borboleta sair. [upbeat, encouraging voice] Agora é a sua vez, com uma sementinha. As figuras estão misturadas. O que acontece primeiro? [short pause] Para descobrir, clique em Próxima parte.",
+          "naTela": [
+            [
+              "o Dedé achou um casulo no dia um",
+              "Dedé no jardim olhando o casulo; ao lado, uma fileira de dias com figuras, o dia um com um adesivo de casulo"
+            ],
+            ["A borboleta saiu no dia três.", "o dia três ganha um adesivo de borboleta"],
+            ["Quantos dias passaram?", "pausa com os dois adesivos"],
+            ["o dia do começo ainda não passou", "o dia um fica cinza"],
+            ["Dia dois, um dia.", "cada dia depois do começo ganha um risquinho quando é falado"],
+            [
+              "As figuras estão misturadas.",
+              "troca para o visual do jogo: três figuras da sementinha embaralhadas e três lugares vazios"
+            ],
+            ["O que acontece primeiro?", "pausa final; o primeiro lugar pulsa"]
+          ]
         }
       ],
       "experiencia": "Manipulação breve com peças e representação grande; o adulto lê sem escolher a resposta.",
@@ -449,7 +737,7 @@
           "Explique por que a ideia funciona para todos os casos permitidos."
         ]
       },
-      "objetivo": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "objetivo": "Pôr acontecimentos em ordem e contar os dias que passaram depois de um começo.",
       "prerequisitos": "Observar o repertório antes de apresentar números, formas e instruções novos.",
       "planoDidatico": {
         "perfil": "faisca",
@@ -458,7 +746,7 @@
         "participacao": "A criança escolhe, monta, aponta ou fala. O adulto pode operar o aparelho enquanto ela toma a decisão.",
         "retirada": "Repetir com uma pequena mudança, mantendo o modelo visível se necessário. A ajuda operacional continua disponível.",
         "evidencia": "Mostrar a relação e aplicá-la em outro caso pequeno. Não exigir escrita, rapidez, arrasto fino ou explicação formal.",
-        "objetivoDaAula": "Mostrar a relação por uma escolha, construção ou previsão.",
+        "objetivoDaAula": "Pôr acontecimentos em ordem e contar os dias que passaram depois de um começo.",
         "formaDeRegistro": "Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente."
       },
       "ilustracao": "materiais/ilustracoes/09-tempo.png",
@@ -474,15 +762,52 @@
       "partes": [
         {
           "key": "ideia",
-          "titulo": "Uma descoberta para observar",
-          "fala": "Uma pista pode nos ajudar a escolher. Se a peça está dentro da caixa e tem três lados, a gente procura uma peça que respeite as duas informações. Primeiro confira uma pista e depois a outra, mantendo ambas à vista. Uma peça pode respeitar só uma delas e ainda não servir. Você pode explicar mostrando o lado que contou ou a posição que observou. Se faltarem informações, mais de uma peça pode servir. Nesse caso, a resposta pode ser mostrar as possibilidades.",
-          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+          "titulo": "Uma pista ajuda a escolher",
+          "fala": "[upbeat, welcoming voice] A Debinha está brincando de adivinha com o Dedé. Na mesa tem um dado, uma bola e um livro. Ela pensou num deles e deu uma pista: é redondo. [curious] Qual pode ser? [short pause] [engaging, energetic, conversational voice] A gente olha cada coisa e vê se combina com a pista. O dado tem cantos, não é redondo. O livro também não. [pleased, lively voice] A bola é redonda: combina com a pista! [upbeat, encouraging voice] Aponte para o que combina com a pista. [short pause] Agora clique em Próxima parte.",
+          "naTela": [
+            [
+              "brincando de adivinha com o Dedé",
+              "Debinha e Dedé à mesa; o dado, a bola e o livro em fila"
+            ],
+            [
+              "deu uma pista: é redondo",
+              "um cartão com o desenho de um círculo aparece acima da fila"
+            ],
+            ["Qual pode ser?", "pausa com a fila parada"],
+            ["O dado tem cantos", "o dado é conferido com o cartão e fica apagado; depois o livro"],
+            ["A bola é redonda", "a bola ganha contorno"],
+            ["Aponte para o que combina com a pista.", "pausa com a bola em destaque"]
+          ]
         },
         {
           "key": "exemplo",
-          "titulo": "Veja uma possibilidade",
-          "fala": "Entre círculo, quadrado e triângulo, a pista tem três lados escolhe o triângulo. Confira esta pista. Agora confira a outra. A peça precisa combinar com as duas. Você pode mostrar sua ideia com peças, desenho ou apontamento. Quando terminar, clique em Próxima parte.",
-          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+          "titulo": "Duas pistas, as duas valem",
+          "fala": "[engaging, energetic, conversational voice] Agora ficou mais difícil. Na mesa tem uma bola lisa, uma bola listrada e um dado listrado. A Debinha deu duas pistas: é redondo e tem listras. [curious] Qual é? [short pause] [engaging, energetic, conversational voice] Confira uma pista, depois a outra. Redondo: as duas bolas servem. Tem listras: dessas duas, só uma. [pleased, lively voice] A bola listrada combina com as duas pistas! [engaging, energetic, conversational voice] O dado tem listras, mas não é redondo. Combinar com uma pista só não basta. [upbeat, encouraging voice] Agora é a sua vez. A pista diz: tem três lados. Qual peça combina? [short pause] Para descobrir, clique em Próxima parte.",
+          "naTela": [
+            ["uma bola lisa, uma bola listrada e um dado listrado", "a nova fila entra na mesa"],
+            [
+              "é redondo e tem listras",
+              "dois cartões aparecem: um círculo e um quadradinho listrado"
+            ],
+            ["Qual é?", "pausa com os dois cartões"],
+            [
+              "Redondo: as duas bolas servem.",
+              "o cartão do círculo acende e as duas bolas ganham contorno"
+            ],
+            [
+              "Tem listras: dessas duas, só uma.",
+              "o cartão das listras acende e a bola lisa apaga"
+            ],
+            [
+              "O dado tem listras, mas não é redondo.",
+              "o dado ganha um contorno tracejado e apaga"
+            ],
+            [
+              "A pista diz: tem três lados.",
+              "troca para o visual do jogo: o cartão da pista e três peças, círculo, quadrado e triângulo"
+            ],
+            ["Qual peça combina?", "pausa final; nada acende"]
+          ]
         }
       ],
       "experiencia": "Manipulação breve com peças e representação grande; o adulto lê sem escolher a resposta.",
@@ -498,7 +823,7 @@
           "Explique por que a ideia funciona para todos os casos permitidos."
         ]
       },
-      "objetivo": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "objetivo": "Escolher o que combina com uma pista e depois com duas pistas ao mesmo tempo.",
       "prerequisitos": "Observar o repertório antes de apresentar números, formas e instruções novos.",
       "planoDidatico": {
         "perfil": "faisca",
@@ -507,7 +832,7 @@
         "participacao": "A criança escolhe, monta, aponta ou fala. O adulto pode operar o aparelho enquanto ela toma a decisão.",
         "retirada": "Repetir com uma pequena mudança, mantendo o modelo visível se necessário. A ajuda operacional continua disponível.",
         "evidencia": "Mostrar a relação e aplicá-la em outro caso pequeno. Não exigir escrita, rapidez, arrasto fino ou explicação formal.",
-        "objetivoDaAula": "Mostrar a relação por uma escolha, construção ou previsão.",
+        "objetivoDaAula": "Escolher o que combina com uma pista e depois com duas pistas ao mesmo tempo.",
         "formaDeRegistro": "Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente."
       },
       "ilustracao": "materiais/ilustracoes/10-pistas.png",
@@ -523,15 +848,46 @@
       "partes": [
         {
           "key": "ideia",
-          "titulo": "Uma descoberta para observar",
-          "fala": "Uma previsão pode ser certa, possível ou impossível. Em uma caixa que só tem peças redondas, tirar uma peça redonda é certo. Tirar uma peça quadrada dali é impossível. Se a caixa tem redondas e quadradas, tirar uma redonda é possível, mas não garantido. A gente compara situações pequenas que dá para ver por completo. Depois faz uma retirada e observa. Acontecer uma vez não quer dizer que acontecerá sempre. Você pode apontar, falar ou escolher uma imagem para registrar a previsão.",
-          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+          "titulo": "O que está lá dentro",
+          "fala": "[upbeat, welcoming voice] O Dedé tem uma caixa com carrinhos e bolas. Ele vai pegar um brinquedo sem olhar. [curious] Pode sair um carrinho? [short pause] [engaging, energetic, conversational voice] Pode, porque tem carrinho na caixa. [curious] E uma boneca, pode sair? [short pause] [engaging, energetic, conversational voice] Não pode: não tem nenhuma boneca lá dentro. Antes de dizer o que pode sair, a gente olha o que tem dentro. O que não está lá dentro não pode sair. [upbeat, encouraging voice] Responda com a cabeça, sim ou não: pode sair uma bola? [short pause] Agora clique em Próxima parte.",
+          "naTela": [
+            [
+              "O Dedé tem uma caixa com carrinhos e bolas.",
+              "a caixa aberta, em corte, mostra os carrinhos e as bolas; Dedé de olhos fechados com a mão em cima"
+            ],
+            ["Pode sair um carrinho?", "pausa com um cartão de carrinho ao lado da caixa"],
+            ["E uma boneca, pode sair?", "pausa com um cartão de boneca ao lado da caixa"],
+            [
+              "Não pode: não tem nenhuma boneca lá dentro.",
+              "o cartão da boneca ganha um contorno tracejado e fica de fora"
+            ],
+            [
+              "pode sair uma bola?",
+              "pausa com um cartão de bola; Helena faz sim e não com a cabeça, devagar, sem responder"
+            ]
+          ]
         },
         {
           "key": "exemplo",
-          "titulo": "Veja uma possibilidade",
-          "fala": "Uma sacola transparente tem três peças com estrela e nenhuma com lua. Sair uma lua é impossível nessa situação. Vamos olhar tudo o que pode sair. Tirar uma estrela uma vez não mostra que sempre vai sair estrela. Você pode mostrar sua ideia com peças, desenho ou apontamento. Quando terminar, clique em Próxima parte.",
-          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+          "titulo": "Quando só tem um tipo",
+          "fala": "[engaging, energetic, conversational voice] Agora o Dedé guardou só bolas num saco. [curious] Se ele pegar um brinquedo sem olhar, o que vai sair? [short pause] [engaging, energetic, conversational voice] Uma bola, com certeza, porque só tem bola. Quando só tem um tipo, vai sair esse tipo, com certeza. Mas na caixa misturada, a bola pode sair e pode não sair: é possível, mas não é certeza. [upbeat, encouraging voice] Agora é a sua vez. A sacola tem três estrelas. O que pode sair dela, e o que não pode? [short pause] Para descobrir, clique em Próxima parte.",
+          "naTela": [
+            ["guardou só bolas num saco", "o saco em corte mostra só bolas"],
+            ["o que vai sair?", "pausa com a mão do Dedé parada na boca do saco"],
+            ["Uma bola, com certeza", "sai uma bola"],
+            [
+              "Mas na caixa misturada",
+              "comparação: o saco só com bolas e a caixa misturada, lado a lado"
+            ],
+            [
+              "A sacola tem três estrelas.",
+              "troca para o visual do jogo: a sacola com três estrelas e os dois cestos vazios"
+            ],
+            [
+              "O que pode sair dela, e o que não pode?",
+              "pausa final; nenhum cartão vai para os cestos"
+            ]
+          ]
         }
       ],
       "experiencia": "Manipulação breve com peças e representação grande; o adulto lê sem escolher a resposta.",
@@ -547,7 +903,7 @@
           "Explique por que a ideia funciona para todos os casos permitidos."
         ]
       },
-      "objetivo": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "objetivo": "Dizer o que pode sair, o que não pode e o que vai sair, olhando o que tem dentro.",
       "prerequisitos": "Observar o repertório antes de apresentar números, formas e instruções novos.",
       "planoDidatico": {
         "perfil": "faisca",
@@ -556,7 +912,7 @@
         "participacao": "A criança escolhe, monta, aponta ou fala. O adulto pode operar o aparelho enquanto ela toma a decisão.",
         "retirada": "Repetir com uma pequena mudança, mantendo o modelo visível se necessário. A ajuda operacional continua disponível.",
         "evidencia": "Mostrar a relação e aplicá-la em outro caso pequeno. Não exigir escrita, rapidez, arrasto fino ou explicação formal.",
-        "objetivoDaAula": "Mostrar a relação por uma escolha, construção ou previsão.",
+        "objetivoDaAula": "Dizer o que pode sair, o que não pode e o que vai sair, olhando o que tem dentro.",
         "formaDeRegistro": "Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente."
       },
       "ilustracao": "materiais/ilustracoes/11-chance.png",
@@ -572,15 +928,49 @@
       "partes": [
         {
           "key": "ideia",
-          "titulo": "Uma descoberta para observar",
-          "fala": "Uma resposta pode aparecer em uma fala, um gesto, um desenho ou uma montagem. Eu vou pedir que você mostre o que ajudou a decidir. Podemos voltar às peças, conferir um par ou repetir um caminho. Se a primeira ideia não funcionou, ela pode ajudar a descobrir o que mudar. A gente vai testar outro caso parecido e observar se você consegue usar a mesma ideia. Você pode pedir ajuda para ouvir a pergunta ou mover uma peça. Esse apoio não tira de você a descoberta.",
-          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+          "titulo": "Fila comprida engana",
+          "fala": "[upbeat, welcoming voice] O Dedé enfileirou os carrinhos bem separados, numa fila comprida. A Debinha deixou as bonecas juntinhas. E o Dedé achou que tinha mais. [curious] Será? [short pause] [engaging, energetic, conversational voice] Vamos fazer pares: um carrinho com uma boneca, de cada vez. [confident, clear, unhurried voice] Um par, dois pares, três pares, quatro pares. [pleased, lively voice] Nenhum ficou sem par. Então é o mesmo tanto! [engaging, energetic, conversational voice] Fila comprida não quer dizer mais. E quem descobre com pares pode mostrar os pares para todo mundo ver. [upbeat, encouraging voice] Mostre com o dedo um par: um carrinho e uma boneca. [short pause] Agora clique em Próxima parte.",
+          "naTela": [
+            [
+              "O Dedé enfileirou os carrinhos",
+              "Dedé e Debinha no tapete: a fila de carrinhos, comprida, em cima; as bonecas juntinhas embaixo"
+            ],
+            ["Será?", "pausa com as duas filas"],
+            [
+              "Um par, dois pares, três pares, quatro pares.",
+              "uma linha liga cada carrinho a uma boneca quando o número é falado"
+            ],
+            ["Nenhum ficou sem par.", "as quatro linhas ficam paradas"],
+            [
+              "Fila comprida não quer dizer mais.",
+              "comparação: as duas filas, sem mexer nas posições"
+            ],
+            ["Mostre com o dedo um par", "pausa com um par em destaque"]
+          ]
         },
         {
           "key": "exemplo",
-          "titulo": "Veja uma possibilidade",
-          "fala": "Monte dois grupos iguais de maneiras diferentes e mostre os pares para conferir. Mostre a peça ou o caminho que ajudou você. Pode apontar: eu acompanho sua ideia. Você pode mostrar sua ideia com peças, desenho ou apontamento. Quando terminar, clique em Próxima parte.",
-          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+          "titulo": "Mostrar como descobriu",
+          "fala": "[engaging, energetic, conversational voice] Depois, a Debinha arrumou as bonecas de outros jeitos: em fila, espalhadas, num montinho. O mesmo tanto pode ficar de muitos jeitos. [curious] Como você mostra que dois grupos têm o mesmo tanto? [short pause] [engaging, energetic, conversational voice] Dá para mostrar do seu jeito: apontando os pares, contando nos dedos ou falando o que você viu. Mostrar como descobriu ajuda todo mundo a entender a sua ideia. [upbeat, encouraging voice] Agora é a sua vez. A fila de cima é mais comprida. Será que tem mais peças? Faça pares para descobrir. [short pause] Para começar, clique em Próxima parte.",
+          "naTela": [
+            [
+              "a Debinha arrumou as bonecas de outros jeitos",
+              "as quatro bonecas passam de fila para espalhadas e para um montinho, uma troca de cada vez"
+            ],
+            [
+              "Como você mostra que dois grupos têm o mesmo tanto?",
+              "pausa com as bonecas no montinho e os carrinhos em fila"
+            ],
+            [
+              "apontando os pares, contando nos dedos ou falando",
+              "três pequenos quadros: a mão apontando um par, os dedos levantados e Debinha falando"
+            ],
+            [
+              "A fila de cima é mais comprida.",
+              "troca para o visual do jogo: cinco peças em cima, em fila comprida, e cinco embaixo, juntinhas"
+            ],
+            ["Faça pares para descobrir.", "pausa final; nenhuma linha liga as peças"]
+          ]
         }
       ],
       "experiencia": "Manipulação breve com peças e representação grande; o adulto lê sem escolher a resposta.",
@@ -600,7 +990,7 @@
           "Explique por que a ideia funciona para todos os casos permitidos."
         ]
       },
-      "objetivo": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "objetivo": "Conferir com pares que dois grupos têm o mesmo tanto e mostrar como descobriu.",
       "prerequisitos": "Observar o repertório antes de apresentar números, formas e instruções novos.",
       "planoDidatico": {
         "perfil": "faisca",
@@ -609,7 +999,7 @@
         "participacao": "A criança escolhe, monta, aponta ou fala. O adulto pode operar o aparelho enquanto ela toma a decisão.",
         "retirada": "Repetir com uma pequena mudança, mantendo o modelo visível se necessário. A ajuda operacional continua disponível.",
         "evidencia": "Mostrar a relação e aplicá-la em outro caso pequeno. Não exigir escrita, rapidez, arrasto fino ou explicação formal.",
-        "objetivoDaAula": "Mostrar a relação por uma escolha, construção ou previsão.",
+        "objetivoDaAula": "Conferir com pares que dois grupos têm o mesmo tanto e mostrar como descobriu.",
         "formaDeRegistro": "Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente."
       },
       "ilustracao": "materiais/ilustracoes/12-mostrar.png",

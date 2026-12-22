@@ -1,0 +1,142 @@
+# Matemática da Faísca em flat 2D: o acervo da produção
+
+Curso **Um mundo de descobertas matemáticas** (Faísca, 5 e 6 anos): 12 aulas, 24 clipes, cerca de 17 minutos de vídeo (998 s estimados pela fala, com as pausas de participação; o tempo real vem do áudio gerado). O contrato de produção é o [Storyboard para produção no EdiSVG](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md); a direção visual é a da [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). O review pedagógico e o que mudou estão em [REVIEW.md](REVIEW.md).
+
+| Arquivo | O que tem |
+| --- | --- |
+| `aula-01.storyboard.md` … `aula-12.storyboard.md` | Os dois clipes de cada aula, linha a linha, com a âncora literal da fala, plano, imagem, atuação, o que fica parado, a função e as pausas |
+| `cenas.json` | O contrato de cena dos 24 clipes, para montar no EdiSVG (planos, eventos, poses, pausas e o último quadro) |
+| `storyboards.py` | A fonte das cenas. Escreve os storyboards e o `cenas.json` (`--check` confere) |
+| `conferir.py` | A conferência: clipes, âncoras, pausas, fala = `.elevenlabs.txt`, Na tela, Rever do jogo e vocabulário |
+
+A fala não mora aqui. Ela vem de `FAISCA_VIDEO` em [`pedagogia.py`](../../../matematica-olimpica/producao/pedagogia.py), passa pelo gerador e chega aos roteiros (`../aulas/NN-*.roteiro.md`) e ao `.elevenlabs.txt` de cada aula. Para mudar uma frase:
+
+```powershell
+# 1. editar FAISCA_VIDEO em docs/aulas-interativas/matematica-olimpica/producao/pedagogia.py
+python docs/aulas-interativas/matematica-olimpica/producao/gerar_conteudo.py --so-faisca
+# 2. se a frase era âncora, ajustar storyboards.py
+python docs/aulas-interativas/faisca/matematica-olimpica/producao-flat2d/storyboards.py
+bunx biome format --write docs/aulas-interativas/faisca/matematica-olimpica/producao-flat2d/cenas.json
+python docs/aulas-interativas/faisca/matematica-olimpica/producao-flat2d/conferir.py
+```
+
+O `--so-faisca` regera só a Faísca (curso-editorial, roteiros, falas e manifestos), roda o `faca-voce-faisca.ts` e formata os JSON. Não toca nas outras faixas, na apostila, no README do curso, no `modulos.md` nem no `fontes.md`. Se a frase mudada é citada no Rever do jogo (`packages/core/src/activity-games/explorador/a1-aulas.ts`, `a2-aulas.ts`, `a3-aulas.ts`), o `conferir.py` acusa: troque o Rever lá e rode o `--so-faisca` de novo.
+
+## Como cada clipe funciona
+
+- **Clipe 1 (`video-N-ideia`)**: uma situação de casa ou de brincadeira com Dedé ou Debinha, a pergunta, a pausa para a criança, a resposta mostrada naquela situação, a ideia numa frase e um pedido de gesto (apontar, mostrar nos dedos, passar o dedo no ar). É a ideia do momento 1 do Faça você, num caso diferente do dele.
+- **Clipe 2 (`video-N-exemplo`)**: a ideia do momento 2, noutra situação, e no fim o caso do momento 1, no visual do jogo, parado na pergunta. O vídeo nunca mostra a resposta do Faça você.
+- **Pausa de participação**: cada `[short pause]` da fala é uma pausa de 3 s na edição. A imagem fica parada, a Helena fica em `escuta` com a boca em repouso, e nada se revela antes do fim. Na geração do ElevenLabs a tag marca o lugar; o silêncio de 3 s é ajustado na montagem (contrato de voz, "Pausas e cortes"). Entre os dois clipes, `[long pause]`, com uns 3 s para o corte.
+- **Professora**: Helena em todos os clipes. Entra no começo, sai do quadro quando o conteúdo precisa da tela (planos `detalhe`, `superior` e `comparacao`, em que só a voz conduz) e volta para o convite final.
+- **Crianças**: Dedé e Debinha criança atuam sem voz própria. Nenhuma frase da fala é dita por eles; quando a Helena conta o que um deles pensou ("achou que tinha virado outra forma"), a criança da cena reage com a expressão.
+- **Zappy**: não aparece nem fala no vídeo. Ele acompanha o Faça você na página.
+- **Texto na cena**: só numerais grandes (56 px ou mais, quando um número é contado) e os cartões de pista desenhados. Nenhuma palavra escrita é necessária para entender a cena.
+
+## Elenco e figurino
+
+O acervo flat 2D (`art/aulas/flat-2d/prototipos/`, projetos em `art/aulas/flat-2d/edisvg/`) já tem Helena, Dedé criança e Debinha criança, de frente, com cabeça, olhos, pálpebras, sobrancelhas, óculos, dez bocas e membros separados, e mãos em repouso, apresentar e apontar. O figurino é uma camada do rig: trocar a roupa da cena não redesenha o personagem. As cores-assinatura ficam (azul-marinho e tênis vermelho no Dedé, rosa na Debinha, azul-marinho na professora).
+
+| Figurino | Quem | Roupa | Aulas | Situação no acervo |
+| --- | --- | --- | --- | --- |
+| `helena-aula` | Helena | Cardigã azul-marinho sobre blusa marfim, calça grafite e sapatilha caramelo | todas | existe (figurino padrão) |
+| `dede-casa` | Dedé | Camiseta azul-marinho com a estrela amarela, bermuda cinza, meias e tênis vermelho | 1, 3, 5, 10, 11, 12 | existe a camiseta; **falta** a bermuda (o padrão é calça) |
+| `dede-pijama` | Dedé | Pijama azul-marinho de estrelinhas amarelas, descalço | 7 | **falta** |
+| `dede-avental` | Dedé | `dede-casa` com avental de massinha azul-claro | 8 | **falta** o avental |
+| `dede-sair` | Dedé | Camiseta da estrela, moletom aberto azul, bermuda; tênis vermelho com cadarço que se amarra (peça própria para a aula 9) | 9 | **falta** o moletom e o tênis com cadarço solto/amarrado |
+| `debinha-casa` | Debinha | Vestido rosa de gola clara, legging azul-marinho e sapatilha rosa | 4, 6, 10, 12 | existe (figurino padrão) |
+| `debinha-praca` | Debinha | Vestido rosa com casaquinho rosa-claro e chapéu de sol | 2 | **falta** o casaquinho e o chapéu |
+| `debinha-jardim` | Debinha | Vestido rosa, galochas rosa (pedras do jardim) | 6 | **falta** as galochas |
+| `debinha-avental` | Debinha | `debinha-casa` com avental de massinha rosa-claro | 8 | **falta** o avental |
+
+## Poses e expressões
+
+| Pose | Quem usa | Existe? | Como fazer |
+| --- | --- | --- | --- |
+| `repouso`, `apresentar`, `apontar-d`, `apontar-e` | Helena, Dedé, Debinha | sim | rig atual (mão aberta, apresentar e apontar, lado anatômico registrado) |
+| `escuta` | Helena (44 vezes, toda pausa) | **falta** | cabeça um pouco inclinada para a criança, mãos juntas na frente da cintura, boca `rest`; piscada pontual, sem gesto |
+| `contar-dedos` | Helena, Dedé, Debinha | **falta** | mão com 1 a 5 dedos levantados, cinco desenhos por lado, trocados no número falado |
+| `palma` | Helena e Debinha (aula 4) | **falta** | duas mãos se encontrando na frente do peito; preparação e volta ao repouso |
+| `pensar` | Dedé e Debinha | **falta** | mão no queixo, olhar para cima |
+| `comemorar` | Dedé e Debinha | **falta** | braços para cima com punhos fechados (pode partir do `maos-ao-alto` com mão fechada nova) |
+| `maos-ao-alto` | Dedé (aula 12) | parcial | rotação de braço e antebraço existe; falta testar o gesto extremo sem fissura no ombro |
+| `surpresa` | Dedé e Debinha | parcial | olhos e sobrancelhas existem; falta o conjunto (boca `O`, ombros para cima) |
+| `sentado` | Dedé e Debinha | **falta** | corpo sentado no chão de pernas cruzadas e sentado à mesa (duas variações); hoje só há a vista de frente em pé |
+| `agachado` | Dedé e Debinha | **falta** | agachado de frente, para o tapete e as bonecas |
+| `olhos-fechados` | Dedé (aula 11) | parcial | pálpebra fechada existe; falta mantê-la com a mão sobre a caixa |
+
+Expressões usadas: `curiosa`, `duvida`, `descoberta`, `atencao` e `satisfeita` (Helena); `surpresa` aparece só como pose das crianças. Existem como controles de olhos, sobrancelhas e boca; falta registrar cada uma como conjunto nomeado no EdiSVG.
+
+Vista três quartos: não é necessária nestes 24 clipes. Helena fica de frente, à esquerda do quadro, olhando e apontando para a direita; quando o conteúdo ocupa a tela, ela sai.
+
+## Cenários
+
+Nenhum cenário de matemática existe no acervo (`art/aulas/flat-2d/ilustracoes/` tem os do piloto de Computação e de outros cursos). Fundos claros, áreas de cor controladas e o objeto da ação diferente do cenário pela forma e pela posição.
+
+| Cenário | Clipes | O que precisa ter |
+| --- | --- | --- |
+| `sala-tapete` | 1, 3, 11 e 12 (os dois de cada) | Tapete grande visto de frente e levemente de cima, sofá ao fundo, área livre para cadeirinhas, garagens, filas de carrinhos e bonecas |
+| `mesa-da-cozinha` | 4, 5, 8 e 10 (os dois de cada) | Mesa de madeira de frente, com cadeiras; e a **vista de cima** da mesma mesa, com a beirada reta (aula 8 usa a beirada como linha de partida) |
+| `lagoa-da-praca` | 2 (os dois) | Lagoa de frente com margem, ninho na margem direita, banco da praça; variação de fim de tarde (paleta mais quente, sem escurecer o conteúdo) |
+| `tabuleiro-de-trilha` | 6-ideia | Vista de cima desenhada para isso: trilha de 8 casas grandes em curva suave, a casa do começo marcada |
+| `quarto-do-dede` | 7 (os dois) | Quarto de frente e a vista de cima do canto do chão com o contorno tracejado do tapete de encaixe |
+| `porta-de-casa` | 9-ideia | Degrau da porta de entrada, vaso de planta |
+| `jardim` | 9-exemplo | Jardim com arbusto e casulo pendurado; ao lado, a fileira de dias (quadrados grandes com sol ou nuvem, sem nome de dia escrito) |
+| `palco-do-jogo` | fim do clipe 2 das 12 aulas; 6-exemplo inteiro | O fundo claro do Faça você. Cada aula monta nele o caso do momento 1 com o visual do jogo (tabela abaixo) |
+
+### O palco do jogo em cada aula
+
+O fim do clipe 2 mostra o caso do momento 1 com a cara do jogo que vem logo depois, para o "Como no vídeo" ser reconhecível. Redesenhar em vetor, no traço da aula, a partir dos componentes do jogo em `packages/member-shell/src/components/activity-library/games/explorador/` (cores em `A1_COR` e nos `*-comum.tsx`). Nunca mostrar botões, cartas de resposta ou dicas do jogo.
+
+| Aula | Componente | O caso parado na tela |
+| --- | --- | --- |
+| 1 | `a1-lugares.tsx` | 4 lugares tracejados em fila, 3 peças coloridas fora |
+| 2 | `a1-chegou.tsx` | o lago com 4 pedras e o carrinho com 2 na beira |
+| 3 | `a1-iguais.tsx` | dois pratos de morangos, 5 e 3 |
+| 4 | `a1-bloco.tsx` | figuras palma, toque, palma, toque e o 5º lugar vazio |
+| 5 | `a2-gira.tsx` | um triângulo grande, sem números |
+| 6 | `a2-passos.tsx` | fila de 6 pedras, Debinha na do começo |
+| 7 | `a2-montar.tsx` | grade com o quadrado tracejado de 2 × 2 e duas peças de 1 × 2 fora |
+| 8 | `a2-fitas.tsx` | fita verde de 6 e fita rosa de 4, com começos diferentes, e a linha de partida |
+| 9 | `a3-semente.tsx` | figuras broto, plantar e regar embaralhadas e três lugares |
+| 10 | `a3-pistas.tsx` | o cartão "três lados" e círculo, quadrado e triângulo |
+| 11 | `a3-sacola.tsx` | a sacola com 3 estrelas e os cestos "pode" e "não pode" vazios |
+| 12 | `a3-pares.tsx` | 5 peças em fila comprida em cima e 5 juntinhas embaixo |
+
+## Objetos e diagramas
+
+Todos faltam no acervo. Objetos grandes, contorno firme, cor nunca como única pista (a garagem azul também é a da esquerda; o cartão "não pode" também é tracejado e fica de fora).
+
+- **Aula 1**: `cadeirinha` (×3), `ursinho` (×4, com variação de pose sentado e em pé), `linha-de-par`, `numeral-grande` (1 a 5).
+- **Aula 2**: `patinho` (×5, nadando e saindo), `ninho`, `pedra-do-lago`, `carrinho-de-pedras`.
+- **Aula 3**: `garagem-azul`, `garagem-amarela`, `carrinho-de-brinquedo` (×6), `seta-sai`, `seta-chega` (sem números), `prato`, `morango`.
+- **Aula 4**: `fio-do-colar`, `conta-redonda`, `conta-quadrada`, `arco-de-grupo` (contorno progressivo), `figura-palma`, `figura-toque`, `lugar-tracejado`, `notas-musicais`.
+- **Aula 5**: `quadrado-de-papel` (deitado e girado, mesmo tamanho), `tesoura-sem-ponta`, `ponto-de-canto`, `triangulo-do-jogo`.
+- **Aula 6**: `tabuleiro-de-trilha`, `pino`, `dado` (faces 1 a 6 em pintas), arco de pulo (trajeto), `pedra-do-jardim`, `mao-de-helena` (mão solta, para apontar sem o corpo).
+- **Aula 7**: `peca-de-encaixe` (do tapete, encaixes nas bordas), `contorno-tracejado`, `grade-do-jogo`, `quadrado-tracejado`, `peca-dupla`.
+- **Aula 8**: `cobrinha-rosa`, `cobrinha-azul`, `bloco-de-montar` (todos do mesmo tamanho), `linha-de-partida`, `fita-do-jogo`.
+- **Aula 9**: `meia`, `tenis`, `cadarco` (solto e amarrado), `quadro-de-sequencia` (moldura), `casulo`, `borboleta`, `fileira-de-dias`, `adesivo-casulo`, `adesivo-borboleta`, `risquinho`, `figura-plantar`, `figura-regar`, `figura-broto`.
+- **Aula 10**: `dado`, `bola-lisa`, `bola-listrada`, `dado-listrado`, `livro`, `cartao-pista-redondo`, `cartao-pista-listras`, `cartao-pista-tres-lados`, `peca-circulo`, `peca-quadrado`, `peca-triangulo`.
+- **Aula 11**: `caixa-em-corte` (carrinhos e bolas à vista), `saco-em-corte`, `cartao-carrinho`, `cartao-boneca`, `cartao-bola`, `sacola-do-jogo`, `estrela`, `cesto-pode`, `cesto-nao-pode`.
+- **Aula 12**: `boneca` (×4), `carrinho-de-brinquedo` (×4), `linha-de-par`, `quadro-mao-apontando`, `quadro-dedos`, `quadro-fala`, `peca-colorida`.
+
+### Analogias desenhadas (2 a 3 s, mesmo traço, nada de imagem gerada)
+
+| Aula | Desenho | Frase da fala |
+| --- | --- | --- |
+| 1 | Roda da dança das cadeiras com um ursinho sem lugar | “É igual à dança das cadeiras” |
+| 3 | Dedé e Debinha de mãos dadas na calçada, um ursinho sem mão para dar | “É como dar as mãos para atravessar a rua” |
+| 4 | Debinha cantando, o mesmo grupo de notas voltando duas vezes | “É como o refrão de uma música” |
+| 5 | Dedé de cabeça para baixo na cambalhota, sorrindo | “É como você dando uma cambalhota” |
+| 8 | Dedé e Debinha lado a lado na linha de largada | “É como numa corrida” |
+| 9 | O pé do Dedé com o tênis e a meia esticada por cima, cara de espanto | “Já pensou calçar o tênis primeiro e a meia depois?” |
+
+## Mecanismos usados
+
+`aparecer`, `contorno` (progressivo ou pulsante), `contar` (cada item acende quando o número é falado, com o numeral grande), `mover` (origem e chegada visíveis), `separar-juntar` (pares), `comparar` (lado a lado, mesma escala), `barra` (blocos de medida em escala fixa), `trajeto` (pulos da trilha), `troca-estado`, `lugar-vazio` (pulsando), `analogia`. Transições: `corte` para entrar e sair da analogia, `fusao` para passar da situação ao palco do jogo. Câmera parada nas contagens e comparações; sem zoom contínuo.
+
+## Ordem sugerida de produção
+
+1. Poses que faltam (`escuta`, `contar-dedos`, `palma`, `pensar`, `comemorar`, `sentado`, `agachado`) e os conjuntos de expressão: servem às 12 aulas.
+2. `sala-tapete` e `mesa-da-cozinha` (16 dos 24 clipes) e o `palco-do-jogo` com os 12 casos.
+3. Os figurinos `dede-casa` (bermuda) e `debinha-casa`, e depois os de cena.
+4. Uma aula piloto inteira (a 1: dois clipes, um cenário, objetos simples) para testar a voz, as pausas de 3 s e o tempo dos gestos antes das outras 11.

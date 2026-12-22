@@ -1,0 +1,108 @@
+"""Vídeos do curso de Matemática do Explorador (7 e 8 anos), em flat 2D no EdiSVG (revisão de 22/12/2026).
+
+A fala e a folha do storyboard nascem juntas, frase a frase: cada segmento `F` é um trecho da fala com a
+direção de voz e a linha da folha (plano, imagem, atuação, o que fica parado, função, mecanismo, alvo e a
+pausa de participação). Assim a âncora do storyboard é sempre um trecho literal da fala. `X` é fala sem
+linha própria (o convite final). O gerador (`gerar_conteudo.py --faixa explorador`) monta a fala e o
+Na tela; o `explorador/matematica-olimpica/producao-flat2d/storyboards.py` monta os storyboards e o
+`cenas.json`.
+
+Estrutura das aulas (o Faça você é o jogo do catálogo `AULAS_EXPLORADOR` do core):
+- Aulas 1 a 13: clipe 1 (`ideia`) com a ideia do momento 1 noutra situação; clipe 2 (`ideia-1`) com a
+  ideia do momento 2 e, no fim, o caso do momento 1 no visual do jogo, parado na pergunta; o Faça você; o
+  clipe 3 (`conferir`), em que o Dedé ou a Debinha cometem o engano comum da aula e quem assiste descobre.
+- Aulas 14 a 18: clipe 1 (`ideia`) e clipe 2 (`aplicar`) como acima, e o Faça você fecha a aula.
+
+Helena conduz e fala. Dedé e Debinha atuam sem voz própria. O Zappy não aparece nem fala no vídeo.
+"""
+import re
+
+TAGS = {
+    'w': '[upbeat, welcoming voice]',
+    'e': '[engaging, energetic, conversational voice]',
+    'c': '[curious]',
+    'n': '[confident, clear, unhurried voice]',
+    'p': '[pleased, lively voice]',
+    'u': '[upbeat, encouraging voice]',
+    't': '[thoughtful]',
+    'r': '[reassuring, encouraging voice]',
+    'i': '[interested, animated voice]',
+}
+
+# Nomes que começam a descrição de uma imagem e não perdem a maiúscula no Na tela.
+NOMES = {'Dedé', 'Debinha', 'Helena'}
+
+# Pausa de participação padrão (segundos): a imagem para, a Helena fica em escuta.
+PAUSA = 3
+
+
+def F(tag, texto, plano, imagem, atuacao, parado, funcao, mecanismo='nenhum', alvo='cena', pausa=None, transicao=None, ancora=None):
+    """Um trecho da fala com a sua linha da folha. `atuacao`: 'h:pose/expressao d:pose b:pose' (vazio = só a voz).
+    `pausa`: segundos da vez de quem assiste (põe [short pause] depois do trecho). `ancora`: o trecho literal em
+    que o evento começa (padrão: a primeira frase do texto)."""
+    return dict(tag=tag, texto=texto, linha=dict(ancora=ancora, plano=plano, imagem=imagem, atuacao=atuacao, parado=parado,
+                                                funcao=funcao, mecanismo=mecanismo, alvo=alvo, pausaS=pausa, transicao=transicao))
+
+
+def X(tag, texto):
+    """Fala sem linha própria na folha (o convite para a ação real da plataforma)."""
+    return dict(tag=tag, texto=texto, linha=None)
+
+
+def C(titulo, elenco, cenario, figurino, objetos, termina, segmentos):
+    return dict(titulo=titulo, elenco=elenco, cenario=cenario, figurino=figurino, objetos=objetos, terminaEm=termina, segmentos=segmentos)
+
+
+def primeira_frase(texto):
+    m = re.match(r'.+?[.?!](?=\s|$)', texto)
+    return m.group(0) if m else texto
+
+
+def montar(clipe):
+    """Devolve (fala com tags, linhas da folha com âncora) de um clipe."""
+    partes, linhas, anterior = [], [], None
+    for s in clipe['segmentos']:
+        tag = TAGS[s['tag']]
+        partes.append((tag + ' ' if tag != anterior else '') + s['texto'])
+        anterior = tag
+        if s['linha'] is not None:
+            linha = dict(s['linha'])
+            linha['ancora'] = linha['ancora'] or primeira_frase(s['texto'])
+            if linha['ancora'] not in s['texto']:
+                raise ValueError(f'âncora fora do trecho: {linha["ancora"]!r}')
+            if linha['pausaS']:
+                partes[-1] += ' [short pause]'
+            linhas.append(linha)
+    return ' '.join(partes), linhas
+
+
+def na_tela(linhas):
+    """O Na tela do roteiro: cada imagem presa à âncora literal da fala."""
+    out = []
+    for l in linhas:
+        what = l['imagem'].rstrip('.')
+        if what.split()[0].strip(',;:') not in NOMES:
+            what = what[0].lower() + what[1:]
+        if l['pausaS']:
+            what = f'pausa de {l["pausaS"]} s: {what}'
+        out.append((l['ancora'], what))
+    return out
+
+
+from .m1 import AULAS as _M1  # noqa: E402
+from .m2 import AULAS as _M2  # noqa: E402
+from .m3 import AULAS as _M3  # noqa: E402
+from .m4 import AULAS as _M4  # noqa: E402
+
+# {número da aula: dict(objetivo, clipes=[(chave da seção, clipe), ...])}
+EXPLORADOR_VIDEO = {**_M1, **_M2, **_M3, **_M4}
+
+# As chaves de seção dos clipes, pela aula: 1 a 13 têm o engano comum depois do Faça você.
+def chaves(numero):
+    return ['ideia', 'ideia-1', 'conferir'] if numero <= 13 else ['ideia', 'aplicar']
+
+
+# Os clipes que saíram na revisão de 22/12/2026 (exemplos resolvidos repetidos): aposentados pelo
+# `retireBlockKeys` do manifesto, para a reimportação no Admin tirá-los do rascunho com o rótulo certo.
+def aposentados(numero):
+    return [f'video-{numero}-ideia-{k}' for k in range(2, 6)] if numero <= 13 else []

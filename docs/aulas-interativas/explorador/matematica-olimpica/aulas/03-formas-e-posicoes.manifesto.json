@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-3-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 03-formas-e-posicoes.roteiro.md, Parte 1."
+      "plannedVideo": "Título: De cima aparece o escondido\n\nFala integral e direção visual no roteiro 03-formas-e-posicoes.roteiro.md, Parte 1."
     },
     {
       "key": "video-3-ideia-1",
-      "plannedVideo": "Título: Lados e cantos\n\nFala integral e direção visual no roteiro 03-formas-e-posicoes.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-3-ideia-2",
-      "plannedVideo": "Título: Sólidos à nossa volta\n\nFala integral e direção visual no roteiro 03-formas-e-posicoes.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-3-ideia-3",
-      "plannedVideo": "Título: Direita, esquerda e entre\n\nFala integral e direção visual no roteiro 03-formas-e-posicoes.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-3-ideia-4",
-      "plannedVideo": "Título: Caminhos na malha\n\nFala integral e direção visual no roteiro 03-formas-e-posicoes.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-3-ideia-5",
-      "plannedVideo": "Título: Montar e ver\n\nFala integral e direção visual no roteiro 03-formas-e-posicoes.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Cada torre tem a sua altura\n\nFala integral e direção visual no roteiro 03-formas-e-posicoes.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: cada camada tem 2 filas de 5 cubinhos. São 10 em cada camada e 20 no bloco todo.",
+              "rever": "No vídeo: contando por camadas, nenhum bloquinho escondido fica de fora.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -80,7 +64,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: quando olhamos de cima ou do lado, aparecem outras informações.",
+              "rever": "No vídeo: cada torre tem a sua: não dá para contar todas como se fossem a mais alta.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -122,14 +106,14 @@
     },
     {
       "key": "video-3-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 03-formas-e-posicoes.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Olho no engano: o cubinho escondido\n\nFala integral e direção visual no roteiro 03-formas-e-posicoes.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar reconhecer formas em qualquer posição, conferindo condições e resultado.",
+      "title": "De cima aparece o escondido",
+      "objective": "Contar os cubinhos de um bloco por camadas e por colunas, lembrando dos que ficam escondidos.",
       "intent": "explanation",
       "blockKeys": ["video-3-ideia"],
       "workspaceKey": null,
@@ -142,8 +126,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Lados e cantos",
-      "objective": "Explicar e aplicar reconhecer formas em qualquer posição, conferindo condições e resultado.",
+      "title": "Cada torre tem a sua altura",
+      "objective": "Contar os cubinhos de um bloco por camadas e por colunas, lembrando dos que ficam escondidos.",
       "intent": "explanation",
       "blockKeys": ["video-3-ideia-1"],
       "workspaceKey": null,
@@ -155,65 +139,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Sólidos à nossa volta",
-      "objective": "Explicar e aplicar reconhecer formas em qualquer posição, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-3-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-3-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Direita, esquerda e entre",
-      "objective": "Explicar e aplicar reconhecer formas em qualquer posição, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-3-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-3-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Caminhos na malha",
-      "objective": "Explicar e aplicar reconhecer formas em qualquer posição, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-3-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-3-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Montar e ver",
-      "objective": "Explicar e aplicar reconhecer formas em qualquer posição, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-3-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-3-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar reconhecer formas em qualquer posição, conferindo condições e resultado.",
+      "objective": "Contar os cubinhos de um bloco por camadas e por colunas, lembrando dos que ficam escondidos.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -226,8 +154,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar reconhecer formas em qualquer posição, conferindo condições e resultado.",
+      "title": "Olho no engano: o cubinho escondido",
+      "objective": "Contar os cubinhos de um bloco por camadas e por colunas, lembrando dos que ficam escondidos.",
       "intent": "explanation",
       "blockKeys": ["video-3-conferir"],
       "workspaceKey": null,
@@ -239,5 +167,11 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": [
+    "verificacao",
+    "video-3-ideia-2",
+    "video-3-ideia-3",
+    "video-3-ideia-4",
+    "video-3-ideia-5"
+  ]
 }

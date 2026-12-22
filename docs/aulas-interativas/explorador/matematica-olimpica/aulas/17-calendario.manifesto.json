@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-17-ideia",
-      "plannedVideo": "Título: Semanas, meses e intervalos de tempo\n\nFala integral e direção visual no roteiro 17-calendario.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Até a hora cheia, e depois o resto\n\nFala integral e direção visual no roteiro 17-calendario.roteiro.md, Parte 1."
     },
     {
       "key": "video-17-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 17-calendario.roteiro.md, Parte 2."
+      "plannedVideo": "Título: A casa de partida não conta\n\nFala integral e direção visual no roteiro 17-calendario.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: começa às 9h45 e dura 90 minutos. Faltam 15 para as dez. 90 menos 15: 75.",
+              "rever": "No vídeo: primeiro eu ando até a hora cheia.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -64,7 +64,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: uma casa por dia. Não conte a casa de partida como movimento.",
+              "rever": "No vídeo: a casa de hoje não conta, porque a Debinha já está nela.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -103,8 +103,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Semanas, meses e intervalos de tempo",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Até a hora cheia, e depois o resto",
+      "objective": "Andar até a hora cheia para medir um intervalo e contar os dias sem contar o dia de partida.",
       "intent": "explanation",
       "blockKeys": ["video-17-ideia"],
       "workspaceKey": null,
@@ -117,8 +117,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "A casa de partida não conta",
+      "objective": "Andar até a hora cheia para medir um intervalo e contar os dias sem contar o dia de partida.",
       "intent": "explanation",
       "blockKeys": ["video-17-aplicar"],
       "workspaceKey": null,
@@ -132,7 +132,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Andar até a hora cheia para medir um intervalo e contar os dias sem contar o dia de partida.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

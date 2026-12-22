@@ -1,12 +1,14 @@
 # Aula 10 · Caminhos possíveis, curtos e permitidos
 
-**Objetivo observável:** Explicar e aplicar caminhos possíveis, curtos e permitidos, conferindo condições e resultado.
+**Objetivo observável:** Contar os passos de um caminho curto e achar todos os caminhos, guardando cada um que já testou.
 
 **Pré-requisitos e apoio:** Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade. Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-10.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; toda criança ilustrada é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
+
+**Pausas:** cada `[short pause]` depois de uma pergunta ou de um pedido de gesto é a vez da criança. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -14,106 +16,57 @@
 
 **Modelo:** Objeto ou desenho primeiro; explicar cada marca antes do símbolo. Mostrar uma resolução e perguntar o que cada passo representa.
 
-**Participacao:** Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.
+**Participação:** Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.
 
 **Retirada:** Mudar um dado ou uma condição e convidar a escolher o próximo passo. Retirar pistas matemáticas gradualmente, mantendo apoio de acesso.
 
-**Evidencia:** Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática.
+**Evidência:** Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · A ideia que organiza a solução
+## Parte 1 · A curva não deixa mais longe
 
 **Clipe:** `video-10-ideia`
 
-**Na tela:** No "Há mais de um caminho até o destino", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "O Dedé vai da casa dele até a padaria.", Dedé na porta de casa, com a padaria lá no fundo. Helena à esquerda. No "No mapa do bairro, ele pode andar dois quarteirões para a direita e um para cima, ou subir primeiro e depois ir para a direita.", vista de cima desenhada para isso: as ruas em malha, a casa num canto e a padaria no outro; um caminho azul e depois um caminho laranja. No "Qual dos dois caminhos é mais curto?", pausa de 3 s: os dois caminhos parados. No "Vamos contar os quarteirões.", cada trecho acende no número falado, primeiro no azul, depois no laranja. No "Os dois têm três quarteirões!", o 3 aparece em cada caminho. No "Fazer curva não deixa o caminho mais longo.", volta à rua; Dedé chega à padaria. No "Desenhe no ar o caminho que tem curva.", pausa de 3 s: o caminho laranja acende de novo, devagar.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Há mais de um caminho até o destino. Primeiro confira quais passos são permitidos. Um caminho curto pode ter curvas; o que importa é a distância combinada na pergunta. Para não esquecer uma possibilidade, marque os caminhos já testados. Se uma casa estiver bloqueada, aquela passagem não pode ser usada. Antes de mover, acompanhe o trajeto com o dedo. Depois explique por que ele respeita a regra.
+[upbeat, welcoming voice] O Dedé vai da casa dele até a padaria. [engaging, energetic, conversational voice] No mapa do bairro, ele pode andar dois quarteirões para a direita e um para cima, ou subir primeiro e depois ir para a direita. [curious] Qual dos dois caminhos é mais curto? [short pause] [confident, clear, unhurried voice] Vamos contar os quarteirões. No azul: um, dois, três. No laranja: um, dois, três. [pleased, lively voice] Os dois têm três quarteirões! [engaging, energetic, conversational voice] Fazer curva não deixa o caminho mais longo. O que conta é quantos quarteirões você anda. [upbeat, encouraging voice] Desenhe no ar o caminho que tem curva. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Quantos caminhos?
+## Parte 2 · Todos os caminhos, sem esquecer nenhum
 
 **Clipe:** `video-10-ideia-1`
 
-**Na tela:** No "Eu mostro uma maneira de começar", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Um trajeto tem 4 passos para a direita e 2 para cima, sem voltas. Quantos passos tem? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque partida, destino e movimentos permitidos antes de contar.].
+**Na tela:** No "A Debinha vai até a praça, andando dois quarteirões para a direita e um para cima, em qualquer ordem.", vista de cima do bairro: a casa da Debinha num canto e a praça no outro. Helena fala em voz. No "Quantos caminhos diferentes ela pode fazer?", pausa de 3 s: nada se mexe. No "Para não esquecer nenhum, eu penso em quando ela sobe: logo no começo, no meio ou no fim.", três caminhos aparecem um de cada vez, cada um de uma cor: sobe no começo, sobe no meio, sobe no fim. No "E cada caminho que eu já testei fica guardado aqui do lado, para eu não repetir.", cada caminho vira uma miniatura numa galeria ao lado do mapa. No "São três caminhos, e todos têm três quarteirões.", as três miniaturas lado a lado, com o 3 em cada uma. No "Agora é a sua vez.", fusão para o palco do jogo da aula 10: a malha de pontos com o lápis num canto e a estrela no outro. No "Quantos passos tem o seu caminho?", pausa de 3 s: nenhum risco desenhado.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Eu mostro uma maneira de começar. Acompanhe as marcas do desenho. Marque partida, destino e movimentos permitidos antes de contar. Um trajeto tem 4 passos para a direita e 2 para cima, sem voltas. Quantos passos tem? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 4 mais 2 é igual a 6. Agora a conta precisa combinar com o que aconteceu com as peças.
+[upbeat, welcoming voice] A Debinha vai até a praça, andando dois quarteirões para a direita e um para cima, em qualquer ordem. [curious] Quantos caminhos diferentes ela pode fazer? [short pause] [engaging, energetic, conversational voice] Para não esquecer nenhum, eu penso em quando ela sobe: logo no começo, no meio ou no fim. E cada caminho que eu já testei fica guardado aqui do lado, para eu não repetir. [pleased, lively voice] São três caminhos, e todos têm três quarteirões. [upbeat, encouraging voice] Agora é a sua vez. Leve o lápis até a estrela, só para a direita ou para cima. [curious] Quantos passos tem o seu caminho? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Parte 3 · O caminho mais curto
+## Faça você
 
-**Clipe:** `video-10-ideia-2`
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
-**Na tela:** No "Vamos completar uma parte juntos", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Um trajeto tem 2 passos para a direita e 2 para cima, sem voltas. Quantos passos tem? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque partida, destino e movimentos permitidos antes de contar.].
+1. **Como no vídeo:** Leve o lápis até a estrela. Só vale para a direita ou para cima. Rever: “No vídeo: fazer curva não deixa o caminho mais longo.”
+2. **Agora outro caso:** Ache TODOS os caminhos até a estrela. Cada um vai para a galeria. Rever: “No vídeo: para não esquecer nenhum, eu penso em quando ela sobe: logo no começo, no meio ou no fim.”
 
-**Fala para ElevenLabs:**
+**Verificação da apostila:** Numa malha sem obstáculos, quantos caminhos usam exatamente 4 passos para a direita e 2 para cima, em qualquer ordem? Referência para quem acompanha: Escolha as 2 posições dos passos para cima entre 6: C(6,2)=15.
 
-```text
-[engaging, energetic, conversational voice] Vamos completar uma parte juntos. Antes de ouvir a resposta, mostre o próximo passo. Marque partida, destino e movimentos permitidos antes de contar. Um trajeto tem 2 passos para a direita e 2 para cima, sem voltas. Quantos passos tem? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 2 mais 2 é igual a 4. Compare esse passo com a sua escolha. Mostre o que ele representa.
-```
+**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
 
-## Parte 4 · Caminhos com regras
-
-**Clipe:** `video-10-ideia-3`
-
-**Na tela:** No "A pergunta mudou", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Um trajeto tem 3 passos para a direita e 2 para cima, sem voltas. Quantos passos tem? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque partida, destino e movimentos permitidos antes de contar.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] A pergunta mudou. Diga o que ficou igual e escolha onde começar. Marque partida, destino e movimentos permitidos antes de contar. Um trajeto tem 3 passos para a direita e 2 para cima, sem voltas. Quantos passos tem? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 3 mais 2 é igual a 5. Volte à pergunta e confira se a resposta fala da quantidade pedida.
-```
-
-## Parte 5 · Labirintos e becos
-
-**Clipe:** `video-10-ideia-4`
-
-**Na tela:** No "Use o modelo se precisar", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Um trajeto tem 4 passos para a direita e 2 para cima, sem voltas. Quantos passos tem? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque partida, destino e movimentos permitidos antes de contar.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Use o modelo se precisar. Faça uma previsão e teste sua ideia antes de continuar. Marque partida, destino e movimentos permitidos antes de contar. Um trajeto tem 4 passos para a direita e 2 para cima, sem voltas. Quantos passos tem? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 4 mais 2 é igual a 6. Se sua ideia foi diferente, compare as duas com as mesmas peças ou marcas.
-```
-
-## Parte 6 · Escolher o caminho
-
-**Clipe:** `video-10-ideia-5`
-
-**Na tela:** No "Tente mostrar sua estratégia neste novo caso", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Um trajeto tem 2 passos para a direita e 2 para cima, sem voltas. Quantos passos tem? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque partida, destino e movimentos permitidos antes de contar.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Tente mostrar sua estratégia neste novo caso. Você pode falar, desenhar ou apontar. Marque partida, destino e movimentos permitidos antes de contar. Um trajeto tem 2 passos para a direita e 2 para cima, sem voltas. Quantos passos tem? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 2 mais 2 é igual a 4. Explique o que ajudou a decidir. Depois tente outro caso na biblioteca.
-```
-
-## Parte 7 · Uma escolha sua
+## Parte 3 · Olho no engano: bolinhas ou riscos?
 
 **Clipe:** `video-10-conferir`
 
-**Na tela:** No "Confundir distância com número de curvas ou usar uma fórmula para rotas que têm obstáculos ignorados", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "O Dedé desenhou um caminho na malha de pontos e contou os passos.", Dedé à mesa com uma folha de malha de pontos e um caminho desenhado. Helena à esquerda. No "Ele contou um, dois, três, quatro, cinco, tocando em cada bolinha do caminho, e disse: cinco passos.", as cinco bolinhas do caminho acendem, uma a cada número. No "O que o Dedé contou?", pausa de 3 s: nada se mexe. No "Ele contou as bolinhas, até a bolinha de onde saiu.", as bolinhas apagam e os riscos entre elas ganham contorno. No "Um, dois, três, quatro: quatro passos.", cada risco acende com o numeral. No "Então, num caminho, conte os riscos, e não as bolinhas.", a folha parada; o Dedé sorri. No "Conte em voz alta os riscos do caminho do Dedé.", pausa de 3 s: os quatro riscos pulsam.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Confundir distância com número de curvas ou usar uma fórmula para rotas que têm obstáculos ignorados. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] O Dedé desenhou um caminho na malha de pontos e contou os passos. [thoughtful] Ele contou um, dois, três, quatro, cinco, tocando em cada bolinha do caminho, e disse: cinco passos. [curious] O que o Dedé contou? [short pause] [reassuring, encouraging voice] Ele contou as bolinhas, até a bolinha de onde saiu. Um passo é o risco entre duas bolinhas. [confident, clear, unhurried voice] Um, dois, três, quatro: quatro passos. [engaging, energetic, conversational voice] Então, num caminho, conte os riscos, e não as bolinhas. [upbeat, encouraging voice] Conte em voz alta os riscos do caminho do Dedé. [short pause] Quando terminar, clique em Concluir aula.
 ```
-
-## Verificação formativa
-
-Numa malha sem obstáculos, quantos caminhos usam exatamente 4 passos para a direita e 2 para cima, em qualquer ordem?
-
-**Referência para quem acompanha:** Escolha as 2 posições dos passos para cima entre 6: C(6,2)=15.
-
-## Experiência ou aplicação breve
-
-Malha com passos executáveis, histórico visível e possibilidade de desfazer. Previsão antes da execução.
-
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

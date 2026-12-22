@@ -12,7 +12,7 @@
     "slug": "matematica-olimpica-faisca",
     "estado": "autoria-local",
     "pasta": "docs/aulas-interativas/faisca/matematica-olimpica",
-    "apresentador": "A definir pela direção: Helena ou Júlio. Avatar em vídeo; nenhuma voz foi atribuída.",
+    "apresentador": "Helena, desenhada em flat 2D e com a voz do ElevenLabs; Dedé e Debinha atuam sem voz própria.",
     "didaticaDoPerfil": {
       "entrada": "Explorar uma coleção ou peça familiar. Observar quantidade, compreensão oral e modo de apontar antes de usar o registro numérico.",
       "modelo": "Demonstrar uma ação e deixar o efeito visível. Relacionar a palavra falada ao objeto; não exigir que leia o comando.",
@@ -36,7 +36,7 @@
     "slug": "matematica-olimpica-explorador",
     "estado": "autoria-local",
     "pasta": "docs/aulas-interativas/explorador/matematica-olimpica",
-    "apresentador": "A definir pela direção: Helena ou Júlio. Avatar em vídeo; nenhuma voz foi atribuída.",
+    "apresentador": "Helena, desenhada em flat 2D e com a voz do ElevenLabs; Dedé e Debinha atuam sem voz própria.",
     "didaticaDoPerfil": {
       "entrada": "Verificar leitura dos rótulos, contagem e compreensão da ação usada. Demonstrar o gesto de interface separadamente.",
       "modelo": "Objeto ou desenho primeiro; explicar cada marca antes do símbolo. Mostrar uma resolução e perguntar o que cada passo representa.",
@@ -45,7 +45,7 @@
       "evidencia": "Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática."
     },
     "aulas": 18,
-    "partes": 101
+    "partes": 49
   },
   {
     "nome": "Construtor",

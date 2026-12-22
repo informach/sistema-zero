@@ -1,12 +1,14 @@
 # Aula 18 · Como saber que não existe uma escolha melhor
 
-**Objetivo observável:** Aplicar e justificar a relação apresentada no complemento.
+**Objetivo observável:** Testar todas as escolhas, guardar cada uma e só então dizer qual é a melhor.
 
 **Pré-requisitos e apoio:** Conferir o domínio dos fundamentos indicados no mapa do curso. Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-18.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; toda criança ilustrada é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
+
+**Pausas:** cada `[short pause]` depois de uma pergunta ou de um pedido de gesto é a vez da criança. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -14,46 +16,45 @@
 
 **Modelo:** Objeto ou desenho primeiro; explicar cada marca antes do símbolo. Mostrar uma resolução e perguntar o que cada passo representa.
 
-**Participacao:** Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.
+**Participação:** Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.
 
 **Retirada:** Mudar um dado ou uma condição e convidar a escolher o próximo passo. Retirar pistas matemáticas gradualmente, mantendo apoio de acesso.
 
-**Evidencia:** Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática.
+**Evidência:** Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · Como saber que não existe uma escolha melhor
+## Parte 1 · Testar todas antes de escolher
 
 **Clipe:** `video-18-ideia`
 
-**Na tela:** No "Qual escolha deixa o maior número? Com quatro, sete e zero, sem repetir, coloque o sete", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "A Debinha vai montar um cercadinho para o coelho com seis placas quadradas de grama.", quintal; Debinha com seis placas de grama e um coelho ao lado. Helena à esquerda. No "Ela quer gastar o mínimo de cerca em volta.", um rolo de cerca aparece ao lado da Debinha. No "Que formato de cercadinho usa menos cerca?", pausa de 3 s: nada se mexe. No "Eu testo todas as formas de juntar as seis placas num retângulo: uma fila de seis, ou duas filas de três.", vista de cima: os dois retângulos de grama aparecem, um de cada vez, e vão para uma tabela. No "Agora conto a cerca em volta de cada um.", o contorno de cada retângulo acende pedaço por pedaço; o 14 e o 10 ficam ao lado de cada um. No "Testei todas, então posso dizer: duas filas de três é o que gasta menos cerca.", os dois cercadinhos lado a lado, na mesma escala, com 14 e 10. No "Desenhe no ar o contorno do cercadinho de duas filas de três.", pausa de 3 s: volta ao quintal; o coelho dentro do cercadinho.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Qual escolha deixa o maior número? Com quatro, sete e zero, sem repetir, coloque o sete primeiro. Assim temos sete centenas. Depois vem o quatro e, por último, o zero: setecentos e quarenta. Trocar o primeiro algarismo por um menor perde centenas que os outros lugares não conseguem devolver. Em uma montagem, você pode comparar todas as escolhas pequenas e guardar o resultado numa tabela. Uma escolha que funcionou pode ser boa, mas ainda precisamos conferir se existe outra melhor. Mostre como você organizou as possibilidades.
+[upbeat, welcoming voice] A Debinha vai montar um cercadinho para o coelho com seis placas quadradas de grama. [engaging, energetic, conversational voice] Ela quer gastar o mínimo de cerca em volta. [curious] Que formato de cercadinho usa menos cerca? [short pause] [engaging, energetic, conversational voice] Eu testo todas as formas de juntar as seis placas num retângulo: uma fila de seis, ou duas filas de três. [confident, clear, unhurried voice] Agora conto a cerca em volta de cada um. A fila de seis precisa de catorze pedaços. As duas filas de três precisam de dez. [pleased, lively voice] Testei todas, então posso dizer: duas filas de três é o que gasta menos cerca. [upbeat, encouraging voice] Desenhe no ar o contorno do cercadinho de duas filas de três. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Um exemplo para conferir
+## Parte 2 · Será que existe uma melhor?
 
 **Clipe:** `video-18-aplicar`
 
-**Na tela:** No "Vamos completar uma parte juntos", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "O Dedé também quer um cercadinho, com oito placas de grama.", quintal; Dedé com oito placas. Helena à esquerda. No "Ele montou uma fila de oito, contou dezoito pedaços de cerca e já ia parar por aí.", vista de cima: a fila de oito com o contorno de 18. No "Será que existe outra escolha melhor?", pausa de 3 s: nada se mexe. No "Ainda falta testar: duas filas de quatro.", o retângulo de 2 por 4 aparece ao lado, com o contorno de 12. No "Doze é menos que dezoito!", os dois retângulos lado a lado, na mesma escala. No "Por isso eu guardo cada escolha numa tabela e só paro quando testei todas.", uma tabela com cada retângulo testado ao lado do seu contorno: uma fila de oito, 18; duas filas de quatro, 12. No "Agora é a sua vez, com doze quadradinhos.", fusão para o palco do jogo da aula 18: doze quadradinhos soltos e a tabela vazia. No "Qual deles tem o menor contorno?", pausa de 3 s: nenhum retângulo montado.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Vamos completar uma parte juntos. Antes de ouvir a resposta, mostre o próximo passo. Identifique as condições e a pergunta antes de decidir. Com 12 quadradinhos, forme um retângulo com lados inteiros. Qual é o menor perímetro? Pause para preparar sua ideia. Depois continue para conferir. Os pares de lados são 1 vezes 12, 2 vezes 6 e 3 vezes 4, com perímetros 26, 16 e 14. Compare esse passo com a sua escolha. Mostre o que ele representa. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] O Dedé também quer um cercadinho, com oito placas de grama. [thoughtful] Ele montou uma fila de oito, contou dezoito pedaços de cerca e já ia parar por aí. [curious] Será que existe outra escolha melhor? [short pause] [engaging, energetic, conversational voice] Ainda falta testar: duas filas de quatro. Em volta, doze pedaços de cerca. [pleased, lively voice] Doze é menos que dezoito! A escolha que funcionou primeiro não era a melhor. [engaging, energetic, conversational voice] Por isso eu guardo cada escolha numa tabela e só paro quando testei todas. [upbeat, encouraging voice] Agora é a sua vez, com doze quadradinhos. Que retângulos dá para fazer? [curious] Qual deles tem o menor contorno? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Verificação formativa
+## Faça você
 
-Com 12 quadradinhos, forme um retângulo com lados inteiros. Qual é o menor perímetro?
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois.
 
-**Referência para quem acompanha:** Os pares de lados são 1×12, 2×6 e 3×4, com perímetros 26, 16 e 14.
+1. **Como no vídeo:** Com 12 quadradinhos, que retângulos dá para fazer? Mude as linhas e guarde. Rever: “No vídeo: eu testo todas as formas de juntar as seis placas num retângulo.”
+2. **Agora outro caso:** Agora são 16 quadradinhos. Teste as linhas e guarde cada retângulo. Rever: “No vídeo: eu guardo cada escolha numa tabela e só paro quando testei todas.”
 
-## Experiência ou aplicação breve
-
-Lista organizada de candidatos e contador de contorno; limite separado da construção que o atinge.
+**Verificação da apostila:** Com 12 quadradinhos, forme um retângulo com lados inteiros. Qual é o menor perímetro? Referência para quem acompanha: Os pares de lados são 1×12, 2×6 e 3×4, com perímetros 26, 16 e 14.
 
 **Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

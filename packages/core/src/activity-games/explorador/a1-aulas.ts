@@ -13,8 +13,7 @@ export const A1_AULAS: AulasFaiscaDoGrupo = {
         'Leve uma peça para cada lugar. Depois procure o lugar vazio.',
         'Cada lugar recebe uma peça só.',
       ],
-      rever:
-        'No vídeo: quatro lugares e três peças. Falta uma peça para que cada lugar receba uma.',
+      rever: 'No vídeo: um em cada lugar mostra se sobra ou se falta.',
       config: { mechanic: 'aula_lugares', momento: 1, pecas: 3, lugares: 4 },
       solution: {
         mechanic: 'aula_lugares',
@@ -27,7 +26,7 @@ export const A1_AULAS: AulasFaiscaDoGrupo = {
         'Toque em cada peça uma vez só. O último número diz quantas há.',
         'Espalhar não muda quantas peças há.',
       ],
-      rever: 'No vídeo: eu separo o que já contei. O último número que falo diz quantas peças há.',
+      rever: 'No vídeo: espalhar não traz ursinho novo e não leva nenhum embora.',
       config: { mechanic: 'aula_lugares', momento: 2, pecas: 5, cartas: [4, 5, 6] },
       solution: {
         mechanic: 'aula_lugares',
@@ -49,7 +48,8 @@ export const A1_AULAS: AulasFaiscaDoGrupo = {
         'Conte todas as pedras do lago, uma por uma.',
         'Depois, duas pedras voltam para o carrinho.',
       ],
-      rever: 'No vídeo: havia quatro pedras e chegaram duas. Agora são seis.',
+      rever:
+        'No vídeo: quando chega alguém, a turma fica maior. Quando alguém sai, a turma fica menor.',
       config: {
         mechanic: 'aula_chegou',
         momento: 1,
@@ -76,7 +76,7 @@ export const A1_AULAS: AulasFaiscaDoGrupo = {
         'Junte as que chegaram. Depois conte todas as pedras do lago.',
         'Conte todas, uma por uma: as cinco e as duas.',
       ],
-      rever: 'No vídeo: primeiro mostre o que chegou. Depois conte todas.',
+      rever: 'No vídeo: a gente conta todos, os que já estavam e os que chegaram.',
       config: {
         mechanic: 'aula_chegou',
         momento: 2,
@@ -104,8 +104,7 @@ export const A1_AULAS: AulasFaiscaDoGrupo = {
         'Leve um morango do prato que tem mais para o que tem menos.',
         'Toque num morango e depois no outro prato.',
       ],
-      rever:
-        'No vídeo: cinco e três. Passar uma do grupo maior para o menor deixa quatro em cada grupo.',
+      rever: 'No vídeo: uma garagem perde um e a outra ganha um.',
       config: { mechanic: 'aula_iguais', momento: 1, pratos: [5, 3] },
       solution: {
         mechanic: 'aula_iguais',
@@ -119,7 +118,7 @@ export const A1_AULAS: AulasFaiscaDoGrupo = {
         'Quantos passar? Passe um e confira os dois pratos.',
         'Um prato perde e o outro ganha: passe só um.',
       ],
-      rever: 'No vídeo: uma peça saiu daqui e chegou ali. Depois conferimos fazendo pares.',
+      rever: 'No vídeo: uma mudança só já mexe nos dois lados.',
       config: { mechanic: 'aula_iguais', momento: 2, pratos: [7, 5] },
       solution: {
         mechanic: 'aula_iguais',
@@ -137,7 +136,7 @@ export const A1_AULAS: AulasFaiscaDoGrupo = {
         'Fale junto: palma, toque, palma, toque... e agora?',
         'Depois, toque nas duas figuras que recomeçam: palma e toque.',
       ],
-      rever: 'No vídeo: palma, toque na mesa, palma, toque na mesa. O quinto gesto é palma.',
+      rever: 'No vídeo: falar e fazer junto ajuda a sentir o pedacinho que volta.',
       config: {
         mechanic: 'aula_bloco',
         momento: 1,
@@ -158,7 +157,7 @@ export const A1_AULAS: AulasFaiscaDoGrupo = {
         'Fale junto: sol, lua, sol, lua, sol... e agora?',
         'A parte que recomeça vai até antes de voltar o sol.',
       ],
-      rever: 'No vídeo: bola, cubo, bola, cubo. A parte que recomeça tem uma bola e um cubo.',
+      rever: 'No vídeo: a parte que recomeça é o pedacinho que volta sempre igual, na mesma ordem.',
       config: {
         mechanic: 'aula_bloco',
         momento: 2,

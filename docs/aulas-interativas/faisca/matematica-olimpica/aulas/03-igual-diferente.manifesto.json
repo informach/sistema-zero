@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-3-ideia",
-      "plannedVideo": "Título: Uma descoberta para observar\n\nFala integral e direção visual no roteiro 03-igual-diferente.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Quem sobra sem par\n\nFala integral e direção visual no roteiro 03-igual-diferente.roteiro.md, Parte 1."
     },
     {
       "key": "video-3-exemplo",
-      "plannedVideo": "Título: Veja uma possibilidade\n\nFala integral e direção visual no roteiro 03-igual-diferente.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Passar um deixa igual\n\nFala integral e direção visual no roteiro 03-igual-diferente.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: cinco e três. Passar uma do grupo maior para o menor deixa quatro em cada grupo.",
+              "rever": "No vídeo: uma garagem perde um e a outra ganha um.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -50,7 +50,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: uma peça saiu daqui e chegou ali. Depois conferimos fazendo pares.",
+              "rever": "No vídeo: uma mudança só já mexe nos dois lados.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -79,8 +79,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Uma descoberta para observar",
-      "objective": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "title": "Quem sobra sem par",
+      "objective": "Comparar dois grupos fazendo pares e deixá-los iguais passando uma peça de um lado para o outro.",
       "intent": "explanation",
       "blockKeys": ["video-3-ideia"],
       "workspaceKey": null,
@@ -93,8 +93,8 @@
     },
     {
       "key": "exemplo",
-      "title": "Veja uma possibilidade",
-      "objective": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "title": "Passar um deixa igual",
+      "objective": "Comparar dois grupos fazendo pares e deixá-los iguais passando uma peça de um lado para o outro.",
       "intent": "explanation",
       "blockKeys": ["video-3-exemplo"],
       "workspaceKey": null,
@@ -108,7 +108,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "objective": "Comparar dois grupos fazendo pares e deixá-los iguais passando uma peça de um lado para o outro.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

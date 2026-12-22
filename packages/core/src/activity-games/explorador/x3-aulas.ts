@@ -14,7 +14,7 @@ export const X3_AULAS: AulasFaiscaDoGrupo = {
         'Toque no ponto ao lado: para a direita ou para cima.',
         'Cada risco entre dois pontos é um passo.',
       ],
-      rever: 'No vídeo: 2 passos para a direita e 2 para cima. 2 mais 2 é igual a 4.',
+      rever: 'No vídeo: fazer curva não deixa o caminho mais longo.',
       config: {
         mechanic: 'aula_exp_caminhos',
         momento: 1,
@@ -50,7 +50,8 @@ export const X3_AULAS: AulasFaiscaDoGrupo = {
         'Comece pelos caminhos que sobem primeiro. Depois os que sobem no meio.',
         'Cada caminho tem 2 passos para a direita e 2 para cima.',
       ],
-      rever: 'No vídeo: um caminho curto pode ter curvas. Marque os caminhos já testados.',
+      rever:
+        'No vídeo: para não esquecer nenhum, eu penso em quando ela sobe: logo no começo, no meio ou no fim.',
       config: { mechanic: 'aula_exp_caminhos', momento: 2, direita: 2, cima: 2, meta: 6 },
       solution: {
         mechanic: 'aula_exp_caminhos',
@@ -67,7 +68,8 @@ export const X3_AULAS: AulasFaiscaDoGrupo = {
         'Toque numa peça e depois num quadradinho. Toque de novo na peça para girar.',
         'Ficou algum buraco? Uma peça passou da borda?',
       ],
-      rever: 'No vídeo: 4 linhas e 3 colunas. 4 vezes 3 é igual a 12 unidades quadradas.',
+      rever:
+        'No vídeo: não ficou buraco, nada passou da borda e nenhuma peça ficou em cima da outra.',
       config: {
         mechanic: 'aula_exp_area',
         momento: 1,
@@ -101,7 +103,7 @@ export const X3_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'Quantos quadradinhos tem o retângulo todo, de 7 por 6?',
       hints: ['Conte uma linha: 7. Quantas linhas de 7 há?', 'Tirar o pedaço diminui o que sobra.'],
-      rever: 'No vídeo: ficou algum buraco? Uma peça passou da borda? Conte os quadradinhos.',
+      rever: 'No vídeo: conte uma linha: cinco. Tirar um pedaço diminui o que sobra.',
       config: {
         mechanic: 'aula_exp_area',
         momento: 2,
@@ -144,7 +146,7 @@ export const X3_AULAS: AulasFaiscaDoGrupo = {
         'Olhe o laranja das figuras: chegam 3 peças de cada vez.',
         'Toque numa peça e depois numa casa tracejada.',
       ],
-      rever: 'No vídeo: começa em 5 e aumenta de 3 em 3. Três saltos: o quarto termo é 14.',
+      rever: 'No vídeo: eu pinto de laranja só os bloquinhos novos.',
       config: {
         mechanic: 'aula_exp_crescer',
         momento: 1,
@@ -175,7 +177,7 @@ export const X3_AULAS: AulasFaiscaDoGrupo = {
         'Conte os saltos, não as figuras. Da 1 até a 4 são 3 saltos.',
         'Cada toque em +3 é um salto.',
       ],
-      rever: 'No vídeo: para uma figura distante, procure um jeito de contar sem desenhar tudo.',
+      rever: 'No vídeo: para uma figura distante, conte os saltos e o que cada salto traz.',
       config: {
         mechanic: 'aula_exp_crescer',
         momento: 2,
@@ -213,7 +215,8 @@ export const X3_AULAS: AulasFaiscaDoGrupo = {
     {
       prompt: 'Tente NÃO repetir: ponha as peças sem deixar duas na mesma caixa.',
       hints: ['Ponha uma peça em cada caixa vazia.', 'Toque numa peça e depois numa caixa.'],
-      rever: 'No vídeo: 6 peças em 5 caixas. Uma em cada caixa só daria para 5 peças.',
+      rever:
+        'No vídeo: vamos tentar espalhar o máximo: uma bola nesta caixa, uma nesta e uma nesta.',
       config: { mechanic: 'aula_exp_caixas', momento: 1, caixas: 5, limite: 1, pecas: 6 },
       solution: {
         mechanic: 'aula_exp_caixas',
@@ -228,7 +231,7 @@ export const X3_AULAS: AulasFaiscaDoGrupo = {
         'Encha todas as caixas por igual: uma de cada vez.',
         'Com todas com 3, o que faz a próxima peça?',
       ],
-      rever: 'No vídeo: para ter certeza, pense no pior caso: espalhar o máximo.',
+      rever: 'No vídeo: para ter certeza, pense no pior caso: espalhar o máximo antes de repetir.',
       config: {
         mechanic: 'aula_exp_caixas',
         momento: 2,

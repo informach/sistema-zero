@@ -8,9 +8,9 @@ import { X4_AULAS } from './explorador/x4-aulas'
 /**
  * As experiências "Faça você" das 18 aulas do curso de matemática do Explorador ("Detetives dos
  * números e das formas", canvas de 17/12/2026): dois momentos por aula. Nas aulas 1 a 13 a seção
- * vem antes do vídeo 7 (o erro comum, que fecha a aula); nas aulas 14 a 18, depois do vídeo 2.
- * O momento 1 repete um exemplo com pausa do vídeo; o momento 2 é a verificação do roteiro
- * (nas aulas 2 e 12, que não tinham pergunta, um caso novo do roteiro com um dado trocado).
+ * vem antes do vídeo 3 (o engano comum, que fecha a aula); nas aulas 14 a 18, depois do vídeo 2.
+ * O momento 1 é o caso em que o vídeo 2 para, sem a resposta; o momento 2 é um caso novo. O `rever`
+ * de cada momento cita uma frase dita nos vídeos da aula (revisão de 22/12/2026), nunca o resultado.
  */
 export const AULAS_EXPLORADOR: Readonly<
   Record<number, readonly [AulaFaiscaMomento, AulaFaiscaMomento]>

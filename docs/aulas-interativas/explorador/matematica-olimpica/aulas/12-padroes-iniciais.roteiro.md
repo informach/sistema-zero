@@ -1,12 +1,14 @@
 # Aula 12 · Padrões em números, tabelas e desenhos
 
-**Objetivo observável:** Explicar e aplicar padrões em números, tabelas e desenhos, conferindo condições e resultado.
+**Objetivo observável:** Ver o que chega de uma figura para a seguinte e contar os saltos até uma figura distante.
 
 **Pré-requisitos e apoio:** Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade. Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-12.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; toda criança ilustrada é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
+
+**Pausas:** cada `[short pause]` depois de uma pergunta ou de um pedido de gesto é a vez da criança. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -14,106 +16,57 @@
 
 **Modelo:** Objeto ou desenho primeiro; explicar cada marca antes do símbolo. Mostrar uma resolução e perguntar o que cada passo representa.
 
-**Participacao:** Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.
+**Participação:** Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.
 
 **Retirada:** Mudar um dado ou uma condição e convidar a escolher o próximo passo. Retirar pistas matemáticas gradualmente, mantendo apoio de acesso.
 
-**Evidencia:** Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática.
+**Evidência:** Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · A ideia que organiza a solução
+## Parte 1 · O que chega a cada figura
 
 **Clipe:** `video-12-ideia`
 
-**Na tela:** No "A figura está crescendo", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "A Debinha está montando um trem que cresce.", Debinha no chão do quarto com bloquinhos. Helena à esquerda. No "Na figura um, ele tem dois bloquinhos.", as três figuras aparecem lado a lado, cada uma com o seu número embaixo. No "O que chega de uma figura para a outra?", pausa de 3 s: nada se mexe. No "Eu pinto de laranja só os bloquinhos novos.", em cada figura, os bloquinhos que chegaram ficam laranja e os antigos continuam azuis. No "Então quantos bloquinhos vai ter a figura quatro?", pausa de 3 s: um lugar vazio pulsa depois da figura três. No "Seis e mais dois: oito.", a figura quatro aparece com dois bloquinhos laranja novos. No "É como um trem que ganha dois vagões em cada estação.", desenho de 2 a 3 s: um trem parando numa estação e ganhando dois vagões. No "Mostre nos dedos quantos bloquinhos chegam de cada vez.", pausa de 3 s: volta às figuras; os bloquinhos laranja pulsam.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] A figura está crescendo. O que ficou igual e o que chegou? Eu separo a parte antiga da parte nova. Depois faço uma tabela com dois registros: a posição e a quantidade de peças. Eles não são a mesma coisa. Para uma figura distante, procure uma maneira de contar sem desenhar tudo. Mostre como sua ideia acompanha a regra que foi combinada.
+[upbeat, welcoming voice] A Debinha está montando um trem que cresce. [engaging, energetic, conversational voice] Na figura um, ele tem dois bloquinhos. Na figura dois, quatro. Na figura três, seis. [curious] O que chega de uma figura para a outra? [short pause] [engaging, energetic, conversational voice] Eu pinto de laranja só os bloquinhos novos. Olha só: chegam sempre dois, e a parte antiga fica igual. [curious] Então quantos bloquinhos vai ter a figura quatro? [short pause] [pleased, lively voice] Seis e mais dois: oito. [engaging, energetic, conversational voice] É como um trem que ganha dois vagões em cada estação. [upbeat, encouraging voice] Mostre nos dedos quantos bloquinhos chegam de cada vez. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · O que vem depois?
+## Parte 2 · Contar saltos sem desenhar tudo
 
 **Clipe:** `video-12-ideia-1`
 
-**Na tela:** No "Eu mostro uma maneira de começar", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: A sequência começa em 5 e aumenta sempre de 3 em 3. Qual é o quarto termo? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque o bloco declarado e relacione a posição ao lugar dentro dele.].
+**Na tela:** No "O Dedé começou a juntar moedas no cofrinho: no primeiro dia ele pôs duas, e todo dia põe mais duas.", Dedé no quarto com um cofrinho de porquinho e duas moedas. Helena à esquerda. No "Do primeiro dia até o sexto dia, quantos saltos de duas moedas acontecem?", pausa de 3 s: uma fila de seis dias numerados; nenhum arco ainda. No "Do dia um para o dia dois é um salto.", os arcos entre os dias aparecem um de cada vez; o dia 1 fica marcado como o começo. No "Começa com duas e cada salto traz mais duas: quatro, seis, oito, dez, doze.", cada arco acende com o total novo; o 12 fica grande sobre o dia 6. No "No dia seis, o cofrinho tem doze moedas, e eu não precisei desenhar todos os dias de moedas.", o cofrinho cheio; Dedé comemora. No "Para uma figura distante, conte os saltos e o que cada salto traz.", os arcos e os totais parados. No "Agora é a sua vez.", fusão para o palco do jogo da aula 12: as figuras 1, 2 e 3 com as peças novas em laranja e as casas tracejadas da figura 4. No "Quantas peças chegam de uma figura para a outra?", pausa de 3 s: a figura 4 vazia.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Eu mostro uma maneira de começar. Acompanhe as marcas do desenho. Marque o bloco declarado e relacione a posição ao lugar dentro dele. A sequência começa em 5 e aumenta sempre de 3 em 3. Qual é o quarto termo? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Existem três saltos: 5 mais 3 vezes 3 é igual a 14. Agora a conta precisa combinar com o que aconteceu com as peças.
+[upbeat, welcoming voice] O Dedé começou a juntar moedas no cofrinho: no primeiro dia ele pôs duas, e todo dia põe mais duas. [curious] Do primeiro dia até o sexto dia, quantos saltos de duas moedas acontecem? [short pause] [engaging, energetic, conversational voice] Do dia um para o dia dois é um salto. Do dois para o três, outro. Até o dia seis são cinco saltos, um a menos que os dias. [confident, clear, unhurried voice] Começa com duas e cada salto traz mais duas: quatro, seis, oito, dez, doze. [pleased, lively voice] No dia seis, o cofrinho tem doze moedas, e eu não precisei desenhar todos os dias de moedas. [engaging, energetic, conversational voice] Para uma figura distante, conte os saltos e o que cada salto traz. [upbeat, encouraging voice] Agora é a sua vez. A figura cresce, e chegam peças novas em cada figura. Você vai montar a figura quatro. [curious] Quantas peças chegam de uma figura para a outra? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Parte 3 · Qual é a regra?
+## Faça você
 
-**Clipe:** `video-12-ideia-2`
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
-**Na tela:** No "Vamos completar uma parte juntos", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: A sequência começa em 6 e aumenta sempre de 3 em 3. Qual é o quarto termo? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque o bloco declarado e relacione a posição ao lugar dentro dele.].
+1. **Como no vídeo:** Monte a figura 4. Leve as peças que chegam para as casas tracejadas. Rever: “No vídeo: eu pinto de laranja só os bloquinhos novos.”
+2. **Agora outro caso:** Começa em 4 e cresce de 3 em 3. Quantos saltos da figura 1 até a 10? Rever: “No vídeo: para uma figura distante, conte os saltos e o que cada salto traz.”
 
-**Fala para ElevenLabs:**
+**Verificação da apostila:** Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 30? Explique. Referência para quem acompanha: quadrado; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.
 
-```text
-[engaging, energetic, conversational voice] Vamos completar uma parte juntos. Antes de ouvir a resposta, mostre o próximo passo. Marque o bloco declarado e relacione a posição ao lugar dentro dele. A sequência começa em 6 e aumenta sempre de 3 em 3. Qual é o quarto termo? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Existem três saltos: 6 mais 3 vezes 3 é igual a 15. Compare esse passo com a sua escolha. Mostre o que ele representa.
-```
+**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
 
-## Parte 4 · Padrões que dão voltas
-
-**Clipe:** `video-12-ideia-3`
-
-**Na tela:** No "A pergunta mudou", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: A sequência começa em 2 e aumenta sempre de 3 em 3. Qual é o quarto termo? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque o bloco declarado e relacione a posição ao lugar dentro dele.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] A pergunta mudou. Diga o que ficou igual e escolha onde começar. Marque o bloco declarado e relacione a posição ao lugar dentro dele. A sequência começa em 2 e aumenta sempre de 3 em 3. Qual é o quarto termo? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Existem três saltos: 2 mais 3 vezes 3 é igual a 11. Volte à pergunta e confira se a resposta fala da quantidade pedida.
-```
-
-## Parte 5 · Padrões em tabelas e figuras
-
-**Clipe:** `video-12-ideia-4`
-
-**Na tela:** No "Use o modelo se precisar", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: A sequência começa em 3 e aumenta sempre de 3 em 3. Qual é o quarto termo? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque o bloco declarado e relacione a posição ao lugar dentro dele.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Use o modelo se precisar. Faça uma previsão e teste sua ideia antes de continuar. Marque o bloco declarado e relacione a posição ao lugar dentro dele. A sequência começa em 3 e aumenta sempre de 3 em 3. Qual é o quarto termo? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Existem três saltos: 3 mais 3 vezes 3 é igual a 12. Se sua ideia foi diferente, compare as duas com as mesmas peças ou marcas.
-```
-
-## Parte 6 · Padrões para resolver problemas
-
-**Clipe:** `video-12-ideia-5`
-
-**Na tela:** No "Tente mostrar sua estratégia neste novo caso", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: A sequência começa em 4 e aumenta sempre de 3 em 3. Qual é o quarto termo? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque o bloco declarado e relacione a posição ao lugar dentro dele.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Tente mostrar sua estratégia neste novo caso. Você pode falar, desenhar ou apontar. Marque o bloco declarado e relacione a posição ao lugar dentro dele. A sequência começa em 4 e aumenta sempre de 3 em 3. Qual é o quarto termo? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Existem três saltos: 4 mais 3 vezes 3 é igual a 13. Explique o que ajudou a decidir. Depois tente outro caso na biblioteca.
-```
-
-## Parte 7 · Uma escolha sua
+## Parte 3 · Olho no engano: número da figura não é quantidade
 
 **Clipe:** `video-12-conferir`
 
-**Na tela:** No "Contar n saltos do primeiro ao enésimo termo, quando existem n menos 1, ou usar resto", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "O trem da Debinha continuou crescendo, de dois em dois.", as figuras do trem em fila no chão; Debinha e Dedé olhando. Helena à esquerda. No "O Dedé apontou para a figura cinco e disse: essa tem cinco bloquinhos, porque é a figura cinco.", a figura cinco ganha contorno; um balão de pensamento mostra o 5. No "O Dedé acertou?", pausa de 3 s: nada se mexe. No "O número da figura diz o lugar dela na fila.", o 5 embaixo da figura acende separado dos bloquinhos. No "Dois, quatro, seis, oito, dez: a figura cinco tem dez bloquinhos.", os bloquinhos acendem de dois em dois; o 10 aparece grande. No "O lugar da figura e a quantidade de peças são duas coisas diferentes.", o balão do 5 some; o Dedé sorri. No "Diga em voz alta: qual é o lugar da figura, e quantos bloquinhos ela tem?", pausa de 3 s: a figura cinco parada, com o 5 e o 10.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Contar n saltos do primeiro ao enésimo termo, quando existem n menos 1, ou usar resto zero como primeira posição. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] O trem da Debinha continuou crescendo, de dois em dois. [thoughtful] O Dedé apontou para a figura cinco e disse: essa tem cinco bloquinhos, porque é a figura cinco. [curious] O Dedé acertou? [short pause] [reassuring, encouraging voice] O número da figura diz o lugar dela na fila. A quantidade de bloquinhos é outra coisa: precisa contar ou seguir a regra. [confident, clear, unhurried voice] Dois, quatro, seis, oito, dez: a figura cinco tem dez bloquinhos. [engaging, energetic, conversational voice] O lugar da figura e a quantidade de peças são duas coisas diferentes. [upbeat, encouraging voice] Diga em voz alta: qual é o lugar da figura, e quantos bloquinhos ela tem? [short pause] Quando terminar, clique em Concluir aula.
 ```
-
-## Verificação formativa
-
-Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 30? Explique.
-
-**Referência para quem acompanha:** quadrado; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.
-
-## Experiência ou aplicação breve
-
-Padrões com termo oculto e controle do tamanho do bloco. Registrar a regra antes de revelar o novo caso.
-
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
