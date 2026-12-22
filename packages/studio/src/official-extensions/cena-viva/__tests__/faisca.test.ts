@@ -1,4 +1,5 @@
 import { beforeAll, describe, expect, test } from 'bun:test'
+import { waitFor } from '@testing-library/react'
 import * as Blockly from 'blockly/core'
 import { registerExtensionBlocks } from '../../../blockly/blocks'
 import { ensureBlocklyInitialized } from '../../../blockly/setup'
@@ -211,13 +212,15 @@ describe('palavras ao lado das figuras (faixa Explorador)', () => {
       for (const [tipo, campo, valor] of escolhas)
         original.newBlock(tipo).setFieldValue(valor, campo)
       Blockly.serialization.workspaces.load(Blockly.serialization.workspaces.save(original), copia)
-      await new Promise((resolve) => setTimeout(resolve, 20))
-      for (const [tipo, campo, valor, palavra] of escolhas) {
-        const [bloco] = copia.getBlocksByType(tipo, false)
-        if (!bloco) throw new Error(tipo)
-        expect(bloco.getFieldValue(campo)).toBe(valor)
-        expect(labels(bloco)).toEqual([palavra])
-      }
+      // O Blockly entrega FINISHED_LOADING e BLOCK_CHANGE em lotes, depois da renderização.
+      await waitFor(() => {
+        for (const [tipo, campo, valor, palavra] of escolhas) {
+          const [bloco] = copia.getBlocksByType(tipo, false)
+          if (!bloco) throw new Error(tipo)
+          expect(bloco.getFieldValue(campo)).toBe(valor)
+          expect(labels(bloco)).toEqual([palavra])
+        }
+      })
     } finally {
       original.dispose()
       copia.dispose()
@@ -236,9 +239,8 @@ describe('palavras ao lado das figuras (faixa Explorador)', () => {
     expect(labels(show)).toEqual(['Aparecer'])
     face.setFieldValue('surpreso', 'CARA')
     show.setFieldValue('sumir', 'MODO')
-    await new Promise((resolve) => setTimeout(resolve, 10))
+    await waitFor(() => expect(labels(show)).toEqual(['Sumir']))
     expect(labels(face)).toEqual(['Carinha'])
-    expect(labels(show)).toEqual(['Sumir'])
     // A palavra não é campo do programa: não é salva nem vira dado do chapéu.
     const saved = Blockly.serialization.blocks.save(hat) as { fields?: Record<string, unknown> }
     expect(Object.keys(saved.fields ?? {})).toEqual(['QUEM'])
