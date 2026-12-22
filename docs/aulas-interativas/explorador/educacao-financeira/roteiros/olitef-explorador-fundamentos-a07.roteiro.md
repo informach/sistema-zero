@@ -1,39 +1,39 @@
-# Entender a economia
+# Notícias da economia
 
 Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
 
-## Parte 1. A taxa de referência e o Copom
+## Parte 1. Quem decide a Selic?
 
-**Objetivo:** Reconhecer a Selic como referência de juros e distinguir de preços e produção.
+**Objetivo:** Reconhecer a Selic como um número de referência dos juros, decidido pelo Copom, e diferente do preço de cada produto.
 
 **Clipe:** `olitef-explorador-fundamentos-a07-p01`
 
-**Na tela:** No "Chegou uma notícia inventada para a nossa Vila", abrir um jornal com selo de exemplo e ligar Copom a Banco Central. Exibir a palavra juros. No "Antes a meta era dez por cento ao ano", avançar o ponteiro de dez para onze e doze com a unidade ao ano sempre visível. No "E o pão da padaria? O preço continua em dois reais hoje", alinhar as linhas de meta e preço. Deixar a etiqueta do pão parada enquanto o ponteiro se move.
+**Na tela:** No "Chegou uma notícia de mentirinha no jornal da Vila", Debinha abre o jornal da Vila, com um selo de exemplo no canto. No "A Selic é um número que serve de referência para os juros", um mostrador com ponteiro aparece ao lado da palavra Selic. No "Quem decide esse número", uma mesa redonda com figurantes adultos sem rosto detalhado, a palavra Copom e o prédio do Banco Central ao fundo, sem brasão. No "estava em dez por cento ao ano e passou para doze", o ponteiro anda de 10% para 12%, marca por marca, com ao ano sempre à vista. No "Agora olhe a padaria da Vila", corte para a padaria: a etiqueta do pão com 2 reais, ontem e hoje lado a lado. No "o que subiu", pausa de três segundos com o mostrador e a etiqueta lado a lado. No "Só a Selic", contorno no mostrador; a etiqueta do pão continua parada.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Chegou uma notícia inventada para a nossa Vila. O Copom, um grupo do Banco Central, mudou a meta da Selic. A Selic é uma referência de juros para a economia.
+[upbeat, welcoming voice] Chegou uma notícia de mentirinha no jornal da Vila: a Selic subiu. Que nome estranho, né? A Selic é um número que serve de referência para os juros, aquele dinheiro a mais que se paga quando se pega emprestado. Quando ela sobe, pegar emprestado tende a ficar mais caro.
 
-[engaging, conversational voice] Antes a meta era dez por cento ao ano. Agora aparece doze por cento ao ano. No desenho andamos duas marcas. Essa diferença recebe o nome de dois pontos percentuais.
+[engaging, energetic, conversational voice] Quem decide esse número é um grupo de pessoas do Banco Central chamado Copom. Na notícia, a meta da Selic estava em dez por cento ao ano e passou para doze. É como um ponteiro que andou duas marquinhas para cima.
 
-[engaging, conversational voice] E o pão da padaria? O preço continua em dois reais hoje. A Selic pode influenciar os juros e a economia ao longo do tempo. A notícia não manda trocar a etiqueta na mesma hora.
+[curious] Agora olhe a padaria da Vila no mesmo dia. O pão custava dois reais ontem e continua custando dois reais hoje, porque quem decide o preço do pão é a padaria. Então, nesta notícia, o que subiu: o pão, a Selic ou os dois? Só a Selic. A notícia não troca a etiqueta do pão na mesma hora.
 ```
 
-## Parte 2. Produção não conta toda a história
+## Parte 2. O que a Vila produziu
 
-**Objetivo:** Explicar o que o PIB mede e reconhecer limites de interpretações sobre bem-estar e distribuição.
+**Objetivo:** Separar o que foi produzido hoje do que já existia, conhecer o PIB como a soma do que se produz e perceber que ele não mostra como vive cada família.
 
 **Clipe:** `olitef-explorador-fundamentos-a07-p02`
 
-**Na tela:** No "Hoje a Vila acordou cedo", mostrar as três cenas e pausar na bola antes de voltar uma página do calendário. No "O PIB mede o valor dos bens e serviços finais produzidos num lugar durante um período", levar pão e serviço ao quadro de hoje. Manter a bola na página anterior sem somar seu preço outra vez. No "Imagine que a produção da Vila cresceu", mostrar produção total maior e casas diferentes com interrogações. Evitar distribuir o aumento igualmente na animação.
+**Na tela:** No "Hoje a Vila acordou cedo", plano conjunto da rua de manhã, com a padaria, a oficina e a calçada. No "A padaria fez pão quentinho", o pão sai do forno. No "a oficina consertou a bicicleta de Debinha", o mecânico aperta a corrente e a bicicleta brilha uma vez. No "Dedé vendeu para um amigo a bola que ele já tinha", a bola passa da mão de Dedé para a do amigo. No "Qual dessas coisas já existia ontem?", pausa de três segundos com as três cenas lado a lado. No "A bola, porque ela foi feita muito antes", a folha do calendário volta a ontem e a bola aparece nela. No "chega a um número chamado PIB", o pão e o conserto entram numa caixa grande com a palavra PIB; a bola fica fora, na folha de ontem. No "este ano a Vila produziu mais", a caixa do PIB cresce. No "dá para saber se cada família da Vila ganhou mais?", três casas com pontos de interrogação, sem dividir nada; pausa final de quatro segundos.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Hoje a Vila acordou cedo. A padaria fez pão, a oficina consertou uma bicicleta e Léo revendeu uma bola usada. Qual desses objetos já estava pronto ontem?
+[upbeat, welcoming voice] Hoje a Vila acordou cedo. A padaria fez pão quentinho, a oficina consertou a bicicleta de Debinha, e Dedé vendeu para um amigo a bola que ele já tinha. Qual dessas coisas já existia ontem?
 
-[engaging, conversational voice] O PIB mede o valor dos bens e serviços finais produzidos num lugar durante um período. O pão novo conta. O conserto também conta. A bola em si já foi produzida antes. Revender a bola não produz outra.
+[engaging, energetic, conversational voice] A bola, porque ela foi feita muito antes e só trocou de dono. Já o pão e o conserto foram feitos hoje. Quando a gente soma o valor de tudo o que um lugar produz num tempo, os produtos e também os serviços, como o conserto, chega a um número chamado PIB. A bola revendida não entra de novo, porque já foi contada quando foi feita.
 
-[engaging, conversational voice] Imagine que a produção da Vila cresceu. Dá para saber se cada família recebeu mais? Precisamos de outras pistas para descobrir como a renda foi dividida e como as pessoas vivem.
+[curious] Agora imagine que este ano a Vila produziu mais do que no ano passado, e o PIB cresceu. Só com esse número, dá para saber se cada família da Vila ganhou mais?
 ```

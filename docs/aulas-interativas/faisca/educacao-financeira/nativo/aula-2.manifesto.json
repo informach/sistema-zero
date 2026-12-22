@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: O que a personagem precisa?\n\nEscolher entre duas opções por uma necessidade visível na história.\n\nVídeo ainda não gravado. Fala integral: olitef-faisca-fundamentos-a02-p01"
+      "plannedVideo": "Título: O que ajuda agora?\n\nEscolher entre duas opções pelo que a personagem quer fazer agora, quando as fichas só dão para uma.\n\nVídeo ainda não gravado. Fala integral: olitef-faisca-fundamentos-a02-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: O que saiu e o que ficou\n\nIndicar o que saiu e o que ficou numa pequena coleção.\n\nVídeo ainda não gravado. Fala integral: olitef-faisca-fundamentos-a02-p02"
+      "plannedVideo": "Título: O que saiu e o que ficou\n\nComparar o que sobrou em duas compras e prever que usar menos fichas deixa mais na carteira.\n\nVídeo ainda não gravado. Fala integral: olitef-faisca-fundamentos-a02-p02"
     },
     {
       "key": "faca-voce",
@@ -26,11 +26,11 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "O lápis quebrou. Para terminar o desenho, Debinha precisava de outro.",
+              "rever": "O lápis quebrou. Para terminar a casa, Debinha precisava de outro lápis.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Debinha quer desenhar. O que ajuda agora?",
+                "prompt": "Debinha quer terminar o desenho. O que ajuda agora?",
                 "hints": [
                   "Imagine fazer um traço no papel.",
                   "Depois do desenho, a brincadeira mudou."
@@ -38,35 +38,35 @@
                 "config": {
                   "mechanic": "aula_financas",
                   "cena": "desenho",
-                  "depois": "Desenho pronto! Agora ela quer jogar bola. E agora?"
+                  "depois": "Desenho pronto! Agora ela quer brincar no quintal. E agora?"
                 },
                 "solution": {
                   "mechanic": "aula_financas",
                   "cena": "desenho",
                   "inicio": 1,
                   "fim": [2],
-                  "ajuste": "A bola rola. O que faz um risco no papel?",
-                  "tente": "O desenho já ficou pronto. Procure o que rola.",
-                  "explanation": "Cada coisa ajudou na sua hora. O plano mudou e a escolha também."
+                  "ajuste": "A bola rola, mas não desenha. O que faz um risco no papel?",
+                  "tente": "O desenho já ficou pronto. O que ajuda a brincar no quintal?",
+                  "explanation": "Cada coisa ajudou na sua hora. O que ela queria fazer mudou, e a escolha também."
                 }
               }
             },
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Debinha usou três das cinco fichas. Sobraram duas.",
+              "rever": "Da outra vez, Debinha usou três das cinco fichas e sobraram duas.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Desta vez, use só duas das cinco fichas.",
+                "prompt": "Hoje o picolé custa duas fichas. Use só duas das cinco.",
                 "hints": [
                   "Toque para separar as fichas usadas.",
-                  "Compare as duas carteiras, ficha por ficha."
+                  "Compare as duas carteiras, uma ficha de cada lado."
                 ],
                 "config": {
                   "mechanic": "aula_financas",
                   "cena": "sobrou",
-                  "depois": "Antes sobraram duas. Em qual rodada sobrou mais?"
+                  "depois": "Da outra vez, sobraram duas. Sobrou mais antes ou agora?"
                 },
                 "solution": {
                   "mechanic": "aula_financas",
@@ -74,9 +74,9 @@
                   "inicio": 2,
                   "fim": [2],
                   "ajuste": "Falta usar mais uma ficha.",
-                  "excesso": "Use só duas. Toque nas que passou a mais para trazer de volta.",
-                  "tente": "Junte os pares. Qual carteira tem uma ficha a mais?",
-                  "explanation": "Agora sobraram três. Usar uma a menos deixou uma a mais."
+                  "excesso": "Use só duas. Toque nas que passaram para trazer de volta.",
+                  "tente": "Faça pares. Qual carteira tem uma ficha sem par?",
+                  "explanation": "Agora sobraram três. Usar uma ficha a menos deixou uma a mais."
                 }
               }
             }
@@ -88,8 +88,8 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "O que a personagem precisa?",
-      "objective": "Escolher entre duas opções por uma necessidade visível na história.",
+      "title": "O que ajuda agora?",
+      "objective": "Escolher entre duas opções pelo que a personagem quer fazer agora, quando as fichas só dão para uma.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -103,7 +103,7 @@
     {
       "key": "parte-2",
       "title": "O que saiu e o que ficou",
-      "objective": "Indicar o que saiu e o que ficou numa pequena coleção.",
+      "objective": "Comparar o que sobrou em duas compras e prever que usar menos fichas deixa mais na carteira.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

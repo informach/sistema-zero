@@ -2,15 +2,15 @@
   "version": 5,
   "courseSlug": "educacao-financeira-explorador",
   "lessonSlug": "educacao-financeira-explorador-aula-13",
-  "title": "Ler situações e continuar a preparação",
+  "title": "Ler com calma e conferir",
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Ofertas, pressão e proteção dos dados\n\nReconhecer custos ocultos, pressão comercial e pedidos de dados e comparar ofertas em simulação.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a13-p01"
+      "plannedVideo": "Título: Pressa, frete e senha\n\nComparar ofertas pelo total com o frete, mesmo com pressa no anúncio, e parar diante de um pedido de senha.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a13-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Como pensar e conferir suas respostas\n\nIdentificar o que se pede, selecionar dados, verificar alternativas e planejar a revisão da prova.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a13-p02"
+      "plannedVideo": "Título: O que a pergunta pede?\n\nPerceber que a mesma imagem responde perguntas diferentes, achar a palavra que decide e conferir a resposta.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a13-p02"
     },
     {
       "key": "faca-voce",
@@ -118,8 +118,8 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Ofertas, pressão e proteção dos dados",
-      "objective": "Reconhecer custos ocultos, pressão comercial e pedidos de dados e comparar ofertas em simulação.",
+      "title": "Pressa, frete e senha",
+      "objective": "Comparar ofertas pelo total com o frete, mesmo com pressa no anúncio, e parar diante de um pedido de senha.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -132,8 +132,8 @@
     },
     {
       "key": "parte-2",
-      "title": "Como pensar e conferir suas respostas",
-      "objective": "Identificar o que se pede, selecionar dados, verificar alternativas e planejar a revisão da prova.",
+      "title": "O que a pergunta pede?",
+      "objective": "Perceber que a mesma imagem responde perguntas diferentes, achar a palavra que decide e conferir a resposta.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

@@ -12,29 +12,29 @@ Objetivo: Reconhecer uma troca e indicar que os recursos disponíveis mudam quan
 
 Vídeo: `olitef-faisca-fundamentos-a01-p01`.
 
-## Como um pagamento muda o saldo
+## Pagar pelo celular
 
-Objetivo: Acompanhar, numa imagem, que o pagamento movimenta um saldo e não cria dinheiro.
+Objetivo: Acompanhar que pagar pelo celular também tira fichas de quem paga e que o celular não cria dinheiro.
 
 Vídeo: `olitef-faisca-fundamentos-a01-p02`.
 
-## O que a personagem precisa?
+## O que ajuda agora?
 
-Objetivo: Escolher entre duas opções por uma necessidade visível na história.
+Objetivo: Escolher entre duas opções pelo que a personagem quer fazer agora, quando as fichas só dão para uma.
 
 Vídeo: `olitef-faisca-fundamentos-a02-p01`.
 
 ## O que saiu e o que ficou
 
-Objetivo: Indicar o que saiu e o que ficou numa pequena coleção.
+Objetivo: Comparar o que sobrou em duas compras e prever que usar menos fichas deixa mais na carteira.
 
 Vídeo: `olitef-faisca-fundamentos-a02-p02`.
 
-Apresente oito fichas grandes desenhadas e duas áreas marcadas por texto e imagem: saiu e ficou. Na história, três fichas são usadas. Convide a indicar quais saíram e quais ficaram; o adulto pode mover segundo a indicação. Ofereça outra rodada com duas fichas usadas.
+Use quatro tampinhas ou fichas de papel e duas áreas com desenho: carteira e loja. Na primeira rodada, a criança paga três. Na segunda, recomeça com quatro e paga só uma. Antes de mover, pergunte se vai sobrar mais ou menos do que na primeira rodada; o adulto pode mover segundo a indicação da criança.
 
-Devolutiva: Ficaram cinco na primeira rodada. Na segunda, com oito iniciais e duas usadas, ficaram seis. Se houver dúvida, pareie as fichas; não retire a decisão de quem aprende.
+Devolutiva: Na primeira rodada sobra uma; na segunda, sobram três. Para comparar, ponha as duas carteiras lado a lado e faça pares; as tampinhas sem par mostram onde sobrou mais. Não retire a decisão de quem aprende.
 
-Observar: Mostra que uma ficha usada não permanece disponível e repete a ideia em outra rodada.
+Observar: Prevê e confere que usar menos deixa mais, comparando por pares numa situação diferente da do vídeo.
 
 ## O mesmo item com dois preços
 
@@ -48,15 +48,15 @@ Objetivo: Relacionar o que já foi guardado ao que falta numa meta visual.
 
 Vídeo: `olitef-faisca-fundamentos-a03-p02`.
 
-Mostre um alvo de seis marcas, duas preenchidas e cartões de mais duas. Convide a escolher quantos cartões completam o alvo. Permita indicar, falar, desenhar ou pedir que um adulto mova os cartões.
+Desenhe uma trilha com cinco lugares e um brinquedo no fim. Coloque uma ficha no primeiro lugar e entregue mais duas para a criança guardar, uma em cada lugar. Depois pergunte quantos lugares ainda estão vazios. A criança pode apontar, falar, desenhar ou pedir que o adulto mova as fichas.
 
-Devolutiva: Dois cartões completam quatro marcas que faltam. O adulto nomeia os passos e mantém visível o antes e o depois.
+Devolutiva: Com três fichas guardadas, ficam dois lugares vazios. Para conferir, aponte cada lugar vazio contando junto. O adulto nomeia os passos e mantém à vista o antes e o depois.
 
-Observar: Relaciona o que já existe ao que falta; não avaliar tolerância à espera ou capacidade de ficar sentado.
+Observar: Relaciona o que já existe ao que falta numa trilha diferente da do vídeo; não avaliar tolerância à espera ou capacidade de ficar sentado.
 
 ## Guardar para depois
 
-Objetivo: Reconhecer que uma nova ficha pode vir de um novo aporte, e não da caixa.
+Objetivo: Reconhecer que a caixa guarda e não cria fichas: uma ficha nova vem de quem a coloca.
 
 Vídeo: `olitef-faisca-fundamentos-a04-p01`.
 
@@ -66,27 +66,27 @@ Objetivo: Relacionar o momento da necessidade à possibilidade de acesso.
 
 Vídeo: `olitef-faisca-fundamentos-a04-p02`.
 
-Mostre necessidade de usar o recurso amanhã. Cartão A permite retirada nas condições necessárias; B só depois de 90 dias. Pergunte qual atende ao prazo. Depois troque a necessidade para 120 dias e discuta o que ainda precisa ser verificado.
+Mostre duas caixas desenhadas, cada uma com uma tampinha: uma abre hoje e a outra tem um cadeado e dois sóis desenhados, porque só abre depois de dois dias. Diga que um boneco precisa da tampinha hoje e pergunte qual caixa ajuda. Depois, cubra os dois sóis com a criança, um de cada vez, e pergunte de novo.
 
-Devolutiva: A atende ao primeiro prazo. No segundo, o prazo sozinho já não exclui B; outras condições precisam ser analisadas.
+Devolutiva: Hoje, só a caixa sem cadeado ajuda. Depois dos dois dias, as duas abrem. Se houver dúvida, volte aos sóis: cada sol coberto é um dia que passou.
 
-Observar: Usa o prazo para justificar e percebe que mudar a necessidade pode mudar a comparação.
+Observar: Usa o momento da necessidade para justificar a escolha e percebe que, quando o tempo passa, as opções mudam.
 
 ## Conhecer o combinado
 
-Objetivo: Reconhecer que um empréstimo tem um combinado a conhecer.
+Objetivo: Reconhecer que emprestar não é dar: quem recebe emprestado combina quando devolve.
 
 Vídeo: `olitef-faisca-fundamentos-a05-p01`.
 
 ## Quem recebeu o empréstimo?
 
-Objetivo: Identificar quem recebeu um empréstimo no desenho de um título público.
+Objetivo: Seguir o caminho de um empréstimo de brincadeira e indicar quem recebeu as fichas e quem combinou devolver.
 
 Vídeo: `olitef-faisca-fundamentos-a05-p02`.
 
 ## Um valor que pode mudar
 
-Objetivo: Perceber que o valor de uma participação pode aumentar ou diminuir.
+Objetivo: Perceber que o valor de uma participação pode aumentar ou diminuir e que ninguém sabe com certeza como ele vai estar amanhã.
 
 Vídeo: `olitef-faisca-fundamentos-a06-p01`.
 

@@ -4,20 +4,20 @@ Fonte de produção. Depois dos dois vídeos, a criança participa da seção Fa
 
 ## Parte 1. Guardar para depois
 
-**Objetivo:** Reconhecer que uma nova ficha pode vir de um novo aporte, e não da caixa.
+**Objetivo:** Reconhecer que a caixa guarda e não cria fichas: uma ficha nova vem de quem a coloca.
 
 **Clipe:** `olitef-faisca-fundamentos-a04-p01`
 
-**Na tela:** No "Espie dentro da caixa de Debinha", contar duas, fechar e aguardar em silêncio. No "Abrimos a caixa", reabrir com as duas originais. Mover uma terceira da mão de Debinha até a caixa. No "De onde veio a terceira ficha? Aponte o lugar onde ela estava antes", pausar, depois repetir o trajeto em destaque sem duplicar a ficha.
+**Na tela:** No "Debinha tem uma caixa de guardar fichas", mostrar a caixa aberta com duas fichas e acender uma de cada vez. No "Agora ela fecha a tampa", fechar a tampa da caixa. No "O que você acha, quando abrir", pausar três segundos com a caixa fechada e Helena em escuta, sem som e sem brilho na caixa. No "Vamos abrir a caixa", abrir a tampa e mostrar as mesmas duas fichas, nos mesmos lugares. No "Siga essa ficha com o dedo até a caixa", mover a terceira ficha da mão de Debinha até a caixa por um trajeto pontilhado que fica visível. No "De onde veio a ficha nova?", pausar três segundos para a criança apontar, com o trajeto ainda à vista e sem duplicar a ficha. No "Agora é a sua vez de guardar uma ficha", voltar ao começo, com duas fichas na caixa e a terceira na mão de Debinha.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Espie dentro da caixa de Debinha. Há duas fichas lá dentro. Vamos fechar a tampa e esperar um pouquinho. Será que apareceu outra ficha?
+[curious] Debinha tem uma caixa de guardar fichas. Espie lá dentro: tem duas fichas. Agora ela fecha a tampa, e a gente espera um pouquinho. O que você acha, quando abrir, vai ter mais fichas?
 
-[engaging, conversational voice] Abrimos a caixa. Ainda são duas! Agora olhe a mão de Debinha. Ela trouxe uma ficha. Siga essa ficha até a caixa. Pronto, agora são três.
+[pleased, lively voice] Vamos abrir a caixa. Uma, duas. Continuam duas! A caixa guardou, mas não fez ficha nova. Agora olha a mão de Debinha: ela tem mais uma ficha. Siga essa ficha com o dedo até a caixa.
 
-[engaging, conversational voice] De onde veio a terceira ficha? Aponte o lugar onde ela estava antes. Isso, veio da mão de Debinha. A caixa guardou as fichas para depois. Ela não fabricou nenhuma.
+[engaging, energetic, conversational voice] Pronto, agora tem três fichas na caixa. De onde veio a ficha nova? Aponte o lugar onde ela estava antes. A caixa guarda as fichas para depois, e ficha nova só aparece quando alguém coloca. Agora é a sua vez de guardar uma ficha.
 ```
 
 ## Parte 2. Quando vou precisar?
@@ -26,14 +26,14 @@ Fonte de produção. Depois dos dois vídeos, a criança participa da seção Fa
 
 **Clipe:** `olitef-faisca-fundamentos-a04-p02`
 
-**Na tela:** No "Debinha vai precisar de uma ficha amanhã", mostrar a mesma quantidade nas duas caixas. Marcar amanhã com um sol. No "A primeira já abre hoje", abrir o primeiro cadeado. Mostrar um sol e manter fechado o segundo. No "Agora vamos esperar três dias", marcar três dias sucessivos e manter os dois cadeados abertos. Não retirar fichas.
+**Na tela:** No "Debinha guardou uma ficha em cada caixa", mostrar as duas caixas iguais, cada uma com uma ficha: a primeira com a tampa solta e a segunda com um cadeado fechado. No "Olha os três sóis no calendário", acender três sóis numa faixa de calendário acima da segunda caixa. No "Agora passou o carrinho de pipoca", o carrinho entra pela direita e para. No "Qual caixa ajuda agora?", Helena fica em escuta numa pausa de três segundos. No "A caixa que abre hoje!", Debinha abre a primeira caixa e pega a ficha, e o cadeado continua fechado. No "E quando os três dias passarem", parar a imagem com o cadeado fechado em detalhe e os três sóis à vista, sem abrir nada.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Debinha vai precisar de uma ficha amanhã. Veja estas duas caixas. Cada uma tem uma ficha, mas os cadeados abrem em dias diferentes.
+[curious] Debinha guardou uma ficha em cada caixa. Esta caixa abre hoje mesmo. Esta outra tem um cadeado que só abre daqui a três dias. Olha os três sóis no calendário: um sol para cada dia.
 
-[engaging, conversational voice] A primeira já abre hoje. A outra só abre daqui a três dias. Qual deixa Debinha pegar uma ficha a tempo? A primeira! Amanhã a outra ainda estará fechada.
+[engaging, energetic, conversational voice] Agora passou o carrinho de pipoca, e Debinha quer uma pipoca hoje. Qual caixa ajuda agora? Aponte. A caixa que abre hoje! A do cadeado ainda está fechada, e só abre depois dos três sóis.
 
-[engaging, conversational voice] Agora vamos esperar três dias. Um, dois, três! Veja o segundo cadeado. Ele abriu também. Se Debinha só precisar da ficha agora, ela pode pegar de qualquer uma das duas caixas.
+[thoughtful] Então, para escolher a caixa, a gente olha quando vai precisar da ficha. E quando os três dias passarem, o que vai acontecer com o cadeado? Pense nisso, porque a próxima escolha é sua.
 ```

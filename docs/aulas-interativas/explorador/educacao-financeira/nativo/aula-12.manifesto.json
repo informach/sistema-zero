@@ -2,15 +2,15 @@
   "version": 5,
   "courseSlug": "educacao-financeira-explorador",
   "lessonSlug": "educacao-financeira-explorador-aula-12",
-  "title": "Participação e mercado",
+  "title": "Ser dono de um pedacinho",
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Emprestar e ser sócio são papéis diferentes\n\nReconhecer participação societária, oscilação, dividendos e retorno total sem prometer ganhos.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a12-p01"
+      "plannedVideo": "Título: Um pedacinho da empresa\n\nReconhecer a ação como um pedacinho de uma empresa cujo preço pode subir ou cair, sem promessa de ganho.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a12-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Bolsa, índices e diferentes fundos\n\nDistinguir ambiente e indicador e reconhecer os exemplos com apoio de imagens.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a12-p02"
+      "plannedVideo": "Título: A feira e o placar\n\nDistinguir a bolsa, o lugar onde se negociam ações, do Ibovespa, um número que resume um grupo de ações.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a12-p02"
     },
     {
       "key": "faca-voce",
@@ -76,7 +76,7 @@
                 "prompt": "Ligue cada nome ao que ele faz.",
                 "hints": [
                   "Onde acontecem os negócios?",
-                  "Imagine dois preços. Um sobe muito e o outro cai um pouco."
+                  "Pense no placar do time e em cada jogador."
                 ],
                 "config": {
                   "mechanic": "aula_exp_financas",
@@ -114,8 +114,8 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Emprestar e ser sócio são papéis diferentes",
-      "objective": "Reconhecer participação societária, oscilação, dividendos e retorno total sem prometer ganhos.",
+      "title": "Um pedacinho da empresa",
+      "objective": "Reconhecer a ação como um pedacinho de uma empresa cujo preço pode subir ou cair, sem promessa de ganho.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -128,8 +128,8 @@
     },
     {
       "key": "parte-2",
-      "title": "Bolsa, índices e diferentes fundos",
-      "objective": "Distinguir ambiente e indicador e reconhecer os exemplos com apoio de imagens.",
+      "title": "A feira e o placar",
+      "objective": "Distinguir a bolsa, o lugar onde se negociam ações, do Ibovespa, um número que resume um grupo de ações.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

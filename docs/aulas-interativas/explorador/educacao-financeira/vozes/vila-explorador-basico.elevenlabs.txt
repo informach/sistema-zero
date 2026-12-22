@@ -818,7 +818,7 @@
 
 [warm, playful voice] Uma participação
 
-[warm, playful voice] Procure a peça que representa parte da empresa.
+[warm, playful voice] Abra o cartão da ação e leia o que o dono tem.
 
 [warm, playful voice] Uma ação dá participação na empresa. Pode ganhar ou perder valor.
 
@@ -980,7 +980,7 @@
 
 [warm, playful voice] Um novo recibo traz as letras T e R.
 
-[warm, playful voice] TR quer dizer Taxa Referencial. Descubra que referência a regra usa antes de comparar dois rendimentos.
+[warm, playful voice] Cada sigla aponta uma referência. Descubra que referência a regra usa antes de comparar dois rendimentos.
 
 [warm, playful voice] Letra T
 
@@ -1070,7 +1070,7 @@
 
 [warm, playful voice] Um terceiro título traz o sinal de mais.
 
-[warm, playful voice] O Prefixado tem taxa definida. O Tesouro Selic acompanha a Selic. O IPCA mais combina inflação e uma taxa definida.
+[warm, playful voice] O Prefixado tem taxa definida. O Tesouro Selic acompanha a Selic. O IPCA mais junta duas partes. Os cartões mostram quais.
 
 [warm, playful voice] Acompanha a inflação.
 
@@ -1324,7 +1324,7 @@
 
 [warm, playful voice] Dois nomes parecidos podem esconder escolhas diferentes.
 
-[warm, playful voice] O FII se liga ao setor imobiliário. O Fiagro se liga às cadeias do agronegócio. A carteira mostra os ativos do fundo.
+[warm, playful voice] O FII se liga ao setor imobiliário. O Fiagro se liga às cadeias do agronegócio. Cada fundo escolhe onde aplicar o dinheiro.
 
 [warm, playful voice] Fundo A
 
@@ -1554,7 +1554,7 @@
 
 [warm, playful voice] Uma parte da empresa perdeu valor. Qual foi a perda?
 
-[warm, playful voice] Na dívida, alguém promete pagar. Na ação, você tem uma parte da empresa. Uma alta de ontem não garante outra amanhã.
+[warm, playful voice] Na dívida, alguém promete pagar. Na ação, você tem uma parte da empresa. Abra os dois caminhos antes de prever o preço.
 
 [warm, playful voice] Abra os dois caminhos possíveis para a ação.
 

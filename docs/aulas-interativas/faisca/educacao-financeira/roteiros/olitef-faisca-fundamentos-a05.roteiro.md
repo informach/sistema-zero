@@ -4,36 +4,36 @@ Fonte de produção. Depois dos dois vídeos, a criança participa da seção Fa
 
 ## Parte 1. Conhecer o combinado
 
-**Objetivo:** Reconhecer que um empréstimo tem um combinado a conhecer.
+**Objetivo:** Reconhecer que emprestar não é dar: quem recebe emprestado combina quando devolve.
 
 **Clipe:** `olitef-faisca-fundamentos-a05-p01`
 
-**Na tela:** No "Dedé pediu uma ficha emprestada", mostrar uma ficha com Debinha, Dedé do outro lado e um sol no calendário. No "Hoje Debinha entrega a ficha a Dedé", mover a ficha até Dedé e fazer uma pausa. Avançar um dia. No "Dedé devolve a ficha a Debinha", inverter a seta e levar a mesma ficha de volta. Destacar a mão de Debinha.
+**Na tela:** No "Dedé quer comprar um suco", mostrar Dedé diante da barraca de suco e Debinha ao lado com uma ficha na mão. No "os dois combinam que a ficha volta amanhã", Dedé e Debinha apertam as mãos e um sol aparece no calendário. No "Hoje, Debinha entrega a ficha", mover a ficha da mão de Debinha até a mão de Dedé. No "Com quem a ficha ficou agora?", pausar três segundos para a criança apontar. No "Agora o sol se põe e nasce de novo", fazer a passagem do dia com o céu escurecendo e clareando e um segundo sol no calendário. No "Mostre com o dedo para onde ela vai", parar com a ficha na mão de Dedé, sem seta e sem mover a ficha.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Dedé pediu uma ficha emprestada. Debinha perguntou quando ele vai devolver. Os dois combinaram que a ficha volta amanhã. Vamos ver o caminho dela?
+[warmly] Dedé quer comprar um suco, mas está sem fichas. Então ele pede uma ficha emprestada para Debinha. Antes de entregar, Debinha pergunta quando ele vai devolver, e os dois combinam que a ficha volta amanhã.
 
-[engaging, conversational voice] Hoje Debinha entrega a ficha a Dedé. Quem ficou com ela? Aponte. Agora vamos passar para o dia seguinte. Chegou a hora de cumprir o combinado.
+[engaging, energetic, conversational voice] Hoje, Debinha entrega a ficha. Com quem a ficha ficou agora? Aponte. Com Dedé! Mas a ficha não virou dele, porque emprestar não é dar de presente. Quem empresta combina quando a ficha volta.
 
-[engaging, conversational voice] Dedé devolve a ficha a Debinha. Viu como a ficha voltou? Um empréstimo é diferente de um presente. Numa situação de verdade, um adulto ajuda a conferir o combinado.
+[curious] Agora o sol se põe e nasce de novo, e chegou o dia combinado. O que você acha: a ficha fica com Dedé ou volta para Debinha? Mostre com o dedo para onde ela vai.
 ```
 
 ## Parte 2. Quem recebeu o empréstimo?
 
-**Objetivo:** Identificar quem recebeu um empréstimo no desenho de um título público.
+**Objetivo:** Seguir o caminho de um empréstimo de brincadeira e indicar quem recebeu as fichas e quem combinou devolver.
 
 **Clipe:** `olitef-faisca-fundamentos-a05-p02`
 
-**Na tela:** No "Vamos conhecer outra história de empréstimo", apresentar cada figura na ordem da fala. Deixar a caixa visível. No "Siga a seta com o dedo", percorrer a seta com duas fichas. Pausar para a indicação antes de nomear o governo. No "Quem combinou pagar de volta? Foi o governo, que recebeu o empréstimo", manter as fichas no destino e mostrar o símbolo de compromisso junto ao prédio. Não sugerir que já houve pagamento.
+**Na tela:** No "Lembra da caixa de guardar?", mostrar a caixa da aula anterior num canto, parada. No "Agora olha este prédio", apresentar o prédio do governo com a praça e o parquinho quebrado ao lado. No "Debinha empresta duas", mostrar Debinha com duas fichas e desenhar a seta da mão dela até o prédio. No "Siga a seta com o dedo", mover as duas fichas pela seta até a porta do prédio, devagar. No "Onde as fichas chegaram?", pausar três segundos para a criança apontar. No "quem recebeu as fichas emprestadas", deixar a caixa e o prédio lado a lado, com a seta à vista e as fichas paradas no prédio, sem símbolo de combinado e sem resposta escrita.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Vamos conhecer outra história de empréstimo. Aqui está Debinha, aqui está uma caixa e ali está o desenho de um prédio. O prédio representa o governo, que cuida de serviços públicos.
+[thoughtful] Lembra da caixa de guardar? A caixa só guarda, e não combina nada com ninguém. Emprestar é diferente, porque quem recebe as fichas combina devolver. Agora olha este prédio: é o governo, que cuida das praças, das ruas e das escolas da cidade.
 
-[engaging, conversational voice] Siga a seta com o dedo. As fichas saem de Debinha e chegam ao prédio. Quem recebeu o empréstimo nesta história? O governo.
+[engaging, energetic, conversational voice] O governo quer consertar o parquinho da praça e pede fichas emprestadas para as pessoas da cidade. Debinha empresta duas. Siga a seta com o dedo, desde a mão de Debinha. Onde as fichas chegaram?
 
-[engaging, conversational voice] Quem combinou pagar de volta? Foi o governo, que recebeu o empréstimo. A caixa só guarda coisas. Ela não fez nenhum combinado com Debinha.
+[curious] Então, nessa história, quem recebeu as fichas emprestadas: a caixa ou o governo? E quem combinou devolver? Pense na seta, porque daqui a pouco é a sua vez de mostrar.
 ```

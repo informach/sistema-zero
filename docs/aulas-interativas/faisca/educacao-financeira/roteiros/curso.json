@@ -8,7 +8,7 @@
   "format": "video-gravado-teorico",
   "learnerTextLessons": false,
   "scriptAudience": "equipe-de-producao",
-  "presenterAvatar": "a-definir-Helena-ou-Julio",
+  "presenterAvatar": "Helena",
   "activityGuide": "Zappy, com Ouvir sob demanda e voz ElevenLabs; sem áudio gerado nesta autoria",
   "lessons": [
     {
@@ -23,18 +23,23 @@
           "title": "Dinheiro nas trocas",
           "objective": "Reconhecer uma troca e indicar que os recursos disponíveis mudam quando são usados.",
           "macro": "MA01/MT01",
-          "script": "Debinha abriu a carteira. Vamos contar juntos? Uma, duas, três, quatro, cinco fichas! Na nossa loja de brincadeira, cada ficha vale um real de faz de conta.\n\nOlhe o lápis. Para levar o lápis, Debinha precisa entregar três fichas. Uma vai para a loja. Outra também. E mais uma! Agora o lápis vai para Debinha.\n\nAponte as fichas que ficaram na carteira. Uma, duas! As outras três estão na loja. Debinha já usou essas três e não pode usá-las outra vez.",
-          "audioScript": "[curious] Debinha abriu a carteira. Vamos contar juntos? Uma, duas, três, quatro, cinco fichas! Na nossa loja de brincadeira, cada ficha vale um real de faz de conta.\n\n[engaging, conversational voice] Olhe o lápis. Para levar o lápis, Debinha precisa entregar três fichas. Uma vai para a loja. Outra também. E mais uma! Agora o lápis vai para Debinha.\n\n[engaging, conversational voice] Aponte as fichas que ficaram na carteira. Uma, duas! As outras três estão na loja. Debinha já usou essas três e não pode usá-las outra vez.",
-          "screenDirection": "No \"Debinha abriu a carteira\", alinhar as cinco fichas e iluminar uma por número falado. No \"Olhe o lápis\", mostrar o lápis e três espaços. Mover as fichas uma a uma. Só depois levar o lápis até a carteira. No \"Aponte as fichas que ficaram na carteira\", pausar para o gesto. Destacar as duas da esquerda sem ocultar as três da loja.",
+          "script": "Debinha quer um lápis novo para desenhar. Olha a carteira dela: cada ficha vale um real de faz de conta. Vamos contar juntos? Uma, duas, três, quatro, cinco fichas!\n\nO lápis custa três fichas. Então Debinha entrega uma ficha para a loja, mais uma e mais uma, e a loja entrega o lápis para ela. Isso é uma troca: Debinha deu fichas e recebeu o lápis.\n\nE na carteira, quantas fichas ficaram? Aponte com o dedo. Uma, duas! As outras três agora são da loja, por isso Debinha não pode usar essas fichas de novo. Agora é a sua vez de pagar o lápis.",
+          "audioScript": "[upbeat, welcoming voice] Debinha quer um lápis novo para desenhar. Olha a carteira dela: cada ficha vale um real de faz de conta. Vamos contar juntos? Uma, duas, três, quatro, cinco fichas!\n\n[engaging, energetic, conversational voice] O lápis custa três fichas. Então Debinha entrega uma ficha para a loja, mais uma e mais uma, e a loja entrega o lápis para ela. Isso é uma troca: Debinha deu fichas e recebeu o lápis.\n\n[curious] E na carteira, quantas fichas ficaram? Aponte com o dedo. Uma, duas! As outras três agora são da loja, por isso Debinha não pode usar essas fichas de novo. Agora é a sua vez de pagar o lápis.",
+          "voiceTags": [
+            "[upbeat, welcoming voice]",
+            "[engaging, energetic, conversational voice]",
+            "[curious]"
+          ],
+          "screenDirection": "No \"Debinha quer um lápis novo para desenhar\", plano conjunto da loja: Debinha diante do balcão com o lápis e a carteira aberta com cinco fichas. No \"Vamos contar juntos?\", acender uma ficha a cada número falado. No \"O lápis custa três fichas\", mostrar três lugares vazios no balcão e mover uma ficha por vez, com a carteira e a loja à vista; só depois o lápis passa para a mão de Debinha. No \"E na carteira, quantas fichas ficaram?\", aproximar a carteira e fazer pausa de três segundos para a criança apontar antes de contar. No \"Agora é a sua vez de pagar o lápis\", devolver a cena ao começo, com as cinco fichas na carteira e os três lugares do balcão vazios.",
           "optionalActivity": null,
           "source": "S13 p.28 a 30; S14 p.25 a 27; S15 p.33 a 35",
           "presentationPlan": {
             "learnerIndependentReadingRequired": false,
             "teacherGuidanceInAudio": false,
             "visualBeats": [
-              "Debinha abriu a carteira",
-              "Olhe o lápis",
-              "Aponte as fichas que ficaram na carteira"
+              "Debinha quer um lápis novo para desenhar",
+              "O lápis custa três fichas",
+              "E na carteira, quantas fichas ficaram? Aponte com o dedo"
             ],
             "primaryRepresentation": "cena ilustrada, objetos e uma mudança por vez",
             "writtenAnswerRequired": false
@@ -43,21 +48,22 @@
         {
           "key": "olitef-faisca-fundamentos-a01-p02",
           "topic": "pagamentos",
-          "title": "Como um pagamento muda o saldo",
-          "objective": "Acompanhar, numa imagem, que o pagamento movimenta um saldo e não cria dinheiro.",
+          "title": "Pagar pelo celular",
+          "objective": "Acompanhar que pagar pelo celular também tira fichas de quem paga e que o celular não cria dinheiro.",
           "macro": "MA01/MT01",
-          "script": "Vamos começar outra história com cinco fichas. Desta vez, o dinheiro de brincadeira aparece na tela de um celular. Cada bolinha azul vale uma ficha. Conte comigo até cinco.\n\nDebinha vai pagar duas. Siga as bolinhas com o dedo. Uma sai da tela e chega à loja. A segunda faz o mesmo caminho.\n\nQuantas ficaram na tela? Vamos ver. Uma, duas, três! O celular ajudou a pagar. Ele não fez dinheiro novo. Estamos só brincando com um desenho.",
-          "audioScript": "[curious] Vamos começar outra história com cinco fichas. Desta vez, o dinheiro de brincadeira aparece na tela de um celular. Cada bolinha azul vale uma ficha. Conte comigo até cinco.\n\n[engaging, conversational voice] Debinha vai pagar duas. Siga as bolinhas com o dedo. Uma sai da tela e chega à loja. A segunda faz o mesmo caminho.\n\n[engaging, conversational voice] Quantas ficaram na tela? Vamos ver. Uma, duas, três! O celular ajudou a pagar. Ele não fez dinheiro novo. Estamos só brincando com um desenho.",
-          "screenDirection": "No \"Vamos começar outra história com cinco fichas\", trocar as cinco fichas por cinco marcas, uma a uma. Não somar as duas representações. No \"Debinha vai pagar duas\", mover duas marcas da esquerda para a direita, mantendo a origem e a chegada visíveis. No \"Quantas ficaram na tela? Vamos ver\", esperar antes de contar. Exibir três marcas no celular e duas na loja, sem aplicativo ou dados reais.",
+          "script": "Sabe quando um adulto paga alguma coisa encostando o celular na maquininha? Parece mágica, mas não é. Debinha tem um celular de faz de conta, e na tela dele cada bolinha azul é uma ficha. Conte comigo: uma, duas, três, quatro, cinco.\n\nO picolé custa duas fichas. Debinha paga pelo celular e, olha só, uma bolinha sai da tela e vai para a loja. A segunda faz o mesmo caminho. O celular não fez bolinha nova. Ele só levou as duas até a loja.\n\nE na tela, quantas bolinhas ficaram? Conte com o dedo, bem devagar. Guarde esse número, porque daqui a pouco é você quem vai pagar pelo celular.",
+          "audioScript": "[curious] Sabe quando um adulto paga alguma coisa encostando o celular na maquininha? Parece mágica, mas não é. Debinha tem um celular de faz de conta, e na tela dele cada bolinha azul é uma ficha. Conte comigo: uma, duas, três, quatro, cinco.\n\n[interested, animated voice] O picolé custa duas fichas. Debinha paga pelo celular e, olha só, uma bolinha sai da tela e vai para a loja. A segunda faz o mesmo caminho. O celular não fez bolinha nova. Ele só levou as duas até a loja.\n\n[upbeat, encouraging voice] E na tela, quantas bolinhas ficaram? Conte com o dedo, bem devagar. Guarde esse número, porque daqui a pouco é você quem vai pagar pelo celular.",
+          "voiceTags": ["[curious]", "[interested, animated voice]", "[upbeat, encouraging voice]"],
+          "screenDirection": "No \"Sabe quando um adulto paga alguma coisa\", mostrar uma mão segurando um celular perto de uma maquininha, sem marca, aplicativo ou número de verdade. No \"Debinha tem um celular de faz de conta\", trocar para o celular de Debinha em tamanho grande, com cinco bolinhas azuis que acendem uma a uma na contagem. No \"O picolé custa duas fichas\", mover uma bolinha da tela até a loja e depois a segunda, com a origem e a chegada visíveis. No \"E na tela, quantas bolinhas ficaram?\", parar a imagem com as bolinhas da tela à vista e fazer pausa de quatro segundos para a criança contar, sem número escrito e sem contagem em voz alta.",
           "optionalActivity": null,
           "source": "S13 p.29 a 30; S21 p.18 a 20; prova 2025 N2 Q10",
           "presentationPlan": {
             "learnerIndependentReadingRequired": false,
             "teacherGuidanceInAudio": false,
             "visualBeats": [
-              "Vamos começar outra história com cinco fichas",
-              "Debinha vai pagar duas",
-              "Quantas ficaram na tela? Vamos ver"
+              "Sabe quando um adulto paga alguma coisa encostando o celular na maquininha? Parece mágica, mas não é",
+              "O picolé custa duas fichas",
+              "E na tela, quantas bolinhas ficaram? Conte com o dedo, bem devagar"
             ],
             "primaryRepresentation": "cena ilustrada, objetos e uma mudança por vez",
             "writtenAnswerRequired": false
@@ -74,21 +80,26 @@
         {
           "key": "olitef-faisca-fundamentos-a02-p01",
           "topic": "necessidades",
-          "title": "O que a personagem precisa?",
-          "objective": "Escolher entre duas opções por uma necessidade visível na história.",
+          "title": "O que ajuda agora?",
+          "objective": "Escolher entre duas opções pelo que a personagem quer fazer agora, quando as fichas só dão para uma.",
           "macro": "MA01/MT04",
-          "script": "Debinha quer desenhar uma casa. Ih, a ponta do lápis quebrou! Na loja tem uma bola e um lápis novo. Hoje só dá para levar uma coisa.\n\nQual ajuda a terminar a casa? Imagine uma linha no papel. Com o lápis novo, Debinha faz o telhado. O desenho ficou pronto!\n\nAgora Debinha vai brincar no quintal. Ela quer chutar a bola para Dedé. E agora, o que ajuda? A bola! A escolha mudou porque a brincadeira mudou.",
-          "audioScript": "[curious] Debinha quer desenhar uma casa. Ih, a ponta do lápis quebrou! Na loja tem uma bola e um lápis novo. Hoje só dá para levar uma coisa.\n\n[engaging, conversational voice] Qual ajuda a terminar a casa? Imagine uma linha no papel. Com o lápis novo, Debinha faz o telhado. O desenho ficou pronto!\n\n[engaging, conversational voice] Agora Debinha vai brincar no quintal. Ela quer chutar a bola para Dedé. E agora, o que ajuda? A bola! A escolha mudou porque a brincadeira mudou.",
-          "screenDirection": "No \"Debinha quer desenhar uma casa\", deixar a casa incompleta. Mostrar o lápis quebrado e os dois itens da escolha. No \"Qual ajuda a terminar a casa? Imagine uma linha no papel\", esperar a indicação. Levar o lápis ao papel e completar o telhado. No \"Agora Debinha vai brincar no quintal\", manter o desenho pronto e trocar a cena para o quintal. A bola chega a Dedé.",
+          "script": "Debinha está desenhando uma casa, mas, ih, a ponta do lápis quebrou! Ela tem três fichas. Na loja tem um lápis por três fichas e uma bola, também por três. Então não dá para levar os dois.\n\nO que ajuda Debinha a terminar a casa agora? Mostre com o dedo. É o lápis! Com ele, Debinha faz o telhado, e o desenho fica pronto. A bola é legal, mas bola não desenha.\n\nNo outro dia, Debinha volta à loja com mais três fichas. Hoje ela quer brincar no quintal com Dedé. Repare: o que ela quer fazer mudou. E agora, o que ajuda mais, o lápis ou a bola?",
+          "audioScript": "[curious] Debinha está desenhando uma casa, mas, ih, a ponta do lápis quebrou! Ela tem três fichas. Na loja tem um lápis por três fichas e uma bola, também por três. Então não dá para levar os dois.\n\n[engaging, energetic, conversational voice] O que ajuda Debinha a terminar a casa agora? Mostre com o dedo. É o lápis! Com ele, Debinha faz o telhado, e o desenho fica pronto. A bola é legal, mas bola não desenha.\n\n[upbeat, encouraging voice] No outro dia, Debinha volta à loja com mais três fichas. Hoje ela quer brincar no quintal com Dedé. Repare: o que ela quer fazer mudou. E agora, o que ajuda mais, o lápis ou a bola?",
+          "voiceTags": [
+            "[curious]",
+            "[engaging, energetic, conversational voice]",
+            "[upbeat, encouraging voice]"
+          ],
+          "screenDirection": "No \"Debinha está desenhando uma casa\", mostrar a folha com a casa sem telhado e o lápis com a ponta quebrada. No \"Ela tem três fichas\", acender as três fichas de Debinha e mostrar no balcão o lápis e a bola, cada um com três fichas desenhadas ao lado. No \"O que ajuda Debinha a terminar a casa agora?\", fazer pausa de três segundos para a criança apontar; depois o lápis novo vai para a mão de Debinha e o telhado é traçado. No \"No outro dia, Debinha volta à loja\", fazer fusão para o quintal com Dedé esperando e terminar com o lápis e a bola lado a lado no balcão, sem escolher nenhum.",
           "optionalActivity": null,
           "source": "S13 parte1; S14 parte1; PDF complementar p.11 a 16,32 a 34,40 a 41",
           "presentationPlan": {
             "learnerIndependentReadingRequired": false,
             "teacherGuidanceInAudio": false,
             "visualBeats": [
-              "Debinha quer desenhar uma casa",
-              "Qual ajuda a terminar a casa? Imagine uma linha no papel",
-              "Agora Debinha vai brincar no quintal"
+              "Debinha está desenhando uma casa, mas, ih, a ponta do lápis quebrou! Ela tem três fichas",
+              "O que ajuda Debinha a terminar a casa agora? Mostre com o dedo",
+              "No outro dia, Debinha volta à loja com mais três fichas"
             ],
             "primaryRepresentation": "cena ilustrada, objetos e uma mudança por vez",
             "writtenAnswerRequired": false
@@ -98,27 +109,28 @@
           "key": "olitef-faisca-fundamentos-a02-p02",
           "topic": "orcamento",
           "title": "O que saiu e o que ficou",
-          "objective": "Indicar o que saiu e o que ficou numa pequena coleção.",
+          "objective": "Comparar o que sobrou em duas compras e prever que usar menos fichas deixa mais na carteira.",
           "macro": "MA01/MT04",
-          "script": "Aqui estão cinco fichas de Debinha. Vamos separar as que ela usou? Passe uma para a cesta, depois outra e mais uma. Três fichas foram para a cesta.\n\nOlhe a carteira outra vez. Mostre com os dedos quantas ficaram. Duas! As fichas da cesta já foram usadas. Elas não estão mais na carteira.\n\nVamos tentar de outro jeito. Comece de novo com cinco. Se Debinha usar só duas, vai sobrar mais ou menos do que antes? Guarde sua ideia para testar.",
-          "audioScript": "[curious] Aqui estão cinco fichas de Debinha. Vamos separar as que ela usou? Passe uma para a cesta, depois outra e mais uma. Três fichas foram para a cesta.\n\n[engaging, conversational voice] Olhe a carteira outra vez. Mostre com os dedos quantas ficaram. Duas! As fichas da cesta já foram usadas. Elas não estão mais na carteira.\n\n[engaging, conversational voice] Vamos tentar de outro jeito. Comece de novo com cinco. Se Debinha usar só duas, vai sobrar mais ou menos do que antes? Guarde sua ideia para testar.",
-          "screenDirection": "No \"Aqui estão cinco fichas de Debinha\", mover apenas três fichas. Manter as posições da carteira e da cesta. No \"Olhe a carteira outra vez\", pausar, depois alinhar as duas fichas restantes e guardar uma imagem dessa carteira. No \"Vamos tentar de outro jeito\", abrir outra rodada com cinco fichas. Mostrar a carteira anterior em miniatura sem antecipar a resposta.",
+          "script": "Lembra do lápis? Debinha tinha cinco fichas, usou três e ficaram duas na carteira. Vou guardar uma foto dessa carteira aqui no canto, para a gente comparar depois.\n\nHoje Debinha começa de novo com cinco fichas. Só que agora ela quer um picolé, e o picolé custa duas fichas. Repare: da outra vez ela usou três, e hoje vai usar só duas.\n\nEntão, o que você acha: hoje vai sobrar mais ou menos fichas do que na foto? Mão para cima é mais, mão para baixo é menos. Mostre com a mão! Guarde a sua ideia, porque daqui a pouco você vai testar.",
+          "audioScript": "[warmly] Lembra do lápis? Debinha tinha cinco fichas, usou três e ficaram duas na carteira. Vou guardar uma foto dessa carteira aqui no canto, para a gente comparar depois.\n\n[engaging, energetic, conversational voice] Hoje Debinha começa de novo com cinco fichas. Só que agora ela quer um picolé, e o picolé custa duas fichas. Repare: da outra vez ela usou três, e hoje vai usar só duas.\n\n[curious] Então, o que você acha: hoje vai sobrar mais ou menos fichas do que na foto? Mão para cima é mais, mão para baixo é menos. Mostre com a mão! Guarde a sua ideia, porque daqui a pouco você vai testar.",
+          "voiceTags": ["[warmly]", "[engaging, energetic, conversational voice]", "[curious]"],
+          "screenDirection": "No \"Lembra do lápis?\", mostrar de novo a carteira com duas fichas e a loja com três. No \"Vou guardar uma foto dessa carteira\", encolher essa carteira numa moldura de foto no canto superior esquerdo, onde ela fica até o fim. No \"Hoje Debinha começa de novo com cinco fichas\", mostrar a carteira cheia e o picolé no balcão com duas fichas desenhadas ao lado, sem mover nenhuma ficha. No \"Mão para cima é mais\", Helena levanta uma mão. No \"mão para baixo é menos\", ela abaixa a outra. No \"Mostre com a mão!\", Helena fica em escuta numa pausa de três segundos, com a foto e a carteira de hoje lado a lado.",
           "optionalActivity": {
             "title": "O que saiu e o que ficou",
             "format": "escolha visual ou objetos",
-            "reason": "Separar fisicamente grupos permite observar saldo sem depender de leitura ou cálculo mental.",
-            "instructions": "Apresente oito fichas grandes desenhadas e duas áreas marcadas por texto e imagem: saiu e ficou. Na história, três fichas são usadas. Convide a indicar quais saíram e quais ficaram; o adulto pode mover segundo a indicação. Ofereça outra rodada com duas fichas usadas.",
-            "feedback": "Ficaram cinco na primeira rodada. Na segunda, com oito iniciais e duas usadas, ficaram seis. Se houver dúvida, pareie as fichas; não retire a decisão de quem aprende.",
-            "evidence": "Mostra que uma ficha usada não permanece disponível e repete a ideia em outra rodada."
+            "reason": "Separar fisicamente os grupos deixa ver o que sobrou sem depender de leitura ou de conta de cabeça.",
+            "instructions": "Use quatro tampinhas ou fichas de papel e duas áreas com desenho: carteira e loja. Na primeira rodada, a criança paga três. Na segunda, recomeça com quatro e paga só uma. Antes de mover, pergunte se vai sobrar mais ou menos do que na primeira rodada; o adulto pode mover segundo a indicação da criança.",
+            "feedback": "Na primeira rodada sobra uma; na segunda, sobram três. Para comparar, ponha as duas carteiras lado a lado e faça pares; as tampinhas sem par mostram onde sobrou mais. Não retire a decisão de quem aprende.",
+            "evidence": "Prevê e confere que usar menos deixa mais, comparando por pares numa situação diferente da do vídeo."
           },
           "source": "S13 p.37 a 38; S14 p.34 a 35; PDF complementar p.26 a 31",
           "presentationPlan": {
             "learnerIndependentReadingRequired": false,
             "teacherGuidanceInAudio": false,
             "visualBeats": [
-              "Aqui estão cinco fichas de Debinha",
-              "Olhe a carteira outra vez",
-              "Vamos tentar de outro jeito"
+              "Lembra do lápis? Debinha tinha cinco fichas, usou três e ficaram duas na carteira",
+              "Hoje Debinha começa de novo com cinco fichas",
+              "Então, o que você acha: hoje vai sobrar mais ou menos fichas do que na foto? Mão para cima é mais, mão para baixo é menos"
             ],
             "primaryRepresentation": "cena ilustrada, objetos e uma mudança por vez",
             "writtenAnswerRequired": false
@@ -138,18 +150,19 @@
           "title": "O mesmo item com dois preços",
           "objective": "Comparar dois preços representados por fichas para a mesma quantidade.",
           "macro": "MA01/MT02",
-          "script": "Estas duas barracas vendem lápis. Olhe bem. É o mesmo lápis nas duas, e a gente quer levar só um. Aqui só pagamos pelo lápis.\n\nVamos olhar os preços. Nesta barraca, duas fichas. Na outra, três. Faça um par com uma ficha de cada lado. Agora mais um par. Onde ficou uma ficha sem par?\n\nA primeira barraca pede uma ficha a menos. Se o preço mudar, será que ela continua pedindo menos? Vamos olhar as fichas de novo quando a placa mudar.",
-          "audioScript": "[curious] Estas duas barracas vendem lápis. Olhe bem. É o mesmo lápis nas duas, e a gente quer levar só um. Aqui só pagamos pelo lápis.\n\n[engaging, conversational voice] Vamos olhar os preços. Nesta barraca, duas fichas. Na outra, três. Faça um par com uma ficha de cada lado. Agora mais um par. Onde ficou uma ficha sem par?\n\n[engaging, conversational voice] A primeira barraca pede uma ficha a menos. Se o preço mudar, será que ela continua pedindo menos? Vamos olhar as fichas de novo quando a placa mudar.",
-          "screenDirection": "No \"Estas duas barracas vendem lápis\", desenhar lápis idênticos, um em cada barraca, sem outros produtos. No \"Vamos olhar os preços\", alinhar os preços e ligar os pares um de cada vez. Deixar a terceira ficha à vista. No \"A primeira barraca pede uma ficha a menos\", destacar o preço de duas fichas. Virar a placa sem revelar os novos preços da prática.",
+          "script": "Na pracinha tem duas barracas que vendem o mesmo lápis: a barraca do Sol e a barraca da Lua. Olha bem, os dois lápis são iguaizinhos. Então dá para escolher a barraca que pede menos fichas.\n\nNa barraca do Sol, o lápis custa duas fichas. Na barraca da Lua, custa três. Vamos fazer pares, uma ficha de cada lado: um par, mais um par. E uma ficha ficou sozinha, sem par. De que lado ela ficou? Aponte.\n\nFicou do lado da Lua, então a Lua pede uma ficha a mais, e o Sol pede menos. Mas espera aí: a placa do preço está virando! Se o preço mudar, será que o Sol continua pedindo menos?",
+          "audioScript": "[curious] Na pracinha tem duas barracas que vendem o mesmo lápis: a barraca do Sol e a barraca da Lua. Olha bem, os dois lápis são iguaizinhos. Então dá para escolher a barraca que pede menos fichas.\n\n[confident, clear, unhurried voice] Na barraca do Sol, o lápis custa duas fichas. Na barraca da Lua, custa três. Vamos fazer pares, uma ficha de cada lado: um par, mais um par. E uma ficha ficou sozinha, sem par. De que lado ela ficou? Aponte.\n\n[excited] Ficou do lado da Lua, então a Lua pede uma ficha a mais, e o Sol pede menos. Mas espera aí: a placa do preço está virando! Se o preço mudar, será que o Sol continua pedindo menos?",
+          "voiceTags": ["[curious]", "[confident, clear, unhurried voice]", "[excited]"],
+          "screenDirection": "No \"Na pracinha tem duas barracas\", mostrar as duas barracas lado a lado, a do Sol com um sol no toldo e a da Lua com uma lua, cada uma com o mesmo lápis e nada mais. No \"Na barraca do Sol, o lápis custa duas fichas\", alinhar as duas fichas do Sol em cima e as três da Lua embaixo, na mesma escala. No \"Vamos fazer pares\", ligar com um arco uma ficha de cada lado, um par de cada vez, e deixar a terceira ficha da Lua sem arco. No \"De que lado ela ficou?\", fazer pausa de três segundos para a criança apontar. No \"a placa do preço está virando\", girar as duas placas até a metade e parar a imagem antes de mostrar qualquer preço novo.",
           "optionalActivity": null,
           "source": "S13 p.30 a 32; simulado2025 N1 Q01; provas2025 N1 Q06 e N2 Q02",
           "presentationPlan": {
             "learnerIndependentReadingRequired": false,
             "teacherGuidanceInAudio": false,
             "visualBeats": [
-              "Estas duas barracas vendem lápis",
-              "Vamos olhar os preços",
-              "A primeira barraca pede uma ficha a menos"
+              "Na pracinha tem duas barracas que vendem o mesmo lápis: a barraca do Sol e a barraca da Lua",
+              "Na barraca do Sol, o lápis custa duas fichas",
+              "Ficou do lado da Lua, então a Lua pede uma ficha a mais, e o Sol pede menos"
             ],
             "primaryRepresentation": "cena ilustrada, objetos e uma mudança por vez",
             "writtenAnswerRequired": false
@@ -161,25 +174,30 @@
           "title": "Um pouco de cada vez",
           "objective": "Relacionar o que já foi guardado ao que falta numa meta visual.",
           "macro": "MA01/MT04",
-          "script": "Debinha quer completar um caminho de seis lugares. Veja as duas fichas que ela já guardou. Vamos deixar essas duas aí e olhar os espaços vazios.\n\nChegaram mais duas fichas. Debinha coloca uma em cada espaço. Quantas temos agora? Uma, duas, três, quatro! Aponte os lugares que ainda estão vazios.\n\nNa rodada seguinte vieram mais duas. Vamos completar o caminho? Cinco, seis! Cada ficha veio de uma rodada. Para saber quantas faltavam, bastava olhar os lugares vazios.",
-          "audioScript": "[curious] Debinha quer completar um caminho de seis lugares. Veja as duas fichas que ela já guardou. Vamos deixar essas duas aí e olhar os espaços vazios.\n\n[engaging, conversational voice] Chegaram mais duas fichas. Debinha coloca uma em cada espaço. Quantas temos agora? Uma, duas, três, quatro! Aponte os lugares que ainda estão vazios.\n\n[engaging, conversational voice] Na rodada seguinte vieram mais duas. Vamos completar o caminho? Cinco, seis! Cada ficha veio de uma rodada. Para saber quantas faltavam, bastava olhar os lugares vazios.",
-          "screenDirection": "No \"Debinha quer completar um caminho de seis lugares\", mostrar seis espaços fixos com os dois primeiros preenchidos. No \"Chegaram mais duas fichas\", trazer duas fichas de fora, deslocar uma por vez e pausar com quatro preenchidos. No \"Na rodada seguinte vieram mais duas\", mover o último par até a meta. Mostrar os três pares e conservar as seis posições.",
+          "script": "Debinha quer comprar uma bola que custa seis fichas, mas só tem duas. Então ela desenhou uma trilha com seis lugares e a bola no fim. As duas fichas que ela já guardou estão nos primeiros lugares.\n\nHoje chegaram mais duas fichas para Debinha. Ela guarda uma no próximo lugar da trilha, e a outra também. Vamos contar juntos quantas fichas já estão na trilha? Uma, duas, três, quatro.\n\nGuardar um pouco de cada vez é um jeito de chegar lá, e quando a trilha encher, a bola vai ser dela. Então, quantos lugares ainda estão vazios até a bola? Aponte cada um.",
+          "audioScript": "[upbeat, welcoming voice] Debinha quer comprar uma bola que custa seis fichas, mas só tem duas. Então ela desenhou uma trilha com seis lugares e a bola no fim. As duas fichas que ela já guardou estão nos primeiros lugares.\n\n[engaging, energetic, conversational voice] Hoje chegaram mais duas fichas para Debinha. Ela guarda uma no próximo lugar da trilha, e a outra também. Vamos contar juntos quantas fichas já estão na trilha? Uma, duas, três, quatro.\n\n[curious] Guardar um pouco de cada vez é um jeito de chegar lá, e quando a trilha encher, a bola vai ser dela. Então, quantos lugares ainda estão vazios até a bola? Aponte cada um.",
+          "voiceTags": [
+            "[upbeat, welcoming voice]",
+            "[engaging, energetic, conversational voice]",
+            "[curious]"
+          ],
+          "screenDirection": "No \"Debinha quer comprar uma bola que custa seis fichas\", mostrar a trilha de seis lugares fixos com a bola no fim e duas fichas nos dois primeiros lugares. No \"Hoje chegaram mais duas fichas para Debinha\", trazer duas fichas de fora da trilha e colocar uma por vez nos lugares seguintes. No \"Vamos contar juntos\", acender as quatro fichas, uma por número falado. No \"Guardar um pouco de cada vez\", a bola no fim da trilha brilha de leve, sem preencher nenhum lugar. No \"Então, quantos lugares ainda estão vazios até a bola?\", fazer os lugares vazios pulsarem e pausar quatro segundos para a criança apontar, sem número escrito e sem preencher nada.",
           "optionalActivity": {
-            "title": "O caminho até seis",
+            "title": "A trilha até a bola",
             "format": "sequência visual manipulável",
-            "reason": "Torna prazo e aporte visíveis, sem exigir um plano abstrato ou teste de espera.",
-            "instructions": "Mostre um alvo de seis marcas, duas preenchidas e cartões de mais duas. Convide a escolher quantos cartões completam o alvo. Permita indicar, falar, desenhar ou pedir que um adulto mova os cartões.",
-            "feedback": "Dois cartões completam quatro marcas que faltam. O adulto nomeia os passos e mantém visível o antes e o depois.",
-            "evidence": "Relaciona o que já existe ao que falta; não avaliar tolerância à espera ou capacidade de ficar sentado."
+            "reason": "Torna visível o que já foi guardado e o que falta, sem exigir um plano abstrato ou um teste de espera.",
+            "instructions": "Desenhe uma trilha com cinco lugares e um brinquedo no fim. Coloque uma ficha no primeiro lugar e entregue mais duas para a criança guardar, uma em cada lugar. Depois pergunte quantos lugares ainda estão vazios. A criança pode apontar, falar, desenhar ou pedir que o adulto mova as fichas.",
+            "feedback": "Com três fichas guardadas, ficam dois lugares vazios. Para conferir, aponte cada lugar vazio contando junto. O adulto nomeia os passos e mantém à vista o antes e o depois.",
+            "evidence": "Relaciona o que já existe ao que falta numa trilha diferente da do vídeo; não avaliar tolerância à espera ou capacidade de ficar sentado."
           },
           "source": "S13 p.37 a 38; S14 parte1; provas2024 N2 Q07 e2025 N1 Q08",
           "presentationPlan": {
             "learnerIndependentReadingRequired": false,
             "teacherGuidanceInAudio": false,
             "visualBeats": [
-              "Debinha quer completar um caminho de seis lugares",
-              "Chegaram mais duas fichas",
-              "Na rodada seguinte vieram mais duas"
+              "Debinha quer comprar uma bola que custa seis fichas, mas só tem duas",
+              "Hoje chegaram mais duas fichas para Debinha",
+              "Guardar um pouco de cada vez é um jeito de chegar lá, e quando a trilha encher, a bola vai ser dela"
             ],
             "primaryRepresentation": "cena ilustrada, objetos e uma mudança por vez",
             "writtenAnswerRequired": false
@@ -197,20 +215,25 @@
           "key": "olitef-faisca-fundamentos-a04-p01",
           "topic": "poupar",
           "title": "Guardar para depois",
-          "objective": "Reconhecer que uma nova ficha pode vir de um novo aporte, e não da caixa.",
+          "objective": "Reconhecer que a caixa guarda e não cria fichas: uma ficha nova vem de quem a coloca.",
           "macro": "MA02/MT01",
-          "script": "Espie dentro da caixa de Debinha. Há duas fichas lá dentro. Vamos fechar a tampa e esperar um pouquinho. Será que apareceu outra ficha?\n\nAbrimos a caixa. Ainda são duas! Agora olhe a mão de Debinha. Ela trouxe uma ficha. Siga essa ficha até a caixa. Pronto, agora são três.\n\nDe onde veio a terceira ficha? Aponte o lugar onde ela estava antes. Isso, veio da mão de Debinha. A caixa guardou as fichas para depois. Ela não fabricou nenhuma.",
-          "audioScript": "[curious] Espie dentro da caixa de Debinha. Há duas fichas lá dentro. Vamos fechar a tampa e esperar um pouquinho. Será que apareceu outra ficha?\n\n[engaging, conversational voice] Abrimos a caixa. Ainda são duas! Agora olhe a mão de Debinha. Ela trouxe uma ficha. Siga essa ficha até a caixa. Pronto, agora são três.\n\n[engaging, conversational voice] De onde veio a terceira ficha? Aponte o lugar onde ela estava antes. Isso, veio da mão de Debinha. A caixa guardou as fichas para depois. Ela não fabricou nenhuma.",
-          "screenDirection": "No \"Espie dentro da caixa de Debinha\", contar duas, fechar e aguardar em silêncio. No \"Abrimos a caixa\", reabrir com as duas originais. Mover uma terceira da mão de Debinha até a caixa. No \"De onde veio a terceira ficha? Aponte o lugar onde ela estava antes\", pausar, depois repetir o trajeto em destaque sem duplicar a ficha.",
+          "script": "Debinha tem uma caixa de guardar fichas. Espie lá dentro: tem duas fichas. Agora ela fecha a tampa, e a gente espera um pouquinho. O que você acha, quando abrir, vai ter mais fichas?\n\nVamos abrir a caixa. Uma, duas. Continuam duas! A caixa guardou, mas não fez ficha nova. Agora olha a mão de Debinha: ela tem mais uma ficha. Siga essa ficha com o dedo até a caixa.\n\nPronto, agora tem três fichas na caixa. De onde veio a ficha nova? Aponte o lugar onde ela estava antes. A caixa guarda as fichas para depois, e ficha nova só aparece quando alguém coloca. Agora é a sua vez de guardar uma ficha.",
+          "audioScript": "[curious] Debinha tem uma caixa de guardar fichas. Espie lá dentro: tem duas fichas. Agora ela fecha a tampa, e a gente espera um pouquinho. O que você acha, quando abrir, vai ter mais fichas?\n\n[pleased, lively voice] Vamos abrir a caixa. Uma, duas. Continuam duas! A caixa guardou, mas não fez ficha nova. Agora olha a mão de Debinha: ela tem mais uma ficha. Siga essa ficha com o dedo até a caixa.\n\n[engaging, energetic, conversational voice] Pronto, agora tem três fichas na caixa. De onde veio a ficha nova? Aponte o lugar onde ela estava antes. A caixa guarda as fichas para depois, e ficha nova só aparece quando alguém coloca. Agora é a sua vez de guardar uma ficha.",
+          "voiceTags": [
+            "[curious]",
+            "[pleased, lively voice]",
+            "[engaging, energetic, conversational voice]"
+          ],
+          "screenDirection": "No \"Debinha tem uma caixa de guardar fichas\", mostrar a caixa aberta com duas fichas e acender uma de cada vez. No \"Agora ela fecha a tampa\", fechar a tampa da caixa. No \"O que você acha, quando abrir\", pausar três segundos com a caixa fechada e Helena em escuta, sem som e sem brilho na caixa. No \"Vamos abrir a caixa\", abrir a tampa e mostrar as mesmas duas fichas, nos mesmos lugares. No \"Siga essa ficha com o dedo até a caixa\", mover a terceira ficha da mão de Debinha até a caixa por um trajeto pontilhado que fica visível. No \"De onde veio a ficha nova?\", pausar três segundos para a criança apontar, com o trajeto ainda à vista e sem duplicar a ficha. No \"Agora é a sua vez de guardar uma ficha\", voltar ao começo, com duas fichas na caixa e a terceira na mão de Debinha.",
           "optionalActivity": null,
           "source": "S13 p.21 a 22,39; PDF complementar p.21 a 25",
           "presentationPlan": {
             "learnerIndependentReadingRequired": false,
             "teacherGuidanceInAudio": false,
             "visualBeats": [
-              "Espie dentro da caixa de Debinha",
-              "Abrimos a caixa",
-              "De onde veio a terceira ficha? Aponte o lugar onde ela estava antes"
+              "Debinha tem uma caixa de guardar fichas",
+              "Vamos abrir a caixa",
+              "Pronto, agora tem três fichas na caixa"
             ],
             "primaryRepresentation": "cena ilustrada, objetos e uma mudança por vez",
             "writtenAnswerRequired": false
@@ -222,25 +245,26 @@
           "title": "Quando vou precisar?",
           "objective": "Relacionar o momento da necessidade à possibilidade de acesso.",
           "macro": "MA02/MT02",
-          "script": "Debinha vai precisar de uma ficha amanhã. Veja estas duas caixas. Cada uma tem uma ficha, mas os cadeados abrem em dias diferentes.\n\nA primeira já abre hoje. A outra só abre daqui a três dias. Qual deixa Debinha pegar uma ficha a tempo? A primeira! Amanhã a outra ainda estará fechada.\n\nAgora vamos esperar três dias. Um, dois, três! Veja o segundo cadeado. Ele abriu também. Se Debinha só precisar da ficha agora, ela pode pegar de qualquer uma das duas caixas.",
-          "audioScript": "[curious] Debinha vai precisar de uma ficha amanhã. Veja estas duas caixas. Cada uma tem uma ficha, mas os cadeados abrem em dias diferentes.\n\n[engaging, conversational voice] A primeira já abre hoje. A outra só abre daqui a três dias. Qual deixa Debinha pegar uma ficha a tempo? A primeira! Amanhã a outra ainda estará fechada.\n\n[engaging, conversational voice] Agora vamos esperar três dias. Um, dois, três! Veja o segundo cadeado. Ele abriu também. Se Debinha só precisar da ficha agora, ela pode pegar de qualquer uma das duas caixas.",
-          "screenDirection": "No \"Debinha vai precisar de uma ficha amanhã\", mostrar a mesma quantidade nas duas caixas. Marcar amanhã com um sol. No \"A primeira já abre hoje\", abrir o primeiro cadeado. Mostrar um sol e manter fechado o segundo. No \"Agora vamos esperar três dias\", marcar três dias sucessivos e manter os dois cadeados abertos. Não retirar fichas.",
+          "script": "Debinha guardou uma ficha em cada caixa. Esta caixa abre hoje mesmo. Esta outra tem um cadeado que só abre daqui a três dias. Olha os três sóis no calendário: um sol para cada dia.\n\nAgora passou o carrinho de pipoca, e Debinha quer uma pipoca hoje. Qual caixa ajuda agora? Aponte. A caixa que abre hoje! A do cadeado ainda está fechada, e só abre depois dos três sóis.\n\nEntão, para escolher a caixa, a gente olha quando vai precisar da ficha. E quando os três dias passarem, o que vai acontecer com o cadeado? Pense nisso, porque a próxima escolha é sua.",
+          "audioScript": "[curious] Debinha guardou uma ficha em cada caixa. Esta caixa abre hoje mesmo. Esta outra tem um cadeado que só abre daqui a três dias. Olha os três sóis no calendário: um sol para cada dia.\n\n[engaging, energetic, conversational voice] Agora passou o carrinho de pipoca, e Debinha quer uma pipoca hoje. Qual caixa ajuda agora? Aponte. A caixa que abre hoje! A do cadeado ainda está fechada, e só abre depois dos três sóis.\n\n[thoughtful] Então, para escolher a caixa, a gente olha quando vai precisar da ficha. E quando os três dias passarem, o que vai acontecer com o cadeado? Pense nisso, porque a próxima escolha é sua.",
+          "voiceTags": ["[curious]", "[engaging, energetic, conversational voice]", "[thoughtful]"],
+          "screenDirection": "No \"Debinha guardou uma ficha em cada caixa\", mostrar as duas caixas iguais, cada uma com uma ficha: a primeira com a tampa solta e a segunda com um cadeado fechado. No \"Olha os três sóis no calendário\", acender três sóis numa faixa de calendário acima da segunda caixa. No \"Agora passou o carrinho de pipoca\", o carrinho entra pela direita e para. No \"Qual caixa ajuda agora?\", Helena fica em escuta numa pausa de três segundos. No \"A caixa que abre hoje!\", Debinha abre a primeira caixa e pega a ficha, e o cadeado continua fechado. No \"E quando os três dias passarem\", parar a imagem com o cadeado fechado em detalhe e os três sóis à vista, sem abrir nada.",
           "optionalActivity": {
-            "title": "Precisa amanhã ou depois?",
-            "format": "comparação de dois cartões de prazo",
-            "reason": "Acesso ao dinheiro é uma relação temporal; uma comparação concreta esclarece liquidez.",
-            "instructions": "Mostre necessidade de usar o recurso amanhã. Cartão A permite retirada nas condições necessárias; B só depois de 90 dias. Pergunte qual atende ao prazo. Depois troque a necessidade para 120 dias e discuta o que ainda precisa ser verificado.",
-            "feedback": "A atende ao primeiro prazo. No segundo, o prazo sozinho já não exclui B; outras condições precisam ser analisadas.",
-            "evidence": "Usa o prazo para justificar e percebe que mudar a necessidade pode mudar a comparação."
+            "title": "Precisa hoje ou depois?",
+            "format": "comparação de duas caixas com cadeado",
+            "reason": "Poder usar o que foi guardado depende de quando a caixa abre; uma comparação concreta com dias desenhados mostra essa relação.",
+            "instructions": "Mostre duas caixas desenhadas, cada uma com uma tampinha: uma abre hoje e a outra tem um cadeado e dois sóis desenhados, porque só abre depois de dois dias. Diga que um boneco precisa da tampinha hoje e pergunte qual caixa ajuda. Depois, cubra os dois sóis com a criança, um de cada vez, e pergunte de novo.",
+            "feedback": "Hoje, só a caixa sem cadeado ajuda. Depois dos dois dias, as duas abrem. Se houver dúvida, volte aos sóis: cada sol coberto é um dia que passou.",
+            "evidence": "Usa o momento da necessidade para justificar a escolha e percebe que, quando o tempo passa, as opções mudam."
           },
           "source": "S13 p.41 a 43; prova2025 N1 Q18; simulado2025 N2 Q15",
           "presentationPlan": {
             "learnerIndependentReadingRequired": false,
             "teacherGuidanceInAudio": false,
             "visualBeats": [
-              "Debinha vai precisar de uma ficha amanhã",
-              "A primeira já abre hoje",
-              "Agora vamos esperar três dias"
+              "Debinha guardou uma ficha em cada caixa",
+              "Agora passou o carrinho de pipoca, e Debinha quer uma pipoca hoje",
+              "Então, para escolher a caixa, a gente olha quando vai precisar da ficha"
             ],
             "primaryRepresentation": "cena ilustrada, objetos e uma mudança por vez",
             "writtenAnswerRequired": false
@@ -258,20 +282,21 @@
           "key": "olitef-faisca-fundamentos-a05-p01",
           "topic": "renda-fixa",
           "title": "Conhecer o combinado",
-          "objective": "Reconhecer que um empréstimo tem um combinado a conhecer.",
+          "objective": "Reconhecer que emprestar não é dar: quem recebe emprestado combina quando devolve.",
           "macro": "MA02/MT01",
-          "script": "Dedé pediu uma ficha emprestada. Debinha perguntou quando ele vai devolver. Os dois combinaram que a ficha volta amanhã. Vamos ver o caminho dela?\n\nHoje Debinha entrega a ficha a Dedé. Quem ficou com ela? Aponte. Agora vamos passar para o dia seguinte. Chegou a hora de cumprir o combinado.\n\nDedé devolve a ficha a Debinha. Viu como a ficha voltou? Um empréstimo é diferente de um presente. Numa situação de verdade, um adulto ajuda a conferir o combinado.",
-          "audioScript": "[curious] Dedé pediu uma ficha emprestada. Debinha perguntou quando ele vai devolver. Os dois combinaram que a ficha volta amanhã. Vamos ver o caminho dela?\n\n[engaging, conversational voice] Hoje Debinha entrega a ficha a Dedé. Quem ficou com ela? Aponte. Agora vamos passar para o dia seguinte. Chegou a hora de cumprir o combinado.\n\n[engaging, conversational voice] Dedé devolve a ficha a Debinha. Viu como a ficha voltou? Um empréstimo é diferente de um presente. Numa situação de verdade, um adulto ajuda a conferir o combinado.",
-          "screenDirection": "No \"Dedé pediu uma ficha emprestada\", mostrar uma ficha com Debinha, Dedé do outro lado e um sol no calendário. No \"Hoje Debinha entrega a ficha a Dedé\", mover a ficha até Dedé e fazer uma pausa. Avançar um dia. No \"Dedé devolve a ficha a Debinha\", inverter a seta e levar a mesma ficha de volta. Destacar a mão de Debinha.",
+          "script": "Dedé quer comprar um suco, mas está sem fichas. Então ele pede uma ficha emprestada para Debinha. Antes de entregar, Debinha pergunta quando ele vai devolver, e os dois combinam que a ficha volta amanhã.\n\nHoje, Debinha entrega a ficha. Com quem a ficha ficou agora? Aponte. Com Dedé! Mas a ficha não virou dele, porque emprestar não é dar de presente. Quem empresta combina quando a ficha volta.\n\nAgora o sol se põe e nasce de novo, e chegou o dia combinado. O que você acha: a ficha fica com Dedé ou volta para Debinha? Mostre com o dedo para onde ela vai.",
+          "audioScript": "[warmly] Dedé quer comprar um suco, mas está sem fichas. Então ele pede uma ficha emprestada para Debinha. Antes de entregar, Debinha pergunta quando ele vai devolver, e os dois combinam que a ficha volta amanhã.\n\n[engaging, energetic, conversational voice] Hoje, Debinha entrega a ficha. Com quem a ficha ficou agora? Aponte. Com Dedé! Mas a ficha não virou dele, porque emprestar não é dar de presente. Quem empresta combina quando a ficha volta.\n\n[curious] Agora o sol se põe e nasce de novo, e chegou o dia combinado. O que você acha: a ficha fica com Dedé ou volta para Debinha? Mostre com o dedo para onde ela vai.",
+          "voiceTags": ["[warmly]", "[engaging, energetic, conversational voice]", "[curious]"],
+          "screenDirection": "No \"Dedé quer comprar um suco\", mostrar Dedé diante da barraca de suco e Debinha ao lado com uma ficha na mão. No \"os dois combinam que a ficha volta amanhã\", Dedé e Debinha apertam as mãos e um sol aparece no calendário. No \"Hoje, Debinha entrega a ficha\", mover a ficha da mão de Debinha até a mão de Dedé. No \"Com quem a ficha ficou agora?\", pausar três segundos para a criança apontar. No \"Agora o sol se põe e nasce de novo\", fazer a passagem do dia com o céu escurecendo e clareando e um segundo sol no calendário. No \"Mostre com o dedo para onde ela vai\", parar com a ficha na mão de Dedé, sem seta e sem mover a ficha.",
           "optionalActivity": null,
           "source": "S13 p.39 a 40; S14 p.36 a 37; prova2025 N1 Q15",
           "presentationPlan": {
             "learnerIndependentReadingRequired": false,
             "teacherGuidanceInAudio": false,
             "visualBeats": [
-              "Dedé pediu uma ficha emprestada",
-              "Hoje Debinha entrega a ficha a Dedé",
-              "Dedé devolve a ficha a Debinha"
+              "Dedé quer comprar um suco, mas está sem fichas",
+              "Hoje, Debinha entrega a ficha",
+              "Agora o sol se põe e nasce de novo, e chegou o dia combinado"
             ],
             "primaryRepresentation": "cena ilustrada, objetos e uma mudança por vez",
             "writtenAnswerRequired": false
@@ -281,20 +306,21 @@
           "key": "olitef-faisca-fundamentos-a05-p02",
           "topic": "titulos-publicos",
           "title": "Quem recebeu o empréstimo?",
-          "objective": "Identificar quem recebeu um empréstimo no desenho de um título público.",
+          "objective": "Seguir o caminho de um empréstimo de brincadeira e indicar quem recebeu as fichas e quem combinou devolver.",
           "macro": "MA02/MT02",
-          "script": "Vamos conhecer outra história de empréstimo. Aqui está Debinha, aqui está uma caixa e ali está o desenho de um prédio. O prédio representa o governo, que cuida de serviços públicos.\n\nSiga a seta com o dedo. As fichas saem de Debinha e chegam ao prédio. Quem recebeu o empréstimo nesta história? O governo.\n\nQuem combinou pagar de volta? Foi o governo, que recebeu o empréstimo. A caixa só guarda coisas. Ela não fez nenhum combinado com Debinha.",
-          "audioScript": "[curious] Vamos conhecer outra história de empréstimo. Aqui está Debinha, aqui está uma caixa e ali está o desenho de um prédio. O prédio representa o governo, que cuida de serviços públicos.\n\n[engaging, conversational voice] Siga a seta com o dedo. As fichas saem de Debinha e chegam ao prédio. Quem recebeu o empréstimo nesta história? O governo.\n\n[engaging, conversational voice] Quem combinou pagar de volta? Foi o governo, que recebeu o empréstimo. A caixa só guarda coisas. Ela não fez nenhum combinado com Debinha.",
-          "screenDirection": "No \"Vamos conhecer outra história de empréstimo\", apresentar cada figura na ordem da fala. Deixar a caixa visível. No \"Siga a seta com o dedo\", percorrer a seta com duas fichas. Pausar para a indicação antes de nomear o governo. No \"Quem combinou pagar de volta? Foi o governo, que recebeu o empréstimo\", manter as fichas no destino e mostrar o símbolo de compromisso junto ao prédio. Não sugerir que já houve pagamento.",
+          "script": "Lembra da caixa de guardar? A caixa só guarda, e não combina nada com ninguém. Emprestar é diferente, porque quem recebe as fichas combina devolver. Agora olha este prédio: é o governo, que cuida das praças, das ruas e das escolas da cidade.\n\nO governo quer consertar o parquinho da praça e pede fichas emprestadas para as pessoas da cidade. Debinha empresta duas. Siga a seta com o dedo, desde a mão de Debinha. Onde as fichas chegaram?\n\nEntão, nessa história, quem recebeu as fichas emprestadas: a caixa ou o governo? E quem combinou devolver? Pense na seta, porque daqui a pouco é a sua vez de mostrar.",
+          "audioScript": "[thoughtful] Lembra da caixa de guardar? A caixa só guarda, e não combina nada com ninguém. Emprestar é diferente, porque quem recebe as fichas combina devolver. Agora olha este prédio: é o governo, que cuida das praças, das ruas e das escolas da cidade.\n\n[engaging, energetic, conversational voice] O governo quer consertar o parquinho da praça e pede fichas emprestadas para as pessoas da cidade. Debinha empresta duas. Siga a seta com o dedo, desde a mão de Debinha. Onde as fichas chegaram?\n\n[curious] Então, nessa história, quem recebeu as fichas emprestadas: a caixa ou o governo? E quem combinou devolver? Pense na seta, porque daqui a pouco é a sua vez de mostrar.",
+          "voiceTags": ["[thoughtful]", "[engaging, energetic, conversational voice]", "[curious]"],
+          "screenDirection": "No \"Lembra da caixa de guardar?\", mostrar a caixa da aula anterior num canto, parada. No \"Agora olha este prédio\", apresentar o prédio do governo com a praça e o parquinho quebrado ao lado. No \"Debinha empresta duas\", mostrar Debinha com duas fichas e desenhar a seta da mão dela até o prédio. No \"Siga a seta com o dedo\", mover as duas fichas pela seta até a porta do prédio, devagar. No \"Onde as fichas chegaram?\", pausar três segundos para a criança apontar. No \"quem recebeu as fichas emprestadas\", deixar a caixa e o prédio lado a lado, com a seta à vista e as fichas paradas no prédio, sem símbolo de combinado e sem resposta escrita.",
           "optionalActivity": null,
           "source": "S13 p.43 a 44; S14 p.40 a 41; Tesouro Direto/Reserva, consulta12/12/2026",
           "presentationPlan": {
             "learnerIndependentReadingRequired": false,
             "teacherGuidanceInAudio": false,
             "visualBeats": [
-              "Vamos conhecer outra história de empréstimo",
-              "Siga a seta com o dedo",
-              "Quem combinou pagar de volta? Foi o governo, que recebeu o empréstimo"
+              "Lembra da caixa de guardar? A caixa só guarda, e não combina nada com ninguém",
+              "O governo quer consertar o parquinho da praça e pede fichas emprestadas para as pessoas da cidade",
+              "Então, nessa história, quem recebeu as fichas emprestadas: a caixa ou o governo? E quem combinou devolver? Pense na seta, porque daqui a pouco é a sua vez de mostrar"
             ],
             "primaryRepresentation": "cena ilustrada, objetos e uma mudança por vez",
             "writtenAnswerRequired": false
@@ -312,20 +338,25 @@
           "key": "olitef-faisca-fundamentos-a06-p01",
           "topic": "acoes",
           "title": "Um valor que pode mudar",
-          "objective": "Perceber que o valor de uma participação pode aumentar ou diminuir.",
+          "objective": "Perceber que o valor de uma participação pode aumentar ou diminuir e que ninguém sabe com certeza como ele vai estar amanhã.",
           "macro": "MA03/MT01",
-          "script": "Imagine uma loja de brincadeira. Este cartão com uma estrela mostra que alguém tem uma pequena parte da loja. Hoje o cartão vale cinco fichas.\n\nVamos imaginar dois caminhos. Em um deles, o cartão passa a valer quatro fichas. No outro, passa a valer seis. Mostre onde o valor ficou menor. E onde ficou maior?\n\nO valor pode subir ou descer. Se ele subiu hoje, dá para prometer que vai subir amanhã? Não. Ninguém sabe qual desses caminhos vai acontecer depois.",
-          "audioScript": "[curious] Imagine uma loja de brincadeira. Este cartão com uma estrela mostra que alguém tem uma pequena parte da loja. Hoje o cartão vale cinco fichas.\n\n[engaging, conversational voice] Vamos imaginar dois caminhos. Em um deles, o cartão passa a valer quatro fichas. No outro, passa a valer seis. Mostre onde o valor ficou menor. E onde ficou maior?\n\n[engaging, conversational voice] O valor pode subir ou descer. Se ele subiu hoje, dá para prometer que vai subir amanhã? Não. Ninguém sabe qual desses caminhos vai acontecer depois.",
-          "screenDirection": "No \"Imagine uma loja de brincadeira\", apresentar o cartão estrelado e cinco fichas alinhadas. No \"Vamos imaginar dois caminhos\", abrir dois caminhos a partir de cinco. Comparar com quatro e seis separadamente, sem representar compras. No \"O valor pode subir ou descer\", voltar à bifurcação e deixar as duas possibilidades visíveis, sem marcar nenhuma como previsão certa.",
+          "script": "Dedé montou uma barraca de limonada, e Debinha ajudou. Por isso ela ganhou este cartão com uma estrela, que mostra que um pedacinho da barraca é dela. Hoje, o cartão vale cinco fichas.\n\nSó que o valor do cartão pode mudar. Num dia de sol, todo mundo quer limonada, e o cartão passa a valer seis fichas. Num dia de chuva, quase ninguém compra, e ele passa a valer quatro. Mostre o caminho em que o cartão vale menos.\n\nE amanhã, vai fazer sol ou vai chover? Ninguém sabe com certeza. Por isso o valor do cartão é um talvez: talvez suba, talvez desça. E aí, dá para prometer que amanhã o cartão vai valer mais?",
+          "audioScript": "[upbeat, welcoming voice] Dedé montou uma barraca de limonada, e Debinha ajudou. Por isso ela ganhou este cartão com uma estrela, que mostra que um pedacinho da barraca é dela. Hoje, o cartão vale cinco fichas.\n\n[interested, animated voice] Só que o valor do cartão pode mudar. Num dia de sol, todo mundo quer limonada, e o cartão passa a valer seis fichas. Num dia de chuva, quase ninguém compra, e ele passa a valer quatro. Mostre o caminho em que o cartão vale menos.\n\n[thoughtful] E amanhã, vai fazer sol ou vai chover? Ninguém sabe com certeza. Por isso o valor do cartão é um talvez: talvez suba, talvez desça. E aí, dá para prometer que amanhã o cartão vai valer mais?",
+          "voiceTags": [
+            "[upbeat, welcoming voice]",
+            "[interested, animated voice]",
+            "[thoughtful]"
+          ],
+          "screenDirection": "No \"Dedé montou uma barraca de limonada\", mostrar a barraca com Dedé de avental e Debinha ao lado. No \"Por isso ela ganhou este cartão com uma estrela\", o cartão aparece na mão de Debinha e a câmera se aproxima dele. No \"Hoje, o cartão vale cinco fichas\", alinhar cinco fichas ao lado do cartão. No \"Só que o valor do cartão pode mudar\", abrir dois caminhos a partir do cartão: em cima, um sol com seis fichas; embaixo, uma nuvem de chuva com quatro fichas, na mesma escala das cinco. No \"Mostre o caminho em que o cartão vale menos\", pausar três segundos com os dois caminhos parados. No \"E amanhã, vai fazer sol ou vai chover?\", voltar à bifurcação com um ponto de interrogação no céu e os dois caminhos com o mesmo destaque, sem marcar nenhum como certo.",
           "optionalActivity": null,
           "source": "S13 p.46 a 49; S14 p.43 a 46; simulado2025 N1 Q20",
           "presentationPlan": {
             "learnerIndependentReadingRequired": false,
             "teacherGuidanceInAudio": false,
             "visualBeats": [
-              "Imagine uma loja de brincadeira",
-              "Vamos imaginar dois caminhos",
-              "O valor pode subir ou descer"
+              "Dedé montou uma barraca de limonada, e Debinha ajudou",
+              "Só que o valor do cartão pode mudar",
+              "E amanhã, vai fazer sol ou vai chover? Ninguém sabe com certeza"
             ],
             "primaryRepresentation": "cena ilustrada, objetos e uma mudança por vez",
             "writtenAnswerRequired": false
@@ -337,18 +368,23 @@
           "title": "O lugar da negociação",
           "objective": "Distinguir o que é negociado do ambiente organizado de negociação.",
           "macro": "MA03/MT02 a 03",
-          "script": "Vamos à nossa feira de brincadeira. Debinha trouxe o cartão com a estrela. Ele mostra que ela tem uma pequena parte da loja. Dedé quer comprar esse cartão.\n\nAponte o que está à venda. É o cartão! Agora mostre onde os dois se encontraram. Foi na feira. Uma coisa é o que se vende. Outra é o lugar.\n\nA feira ajuda as pessoas a se encontrar para comprar e vender. Será que a feira faz o cartão valer sempre mais? Não. O preço ainda pode mudar.",
-          "audioScript": "[curious] Vamos à nossa feira de brincadeira. Debinha trouxe o cartão com a estrela. Ele mostra que ela tem uma pequena parte da loja. Dedé quer comprar esse cartão.\n\n[engaging, conversational voice] Aponte o que está à venda. É o cartão! Agora mostre onde os dois se encontraram. Foi na feira. Uma coisa é o que se vende. Outra é o lugar.\n\n[engaging, conversational voice] A feira ajuda as pessoas a se encontrar para comprar e vender. Será que a feira faz o cartão valer sempre mais? Não. O preço ainda pode mudar.",
-          "screenDirection": "No \"Vamos à nossa feira de brincadeira\", mostrar Debinha com o cartão e Dedé do outro lado da barraca. No \"Aponte o que está à venda\", pausar em cada pergunta. Destacar primeiro o cartão e depois o contorno da feira. No \"A feira ajuda as pessoas a se encontrar para comprar e vender\", reunir os personagens na feira e recuperar as duas possibilidades de preço da parte anterior.",
+          "script": "Você já foi a uma feira, com barraca de fruta e de pastel? As laranjas são o que se vende. E a feira é o lugar onde quem vende encontra quem compra. Uma coisa é o que se vende, e outra coisa é o lugar.\n\nAgora imagine uma feira diferente, onde as pessoas vendem e compram cartões com estrela, como o de Debinha. Debinha leva o cartão dela para vender, e Dedé chega querendo comprar. Os dois se encontram ali, no meio da feira.\n\nEntão, nessa feira, o que está à venda? E qual é o lugar onde os dois se encontraram? Aponte uma coisa de cada vez. Depois é a sua vez de mostrar.",
+          "audioScript": "[curious] Você já foi a uma feira, com barraca de fruta e de pastel? As laranjas são o que se vende. E a feira é o lugar onde quem vende encontra quem compra. Uma coisa é o que se vende, e outra coisa é o lugar.\n\n[engaging, energetic, conversational voice] Agora imagine uma feira diferente, onde as pessoas vendem e compram cartões com estrela, como o de Debinha. Debinha leva o cartão dela para vender, e Dedé chega querendo comprar. Os dois se encontram ali, no meio da feira.\n\n[upbeat, encouraging voice] Então, nessa feira, o que está à venda? E qual é o lugar onde os dois se encontraram? Aponte uma coisa de cada vez. Depois é a sua vez de mostrar.",
+          "voiceTags": [
+            "[curious]",
+            "[engaging, energetic, conversational voice]",
+            "[upbeat, encouraging voice]"
+          ],
+          "screenDirection": "No \"Você já foi a uma feira\", mostrar uma feira de rua com três barracas e uma pessoa comprando laranjas. No \"As laranjas são o que se vende\", contornar as laranjas. No \"E a feira é o lugar\", contornar a feira inteira com outro traço e manter os dois contornos por um instante. No \"Agora imagine uma feira diferente\", fazer fusão para uma feira de cartões com estrela, com Debinha segurando o cartão de um lado e Dedé chegando do outro. No \"Os dois se encontram ali\", Debinha e Dedé param frente a frente no meio da feira. No \"o que está à venda?\", pausar três segundos sem contorno nenhum. No \"qual é o lugar onde os dois se encontraram?\", pausar outros três segundos, ainda sem contorno.",
           "optionalActivity": null,
           "source": "S13 p.47 a 49; provas2025 N2 Q19 a 20; CVM Fundos de Índice",
           "presentationPlan": {
             "learnerIndependentReadingRequired": false,
             "teacherGuidanceInAudio": false,
             "visualBeats": [
-              "Vamos à nossa feira de brincadeira",
-              "Aponte o que está à venda",
-              "A feira ajuda as pessoas a se encontrar para comprar e vender"
+              "Você já foi a uma feira, com barraca de fruta e de pastel? As laranjas são o que se vende",
+              "Agora imagine uma feira diferente, onde as pessoas vendem e compram cartões com estrela, como o de Debinha",
+              "Então, nessa feira, o que está à venda? E qual é o lugar onde os dois se encontraram? Aponte uma coisa de cada vez"
             ],
             "primaryRepresentation": "cena ilustrada, objetos e uma mudança por vez",
             "writtenAnswerRequired": false

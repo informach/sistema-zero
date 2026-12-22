@@ -63,7 +63,7 @@
         "ask": "Escolha uma placa e encaixe no desenho.",
         "q": "",
         "opts": [],
-        "hint": "Banco. Oferece um CDB.",
+        "hint": "Oferece um CDB. Decide a meta da Selic.",
         "proof": []
       },
       {
@@ -445,9 +445,9 @@
       }
     ],
     "story": [
-      "Comece com 3 e ganhe 2 a cada vez.",
+      "Comece com 3. Veja quanto entra a cada vez.",
       "Comece com 4 e some 3 por vez.",
-      "Só o começo mudou. Agora são 5."
+      "Agora o cofre começa com 5. Avance e observe."
     ],
     "title": "Saltos do mesmo tamanho",
     "dictionary": [
@@ -455,7 +455,7 @@
       ["coin", "Acréscimo", "O que entrou a mais."]
     ],
     "fact": "Compare o que entrou em cada passo com o total do grupo. O que já havia no cofre. O que entrou a mais.",
-    "intro": "Comece com 3 e ganhe 2 a cada vez.",
+    "intro": "Comece com 3. Veja quanto entra a cada vez.",
     "whyHint": "Mostre o que entrou no primeiro salto e no segundo.",
     "coach": "Mudar o início também muda o tamanho do salto?"
   },
@@ -543,7 +543,7 @@
       }
     ],
     "story": [
-      "À vista custa 7. Duas parcelas de 4 dão 8.",
+      "À vista custa 7. A prazo são duas parcelas de 4.",
       "É preciso guardar 4 para amanhã.",
       "A carteira recebeu mais 1 moeda."
     ],
@@ -553,9 +553,9 @@
       ["calendar", "Parcelas", "Some os pagamentos de todos os meses."]
     ],
     "fact": "Compare o preço à vista com o que sobra depois de reservar. O pagamento à vista só é possível se couber no valor livre. Confira também as próximas parcelas.",
-    "intro": "À vista custa 7. Duas parcelas de 4 dão 8.",
+    "intro": "À vista custa 7. A prazo são duas parcelas de 4.",
     "whyHint": "Aponte as quatro moedas de amanhã antes de pagar.",
-    "coach": "Se sobrar só 3 para amanhã, o que você mudaria?"
+    "coach": "Se a reserva de amanhã ficar menor que 4, o que você mudaria?"
   },
   {
     "id": 12,
@@ -618,7 +618,7 @@
         "ask": "Escolha uma placa e encaixe no desenho.",
         "q": "",
         "opts": [],
-        "hint": "Selic. Referência para os juros.",
+        "hint": "Referência para os juros. Mostra a taxa combinada.",
         "proof": []
       },
       {
@@ -627,7 +627,7 @@
         "ask": "Abra as duas pistas e compare.",
         "q": "As taxas do exemplo são iguais?",
         "opts": ["Falta a taxa", "Iguais", "Diferentes"],
-        "hint": "Compare 8 com 12.",
+        "hint": "Leia a taxa de cada pista antes de responder.",
         "proof": [],
         "cards": [
           ["dial", "Referência", "Selic de 8% ao ano."],
@@ -640,7 +640,7 @@
         "ask": "Investigue o novo caso com a lupa.",
         "q": "Todos precisam cobrar a mesma taxa?",
         "opts": ["Sempre mais", "Sempre 8%", "Não"],
-        "hint": "Lembre do primeiro contrato, que cobrava 12%.",
+        "hint": "Lembre da taxa do primeiro contrato da loja.",
         "proof": ["O primeiro cobrou 12%", "Todos copiam a Selic"],
         "cards": [
           ["dial", "Selic", "A referência ainda é 8%."],
@@ -785,7 +785,7 @@
         "ask": "Escolha uma placa e encaixe no desenho.",
         "q": "",
         "opts": [],
-        "hint": "Crédito. Risco de não receber.",
+        "hint": "Risco de não receber. Risco de queda do preço.",
         "proof": []
       },
       {
@@ -850,7 +850,7 @@
         "ask": "Escolha uma placa e encaixe no desenho.",
         "q": "",
         "opts": [],
-        "hint": "Vencimento. Data final combinada.",
+        "hint": "Data final combinada. Usa o preço do dia.",
         "proof": []
       },
       {
@@ -915,7 +915,7 @@
         "ask": "Escolha uma placa e encaixe no desenho.",
         "q": "",
         "opts": [],
-        "hint": "CDI. Referência de juros.",
+        "hint": "Referência de juros. Índice de preços.",
         "proof": []
       },
       {
@@ -924,7 +924,7 @@
         "ask": "Abra as duas pistas e compare.",
         "q": "Os períodos são iguais?",
         "opts": ["Diferentes", "Iguais", "Falta o ganho"],
-        "hint": "Um mês dura tanto quanto dois?",
+        "hint": "Leia quanto tempo durou cada plano.",
         "proof": [],
         "cards": [
           ["calendar", "Plano A", "Ganhou 3 em janeiro."],
@@ -979,7 +979,7 @@
         "ask": "Escolha uma placa e encaixe no desenho.",
         "q": "",
         "opts": [],
-        "hint": "Meta da Selic. Ajuda a definir a regra.",
+        "hint": "Ajuda a definir a regra. Tem regra de rendimento.",
         "proof": []
       },
       {
@@ -1001,7 +1001,7 @@
         "ask": "Investigue o novo caso com a lupa.",
         "q": "Qual regra vale agora para um depósito novo?",
         "opts": ["Fixa em 0,5%", "Sem rendimento", "Ligada à Selic"],
-        "hint": "Consulte a regra da faixa até 8,5% em Descoberta.",
+        "hint": "Veja em que faixa fica a nova meta. Depois consulte a regra em Descoberta.",
         "proof": ["O saldo mudou", "8% fica na faixa até 8,5%"],
         "cards": [
           ["dial", "Antes", "9% fica na faixa fixa."],
@@ -1026,7 +1026,7 @@
       ["graph", "TR", "É a Taxa Referencial. Também entra no cálculo da poupança."]
     ],
     "intro": "Lia quer descobrir como a poupança rende.",
-    "whyHint": "Localize 8 e 9 em lados diferentes da marca de 8,5.",
+    "whyHint": "Localize 8 e 9 na régua. De que lado da marca de 8,5 fica cada um?",
     "coach": "Se a meta voltar a 9%, qual regra você consultaria?",
     "compare": [["Meta", "9% ao ano.", "8% ao ano."], ["Faixa", "Acima de 8,5%.", "Até 8,5%."]]
   },
@@ -1042,7 +1042,7 @@
         "ask": "Escolha uma placa e encaixe no desenho.",
         "q": "",
         "opts": [],
-        "hint": "Tesouro. Recebe o empréstimo.",
+        "hint": "Recebe o empréstimo. Hora de retirar o valor.",
         "proof": []
       },
       {
@@ -1108,7 +1108,7 @@
         "ask": "Escolha uma placa e encaixe no desenho.",
         "q": "",
         "opts": [],
-        "hint": "CDB. Emitido por um banco.",
+        "hint": "Emitido por um banco. Emitido por cooperativa de crédito.",
         "proof": []
       },
       {
@@ -1169,7 +1169,7 @@
         "ask": "Escolha uma placa e encaixe no desenho.",
         "q": "",
         "opts": [],
-        "hint": "CDB. Pode ter proteção do FGC.",
+        "hint": "Pode ter proteção do FGC. Cota sem proteção do FGC.",
         "proof": []
       },
       {
@@ -1191,7 +1191,7 @@
         "ask": "Investigue o novo caso com a lupa.",
         "q": "Qual tem a proteção do FGC?",
         "opts": ["Nenhum", "Debênture", "Os dois"],
-        "hint": "Debêntures e cotas de fundo ficam fora dessa garantia.",
+        "hint": "Leia o tipo de cada produto. Depois confira em Descoberta o que o FGC cobre.",
         "proof": ["Estão na mesma corretora", "Fundo e debênture ficam de fora"],
         "cards": [
           ["factory", "Debênture", "É uma dívida de empresa."],
@@ -1289,7 +1289,7 @@
         "ask": "Escolha uma placa e encaixe no desenho.",
         "q": "",
         "opts": [],
-        "hint": "FII. Fundo ligado a imóveis.",
+        "hint": "Fundo ligado a imóveis. Fundo ligado ao agronegócio.",
         "proof": []
       },
       {
@@ -1353,7 +1353,7 @@
         "ask": "Escolha uma placa e encaixe no desenho.",
         "q": "",
         "opts": [],
-        "hint": "Alerta. Alguém pediu seu código.",
+        "hint": "Alguém pediu seu código. Chamar um adulto de confiança.",
         "proof": []
       },
       {
@@ -1362,7 +1362,7 @@
         "ask": "Abra as duas pistas e compare.",
         "q": "Qual é o próximo passo seguro?",
         "opts": ["Pedir ajuda", "Enviar código", "Clicar no link"],
-        "hint": "Pare antes de responder. Mostre a mensagem a um adulto.",
+        "hint": "Pare antes de responder. Veja os sinais de alerta nas pistas.",
         "proof": [],
         "cards": [
           ["phone", "Promessa", "Você ganhou! Não conte a ninguém!"],
@@ -1375,7 +1375,7 @@
         "ask": "Investigue o novo caso com a lupa.",
         "q": "O que fazer com o código?",
         "opts": ["Enviar metade", "Não enviar", "Enviar rápido"],
-        "hint": "Uma foto pode ser copiada. Não compartilhe códigos.",
+        "hint": "Leia o novo pedido com calma. Quem pode ter mandado essa foto?",
         "proof": ["A foto pode ter sido copiada", "A foto prova quem é"],
         "cards": [
           ["people", "Foto", "Parece alguém da turma."],
@@ -1417,7 +1417,7 @@
         "ask": "Escolha uma placa e encaixe no desenho.",
         "q": "",
         "opts": [],
-        "hint": "Pergunta. Mostra o que descobrir.",
+        "hint": "Mostra o que descobrir. Testa a resposta.",
         "proof": []
       },
       {
@@ -1481,7 +1481,7 @@
         "ask": "Escolha uma placa e encaixe no desenho.",
         "q": "",
         "opts": [],
-        "hint": "Banco. Oferece contas e depósitos.",
+        "hint": "Oferece contas e depósitos. Supervisiona os bancos.",
         "proof": []
       },
       {
@@ -1545,7 +1545,7 @@
         "ask": "Escolha uma placa e encaixe no desenho.",
         "q": "",
         "opts": [],
-        "hint": "CDI. Serve de referência.",
+        "hint": "Serve de referência. Usa o CDI como base.",
         "proof": []
       },
       {
@@ -1591,7 +1591,7 @@
       ["dial", "Base", "É a medida que usamos para comparar. Aqui é o CDI."]
     ],
     "intro": "Um anúncio diz 110% do CDI. De onde vem esse número?",
-    "whyHint": "Conte as marcas da régua inteira. Repare na marca que foi acrescentada.",
+    "whyHint": "Conte as marcas das duas réguas. Compare onde cada uma termina.",
     "coach": "Qual é a referência usada na régua?",
     "compare": [
       ["Referência", "CDI futuro desconhecido.", "10 marcas na régua."],
@@ -1659,7 +1659,7 @@
         "ask": "Escolha uma placa e encaixe no desenho.",
         "q": "",
         "opts": [],
-        "hint": "IPCA. Mostra como variam os preços.",
+        "hint": "Mostra como variam os preços. Combina inflação e taxa fixa.",
         "proof": []
       },
       {
@@ -1721,7 +1721,7 @@
         "ask": "Escolha uma placa e encaixe no desenho.",
         "q": "",
         "opts": [],
-        "hint": "Educa+. Pagamentos por 5 anos.",
+        "hint": "Pagamentos por 5 anos. Pagamentos por 20 anos.",
         "proof": []
       },
       {
@@ -1786,7 +1786,7 @@
         "ask": "Escolha uma placa e encaixe no desenho.",
         "q": "",
         "opts": [],
-        "hint": "100% da Selic. Regra de rendimento.",
+        "hint": "Regra de rendimento. Quando é possível retirar.",
         "proof": []
       },
       {
@@ -1851,7 +1851,7 @@
         "ask": "Escolha uma placa e encaixe no desenho.",
         "q": "",
         "opts": [],
-        "hint": "LCI. Crédito imobiliário.",
+        "hint": "Crédito imobiliário. Crédito do agronegócio.",
         "proof": []
       },
       {
@@ -1912,7 +1912,7 @@
         "ask": "Escolha uma placa e encaixe no desenho.",
         "q": "",
         "opts": [],
-        "hint": "FGC. Pode proteger CDB de banco.",
+        "hint": "Pode proteger CDB de banco. Pode proteger RDC de cooperativa.",
         "proof": []
       },
       {
@@ -1978,7 +1978,7 @@
         "ask": "Escolha uma placa e encaixe no desenho.",
         "q": "",
         "opts": [],
-        "hint": "Instituição. Pode emitir um depósito.",
+        "hint": "Pode emitir um depósito. Grupo de instituições.",
         "proof": []
       },
       {
@@ -2000,7 +2000,7 @@
         "ask": "Investigue o novo caso com a lupa.",
         "q": "Quantos grupos há agora?",
         "opts": ["Três grupos", "Dois grupos", "Um grupo"],
-        "hint": "Compare Vila com Praia.",
+        "hint": "Abra as pistas e leia o grupo de cada banco.",
         "proof": ["Há dois nomes de banco", "Os grupos são diferentes"],
         "cards": [
           ["bank", "Banco Sol", "Pertence ao grupo Vila."],
@@ -2043,7 +2043,7 @@
         "ask": "Escolha uma placa e encaixe no desenho.",
         "q": "",
         "opts": [],
-        "hint": "FII. Fundo imobiliário.",
+        "hint": "Fundo imobiliário. Fundo do agronegócio.",
         "proof": []
       },
       {
@@ -2052,7 +2052,7 @@
         "ask": "Abra as duas pistas e compare.",
         "q": "Quanto vamos receber este mês?",
         "opts": ["3 de novo", "Não sabemos", "Sempre zero"],
-        "hint": "O dado de um mês só conta aquele mês.",
+        "hint": "Procure se já existe um aviso para este mês.",
         "proof": [],
         "cards": [
           ["wallet", "Mês passado", "A carteira recebeu 3."],
@@ -2107,7 +2107,7 @@
         "ask": "Escolha uma placa e encaixe no desenho.",
         "q": "",
         "opts": [],
-        "hint": "ETF. Fundo que segue um índice.",
+        "hint": "Fundo que segue um índice. Representa um ativo do exterior.",
         "proof": []
       },
       {
@@ -2116,7 +2116,7 @@
         "ask": "Abra as duas pistas e compare.",
         "q": "O que existe por trás é igual?",
         "opts": ["Não há ativo", "É diferente", "É igual"],
-        "hint": "Compare ações com cotas de fundo.",
+        "hint": "Abra os dois certificados. Veja o que cada um representa.",
         "proof": [],
         "cards": [
           ["factory", "Certificado A", "Representa ações de uma empresa."],
@@ -2172,7 +2172,7 @@
         "ask": "Escolha uma placa e encaixe no desenho.",
         "q": "",
         "opts": [],
-        "hint": "Preço. Valor da ação no dia.",
+        "hint": "Valor da ação no dia. Parte do lucro distribuída.",
         "proof": []
       },
       {

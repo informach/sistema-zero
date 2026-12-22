@@ -32,7 +32,7 @@
           "lessonSlug": "educacao-financeira-faisca-aula-1",
           "videoKey": "video-2",
           "partKey": "olitef-faisca-fundamentos-a01-p02",
-          "title": "Como um pagamento muda o saldo",
+          "title": "Pagar pelo celular",
           "topic": "pagamentos",
           "plannedPoster": "capas-das-aulas/aula-01-parte-02.png"
         },
@@ -40,7 +40,7 @@
           "lessonSlug": "educacao-financeira-faisca-aula-2",
           "videoKey": "video-1",
           "partKey": "olitef-faisca-fundamentos-a02-p01",
-          "title": "O que a personagem precisa?",
+          "title": "O que ajuda agora?",
           "topic": "necessidades",
           "plannedPoster": "capas-das-aulas/aula-02-parte-01.png"
         },
@@ -155,7 +155,7 @@
           "lessonSlug": "educacao-financeira-explorador-aula-1",
           "videoKey": "video-2",
           "partKey": "olitef-explorador-fundamentos-a01-p02",
-          "title": "Dinheiro, conta, Pix e instituições",
+          "title": "Pix: o dinheiro muda de conta",
           "topic": "pagamentos",
           "plannedPoster": "capas-das-aulas/aula-01-parte-02.png"
         },
@@ -171,7 +171,7 @@
           "lessonSlug": "educacao-financeira-explorador-aula-2",
           "videoKey": "video-2",
           "partKey": "olitef-explorador-fundamentos-a02-p02",
-          "title": "Entradas, saídas e saldo",
+          "title": "O que entrou e o que saiu",
           "topic": "orcamento",
           "plannedPoster": "capas-das-aulas/aula-02-parte-02.png"
         },
@@ -179,7 +179,7 @@
           "lessonSlug": "educacao-financeira-explorador-aula-3",
           "videoKey": "video-1",
           "partKey": "olitef-explorador-fundamentos-a03-p01",
-          "title": "Comparar o que realmente se compra",
+          "title": "O preço com tudo junto",
           "topic": "precos",
           "plannedPoster": "capas-das-aulas/aula-03-parte-01.png"
         },
@@ -195,7 +195,7 @@
           "lessonSlug": "educacao-financeira-explorador-aula-4",
           "videoKey": "video-1",
           "partKey": "olitef-explorador-fundamentos-a04-p01",
-          "title": "Uma parte de qual total?",
+          "title": "Metade de um grupo",
           "topic": "porcentagem",
           "plannedPoster": "capas-das-aulas/aula-04-parte-01.png"
         },
@@ -203,7 +203,7 @@
           "lessonSlug": "educacao-financeira-explorador-aula-4",
           "videoKey": "video-2",
           "partKey": "olitef-explorador-fundamentos-a04-p02",
-          "title": "Desconto, aumento e nova base",
+          "title": "O que a loja tirou do preço",
           "topic": "descontos",
           "plannedPoster": "capas-das-aulas/aula-04-parte-02.png"
         },
@@ -211,7 +211,7 @@
           "lessonSlug": "educacao-financeira-explorador-aula-5",
           "videoKey": "video-1",
           "partKey": "olitef-explorador-fundamentos-a05-p01",
-          "title": "O valor inicial como referência",
+          "title": "O juro de cada rodada",
           "topic": "juros-simples",
           "plannedPoster": "capas-das-aulas/aula-05-parte-01.png"
         },
@@ -219,7 +219,7 @@
           "lessonSlug": "educacao-financeira-explorador-aula-5",
           "videoKey": "video-2",
           "partKey": "olitef-explorador-fundamentos-a05-p02",
-          "title": "Quando os juros entram na base",
+          "title": "A bola de neve dos juros",
           "topic": "juros-compostos",
           "plannedPoster": "capas-das-aulas/aula-05-parte-02.png"
         },
@@ -227,7 +227,7 @@
           "lessonSlug": "educacao-financeira-explorador-aula-6",
           "videoKey": "video-1",
           "partKey": "olitef-explorador-fundamentos-a06-p01",
-          "title": "Uma parcela faz parte de um compromisso",
+          "title": "Parcelas são um compromisso",
           "topic": "credito",
           "plannedPoster": "capas-das-aulas/aula-06-parte-01.png"
         },
@@ -243,7 +243,7 @@
           "lessonSlug": "educacao-financeira-explorador-aula-7",
           "videoKey": "video-1",
           "partKey": "olitef-explorador-fundamentos-a07-p01",
-          "title": "A taxa de referência e o Copom",
+          "title": "Quem decide a Selic?",
           "topic": "selic",
           "plannedPoster": "capas-das-aulas/aula-07-parte-01.png"
         },
@@ -251,7 +251,7 @@
           "lessonSlug": "educacao-financeira-explorador-aula-7",
           "videoKey": "video-2",
           "partKey": "olitef-explorador-fundamentos-a07-p02",
-          "title": "Produção não conta toda a história",
+          "title": "O que a Vila produziu",
           "topic": "pib",
           "plannedPoster": "capas-das-aulas/aula-07-parte-02.png"
         },
@@ -259,7 +259,7 @@
           "lessonSlug": "educacao-financeira-explorador-aula-8",
           "videoKey": "video-1",
           "partKey": "olitef-explorador-fundamentos-a08-p01",
-          "title": "Guardar, investir e ter um objetivo",
+          "title": "De onde veio o aumento?",
           "topic": "poupar",
           "plannedPoster": "capas-das-aulas/aula-08-parte-01.png"
         },
@@ -267,7 +267,7 @@
           "lessonSlug": "educacao-financeira-explorador-aula-8",
           "videoKey": "video-2",
           "partKey": "olitef-explorador-fundamentos-a08-p02",
-          "title": "Risco, retorno, prazo e liquidez",
+          "title": "Dá para usar a tempo?",
           "topic": "risco",
           "plannedPoster": "capas-das-aulas/aula-08-parte-02.png"
         },
@@ -283,7 +283,7 @@
           "lessonSlug": "educacao-financeira-explorador-aula-9",
           "videoKey": "video-2",
           "partKey": "olitef-explorador-fundamentos-a09-p02",
-          "title": "CDI, IPCA e comparações de rendimento",
+          "title": "Cartões de preços e de juros",
           "topic": "indexadores",
           "plannedPoster": "capas-das-aulas/aula-09-parte-02.png"
         },
@@ -291,7 +291,7 @@
           "lessonSlug": "educacao-financeira-explorador-aula-10",
           "videoKey": "video-1",
           "partKey": "olitef-explorador-fundamentos-a10-p01",
-          "title": "Poupar é uma ação; poupança é um produto",
+          "title": "Poupar e poupança",
           "topic": "poupanca",
           "plannedPoster": "capas-das-aulas/aula-10-parte-01.png"
         },
@@ -299,7 +299,7 @@
           "lessonSlug": "educacao-financeira-explorador-aula-10",
           "videoKey": "video-2",
           "partKey": "olitef-explorador-fundamentos-a10-p02",
-          "title": "Os títulos do Tesouro e seus objetivos",
+          "title": "Emprestar ao Tesouro",
           "topic": "titulos-publicos",
           "plannedPoster": "capas-das-aulas/aula-10-parte-02.png"
         },
@@ -315,7 +315,7 @@
           "lessonSlug": "educacao-financeira-explorador-aula-11",
           "videoKey": "video-2",
           "partKey": "olitef-explorador-fundamentos-a11-p02",
-          "title": "Proteção tem cobertura e limite",
+          "title": "Uma proteção com regras",
           "topic": "garantias",
           "plannedPoster": "capas-das-aulas/aula-11-parte-02.png"
         },
@@ -323,7 +323,7 @@
           "lessonSlug": "educacao-financeira-explorador-aula-12",
           "videoKey": "video-1",
           "partKey": "olitef-explorador-fundamentos-a12-p01",
-          "title": "Emprestar e ser sócio são papéis diferentes",
+          "title": "Um pedacinho da empresa",
           "topic": "acoes",
           "plannedPoster": "capas-das-aulas/aula-12-parte-01.png"
         },
@@ -331,7 +331,7 @@
           "lessonSlug": "educacao-financeira-explorador-aula-12",
           "videoKey": "video-2",
           "partKey": "olitef-explorador-fundamentos-a12-p02",
-          "title": "Bolsa, índices e diferentes fundos",
+          "title": "A feira e o placar",
           "topic": "bolsa",
           "plannedPoster": "capas-das-aulas/aula-12-parte-02.png"
         },
@@ -339,7 +339,7 @@
           "lessonSlug": "educacao-financeira-explorador-aula-13",
           "videoKey": "video-1",
           "partKey": "olitef-explorador-fundamentos-a13-p01",
-          "title": "Ofertas, pressão e proteção dos dados",
+          "title": "Pressa, frete e senha",
           "topic": "digital",
           "plannedPoster": "capas-das-aulas/aula-13-parte-01.png"
         },
@@ -347,7 +347,7 @@
           "lessonSlug": "educacao-financeira-explorador-aula-13",
           "videoKey": "video-2",
           "partKey": "olitef-explorador-fundamentos-a13-p02",
-          "title": "Como pensar e conferir suas respostas",
+          "title": "O que a pergunta pede?",
           "topic": "prova",
           "plannedPoster": "capas-das-aulas/aula-13-parte-02.png"
         }

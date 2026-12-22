@@ -2,15 +2,15 @@
   "version": 5,
   "courseSlug": "educacao-financeira-explorador",
   "lessonSlug": "educacao-financeira-explorador-aula-7",
-  "title": "Entender a economia",
+  "title": "Notícias da economia",
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: A taxa de referência e o Copom\n\nReconhecer a Selic como referência de juros e distinguir de preços e produção.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a07-p01"
+      "plannedVideo": "Título: Quem decide a Selic?\n\nReconhecer a Selic como um número de referência dos juros, decidido pelo Copom, e diferente do preço de cada produto.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a07-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Produção não conta toda a história\n\nExplicar o que o PIB mede e reconhecer limites de interpretações sobre bem-estar e distribuição.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a07-p02"
+      "plannedVideo": "Título: O que a Vila produziu\n\nSeparar o que foi produzido hoje do que já existia, conhecer o PIB como a soma do que se produz e perceber que ele não mostra como vive cada família.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a07-p02"
     },
     {
       "key": "faca-voce",
@@ -117,8 +117,8 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "A taxa de referência e o Copom",
-      "objective": "Reconhecer a Selic como referência de juros e distinguir de preços e produção.",
+      "title": "Quem decide a Selic?",
+      "objective": "Reconhecer a Selic como um número de referência dos juros, decidido pelo Copom, e diferente do preço de cada produto.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -131,8 +131,8 @@
     },
     {
       "key": "parte-2",
-      "title": "Produção não conta toda a história",
-      "objective": "Explicar o que o PIB mede e reconhecer limites de interpretações sobre bem-estar e distribuição.",
+      "title": "O que a Vila produziu",
+      "objective": "Separar o que foi produzido hoje do que já existia, conhecer o PIB como a soma do que se produz e perceber que ele não mostra como vive cada família.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Comparar o que realmente se compra\n\nComparar quantidades equivalentes, preço por unidade e custo completo.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a03-p01"
+      "plannedVideo": "Título: O preço com tudo junto\n\nComparar duas lojas pelo total, juntando a entrega ao preço, antes de escolher.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a03-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Quanto falta e em quanto tempo?\n\nRelacionar valor inicial, objetivo, aporte e prazo sem confundir poupar e obter rendimento.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a03-p02"
+      "plannedVideo": "Título: Quanto falta e em quanto tempo?\n\nVer quanto falta para uma meta, guardar um pouco por semana e prever quando a meta chega.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a03-p02"
     },
     {
       "key": "faca-voce",
@@ -73,7 +73,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Avance no quadro. Compare as duas linhas antes de escolher. O livro custa 6 fichas. Já há 2 no cofrinho. Lia guarda mais 2 por semana.",
+              "rever": "Avance no quadro. Compare as duas linhas antes de escolher. O livro custa 6 fichas. Já há 2 no cofrinho. Dedé guarda mais 2 por semana.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -85,23 +85,23 @@
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 6,
-                  "depois": "E se Lia pular uma semana e depois continuar?",
+                  "depois": "E se Dedé pular uma semana e depois continuar?",
                   "leituras": [
-                    "O livro custa 6 fichas. Já há 2 no cofrinho. Lia guarda mais 2 por semana. Quando Lia alcança a meta? Hoje ou Na 1ª semana ou Na 2ª semana.",
+                    "O livro custa 6 fichas. Já há 2 no cofrinho. Dedé guarda mais 2 por semana. Quando Dedé alcança a meta? Hoje ou Na 1ª semana ou Na 2ª semana.",
                     "Termina antes ou Leva mais uma semana."
                   ],
                   "figura": "pig",
-                  "consulta": "O livro custa 6 fichas. Já há 2 no cofrinho. Lia guarda mais 2 por semana.",
+                  "consulta": "O livro custa 6 fichas. Já há 2 no cofrinho. Dedé guarda mais 2 por semana.",
                   "painel": {
                     "tipo": "quadro",
                     "colunas": ["Hoje", "1ª semana", "2ª semana"],
                     "linhas": [["Guardou", "2", "4", "6"], ["Meta", "6", "6", "6"]],
-                    "pergunta": "Quando Lia alcança a meta?",
+                    "pergunta": "Quando Dedé alcança a meta?",
                     "opcoes": ["Hoje", "Na 1ª semana", "Na 2ª semana"],
                     "narracao": [
-                      "O livro custa 6 fichas. Já há 2 no cofrinho. Lia guarda mais 2 por semana. Hoje. Guardou, 2. Meta, 6.",
+                      "O livro custa 6 fichas. Já há 2 no cofrinho. Dedé guarda mais 2 por semana. Hoje. Guardou, 2. Meta, 6.",
                       "1ª semana. Guardou, 4. Meta, 6.",
-                      "2ª semana. Guardou, 6. Meta, 6. Quando Lia alcança a meta? Hoje ou Na 1ª semana ou Na 2ª semana."
+                      "2ª semana. Guardou, 6. Meta, 6. Quando Dedé alcança a meta? Hoje ou Na 1ª semana ou Na 2ª semana."
                     ]
                   },
                   "respostas": ["Termina antes", "Leva mais uma semana"]
@@ -113,7 +113,7 @@
                   "fim": 1,
                   "ajuste": "Quatro ainda é menos que seis. Siga a linha de cima.",
                   "tente": "O preço continua em seis. Um depósito ficou para depois.",
-                  "explanation": "São dois depósitos de duas fichas. Com uma pausa, Lia chega às seis na terceira semana."
+                  "explanation": "São dois depósitos de duas fichas. Com uma pausa, Dedé chega às seis na terceira semana."
                 }
               }
             }
@@ -125,8 +125,8 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Comparar o que realmente se compra",
-      "objective": "Comparar quantidades equivalentes, preço por unidade e custo completo.",
+      "title": "O preço com tudo junto",
+      "objective": "Comparar duas lojas pelo total, juntando a entrega ao preço, antes de escolher.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -140,7 +140,7 @@
     {
       "key": "parte-2",
       "title": "Quanto falta e em quanto tempo?",
-      "objective": "Relacionar valor inicial, objetivo, aporte e prazo sem confundir poupar e obter rendimento.",
+      "objective": "Ver quanto falta para uma meta, guardar um pouco por semana e prever quando a meta chega.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

@@ -1,11 +1,11 @@
 [
   {
-    "objetivo": "Pagar com fichas e com marcas na tela e mostrar o que ficou disponível.",
+    "objetivo": "Pagar com fichas e com bolinhas na tela e mostrar o que ficou disponível.",
     "casos": [
       {
         "cena": "loja",
         "prompt": "O lápis custa três fichas. Toque nas fichas para pagar.",
-        "depois": "O lápis é seu! Quantas fichas ficaram na carteira?",
+        "depois": "Pronto, o lápis é de Debinha! Quantas fichas ficaram na carteira?",
         "rever": "Debinha tinha cinco fichas. Entregou três e recebeu o lápis.",
         "hints": [
           "Leve uma ficha para cada lugar na loja.",
@@ -13,26 +13,26 @@
         ],
         "inicio": 3,
         "fim": [2],
-        "ajuste": "Ainda falta. Veja os círculos vazios na loja.",
+        "ajuste": "Ainda falta. Veja os lugares vazios na loja.",
         "tente": "Conte do lado da carteira. A loja já recebeu as outras.",
         "explanation": "Três foram para a loja. Duas ficaram com Debinha.",
         "excesso": "Passou do preço. Toque nas fichas da loja para devolver."
       },
       {
         "cena": "celular",
-        "prompt": "Pague duas marcas pelo celular de brincadeira.",
-        "depois": "O pagamento chegou! Quantas marcas ficaram no celular?",
-        "rever": "Na tela havia cinco marcas. Duas passaram para quem recebeu.",
+        "prompt": "O picolé custa duas fichas. Pague com as bolinhas do celular.",
+        "depois": "O pagamento chegou! Quantas bolinhas ficaram no celular?",
+        "rever": "Na tela havia cinco bolinhas. Duas foram para a loja.",
         "hints": [
-          "Toque em uma marca por vez.",
-          "Olhe o celular depois do pagamento. Quantas marcas ainda estão lá?"
+          "Toque em uma bolinha por vez.",
+          "Olhe o celular depois do pagamento. Quantas bolinhas ainda estão lá?"
         ],
         "inicio": 2,
         "fim": [3],
-        "ajuste": "A loja precisa receber duas marcas. Mande mais uma.",
-        "tente": "Você contou as que saíram? Procure as que ficaram na tela.",
-        "explanation": "Ficaram três. O celular só passou duas marcas para a loja.",
-        "excesso": "Foram marcas demais. Toque na loja para trazer uma de volta."
+        "ajuste": "A loja precisa receber duas bolinhas. Mande mais uma.",
+        "tente": "Você contou as que saíram? Conte as que ficaram na tela.",
+        "explanation": "Ficaram três. O celular não fez bolinha nova, só levou duas para a loja.",
+        "excesso": "Foram bolinhas demais. Toque na loja para trazer uma de volta."
       }
     ]
   },
@@ -41,31 +41,31 @@
     "casos": [
       {
         "cena": "desenho",
-        "prompt": "Debinha quer desenhar. O que ajuda agora?",
-        "depois": "Desenho pronto! Agora ela quer jogar bola. E agora?",
-        "rever": "O lápis quebrou. Para terminar o desenho, Debinha precisava de outro.",
+        "prompt": "Debinha quer terminar o desenho. O que ajuda agora?",
+        "depois": "Desenho pronto! Agora ela quer brincar no quintal. E agora?",
+        "rever": "O lápis quebrou. Para terminar a casa, Debinha precisava de outro lápis.",
         "hints": ["Imagine fazer um traço no papel.", "Depois do desenho, a brincadeira mudou."],
         "inicio": 1,
         "fim": [2],
-        "ajuste": "A bola rola. O que faz um risco no papel?",
-        "tente": "O desenho já ficou pronto. Procure o que rola.",
-        "explanation": "Cada coisa ajudou na sua hora. O plano mudou e a escolha também."
+        "ajuste": "A bola rola, mas não desenha. O que faz um risco no papel?",
+        "tente": "O desenho já ficou pronto. O que ajuda a brincar no quintal?",
+        "explanation": "Cada coisa ajudou na sua hora. O que ela queria fazer mudou, e a escolha também."
       },
       {
         "cena": "sobrou",
-        "prompt": "Desta vez, use só duas das cinco fichas.",
-        "depois": "Antes sobraram duas. Em qual rodada sobrou mais?",
-        "rever": "Debinha usou três das cinco fichas. Sobraram duas.",
+        "prompt": "Hoje o picolé custa duas fichas. Use só duas das cinco.",
+        "depois": "Da outra vez, sobraram duas. Sobrou mais antes ou agora?",
+        "rever": "Da outra vez, Debinha usou três das cinco fichas e sobraram duas.",
         "hints": [
           "Toque para separar as fichas usadas.",
-          "Compare as duas carteiras, ficha por ficha."
+          "Compare as duas carteiras, uma ficha de cada lado."
         ],
         "inicio": 2,
         "fim": [2],
         "ajuste": "Falta usar mais uma ficha.",
-        "tente": "Junte os pares. Qual carteira tem uma ficha a mais?",
-        "explanation": "Agora sobraram três. Usar uma a menos deixou uma a mais.",
-        "excesso": "Use só duas. Toque nas que passou a mais para trazer de volta."
+        "tente": "Faça pares. Qual carteira tem uma ficha sem par?",
+        "explanation": "Agora sobraram três. Usar uma ficha a menos deixou uma a mais.",
+        "excesso": "Use só duas. Toque nas que passaram para trazer de volta."
       }
     ]
   },
@@ -74,33 +74,33 @@
     "casos": [
       {
         "cena": "precos",
-        "prompt": "Os lápis são iguais. Qual custa menos fichas?",
-        "depois": "Mudaram os preços! Onde dá para usar menos fichas agora?",
-        "rever": "Um lápis custava duas fichas e o outro, três. Eram iguais.",
+        "prompt": "Os lápis são iguais. Qual barraca pede menos fichas?",
+        "depois": "A placa virou e os preços mudaram! Qual barraca pede menos agora?",
+        "rever": "No Sol, o lápis custava duas fichas. Na Lua, três. Os lápis eram iguais.",
         "hints": [
-          "Compare uma ficha de cada lado de cada vez.",
-          "Olhe os novos preços. Em que lado a fila termina antes?"
+          "Faça pares: uma ficha de cada lado.",
+          "Olhe os preços novos. De que lado sobra uma ficha sem par?"
         ],
         "inicio": 1,
         "fim": [2],
-        "ajuste": "Este pede três fichas. Compare com o outro lápis.",
-        "tente": "A barraca mudou o preço. Conte as fichas de novo.",
-        "explanation": "Desta vez, três é menos que quatro. Vale olhar de novo!"
+        "ajuste": "A Lua pede três fichas. Compare com o Sol.",
+        "tente": "O preço mudou. Faça os pares de novo.",
+        "explanation": "Desta vez, a Lua pede menos: três é menos que quatro. Vale olhar de novo!"
       },
       {
         "cena": "caminho",
-        "prompt": "Já temos duas. Guarde as duas fichas que chegaram.",
-        "depois": "Já são quatro! Quantas faltam para chegar a seis?",
-        "rever": "O caminho começou com duas fichas. Cada rodada trouxe mais duas.",
+        "prompt": "Debinha já guardou duas fichas. Guarde as duas que chegaram.",
+        "depois": "Já são quatro! Quantos lugares faltam para completar seis?",
+        "rever": "A trilha começou com duas fichas. Chegaram mais duas.",
         "hints": [
-          "Leve as fichas novas até os espaços vazios.",
-          "Agora conte só os espaços que ficaram vazios."
+          "Leve cada ficha nova a um lugar vazio.",
+          "Agora conte só os lugares que ficaram vazios."
         ],
         "inicio": 2,
         "fim": [2],
-        "ajuste": "Ainda há uma ficha para guardar.",
-        "tente": "As fichas cheias já estão guardadas. Quantos espaços estão vazios?",
-        "explanation": "Faltavam duas. Com as duas da próxima rodada, chegamos a seis!"
+        "ajuste": "Ainda tem uma ficha para guardar.",
+        "tente": "Não conte as fichas guardadas. Quantos lugares estão vazios?",
+        "explanation": "Faltam duas. Com mais duas fichas, a trilha fica completa!"
       }
     ]
   },
@@ -111,7 +111,7 @@
         "cena": "guardar",
         "prompt": "Leve a ficha de Debinha para a caixa.",
         "depois": "Agora são três. De onde veio a ficha nova?",
-        "rever": "A caixa tinha duas fichas. Debinha colocou outra.",
+        "rever": "A caixa tinha duas fichas. Debinha colocou mais uma.",
         "hints": [
           "Olhe a ficha que está fora da caixa.",
           "Lembre onde a ficha estava antes de entrar."
@@ -119,52 +119,52 @@
         "inicio": 1,
         "fim": [1],
         "ajuste": "A ficha nova ainda está com Debinha.",
-        "tente": "A caixa só guarda. Quem trouxe a terceira ficha?",
-        "explanation": "Foi Debinha! A caixa guardou a ficha que ela trouxe."
+        "tente": "A caixa só guarda. Quem trouxe a ficha nova?",
+        "explanation": "Foi Debinha! A caixa só guardou a ficha que ela trouxe."
       },
       {
         "cena": "prazo",
-        "prompt": "Debinha precisa da ficha amanhã. Qual caixa abre a tempo?",
-        "depois": "Agora se passaram três dias. Toque em uma caixa que já abre.",
-        "rever": "Uma caixa abre hoje. A outra só abre depois de vários dias.",
-        "hints": ["Procure o cadeado aberto.", "Os dias passaram. Confira os dois cadeados."],
+        "prompt": "Debinha vai precisar da ficha amanhã. Qual caixa abre a tempo?",
+        "depois": "Passaram os três dias. Toque numa caixa que já abre.",
+        "rever": "Uma caixa abre hoje. A outra só abre depois de três dias.",
+        "hints": ["Procure o cadeado aberto.", "Os três dias passaram. Olhe os dois cadeados."],
         "inicio": 1,
         "fim": [1, 2],
-        "ajuste": "Esta só abre em três dias. Amanhã ainda vai estar fechada.",
+        "ajuste": "Esta só abre daqui a três dias. Amanhã ainda vai estar fechada.",
         "tente": "Olhe os dois cadeados agora.",
-        "explanation": "Agora as duas abrem! Esperar mudou as opções de Debinha."
+        "explanation": "Agora as duas abrem! Esperar mudou as escolhas de Debinha."
       }
     ]
   },
   {
-    "objetivo": "Acompanhar a entrega e a devolução de um empréstimo e identificar quem assumiu o compromisso.",
+    "objetivo": "Acompanhar a entrega e a devolução de um empréstimo e mostrar quem combinou devolver.",
     "casos": [
       {
         "cena": "devolver",
-        "prompt": "Dedé pediu emprestado. Quem recebe a ficha de Debinha?",
-        "depois": "Chegou o dia de devolver. Para quem vai a ficha?",
-        "rever": "Debinha emprestou uma ficha a Dedé. Eles combinaram o dia de devolver.",
-        "hints": ["Quem pediu a ficha foi Dedé.", "Siga a ficha de volta a quem emprestou."],
+        "prompt": "Dedé pediu uma ficha emprestada. Quem recebe a ficha?",
+        "depois": "Chegou o dia combinado. Para quem vai a ficha?",
+        "rever": "Debinha emprestou uma ficha para Dedé. Os dois combinaram o dia de devolver.",
+        "hints": ["Quem pediu a ficha foi Dedé.", "Emprestado volta para quem emprestou."],
         "inicio": 2,
         "fim": [1],
         "ajuste": "Debinha já tem a ficha. Toque em quem pediu emprestado.",
-        "tente": "Dedé recebeu emprestado. A ficha volta para quem entregou.",
+        "tente": "Emprestar não é dar. A ficha volta para quem emprestou.",
         "explanation": "A ficha voltou para Debinha, como os dois combinaram."
       },
       {
         "cena": "governo",
-        "prompt": "Siga a seta. Quem recebe o empréstimo?",
-        "depois": "O governo recebeu. Quem combinou pagar de volta?",
-        "rever": "O prédio representa o governo. Ele recebeu um empréstimo e combinou pagar.",
+        "prompt": "Siga a seta. Quem recebe as fichas emprestadas?",
+        "depois": "O governo recebeu. Quem combinou devolver?",
+        "rever": "O prédio é o governo, que cuida da praça. Ele pegou fichas emprestadas e combinou devolver.",
         "hints": [
-          "A seta começa em Debinha. Onde termina?",
-          "Quem recebeu o empréstimo fez o combinado de pagar."
+          "A seta começa em Debinha. Onde ela termina?",
+          "Quem recebe as fichas emprestadas combina devolver."
         ],
         "inicio": 2,
         "fim": [1],
-        "ajuste": "A caixa guarda fichas. Olhe para a ponta da seta.",
-        "tente": "Debinha emprestou. Quem recebeu as fichas?",
-        "explanation": "O governo recebeu e combinou pagar de volta. A caixa só guarda."
+        "ajuste": "A caixa só guarda. Olhe a ponta da seta.",
+        "tente": "Debinha emprestou. Quem ficou com as fichas?",
+        "explanation": "O governo recebeu as fichas e combinou devolver. A caixa só guarda."
       }
     ]
   },
@@ -173,9 +173,9 @@
     "casos": [
       {
         "cena": "valor",
-        "prompt": "O cartão valia cinco fichas. Onde passou a valer menos?",
+        "prompt": "O cartão valia cinco. Em que caminho passou a valer menos?",
         "depois": "E em que caminho o cartão passou a valer mais?",
-        "rever": "Um caminho levou de cinco a quatro. O outro, de cinco a seis.",
+        "rever": "Um caminho foi de cinco para quatro. O outro, de cinco para seis.",
         "hints": [
           "Compare cada grupo com as cinco fichas do começo.",
           "Procure o grupo com uma ficha a mais que cinco."
@@ -184,19 +184,19 @@
         "fim": [1],
         "ajuste": "Seis é mais que cinco. Qual grupo ficou menor?",
         "tente": "Quatro é menos que cinco. Agora procure o grupo maior.",
-        "explanation": "Pode subir ou descer. Ninguém pode prometer que sempre vai subir."
+        "explanation": "Talvez suba, talvez desça. Ninguém sabe com certeza o valor de amanhã."
       },
       {
         "cena": "feira",
-        "prompt": "Na feira de brincadeira, mostre o que está à venda.",
-        "depois": "Achou o cartão! Agora mostre o lugar onde as pessoas negociam.",
-        "rever": "O cartão representa uma parte do negócio. A feira organiza o encontro.",
+        "prompt": "Na feira dos cartões, mostre o que está à venda.",
+        "depois": "Achou o cartão! Agora mostre o lugar onde as pessoas se encontram.",
+        "rever": "O cartão é um pedacinho da barraca. A feira é o lugar onde as pessoas se encontram.",
         "hints": ["Procure o cartão com a estrela.", "Onde se encontram quem compra e quem vende?"],
         "inicio": 1,
         "fim": [2],
         "ajuste": "A feira é o lugar. Procure o que alguém quer comprar.",
-        "tente": "O cartão está à venda. Onde as pessoas se encontram?",
-        "explanation": "O cartão é o que se negocia. A feira é o lugar do encontro."
+        "tente": "O cartão é o que se vende. Onde as pessoas se encontram?",
+        "explanation": "O cartão é o que se vende. A feira é o lugar do encontro."
       }
     ]
   }

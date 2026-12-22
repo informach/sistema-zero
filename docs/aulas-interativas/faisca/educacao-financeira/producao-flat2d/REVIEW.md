@@ -1,0 +1,134 @@
+# Review · Educação financeira · Faísca (5 a 6 anos)
+
+Curso **Dinheiro nas pequenas escolhas**, preparatório de iniciação à OLITEF: 6 aulas, 12 clipes em vídeo e um Faça você nativo com dois momentos por aula. Review de 22/12/2026, feito sobre a fonte (`roteiros/curso.json` e `roteiros/faca-voce.json`), os manifestos nativos, a mediação do adulto, o conteúdo da apostila e as cenas da atividade (`aula-financas.tsx` e `explorador/aula-financas.ts`). Referências: Guia de Perfis Pedagógicos (Faísca e parte comum), [Diretrizes pedagógicas](../../../../aulas-interativas-tecnico/DIRETRIZES-PEDAGOGICAS.md), [Descoberta guiada](../../../../aulas-interativas-tecnico/DESCOBERTA-GUIADA.md), [contrato de voz](../../../../aulas-interativas-tecnico/DIRETRIZES-VOZ-ELEVENLABS.md), [Especificação do roteiro](../../../../aulas-interativas-tecnico/ESPEC-ROTEIRO.md), [Linguagem do preparatório](../../../educacao-financeira/orientacoes/09-Linguagem-e-conversa.md) e o [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md).
+
+Todas as correções abaixo já estão na fonte e nos derivados regenerados. Os ids de clipe, os slugs, as seis aulas, os dois clipes por aula e as doze cenas da atividade continuam os mesmos.
+
+## O curso como um todo
+
+**O que já era forte e ficou.** Uma personagem fixa (Debinha) e um objeto fixo (a ficha) atravessam as seis aulas, o que dá à criança uma história para acompanhar e uma unidade concreta para contar. As quantidades ficam no repertório da faixa (até seis). A resposta é sempre por gesto, apontar ou fala, sem leitura. O Faça você retoma o vídeo em "Como no vídeo" e varia em "Agora outro caso", e o servidor confere os dois momentos sem expor a solução. A sequência faz sentido: trocar e pagar, escolher, comparar e juntar, guardar e esperar, emprestar, valor que muda. O desafio final da faixa cobre só as ideias das aulas 1 a 4, o que respeita o Guia.
+
+**A ideia de cada aula, agora.**
+
+| Aula | Clipe 1 | Clipe 2 | Relação com o Guia da Faísca |
+| --- | --- | --- | --- |
+| 1 · O dinheiro nas trocas | Numa troca a gente dá fichas e recebe o lápis; o que saiu não volta para a carteira. | Pagar pelo celular também tira fichas; o celular não faz ficha nova. | Reconhecer usos de dinheiro e resolver trocas muito simples com materiais de apoio (Grandezas e medidas). |
+| 2 · Escolhas que cabem | Quando as fichas só dão para uma coisa, escolhe o que ajuda a fazer o que se quer agora. | Usar menos fichas deixa mais na carteira: prever e comparar. | Escolher entre poucas opções viáveis e relacionar uma ação a uma consequência visível (Decisões responsáveis); comparar coleções (Números). |
+| 3 · Olhar preços e esperar | O mesmo lápis custa diferente em duas barracas: comparar por pares. | Guardar um pouco de cada vez até a meta; o que falta são os lugares vazios. | Comparar por pareamento; juntar e acrescentar com objetos. |
+| 4 · Guardar e poder usar | A caixa guarda, não cria fichas. | Uma caixa abre hoje, a outra só depois de três dias: escolher pelo momento em que precisa. | Calendário e dias com apoio visual; antes e depois. |
+| 5 · Conhecer um combinado | Emprestar não é dar: a ficha volta no dia combinado. | Quem recebe as fichas emprestadas combina devolver; a caixa só guarda. | Participar de uma combinação simples; seguir um trajeto curto. |
+| 6 · Conhecer uma participação | O valor do cartão da barraca pode subir ou descer: é um talvez. | Uma coisa é o que se vende, outra é o lugar onde se vende. | Dizer o que certamente, talvez ou nunca ocorre numa situação concreta (Probabilidade); classificar. |
+
+## Achados e correções
+
+### 1. O segundo vídeo entregava a resposta do Faça você
+
+**Problema.** O momento "Agora outro caso" pede exatamente o que o clipe 2 resolvia na tela e na fala. A criança chegava à atividade com a resposta pronta, e a atividade virava repetição.
+
+**Evidência.** Aula 1: "Quantas ficaram na tela? Vamos ver. Uma, duas, três!". Aula 3: "Na rodada seguinte vieram mais duas. Vamos completar o caminho? Cinco, seis!" (o Faça você pergunta quantos faltam). Aula 4: "Qual deixa Debinha pegar uma ficha a tempo? A primeira!" e "Veja o segundo cadeado. Ele abriu também." (as duas etapas do momento). Aula 5: "Quem recebeu o empréstimo nesta história? O governo." e "Foi o governo, que recebeu o empréstimo." Aula 6: "Aponte o que está à venda. É o cartão! [...] Foi na feira."
+
+**Correção.** Regra aplicada às seis aulas: o clipe 1 modela a ideia por inteiro, contando junto, porque o momento "Como no vídeo" pede que a criança refaça aquele gesto; o clipe 2 termina na pergunta do momento "Agora outro caso", com pausa e sem resposta. Os últimos quadros param numa pergunta, num lugar vazio pulsando ou numa escolha aberta (ver os storyboards).
+
+### 2. Não havia pausa real para a criança participar
+
+**Problema.** A fala pedia um gesto e respondia na mesma respiração, então a criança nunca tinha tempo de apontar ou contar. Para 5 e 6 anos, o Guia pede "mostre uma ação, entregue a vez e espere a resposta, sem preencher imediatamente o silêncio".
+
+**Evidência.** "Aponte as fichas que ficaram na carteira. Uma, duas!"; "Mostre com os dedos quantas ficaram. Duas!"; "Qual ajuda a terminar a casa? Imagine uma linha no papel. Com o lápis novo...". O Na tela dizia "pausar para o gesto", mas o áudio não deixava espaço.
+
+**Correção.** Cada pedido de participação fecha uma frase e é seguido de pausa marcada no storyboard e no `cenas.json` (`pausaS`, de 2 a 4 s; de 3 a 8 s por clipe). A edição insere o silêncio com a imagem parada e Helena em escuta. As perguntas que passam a vez ficam no fim do parágrafo, onde a narração já respira.
+
+### 3. As aulas 5 e 6 pediam abstrações acima da faixa
+
+**Problema.** O alinhamento à OLITEF (MA02/MT02 títulos públicos, MA03 ações e bolsa) trouxe para a Faísca ideias que o Guia manda não exigir: "explicações abstratas sobre o funcionamento interno de um sistema" e "prever consequências distantes". O roteiro nomeava os conceitos em vez de mostrar uma situação que a criança vive.
+
+**Evidência.** "O prédio representa o governo, que cuida de serviços públicos."; "Este cartão com uma estrela mostra que alguém tem uma pequena parte da loja."; objetivo "Distinguir o que é negociado do ambiente organizado de negociação", com a feira e o cartão aparecendo juntos sem nenhuma referência conhecida.
+
+**Correção.** Os temas da OLITEF e as cenas da atividade ficam (elas estão no código e no avaliador), mas cada ideia agora parte do que a criança conhece e do repertório do Guia:
+- emprestar é tratado como **combinado** entre amigos (Dedé sem fichas para o suco), com o contraste "emprestar não é dar de presente" e a passagem concreta do dia (o sol se põe e nasce de novo);
+- o governo é **quem cuida da praça, das ruas e das escolas** e pede fichas emprestadas para consertar o parquinho; a criança só segue a seta e diz onde as fichas chegaram, e a regra vem da aula 4: a caixa só guarda, quem recebe emprestado combina devolver;
+- o cartão é **um pedacinho da barraca de limonada** que Debinha ajudou a montar; ele vale mais num dia de sol e menos num dia de chuva, e amanhã "é um talvez", na linguagem de certeza e possibilidade da Matemática da faixa (EF01MA20);
+- o lugar da negociação começa pela **feira de laranjas** (o que se vende e o lugar onde quem vende encontra quem compra) e só depois passa à feira de cartões.
+
+### 4. Faltavam situação, motivo e surpresa em vários clipes
+
+**Problema.** O molde da casa é situação concreta, ideia, pergunta com pausa e convite. Vários clipes começavam pelo objeto, sem um motivo, e a aula 2 tratava escolha sem nenhuma restrição de dinheiro, o que tirava a ideia financeira da cena.
+
+**Evidência.** "Debinha abriu a carteira. Vamos contar juntos?" (por que pagar?); "Na loja tem uma bola e um lápis novo. Hoje só dá para levar uma coisa." (por quê?); "Debinha quer completar um caminho de seis lugares." (meta sem objeto).
+
+**Correção.** Cada clipe abre numa vontade de Debinha ou numa situação conhecida: um lápis para desenhar, o adulto que paga encostando o celular na maquininha, a casa sem telhado com três fichas que só dão para uma coisa, a bola de seis fichas no fim da trilha, o carrinho de pipoca, o suco, a barraca de limonada, a feira. Cada aula tem um momento de surpresa ou previsão: "Parece mágica, mas não é", a caixa fechada ("vai ter mais fichas?"), a placa do preço que vira, a ficha que fica ou volta, o sol ou a chuva.
+
+### 5. A aula 2 repetia a aula 1
+
+**Problema.** O clipe "O que saiu e o que ficou" refazia o mesmo caso da aula 1 (cinco fichas, usa três, ficam duas) com outra representação (a cesta), sem ideia nova, e mandava a criança fazer algo impossível no vídeo.
+
+**Evidência.** "Passe uma para a cesta, depois outra e mais uma. Três fichas foram para a cesta." e "Mostre com os dedos quantas ficaram. Duas!".
+
+**Correção.** O clipe retoma a aula 1 numa frase, guarda uma foto da carteira e pede uma previsão: hoje o picolé custa duas fichas; vai sobrar mais ou menos do que na foto? A resposta é por gesto (mão para cima, mão para baixo), e o teste fica com a criança no Faça você.
+
+### 6. Palavras e representações que não batiam
+
+**Problema.** Termos adultos, construções de texto escrito e nomes diferentes para o mesmo objeto no vídeo, no Na tela e na atividade.
+
+**Evidência.** "saldo" no título "Como um pagamento muda o saldo"; "não pode usá-las outra vez"; "Há duas fichas"; "fabricou"; "Aqui só pagamos pelo lápis."; "Imagine uma linha no papel" (uma pista dentro da pergunta); bolinhas na fala, "marcas" no Na tela e na voz do Zappy; barracas sem nome no vídeo e "Sol" e "Lua" na atividade; "pagar de volta" num lugar e "devolver" no outro.
+
+**Correção.** Títulos "Pagar pelo celular" e "O que ajuda agora?"; fala em conversa, com "então", "porque", "mas" e "e aí", sem travessões e sem o "nós" de sala de aula; bolinha azul no vídeo, no Na tela e no Faça você; "a barraca do Sol" e "a barraca da Lua" no vídeo; "devolver" em todo o curso. No Faça você, as falas do Zappy acompanham o vídeo (o picolé de duas fichas, os lugares vazios, "Sobrou mais antes ou agora?", "Emprestar não é dar", "Talvez suba, talvez desça").
+
+### 7. A mediação do adulto tinha erros de conta e números fora da faixa
+
+**Problema.** As três atividades opcionais de mediação (que alimentam o apoio do adulto e a apostila) não conversavam com o vídeo e uma delas trazia uma conta errada.
+
+**Evidência.** Aula 2: "Apresente oito fichas [...] três fichas são usadas" com devolutiva "Ficaram cinco [...] com oito iniciais e duas usadas, ficaram seis". Aula 3: "Dois cartões completam quatro marcas que faltam" (com seis marcas e duas preenchidas faltam quatro, e dois cartões não completam). Aula 4: "B só depois de 90 dias [...] troque a necessidade para 120 dias".
+
+**Correção.** As três viraram pequenas variações com tampinhas, como o Guia pede para conferir a compreensão: quatro tampinhas, pagando três e depois uma (aula 2); trilha de cinco lugares com uma ficha e mais duas para guardar (aula 3); caixa que abre hoje e caixa com dois sóis desenhados (aula 4).
+
+### 8. A voz era uniforme e usava uma direção fora da lista
+
+**Problema.** Os 36 parágrafos de fala tinham sempre `[curious]` no primeiro parágrafo e `[engaging, conversational voice]` nos outros. O contrato pede uma direção por intenção (convidar, observar, instruir, reconhecer, provocar a dúvida), e a segunda tag não está em `docs/aulas-interativas-tecnico/qa/direcoes-voz.json`.
+
+**Correção.** Cada parte tem `voiceTags`, uma direção por parágrafo, todas da lista da casa (`[upbeat, welcoming voice]`, `[engaging, energetic, conversational voice]`, `[curious]`, `[interested, animated voice]`, `[confident, clear, unhurried voice]`, `[pleased, lively voice]`, `[thoughtful]`, `[warmly]`, `[excited]`, `[upbeat, encouraging voice]`). O gerador comum (`construir.py derivados`) passou a ler o campo; as outras faixas não têm o campo e continuam iguais. O apresentador deixou de ser "Helena ou Júlio, a definir": é Helena, como na proposta de aulas animadas.
+
+## Aula por aula
+
+### Aula 1 · O dinheiro nas trocas
+
+- **Clipe 1, Dinheiro nas trocas.** Faltava o motivo da compra e a palavra troca aparecia só no título. Agora Debinha quer um lápis para desenhar, conta as cinco fichas junto com a criança, paga uma por vez e recebe o lápis ("Isso é uma troca: Debinha deu fichas e recebeu o lápis"). A pergunta das fichas que ficaram tem pausa de 3 s antes da contagem, e o clipe termina devolvendo a cena ao começo para a criança pagar.
+- **Clipe 2, Pagar pelo celular.** "O celular não fez dinheiro novo" era uma ideia solta, e o fim entregava o resultado. Agora a situação vem do dia a dia (o adulto que paga na maquininha, "parece mágica, mas não é"), a bolinha sai da tela e chega à loja, e o clipe para em "E na tela, quantas bolinhas ficaram?", com 4 s para contar e sem resposta.
+- **Faça você.** As falas da cena `celular` passaram de marcas para bolinhas e falam do picolé de duas fichas; "O lápis é seu!" virou "Pronto, o lápis é de Debinha!", para não trocar de personagem no meio da história.
+
+### Aula 2 · Escolhas que cabem
+
+- **Clipe 1, O que ajuda agora?** A escolha não tinha restrição de dinheiro e a resposta vinha sem pausa. Agora Debinha tem três fichas e o lápis e a bola custam três cada; a criança aponta o que ajuda a terminar a casa (3 s), vê o telhado ficar pronto e, no outro dia, com o quintal e Dedé, a pergunta "o lápis ou a bola?" fica aberta.
+- **Clipe 2, O que saiu e o que ficou.** Deixou de repetir a aula 1: retoma com a foto da carteira e pede previsão por gesto de mão, sem mover nenhuma ficha.
+- **Faça você.** "Em qual rodada sobrou mais?" virou "Sobrou mais antes ou agora?", com as palavras dos botões da atividade (Antes, Agora); a dica de comparar passou a ser por pares, como no vídeo da aula 3.
+
+### Aula 3 · Olhar preços e esperar
+
+- **Clipe 1, O mesmo item com dois preços.** O pareamento já era bom; faltava a pausa, os nomes das barracas e a surpresa. Agora são a barraca do Sol e a da Lua, a criança aponta o lado da ficha sem par (3 s) e a placa do preço vira até a metade sem mostrar o número novo, que é a segunda etapa do momento "Como no vídeo".
+- **Clipe 2, Um pouco de cada vez.** A meta era abstrata e o clipe completava a trilha. Agora a trilha leva a uma bola de seis fichas, a contagem vai até quatro e o clipe termina com os dois lugares vazios pulsando, 4 s para apontar.
+- **Faça você.** "Quantas faltam para chegar a seis?" virou "Quantos lugares faltam para completar seis?", com a mesma pista visual do vídeo.
+
+### Aula 4 · Guardar e poder usar
+
+- **Clipe 1, Guardar para depois.** A pergunta "será que apareceu outra ficha?" já era a melhor surpresa do curso; agora ela tem pausa de verdade com a caixa fechada, a criança segue a ficha da mão de Debinha até a caixa por um trajeto que fica desenhado, e o clipe termina convidando a guardar.
+- **Clipe 2, Quando vou precisar?** O vídeo resolvia as duas etapas do momento. Agora ele modela com "hoje" (o carrinho de pipoca) e deixa para a criança o "amanhã" e o que acontece depois dos três sóis.
+
+### Aula 5 · Conhecer um combinado
+
+- **Clipe 1, Conhecer o combinado.** "Numa situação de verdade, um adulto ajuda a conferir o combinado" era um aviso para o adulto dentro da fala da criança. Agora a fala mostra o pedido (Dedé sem fichas para o suco), o combinado com aperto de mãos e o dia que passa; a ficha não virou dele porque emprestar não é dar, e a pergunta "fica com Dedé ou volta para Debinha?" fica com a criança.
+- **Clipe 2, Quem recebeu o empréstimo?** Ver o achado 3. A criança segue a seta, diz onde as fichas chegaram e responde, sem resposta na tela, quem recebeu e quem combinou devolver.
+
+### Aula 6 · Conhecer uma participação
+
+- **Clipe 1, Um valor que pode mudar.** Ver o achado 3. O "talvez" ganha um motivo que a criança entende (sol e chuva) e o clipe termina em "dá para prometer que amanhã o cartão vai valer mais?".
+- **Clipe 2, O lugar da negociação.** Ver o achado 3. A feira de laranjas ensina a distinção; a feira de cartões fica com a criança, com duas pausas de 3 s e nenhum contorno.
+
+## Coerência entre os materiais
+
+- **Vídeo e Faça você.** Os mesmos objetos e nomes nos dois lados: ficha, carteira, loja, bolinhas do celular, picolé, barracas do Sol e da Lua, trilha, caixa, cadeado e três dias, Dedé e Debinha, governo, cartão, feira. As cenas e os números da atividade não mudaram, e o servidor continua conferindo os mesmos gestos (`packages/core/tests/aulas-faisca-financas.test.ts`).
+- **Manifestos.** Títulos e objetivos das partes, a prática e a voz do Zappy foram regenerados da fonte (`faisca_derivados.py` e `faisca_pratica.py`).
+- **Mediação e apostila.** O apoio do adulto e o conteúdo da apostila saem da mesma fonte; as legendas da apostila da Faísca (`cenas_didaticas.py`) deixaram de falar em saldo e acompanham as aulas 5 e 6 novas.
+- **Fica para a equipe do código.** Dois textos da tela da atividade, fora dos roteiros: "Veja uma marca." no botão "Ver como" da cena `celular`, e a meta da cena `caminho` sem a bola desenhada.
+
+## O que só a gravação e o teste com crianças confirmam
+
+A escuta da voz gerada (as direções são ponto de partida de ensaio), a duração real de cada pausa e se 50 s por clipe sustentam a atenção. A proposta pede o teste com três crianças da faixa antes da produção em lote; os pontos a observar são a resposta por gesto na aula 2, a compreensão do governo na aula 5 e do "talvez" na aula 6.

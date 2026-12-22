@@ -1,39 +1,39 @@
-# Ler situações e continuar a preparação
+# Ler com calma e conferir
 
 Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
 
-## Parte 1. Ofertas, pressão e proteção dos dados
+## Parte 1. Pressa, frete e senha
 
-**Objetivo:** Reconhecer custos ocultos, pressão comercial e pedidos de dados e comparar ofertas em simulação.
+**Objetivo:** Comparar ofertas pelo total com o frete, mesmo com pressa no anúncio, e parar diante de um pedido de senha.
 
 **Clipe:** `olitef-explorador-fundamentos-a13-p01`
 
-**Na tela:** No "Apareceu uma mensagem pedindo uma senha em segredo para dar desconto", exibir uma mensagem desenhada sem link, botão ou campo de dados. Afastar o aviso e aproximar uma pessoa de confiança. No "Agora compare duas lojas de brincadeira", mostrar as etiquetas de quarenta e cinquenta antes de revelar a linha de entrega. No "Com a entrega, a loja A chega a cinquenta e cinco", somar a entrega, retirar cinco do total de A e alinhar os cinquenta de cada loja. Não concluir compra.
+**Na tela:** No "Debinha está escolhendo uma mochila pela internet", Debinha e a avó diante de um computador desenhado. No "Lembra do suco com entrega?", o quadro da aula 3 aparece pequeno por um instante. No "Um anúncio da loja A pisca", a tela mostra o anúncio da mochila e um relógio de contagem, sem marca, link ou botão. No "Na loja B, a mesma mochila custa cinquenta", a página da loja B aparece ao lado, com a mesma mochila. No "Qual parece mais barata?", pausa de três segundos com as duas etiquetas. No "olhe o frete, que é o preço da entrega", aproximar a linha do frete embaixo de cada preço. No "Quarenta e quinze dão cinquenta e cinco", um quadro com preço, frete e total abre uma coluna por vez. No "a loja B sai cinco reais mais barata", os totais 55 e 50 lado a lado, com contorno no 50. No "chega uma mensagem", um balão de mensagem desenhado com um cadeado e a palavra senha, sem link, botão ou campo de dados. No "O certo é parar", Debinha tira as mãos do teclado e se vira para a avó. No "Agora é a sua vez", as duas lojas de volta, sem o total.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Apareceu uma mensagem pedindo uma senha em segredo para dar desconto. O que fazer? Pare, deixe o link fechado e procure um adulto de confiança. Não precisamos enviar nenhuma informação para fazer nossa comparação.
+[curious] Debinha está escolhendo uma mochila pela internet, junto com a avó. Lembra do suco com entrega? Aqui acontece a mesma coisa, só que com mais pressa. Um anúncio da loja A pisca: mochila por quarenta reais, só hoje, corra! Na loja B, a mesma mochila custa cinquenta. Qual parece mais barata?
 
-[engaging, conversational voice] Agora compare duas lojas de brincadeira. A mesma mochila custa quarenta reais na loja A, mais quinze de entrega. Na loja B custa cinquenta, com entrega incluída. Que preço parecia menor antes de olhar o frete?
+[confident, clear, unhurried voice] Antes de correr, olhe o frete, que é o preço da entrega. A loja A cobra mais quinze de frete, e a loja B entrega sem cobrar. Quarenta e quinze dão cinquenta e cinco. Com tudo junto, a loja B sai cinco reais mais barata. A pressa do anúncio quase escondeu isso.
 
-[engaging, conversational voice] Com a entrega, a loja A chega a cinquenta e cinco. A loja B fica em cinquenta. E se a primeira tirar cinco reais do total? As duas ficam iguais. Mesmo com uma oferta boa, ninguém precisa agir com pressa.
+[thoughtful] E, de repente, chega uma mensagem: mande a senha em segredo e ganhe desconto! Senha não se manda para ninguém. O certo é parar, não responder e chamar um adulto de confiança. Agora é a sua vez de comparar as lojas com calma.
 ```
 
-## Parte 2. Como pensar e conferir suas respostas
+## Parte 2. O que a pergunta pede?
 
-**Objetivo:** Identificar o que se pede, selecionar dados, verificar alternativas e planejar a revisão da prova.
+**Objetivo:** Perceber que a mesma imagem responde perguntas diferentes, achar a palavra que decide e conferir a resposta.
 
 **Clipe:** `olitef-explorador-fundamentos-a13-p02`
 
-**Na tela:** No "Na mesa chegaram oito fichas", destacar saiu e mover três das oito para o outro lado. Conservar todas à vista. No "Agora a pergunta é quanto ficou", mudar apenas a pergunta. Destacar ficaram e só depois unir os dois grupos para a conferência. No "Quando estiver treinando, você pode pedir outra leitura ou mostrar sua ideia com objetos", apresentar os símbolos de ouvir, apontar e conferir. Mostrar a escolha revisada sem relógio ou nota.
+**Na tela:** No "Na mesa de Dedé chegaram oito fichas", oito fichas em duas fileiras de quatro na mesa. No "três fichas saíram para pagar um lanche", três fichas deslizam para o lado direito, com o lanche ao lado; as outras ficam. No "quantas fichas saíram?", a pergunta aparece num balão grande, com a palavra saíram sublinhada. No "Antes de contar, ache a palavra que decide o grupo", pausa de três segundos. No "É saíram", contorno no grupo da direita; as três acendem uma por número. No "Numa prova ou num jogo", três ícones aparecem em fila: um olho lendo, uma lupa nos dados e um visto de conferir, sem relógio nem nota. No "Agora a pergunta mudou", o balão troca a pergunta e a palavra ficaram aparece sublinhada; as fichas continuam nos mesmos lugares. No "qual grupo você vai contar?", pausa final de quatro segundos, sem contorno em nenhum grupo.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Na mesa chegaram oito fichas. Três saíram. A primeira pergunta é quanto saiu. Antes de responder, aponte a palavra que ajuda a escolher o grupo. Isso, saíram três.
+[upbeat, welcoming voice] Na mesa de Dedé chegaram oito fichas. Depois, três fichas saíram para pagar um lanche. A primeira pergunta é: quantas fichas saíram? Antes de contar, ache a palavra que decide o grupo. É saíram, então a gente olha as fichas que foram embora: três.
 
-[engaging, conversational voice] Agora a pergunta é quanto ficou. As fichas continuam exatamente nos mesmos lugares. O que mudou foi a pergunta. Conte as cinco que ficaram. Para conferir, junte as três com as cinco. Voltamos às oito.
+[engaging, energetic, conversational voice] Numa prova ou num jogo, a pergunta pode mudar e o desenho continuar igual. Por isso vale ler a pergunta com calma, achar a palavra que decide, procurar os dados no desenho e, no fim, conferir se a resposta faz sentido.
 
-[engaging, conversational voice] Quando estiver treinando, você pode pedir outra leitura ou mostrar sua ideia com objetos. Ao revisar uma questão, volte à pergunta, procure os dados e confira a alternativa que escolheu. Se houver uma prova, combine antes quais apoios poderá usar.
+[curious] Agora a pergunta mudou: quantas fichas ficaram? Repare que nenhuma ficha se mexeu. O que mudou foi só a pergunta. Qual é a palavra que decide agora, e qual grupo você vai contar?
 ```

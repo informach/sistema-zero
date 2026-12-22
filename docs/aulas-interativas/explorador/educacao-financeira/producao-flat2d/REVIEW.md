@@ -1,0 +1,178 @@
+# Review · Educação financeira · Explorador (7 a 8 anos)
+
+Curso **Descobrindo o dinheiro**, preparatório da OLITEF para os Anos Iniciais (quando a matrícula é no 3º ano; antes disso, formação de base): 13 aulas, 26 clipes em vídeo e um Faça você nativo com dois momentos por aula. Review de 22/12/2026, feito sobre a fonte (`roteiros/curso.json` e `roteiros/faca-voce.json`), os manifestos nativos, a mediação do adulto, o conteúdo da apostila, o simulado da faixa e os textos da Vila das Moedas. Referências: Guia de Perfis Pedagógicos (Explorador e parte comum), [Diretrizes pedagógicas](../../../../aulas-interativas-tecnico/DIRETRIZES-PEDAGOGICAS.md), [Descoberta guiada](../../../../aulas-interativas-tecnico/DESCOBERTA-GUIADA.md), [contrato de voz](../../../../aulas-interativas-tecnico/DIRETRIZES-VOZ-ELEVENLABS.md), [Especificação do roteiro](../../../../aulas-interativas-tecnico/ESPEC-ROTEIRO.md), [Linguagem do preparatório](../../../educacao-financeira/orientacoes/09-Linguagem-e-conversa.md), o [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e o review da [Faísca](../../../faisca/educacao-financeira/producao-flat2d/REVIEW.md).
+
+Todas as correções abaixo já estão na fonte e nos derivados regenerados. Os ids de clipe, os slugs, as treze aulas, os dois clipes por aula, os tópicos da matriz (MA01 a MA03) e as 26 cenas da atividade, com os mesmos números e as mesmas respostas, continuam os mesmos.
+
+## O curso como um todo
+
+**O que já era forte e ficou.** A sequência da matriz é boa e cobre os três macrotemas da prova: dinheiro e troca, escolher e anotar, comparar e planejar, metade e desconto, juros, parcelas e inflação, notícias da economia, poupar e liquidez, renda fixa, poupança e Tesouro, quem deve e quem protege, ações e bolsa, ler com calma. As fichas atravessam o curso como unidade concreta. O Faça você retoma o vídeo em Como no vídeo e varia em Agora outro caso, com o quadro e a legenda sempre à vista, e o servidor confere os dois momentos sem expor a solução. Várias falas já começavam numa situação ("Está chovendo na Vila", "Hoje a Vila acordou cedo") e algumas tinham uma boa surpresa ("Feche os olhos por um instante").
+
+**O problema central.** O curso tratava a criança de 7 e 8 anos como se fosse do Construtor ou do Inventor: muitas ideias por clipe, siglas em série, termos técnicos sem situação e casos resolvidos por inteiro no vídeo. O Guia do Explorador manda não exigir "terminologia técnica", "compreender ícones e palavras técnicas sem apresentação", "planejar sozinho muitos passos futuros ou administrar prazos extensos" nem "fazer um projeto completo apenas seguindo um vídeo sem pausas", e pede "apresentar primeiro uma representação por vez". O Explorador pode ir um passo além da Faísca (valores, troco, comparar preços, planejar uma compra), e o curso revisado vai: soma até dezesseis, metade, parcelas, prazos de dias e semanas, um quadro de duas linhas. O que não cabe na faixa saiu da fala e ficou na legenda de consulta da atividade.
+
+**A ideia de cada aula, agora.**
+
+| Aula | Clipe 1 | Clipe 2 | Relação com o Guia do Explorador |
+| --- | --- | --- | --- |
+| 1 · Dinheiro, troca e Pix | A troca direta trava; com fichas, Debinha compra o livro e vê o que ficou. | O Pix tira fichas de uma conta e põe em outra; o celular só leva a ordem. | Resolver compras e trocas com moedas e conferir equivalências (Grandezas e medidas). |
+| 2 · Escolher e anotar | A capa vem primeiro na chuva; no treino, a situação muda. | Duas colunas, o que entrou e o que saiu; o que ficou é o saldo. | Juntar e retirar com registro curto; explicar uma escolha. |
+| 3 · Comparar e planejar | O preço com tudo junto: a entrega entra na conta. | Quanto falta para a meta e em que semana ela chega. | Completar e comparar; calendário e duração com apoio. |
+| 4 · Metade e desconto | Repartir em duas partes iguais; 50% é metade. | Separar o desconto do que se paga. | Metade por repartição; resolver compras com equivalência. |
+| 5 · O tempo e os juros | O juro de cada rodada, sempre do mesmo tamanho. | A bola de neve: o que entra depende do que já se juntou. | Identificar a regra de uma sequência e prever o próximo termo (Álgebra). |
+| 6 · Compromissos e preços | Três parcelas de três dão nove, três a mais. | O mesmo dinheiro compra menos maçãs; um preço sozinho não é inflação. | Multiplicação por agrupamentos; comparar duas condições visíveis. |
+| 7 · Notícias da economia | A Selic subiu; quem decide é o Copom; o pão não mudou. | O que foi produzido hoje e o que já existia; o PIB não mostra cada família. | Responder usando os dados, sem extrapolar além do que foi pesquisado (Estatística). |
+| 8 · Poupar com uma finalidade | O aumento veio do depósito; o cofrinho não cria fichas. | A caixa que abre a tempo: liquidez. | Prever o placar depois de ganhar uma quantidade; dias no calendário. |
+| 9 · Conhecer a renda fixa | Cadeado, ponteiro ou os dois, com a legenda; saber a regra não garante. | Cartões de preços e cartões de juros, com a legenda. | Ler legendas com apoio; uma representação por vez. |
+| 10 · Poupança e títulos públicos | Poupar não é o mesmo que poupança; o aniversário no calendário. | Emprestar ao Tesouro: seguir a seta até quem recebe. | Calendário e duração; seguir um trajeto. |
+| 11 · Quem deve e quem protege | Seguir a seta: banco, empresa ou pedacinho da empresa. | O escudo do FGC vale com regras; a vitrine não basta. | Classificar por uma regra explicada; ler um registro curto. |
+| 12 · Ser dono de um pedacinho | O preço do pedacinho pode subir, cair ou ficar igual. | A bolsa é o lugar; o Ibovespa é o placar do time. | Possível e impossível, mais e menos provável (Probabilidade). |
+| 13 · Ler com calma e conferir | Frete no total, pressa no anúncio e o pedido de senha. | A mesma mesa, outra pergunta: qual palavra decide. | Estimar e conferir se a resposta faz sentido; ler a pergunta antes. |
+
+## Achados e correções
+
+### 1. O segundo vídeo entregava a resposta do Faça você
+
+**Problema.** Em doze das treze aulas, o clipe 2 resolvia na fala o que o momento Agora outro caso pede. A criança chegava à atividade com a resposta pronta.
+
+**Evidência.** Aula 1: "Quatro reais saem de uma e chegam à outra. Sobram seis." (a atividade pergunta quanto ficou na conta). Aula 2: "Três mais duas dão cinco." e um segundo caso inteiro resolvido ("Sobram seis reais"). Aula 3: "Na primeira semana já tem quatro. Na segunda chega a seis." Aula 4: "Desta vez a loja tira metade de dez. Cinco saem e cinco ficam." Aula 5: "Deu empate na primeira rodada. Agora, em cima, quatro mais duas dão seis. [...] Chegamos a oito!" Aula 6: "Uma fruta sozinha conta a história de todos os preços? Para medir a inflação, acompanhamos muitos produtos". Aula 7: "Precisamos de outras pistas para descobrir como a renda foi dividida". Aula 8: "No quinto dia as duas abrem." Aula 9: "IPCA e IGP-M acompanham mudanças nos preços. [...] CDI e Selic aparecem como referências de juros." Aula 11: "Ações, fundos de investimento e debêntures ficam fora da cobertura do FGC". Aula 12: "Uma pode cair enquanto outra sobe. Mesmo se o conjunto subir, precisamos olhar cada ação". Aula 13: "Conte as cinco que ficaram."
+
+**Correção.** A mesma regra da Faísca, nas treze aulas: o clipe 1 modela a ideia por inteiro, porque o momento Como no vídeo pede que a criança refaça aquele gesto; o clipe 2 pode montar a situação do momento Agora outro caso, mas termina na pergunta dele, com pausa e sem resposta. O segundo caso resolvido da aula 2 e o da meta de vinte e dois reais da aula 3 saíram. Na aula 9, só a Selic, já vista na aula 7, vai para o grupo do ponteiro; os outros cartões ficam soltos. Na aula 10, o título continua sendo apresentado como um empréstimo ao governo, porque é a ideia que o simulado cobra (questão 9); o clipe para com a seta desenhada e a pergunta, sem destacar ninguém.
+
+### 2. Não havia pausa real para a criança participar
+
+**Problema.** A fala perguntava e respondia na mesma respiração.
+
+**Evidência.** "Quantas ainda estão na carteira? Ficaram duas!"; "Quantas saíram ao todo? Três mais duas dão cinco."; "Qual trilha chega a quatro primeiro?" seguido de "Deu empate na primeira rodada."; "Antes de responder, aponte a palavra que ajuda a escolher o grupo. Isso, saíram três."
+
+**Correção.** Cada pedido de participação fecha uma frase e é seguido de pausa marcada no storyboard e no `cenas.json` (`pausaS`, de 3 a 4 s; de 3 a 10 s por clipe). A edição insere o silêncio com a imagem parada e Helena em escuta. As perguntas que passam a vez ficam no fim do parágrafo sempre que possível.
+
+### 3. Conteúdo, siglas e números acima da faixa
+
+**Problema.** O alinhamento à OLITEF trouxe para a fala listas de siglas e termos que o Guia manda não exigir, cada um sem situação, e contas longas que não ajudam a ideia.
+
+**Evidência.** Aula 1: "Banco Central e bancos, CVM e valores mobiliários, Susep e seguros, Previc e previdência complementar fechada", "a corretora ajuda a negociar investimentos", débito, crédito e "O limite do cartão não aumenta o saldo", tudo num clipe só. Aula 6: "Essa parte se chama amortização" e o saldo devedor. Aula 7: "Essa diferença recebe o nome de dois pontos percentuais". Aula 9: TR e "a regra da poupança". Aula 10: "Tesouro Selic", "Prefixado", "IPCA mais", "Educa mais" e "Renda mais" em sequência. Aula 11: CDB, RDC, RDB, debênture, LCI, LCA e FGCoop. Aula 12: dividendo, retorno total, FII, Fiagro, ETF e BDR. Números: vinte reais com duas saídas (aula 2), meta de vinte e dois a partir de seis em grupos de quatro (aula 3), cesta de cem para cento e dez reais (aula 6).
+
+**Correção.** Uma ideia por clipe e no máximo um ou dois nomes novos, sempre presos a uma situação e a um desenho: troca, Pix, saldo, depósito, juro e juro simples, juros compostos (pela bola de neve), parcela, inflação e poder de compra, Selic e Copom, PIB, rendimento, liquidez, prefixada, pós-fixada e híbrida (com a legenda), poupança e aniversário, título do Tesouro e Educa Mais, CDB, debênture, ação, FGC, bolsa, B3 e Ibovespa. Ficaram exatamente os termos que o simulado da faixa cobra (título público, CDB, proteção por produto, ação, B3 e Ibovespa) e os que a atividade usa. Os outros nomes (IGP-M, por exemplo) ficam na legenda de consulta do Faça você, que a criança pode abrir o tempo todo, como prevê a matriz: "índices e produtos entram como reconhecimento de função". Os números ficam no repertório do 2º e do 3º ano: até dezesseis com fichas, e quarenta, cinquenta e cinquenta e cinco só onde a atividade da aula 13 já os usa.
+
+### 4. Muitas ideias por clipe e casos repetidos
+
+**Problema.** Vários clipes juntavam três ideias, e dois pares de aulas repetiam o mesmo caso sem dizer que era uma retomada.
+
+**Evidência.** A aula 3, clipe 1, tinha o copo de suco em duas barracas, a caixa de dois copos com preço por unidade e a entrega. A aula 8, clipe 2, tinha liquidez, risco de crédito e risco de mercado ("Para cada pergunta, procure uma pista diferente no desenho"). A aula 13, clipe 1, repetia a comparação de preço com entrega da aula 3, com outros números.
+
+**Correção.** Cada clipe ficou com uma ideia. O risco de crédito foi para a aula 9 ("quem pegou emprestado pode não conseguir pagar") e o de preço, para a aula 12 (o pedacinho que cai no frio). A aula 13 diz que é uma retomada ("Lembra do suco com entrega?") e acrescenta o que é novo: a pressa do anúncio e o pedido de senha.
+
+### 5. Faltavam situação, motivo e surpresa
+
+**Problema.** O molde da casa é situação concreta, ideia, analogia quando ajuda, pergunta com pausa e convite. Vários clipes começavam pela definição.
+
+**Evidência.** "A bolsa é um ambiente organizado de negociação."; "O PIB mede o valor dos bens e serviços finais produzidos num lugar durante um período."; "Uma ação representa uma pequena parte de uma empresa."; "Poupar é guardar uma parte para depois." seguido do extrato.
+
+**Correção.** Cada clipe abre numa vontade ou numa cena que a criança conhece: o livro de histórias, o adulto que paga com o celular, a chuva a caminho da casa da avó, o passeio, o piquenique, o livro de dinossauros, a gincana, o carrinho, a bicicleta, a feira, o jornal da Vila, a padaria e a oficina, o passeio de ônibus, a pracinha e o posto de saúde, a sorveteria, a mochila nova. Entraram analogias da casa e da brincadeira, cada uma com um meme vetorial de 2 a 3 s: a bola de neve (juros compostos), a fatia de pizza (ação), o escudo (FGC), o placar do time (Ibovespa), a sopa de letrinhas (siglas), o cofrinho de cartola (o cofrinho não cria fichas), as notas com asinhas (o dinheiro do Pix não some). Cada aula tem uma surpresa ou previsão: "será que essa troca vai dar certo?", "tem uma letra pequena embaixo do preço", "feche os olhos", "Que nome estranho, né?", "E se o banco quebrar?".
+
+### 6. Elenco, vocabulário e nomes que não batiam
+
+**Problema.** A fala usava Lia e Léo, personagens da Vila das Moedas, e não a família da proposta; o curso dizia que os personagens de ilustração eram Dedé e Debinha, e o simulado usa Dedé. A palavra saldo aparecia em quatro aulas sem explicação. O mesmo objeto mudava de nome entre o vídeo e a atividade.
+
+**Evidência.** "Lia tem uma bola e quer um livro. Léo tem o livro"; "Antes de olhar o saldo" (aula 1); "o saldo atualizado também serve de base" (aula 5); "o saldo passou a dez" (aula 8); caixa azul e caixa verde no vídeo da aula 8 e caixa A e caixa B na atividade; "Educa+" e "RendA+" listados sem objetivo; "Lia" no Faça você.
+
+**Correção.** No vídeo atuam Debinha e Dedé, sem voz própria, e a avó é a adulta de confiança das cenas de dinheiro de verdade; Lia e Léo continuam só na Vila das Moedas, que é outro jogo. Saldo é apresentado uma vez, na aula 2 ("o que ficou na carteira de Dedé tem um nome: saldo"), e não aparece antes. As caixas são A e B no vídeo e na atividade; as lojas são A e B nas aulas 3 e 13. No Faça você, os nomes passaram para Debinha e Dedé nas cenas 1, 3, 6, 12, 15 e 16, e o `conferir.py` recusa Lia ou Léo na fala.
+
+### 7. Falas do Zappy que entregavam a resposta
+
+**Evidência e correção.** Cena 15: a dica "Deixe três no primeiro lado." dizia o gesto pedido; virou "As três de antes já estavam no cofrinho.". Cena 3: "A tarefa agora é jogar." virou "O time precisa de bola para treinar.", como no vídeo. Cena 24: "Imagine dois preços. Um sobe muito e o outro cai um pouco." virou "Pense no placar do time e em cada jogador.", a analogia do vídeo. Cena 1: a pergunta de depois passou a citar o jogo de cartas do vídeo. Cena 10: a explicação final cita a bola de neve.
+
+### 8. A mediação do adulto tinha prazos fora da faixa e repetia o vídeo
+
+**Evidência.** Aula 8: "B só depois de 90 dias. [...] Depois troque a necessidade para 120 dias". Aula 2: oito fichas com três e duas usadas, o mesmo caso do vídeo.
+
+**Correção.** Aula 8: duas caixas desenhadas e uma faixa de calendário com hoje e mais quatro dias; a B abre no quarto dia; primeiro o dinheiro é para amanhã, depois para o quinto dia. Aula 2: sete tampinhas, picolé de duas e figurinha de três, e a pergunta se o saldo paga um gibi de três. Aula 5: a mediação das duas faixas cita a bola de neve.
+
+### 9. A voz era uniforme e usava uma direção fora da lista
+
+**Problema.** Os 78 parágrafos de fala tinham `[curious]` no primeiro e `[engaging, conversational voice]` nos outros. A segunda tag não está em `docs/aulas-interativas-tecnico/qa/direcoes-voz.json`.
+
+**Correção.** Cada parte tem `voiceTags`, uma direção por parágrafo, da lista da casa, escolhida pela intenção (abertura, condução, pergunta, instrução de conta, dúvida). O gerador comum já lia o campo desde a Faísca. O apresentador deixou de ser "Helena ou Júlio, a definir": é Helena.
+
+### 10. Vila das Moedas
+
+Os textos das três bibliotecas (básico, intermediário e avançado) foram auditados contra as soluções privadas. Foram corrigidos 108 textos que davam a resposta antes da hora: dicas que faziam a conta inteira ("Conte de seis até oito."), dicas da rodada de placas que davam o par completo, descobertas que copiavam a explicação da rodada e falas de demonstração que encenavam a própria rodada. Mecânica, números, opções, chaves e soluções não mudaram. Os pré-requisitos das missões ("Assista à parte de vídeo...") acompanham os títulos novos das partes.
+
+## Aula por aula
+
+### Aula 1 · Dinheiro, troca e Pix
+
+- **Clipe 1, Para que existe dinheiro?** A troca direta continua (Debinha tem a bola, Dedé tem o livro e quer um jogo), agora com pausa para prever se dá certo. O pagamento é contado junto, a carteira tem pausa antes da contagem, e o jogo de cartas de três fichas fica em aberto, como a segunda etapa do momento.
+- **Clipe 2, Pix: o dinheiro muda de conta.** Saíram débito, crédito, limite e o quadro de instituições. A ideia é uma só: o dinheiro do Pix muda de conta, o celular leva a ordem, o banco guarda o registro e a senha é do adulto. O clipe para no celular apagado, com as fichas da conta à vista.
+
+### Aula 2 · Escolher e anotar
+
+- **Clipe 1, O que importa nesta escolha?** O motivo ficou concreto (ir a pé até a casa da avó), a placa pisca uma vez só, "Querer a bola é natural" ficou, e o treino termina com a pergunta aberta.
+- **Clipe 2, O que entrou e o que saiu.** Duas colunas desenhadas, as fichas mudam de coluna uma por vez, saldo ganha nome, e o clipe para no caderno de quatro fichas. O caso de vinte reais saiu.
+
+### Aula 3 · Comparar e planejar
+
+- **Clipe 1, O preço com tudo junto.** Uma ideia só: a entrega entra na conta. A soma é contada a partir do dez, com uma ficha por número.
+- **Clipe 2, Quanto falta e em quanto tempo?** O cofrinho de seis lugares mostra o que falta; depósito ganha nome; o clipe para nos dois lugares vazios e na semana de nuvem cinza. A meta de vinte e dois saiu.
+
+### Aula 4 · Metade e desconto
+
+- **Clipe 1, Metade de um grupo.** A gincana dá o motivo; a metade nasce da distribuição alternada; 50% é lido numa etiqueta; as duas fichas novas ficam paradas no meio.
+- **Clipe 2, O que a loja tirou do preço.** Separar oito e ver o que sobra como desconto, sem contar em voz alta; a promoção de metade fica com a criança.
+
+### Aula 5 · O tempo e os juros
+
+- **Clipe 1, O juro de cada rodada.** Juro aparece como o pouquinho a mais da volta, com fichas azuis e douradas; juro simples ganha nome depois da contagem.
+- **Clipe 2, A bola de neve dos juros.** A analogia da bola de neve explica a base que muda; o clipe mostra só a primeira rodada, empatada, e pergunta a segunda. "Não é promessa de ganho" ficou.
+
+### Aula 6 · Compromissos e preços
+
+- **Clipe 1, Parcelas são um compromisso.** Três, seis, nove no calendário; os três a mais por pares; amortização saiu.
+- **Clipe 2, O mesmo dinheiro compra a mesma coisa?** Pares e grupos de cinco mostram as maçãs de antes e de agora; inflação ganha nome; a pergunta sobre a Vila inteira fica aberta. A cesta de cem reais saiu.
+
+### Aula 7 · Notícias da economia
+
+- **Clipe 1, Quem decide a Selic?** "Que nome estranho, né?" abre a conversa; a Selic é um ponteiro de referência dos juros; pontos percentuais saiu; o pão continua em dois reais porque quem decide é a padaria.
+- **Clipe 2, O que a Vila produziu.** Bem e serviço numa rua de manhã; PIB ganha nome depois de separar o que é de hoje; a pergunta das famílias fica com a criança.
+
+### Aula 8 · Poupar com uma finalidade
+
+- **Clipe 1, De onde veio o aumento?** "Feche os olhos" ganhou pausa; o cofrinho de cartola; rendimento numa linha própria do extrato, vazia no cofrinho.
+- **Clipe 2, Dá para usar a tempo?** Caixas A e B como na atividade, um calendário de dias, liquidez com nome; os outros riscos saíram; o dia cinco fica com a criança.
+
+### Aula 9 · Conhecer a renda fixa
+
+- **Clipe 1, O que fica combinado na renda fixa?** Cadeado, ponteiro ou os dois, com a legenda montada aos poucos; o risco de quem deve não pagar entra aqui.
+- **Clipe 2, Cartões de preços e de juros.** Sopa de letrinhas, cesta e ponteiro; só a Selic é modelada; a TR saiu; a cesta de compras fica com a criança.
+
+### Aula 10 · Poupança e títulos públicos
+
+- **Clipe 1, Poupar e poupança.** O cofrinho e a caderneta lado a lado; o aniversário vira um bolo no calendário; Selic e TR saíram da regra falada.
+- **Clipe 2, Emprestar ao Tesouro.** Quem cuida da escola, do posto e da pracinha; a seta até o prédio; um único exemplo de objetivo (Educa Mais, cinco anos de estudos). A lista dos títulos saiu.
+
+### Aula 11 · Quem deve e quem protege
+
+- **Clipe 1, Quem recebe o empréstimo?** Três cartões e três setas; a ação é a fatia da pizza; RDC, RDB, LCI e LCA saíram.
+- **Clipe 2, Uma proteção com regras.** O FGC é um escudo com limite e regras escritas; o FGCoop saiu da fala; a vitrine fica sem escudo no último quadro.
+
+### Aula 12 · Ser dono de um pedacinho
+
+- **Clipe 1, Um pedacinho da empresa.** A sorveteria no verão e no frio dá o motivo para subir ou cair; dividendo e retorno total saíram.
+- **Clipe 2, A feira e o placar.** A bolsa como feira, o Ibovespa como placar do time; FII, Fiagro, ETF e BDR saíram.
+
+### Aula 13 · Ler com calma e conferir
+
+- **Clipe 1, Pressa, frete e senha.** Retomada explícita da aula 3, com o anúncio que pisca e a mensagem que pede senha; a avó é o adulto de confiança.
+- **Clipe 2, O que a pergunta pede?** A mesma mesa e duas perguntas; o clipe para na segunda, sem contar. Os apoios de prova viraram três ícones (ler, procurar, conferir), sem relógio nem nota.
+
+## Coerência entre os materiais
+
+- **Vídeo e Faça você.** Os mesmos objetos e nomes nos dois lados: fichas, carteira, livro e jogo de cartas, conta da família, capa e bola, o que entrou e o que saiu, lojas A e B, cofrinho, equipes azul e verde, rodadas, as duas trilhas, parcelas, maçãs, Selic e pão, pão, conserto e bola usada, caixas A e B, os três cartões de regra, os cartões de preços e de juros, poupança e dia vinte, Educa Mais, CDB, debênture e ação, escudo, os dois caminhos do preço, B3 e Ibovespa, frete e senha, saíram e ficaram. As cenas, os números e as respostas da atividade não mudaram, e o servidor continua conferindo os mesmos gestos (`packages/core/tests/aulas-explorador-financas.test.ts`).
+- **Manifestos e voz do Zappy.** Títulos e objetivos das partes, a prática e o lote de voz do Zappy foram regenerados da fonte (`faisca_derivados.py --faixa explorador` e `faisca_pratica.py --explorador`).
+- **Mediação e apostila.** O apoio do adulto e o conteúdo da apostila saem da mesma fonte; a legenda da apostila nos juros compostos passou a falar das trilhas de cima e de baixo e da bola de neve (`cenas_didaticas.py`).
+- **Simulado.** Não mudou. Ele usa Dedé e cobra título público, CDB, proteção por produto, ação, B3 e Ibovespa, que continuam nos vídeos.
+- **Fica para a equipe do código.** Na Vila das Moedas, em `packages/member-shell/src/components/activity-library/games/vila/board.js`: o Ver como das placas do básico encaixa um par que é metade da solução; a demonstração da troca do intermediário roda na própria rodada 1 e 2 da missão 1; no avançado, os exemplos `notes: [[2,2],[5]]` e `grow: [1,2,1]` coincidem com rodadas reais (missão 1, rodada 2, e missão 10, rodada 2); e a fala "Outra moeda de um completa o troco." não bate com o troco certo, que é 3. Também falta decidir se ficam as dicas que dão os dados e a operação sem o resultado (por exemplo "Some quatro, dois e um.", intermediário, missão 25).
+
+## O que só a gravação e o teste com crianças confirmam
+
+A escuta da voz gerada (as direções são ponto de partida de ensaio), a duração real de cada pausa e se 52 a 69 s por clipe sustentam a atenção. A proposta pede o teste com três crianças da faixa antes da produção em lote; os pontos a observar são a resposta da aula 2 (capa ou bola), a bola de neve da aula 5, a leitura da legenda nas aulas 9 e 11 e o placar da aula 12.

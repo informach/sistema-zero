@@ -53,18 +53,18 @@ def graph(x,y,w=290,h=180):
     return f'<path d="M{x} {y}v{h}h{w+10}" stroke="#82949D" stroke-width="3" fill="none"/><polyline points="{simple}" fill="none" stroke="#1B5CF3" stroke-width="5" stroke-dasharray="10 7"/><polyline points="{pts}" fill="none" stroke="#0B7A54" stroke-width="6"/>'
 
 FAISCA={
-'dinheiro':('Na troca, o dinheiro muda de mãos.','O que ficou com Debinha?','Cinco → usa três → ficam duas.'),
-'pagamentos':('O pagamento também muda o saldo.','Onde estão as fichas agora?','Cinco → paga duas → ficam três.'),
-'necessidades':('Debinha quer desenhar. O lápis quebrou.','O que ajuda a desenhar?','Observe o objetivo antes de escolher.'),
-'orcamento':('Algumas fichas saíram. Outras ficaram.','Mostre o que ainda pode usar.','Cinco → saem três → ficam duas.'),
-'precos':('É o mesmo lápis. Os preços mudam.','Qual pede menos fichas?','Duas fichas e três fichas pelo mesmo lápis.'),
-'metas':('Já tem duas. Pode guardar mais duas.','Mostre quando chega a seis.','Duas → quatro → seis.'),
+'dinheiro':('Na troca, Debinha dá fichas e recebe o lápis.','Quantas fichas ficaram na carteira?','Cinco → usa três → ficam duas.'),
+'pagamentos':('Pagar pelo celular também tira fichas.','Quantas bolinhas ficaram na tela?','Cinco → paga duas → ficam três. O celular não faz ficha nova.'),
+'necessidades':('Debinha escolhe pelo que quer fazer agora.','O que ajuda a desenhar? E a brincar no quintal?','Três fichas dão para uma coisa só.'),
+'orcamento':('Usar menos fichas deixa mais fichas na carteira.','Sobrou mais antes ou agora?','Cinco → usa três → ficam duas. Cinco → usa duas → ficam três.'),
+'precos':('É o mesmo lápis, com preços diferentes.','Qual barraca pede menos fichas?','Sol: duas fichas. Lua: três fichas. Compare por pares.'),
+'metas':('Um pouco de cada vez até chegar à bola.','Quantos lugares ainda estão vazios?','Duas → quatro → seis.'),
 'poupar':('A ficha nova veio de quem a colocou.','A caixa faz fichas sozinha?','Duas guardadas + uma colocada = três.'),
-'risco':('Precisa amanhã. Uma caixa só abre depois.','Qual abre a tempo?','Relacione acesso e momento da necessidade.'),
-'renda-fixa':('Antes de emprestar, conheça o combinado.','Quando vai devolver?','Entregar e devolver são dois acontecimentos.'),
-'titulos-publicos':('Nesta história, o governo recebeu o empréstimo.','Para quem a seta aponta?','Indicar quem recebeu; sem memorizar siglas.'),
-'acoes':('O cartão valia cinco. Pode mudar.','Pode ficar menor ou maior?','Uma participação pode variar de valor.'),
-'bolsa':('Uma coisa é o cartão. Outra é o lugar.','Mostre o que é negociado.','Objeto de negociação e ambiente têm funções diferentes.')}
+'risco':('Uma caixa abre hoje. A outra só abre depois de três dias.','Qual caixa ajuda quando a ficha é para hoje?','Relacione quando a caixa abre e quando a ficha é necessária.'),
+'renda-fixa':('Emprestar não é dar: a ficha volta no dia combinado.','Para quem a ficha volta?','Entregar hoje e devolver no dia combinado são dois acontecimentos.'),
+'titulos-publicos':('Quem recebe o empréstimo combina devolver.','Para onde a seta leva as fichas?','Indicar quem recebeu e quem combinou devolver; a caixa só guarda.'),
+'acoes':('O cartão valia cinco. Talvez suba, talvez desça.','Onde o cartão vale menos? E onde vale mais?','Ninguém sabe com certeza o valor de amanhã.'),
+'bolsa':('Uma coisa é o que se vende. Outra é o lugar.','Mostre o que está à venda e o lugar.','Na feira, quem vende encontra quem compra.')}
 
 def scene(key,band):
     tiny=band=='faisca';young=band in ['faisca','explorador'];early=band in ['explorador','construtor'];W=960;H=620
@@ -214,7 +214,7 @@ def captions(key,profile,part):
     if band in ['explorador','construtor'] and key=='descontos':
         return dict(main='Neste exemplo, o preço é 10 fichas. Retirar a metade tira 5; ficam 5 para pagar.',example='Desconto e preço final são iguais aqui porque o preço foi dividido ao meio.',question='Se a parte retirada mudar, os dois valores continuam iguais?',adult='Relacionar cada grupo ao valor inicial, ao desconto e ao valor pago; retomar a nova base em outro exemplo do vídeo.',maxWords=85 if band=='explorador' else 130)
     if band=='explorador' and key=='juros-compostos':
-        return dict(main='Começamos com 2 fichas em cada combinado de brincadeira.',example='No azul, entram sempre 2: 2, 4, 6. No verde, o grupo dobra: 2, 4, 8. As regras servem para comparar os acréscimos.',question='Em qual combinado a quantidade que entra também mudou?',adult='Modelo com poucas peças, sem exigir porcentagem ou fórmula. As regras de brincadeira não descrevem rendimentos reais.',maxWords=85)
+        return dict(main='Duas trilhas começam com 2 fichas cada uma.',example='Em cima, entram sempre 2: 2, 4, 6. Embaixo, o grupo dobra, como uma bola de neve: 2, 4, 8. As regras servem para comparar o que entra.',question='Em qual trilha a quantidade que entra também mudou?',adult='Modelo com poucas peças, sem exigir porcentagem ou fórmula. As regras de brincadeira não descrevem rendimentos reais.',maxWords=85)
     if band=='construtor' and key=='juros-compostos':
         return dict(main='Neste exemplo da apostila, comparamos 100 fichas e uma taxa hipotética de 10% por rodada, sem novos depósitos.',example='Nos dois casos, a primeira rodada termina em 110. Depois, são 120 no simples e 121 no composto. Observe a base de cada acréscimo.',question='Qual foi a base do segundo acréscimo em cada regra?',adult='Exibir um período de cada vez; distinguir os dados deste modelo do exemplo inicial de dez fichas no vídeo.',maxWords=130)
     # Frases completas curtas preservam relações; o vídeo contém a explicação integral.

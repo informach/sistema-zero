@@ -28,7 +28,7 @@
         "p": [8, 0, 3, 2, 4],
         "ask": "Monte uma dupla e guarde pelo menos 2 para voltar.",
         "q": "Quanto custa a dupla que você montou?",
-        "hint": "Gaste no máximo seis. A carteira começou com oito.",
+        "hint": "A carteira começou com oito. Separe as duas da volta antes de escolher.",
         "opts": ["7", "6", "5"],
         "proof": ["É preciso gastar tudo", "A volta custa 2"]
       }
@@ -57,7 +57,7 @@
         "p": [],
         "ask": "Coloque as duas placas nos lugares certos.",
         "q": "",
-        "hint": "Pix. Faz o pagamento. Seguro. Cobre os riscos combinados.",
+        "hint": "Faz o pagamento. Cobre os riscos combinados.",
         "opts": [],
         "proof": []
       },
@@ -117,7 +117,7 @@
         "p": [],
         "ask": "Coloque as duas placas nos lugares certos.",
         "q": "",
-        "hint": "Prioridade. Sem ela, não chega à escola. Desejo. Tem uma boa e quer outra cor.",
+        "hint": "Sem ela, não chega à escola. Tem uma boa e quer outra cor.",
         "opts": [],
         "proof": []
       },
@@ -224,7 +224,7 @@
         "p": [5, 1, 8, 0],
         "ask": "Some o frete de cada banca uma vez.",
         "q": "Quanto A custa a menos que B?",
-        "hint": "Conte de seis até oito.",
+        "hint": "Some a entrega ao preço de A. Depois compare com B.",
         "opts": ["3", "2", "1"],
         "proof": []
       },
@@ -280,7 +280,7 @@
         "p": [2, 8, 3],
         "ask": "Faça um depósito por semana.",
         "q": "Em quantas semanas chega a 8?",
-        "hint": "Separe as seis que faltam em grupos de três.",
+        "hint": "Descubra quanto falta. Depois separe em grupos de três.",
         "opts": ["6", "2", "3"],
         "proof": []
       },
@@ -336,7 +336,7 @@
         "p": [10],
         "ask": "Encontre a metade de 10 e compare com 4.",
         "q": "Quanto cada metade ganhou?",
-        "hint": "Compare cinco em cada pote com quatro em cada pote.",
+        "hint": "Compare a metade de hoje com a metade de ontem.",
         "opts": ["5", "2", "1"],
         "proof": ["Cada pote passou de 4 a 5", "Cada pote ganhou 2"]
       }
@@ -374,7 +374,7 @@
         "p": [10, -2, 1],
         "ask": "Baixe 2 e depois suba 1.",
         "q": "Qual é o preço no fim?",
-        "hint": "Comece a segunda conta no oito.",
+        "hint": "Comece a segunda conta no preço que ficou.",
         "opts": ["10", "8", "9"],
         "proof": []
       },
@@ -383,13 +383,13 @@
         "p": [8, -4, 2],
         "ask": "Aplique o desconto e o aumento de 50%.",
         "q": "O preço voltou a 8?",
-        "hint": "Metade de oito é quatro. Quanto é metade de quatro?",
+        "hint": "Ache a metade de oito. Depois, a metade do preço que ficou.",
         "opts": ["Sim, ficou 8", "Não, ficou 6", "Caiu para 2"],
         "proof": ["O aumento partiu de 4", "O aumento partiu de 8"]
       }
     ],
     "story": [
-      "A etiqueta de 10 baixa 2 e sobe 2.",
+      "A etiqueta de 10 vai baixar e depois subir.",
       "Desta vez, o aumento é de apenas 1.",
       "O preço cai pela metade. Depois sobe metade do novo preço."
     ],
@@ -412,7 +412,7 @@
         "p": [10, 2, 1],
         "ask": "Avance duas vezes, sem fazer depósitos.",
         "q": "O que ficou igual nas duas rodadas?",
-        "hint": "Compare o passo de dez para onze e o de onze para doze.",
+        "hint": "Compare o que entrou na primeira rodada e na segunda.",
         "opts": ["O ganho de 1", "O número da rodada", "O saldo"],
         "proof": []
       },
@@ -436,12 +436,12 @@
       }
     ],
     "story": [
-      "O cofre começou com 10 e ganha 1 por rodada.",
+      "O cofre começou com 10. Veja o que entra em cada rodada.",
       "O começo mudou para 5. O ganho agora é 2.",
       "O cofre começa em 8 e ganha 1 por vez."
     ],
     "icon": "coin",
-    "intro": "O cofre ganha sempre o mesmo grupo de fichas.",
+    "intro": "O cofre ganha fichas a cada rodada.",
     "fact": "Na regra simples deste jogo, cada rodada usa a quantidade inicial como referência.",
     "dictionary": [
       ["wallet", "Início", "O que já havia no cofre."],
@@ -459,7 +459,7 @@
         "p": [2, 2, 2],
         "ask": "Avance e compare o azul com o verde.",
         "q": "Quanto tem o verde depois de duas rodadas?",
-        "hint": "Na segunda vez, dobre o grupo de quatro.",
+        "hint": "Na segunda vez, dobre o saldo que o verde já tem.",
         "opts": ["8", "4", "6"],
         "proof": []
       },
@@ -468,7 +468,7 @@
         "p": [2, 2, 2],
         "ask": "Observe os dois acréscimos da segunda rodada.",
         "q": "Quanto o verde ganhou a mais que o azul nessa vez?",
-        "hint": "Um ganhou quatro e o outro ganhou duas.",
+        "hint": "Veja quanto entrou em cada grupo na segunda rodada.",
         "opts": ["8", "2", "4"],
         "proof": []
       },
@@ -506,7 +506,7 @@
         "p": [6, 3, 3],
         "ask": "Junte as três parcelas.",
         "q": "Quanto a mais custa pagar em parcelas?",
-        "hint": "Descubra quanto nove passa de seis.",
+        "hint": "Some as parcelas. Depois veja quanto passa de seis.",
         "opts": ["3", "6", "9"],
         "proof": []
       },
@@ -553,7 +553,7 @@
         "p": [10, 2, 10, 5],
         "ask": "Compre pães com 10 nos dois momentos.",
         "q": "Quantos pães a menos cabem agora?",
-        "hint": "Compare cinco pães antes e dois agora.",
+        "hint": "Conte os pães de antes e os de agora. Depois compare.",
         "opts": ["5", "2", "3"],
         "proof": []
       },
@@ -600,7 +600,7 @@
         "p": [],
         "ask": "Coloque as duas placas nos lugares certos.",
         "q": "",
-        "hint": "Selic. Meta de juros definida pelo Copom. IPCA. Mede a variação de preços.",
+        "hint": "Meta de juros definida pelo Copom. Mede a variação de preços.",
         "opts": [],
         "proof": []
       },
@@ -641,7 +641,7 @@
     "terms": ["Selic", "IPCA"],
     "art": ["bank", "basket"],
     "labels": ["Meta de juros definida pelo Copom", "Mede a variação de preços"],
-    "fact": "O Copom decide a meta da Selic. O preço da cesta é outra informação. Para saber a inflação medida pelo IPCA, falta o dado de preços.",
+    "fact": "A meta de juros e a medida de preços são informações diferentes. Confira de onde vem cada número antes de dar a notícia.",
     "dictionary": [
       ["bank", "Selic", "Meta de juros definida pelo Copom"],
       ["basket", "IPCA", "Mede a variação de preços"],
@@ -660,7 +660,7 @@
         "p": [],
         "ask": "Coloque as duas placas nos lugares certos.",
         "q": "",
-        "hint": "Produção. Pães feitos na vila. Renda. Dinheiro recebido pela família.",
+        "hint": "Pães feitos na vila. Dinheiro recebido pela família.",
         "opts": [],
         "proof": []
       },
@@ -718,7 +718,7 @@
         "p": [],
         "ask": "Coloque as duas placas nos lugares certos.",
         "q": "",
-        "hint": "Depósito. Alguém coloca dinheiro. Rendimento. Ganho pela regra da aplicação.",
+        "hint": "Alguém coloca dinheiro. Ganho pela regra da aplicação.",
         "opts": [],
         "proof": []
       },
@@ -759,7 +759,7 @@
     "terms": ["Depósito", "Rendimento"],
     "art": ["wallet", "plant"],
     "labels": ["Alguém coloca dinheiro", "Ganho pela regra da aplicação"],
-    "fact": "As cinco moedas vieram da Lia. O cofre chegou a quinze. A regra acrescentou uma moeda, sem depósito novo.",
+    "fact": "Depósito é dinheiro que alguém coloca. Rendimento vem da regra da aplicação. Confira o registro antes de decidir.",
     "dictionary": [
       ["wallet", "Depósito", "Alguém coloca dinheiro"],
       ["plant", "Rendimento", "Ganho pela regra da aplicação"],
@@ -778,7 +778,7 @@
         "p": [1, 1, 90, 6, 9],
         "ask": "Teste a abertura das duas caixas.",
         "q": "Qual caixa libera no dia 1?",
-        "hint": "A caixa maior só abre no dia noventa.",
+        "hint": "Compare o dia de abrir de cada caixa com o dia 1.",
         "opts": ["As duas", "B", "A"],
         "proof": []
       },
@@ -796,7 +796,7 @@
         "p": [2, 3, 1, 10, 6],
         "ask": "Compare o valor de cada caixa e a data de abertura.",
         "q": "Qual caixa resolve o conserto?",
-        "hint": "As dez moedas chegam no dia três.",
+        "hint": "Confira o valor e o dia de abrir de cada caixa. O prazo é o dia 2.",
         "opts": ["B", "A", "Nenhuma"],
         "proof": ["B libera 6 antes do prazo", "A tem mais moedas"]
       }
@@ -826,7 +826,7 @@
         "p": [],
         "ask": "Coloque as duas placas nos lugares certos.",
         "q": "",
-        "hint": "Regra. Como calcular o ganho. Indicador. Número que pode variar.",
+        "hint": "Como calcular o ganho. Número que pode variar.",
         "opts": [],
         "proof": []
       },
@@ -867,7 +867,7 @@
     "terms": ["Regra", "Indicador"],
     "art": ["paper", "dial"],
     "labels": ["Como calcular o ganho", "Número que pode variar"],
-    "fact": "Na renda fixa, conhecemos a regra. O valor final pode variar e existe risco de perda.",
+    "fact": "Na renda fixa, leia o combinado com calma. Algumas partes podem variar e existe risco de perda.",
     "dictionary": [
       ["paper", "Regra", "Como calcular o ganho"],
       ["dial", "Indicador", "Número que pode variar"],
@@ -887,7 +887,7 @@
         "p": [],
         "ask": "Coloque as duas placas nos lugares certos.",
         "q": "",
-        "hint": "IPCA. Inflação de uma cesta de consumo. Selic. Referência de juros da economia.",
+        "hint": "Inflação de uma cesta de consumo. Referência de juros da economia.",
         "opts": [],
         "proof": []
       },
@@ -947,7 +947,7 @@
         "p": [],
         "ask": "Coloque as duas placas nos lugares certos.",
         "q": "",
-        "hint": "Saque. Retirada do dinheiro. Aniversário. Dia de receber o rendimento.",
+        "hint": "Retirada do dinheiro. Dia de receber o rendimento.",
         "opts": [],
         "proof": []
       },
@@ -1007,7 +1007,7 @@
         "p": [],
         "ask": "Coloque as duas placas nos lugares certos.",
         "q": "",
-        "hint": "Educa+. Pagamentos mensais por 5 anos. RendA+. Pagamentos mensais por 20 anos.",
+        "hint": "Pagamentos mensais por 5 anos. Pagamentos mensais por 20 anos.",
         "opts": [],
         "proof": []
       },
@@ -1067,7 +1067,7 @@
         "p": [],
         "ask": "Coloque as duas placas nos lugares certos.",
         "q": "",
-        "hint": "Debênture. Dívida da empresa. Ação. Participação na empresa.",
+        "hint": "Dívida da empresa. Participação na empresa.",
         "opts": [],
         "proof": []
       },
@@ -1127,7 +1127,7 @@
         "p": [],
         "ask": "Coloque as duas placas nos lugares certos.",
         "q": "",
-        "hint": "Corretora. Onde os papéis são oferecidos. FGC. Protege certos créditos com limites.",
+        "hint": "Onde os papéis são oferecidos. Protege certos créditos com limites.",
         "opts": [],
         "proof": []
       },
@@ -1232,7 +1232,7 @@
         "p": [],
         "ask": "Coloque as duas placas nos lugares certos.",
         "q": "",
-        "hint": "Índice. Referência que mede um conjunto. ETF. Fundo que busca seguir um índice.",
+        "hint": "Referência que mede um conjunto. Fundo que busca seguir um índice.",
         "opts": [],
         "proof": []
       },
@@ -1386,7 +1386,7 @@
         "p": [],
         "ask": "Coloque as duas placas nos lugares certos.",
         "q": "",
-        "hint": "Banco Central. Supervisiona bancos. CVM. Supervisiona o mercado de ações.",
+        "hint": "Supervisiona bancos. Supervisiona o mercado de ações.",
         "opts": [],
         "proof": []
       },
@@ -1446,7 +1446,7 @@
         "p": [],
         "ask": "Coloque as duas placas nos lugares certos.",
         "q": "",
-        "hint": "CDI. Referência de juros. IPCA. Medida de inflação.",
+        "hint": "Referência de juros. Medida de inflação.",
         "opts": [],
         "proof": []
       },
@@ -1484,7 +1484,7 @@
     "terms": ["CDI", "IPCA"],
     "art": ["bank", "basket"],
     "labels": ["Referência de juros", "Medida de inflação"],
-    "fact": "O IPCA acompanha a variação dos preços de uma cesta. A TR tem cálculo próprio. Trocá-la pelo IPCA muda o combinado.",
+    "fact": "O IPCA acompanha a variação dos preços de uma cesta. Cada regra diz qual referência usa. Leia a sigla com atenção.",
     "dictionary": [
       ["bank", "CDI", "Referência de juros"],
       ["basket", "IPCA", "Medida de inflação"],
@@ -1503,7 +1503,7 @@
         "p": [],
         "ask": "Coloque as duas placas nos lugares certos.",
         "q": "",
-        "hint": "Disponível. Já pode sacar. Agendado. Crédito previsto para outra data.",
+        "hint": "Já pode sacar. Crédito previsto para outra data.",
         "opts": [],
         "proof": []
       },
@@ -1544,7 +1544,7 @@
     "terms": ["Disponível", "Agendado"],
     "art": ["open", "calendar"],
     "labels": ["Já pode sacar", "Crédito previsto para outra data"],
-    "fact": "O saque está livre. O crédito do dia 5 ainda não chegou. O registro confirma o crédito. Poder sacar não prova que ele ocorreu.",
+    "fact": "Sacar e receber um crédito podem acontecer em datas diferentes. Antes de contar com o dinheiro, procure a prova de que ele entrou.",
     "dictionary": [
       ["open", "Disponível", "Já pode sacar"],
       ["calendar", "Agendado", "Crédito previsto para outra data"]
@@ -1561,7 +1561,7 @@
         "p": [],
         "ask": "Coloque as duas placas nos lugares certos.",
         "q": "",
-        "hint": "Prefixado. Taxa definida na compra. Tesouro Selic. Segue a Selic.",
+        "hint": "Taxa definida na compra. Segue a Selic.",
         "opts": [],
         "proof": []
       },
@@ -1602,7 +1602,7 @@
     "terms": ["Prefixado", "Tesouro Selic"],
     "art": ["paper", "bank"],
     "labels": ["Taxa definida na compra", "Segue a Selic"],
-    "fact": "O IPCA+ combina a variação do IPCA com uma taxa definida. No Prefixado deste exemplo, a taxa e o prazo definem o total antes dos impostos.",
+    "fact": "Cada título do Tesouro tem sua regra. Veja o que fica combinado na compra e o que pode mudar até o vencimento.",
     "dictionary": [
       ["paper", "Prefixado", "Taxa definida na compra"],
       ["bank", "Tesouro Selic", "Segue a Selic"],
@@ -1621,7 +1621,7 @@
         "p": [],
         "ask": "Coloque as duas placas nos lugares certos.",
         "q": "",
-        "hint": "Educa+. 5 anos de renda mensal. RendA+. 20 anos de renda mensal.",
+        "hint": "5 anos de renda mensal. 20 anos de renda mensal.",
         "opts": [],
         "proof": []
       },
@@ -1662,7 +1662,7 @@
     "terms": ["Educa+", "RendA+"],
     "art": ["book", "people"],
     "labels": ["5 anos de renda mensal", "20 anos de renda mensal"],
-    "fact": "Quatro blocos de cinco anos formam vinte anos. Vinte anos menos cinco deixam quinze anos de pagamentos.",
+    "fact": "Cada bloco do desenho vale cinco anos. Conte os blocos de cada plano para saber quanto tempo dura a renda.",
     "dictionary": [
       ["book", "Educa+", "5 anos de renda mensal"],
       ["people", "RendA+", "20 anos de renda mensal"]
@@ -1679,7 +1679,7 @@
         "p": [],
         "ask": "Coloque as duas placas nos lugares certos.",
         "q": "",
-        "hint": "Operação. Serviço em funcionamento. Manutenção. Interrupção temporária.",
+        "hint": "Serviço em funcionamento. Interrupção temporária.",
         "opts": [],
         "proof": []
       },
@@ -1737,7 +1737,7 @@
         "p": [],
         "ask": "Coloque as duas placas nos lugares certos.",
         "q": "",
-        "hint": "LCI. Crédito imobiliário. LCA. Crédito do agronegócio.",
+        "hint": "Crédito imobiliário. Crédito do agronegócio.",
         "opts": [],
         "proof": []
       },
@@ -1778,7 +1778,7 @@
     "terms": ["LCI", "LCA"],
     "art": ["house", "plant"],
     "labels": ["Crédito imobiliário", "Crédito do agronegócio"],
-    "fact": "A LCI se liga ao crédito imobiliário. Ela não dá a propriedade da casa. A LCA é um título de crédito que o banco emite. A fazenda continua com o dono.",
+    "fact": "A LCI se liga ao crédito imobiliário. A LCA se liga ao agronegócio. Antes de responder, separe crédito de propriedade.",
     "dictionary": [
       ["house", "LCI", "Crédito imobiliário"],
       ["plant", "LCA", "Crédito do agronegócio"]
@@ -1795,7 +1795,7 @@
         "p": [],
         "ask": "Coloque as duas placas nos lugares certos.",
         "q": "",
-        "hint": "RDC. Depósito na cooperativa. RDB. Depósito bancário neste caso.",
+        "hint": "Depósito na cooperativa. Depósito bancário neste caso.",
         "opts": [],
         "proof": []
       },
@@ -1852,7 +1852,7 @@
         "p": [],
         "ask": "Coloque as duas placas nos lugares certos.",
         "q": "",
-        "hint": "CDB. Dinheiro emprestado ao banco. Ação. Parte de uma empresa.",
+        "hint": "Dinheiro emprestado ao banco. Parte de uma empresa.",
         "opts": [],
         "proof": []
       },
@@ -1893,7 +1893,7 @@
     "terms": ["CDB", "Ação"],
     "art": ["bank", "share"],
     "labels": ["Dinheiro emprestado ao banco", "Parte de uma empresa"],
-    "fact": "O CDB elegível pode ter cobertura limitada. A ação não tem essa garantia. O FGC não repõe perdas de mercado de ações.",
+    "fact": "O FGC tem regras e limites. Antes de contar com ele, confira o tipo de papel e quem o emitiu.",
     "dictionary": [
       ["bank", "CDB", "Dinheiro emprestado ao banco"],
       ["share", "Ação", "Parte de uma empresa"]
@@ -1910,7 +1910,7 @@
         "p": [],
         "ask": "Coloque as duas placas nos lugares certos.",
         "q": "",
-        "hint": "FII. Ativos imobiliários. Fiagro. Negócios ligados ao campo.",
+        "hint": "Ativos imobiliários. Negócios ligados ao campo.",
         "opts": [],
         "proof": []
       },
@@ -1951,7 +1951,7 @@
     "terms": ["FII", "Fiagro"],
     "art": ["house", "plant"],
     "labels": ["Ativos imobiliários", "Negócios ligados ao campo"],
-    "fact": "O crédito para a colheita é uma pista do agronegócio. Os ativos e as regras ajudam a entender a proposta do fundo.",
+    "fact": "O FII se liga a imóveis. O Fiagro se liga ao campo. Cada fundo escolhe onde aplicar o dinheiro.",
     "dictionary": [
       ["house", "FII", "Ativos imobiliários"],
       ["plant", "Fiagro", "Negócios ligados ao campo"]
@@ -1968,7 +1968,7 @@
         "p": [],
         "ask": "Coloque as duas placas nos lugares certos.",
         "q": "",
-        "hint": "ETF. Fundo que segue um índice. BDR. Certificado de ativo do exterior.",
+        "hint": "Fundo que segue um índice. Certificado de ativo do exterior.",
         "opts": [],
         "proof": []
       },
@@ -2035,7 +2035,7 @@
         "p": [6, 5, 1],
         "ask": "Receba os dois valores e compare com a compra.",
         "q": "Qual foi o resultado bruto?",
-        "hint": "Compare seis pagos e seis recebidos.",
+        "hint": "Some o que recebeu. Depois compare com os seis pagos.",
         "opts": ["Perda de 1", "Ganho de 1", "Empate"],
         "proof": []
       },
@@ -2129,7 +2129,7 @@
         "p": [3, 2, 3],
         "ask": "Siga os mesmos tipos de regra.",
         "q": "Qual é a diferença entre os saldos finais?",
-        "hint": "Conte de nove até doze.",
+        "hint": "Ache os dois saldos finais. Depois conte a distância.",
         "opts": ["6", "12", "3"],
         "proof": []
       },
@@ -2138,7 +2138,7 @@
         "p": [2, 3, 2],
         "ask": "Compare o terceiro salto.",
         "q": "Quanto a mais o verde tem no fim?",
-        "hint": "Compare o saldo oito com o saldo dezesseis.",
+        "hint": "Ache o saldo final de cada trilha e compare os dois.",
         "opts": ["2", "8", "4"],
         "proof": ["O verde somou só 2", "Dobrar 8 levou a 16"]
       }
@@ -2176,7 +2176,7 @@
         "p": [20, 2, 24, 2],
         "ask": "Compare as compras de 20 e de 24.",
         "q": "Quantos pães a mais cabem depois?",
-        "hint": "Compare doze com dez.",
+        "hint": "Conte os pães de cada compra. Depois compare.",
         "opts": ["4", "12", "2"],
         "proof": []
       },
@@ -2223,7 +2223,7 @@
         "p": [5, 1, 4, 6, 9],
         "ask": "Teste as mesmas caixas na nova data.",
         "q": "Agora quais abrem a tempo?",
-        "hint": "O dia quatro vem antes do cinco.",
+        "hint": "Compare o dia de abrir de cada caixa com o dia cinco.",
         "opts": ["Só A", "Só B", "As duas"],
         "proof": []
       },
@@ -2232,7 +2232,7 @@
         "p": [3, 1, 4, 6, 9],
         "ask": "Veja se uma só caixa atende às duas condições.",
         "q": "Qual caixa sozinha resolve o plano?",
-        "hint": "A tem seis. B tem nove, mas abre no dia quatro.",
+        "hint": "Confira o valor e o dia de cada caixa. As duas coisas precisam dar certo.",
         "opts": ["A", "Nenhuma", "B"],
         "proof": ["Ter 9 sempre basta", "Falta valor ou tempo"]
       }
@@ -2279,7 +2279,7 @@
         "p": [4, 2],
         "ask": "Monte os dois pedidos contando uma entrega.",
         "q": "Qual banca custa menos para quatro?",
-        "hint": "Compare quatorze com dezesseis.",
+        "hint": "Calcule o total de cada banca, com uma entrega só.",
         "opts": ["A", "B", "Empate"],
         "proof": ["A entrega é paga uma vez", "Cada pacote paga entrega"]
       }
@@ -2308,7 +2308,7 @@
         "p": [5, 4, 6],
         "ask": "Teste os dois caminhos.",
         "q": "Qual caminho termina uma moeda acima?",
-        "hint": "Procure o seis.",
+        "hint": "Compare o fim de cada caminho com o cinco.",
         "opts": ["Os dois", "B", "A"],
         "proof": []
       },

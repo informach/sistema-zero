@@ -1,0 +1,3163 @@
+{
+  "curso": "olitef-explorador-fundamentos",
+  "versao": 1,
+  "clipes": [
+    {
+      "clipe": "olitef-explorador-fundamentos-a01-p01",
+      "aula": 1,
+      "duracaoEstimadaS": 64,
+      "elenco": ["helena", "debinha-crianca", "dede-crianca"],
+      "cenario": "calcada-livraria",
+      "objetos": [
+        "ficha",
+        "carteira",
+        "bola",
+        "livro",
+        "jogo-cartas",
+        "balao-pensamento",
+        "seta-troca",
+        "balcao-lugares",
+        "figurante-livreiro"
+      ],
+      "planos": [
+        {
+          "ancora": "Debinha tem uma bola e quer muito um livro de histórias",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "É aí que o dinheiro ajuda",
+          "plano": "médio"
+        },
+        {
+          "ancora": "Aqui cada ficha vale um real de brincadeira",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Debinha tem cinco fichas",
+          "plano": "detalhe",
+          "alvo": "carteira"
+        },
+        {
+          "ancora": "Ela entrega uma, duas, três fichas para a livraria",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "E na carteira, quantas fichas ficaram?",
+          "plano": "detalhe",
+          "alvo": "carteira"
+        },
+        {
+          "ancora": "Só que Debinha também gostou do jogo de cartas",
+          "plano": "conjunto"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Debinha tem uma bola e quer muito um livro de histórias",
+          "alvo": "cena",
+          "mecanismo": "aparecer",
+          "detalhe": "Calçada da Vila: Debinha à esquerda com a bola e um balão de pensamento com o livro; Dedé à direita com o livro e um balão com o jogo de cartas. Helena entra pela esquerda."
+        },
+        {
+          "ancora": "Debinha tem uma bola e quer muito um livro de histórias",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "E agora, será que essa troca vai dar certo?",
+          "alvo": "seta-troca",
+          "mecanismo": "contorno progressivo",
+          "detalhe": "Uma seta de troca tracejada liga a bola ao livro. Pausa de 3 s."
+        },
+        {
+          "ancora": "E agora, será que essa troca vai dar certo?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3
+        },
+        {
+          "ancora": "Não deu, porque Dedé não quer o que Debinha tem",
+          "alvo": "seta-troca",
+          "mecanismo": "troca de estado",
+          "detalhe": "A metade da seta que chega a Dedé se apaga; o balão de Dedé continua mostrando o jogo de cartas."
+        },
+        {
+          "ancora": "Não deu, porque Dedé não quer o que Debinha tem",
+          "alvo": "helena",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "É aí que o dinheiro ajuda",
+          "alvo": "ficha",
+          "mecanismo": "aparecer",
+          "detalhe": "Helena em plano médio; ao lado dela, uma ficha grande, amarela com estrela, a mesma do Faça você."
+        },
+        {
+          "ancora": "É aí que o dinheiro ajuda",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Aqui cada ficha vale um real de brincadeira",
+          "alvo": "balcao-lugares",
+          "mecanismo": "aparecer",
+          "detalhe": "Corte para a livraria: o livro na prateleira com três contornos de ficha ao lado e três lugares vazios no tampo do balcão; o livreiro, figurante, atrás do balcão."
+        },
+        {
+          "ancora": "Debinha tem cinco fichas",
+          "alvo": "carteira",
+          "mecanismo": "aparecer",
+          "detalhe": "Carteira aproximada com cinco fichas em fila."
+        },
+        {
+          "ancora": "Ela entrega uma, duas, três fichas para a livraria",
+          "alvo": "ficha",
+          "mecanismo": "mover",
+          "detalhe": "Uma ficha por número falado sai da carteira e encaixa num lugar do balcão, com som curto de encaixe; depois o livro desce para a mão de Debinha."
+        },
+        {
+          "ancora": "E na carteira, quantas fichas ficaram?",
+          "alvo": "carteira",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Carteira com as fichas que sobraram; as três do balcão continuam no canto. Pausa de 3 s."
+        },
+        {
+          "ancora": "E na carteira, quantas fichas ficaram?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3
+        },
+        {
+          "ancora": "Duas",
+          "alvo": "ficha",
+          "mecanismo": "contar",
+          "detalhe": "As duas fichas da carteira acendem, uma por vez."
+        },
+        {
+          "ancora": "Duas",
+          "alvo": "helena",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "Só que Debinha também gostou do jogo de cartas",
+          "alvo": "jogo-cartas",
+          "mecanismo": "comparar lado a lado",
+          "detalhe": "O jogo de cartas aparece na prateleira com três contornos de ficha ao lado das duas fichas da carteira."
+        },
+        {
+          "ancora": "Será que dá para levar?",
+          "alvo": "jogo-cartas",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Imagem parada: três contornos ao lado do jogo e as duas fichas na carteira, sem juntar nada. Pausa de 3 s."
+        },
+        {
+          "ancora": "Será que dá para levar?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3
+        }
+      ],
+      "terminaEm": "Jogo de cartas na prateleira com três contornos de ficha e a carteira de Debinha com as fichas que sobraram, sem nada se mover."
+    },
+    {
+      "clipe": "olitef-explorador-fundamentos-a01-p02",
+      "aula": 1,
+      "duracaoEstimadaS": 61,
+      "elenco": ["helena", "debinha-crianca"],
+      "cenario": "contas-pix",
+      "objetos": [
+        "maquininha",
+        "celular",
+        "meme-notas-asas",
+        "caixa-conta",
+        "seta-pix",
+        "ficha",
+        "predio-banco",
+        "figurante-avo"
+      ],
+      "planos": [
+        {
+          "ancora": "Sabe quando um adulto paga alguma coisa pelo celular",
+          "plano": "próximo",
+          "alvo": "celular"
+        },
+        {
+          "ancora": "Parece que o dinheiro sumiu no ar",
+          "plano": "médio"
+        },
+        {
+          "ancora": "Ele mudou de lugar",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "Quem guarda o registro dessas contas é o banco",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "O celular só levou a ordem",
+          "plano": "médio"
+        },
+        {
+          "ancora": "se o celular desligar depois do Pix, quanto vai ter na conta da família?",
+          "plano": "comparação"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Sabe quando um adulto paga alguma coisa pelo celular",
+          "alvo": "celular",
+          "mecanismo": "aparecer",
+          "detalhe": "Inserto desenhado: uma mão adulta segura um celular com a tela de Pix, sem marca, banco, nome nem número de verdade."
+        },
+        {
+          "ancora": "Sabe quando um adulto paga alguma coisa pelo celular",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Parece que o dinheiro sumiu no ar",
+          "alvo": "meme-notas-asas",
+          "mecanismo": "troca de estado",
+          "detalhe": "Meme vetorial de 2 s: notas com asinhas saem voando do celular e um risco cruza o desenho."
+        },
+        {
+          "ancora": "Parece que o dinheiro sumiu no ar",
+          "alvo": "helena",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Ele mudou de lugar",
+          "alvo": "seta-pix",
+          "mecanismo": "contorno progressivo",
+          "detalhe": "Duas caixas de conta, uma de cada lado, ligadas por uma seta desenhada por contorno progressivo."
+        },
+        {
+          "ancora": "Ele mudou de lugar",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "Olha a conta de brincadeira da família de Debinha",
+          "alvo": "caixa-conta",
+          "mecanismo": "aparecer",
+          "detalhe": "A caixa da esquerda vira a conta da família, com dez fichas em duas fileiras de cinco; a da direita, a conta da lanchonete, vazia. Debinha e a avó, figurante de corpo inteiro, ficam embaixo da conta da família."
+        },
+        {
+          "ancora": "Uma, duas, três, quatro fichas saem da conta da família",
+          "alvo": "ficha",
+          "mecanismo": "trajeto",
+          "detalhe": "Uma ficha por número falado percorre a seta e acende ao chegar à conta da lanchonete. Origem e chegada sempre à vista; nada se duplica."
+        },
+        {
+          "ancora": "Quem guarda o registro dessas contas é o banco",
+          "alvo": "predio-banco",
+          "mecanismo": "aparecer",
+          "detalhe": "O prédio do banco aparece atrás das duas caixas, sem logotipo."
+        },
+        {
+          "ancora": "Quem guarda o registro dessas contas é o banco",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "O celular só levou a ordem",
+          "alvo": "celular",
+          "mecanismo": "troca de estado",
+          "detalhe": "O celular aparece pequeno, com uma setinha só até o banco; a avó cobre a tela com a mão ao digitar."
+        },
+        {
+          "ancora": "O celular só levou a ordem",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "se o celular desligar depois do Pix, quanto vai ter na conta da família?",
+          "alvo": "caixa-conta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "A tela do celular apaga. As fichas da conta da família ficam à vista, sem número escrito e sem contagem. Pausa de 4 s."
+        },
+        {
+          "ancora": "se o celular desligar depois do Pix, quanto vai ter na conta da família?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 4
+        }
+      ],
+      "terminaEm": "As duas contas lado a lado com o celular apagado; as fichas que ficaram na conta da família à vista, sem número escrito."
+    },
+    {
+      "clipe": "olitef-explorador-fundamentos-a02-p01",
+      "aula": 2,
+      "duracaoEstimadaS": 62,
+      "elenco": ["helena", "debinha-crianca"],
+      "cenario": "vitrine-chuva",
+      "objetos": [
+        "capa-chuva",
+        "bola",
+        "placa-desconto",
+        "retrato-quarto",
+        "gotas",
+        "bola-furada",
+        "figurantes-time"
+      ],
+      "planos": [
+        {
+          "ancora": "Está chovendo na Vila",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "uma capa de chuva do tamanho dela e uma bola nova",
+          "plano": "próximo",
+          "alvo": "vitrine"
+        },
+        {
+          "ancora": "O que ajuda agora?",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Querer a bola é natural",
+          "plano": "médio"
+        },
+        {
+          "ancora": "Mas Debinha já tem uma bola em casa",
+          "plano": "próximo"
+        },
+        {
+          "ancora": "é a capa que impede a roupa de molhar",
+          "plano": "conjunto"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Está chovendo na Vila",
+          "alvo": "cena",
+          "mecanismo": "aparecer",
+          "detalhe": "Rua com chuva; Debinha com um capuz improvisado diante da vitrine. Helena entra pela esquerda, de guarda-chuva."
+        },
+        {
+          "ancora": "Está chovendo na Vila",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "uma capa de chuva do tamanho dela e uma bola nova",
+          "alvo": "capa-chuva",
+          "mecanismo": "comparar lado a lado",
+          "detalhe": "Na vitrine, a capa e a bola lado a lado, do mesmo tamanho."
+        },
+        {
+          "ancora": "uma placa piscando",
+          "alvo": "placa-desconto",
+          "mecanismo": "troca de estado",
+          "detalhe": "A placa de desconto pisca uma única vez sobre a bola."
+        },
+        {
+          "ancora": "O que ajuda agora?",
+          "alvo": "capa-chuva",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Capa e bola paradas na vitrine, com o mesmo destaque. Pausa de 3 s."
+        },
+        {
+          "ancora": "O que ajuda agora?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3
+        },
+        {
+          "ancora": "Querer a bola é natural",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Mas Debinha já tem uma bola em casa",
+          "alvo": "retrato-quarto",
+          "mecanismo": "aparecer",
+          "detalhe": "Um pequeno retrato da bola no quarto de Debinha abre no canto."
+        },
+        {
+          "ancora": "Mas Debinha já tem uma bola em casa",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "é a capa que impede a roupa de molhar",
+          "alvo": "capa-chuva",
+          "mecanismo": "troca de estado",
+          "detalhe": "Debinha veste a capa e as gotas escorrem por ela."
+        },
+        {
+          "ancora": "Uma semana depois, o sol apareceu",
+          "alvo": "bola-furada",
+          "mecanismo": "troca de estado",
+          "detalhe": "Fusão para a quadra com sol: o time, figurantes, sem bola; a bola do time murcha no chão, furada."
+        },
+        {
+          "ancora": "Uma semana depois, o sol apareceu",
+          "alvo": "helena",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "E agora, o que faz falta?",
+          "alvo": "bola-furada",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Quadra parada, sem bola nova e sem destaque. Pausa de 3 s."
+        },
+        {
+          "ancora": "E agora, o que faz falta?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3
+        }
+      ],
+      "terminaEm": "Quadra com sol, o time parado e a bola furada no chão; nada é escolhido."
+    },
+    {
+      "clipe": "olitef-explorador-fundamentos-a02-p02",
+      "aula": 2,
+      "duracaoEstimadaS": 55,
+      "elenco": ["helena", "dede-crianca"],
+      "cenario": "folha-colunas",
+      "objetos": [
+        "ficha",
+        "carteira",
+        "folha-colunas",
+        "seta-entrou",
+        "seta-saiu",
+        "lanche",
+        "copo-suco",
+        "caderno"
+      ],
+      "planos": [
+        {
+          "ancora": "Dedé ganhou oito fichas da avó para o passeio",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "anotar tudo numa folha com duas colunas",
+          "plano": "superior",
+          "alvo": "folha"
+        },
+        {
+          "ancora": "Na volta, Dedé viu um caderno de quatro fichas",
+          "plano": "conjunto"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Dedé ganhou oito fichas da avó para o passeio",
+          "alvo": "cena",
+          "mecanismo": "aparecer",
+          "detalhe": "Dedé à mesa com a carteira e oito fichas numa fileira. Helena entra pela esquerda."
+        },
+        {
+          "ancora": "Dedé ganhou oito fichas da avó para o passeio",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "anotar tudo numa folha com duas colunas",
+          "alvo": "folha-colunas",
+          "mecanismo": "aparecer",
+          "detalhe": "Vista de cima da folha: uma seta entrando no alto de uma coluna e uma seta saindo no alto da outra, sem palavras."
+        },
+        {
+          "ancora": "o lanche custou três fichas",
+          "alvo": "ficha",
+          "mecanismo": "mover",
+          "detalhe": "Três fichas passam da carteira para a coluna do que saiu, uma por vez; o lanche aparece desenhado ao lado."
+        },
+        {
+          "ancora": "depois o suco custou mais duas",
+          "alvo": "ficha",
+          "mecanismo": "mover",
+          "detalhe": "Mais duas fichas passam para a mesma coluna, separadas das três por um pequeno espaço; o copo de suco aparece ao lado."
+        },
+        {
+          "ancora": "tem um nome: saldo",
+          "alvo": "carteira",
+          "mecanismo": "contorno progressivo",
+          "detalhe": "Contorno nas fichas que ficaram na carteira, sem número."
+        },
+        {
+          "ancora": "tem um nome: saldo",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "E quantas ficaram?",
+          "alvo": "folha-colunas",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Folha inteira à vista, nada acende. Pausa de 4 s."
+        },
+        {
+          "ancora": "E quantas ficaram?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Na volta, Dedé viu um caderno de quatro fichas",
+          "alvo": "caderno",
+          "mecanismo": "comparar lado a lado",
+          "detalhe": "O caderno aparece com quatro contornos de ficha ao lado da carteira."
+        },
+        {
+          "ancora": "Com o saldo que sobrou, será que dá para comprar?",
+          "alvo": "caderno",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Imagem parada, sem juntar fichas e contornos. Pausa de 3 s."
+        },
+        {
+          "ancora": "Com o saldo que sobrou, será que dá para comprar?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3
+        }
+      ],
+      "terminaEm": "O caderno com quatro contornos de ficha ao lado da carteira com o saldo; nenhum par feito."
+    },
+    {
+      "clipe": "olitef-explorador-fundamentos-a03-p01",
+      "aula": 3,
+      "duracaoEstimadaS": 63,
+      "elenco": ["helena", "debinha-crianca"],
+      "cenario": "vitrines-ab",
+      "objetos": [
+        "cesta-piquenique",
+        "caixa-suco",
+        "etiqueta",
+        "caminhao-entrega",
+        "quadro-tres-colunas",
+        "ficha"
+      ],
+      "planos": [
+        {
+          "ancora": "Debinha vai fazer um piquenique",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Ela achou a mesma caixa em duas lojas da Vila",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "tem uma letra pequena embaixo do preço",
+          "plano": "detalhe",
+          "alvo": "etiqueta da loja A"
+        },
+        {
+          "ancora": "a loja B entrega sem cobrar nada",
+          "plano": "detalhe",
+          "alvo": "etiqueta da loja B"
+        },
+        {
+          "ancora": "Vamos juntar na loja A",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "Antes de escolher, olhe sempre o preço com tudo junto",
+          "plano": "conjunto"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Debinha vai fazer um piquenique",
+          "alvo": "cena",
+          "mecanismo": "aparecer",
+          "detalhe": "Debinha com uma cesta de piquenique e um balão com a caixa de suco. Helena entra pela esquerda."
+        },
+        {
+          "ancora": "Debinha vai fazer um piquenique",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Ela achou a mesma caixa em duas lojas da Vila",
+          "alvo": "caixa-suco",
+          "mecanismo": "comparar lado a lado",
+          "detalhe": "Duas vitrines lado a lado, a mesma caixa nas duas, as letras A e B nos toldos."
+        },
+        {
+          "ancora": "Na loja A custa dez reais",
+          "alvo": "etiqueta",
+          "mecanismo": "aparecer",
+          "detalhe": "Etiqueta 10 embaixo da caixa da loja A; na fala da loja B, etiqueta 14."
+        },
+        {
+          "ancora": "Qual parece mais barata?",
+          "alvo": "etiqueta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "As duas etiquetas paradas. Pausa de 3 s."
+        },
+        {
+          "ancora": "Qual parece mais barata?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3
+        },
+        {
+          "ancora": "tem uma letra pequena embaixo do preço",
+          "alvo": "caminhao-entrega",
+          "mecanismo": "aparecer",
+          "detalhe": "Aproximar a etiqueta da loja A: embaixo, um caminhãozinho de entrega com 6."
+        },
+        {
+          "ancora": "tem uma letra pequena embaixo do preço",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "a loja B entrega sem cobrar nada",
+          "alvo": "caminhao-entrega",
+          "mecanismo": "aparecer",
+          "detalhe": "O caminhãozinho da loja B com 0."
+        },
+        {
+          "ancora": "Vamos juntar na loja A",
+          "alvo": "quadro-tres-colunas",
+          "mecanismo": "contar",
+          "detalhe": "Quadro com preço, entrega e total, uma coluna por vez. Na contagem a partir do dez, uma ficha acende a cada número falado até dezesseis."
+        },
+        {
+          "ancora": "Vamos juntar na loja A",
+          "alvo": "helena",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "qual loja custa menos?",
+          "alvo": "quadro-tres-colunas",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Totais 16 e 14 lado a lado, na mesma escala. Pausa de 3 s."
+        },
+        {
+          "ancora": "qual loja custa menos?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3
+        },
+        {
+          "ancora": "A loja B!",
+          "alvo": "quadro-tres-colunas",
+          "mecanismo": "contorno progressivo",
+          "detalhe": "Contorno no total da loja B."
+        },
+        {
+          "ancora": "A loja B!",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Antes de escolher, olhe sempre o preço com tudo junto",
+          "alvo": "cena",
+          "mecanismo": "troca de estado",
+          "detalhe": "Volta às duas vitrines com as etiquetas e os caminhõezinhos, sem total."
+        },
+        {
+          "ancora": "Antes de escolher, olhe sempre o preço com tudo junto",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "As duas vitrines com preço e entrega à vista e o total ainda não montado."
+    },
+    {
+      "clipe": "olitef-explorador-fundamentos-a03-p02",
+      "aula": 3,
+      "duracaoEstimadaS": 52,
+      "elenco": ["helena", "dede-crianca"],
+      "cenario": "estante-cofrinho",
+      "objetos": [
+        "livro-dinossauro",
+        "cofrinho-seis-lugares",
+        "ficha",
+        "calendario-semanas",
+        "nuvem-cinza"
+      ],
+      "planos": [
+        {
+          "ancora": "Dedé quer um livro de dinossauros",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Olha o cofrinho com seis lugares",
+          "plano": "próximo",
+          "alvo": "cofrinho"
+        },
+        {
+          "ancora": "toda semana ele vai colocar mais duas fichas",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "O dinheiro que a gente coloca para juntar se chama depósito",
+          "plano": "médio"
+        },
+        {
+          "ancora": "Na primeira semana, mais dois lugares se enchem",
+          "plano": "próximo",
+          "alvo": "cofrinho"
+        },
+        {
+          "ancora": "em que semana o cofrinho fica cheio?",
+          "plano": "conjunto"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Dedé quer um livro de dinossauros",
+          "alvo": "cena",
+          "mecanismo": "aparecer",
+          "detalhe": "Dedé diante da estante; o livro com seis contornos de ficha ao lado. Helena entra pela esquerda."
+        },
+        {
+          "ancora": "Dedé quer um livro de dinossauros",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Olha o cofrinho com seis lugares",
+          "alvo": "cofrinho-seis-lugares",
+          "mecanismo": "aparecer",
+          "detalhe": "Cofrinho transparente visto de frente, seis lugares em fila, dois com ficha."
+        },
+        {
+          "ancora": "Quantas fichas ainda faltam?",
+          "alvo": "cofrinho-seis-lugares",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Os quatro lugares vazios pulsam devagar. Pausa de 3 s."
+        },
+        {
+          "ancora": "Quantas fichas ainda faltam?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3
+        },
+        {
+          "ancora": "Faltam quatro, os quatro lugares vazios",
+          "alvo": "cofrinho-seis-lugares",
+          "mecanismo": "contar",
+          "detalhe": "Os quatro lugares vazios acendem, um por vez."
+        },
+        {
+          "ancora": "Faltam quatro, os quatro lugares vazios",
+          "alvo": "helena",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "toda semana ele vai colocar mais duas fichas",
+          "alvo": "calendario-semanas",
+          "mecanismo": "aparecer",
+          "detalhe": "Uma faixa de calendário com hoje, primeira semana e segunda semana aparece embaixo do cofrinho."
+        },
+        {
+          "ancora": "O dinheiro que a gente coloca para juntar se chama depósito",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Na primeira semana, mais dois lugares se enchem",
+          "alvo": "ficha",
+          "mecanismo": "mover",
+          "detalhe": "Duas fichas entram juntas pela fenda e ocupam o terceiro e o quarto lugares; a primeira semana ganha um traço."
+        },
+        {
+          "ancora": "em que semana o cofrinho fica cheio?",
+          "alvo": "cofrinho-seis-lugares",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Os dois lugares vazios pulsam. Pausa de 3 s."
+        },
+        {
+          "ancora": "em que semana o cofrinho fica cheio?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3
+        },
+        {
+          "ancora": "o dia do livro muda?",
+          "alvo": "nuvem-cinza",
+          "mecanismo": "troca de estado",
+          "detalhe": "Uma semana do calendário ganha uma nuvem cinza e nenhuma ficha. Pausa de 3 s."
+        },
+        {
+          "ancora": "o dia do livro muda?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3
+        }
+      ],
+      "terminaEm": "Cofrinho com dois lugares vazios e o calendário com uma semana de nuvem cinza, sem ficha; nenhuma semana marcada como a da meta."
+    },
+    {
+      "clipe": "olitef-explorador-fundamentos-a04-p01",
+      "aula": 4,
+      "duracaoEstimadaS": 61,
+      "elenco": ["helena", "debinha-crianca", "dede-crianca"],
+      "cenario": "mesa-gincana",
+      "objetos": ["ficha", "cartao-azul-circulo", "cartao-verde-triangulo", "etiqueta-50"],
+      "planos": [
+        {
+          "ancora": "Debinha e Dedé vão dividir oito fichas da gincana da Vila",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Como dá para dividir sem errar?",
+          "plano": "superior",
+          "alvo": "mesa"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Debinha e Dedé vão dividir oito fichas da gincana da Vila",
+          "alvo": "cena",
+          "mecanismo": "aparecer",
+          "detalhe": "Mesa da gincana: oito fichas em fila no meio; à esquerda o cartão azul com um círculo, à direita o cartão verde com um triângulo. Debinha de um lado, Dedé do outro, os dois de colete de gincana."
+        },
+        {
+          "ancora": "Debinha e Dedé vão dividir oito fichas da gincana da Vila",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Como dá para dividir sem errar?",
+          "alvo": "ficha",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Fichas paradas no meio da mesa. Pausa de 3 s."
+        },
+        {
+          "ancora": "Como dá para dividir sem errar?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3
+        },
+        {
+          "ancora": "Um jeito bom é dar uma ficha para cada lado",
+          "alvo": "ficha",
+          "mecanismo": "separar e juntar",
+          "detalhe": "As fichas vão uma para cada lado, alternando; as de lados opostos ficam alinhadas em pares."
+        },
+        {
+          "ancora": "Pronto, quatro de cada lado",
+          "alvo": "ficha",
+          "mecanismo": "contar",
+          "detalhe": "Cada grupo acende ficha por ficha."
+        },
+        {
+          "ancora": "cada parte é a metade",
+          "alvo": "ficha",
+          "mecanismo": "contorno progressivo",
+          "detalhe": "Um contorno envolve um dos grupos."
+        },
+        {
+          "ancora": "cada parte é a metade",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "cinquenta por cento",
+          "alvo": "etiqueta-50",
+          "mecanismo": "aparecer",
+          "detalhe": "A etiqueta 50% aparece ao lado do grupo contornado."
+        },
+        {
+          "ancora": "cinquenta por cento",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Aí chegaram mais duas fichas",
+          "alvo": "ficha",
+          "mecanismo": "mover",
+          "detalhe": "Duas fichas entram no meio da mesa e param."
+        },
+        {
+          "ancora": "Como você faria para as duas equipes continuarem com a metade?",
+          "alvo": "ficha",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "As duas fichas paradas no meio, sem ir para lado nenhum. Pausa de 4 s."
+        },
+        {
+          "ancora": "Como você faria para as duas equipes continuarem com a metade?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 4
+        }
+      ],
+      "terminaEm": "Dois grupos de quatro com a etiqueta 50% e duas fichas paradas no meio da mesa."
+    },
+    {
+      "clipe": "olitef-explorador-fundamentos-a04-p02",
+      "aula": 4,
+      "duracaoEstimadaS": 58,
+      "elenco": ["helena", "dede-crianca"],
+      "cenario": "vitrine-brinquedos",
+      "objetos": [
+        "carrinho",
+        "ficha",
+        "cartaz-desconto",
+        "etiqueta",
+        "area-paga",
+        "area-desconto-tesoura"
+      ],
+      "planos": [
+        {
+          "ancora": "Dedé quer um carrinho que custava dez fichas",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "desconto!",
+          "plano": "próximo",
+          "alvo": "vitrine"
+        },
+        {
+          "ancora": "Agora o carrinho custa oito",
+          "plano": "próximo",
+          "alvo": "etiquetas"
+        },
+        {
+          "ancora": "quanto a loja tirou do preço?",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "a gente separa oito de um lado",
+          "plano": "superior",
+          "alvo": "fichas"
+        },
+        {
+          "ancora": "metade de desconto!",
+          "plano": "conjunto"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Dedé quer um carrinho que custava dez fichas",
+          "alvo": "cena",
+          "mecanismo": "aparecer",
+          "detalhe": "Dedé diante da vitrine; ao lado do carrinho, dez fichas em duas fileiras de cinco. Helena entra pela esquerda."
+        },
+        {
+          "ancora": "Dedé quer um carrinho que custava dez fichas",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "desconto!",
+          "alvo": "cartaz-desconto",
+          "mecanismo": "aparecer",
+          "detalhe": "O cartaz de desconto aparece uma vez, sem piscar sem parar."
+        },
+        {
+          "ancora": "Agora o carrinho custa oito",
+          "alvo": "etiqueta",
+          "mecanismo": "troca de estado",
+          "detalhe": "A etiqueta 10 ganha um risco e a etiqueta 8 aparece ao lado."
+        },
+        {
+          "ancora": "quanto a loja tirou do preço?",
+          "alvo": "etiqueta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Tudo parado. Pausa de 3 s."
+        },
+        {
+          "ancora": "quanto a loja tirou do preço?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3
+        },
+        {
+          "ancora": "a gente separa oito de um lado",
+          "alvo": "ficha",
+          "mecanismo": "separar e juntar",
+          "detalhe": "Oito fichas deslizam para a área do que Dedé paga, uma fileira por vez; as outras ficam na área do desconto, marcada por uma tesourinha."
+        },
+        {
+          "ancora": "um é o que sai do preço e o outro é o que você paga",
+          "alvo": "area-desconto-tesoura",
+          "mecanismo": "comparar lado a lado",
+          "detalhe": "A área do desconto acende, depois a área do que se paga."
+        },
+        {
+          "ancora": "um é o que sai do preço e o outro é o que você paga",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "metade de desconto!",
+          "alvo": "cartaz-desconto",
+          "mecanismo": "troca de estado",
+          "detalhe": "As dez fichas voltam a ficar juntas e um cartaz novo aparece."
+        },
+        {
+          "ancora": "quanto Dedé vai pagar?",
+          "alvo": "ficha",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "As dez fichas juntas, sem separar. Pausa de 4 s."
+        },
+        {
+          "ancora": "quanto Dedé vai pagar?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 4
+        }
+      ],
+      "terminaEm": "Dez fichas juntas ao lado do carrinho, com o cartaz de metade de desconto e as duas áreas vazias."
+    },
+    {
+      "clipe": "olitef-explorador-fundamentos-a05-p01",
+      "aula": 5,
+      "duracaoEstimadaS": 69,
+      "elenco": ["helena", "dede-crianca"],
+      "cenario": "banco-brincadeira",
+      "objetos": ["ficha-azul", "ficha-dourada", "quadro-rodadas", "figurante-caixa-banco"],
+      "planos": [
+        {
+          "ancora": "Sabe quando alguém empresta uma coisa",
+          "plano": "médio"
+        },
+        {
+          "ancora": "Dedé pegou dez fichas emprestadas",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Essa ficha a mais se chama juro",
+          "plano": "próximo",
+          "alvo": "fichas"
+        },
+        {
+          "ancora": "depois da primeira rodada",
+          "plano": "comparação"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Sabe quando alguém empresta uma coisa",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Dedé pegou dez fichas emprestadas",
+          "alvo": "ficha-azul",
+          "mecanismo": "mover",
+          "detalhe": "Balcão do banco de brincadeira: dez fichas azuis em duas fileiras passam para a mão de Dedé; a atendente, figurante, sorri atrás do balcão."
+        },
+        {
+          "ancora": "Essa ficha a mais se chama juro",
+          "alvo": "ficha-dourada",
+          "mecanismo": "aparecer",
+          "detalhe": "Uma ficha dourada aparece ao lado das dez, com contorno."
+        },
+        {
+          "ancora": "Essa ficha a mais se chama juro",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "depois da primeira rodada",
+          "alvo": "quadro-rodadas",
+          "mecanismo": "aparecer",
+          "detalhe": "Quadro com as colunas início, primeira e segunda rodada; na primeira, as dez azuis e uma dourada."
+        },
+        {
+          "ancora": "Depois da segunda rodada",
+          "alvo": "ficha-dourada",
+          "mecanismo": "mover",
+          "detalhe": "Entra mais uma dourada; as dez azuis não se movem."
+        },
+        {
+          "ancora": "Depois da segunda rodada",
+          "alvo": "helena",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "das doze, quantas são de juro?",
+          "alvo": "ficha-dourada",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "As douradas à vista, sem contorno. Pausa de 3 s."
+        },
+        {
+          "ancora": "das doze, quantas são de juro?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3
+        },
+        {
+          "ancora": "São duas, uma de cada rodada",
+          "alvo": "ficha-dourada",
+          "mecanismo": "contar",
+          "detalhe": "As duas douradas acendem, uma por vez."
+        },
+        {
+          "ancora": "São duas, uma de cada rodada",
+          "alvo": "helena",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "ele se chama juro simples",
+          "alvo": "ficha-dourada",
+          "mecanismo": "contorno progressivo",
+          "detalhe": "As duas douradas ganham o mesmo contorno."
+        },
+        {
+          "ancora": "ele se chama juro simples",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "E se passar mais uma rodada",
+          "alvo": "quadro-rodadas",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "A coluna da terceira rodada aparece vazia e pulsando. Pausa de 3 s."
+        },
+        {
+          "ancora": "E se passar mais uma rodada",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3
+        }
+      ],
+      "terminaEm": "Quadro com início, primeira e segunda rodada preenchidas e a coluna da terceira vazia pulsando."
+    },
+    {
+      "clipe": "olitef-explorador-fundamentos-a05-p02",
+      "aula": 5,
+      "duracaoEstimadaS": 67,
+      "elenco": ["helena"],
+      "cenario": "mesa-trilhas",
+      "objetos": [
+        "meme-bola-neve",
+        "trilha-quadrado",
+        "trilha-estrela",
+        "ficha",
+        "contorno-pontilhado",
+        "selo-brincadeira"
+      ],
+      "planos": [
+        {
+          "ancora": "Sabe a bola de neve que desce o morro?",
+          "plano": "médio"
+        },
+        {
+          "ancora": "imagine duas trilhas de fichas",
+          "plano": "superior",
+          "alvo": "trilhas"
+        },
+        {
+          "ancora": "a gente chama de juros compostos",
+          "plano": "médio"
+        },
+        {
+          "ancora": "E na próxima rodada, embaixo, quantas fichas vão entrar?",
+          "plano": "superior",
+          "alvo": "trilhas"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Sabe a bola de neve que desce o morro?",
+          "alvo": "meme-bola-neve",
+          "mecanismo": "troca de estado",
+          "detalhe": "Meme vetorial de 2 a 3 s: uma bola de neve rolando morro abaixo e crescendo."
+        },
+        {
+          "ancora": "Sabe a bola de neve que desce o morro?",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "imagine duas trilhas de fichas",
+          "alvo": "trilha-quadrado",
+          "mecanismo": "aparecer",
+          "detalhe": "Duas trilhas horizontais, a de cima marcada com um quadrado e a de baixo com uma estrela, cada uma com duas fichas no início."
+        },
+        {
+          "ancora": "entram sempre mais duas por rodada",
+          "alvo": "trilha-quadrado",
+          "mecanismo": "mover",
+          "detalhe": "Duas fichas entram na trilha de cima."
+        },
+        {
+          "ancora": "entra um grupo igual ao que já está lá",
+          "alvo": "trilha-estrela",
+          "mecanismo": "copiar",
+          "detalhe": "O grupo de baixo é copiado por um contorno pontilhado, e o contorno vira ficha."
+        },
+        {
+          "ancora": "Deu empate",
+          "alvo": "trilha-estrela",
+          "mecanismo": "comparar lado a lado",
+          "detalhe": "As duas trilhas com quatro fichas, alinhadas por pares."
+        },
+        {
+          "ancora": "Deu empate",
+          "alvo": "helena",
+          "pose": "comemorar"
+        },
+        {
+          "ancora": "a gente chama de juros compostos",
+          "alvo": "meme-bola-neve",
+          "mecanismo": "aparecer",
+          "detalhe": "A bola de neve volta pequena no canto por um instante."
+        },
+        {
+          "ancora": "a gente chama de juros compostos",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Essas regras são de brincadeira",
+          "alvo": "selo-brincadeira",
+          "mecanismo": "aparecer",
+          "detalhe": "Um selo de brincadeira aparece no canto do quadro."
+        },
+        {
+          "ancora": "Essas regras são de brincadeira",
+          "alvo": "helena",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "E na próxima rodada, embaixo, quantas fichas vão entrar?",
+          "alvo": "trilha-estrela",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O espaço da próxima rodada vazio nas duas trilhas. Pausa de 4 s."
+        },
+        {
+          "ancora": "E na próxima rodada, embaixo, quantas fichas vão entrar?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 4
+        }
+      ],
+      "terminaEm": "As duas trilhas empatadas em quatro e o espaço da próxima rodada vazio nas duas; nenhuma ficha nova entra."
+    },
+    {
+      "clipe": "olitef-explorador-fundamentos-a06-p01",
+      "aula": 6,
+      "duracaoEstimadaS": 56,
+      "elenco": ["helena", "debinha-crianca"],
+      "cenario": "loja-calendario",
+      "objetos": ["bicicleta-brinquedo", "ficha", "calendario-semanas", "total-corrido"],
+      "planos": [
+        {
+          "ancora": "Debinha quer uma bicicleta de brinquedo",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "ela custa seis fichas para pagar hoje",
+          "plano": "próximo",
+          "alvo": "etiqueta"
+        },
+        {
+          "ancora": "três parcelas de três fichas",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "Debinha leva a bicicleta hoje",
+          "plano": "conjunto"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Debinha quer uma bicicleta de brinquedo",
+          "alvo": "cena",
+          "mecanismo": "aparecer",
+          "detalhe": "Loja de brinquedos: Debinha diante da bicicleta. Helena entra pela esquerda."
+        },
+        {
+          "ancora": "Debinha quer uma bicicleta de brinquedo",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "ela custa seis fichas para pagar hoje",
+          "alvo": "ficha",
+          "mecanismo": "aparecer",
+          "detalhe": "Seis fichas em fila ao lado da etiqueta."
+        },
+        {
+          "ancora": "três parcelas de três fichas",
+          "alvo": "calendario-semanas",
+          "mecanismo": "aparecer",
+          "detalhe": "Faixa de calendário com três semanas, cada uma com três lugares de ficha vazios."
+        },
+        {
+          "ancora": "quantas fichas vão sair até o fim?",
+          "alvo": "calendario-semanas",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Tudo parado. Pausa de 3 s."
+        },
+        {
+          "ancora": "quantas fichas vão sair até o fim?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3
+        },
+        {
+          "ancora": "Vamos juntar as parcelas no calendário",
+          "alvo": "calendario-semanas",
+          "mecanismo": "contar",
+          "detalhe": "Cada semana se enche com três fichas quando é falada; um total corre embaixo: 3, 6, 9."
+        },
+        {
+          "ancora": "Vamos juntar as parcelas no calendário",
+          "alvo": "helena",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "três a mais do que pagando hoje",
+          "alvo": "ficha",
+          "mecanismo": "comparar lado a lado",
+          "detalhe": "As seis fichas à vista alinhadas por pares com as nove; as três sem par ganham contorno."
+        },
+        {
+          "ancora": "três a mais do que pagando hoje",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "Debinha leva a bicicleta hoje",
+          "alvo": "calendario-semanas",
+          "mecanismo": "troca de estado",
+          "detalhe": "Debinha sai com a bicicleta; as duas semanas seguintes do calendário continuam com os lugares marcados."
+        },
+        {
+          "ancora": "Debinha leva a bicicleta hoje",
+          "alvo": "helena",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Agora é a sua vez de juntar as parcelas",
+          "alvo": "calendario-semanas",
+          "mecanismo": "troca de estado",
+          "detalhe": "A cena volta à loja com a bicicleta, os dois jeitos de pagar e o calendário vazio."
+        },
+        {
+          "ancora": "Agora é a sua vez de juntar as parcelas",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "A loja com a bicicleta, as seis fichas à vista e o calendário de três semanas vazio."
+    },
+    {
+      "clipe": "olitef-explorador-fundamentos-a06-p02",
+      "aula": 6,
+      "duracaoEstimadaS": 53,
+      "elenco": ["helena", "dede-crianca"],
+      "cenario": "feira-frutas",
+      "objetos": [
+        "ficha",
+        "maca",
+        "etiqueta",
+        "sacola",
+        "foto-moldura",
+        "calendario-folhas",
+        "interrogacao",
+        "figurantes-feira"
+      ],
+      "planos": [
+        {
+          "ancora": "Dedé foi à feira com dez fichas",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "ele separa um par de fichas",
+          "plano": "próximo",
+          "alvo": "barraca"
+        },
+        {
+          "ancora": "Meses depois",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "ele só consegue levar duas",
+          "plano": "próximo",
+          "alvo": "barraca"
+        },
+        {
+          "ancora": "A gente diz que ele perdeu poder de compra",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "isso tem um nome: inflação",
+          "plano": "conjunto"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Dedé foi à feira com dez fichas",
+          "alvo": "cena",
+          "mecanismo": "aparecer",
+          "detalhe": "Feira de rua: Dedé na barraca de frutas com dez fichas na mão; as maçãs com a etiqueta 2; a feirante, figurante, atrás da barraca. Helena entra pela esquerda."
+        },
+        {
+          "ancora": "Dedé foi à feira com dez fichas",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "ele separa um par de fichas",
+          "alvo": "ficha",
+          "mecanismo": "contar",
+          "detalhe": "As fichas se juntam em pares e cada par puxa uma maçã para a sacola, um par por número falado."
+        },
+        {
+          "ancora": "Couberam cinco maçãs na sacola",
+          "alvo": "foto-moldura",
+          "mecanismo": "copiar",
+          "detalhe": "A sacola com cinco maçãs vai para o canto esquerdo, numa moldura de foto."
+        },
+        {
+          "ancora": "Meses depois",
+          "alvo": "calendario-folhas",
+          "mecanismo": "troca de estado",
+          "detalhe": "As folhas do calendário viram; a mesma barraca, agora com a etiqueta 5."
+        },
+        {
+          "ancora": "ele só consegue levar duas",
+          "alvo": "ficha",
+          "mecanismo": "separar e juntar",
+          "detalhe": "As dez fichas formam dois grupos de cinco e cada grupo puxa uma maçã; a sacola de hoje fica ao lado da foto."
+        },
+        {
+          "ancora": "A gente diz que ele perdeu poder de compra",
+          "alvo": "sacola",
+          "mecanismo": "comparar lado a lado",
+          "detalhe": "As duas sacolas lado a lado, na mesma escala."
+        },
+        {
+          "ancora": "A gente diz que ele perdeu poder de compra",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "isso tem um nome: inflação",
+          "alvo": "figurantes-feira",
+          "mecanismo": "aparecer",
+          "detalhe": "O quadro abre para a feira inteira, com várias barracas e etiquetas sem destaque."
+        },
+        {
+          "ancora": "isso tem um nome: inflação",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "dá para dizer que tudo na Vila ficou mais caro?",
+          "alvo": "interrogacao",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Só a etiqueta da maçã destacada; as outras barracas ganham um ponto de interrogação. Pausa de 4 s."
+        },
+        {
+          "ancora": "dá para dizer que tudo na Vila ficou mais caro?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 4
+        }
+      ],
+      "terminaEm": "A feira inteira com só a etiqueta da maçã destacada e pontos de interrogação nas outras barracas."
+    },
+    {
+      "clipe": "olitef-explorador-fundamentos-a07-p01",
+      "aula": 7,
+      "duracaoEstimadaS": 67,
+      "elenco": ["helena", "debinha-crianca"],
+      "cenario": "jornal-padaria",
+      "objetos": [
+        "jornal-vila",
+        "selo-exemplo",
+        "mostrador-ponteiro",
+        "mesa-copom",
+        "predio-banco-central",
+        "etiqueta-pao",
+        "figurantes-copom",
+        "figurante-padeiro"
+      ],
+      "planos": [
+        {
+          "ancora": "Chegou uma notícia de mentirinha no jornal da Vila",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Que nome estranho, né?",
+          "plano": "médio"
+        },
+        {
+          "ancora": "A Selic é um número que serve de referência para os juros",
+          "plano": "próximo",
+          "alvo": "mostrador"
+        },
+        {
+          "ancora": "Quem decide esse número",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "estava em dez por cento ao ano e passou para doze",
+          "plano": "detalhe",
+          "alvo": "mostrador"
+        },
+        {
+          "ancora": "Agora olhe a padaria da Vila",
+          "plano": "comparação"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Chegou uma notícia de mentirinha no jornal da Vila",
+          "alvo": "jornal-vila",
+          "mecanismo": "aparecer",
+          "detalhe": "Debinha abre o jornal da Vila no banco da praça; um selo de exemplo no canto do jornal. Helena entra pela esquerda."
+        },
+        {
+          "ancora": "Chegou uma notícia de mentirinha no jornal da Vila",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Que nome estranho, né?",
+          "alvo": "helena",
+          "pose": "surpresa"
+        },
+        {
+          "ancora": "A Selic é um número que serve de referência para os juros",
+          "alvo": "mostrador-ponteiro",
+          "mecanismo": "aparecer",
+          "detalhe": "Um mostrador com ponteiro aparece ao lado da palavra Selic."
+        },
+        {
+          "ancora": "A Selic é um número que serve de referência para os juros",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "Quem decide esse número",
+          "alvo": "mesa-copom",
+          "mecanismo": "aparecer",
+          "detalhe": "Mesa redonda com figurantes adultos sem rosto detalhado; a palavra Copom no alto e o prédio do Banco Central ao fundo, sem brasão."
+        },
+        {
+          "ancora": "estava em dez por cento ao ano e passou para doze",
+          "alvo": "mostrador-ponteiro",
+          "mecanismo": "troca de estado",
+          "detalhe": "O ponteiro anda de 10% para 12%, marca por marca, com ao ano sempre à vista."
+        },
+        {
+          "ancora": "Agora olhe a padaria da Vila",
+          "alvo": "etiqueta-pao",
+          "mecanismo": "comparar lado a lado",
+          "detalhe": "Corte para a padaria: a etiqueta do pão com 2 reais, ontem e hoje lado a lado; o padeiro, figurante, atrás do balcão."
+        },
+        {
+          "ancora": "o que subiu",
+          "alvo": "mostrador-ponteiro",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O mostrador e a etiqueta lado a lado, parados. Pausa de 3 s."
+        },
+        {
+          "ancora": "o que subiu",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3
+        },
+        {
+          "ancora": "Só a Selic",
+          "alvo": "mostrador-ponteiro",
+          "mecanismo": "contorno progressivo",
+          "detalhe": "Contorno no mostrador; a etiqueta do pão continua parada."
+        },
+        {
+          "ancora": "Só a Selic",
+          "alvo": "helena",
+          "pose": "apontar-e"
+        },
+        {
+          "ancora": "A notícia não troca a etiqueta do pão na mesma hora",
+          "alvo": "etiqueta-pao",
+          "mecanismo": "aparecer",
+          "detalhe": "Nada muda na etiqueta."
+        },
+        {
+          "ancora": "A notícia não troca a etiqueta do pão na mesma hora",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Mostrador em 12% ao ano ao lado da etiqueta do pão parada em 2 reais."
+    },
+    {
+      "clipe": "olitef-explorador-fundamentos-a07-p02",
+      "aula": 7,
+      "duracaoEstimadaS": 65,
+      "elenco": ["helena", "debinha-crianca", "dede-crianca"],
+      "cenario": "rua-manha",
+      "objetos": [
+        "pao",
+        "bicicleta",
+        "bola",
+        "folha-calendario",
+        "caixa-pib",
+        "casas-interrogacao",
+        "figurante-padeiro",
+        "figurante-mecanico",
+        "figurante-amigo"
+      ],
+      "planos": [
+        {
+          "ancora": "Hoje a Vila acordou cedo",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "A padaria fez pão quentinho",
+          "plano": "próximo",
+          "alvo": "padaria"
+        },
+        {
+          "ancora": "a oficina consertou a bicicleta de Debinha",
+          "plano": "próximo",
+          "alvo": "oficina"
+        },
+        {
+          "ancora": "Dedé vendeu para um amigo a bola que ele já tinha",
+          "plano": "próximo",
+          "alvo": "calçada"
+        },
+        {
+          "ancora": "Qual dessas coisas já existia ontem?",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "este ano a Vila produziu mais",
+          "plano": "conjunto"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Hoje a Vila acordou cedo",
+          "alvo": "cena",
+          "mecanismo": "aparecer",
+          "detalhe": "Rua da Vila de manhã com a padaria, a oficina e a calçada. Helena entra pela esquerda."
+        },
+        {
+          "ancora": "Hoje a Vila acordou cedo",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "A padaria fez pão quentinho",
+          "alvo": "pao",
+          "mecanismo": "aparecer",
+          "detalhe": "O pão sai do forno, com vapor."
+        },
+        {
+          "ancora": "a oficina consertou a bicicleta de Debinha",
+          "alvo": "bicicleta",
+          "mecanismo": "troca de estado",
+          "detalhe": "O mecânico, figurante de macacão, aperta a corrente e a bicicleta brilha uma vez."
+        },
+        {
+          "ancora": "Dedé vendeu para um amigo a bola que ele já tinha",
+          "alvo": "bola",
+          "mecanismo": "mover",
+          "detalhe": "A bola passa da mão de Dedé para a do amigo, figurante."
+        },
+        {
+          "ancora": "Qual dessas coisas já existia ontem?",
+          "alvo": "cena",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "As três cenas lado a lado, paradas. Pausa de 3 s."
+        },
+        {
+          "ancora": "Qual dessas coisas já existia ontem?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3
+        },
+        {
+          "ancora": "A bola, porque ela foi feita muito antes",
+          "alvo": "folha-calendario",
+          "mecanismo": "troca de estado",
+          "detalhe": "A folha do calendário volta a ontem e a bola aparece nela."
+        },
+        {
+          "ancora": "A bola, porque ela foi feita muito antes",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "chega a um número chamado PIB",
+          "alvo": "caixa-pib",
+          "mecanismo": "separar e juntar",
+          "detalhe": "O pão e o conserto entram numa caixa grande com a palavra PIB; a bola fica fora, na folha de ontem."
+        },
+        {
+          "ancora": "chega a um número chamado PIB",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "este ano a Vila produziu mais",
+          "alvo": "caixa-pib",
+          "mecanismo": "troca de estado",
+          "detalhe": "A caixa do PIB cresce."
+        },
+        {
+          "ancora": "este ano a Vila produziu mais",
+          "alvo": "helena",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "dá para saber se cada família da Vila ganhou mais?",
+          "alvo": "casas-interrogacao",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Três casas com pontos de interrogação, sem dividir nada. Pausa de 4 s."
+        },
+        {
+          "ancora": "dá para saber se cada família da Vila ganhou mais?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 4
+        }
+      ],
+      "terminaEm": "A caixa do PIB maior ao lado de três casas com pontos de interrogação, sem nenhuma divisão desenhada."
+    },
+    {
+      "clipe": "olitef-explorador-fundamentos-a08-p01",
+      "aula": 8,
+      "duracaoEstimadaS": 61,
+      "elenco": ["helena", "debinha-crianca"],
+      "cenario": "mesa-cofrinho",
+      "objetos": ["cofrinho", "ficha", "meme-cofrinho-cartola", "extrato-tres-linhas"],
+      "planos": [
+        {
+          "ancora": "Debinha abre o cofrinho e encontra três fichas",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "coloca lá dentro",
+          "plano": "próximo",
+          "alvo": "cofrinho"
+        },
+        {
+          "ancora": "O cofrinho não fabrica fichas",
+          "plano": "médio"
+        },
+        {
+          "ancora": "Num banco, às vezes o dinheiro guardado ganha um pouquinho a mais",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "de onde vai vir esse aumento?",
+          "plano": "conjunto"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Debinha abre o cofrinho e encontra três fichas",
+          "alvo": "cena",
+          "mecanismo": "aparecer",
+          "detalhe": "Mesa do quarto: o cofrinho aberto com três fichas; Debinha segura duas na mão. Helena entra pela esquerda."
+        },
+        {
+          "ancora": "Debinha abre o cofrinho e encontra três fichas",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "coloca lá dentro",
+          "alvo": "ficha",
+          "mecanismo": "mover",
+          "detalhe": "As duas fichas entram pela fenda, com origem e chegada à vista, e a tampa fecha."
+        },
+        {
+          "ancora": "Agora feche os olhos por um instante",
+          "alvo": "cofrinho",
+          "mecanismo": "troca de estado",
+          "detalhe": "A tela escurece devagar e clareia de novo."
+        },
+        {
+          "ancora": "quantas fichas você espera encontrar?",
+          "alvo": "cofrinho",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Cofrinho fechado. Pausa de 3 s."
+        },
+        {
+          "ancora": "quantas fichas você espera encontrar?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3
+        },
+        {
+          "ancora": "Cinco!",
+          "alvo": "ficha",
+          "mecanismo": "contar",
+          "detalhe": "A tampa abre e as fichas acendem uma por número, as três de antes num grupo e as duas novas noutro."
+        },
+        {
+          "ancora": "O cofrinho não fabrica fichas",
+          "alvo": "meme-cofrinho-cartola",
+          "mecanismo": "troca de estado",
+          "detalhe": "Meme vetorial de 2 s: o cofrinho com chapéu de mágico e um X por cima."
+        },
+        {
+          "ancora": "O cofrinho não fabrica fichas",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Num banco, às vezes o dinheiro guardado ganha um pouquinho a mais",
+          "alvo": "extrato-tres-linhas",
+          "mecanismo": "aparecer",
+          "detalhe": "Um extrato desenhado com três linhas: o que tinha, depósito e rendimento, cada uma com um ícone."
+        },
+        {
+          "ancora": "Num banco, às vezes o dinheiro guardado ganha um pouquinho a mais",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "No cofrinho de Debinha não tem rendimento",
+          "alvo": "extrato-tres-linhas",
+          "mecanismo": "troca de estado",
+          "detalhe": "A linha do rendimento fica vazia."
+        },
+        {
+          "ancora": "de onde vai vir esse aumento?",
+          "alvo": "ficha",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Uma ficha na mão de Debinha, ainda fora do cofrinho. Pausa de 3 s."
+        },
+        {
+          "ancora": "de onde vai vir esse aumento?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3
+        }
+      ],
+      "terminaEm": "Debinha segura uma ficha perto do cofrinho, sem colocá-la; o extrato com a linha do rendimento vazia continua no canto."
+    },
+    {
+      "clipe": "olitef-explorador-fundamentos-a08-p02",
+      "aula": 8,
+      "duracaoEstimadaS": 54,
+      "elenco": ["helena", "dede-crianca"],
+      "cenario": "caixas-calendario",
+      "objetos": [
+        "bilhete-passeio",
+        "caixa-a-aberta",
+        "caixa-b-cadeado",
+        "calendario-dias",
+        "ficha"
+      ],
+      "planos": [
+        {
+          "ancora": "Dedé vai precisar de fichas amanhã",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Ele guardou fichas em duas caixas",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "A caixa A, porque ela já abre",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "As fichas da caixa B existem, mas ainda estão presas",
+          "plano": "próximo",
+          "alvo": "caixa B"
+        },
+        {
+          "ancora": "tem um nome: liquidez",
+          "plano": "comparação"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Dedé vai precisar de fichas amanhã",
+          "alvo": "cena",
+          "mecanismo": "aparecer",
+          "detalhe": "Dedé com o bilhete do passeio, desenhado com um ônibus. Helena entra pela esquerda."
+        },
+        {
+          "ancora": "Dedé vai precisar de fichas amanhã",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Ele guardou fichas em duas caixas",
+          "alvo": "caixa-b-cadeado",
+          "mecanismo": "comparar lado a lado",
+          "detalhe": "Duas caixas iguais: a A com a tampa aberta e a letra A, a B com cadeado e a letra B."
+        },
+        {
+          "ancora": "hoje ainda é dia um",
+          "alvo": "calendario-dias",
+          "mecanismo": "aparecer",
+          "detalhe": "Faixa de calendário com hoje, amanhã e dia cinco; hoje destacado."
+        },
+        {
+          "ancora": "qual caixa ajuda Dedé?",
+          "alvo": "calendario-dias",
+          "mecanismo": "troca de estado",
+          "detalhe": "O destaque passa para amanhã; as caixas paradas. Pausa de 3 s."
+        },
+        {
+          "ancora": "qual caixa ajuda Dedé?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3
+        },
+        {
+          "ancora": "A caixa A, porque ela já abre",
+          "alvo": "caixa-a-aberta",
+          "mecanismo": "mover",
+          "detalhe": "Dedé tira fichas da caixa A."
+        },
+        {
+          "ancora": "As fichas da caixa B existem, mas ainda estão presas",
+          "alvo": "caixa-b-cadeado",
+          "mecanismo": "aparecer",
+          "detalhe": "As fichas aparecem por uma janelinha da caixa B, com o cadeado fechado."
+        },
+        {
+          "ancora": "As fichas da caixa B existem, mas ainda estão presas",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "tem um nome: liquidez",
+          "alvo": "caixa-a-aberta",
+          "mecanismo": "aparecer",
+          "detalhe": "A palavra liquidez aparece junto da caixa A."
+        },
+        {
+          "ancora": "tem um nome: liquidez",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "imagine que o passeio foi adiado para o dia cinco",
+          "alvo": "bilhete-passeio",
+          "mecanismo": "trajeto",
+          "detalhe": "O bilhete do passeio desliza no calendário até o dia cinco."
+        },
+        {
+          "ancora": "imagine que o passeio foi adiado para o dia cinco",
+          "alvo": "helena",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "quais caixas servem?",
+          "alvo": "caixa-b-cadeado",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Calendário no dia cinco e o cadeado da B ainda fechado. Pausa de 4 s."
+        },
+        {
+          "ancora": "quais caixas servem?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 4
+        }
+      ],
+      "terminaEm": "O bilhete no dia cinco, a caixa A aberta e a caixa B ainda com o cadeado fechado; nada é escolhido."
+    },
+    {
+      "clipe": "olitef-explorador-fundamentos-a09-p01",
+      "aula": 9,
+      "duracaoEstimadaS": 66,
+      "elenco": ["helena", "debinha-crianca"],
+      "cenario": "mesa-envelopes",
+      "objetos": [
+        "ficha",
+        "envelope",
+        "cartao-taxa",
+        "cadeado",
+        "ponteiro",
+        "legenda-lateral",
+        "seta-volta",
+        "interrogacao"
+      ],
+      "planos": [
+        {
+          "ancora": "Quando alguém empresta dinheiro",
+          "plano": "médio"
+        },
+        {
+          "ancora": "Debinha abriu três envelopes",
+          "plano": "superior",
+          "alvo": "mesa"
+        },
+        {
+          "ancora": "quem pegou emprestado pode não conseguir pagar",
+          "plano": "médio"
+        },
+        {
+          "ancora": "Agora é a sua vez de ligar cada cartão à sua regra",
+          "plano": "superior",
+          "alvo": "mesa"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Quando alguém empresta dinheiro",
+          "alvo": "ficha",
+          "mecanismo": "trajeto",
+          "detalhe": "Uma ficha vai de uma mão a outra e volta com uma ficha a mais, por um trajeto em arco, ao lado de Helena."
+        },
+        {
+          "ancora": "Quando alguém empresta dinheiro",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Debinha abriu três envelopes",
+          "alvo": "envelope",
+          "mecanismo": "aparecer",
+          "detalhe": "Vista de cima da mesa: três envelopes fechados; as mãos de Debinha abrem o primeiro."
+        },
+        {
+          "ancora": "No primeiro está escrito: nove por cento ao ano",
+          "alvo": "cadeado",
+          "mecanismo": "aparecer",
+          "detalhe": "O primeiro envelope mostra o cartão 9% ao ano e um cadeado ao lado."
+        },
+        {
+          "ancora": "essa regra se chama prefixada",
+          "alvo": "legenda-lateral",
+          "mecanismo": "aparecer",
+          "detalhe": "A legenda abre na lateral com o cadeado e a palavra prefixada."
+        },
+        {
+          "ancora": "essa regra se chama prefixada",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "No segundo envelope, o juro acompanha um número que pode mudar",
+          "alvo": "ponteiro",
+          "mecanismo": "troca de estado",
+          "detalhe": "O segundo cartão mostra CDI e um ponteiro que oscila; a legenda ganha o ponteiro e a palavra pós-fixada."
+        },
+        {
+          "ancora": "No segundo envelope, o juro acompanha um número que pode mudar",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "No terceiro, aparecem as duas coisas juntas",
+          "alvo": "cartao-taxa",
+          "mecanismo": "aparecer",
+          "detalhe": "O terceiro cartão mostra o ponteiro e o cadeado juntos; a legenda ganha a palavra híbrida."
+        },
+        {
+          "ancora": "Mas saber a regra garante que tudo vai dar certo?",
+          "alvo": "cartao-taxa",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Os três cartões parados. Pausa de 3 s."
+        },
+        {
+          "ancora": "Mas saber a regra garante que tudo vai dar certo?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3
+        },
+        {
+          "ancora": "quem pegou emprestado pode não conseguir pagar",
+          "alvo": "seta-volta",
+          "mecanismo": "troca de estado",
+          "detalhe": "A seta de volta fica tracejada, com um ponto de interrogação."
+        },
+        {
+          "ancora": "quem pegou emprestado pode não conseguir pagar",
+          "alvo": "helena",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Agora é a sua vez de ligar cada cartão à sua regra",
+          "alvo": "cartao-taxa",
+          "mecanismo": "troca de estado",
+          "detalhe": "Os três cartões soltos sobre a mesa; a legenda continua aberta."
+        },
+        {
+          "ancora": "Agora é a sua vez de ligar cada cartão à sua regra",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Três cartões soltos na mesa e a legenda aberta com cadeado, ponteiro e os três nomes."
+    },
+    {
+      "clipe": "olitef-explorador-fundamentos-a09-p02",
+      "aula": 9,
+      "duracaoEstimadaS": 60,
+      "elenco": ["helena", "debinha-crianca"],
+      "cenario": "mesa-cartoes",
+      "objetos": [
+        "jornal-vila",
+        "cartao-sigla",
+        "meme-sopa-letrinhas",
+        "cesta-compras",
+        "ponteiro",
+        "legenda-lateral"
+      ],
+      "planos": [
+        {
+          "ancora": "O jornal da Vila trouxe uns cartões com letras juntas",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Parece sopa de letrinhas",
+          "plano": "médio"
+        },
+        {
+          "ancora": "esses números são de dois tipos",
+          "plano": "superior",
+          "alvo": "mesa"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "O jornal da Vila trouxe uns cartões com letras juntas",
+          "alvo": "cartao-sigla",
+          "mecanismo": "aparecer",
+          "detalhe": "Quatro cartões saem do jornal, misturados: CDI, IPCA, IGP-M e Selic. Debinha segura o jornal."
+        },
+        {
+          "ancora": "O jornal da Vila trouxe uns cartões com letras juntas",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Parece sopa de letrinhas",
+          "alvo": "meme-sopa-letrinhas",
+          "mecanismo": "troca de estado",
+          "detalhe": "Meme vetorial de 2 s: as letras dos cartões boiando numa tigela de sopa."
+        },
+        {
+          "ancora": "Parece sopa de letrinhas",
+          "alvo": "helena",
+          "pose": "surpresa"
+        },
+        {
+          "ancora": "esses números são de dois tipos",
+          "alvo": "cesta-compras",
+          "mecanismo": "aparecer",
+          "detalhe": "Dois espaços vazios abrem na mesa, um com a cesta de compras e outro com o ponteiro."
+        },
+        {
+          "ancora": "Alguns acompanham os preços",
+          "alvo": "cesta-compras",
+          "mecanismo": "troca de estado",
+          "detalhe": "A cesta se enche de desenhos de maçã, pão e passagem de ônibus."
+        },
+        {
+          "ancora": "Outros acompanham os juros",
+          "alvo": "ponteiro",
+          "mecanismo": "troca de estado",
+          "detalhe": "O ponteiro oscila."
+        },
+        {
+          "ancora": "Ela é do grupo do ponteiro",
+          "alvo": "cartao-sigla",
+          "mecanismo": "mover",
+          "detalhe": "Só o cartão Selic desliza para o espaço do ponteiro; os outros três continuam soltos."
+        },
+        {
+          "ancora": "Ela é do grupo do ponteiro",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "a legenda fica aberta o tempo todo",
+          "alvo": "legenda-lateral",
+          "mecanismo": "aparecer",
+          "detalhe": "A legenda aparece na lateral, só com os desenhos da cesta e do ponteiro."
+        },
+        {
+          "ancora": "a legenda fica aberta o tempo todo",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Em qual grupo ela deve procurar?",
+          "alvo": "cartao-sigla",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Os três cartões ainda soltos. Pausa de 4 s."
+        },
+        {
+          "ancora": "Em qual grupo ela deve procurar?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 4
+        }
+      ],
+      "terminaEm": "Selic no espaço do ponteiro, a cesta e o ponteiro na legenda e os outros três cartões soltos."
+    },
+    {
+      "clipe": "olitef-explorador-fundamentos-a10-p01",
+      "aula": 10,
+      "duracaoEstimadaS": 65,
+      "elenco": ["helena", "debinha-crianca", "dede-crianca"],
+      "cenario": "casa-calendario",
+      "objetos": [
+        "cofrinho",
+        "ficha",
+        "caderneta",
+        "calendario-dois-meses",
+        "bolo-aniversario",
+        "figurante-avo"
+      ],
+      "planos": [
+        {
+          "ancora": "Poupar é guardar uma parte para usar depois",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Já a poupança, ou caderneta de poupança",
+          "plano": "próximo",
+          "alvo": "cartão"
+        },
+        {
+          "ancora": "Os nomes são parecidos",
+          "plano": "comparação"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Poupar é guardar uma parte para usar depois",
+          "alvo": "cofrinho",
+          "mecanismo": "aparecer",
+          "detalhe": "Em casa, Debinha coloca uma ficha no cofrinho. Helena entra pela esquerda."
+        },
+        {
+          "ancora": "Poupar é guardar uma parte para usar depois",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Já a poupança, ou caderneta de poupança",
+          "alvo": "caderneta",
+          "mecanismo": "aparecer",
+          "detalhe": "Um cartão do banco com o desenho de uma caderneta."
+        },
+        {
+          "ancora": "Já a poupança, ou caderneta de poupança",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "Os nomes são parecidos",
+          "alvo": "caderneta",
+          "mecanismo": "comparar lado a lado",
+          "detalhe": "As palavras poupar e poupança lado a lado, com o cofrinho embaixo de uma e a caderneta embaixo da outra."
+        },
+        {
+          "ancora": "Os nomes são parecidos",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Olha a regra da poupança no calendário",
+          "alvo": "calendario-dois-meses",
+          "mecanismo": "aparecer",
+          "detalhe": "Calendário de dois meses com o dia cinco marcado nos dois; Dedé e a avó, figurante, ao lado."
+        },
+        {
+          "ancora": "guardou dinheiro na poupança no dia cinco",
+          "alvo": "ficha",
+          "mecanismo": "mover",
+          "detalhe": "Fichas entram na caderneta no primeiro dia cinco."
+        },
+        {
+          "ancora": "Esse dia se chama aniversário da poupança",
+          "alvo": "bolo-aniversario",
+          "mecanismo": "aparecer",
+          "detalhe": "Um pequeno bolo desenhado aparece no dia cinco do mês seguinte."
+        },
+        {
+          "ancora": "no dia vinte?",
+          "alvo": "calendario-dois-meses",
+          "mecanismo": "troca de estado",
+          "detalhe": "O destaque para no dia vinte. Pausa de 3 s."
+        },
+        {
+          "ancora": "no dia vinte?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3
+        },
+        {
+          "ancora": "leva só o que guardou",
+          "alvo": "ficha",
+          "mecanismo": "mover",
+          "detalhe": "As fichas saem da caderneta no dia vinte, e o bolo continua lá na frente, sem ganho."
+        },
+        {
+          "ancora": "leva só o que guardou",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "Agora é a sua vez de olhar o calendário",
+          "alvo": "calendario-dois-meses",
+          "mecanismo": "aparecer",
+          "detalhe": "O calendário inteiro à vista, com o dia cinco, o dia vinte e o bolo."
+        },
+        {
+          "ancora": "Agora é a sua vez de olhar o calendário",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "Calendário de dois meses com o depósito no dia cinco, o dia vinte destacado e o bolo do aniversário."
+    },
+    {
+      "clipe": "olitef-explorador-fundamentos-a10-p02",
+      "aula": 10,
+      "duracaoEstimadaS": 57,
+      "elenco": ["helena", "debinha-crianca"],
+      "cenario": "rua-governo",
+      "objetos": [
+        "escola",
+        "posto-saude",
+        "pracinha",
+        "predio-tesouro",
+        "cartao-titulo",
+        "seta-emprestimo",
+        "calendario-data",
+        "linhas-do-tempo",
+        "figurante-avo"
+      ],
+      "planos": [
+        {
+          "ancora": "Sabe a escola pública, o posto de saúde e a pracinha da Vila?",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Um jeito de emprestar para o governo é comprar um título do Tesouro Nacional",
+          "plano": "próximo",
+          "alvo": "cartão"
+        },
+        {
+          "ancora": "Olha a seta",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "No combinado tem uma data",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "quem recebeu o empréstimo e combinou devolver?",
+          "plano": "conjunto"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Sabe a escola pública, o posto de saúde e a pracinha da Vila?",
+          "alvo": "cena",
+          "mecanismo": "aparecer",
+          "detalhe": "Os três desenhos aparecem um por vez numa rua da Vila."
+        },
+        {
+          "ancora": "Sabe a escola pública, o posto de saúde e a pracinha da Vila?",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Quem cuida deles é o governo",
+          "alvo": "predio-tesouro",
+          "mecanismo": "contorno progressivo",
+          "detalhe": "Um prédio com escadaria e colunas, sem bandeira, brasão ou texto, liga-se aos três por linhas finas."
+        },
+        {
+          "ancora": "Quem cuida deles é o governo",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "Um jeito de emprestar para o governo é comprar um título do Tesouro Nacional",
+          "alvo": "cartao-titulo",
+          "mecanismo": "aparecer",
+          "detalhe": "Um cartão de título aparece na mão da avó, figurante, com Debinha ao lado."
+        },
+        {
+          "ancora": "Olha a seta",
+          "alvo": "seta-emprestimo",
+          "mecanismo": "trajeto",
+          "detalhe": "Uma seta sai da família carregando fichas e chega ao prédio, desenhada por contorno progressivo."
+        },
+        {
+          "ancora": "No combinado tem uma data",
+          "alvo": "calendario-data",
+          "mecanismo": "aparecer",
+          "detalhe": "Um calendário com uma data marcada e uma seta de volta tracejada, com uma ficha a mais."
+        },
+        {
+          "ancora": "No combinado tem uma data",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Tem títulos com objetivos diferentes",
+          "alvo": "linhas-do-tempo",
+          "mecanismo": "comparar lado a lado",
+          "detalhe": "Duas linhas do tempo, uma curta com um capelo de formatura e outra comprida."
+        },
+        {
+          "ancora": "Tem títulos com objetivos diferentes",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "durante cinco anos",
+          "alvo": "linhas-do-tempo",
+          "mecanismo": "contar",
+          "detalhe": "A linha curta ganha cinco marcas."
+        },
+        {
+          "ancora": "quem recebeu o empréstimo e combinou devolver?",
+          "alvo": "seta-emprestimo",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Volta ao plano da seta, sem contorno em ninguém. Pausa de 4 s."
+        },
+        {
+          "ancora": "quem recebeu o empréstimo e combinou devolver?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 4
+        }
+      ],
+      "terminaEm": "A seta da família até o prédio, sem destaque em ninguém, e as duas linhas do tempo no canto."
+    },
+    {
+      "clipe": "olitef-explorador-fundamentos-a11-p01",
+      "aula": 11,
+      "duracaoEstimadaS": 53,
+      "elenco": ["helena", "debinha-crianca"],
+      "cenario": "cartoes-setas",
+      "objetos": [
+        "cartao-cdb",
+        "cartao-debenture",
+        "cartao-acao",
+        "predio-banco",
+        "fabrica-bicicletas",
+        "seta-emprestimo",
+        "seta-volta",
+        "meme-pizza"
+      ],
+      "planos": [
+        {
+          "ancora": "Debinha quer descobrir quem combinou devolver o dinheiro",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "No primeiro está escrito CDB",
+          "plano": "próximo",
+          "alvo": "cartão"
+        },
+        {
+          "ancora": "Siga a seta",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "como uma fatia de uma pizza",
+          "plano": "médio"
+        },
+        {
+          "ancora": "quais são empréstimo e qual é participação?",
+          "plano": "superior",
+          "alvo": "mesa"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Debinha quer descobrir quem combinou devolver o dinheiro",
+          "alvo": "cena",
+          "mecanismo": "aparecer",
+          "detalhe": "Debinha com três cartões em leque, de lupa na mão. Helena entra pela esquerda."
+        },
+        {
+          "ancora": "Debinha quer descobrir quem combinou devolver o dinheiro",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "No primeiro está escrito CDB",
+          "alvo": "cartao-cdb",
+          "mecanismo": "mover",
+          "detalhe": "O cartão CDB vai para o centro."
+        },
+        {
+          "ancora": "Siga a seta",
+          "alvo": "seta-emprestimo",
+          "mecanismo": "trajeto",
+          "detalhe": "Uma seta sai da mão de um adulto carregando fichas e chega ao prédio do banco, sem logotipo."
+        },
+        {
+          "ancora": "quem pegou emprestado e combinou devolver foi o banco",
+          "alvo": "seta-volta",
+          "mecanismo": "contorno progressivo",
+          "detalhe": "Uma seta de volta tracejada sai do banco em direção à pessoa."
+        },
+        {
+          "ancora": "quem pegou emprestado e combinou devolver foi o banco",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "No segundo cartão está escrito debênture",
+          "alvo": "fabrica-bicicletas",
+          "mecanismo": "trajeto",
+          "detalhe": "O cartão debênture vai para o centro; a seta chega a uma fábrica de bicicletas, com a seta de volta tracejada."
+        },
+        {
+          "ancora": "No segundo cartão está escrito debênture",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "O terceiro cartão é diferente",
+          "alvo": "cartao-acao",
+          "mecanismo": "aparecer",
+          "detalhe": "O cartão ação aparece com a fábrica dividida em fatias e uma fatia destacada, sem seta de volta."
+        },
+        {
+          "ancora": "O terceiro cartão é diferente",
+          "alvo": "helena",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "como uma fatia de uma pizza",
+          "alvo": "meme-pizza",
+          "mecanismo": "troca de estado",
+          "detalhe": "Meme vetorial de 2 s: uma pizza com uma fatia saindo."
+        },
+        {
+          "ancora": "quais são empréstimo e qual é participação?",
+          "alvo": "cartao-acao",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Os três cartões soltos e dois espaços vazios, um com a seta de volta e outro com a fatia. Pausa de 3 s."
+        },
+        {
+          "ancora": "quais são empréstimo e qual é participação?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3
+        }
+      ],
+      "terminaEm": "Três cartões soltos e dois espaços vazios, um com a seta de volta e outro com a fatia."
+    },
+    {
+      "clipe": "olitef-explorador-fundamentos-a11-p02",
+      "aula": 11,
+      "duracaoEstimadaS": 58,
+      "elenco": ["helena"],
+      "cenario": "vitrine-banco",
+      "objetos": [
+        "cartao-cdb",
+        "seta-volta",
+        "escudo-fgc",
+        "folha-regras",
+        "cartao-cooperativa",
+        "cartao-acao"
+      ],
+      "planos": [
+        {
+          "ancora": "Lembra do CDB",
+          "plano": "médio"
+        },
+        {
+          "ancora": "existe uma proteção chamada FGC",
+          "plano": "próximo",
+          "alvo": "cartão"
+        },
+        {
+          "ancora": "essas regras ficam escritas",
+          "plano": "médio"
+        },
+        {
+          "ancora": "Na vitrine de um banco da Vila",
+          "plano": "conjunto"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Lembra do CDB",
+          "alvo": "cartao-cdb",
+          "mecanismo": "aparecer",
+          "detalhe": "O cartão CDB com a seta de volta tracejada do banco, ao lado de Helena."
+        },
+        {
+          "ancora": "Lembra do CDB",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "E se o banco quebrar e não conseguir pagar?",
+          "alvo": "seta-volta",
+          "mecanismo": "troca de estado",
+          "detalhe": "A seta de volta se apaga. Pausa de 3 s."
+        },
+        {
+          "ancora": "E se o banco quebrar e não conseguir pagar?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3
+        },
+        {
+          "ancora": "existe uma proteção chamada FGC",
+          "alvo": "escudo-fgc",
+          "mecanismo": "aparecer",
+          "detalhe": "Um escudo com as letras FGC desce e cobre o cartão CDB."
+        },
+        {
+          "ancora": "existe uma proteção chamada FGC",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "Só que esse escudo não protege tudo",
+          "alvo": "escudo-fgc",
+          "mecanismo": "troca de estado",
+          "detalhe": "O escudo encolhe até o tamanho do cartão."
+        },
+        {
+          "ancora": "Só que esse escudo não protege tudo",
+          "alvo": "helena",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "essas regras ficam escritas",
+          "alvo": "folha-regras",
+          "mecanismo": "aparecer",
+          "detalhe": "Uma folha de regras com três ícones em linha (produto, lugar e limite), sem texto miúdo."
+        },
+        {
+          "ancora": "essas regras ficam escritas",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Na vitrine de um banco da Vila",
+          "alvo": "cartao-acao",
+          "mecanismo": "comparar lado a lado",
+          "detalhe": "Vitrine com três cartões lado a lado, CDB, depósito na cooperativa e ação, nenhum com escudo."
+        },
+        {
+          "ancora": "Será que todos ficam protegidos pelo escudo",
+          "alvo": "escudo-fgc",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "O escudo parado acima da vitrine, sem cobrir nenhum cartão. Pausa de 4 s."
+        },
+        {
+          "ancora": "Será que todos ficam protegidos pelo escudo",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 4
+        }
+      ],
+      "terminaEm": "Vitrine com os três cartões e o escudo do FGC parado acima, sem cobrir nenhum."
+    },
+    {
+      "clipe": "olitef-explorador-fundamentos-a12-p01",
+      "aula": 12,
+      "duracaoEstimadaS": 62,
+      "elenco": ["helena", "debinha-crianca"],
+      "cenario": "sorveteria",
+      "objetos": [
+        "meme-pizza",
+        "fachada-quebra-cabeca",
+        "ficha",
+        "bifurcacao",
+        "sol",
+        "casacos",
+        "interrogacao",
+        "figurantes-fila"
+      ],
+      "planos": [
+        {
+          "ancora": "Lembra da fatia de pizza?",
+          "plano": "médio"
+        },
+        {
+          "ancora": "Imagine que a sorveteria da Vila foi dividida em muitos pedacinhos",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Só que o preço desse pedacinho pode mudar",
+          "plano": "comparação"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Lembra da fatia de pizza?",
+          "alvo": "meme-pizza",
+          "mecanismo": "aparecer",
+          "detalhe": "A pizza da aula anterior aparece por um instante no canto."
+        },
+        {
+          "ancora": "Lembra da fatia de pizza?",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Imagine que a sorveteria da Vila foi dividida em muitos pedacinhos",
+          "alvo": "fachada-quebra-cabeca",
+          "mecanismo": "troca de estado",
+          "detalhe": "A fachada da sorveteria se divide em pedacinhos, como um quebra-cabeça."
+        },
+        {
+          "ancora": "Debinha comprou um por dez fichas",
+          "alvo": "ficha",
+          "mecanismo": "mover",
+          "detalhe": "Um pedacinho vai para a mão de Debinha, e dez fichas vão para o balcão."
+        },
+        {
+          "ancora": "Só que o preço desse pedacinho pode mudar",
+          "alvo": "bifurcacao",
+          "mecanismo": "contorno progressivo",
+          "detalhe": "Do pedacinho saem dois caminhos, um para cima e outro para baixo."
+        },
+        {
+          "ancora": "Se chega o verão",
+          "alvo": "sol",
+          "mecanismo": "aparecer",
+          "detalhe": "Caminho de cima: sol, fila na sorveteria e doze fichas na mesma escala das dez."
+        },
+        {
+          "ancora": "Se vem o frio",
+          "alvo": "casacos",
+          "mecanismo": "aparecer",
+          "detalhe": "Caminho de baixo: casacos e cachecóis, a sorveteria vazia e oito fichas."
+        },
+        {
+          "ancora": "Qual dos dois mostra uma queda?",
+          "alvo": "bifurcacao",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Os dois caminhos parados. Pausa de 3 s."
+        },
+        {
+          "ancora": "Qual dos dois mostra uma queda?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3
+        },
+        {
+          "ancora": "No caminho do frio",
+          "alvo": "ficha",
+          "mecanismo": "comparar lado a lado",
+          "detalhe": "As oito fichas ficam lado a lado com as dez, por pares; as duas sem par ganham contorno."
+        },
+        {
+          "ancora": "No caminho do frio",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "E amanhã, sobe ou cai?",
+          "alvo": "interrogacao",
+          "mecanismo": "aparecer",
+          "detalhe": "Um ponto de interrogação no céu; os dois caminhos piscam juntos, com o mesmo destaque."
+        },
+        {
+          "ancora": "E amanhã, sobe ou cai?",
+          "alvo": "helena",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Agora é a sua vez de comparar os caminhos",
+          "alvo": "bifurcacao",
+          "mecanismo": "troca de estado",
+          "detalhe": "A bifurcação parada, sem caminho marcado."
+        },
+        {
+          "ancora": "Agora é a sua vez de comparar os caminhos",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "A bifurcação com o caminho do verão e o do frio com o mesmo destaque e um ponto de interrogação no céu."
+    },
+    {
+      "clipe": "olitef-explorador-fundamentos-a12-p02",
+      "aula": 12,
+      "duracaoEstimadaS": 53,
+      "elenco": ["helena"],
+      "cenario": "feira-bolsa",
+      "objetos": [
+        "pedacinhos-lojas",
+        "feira-pedacinhos",
+        "painel-ficticio",
+        "cartao-b3",
+        "cartao-ibovespa",
+        "contorno-tracejado",
+        "meme-placar",
+        "jogadores",
+        "cartoes-virados"
+      ],
+      "planos": [
+        {
+          "ancora": "Onde as pessoas compram e vendem pedacinhos de empresas?",
+          "plano": "médio"
+        },
+        {
+          "ancora": "Num lugar parecido com uma feira",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "E o Ibovespa?",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "como o placar de um time",
+          "plano": "médio"
+        },
+        {
+          "ancora": "não conta o que cada jogador fez",
+          "plano": "comparação"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Onde as pessoas compram e vendem pedacinhos de empresas?",
+          "alvo": "pedacinhos-lojas",
+          "mecanismo": "aparecer",
+          "detalhe": "Pedacinhos de várias lojas da Vila flutuam no quadro ao lado de Helena."
+        },
+        {
+          "ancora": "Onde as pessoas compram e vendem pedacinhos de empresas?",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Num lugar parecido com uma feira",
+          "alvo": "feira-pedacinhos",
+          "mecanismo": "troca de estado",
+          "detalhe": "Uma feira com barracas em que figurantes trocam cartões de pedacinhos; logo depois ela vira um painel de computadores fictício, sem botão de compra."
+        },
+        {
+          "ancora": "No Brasil, a bolsa se chama B3",
+          "alvo": "cartao-b3",
+          "mecanismo": "contorno progressivo",
+          "detalhe": "O cartão B3 aparece sobre a feira, com um contorno tracejado em volta do lugar."
+        },
+        {
+          "ancora": "E o Ibovespa?",
+          "alvo": "cartao-ibovespa",
+          "mecanismo": "aparecer",
+          "detalhe": "O cartão Ibovespa aparece do outro lado."
+        },
+        {
+          "ancora": "E o Ibovespa?",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "como o placar de um time",
+          "alvo": "meme-placar",
+          "mecanismo": "troca de estado",
+          "detalhe": "Meme vetorial de 2 s: um placar de futebol com o time na frente."
+        },
+        {
+          "ancora": "como o placar de um time",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "não conta o que cada jogador fez",
+          "alvo": "jogadores",
+          "mecanismo": "aparecer",
+          "detalhe": "Os jogadores ficam lado a lado, de costas, sem mostrar quem jogou bem."
+        },
+        {
+          "ancora": "não conta o que cada jogador fez",
+          "alvo": "helena",
+          "pose": "pensar"
+        },
+        {
+          "ancora": "Hoje o jornal da Vila disse que o Ibovespa subiu",
+          "alvo": "cartao-ibovespa",
+          "mecanismo": "troca de estado",
+          "detalhe": "O placar do Ibovespa ganha uma seta para cima."
+        },
+        {
+          "ancora": "dá para dizer que todas as ações do grupo subiram?",
+          "alvo": "cartoes-virados",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "As ações do grupo cobertas por cartões virados. Pausa de 4 s."
+        },
+        {
+          "ancora": "dá para dizer que todas as ações do grupo subiram?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 4
+        }
+      ],
+      "terminaEm": "O placar do Ibovespa com a seta para cima e as ações do grupo cobertas por cartões virados."
+    },
+    {
+      "clipe": "olitef-explorador-fundamentos-a13-p01",
+      "aula": 13,
+      "duracaoEstimadaS": 66,
+      "elenco": ["helena", "debinha-crianca"],
+      "cenario": "computador-casa",
+      "objetos": [
+        "computador",
+        "anuncio-mochila",
+        "relogio-contagem",
+        "quadro-tres-colunas",
+        "balao-mensagem",
+        "cadeado",
+        "figurante-avo"
+      ],
+      "planos": [
+        {
+          "ancora": "Debinha está escolhendo uma mochila pela internet",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Lembra do suco com entrega?",
+          "plano": "médio"
+        },
+        {
+          "ancora": "Um anúncio da loja A pisca",
+          "plano": "próximo",
+          "alvo": "tela"
+        },
+        {
+          "ancora": "Na loja B, a mesma mochila custa cinquenta",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "olhe o frete, que é o preço da entrega",
+          "plano": "detalhe",
+          "alvo": "linha do frete"
+        },
+        {
+          "ancora": "Quarenta e quinze dão cinquenta e cinco",
+          "plano": "comparação"
+        },
+        {
+          "ancora": "chega uma mensagem",
+          "plano": "próximo",
+          "alvo": "tela"
+        },
+        {
+          "ancora": "O certo é parar",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Agora é a sua vez de comparar as lojas com calma",
+          "plano": "comparação"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Debinha está escolhendo uma mochila pela internet",
+          "alvo": "cena",
+          "mecanismo": "aparecer",
+          "detalhe": "Mesa de casa: Debinha e a avó, figurante, diante de um computador desenhado. Helena entra pela esquerda."
+        },
+        {
+          "ancora": "Debinha está escolhendo uma mochila pela internet",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Lembra do suco com entrega?",
+          "alvo": "quadro-tres-colunas",
+          "mecanismo": "aparecer",
+          "detalhe": "O quadro da aula 3 aparece pequeno por um instante."
+        },
+        {
+          "ancora": "Lembra do suco com entrega?",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "Um anúncio da loja A pisca",
+          "alvo": "anuncio-mochila",
+          "mecanismo": "troca de estado",
+          "detalhe": "A tela mostra o anúncio da mochila e um relógio de contagem, sem marca, link ou botão."
+        },
+        {
+          "ancora": "Na loja B, a mesma mochila custa cinquenta",
+          "alvo": "anuncio-mochila",
+          "mecanismo": "comparar lado a lado",
+          "detalhe": "A página da loja B aparece ao lado, com a mesma mochila."
+        },
+        {
+          "ancora": "Qual parece mais barata?",
+          "alvo": "anuncio-mochila",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "As duas etiquetas paradas. Pausa de 3 s."
+        },
+        {
+          "ancora": "Qual parece mais barata?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3
+        },
+        {
+          "ancora": "olhe o frete, que é o preço da entrega",
+          "alvo": "anuncio-mochila",
+          "mecanismo": "aparecer",
+          "detalhe": "A linha do frete aparece embaixo de cada preço."
+        },
+        {
+          "ancora": "olhe o frete, que é o preço da entrega",
+          "alvo": "helena",
+          "pose": "apontar-d"
+        },
+        {
+          "ancora": "Quarenta e quinze dão cinquenta e cinco",
+          "alvo": "quadro-tres-colunas",
+          "mecanismo": "aparecer",
+          "detalhe": "Quadro com preço, frete e total, uma coluna por vez."
+        },
+        {
+          "ancora": "Quarenta e quinze dão cinquenta e cinco",
+          "alvo": "helena",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "a loja B sai cinco reais mais barata",
+          "alvo": "quadro-tres-colunas",
+          "mecanismo": "contorno progressivo",
+          "detalhe": "Os totais 55 e 50 lado a lado, com contorno no 50."
+        },
+        {
+          "ancora": "a loja B sai cinco reais mais barata",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "chega uma mensagem",
+          "alvo": "balao-mensagem",
+          "mecanismo": "aparecer",
+          "detalhe": "Um balão de mensagem desenhado com um cadeado e a palavra senha, sem link, botão ou campo de dados."
+        },
+        {
+          "ancora": "O certo é parar",
+          "alvo": "figurante-avo",
+          "mecanismo": "troca de estado",
+          "detalhe": "Debinha tira as mãos do teclado e se vira para a avó, que se aproxima."
+        },
+        {
+          "ancora": "O certo é parar",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Agora é a sua vez de comparar as lojas com calma",
+          "alvo": "anuncio-mochila",
+          "mecanismo": "troca de estado",
+          "detalhe": "As duas lojas de volta, sem o total."
+        },
+        {
+          "ancora": "Agora é a sua vez de comparar as lojas com calma",
+          "alvo": "helena",
+          "pose": "escuta"
+        }
+      ],
+      "terminaEm": "As páginas das duas lojas lado a lado com preço e frete, sem o total montado."
+    },
+    {
+      "clipe": "olitef-explorador-fundamentos-a13-p02",
+      "aula": 13,
+      "duracaoEstimadaS": 58,
+      "elenco": ["helena", "dede-crianca"],
+      "cenario": "mesa-fichas",
+      "objetos": ["ficha", "lanche", "balao-pergunta", "icone-olho", "icone-lupa", "icone-visto"],
+      "planos": [
+        {
+          "ancora": "Na mesa de Dedé chegaram oito fichas",
+          "plano": "superior",
+          "alvo": "mesa"
+        },
+        {
+          "ancora": "Numa prova ou num jogo",
+          "plano": "médio"
+        },
+        {
+          "ancora": "Agora a pergunta mudou",
+          "plano": "superior",
+          "alvo": "mesa"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Na mesa de Dedé chegaram oito fichas",
+          "alvo": "ficha",
+          "mecanismo": "aparecer",
+          "detalhe": "Vista de cima: oito fichas em duas fileiras de quatro; as mãos de Dedé na borda da mesa. Helena em plano médio no canto."
+        },
+        {
+          "ancora": "Na mesa de Dedé chegaram oito fichas",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "três fichas saíram para pagar um lanche",
+          "alvo": "ficha",
+          "mecanismo": "mover",
+          "detalhe": "Três fichas deslizam para o lado direito, com o lanche ao lado; as outras ficam."
+        },
+        {
+          "ancora": "quantas fichas saíram?",
+          "alvo": "balao-pergunta",
+          "mecanismo": "aparecer",
+          "detalhe": "A pergunta aparece num balão grande, com a palavra saíram sublinhada."
+        },
+        {
+          "ancora": "Antes de contar, ache a palavra que decide o grupo",
+          "alvo": "balao-pergunta",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Tudo parado. Pausa de 3 s."
+        },
+        {
+          "ancora": "Antes de contar, ache a palavra que decide o grupo",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3
+        },
+        {
+          "ancora": "É saíram",
+          "alvo": "ficha",
+          "mecanismo": "contar",
+          "detalhe": "Contorno no grupo da direita; as três acendem uma por número."
+        },
+        {
+          "ancora": "É saíram",
+          "alvo": "helena",
+          "pose": "contar-dedos"
+        },
+        {
+          "ancora": "Numa prova ou num jogo",
+          "alvo": "icone-lupa",
+          "mecanismo": "aparecer",
+          "detalhe": "Três ícones em fila: um olho lendo, uma lupa nos dados e um visto de conferir, sem relógio nem nota."
+        },
+        {
+          "ancora": "Numa prova ou num jogo",
+          "alvo": "helena",
+          "pose": "apresentar"
+        },
+        {
+          "ancora": "Agora a pergunta mudou",
+          "alvo": "balao-pergunta",
+          "mecanismo": "troca de estado",
+          "detalhe": "O balão troca a pergunta e a palavra ficaram aparece sublinhada; as fichas continuam nos mesmos lugares."
+        },
+        {
+          "ancora": "qual grupo você vai contar?",
+          "alvo": "ficha",
+          "mecanismo": "lugar vazio pulsando",
+          "detalhe": "Nenhum grupo contornado. Pausa de 4 s."
+        },
+        {
+          "ancora": "qual grupo você vai contar?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 4
+        }
+      ],
+      "terminaEm": "As oito fichas nos mesmos lugares, o balão com a palavra ficaram sublinhada e nenhum grupo contornado."
+    }
+  ]
+}

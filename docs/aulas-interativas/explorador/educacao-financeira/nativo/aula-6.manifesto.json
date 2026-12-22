@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Uma parcela faz parte de um compromisso\n\nComparar total, prazo e condições de crédito e distinguir juros de amortização.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a06-p01"
+      "plannedVideo": "Título: Parcelas são um compromisso\n\nJuntar as parcelas, comparar o total com o preço à vista e reconhecer que parcelar é um compromisso com datas.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a06-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: O mesmo dinheiro compra a mesma coisa?\n\nRelacionar aumento geral de preços e poder de compra, distinguindo preço isolado e índice.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a06-p02"
+      "plannedVideo": "Título: O mesmo dinheiro compra a mesma coisa?\n\nVer que, quando o preço sobe, o mesmo dinheiro compra menos e perceber que um preço sozinho não mostra a inflação.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a06-p02"
     },
     {
       "key": "faca-voce",
@@ -73,7 +73,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Avance no quadro. Compare as duas linhas antes de escolher. Lia tem 10 fichas nos dois dias. São as mesmas maçãs.",
+              "rever": "Avance no quadro. Compare as duas linhas antes de escolher. Dedé tem 10 fichas nos dois dias. São as mesmas maçãs.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -87,11 +87,11 @@
                   "cena": 12,
                   "depois": "Só essa etiqueta prova que houve inflação em toda a cidade?",
                   "leituras": [
-                    "Lia tem 10 fichas nos dois dias. São as mesmas maçãs. Quando as dez fichas compravam mais maçãs? Antes ou Hoje.",
+                    "Dedé tem 10 fichas nos dois dias. São as mesmas maçãs. Quando as dez fichas compravam mais maçãs? Antes ou Hoje.",
                     "Sim ou É preciso ver mais preços."
                   ],
                   "figura": "apple",
-                  "consulta": "Lia tem 10 fichas nos dois dias. São as mesmas maçãs.",
+                  "consulta": "Dedé tem 10 fichas nos dois dias. São as mesmas maçãs.",
                   "painel": {
                     "tipo": "quadro",
                     "colunas": ["Antes", "Hoje"],
@@ -99,7 +99,7 @@
                     "pergunta": "Quando as dez fichas compravam mais maçãs?",
                     "opcoes": ["Antes", "Hoje"],
                     "narracao": [
-                      "Lia tem 10 fichas nos dois dias. São as mesmas maçãs. Antes. Cada maçã, 2. Pode levar, 5.",
+                      "Dedé tem 10 fichas nos dois dias. São as mesmas maçãs. Antes. Cada maçã, 2. Pode levar, 5.",
                       "Hoje. Cada maçã, 5. Pode levar, 2. Quando as dez fichas compravam mais maçãs? Antes ou Hoje."
                     ]
                   },
@@ -124,8 +124,8 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Uma parcela faz parte de um compromisso",
-      "objective": "Comparar total, prazo e condições de crédito e distinguir juros de amortização.",
+      "title": "Parcelas são um compromisso",
+      "objective": "Juntar as parcelas, comparar o total com o preço à vista e reconhecer que parcelar é um compromisso com datas.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -139,7 +139,7 @@
     {
       "key": "parte-2",
       "title": "O mesmo dinheiro compra a mesma coisa?",
-      "objective": "Relacionar aumento geral de preços e poder de compra, distinguindo preço isolado e índice.",
+      "objective": "Ver que, quando o preço sobe, o mesmo dinheiro compra menos e perceber que um preço sozinho não mostra a inflação.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

@@ -2,38 +2,38 @@
 
 Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
 
-## Parte 1. Uma parcela faz parte de um compromisso
+## Parte 1. Parcelas são um compromisso
 
-**Objetivo:** Comparar total, prazo e condições de crédito e distinguir juros de amortização.
+**Objetivo:** Juntar as parcelas, comparar o total com o preço à vista e reconhecer que parcelar é um compromisso com datas.
 
 **Clipe:** `olitef-explorador-fundamentos-a06-p01`
 
-**Na tela:** No "Uma bicicleta de brinquedo custa seis fichas hoje", manter seis à vista e abrir três espaços no calendário. Colocar o primeiro grupo de três. No "Vamos juntar as parcelas", mostrar o total acumulado e destacar a diferença entre seis e nove. Assinalar as datas futuras. No "Veja como ficou cada parcela neste combinado", separar cada trio em duas fichas de amortização e uma de juros. Baixar o saldo devedor de seis para quatro, dois e zero.
+**Na tela:** No "Debinha quer uma bicicleta de brinquedo", Debinha na loja de brinquedos diante da bicicleta. No "ela custa seis fichas para pagar hoje", seis fichas em fila ao lado da etiqueta. No "três parcelas de três fichas", uma faixa de calendário com três semanas, cada uma com três lugares de ficha vazios. No "quantas fichas vão sair até o fim?", pausa de três segundos. No "Vamos juntar as parcelas no calendário", cada semana se enche com três fichas quando é falada, e um total corre embaixo: 3, 6, 9. No "três a mais do que pagando hoje", as seis fichas à vista ficam alinhadas por pares com as nove; as três sem par ganham contorno. No "Debinha leva a bicicleta hoje", Debinha sai com a bicicleta, e as duas semanas seguintes do calendário continuam com os lugares marcados. No "Agora é a sua vez", a cena volta à loja com a bicicleta, os dois jeitos de pagar e o calendário vazio.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Uma bicicleta de brinquedo custa seis fichas hoje. A loja também aceita três pagamentos de três fichas. Três parece pouco. Mas quantas fichas vão sair até o fim?
+[upbeat, welcoming voice] Debinha quer uma bicicleta de brinquedo. Na loja, ela custa seis fichas para pagar hoje, de uma vez. Mas tem outro jeito: três parcelas de três fichas, uma por semana. Três fichas parece pouquinho, né? Mas quantas fichas vão sair até o fim?
 
-[engaging, conversational voice] Vamos juntar as parcelas. Três, seis, nove. Nesse exemplo, o prazo custa três fichas a mais. Mesmo levando o brinquedo hoje, ainda há pagamentos pela frente.
+[confident, clear, unhurried voice] Vamos juntar as parcelas no calendário. Primeira semana, três. Segunda semana, mais três, seis. Terceira semana, mais três, nove. Parcelando, a bicicleta custa nove fichas, três a mais do que pagando hoje.
 
-[engaging, conversational voice] Veja como ficou cada parcela neste combinado. Duas fichas diminuem a dívida original. Essa parte se chama amortização. A outra ficha paga juros. Junte as partes que diminuem a dívida. Elas devolvem as seis fichas iniciais.
+[thoughtful] E tem mais uma coisa: Debinha leva a bicicleta hoje, mas as próximas semanas já têm fichas combinadas para a loja. Parcela é um compromisso. Por isso, antes de parcelar, vale olhar quanto vai sair ao todo. Agora é a sua vez de juntar as parcelas.
 ```
 
 ## Parte 2. O mesmo dinheiro compra a mesma coisa?
 
-**Objetivo:** Relacionar aumento geral de preços e poder de compra, distinguindo preço isolado e índice.
+**Objetivo:** Ver que, quando o preço sobe, o mesmo dinheiro compra menos e perceber que um preço sozinho não mostra a inflação.
 
 **Clipe:** `olitef-explorador-fundamentos-a06-p02`
 
-**Na tela:** No "Lia levou dez fichas para comprar maçãs", reunir cinco pares de fichas e associar uma maçã a cada par. No "Hoje cada maçã custa cinco fichas", voltar às dez e reagrupar em cinco e cinco. Comparar as duas cestas lado a lado. No "Uma fruta sozinha conta a história de todos os preços? Para medir a inflação, acompanhamos muitos produtos e serviços ao longo do tempo", ampliar a cena para uma cesta variada idêntica em duas datas. Mostrar a diferença de dez. Evitar sugerir que todos os itens aumentaram igualmente.
+**Na tela:** No "Dedé foi à feira com dez fichas", Dedé na barraca de frutas com dez fichas na mão; as maçãs com a etiqueta 2. No "ele separa um par de fichas", as fichas se juntam em pares e cada par puxa uma maçã para a sacola, um par por número falado. No "Couberam cinco maçãs na sacola", a sacola com cinco maçãs fica no canto esquerdo, como uma foto. No "Meses depois", as folhas do calendário viram; a mesma barraca, agora com a etiqueta 5. No "ele só consegue levar duas", as dez fichas formam dois grupos de cinco e cada grupo puxa uma maçã; a sacola de hoje fica ao lado da foto. No "A gente diz que ele perdeu poder de compra", as duas sacolas lado a lado na mesma escala. No "isso tem um nome: inflação", o quadro abre para a feira inteira, com várias barracas e etiquetas sem destaque. No "dá para dizer que tudo na Vila ficou mais caro?", pausa final de quatro segundos com só a etiqueta da maçã destacada e as outras barracas com um ponto de interrogação.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Lia levou dez fichas para comprar maçãs. Antes, cada maçã custava duas. Faça pares de fichas e veja quantas maçãs cabem na cesta. Couberam cinco.
+[upbeat, welcoming voice] Dedé foi à feira com dez fichas para comprar maçãs. Cada maçã custava duas fichas. Então, para cada maçã, ele separa um par de fichas: um par, dois, três, quatro, cinco pares. Couberam cinco maçãs na sacola.
 
-[engaging, conversational voice] Hoje cada maçã custa cinco fichas. Com as mesmas dez, Lia só consegue levar duas. O dinheiro compra menos maçãs. Dizemos que perdeu poder de compra para esse produto.
+[curious] Meses depois, Dedé voltou com as mesmas dez fichas. Só que agora cada maçã custa cinco. Com cinco fichas para cada maçã, ele só consegue levar duas. O dinheiro é o mesmo, mas comprou menos maçãs. A gente diz que ele perdeu poder de compra.
 
-[engaging, conversational voice] Uma fruta sozinha conta a história de todos os preços? Para medir a inflação, acompanhamos muitos produtos e serviços ao longo do tempo. Imagine que a mesma cesta passou de cem para cento e dez reais. Quanto falta para quem levou cem?
+[thoughtful] Quando muitos preços sobem ao mesmo tempo, isso tem um nome: inflação. E aí vem a pergunta: só olhando a maçã, dá para dizer que tudo na Vila ficou mais caro?
 ```

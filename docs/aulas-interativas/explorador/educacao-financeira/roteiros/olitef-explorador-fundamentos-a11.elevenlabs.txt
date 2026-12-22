@@ -1,13 +1,13 @@
-[curious] Lia quer descobrir quem combinou devolver o dinheiro. No desenho do CDB, uma pessoa empresta ao banco. No RDC, a uma cooperativa de crédito. Siga cada seta até quem recebeu o empréstimo.
+[upbeat, welcoming voice] Debinha quer descobrir quem combinou devolver o dinheiro em três cartões. No primeiro está escrito CDB. Siga a seta: o dinheiro vai da pessoa para o banco. Então, no CDB, quem pegou emprestado e combinou devolver foi o banco.
 
-[engaging, conversational voice] Uma empresa também pode pedir dinheiro emprestado. Um dos papéis que ela pode emitir se chama debênture. Já uma ação representa uma parte da empresa. Em qual desses dois cartões existe um compromisso de devolver um empréstimo?
+[engaging, energetic, conversational voice] No segundo cartão está escrito debênture. Aqui a seta vai até uma empresa, a fábrica de bicicletas da Vila. É outro empréstimo, e quem combinou devolver é a empresa.
 
-[engaging, conversational voice] Veja mais dois nomes no quadro. A LCI tem ligação com crédito para imóveis. A LCA, com o agronegócio. São títulos de instituições financeiras. Quem tem esses papéis não comprou uma casa ou uma fazenda.
+[curious] O terceiro cartão é diferente, porque uma ação não é empréstimo: é um pedacinho da empresa, como uma fatia de uma pizza. Ninguém combinou devolver o dinheiro de quem comprou a fatia. Agora é a sua vez de separar os cartões: quais são empréstimo e qual é participação?
 
 [long pause]
 
-[curious] Na vitrine de um banco aparecem vários cartões. Um deles é um CDB e outro é uma ação. Será que a mesma proteção vale para os dois só porque estão juntos?
+[curious] Lembra do CDB, em que o banco combinou devolver? E se o banco quebrar e não conseguir pagar? Para alguns produtos, como o CDB, existe uma proteção chamada FGC. Ela funciona como um escudo: se o banco não conseguir pagar, o FGC devolve o dinheiro até um limite.
 
-[engaging, conversational voice] O Fundo Garantidor de Créditos é conhecido como FGC. Ele protege certos produtos, como um CDB que siga as condições, em instituições associadas e dentro de limites. Para cooperativas existe o FGCoop, com regras próprias.
+[thoughtful] Só que esse escudo não protege tudo. Ele vale para certos produtos, em certos lugares e até um certo valor, e essas regras ficam escritas. Se um produto está fora das regras, o escudo não cobre.
 
-[engaging, conversational voice] Ações, fundos de investimento e debêntures ficam fora da cobertura do FGC. Se o preço de uma ação cair, o fundo garantidor não devolve essa diferença. Que informações você pediria antes de confiar num escudo desenhado num anúncio?
+[upbeat, encouraging voice] Na vitrine de um banco da Vila aparecem vários cartões juntos: um CDB, um depósito numa cooperativa e uma ação. Será que todos ficam protegidos pelo escudo só porque estão na mesma vitrine?

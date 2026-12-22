@@ -26,56 +26,56 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Um lápis custava duas fichas e o outro, três. Eram iguais.",
+              "rever": "No Sol, o lápis custava duas fichas. Na Lua, três. Os lápis eram iguais.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Os lápis são iguais. Qual custa menos fichas?",
+                "prompt": "Os lápis são iguais. Qual barraca pede menos fichas?",
                 "hints": [
-                  "Compare uma ficha de cada lado de cada vez.",
-                  "Olhe os novos preços. Em que lado a fila termina antes?"
+                  "Faça pares: uma ficha de cada lado.",
+                  "Olhe os preços novos. De que lado sobra uma ficha sem par?"
                 ],
                 "config": {
                   "mechanic": "aula_financas",
                   "cena": "precos",
-                  "depois": "Mudaram os preços! Onde dá para usar menos fichas agora?"
+                  "depois": "A placa virou e os preços mudaram! Qual barraca pede menos agora?"
                 },
                 "solution": {
                   "mechanic": "aula_financas",
                   "cena": "precos",
                   "inicio": 1,
                   "fim": [2],
-                  "ajuste": "Este pede três fichas. Compare com o outro lápis.",
-                  "tente": "A barraca mudou o preço. Conte as fichas de novo.",
-                  "explanation": "Desta vez, três é menos que quatro. Vale olhar de novo!"
+                  "ajuste": "A Lua pede três fichas. Compare com o Sol.",
+                  "tente": "O preço mudou. Faça os pares de novo.",
+                  "explanation": "Desta vez, a Lua pede menos: três é menos que quatro. Vale olhar de novo!"
                 }
               }
             },
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "O caminho começou com duas fichas. Cada rodada trouxe mais duas.",
+              "rever": "A trilha começou com duas fichas. Chegaram mais duas.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Já temos duas. Guarde as duas fichas que chegaram.",
+                "prompt": "Debinha já guardou duas fichas. Guarde as duas que chegaram.",
                 "hints": [
-                  "Leve as fichas novas até os espaços vazios.",
-                  "Agora conte só os espaços que ficaram vazios."
+                  "Leve cada ficha nova a um lugar vazio.",
+                  "Agora conte só os lugares que ficaram vazios."
                 ],
                 "config": {
                   "mechanic": "aula_financas",
                   "cena": "caminho",
-                  "depois": "Já são quatro! Quantas faltam para chegar a seis?"
+                  "depois": "Já são quatro! Quantos lugares faltam para completar seis?"
                 },
                 "solution": {
                   "mechanic": "aula_financas",
                   "cena": "caminho",
                   "inicio": 2,
                   "fim": [2],
-                  "ajuste": "Ainda há uma ficha para guardar.",
-                  "tente": "As fichas cheias já estão guardadas. Quantos espaços estão vazios?",
-                  "explanation": "Faltavam duas. Com as duas da próxima rodada, chegamos a seis!"
+                  "ajuste": "Ainda tem uma ficha para guardar.",
+                  "tente": "Não conte as fichas guardadas. Quantos lugares estão vazios?",
+                  "explanation": "Faltam duas. Com mais duas fichas, a trilha fica completa!"
                 }
               }
             }

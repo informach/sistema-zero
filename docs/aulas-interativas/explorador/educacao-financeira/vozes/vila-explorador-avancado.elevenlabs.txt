@@ -74,7 +74,7 @@
 
 [warm, playful voice] Uma nota entrou. A carteira já tem 2.
 
-[warm, playful voice] A outra entrou. Agora há 4. Faça o mesmo do outro lado.
+[warm, playful voice] A outra entrou. Veja o total. Faça o mesmo do outro lado.
 
 [warm, playful voice] Confira os preços do material.
 
@@ -200,7 +200,7 @@
 
 [warm, playful voice] Escolha uma placa e encaixe no desenho.
 
-[warm, playful voice] Banco. Oferece um CDB.
+[warm, playful voice] Oferece um CDB. Decide a meta da Selic.
 
 [warm, playful voice] Abra as duas pistas e compare.
 
@@ -534,11 +534,11 @@
 
 [warm, playful voice] O aumento começou em 8. O preço final é 12, duas moedas acima do início.
 
-[warm, playful voice] Comece com 3 e ganhe 2 a cada vez.
+[warm, playful voice] Comece com 3. Veja quanto entra a cada vez.
 
 [warm, playful voice] Comece com 4 e some 3 por vez.
 
-[warm, playful voice] Só o começo mudou. Agora são 5.
+[warm, playful voice] Agora o cofre começa com 5. Avance e observe.
 
 [warm, playful voice] Compare o que entrou em cada passo com o total do grupo. O que já havia no cofre. O que entrou a mais.
 
@@ -638,7 +638,7 @@
 
 [warm, playful voice] Na verde, 2 virou 4 e depois 8. Na azul, terminou em 4.
 
-[warm, playful voice] À vista custa 7. Duas parcelas de 4 dão 8.
+[warm, playful voice] À vista custa 7. A prazo são duas parcelas de 4.
 
 [warm, playful voice] É preciso guardar 4 para amanhã.
 
@@ -646,7 +646,7 @@
 
 [warm, playful voice] Compare o preço à vista com o que sobra depois de reservar. O pagamento à vista só é possível se couber no valor livre. Confira também as próximas parcelas.
 
-[warm, playful voice] Se sobrar só 3 para amanhã, o que você mudaria?
+[warm, playful voice] Se a reserva de amanhã ficar menor que 4, o que você mudaria?
 
 [warm, playful voice] Aponte as quatro moedas de amanhã antes de pagar.
 
@@ -766,7 +766,7 @@
 
 [warm, playful voice] Preço de usar dinheiro emprestado por um tempo.
 
-[warm, playful voice] Selic. Referência para os juros.
+[warm, playful voice] Referência para os juros. Mostra a taxa combinada.
 
 [warm, playful voice] As taxas do exemplo são iguais?
 
@@ -782,7 +782,7 @@
 
 [warm, playful voice] Juros de 12% ao ano.
 
-[warm, playful voice] Compare 8 com 12.
+[warm, playful voice] Leia a taxa de cada pista antes de responder.
 
 [warm, playful voice] A Selic é uma referência. O empréstimo pode ter outra taxa.
 
@@ -804,7 +804,7 @@
 
 [warm, playful voice] A loja cobra 8% ao ano.
 
-[warm, playful voice] Lembre do primeiro contrato, que cobrava 12%.
+[warm, playful voice] Lembre da taxa do primeiro contrato da loja.
 
 [warm, playful voice] As taxas coincidiram agora. Outro contrato pode ter condições diferentes.
 
@@ -944,7 +944,7 @@
 
 [warm, playful voice] Quem se compromete a devolver o dinheiro do título.
 
-[warm, playful voice] Crédito. Risco de não receber.
+[warm, playful voice] Risco de não receber. Risco de queda do preço.
 
 [warm, playful voice] Que risco apareceu na venda?
 
@@ -1020,7 +1020,7 @@
 
 [warm, playful voice] A taxa é combinada no início para quem fica até o vencimento.
 
-[warm, playful voice] Vencimento. Data final combinada.
+[warm, playful voice] Data final combinada. Usa o preço do dia.
 
 [warm, playful voice] Quanto chegou à carteira?
 
@@ -1092,7 +1092,7 @@
 
 [warm, playful voice] Índice de preços.
 
-[warm, playful voice] CDI. Referência de juros.
+[warm, playful voice] Referência de juros. Índice de preços.
 
 [warm, playful voice] Os períodos são iguais?
 
@@ -1102,7 +1102,7 @@
 
 [warm, playful voice] Ganhou 4 em dois meses.
 
-[warm, playful voice] Um mês dura tanto quanto dois?
+[warm, playful voice] Leia quanto tempo durou cada plano.
 
 [warm, playful voice] Para comparar, escolha o mesmo período e o mesmo valor inicial.
 
@@ -1130,7 +1130,7 @@
 
 [warm, playful voice] Se a meta voltar a 9%, qual regra você consultaria?
 
-[warm, playful voice] Localize 8 e 9 em lados diferentes da marca de 8,5.
+[warm, playful voice] Localize 8 e 9 na régua. De que lado da marca de 8,5 fica cada um?
 
 [warm, playful voice] Meta
 
@@ -1162,7 +1162,7 @@
 
 [warm, playful voice] É a Taxa Referencial. Também entra no cálculo da poupança.
 
-[warm, playful voice] Meta da Selic. Ajuda a definir a regra.
+[warm, playful voice] Ajuda a definir a regra. Tem regra de rendimento.
 
 [warm, playful voice] Na poupança, a faixa da meta da Selic ajuda a definir a regra de rendimento.
 
@@ -1204,7 +1204,7 @@
 
 [warm, playful voice] Até 8,5%, a regra segue a Selic.
 
-[warm, playful voice] Consulte a regra da faixa até 8,5% em Descoberta.
+[warm, playful voice] Veja em que faixa fica a nova meta. Depois consulte a regra em Descoberta.
 
 [warm, playful voice] Com meta de 8%, o adicional segue a regra ligada à Selic.
 
@@ -1252,7 +1252,7 @@
 
 [warm, playful voice] Segue a Selic e tem regras próprias de resgate.
 
-[warm, playful voice] Tesouro. Recebe o empréstimo.
+[warm, playful voice] Recebe o empréstimo. Hora de retirar o valor.
 
 [warm, playful voice] Vale copiar os horários do Reserva?
 
@@ -1312,7 +1312,7 @@
 
 [warm, playful voice] Emitido por cooperativa de crédito.
 
-[warm, playful voice] CDB. Emitido por um banco.
+[warm, playful voice] Emitido por um banco. Emitido por cooperativa de crédito.
 
 [warm, playful voice] Qual pode ser o RDC?
 
@@ -1382,7 +1382,7 @@
 
 [warm, playful voice] É um empréstimo a uma empresa. Fica fora da garantia do FGC.
 
-[warm, playful voice] CDB. Pode ter proteção do FGC.
+[warm, playful voice] Pode ter proteção do FGC. Cota sem proteção do FGC.
 
 [warm, playful voice] Qual pode ter a garantia do FGC?
 
@@ -1404,7 +1404,7 @@
 
 [warm, playful voice] É uma cota de fundo.
 
-[warm, playful voice] Debêntures e cotas de fundo ficam fora dessa garantia.
+[warm, playful voice] Leia o tipo de cada produto. Depois confira em Descoberta o que o FGC cobre.
 
 [warm, playful voice] A corretora vende vários produtos. O canal de venda não dá cobertura.
 
@@ -1496,7 +1496,7 @@
 
 [warm, playful voice] Fundo ligado ao agronegócio.
 
-[warm, playful voice] FII. Fundo ligado a imóveis.
+[warm, playful voice] Fundo ligado a imóveis. Fundo ligado ao agronegócio.
 
 [warm, playful voice] Qual combina com o Fiagro?
 
@@ -1554,7 +1554,7 @@
 
 [warm, playful voice] Chamar um adulto de confiança.
 
-[warm, playful voice] Alerta. Alguém pediu seu código.
+[warm, playful voice] Alguém pediu seu código. Chamar um adulto de confiança.
 
 [warm, playful voice] Alerta. Alguém pediu seu código. Proteção. Chamar um adulto de confiança.
 
@@ -1572,7 +1572,7 @@
 
 [warm, playful voice] Envie seu código agora.
 
-[warm, playful voice] Pare antes de responder. Mostre a mensagem a um adulto.
+[warm, playful voice] Pare antes de responder. Veja os sinais de alerta nas pistas.
 
 [warm, playful voice] Segredo, pressa e pedido de código são sinais de alerta.
 
@@ -1596,7 +1596,7 @@
 
 [warm, playful voice] Só quero seu código por um minuto.
 
-[warm, playful voice] Uma foto pode ser copiada. Não compartilhe códigos.
+[warm, playful voice] Leia o novo pedido com calma. Quem pode ter mandado essa foto?
 
 [warm, playful voice] Guarde o código e procure um adulto por outro canal seguro.
 
@@ -1636,7 +1636,7 @@
 
 [warm, playful voice] Testa a resposta.
 
-[warm, playful voice] Pergunta. Mostra o que descobrir.
+[warm, playful voice] Mostra o que descobrir. Testa a resposta.
 
 [warm, playful voice] O que ajuda a resolver a nova conta?
 
@@ -1708,7 +1708,7 @@
 
 [warm, playful voice] Supervisiona os bancos.
 
-[warm, playful voice] Banco. Oferece contas e depósitos.
+[warm, playful voice] Oferece contas e depósitos. Supervisiona os bancos.
 
 [warm, playful voice] Quem oferece a conta?
 
@@ -1756,7 +1756,7 @@
 
 [warm, playful voice] Qual é a referência usada na régua?
 
-[warm, playful voice] Conte as marcas da régua inteira. Repare na marca que foi acrescentada.
+[warm, playful voice] Conte as marcas das duas réguas. Compare onde cada uma termina.
 
 [warm, playful voice] CDI futuro desconhecido.
 
@@ -1782,7 +1782,7 @@
 
 [warm, playful voice] É a medida que usamos para comparar. Aqui é o CDI.
 
-[warm, playful voice] CDI. Serve de referência.
+[warm, playful voice] Serve de referência. Usa o CDI como base.
 
 [warm, playful voice] O anúncio usa o CDI como base. Os 110% se referem ao CDI.
 
@@ -1900,7 +1900,7 @@
 
 [warm, playful voice] É a data de pagamento combinada no título.
 
-[warm, playful voice] IPCA. Mostra como variam os preços.
+[warm, playful voice] Mostra como variam os preços. Combina inflação e taxa fixa.
 
 [warm, playful voice] Que título junta essas duas partes?
 
@@ -1978,7 +1978,7 @@
 
 [warm, playful voice] Parte recebida além do que se investiu.
 
-[warm, playful voice] Educa+. Pagamentos por 5 anos.
+[warm, playful voice] Pagamentos por 5 anos. Pagamentos por 20 anos.
 
 [warm, playful voice] Educa+. Pagamentos por 5 anos. RendA+. Pagamentos por 20 anos.
 
@@ -2048,7 +2048,7 @@
 
 [warm, playful voice] Pausa do serviço para fazer ajustes.
 
-[warm, playful voice] 100% da Selic. Regra de rendimento.
+[warm, playful voice] Regra de rendimento. Quando é possível retirar.
 
 [warm, playful voice] O que conferir para retirar agora?
 
@@ -2122,7 +2122,7 @@
 
 [warm, playful voice] Crédito do agronegócio.
 
-[warm, playful voice] LCI. Crédito imobiliário.
+[warm, playful voice] Crédito imobiliário. Crédito do agronegócio.
 
 [warm, playful voice] Qual se liga ao campo?
 
@@ -2194,7 +2194,7 @@
 
 [warm, playful voice] É um recibo de depósito bancário. Confira a instituição que recebeu o dinheiro.
 
-[warm, playful voice] FGC. Pode proteger CDB de banco.
+[warm, playful voice] Pode proteger CDB de banco. Pode proteger RDC de cooperativa.
 
 [warm, playful voice] FGC. Pode proteger CDB de banco. FGCoop. Pode proteger RDC de cooperativa.
 
@@ -2266,7 +2266,7 @@
 
 [warm, playful voice] É o máximo que uma proteção pode cobrir, conforme as regras.
 
-[warm, playful voice] Instituição. Pode emitir um depósito.
+[warm, playful voice] Pode emitir um depósito. Grupo de instituições.
 
 [warm, playful voice] No FGC, quantos grupos aparecem?
 
@@ -2298,7 +2298,7 @@
 
 [warm, playful voice] Pertence ao grupo Praia.
 
-[warm, playful voice] Compare Vila com Praia.
+[warm, playful voice] Abra as pistas e leia o grupo de cada banco.
 
 [warm, playful voice] São dois grupos. Ainda é preciso conhecer os demais limites da garantia.
 
@@ -2332,7 +2332,7 @@
 
 [warm, playful voice] Fundo do agronegócio.
 
-[warm, playful voice] FII. Fundo imobiliário.
+[warm, playful voice] Fundo imobiliário. Fundo do agronegócio.
 
 [warm, playful voice] Quanto vamos receber este mês?
 
@@ -2346,7 +2346,7 @@
 
 [warm, playful voice] Ainda não há anúncio.
 
-[warm, playful voice] O dado de um mês só conta aquele mês.
+[warm, playful voice] Procure se já existe um aviso para este mês.
 
 [warm, playful voice] O pagamento anterior não garante o próximo.
 
@@ -2402,7 +2402,7 @@
 
 [warm, playful voice] Quanto vale uma moeda de outro país em reais.
 
-[warm, playful voice] ETF. Fundo que segue um índice.
+[warm, playful voice] Fundo que segue um índice. Representa um ativo do exterior.
 
 [warm, playful voice] O que existe por trás é igual?
 
@@ -2420,7 +2420,7 @@
 
 [warm, playful voice] Representa cotas de um fundo.
 
-[warm, playful voice] Compare ações com cotas de fundo.
+[warm, playful voice] Abra os dois certificados. Veja o que cada um representa.
 
 [warm, playful voice] A sigla sozinha não mostra todos os riscos. Confira o ativo representado.
 
@@ -2474,7 +2474,7 @@
 
 [warm, playful voice] Parte do lucro distribuída.
 
-[warm, playful voice] Preço. Valor da ação no dia.
+[warm, playful voice] Valor da ação no dia. Parte do lucro distribuída.
 
 [warm, playful voice] Podemos contar com mais 2 em junho?
 

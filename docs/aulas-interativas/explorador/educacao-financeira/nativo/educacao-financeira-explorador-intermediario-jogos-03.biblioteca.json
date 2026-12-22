@@ -187,7 +187,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Monte uma dupla e guarde pelo menos 2 para voltar.",
-                    "hints": ["Gaste no máximo seis. A carteira começou com oito."],
+                    "hints": [
+                      "A carteira começou com oito. Separe as duas da volta antes de escolher."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -220,7 +222,7 @@
                         }
                       ],
                       "explanation": "Duas escolhas diferentes podem deixar dinheiro para a volta.",
-                      "hint": "Gaste no máximo seis. A carteira começou com oito."
+                      "hint": "A carteira começou com oito. Separe as duas da volta antes de escolher."
                     }
                   }
                 },
@@ -343,7 +345,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Dinheiro, conta, Pix e instituições” do curso de educação financeira."
+              "Assista à parte de vídeo “Pix: o dinheiro muda de conta” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -360,7 +362,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Coloque as duas placas nos lugares certos.",
-                    "hints": ["Pix. Faz o pagamento. Seguro. Cobre os riscos combinados."],
+                    "hints": ["Faz o pagamento. Cobre os riscos combinados."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -382,7 +384,7 @@
                         }
                       ],
                       "explanation": "As duas placas conferem! Pix. Faz o pagamento. Seguro. Cobre os riscos combinados.",
-                      "hint": "Pix. Faz o pagamento. Seguro. Cobre os riscos combinados."
+                      "hint": "Faz o pagamento. Cobre os riscos combinados."
                     }
                   }
                 },
@@ -613,9 +615,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Coloque as duas placas nos lugares certos.",
-                    "hints": [
-                      "Prioridade. Sem ela, não chega à escola. Desejo. Tem uma boa e quer outra cor."
-                    ],
+                    "hints": ["Sem ela, não chega à escola. Tem uma boa e quer outra cor."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -637,7 +637,7 @@
                         }
                       ],
                       "explanation": "As duas placas conferem! Prioridade. Sem ela, não chega à escola. Desejo. Tem uma boa e quer outra cor.",
-                      "hint": "Prioridade. Sem ela, não chega à escola. Desejo. Tem uma boa e quer outra cor."
+                      "hint": "Sem ela, não chega à escola. Tem uma boa e quer outra cor."
                     }
                   }
                 },
@@ -851,7 +851,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Entradas, saídas e saldo” do curso de educação financeira."
+              "Assista à parte de vídeo “O que entrou e o que saiu” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -1104,7 +1104,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Comparar o que realmente se compra” do curso de educação financeira."
+              "Assista à parte de vídeo “O preço com tudo junto” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -1121,7 +1121,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Some o frete de cada banca uma vez.",
-                    "hints": ["Conte de seis até oito."],
+                    "hints": ["Some a entrega ao preço de A. Depois compare com B."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -1143,7 +1143,7 @@
                         }
                       ],
                       "explanation": "Cinco mais um dá seis. A diferença até oito é dois.",
-                      "hint": "Conte de seis até oito."
+                      "hint": "Some a entrega ao preço de A. Depois compare com B."
                     }
                   }
                 },
@@ -1417,7 +1417,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Faça um depósito por semana.",
-                    "hints": ["Separe as seis que faltam em grupos de três."],
+                    "hints": ["Descubra quanto falta. Depois separe em grupos de três."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -1439,7 +1439,7 @@
                         }
                       ],
                       "explanation": "Com três por semana, duas semanas bastam.",
-                      "hint": "Separe as seis que faltam em grupos de três."
+                      "hint": "Descubra quanto falta. Depois separe em grupos de três."
                     }
                   }
                 },
@@ -1608,7 +1608,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Uma parte de qual total?” do curso de educação financeira."
+              "Assista à parte de vídeo “Metade de um grupo” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -1715,7 +1715,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Encontre a metade de 10 e compare com 4.",
-                    "hints": ["Compare cinco em cada pote com quatro em cada pote."],
+                    "hints": ["Compare a metade de hoje com a metade de ontem."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -1738,7 +1738,7 @@
                         }
                       ],
                       "explanation": "Duas fichas novas aumentaram cada metade em uma ficha.",
-                      "hint": "Compare cinco em cada pote com quatro em cada pote."
+                      "hint": "Compare a metade de hoje com a metade de ontem."
                     }
                   }
                 },
@@ -1861,7 +1861,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Desconto, aumento e nova base” do curso de educação financeira."
+              "Assista à parte de vídeo “O que a loja tirou do preço” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -1923,7 +1923,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Baixe 2 e depois suba 1.",
-                    "hints": ["Comece a segunda conta no oito."],
+                    "hints": ["Comece a segunda conta no preço que ficou."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -1945,7 +1945,7 @@
                         }
                       ],
                       "explanation": "O preço caiu para oito e subiu para nove.",
-                      "hint": "Comece a segunda conta no oito."
+                      "hint": "Comece a segunda conta no preço que ficou."
                     }
                   }
                 },
@@ -1968,7 +1968,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Aplique o desconto e o aumento de 50%.",
-                    "hints": ["Metade de oito é quatro. Quanto é metade de quatro?"],
+                    "hints": ["Ache a metade de oito. Depois, a metade do preço que ficou."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -1991,7 +1991,7 @@
                         }
                       ],
                       "explanation": "A segunda metade vale duas moedas. O preço chega a seis.",
-                      "hint": "Metade de oito é quatro. Quanto é metade de quatro?"
+                      "hint": "Ache a metade de oito. Depois, a metade do preço que ficou."
                     }
                   }
                 },
@@ -2085,7 +2085,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "O cofre ganha sempre o mesmo grupo de fichas.",
+        "startingInstructions": "O cofre ganha fichas a cada rodada.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2112,7 +2112,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “O valor inicial como referência” do curso de educação financeira."
+              "Assista à parte de vídeo “O juro de cada rodada” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -2129,7 +2129,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Avance duas vezes, sem fazer depósitos.",
-                    "hints": ["Compare o passo de dez para onze e o de onze para doze."],
+                    "hints": ["Compare o que entrou na primeira rodada e na segunda."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -2151,7 +2151,7 @@
                         }
                       ],
                       "explanation": "O ganho foi sempre um. O saldo chegou a doze.",
-                      "hint": "Compare o passo de dez para onze e o de onze para doze."
+                      "hint": "Compare o que entrou na primeira rodada e na segunda."
                     }
                   }
                 },
@@ -2365,7 +2365,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Quando os juros entram na base” do curso de educação financeira."
+              "Assista à parte de vídeo “A bola de neve dos juros” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -2382,7 +2382,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Avance e compare o azul com o verde.",
-                    "hints": ["Na segunda vez, dobre o grupo de quatro."],
+                    "hints": ["Na segunda vez, dobre o saldo que o verde já tem."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -2404,7 +2404,7 @@
                         }
                       ],
                       "explanation": "O verde dobrou quatro e chegou a oito. O azul chegou a seis.",
-                      "hint": "Na segunda vez, dobre o grupo de quatro."
+                      "hint": "Na segunda vez, dobre o saldo que o verde já tem."
                     }
                   }
                 },
@@ -2427,7 +2427,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Observe os dois acréscimos da segunda rodada.",
-                    "hints": ["Um ganhou quatro e o outro ganhou duas."],
+                    "hints": ["Veja quanto entrou em cada grupo na segunda rodada."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -2449,7 +2449,7 @@
                         }
                       ],
                       "explanation": "O verde ganhou quatro. O azul ganhou duas. A diferença foi duas.",
-                      "hint": "Um ganhou quatro e o outro ganhou duas."
+                      "hint": "Veja quanto entrou em cada grupo na segunda rodada."
                     }
                   }
                 },
@@ -2618,7 +2618,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Uma parcela faz parte de um compromisso” do curso de educação financeira."
+              "Assista à parte de vídeo “Parcelas são um compromisso” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -2635,7 +2635,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Junte as três parcelas.",
-                    "hints": ["Descubra quanto nove passa de seis."],
+                    "hints": ["Some as parcelas. Depois veja quanto passa de seis."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -2657,7 +2657,7 @@
                         }
                       ],
                       "explanation": "As parcelas somam nove. São três moedas a mais do que seis.",
-                      "hint": "Descubra quanto nove passa de seis."
+                      "hint": "Some as parcelas. Depois veja quanto passa de seis."
                     }
                   }
                 },
@@ -2888,7 +2888,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Compre pães com 10 nos dois momentos.",
-                    "hints": ["Compare cinco pães antes e dois agora."],
+                    "hints": ["Conte os pães de antes e os de agora. Depois compare."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -2910,7 +2910,7 @@
                         }
                       ],
                       "explanation": "Com as mesmas dez moedas, a sacola perdeu três pães.",
-                      "hint": "Compare cinco pães antes e dois agora."
+                      "hint": "Conte os pães de antes e os de agora. Depois compare."
                     }
                   }
                 },
@@ -3102,7 +3102,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "O Copom decide a meta da Selic. O preço da cesta é outra informação. Para saber a inflação medida pelo IPCA, falta o dado de preços.",
+          "A meta de juros e a medida de preços são informações diferentes. Confira de onde vem cada número antes de dar a notícia.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -3124,7 +3124,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “A taxa de referência e o Copom” do curso de educação financeira."
+              "Assista à parte de vídeo “Quem decide a Selic?” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -3141,9 +3141,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Coloque as duas placas nos lugares certos.",
-                    "hints": [
-                      "Selic. Meta de juros definida pelo Copom. IPCA. Mede a variação de preços."
-                    ],
+                    "hints": ["Meta de juros definida pelo Copom. Mede a variação de preços."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -3165,7 +3163,7 @@
                         }
                       ],
                       "explanation": "As duas placas conferem! Selic. Meta de juros definida pelo Copom. IPCA. Mede a variação de preços.",
-                      "hint": "Selic. Meta de juros definida pelo Copom. IPCA. Mede a variação de preços."
+                      "hint": "Meta de juros definida pelo Copom. Mede a variação de preços."
                     }
                   }
                 },
@@ -3379,7 +3377,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Produção não conta toda a história” do curso de educação financeira."
+              "Assista à parte de vídeo “O que a Vila produziu” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -3396,9 +3394,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Coloque as duas placas nos lugares certos.",
-                    "hints": [
-                      "Produção. Pães feitos na vila. Renda. Dinheiro recebido pela família."
-                    ],
+                    "hints": ["Pães feitos na vila. Dinheiro recebido pela família."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -3420,7 +3416,7 @@
                         }
                       ],
                       "explanation": "As duas placas conferem! Produção. Pães feitos na vila. Renda. Dinheiro recebido pela família.",
-                      "hint": "Produção. Pães feitos na vila. Renda. Dinheiro recebido pela família."
+                      "hint": "Pães feitos na vila. Dinheiro recebido pela família."
                     }
                   }
                 },
@@ -3612,7 +3608,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "As cinco moedas vieram da Lia. O cofre chegou a quinze. A regra acrescentou uma moeda, sem depósito novo.",
+          "Depósito é dinheiro que alguém coloca. Rendimento vem da regra da aplicação. Confira o registro antes de decidir.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -3634,7 +3630,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Guardar, investir e ter um objetivo” do curso de educação financeira."
+              "Assista à parte de vídeo “De onde veio o aumento?” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -3651,9 +3647,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Coloque as duas placas nos lugares certos.",
-                    "hints": [
-                      "Depósito. Alguém coloca dinheiro. Rendimento. Ganho pela regra da aplicação."
-                    ],
+                    "hints": ["Alguém coloca dinheiro. Ganho pela regra da aplicação."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -3675,7 +3669,7 @@
                         }
                       ],
                       "explanation": "As duas placas conferem! Depósito. Alguém coloca dinheiro. Rendimento. Ganho pela regra da aplicação.",
-                      "hint": "Depósito. Alguém coloca dinheiro. Rendimento. Ganho pela regra da aplicação."
+                      "hint": "Alguém coloca dinheiro. Ganho pela regra da aplicação."
                     }
                   }
                 },
@@ -3889,7 +3883,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Risco, retorno, prazo e liquidez” do curso de educação financeira."
+              "Assista à parte de vídeo “Dá para usar a tempo?” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -3906,7 +3900,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Teste a abertura das duas caixas.",
-                    "hints": ["A caixa maior só abre no dia noventa."],
+                    "hints": ["Compare o dia de abrir de cada caixa com o dia 1."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -3928,7 +3922,7 @@
                         }
                       ],
                       "explanation": "A abre no dia um. O valor de B chega tarde para o conserto.",
-                      "hint": "A caixa maior só abre no dia noventa."
+                      "hint": "Compare o dia de abrir de cada caixa com o dia 1."
                     }
                   }
                 },
@@ -3996,7 +3990,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Compare o valor de cada caixa e a data de abertura.",
-                    "hints": ["As dez moedas chegam no dia três."],
+                    "hints": ["Confira o valor e o dia de abrir de cada caixa. O prazo é o dia 2."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -4019,7 +4013,7 @@
                         }
                       ],
                       "explanation": "B libera seis no dia um. O valor maior chegaria tarde.",
-                      "hint": "As dez moedas chegam no dia três."
+                      "hint": "Confira o valor e o dia de abrir de cada caixa. O prazo é o dia 2."
                     }
                   }
                 },
@@ -4120,7 +4114,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Na renda fixa, conhecemos a regra. O valor final pode variar e existe risco de perda.",
+          "Na renda fixa, leia o combinado com calma. Algumas partes podem variar e existe risco de perda.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -4159,7 +4153,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Coloque as duas placas nos lugares certos.",
-                    "hints": ["Regra. Como calcular o ganho. Indicador. Número que pode variar."],
+                    "hints": ["Como calcular o ganho. Número que pode variar."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -4181,7 +4175,7 @@
                         }
                       ],
                       "explanation": "As duas placas conferem! Regra. Como calcular o ganho. Indicador. Número que pode variar.",
-                      "hint": "Regra. Como calcular o ganho. Indicador. Número que pode variar."
+                      "hint": "Como calcular o ganho. Número que pode variar."
                     }
                   }
                 },
@@ -4395,7 +4389,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “CDI, IPCA e comparações de rendimento” do curso de educação financeira."
+              "Assista à parte de vídeo “Cartões de preços e de juros” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -4412,9 +4406,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Coloque as duas placas nos lugares certos.",
-                    "hints": [
-                      "IPCA. Inflação de uma cesta de consumo. Selic. Referência de juros da economia."
-                    ],
+                    "hints": ["Inflação de uma cesta de consumo. Referência de juros da economia."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -4436,7 +4428,7 @@
                         }
                       ],
                       "explanation": "As duas placas conferem! IPCA. Inflação de uma cesta de consumo. Selic. Referência de juros da economia.",
-                      "hint": "IPCA. Inflação de uma cesta de consumo. Selic. Referência de juros da economia."
+                      "hint": "Inflação de uma cesta de consumo. Referência de juros da economia."
                     }
                   }
                 },
@@ -4650,7 +4642,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Poupar é uma ação; poupança é um produto” do curso de educação financeira."
+              "Assista à parte de vídeo “Poupar e poupança” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -4667,9 +4659,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Coloque as duas placas nos lugares certos.",
-                    "hints": [
-                      "Saque. Retirada do dinheiro. Aniversário. Dia de receber o rendimento."
-                    ],
+                    "hints": ["Retirada do dinheiro. Dia de receber o rendimento."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -4691,7 +4681,7 @@
                         }
                       ],
                       "explanation": "As duas placas conferem! Saque. Retirada do dinheiro. Aniversário. Dia de receber o rendimento.",
-                      "hint": "Saque. Retirada do dinheiro. Aniversário. Dia de receber o rendimento."
+                      "hint": "Retirada do dinheiro. Dia de receber o rendimento."
                     }
                   }
                 },
@@ -4905,7 +4895,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+              "Assista à parte de vídeo “Emprestar ao Tesouro” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -4922,9 +4912,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Coloque as duas placas nos lugares certos.",
-                    "hints": [
-                      "Educa+. Pagamentos mensais por 5 anos. RendA+. Pagamentos mensais por 20 anos."
-                    ],
+                    "hints": ["Pagamentos mensais por 5 anos. Pagamentos mensais por 20 anos."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -4946,7 +4934,7 @@
                         }
                       ],
                       "explanation": "As duas placas conferem! Educa+. Pagamentos mensais por 5 anos. RendA+. Pagamentos mensais por 20 anos.",
-                      "hint": "Educa+. Pagamentos mensais por 5 anos. RendA+. Pagamentos mensais por 20 anos."
+                      "hint": "Pagamentos mensais por 5 anos. Pagamentos mensais por 20 anos."
                     }
                   }
                 },
@@ -5177,7 +5165,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Coloque as duas placas nos lugares certos.",
-                    "hints": ["Debênture. Dívida da empresa. Ação. Participação na empresa."],
+                    "hints": ["Dívida da empresa. Participação na empresa."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -5199,7 +5187,7 @@
                         }
                       ],
                       "explanation": "As duas placas conferem! Debênture. Dívida da empresa. Ação. Participação na empresa.",
-                      "hint": "Debênture. Dívida da empresa. Ação. Participação na empresa."
+                      "hint": "Dívida da empresa. Participação na empresa."
                     }
                   }
                 },
@@ -5413,7 +5401,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Proteção tem cobertura e limite” do curso de educação financeira."
+              "Assista à parte de vídeo “Uma proteção com regras” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -5431,7 +5419,7 @@
                     "version": 1,
                     "prompt": "Coloque as duas placas nos lugares certos.",
                     "hints": [
-                      "Corretora. Onde os papéis são oferecidos. FGC. Protege certos créditos com limites."
+                      "Onde os papéis são oferecidos. Protege certos créditos com limites."
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -5454,7 +5442,7 @@
                         }
                       ],
                       "explanation": "As duas placas conferem! Corretora. Onde os papéis são oferecidos. FGC. Protege certos créditos com limites.",
-                      "hint": "Corretora. Onde os papéis são oferecidos. FGC. Protege certos créditos com limites."
+                      "hint": "Onde os papéis são oferecidos. Protege certos créditos com limites."
                     }
                   }
                 },
@@ -5668,7 +5656,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Emprestar e ser sócio são papéis diferentes” do curso de educação financeira."
+              "Assista à parte de vídeo “Um pedacinho da empresa” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -5921,7 +5909,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Bolsa, índices e diferentes fundos” do curso de educação financeira."
+              "Assista à parte de vídeo “A feira e o placar” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -5938,9 +5926,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Coloque as duas placas nos lugares certos.",
-                    "hints": [
-                      "Índice. Referência que mede um conjunto. ETF. Fundo que busca seguir um índice."
-                    ],
+                    "hints": ["Referência que mede um conjunto. Fundo que busca seguir um índice."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -5962,7 +5948,7 @@
                         }
                       ],
                       "explanation": "As duas placas conferem! Índice. Referência que mede um conjunto. ETF. Fundo que busca seguir um índice.",
-                      "hint": "Índice. Referência que mede um conjunto. ETF. Fundo que busca seguir um índice."
+                      "hint": "Referência que mede um conjunto. Fundo que busca seguir um índice."
                     }
                   }
                 },
@@ -6176,7 +6162,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Ofertas, pressão e proteção dos dados” do curso de educação financeira."
+              "Assista à parte de vídeo “Pressa, frete e senha” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -6429,7 +6415,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Como pensar e conferir suas respostas” do curso de educação financeira."
+              "Assista à parte de vídeo “O que a pergunta pede?” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -6682,7 +6668,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Dinheiro, conta, Pix e instituições” do curso de educação financeira."
+              "Assista à parte de vídeo “Pix: o dinheiro muda de conta” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -6699,9 +6685,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Coloque as duas placas nos lugares certos.",
-                    "hints": [
-                      "Banco Central. Supervisiona bancos. CVM. Supervisiona o mercado de ações."
-                    ],
+                    "hints": ["Supervisiona bancos. Supervisiona o mercado de ações."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -6723,7 +6707,7 @@
                         }
                       ],
                       "explanation": "As duas placas conferem! Banco Central. Supervisiona bancos. CVM. Supervisiona o mercado de ações.",
-                      "hint": "Banco Central. Supervisiona bancos. CVM. Supervisiona o mercado de ações."
+                      "hint": "Supervisiona bancos. Supervisiona o mercado de ações."
                     }
                   }
                 },
@@ -6913,7 +6897,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "O IPCA acompanha a variação dos preços de uma cesta. A TR tem cálculo próprio. Trocá-la pelo IPCA muda o combinado.",
+          "O IPCA acompanha a variação dos preços de uma cesta. Cada regra diz qual referência usa. Leia a sigla com atenção.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -6935,7 +6919,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “CDI, IPCA e comparações de rendimento” do curso de educação financeira."
+              "Assista à parte de vídeo “Cartões de preços e de juros” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -6952,7 +6936,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Coloque as duas placas nos lugares certos.",
-                    "hints": ["CDI. Referência de juros. IPCA. Medida de inflação."],
+                    "hints": ["Referência de juros. Medida de inflação."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -6974,7 +6958,7 @@
                         }
                       ],
                       "explanation": "As duas placas conferem! CDI. Referência de juros. IPCA. Medida de inflação.",
-                      "hint": "CDI. Referência de juros. IPCA. Medida de inflação."
+                      "hint": "Referência de juros. Medida de inflação."
                     }
                   }
                 },
@@ -7164,7 +7148,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "O saque está livre. O crédito do dia 5 ainda não chegou. O registro confirma o crédito. Poder sacar não prova que ele ocorreu.",
+          "Sacar e receber um crédito podem acontecer em datas diferentes. Antes de contar com o dinheiro, procure a prova de que ele entrou.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -7186,7 +7170,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Poupar é uma ação; poupança é um produto” do curso de educação financeira."
+              "Assista à parte de vídeo “Poupar e poupança” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -7203,9 +7187,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Coloque as duas placas nos lugares certos.",
-                    "hints": [
-                      "Disponível. Já pode sacar. Agendado. Crédito previsto para outra data."
-                    ],
+                    "hints": ["Já pode sacar. Crédito previsto para outra data."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -7227,7 +7209,7 @@
                         }
                       ],
                       "explanation": "As duas placas conferem! Disponível. Já pode sacar. Agendado. Crédito previsto para outra data.",
-                      "hint": "Disponível. Já pode sacar. Agendado. Crédito previsto para outra data."
+                      "hint": "Já pode sacar. Crédito previsto para outra data."
                     }
                   }
                 },
@@ -7417,7 +7399,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "O IPCA+ combina a variação do IPCA com uma taxa definida. No Prefixado deste exemplo, a taxa e o prazo definem o total antes dos impostos.",
+          "Cada título do Tesouro tem sua regra. Veja o que fica combinado na compra e o que pode mudar até o vencimento.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -7439,7 +7421,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+              "Assista à parte de vídeo “Emprestar ao Tesouro” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -7456,7 +7438,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Coloque as duas placas nos lugares certos.",
-                    "hints": ["Prefixado. Taxa definida na compra. Tesouro Selic. Segue a Selic."],
+                    "hints": ["Taxa definida na compra. Segue a Selic."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -7478,7 +7460,7 @@
                         }
                       ],
                       "explanation": "As duas placas conferem! Prefixado. Taxa definida na compra. Tesouro Selic. Segue a Selic.",
-                      "hint": "Prefixado. Taxa definida na compra. Tesouro Selic. Segue a Selic."
+                      "hint": "Taxa definida na compra. Segue a Selic."
                     }
                   }
                 },
@@ -7668,7 +7650,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Quatro blocos de cinco anos formam vinte anos. Vinte anos menos cinco deixam quinze anos de pagamentos.",
+          "Cada bloco do desenho vale cinco anos. Conte os blocos de cada plano para saber quanto tempo dura a renda.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -7690,7 +7672,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+              "Assista à parte de vídeo “Emprestar ao Tesouro” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -7707,7 +7689,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Coloque as duas placas nos lugares certos.",
-                    "hints": ["Educa+. 5 anos de renda mensal. RendA+. 20 anos de renda mensal."],
+                    "hints": ["5 anos de renda mensal. 20 anos de renda mensal."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -7729,7 +7711,7 @@
                         }
                       ],
                       "explanation": "As duas placas conferem! Educa+. 5 anos de renda mensal. RendA+. 20 anos de renda mensal.",
-                      "hint": "Educa+. 5 anos de renda mensal. RendA+. 20 anos de renda mensal."
+                      "hint": "5 anos de renda mensal. 20 anos de renda mensal."
                     }
                   }
                 },
@@ -7941,7 +7923,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+              "Assista à parte de vídeo “Emprestar ao Tesouro” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -7958,9 +7940,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Coloque as duas placas nos lugares certos.",
-                    "hints": [
-                      "Operação. Serviço em funcionamento. Manutenção. Interrupção temporária."
-                    ],
+                    "hints": ["Serviço em funcionamento. Interrupção temporária."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -7982,7 +7962,7 @@
                         }
                       ],
                       "explanation": "As duas placas conferem! Operação. Serviço em funcionamento. Manutenção. Interrupção temporária.",
-                      "hint": "Operação. Serviço em funcionamento. Manutenção. Interrupção temporária."
+                      "hint": "Serviço em funcionamento. Interrupção temporária."
                     }
                   }
                 },
@@ -8172,7 +8152,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "A LCI se liga ao crédito imobiliário. Ela não dá a propriedade da casa. A LCA é um título de crédito que o banco emite. A fazenda continua com o dono.",
+          "A LCI se liga ao crédito imobiliário. A LCA se liga ao agronegócio. Antes de responder, separe crédito de propriedade.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -8211,7 +8191,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Coloque as duas placas nos lugares certos.",
-                    "hints": ["LCI. Crédito imobiliário. LCA. Crédito do agronegócio."],
+                    "hints": ["Crédito imobiliário. Crédito do agronegócio."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -8233,7 +8213,7 @@
                         }
                       ],
                       "explanation": "As duas placas conferem! LCI. Crédito imobiliário. LCA. Crédito do agronegócio.",
-                      "hint": "LCI. Crédito imobiliário. LCA. Crédito do agronegócio."
+                      "hint": "Crédito imobiliário. Crédito do agronegócio."
                     }
                   }
                 },
@@ -8462,7 +8442,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Coloque as duas placas nos lugares certos.",
-                    "hints": ["RDC. Depósito na cooperativa. RDB. Depósito bancário neste caso."],
+                    "hints": ["Depósito na cooperativa. Depósito bancário neste caso."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -8484,7 +8464,7 @@
                         }
                       ],
                       "explanation": "As duas placas conferem! RDC. Depósito na cooperativa. RDB. Depósito bancário neste caso.",
-                      "hint": "RDC. Depósito na cooperativa. RDB. Depósito bancário neste caso."
+                      "hint": "Depósito na cooperativa. Depósito bancário neste caso."
                     }
                   }
                 },
@@ -8674,7 +8654,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "O CDB elegível pode ter cobertura limitada. A ação não tem essa garantia. O FGC não repõe perdas de mercado de ações.",
+          "O FGC tem regras e limites. Antes de contar com ele, confira o tipo de papel e quem o emitiu.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -8696,7 +8676,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Proteção tem cobertura e limite” do curso de educação financeira."
+              "Assista à parte de vídeo “Uma proteção com regras” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -8713,7 +8693,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Coloque as duas placas nos lugares certos.",
-                    "hints": ["CDB. Dinheiro emprestado ao banco. Ação. Parte de uma empresa."],
+                    "hints": ["Dinheiro emprestado ao banco. Parte de uma empresa."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -8735,7 +8715,7 @@
                         }
                       ],
                       "explanation": "As duas placas conferem! CDB. Dinheiro emprestado ao banco. Ação. Parte de uma empresa.",
-                      "hint": "CDB. Dinheiro emprestado ao banco. Ação. Parte de uma empresa."
+                      "hint": "Dinheiro emprestado ao banco. Parte de uma empresa."
                     }
                   }
                 },
@@ -8925,7 +8905,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "O crédito para a colheita é uma pista do agronegócio. Os ativos e as regras ajudam a entender a proposta do fundo.",
+          "O FII se liga a imóveis. O Fiagro se liga ao campo. Cada fundo escolhe onde aplicar o dinheiro.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -8947,7 +8927,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Bolsa, índices e diferentes fundos” do curso de educação financeira."
+              "Assista à parte de vídeo “A feira e o placar” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -8964,7 +8944,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Coloque as duas placas nos lugares certos.",
-                    "hints": ["FII. Ativos imobiliários. Fiagro. Negócios ligados ao campo."],
+                    "hints": ["Ativos imobiliários. Negócios ligados ao campo."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -8986,7 +8966,7 @@
                         }
                       ],
                       "explanation": "As duas placas conferem! FII. Ativos imobiliários. Fiagro. Negócios ligados ao campo.",
-                      "hint": "FII. Ativos imobiliários. Fiagro. Negócios ligados ao campo."
+                      "hint": "Ativos imobiliários. Negócios ligados ao campo."
                     }
                   }
                 },
@@ -9198,7 +9178,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Bolsa, índices e diferentes fundos” do curso de educação financeira."
+              "Assista à parte de vídeo “A feira e o placar” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -9215,9 +9195,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Coloque as duas placas nos lugares certos.",
-                    "hints": [
-                      "ETF. Fundo que segue um índice. BDR. Certificado de ativo do exterior."
-                    ],
+                    "hints": ["Fundo que segue um índice. Certificado de ativo do exterior."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -9239,7 +9217,7 @@
                         }
                       ],
                       "explanation": "As duas placas conferem! ETF. Fundo que segue um índice. BDR. Certificado de ativo do exterior.",
-                      "hint": "ETF. Fundo que segue um índice. BDR. Certificado de ativo do exterior."
+                      "hint": "Fundo que segue um índice. Certificado de ativo do exterior."
                     }
                   }
                 },
@@ -9451,7 +9429,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Emprestar e ser sócio são papéis diferentes” do curso de educação financeira."
+              "Assista à parte de vídeo “Um pedacinho da empresa” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -9513,7 +9491,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Receba os dois valores e compare com a compra.",
-                    "hints": ["Compare seis pagos e seis recebidos."],
+                    "hints": ["Some o que recebeu. Depois compare com os seis pagos."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -9535,7 +9513,7 @@
                         }
                       ],
                       "explanation": "A distribuição compensou a queda de uma moeda.",
-                      "hint": "Compare seis pagos e seis recebidos."
+                      "hint": "Some o que recebeu. Depois compare com os seis pagos."
                     }
                   }
                 },
@@ -9702,7 +9680,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Entradas, saídas e saldo” do curso de educação financeira."
+              "Assista à parte de vídeo “O que entrou e o que saiu” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -9975,7 +9953,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Quando os juros entram na base” do curso de educação financeira."
+              "Assista à parte de vídeo “A bola de neve dos juros” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -10037,7 +10015,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Siga os mesmos tipos de regra.",
-                    "hints": ["Conte de nove até doze."],
+                    "hints": ["Ache os dois saldos finais. Depois conte a distância."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -10059,7 +10037,7 @@
                         }
                       ],
                       "explanation": "O azul chegou a nove e o verde a doze. A diferença é três.",
-                      "hint": "Conte de nove até doze."
+                      "hint": "Ache os dois saldos finais. Depois conte a distância."
                     }
                   }
                 },
@@ -10082,7 +10060,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Compare o terceiro salto.",
-                    "hints": ["Compare o saldo oito com o saldo dezesseis."],
+                    "hints": ["Ache o saldo final de cada trilha e compare os dois."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -10105,7 +10083,7 @@
                         }
                       ],
                       "explanation": "O azul termina com oito e o verde com dezesseis.",
-                      "hint": "Compare o saldo oito com o saldo dezesseis."
+                      "hint": "Ache o saldo final de cada trilha e compare os dois."
                     }
                   }
                 },
@@ -10290,7 +10268,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Compare as compras de 20 e de 24.",
-                    "hints": ["Compare doze com dez."],
+                    "hints": ["Conte os pães de cada compra. Depois compare."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -10312,7 +10290,7 @@
                         }
                       ],
                       "explanation": "Com o preço igual, as quatro moedas a mais compram dois pães.",
-                      "hint": "Compare doze com dez."
+                      "hint": "Conte os pães de cada compra. Depois compare."
                     }
                   }
                 },
@@ -10479,7 +10457,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Risco, retorno, prazo e liquidez” do curso de educação financeira."
+              "Assista à parte de vídeo “Dá para usar a tempo?” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -10541,7 +10519,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Teste as mesmas caixas na nova data.",
-                    "hints": ["O dia quatro vem antes do cinco."],
+                    "hints": ["Compare o dia de abrir de cada caixa com o dia cinco."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -10563,7 +10541,7 @@
                         }
                       ],
                       "explanation": "Com a festa no dia cinco, as duas caixas já abriram.",
-                      "hint": "O dia quatro vem antes do cinco."
+                      "hint": "Compare o dia de abrir de cada caixa com o dia cinco."
                     }
                   }
                 },
@@ -10586,7 +10564,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Veja se uma só caixa atende às duas condições.",
-                    "hints": ["A tem seis. B tem nove, mas abre no dia quatro."],
+                    "hints": [
+                      "Confira o valor e o dia de cada caixa. As duas coisas precisam dar certo."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -10609,7 +10589,7 @@
                         }
                       ],
                       "explanation": "A abre a tempo com pouco dinheiro. B tem o valor, mas chega tarde.",
-                      "hint": "A tem seis. B tem nove, mas abre no dia quatro."
+                      "hint": "Confira o valor e o dia de cada caixa. As duas coisas precisam dar certo."
                     }
                   }
                 },
@@ -10730,7 +10710,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Comparar o que realmente se compra” do curso de educação financeira."
+              "Assista à parte de vídeo “O preço com tudo junto” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -10837,7 +10817,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Monte os dois pedidos contando uma entrega.",
-                    "hints": ["Compare quatorze com dezesseis."],
+                    "hints": ["Calcule o total de cada banca, com uma entrega só."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -10860,7 +10840,7 @@
                         }
                       ],
                       "explanation": "Dois pacotes em A custam doze mais duas de entrega. B custa dezesseis.",
-                      "hint": "Compare quatorze com dezesseis."
+                      "hint": "Calcule o total de cada banca, com uma entrega só."
                     }
                   }
                 },
@@ -10983,7 +10963,7 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [
-              "Assista à parte de vídeo “Emprestar e ser sócio são papéis diferentes” do curso de educação financeira."
+              "Assista à parte de vídeo “Um pedacinho da empresa” do curso de educação financeira."
             ],
             "supports": [
               "Demonstração em três passos, leitura em voz alta e pistas.",
@@ -11000,7 +10980,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Teste os dois caminhos.",
-                    "hints": ["Procure o seis."],
+                    "hints": ["Compare o fim de cada caminho com o cinco."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -11022,7 +11002,7 @@
                         }
                       ],
                       "explanation": "Em B a ação subiu para seis. Em A caiu para quatro.",
-                      "hint": "Procure o seis."
+                      "hint": "Compare o fim de cada caminho com o cinco."
                     }
                   }
                 },
