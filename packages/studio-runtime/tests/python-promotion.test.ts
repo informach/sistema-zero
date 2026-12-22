@@ -646,6 +646,57 @@ test.each([
   expect(await verifyPythonPromotionPlan(next, next.planSha256)).toEqual(next)
 })
 
+test('the pinned staging baseline promotes to the reviewed Multiplayer release, keeping history', async () => {
+  const root = resolve(import.meta.dir, '../../..')
+  const baseline = JSON.parse(
+    await readFile(join(root, 'scripts/release/objectives-python-baselines/staging.json'), 'utf8'),
+  )
+  const entry = JSON.parse(
+    await readFile(join(root, 'scripts/release/objectives-python-releases.json'), 'utf8'),
+  ).staging
+  const previous = baseline.worker.deployments.find(
+    (item: { status: string; deployment: { release: { profileId: string } } }) =>
+      item.status === 'active' && item.deployment.release.profileId === 'python-browser',
+  )
+  const f = await fixture('staging', [
+    ...previous.deployment.distribution.features,
+  ] as StudioPythonRuntimeFeature[])
+  const plan = await preparePythonPromotion({
+    ...f.input,
+    target: {
+      ...f.input.target,
+      runtimeOrigin: baseline.previewOrigin,
+      parentOrigins: baseline.worker.parentOrigins,
+    },
+    release: {
+      profileId: 'python-browser',
+      releaseId: entry.releaseId,
+      capabilities: previous.deployment.release.manifest.capabilities,
+      multiplayer: entry.multiplayer,
+    },
+    baseline,
+  })
+  const { worker, members, hosts } = plan.configuration
+  expect(worker.deployments).toHaveLength(baseline.worker.deployments.length + 1)
+  expect(worker.deployments.filter(({ status }) => status === 'active')).toEqual([
+    { status: 'active', deployment: plan.deployment },
+  ])
+  // Só a ativa anterior se aposenta; o resto do histórico fica com os mesmos bytes.
+  for (const [index, original] of baseline.worker.deployments.entries())
+    expect(worker.deployments[index]).toEqual(
+      original === previous ? { ...original, status: 'retired' } : original,
+    )
+  expect(plan.deployment.release.releaseId).toBe(entry.releaseId)
+  expect(plan.deployment.release.manifest.extensions).toContainEqual({
+    id: 'multiplayer',
+    versions: [MULTIPLAYER_AUTHORING_VERSION],
+  })
+  expect(members.catalog.releases).toHaveLength(baseline.members.catalog.releases.length + 1)
+  expect(hosts.slice(0, baseline.hosts.length)).toEqual(baseline.hosts)
+  expect(hosts.at(-1)?.origin).toBe(baseline.previewOrigin)
+  expect(plan.configuration.frameOrigins).toEqual(baseline.frameOrigins)
+})
+
 test('production reuses immutable release bytes with its own origins and catalog', async () => {
   const f = await fixture()
   const staging = await preparePythonPromotion(f.input)

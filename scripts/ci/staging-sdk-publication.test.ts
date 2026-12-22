@@ -91,3 +91,67 @@ test('the selected staging catalog and Members policy are exactly those produced
   )
   expect(createHash('sha256').update(bytes).digest('hex')).toBe(descriptor.afterPolicySha256)
 })
+
+const sha256 = (bytes: string | Buffer) => createHash('sha256').update(bytes).digest('hex')
+const policyFile = (sha: string) =>
+  readFileSync(`packages/members/src/infrastructure/config/studio-authoring-catalogs/${sha}.json`)
+
+test('each environment entry pins its own permanent identity; production keeps its reviewed one', () => {
+  const releases = JSON.parse(
+    readFileSync('scripts/release/objectives-python-releases.json', 'utf8'),
+  )
+  expect(Object.keys(releases).sort()).toEqual(['production', 'staging'])
+  expect(releases.production).toEqual({
+    releaseId: '2026-12-12-objectives-1',
+    beforePolicySha256: JSON.parse(
+      readFileSync('scripts/release/objectives-python-production.json', 'utf8'),
+    ).beforePolicySha256,
+  })
+  expect(releases.staging.releaseId).not.toBe(releases.production.releaseId)
+  expect(releases.staging.multiplayer).toBe(true)
+  for (const entry of Object.values(releases) as { beforePolicySha256: string }[])
+    expect(sha256(policyFile(entry.beforePolicySha256))).toBe(entry.beforePolicySha256)
+})
+
+test('the staging baseline is the state selected now, or the one the committed plan replaces', async () => {
+  // Sem dependências: roda antes do `bun install` no workflow do deploy.
+  const { canonicalJson } = await import('../../packages/core/src/creations/content-fingerprint')
+  const descriptor = JSON.parse(
+    readFileSync('scripts/release/objectives-python-staging.json', 'utf8'),
+  )
+  const entry = JSON.parse(
+    readFileSync('scripts/release/objectives-python-releases.json', 'utf8'),
+  ).staging
+  const baseline = JSON.parse(
+    readFileSync('scripts/release/objectives-python-baselines/staging.json', 'utf8'),
+  )
+  const workerSha256 = sha256(canonicalJson(baseline.worker))
+  const policy = policyFile(entry.beforePolicySha256)
+  expect(canonicalJson(JSON.parse(policy.toString('utf8')))).toBe(canonicalJson(baseline.members))
+  // Antes de o plano novo entrar, a baseline é o que o descritor atual selecionou; depois,
+  // é o "antes" do descritor novo. Qualquer outra combinação mistura estados.
+  const pending =
+    descriptor.afterSha256 === workerSha256 &&
+    descriptor.afterPolicySha256 === entry.beforePolicySha256
+  const committed =
+    descriptor.beforeSha256 === workerSha256 &&
+    descriptor.beforePolicySha256 === entry.beforePolicySha256
+  expect(pending || committed).toBe(true)
+  const active = baseline.worker.deployments.filter(
+    (item: { status: string; deployment: { release: { profileId: string } } }) =>
+      item.status === 'active' && item.deployment.release.profileId === 'python-browser',
+  )
+  expect(active).toHaveLength(1)
+  expect(active[0].deployment.release.releaseId).not.toBe(entry.releaseId)
+  if (committed)
+    expect(descriptor.previousRuntimeSha256).toBe(active[0].deployment.release.manifestSha256)
+  const catalog = new Set(
+    baseline.members.catalog.releases.map(
+      (release: { manifestSha256: string }) => release.manifestSha256,
+    ),
+  )
+  for (const host of baseline.hosts) {
+    expect(catalog.has(host.runtime.manifestSha256)).toBe(true)
+    expect(host.origin).toBe(baseline.previewOrigin)
+  }
+})
