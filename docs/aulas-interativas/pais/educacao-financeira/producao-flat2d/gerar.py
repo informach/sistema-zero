@@ -117,7 +117,7 @@ def gravar_roteiro(chave_aula, titulo, partes, abertura, linhas_por_parte, elenc
     caminho = ROTEIROS / f'{chave_aula}.roteiro.md'
     resto = ''
     if caminho.exists() and TITULO_FV in caminho.read_text(encoding='utf-8'):
-        resto = '\n' + TITULO_FV + caminho.read_text(encoding='utf-8').split(TITULO_FV, 1)[1]
+        resto = TITULO_FV + caminho.read_text(encoding='utf-8').split(TITULO_FV, 1)[1]
     gravar(caminho, base.rstrip('\n') + ('\n' + resto if resto else '\n'))
     gravar(ROTEIROS / f'{chave_aula}.elevenlabs.txt', '\n\n[long pause]\n\n'.join(p['audioScript'] for p in partes))
     clips = [dict(clipKey=p['key'], interventions=intervencoes(p['key'], p['script'], linhas_por_parte[i])) for i, p in enumerate(partes)]

@@ -103,7 +103,7 @@ Nenhuma frase deles responde à pergunta do vídeo ou do Faça você; nenhuma es
 ## O que continua como estava, e por quê
 
 - **Os 28 clipes do Realizador**, sem nenhuma mudança: estão certos para os dois públicos. Os títulos das aulas 1 a 14 seguem os dele.
-- **Os educadores**: saem do mesmo gerador e ganharam a mesma correção do achado 1 (a prática das aulas 1 a 14 resolve o caso do vídeo); o módulo próprio deles e a coluna de evidências de `mediacao.txt` ficaram iguais.
+- **Os educadores**: saem do mesmo gerador e ganharam a mesma correção do achado 1 (a prática das aulas 1 a 14 resolve o caso do vídeo); o módulo próprio deles e a coluna de `mediacao.txt` foram revistos depois, na revisão dos educadores (vídeo "Na sala" com o Júlio, `educadores/educacao-financeira/producao-flat2d/`).
 - **O nome do curso no catálogo** ("Acompanhar a aprendizagem financeira") e os slugs: trocar o nome mexe no cadastro já feito no staging; a página de venda e o certificado já usam "Educação financeira em família".
 
 ## Conferências
