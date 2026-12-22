@@ -84,11 +84,11 @@ São 26 dos 54 clipes, e ele fala em 24, com a própria voz. As aulas 2, 4, 8 e 
 
 | Curso | Debinha | Dedé |
 | --- | --- | --- |
-| Computação | 6.1, 7.1 | 3.2, 8.2, 9.1 |
+| Computação | 6.1, 7.1, 9.2 | 3.2, 8.2, 9.1 |
 | Matemática | 2.1, 4.2, 8.1, 10.1 | 3.2, 5.1, 7.2, 9.2, 11.2, 12.1 |
 | Educação financeira | 2.2, 4.2, 5.2 | |
 
-São 18 dos 54 clipes, nove de cada um, com uma frase curta. O Zappy não fala em nenhum deles. Nos outros clipes em que aparecem, os dois atuam sem falar.
+São 19 dos 54 clipes, dez da Debinha e nove do Dedé, com uma frase curta. O Zappy não fala em nenhum deles. Nos outros clipes em que aparecem, os dois atuam sem falar.
 
 ## Fontes
 

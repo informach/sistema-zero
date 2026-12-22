@@ -4,43 +4,56 @@ Objetivo observável: Ensaiar pedir permissão, respeitar uma recusa, procurar a
 
 Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-9.md). Voz da professora: [aulas-faisca.elevenlabs.txt](../vozes/aulas-faisca.elevenlabs.txt). Acervo e poses: [README](README.md).
 
-## Clipe computacao-faisca-a09-p01 · O desenho da Debinha
+## Clipe computacao-faisca-a09-p01 · O desenho do Dedé
 
-Duração estimada: 55 s (pela fala) · Elenco: Helena, Debinha criança, Dedé criança · Cenário: `sala-de-brincar`
+Duração estimada: 62 s (pela fala) · Elenco: Helena, Dedé criança · Cenário: `sala-de-brincar`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “A Debinha fez um desenho de que gostou muito,” | conjunto | Debinha mostra a folha com um desenho de casa e sol. | Debinha `apresentar` | sala | situar |
-| 2 | “quer mostrar para os primos.” | conjunto | Dedé olha a folha e aponta para a porta; os primos aparecem de longe, sem rosto detalhado. | Dedé `apontar-d` para a porta | folha | criar o dilema |
-| 3 | “Mas o desenho não é dele, é da Debinha.” | próximo | Contorno na folha e uma seta curta ligando a folha a Debinha. | Helena, pequena no canto, aponta Debinha | personagens | autoria |
-| 4 | “Debinha, posso mostrar o seu desenho?” | conjunto | Balão com ponto de interrogação sobre Dedé, virado para Debinha. | Dedé fala, com a mão aberta | folha | pedir permissão |
-| 5 | “E ela balança a cabeça assim: não.” | próximo | Debinha balança a cabeça; o balão some. | Debinha `balancar-cabeca-nao`, calma | Dedé | recusa |
-| 6 | “O Dedé respeita a resposta e devolve o desenho.” | conjunto | Dedé devolve a folha; Debinha guarda na pasta dela, que fecha. | os dois sorriem | sala | respeitar |
-| 7 | “se o desenho fosse do Dedé,” | conjunto | Dedé aparece com uma folha dele (um foguete); Debinha ao lado; nenhum balão. | Debinha `pensar` | sala | inverter os papéis |
-| 8 | “Responda com um gesto ou com a sua voz.” | conjunto | Nada se move. **Pausa de 3 s.** | Helena `escuta` | tudo | decidir |
-| 9 | “Daqui a pouco é você quem vai decidir” | médio da professora | Helena volta ao primeiro plano. | Helena `apresentar` para a câmera | sala | passar a vez |
+| 1 | “Olha a flor azul que o Dedé desenhou!” | conjunto | O Dedé apresenta o desenho sobre a mesa ao lado da Helena. | Dedé `apresentar` | cenário | situar a autoria |
+| 2 | “essas pintinhas nas pétalas.” | detalhe | A câmera mostra as pétalas azuis pintadas com bolinhas claras. | Helena `olhar` | cenário | apreciar o desenho |
+| 3 | “Quero mostrar o desenho pra Debinha.” | médio da professora | A Helena olha para a folha. A Debinha ainda está fora da cena. | Helena `apresentar` | cenário | apresentar a intenção |
+| 4 | “Quem fez o desenho foi o Dedé.” | conjunto | O Dedé e a folha reaparecem juntos. | Helena `olhar` | cenário | lembrar quem decide |
+| 5 | “O que eu preciso fazer antes de mostrar?” | conjunto | A folha fica imóvel. A Helena espera uma ideia sem mostrar o balão. **Pausa de 3 s.** | Helena `escuta` | tudo | decidir o primeiro passo |
+| 6 | “Perguntar ao Dedé.” | conjunto | Surge um balão com ponto de interrogação do lado da Helena. | Helena `apresentar` | cenário | nomear a permissão |
+| 7 | “Dedé, posso mostrar o seu desenho pra Debinha?” | próximo | A Helena olha para o Dedé e espera a resposta. | Helena `olhar` | cenário | demonstrar a pergunta |
+| 8 | “Não, eu quero guardar só pra mim.” | próximo | O Dedé responde com a própria voz. O desenho continua sobre a mesa. | Dedé `falando` | cenário | ouvir a recusa |
+| 9 | “Tudo bem, Dedé.” | conjunto | A Helena acolhe a resposta. A folha permanece com o Dedé. | Helena `olhar` | cenário | respeitar a decisão |
+| 10 | “Eu mostro o desenho ou guardo na pasta?” | comparação | Um avião de papel representa mostrar. Uma pasta representa guardar. As duas opções ficam sem destaque. **Pausa de 3 s.** | Helena `escuta` | tudo | escolher após a recusa |
+| 11 | “Guardo na pasta.” | detalhe | O avião desaparece. A folha desliza para dentro da pasta e fica guardada. | Helena `olhar` | cenário | confirmar a ação |
+| 12 | “eu respeito a escolha dele.” | conjunto | Os dois ficam ao lado da pasta fechada. | Helena `apresentar` | cenário | mostrar o resultado |
+| 13 | “Como você pediria permissão ao Dedé?” | médio da professora | A Helena espera. O Dedé escuta. A pasta continua fechada. **Pausa de 4 s.** | Helena `escuta` | tudo | ensaiar a pergunta |
+| 14 | “Dedé, posso mostrar?” | conjunto | O balão da Helena reaparece. Os dois aguardam sem reabrir a pasta. | Helena `olhar` | cenário | dar um exemplo de frase |
 
-**Voz do Dedé:** “Debinha, posso mostrar o seu desenho?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
+**Voz do Dedé:** “Não, eu quero guardar só pra mim.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Termina em:** Dedé segurando a folha dele, Debinha ao lado, nenhum balão; Helena em escuta.
+**Termina em:** A pasta do Dedé continua fechada enquanto a Helena espera a resposta.
 
-**Acervo usado:** `helena`, `debinha-crianca`, `dede-crianca`; cenário `sala-de-brincar`; objetos `folha-desenho-debinha`, `folha-desenho-dede`, `balao-pergunta`, `pasta`, `primos-ao-longe`.
+**Acervo usado:** `helena`, `dede-crianca`; cenário `sala-de-brincar`; objetos `folha`, `pergunta`, `escolhas`, `pasta`, `aviao`.
 
 ## Clipe computacao-faisca-a09-p02 · Hora de pedir ajuda
 
-Duração estimada: 72 s (pela fala) · Elenco: Helena, Debinha criança, Zappy · Cenário: `sala-com-janela`
+Duração estimada: 67 s (pela fala) · Elenco: Helena, Debinha criança, Zappy · Cenário: `sala-com-janela`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Às vezes a tela mostra uma coisa que a gente não esperava,” | conjunto | Debinha com o tablet; no tablet surge um aviso desenhado: câmera com ponto de interrogação, sem texto, sem botão de enviar. | Debinha `surpresa` | sala | situar |
-| 2 | “E a sua foto é só sua,” | próximo | Ao lado da Debinha aparece, pequeno, o desenho dela da parte anterior; o aviso continua parado na tela. | Helena, no canto, olha para a câmera | aviso inerte | ligar a foto ao que é de cada um |
-| 3 | “Você para e chama um adulto de confiança,” | conjunto | Debinha afasta as mãos do tablet e olha para o lado; Helena entra e fica ao lado dela, olhando o aviso. | Debinha tira as mãos; Helena chega calma | aviso inerte | pedir ajuda |
-| 4 | “Aponte para a pessoa que você chamaria.” | médio da professora | Helena se vira para a câmera; a cena fica parada. **Pausa de 3 s.** | Helena `escuta` | tudo | participar |
-| 5 | “E parar também é bom em outras horas,” | conjunto | Helena desliga o tablet e o deixa na mesa. | Helena `apresentar` | mesa | nomear a ideia |
-| 6 | “olhar bem longe, pela janela,” | conjunto | Debinha olha pela janela; árvores e céu ao longe. | Debinha olha para longe | tablet | mostrar a pausa |
-| 7 | “Estique comigo e com o Zappy!” | conjunto | Helena e Debinha esticam os braços bem alto; o Zappy, perto da janela, abre as asas e fica parado. **Pausa de 3 s.** | as duas `esticar` e esperam | tablet desligado | participar com o corpo |
-| 8 | “Agora é a sua vez:” | médio da professora | Helena baixa os braços e convida; o tablet continua desligado. | Helena `apresentar` para a câmera | tablet | passar a vez |
+| 1 | “O desenho do Dedé ficou guardado” | médio da professora | A Helena retoma o combinado ao lado da pasta fechada. | Helena `apresentar` | cenário | retomar a história |
+| 2 | “a Debinha desenhando no tablet.” | conjunto | A Debinha acompanha o desenho de uma borboleta no tablet. | Debinha `olhar` | cenário | começar outra situação |
+| 3 | “apareceu um aviso” | detalhe | O desenho dá lugar a uma câmera com uma interrogação. Não há botão para enviar. | Debinha `surpresa` | cenário | reconhecer o pedido |
+| 4 | “A Debinha parou.” | conjunto | A Debinha mantém as mãos longe do tablet. O aviso fica parado. | Debinha `repouso` | cenário | interromper a ação |
+| 5 | “Helena, você vem me ajudar?” | próximo | A Debinha chama a Helena com a própria voz. | Debinha `falando` | cenário | pedir ajuda |
+| 6 | “Claro, Debinha.” | conjunto | A Helena aparece ao lado da Debinha. As duas olham o aviso. | Helena `olhar` | cenário | mostrar acolhimento |
+| 7 | “pare e chame um adulto de confiança” | médio da professora | A Helena faz um gesto de parar e explica quem pode ajudar. | Helena `mao-pare` | cenário | retomar o combinado |
+| 8 | “Pense em quem você chamaria.” | médio da professora | A Helena espera em silêncio. A criança pode pensar em alguém sem dizer o nome. **Pausa de 4 s.** | Helena `escuta` | tudo | identificar uma pessoa de confiança |
+| 9 | “Vem me ajudar?” | próximo | A Helena mostra uma frase curta que a criança pode usar. | Helena `apresentar` | cenário | oferecer uma frase possível |
+| 10 | “vamos descansar um pouco da tela.” | conjunto | O aviso desaparece. O tablet fica desligado sobre a mesa. | Debinha `olhar` | cenário | separar ajuda e descanso |
+| 11 | “olhar lá longe pela janela” | detalhe | A câmera se aproxima da paisagem com uma pipa ao longe. | Helena `olhar` | cenário | mostrar a primeira opção |
+| 12 | “se espreguiçar com o Zappy.” | conjunto | O Zappy aparece com as asas abertas. A Helena e a Debinha levantam os braços. | Zappy `celebrando` | cenário | mostrar a segunda opção |
+| 13 | “faça uma pausa com a gente.” | conjunto | A cena repousa com os braços no alto e a janela visível. A criança escolhe como descansar. **Pausa de 5 s.** | Helena `escuta` | tudo | dar tempo de experimentar |
+| 14 | “Agora é a sua vez!” | médio da professora | A Helena encerra com a pasta e o tablet como lembretes das duas situações. | Helena `apresentar` | cenário | convidar para a atividade |
 
-**Termina em:** tablet desligado na mesa, Helena e Debinha com os braços esticados, janela ao fundo.
+**Voz da Debinha:** “Helena, você vem me ajudar?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
-**Acervo usado:** `helena`, `debinha-crianca`, `zappy`; cenário `sala-com-janela`; objetos `tablet`, `aviso-desenhado-camera`, `folha-desenho-debinha`, `janela`, `mesa`.
+**Termina em:** A Helena convida a criança a decidir diante do desenho e do pedido de foto.
+
+**Acervo usado:** `helena`, `debinha-crianca`, `zappy`; cenário `sala-com-janela`; objetos `pasta`, `tablet`, `aviso`, `janela`, `pipa`.

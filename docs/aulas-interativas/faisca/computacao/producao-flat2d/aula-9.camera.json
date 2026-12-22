@@ -1,0 +1,34 @@
+{
+  "computacao-faisca-a09-p01": {
+    "Olha a flor azul que o Dedé desenhou!": "O Dedé apresenta o desenho sobre a mesa ao lado da Helena.",
+    "essas pintinhas nas pétalas.": "A câmera mostra as pétalas azuis pintadas com bolinhas claras.",
+    "Quero mostrar o desenho pra Debinha.": "A Helena olha para a folha. A Debinha ainda está fora da cena.",
+    "Quem fez o desenho foi o Dedé.": "O Dedé e a folha reaparecem juntos.",
+    "O que eu preciso fazer antes de mostrar?": "A folha fica imóvel. A Helena espera uma ideia sem mostrar o balão. Espere 3 segundos.",
+    "Perguntar ao Dedé.": "Surge um balão com ponto de interrogação do lado da Helena.",
+    "Dedé, posso mostrar o seu desenho pra Debinha?": "A Helena olha para o Dedé e espera a resposta.",
+    "Não, eu quero guardar só pra mim.": "O Dedé responde com a própria voz. O desenho continua sobre a mesa.",
+    "Tudo bem, Dedé.": "A Helena acolhe a resposta. A folha permanece com o Dedé.",
+    "Eu mostro o desenho ou guardo na pasta?": "Um avião de papel representa mostrar. Uma pasta representa guardar. As duas opções ficam sem destaque. Espere 3 segundos.",
+    "Guardo na pasta.": "O avião desaparece. A folha desliza para dentro da pasta e fica guardada.",
+    "eu respeito a escolha dele.": "Os dois ficam ao lado da pasta fechada.",
+    "Como você pediria permissão ao Dedé?": "A Helena espera. O Dedé escuta. A pasta continua fechada. Espere 4 segundos.",
+    "Dedé, posso mostrar?": "O balão da Helena reaparece. Os dois aguardam sem reabrir a pasta."
+  },
+  "computacao-faisca-a09-p02": {
+    "O desenho do Dedé ficou guardado": "A Helena retoma o combinado ao lado da pasta fechada.",
+    "a Debinha desenhando no tablet.": "A Debinha acompanha o desenho de uma borboleta no tablet.",
+    "apareceu um aviso": "O desenho dá lugar a uma câmera com uma interrogação. Não há botão para enviar.",
+    "A Debinha parou.": "A Debinha mantém as mãos longe do tablet. O aviso fica parado.",
+    "Helena, você vem me ajudar?": "A Debinha chama a Helena com a própria voz.",
+    "Claro, Debinha.": "A Helena aparece ao lado da Debinha. As duas olham o aviso.",
+    "pare e chame um adulto de confiança": "A Helena faz um gesto de parar e explica quem pode ajudar.",
+    "Pense em quem você chamaria.": "A Helena espera em silêncio. A criança pode pensar em alguém sem dizer o nome. Espere 4 segundos.",
+    "Vem me ajudar?": "A Helena mostra uma frase curta que a criança pode usar.",
+    "vamos descansar um pouco da tela.": "O aviso desaparece. O tablet fica desligado sobre a mesa.",
+    "olhar lá longe pela janela": "A câmera se aproxima da paisagem com uma pipa ao longe.",
+    "se espreguiçar com o Zappy.": "O Zappy aparece com as asas abertas. A Helena e a Debinha levantam os braços.",
+    "faça uma pausa com a gente.": "A cena repousa com os braços no alto e a janela visível. A criança escolhe como descansar. Espere 5 segundos.",
+    "Agora é a sua vez!": "A Helena encerra com a pasta e o tablet como lembretes das duas situações."
+  }
+}

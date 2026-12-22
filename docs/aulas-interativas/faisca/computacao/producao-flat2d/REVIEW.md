@@ -12,7 +12,7 @@ Review do curso inteiro e das nove aulas: didática, adequação à faixa de 5 e
 
 **Eficiência.** Cada clipe tem uma ideia só, nomeada no storyboard. Os clipes ficaram entre 48 e 78 segundos pela fala, com as pausas de participação incluídas (cerca de 15 minutos de vídeo no curso). A fala ficou mais longa que a antiga porque ganhou a situação concreta, a analogia e a pausa; nenhuma frase repete o que outra já disse.
 
-**Envolvimento.** Cada clipe tem uma situação com personagem e um pequeno acontecimento: a fila que a Debinha enfeitou, o bigode de suco do Dedé, a torre que cai, a pedra que aparece, as caixas que alguém troca de lugar, o ursinho no escuro. O humor é leve e visual (a meia por cima do tênis). Toda pergunta tem pausa real e um gesto de resposta. São 34 pausas de participação nos 18 clipes, todas marcadas no storyboard e no `cenas.json`.
+**Envolvimento.** Cada clipe tem uma situação com personagem e um pequeno acontecimento: a fila que a Debinha enfeitou, o bigode de suco do Dedé, a torre que cai, a pedra que aparece, as caixas que alguém troca de lugar, o ursinho no escuro. O humor é leve e visual (a meia por cima do tênis). As perguntas dirigidas à criança reservam tempo para pensar, falar ou fazer um gesto. São 38 pausas de participação nos 18 clipes, todas marcadas no storyboard e no `cenas.json`.
 
 ## Principais achados e correções
 
@@ -26,7 +26,7 @@ Review do curso inteiro e das nove aulas: didática, adequação à faixa de 5 e
 
 5. **Previsão que dependia de uma resposta escondida.** a05-p02 perguntava "Será que o plano da abelha serve?", mas o vídeo anterior não mostrava o plano que funcionou (e agora, de propósito, não mostra). Correção: a borboleta tem o seu plano, que começa subindo, a pedra está em cima dela, e a criança prevê com o joinha antes de qualquer teste ("Antes de testar, vamos prever: se você acha que esse plano chega à flor, faça um joinha para cima"). A ideia do clipe fica dita: "Quando a pedra muda de lugar, o plano também pode precisar mudar."
 
-6. **Aula 9 com duas ideias soltas e a resposta modelada.** a09-p01 mostrava a Debinha perguntando ao Dedé e guardando o desenho, que é a sequência exata do primeiro momento. a09-p02 juntava ajuda e pausa sem ligação e punha a professora no lugar da criança ("Eu não preciso resolver isso. Paro e chamo um adulto de confiança."). Correção: no vídeo 1 os papéis se invertem (o Dedé pede para mostrar o desenho da Debinha, ela diz não, e a fala afirma "E tudo bem dizer não, porque o desenho é dela."); a criança decide depois, na atividade, o que fazer com o desenho do Dedé. O título passou a ser O desenho da Debinha. No vídeo 2, a ideia única é parar: parar e chamar um adulto quando a tela pede algo estranho, e parar para descansar os olhos e o corpo. Aqui a regra de segurança é dita com todas as letras ("você não precisa resolver por conta própria. Você para e chama um adulto de confiança"), porque é um combinado de proteção e não uma descoberta; a atividade é o ensaio dele.
+6. **Quem decide sobre o desenho?** A primeira versão pedia à criança que invertesse os papéis na hora de jogar. Agora o Dedé é o autor da flor azul tanto na história quanto no Faça você. A Helena quer mostrar a folha, pede permissão e aguarda a resposta. Na segunda parte, a Debinha pede ajuda diante de um aviso. O descanso começa depois que a Helena vem ajudá-la.
 
 7. **Retomadas da atividade que contavam a resposta.** O texto de rever de cada momento (o "No vídeo" que a criança pode ouvir de novo durante a atividade) dizia o que o vídeo não pode dizer: "A borboleta pode subir no começo, no meio ou no final.", "O primeiro plano esbarrou na pedra. Podemos trocar a ordem.", "O mesmo botão pode ligar e desligar.", "Primeiro a semente. Depois a água. A flor aparece com o tempo.". Correção: as retomadas das aulas 3 a 7 agora lembram a ideia do vídeo ("Uma coisa de cada vez: primeiro a meia, depois o tênis.", "O plano parou na pedra. Ele só precisa de um ajuste.", "A mão aperta o interruptor, e a mudança aparece na lâmpada."). As pistas e os retornos continuam sendo o apoio de solução, uma pista por vez.
 
@@ -81,7 +81,11 @@ Os botões do ventilador seguem a ordem da atividade, com o mais à esquerda e l
 
 ### Aula 9 · Posso mostrar? (EI03CO10, EI03CO11, EF01CO07)
 
-Ver o achado 6. A aula fecha o curso com a criança no papel de quem decide (perguntar antes de mostrar o desenho de outra pessoa) e de quem se protege (parar e chamar um adulto diante do pedido de foto), e termina numa pausa de verdade, com os braços esticados e a tela desligada. O aviso do storyboard é desenhado e inerte: uma câmera com ponto de interrogação, sem texto, sem botão de enviar.
+A atividade tem dois momentos. Na cena `foto`, a criança pergunta e, após ouvir a recusa, guarda a folha. Na cena `aviso`, chama um adulto e escolhe uma das duas formas de descansar. As opções e a ordem vêm de `aula-computacao.tsx` e do manifesto.
+
+- **Antes de mostrar.** A Helena quer mostrar a flor azul à Debinha. O balão só aparece depois de três segundos para pensar. O Dedé responde com a própria voz. A segunda espera, de três segundos, separa a escolha da animação da folha entrando na pasta. A Debinha permanece fora da cena. A pasta continua fechada nos quatro segundos de ensaio da pergunta. Deixe claro que se trata de praticar o primeiro pedido.
+- **Diante de um pedido de foto.** O aviso é uma ilustração inerte, sem botão de envio. A Debinha chama a Helena. A criança tem quatro segundos para pensar em uma pessoa de confiança, sem precisar dizer um nome ou ter alguém por perto para apontar.
+- **Depois da ajuda.** A tela escurece. A janela com a pipa e os braços esticados oferecem duas formas de descansar. A pausa de cinco segundos serve para experimentar uma delas. Confira os [28 planos](aula-9.camera.json) e observe, no uso com crianças, se elas aguardam a resposta e se conseguem pedir ajuda com suas próprias palavras.
 
 ## O que continua na atividade
 
@@ -96,7 +100,7 @@ Os nove temas foram conferidos com o texto da BNCC Computação. As habilidades 
 | a06-p01 | O sinal de pedestre ensinava a atravessar sem um adulto | "a gente atravessa de mãos dadas com um adulto" |
 | a07-p02 | EI03CO09 e EF01CO06 pedem dispositivos computacionais, e só apareciam aparelhos simples | O computador entrou entre os aparelhos, e o Para observar ganhou o brinquedo que funciona sem ligar |
 | a08-p01 | EF01CO04 fala de informação guardada, e o desenho era de papel | Os desenhos são feitos e guardados no tablet |
-| a09-p02 | EF01CO07 trata dos dados da pessoa, e a foto não era ligada a isso | "E a sua foto é só sua, igual ao desenho que era da Debinha." |
+| a09-p02 | A foto da criança é uma informação pessoal. | A Debinha reconhece o pedido de foto, interrompe a ação e chama a Helena sem tirar nem enviar uma foto. |
 
 O Zappy entrou em nove clipes, um por aula. Na 1.2 ele não é citado, porque a voz desse clipe já foi gravada; na 5.1 ele só leva um susto. A fala da aula 1 não mudou.
 
@@ -109,4 +113,4 @@ O Zappy entrou em nove clipes, um por aula. Na 1.2 ele não é citado, porque a 
 - **Faça você.** Os pedidos ficaram mais curtos, uma ação por vez, e a tela foi ajustada para o tablet deitado, com a dica e o recomeço ao lado do jogo.
 - **"Ouvir a história" saiu da tela.** Era a fala inteira do vídeo em texto, atrás de um segundo toque, ao lado do Ouvir do Zappy. O Rever agora fala o resumo num toque só, e o vídeo continua na parte anterior.
 - **Desenhos.** Caixa, álbum, guarda-chuva, casa e piquenique foram redesenhados, o ventilador ganhou suporte, e a primeira parte certa mostra o avanço no balão do Zappy.
-- **Debinha e Dedé.** Uma frase curta com a própria voz em cinco clipes. A lista está em [ALINHAMENTO.md](../../ALINHAMENTO.md).
+- **Debinha e Dedé.** Uma frase curta com a própria voz em seis clipes. A lista está em [ALINHAMENTO.md](../../ALINHAMENTO.md).

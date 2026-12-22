@@ -244,3 +244,49 @@ test('Faísca • a aula 8 reabre o desenho e troca as caixas com as marcas pres
   expect(caixas!.dialogos[0]!.ator).toBe('dede-crianca')
   expect(album!.dialogos[0]!.ator).toBe('zappy')
 })
+
+test('Faísca • o desenho é do Dedé e a Debinha pede ajuda antes da pausa', () => {
+  const partes = clips.filter((e) => e.curso === 'computacao-faisca' && e.c.aula === 9)
+  expect(partes).toHaveLength(2)
+  const [folha, tela] = partes.map((e) => recipe.parse(JSON.parse(read(e.file))))
+  const aula = JSON.parse(
+    read(
+      join(
+        import.meta.dir,
+        '../../../docs/aulas-interativas/faisca/computacao/nativo/aula-9.manifesto.json',
+      ),
+    ),
+  )
+  const [foto, aviso] = aula.blocks.at(-1).content.activity.momentos
+  expect(foto.interaction.solution).toMatchObject({ cena: 'foto', planos: [[0, 1]] })
+  expect(aviso.interaction.solution).toMatchObject({
+    cena: 'aviso',
+    planos: [
+      [1, 0],
+      [1, 1],
+    ],
+  })
+  expect(partes[0]!.texto).toMatch(
+    /Dedé desenhou.*antes de mostrar.*short pause.*Perguntar.*posso mostrar.*Não, eu quero guardar.*short pause.*Guardo na pasta/s,
+  )
+  expect(folha!.atores.map((a) => a.id)).not.toContain('debinha-crianca')
+  expect(folha!.dialogos[0]!.ator).toBe('dede-crianca')
+  expect(folha!.pecas.find((p) => p.id === 'folha')!.mover).toHaveLength(2)
+  expect(partes[1]!.texto).toMatch(/aviso pedindo uma foto/s)
+  expect(partes[1]!.texto).toMatch(
+    /Não tirou foto.*Helena, você vem me ajudar.*adulto de confiança.*short pause.*olhar lá longe.*espreguiçar.*short pause/s,
+  )
+  expect(tela!.dialogos[0]!.ator).toBe('debinha-crianca')
+  expect(tela!.pecas.map((p) => p.arte)).not.toContain('faisca-licenca-mostrar')
+  expect(tela!.gestos.filter((g) => g.pose === 'maos-ao-alto').map((g) => g.ator)).toEqual([
+    'helena',
+    'debinha-crianca',
+  ])
+  for (const [i, e] of partes.entries()) {
+    expect(
+      e.c.eventos
+        .filter((v: { pausaS?: number }) => v.pausaS)
+        .map((v: { pausaS: number }) => v.pausaS),
+    ).toEqual(i === 0 ? [3, 3, 4] : [4, 5])
+  }
+})
