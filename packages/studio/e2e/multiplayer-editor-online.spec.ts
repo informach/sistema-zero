@@ -26,7 +26,7 @@ interface Person {
 }
 
 /** Uma pessoa da equipe com o editor aberto no projeto Jogo 2D e a aba do laboratório. */
-async function openEditor(browser: Browser, person: 'a' | 'b'): Promise<Person> {
+async function openEditor(browser: Browser, person: string): Promise<Person> {
   const context = await browser.newContext()
   const page = await context.newPage()
   const errors: string[] = []
@@ -113,10 +113,12 @@ async function walkRight(person: Person, frame: Frame) {
 
 test('duas pessoas da equipe jogam a mesma sala online do Jogo 2D pelo editor', async ({
   browser,
-}) => {
+}, testInfo) => {
   test.setTimeout(240_000)
-  const a = await openEditor(browser, 'a')
-  const b = await openEditor(browser, 'b')
+  // Cada navegador com a sua dupla: uma pessoa só hospeda uma sala por vez (o BFF do ensaio).
+  const [host, guest] = testInfo.project.name === 'firefox' ? ['c', 'd'] : ['a', 'b']
+  const a = await openEditor(browser, host)
+  const b = await openEditor(browser, guest)
 
   // `a` abre a sala do projeto guardado na conta e recebe o código.
   await online(a.page).getByRole('button', { name: 'Abrir a sala online' }).click()
