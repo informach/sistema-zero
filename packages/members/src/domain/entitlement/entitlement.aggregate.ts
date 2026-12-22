@@ -147,7 +147,7 @@ export class EntitlementAggregate {
     courseSlug: string,
     now: Date,
     expiresAt: Date,
-    origin: 'live-seat' | 'parent-school',
+    origin: 'live-seat' | 'parent-school' | 'family-course',
   ): EntitlementAggregate {
     return new EntitlementAggregate({
       id: `virtual-${origin}`,
@@ -163,7 +163,12 @@ export class EntitlementAggregate {
         offerSlug: 'virtual',
         productId: 'virtual',
         sku: 'virtual',
-        name: origin === 'parent-school' ? 'Escola de Pais' : 'Vaga na turma da oficina ao vivo',
+        name:
+          origin === 'family-course'
+            ? 'Catálogo do Família'
+            : origin === 'parent-school'
+              ? 'Escola de Pais'
+              : 'Vaga na turma da oficina ao vivo',
         kind: 'internal',
         accessType: 'course',
         courseRef: courseSlug,

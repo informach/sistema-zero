@@ -98,6 +98,9 @@ function verifyOptions(): JWTVerifyOptions {
 }
 
 function claimsToUser(payload: Record<string, unknown>): SessionUser | null {
+  // Revisão da 5.4: o token do convidado gratuito do Multiplayer (claim `guest`) só vale na borda,
+  // para o próprio perfil, o convite e a sala. Nunca vira sessão de app.
+  if (payload.guest !== undefined) return null
   const { sub, email, firstName, lastName, role, status } = payload
   if (typeof sub !== 'string' || typeof role !== 'string' || typeof status !== 'string') return null
   const user: SessionUser = {

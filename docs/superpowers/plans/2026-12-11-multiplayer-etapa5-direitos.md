@@ -189,6 +189,13 @@ Nada no Core é importado pelo índice `@sistemazero/core/multiplayer` no editor
 - **5.3b:**
   - outra família e convidado: o apelido público do Auth no lugar do nome, a aprovação do responsável daquela criança (por pedido) ou o vínculo de confiança (`trusted_play_links`, revogável);
   - a tela do responsável vai com a proposta das telas (MP-46).
+- **5.3b, servidor feito (22/12, Core aprovado por ela):** o pedido de outra família espera o
+  responsável daquela criança (`guardian_pending`), quem hospeda vê só o apelido público, o
+  responsável aprova ou recusa e pode marcar a criança amiga (vínculo de confiança, desfeito na
+  hora com reconferência dos lugares). Members responde o apelido e a guarda pela rota privada
+  `play-people`. Borda e BFF do Família com a trava da equipe mantida. Adulto de outra conta segue
+  recusado. Ficam para depois: as telas (proposta), os convidados gratuitos (5.4) e a saída da
+  trava (5.5).
 - **5.3c:**
   - expulsar com bloqueio na sala e giro do convite;
   - reações prontas e silenciar;
@@ -216,6 +223,33 @@ Nada no Core é importado pelo índice `@sistemazero/core/multiplayer` no editor
   - retirada do vínculo;
   - reenvio de convite;
   - exclusão de dados.
+
+- **5.4, servidor feito (22/12, Core aprovado por ela; telas aprovadas no canvas, ficam para
+  depois):**
+  - **Core** (`core/family-identity/sponsored-play`): até 3 convidados por responsável, apelido
+    montado de listas fechadas (bicho + cor concordando + número 1 a 99, "Raposa Roxa 14"; lista
+    inicial, a equipe pedagógica revisa), código de 32 bytes (só o hash, uso único, 24 h), a
+    claim `guest` (`core/security/guest-session`) e, no Multiplayer, `audience`/sessão `guest` no
+    `participate` e no `subject-standing` (o autor continua sem `guest`).
+  - **Auth** (migration 0065): criar/listar/apagar e gerar o código pela sessão regular própria do
+    responsável; troca pública do código (limite por IP no Auth e na borda) pela sessão de
+    convidado, que vale até o fim do código; validação a cada pedido pela borda; prova S2S da
+    sessão para o Members; apagar revoga códigos e sessões e avisa o Multiplayer
+    (`profile_archived`).
+  - **Borda:** o token do convidado só alcança `GET /auth/guest/me`, o convite (consultar, pedir,
+    ver o pedido) e a sala (lugar, conexão, jogo, denúncia); testes negativos de curso, editor,
+    publicação, recompensas, compras, área dos pais e abrir/mandar na sala. Cabeçalho novo
+    `x-auth-guest-session-id`.
+  - **Members:** o convidado participa sem licença nem chave dos pais enquanto existe e a sessão
+    vale; nunca hospeda; reconfere como a criança. A guarda do convidado é da conta que o criou.
+  - **Multiplayer** (migration 0018): pede sempre como outra família (`guardian_pending`), o
+    rótulo é o apelido do token, nunca hospeda nem recebe a vez de anfitrião.
+  - **BFF do Família:** `/api/multiplayer/responsavel/convidados[/:guestId[/codigo]]`, com a
+    conferência da 5.3b (`readParentSession`, `x-sz-session` nas escritas) e a trava da equipe.
+  - **Fica para depois:** as telas (do responsável e a entrada do convidado), a saída da trava
+    (5.5) e os testes de replay de consentimento e reenvio de convite do plano original (o
+    convidado não tem consentimento próprio nesta etapa: quem cria é o responsável, na sessão
+    dele).
 
 ### 5.5 · Corte e revogações (MP-25) e fim da trava da equipe
 

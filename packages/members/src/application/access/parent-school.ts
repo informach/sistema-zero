@@ -1,4 +1,6 @@
 import { isCurrentFamilyCommerceProof } from '@sistemazero/core/family-commerce'
+import type { Course } from '../../domain/course/course'
+import type { CourseSession } from '../../domain/course/course-distribution'
 import type { AdultCommunityAuthority } from '../../domain/ports/family-commerce-authority.port'
 import type { HubAccessReadPort } from '../access-check/hub-access-read.port'
 
@@ -7,7 +9,7 @@ export type ParentSchoolAccess = (accountId: string) => Promise<{
   validUntil: number
 } | null>
 
-/** Só a base paga da família atual. O fim do plano não prolonga a prova curta do vínculo. */
+/** Só o pacote vigente da família atual. O fim do plano não prolonga a prova curta do vínculo. */
 export function parentSchoolAccess(
   authority: AdultCommunityAuthority | undefined,
   reader: HubAccessReadPort,
@@ -37,4 +39,22 @@ export function parentSchoolAccess(
       return null
     }
   }
+}
+
+/** A assinatura vale para o catálogo gravado do Família. O destino vem da
+ * sessão atestada, nunca da audiência pedida pela página. */
+export function familyAdultSession(session?: CourseSession) {
+  return session?.app === 'familia' && session.subjectKind === 'adult_account'
+}
+
+export function familyDigitalCourse(
+  course: Pick<Course, 'status' | 'modality' | 'audience' | 'origin' | 'destination'>,
+) {
+  if (course.status !== 'published' || course.modality !== 'recorded') return false
+  return (
+    course.origin === 'shared_journey' ||
+    (course.audience === 'adult' &&
+      (course.origin === 'journey_copy' ||
+        (course.origin === 'app_specific' && course.destination === 'familia')))
+  )
 }

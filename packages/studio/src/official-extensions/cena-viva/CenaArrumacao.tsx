@@ -25,7 +25,7 @@ import { CENA_READY_ART, cenaReadyArt, cenaReadyArtOfKind, svgDataUrl } from './
 import { cenaAssetPicture, isCenaPlatformName, isCenaSceneAsset } from './assetPicture'
 import type { CenaTrazerFiltro } from './CenaTrazer'
 import { isCenaName } from './catalog'
-import { CENA_MAX_CAST } from './stage'
+import { CENA_MAX_CAST, cenaLayers } from './stage'
 
 // A gaveta do Pinta e do Molda (Faísca e Explorador) só baixa quando a criança a abre.
 const CenaTrazer = lazy(() => import('./CenaTrazer').then((m) => ({ default: m.CenaTrazer })))
@@ -128,7 +128,7 @@ export function CenaArrumacao(): JSX.Element | null {
   const [, setThumbTick] = useState(0)
   useEffect(() => onActorPictureReady(() => setThumbTick((tick) => tick + 1)), [])
   const card = useRef<HTMLDivElement>(null)
-  const reveal = config.faisca ? mostrarNaBandeja : undefined
+  const reveal = config.faisca || config.explorador ? mostrarNaBandeja : undefined
   const [trayOpen, setTrayOpen] = useState(false)
   // O + dos Cenários com algum cenário tirado (17/12/2026): a bandeja dos tirados e o trazer.
   const [sceneTrayOpen, setSceneTrayOpen] = useState(false)
@@ -184,12 +184,17 @@ export function CenaArrumacao(): JSX.Element | null {
       setWaitingScene({ ...waitingScene, opened: true })
     else if (!showAssets && waitingScene.opened) setWaitingScene(null)
   }, [waitingScene, projectId, sceneValues, showAssets, ui])
-  // O cenário importado ou recuperado pode criar outra linha depois do toque.
+  // O cartão pode mudar de altura ao trocar de camada ou trazer um cenário.
+  const layers = stage && chosen && !sceneSelected ? cenaLayers(stage, chosen) : []
+  const onTop = layers.at(-1)?.quem === chosen
   useLayoutEffect(() => {
-    if (sceneSelected && card.current?.dataset.szCenaEscolhido === stage?.inicio) {
+    if (
+      layers.length > 1 ||
+      (sceneSelected && card.current?.dataset.szCenaEscolhido === stage?.inicio)
+    ) {
       reveal?.(card.current)
     }
-  }, [sceneSelected, stage?.inicio, reveal])
+  }, [layers.length, sceneSelected, stage?.inicio, reveal])
   if (!projectId || !stage) return null
   const readOnly = execution.editingAccess === 'observer'
   const table = stage.palco === '3d'
@@ -471,6 +476,52 @@ export function CenaArrumacao(): JSX.Element | null {
                 >
                   <SpeakerIcon />
                   {words ? <span>Ouvir</span> : null}
+                </button>
+              ) : null}
+              {!readOnly && layers.length > 1 ? (
+                <button
+                  type="button"
+                  className="sz-cena-btn sz-cena-btn--camada"
+                  aria-label={
+                    onTop
+                      ? `Pôr ${chosenFigure.label} atrás`
+                      : `Pôr ${chosenFigure.label} na frente`
+                  }
+                  onClick={() => {
+                    pushArrumacao({
+                      acao: 'camada',
+                      quem: chosenFigure.value,
+                      destino: onTop ? 'tras' : 'frente',
+                    })
+                    say(
+                      `${chosenFigure.label} ${onTop ? 'foi para trás' : 'veio para a frente'}`,
+                      chosenFigure.value,
+                    )
+                  }}
+                >
+                  <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+                    <rect
+                      x="2"
+                      y="2"
+                      width="14"
+                      height="14"
+                      rx="3"
+                      fill={onTop ? '#ffc533' : '#61759b'}
+                      stroke="white"
+                      strokeWidth="2"
+                    />
+                    <rect
+                      x="8"
+                      y="8"
+                      width="14"
+                      height="14"
+                      rx="3"
+                      fill={onTop ? '#61759b' : '#ffc533'}
+                      stroke="white"
+                      strokeWidth="2"
+                    />
+                  </svg>
+                  <span>{onTop ? 'Pôr atrás' : 'Pôr na frente'}</span>
                 </button>
               ) : null}
               {canRemove && (scene || asking !== chosenFigure.value) ? (

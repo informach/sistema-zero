@@ -510,6 +510,7 @@ export function membersRoutes(deps: MembersRoutesDeps) {
               query.audience ?? 'adult',
               accountId,
               learner,
+              resolveCourseSession(headers),
             ),
           }
         },

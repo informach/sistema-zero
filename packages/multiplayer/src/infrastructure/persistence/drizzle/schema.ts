@@ -236,9 +236,10 @@ export const roomParticipants = multiplayer.table(
      * A sessão com que a pessoa reservou o lugar pela última vez (5.5) e a conta dona dela (na
      * criança com dois responsáveis, a do aparelho usado). A reconferência do lugar a prova no
      * Auth; sessão que deixou de valer tira a pessoa. `null`: lugar de antes da 5.5 ou sem sessão
-     * própria, que a reconferência nega.
+     * própria, que a reconferência nega. `guest` (5.4): a sessão do convidado gratuito, com a conta
+     * do responsável que o criou.
      */
-    sessionKind: text('session_kind', { enum: ['regular', 'study'] }),
+    sessionKind: text('session_kind', { enum: ['regular', 'study', 'guest'] }),
     sessionId: uuid('session_id'),
     sessionAccountId: uuid('session_account_id'),
   },
@@ -246,7 +247,7 @@ export const roomParticipants = multiplayer.table(
     primaryKey({ columns: [t.roomId, t.profileId] }),
     strictCheck(
       'room_participant_session_shape',
-      sql`(${t.sessionKind} is null) = (${t.sessionId} is null) and (${t.sessionKind} is null) = (${t.sessionAccountId} is null) and (${t.sessionKind} is null or ${t.sessionKind} in ('regular','study'))`,
+      sql`(${t.sessionKind} is null) = (${t.sessionId} is null) and (${t.sessionKind} is null) = (${t.sessionAccountId} is null) and (${t.sessionKind} is null or ${t.sessionKind} in ('regular','study','guest'))`,
     ),
     strictCheck('room_participant_slot_range', sql`${t.slot} between 1 and 4`),
     strictCheck('room_participant_epoch_range', sql`${t.seatEpoch} between 1 and 4294967295`),
@@ -388,7 +389,7 @@ export const admissionRequests = multiplayer.table(
     profileId: uuid('profile_id').notNull(),
     invitationId: uuid('invitation_id'),
     status: text('status', {
-      enum: ['pending', 'approved', 'denied', 'revoked', 'expired'],
+      enum: ['pending', 'approved', 'denied', 'revoked', 'expired', 'guardian_pending'],
     }).notNull(),
     approvedByAccountId: uuid('approved_by_account_id'),
     consentVersion: bigint('consent_version', { mode: 'number' }).notNull().default(0),
@@ -397,9 +398,22 @@ export const admissionRequests = multiplayer.table(
     displayLabel: text('display_label'),
     /** Etapa 5.3c: a conta e o público de quem pediu (a sessão), para reconferir o lugar sem ela. */
     participantAccountId: uuid('participant_account_id'),
-    participantAudience: text('participant_audience', { enum: ['kids', 'adult'] }),
+    /** 5.4: `guest` = o convidado gratuito (a conta é a do responsável que o criou). */
+    participantAudience: text('participant_audience', { enum: ['kids', 'adult', 'guest'] }),
     /** A equipe (papel da sessão) entrou por pedido: a reconferência por lugar não a trata como criança. */
     participantTeam: boolean('participant_team').notNull().default(false),
+    /**
+     * Etapa 5.3b: quem hospedava quando o pedido nasceu (a criança amiga do vínculo de confiança) e
+     * como a espera do responsável foi cumprida: `same_family` (a própria família da sala, sem
+     * espera), `guardian` (o responsável da criança aprovou: quem e quando) ou `trusted_link` (o
+     * vínculo de confiança pulou a espera; desfeito, o lugar é reconferido e sai). Nulo nos pedidos
+     * de antes da 5.3b (todos da mesma família) e enquanto espera o responsável.
+     */
+    hostProfileId: uuid('host_profile_id'),
+    guardianVia: text('guardian_via', { enum: ['same_family', 'guardian', 'trusted_link'] }),
+    guardianAccountId: uuid('guardian_account_id'),
+    guardianDecidedAt: instant('guardian_decided_at'),
+    trustedLinkId: uuid('trusted_link_id').references(() => trustedPlayLinks.id),
     createdAt: instant('created_at').notNull().defaultNow(),
     expiresAt: instant('expires_at').notNull(),
     decidedAt: instant('decided_at'),
@@ -412,7 +426,20 @@ export const admissionRequests = multiplayer.table(
     }),
     strictCheck(
       'admission_status_allowed',
-      sql`${t.status} in ('pending','approved','denied','revoked','expired')`,
+      sql`${t.status} in ('pending','approved','denied','revoked','expired','guardian_pending')`,
+    ),
+    strictCheck(
+      'admission_guardian_via_allowed',
+      sql`${t.guardianVia} is null or ${t.guardianVia} in ('same_family','guardian','trusted_link')`,
+    ),
+    // Esperando o responsável: só criança ou convidado (5.4), e a espera ainda não foi cumprida.
+    strictCheck(
+      'admission_guardian_pending_shape',
+      sql`${t.status} <> 'guardian_pending' or (${t.guardianVia} is null and ${t.participantAudience} in ('kids','guest') and ${t.trustedLinkId} is null)`,
+    ),
+    strictCheck(
+      'admission_guardian_proof',
+      sql`(${t.guardianVia} is distinct from 'guardian' or (${t.guardianAccountId} is not null and ${t.guardianDecidedAt} is not null)) and (${t.guardianVia} is distinct from 'trusted_link' or ${t.trustedLinkId} is not null)`,
     ),
     strictCheck('admission_consent_range', sql`${t.consentVersion} between 0 and 9007199254740991`),
     strictCheck(
@@ -422,7 +449,7 @@ export const admissionRequests = multiplayer.table(
     strictCheck('admission_expiry_order', sql`${t.expiresAt} > ${t.createdAt}`),
     strictCheck(
       'admission_participant_audience_allowed',
-      sql`${t.participantAudience} is null or ${t.participantAudience} in ('kids','adult')`,
+      sql`${t.participantAudience} is null or ${t.participantAudience} in ('kids','adult','guest')`,
     ),
     strictCheck(
       'admission_label_length',
@@ -430,7 +457,8 @@ export const admissionRequests = multiplayer.table(
     ),
     uniqueIndex('admission_pending_profile_uq')
       .on(t.roomId, t.profileId)
-      .where(sql`${t.status} = 'pending'`),
+      .where(sql`${t.status} in ('pending','guardian_pending')`),
+    index('admission_trusted_link_idx').on(t.trustedLinkId),
     index('admission_profile_idx').on(t.profileId),
     index('admission_room_idx').on(t.roomId),
     index('admission_invitation_idx').on(t.invitationId),
@@ -458,45 +486,36 @@ export const roomBlocks = multiplayer.table(
   ],
 )
 
+/**
+ * Etapa 5.3b: vínculo de confiança. O responsável de uma criança (`profileId`) marca outra criança
+ * (`friendProfileId`, quem hospedava a sala de um pedido que ele recebeu: nunca por busca, para não
+ * enumerar crianças). Enquanto o vínculo existir, os pedidos da criança para as salas da amiga
+ * pulam a espera do responsável. Vale só nesse sentido: a amiga continua precisando do responsável
+ * dela. Desfazer (`revokedAt`) vale na hora para os pedidos novos e manda reconferir os lugares.
+ */
 export const trustedPlayLinks = multiplayer.table(
   'trusted_play_links',
   {
     id: uuid('id').primaryKey(),
-    tokenHash: text('token_hash').notNull(),
-    issuerProfileId: uuid('issuer_profile_id').notNull(),
-    recipientProfileId: uuid('recipient_profile_id').notNull(),
-    roomId: uuid('room_id').references(() => rooms.id, { onDelete: 'cascade' }),
-    scopeKind: text('scope_kind', { enum: ['room', 'family', 'institution'] }).notNull(),
-    scopeId: uuid('scope_id').notNull(),
-    consentVersion: bigint('consent_version', { mode: 'number' }).notNull(),
-    consentHash: text('consent_hash').notNull(),
+    profileId: uuid('profile_id').notNull(),
+    friendProfileId: uuid('friend_profile_id').notNull(),
+    createdByAccountId: uuid('created_by_account_id').notNull(),
+    /** O pedido pelo qual o responsável marcou a criança amiga. */
+    sourceRequestId: uuid('source_request_id').notNull(),
     createdAt: instant('created_at').notNull().defaultNow(),
-    expiresAt: instant('expires_at').notNull(),
     revokedAt: instant('revoked_at'),
+    revokedByAccountId: uuid('revoked_by_account_id'),
   },
   (t) => [
-    unique('trusted_play_token_uq').on(t.tokenHash),
+    strictCheck('trusted_play_distinct_profiles', sql`${t.profileId} <> ${t.friendProfileId}`),
     strictCheck(
-      'trusted_play_hashes_shape',
-      sql`${t.tokenHash} ~ '^[a-f0-9]{64}$' and ${t.consentHash} ~ '^[a-f0-9]{64}$'`,
+      'trusted_play_revocation_shape',
+      sql`(${t.revokedAt} is null) = (${t.revokedByAccountId} is null)`,
     ),
-    strictCheck(
-      'trusted_play_consent_range',
-      sql`${t.consentVersion} between 1 and 9007199254740991`,
-    ),
-    strictCheck(
-      'trusted_play_scope_shape',
-      sql`(${t.scopeKind} = 'room' and ${t.roomId} is not null and ${t.scopeId} = ${t.roomId}) or (${t.scopeKind} in ('family','institution') and ${t.roomId} is null)`,
-    ),
-    strictCheck(
-      'trusted_play_distinct_profiles',
-      sql`${t.issuerProfileId} <> ${t.recipientProfileId}`,
-    ),
-    strictCheck('trusted_play_expiry_order', sql`${t.expiresAt} > ${t.createdAt}`),
-    index('trusted_play_issuer_idx').on(t.issuerProfileId),
-    index('trusted_play_recipient_idx').on(t.recipientProfileId),
-    index('trusted_play_room_idx').on(t.roomId),
-    index('trusted_play_expiry_idx').on(t.expiresAt),
+    uniqueIndex('trusted_play_active_pair_uq')
+      .on(t.profileId, t.friendProfileId)
+      .where(sql`${t.revokedAt} is null`),
+    index('trusted_play_profile_idx').on(t.profileId),
   ],
 )
 

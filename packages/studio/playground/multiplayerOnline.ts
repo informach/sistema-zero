@@ -100,5 +100,58 @@ export function createPlaygroundMultiplayerOnline(options: {
     async close({ roomId, generation, signal }) {
       await call(room(roomId, 'fim'), post({ generation }), signal)
     },
+    async issueInvitation({ roomId, signal }) {
+      const body = await call(room(roomId, 'convite'), post({}), signal)
+      const invitation = record(body) && record(body.invitation) ? body.invitation : null
+      if (!invitation || !text(invitation.code) || !text(invitation.expiresAt))
+        throw new PlaygroundOnlineRefusal('UPSTREAM_INCOMPATIBLE')
+      return { code: invitation.code, expiresAt: invitation.expiresAt }
+    },
+    async pendingRequests({ roomId, signal }) {
+      const body = await call(room(roomId, 'pedidos'), { method: 'GET' }, signal)
+      const requests = record(body) && Array.isArray(body.requests) ? body.requests : []
+      return requests.flatMap((item: unknown) =>
+        record(item) && text(item.id) && text(item.label) && text(item.createdAt)
+          ? [{ id: item.id, label: item.label, createdAt: item.createdAt }]
+          : [],
+      )
+    },
+    async participants({ roomId, signal }) {
+      const body = await call(room(roomId, 'participantes'), { method: 'GET' }, signal)
+      const list = record(body) && Array.isArray(body.participants) ? body.participants : null
+      if (!list) throw new PlaygroundOnlineRefusal('UPSTREAM_INCOMPATIBLE')
+      return list.flatMap((item: unknown) =>
+        record(item) &&
+        typeof item.slot === 'number' &&
+        text(item.profileId) &&
+        (item.label === null || text(item.label)) &&
+        typeof item.host === 'boolean' &&
+        typeof item.you === 'boolean'
+          ? [
+              {
+                slot: item.slot,
+                profileId: item.profileId,
+                label: item.label,
+                host: item.host,
+                you: item.you,
+              },
+            ]
+          : [],
+      )
+    },
+    async removeParticipant({ roomId, profileId, signal }) {
+      await call(
+        `${room(roomId, 'participantes')}/${encodeURIComponent(profileId)}/expulsar`,
+        post({}),
+        signal,
+      )
+    },
+    async decideRequest({ roomId, requestId, approve, signal }) {
+      await call(
+        `${room(roomId, 'pedidos')}/${encodeURIComponent(requestId)}/${approve ? 'aprovar' : 'recusar'}`,
+        post({}),
+        signal,
+      )
+    },
   }
 }

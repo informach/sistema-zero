@@ -35,6 +35,7 @@ function service(
     converted?: boolean
     copies?: { id: string; slug: string }[]
     master?: boolean
+    familyMs?: number
   } = {},
 ) {
   const owned = (slug: string) =>
@@ -63,6 +64,14 @@ function service(
         adultCopiesOf: async () => options.copies ?? [copy],
         adultJourneyConverted: async () => options.converted ?? false,
       },
+      undefined,
+      undefined,
+      options.familyMs === undefined
+        ? undefined
+        : async () => ({
+            endsAt: now.getTime() + 86400000,
+            validUntil: now.getTime() + (options.familyMs ?? 0),
+          }),
     ),
   }
 }
@@ -150,4 +159,41 @@ describe('adulto no curso canônico da Jornada (J4c)', () => {
     )
     expect(canonicalOpen.course.id).toBe(canonical.id)
   })
+})
+
+test('Jornada do Família: o pacote atual abre o curso compartilhado e preserva a prova curta', async () => {
+  const { access } = service([], { familyMs: 1200, converted: true, copies: [] })
+  const result = await access.requireById(
+    accountId,
+    canonical.id,
+    false,
+    accountId,
+    'course',
+    familyAdult,
+  )
+  expect(result.familyProofUntil).toBe(now.getTime() + 1200)
+  expect(result.entitlement.expiresAt?.getTime()).toBe(now.getTime() + 86400000)
+  expect(result.entitlement.courseRef).toBe(canonical.slug)
+  expect(result.accessReason).toBe('journey')
+})
+
+test('o pacote não atravessa sessão, aluno, expiração nem cria equivalência antes da conversão', async () => {
+  for (const [options, session, id] of [
+    [{ familyMs: 1200 }, { ...familyAdult, app: 'escola' }, accountId],
+    [{ familyMs: 1200 }, { ...familyAdult, app: 'kids' }, accountId],
+    [{ familyMs: 1200 }, familyAdult, 'outro-perfil'],
+    [{ familyMs: 0 }, familyAdult, accountId],
+    [{ familyMs: 1200, copies: [] as { id: string; slug: string }[] }, familyAdult, accountId],
+  ] as const) {
+    await expect(
+      service([], options).access.requireById(
+        accountId,
+        canonical.id,
+        false,
+        id,
+        'course',
+        session,
+      ),
+    ).rejects.toBeInstanceOf(AccessDeniedError)
+  }
 })

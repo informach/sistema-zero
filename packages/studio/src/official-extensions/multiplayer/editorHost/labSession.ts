@@ -152,7 +152,7 @@ export interface LabPythonHost {
 }
 
 /** A mesma execução, avisando quando a ponte da tela é anexada. */
-function attachedExecution(
+export function attachedExecution(
   execution: LocalMultiplayerExecution,
   attached: () => void,
 ): LocalMultiplayerExecution {

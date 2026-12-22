@@ -3,6 +3,7 @@ import { InMemoryRateLimiter } from '@sistemazero/core/security'
 import type { Env } from '../src/lib/env'
 import type { SessionUser } from '../src/lib/types'
 import { semNomeDaCrianca } from '../src/lib/voz-zappy-plataforma'
+import { saudacaoDoInicio } from '../src/lib/zappy-greeting'
 
 mock.module('server-only', () => ({}))
 const env = await import('../src/lib/env')
@@ -97,6 +98,21 @@ test('o dado pessoal sai pela régua do tutor e só o texto limpo é gerado', as
   expect(body.audios[0]).toBeString()
   const enviado = String(f.sintetizar.mock.calls[0]?.[0])
   expect(enviado).not.toContain('crianca@example.com')
+})
+
+test('o Olá usa somente o primeiro nome editorial e gera a saudação uma vez', async () => {
+  const f = setup()
+  const primeira = saudacaoDoInicio('Olá', 'Lia Souza')
+  expect(primeira.texto).toBe('Olá, Lia!')
+  const gerada = await f.pedir([primeira.catalogo])
+  expect(gerada.status).toBe(200)
+  expect((await f.pedir([saudacaoDoInicio('Olá', 'Lia Fernandes').catalogo])).body).toEqual(
+    gerada.body,
+  )
+  expect(f.sintetizar.mock.calls.map(([roteiro]) => roteiro)).toEqual(['Olá, Lia!'])
+  expect(saudacaoDoInicio('Olá', 'Nome Fora do Catálogo').catalogo).toBeNull()
+  expect((await f.pedir([{ saudacao: 'Olá', nome: 'Lia Souza' }])).status).toBe(400)
+  expect((await f.pedir([{ saudacao: 'Olá', nome: 'Lia', texto: 'Outro texto' }])).status).toBe(400)
 })
 
 test('a fala que o admin já gerou não volta ao ElevenLabs nem gasta a cota', async () => {

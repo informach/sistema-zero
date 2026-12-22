@@ -21,6 +21,7 @@ import type { EntitlementRepository } from '../../domain/ports/entitlement-repos
 import type { LearningCourseCollectionReader } from '../../domain/ports/learning-course-collection-reader.port'
 import { computeProgress, resolveContinueLesson } from '../../domain/progress/progress'
 import { assertKidsProfileOfAccount } from '../access/kids-profile-ownership'
+import { familyAdultSession, familyDigitalCourse } from '../access/parent-school'
 import type { KidsProfileRegistry } from '../gamification/get-gamification.service'
 import { lockedLessonSetForCourse } from '../lesson-locking/lesson-locking'
 import {
@@ -139,9 +140,19 @@ export class LearnerCoursesService {
           ? adultSharedJourneyEntitlement(course.slug, active, reading)
           : selection.forCourse(course.slug)
     const family =
-      parents && ownAccountId && !commercialExempt && !selection.master
+      (parents || (adultReader && familyAdultSession(request.actor.session))) &&
+      ownAccountId &&
+      !commercialExempt &&
+      !selection.master
         ? await this.deps.parentSchool?.(ownAccountId)
         : null
+    const coveredByFamily = (
+      course: Parameters<typeof familyDigitalCourse>[0] & { learner?: unknown },
+    ) =>
+      !!family &&
+      (parents
+        ? isParentsCourse(course) && course.status === 'published'
+        : familyDigitalCourse(course))
     let deadline = Math.min(window.deadline, family?.validUntil ?? Infinity),
       last = window.started.getTime(),
       closed = false
@@ -200,8 +211,10 @@ export class LearnerCoursesService {
             (recorded?.supplemental && entitlementFor(course)) ||
             profileLicense(course) !== null) &&
           !(reading.converted && course.origin === 'journey_copy') &&
+          (!family || coveredByFamily(course) || entitlementFor(course) !== null) &&
           (course.audience === audience ||
-            (sharedForAdult(course) && (commercialExempt || entitlementFor(course) !== null))),
+            (sharedForAdult(course) &&
+              (commercialExempt || coveredByFamily(course) || entitlementFor(course) !== null))),
       ),
       courseIds = courses.map((course) => course.id),
       selected = courses.flatMap((course) => {
@@ -239,10 +252,7 @@ export class LearnerCoursesService {
       if (
         !state ||
         state.course.version !== course.version ||
-        (!entitlement &&
-          !license &&
-          !commercialExempt &&
-          !(family && isParentsCourse(course) && course.status === 'published'))
+        (!entitlement && !license && !commercialExempt && !coveredByFamily(course))
       )
         throw new LearningConflictError()
       const direct = license?.independent

@@ -11,6 +11,14 @@ import { PENSA_FAISCA_SLOTS } from './faisca'
 /** O id de uma figura da arte pronta (`sapo`, `lagoa`) no resumo da Faísca. */
 const faiscaFigureId = z.string().regex(/^[a-z][a-z0-9-]{0,39}$/)
 
+export const PensaBoardNarrationRefSchema = z.strictObject({
+  origin: z.literal('pensa_board'),
+  boardId: z.uuid(),
+  revision: z.number().int().positive(),
+  nodeId: z.uuid(),
+})
+export type PensaBoardNarrationRef = z.infer<typeof PensaBoardNarrationRefSchema>
+
 const point = z.strictObject({
   x: z.number().finite().min(0).max(4000),
   y: z.number().finite().min(0).max(4000),

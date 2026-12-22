@@ -2,6 +2,8 @@ import { kidsPlatformPresentation } from '@sistemazero/core/kids-platform'
 import { parentShowsStreak } from '@sistemazero/core/parent-controls'
 import { isLessonStudioProjectId } from '@sistemazero/core/studio/lesson-project-id'
 import { CourseCollectionPreview } from '@sistemazero/member-shell/components/course-collection-preview'
+import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
+import { saudacaoDoInicio } from '@sistemazero/member-shell/lib/zappy-greeting'
 import { loadLiveTodayReadonly } from '@sistemazero/member-shell/server/live-today'
 import { Suspense } from 'react'
 import {
@@ -182,6 +184,7 @@ export default async function HomePage() {
       learning.preference?.priorBlocks === true,
   )
   const greetName = user?.activeProfile?.name ?? user?.firstName ?? null
+  const saudacao = saudacaoDoInicio('Olá', greetName)
   const courses = learning.collection?.viewMode === 'study' ? learning.collection.courses : []
   const tracks = learning.sources.tracks
   const tools = learning.creative?.tools ?? []
@@ -280,9 +283,15 @@ export default async function HomePage() {
                 </span>
               )}
               <div className="min-w-0 flex-1">
-                <h1 className="sz-display text-3xl md:text-4xl">
-                  Olá{greetName ? `, ${greetName}` : ''}!
-                </h1>
+                <div className="flex flex-wrap items-center gap-3">
+                  <h1 className="sz-display text-3xl md:text-4xl">{saudacao.titulo}</h1>
+                  <ZappyOuvirButton
+                    textos={[saudacao.texto]}
+                    saudacao={saudacao.catalogo}
+                    compacto
+                    rotulo="Ouvir a saudação"
+                  />
+                </div>
                 <p className="mt-2 text-lg text-muted-foreground">
                   {model.state === 'resume'
                     ? presentation.resumeTitle

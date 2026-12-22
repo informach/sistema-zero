@@ -482,3 +482,32 @@ test('Escola de Pais soma cursos publicados durante o plano e mantém a compra a
   signed = false
   expect(await list()).toEqual([first.slug])
 })
+
+test('o pacote do adulto lista o catálogo do Família sem liberar a formação do Escola', async () => {
+  const accountId = randomUUID()
+  const f = setup(async (id) => {
+    expect(id).toBe(accountId)
+    return { endsAt: f.base + 3600000, validUntil: f.base + 1200 }
+  })
+  for (const course of f.courses) {
+    course.audience = 'adult'
+    course.origin = 'app_specific'
+    course.destination = course === f.courses[0] ? 'familia' : 'escola'
+  }
+  const view = await f.service.list(
+    {
+      actor: {
+        userId: accountId,
+        accountId,
+        regularSessionId: f.sessionId,
+        sessionExpiresAt: new Date(f.base + 3600000).toISOString(),
+        privileged: false,
+        session: { app: 'familia', subjectKind: 'adult_account', schoolStaff: false },
+      },
+      storage: { resolve: async () => ({ kind: 'adult_account', accountId }) },
+    },
+    'adult',
+  )
+  expect(view.courses.map((item) => item.courseId)).toEqual([f.courses[0]?.id])
+  expect(f.factsContext()).toMatchObject({ kind: 'adult_account', accountId })
+})

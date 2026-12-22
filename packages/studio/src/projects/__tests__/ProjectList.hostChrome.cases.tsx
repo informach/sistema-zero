@@ -525,6 +525,26 @@ describe('ProjectList × faixa', () => {
     expect(container.querySelector('.sz-tool-card--new')).toBeNull()
   })
 
+  it('Faísca: não anuncia uma galeria vazia durante a busca da conta', async () => {
+    const gallery = (syncing: boolean) => (
+      <StudioHostChromeProvider
+        value={{ menu: null, account: null, back: null, status: null, syncing }}
+      >
+        <CreatorPresentationProvider value={creatorPedagogicalPresentation('studio', 'faisca')}>
+          <ProjectList onOpenProject={() => {}} theme="light" />
+        </CreatorPresentationProvider>
+      </StudioHostChromeProvider>
+    )
+    const view = render(gallery(false))
+    const empty = /Toque em Criar um jogo e faça o primeiro!/
+    await screen.findByText(empty)
+    view.rerender(gallery(true))
+    await screen.findByText('Abrindo os seus jogos')
+    expect(screen.queryByText(empty)).toBeNull()
+    view.rerender(gallery(false))
+    await screen.findByText(empty)
+  })
+
   it('sem projetos: o estado vazio da faixa cita o único botão de começar', async () => {
     const faisca = render(
       <CreatorPresentationProvider value={creatorPedagogicalPresentation('studio', 'faisca')}>

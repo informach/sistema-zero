@@ -53,12 +53,11 @@ const faixa: keyof typeof CURSOS =
     ? curso
     : 'faisca'
 const manifesto = params.get('manifesto')
-type Momento = Pick<FaiscaGameActivity['momentos'][number], 'rever'> & {
-  prompt: string
-  hints: readonly string[]
-  config: unknown
-  solution: unknown
-}
+type MomentoDaAula = FaiscaGameActivity['momentos'][number]
+type Momento = Pick<MomentoDaAula, 'rever'> &
+  Pick<MomentoDaAula['interaction'], 'prompt' | 'config' | 'solution'> & {
+    hints: readonly string[]
+  }
 async function doManifesto(caminho: string): Promise<readonly Momento[]> {
   const lido = (await (await fetch(`/manifesto/${caminho}`)).json()) as {
     blocks: { content?: { activity?: FaiscaGameActivity } }[]
@@ -67,7 +66,7 @@ async function doManifesto(caminho: string): Promise<readonly Momento[]> {
     .map((b) => b.content?.activity)
     .find((a) => a?.type === 'faisca-game')
   if (!atividade) throw new Error(`Manifesto ${caminho} sem "Faça você"`)
-  return atividade.momentos.map((m) => ({ ...m.interaction, rever: m.rever }) as Momento)
+  return atividade.momentos.map((m) => ({ ...m.interaction, rever: m.rever }))
 }
 const todos: readonly Momento[] | undefined = manifesto
   ? await doManifesto(manifesto)

@@ -1020,6 +1020,7 @@ export async function createApplication(env: Env): Promise<Application> {
     gamificationRepo,
     clock,
     kidsRegistry,
+    parentSchool,
   )
   const getMyCourse = new GetMyCourseService(
     checkAccess,
@@ -2192,6 +2193,7 @@ export async function createApplication(env: Env): Promise<Application> {
     }),
     store: new DrizzlePensaBoardRepository(db, clock),
   })
+  const multiplayerProof = multiplayerSessionProof(env, clock)
   const server = createServer({
     ...accessRightsHttpDeps(accessRights, env),
     multiplayerHosting: {
@@ -2201,9 +2203,16 @@ export async function createApplication(env: Env): Promise<Application> {
         usage: usageTime,
         clock: () => new Date(),
         resolveEdgeActor: resolveStudioFreeActor,
-        ...multiplayerSessionProof(env, clock),
+        // 5.4: a sessão do convidado gratuito também é provada no Auth.
+        sessions: { ...multiplayerProof.sessions, guest: multiplayerProof.guestSession },
+        standing: multiplayerProof.standing,
       }),
       token: env.MEMBERS_MULTIPLAYER_HOSTING_TOKEN,
+      // 5.3b: o apelido público e a guarda de quem é de outra família, pelo mesmo token.
+      people: new MultiplayerPlayPeopleService({
+        publicNicknames: multiplayerProof.publicNicknames,
+        standing: multiplayerProof.standing,
+      }),
     },
     ...(adultRemovalPeer
       ? { adultRemovalPeer: { service: adultRemovalPeer, internalToken: env.INTERNAL_API_TOKEN } }
@@ -3158,6 +3167,7 @@ import { ResolveLearningDeliveryActorService } from './application/learning/reso
 import { StudioGallerySourceService } from './application/learning/studio-gallery-source.service'
 import { LearningPreferencesService } from './application/profile-preferences/learning-preferences.service'
 import { MultiplayerHostingService } from './application/studio/multiplayer-hosting.service'
+import { MultiplayerPlayPeopleService } from './application/studio/multiplayer-play-people.service'
 import { createCanonicalCreationRetirement } from './canonical-creation-retirement.composition'
 import { commerceFulfillmentHttpDeps } from './commerce.composition'
 import { createConversationHistory } from './conversation-history.composition'

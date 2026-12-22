@@ -108,16 +108,15 @@ async function seatsOf(rig: MultiplayerRig, profileId: string) {
 dbTest('conhecer o convite não dá lugar: sem pedido aprovado, ninguém entra', async () => {
   const { rig, rooms, invitations, host, room } = await setup()
   const { invitation } = await invitations.issue(host, room.roomId)
-  // Um adulto de outra conta com o código: não pede (outra família é a 5.3b) e não ocupa lugar.
+  // Um adulto de outra conta com o código: não pede (5.3b: só a criança de outra família pede) e
+  // não ocupa lugar.
   const stranger: MultiplayerActor = {
     subjectId: randomUUID(),
     accountId: randomUUID(),
     role: 'customer',
     delegatedSession: false,
   }
-  expect(await refusalCode(invitations.request(stranger, invitation.code))).toBe(
-    'PARENT_PERMISSION_REQUIRED',
-  )
+  expect(await refusalCode(invitations.request(stranger, invitation.code))).toBe('SPACE_FORBIDDEN')
   expect(
     await refusalCode(
       rooms.reserveSeat(stranger, { roomId: room.roomId, generation: room.generation }),
@@ -196,6 +195,32 @@ dbTest('a família pede, quem hospeda vê o nome e aprova, e a criança entra', 
   const seat = await rooms.reserveSeat(child, { roomId: room.roomId, generation: room.generation })
   expect(seat).toBeTruthy()
 })
+
+dbTest(
+  '"Na sala": só quem hospeda vê quem está em cada lugar, com o rótulo do pedido',
+  async () => {
+    const { rooms, invitations, host, room } = await setup()
+    const { invitation } = await invitations.issue(host, room.roomId)
+    const child = childOf(host, 'Ana Júlia')
+    const asked = await invitations.request(child, invitation.code)
+    await invitations.decide(host, room.roomId, asked.request.id, 'approve')
+    await rooms.reserveSeat(child, { roomId: room.roomId, generation: room.generation })
+    // Quem não hospeda recebe o mesmo que uma sala que não existe.
+    expect(await refusalCode(invitations.participants(child, room.roomId))).toBe('INVITE_INVALID')
+    expect(await refusalCode(invitations.participants(host, randomUUID()))).toBe('INVITE_INVALID')
+    const { participants } = await invitations.participants(host, room.roomId)
+    const mine = participants.find((item) => item.you)
+    const theirs = participants.find((item) => item.profileId === child.subjectId.toLowerCase())
+    expect(theirs).toMatchObject({ label: 'Ana Júlia', host: false, you: false })
+    if (mine) expect(mine).toMatchObject({ host: true, you: true })
+    // Tirada da sala, a pessoa some da lista.
+    await invitations.kick(host, room.roomId, child.subjectId)
+    const after = await invitations.participants(host, room.roomId)
+    expect(
+      after.participants.some((item) => item.profileId === child.subjectId.toLowerCase()),
+    ).toBe(false)
+  },
+)
 
 dbTest('a chave dos pais desligada barra o pedido e o lugar', async () => {
   const { rooms, invitations, host, room, participation } = await setup()
@@ -471,6 +496,41 @@ dbTest(
     })
   },
 )
+
+dbTest(
+  'revisão da 5.3b: quem entrou como outra família nunca recebe a vez de anfitrião',
+  async () => {
+    const ctx = await setup()
+    const { rig, invitations, host, room, store } = ctx
+    const { invitation } = await invitations.issue(host, room.roomId)
+    const friend = childOf(host, 'Amiga')
+    await seated(ctx, friend, invitation.code)
+    // O pedido dela foi aprovado pelo responsável de OUTRA família (5.3b).
+    await rig.db.sql`
+    update multiplayer.admission_requests set guardian_via='guardian',
+      guardian_account_id=${randomUUID()}, guardian_decided_at=now()
+    where room_id=${room.roomId} and profile_id=${friend.subjectId}`
+    expect(
+      await store.transferHost(room.roomId, room.generation, host.subjectId, [friend.subjectId]),
+    ).toEqual({ kind: 'none' })
+  },
+)
+
+dbTest('5.4: o convidado gratuito nunca recebe a vez de anfitrião', async () => {
+  const ctx = await setup()
+  const { rig, invitations, host, room, store } = ctx
+  const { invitation } = await invitations.issue(host, room.roomId)
+  const visitor = childOf(host, 'Convidada')
+  await seated(ctx, visitor, invitation.code)
+  // O lugar foi reservado pela sessão de convidado (como a borda a injeta para o convidado).
+  await rig.db.sql`
+    update multiplayer.room_participants set session_kind='guest', session_id=${randomUUID()},
+      session_account_id=${host.accountId}
+    where room_id=${room.roomId} and profile_id=${visitor.subjectId}`
+  expect(
+    await store.transferHost(room.roomId, room.generation, host.subjectId, [visitor.subjectId]),
+  ).toEqual({ kind: 'none' })
+})
 
 dbTest(
   'sem anfitrião (5.5): a reserva recusa gente nova; quem tem lugar e quem hospedava voltam',

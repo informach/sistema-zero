@@ -926,6 +926,10 @@ describe('MP-20: configuração da borda do Multiplayer', () => {
     expect(multiplayer.service.retry?.maxRetries).toBe(0)
     expect(multiplayer.routes.map((route) => route.pathPattern).sort()).toEqual([
       '/multiplayer/v1/admissions/:requestId',
+      '/multiplayer/v1/guardian/admissions/:requestId/:verdict',
+      '/multiplayer/v1/guardian/children/:profileId/admissions',
+      '/multiplayer/v1/guardian/children/:profileId/trusted-links',
+      '/multiplayer/v1/guardian/trusted-links/:linkId/revoke',
       '/multiplayer/v1/invitations/request',
       '/multiplayer/v1/invitations/resolve',
       '/multiplayer/v1/rooms',
@@ -935,6 +939,7 @@ describe('MP-20: configuração da borda do Multiplayer', () => {
       '/multiplayer/v1/rooms/:roomId/close',
       '/multiplayer/v1/rooms/:roomId/connect',
       '/multiplayer/v1/rooms/:roomId/invitations',
+      '/multiplayer/v1/rooms/:roomId/participants',
       '/multiplayer/v1/rooms/:roomId/participants/:profileId/kick',
       '/multiplayer/v1/rooms/:roomId/reports',
       '/multiplayer/v1/rooms/:roomId/seats',
@@ -981,9 +986,15 @@ describe('MP-20: configuração da borda do Multiplayer', () => {
     for (const path of [
       '/multiplayer/v1/rooms/:roomId/admissions',
       '/multiplayer/v1/admissions/:requestId',
+      // 5.3b: o responsável lê os pedidos e os vínculos de confiança de uma criança.
+      '/multiplayer/v1/guardian/children/:profileId/admissions',
+      '/multiplayer/v1/guardian/children/:profileId/trusted-links',
+      '/multiplayer/v1/rooms/:roomId/participants',
     ])
       expect(byPath.get(path)?.methods).toEqual(['GET'])
     for (const path of [
+      '/multiplayer/v1/guardian/admissions/:requestId/:verdict',
+      '/multiplayer/v1/guardian/trusted-links/:linkId/revoke',
       '/multiplayer/v1/rooms/:roomId/invitations',
       '/multiplayer/v1/rooms/:roomId/admissions/:requestId/:verdict',
       '/multiplayer/v1/rooms/:roomId/participants/:profileId/kick',
@@ -1024,6 +1035,10 @@ describe('MP-20: configuração da borda do Multiplayer', () => {
         '/multiplayer/v1/invitations/resolve',
         '/multiplayer/v1/invitations/request',
         `/multiplayer/v1/admissions/${room}`,
+        `/multiplayer/v1/guardian/children/${room}/admissions`,
+        `/multiplayer/v1/guardian/children/${room}/trusted-links`,
+        `/multiplayer/v1/guardian/admissions/${room}/approve`,
+        `/multiplayer/v1/guardian/trusted-links/${room}/revoke`,
         `${MULTIPLAYER_SOCKET_PATH_PREFIX}/${NODE}/${room}`,
       ])
         for (const method of ['GET', 'POST'])

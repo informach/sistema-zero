@@ -103,7 +103,10 @@ function resolveCanvas3DAddonStatements(statements: JSStatement[]): JSStatement[
  *
  * Blocos não-reconhecidos DENTRO de um frame viram "modo avançado" (nada se perde).
  */
-export function buildIRFromWorkspace(workspace: Blockly.Workspace): SZIRV2 {
+export function buildIRFromWorkspace(
+  workspace: Blockly.Workspace,
+  onExtensionDataSettled?: () => void,
+): SZIRV2 {
   const ir: SZIRV2 = {
     version: 2,
     html: [],
@@ -138,8 +141,11 @@ export function buildIRFromWorkspace(workspace: Blockly.Workspace): SZIRV2 {
       hatFields: namedFieldValues,
       hatBody: (hat) => statementChain(hat.getNextBlock(), seen),
       extensionData: (set) => set.data && extensionWorkspaceData(workspace, set.data.key),
-      settleData: (set, data) =>
-        set.data && storeExtensionWorkspaceData(workspace, set.data.key, data),
+      settleData: (set, data) => {
+        if (!set.data) return
+        storeExtensionWorkspaceData(workspace, set.data.key, data)
+        onExtensionDataSettled?.()
+      },
     }),
   )
 

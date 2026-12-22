@@ -10,6 +10,7 @@ import { defaultCenaStageData } from './stage'
 import {
   applyCenaStageRequest,
   hideCenaScene,
+  moveCenaLayer,
   placeCenaActor,
   readCenaArrumacaoRequest,
   readCenaStageMessage,
@@ -72,11 +73,13 @@ export function applyCenaArrumacaoToWorkspace(workspace: Blockly.Workspace, valu
     const after =
       request.acao === 'colocar'
         ? placeCenaActor(before, request.quem)
-        : request.acao === 'tirar'
-          ? removeCenaActor(before, request.quem)
-          : request.acao === 'tirarCenario'
-            ? hideCenaScene(before, request.cena, request.inicio)
-            : showCenaScene(before, request.cena)
+        : request.acao === 'camada'
+          ? moveCenaLayer(before, request.quem, request.destino)
+          : request.acao === 'tirar'
+            ? removeCenaActor(before, request.quem)
+            : request.acao === 'tirarCenario'
+              ? hideCenaScene(before, request.cena, request.inicio)
+              : showCenaScene(before, request.cena)
     if (JSON.stringify(after) !== JSON.stringify(before))
       setExtensionWorkspaceData(workspace, CENA_STAGE_DATA_KEY, after, { undoable: true })
   } finally {

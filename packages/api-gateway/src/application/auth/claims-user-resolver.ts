@@ -1,6 +1,7 @@
 import { parseInstitutionLinkClaims } from '@sistemazero/core/institutions'
 import {
   parseDesktopSessionClaim,
+  parseGuestSessionClaim,
   parseKidsSessionClaim,
   parseRegularSessionAuthTime,
   parseRegularSessionId,
@@ -26,6 +27,40 @@ export function createClaimsUserResolver(): UserResolver {
 
       const claims = principal.claims ?? {}
       const id = principal.subject
+      // 5.4: o convidado gratuito do Multiplayer. Sem e-mail nem nome: o `sub` é o convidado, a
+      // conta é a do responsável que o criou e o nome de exibição é o apelido montado. Nunca vira
+      // sessão regular, Kids, perfil ou desktop (a claim junto de outra recusa o usuário).
+      if (claims.guest !== undefined) {
+        const guest = parseGuestSessionClaim(claims.guest)
+        if (
+          !guest ||
+          principal.kind !== 'jwt' ||
+          !id ||
+          claims.kids !== undefined ||
+          claims.pfl !== undefined ||
+          claims.act !== undefined ||
+          claims.desktop !== undefined ||
+          claims.sid !== undefined
+        )
+          return null
+        const exp = claims.exp
+        const sessionExpiresAt =
+          typeof exp === 'number' && Number.isSafeInteger(exp) && exp > 0 && exp <= 253402300799
+            ? new Date(exp * 1000).toISOString()
+            : undefined
+        return {
+          ...(sessionExpiresAt ? { sessionExpiresAt } : {}),
+          id,
+          email: '',
+          firstName: '',
+          lastName: '',
+          role: 'customer',
+          status: 'active',
+          accountId: guest.accountId,
+          profileName: guest.nickname,
+          guestSessionId: guest.sessionId,
+        }
+      }
       const email = str(claims.email)
       const firstName = str(claims.firstName)
       const lastName = str(claims.lastName)

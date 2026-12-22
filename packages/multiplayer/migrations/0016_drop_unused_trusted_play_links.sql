@@ -1,0 +1,1 @@
+DROP TABLE "multiplayer"."trusted_play_links" CASCADE;

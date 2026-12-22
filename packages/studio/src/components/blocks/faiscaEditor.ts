@@ -62,6 +62,50 @@ export interface FaiscaEditorOptions {
   isMuted?: () => boolean
 }
 
+function cenaDrawer(workspace: Blockly.WorkspaceSvg) {
+  const toolbox = workspace.getToolbox()
+  if (!(toolbox instanceof Blockly.Toolbox)) return
+  return toolbox
+    .getToolboxItems()
+    .find(
+      (item): item is Blockly.CollapsibleToolboxCategory =>
+        item instanceof Blockly.CollapsibleToolboxCategory && item.getName() === 'Cena Viva',
+    )
+}
+
+/** A primeira edição do Explorador atualiza “Blocos deste jogo” enquanto a criança já
+ * pode estar escolhendo a próxima ação na Cena Viva. Preserve a abertura, sem abrir
+ * uma gaveta que estava fechada ou cujo conteúdo saiu da aula. */
+export function keepCenaDrawerOpen(workspace: Blockly.WorkspaceSvg): (() => void) | undefined {
+  const parent = cenaDrawer(workspace)
+  if (!parent?.isExpanded()) return
+  const selected = workspace.getToolbox()?.getSelectedItem()
+  const name =
+    selected instanceof Blockly.ToolboxCategory && parent.getChildToolboxItems().includes(selected)
+      ? selected.getName()
+      : null
+  return () => {
+    const updated = cenaDrawer(workspace)
+    if (!updated) return
+    updated.setExpanded(true)
+    if (!name) return
+    const child = updated
+      .getChildToolboxItems()
+      .find((item) => item instanceof Blockly.ToolboxCategory && item.getName() === name)
+    const toolbox = workspace.getToolbox()
+    if (child && toolbox?.getSelectedItem() !== child) toolbox?.setSelectedItem(child)
+  }
+}
+
+/** Encaixe por toque da Cena Viva nas duas faixas, sem mudar o arraste. */
+export function attachCenaTap(workspace: Blockly.WorkspaceSvg): () => void {
+  return attachTapToAdd(workspace, {
+    isRoot: isCenaHatType,
+    isCommand: isCenaCommandType,
+    startEmptyProgram: () => (canStart(workspace) ? appendStarter(workspace) : null),
+  })
+}
+
 export function attachFaiscaEditor(
   workspace: Blockly.WorkspaceSvg,
   options: FaiscaEditorOptions = {},
@@ -83,11 +127,7 @@ export function attachFaiscaEditor(
       return text ? { text, fixa: true } : null
     },
   })
-  const detachTap = attachTapToAdd(workspace, {
-    isRoot: isCenaHatType,
-    isCommand: isCenaCommandType,
-    startEmptyProgram: () => (canStart(workspace) ? appendStarter(workspace) : null),
-  })
+  const detachTap = attachCenaTap(workspace)
   const detachSnap = attachSnapFeedback(workspace, { isMuted: options.isMuted ?? (() => false) })
   const detachGhost = attachCenaStarterGhost(workspace)
   return () => {

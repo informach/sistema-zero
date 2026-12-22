@@ -1,5 +1,5 @@
 import { expect, mock, test } from 'bun:test'
-import { PensaProjectRevisionSchema } from '@sistemazero/core/pensa'
+import { PensaProjectRevisionSchema, pensaBoardNode } from '@sistemazero/core/pensa'
 import {
   PENSA_DATE,
   PENSA_USER,
@@ -14,6 +14,37 @@ const { NarratableRefSchema, resolvePrivateNarration } = await import(
   '../src/routes/private-narration'
 )
 const privileged = { ...PENSA_USER, role: 'staff' }
+
+test('a voz do quadro lê os cartões da revisão guardada para o perfil atual', async () => {
+  const members = pensaNarrationMembers()
+  const boardId = pensaId(401)
+  const node = {
+    ...pensaBoardNode('drawing', 32, 45),
+    text: 'Uma estrela brilhante.',
+    strokes: [[{ x: 10, y: 10 }]],
+  }
+  let allowed = true
+  members.pensaBoardRequest = async (path) =>
+    allowed && path === `/${boardId}`
+      ? {
+          status: 200,
+          body: {
+            id: boardId,
+            revision: 3,
+            updatedAt: PENSA_DATE,
+            document: { version: 1, title: 'Minha ideia', nodes: [node], links: [] },
+          },
+        }
+      : { status: 404, body: null }
+  const ref = { origin: 'pensa_board' as const, boardId, revision: 3, nodeId: node.id }
+  expect(NarratableRefSchema.safeParse({ ...ref, text: 'texto vindo da requisição' }).success).toBe(
+    false,
+  )
+  expect(await resolvePrivateNarration(members, PENSA_USER, ref)).toBe(node.text)
+  expect(await resolvePrivateNarration(members, PENSA_USER, { ...ref, revision: 2 })).toBeNull()
+  allowed = false
+  expect(await resolvePrivateNarration(members, PENSA_USER, ref)).toBeNull()
+})
 
 test('narration only accepts a canonical reference and the current assistant message revision', async () => {
   const context = pensaContext()

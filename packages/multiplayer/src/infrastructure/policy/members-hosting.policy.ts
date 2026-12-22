@@ -45,6 +45,8 @@ export class MembersHostingPolicy implements HostingPolicy {
   }): Promise<HostingDecision> {
     // A publicação ganha regra própria com os players (MP-26); até lá, só o projeto salvo.
     if (input.origin.kind !== 'saved-project') return refused
+    // 5.4: o convidado gratuito nunca hospeda (o Members também recusa).
+    if (input.actor.session?.kind === 'guest') return refused
     // O projeto salvo é privado de quem o fez: só o próprio perfil autor abre a sala dele.
     if (input.origin.profileId !== input.actor.subjectId.toLowerCase()) return refused
     if (!input.actor.edge) return refused
@@ -90,7 +92,7 @@ export class MembersHostingPolicy implements HostingPolicy {
   }
 
   async authorizeParticipationContinuation(input: {
-    participant: { accountId: string; profileId: string; audience: 'kids' | 'adult' }
+    participant: { accountId: string; profileId: string; audience: 'kids' | 'adult' | 'guest' }
     session: HostingSession | null
     now: Date
   }): Promise<HostingDecision> {
@@ -116,13 +118,15 @@ export class MembersHostingPolicy implements HostingPolicy {
     const { actor } = input
     if (!actor.edge) return { allowed: false, reason: 'SPACE_FORBIDDEN' }
     const kids = actor.edge['x-auth-kids-context'] !== undefined
+    // 5.4: o convidado gratuito pergunta como convidado (o Members tem regra própria para ele).
+    const guest = actor.session?.kind === 'guest'
     return this.ask(
       {
         purpose: 'participate',
         participant: {
           accountId: actor.accountId.toLowerCase(),
           profileId: actor.subjectId.toLowerCase(),
-          audience: kids ? 'kids' : 'adult',
+          audience: guest ? 'guest' : kids ? 'kids' : 'adult',
         },
         edge: actor.edge,
       },

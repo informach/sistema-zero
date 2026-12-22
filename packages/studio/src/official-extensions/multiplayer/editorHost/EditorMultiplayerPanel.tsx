@@ -9,7 +9,6 @@
 import type { StudioRuntimeSelection } from '@sistemazero/core/studio/project-environment'
 import { type JSX, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { Button, Modal } from '#ui'
-import { isPythonProject } from '../../../core/editableProject'
 import { useProjectStore } from '../../../state/projectStore'
 import { StudioStoresContext } from '../../../state/storesContext'
 import { useStudioMultiplayerOnline } from '../../../studio/multiplayer-online'
@@ -36,6 +35,7 @@ import {
 } from './labSession'
 import { createHiddenWorldFrame } from './labWorldCapture'
 import { OnlineRoomSection } from './OnlineRoomSection'
+import { createPythonMultiplayerScreen } from './pythonScreen'
 
 const t = simulatorCopy('pt-BR')
 
@@ -204,40 +204,20 @@ export function EditorMultiplayerPanel(): JSX.Element {
           void (async () => {
             const screen = screens.current.get(slot)
             if (!screen) throw new Error('A tela do jogador não está aberta.')
-            const { createPythonExecutionController } = await import(
-              '../../../runtime/python/controller'
-            )
-            if (admission.signal.aborted) return
-            const controller = createPythonExecutionController({
+            const controller = await createPythonMultiplayerScreen({
+              screen,
               instanceId: `multiplayer-lab-${slot}`,
-              // O projeto que o laboratório compilou e mediu, sempre o mesmo objeto: a store pode
-              // trocá-lo sem mudar a fonte, e a execução cancelaria a carga.
-              project: () => (isPythonProject(compiled as never) ? (compiled as never) : null),
+              title: t('lab.screen', { n: slot }),
+              dataset: { player: String(slot) },
+              // O projeto que o laboratório compilou e mediu.
+              project: compiled,
               environment: () => host.current.environment,
               canExecute: () => host.current.execution.editingAccess === 'author',
               writerEpoch: () => host.current.execution.writerEpoch ?? null,
-              multiplayer: () => admission,
-              mountFrame: (staging) => {
-                const frame = window.document.createElement('iframe')
-                frame.title = t('lab.screen', { n: slot })
-                frame.dataset.player = String(slot)
-                frame.className =
-                  'sz-mp-lab-frame block aspect-[4/3] w-full rounded-xl border-2 border-sz-border bg-black'
-                // O provedor põe o sandbox e a origem aprovada antes de carregar o runtime.
-                frame.hidden = staging === true
-                screen.append(frame)
-                return {
-                  frame,
-                  release: () => frame.remove(),
-                  present: () => {
-                    frame.hidden = false
-                  },
-                }
-              },
-              onEvent: (event) => {
-                if (event.type === 'failed') report(new Error(event.message))
-              },
+              admission,
+              onFailed: report,
             })
+            if (!controller) return
             void pythonRuns.current.get(slot)?.dispose()
             pythonRuns.current.set(slot, controller)
             await controller.run()

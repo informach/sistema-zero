@@ -1,16 +1,23 @@
 import {
   desktopMayAccess,
   parseDesktopSessionClaim,
+  parseGuestSessionClaim,
   parseKidsSessionClaim,
 } from '@sistemazero/core/security'
 import { createRemoteJWKSet, type JWTPayload, type JWTVerifyGetKey, jwtVerify } from 'jose'
 import type { AuthStrategy } from './auth-strategy.port'
+import { guestMayAccess } from './guest-access-policy'
 import { kidsMayAccess } from './kids-access-policy'
 
 export interface JwtStrategyOptions {
   validateDesktopSession?: (token: string) => Promise<boolean>
   /** Introspecção sem cache: revogação infantil e saída adulta valem imediatamente. */
   validateKidsSession?: (token: string) => Promise<boolean>
+  /**
+   * Multiplayer 5.4: introspecção da sessão do CONVIDADO gratuito no Auth, sem cache (apagar o
+   * convidado corta o próximo pedido). Ausente = nenhum token de convidado vale.
+   */
+  validateGuestSession?: (token: string) => Promise<boolean>
   /** URL do JWKS remoto (RS256/ES…). O jose cuida do cache/rotação. */
   jwksUrl?: string
   /** Segredo simétrico (HS256) — compartilhado com o emissor (auth service). */
@@ -91,6 +98,52 @@ export function createJwtStrategy(opts: JwtStrategyOptions): AuthStrategy {
             code: 'KIDS_LOGIN_REQUIRED',
             message: 'Entre pelo novo acesso de aluno.',
           }
+        // 5.4: o convidado gratuito do Multiplayer. A claim `guest` nunca convive com outro
+        // contexto; o escopo (`guestMayAccess`) vem ANTES da ida ao Auth, como no Kids.
+        if (payload.guest !== undefined) {
+          const guest = parseGuestSessionClaim(payload.guest)
+          if (
+            !guest ||
+            payload.typ !== 'access' ||
+            payload.kids !== undefined ||
+            payload.pfl !== undefined ||
+            payload.act !== undefined ||
+            payload.desktop !== undefined ||
+            payload.sid !== undefined ||
+            payload.email !== undefined
+          )
+            return {
+              ok: false,
+              status: 401,
+              code: 'INVALID_TOKEN',
+              message: 'Acesso de convidado encerrado ou vencido.',
+            }
+          if (!guestMayAccess(ctx.upstreamPath.split('?')[0] ?? ctx.url.pathname, ctx.method))
+            return {
+              ok: false,
+              status: 403,
+              code: 'GUEST_CONTEXT_FORBIDDEN',
+              message: 'O convidado só entra na partida.',
+            }
+          let valid = false
+          try {
+            valid = (await opts.validateGuestSession?.(token)) ?? false
+          } catch {
+            return {
+              ok: false,
+              status: 503,
+              code: 'AUTH_UNAVAILABLE',
+              message: 'Não foi possível conferir o acesso agora. Tente novamente.',
+            }
+          }
+          if (!valid)
+            return {
+              ok: false,
+              status: 401,
+              code: 'INVALID_TOKEN',
+              message: 'Acesso de convidado encerrado ou vencido.',
+            }
+        }
         if (payload.desktop !== undefined) {
           const desktop = parseDesktopSessionClaim(payload.desktop)
           if (!desktop || payload.typ !== 'access' || payload.kids || payload.pfl || payload.act)

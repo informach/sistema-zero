@@ -206,7 +206,7 @@ export class AccessCheckService {
           coverage[ref] = end
       }
     }
-    // A conta adulta usa a própria licença, ou a base paga da família atual.
+    // A conta adulta usa a própria licença, ou o pacote vigente da família atual.
     // Só complementa o que foi pedido por um consumidor adulto, nunca um perfil ou curso.
     if (options.adultTools && profileId === undefined && this.family?.authority) {
       const missing = [...wanted].filter(

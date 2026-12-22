@@ -114,7 +114,7 @@ async function walkRight(person: Person, frame: Frame) {
 test('duas pessoas da equipe jogam a mesma sala online do Jogo 2D pelo editor', async ({
   browser,
 }, testInfo) => {
-  test.setTimeout(240_000)
+  test.setTimeout(300_000)
   // Cada navegador com a sua dupla: uma pessoa só hospeda uma sala por vez (o BFF do ensaio).
   const [host, guest] = testInfo.project.name === 'firefox' ? ['c', 'd'] : ['a', 'b']
   const a = await openEditor(browser, host)
@@ -152,6 +152,23 @@ test('duas pessoas da equipe jogam a mesma sala online do Jogo 2D pelo editor', 
   expect(await connected(screenB, factsA.slot)).toBe(true)
 
   // O teclado de cada janela vira entrada da partida; o servidor move e a tela confirma.
+  await walkRight(a, screenA)
+  await walkRight(b, screenB)
+
+  // Queda no meio da partida: a borda sai do ar por 15 s (antes o navegador desistia em 7,75 s).
+  // As duas telas avisam que estão voltando, voltam aos MESMOS lugares e seguem jogando.
+  const drop = await fetch(`${stack}/ensaio/borda/cair?ms=15000`, { method: 'POST' })
+  expect(drop.status).toBe(200)
+  for (const person of [a, b])
+    await expect(status(person.page)).toHaveText('A conexão caiu. Voltando para a sala…', {
+      timeout: 15_000,
+    })
+  for (const person of [a, b])
+    await expect(status(person.page)).toHaveText('Jogando online', { timeout: 60_000 })
+  for (const person of [a, b]) await expectPhase(person, 'playing')
+  expect((await facts(screenA)).slot).toBe(factsA.slot)
+  expect((await facts(screenB)).slot).toBe(factsB.slot)
+  expect(await connected(screenA, factsB.slot)).toBe(true)
   await walkRight(a, screenA)
   await walkRight(b, screenB)
 

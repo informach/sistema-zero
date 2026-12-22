@@ -10,6 +10,10 @@ export type FamilyTrialService = (
 
 export const TRIAL_POLICY = 'family-kids-trial-v1'
 export const TRIAL_MS = 7 * 86400000
+export function trialSourceId(familyId: string): string {
+  return stableAccessId(TRIAL_POLICY, familyId)
+}
+
 export function trialLicense(familyId: string, capacity: number, start: Date): AccessSourceCommand {
   const delivery = benefitDelivery({
     quantity: 1,
@@ -29,7 +33,7 @@ export function trialLicense(familyId: string, capacity: number, start: Date): A
     },
   })
   if (delivery.kind !== 'resource_access' || capacity < 1) throw new Error('Perfil necessário.')
-  const source = { kind: 'manual' as const, id: stableAccessId(TRIAL_POLICY, familyId), version: 1 }
+  const source = { kind: 'manual' as const, id: trialSourceId(familyId), version: 1 }
   const beneficiary = { kind: 'family' as const, familyId }
   return {
     source,

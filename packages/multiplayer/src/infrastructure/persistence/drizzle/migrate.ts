@@ -35,6 +35,14 @@ export async function migrateMultiplayer(client: Sql): Promise<void> {
         )
     }
     for (const file of files.slice(applied.length)) {
+      // 0016 recria a tabela em outro formato. A conferência manual pode ficar
+      // desatualizada entre a revisão e o deploy. Bloqueie escritas até o commit.
+      if (file === files[16]) {
+        await transaction`lock table multiplayer.trusted_play_links in access exclusive mode`
+        const links = await transaction`select 1 from multiplayer.trusted_play_links limit 1`
+        if (links.length)
+          throw new Error('Migração 0016 interrompida. Há vínculos de jogo a preservar.')
+      }
       for (const statement of file.sql) if (statement.trim()) await transaction.unsafe(statement)
       await transaction`insert into drizzle.multiplayer_migrations(hash,created_at) values (${file.hash},${file.folderMillis})`
     }

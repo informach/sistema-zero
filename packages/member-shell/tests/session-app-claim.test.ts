@@ -53,3 +53,23 @@ describe('sessão: o app da sessão (claim app, J4b)', () => {
     expect(await appOf({ app: 'escola', pfl })).toBe('kids')
   })
 })
+
+/**
+ * Revisão da 5.4: o token do convidado gratuito (claim `guest`) só vale na borda, para o próprio
+ * perfil, o convite e a sala. Nunca vira sessão de app: o BFF autoriza sozinho rotas (Pinta, mídia,
+ * cenários) que chegam aos serviços só por HMAC, e lá a regra do convidado não valeria.
+ */
+describe('sessão: o token do convidado gratuito não é sessão de app', () => {
+  test('com a claim guest, a sessão é recusada', async () => {
+    const verdict = await verifyAccessTokenLocally(
+      await token({
+        guest: {
+          sessionId: '55555555-5555-4555-8555-555555555555',
+          accountId: '66666666-6666-4666-8666-666666666666',
+          nickname: 'Raposa Roxa 14',
+        },
+      }),
+    )
+    expect(verdict.ok).toBe(false)
+  })
+})

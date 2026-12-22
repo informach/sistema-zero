@@ -2,9 +2,12 @@
 
 import type { StudioMoldaLibraryAdapter, StudioPintaLibraryAdapter } from '@sistemazero/studio'
 import { useLayoutEffect, useMemo } from 'react'
+import type { ServerCreationSource } from '../../lib/canonical-creations-cloud'
 import type { MoldaHiddenModels } from '../../lib/molda-hidden-models'
 import type { PintaHiddenDrawings } from '../../lib/pinta-hidden-drawings'
 import { sessionFetch } from '../../lib/session-fetch'
+import { usePintaAccount } from './pinta-account-scope'
+import { readLibrary } from './read-creation-library'
 import { savePintaStudioBundle } from './save-pinta-studio-bundle'
 
 /** Abre a ferramenta de criação do próprio app numa aba nova, sem dar acesso a esta janela. */
@@ -22,14 +25,26 @@ export function useStudioCreationLibraries(
   hiddenPinta?: PintaHiddenDrawings,
   /** As criações tiradas da galeria do Molda (19/12/2026): a gaveta também não as mostra. */
   hiddenMolda?: MoldaHiddenModels,
+  account?: { audience: 'kids' | 'adult'; creationSource?: ServerCreationSource },
 ) {
+  const audience = account?.audience
+  const source = account?.creationSource
+  const pintaAccount = usePintaAccount(pessoaId ?? null, audience ?? 'kids')
+  const scope = useMemo(
+    () =>
+      audience && pessoaId
+        ? { audience, viewerId: pessoaId, source, causal: !!pintaAccount }
+        : null,
+    [audience, pessoaId, source, pintaAccount],
+  )
   const pintaOwner = useMemo(
     () => ({
       namespace: (localNamespace ?? '').trim(),
       owned: pintaOwned,
+      scope,
       controller: new AbortController(),
     }),
-    [localNamespace, pintaOwned],
+    [localNamespace, pintaOwned, scope],
   )
   useLayoutEffect(() => {
     // StrictMode can start another lifetime on the same memoized owner. An old
@@ -42,9 +57,10 @@ export function useStudioCreationLibraries(
       namespace: (localNamespace ?? '').trim(),
       pessoaId: pessoaId ?? null,
       owned: moldaOwned,
+      scope,
       controller: new AbortController(),
     }),
-    [localNamespace, pessoaId, moldaOwned],
+    [localNamespace, pessoaId, moldaOwned, scope],
   )
   useLayoutEffect(() => {
     if (moldaOwner.controller.signal.aborted) moldaOwner.controller = new AbortController()
@@ -73,12 +89,14 @@ export function useStudioCreationLibraries(
         signal.throwIfAborted()
         const lib = await import('@sistemazero/pinta/studio-library')
         signal.throwIfAborted()
-        const [drawings, hidden] = await Promise.all([
+        const read = () =>
           lib.listGalleryForStudio({
             namespace,
             signal,
             ...(includeImageSelection ? { includeImageSelection: true } : {}),
-          }),
+          })
+        const [drawings, hidden] = await Promise.all([
+          readLibrary(read, scope, 'pinta', namespace, signal),
           hiddenPinta ? hiddenPinta() : null,
         ])
         signal.throwIfAborted()
@@ -224,7 +242,7 @@ export function useStudioCreationLibraries(
         }
       },
     }
-  }, [pintaOwner, hiddenPinta])
+  }, [pintaOwner, hiddenPinta, scope])
 
   // "Trazer do Molda" (fluxo pull, irmão do de cima): lista a galeria 3D e importa uma
   // criação por id. O `exportAssetForStudio` já devolve o binário validado pelos tetos
@@ -314,8 +332,9 @@ export function useStudioCreationLibraries(
         signal.throwIfAborted()
         const lib = await import('@sistemazero/molda/studio-library')
         signal.throwIfAborted()
+        const read = () => lib.listGalleryForStudio({ namespace, signal })
         const [items, hidden] = await Promise.all([
-          lib.listGalleryForStudio({ namespace, signal }),
+          readLibrary(read, scope, 'molda', namespace, signal),
           hiddenMolda ? hiddenMolda() : null,
         ])
         signal.throwIfAborted()
@@ -412,7 +431,7 @@ export function useStudioCreationLibraries(
         }
       },
     }
-  }, [moldaOwner, hiddenMolda])
+  }, [moldaOwner, hiddenMolda, scope])
 
   return { pintaLibrary, moldaLibrary }
 }

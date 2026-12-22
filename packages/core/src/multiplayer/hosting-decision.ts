@@ -25,6 +25,8 @@ export const HOSTING_EDGE_IDENTITY_HEADERS = [
   'x-auth-profile-public',
   'x-auth-desktop-device-id',
   'x-auth-app',
+  /** 5.4: a sessão do convidado gratuito (claim `guest`). Convidado nunca hospeda. */
+  'x-auth-guest-session-id',
 ] as const
 export type HostingEdgeIdentityHeader = (typeof HOSTING_EDGE_IDENTITY_HEADERS)[number]
 
@@ -41,19 +43,33 @@ export const HostingAuthorSchema = z.strictObject({
 export type HostingAuthor = z.infer<typeof HostingAuthorSchema>
 
 /**
+ * Quem pede lugar na sala de outra pessoa. Além da criança e do adulto, o CONVIDADO gratuito da
+ * 5.4 (`guest`): `profileId` é o convidado e `accountId` o responsável que o criou. Só participa;
+ * nunca é autor (`HostingAuthorSchema` não o aceita).
+ */
+export const HostingParticipantSchema = z.strictObject({
+  accountId: IdentityUuidSchema,
+  profileId: IdentityUuidSchema,
+  audience: z.enum(['kids', 'adult', 'guest']),
+})
+export type HostingParticipant = z.infer<typeof HostingParticipantSchema>
+
+/**
  * A sessão com que a pessoa ocupou o lugar na sala (Etapa 5.5), guardada pelo Multiplayer. Na
  * reconferência do LUGAR (`participate`, `edge: null`), o Members prova no Auth que ela ainda vale:
  * conta ativa, sessão não revogada e, na criança, o perfil ativo, a guarda e o aparelho do estudo.
  * Suspender a conta, excluí-la, retirar a guarda ou sair da conta tira só essa pessoa.
  * - `regular`: a sessão própria do adulto (`x-auth-regular-session-id`);
  * - `study`: a sessão de estudo da criança (`x-auth-kids-session-id`);
+ * - `guest`: a sessão do convidado gratuito (`x-auth-guest-session-id`, 5.4), com a conta do
+ *   responsável que o criou;
  * - `accountId`: a conta dona da sessão (na criança com dois responsáveis, a do aparelho usado).
  *
  * A reconferência da SALA (`host`) não usa sessão: o Members confere a conta e o perfil do autor
  * (`./subject-standing`), para sair da conta não fechar a sala dos outros.
  */
 export const HostingSessionSchema = z.strictObject({
-  kind: z.enum(['regular', 'study']),
+  kind: z.enum(['regular', 'study', 'guest']),
   sessionId: IdentityUuidSchema,
   accountId: IdentityUuidSchema,
 })
@@ -85,7 +101,7 @@ export const HostingDecisionRequestSchema = z.discriminatedUnion('purpose', [
    */
   z.strictObject({
     purpose: z.literal('participate'),
-    participant: HostingAuthorSchema,
+    participant: HostingParticipantSchema,
     edge: HostingEdgeIdentitySchema.nullable(),
     session: RecheckSessionField,
   }),

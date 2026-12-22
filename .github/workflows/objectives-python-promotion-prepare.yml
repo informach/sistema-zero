@@ -13,12 +13,19 @@ on:
       qualification_sha:
         type: string
         required: true
+      environments:
+        description: Ambientes preparados com este SDK (staging, production ou os dois, separados por vírgula)
+        type: string
+        default: staging
   workflow_dispatch:
     inputs:
       qualification_run:
         required: true
       qualification_sha:
         required: true
+      environments:
+        description: Ambientes preparados com este SDK (staging, production ou os dois, separados por vírgula)
+        default: staging
 permissions:
   contents: read
   actions: read
@@ -29,6 +36,8 @@ jobs:
     env:
       QUALIFICATION_RUN: ${{ inputs.qualification_run }}
       QUALIFICATION_SHA: ${{ inputs.qualification_sha }}
+      # Um SDK qualificado serve a um ambiente; o push da candidata prepara só a staging.
+      PYTHON_PROMOTION_ENVIRONMENTS: ${{ inputs.environments || 'staging' }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -67,7 +76,7 @@ jobs:
           run-id: ${{ env.QUALIFICATION_RUN }}
           name: studio-runtime-image-${{ env.QUALIFICATION_SHA }}
           path: qualified/public
-      - name: Preparar os dois ambientes sem publicar nem ativar configurações
+      - name: Preparar os ambientes escolhidos sem publicar nem ativar configurações
         run: bun --no-env-file scripts/release/prepare-objectives-python-runtime.ts
       - uses: actions/upload-artifact@v4
         with:

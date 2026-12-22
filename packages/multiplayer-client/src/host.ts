@@ -1,4 +1,5 @@
 import type { ConfirmedSnapshot } from '@sistemazero/core/multiplayer'
+import { MULTIPLAYER_LIMITS_V1 } from '@sistemazero/core/multiplayer/limits'
 import type { BridgeIntent } from './bridge/protocol'
 import {
   ROOM_CLIENT_MESSAGES,
@@ -88,7 +89,22 @@ export interface HostSessionConfig {
   leaveTimeoutMs?: number
 }
 
-const DEFAULT_RECONNECT_DELAYS_MS = [250, 500, 1_000, 2_000, 4_000] as const
+/**
+ * As esperas da volta depois de uma queda: rápidas no começo (a queda curta volta logo) e de 5 s em
+ * 5 s depois, até perto do prazo em que a sala guarda o lugar (`reconnectMs`, 60 s). Antes eram só
+ * cinco tentativas em 7,75 s: uma queda de 10 s perdia o lugar que a sala ainda guardava.
+ */
+export const DEFAULT_RECONNECT_DELAYS_MS: readonly number[] = (() => {
+  const delays = [250, 500, 1_000, 2_000, 4_000]
+  // Margem para a última admissão chegar à sala dentro do prazo (borda e serviço).
+  const budget = MULTIPLAYER_LIMITS_V1.reconnectMs - 2_500
+  let total = delays.reduce((sum, ms) => sum + ms, 0)
+  while (total + 5_000 <= budget) {
+    delays.push(5_000)
+    total += 5_000
+  }
+  return Object.freeze(delays)
+})()
 /**
  * O prazo da saída consentida: uma ida e volta pela borda até a sala. Passado o prazo (ou se a
  * saída falhar), o host fecha o socket sem esperar; para a sala, é uma queda e o lugar segue as

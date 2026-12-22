@@ -109,6 +109,7 @@ import { RefreshService } from './application/refresh/refresh.service'
 import { RegisterService } from './application/register/register.service'
 import { SchoolAccessService } from './application/school-access/school-access.service'
 import { SessionStepUpService } from './application/session/session-step-up.service'
+import { SponsoredPlayService } from './application/sponsored-play/sponsored-play.service'
 import { StaffOperationsService } from './application/staff/staff-operations.service'
 import { StudyAccessService } from './application/study-access/study-access.service'
 import { SupportChildViewService } from './application/support-child-view/support-child-view.service'
@@ -194,6 +195,7 @@ import { DrizzleRegularSessionStepUpRepository } from './infrastructure/persiste
 import { DrizzleSchoolAccessRepository } from './infrastructure/persistence/drizzle/school-access.repository'
 import { DrizzleSchoolLearningScopeRepository } from './infrastructure/persistence/drizzle/school-learning-scope.repository'
 import { withSessionAdvisoryLock } from './infrastructure/persistence/drizzle/session-advisory-lock'
+import { DrizzleSponsoredPlayRepository } from './infrastructure/persistence/drizzle/sponsored-play.repository'
 import { DrizzleStaffAccessRightsAuthorityRepository } from './infrastructure/persistence/drizzle/staff-access-rights-authority.repository'
 import { DrizzleStaffConversationAuthorityRepository } from './infrastructure/persistence/drizzle/staff-conversation-authority.repository'
 import { DrizzleStaffLearningPreviewRepository } from './infrastructure/persistence/drizzle/staff-learning-preview.repository'
@@ -204,6 +206,7 @@ import { DrizzleSupportChildViewRepository } from './infrastructure/persistence/
 import { DrizzleTeamOperationAuthorityRepository } from './infrastructure/persistence/drizzle/team-operation-authority.repository'
 import { DrizzleUserRepository } from './infrastructure/persistence/drizzle/user.repository'
 import { createBunPasswordHasher } from './infrastructure/security/bun-password-hasher'
+import { createGuestTokenIssuer } from './infrastructure/security/guest-token-issuer'
 import { createJoseTokenIssuer } from './infrastructure/security/jose-token-issuer'
 import { loadSigningMaterial } from './infrastructure/security/keys'
 import { createServer } from './interfaces/http/server'
@@ -794,6 +797,17 @@ export async function createApplication(env: Env): Promise<Application> {
         () => crypto.randomUUID(),
       ),
       membership: familyMembership,
+      // Multiplayer 5.4: os convidados gratuitos do responsável e a sessão de convidado.
+      sponsoredPlay: new SponsoredPlayService({
+        repository: new DrizzleSponsoredPlayRepository(db),
+        tokens: createGuestTokenIssuer({
+          signing,
+          issuer: env.JWT_ISSUER,
+          audience: env.JWT_AUDIENCE,
+        }),
+        clock: () => new Date(),
+        notifyMultiplayer: multiplayerNotice,
+      }),
     },
     familyProfiles: {
       creation: familyProfileCreation,

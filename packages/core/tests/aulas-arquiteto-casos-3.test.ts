@@ -613,8 +613,7 @@ describe('Arquiteto, módulo 3 (aulas 10 a 16): o caso próprio de cada momento'
       for (const m of [0, 1]) expect(proto(aula, m)).not.toHaveProperty('semAntecipar')
     for (const catalogo of [AULAS_VISIONARIO_BASE, AULAS_REALIZADOR_BASE])
       for (const momentos of Object.values(catalogo))
-        for (const item of momentos as AulaFaiscaMomento[])
-          expect(item.config as unknown as Patch).not.toHaveProperty('semAntecipar')
+        for (const item of momentos) expect(item.config).not.toHaveProperty('semAntecipar')
     // Sem o campo, as falas do protótipo (os mesmos números, as falas de antes).
     const base = (aula: number, m: number) => proto(aula, m) as never
     expect(arqCandidatosFala.achou(base(10, 0))).toBe(

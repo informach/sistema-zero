@@ -316,6 +316,8 @@ export interface PintaPersistenceLike<Asset extends PintaWorkshopAsset = PintaAs
   listGalleryIndex?(options?: { causal?: true }): Promise<RegionGalleryIndex | null>
   prepareTileRemap?(source: Asset): Promise<readonly Asset[]>
   accountConfirmation?: Pick<CreationsCloud, 'confirm' | 'download'>
+  /** O seletor de outra ferramenta precisa esperar pela primeira leitura da conta. */
+  restoreEmptyGallery?(): Promise<void>
   subscribe?(listener: (event: PintaCloudPersistenceEvent) => void): () => void
   /** Biblioteca "Minhas paletas" (registro único; ver o pacote). O wrapper a espelha na nuvem. */
   loadPaletteLibrary?(): Promise<PaletteLibrary | null>
@@ -2254,6 +2256,11 @@ export function createCloudMirroredPintaPersistence(
         }
       : undefined
   return {
+    async restoreEmptyGallery() {
+      if (!cloud.supported) return
+      const items = await local.listAllAssets()
+      if (items.length === 0) await reconcile(items)
+    },
     ...(local.workshopReader ? { workshopReader: true } : {}),
     ...(local.nativeWriterVersion !== undefined
       ? { nativeWriterVersion: local.nativeWriterVersion }

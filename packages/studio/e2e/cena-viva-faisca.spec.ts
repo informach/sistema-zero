@@ -168,6 +168,49 @@ for (const comando of ['som("palma")', 'som("sino")', 'som("bicho")', 'nota("do"
   })
 }
 
+test('na mesma casa, tocar na moita revela o bichinho e só o próximo toque conta o ponto', async ({
+  page,
+}) => {
+  await page.addScriptTag({
+    content: `
+      ${CENA_VIVA_FAISCA_HINT}
+      const tile = document.createElement('canvas')
+      tile.width = tile.height = 64
+      const paint = tile.getContext('2d')
+      function figura(cor) {
+        paint.fillStyle = cor
+        paint.fillRect(0,0,64,64)
+        return tile.toDataURL()
+      }
+      window.__SZGAME_ASSETS = { bichinho: figura('red'), moita: figura('lime') };
+      ${runtimeFaisca()}
+      SZCenaViva.cena({
+        palco:"2d", inicio:"pronta:praia", escolhido:"bichinho",
+        elenco:[{quem:"bichinho",coluna:1,linha:2},{quem:"moita",coluna:1,linha:2}],
+        roteiros:[
+          {quando:"tocar",quem:"bichinho",com:[],fazer:function(eu){ eu.estrela() }},
+          {quando:"tocar",quem:"moita",com:[],fazer:function(eu){ eu.mostrar("sumir") }}
+        ]
+      });`,
+  })
+  const canvas = page.locator('canvas#tela')
+  const center = () =>
+    canvas.evaluate((node: HTMLCanvasElement) =>
+      Array.from(node.getContext('2d')!.getImageData(295, 375, 1, 1).data),
+    )
+  await expect.poll(center).toEqual([0, 255, 0, 255])
+  const bounds = await canvas.boundingBox()
+  if (!bounds) throw new Error('O palco não abriu')
+  const touch = () =>
+    canvas.click({ position: { x: bounds.width / 4, y: (bounds.height * 5) / 8 } })
+  await touch()
+  await expect.poll(center).toEqual([255, 0, 0, 255])
+  const stars = () => page.evaluate('SZCenaViva.estado().estrelas')
+  expect(await stars()).toBe(0)
+  await touch()
+  await expect.poll(stars).toBe(1)
+})
+
 test('Ao tocar em 2D esconde a imagem, ignora o lugar vazio e faz reaparecer na mesma casa', async ({
   page,
 }) => {
@@ -239,6 +282,86 @@ test('as duas poses de um desenho único aparecem em sequência e a primeira vol
   await page.waitForFunction('window.poses.length > 0')
   await page.getByRole('button', { name: 'Rodar' }).click()
   await expect.poll(() => page.evaluate('window.poses')).toEqual([0, 24, 0])
+})
+
+test.describe('Cena Viva no Explorador', () => {
+  test.use({ hasTouch: true, viewport: { width: 1366, height: 840 } })
+  test('o toque encaixa Sumir no personagem escolhido e revela quem está atrás', async ({
+    page,
+  }) => {
+    test.setTimeout(180_000)
+    page.setDefaultTimeout(60_000)
+    const button = (name: string) => page.getByRole('button', { name, exact: true })
+    const drawer = (name: string) => page.getByRole('treeitem', { name, exact: true })
+    const add = async (category: string, label: RegExp) => {
+      if (category === 'Quando' && !(await drawer(category).isVisible()))
+        await drawer('Cena Viva').tap()
+      await drawer(category).tap()
+      await page
+        .locator('.blocklyFlyout g.blocklyDraggable:visible')
+        .filter({ hasText: label })
+        .first()
+        .tap({ position: { x: 36, y: 32 } })
+      await expect(page.locator('svg.blocklySvg .blocklyBlockCanvas').first()).toContainText(label)
+    }
+    await page.goto('/?faixa=explorador')
+    await button('Novo jogo').tap()
+    await page
+      .getByRole('button', { name: /^No palco/ })
+      .first()
+      .tap()
+    await button('Pôr um personagem').waitFor()
+    // O passeio abre depois da paleta. Em um perfil novo ele pode cobrir o primeiro bloco.
+    const tour = page.getByRole('dialog', { name: 'Primeiros passos' })
+    await tour.getByRole('button', { name: 'Pular', exact: true }).tap()
+    await expect(tour).toBeHidden()
+    await button('Pôr um personagem').tap()
+    await button('sapo').tap()
+    const stage = page.frameLocator('iframe').locator('#tela')
+    const actors = () =>
+      stage
+        .evaluate('window.SZCenaViva?.estado().personagens.map(p => [p.quem, p.aparece])')
+        .catch(() => null)
+    await expect.poll(actors).toEqual([
+      ['zappy', true],
+      ['pronta:sapo', true],
+    ])
+    await page.frameLocator('iframe').getByRole('button', { name: 'Voltar ao começo' }).tap()
+    const rect = await stage.boundingBox()
+    if (!rect) throw new Error('O palco não abriu')
+    await page.mouse.move(rect.x + rect.width * 0.75, rect.y + (rect.height * 3) / 8)
+    await page.mouse.down()
+    await page.mouse.move(rect.x + rect.width / 4, rect.y + (rect.height * 5) / 8, { steps: 5 })
+    await page.mouse.up()
+    await button('Pôr sapo atrás').tap()
+    await expect(button('Pôr sapo na frente')).toBeInViewport({ ratio: 0.99 })
+    await button('Pôr sapo na frente').tap()
+    await expect(button('Pôr sapo atrás')).toBeVisible()
+    await add('Quando', /Ao\s*tocar/)
+    // A prévia troca o documento ao encaixar o bloco. Espere a nova cena antes de tocar.
+    await Promise.all([
+      page.waitForEvent('framenavigated', (frame) => frame.parentFrame() === page.mainFrame()),
+      add('Jeito', /Sumir/),
+    ])
+    await expect(button('gato')).toHaveCount(0)
+    await page.frameLocator('iframe').getByRole('button', { name: 'Rodar', exact: true }).tap()
+    await stage.tap({ position: { x: rect.width / 4, y: (rect.height * 5) / 8 } })
+    await expect.poll(actors).toEqual([
+      ['zappy', true],
+      ['pronta:sapo', false],
+    ])
+    // O personagem que entra pelo menu do bloco também precisa aparecer na bandeja.
+    const actor = page
+      .locator('.blocklyBlockCanvas .sz_frame_cv_tocar > .blocklyEditableField:visible')
+      .first()
+    await actor.tap()
+    await page.locator('.sz-cv-menu .blocklyMenuItem').filter({ hasText: 'Peixe' }).tap()
+    await expect(button('peixe')).toBeVisible()
+    await actor.tap()
+    await page.locator('.sz-cv-menu .blocklyMenuItem').filter({ hasText: 'Sapo' }).tap()
+    await expect(button('peixe')).toHaveCount(0)
+    await expect(button('sapo')).toBeVisible()
+  })
 })
 
 test.describe('primeiro toque na bancada', () => {

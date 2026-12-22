@@ -64,7 +64,7 @@ import {
   setFaiscaCaption,
   setFaiscaItem,
 } from './model'
-import { StoryView } from './StoryView'
+import { type FaiscaBoardListen, StoryView } from './StoryView'
 
 type Sheet =
   | { kind: 'choose' | 'actions' | 'draw'; slot: FaiscaSlotId }
@@ -105,6 +105,7 @@ export function FaiscaBoard({
   pintaApplied = false,
   onOpenStudio,
   onOpenPinta,
+  listenBoard,
   notices,
 }: {
   /** Os avisos do app (suporte, erro, recado): logo abaixo do cabeçalho. */
@@ -142,6 +143,7 @@ export function FaiscaBoard({
   /** Guarda o quadro e abre a ideia no Estúdio (só com o host que sabe). */
   onOpenStudio?: () => Promise<void>
   onOpenPinta?: () => Promise<void>
+  listenBoard?: FaiscaBoardListen | undefined
 }) {
   const [selected, setSelected] = useState<FaiscaSlotId | null>(null)
   const [sheet, setSheet] = useState<Sheet>(null)
@@ -258,6 +260,7 @@ export function FaiscaBoard({
     editing: balloon === slot.id,
     adapter,
     listen,
+    listenBoard,
     onAdd: (from: HTMLElement) => openChoose(slot.id, from),
     onSelect: () => {
       setBalloon(null)
@@ -526,6 +529,7 @@ export function FaiscaBoard({
         zappy={{ happy: mascot?.happy, party: zappyParty }}
         returnFocusTo={storyButton}
         listen={listen}
+        listenBoard={listenBoard}
         onClose={() => setStory(false)}
       />
       {onOpenStudio ? (
@@ -645,6 +649,7 @@ function FaiscaSlot({
   editing,
   adapter,
   listen,
+  listenBoard,
   onAdd,
   onSelect,
   onSwap,
@@ -663,6 +668,7 @@ function FaiscaSlot({
   editing: boolean
   adapter: PensaHostAdapter
   listen: Listen
+  listenBoard?: FaiscaBoardListen | undefined
   onAdd(from: HTMLElement): void
   onSelect(): void
   onSwap(from: HTMLElement): void
@@ -771,7 +777,10 @@ function FaiscaSlot({
       >
         {item.caption}
       </button>
-      <FxSay size={44}>{listen([item.caption], `Ouvir: ${item.caption}`, free)}</FxSay>
+      <FxSay size={44}>
+        {(free ? listenBoard?.([item.nodeId], [item.caption], 'Ouvir o que você contou') : null) ??
+          listen([item.caption], `Ouvir: ${item.caption}`, free)}
+      </FxSay>
     </div>
   ) : (
     <button

@@ -3550,6 +3550,30 @@
     }
   }
 
+  /* Na bandeja estreita, o nome e a voz ficam acima das duas ações.
+     As duas linhas cabem nos 140px reservados pelo palco mesmo no Explorador. */
+  @container (max-width: 36rem) {
+    .sz-cena-card:has(.sz-cena-btn--camada) {
+      grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+      padding-top: 0.5rem;
+    }
+    .sz-cena-card:has(.sz-cena-btn--camada) .sz-cena-card__name {
+      grid-column: 2 / 4;
+    }
+    .sz-cena-card__body > .sz-cena-card__actions:has(.sz-cena-btn--camada) {
+      display: contents;
+    }
+    .sz-cena-card .sz-cena-btn--camada {
+      grid-area: 2 / 1 / 3 / 3;
+      justify-self: start;
+    }
+    .sz-cena-card__actions:has(.sz-cena-btn--camada) > .sz-cena-btn--out {
+      grid-area: 2 / 3 / 3 / -1;
+    }
+  }
+
   /* A gaveta "Trazer do Pinta / do Molda" da Cena Viva (canvas de 16/12/2026). Sobe do palco, por
      cima dele inteiro; um véu escurece o palco e um toque nele fecha. */
   .sz-cena-gaveta {

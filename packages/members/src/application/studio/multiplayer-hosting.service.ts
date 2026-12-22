@@ -6,8 +6,10 @@ import {
   HostingDecisionRequestSchema,
   type HostingDecisionResponse,
   type HostingEdgeIdentity,
+  type HostingParticipant,
   type HostingSession,
 } from '@sistemazero/core/multiplayer/hosting-decision'
+import type { SubjectStandingRequest } from '@sistemazero/core/multiplayer/subject-standing'
 import type { ParentControls } from '@sistemazero/core/parent-controls'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
 import type { FreeStudioAccessService, FreeStudioActor } from './free-studio-access.service'
@@ -70,19 +72,29 @@ export class MultiplayerHostingService {
       sessions: {
         regular(input: { accountId: string; sessionId: string }): Promise<boolean>
         study(input: { accountId: string; profileId: string; sessionId: string }): Promise<boolean>
+        /** 5.4: a sessão do convidado gratuito (não venceu, não foi revogada, convidado vivo). */
+        guest?(input: { accountId: string; guestId: string; sessionId: string }): Promise<boolean>
       }
       /**
        * A condição do autor da sala no Auth, sem sessão (5.5): conta ativa e sem exclusão; na
        * criança, perfil ativo e guarda vigente. Erro: o Auth não respondeu.
        */
-      standing(input: HostingAuthor): Promise<boolean>
+      standing(input: SubjectStandingRequest): Promise<boolean>
       sleep?: (ms: number) => Promise<void>
     },
   ) {}
 
   async decide(raw: unknown): Promise<HostingDecisionResponse> {
     const request = HostingDecisionRequestSchema.parse(raw)
-    const subject = request.purpose === 'host' ? request.author : request.participant
+    const participant = request.purpose === 'host' ? request.author : request.participant
+    // 5.4: o convidado gratuito só PARTICIPA (nunca hospeda) e tem regra própria. A sessão de
+    // convidado pedindo como outra pessoa, ou pedindo para hospedar, não passa.
+    const guestEdge = request.edge?.['x-auth-guest-session-id'] !== undefined
+    if (participant.audience === 'guest' || guestEdge)
+      return request.purpose === 'participate' && participant.audience === 'guest'
+        ? this.decideGuest(request.participant, request.edge, request.session)
+        : deny('session')
+    const subject: HostingAuthor = { ...participant, audience: participant.audience }
     const actor = this.actorOf(subject, request.edge)
     if ('allowed' in actor) return actor
     // Reconferência (5.5): a sala pela condição do autor; o lugar pela sessão de quem o ocupa.
@@ -145,6 +157,70 @@ export class MultiplayerHostingService {
     }
   }
 
+  /**
+   * O convidado gratuito (5.4) participa enquanto o perfil existe e o responsável não o apagou, e
+   * enquanto a sessão de convidado vale. Não pede licença nem chave dos pais (o responsável o
+   * criou para jogar; ocupa vaga da sala, não de aprendizagem). Reconfere como a criança: no
+   * máximo 5 min, e a prova vale no máximo 15 min (com o Auth fora, o lugar acaba sozinho).
+   * - Entrada (`edge` presente): a borda acabou de provar a sessão; o pedido tem de ser o da
+   *   própria sessão de convidado (o convidado, a conta do responsável, nada de outro contexto).
+   * - Reconferência (`edge: null`): a sessão de convidado guardada no lugar, da mesma conta.
+   */
+  private async decideGuest(
+    participant: HostingParticipant,
+    edge: HostingEdgeIdentity | null,
+    session: HostingSession | null | undefined,
+  ): Promise<HostingDecisionResponse> {
+    const accountId = participant.accountId.toLowerCase()
+    const guestId = participant.profileId.toLowerCase()
+    if (accountId === guestId) return deny('session')
+    if (edge) {
+      if (
+        edge['x-auth-guest-session-id'] === undefined ||
+        edge['x-auth-user-status'] !== 'active' ||
+        edge['x-auth-user-id']?.toLowerCase() !== guestId ||
+        edge['x-auth-account-id']?.toLowerCase() !== accountId ||
+        edge['x-auth-kids-context'] !== undefined ||
+        edge['x-auth-kids-institution-id'] !== undefined ||
+        edge['x-auth-impersonator-id'] !== undefined ||
+        edge['x-auth-impersonation-mode'] !== undefined ||
+        edge['x-auth-desktop-device-id'] !== undefined
+      )
+        return deny('session')
+    } else {
+      if (
+        session?.kind !== 'guest' ||
+        session.accountId.toLowerCase() !== accountId ||
+        !this.deps.sessions.guest
+      )
+        return deny('session')
+      const prove = this.deps.sessions.guest
+      const holds = await this.confirmed(() =>
+        prove({ accountId, guestId, sessionId: session.sessionId.toLowerCase() }),
+      )
+      if (!holds) return deny('session')
+    }
+    const standing = await this.deps.standing({ accountId, profileId: guestId, audience: 'guest' })
+    if (!standing) return deny('session')
+    const now = this.deps.clock().getTime()
+    return {
+      allowed: true,
+      accessEnd: new Date(now + CHILD_PROOF_TTL_MS).toISOString(),
+      recheckAt: new Date(now + CHILD_RECHECK_INTERVAL_MS).toISOString(),
+      policyVersion: EDITOR_RIGHTS_HOSTING_POLICY_VERSION,
+      rightsEpoch: 0,
+    }
+  }
+
+  /** Uma negação isolada do Auth é perguntada de novo depois de `CONFIRM_DENIAL_MS`. */
+  private async confirmed(ask: () => Promise<boolean>): Promise<boolean> {
+    if (await ask()) return true
+    await (this.deps.sleep ?? ((ms) => new Promise((done) => setTimeout(done, ms))))(
+      CONFIRM_DENIAL_MS,
+    )
+    return ask()
+  }
+
   /** Hospedar: o fim da cobertura do editor (`null` = sem fim); participar não pede licença. */
   private async editorRights(
     request: HostingDecisionRequest,
@@ -179,22 +255,18 @@ export class MultiplayerHostingService {
       if (!session || !this.sessionFits(request.participant, session)) return false
       ask = () => this.sessionHolds(request.participant, session)
     }
-    if (await ask()) return true
-    await (this.deps.sleep ?? ((ms) => new Promise((done) => setTimeout(done, ms))))(
-      CONFIRM_DENIAL_MS,
-    )
-    return ask()
+    return this.confirmed(ask)
   }
 
   /** A sessão é do tipo do público da pessoa; no adulto, da própria conta. */
-  private sessionFits(subject: HostingAuthor, session: HostingSession): boolean {
+  private sessionFits(subject: HostingParticipant, session: HostingSession): boolean {
     return subject.audience === 'adult'
       ? session.kind === 'regular' && session.accountId === subject.accountId
       : session.kind === 'study'
   }
 
   /** O Auth reconhece a sessão; na criança, pela conta dona dela (a do aparelho usado). */
-  private sessionHolds(subject: HostingAuthor, session: HostingSession): Promise<boolean> {
+  private sessionHolds(subject: HostingParticipant, session: HostingSession): Promise<boolean> {
     return subject.audience === 'adult'
       ? this.deps.sessions.regular({ accountId: session.accountId, sessionId: session.sessionId })
       : this.deps.sessions.study({

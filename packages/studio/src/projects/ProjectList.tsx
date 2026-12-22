@@ -436,13 +436,19 @@ export function ProjectList({
   // trazer de volta); o nome novo do responsável é aplicado aqui, como dono.
   const storedIds = useMemo(() => storedProjects?.map((p) => p.id) ?? null, [storedProjects])
   const marks = useStudioGameMarks(gameMarks, storedIds, refreshProject)
-  const projects = useMemo(
+  const hostChrome = useStudioHostChrome()
+  const visibleProjects = useMemo(
     () =>
       storedProjects && marks.hidden.size > 0
         ? storedProjects.filter((p) => !marks.hidden.has(p.id))
         : storedProjects,
     [storedProjects, marks.hidden],
   )
+
+  // O primeiro aparelho pode ter uma lista local vazia antes de receber os jogos da conta.
+  // Use a espera normal da galeria, sem esconder as criações que já chegaram.
+  const projects =
+    hostChrome?.syncing && !loadFailed && visibleProjects?.length === 0 ? null : visibleProjects
 
   // A miniatura é gravada em 2º plano DEPOIS que o aluno volta à lista (captura
   // fire-and-forget do exit) — e toda escrita local avisa `PROJECT_CHANGED_EVENT`
@@ -754,7 +760,6 @@ export function ProjectList({
 
   // O chrome do host (community-kids): o menu lateral, a seta de volta para Criar, o selo da nuvem
   // e o sinal da conta. `null` fora dele (playground, adulto).
-  const hostChrome = useStudioHostChrome()
   const hasProjects = Boolean(projects && projects.length > 0)
   // A pílula do cabeçalho diz o que acontece AGORA (o selo do host) ou, em repouso, que a nuvem
   // da conta está ligada: a imagem-modelo mostra "Guardado na sua conta" sem nada acontecendo.

@@ -14,6 +14,7 @@ import { useState } from 'react'
 import { ParentConsentCard } from '@/app/(app)/minha-familia/_components/consent-card'
 import { childInitial, useChildTone } from '@/components/familia/child-tone'
 import { MesaDialogo } from '@/components/familia/mesa-dialogo'
+import { PedidosDeJogo } from '@/components/familia/multiplayer/pedidos-de-jogo'
 import { cn } from '@/lib/cn'
 import {
   autorizacaoQueMudou,
@@ -94,6 +95,9 @@ export function AutorizacoesAba({ pagina }: { pagina: CriancaPagina }) {
   return (
     <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_21rem]">
       <div className="flex min-w-0 flex-col gap-6">
+        {pagina.multiplayerControls ? (
+          <PedidosDeJogo profileId={crianca.id} name={crianca.name} />
+        ) : null}
         {mudou ? (
           <PrecisaDeVoce
             item={mudou}

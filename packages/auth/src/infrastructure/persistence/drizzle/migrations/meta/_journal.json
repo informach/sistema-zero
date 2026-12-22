@@ -456,6 +456,13 @@
       "when": 1797447961135,
       "tag": "0064_support_child_views_welcome_purposes",
       "breakpoints": true
+    },
+    {
+      "idx": 65,
+      "version": "7",
+      "when": 1797956179902,
+      "tag": "0065_sponsored_play_guests",
+      "breakpoints": true
     }
   ]
 }

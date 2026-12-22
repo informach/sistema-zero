@@ -72,6 +72,8 @@ export interface StudioHostListenProps {
 export type StudioHostListen = (props: StudioHostListenProps) => ReactNode
 
 export interface StudioHostChrome {
+  /** Há uma busca de jogos da conta em curso. O índice local pode ainda estar vazio. */
+  syncing?: boolean
   menu: StudioHostChromeMenu | null
   status: StudioHostChromeStatus | null
   back: StudioHostChromeBack | null

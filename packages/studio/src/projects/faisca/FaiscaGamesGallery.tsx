@@ -597,7 +597,12 @@ export function FaiscaGamesGallery({
   const latest = hasGames ? visible![0] : null
   const shown = visible ? (showAll ? visible : visible.slice(0, FAISCA_GALLERY_FIRST)) : null
   const [vazioTitulo, vazioFrase] = CREATOR_GALLERY_EMPTY.estudio.faisca
-  const zappyText = hasGames ? FAISCA_GALLERY_SPEECH : `${vazioTitulo} ${vazioFrase}`
+  const zappyText =
+    failed && !projects
+      ? FAISCA_GALLERY_TEXT.naoVeio
+      : hasGames
+        ? FAISCA_GALLERY_SPEECH
+        : `${vazioTitulo} ${vazioFrase}`
   const criarFrase = stageChoice
     ? FAISCA_GALLERY_TEXT.criarFrasePalco
     : FAISCA_GALLERY_TEXT.criarFrase
@@ -660,30 +665,31 @@ export function FaiscaGamesGallery({
         </div>
       </header>
 
-      <div className="sz-fx-zappy">
-        <img
-          src={hasGames ? '/zappy/speaking.webp' : '/zappy/happy.webp'}
-          alt=""
-          width={112}
-          height={112}
-        />
-        <div className="fx-balao">
-          <p>{zappyText}</p>
-          <FaiscaListen textos={[zappyText]} rotulo="Ouvir o Zappy" />
-        </div>
-      </div>
-
       {failed && !projects ? (
         <div className="fx-carta sz-fx-nao-veio" role="alert">
           <p className="sz-fx-nao-veio__frase">
             <img src="/zappy/thinking.webp" alt="" width={72} height={72} />
             {FAISCA_GALLERY_TEXT.naoVeio}
           </p>
+          <FaiscaListen textos={[zappyText]} rotulo="Ouvir o Zappy" />
           <button type="button" className="fx-botao" onClick={onRetry}>
             {FAISCA_GALLERY_TEXT.tentar}
           </button>
         </div>
-      ) : null}
+      ) : (
+        <div className="sz-fx-zappy">
+          <img
+            src={hasGames ? '/zappy/speaking.webp' : '/zappy/happy.webp'}
+            alt=""
+            width={112}
+            height={112}
+          />
+          <div className="fx-balao">
+            <p>{zappyText}</p>
+            <FaiscaListen textos={[zappyText]} rotulo="Ouvir o Zappy" />
+          </div>
+        </div>
+      )}
 
       {latest ? (
         <section aria-labelledby="sz-fx-continuar" className="fx-carta sz-fx-continuar">

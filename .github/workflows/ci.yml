@@ -1658,7 +1658,8 @@ jobs:
     needs: [multiplayer-kernel]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    # O Turtle (MP-22) monta a distribuição Python das provas e roda em dois navegadores.
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v5
 
@@ -1679,6 +1680,13 @@ jobs:
       - name: Instalar Chromium e Firefox do Playwright
         working-directory: packages/studio
         run: bunx playwright install --with-deps chromium firefox
+
+      # MP-22: a imagem do serviço de salas traz o CPython 3.14.2 do analisador Python. A etapa
+      # `analisador` não lê o repositório (contexto vazio); o build falha se a versão divergir.
+      - name: Imagem do serviço de salas com o Python do analisador
+        run: |
+          docker build --target analisador -t sz-mp-analisador -f packages/multiplayer/Dockerfile "$(mktemp -d)"
+          docker run --rm sz-mp-analisador sh -c '"$MP_PYTHON_EXECUTABLE" -I -B -c "import ast, json, sys; assert sys.version_info[:3] == (3, 14, 2)"'
 
       - uses: actions/download-artifact@v4
         with:
@@ -1701,12 +1709,43 @@ jobs:
           E2E_PORT: '5196'
         run: bunx playwright test --config playwright.multiplayer-online.config.ts
 
+      # MP-22: o CPython exato do analisador Python, que o serviço de salas do ensaio usa.
+      - uses: actions/setup-python@v5
+        id: python-analisador
+        with:
+          python-version: '3.14.2'
+
+      # A release de QA que declara o Multiplayer (só aprovação de qualificação, nunca o catálogo do
+      # produto), a mesma do laboratório do Turtle; o servidor de provas confere o SHA explícito.
+      - name: Release de QA do Python com o Multiplayer
+        working-directory: packages/studio
+        run: |
+          out=$(bun --no-env-file e2e-runtime/fixtures/multiplayer-python-authoring/release.ts | tail -n 1)
+          node -e '
+            const r = JSON.parse(process.argv[1]); const path = require("node:path")
+            const lines = [
+              "PYTHON_PROBE_DISTRIBUTION_DIRECTORY=" + path.resolve(r.directory),
+              "PYTHON_PROBE_DISTRIBUTION_SHA256=" + r.hash,
+              "PYTHON_PROBE_RELEASE_FILE=" + path.resolve(r.release),
+              "PYTHON_PROBE_RELEASE_MANIFEST_SHA256=" + r.releaseHash,
+            ]
+            require("node:fs").appendFileSync(process.env.GITHUB_ENV, lines.join("\n") + "\n")
+          ' "$out"
+
+      - name: Sala online do Turtle com duas pessoas e o Python de verdade
+        working-directory: packages/studio
+        env:
+          STUDIO_MULTIPLAYER_PYTHON: ${{ steps.python-analisador.outputs.python-path }}
+        run: bunx playwright test --config playwright.python-turtle-online.config.ts
+
       - name: Publicar diagnóstico Playwright
         if: failure()
         uses: actions/upload-artifact@v4
         with:
           name: multiplayer-online-browser
-          path: packages/studio/.cache/multiplayer-online-results
+          path: |
+            packages/studio/.cache/multiplayer-online-results
+            packages/studio/.cache/python-turtle-online-results
           retention-days: 7
           include-hidden-files: true
 

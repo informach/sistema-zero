@@ -31,6 +31,17 @@
   `tests/realizador-{basico,intermediario,avancado}-ver-exemplo.test.ts` (as 432 rodadas até a fala final;
   levam alguns segundos cada, rode com `--timeout`) e `tests/realizador-{basico,intermediario,avancado}-laboratorios.test.ts`.
 
+## As janelas da criança no pedido de jogo de outra família (22/12/2026)
+
+`components/multiplayer-pedido.tsx` (`@sistemazero/member-shell/components/multiplayer-pedido`):
+`PedidoDeJogoDaCrianca({requestId, hostLabel, situacaoInicial?, intervaloMs?, buscar?, onAprovado,
+onCancelar, onVoltar})` lê `GET /api/multiplayer/pedidos/:requestId` até a situação final e mostra
+"Pedido enviado" (`guardian_pending`), "Seu responsável deixou" (`pending`) e "Desta vez não deu"
+(`denied`, `expired`, `revoked` e o 404); no `approved`, sem janela, chama `onAprovado(room)`. A
+leitura que falha guarda a janela e tenta de novo. O Esc só fecha a recusa. "Cancelar o pedido" só
+avisa quem monta (não há rota para a criança cancelar). Não está montado em lugar nenhum: a tela do
+convite é da MP-45. Testes: `tests/multiplayer-pedido.test.tsx` (+ o fixture de DOM).
+
 ## A escala do dinheiro nos laboratórios do Visionário (22/12/2026)
 
 `construtor-financeira/escala-do-dinheiro.js`: o `M` das duas calculadoras (`arquiteto-calculos.js` e

@@ -51,6 +51,16 @@ function states(m: Round, basic: boolean) {
   return out
 }
 
+// Indexe uma vez as rodadas dos três níveis. A serialização preserva vírgulas dentro das frases.
+const perguntas = new Set<string>()
+const frases = new Set<string>()
+for (const [, games] of tiers)
+  for (const game of games)
+    for (const { q, visual } of game.rounds) {
+      perguntas.add(q)
+      if (Array.isArray(visual.items)) frases.add(JSON.stringify(visual.items))
+    }
+
 for (const [tier, games, answers] of tiers)
   test(`${tier} · o Ver exemplo não passa pela resposta e devolve a vez`, () => {
     const falhas: string[] = []
@@ -88,13 +98,9 @@ for (const [tier, games, answers] of tiers)
           const treino = m.training?.q?.replace(/^Exemplo de treino · /, '') ?? ''
           if (/combina|conflito/.test(m.lines?.join(' ') ?? ''))
             falhas.push(`${id}: o exemplo julga as frases do treino`)
-          for (const [, other] of tiers)
-            for (const og of other)
-              for (const o of og.rounds) {
-                if (o.q === treino) falhas.push(`${id}: o treino é outra rodada`)
-                if (o.visual.items && m.training?.items?.join() === o.visual.items.join())
-                  falhas.push(`${id}: as frases do treino são de outra rodada`)
-              }
+          if (perguntas.has(treino)) falhas.push(`${id}: o treino é outra rodada`)
+          if (m.training?.items && frases.has(JSON.stringify(m.training.items)))
+            falhas.push(`${id}: as frases do treino são de outra rodada`)
         }
       }
     expect(falhas).toEqual([])
