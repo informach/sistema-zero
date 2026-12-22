@@ -76,6 +76,7 @@ import type { RefreshService } from '../../application/refresh/refresh.service'
 import type { RegisterService } from '../../application/register/register.service'
 import type { SchoolAccessService } from '../../application/school-access/school-access.service'
 import type { SessionStepUpService } from '../../application/session/session-step-up.service'
+import type { SponsoredPlayService } from '../../application/sponsored-play/sponsored-play.service'
 import type { StaffOperationsService } from '../../application/staff/staff-operations.service'
 import type { StudyAccessService } from '../../application/study-access/study-access.service'
 import type { SupportChildViewService } from '../../application/support-child-view/support-child-view.service'
@@ -151,6 +152,7 @@ import { rankingCohortFactsRoutes } from './routes/ranking-cohort-facts.routes'
 import { schoolAccessRoutes } from './routes/school-access.routes'
 import { schoolLearningScopeRoutes } from './routes/school-learning-scope.routes'
 import { sessionStepUpRoutes } from './routes/session-step-up.routes'
+import { sponsoredPlayRoutes } from './routes/sponsored-play.routes'
 import { staffRoutes } from './routes/staff.routes'
 import { staffAccessRightsAuthorityRoutes } from './routes/staff-access-rights-authority.routes'
 import { staffConversationAuthorityRoutes } from './routes/staff-conversation-authority.routes'
@@ -167,6 +169,8 @@ export interface HttpDeps {
     invitations: GuardianInvitationService
     /** Pertença adulta, apelido e saídas (proposta Família, 1.5). */
     membership?: FamilyMembershipService
+    /** Convidados gratuitos do Multiplayer (5.4, purpose `sponsored-play`). */
+    sponsoredPlay?: SponsoredPlayService
   }
   /** Criação por fonte + admissão canônica (P1-02); exige também `familyManagement`. */
   familyProfiles?: {
@@ -370,6 +374,16 @@ export function createServer(deps: HttpDeps) {
           membership: deps.familyManagement.membership,
           guardians: deps.familyManagement.guardians,
           internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+        }),
+      )
+    if (deps.familyManagement.sponsoredPlay)
+      app.use(
+        sponsoredPlayRoutes({
+          service: deps.familyManagement.sponsoredPlay,
+          guardians: deps.familyManagement.guardians,
+          internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+          trustProxy: deps.env.TRUST_PROXY,
+          trustedProxyHops: deps.env.TRUSTED_PROXY_HOPS,
         }),
       )
     // P1-02/A7: consentimentos e cadastro canônico pela sessão do responsável (Auth revalida).
