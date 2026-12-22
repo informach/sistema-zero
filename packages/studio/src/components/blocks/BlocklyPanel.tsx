@@ -84,6 +84,7 @@ import {
   chosenActorOf,
   ensureCenaDrawerStyle,
   faiscaToolbox,
+  withCenaActor,
 } from '../../official-extensions/cena-viva/faisca'
 import {
   applyCenaArrumacaoToWorkspace,
@@ -119,7 +120,7 @@ import { Spinner } from '../layout/LoadingViews'
 import { STUDIO_COMPACT_MAX_PX } from '../layout/layoutBreakpoints'
 import { AssemblerPanel } from './AssemblerPanel'
 import { createBlocklyHistory, forgetBlocklyHistory } from './blocklyHistory'
-import { attachFaiscaEditor, setCenaLitBlocks } from './faiscaEditor'
+import { attachCenaTap, attachFaiscaEditor, setCenaLitBlocks } from './faiscaEditor'
 import { InventorQuemMaisUsa } from './InventorQuemMaisUsa'
 import { openTutorCategory } from './tutorCategory'
 import { ZappyDicaDaFaixa } from './ZappyDicaDaFaixa'
@@ -634,6 +635,10 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
         : null,
     [cenaInstalled, chosenActor, recordedSpeech, faiscaProfile],
   )
+  const exploradorActor = exploradorRef.current && cenaInstalled ? chosenActor : undefined
+  useEffect(() => {
+    if (workspace && exploradorRef.current && cenaInstalled) return attachCenaTap(workspace)
+  }, [workspace, cenaInstalled])
   const regularToolbox = useMemo(() => {
     const ids = installedIdsKey === '' ? [] : installedIdsKey.split('\n')
     const extras = ids
@@ -651,7 +656,7 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
           ? cenaRegularCategory({ recordedSpeech, gavetas: exploradorRef.current })
           : e.blockly.toolboxCategory,
       )
-    const comum = buildCoreToolbox(extras, profile, ids)
+    const comum = withCenaActor(buildCoreToolbox(extras, profile, ids), exploradorActor)
     // O Inventor chama os objetos de "Fichas e coleções" (prancha F2); os blocos são os mesmos.
     const core = inventor ? comFichasDoInventor(comum, INVENTOR_COPY.fichas.categoria) : comum
     if (!offersMoreBlocks) return core
@@ -662,7 +667,7 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
         { kind: MORE_BLOCKS_KIND, text: t('blocks.moreBlocks') },
       ] as typeof core.contents,
     }
-  }, [installedIdsKey, profile, offersMoreBlocks, t, recordedSpeech, inventor])
+  }, [installedIdsKey, profile, offersMoreBlocks, t, recordedSpeech, inventor, exploradorActor])
   const toolbox = faiscaPalette ?? regularToolbox
   // A primeira edição também atualiza as ferramentas do projeto. Comparar a paleta
   // efetiva antes de entregá-la ao Blockly, que anota os blocos ao abrir cada gaveta.

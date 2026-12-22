@@ -62,6 +62,15 @@ export interface FaiscaEditorOptions {
   isMuted?: () => boolean
 }
 
+/** Encaixe por toque da Cena Viva nas duas faixas, sem mudar o arraste. */
+export function attachCenaTap(workspace: Blockly.WorkspaceSvg): () => void {
+  return attachTapToAdd(workspace, {
+    isRoot: isCenaHatType,
+    isCommand: isCenaCommandType,
+    startEmptyProgram: () => (canStart(workspace) ? appendStarter(workspace) : null),
+  })
+}
+
 export function attachFaiscaEditor(
   workspace: Blockly.WorkspaceSvg,
   options: FaiscaEditorOptions = {},
@@ -83,11 +92,7 @@ export function attachFaiscaEditor(
       return text ? { text, fixa: true } : null
     },
   })
-  const detachTap = attachTapToAdd(workspace, {
-    isRoot: isCenaHatType,
-    isCommand: isCenaCommandType,
-    startEmptyProgram: () => (canStart(workspace) ? appendStarter(workspace) : null),
-  })
+  const detachTap = attachCenaTap(workspace)
   const detachSnap = attachSnapFeedback(workspace, { isMuted: options.isMuted ?? (() => false) })
   const detachGhost = attachCenaStarterGhost(workspace)
   return () => {

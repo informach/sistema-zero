@@ -128,7 +128,7 @@ export function CenaArrumacao(): JSX.Element | null {
   const [, setThumbTick] = useState(0)
   useEffect(() => onActorPictureReady(() => setThumbTick((tick) => tick + 1)), [])
   const card = useRef<HTMLDivElement>(null)
-  const reveal = config.faisca ? mostrarNaBandeja : undefined
+  const reveal = config.faisca || config.explorador ? mostrarNaBandeja : undefined
   const [trayOpen, setTrayOpen] = useState(false)
   // O + dos Cenários com algum cenário tirado (17/12/2026): a bandeja dos tirados e o trazer.
   const [sceneTrayOpen, setSceneTrayOpen] = useState(false)
@@ -184,8 +184,9 @@ export function CenaArrumacao(): JSX.Element | null {
       setWaitingScene({ ...waitingScene, opened: true })
     else if (!showAssets && waitingScene.opened) setWaitingScene(null)
   }, [waitingScene, projectId, sceneValues, showAssets, ui])
-  // O cenário importado ou recuperado pode criar outra linha depois do toque.
+  // O cartão pode mudar de altura ao trocar de camada ou trazer um cenário.
   const layers = stage && chosen && !sceneSelected ? cenaLayers(stage, chosen) : []
+  const onTop = layers.at(-1)?.quem === chosen
   useLayoutEffect(() => {
     if (
       layers.length > 1 ||
@@ -216,7 +217,6 @@ export function CenaArrumacao(): JSX.Element | null {
       ? visibleScenes.find((figure) => figure.value === stage.inicio)
       : null
   const chosenFigure = scene ?? (chosen ? figureOf(chosen, assets) : null)
-  const onTop = layers.at(-1)?.quem === chosen
   const canRemove = !readOnly && (!scene || visibleScenes.length > 1)
 
   const pushStage = (request: unknown) =>

@@ -275,9 +275,11 @@ export default async function AppLayout({ children }: { children: React.ReactNod
             <SessionBoundary kind="student" />
           </>
         ) : null}
+        {/* O tema Kids desativa translate em links com menos movimento. O atalho fica
+            fora da tela pela posição até receber foco pelo teclado. */}
         <a
           href="#main-content"
-          className="fixed top-3 left-3 z-[100] -translate-y-20 rounded-full bg-primary px-4 py-3 font-bold text-primary-foreground shadow-lg transition-transform focus-visible:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          className="fixed -top-full left-3 z-[100] rounded-full bg-primary px-4 py-3 font-bold text-primary-foreground shadow-lg focus-visible:top-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           Pular para o conteúdo
         </a>

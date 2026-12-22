@@ -284,6 +284,69 @@ test('as duas poses de um desenho único aparecem em sequência e a primeira vol
   await expect.poll(() => page.evaluate('window.poses')).toEqual([0, 24, 0])
 })
 
+test.describe('Cena Viva no Explorador', () => {
+  test.use({ hasTouch: true, viewport: { width: 1366, height: 840 } })
+  test('o toque encaixa Sumir no personagem escolhido e revela quem está atrás', async ({
+    page,
+  }) => {
+    test.setTimeout(120_000)
+    page.setDefaultTimeout(25000)
+    const button = (name: string) => page.getByRole('button', { name, exact: true })
+    const drawer = (name: string) => page.getByRole('treeitem', { name, exact: true })
+    const add = async (category: string, label: RegExp) => {
+      if (!(await drawer(category).isVisible())) await drawer('Cena Viva').tap()
+      await drawer(category).tap()
+      await page
+        .locator('.blocklyFlyout g.blocklyDraggable:visible')
+        .filter({ hasText: label })
+        .first()
+        .tap({ position: { x: 36, y: 32 } })
+      await expect(page.locator('svg.blocklySvg .blocklyBlockCanvas').first()).toContainText(label)
+    }
+    await page.goto('/?faixa=explorador')
+    await button('Novo jogo').tap()
+    await page
+      .getByRole('button', { name: /^No palco/ })
+      .first()
+      .tap()
+    await button('Pôr um personagem').waitFor()
+    if (await button('Pular').isVisible()) await button('Pular').tap()
+    await button('Pôr um personagem').tap()
+    await button('sapo').tap()
+    const stage = page.frameLocator('iframe').locator('#tela')
+    const actors = () =>
+      stage
+        .evaluate('window.SZCenaViva?.estado().personagens.map(p => [p.quem, p.aparece])')
+        .catch(() => null)
+    await expect.poll(actors).toEqual([
+      ['zappy', true],
+      ['pronta:sapo', true],
+    ])
+    await page.frameLocator('iframe').getByRole('button', { name: 'Voltar ao começo' }).tap()
+    const rect = await stage.boundingBox()
+    if (!rect) throw new Error('O palco não abriu')
+    await page.mouse.move(rect.x + rect.width * 0.75, rect.y + (rect.height * 3) / 8)
+    await page.mouse.down()
+    await page.mouse.move(rect.x + rect.width / 4, rect.y + (rect.height * 5) / 8, { steps: 5 })
+    await page.mouse.up()
+    await button('Pôr sapo atrás').tap()
+    await expect(button('Pôr sapo na frente')).toBeInViewport({ ratio: 0.99 })
+    await button('Pôr sapo na frente').tap()
+    await expect(button('Pôr sapo atrás')).toBeVisible()
+    await add('Quando', /Ao\s*tocar/)
+    const previous = await stage.elementHandle()
+    await add('Jeito', /Sumir/)
+    await previous?.waitForElementState('hidden')
+    await expect(button('gato')).toHaveCount(0)
+    await page.frameLocator('iframe').getByRole('button', { name: 'Rodar', exact: true }).tap()
+    await stage.tap({ position: { x: rect.width / 4, y: (rect.height * 5) / 8 } })
+    await expect.poll(actors).toEqual([
+      ['zappy', true],
+      ['pronta:sapo', false],
+    ])
+  })
+})
+
 test.describe('primeiro toque na bancada', () => {
   test.use({ hasTouch: true, viewport: { width: 1280, height: 800 } })
   test.beforeEach(async ({ page }) => {

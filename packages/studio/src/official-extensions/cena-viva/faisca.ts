@@ -33,6 +33,36 @@ export interface FaiscaToolbox extends ToolboxConfiguration {
   contents: ToolboxCategory[]
 }
 
+/** Só os blocos novos recebem o escolhido. Inclui a gaveta "Blocos deste jogo" do Explorador. */
+export function withCenaActor(
+  toolbox: ToolboxConfiguration,
+  chosen?: string,
+): ToolboxConfiguration {
+  if (!isCenaName(chosen)) return toolbox
+  const visit = (category: ToolboxCategory): ToolboxCategory => {
+    return {
+      ...category,
+      contents: category.contents.map((item) => {
+        if (item.kind === 'category') return 'contents' in item ? visit(item) : item
+        return isCenaHatType(item.type)
+          ? { ...item, fields: { ...item.fields, QUEM: chosen } }
+          : item
+      }),
+    }
+  }
+  return {
+    ...toolbox,
+    contents: toolbox.contents.map((item) =>
+      item.kind === 'category' && 'contents' in item ? visit(item) : item,
+    ),
+  }
+}
+
+function cenaChoices(block: ToolboxBlockEntry): ToolboxBlockEntry[] {
+  // As duas ações do Pensa ficam visíveis sem ter de abrir o olho para achar Sumir.
+  return block.type === 'sz_cv_mostrar' ? [block, { ...block, fields: { MODO: 'sumir' } }] : [block]
+}
+
 export function faiscaToolbox(
   escolhido?: string,
   options: {
@@ -41,7 +71,6 @@ export function faiscaToolbox(
     allowed?: (type: string) => boolean
   } = {},
 ): FaiscaToolbox {
-  const chosen = isCenaName(escolhido) ? escolhido : undefined
   const contents = cenaVivaToolboxCategory.contents.flatMap((item, index): ToolboxCategory[] => {
     if (item.kind !== 'category') return []
     const drawer = CENA_DRAWERS[index]
@@ -58,22 +87,17 @@ export function faiscaToolbox(
           // Sem a autorização dos responsáveis não há gravador, e o "falar" não teria o que tocar.
           if (entry.type === 'sz_cv_falar' && !options.recordedSpeech) return []
           if (options.allowed && !options.allowed(entry.type)) return []
-          const block: ToolboxBlockEntry = { kind: 'block', type: entry.type }
-          // As duas ações do Pensa ficam visíveis sem ter de abrir o olho para achar Sumir.
-          if (entry.type === 'sz_cv_mostrar') {
-            return [block, { ...block, fields: { MODO: 'sumir' } }]
-          }
-          return [
-            chosen && cenaEntryOfBlock(entry.type)?.hat
-              ? { ...block, fields: { QUEM: chosen } }
-              : block,
-          ]
+          return cenaChoices({ kind: 'block', type: entry.type })
         }),
       },
     ]
   })
   // A gaveta sem nenhum bloco liberado nesta aula não aparece.
-  return { kind: 'categoryToolbox', contents: contents.filter((c) => c.contents.length > 0) }
+  const palette: FaiscaToolbox = {
+    kind: 'categoryToolbox',
+    contents: contents.filter((c) => c.contents.length > 0),
+  }
+  return withCenaActor(palette, escolhido) as FaiscaToolbox
 }
 
 /**
@@ -106,11 +130,11 @@ export function cenaRegularCategory(
               },
             }
           : {}),
-        contents: options.recordedSpeech
-          ? item.contents
-          : item.contents.filter(
-              (entry) => !(entry.kind === 'block' && entry.type === 'sz_cv_falar'),
-            ),
+        contents: item.contents.flatMap((entry): ToolboxCategory['contents'] => {
+          if (entry.kind !== 'block') return [entry]
+          if (!options.recordedSpeech && entry.type === 'sz_cv_falar') return []
+          return options.gavetas ? cenaChoices(entry) : [entry]
+        }),
       }
     }),
   }

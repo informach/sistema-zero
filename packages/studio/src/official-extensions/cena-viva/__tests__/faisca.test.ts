@@ -16,6 +16,7 @@ import {
   faiscaToolbox,
   isCenaCommandType,
   isCenaHatType,
+  withCenaActor,
 } from '../faisca'
 
 beforeAll(() => {
@@ -117,6 +118,40 @@ describe('gavetas com nome (faixa Explorador)', () => {
     expect(resolveStudioConfig({ explorador: true, faisca: true }, undefined).explorador).toBe(
       false,
     )
+  })
+
+  test('Explorador: o escolhido aparece nas duas gavetas sem trocar o personagem do catálogo', () => {
+    const cena = cenaRegularCategory({ gavetas: true })
+    const toolbox = withCenaActor(
+      {
+        kind: 'categoryToolbox',
+        contents: [
+          {
+            kind: 'category',
+            name: 'Blocos deste jogo',
+            colour: '#123',
+            contents: [{ kind: 'block', type: 'sz_frame_cv_tocar' }],
+          },
+          cena,
+        ],
+      },
+      'pronta:sapo',
+    )
+    const tocar = expect.objectContaining({
+      type: 'sz_frame_cv_tocar',
+      fields: { QUEM: 'pronta:sapo' },
+    })
+    const drawerWith = (entry: unknown) =>
+      expect.objectContaining({ contents: expect.arrayContaining([entry]) })
+    expect(toolbox.contents[0]).toEqual(drawerWith(tocar))
+    expect(toolbox.contents[1]).toEqual(drawerWith(drawerWith(tocar)))
+    expect(toolbox.contents[1]).toEqual(
+      drawerWith(
+        drawerWith(expect.objectContaining({ type: 'sz_cv_mostrar', fields: { MODO: 'sumir' } })),
+      ),
+    )
+    expect(cena).not.toEqual(drawerWith(drawerWith(tocar)))
+    expect(withCenaActor(toolbox, 'nome inválido')).toBe(toolbox)
   })
 
   test('cada gaveta ganha a classe da cor e o rótulo visível; sem a opção, a categoria é a de sempre', () => {
