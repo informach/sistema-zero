@@ -1,5 +1,5 @@
 import { afterEach, expect, test } from 'bun:test'
-import { gravarNoDiario } from '../src/lib/diario-de-testes'
+import { EntradaDoDiarioSchema, gravarNoDiario } from '../src/lib/diario-de-testes'
 import {
   aulaDoTeste,
   diarioDaCrianca,
@@ -40,12 +40,9 @@ test('o id na conta é sempre o mesmo para o mesmo teste e tem a forma de um UUI
 })
 
 test('sobe o que é novo ou mudou, uma vez só; falha de rede fica para a próxima', async () => {
+  const id = `${AULA}:${PARTE}:${Date.now()}`
   const chave = `sz:diario:${PERFIL}`
-  gravarNoDiario(
-    window.localStorage,
-    chave,
-    entrada(`${AULA}:${PARTE}:1`, '2026-12-11T10:00:00.000Z'),
-  )
+  gravarNoDiario(window.localStorage, chave, entrada(id, '2026-12-11T10:00:00.000Z'))
   const enviados: { endereco: string; corpo: { estado: string; sectionId: string | null } }[] = []
   let falhar = true
   const enviar = async (endereco: string, corpo: unknown) => {
@@ -66,15 +63,26 @@ test('sobe o que é novo ou mudou, uma vez só; falha de rede fica para a próxi
   await sincronizarDiario(PERFIL, enviar)
   expect(enviados).toHaveLength(1)
   // O teste mudou (a verificação chegou): sobe de novo, com o mesmo id.
-  gravarNoDiario(
-    window.localStorage,
-    chave,
-    entrada(`${AULA}:${PARTE}:1`, '2026-12-11T10:05:00.000Z', 'confirmada'),
-  )
+  gravarNoDiario(window.localStorage, chave, entrada(id, '2026-12-11T10:05:00.000Z', 'confirmada'))
   await sincronizarDiario(PERFIL, enviar)
   expect(enviados).toHaveLength(2)
   expect(enviados[1]?.endereco).toBe(enviados[0]?.endereco)
   expect(enviados[1]?.corpo.estado).toBe('confirmada')
+})
+
+test('o resultado que chega durante o primeiro envio também vai para a conta', async () => {
+  const chave = `sz:diario:${PERFIL}`
+  const id = `${AULA}:${PARTE}:${Date.now()}`
+  const estados: string[] = []
+  const enviar = async (_url: string, corpo: { estado: string }) => {
+    estados.push(corpo.estado)
+  }
+  gravarNoDiario(window.localStorage, chave, entrada(id, '2026-12-11T10:00:00.000Z'))
+  const primeira = sincronizarDiario(PERFIL, enviar)
+  gravarNoDiario(window.localStorage, chave, entrada(id, '2026-12-11T10:01:00.000Z', 'confirmada'))
+  await Promise.all([primeira, sincronizarDiario(PERFIL, enviar)])
+  expect(estados).toEqual(['aberta', 'confirmada'])
+  expect(pendentesDoAparelho(PERFIL)).toHaveLength(0)
 })
 
 test('o diário da tela junta a conta e o que ainda não subiu; sem a conta, o do aparelho', async () => {
@@ -107,6 +115,7 @@ test('o diário da tela junta a conta e o que ainda não subiu; sem a conta, o d
   }
   const lido = await diarioDaCrianca(PERFIL, { enviar: semRede, ler: async () => conta })
   expect(lido.diario.map((item) => item.caso)).toEqual(['Drone com 6', 'Do outro aparelho'])
+  expect(EntradaDoDiarioSchema.safeParse(lido.diario[1]).success).toBe(true)
   expect(lido.diario[1]?.href).toBe(`/cursos/jogos/aulas/${AULA}`)
   expect(lido.totais).toEqual({ testes: 1, confirmadas: 1 })
   const semConta = await diarioDaCrianca(PERFIL, { enviar: semRede, ler: semRede })

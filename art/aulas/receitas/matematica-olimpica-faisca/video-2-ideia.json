@@ -1,165 +1,719 @@
 {
   "versao": 1,
-  "cenario": "faisca-lagoa",
+  "cenario": "faisca-mat-lagoa",
+  "marca": false,
   "atores": [
     {
       "id": "helena",
-      "x": 196,
-      "y": 134,
-      "escala": 1.12
+      "x": 192,
+      "y": 126,
+      "escala": 1.13
     },
     {
       "id": "debinha-crianca",
-      "x": 1718,
-      "y": 303,
-      "escala": 0.91
+      "x": 1722,
+      "y": 269,
+      "escala": 0.94,
+      "de": {
+        "fala": "Olhe para a água",
+        "offset": -0.08,
+        "vez": 1
+      }
     }
   ],
   "pecas": [
     {
+      "id": "onda-0",
+      "arte": "faisca-mat-onda",
+      "x": 412,
+      "y": 671,
+      "escala": 1,
+      "de": {
+        "fala": "Olhe para a água",
+        "offset": -0.08,
+        "vez": 1
+      },
+      "entrada": "fixa",
+      "mover": []
+    },
+    {
       "id": "pato-0",
-      "arte": "faisca-pato",
-      "x": 380,
-      "y": 495,
-      "escala": 0.83,
+      "arte": "faisca-mat-patinho",
+      "x": 412,
+      "y": 522,
+      "escala": 1,
+      "de": {
+        "fala": "Olhe para a água",
+        "offset": -0.08,
+        "vez": 1
+      },
+      "entrada": "fixa",
       "mover": [
         {
-          "em": "um, dois",
-          "x": 380,
-          "y": 495,
-          "arco": 34,
-          "duracao": 0.38
-        },
-        {
           "em": {
-            "fala": "Quando chega alguém",
-            "offset": 0.0,
+            "fala": "um dois três quatro",
+            "offset": 0.035,
             "vez": 1
           },
-          "x": 427,
-          "y": 497,
-          "arco": 22,
-          "duracao": 0.61
+          "x": 412,
+          "y": 522,
+          "duracao": 0.46,
+          "arco": 22
         }
       ]
+    },
+    {
+      "id": "onda-1",
+      "arte": "faisca-mat-onda",
+      "x": 634,
+      "y": 671,
+      "escala": 1,
+      "de": {
+        "fala": "Olhe para a água",
+        "offset": -0.08,
+        "vez": 1
+      },
+      "entrada": "fixa",
+      "mover": []
     },
     {
       "id": "pato-1",
-      "arte": "faisca-pato",
-      "x": 558,
-      "y": 523,
-      "escala": 0.83,
+      "arte": "faisca-mat-patinho",
+      "x": 634,
+      "y": 522,
+      "escala": 1,
+      "de": {
+        "fala": "Olhe para a água",
+        "offset": -0.08,
+        "vez": 1
+      },
+      "entrada": "fixa",
       "mover": [
         {
-          "em": "dois, três",
-          "x": 558,
-          "y": 523,
-          "arco": 34,
-          "duracao": 0.38
-        },
-        {
           "em": {
-            "fala": "Quando chega alguém",
-            "offset": 0.06,
+            "fala": "dois três quatro cinco",
+            "offset": 0.035,
             "vez": 1
           },
-          "x": 635,
-          "y": 497,
-          "arco": 22,
-          "duracao": 0.61
+          "x": 634,
+          "y": 522,
+          "duracao": 0.46,
+          "arco": 22
         }
       ]
     },
     {
+      "id": "onda-2",
+      "arte": "faisca-mat-onda",
+      "x": 856,
+      "y": 671,
+      "escala": 1,
+      "de": {
+        "fala": "Olhe para a água",
+        "offset": -0.08,
+        "vez": 1
+      },
+      "entrada": "fixa",
+      "mover": []
+    },
+    {
       "id": "pato-2",
-      "arte": "faisca-pato",
-      "x": 736,
-      "y": 495,
-      "escala": 0.83,
+      "arte": "faisca-mat-patinho",
+      "x": 856,
+      "y": 522,
+      "escala": 1,
+      "de": {
+        "fala": "Olhe para a água",
+        "offset": -0.08,
+        "vez": 1
+      },
+      "entrada": "fixa",
       "mover": [
         {
-          "em": "três, quatro",
-          "x": 736,
-          "y": 495,
-          "arco": 34,
-          "duracao": 0.38
-        },
-        {
           "em": {
-            "fala": "Quando chega alguém",
-            "offset": 0.12,
+            "fala": "três quatro cinco",
+            "offset": 0.035,
             "vez": 1
           },
-          "x": 843,
-          "y": 497,
-          "arco": 22,
-          "duracao": 0.61
+          "x": 856,
+          "y": 522,
+          "duracao": 0.46,
+          "arco": 22
+        }
+      ]
+    },
+    {
+      "id": "onda-3",
+      "arte": "faisca-mat-onda",
+      "x": 1158,
+      "y": 671,
+      "escala": 1,
+      "de": {
+        "fala": "Olha estão chegando",
+        "offset": 0.21,
+        "vez": 1
+      },
+      "entrada": "fixa",
+      "entradaX": 1222,
+      "mover": [
+        {
+          "em": {
+            "fala": "vamos juntar os dois",
+            "offset": 0.18,
+            "vez": 1
+          },
+          "x": 1078,
+          "y": 671,
+          "duracao": 1.15,
+          "arco": 9
         }
       ]
     },
     {
       "id": "pato-3",
-      "arte": "faisca-pato",
-      "x": 1070,
-      "y": 523,
-      "escala": 0.83,
+      "arte": "faisca-mat-patinho",
+      "x": 1158,
+      "y": 522,
+      "escala": 1,
       "de": {
-        "fala": "estão chegando",
-        "offset": 0.0,
+        "fala": "Olha estão chegando",
+        "offset": 0.21,
         "vez": 1
       },
+      "entrada": "fixa",
+      "entradaX": 1222,
       "mover": [
         {
-          "em": "quatro, cinco",
-          "x": 1070,
-          "y": 523,
-          "arco": 34,
-          "duracao": 0.38
-        },
-        {
           "em": {
-            "fala": "Quando chega alguém",
+            "fala": "vamos juntar os dois",
             "offset": 0.18,
             "vez": 1
           },
-          "x": 1051,
-          "y": 497,
-          "arco": 22,
-          "duracao": 0.61
+          "x": 1078,
+          "y": 522,
+          "duracao": 1.15,
+          "arco": 9
+        },
+        {
+          "em": {
+            "fala": "quatro cinco",
+            "offset": 0.035,
+            "vez": 1
+          },
+          "x": 1078,
+          "y": 522,
+          "duracao": 0.46,
+          "arco": 22
+        }
+      ]
+    },
+    {
+      "id": "onda-4",
+      "arte": "faisca-mat-onda",
+      "x": 1370,
+      "y": 671,
+      "escala": 1,
+      "de": {
+        "fala": "Olha estão chegando",
+        "offset": 0.55,
+        "vez": 1
+      },
+      "entrada": "fixa",
+      "entradaX": 1434,
+      "mover": [
+        {
+          "em": {
+            "fala": "vamos juntar os dois",
+            "offset": 0.4,
+            "vez": 1
+          },
+          "x": 1300,
+          "y": 671,
+          "duracao": 1.15,
+          "arco": 9
         }
       ]
     },
     {
       "id": "pato-4",
-      "arte": "faisca-pato",
-      "x": 1248,
-      "y": 495,
-      "escala": 0.83,
+      "arte": "faisca-mat-patinho",
+      "x": 1370,
+      "y": 522,
+      "escala": 1,
       "de": {
-        "fala": "estão chegando",
-        "offset": 0.39,
+        "fala": "Olha estão chegando",
+        "offset": 0.55,
         "vez": 1
       },
+      "entrada": "fixa",
+      "entradaX": 1434,
       "mover": [
         {
-          "em": "cinco. Cinco",
-          "x": 1248,
-          "y": 495,
-          "arco": 34,
-          "duracao": 0.38
+          "em": {
+            "fala": "vamos juntar os dois",
+            "offset": 0.4,
+            "vez": 1
+          },
+          "x": 1300,
+          "y": 522,
+          "duracao": 1.15,
+          "arco": 9
         },
         {
           "em": {
-            "fala": "Quando chega alguém",
-            "offset": 0.24,
+            "fala": "cinco cinco patinhos",
+            "offset": 0.035,
             "vez": 1
           },
-          "x": 1259,
-          "y": 497,
-          "arco": 22,
-          "duracao": 0.61
+          "x": 1300,
+          "y": 522,
+          "duracao": 0.46,
+          "arco": 22
         }
       ]
+    },
+    {
+      "id": "numero-0",
+      "arte": "faisca-mat-n1",
+      "x": 458,
+      "y": 724,
+      "escala": 1,
+      "de": {
+        "fala": "um dois três quatro",
+        "offset": 0.025,
+        "vez": 1
+      },
+      "ate": "Quando chega alguém",
+      "entrada": "crescer"
+    },
+    {
+      "id": "numero-1",
+      "arte": "faisca-mat-n2",
+      "x": 680,
+      "y": 724,
+      "escala": 1,
+      "de": {
+        "fala": "dois três quatro cinco",
+        "offset": 0.025,
+        "vez": 1
+      },
+      "ate": "Quando chega alguém",
+      "entrada": "crescer"
+    },
+    {
+      "id": "numero-2",
+      "arte": "faisca-mat-n3",
+      "x": 902,
+      "y": 724,
+      "escala": 1,
+      "de": {
+        "fala": "três quatro cinco",
+        "offset": 0.025,
+        "vez": 1
+      },
+      "ate": "Quando chega alguém",
+      "entrada": "crescer"
+    },
+    {
+      "id": "numero-3",
+      "arte": "faisca-mat-n4",
+      "x": 1124,
+      "y": 724,
+      "escala": 1,
+      "de": {
+        "fala": "quatro cinco",
+        "offset": 0.025,
+        "vez": 1
+      },
+      "ate": "Quando chega alguém",
+      "entrada": "crescer"
+    },
+    {
+      "id": "numero-4",
+      "arte": "faisca-mat-n5",
+      "x": 1346,
+      "y": 724,
+      "escala": 1,
+      "de": {
+        "fala": "cinco cinco patinhos",
+        "offset": 0.025,
+        "vez": 1
+      },
+      "ate": "Quando chega alguém",
+      "entrada": "crescer"
+    },
+    {
+      "id": "faisca-0",
+      "arte": "faisca-mat-brilho",
+      "x": 1176,
+      "y": 446,
+      "escala": 1,
+      "de": {
+        "fala": "São esses dois",
+        "offset": 0.16,
+        "vez": 1
+      },
+      "ate": "vamos juntar os dois",
+      "entrada": "crescer"
+    },
+    {
+      "id": "faisca-1",
+      "arte": "faisca-mat-brilho",
+      "x": 1388,
+      "y": 446,
+      "escala": 1,
+      "de": {
+        "fala": "São esses dois",
+        "offset": 0.16,
+        "vez": 1
+      },
+      "ate": "vamos juntar os dois",
+      "entrada": "crescer"
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.35,
+      "pose": "aceno",
+      "segundos": 1.36
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Aponte só para",
+        "offset": 0.28,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.28
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "São esses dois",
+        "offset": 0.38,
+        "vez": 1
+      },
+      "pose": "apontar-e",
+      "segundos": 1.24,
+      "alvo": "pato-4"
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Vamos conferir juntos",
+        "offset": 0.45,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.5
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Quando chega alguém",
+        "offset": 0.24,
+        "vez": 1
+      },
+      "pose": "apresentar",
+      "segundos": 1.32
+    }
+  ],
+  "camera": [
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "ate": {
+        "fala": "Olhe para a água",
+        "offset": -0.08,
+        "vez": 1
+      },
+      "zoom": 2.15,
+      "centroX": 960,
+      "centroY": 308,
+      "compor": [
+        {
+          "ids": [
+            "helena"
+          ],
+          "dx": 768,
+          "dy": -53
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "debinha-crianca",
+      "de": {
+        "fala": "Olhe para a água",
+        "offset": -0.08,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Olha estão chegando",
+        "offset": -0.13,
+        "vez": 1
+      },
+      "zoom": 1.14,
+      "centroX": 1076,
+      "centroY": 553,
+      "compor": [
+        {
+          "ids": [
+            "helena"
+          ],
+          "ocultar": true
+        },
+        {
+          "ids": [
+            "debinha-crianca"
+          ],
+          "dx": -12,
+          "dy": -12
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "medio",
+      "alvo": "debinha-crianca",
+      "de": {
+        "fala": "Olha estão chegando",
+        "offset": -0.13,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "Aponte só para",
+        "offset": 0.07,
+        "vez": 1
+      },
+      "zoom": 2.03,
+      "centroX": 1440,
+      "centroY": 487,
+      "compor": [
+        {
+          "ids": [
+            "helena"
+          ],
+          "ocultar": true
+        },
+        {
+          "ids": [
+            "pato-2",
+            "onda-2"
+          ],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "de": {
+        "fala": "Aponte só para",
+        "offset": 0.07,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "São esses dois",
+        "offset": 0.16,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "proximo",
+      "alvo": "debinha-crianca",
+      "de": {
+        "fala": "São esses dois",
+        "offset": 0.16,
+        "vez": 1
+      },
+      "ate": "vamos juntar os dois",
+      "zoom": 2.03,
+      "centroX": 1440,
+      "centroY": 487,
+      "compor": [
+        {
+          "ids": [
+            "helena"
+          ],
+          "ocultar": true
+        },
+        {
+          "ids": [
+            "pato-2",
+            "onda-2"
+          ],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "pato-1",
+      "de": "vamos juntar os dois",
+      "ate": {
+        "fala": "Vamos conferir juntos",
+        "offset": 0.22,
+        "vez": 1
+      },
+      "zoom": 1.36,
+      "centroX": 988,
+      "centroY": 579,
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "debinha-crianca"
+          ],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "de": {
+        "fala": "Vamos conferir juntos",
+        "offset": 0.22,
+        "vez": 1
+      },
+      "ate": "Aponte comigo",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "pato-2",
+      "de": "Aponte comigo",
+      "ate": "Quando chega alguém",
+      "zoom": 1.54,
+      "centroX": 961,
+      "centroY": 605,
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "debinha-crianca"
+          ],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "de": "Quando chega alguém",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [],
+      "entradaS": 0,
+      "saidaS": 0
+    }
+  ],
+  "som": {
+    "efeitos": [
+      {
+        "em": 0.3,
+        "efeito": "jardim",
+        "volume": 0.19
+      },
+      {
+        "em": {
+          "fala": "Olhe para a água",
+          "offset": 0.23,
+          "vez": 1
+        },
+        "efeito": "passarinho",
+        "volume": 0.23
+      },
+      {
+        "em": {
+          "fala": "vamos juntar os dois",
+          "offset": 0.36,
+          "vez": 1
+        },
+        "efeito": "vento",
+        "volume": 0.11
+      },
+      {
+        "em": {
+          "fala": "um dois três quatro",
+          "offset": 0.04,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.24
+      },
+      {
+        "em": {
+          "fala": "dois três quatro cinco",
+          "offset": 0.04,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.24
+      },
+      {
+        "em": {
+          "fala": "três quatro cinco",
+          "offset": 0.04,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.24
+      },
+      {
+        "em": {
+          "fala": "quatro cinco",
+          "offset": 0.04,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.24
+      },
+      {
+        "em": {
+          "fala": "cinco cinco patinhos",
+          "offset": 0.04,
+          "vez": 1
+        },
+        "efeito": "clique",
+        "volume": 0.24
+      }
+    ]
+  },
+  "situacoes": [
+    {
+      "acao": "A dupla chega e se junta ao grupo inicial",
+      "ilustracao": "pato-4"
+    },
+    {
+      "acao": "Um número para cada patinho",
+      "ilustracao": "numero-4"
     }
   ],
   "dialogos": [
@@ -167,37 +721,6 @@
       "ator": "debinha-crianca",
       "fala": "Olha, estão chegando mais dois!",
       "tomada": "fala-debinha-patos"
-    }
-  ],
-  "gestos": [
-    {
-      "ator": "helena",
-      "em": 0.36,
-      "pose": "apresentar",
-      "segundos": 1.58
-    },
-    {
-      "ator": "helena",
-      "em": "Quantos patinhos tem",
-      "pose": "escuta"
-    },
-    {
-      "ator": "debinha-crianca",
-      "em": "Olha, estão chegando",
-      "pose": "apontar-e",
-      "alvo": "pato-2",
-      "segundos": 1.7
-    },
-    {
-      "ator": "helena",
-      "em": "Mostre com os dedos",
-      "pose": "escuta"
-    }
-  ],
-  "situacoes": [
-    {
-      "acao": "Dois patinhos chegam",
-      "ilustracao": "pato-3"
     }
   ]
 }

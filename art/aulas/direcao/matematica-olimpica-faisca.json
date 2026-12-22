@@ -10,7 +10,11 @@
       "aula": 1,
       "titulo": "Um ursinho em cada cadeira",
       "duracaoEstimadaS": 78,
-      "elenco": ["helena", "dede-crianca", "zappy"],
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "zappy"
+      ],
       "figurino": {
         "dede-crianca": "dede-casa"
       },
@@ -286,12 +290,22 @@
       "aula": 1,
       "titulo": "Contar cada um uma vez",
       "duracaoEstimadaS": 80,
-      "elenco": ["helena", "dede-crianca", "zappy"],
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "zappy"
+      ],
       "figurino": {
         "dede-crianca": "dede-casa"
       },
       "cenario": "sala-tapete",
-      "objetos": ["ursinho", "cadeirinha", "numeral-grande", "peca-colorida", "lugar-tracejado"],
+      "objetos": [
+        "ursinho",
+        "cadeirinha",
+        "numeral-grande",
+        "peca-colorida",
+        "lugar-tracejado"
+      ],
       "planos": [
         {
           "ancora": "Olha o lanche de faz de conta do Dedé!",
@@ -510,22 +524,46 @@
       "clipe": "video-2-ideia",
       "aula": 2,
       "titulo": "Chegaram mais patinhos",
-      "duracaoEstimadaS": 45,
-      "elenco": ["helena", "debinha-crianca"],
+      "duracaoEstimadaS": 58,
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
       "figurino": {
         "debinha-crianca": "debinha-praca"
       },
       "cenario": "lagoa-da-praca",
-      "objetos": ["patinho", "numeral-grande"],
+      "objetos": [
+        "patinho",
+        "numeral-grande"
+      ],
       "planos": [
         {
-          "ancora": "Na lagoa da praça, a Debinha está olhando os patinhos.",
+          "ancora": "Oi! Hoje a gente vai passear",
+          "plano": "medio-da-professora",
+          "alvo": "cena",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Olhe para a água. Quantos patinhos você vê?",
           "plano": "conjunto",
           "alvo": "cena",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Vamos contar todos: um, dois, três, quatro, cinco.",
+          "ancora": "São esses dois aqui.",
+          "plano": "detalhe",
+          "alvo": "patinhos-novos",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Quantos patinhos tem na lagoa agora?",
+          "plano": "conjunto",
+          "alvo": "cena",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Aponte comigo!",
           "plano": "detalhe",
           "alvo": "patinhos",
           "transicao": "continuidade"
@@ -535,29 +573,31 @@
           "plano": "conjunto",
           "alvo": "cena",
           "transicao": "continuidade"
-        },
-        {
-          "ancora": "Mostre com os dedos quantos patinhos chegaram.",
-          "plano": "medio-da-professora",
-          "alvo": "patinhos-novos",
-          "transicao": "continuidade"
         }
       ],
       "eventos": [
         {
-          "ancora": "Na lagoa da praça, a Debinha está olhando os patinhos.",
-          "alvo": "cena",
-          "mecanismo": "aparecer",
-          "detalhe": "Lagoa vista de frente; Debinha na margem; três patinhos nadando no meio."
-        },
-        {
-          "ancora": "Na lagoa da praça, a Debinha está olhando os patinhos.",
+          "ancora": "Oi! Hoje a gente vai passear",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Na lagoa da praça, a Debinha está olhando os patinhos.",
+          "ancora": "Olhe para a água. Quantos patinhos você vê?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Olhe para a água. Quantos patinhos você vê?",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         },
@@ -565,7 +605,7 @@
           "ancora": "Olha, estão chegando mais dois!",
           "alvo": "patinhos-novos",
           "mecanismo": "mover",
-          "detalhe": "Debinha fala e aponta; dois patinhos entram pela direita e param um pouco afastados dos três.",
+          "detalhe": "Debinha fala enquanto dois patinhos nadam pela direita e param afastados dos três",
           "manterOrigemVisivel": true
         },
         {
@@ -581,68 +621,7 @@
           "expressao": "descoberta"
         },
         {
-          "ancora": "eu deixo os que chegaram um pouquinho separados",
-          "alvo": "patinhos-novos",
-          "mecanismo": "contorno",
-          "detalhe": "Um arco leve envolve os dois que chegaram."
-        },
-        {
-          "ancora": "eu deixo os que chegaram um pouquinho separados",
-          "alvo": "helena",
-          "pose": "apontar-d",
-          "expressao": "atencao"
-        },
-        {
-          "ancora": "Quantos patinhos tem na lagoa agora?",
-          "alvo": "helena",
-          "pose": "escuta",
-          "expressao": "curiosa",
-          "pausaS": 3,
-          "espera": {
-            "apos": "fim-da-ancora",
-            "camara": "fixa",
-            "boca": "rest",
-            "revelar": false,
-            "somDeResposta": false
-          }
-        },
-        {
-          "ancora": "Quantos patinhos tem na lagoa agora?",
-          "alvo": "debinha-crianca",
-          "pose": "pensar"
-        },
-        {
-          "ancora": "Vamos contar todos: um, dois, três, quatro, cinco.",
-          "alvo": "patinhos",
-          "mecanismo": "contar",
-          "detalhe": "Os dois novos nadam até a turma; cada patinho acende com o numeral quando o número é falado.",
-          "manterOrigemVisivel": true
-        },
-        {
-          "ancora": "Vamos contar todos: um, dois, três, quatro, cinco.",
-          "alvo": "helena",
-          "pose": "contar-dedos",
-          "expressao": "atencao"
-        },
-        {
-          "ancora": "Quando chega alguém, a turma fica maior.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "satisfeita"
-        },
-        {
-          "ancora": "Quando chega alguém, a turma fica maior.",
-          "alvo": "debinha-crianca",
-          "pose": "comemorar"
-        },
-        {
-          "ancora": "Mostre com os dedos quantos patinhos chegaram.",
-          "alvo": "patinhos-novos",
-          "mecanismo": "contorno",
-          "detalhe": "Os dois que chegaram ganham contorno. pausa de 3 s"
-        },
-        {
-          "ancora": "Mostre com os dedos quantos patinhos chegaram.",
+          "ancora": "Aponte só para os patinhos que acabaram de chegar.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
@@ -656,80 +635,62 @@
           }
         },
         {
-          "ancora": "Mostre com os dedos quantos patinhos chegaram.",
+          "ancora": "Aponte só para os patinhos que acabaram de chegar.",
           "alvo": "debinha-crianca",
-          "pose": "contar-dedos"
-        }
-      ],
-      "terminaEm": "a turma de cinco com os dois que chegaram em destaque, enquanto a criança mostra nos dedos",
-      "origem": "docs/aulas-interativas/faisca/matematica-olimpica/producao-flat2d/cenas.json",
-      "direcao": "Fazer os recém-chegados cruzarem a borda do lago juntos. Conservar o grupo antigo parado.",
-      "locutor": "helena"
-    },
-    {
-      "clipe": "video-2-exemplo",
-      "aula": 2,
-      "titulo": "Saíram dois patinhos",
-      "duracaoEstimadaS": 41,
-      "elenco": ["helena", "debinha-crianca"],
-      "figurino": {
-        "debinha-crianca": "debinha-praca"
-      },
-      "cenario": "lagoa-da-praca",
-      "objetos": ["patinho", "ninho", "pedra-do-lago", "carrinho-de-pedras"],
-      "planos": [
-        {
-          "ancora": "Cinco patinhos nadavam na lagoa. Ficou tarde, e dois patinhos voltaram para o ninho.",
-          "plano": "conjunto",
-          "alvo": "patinhos-que-saem",
-          "transicao": "continuidade"
+          "pose": "repouso"
         },
         {
-          "ancora": "Repare: saíram dois",
-          "plano": "detalhe",
-          "alvo": "patinhos-da-lagoa",
-          "transicao": "continuidade"
-        },
-        {
-          "ancora": "Quando alguém sai, a turma fica menor.",
-          "plano": "comparacao",
-          "alvo": "lagoas",
-          "transicao": "corte"
-        },
-        {
-          "ancora": "Agora é a sua vez, no lago das pedras.",
-          "plano": "medio-da-professora",
-          "alvo": "palco-do-jogo",
-          "transicao": "continuidade"
-        },
-        {
-          "ancora": "Tem quatro pedras, e o carrinho trouxe mais duas.",
-          "plano": "conjunto",
-          "alvo": "lago-e-carrinho",
-          "transicao": "continuidade"
-        }
-      ],
-      "eventos": [
-        {
-          "ancora": "Cinco patinhos nadavam na lagoa. Ficou tarde, e dois patinhos voltaram para o ninho.",
-          "alvo": "patinhos-que-saem",
+          "ancora": "São esses dois aqui.",
+          "alvo": "patinhos-novos",
           "mecanismo": "mover",
-          "detalhe": "Mostrar os cinco juntos. Em “Ficou tarde”, luz mais quente e dois patinhos nadam até o ninho na margem, com a origem marcada por um pontilhado.",
+          "detalhe": "Destacar a dupla e aproximá-la dos outros três sem sobreposição",
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "Cinco patinhos nadavam na lagoa. Ficou tarde, e dois patinhos voltaram para o ninho.",
+          "ancora": "São esses dois aqui.",
           "alvo": "helena",
-          "pose": "repouso",
-          "expressao": "curiosa"
+          "pose": "apresentar",
+          "expressao": "atencao"
         },
         {
-          "ancora": "Cinco patinhos nadavam na lagoa. Ficou tarde, e dois patinhos voltaram para o ninho.",
+          "ancora": "Quantos patinhos tem na lagoa agora?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Aponte comigo!",
+          "alvo": "patinhos",
+          "mecanismo": "contar",
+          "detalhe": "Um numeral por patinho na ordem da contagem da Helena",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Aponte comigo!",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Quando chega alguém, a turma fica maior.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Quando chega alguém, a turma fica maior.",
           "alvo": "debinha-crianca",
-          "pose": "apontar-d"
+          "pose": "comemorar"
         },
         {
-          "ancora": "Quantos ficaram na lagoa?",
+          "ancora": "E se dois patinhos saírem da água?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -743,28 +704,160 @@
           }
         },
         {
-          "ancora": "Quantos ficaram na lagoa?",
+          "ancora": "E se dois patinhos saírem da água?",
           "alvo": "debinha-crianca",
-          "pose": "pensar"
+          "pose": "repouso"
+        }
+      ],
+      "terminaEm": "cinco patinhos na água, sem mostrar ainda quais vão sair",
+      "origem": "docs/aulas-interativas/faisca/matematica-olimpica/producao-flat2d/cenas.json",
+      "direcao": "Fazer os recém-chegados cruzarem a borda do lago juntos. Conservar o grupo antigo parado.",
+      "locutor": "helena"
+    },
+    {
+      "clipe": "video-2-exemplo",
+      "aula": 2,
+      "titulo": "Saíram dois patinhos",
+      "duracaoEstimadaS": 68,
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
+      "figurino": {
+        "debinha-crianca": "debinha-praca"
+      },
+      "cenario": "lagoa-da-praca",
+      "objetos": [
+        "patinho",
+        "ninho",
+        "pedra-do-lago",
+        "carrinho-de-pedras"
+      ],
+      "planos": [
+        {
+          "ancora": "Na lagoa da praça, a Debinha viu três patinhos.",
+          "plano": "conjunto",
+          "alvo": "cena",
+          "transicao": "continuidade"
         },
         {
-          "ancora": "Repare: saíram dois",
-          "alvo": "patinhos-da-lagoa",
-          "mecanismo": "contar",
-          "detalhe": "Os três patinhos da lagoa acendem um de cada vez, sem numerais.",
-          "manterOrigemVisivel": true
+          "ancora": "Estão aqui no ninho!",
+          "plano": "detalhe",
+          "alvo": "cena",
+          "transicao": "continuidade"
         },
         {
-          "ancora": "Repare: saíram dois",
-          "alvo": "helena",
-          "pose": "apontar-d",
-          "expressao": "atencao"
+          "ancora": "quantos patinhos ficaram na lagoa?",
+          "plano": "conjunto",
+          "alvo": "cena",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Vamos contar só os que ficaram na água.",
+          "plano": "detalhe",
+          "alvo": "patinhos",
+          "transicao": "continuidade"
         },
         {
           "ancora": "Quando alguém sai, a turma fica menor.",
-          "alvo": "lagoas",
-          "mecanismo": "comparar",
-          "detalhe": "Lado a lado, na mesma escala: a lagoa com cinco (apagada) e a lagoa com três."
+          "plano": "conjunto",
+          "alvo": "cena",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Agora é a sua vez!",
+          "plano": "medio-da-professora",
+          "alvo": "cena",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Já tem quatro pedras no lago.",
+          "plano": "conjunto",
+          "alvo": "cena",
+          "transicao": "continuidade"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Na lagoa da praça, a Debinha viu três patinhos.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Na lagoa da praça, a Debinha viu três patinhos.",
+          "alvo": "debinha-crianca",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Chegaram mais dois",
+          "alvo": "patinhos-novos",
+          "mecanismo": "mover",
+          "detalhe": "Mostrar novamente a chegada da dupla e o grupo de cinco",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Chegaram mais dois",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Dois patinhos saíram da água",
+          "alvo": "patinhos-que-saem",
+          "mecanismo": "mover",
+          "detalhe": "Acompanhar dois patinhos da água até o ninho na margem direita",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Dois patinhos saíram da água",
+          "alvo": "helena",
+          "pose": "repouso"
+        },
+        {
+          "ancora": "Aponte para os dois que saíram.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "atencao",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Estão aqui no ninho!",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "quantos patinhos ficaram na lagoa?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Vamos contar só os que ficaram na água.",
+          "alvo": "patinhos",
+          "mecanismo": "contar",
+          "detalhe": "Mostrar um numeral por patinho na água e deixar os do ninho fora da contagem",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Vamos contar só os que ficaram na água.",
+          "alvo": "helena",
+          "pose": "repouso"
         },
         {
           "ancora": "Quando alguém sai, a turma fica menor.",
@@ -773,35 +866,22 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Agora é a sua vez, no lago das pedras.",
-          "alvo": "palco-do-jogo",
-          "mecanismo": "troca-estado",
-          "detalhe": "Fusão para o palco do jogo da aula 2."
-        },
-        {
-          "ancora": "Agora é a sua vez, no lago das pedras.",
+          "ancora": "Agora é a sua vez!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Tem quatro pedras, e o carrinho trouxe mais duas.",
-          "alvo": "lago-e-carrinho",
-          "mecanismo": "aparecer",
-          "detalhe": "O lago com quatro pedras; o carrinho com duas pedras para na beira."
-        },
-        {
-          "ancora": "Tem quatro pedras, e o carrinho trouxe mais duas.",
+          "ancora": "Já tem quatro pedras no lago.",
           "alvo": "helena",
-          "pose": "apontar-d",
-          "expressao": "atencao"
+          "pose": "repouso"
         },
         {
-          "ancora": "Quantas pedras vão ficar no lago?",
+          "ancora": "quantas pedras vão ficar no lago?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
-          "pausaS": 3,
+          "pausaS": 4,
           "espera": {
             "apos": "fim-da-ancora",
             "camara": "fixa",
@@ -821,7 +901,12 @@
       "aula": 3,
       "titulo": "Quem sobra sem par",
       "duracaoEstimadaS": 42,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca", "zappy"],
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca",
+        "zappy"
+      ],
       "figurino": {
         "dede-crianca": "dede-casa",
         "debinha-crianca": "debinha-casa"
@@ -1014,7 +1099,10 @@
       "aula": 3,
       "titulo": "Passar um deixa igual",
       "duracaoEstimadaS": 50,
-      "elenco": ["helena", "dede-crianca"],
+      "elenco": [
+        "helena",
+        "dede-crianca"
+      ],
       "figurino": {
         "dede-crianca": "dede-casa"
       },
@@ -1213,7 +1301,10 @@
       "aula": 4,
       "titulo": "O pedacinho que volta",
       "duracaoEstimadaS": 47,
-      "elenco": ["helena", "debinha-crianca"],
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
       "figurino": {
         "debinha-crianca": "debinha-casa"
       },
@@ -1410,12 +1501,19 @@
       "aula": 4,
       "titulo": "Um ritmo com o corpo",
       "duracaoEstimadaS": 39,
-      "elenco": ["helena", "debinha-crianca"],
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
       "figurino": {
         "debinha-crianca": "debinha-casa"
       },
       "cenario": "mesa-da-cozinha",
-      "objetos": ["figura-palma", "figura-toque", "lugar-tracejado"],
+      "objetos": [
+        "figura-palma",
+        "figura-toque",
+        "lugar-tracejado"
+      ],
       "planos": [
         {
           "ancora": "Olha só a Debinha!",
@@ -1524,12 +1622,20 @@
       "aula": 5,
       "titulo": "Contar os lados com o dedo",
       "duracaoEstimadaS": 39,
-      "elenco": ["helena", "dede-crianca"],
+      "elenco": [
+        "helena",
+        "dede-crianca"
+      ],
       "figurino": {
         "dede-crianca": "dede-casa"
       },
       "cenario": "mesa-da-cozinha",
-      "objetos": ["quadrado-de-papel", "tesoura-sem-ponta", "ponto-de-canto", "numeral-grande"],
+      "objetos": [
+        "quadrado-de-papel",
+        "tesoura-sem-ponta",
+        "ponto-de-canto",
+        "numeral-grande"
+      ],
       "planos": [
         {
           "ancora": "O Dedé recortou um quadrado de papel.",
@@ -1662,7 +1768,11 @@
       "aula": 5,
       "titulo": "Girou e continua quadrado",
       "duracaoEstimadaS": 43,
-      "elenco": ["helena", "dede-crianca", "zappy"],
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "zappy"
+      ],
       "figurino": {
         "dede-crianca": "dede-casa"
       },
@@ -1835,12 +1945,21 @@
       "aula": 6,
       "titulo": "A casa do começo não é passo",
       "duracaoEstimadaS": 46,
-      "elenco": ["helena", "debinha-crianca", "zappy"],
+      "elenco": [
+        "helena",
+        "debinha-crianca",
+        "zappy"
+      ],
       "figurino": {
         "debinha-crianca": "debinha-casa"
       },
       "cenario": "tabuleiro-de-trilha",
-      "objetos": ["tabuleiro-de-trilha", "pino", "dado", "numeral-grande"],
+      "objetos": [
+        "tabuleiro-de-trilha",
+        "pino",
+        "dado",
+        "numeral-grande"
+      ],
       "planos": [
         {
           "ancora": "A Debinha está jogando um jogo de trilha.",
@@ -2004,12 +2123,18 @@
       "aula": 6,
       "titulo": "Pedra por pedra",
       "duracaoEstimadaS": 42,
-      "elenco": ["helena", "debinha-crianca"],
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
       "figurino": {
         "debinha-crianca": "debinha-jardim"
       },
       "cenario": "palco-do-jogo",
-      "objetos": ["pedra-do-jardim", "mao-de-helena"],
+      "objetos": [
+        "pedra-do-jardim",
+        "mao-de-helena"
+      ],
       "planos": [
         {
           "ancora": "No jardim, tem uma fila de pedras",
@@ -2107,12 +2232,19 @@
       "aula": 7,
       "titulo": "Sem buraco e sem peça em cima",
       "duracaoEstimadaS": 45,
-      "elenco": ["helena", "dede-crianca", "zappy"],
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "zappy"
+      ],
       "figurino": {
         "dede-crianca": "dede-pijama"
       },
       "cenario": "quarto-do-dede",
-      "objetos": ["peca-de-encaixe", "contorno-tracejado"],
+      "objetos": [
+        "peca-de-encaixe",
+        "contorno-tracejado"
+      ],
       "planos": [
         {
           "ancora": "O Dedé está montando o tapete de encaixe do quarto.",
@@ -2273,7 +2405,10 @@
       "aula": 7,
       "titulo": "Girar para caber",
       "duracaoEstimadaS": 41,
-      "elenco": ["helena", "dede-crianca"],
+      "elenco": [
+        "helena",
+        "dede-crianca"
+      ],
       "figurino": {
         "dede-crianca": "dede-pijama"
       },
@@ -2435,13 +2570,22 @@
       "aula": 8,
       "titulo": "Começar na mesma linha",
       "duracaoEstimadaS": 44,
-      "elenco": ["helena", "debinha-crianca", "dede-crianca"],
+      "elenco": [
+        "helena",
+        "debinha-crianca",
+        "dede-crianca"
+      ],
       "figurino": {
         "debinha-crianca": "debinha-avental",
         "dede-crianca": "dede-avental"
       },
       "cenario": "mesa-da-cozinha",
-      "objetos": ["cobrinha-rosa", "cobrinha-azul", "linha-de-partida", "analogia-largada"],
+      "objetos": [
+        "cobrinha-rosa",
+        "cobrinha-azul",
+        "linha-de-partida",
+        "analogia-largada"
+      ],
       "planos": [
         {
           "ancora": "A Debinha e o Dedé fizeram cobrinhas de massinha.",
@@ -2607,7 +2751,11 @@
       "aula": 8,
       "titulo": "Medir com blocos iguais",
       "duracaoEstimadaS": 51,
-      "elenco": ["helena", "debinha-crianca", "dede-crianca"],
+      "elenco": [
+        "helena",
+        "debinha-crianca",
+        "dede-crianca"
+      ],
       "figurino": {
         "debinha-crianca": "debinha-avental",
         "dede-crianca": "dede-avental"
@@ -2795,12 +2943,22 @@
       "aula": 9,
       "titulo": "Primeiro o sabão, depois a água",
       "duracaoEstimadaS": 37,
-      "elenco": ["helena", "dede-crianca", "zappy"],
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "zappy"
+      ],
       "figurino": {
         "dede-crianca": "dede-casa"
       },
       "cenario": "pia-do-banheiro",
-      "objetos": ["sabao", "torneira", "toalha", "quadro-de-sequencia", "analogia-maos-pingando"],
+      "objetos": [
+        "sabao",
+        "torneira",
+        "toalha",
+        "quadro-de-sequencia",
+        "analogia-maos-pingando"
+      ],
       "planos": [
         {
           "ancora": "O Dedé vai lanchar e precisa lavar as mãos.",
@@ -2958,7 +3116,10 @@
       "aula": 9,
       "titulo": "Os dias que passaram",
       "duracaoEstimadaS": 48,
-      "elenco": ["helena", "dede-crianca"],
+      "elenco": [
+        "helena",
+        "dede-crianca"
+      ],
       "figurino": {
         "dede-crianca": "dede-sair"
       },
@@ -3169,13 +3330,22 @@
       "aula": 10,
       "titulo": "Uma pista ajuda a escolher",
       "duracaoEstimadaS": 39,
-      "elenco": ["helena", "debinha-crianca", "dede-crianca"],
+      "elenco": [
+        "helena",
+        "debinha-crianca",
+        "dede-crianca"
+      ],
       "figurino": {
         "debinha-crianca": "debinha-casa",
         "dede-crianca": "dede-casa"
       },
       "cenario": "mesa-da-cozinha",
-      "objetos": ["dado", "bola-lisa", "livro", "cartao-pista-redondo"],
+      "objetos": [
+        "dado",
+        "bola-lisa",
+        "livro",
+        "cartao-pista-redondo"
+      ],
       "planos": [
         {
           "ancora": "A Debinha está brincando de adivinha com o Dedé.",
@@ -3310,7 +3480,11 @@
       "aula": 10,
       "titulo": "Duas pistas, as duas valem",
       "duracaoEstimadaS": 53,
-      "elenco": ["helena", "debinha-crianca", "zappy"],
+      "elenco": [
+        "helena",
+        "debinha-crianca",
+        "zappy"
+      ],
       "figurino": {
         "debinha-crianca": "debinha-casa"
       },
@@ -3515,7 +3689,11 @@
       "aula": 11,
       "titulo": "O que está lá dentro",
       "duracaoEstimadaS": 42,
-      "elenco": ["helena", "dede-crianca", "zappy"],
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "zappy"
+      ],
       "figurino": {
         "dede-crianca": "dede-casa"
       },
@@ -3690,7 +3868,10 @@
       "aula": 11,
       "titulo": "Quando só tem um tipo",
       "duracaoEstimadaS": 46,
-      "elenco": ["helena", "dede-crianca"],
+      "elenco": [
+        "helena",
+        "dede-crianca"
+      ],
       "figurino": {
         "dede-crianca": "dede-casa"
       },
@@ -3889,13 +4070,21 @@
       "aula": 12,
       "titulo": "Fila comprida engana",
       "duracaoEstimadaS": 41,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "elenco": [
+        "helena",
+        "dede-crianca",
+        "debinha-crianca"
+      ],
       "figurino": {
         "dede-crianca": "dede-casa",
         "debinha-crianca": "debinha-casa"
       },
       "cenario": "sala-tapete",
-      "objetos": ["carrinho-de-brinquedo", "boneca", "linha-de-par"],
+      "objetos": [
+        "carrinho-de-brinquedo",
+        "boneca",
+        "linha-de-par"
+      ],
       "planos": [
         {
           "ancora": "O Dedé enfileirou os carrinhos bem separados, numa fila comprida.",
@@ -4060,7 +4249,10 @@
       "aula": 12,
       "titulo": "Mostrar como descobriu",
       "duracaoEstimadaS": 48,
-      "elenco": ["helena", "debinha-crianca"],
+      "elenco": [
+        "helena",
+        "debinha-crianca"
+      ],
       "figurino": {
         "debinha-crianca": "debinha-casa"
       },
