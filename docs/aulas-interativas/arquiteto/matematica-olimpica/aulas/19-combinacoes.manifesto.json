@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-19-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 19-combinacoes.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Bolas iguais, turmas com nome\n\nFala integral e direção visual no roteiro 19-combinacoes.roteiro.md, Parte 1."
     },
     {
       "key": "video-19-ideia-1",
-      "plannedVideo": "Título: Multiplicar escolhas\n\nFala integral e direção visual no roteiro 19-combinacoes.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-19-ideia-2",
-      "plannedVideo": "Título: Ordem importa ou não?\n\nFala integral e direção visual no roteiro 19-combinacoes.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-19-ideia-3",
-      "plannedVideo": "Título: Contar pelo complementar\n\nFala integral e direção visual no roteiro 19-combinacoes.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-19-ideia-4",
-      "plannedVideo": "Título: Repetições e arrumações\n\nFala integral e direção visual no roteiro 19-combinacoes.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-19-ideia-5",
-      "plannedVideo": "Título: Contar com estratégia\n\nFala integral e direção visual no roteiro 19-combinacoes.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Listar ou escolher posições\n\nFala integral e direção visual no roteiro 19-combinacoes.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: 2 objetos e 2 separadores. Escolher 2 posições em 4: total 6.",
+              "rever": "No vídeo: cada fila de objetos e separadores é uma distribuição, e cada distribuição vira uma fila só.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -83,14 +67,14 @@
                       "erros": [
                         {
                           "valor": 12,
-                          "fala": "4 × 3 = 12 conta cada fila 2 vezes: os separadores são iguais. Divida por 2."
+                          "fala": "12 conta cada fila duas vezes: trocar os dois separadores de lugar dá a mesma fila."
                         },
                         {
                           "valor": 9,
-                          "fala": "3 × 3 = 9 trata os 2 objetos como diferentes. Confira na lista."
+                          "fala": "3 × 3 = 9 trata os 2 objetos como diferentes. Confira na sua lista."
                         }
                       ],
-                      "outro": "Faça 4 × 3 e divida por 2. Confira com a lista."
+                      "outro": "Cada fila da lista é uma escolha de 2 posições, entre as 4, para os separadores. Confira a conta com a lista."
                     }
                   ],
                   "explanation": "Isso! 2 separadores em 4 posições: 4 × 3 ÷ 2 = 6 filas.",
@@ -116,7 +100,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: 3 objetos, 2 separadores, 2 posições em 5: total 10.",
+              "rever": "No vídeo: trocar os dois separadores de lugar dá a mesma fila, então a conta divide por dois.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -180,7 +164,7 @@
                           "fala": "6 × 6 deixa os 2 separadores na mesma posição. Não pode."
                         }
                       ],
-                      "outro": "São 6 posições. Escolha 2 para os separadores: 6 × 5, e divida por 2."
+                      "outro": "Cada fila é uma escolha de 2 posições, entre as 6, para os separadores. Trocar os dois não faz fila nova."
                     }
                   ],
                   "realce": [
@@ -216,14 +200,14 @@
     },
     {
       "key": "video-19-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 19-combinacoes.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Revisão com critério: o que o problema proíbe\n\nFala integral e direção visual no roteiro 19-combinacoes.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar ordem, repetição e restrições, conferindo condições e resultado.",
+      "title": "Bolas iguais, turmas com nome",
+      "objective": "Representar cada distribuição de objetos iguais em caixas, com caixa vazia valendo, por uma fila de objetos e separadores, contar as filas escolhendo as posições dos separadores sem contar a mesma fila duas vezes, e revisar uma contagem que corta filas que o problema permite.",
       "intent": "explanation",
       "blockKeys": ["video-19-ideia"],
       "workspaceKey": null,
@@ -236,8 +220,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Multiplicar escolhas",
-      "objective": "Explicar e aplicar ordem, repetição e restrições, conferindo condições e resultado.",
+      "title": "Listar ou escolher posições",
+      "objective": "Representar cada distribuição de objetos iguais em caixas, com caixa vazia valendo, por uma fila de objetos e separadores, contar as filas escolhendo as posições dos separadores sem contar a mesma fila duas vezes, e revisar uma contagem que corta filas que o problema permite.",
       "intent": "explanation",
       "blockKeys": ["video-19-ideia-1"],
       "workspaceKey": null,
@@ -249,65 +233,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Ordem importa ou não?",
-      "objective": "Explicar e aplicar ordem, repetição e restrições, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-19-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-19-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Contar pelo complementar",
-      "objective": "Explicar e aplicar ordem, repetição e restrições, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-19-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-19-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Repetições e arrumações",
-      "objective": "Explicar e aplicar ordem, repetição e restrições, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-19-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-19-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Contar com estratégia",
-      "objective": "Explicar e aplicar ordem, repetição e restrições, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-19-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-19-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar ordem, repetição e restrições, conferindo condições e resultado.",
+      "objective": "Representar cada distribuição de objetos iguais em caixas, com caixa vazia valendo, por uma fila de objetos e separadores, contar as filas escolhendo as posições dos separadores sem contar a mesma fila duas vezes, e revisar uma contagem que corta filas que o problema permite.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -320,8 +248,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar ordem, repetição e restrições, conferindo condições e resultado.",
+      "title": "Revisão com critério: o que o problema proíbe",
+      "objective": "Representar cada distribuição de objetos iguais em caixas, com caixa vazia valendo, por uma fila de objetos e separadores, contar as filas escolhendo as posições dos separadores sem contar a mesma fila duas vezes, e revisar uma contagem que corta filas que o problema permite.",
       "intent": "explanation",
       "blockKeys": ["video-19-conferir"],
       "workspaceKey": null,
@@ -333,5 +261,11 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": [
+    "verificacao",
+    "video-19-ideia-2",
+    "video-19-ideia-3",
+    "video-19-ideia-4",
+    "video-19-ideia-5"
+  ]
 }

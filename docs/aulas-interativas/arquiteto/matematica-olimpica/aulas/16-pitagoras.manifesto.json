@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-16-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 16-pitagoras.roteiro.md, Parte 1."
+      "plannedVideo": "Título: O varal de luzes\n\nFala integral e direção visual no roteiro 16-pitagoras.roteiro.md, Parte 1."
     },
     {
       "key": "video-16-ideia-1",
-      "plannedVideo": "Título: O triângulo retângulo\n\nFala integral e direção visual no roteiro 16-pitagoras.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-16-ideia-2",
-      "plannedVideo": "Título: Achar um cateto\n\nFala integral e direção visual no roteiro 16-pitagoras.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-16-ideia-3",
-      "plannedVideo": "Título: Pitágoras nas figuras\n\nFala integral e direção visual no roteiro 16-pitagoras.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-16-ideia-4",
-      "plannedVideo": "Título: Áreas com Pitágoras\n\nFala integral e direção visual no roteiro 16-pitagoras.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-16-ideia-5",
-      "plannedVideo": "Título: Pitágoras para argumentar\n\nFala integral e direção visual no roteiro 16-pitagoras.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Desenhar e medir ou tirar os quadrados\n\nFala integral e direção visual no roteiro 16-pitagoras.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,68 +26,69 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: lado 10 e diagonal 26. 676 − 100 = 576; o outro lado é 24.",
+              "rever": "No vídeo: a hipotenusa é o lado de frente para o ângulo reto.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Um retângulo tem lado 10 e diagonal 26. Qual é o outro lado? Toque primeiro na hipotenusa.",
+                "prompt": "Um retângulo tem lado 8 e diagonal 17. Qual é o outro lado? Toque primeiro na hipotenusa.",
                 "hints": ["A hipotenusa fica de frente para o ângulo reto: é a diagonal."],
                 "config": {
                   "mechanic": "aula_arq_pitagoras",
                   "momento": 1,
-                  "lado": 10,
-                  "diagonal": 26,
+                  "lado": 8,
+                  "diagonal": 17,
                   "plano": ["Achar a hipotenusa", "Tirar os quadrados", "O outro lado"],
                   "tema": "#b5470a",
                   "previsao": {
-                    "pergunta": "O outro lado vai dar mais ou menos que 26 − 10 = 16?",
-                    "opcoes": ["Mais que 16", "Exatamente 16", "Menos que 16"]
+                    "pergunta": "O outro lado vai dar mais ou menos que 17 − 8 = 9?",
+                    "opcoes": ["Mais que 9", "Exatamente 9", "Menos que 9"]
                   },
                   "revisao": {
-                    "titulo": "A solução de um colega para lado 10 e diagonal 26",
+                    "titulo": "A solução de um colega para lado 8 e diagonal 17",
                     "linhas": [
-                      "A diagonal 26 é a hipotenusa; 10 é um cateto.",
-                      "Outro lado = 26 − 10 = 16.",
-                      "Confiro: 16 é menor que 26, faz sentido.",
-                      "Resposta: 16."
+                      "A diagonal 17 é a hipotenusa; 8 é um cateto.",
+                      "Outro lado = 17 − 8 = 9.",
+                      "Confiro: 9 é menor que 17, faz sentido.",
+                      "Resposta: 9."
                     ],
                     "pergunta": "Como fica a linha 2 certa?",
                     "itens": [
-                      "Outro lado = 26 + 10 = 36.",
-                      "Outro lado = (26 − 10) × 2 = 32.",
-                      "Tirar os quadrados: 676 − 100 = 576, e 24 × 24 = 576."
+                      "Outro lado = 17 + 8 = 25.",
+                      "Outro lado = (17 − 8) × 2 = 18.",
+                      "Tirar os quadrados: 289 − 64 = 225, e 15 × 15 = 225."
                     ]
-                  }
+                  },
+                  "semAntecipar": true
                 },
                 "solution": {
                   "mechanic": "aula_arq_pitagoras",
-                  "outroLado": 24,
+                  "outroLado": 15,
                   "registro": [
                     {
-                      "certo": 576,
+                      "certo": 225,
                       "erros": [
                         {
-                          "valor": 16,
-                          "fala": "Isso tira os lados. Aqui são os quadrados: 676 − 100."
+                          "valor": 9,
+                          "fala": "Isso tira os lados. Aqui são os quadrados, não os lados."
                         },
                         {
-                          "valor": 776,
-                          "fala": "Você somou. A hipotenusa tem o quadrado maior: tire 100 de 676."
+                          "valor": 353,
+                          "fala": "Você somou. A hipotenusa tem o quadrado maior: tire o quadrado do lado."
                         }
                       ],
-                      "outro": "Confira a conta: 676 − 100."
+                      "outro": "Confira a subtração: o quadrado da diagonal menos o quadrado do lado."
                     },
                     {
-                      "certo": 24,
+                      "certo": 15,
                       "erros": [
                         {
-                          "valor": 16,
-                          "fala": "16 = 26 − 10 tira os lados. 16 × 16 = 256, não 576."
+                          "valor": 9,
+                          "fala": "9 = 17 − 8 tira os lados. 9 × 9 = 81, não 225."
                         }
                       ]
                     }
                   ],
-                  "explanation": "Isso! O outro lado é 24: 24 × 24 = 576 = 676 − 100.",
+                  "explanation": "Isso! O outro lado é 15: 15 × 15 = 225 = 289 − 64.",
                   "previsao": 0,
                   "revisao": {
                     "errada": 1,
@@ -115,9 +100,9 @@
                     ],
                     "certo": 2,
                     "falas": [
-                      "O outro lado é cateto: é menor que a hipotenusa 26.",
-                      "32 passa da hipotenusa 26. Um cateto é sempre menor.",
-                      "Isso! O outro lado é 24: 24 × 24 = 576 = 676 − 100."
+                      "O outro lado é cateto: é menor que a hipotenusa 17.",
+                      "18 passa da hipotenusa 17. Um cateto é sempre menor.",
+                      "Isso! O outro lado é 15: 15 × 15 = 225 = 289 − 64."
                     ]
                   }
                 }
@@ -126,58 +111,63 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: lado 15 e diagonal 39. 1521 − 225 = 1296; o outro lado é 36.",
+              "rever": "No vídeo: para achar um cateto, tire os quadrados, e não os lados.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora lado 20 e diagonal 52. Toque na hipotenusa.",
-                "hints": ["Tire os quadrados, não os lados: 2704 − 400."],
+                "prompt": "Agora lado 20 e diagonal 29. Toque na hipotenusa.",
+                "hints": ["Tire os quadrados, não os lados."],
                 "config": {
                   "mechanic": "aula_arq_pitagoras",
                   "momento": 2,
                   "lado": 20,
-                  "diagonal": 52,
+                  "diagonal": 29,
                   "plano": ["Achar a hipotenusa", "O outro lado"],
                   "tema": "#b5470a",
                   "previsao": {
-                    "pergunta": "Agora lado 20 e diagonal 52: o dobro de 10 e 26. O outro lado também dobra?",
-                    "opcoes": ["Dobra", "Não dobra"]
+                    "pergunta": "Lado 20 e diagonal 29. O outro lado vai ser maior ou menor que 20?",
+                    "opcoes": ["Maior que 20", "Igual a 20", "Menor que 20"]
                   },
                   "revisao": {
-                    "titulo": "Outra solução, para lado 20 e diagonal 52",
+                    "titulo": "Outra solução, para lado 20 e diagonal 29",
                     "linhas": [
-                      "O lado 20 e a diagonal 52 formam um triângulo retângulo.",
-                      "20 × 20 = 400 e 52 × 52 = 2704.",
-                      "Os quadrados dos catetos somam: 400 + 2704 = 3104.",
-                      "Resposta: o outro lado é quase 56."
+                      "O lado 20 e a diagonal 29 formam um triângulo retângulo.",
+                      "20 × 20 = 400 e 29 × 29 = 841.",
+                      "Os quadrados dos catetos somam: 400 + 841 = 1241.",
+                      "Resposta: o outro lado passa de 35."
                     ],
                     "pergunta": "O que está errado na linha 3?",
                     "itens": [
-                      "A conta: 400 + 2704 não dá 3104.",
-                      "52 é a hipotenusa, não cateto: 2704 − 400 = 2304 = 48 × 48.",
-                      "Devia somar os lados: 20 + 52 = 72."
+                      "A conta: 400 + 841 não dá 1241.",
+                      "29 é a hipotenusa, não cateto: 841 − 400 = 441 = 21 × 21.",
+                      "Devia somar os lados: 20 + 29 = 49."
                     ]
-                  }
+                  },
+                  "semAntecipar": true
                 },
                 "solution": {
                   "mechanic": "aula_arq_pitagoras",
-                  "outroLado": 48,
+                  "outroLado": 21,
                   "registro": [
                     {
-                      "certo": 48,
+                      "certo": 21,
                       "erros": [
                         {
-                          "valor": 32,
-                          "fala": "52 − 20 = 32 tira os lados. 32 × 32 = 1024, e o quadrado do outro lado é 2704 − 400."
+                          "valor": 9,
+                          "fala": "29 − 20 = 9 tira os lados. 9 × 9 = 81, e o quadrado do outro lado é 841 − 400."
                         },
                         {
-                          "valor": 72,
-                          "fala": "52 + 20 soma os lados. Um cateto é menor que a hipotenusa 52."
+                          "valor": 49,
+                          "fala": "29 + 20 soma os lados. Um cateto é menor que a hipotenusa 29."
+                        },
+                        {
+                          "valor": 35,
+                          "fala": "35 × 35 = 1225, perto de 841 + 400. A diagonal é a hipotenusa: tire, não some."
                         }
                       ]
                     }
                   ],
-                  "explanation": "O outro lado é 48: 2704 − 400 = 2304 = 48 × 48.",
+                  "explanation": "O outro lado é 21: 841 − 400 = 441 = 21 × 21.",
                   "previsao": 0,
                   "revisao": {
                     "errada": 2,
@@ -189,9 +179,9 @@
                     ],
                     "certo": 1,
                     "falas": [
-                      "400 + 2704 = 3104 está certo. O erro é usar a soma aqui.",
-                      "O outro lado é 48: 2704 − 400 = 2304 = 48 × 48.",
-                      "Pitágoras usa os quadrados. E 72 passa da diagonal 52."
+                      "400 + 841 = 1241 está certo. O erro é usar a soma aqui.",
+                      "O outro lado é 21: 841 − 400 = 441 = 21 × 21.",
+                      "Pitágoras usa os quadrados. E 49 passa da diagonal 29."
                     ]
                   }
                 }
@@ -203,14 +193,14 @@
     },
     {
       "key": "video-16-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 16-pitagoras.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Revisão com critério: o maior lado da tirolesa\n\nFala integral e direção visual no roteiro 16-pitagoras.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar distâncias com triângulos retângulos, conferindo condições e resultado.",
+      "title": "O varal de luzes",
+      "objective": "Identificar a hipotenusa (o lado de frente para o ângulo reto), explicar pela figura dos quadrados por que a soma das áreas dos quadrados dos catetos é a área do quadrado da hipotenusa e achar um lado desconhecido tirando os quadrados, e não os lados, conferindo que o cateto é menor que a hipotenusa.",
       "intent": "explanation",
       "blockKeys": ["video-16-ideia"],
       "workspaceKey": null,
@@ -223,8 +213,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "O triângulo retângulo",
-      "objective": "Explicar e aplicar distâncias com triângulos retângulos, conferindo condições e resultado.",
+      "title": "Desenhar e medir ou tirar os quadrados",
+      "objective": "Identificar a hipotenusa (o lado de frente para o ângulo reto), explicar pela figura dos quadrados por que a soma das áreas dos quadrados dos catetos é a área do quadrado da hipotenusa e achar um lado desconhecido tirando os quadrados, e não os lados, conferindo que o cateto é menor que a hipotenusa.",
       "intent": "explanation",
       "blockKeys": ["video-16-ideia-1"],
       "workspaceKey": null,
@@ -236,65 +226,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Achar um cateto",
-      "objective": "Explicar e aplicar distâncias com triângulos retângulos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-16-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-16-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Pitágoras nas figuras",
-      "objective": "Explicar e aplicar distâncias com triângulos retângulos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-16-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-16-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Áreas com Pitágoras",
-      "objective": "Explicar e aplicar distâncias com triângulos retângulos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-16-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-16-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Pitágoras para argumentar",
-      "objective": "Explicar e aplicar distâncias com triângulos retângulos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-16-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-16-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar distâncias com triângulos retângulos, conferindo condições e resultado.",
+      "objective": "Identificar a hipotenusa (o lado de frente para o ângulo reto), explicar pela figura dos quadrados por que a soma das áreas dos quadrados dos catetos é a área do quadrado da hipotenusa e achar um lado desconhecido tirando os quadrados, e não os lados, conferindo que o cateto é menor que a hipotenusa.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -307,8 +241,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar distâncias com triângulos retângulos, conferindo condições e resultado.",
+      "title": "Revisão com critério: o maior lado da tirolesa",
+      "objective": "Identificar a hipotenusa (o lado de frente para o ângulo reto), explicar pela figura dos quadrados por que a soma das áreas dos quadrados dos catetos é a área do quadrado da hipotenusa e achar um lado desconhecido tirando os quadrados, e não os lados, conferindo que o cateto é menor que a hipotenusa.",
       "intent": "explanation",
       "blockKeys": ["video-16-conferir"],
       "workspaceKey": null,
@@ -320,5 +254,11 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": [
+    "verificacao",
+    "video-16-ideia-2",
+    "video-16-ideia-3",
+    "video-16-ideia-4",
+    "video-16-ideia-5"
+  ]
 }

@@ -1,5 +1,29 @@
 # CLAUDE.md — @sistemazero/core
 
+## Os jogos de Matemática do Arquiteto com caso próprio (22/12/2026)
+
+`activity-games/aulas-arquiteto.ts` tem DOIS catálogos. `AULAS_ARQUITETO_BASE` são os protótipos de
+18/12 (`qr1`–`qr3`, `q1`, `q2`), de onde o Visionário (`wr1`–`wr4`) e o Realizador (`rr2`, `rr4`)
+partem: nunca mudam com a revisão do Arquiteto. `AULAS_ARQUITETO` (o que o curso usa) =
+`comCasosDoArquiteto(BASE, CASOS_QA1…6, REVER_DO_ARQUITETO)` (`explorador/arquiteto-casos.ts`): o
+caso próprio de cada momento (`qa1-casos.ts` a `qa6-casos.ts`: `prompt`, `hints`, `config` e
+`solution` mesclados campo a campo, `prever`, `revisar`; a fala do cartão certo é a `explanation`) e
+o "No vídeo:" dos vídeos flat 2D (`rever-do-arquiteto.ts`, ESCRITO pelo
+`docs/aulas-interativas/matematica-olimpica/producao/arquiteto_video/rever_no_core.py`, não à mão).
+⚠️ Faixa nova que parte do Arquiteto importa o `_BASE` (ou decide conscientemente partir do caso
+próprio). Conferência: `arquiteto_video/catalogos.ts --comparar registros/catalogos-antes.json` (só
+`arquiteto/` muda) e `registros/repetidos.ts --falhar`. Testes: `tests/aulas-arquiteto-casos-1..6`
+(o curso) e `tests/aulas-arquiteto-q*.test.ts` (os protótipos).
+Mecânicas mudadas na mesma revisão, sem mudar as outras faixas: `semAntecipar?: true` na config de
+`aula_inv_restos`, `aula_inv_paridade` (`n1.ts`), `aula_con_guardar`, `aula_con_trocas`,
+`aula_con_produtos` (`k4.ts`), `aula_con_divisao` (`k5.ts`), `aula_arq_candidatos`, `aula_arq_regras`
+e `aula_arq_pitagoras` (`q1.ts`): troca as falas fixas que diziam o valor de uma lacuna vazia (os
+componentes do member-shell `n1-paridade`, `k5-divisao` e `q1-pitagoras` também escondem o número
+até o registro). Ausente = como antes; só o Arquiteto liga. A barra (`aula_con_fracoes`) aceita até
+36 peças (`CON_FRACOES_MAX_PECAS`; tesouras só até 24) e o polígono (`aula_con_diagonais`) até 14
+lados; os componentes `k1-fracoes` e `k5-diagonais` diminuem a peça e o número do triângulo acima
+dos tamanhos de antes (conferir num navegador).
+
 ## As marcas valem para o Molda e o Pensa (19/12/2026)
 
 `parent-controls/guardian-studio-games`: `STUDIO_GAME_MARK_TOOLS` = `studio`, `pinta`, `molda`,

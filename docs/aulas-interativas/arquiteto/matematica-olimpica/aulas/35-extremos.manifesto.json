@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-35-ideia",
-      "plannedVideo": "Título: Como saber que não existe uma escolha melhor\n\nFala integral e direção visual no roteiro 35-extremos.roteiro.md, Parte 1."
+      "plannedVideo": "Título: A cerca do canteiro\n\nFala integral e direção visual no roteiro 35-extremos.roteiro.md, Parte 1."
     },
     {
       "key": "video-35-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 35-extremos.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Até onde testar\n\nFala integral e direção visual no roteiro 35-extremos.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,37 +26,37 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: com 12 quadradinhos, 1 × 12, 2 × 6 e 3 × 4. Contornos 26, 16 e 14.",
+              "rever": "No vídeo: liste os pares de lados em ordem, sem pular nenhuma linha.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Com 12 quadradinhos, que retângulos dá para fazer? 1 × 12 já está na lista. Mude as linhas e guarde.",
+                "prompt": "Com 18 quadradinhos, que retângulos dá para fazer? 1 × 18 já está na lista. Mude as linhas e guarde.",
                 "hints": ["Mude as linhas uma de cada vez.", "Guarde cada retângulo novo."],
                 "config": {
                   "mechanic": "aula_con_retangulos",
                   "momento": 1,
-                  "quadradinhos": 12,
+                  "quadradinhos": 18,
                   "linhasMax": 6,
-                  "prontos": [[1, 12]],
+                  "prontos": [[1, 18]],
                   "plano": ["Listar todos", "Medir o contorno", "Escolher o menor"],
                   "tema": "#6b4fa0",
                   "previsao": {
-                    "pergunta": "O retângulo mais comprido, 1 × 12, tem o menor contorno?",
-                    "opcoes": ["Tem", "Não tem"]
+                    "pergunta": "Quantos retângulos diferentes cabem na lista de 18, contando o 1 × 18?",
+                    "opcoes": ["2", "3", "4"]
                   },
                   "revisao": {
-                    "titulo": "A solução de um colega para 12 quadradinhos",
+                    "titulo": "A solução de um colega para 18 quadradinhos",
                     "linhas": [
-                      "1 × 12 tem contorno 1 + 12 + 1 + 12 = 26.",
-                      "2 × 6 tem contorno 2 + 6 + 2 + 6 = 16.",
-                      "Com 12 não tem outro retângulo.",
-                      "Resposta: o menor contorno é 16."
+                      "1 × 18 tem contorno 1 + 18 + 1 + 18 = 38.",
+                      "2 × 9 tem contorno 2 + 9 + 2 + 9 = 22.",
+                      "Com 4 e 5 linhas não fecha, então acabou a lista.",
+                      "Resposta: o menor contorno é 22."
                     ],
                     "pergunta": "Como fica a linha 3 certa?",
                     "itens": [
-                      "Ainda tem 3 × 4, com contorno 3 + 4 + 3 + 4 = 14.",
-                      "Ainda tem 6 × 2, com contorno 16.",
-                      "Ainda tem 4 × 4, mais parecido com um quadrado."
+                      "Faltou testar 3 linhas: 3 × 6, com contorno 18.",
+                      "Faltou o 9 × 2, com contorno 22.",
+                      "Faltou o 4 × 4, mais parecido com um quadrado."
                     ]
                   }
                 },
@@ -64,49 +64,49 @@
                   "mechanic": "aula_con_retangulos",
                   "registro": [
                     {
-                      "certo": 16,
+                      "certo": 22,
                       "erros": [
                         {
-                          "valor": 12,
-                          "fala": "12 são os quadradinhos de dentro. Some os 4 lados: 2 + 6 + 2 + 6."
+                          "valor": 18,
+                          "fala": "18 são os quadradinhos de dentro. Some os 4 lados: 2 + 9 + 2 + 9."
                         },
                         {
-                          "valor": 8,
-                          "fala": "Isso é só a metade. Some os 4 lados: 2 + 6 + 2 + 6."
+                          "valor": 11,
+                          "fala": "Isso é só a metade. Some os 4 lados: 2 + 9 + 2 + 9."
                         }
                       ],
-                      "outro": "Some os 4 lados: 2 + 6 + 2 + 6."
+                      "outro": "Some os 4 lados: 2 + 9 + 2 + 9."
                     },
                     {
-                      "certo": 14,
+                      "certo": 18,
                       "erros": [
                         {
-                          "valor": 12,
-                          "fala": "12 são os quadradinhos de dentro. Some os 4 lados: 3 + 4 + 3 + 4."
+                          "valor": 9,
+                          "fala": "Isso é só a metade. Some os 4 lados: 3 + 6 + 3 + 6."
                         },
                         {
-                          "valor": 7,
-                          "fala": "Isso é só a metade. Some os 4 lados: 3 + 4 + 3 + 4."
+                          "valor": 6,
+                          "fala": "6 é só um lado. Some os 4 lados: 3 + 6 + 3 + 6."
                         }
                       ],
-                      "outro": "Some os 4 lados: 3 + 4 + 3 + 4."
+                      "outro": "Some os 4 lados: 3 + 6 + 3 + 6."
                     }
                   ],
-                  "explanation": "Isso! 3 × 4 tem o menor contorno: 14. Conferimos todas as escolhas.",
+                  "explanation": "Isso! 3 × 6 tem o menor contorno: 18. Conferimos todas as escolhas.",
                   "previsao": 1,
                   "revisao": {
                     "errada": 2,
                     "falasLinhas": [
-                      "Esta está certa: o contorno soma os 4 lados.",
-                      "Esta está certa: 2 + 6 + 2 + 6 = 16.",
+                      "Esta está certa: 1 + 18 + 1 + 18 = 38.",
+                      "Esta está certa: 2 + 9 + 2 + 9 = 22.",
                       "",
                       "A resposta vem do erro de antes. Procure onde ele começou."
                     ],
                     "certo": 0,
                     "falas": [
-                      "Isso! 3 × 4 tem o menor contorno: 14. Conferimos todas as escolhas.",
-                      "6 × 2 é o 2 × 6 girado: é o mesmo retângulo.",
-                      "4 × 4 usa 16 quadradinhos, não 12."
+                      "Isso! 3 × 6 tem o menor contorno: 18. Conferimos todas as escolhas.",
+                      "9 × 2 é o 2 × 9 girado: é o mesmo retângulo.",
+                      "4 × 4 usa 16 quadradinhos, não 18."
                     ]
                   }
                 }
@@ -115,37 +115,40 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: liste todos os pares de lados. Como todos foram vistos, 14 é o menor.",
+              "rever": "No vídeo: teste as linhas uma a uma até elas passarem das colunas.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora são 24 quadradinhos, e a lista está vazia. Teste as linhas e guarde cada retângulo.",
-                "hints": ["Teste todas as linhas.", "Só guarde os que fecham retângulo."],
+                "prompt": "Agora são 21 quadradinhos, e a lista está vazia. Teste as linhas e guarde cada retângulo.",
+                "hints": [
+                  "Teste as linhas uma a uma, de 1 até 6.",
+                  "Só guarde os que fecham retângulo."
+                ],
                 "config": {
                   "mechanic": "aula_con_retangulos",
                   "momento": 2,
-                  "quadradinhos": 24,
-                  "linhasMax": 8,
+                  "quadradinhos": 21,
+                  "linhasMax": 6,
                   "prontos": [],
                   "plano": ["Listar todos", "Medir o contorno", "Escolher o menor"],
                   "tema": "#6b4fa0",
                   "previsao": {
-                    "pergunta": "Com 24, o menor contorno vai ser o mais parecido com um quadrado?",
-                    "opcoes": ["Sim", "Não"]
+                    "pergunta": "Com 21 quadradinhos, dá para fazer um retângulo de 2 linhas?",
+                    "opcoes": ["Dá", "Não dá"]
                   },
                   "revisao": {
-                    "titulo": "Outra solução, para 24 quadradinhos",
+                    "titulo": "Outra solução, para 21 quadradinhos",
                     "linhas": [
-                      "1 × 24 tem contorno 50.",
-                      "2 × 12 tem contorno 28.",
-                      "3 × 8 tem contorno 22.",
-                      "Testei três, e o 22 ganhou: o menor é 22."
+                      "1 × 21 tem contorno 1 + 21 + 1 + 21 = 44.",
+                      "3 × 7 tem contorno 3 + 7 + 3 + 7 = 20.",
+                      "Um mais parecido com quadrado: 4 × 5, com contorno 18.",
+                      "Resposta: o menor contorno é 18."
                     ],
-                    "pergunta": "O que está errado na linha 4?",
+                    "pergunta": "O que está errado na linha 3?",
                     "itens": [
-                      "Nada: 3 × 8 é o mais parecido com um quadrado.",
-                      "Três testes não bastam: falta 4 × 6, com contorno 20.",
-                      "Faltou o 24 × 1, que é o 1 × 24 girado."
+                      "Nada: 4 × 5 é o mais parecido com quadrado.",
+                      "4 × 5 usa 20 quadradinhos, não 21: não entra na lista.",
+                      "Faltou o 7 × 3, que tem contorno menor."
                     ]
                   }
                 },
@@ -153,77 +156,49 @@
                   "mechanic": "aula_con_retangulos",
                   "registro": [
                     {
-                      "certo": 50,
+                      "certo": 44,
                       "erros": [
                         {
-                          "valor": 24,
-                          "fala": "24 são os quadradinhos de dentro. Some os 4 lados: 1 + 24 + 1 + 24."
+                          "valor": 21,
+                          "fala": "21 são os quadradinhos de dentro. Some os 4 lados: 1 + 21 + 1 + 21."
                         },
                         {
-                          "valor": 25,
-                          "fala": "Isso é só a metade. Some os 4 lados: 1 + 24 + 1 + 24."
+                          "valor": 22,
+                          "fala": "Isso é só a metade. Some os 4 lados: 1 + 21 + 1 + 21."
                         }
                       ],
-                      "outro": "Some os 4 lados: 1 + 24 + 1 + 24."
-                    },
-                    {
-                      "certo": 28,
-                      "erros": [
-                        {
-                          "valor": 24,
-                          "fala": "24 são os quadradinhos de dentro. Some os 4 lados: 2 + 12 + 2 + 12."
-                        },
-                        {
-                          "valor": 14,
-                          "fala": "Isso é só a metade. Some os 4 lados: 2 + 12 + 2 + 12."
-                        }
-                      ],
-                      "outro": "Some os 4 lados: 2 + 12 + 2 + 12."
-                    },
-                    {
-                      "certo": 22,
-                      "erros": [
-                        {
-                          "valor": 24,
-                          "fala": "24 são os quadradinhos de dentro. Some os 4 lados: 3 + 8 + 3 + 8."
-                        },
-                        {
-                          "valor": 11,
-                          "fala": "Isso é só a metade. Some os 4 lados: 3 + 8 + 3 + 8."
-                        }
-                      ],
-                      "outro": "Some os 4 lados: 3 + 8 + 3 + 8."
+                      "outro": "Some os 4 lados: 1 + 21 + 1 + 21."
                     },
                     {
                       "certo": 20,
                       "erros": [
                         {
-                          "valor": 24,
-                          "fala": "24 são os quadradinhos de dentro. Some os 4 lados: 4 + 6 + 4 + 6."
+                          "valor": 21,
+                          "fala": "21 são os quadradinhos de dentro. Some os 4 lados: 3 + 7 + 3 + 7."
                         },
                         {
                           "valor": 10,
-                          "fala": "Isso é só a metade. Some os 4 lados: 4 + 6 + 4 + 6."
+                          "fala": "Isso é só a metade. Some os 4 lados: 3 + 7 + 3 + 7."
                         }
                       ],
-                      "outro": "Some os 4 lados: 4 + 6 + 4 + 6."
+                      "outro": "Some os 4 lados: 3 + 7 + 3 + 7."
                     }
                   ],
-                  "explanation": "Isso! 4 × 6 tem o menor contorno: 20. Nenhum é melhor.",
-                  "previsao": 0,
+                  "explanation": "Isso! Com 21 só há 1 × 21 e 3 × 7: o menor contorno é 20. A lista completa prova.",
+                  "previsao": 1,
                   "revisao": {
-                    "errada": 3,
+                    "errada": 2,
                     "falasLinhas": [
-                      "Esta está certa: 1 + 24 + 1 + 24 = 50.",
-                      "Esta está certa: 2 + 12 + 2 + 12 = 28.",
-                      "Esta está certa: 3 + 8 + 3 + 8 = 22.",
-                      ""
+                      "Esta está certa: 1 + 21 + 1 + 21 = 44.",
+                      "Esta está certa: 3 + 7 + 3 + 7 = 20.",
+                      "",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
                     ],
                     "certo": 1,
                     "falas": [
-                      "Há um ainda mais parecido. A lista de 24 está completa?",
-                      "Isso! 4 × 6 tem o menor contorno: 20. Nenhum é melhor.",
-                      "Girar não muda o retângulo nem o contorno."
+                      "Parecer quadrado só vale com os 21 quadradinhos. 4 × 5 usa 20.",
+                      "Isso! Com 21 só há 1 × 21 e 3 × 7: o menor contorno é 20. A lista completa prova.",
+                      "7 × 3 é o 3 × 7 girado: o mesmo retângulo e o mesmo contorno."
                     ]
                   }
                 }
@@ -237,8 +212,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Como saber que não existe uma escolha melhor",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "A cerca do canteiro",
+      "objective": "Listar em ordem todos os retângulos de lados inteiros com uma área dada, medir o contorno de cada um pela soma dos quatro lados e justificar pela lista completa que nenhum outro tem contorno menor.",
       "intent": "explanation",
       "blockKeys": ["video-35-ideia"],
       "workspaceKey": null,
@@ -251,8 +226,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Até onde testar",
+      "objective": "Listar em ordem todos os retângulos de lados inteiros com uma área dada, medir o contorno de cada um pela soma dos quatro lados e justificar pela lista completa que nenhum outro tem contorno menor.",
       "intent": "explanation",
       "blockKeys": ["video-35-aplicar"],
       "workspaceKey": null,
@@ -266,7 +241,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Listar em ordem todos os retângulos de lados inteiros com uma área dada, medir o contorno de cada um pela soma dos quatro lados e justificar pela lista completa que nenhum outro tem contorno menor.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

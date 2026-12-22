@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-17-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 17-geometria-plana.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Um triângulo por lado?\n\nFala integral e direção visual no roteiro 17-geometria-plana.roteiro.md, Parte 1."
     },
     {
       "key": "video-17-ideia-1",
-      "plannedVideo": "Título: Ângulos que se encontram\n\nFala integral e direção visual no roteiro 17-geometria-plana.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-17-ideia-2",
-      "plannedVideo": "Título: Semelhança e razões\n\nFala integral e direção visual no roteiro 17-geometria-plana.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-17-ideia-3",
-      "plannedVideo": "Título: Áreas por decomposição\n\nFala integral e direção visual no roteiro 17-geometria-plana.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-17-ideia-4",
-      "plannedVideo": "Título: Círculos\n\nFala integral e direção visual no roteiro 17-geometria-plana.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-17-ideia-5",
-      "plannedVideo": "Título: Argumentar com figuras\n\nFala integral e direção visual no roteiro 17-geometria-plana.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Do centro ou de um canto\n\nFala integral e direção visual no roteiro 17-geometria-plana.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,45 +26,48 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: de um vértice, dividimos o pentágono em 3 triângulos: 540°.",
+              "rever": "No vídeo: de um canto só, as diagonais vão para todos os cantos, menos ele mesmo e os dois vizinhos.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Quanto somam os ângulos do pentágono? Do canto amarelo, trace as diagonais.",
-                "hints": ["Do canto amarelo, toque nos cantos que não são vizinhos."],
+                "prompt": "Quanto somam os ângulos internos do decágono, 10 lados? Do canto amarelo, trace as diagonais.",
+                "hints": [
+                  "Do canto amarelo, toque nos cantos que não são vizinhos.",
+                  "Conte os triângulos pintados antes de pensar na soma."
+                ],
                 "config": {
                   "mechanic": "aula_con_diagonais",
                   "momento": 1,
-                  "lados": 5,
+                  "lados": 10,
                   "lacunas": [
                     {
                       "caixas": 1,
                       "max": 2
                     },
                     {
-                      "caixas": 3,
+                      "caixas": 4,
                       "max": 4
                     }
                   ],
                   "plano": ["Diagonais de um canto", "Contar triângulos", "180 cada"],
                   "tema": "#a51957",
                   "previsao": {
-                    "pergunta": "Quantos triângulos saem de um canto do pentágono?",
-                    "opcoes": ["5, um por lado", "Menos de 5"]
+                    "pergunta": "Quantos triângulos saem de um canto do decágono?",
+                    "opcoes": ["10, um por lado", "Menos de 10", "Mais de 10"]
                   },
                   "revisao": {
-                    "titulo": "A solução de um colega para o pentágono",
+                    "titulo": "A solução de um colega para o decágono",
                     "linhas": [
-                      "O polígono tem 5 lados e 5 cantos.",
-                      "Cada lado dá um triângulo: são 5 triângulos.",
-                      "Cada triângulo soma 180°: 5 × 180.",
-                      "Resposta: 900°."
+                      "O decágono tem 10 lados e 10 cantos.",
+                      "Cada lado dá um triângulo: são 10 triângulos.",
+                      "Cada triângulo soma 180°: 10 × 180.",
+                      "Resposta: 1800°."
                     ],
                     "pergunta": "Como fica a linha 2 certa?",
                     "itens": [
-                      "Cada canto dá um triângulo: também são 5.",
-                      "Medir os 5 ângulos no desenho e somar.",
-                      "De um canto saem 2 diagonais: são 3 triângulos."
+                      "Cada canto dá um triângulo: também são 10.",
+                      "Medir os 10 ângulos no desenho e somar.",
+                      "De um canto saem 10 − 3 = 7 diagonais: são 10 − 2 = 8 triângulos."
                     ]
                   }
                 },
@@ -88,45 +75,53 @@
                   "mechanic": "aula_con_diagonais",
                   "registro": [
                     {
-                      "certo": 3,
+                      "certo": 8,
                       "erros": [
                         {
-                          "valor": 2,
-                          "fala": "2 são as diagonais. Conte os triângulos pintados."
+                          "valor": 7,
+                          "fala": "7 são as diagonais. Conte os triângulos pintados."
                         },
                         {
-                          "valor": 5,
-                          "fala": "5 são os lados. Conte os triângulos pintados."
+                          "valor": 10,
+                          "fala": "10 são os lados. Conte os triângulos pintados."
                         }
                       ],
                       "outro": "Conte os triângulos pintados."
                     },
                     {
-                      "certo": 540,
+                      "certo": 1440,
                       "erros": [
                         {
-                          "valor": 900,
-                          "fala": "5 × 180 conta um triângulo por lado; de um canto saem 3."
+                          "valor": 1800,
+                          "fala": "10 × 180 conta um triângulo por lado. Use os triângulos que você contou."
+                        },
+                        {
+                          "valor": 1620,
+                          "fala": "Isso dá 9 triângulos. Confira quantos você contou."
+                        },
+                        {
+                          "valor": 1260,
+                          "fala": "Isso dá 7 triângulos: 7 são as diagonais. Use os triângulos."
                         }
                       ],
-                      "outro": "Confira a conta: 3 × 100 + 3 × 80."
+                      "outro": "Confira a conta: 180 é 100 + 80. Multiplique cada parte pelos triângulos e some."
                     }
                   ],
-                  "explanation": "Isso! 3 triângulos de 180°: 3 × 180 = 540°.",
+                  "explanation": "Isso! 8 triângulos de 180°: 8 × 180 = 1440°.",
                   "previsao": 1,
                   "revisao": {
                     "errada": 1,
                     "falasLinhas": [
-                      "Esta está certa: é o pentágono do problema.",
+                      "Esta está certa: é o decágono do problema.",
                       "",
                       "Cada triângulo soma 180°, sim. O erro é quantos são: procure antes.",
                       "A resposta vem do erro de antes. Procure onde ele começou."
                     ],
                     "certo": 2,
                     "falas": [
-                      "Cantos e lados são 5. De um canto, as 2 diagonais cortam só 3 triângulos.",
+                      "Cantos e lados são 10. De um canto, as 7 diagonais cortam só 8 triângulos.",
                       "Medir parece, mas não prova. Os triângulos provam.",
-                      "Isso! 3 triângulos de 180°: 3 × 180 = 540°."
+                      "Isso! 8 triângulos de 180°: 8 × 180 = 1440°."
                     ]
                   }
                 }
@@ -135,39 +130,39 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: de um canto, o polígono vira triângulos de 180° cada.",
+              "rever": "No vídeo: um lado a mais é um triângulo a mais.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora o hexágono, 6 lados. Trace as diagonais do canto amarelo e ache a soma.",
+                "prompt": "Agora o undecágono, 11 lados. Trace as diagonais do canto amarelo e ache a soma.",
                 "hints": ["Trace todas as diagonais do canto amarelo. Cada triângulo tem 180°."],
                 "config": {
                   "mechanic": "aula_con_diagonais",
                   "momento": 2,
-                  "lados": 6,
+                  "lados": 11,
                   "lacunas": [
                     {
-                      "caixas": 3,
+                      "caixas": 4,
                       "max": 4
                     }
                   ],
                   "plano": ["Diagonais de um canto", "Contar triângulos", "180 cada"],
                   "tema": "#a51957",
                   "previsao": {
-                    "pergunta": "Um lado a mais (6 lados). A soma cresce quanto?",
+                    "pergunta": "Um lado a mais (11 lados). A soma cresce quanto?",
                     "opcoes": ["Mais 180°", "Mais 360°", "Não muda"]
                   },
                   "revisao": {
-                    "titulo": "Outra solução, para o hexágono",
+                    "titulo": "Outra solução, para o undecágono",
                     "linhas": [
-                      "O hexágono tem 6 lados.",
-                      "Ligando o centro aos 6 cantos, saem 6 triângulos.",
-                      "A soma é 6 × 180 = 1080°.",
-                      "Resposta: 1080°."
+                      "O undecágono tem 11 lados.",
+                      "Ligando o centro aos 11 cantos, saem 11 triângulos.",
+                      "A soma é 11 × 180 = 1980°.",
+                      "Resposta: 1980°."
                     ],
                     "pergunta": "O que está errado na linha 3?",
                     "itens": [
-                      "Os ângulos em volta do centro não são do hexágono: 1080 − 360 = 720.",
+                      "Os ângulos em volta do centro não são do polígono: 1980 − 360 = 1620.",
                       "Do centro não vale: só se pode partir de um canto.",
                       "Está certo: cada lado a mais soma 180°."
                     ]
@@ -177,39 +172,39 @@
                   "mechanic": "aula_con_diagonais",
                   "registro": [
                     {
-                      "certo": 720,
+                      "certo": 1620,
                       "erros": [
                         {
-                          "valor": 1080,
-                          "fala": "6 × 180 conta um por lado. De um canto saem 4 triângulos."
+                          "valor": 1980,
+                          "fala": "11 × 180 conta um por lado. Conte os triângulos pintados."
                         },
                         {
-                          "valor": 540,
-                          "fala": "540 é do pentágono."
+                          "valor": 1440,
+                          "fala": "1440 é a soma do decágono, ou 8 diagonais × 180. Conte os triângulos pintados."
                         },
                         {
-                          "valor": 360,
-                          "fala": "3 são as diagonais. Conte os triângulos pintados."
+                          "valor": 1800,
+                          "fala": "Isso dá 10 triângulos. Conte de novo os pintados."
                         }
                       ],
                       "outro": "Conte os triângulos pintados. Cada um tem 180°."
                     }
                   ],
-                  "explanation": "Isso! 4 triângulos de 180°: 720°.",
+                  "explanation": "Isso! 9 triângulos de 180°: 1620°. Um lado a mais, 180° a mais.",
                   "previsao": 0,
                   "revisao": {
                     "errada": 2,
                     "falasLinhas": [
-                      "Esta está certa: é o hexágono do problema.",
+                      "Esta está certa: é o polígono do problema.",
                       "Esta está certa: cada lado e o centro formam um triângulo.",
                       "",
                       "A resposta vem do erro de antes. Procure onde ele começou."
                     ],
                     "certo": 0,
                     "falas": [
-                      "Isso! 4 triângulos de 180°: 720°.",
+                      "Isso! 9 triângulos de 180°: 1620°. Um lado a mais, 180° a mais.",
                       "Partir do centro vale, sim. Só falta tirar a volta inteira em torno dele.",
-                      "Um lado a mais soma 180°: 540 + 180 = 720, e não 1080."
+                      "Um lado a mais soma 180°: 1440 + 180 = 1620, e não 1980."
                     ]
                   }
                 }
@@ -221,14 +216,14 @@
     },
     {
       "key": "video-17-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 17-geometria-plana.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Revisão com critério: a volta do centro\n\nFala integral e direção visual no roteiro 17-geometria-plana.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar relações geométricas que explicam a figura, conferindo condições e resultado.",
+      "title": "Um triângulo por lado?",
+      "objective": "Decompor um polígono em triângulos a partir de um canto, justificar a soma dos ângulos internos como (n − 2) × 180° dizendo o que cada parte conta, e achar numa solução a linha que conta um triângulo por lado ou esquece a volta em torno do centro.",
       "intent": "explanation",
       "blockKeys": ["video-17-ideia"],
       "workspaceKey": null,
@@ -241,8 +236,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Ângulos que se encontram",
-      "objective": "Explicar e aplicar relações geométricas que explicam a figura, conferindo condições e resultado.",
+      "title": "Do centro ou de um canto",
+      "objective": "Decompor um polígono em triângulos a partir de um canto, justificar a soma dos ângulos internos como (n − 2) × 180° dizendo o que cada parte conta, e achar numa solução a linha que conta um triângulo por lado ou esquece a volta em torno do centro.",
       "intent": "explanation",
       "blockKeys": ["video-17-ideia-1"],
       "workspaceKey": null,
@@ -254,65 +249,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Semelhança e razões",
-      "objective": "Explicar e aplicar relações geométricas que explicam a figura, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-17-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-17-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Áreas por decomposição",
-      "objective": "Explicar e aplicar relações geométricas que explicam a figura, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-17-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-17-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Círculos",
-      "objective": "Explicar e aplicar relações geométricas que explicam a figura, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-17-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-17-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Argumentar com figuras",
-      "objective": "Explicar e aplicar relações geométricas que explicam a figura, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-17-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-17-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar relações geométricas que explicam a figura, conferindo condições e resultado.",
+      "objective": "Decompor um polígono em triângulos a partir de um canto, justificar a soma dos ângulos internos como (n − 2) × 180° dizendo o que cada parte conta, e achar numa solução a linha que conta um triângulo por lado ou esquece a volta em torno do centro.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -325,8 +264,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar relações geométricas que explicam a figura, conferindo condições e resultado.",
+      "title": "Revisão com critério: a volta do centro",
+      "objective": "Decompor um polígono em triângulos a partir de um canto, justificar a soma dos ângulos internos como (n − 2) × 180° dizendo o que cada parte conta, e achar numa solução a linha que conta um triângulo por lado ou esquece a volta em torno do centro.",
       "intent": "explanation",
       "blockKeys": ["video-17-conferir"],
       "workspaceKey": null,
@@ -338,5 +277,11 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": [
+    "verificacao",
+    "video-17-ideia-2",
+    "video-17-ideia-3",
+    "video-17-ideia-4",
+    "video-17-ideia-5"
+  ]
 }

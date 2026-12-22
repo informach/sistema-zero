@@ -42,6 +42,14 @@ import {
  */
 
 const momento = z.union([z.literal(1), z.literal(2)])
+/**
+ * `semAntecipar: true` (candidatos, regras e Pitágoras; o Arquiteto liga, revisão de 22/12/2026):
+ * as falas fixas e a tela não dizem o número de uma lacuna ainda vazia nem marcam o empate antes
+ * do toque (a diferença do par no momento 1, o par que responde no momento 2, o x e a saída do
+ * empate, o quadrado do outro lado); dizem o que conferir. Ausente = como antes (o Visionário e o
+ * Realizador, que partem do protótipo).
+ */
+const semAntecipar = z.literal(true)
 
 const temNumero = (valores: readonly (number | null)[]) => valores.some((v) => v !== null)
 const lista = (valores: readonly (number | null)[]) =>
@@ -111,6 +119,7 @@ const candidatosConfig = z
     /** A soma dos dois números (de 3 a 8: até 5 pares na tabela, até 8 no gráfico). */
     soma: xint(3, 8),
     diferenca: xint(0, 8),
+    semAntecipar: semAntecipar.optional(),
     card: z.never().optional(),
     ...KIT_CONFIG,
   })
@@ -135,7 +144,12 @@ const candidatosSolution = z
     ...KIT_SOLUCAO,
   })
   .readonly()
-type CandidatosBase = Readonly<{ momento: 1 | 2; soma: number; diferenca: number }>
+type CandidatosBase = Readonly<{
+  momento: 1 | 2
+  soma: number
+  diferenca: number
+  semAntecipar?: true
+}>
 
 /** Os pares que somam `soma`, do maior mais perto da metade ao `soma` e 0: [maior, menor]. */
 export const arqCandidatosPares = (config: Readonly<{ soma: number }>) => {
@@ -164,6 +178,10 @@ export const arqCandidatosFala = {
   },
   achou: (config: CandidatosBase) => {
     const [maior, menor] = arqCandidatosPares(config)[arqCandidatosCerto(config)] ?? [0, 0]
+    if (config.semAntecipar)
+      return config.momento === 1
+        ? `O ponto cai na linha. Volte ao enunciado: ${maior} + ${menor} = ?`
+        : 'Achou o par que cumpre as duas condições. Leia o maior dele.'
     return config.momento === 1
       ? `${maior} − ${menor} = ${config.diferenca}: o ponto cai na linha. Volte ao enunciado: ${maior} + ${menor} = ?`
       : `${maior} − ${menor} = ${config.diferenca} e ${maior} + ${menor} = ${config.soma}: as duas batem. Qual é o maior?`
@@ -287,6 +305,7 @@ const regrasConfig = z
     fMais: xint(0, 4),
     /** g(x) = x + gMais. */
     gMais: xint(1, 11),
+    semAntecipar: semAntecipar.optional(),
     card: z.never().optional(),
     ...KIT_CONFIG,
   })
@@ -316,7 +335,12 @@ const regrasSolution = z
     ...KIT_SOLUCAO,
   })
   .readonly()
-type RegrasBase = Readonly<{ momento: 1 | 2; fMais: number; gMais: number }>
+type RegrasBase = Readonly<{
+  momento: 1 | 2
+  fMais: number
+  gMais: number
+  semAntecipar?: true
+}>
 
 /** As duas saídas em x e o x do empate (públicos: só repetem a config). */
 export const arqRegras = (config: Readonly<{ fMais: number; gMais: number }>) => ({
@@ -340,7 +364,10 @@ export const arqRegrasFala = {
     const { f, g, empate } = arqRegras(config)
     const conta = `x = ${x}: f dá ${f(x)} e g dá ${g(x)}.`
     if (x < empate) return `${conta} A distância é ${g(x) - f(x)}.`
-    if (x === empate) return `${conta} Achou? Toque na coluna.`
+    if (x === empate)
+      return config.semAntecipar
+        ? `${conta} Compare as duas saídas.`
+        : `${conta} Achou? Toque na coluna.`
     return `${conta} Agora f passou de g.`
   },
   fim: `A tabela acaba em x = ${ARQ_REGRAS_FIM}. Volte às colunas e procure o empate.`,
@@ -352,6 +379,10 @@ export const arqRegrasFala = {
   },
   achou: (config: RegrasBase) => {
     const { f, empate } = arqRegras(config)
+    if (config.semAntecipar)
+      return config.momento === 1
+        ? 'As duas regras se encontram aqui. Confira pela regra: tire x dos dois lados.'
+        : 'As duas regras se encontram nessa coluna. Para qual x? Responda com a entrada.'
     return config.momento === 1
       ? `Empate em x = ${empate}: as duas dão ${f(empate)}. Confira pela regra: tire x dos dois lados.`
       : `As duas dão ${f(empate)} nessa coluna. Para qual x? Responda com a entrada.`
@@ -645,6 +676,8 @@ const pitagorasConfig = z
     momento,
     lado: xint(1, 98),
     diagonal: xint(2, 99),
+    /** Só a tela: o pedido do lado não diz o quadrado antes de ele ser registrado. */
+    semAntecipar: semAntecipar.optional(),
     card: z.never().optional(),
     ...KIT_CONFIG,
   })

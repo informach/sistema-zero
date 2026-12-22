@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { AULAS_ARQUITETO } from '../src/activity-games/aulas-arquiteto'
+import { AULAS_ARQUITETO_BASE } from '../src/activity-games/aulas-arquiteto'
 import { AULAS_VISIONARIO } from '../src/activity-games/aulas-visionario'
 import { faiscaGameDecides, faiscaGameHasCheckButton } from '../src/activity-games/decides'
 import { evaluateFaiscaGame } from '../src/activity-games/evaluate'
@@ -730,7 +730,7 @@ describe('aulas do Visionário que reaproveitam o Arquiteto (wr4: V35–V42)', (
 
   test('o brinquedo, os números e as falas são os do Arquiteto; mudam o tema e o passo', () => {
     for (const { aula, m, item, chave } of todos()) {
-      const base = AULAS_ARQUITETO[AULAS[aula]?.base ?? 0]?.[m - 1]
+      const base = AULAS_ARQUITETO_BASE[AULAS[aula]?.base ?? 0]?.[m - 1]
       if (!base) throw new Error(`Sem base: ${chave}`)
       expect(item.prompt).toBe(base.prompt)
       expect(item.hints).toEqual(base.hints)

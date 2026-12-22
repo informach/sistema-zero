@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-14-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 14-coordenadas.roteiro.md, Parte 1."
+      "plannedVideo": "Título: O endereço e a distância\n\nFala integral e direção visual no roteiro 14-coordenadas.roteiro.md, Parte 1."
     },
     {
       "key": "video-14-ideia-1",
-      "plannedVideo": "Título: Endereço de um ponto\n\nFala integral e direção visual no roteiro 14-coordenadas.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-14-ideia-2",
-      "plannedVideo": "Título: Andar pela malha\n\nFala integral e direção visual no roteiro 14-coordenadas.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-14-ideia-3",
-      "plannedVideo": "Título: Distâncias e áreas na malha\n\nFala integral e direção visual no roteiro 14-coordenadas.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-14-ideia-4",
-      "plannedVideo": "Título: Simetria e reflexão por coordenadas\n\nFala integral e direção visual no roteiro 14-coordenadas.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-14-ideia-5",
-      "plannedVideo": "Título: Coordenadas para argumentar\n\nFala integral e direção visual no roteiro 14-coordenadas.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Refazer as contas ou usar o fator\n\nFala integral e direção visual no roteiro 14-coordenadas.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,17 +26,17 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: A = (0, 0) e B = (12, 16). 144 + 256 = 400, e 20 × 20 = 400: AB = 20.",
+              "rever": "No vídeo: construa quadrados sobre os lados.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "A está em (0, 0). Leve o ponto até B = (12, 16). Cada quadrado vale 4.",
-                "hints": ["Primeiro x: para a direita até 12. Depois y: para cima até 16."],
+                "prompt": "A está em (0, 0). Leve o ponto até B = (20, 15). Cada quadrado vale 5.",
+                "hints": ["Primeiro x: para a direita até 20. Depois y: para cima até 15."],
                 "config": {
                   "mechanic": "aula_inv_malha",
                   "momento": 1,
-                  "unidade": 4,
-                  "alvo": [3, 4],
+                  "unidade": 5,
+                  "alvo": [4, 3],
                   "lacunas": [
                     {
                       "caixas": 3,
@@ -66,22 +50,22 @@
                   "plano": ["Andar até B", "Os dois lados", "A reta AB"],
                   "tema": "#b5470a",
                   "previsao": {
-                    "pergunta": "A reta AB é menor que 12 + 16?",
+                    "pergunta": "A reta AB é menor que 20 + 15?",
                     "opcoes": ["Menor", "Igual", "Maior"]
                   },
                   "revisao": {
-                    "titulo": "A solução de um colega para B = (12, 16)",
+                    "titulo": "A solução de um colega para B = (20, 15)",
                     "linhas": [
-                      "A = (0, 0) e B = (12, 16).",
-                      "Os lados do triângulo medem 12 e 16.",
-                      "AB é o caminho pela malha: 12 + 16 = 28.",
-                      "Resposta: AB = 28."
+                      "A = (0, 0) e B = (20, 15).",
+                      "Os lados do triângulo medem 20 e 15.",
+                      "AB é o caminho pela malha: 20 + 15 = 35.",
+                      "Resposta: AB = 35."
                     ],
                     "pergunta": "Como fica a linha 3 certa?",
                     "itens": [
                       "AB é o que se vê no desenho: medir com a régua.",
-                      "AB é a reta: 12 × 12 + 16 × 16 = 400 = 20 × 20.",
-                      "AB é a metade do caminho: 28 ÷ 2 = 14."
+                      "AB é a reta: 20 × 20 + 15 × 15 = 625 = 25 × 25.",
+                      "AB é a metade do caminho: 35 ÷ 2 = 17,5."
                     ]
                   }
                 },
@@ -89,33 +73,33 @@
                   "mechanic": "aula_inv_malha",
                   "registro": [
                     {
-                      "certo": 400,
+                      "certo": 625,
                       "erros": [
                         {
-                          "valor": 28,
-                          "fala": "12 + 16 soma os lados. Aqui some os quadrados: 144 + 256."
-                        },
-                        {
-                          "valor": 144,
-                          "fala": "Esse é um quadrado só. Some os dois."
-                        },
-                        {
-                          "valor": 256,
-                          "fala": "Esse é um quadrado só. Some os dois."
-                        }
-                      ],
-                      "outro": "Some os números dos dois quadrados: 144 e 256."
-                    },
-                    {
-                      "certo": 20,
-                      "erros": [
-                        {
-                          "valor": 28,
-                          "fala": "Pela malha são 28. AB é a reta, mais curta."
+                          "valor": 35,
+                          "fala": "20 + 15 soma os lados. Aqui some os quadrados dos lados."
                         },
                         {
                           "valor": 400,
-                          "fala": "400 é AB vezes AB."
+                          "fala": "Esse é um quadrado só. Some os dois."
+                        },
+                        {
+                          "valor": 225,
+                          "fala": "Esse é um quadrado só. Some os dois."
+                        }
+                      ],
+                      "outro": "Some os números dos dois quadrados."
+                    },
+                    {
+                      "certo": 25,
+                      "erros": [
+                        {
+                          "valor": 35,
+                          "fala": "Pela malha são 35. AB é a reta, mais curta."
+                        },
+                        {
+                          "valor": 625,
+                          "fala": "625 é AB vezes AB."
                         }
                       ]
                     }
@@ -123,7 +107,7 @@
                   "realce": [
                     {
                       "lacuna": 0,
-                      "valor": 28,
+                      "valor": 35,
                       "marca": "malha"
                     },
                     {
@@ -132,7 +116,7 @@
                     },
                     {
                       "lacuna": 1,
-                      "valor": 28,
+                      "valor": 35,
                       "marca": "malha"
                     },
                     {
@@ -140,21 +124,21 @@
                       "marca": "quad"
                     }
                   ],
-                  "explanation": "Isso! AB = 20. A reta é mais curta que os 28 pela malha.",
+                  "explanation": "Isso! AB = 25. A reta é mais curta que os 35 pela malha.",
                   "previsao": 0,
                   "revisao": {
                     "errada": 2,
                     "falasLinhas": [
                       "Esta está certa: são os dados do problema.",
-                      "Esta está certa: 12 para a direita e 16 para cima.",
+                      "Esta está certa: 20 para a direita e 15 para cima.",
                       "",
                       "A resposta vem do erro de antes. Procure onde ele começou."
                     ],
                     "certo": 1,
                     "falas": [
-                      "Medir no desenho engana. A conta 144 + 256 = 400 garante.",
-                      "Isso! AB = 20. A reta é mais curta que os 28 pela malha.",
-                      "Metade de 28 não vem de regra nenhuma: 14 × 14 = 196, e não 400."
+                      "Medir no desenho engana. A conta 400 + 225 = 625 garante.",
+                      "Isso! AB = 25. A reta é mais curta que os 35 pela malha.",
+                      "Metade do caminho não vem de regra nenhuma: 17,5 × 17,5 não dá 625."
                     ]
                   }
                 }
@@ -163,17 +147,19 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: com B = (18, 24), a distância deu 30. Os lados cresceram juntos.",
+              "rever": "No vídeo: os quadrados ficam quatro vezes maiores, enquanto a reta só dobra.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora cada quadrado vale 8. Leve o ponto até B = (24, 32) e ache AB.",
-                "hints": ["Cada quadrado vale 8. O triângulo é o de antes, ampliado."],
+                "prompt": "Agora cada quadrado vale 15. Leve o ponto até B = (60, 45) e ache AB.",
+                "hints": [
+                  "Cada quadrado vale 15. Compare o triângulo com o de antes, e só depois calcule."
+                ],
                 "config": {
                   "mechanic": "aula_inv_malha",
                   "momento": 2,
-                  "unidade": 8,
-                  "alvo": [3, 4],
+                  "unidade": 15,
+                  "alvo": [4, 3],
                   "lacunas": [
                     {
                       "caixas": 2,
@@ -183,22 +169,22 @@
                   "plano": ["Andar até B", "A reta AB"],
                   "tema": "#b5470a",
                   "previsao": {
-                    "pergunta": "Os dois lados dobraram (24 e 32). E a distância?",
-                    "opcoes": ["Dobra", "Quadruplica", "Fica igual"]
+                    "pergunta": "Os dois lados ficaram 3 vezes maiores (60 e 45). E a distância?",
+                    "opcoes": ["Fica 3 vezes maior", "Fica 9 vezes maior", "Fica igual"]
                   },
                   "revisao": {
-                    "titulo": "Outra solução, para B = (24, 32)",
+                    "titulo": "Outra solução, para B = (60, 45)",
                     "linhas": [
-                      "B = (24, 32): os lados medem 24 e 32.",
-                      "Lados 2 vezes maiores: AB fica 4 vezes maior.",
-                      "No vídeo AB era 20; agora 4 × 20.",
-                      "Resposta: AB = 80."
+                      "B = (60, 45): os lados medem 60 e 45.",
+                      "Lados 3 vezes maiores: AB fica 9 vezes maior.",
+                      "Antes AB era 25; agora 9 × 25.",
+                      "Resposta: AB = 225."
                     ],
                     "pergunta": "O que está errado na linha 2?",
                     "itens": [
-                      "Só os quadrados ficam 4 vezes maiores. AB dobra: 2 × 20 = 40.",
+                      "Só os quadrados ficam 9 vezes maiores. AB triplica: 3 × 25 = 75.",
                       "AB fica igual: o triângulo tem a mesma forma.",
-                      "AB soma os lados novos: 24 + 32 = 56."
+                      "AB soma os lados novos: 60 + 45 = 105."
                     ]
                   }
                 },
@@ -206,15 +192,23 @@
                   "mechanic": "aula_inv_malha",
                   "registro": [
                     {
-                      "certo": 40,
+                      "certo": 75,
                       "erros": [
                         {
-                          "valor": 56,
-                          "fala": "Pela malha são 56. AB é a reta."
+                          "valor": 105,
+                          "fala": "Pela malha são 105. AB é a reta."
                         },
                         {
-                          "valor": 1600,
-                          "fala": "1600 é AB vezes AB."
+                          "valor": 5625,
+                          "fala": "5625 é AB vezes AB."
+                        },
+                        {
+                          "valor": 225,
+                          "fala": "225 = 9 × 25 usa o fator da área. AB é um comprimento, como os lados."
+                        },
+                        {
+                          "valor": 25,
+                          "fala": "25 é a AB de antes. Os lados agora são maiores."
                         }
                       ]
                     }
@@ -222,7 +216,7 @@
                   "realce": [
                     {
                       "lacuna": 0,
-                      "valor": 56,
+                      "valor": 105,
                       "marca": "malha"
                     },
                     {
@@ -230,21 +224,21 @@
                       "marca": "quad"
                     }
                   ],
-                  "explanation": "AB = 40: o triângulo dobrou, e a distância também dobrou.",
+                  "explanation": "AB = 75: os lados triplicaram, e a distância também triplicou.",
                   "previsao": 0,
                   "revisao": {
                     "errada": 1,
                     "falasLinhas": [
-                      "Esta está certa: 24 para a direita e 32 para cima.",
+                      "Esta está certa: 60 para a direita e 45 para cima.",
                       "",
                       "Esta só repete o erro de antes. Procure onde ele começou.",
                       "A resposta vem do erro de antes. Procure onde ele começou."
                     ],
                     "certo": 0,
                     "falas": [
-                      "AB = 40: o triângulo dobrou, e a distância também dobrou.",
-                      "A forma é a mesma, mas os lados cresceram. 20 × 20 = 400 não dá 1600.",
-                      "Pela malha são 56. AB é a reta, mais curta."
+                      "AB = 75: os lados triplicaram, e a distância também triplicou.",
+                      "A forma é a mesma, mas os lados cresceram. 25 × 25 = 625 não dá 5625.",
+                      "Pela malha são 105. AB é a reta, mais curta."
                     ]
                   }
                 }
@@ -256,14 +250,14 @@
     },
     {
       "key": "video-14-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 14-coordenadas.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Revisão com critério: o fator da rampa\n\nFala integral e direção visual no roteiro 14-coordenadas.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar pontos e movimentos no plano, conferindo condições e resultado.",
+      "title": "O endereço e a distância",
+      "objective": "Localizar um ponto pelo par ordenado, andando primeiro na horizontal e depois na vertical, distinguir o caminho pela malha da distância em linha reta, calcular a distância pela soma das áreas dos quadrados sobre os lados e prever o que acontece com ela quando a malha muda de escala.",
       "intent": "explanation",
       "blockKeys": ["video-14-ideia"],
       "workspaceKey": null,
@@ -276,8 +270,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Endereço de um ponto",
-      "objective": "Explicar e aplicar pontos e movimentos no plano, conferindo condições e resultado.",
+      "title": "Refazer as contas ou usar o fator",
+      "objective": "Localizar um ponto pelo par ordenado, andando primeiro na horizontal e depois na vertical, distinguir o caminho pela malha da distância em linha reta, calcular a distância pela soma das áreas dos quadrados sobre os lados e prever o que acontece com ela quando a malha muda de escala.",
       "intent": "explanation",
       "blockKeys": ["video-14-ideia-1"],
       "workspaceKey": null,
@@ -289,65 +283,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Andar pela malha",
-      "objective": "Explicar e aplicar pontos e movimentos no plano, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-14-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-14-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Distâncias e áreas na malha",
-      "objective": "Explicar e aplicar pontos e movimentos no plano, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-14-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-14-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Simetria e reflexão por coordenadas",
-      "objective": "Explicar e aplicar pontos e movimentos no plano, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-14-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-14-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Coordenadas para argumentar",
-      "objective": "Explicar e aplicar pontos e movimentos no plano, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-14-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-14-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar pontos e movimentos no plano, conferindo condições e resultado.",
+      "objective": "Localizar um ponto pelo par ordenado, andando primeiro na horizontal e depois na vertical, distinguir o caminho pela malha da distância em linha reta, calcular a distância pela soma das áreas dos quadrados sobre os lados e prever o que acontece com ela quando a malha muda de escala.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -360,8 +298,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar pontos e movimentos no plano, conferindo condições e resultado.",
+      "title": "Revisão com critério: o fator da rampa",
+      "objective": "Localizar um ponto pelo par ordenado, andando primeiro na horizontal e depois na vertical, distinguir o caminho pela malha da distância em linha reta, calcular a distância pela soma das áreas dos quadrados sobre os lados e prever o que acontece com ela quando a malha muda de escala.",
       "intent": "explanation",
       "blockKeys": ["video-14-conferir"],
       "workspaceKey": null,
@@ -373,5 +311,11 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": [
+    "verificacao",
+    "video-14-ideia-2",
+    "video-14-ideia-3",
+    "video-14-ideia-4",
+    "video-14-ideia-5"
+  ]
 }

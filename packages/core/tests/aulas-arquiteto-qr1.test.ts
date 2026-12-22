@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { AULAS_ARQUITETO } from '../src/activity-games/aulas-arquiteto'
+import { AULAS_ARQUITETO_BASE } from '../src/activity-games/aulas-arquiteto'
 import { AULAS_INVENTOR } from '../src/activity-games/aulas-inventor'
 import { faiscaGameDecides, faiscaGameHasCheckButton } from '../src/activity-games/decides'
 import { evaluateFaiscaGame } from '../src/activity-games/evaluate'
@@ -928,7 +928,7 @@ describe('aulas do Arquiteto, grupo qr1 (A01–A09, A11, A12)', () => {
     expect(Object.keys(QR1_AULAS).map(Number)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12])
     for (const [aula, par] of Object.entries(QR1_AULAS)) {
       expect(par).toHaveLength(2)
-      expect(AULAS_ARQUITETO[Number(aula)]).toBe(par)
+      expect(AULAS_ARQUITETO_BASE[Number(aula)]).toBe(par)
     }
     expect(todos()).toHaveLength(22)
   })

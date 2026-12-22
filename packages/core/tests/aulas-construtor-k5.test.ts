@@ -225,7 +225,7 @@ describe('aulas do Construtor, grupo 5 (C21–C25)', () => {
         linhasMax: 6,
         prontos: [[1, 11]],
       },
-      { mechanic: 'aula_con_diagonais', momento: 1, lados: 13, lacunas: [lac(4, 4)] },
+      { mechanic: 'aula_con_diagonais', momento: 1, lados: 15, lacunas: [lac(4, 4)] },
       { mechanic: 'aula_con_diagonais', momento: 1, lados: 9, lacunas: [lac(3, 3)] },
     ]
     for (const config of bad) expect(FaiscaGameConfigSchema.safeParse(config).success).toBe(false)

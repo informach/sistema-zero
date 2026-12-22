@@ -1,4 +1,4 @@
-import { AULAS_ARQUITETO } from '../aulas-arquiteto'
+import { AULAS_ARQUITETO_BASE } from '../aulas-arquiteto'
 import type { AulaFaiscaMomento, AulasFaiscaDoGrupo } from './aulas-tipos'
 import { momentoDe, type PassoVis, temaVisionario, visionario } from './wr-comum'
 
@@ -33,8 +33,8 @@ const par = (
     m2?: Parameters<typeof visionario>[3]
   }> = {},
 ): readonly [AulaFaiscaMomento, AulaFaiscaMomento] => [
-  visionario(momentoDe(AULAS_ARQUITETO, aulaArquiteto, 1), temaVisionario(aula), m1, muda.m1),
-  visionario(momentoDe(AULAS_ARQUITETO, aulaArquiteto, 2), temaVisionario(aula), m2, muda.m2),
+  visionario(momentoDe(AULAS_ARQUITETO_BASE, aulaArquiteto, 1), temaVisionario(aula), m1, muda.m1),
+  visionario(momentoDe(AULAS_ARQUITETO_BASE, aulaArquiteto, 2), temaVisionario(aula), m2, muda.m2),
 ]
 
 /** A lacuna "a sobra ☐ fica" do registro do monte (a 2ª da A22): na V23, a única. */
@@ -595,17 +595,17 @@ export const WR2_AULAS: AulasFaiscaDoGrupo = {
   22: par(22, 22, [V22_M1, V22_M2]),
   // V23 · O argumento que se confere (base A22, momentos trocados): (3, 9) e (5, 8); 5 peças e o 12.
   23: [
-    visionario(momentoDe(AULAS_ARQUITETO, 22, 2), temaVisionario(23), V23_M1, {
+    visionario(momentoDe(AULAS_ARQUITETO_BASE, 22, 2), temaVisionario(23), V23_M1, {
       prompt: 'Dois montes: a = 3 e b = 9. Passe 1 de b para a, 3 vezes. Alvo: (5, 8).',
       rever: 'No vídeo: de (3, 9), a + 1 e b − 1 conservam a soma 12; (5, 8) soma 13. (5, 7) dá.',
       config: { momento: 1 },
     }),
-    visionario(momentoDe(AULAS_ARQUITETO, 22, 1), temaVisionario(23), V23_M2, {
+    visionario(momentoDe(AULAS_ARQUITETO_BASE, 22, 1), temaVisionario(23), V23_M2, {
       prompt: 'Agora um monte de 5 peças. Cada jogada põe 2 ou tira 2. Jogue 4 vezes; alvo 12.',
       explanation: 'Isso! Todo número do jogo é ímpar, e 12 é par: não dá.',
       // Só "a sobra ☐ fica": o desenho já mostra a 1ª sobra (a lacuna 2 da A22 vira a única).
       config: { momento: 2, lacunas: [1], sobraNoDesenho: true },
-      solution: { registro: sobraQueFica(momentoDe(AULAS_ARQUITETO, 22, 1)) },
+      solution: { registro: sobraQueFica(momentoDe(AULAS_ARQUITETO_BASE, 22, 1)) },
     }),
   ],
 }

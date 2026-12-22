@@ -1,14 +1,14 @@
 # Aula 11 · Bases diferentes e porcentagens de trás para frente
 
-**Objetivo observável:** Explicar e aplicar bases diferentes e porcentagens de trás para frente, conferindo condições e resultado.
+**Objetivo observável:** Calcular um aumento seguido de um desconto refazendo a base depois de cada mudança, escrever cada mudança como um fator e usar o fator acumulado para prever o resultado com outro valor inicial e para voltar ao valor de antes.
 
 **Pré-requisitos e apoio:** Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade. Comparar estratégias com critérios. Manter exemplos e consulta disponíveis; ensinar a notação antes de exigi-la.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-11.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão Arquiteto (13 e 14 anos) do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; todo adolescente ilustrado é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
 
-**Evolução dos personagens:** usar Dedé e Debinha em transição ou versão adolescente adequada a esta faixa. Preservar a fisionomia reconhecível dos originais; amadurecer proporções, postura, expressão e figurino. Conferir lado a lado com as referências oficiais antes de aprovar a arte.
+**Pausas:** cada `[short pause]` depois de uma pergunta, de uma previsão, de um pedido de justificativa ou de revisão é a vez de quem assiste. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -16,106 +16,57 @@
 
 **Modelo:** Conectar exemplo, representação visual e expressão. Comparar métodos pelo que cada um torna visível e pelas condições de validade.
 
-**Participacao:** Escolher entre representações, registrar hipótese e justificar uma exclusão. Aceitar planejamento oral, desenho ou esquema.
+**Participação:** Escolher entre representações, registrar hipótese e justificar uma exclusão. Aceitar planejamento oral, desenho ou esquema.
 
 **Retirada:** Retirar o modelo de resolução em um novo caso, mantendo exemplos e convenções para consulta. Pedir uma alteração que revele compreensão.
 
-**Evidencia:** Argumento verificável, contraexemplo quando cabível e revisão de uma solução. Não inferir transferência a outros domínios de um único acerto.
+**Evidência:** Argumento verificável, contraexemplo quando cabível e revisão de uma solução. Não inferir transferência a outros domínios de um único acerto.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · A ideia que organiza a solução
+## Parte 1 · Por cento de quê?
 
 **Clipe:** `video-11-ideia`
 
-**Na tela:** No "Percentuais iguais podem representar quantidades diferentes quando as bases diferem", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "O ingresso do festival de bandas custava cinquenta reais no primeiro lote.", sala do grêmio; na TV, o cartaz do festival: “1º lote: R$ 50”, “2º lote: +20%”, “Na porta: −20% com carteirinha”. Debinha com o violão nas costas; Dedé ao lado. Helena à esquerda. No "A Debinha escreveu a conta em linhas e concluiu: subiu vinte e desceu vinte, então voltou aos cinquenta.", o quadro de investigação; na área Hipótese, a solução da Debinha em linhas numeradas: 1. “2º lote: 50 + 20% de 50 = 60.” 2. “Na porta: 60 − 20% de 50 = 50.” 3. “Resposta: volta a R$ 50.”. No "Por cento quer dizer em cada cem: vinte por cento de uma base B são vinte centésimos de B.", uma barra de R$ 50 em 10 colunas de 5; em cima, “100% = 50”; uma coluna com “10% = 5”; embaixo, “20% de B = 20/100 × B” e “B: a base, o valor antes da mudança”. No "Subir vinte por cento é ganhar duas colunas, dez reais: o segundo lote custou sessenta.", duas colunas novas de 5 se encaixam no fim da barra; o total vira 60. No "E o desconto da porta: vinte por cento de qual barra?", pausa de 3 s: a barra de 50 e a de 60, uma sobre a outra, na mesma escala; nada se mexe. No "Da barra de sessenta, que agora é a base.", a barra de 60 se redivide em 10 colunas de 6; duas saem; 48 aparece; uma linha tracejada no 50 mostra que a barra ficou antes dela. No "A linha dois da Debinha usou a base velha.", na solução em linhas, o “de 50” da linha 2 ganha contorno e vira “de 60”; a resposta vira “R$ 48”. No "Aponte a barra que é a base do desconto e diga quanto vale uma coluna dela.", pausa de 3 s: as duas barras paradas, uma sobre a outra, com a solução corrigida ao lado.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Percentuais iguais podem representar quantidades diferentes quando as bases diferem. Se um grupo cresce de quarenta para cinquenta pessoas, o aumento é dez sobre quarenta; para voltar de cinquenta a quarenta, a redução é dez sobre cinquenta. Em mudanças sucessivas, multiplique os fatores correspondentes. Dois descontos de dez por cento deixam oitenta e um por cento do valor inicial. Para recuperar uma quantidade original, divida pelo fator acumulado. Diferencie diferença de taxas, em pontos percentuais, de variação relativa. Problemas de mistura e participação exigem atualizar numerador e denominador quando elementos entram, saem ou mudam de grupo. Escolha uma quantidade inicial conveniente quando o problema só envolve proporções, justificando por que a escala não altera a relação.
+[upbeat, welcoming voice] O ingresso do festival de bandas custava cinquenta reais no primeiro lote. No segundo lote, subiu vinte por cento, e na porta, com a carteirinha, teve vinte por cento de desconto. [thoughtful] A Debinha escreveu a conta em linhas e concluiu: subiu vinte e desceu vinte, então voltou aos cinquenta. [confident, clear, unhurried voice] Por cento quer dizer em cada cem: vinte por cento de uma base B são vinte centésimos de B. A barra dos cinquenta reais tem dez colunas de cinco reais, e cada coluna é dez por cento. Subir vinte por cento é ganhar duas colunas, dez reais: o segundo lote custou sessenta. [curious] E o desconto da porta: vinte por cento de qual barra? [short pause] [interested, animated voice] Da barra de sessenta, que agora é a base. Ela tem dez colunas de seis reais; tirar duas é tirar doze, e na porta o ingresso saiu por quarenta e oito, menos que no primeiro lote. [reassuring, encouraging voice] A linha dois da Debinha usou a base velha. Em cada passo, pergunte: por cento de quê? [upbeat, encouraging voice] Aponte a barra que é a base do desconto e diga quanto vale uma coluna dela. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Sobre qual valor?
+## Parte 2 · Passo a passo ou por fatores
 
 **Clipe:** `video-11-ideia-1`
 
-**Na tela:** No "Declare as condições e confira os fundamentos usados neste exemplo", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Quanto é 25% de 100? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Diga a qual quantidade a porcentagem se refere em cada etapa.].
+**Na tela:** No "O Dedé vende camisetas do canal.", quarto do Dedé; no notebook, a loja do canal com a camiseta: “R$ 40”, “+50%” e “promoção −20%”. Debinha sentada na cama. Helena à esquerda. No "A Debinha foi passo a passo: metade de quarenta são vinte, e foi para sessenta; vinte por cento de sessenta são doze, e ficou em quarenta e oito.", na metade esquerda, as contas da Debinha, uma linha de cada vez: 40 + 20 = 60 e 60 − 12 = 48. No "O Dedé escreveu fatores: aumentar cinquenta por cento é multiplicar por um vírgula cinco, o valor todo e mais a metade; tirar vinte por cento é multiplicar por zero vírgula oito.", na metade direita, na mesma altura: 40 × 1,5 × 0,8; embaixo de 1,5, “100% + 50%”; embaixo de 0,8, “100% − 20%”. No "O que o jeito do Dedé mostra que o da Debinha não mostra?", pausa de 3 s: as duas metades paradas, lado a lado. No "Um vírgula cinco vezes zero vírgula oito dá um vírgula dois: as duas mudanças viram um fator só, que vale para qualquer preço do começo.", 1,5 × 0,8 = 1,2 acende; 40 × 1,2 = 48, o mesmo 48 das contas; uma seta volta de 48 para 40 com “÷ 1,2”; embaixo das contas, “um preço”; embaixo dos fatores, “qualquer preço”. No "Agora é a sua vez.", fusão para o palco do jogo da aula 11; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Aumentar 30%”, “Nova base”, “Tirar 25%”. No "A barra toda é cem por cento, igual a quatrocentos.", visual do jogo: a barra de 10 colunas com “100% = 400” e os três lugares de coluna nova vazios. No "Antes de tocar, aposte: aumenta trinta por cento e depois diminui vinte e cinco.", pausa de 3 s: nenhuma coluna nova.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Declare as condições e confira os fundamentos usados neste exemplo. Diga a qual quantidade a porcentagem se refere em cada etapa. Quanto é 25% de 100? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 25% é um quarto: 100 dividido por 4 é igual a 25. Separe leitura da notação, cálculo e relação matemática ao revisar. Compare outro caso: Uma escola tem 480 estudantes e 35% deles usam transporte escolar. Quantos usam transporte escolar? Pause para tentar. Ao continuar, confira: 35% de 480 é igual a 0,35 vezes 480 é igual a 168.
+[upbeat, welcoming voice] O Dedé vende camisetas do canal. A camiseta custava quarenta reais; ele aumentou cinquenta por cento e, na promoção, deu vinte por cento de desconto. [engaging, energetic, conversational voice] A Debinha foi passo a passo: metade de quarenta são vinte, e foi para sessenta; vinte por cento de sessenta são doze, e ficou em quarenta e oito. O Dedé escreveu fatores: aumentar cinquenta por cento é multiplicar por um vírgula cinco, o valor todo e mais a metade; tirar vinte por cento é multiplicar por zero vírgula oito. [curious] O que o jeito do Dedé mostra que o da Debinha não mostra? [short pause] [pleased, lively voice] Um vírgula cinco vezes zero vírgula oito dá um vírgula dois: as duas mudanças viram um fator só, que vale para qualquer preço do começo. E ele anda de trás para frente: para voltar ao preço de antes, divida por um vírgula dois. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: aumentar trinta por cento, fazer a nova base e tirar vinte e cinco por cento. [engaging, energetic, conversational voice] A barra toda é cem por cento, igual a quatrocentos. [curious] Antes de tocar, aposte: aumenta trinta por cento e depois diminui vinte e cinco. Volta a quatrocentos? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Parte 3 · Aumentos e descontos em sequência
+## Faça você
 
-**Clipe:** `video-11-ideia-2`
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a revisão da solução de um colega: tocar a linha com o erro e escolher a correção entre três cartões. Depois do jogo, o vídeo 3 revisa com critério uma solução escrita em linhas, com o engano comum da aula, e fecha a aula.
 
-**Na tela:** No "Escolha uma representação e diga o que ela ajuda a enxergar", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Quanto é 25% de 120? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Diga a qual quantidade a porcentagem se refere em cada etapa.].
+1. **Como no vídeo:** A barra toda é 100% = 400. Aumente 30%: toque nas colunas novas. Rever: “No vídeo: em cada passo, pergunte: por cento de quê?”
+2. **Agora outro caso:** Agora 200 aumenta 30% e depois perde 25% do novo valor. Use a barra. Rever: “No vídeo: as duas mudanças viram um fator só, que vale para qualquer preço do começo.”
 
-**Fala para ElevenLabs:**
+**Verificação da apostila:** Uma quantidade de 400 aumenta 20% e depois diminui 25% do novo valor. Qual é o resultado? Referência para quem acompanha: 400×1,2×0,75=360.
 
-```text
-[engaging, energetic, conversational voice] Escolha uma representação e diga o que ela ajuda a enxergar. Diga a qual quantidade a porcentagem se refere em cada etapa. Quanto é 25% de 120? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 25% é um quarto: 120 dividido por 4 é igual a 30. Compare sua escolha com o método mostrado, usando as mesmas condições. Compare outro caso: Um produto de R$ 200 teve aumento de 10% e depois desconto de 10%. Qual é o preço final, em reais? Pause para tentar. Ao continuar, confira: 200 vezes 1,1 é igual a 220; 220 vezes 0,9 é igual a 198.
-```
+**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
 
-## Parte 4 · De trás para frente
-
-**Clipe:** `video-11-ideia-3`
-
-**Na tela:** No "Antes de conferir, procure uma segunda maneira de começar", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma quantidade de 200 aumenta 20% e depois diminui 25% do novo valor. Qual é o resultado? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Diga a qual quantidade a porcentagem se refere em cada etapa.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Antes de conferir, procure uma segunda maneira de começar. Diga a qual quantidade a porcentagem se refere em cada etapa. Uma quantidade de 200 aumenta 20% e depois diminui 25% do novo valor. Qual é o resultado? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 200 vezes 1,2 vezes 0,75 é igual a 180. Explique qual método organiza melhor os dados deste caso e por quê. Compare outro caso: Depois de um aumento de 25%, um produto passou a custar R$ 150. Quanto custava antes, em reais? Pause para tentar. Ao continuar, confira: 150 dividido por 1,25 é igual a 120.
-```
-
-## Parte 5 · Comparar percentuais com bases diferentes
-
-**Clipe:** `video-11-ideia-4`
-
-**Na tela:** No "Considere uma alteração e pergunte se o método continua válido", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma quantidade de 300 aumenta 20% e depois diminui 25% do novo valor. Qual é o resultado? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Diga a qual quantidade a porcentagem se refere em cada etapa.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Considere uma alteração e pergunte se o método continua válido. Diga a qual quantidade a porcentagem se refere em cada etapa. Uma quantidade de 300 aumenta 20% e depois diminui 25% do novo valor. Qual é o resultado? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 300 vezes 1,2 vezes 0,75 é igual a 270. Procure uma condição necessária ou um contraexemplo permitido, sem depender da aparência. Compare outro caso: Uma loja dá 25% de desconto em um tênis de R$ 200; outra dá R$ 40 de desconto no mesmo tênis. Qual oferta é melhor? Pause para tentar. Ao continuar, confira: 25% de 200 é igual a 50, mais que 40.
-```
-
-## Parte 6 · Porcentagem para decidir
-
-**Clipe:** `video-11-ideia-5`
-
-**Na tela:** No "Construa uma justificativa verificável antes de consultar a referência", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma quantidade aumenta 20% e depois diminui 20%. Ela volta ao início? Prove com fatores e explique a diferença entre as bases. Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Diga a qual quantidade a porcentagem se refere em cada etapa.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Construa uma justificativa verificável antes de consultar a referência. Diga a qual quantidade a porcentagem se refere em cada etapa. Uma quantidade aumenta 20% e depois diminui 20%. Ela volta ao início? Prove com fatores e explique a diferença entre as bases. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Não. O fator é 1,2 vezes 0,8 é igual a 0,96: fica 4% abaixo do início. O desconto usa a base já aumentada. Revise a conclusão, as hipóteses e os casos excluídos. Métodos diferentes podem produzir argumentos corretos. Compare outro caso: Uma promoção 'leve 3, pague 2' equivale a um desconto de: Pause para tentar. Ao continuar, confira: Paga-se 2 de 3: economiza-se 1 dividido por 3 do preço dos três produtos, cerca de 33%.
-```
-
-## Parte 7 · Uma escolha sua
+## Parte 3 · Revisão com critério: a base do segundo mês
 
 **Clipe:** `video-11-conferir`
 
-**Na tela:** No "Somar taxas sucessivas ou dividir pela quantidade final quando a pergunta pede variação sobre a inicial", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "Na horta comunitária, a turma colheu oitenta quilos de verduras em março.", horta comunitária; numa lousa de giz, “Março: 80 kg”, “Abril: +25%”, “Maio: −10% em relação a abril”; Debinha com uma caixa de alfaces, Dedé com o regador. Helena à esquerda. No "A Debinha escreveu a solução em quatro linhas.", a solução da Debinha em linhas numeradas: 1. “Abril: 80 + 25% de 80 = 100.” 2. “Maio: 10% de 80 = 8.” 3. “100 − 8 = 92.” 4. “Resposta: 92 kg.”. No "Qual linha tem a falha?", pausa de 3 s: nada se mexe. No "A linha dois.", o “de 80” da linha 2 ganha contorno; uma seta liga a linha 2 ao 100 da linha 1. No "Dez por cento de cem são dez quilos: em maio, a turma colheu noventa.", uma barra de 100 em 10 colunas de 10; uma coluna sai; 90 aparece. No "A Debinha corrigiu a linha dois e conferiu com fatores: oitenta vezes um vírgula vinte e cinco vezes zero vírgula nove dá noventa.", a Debinha troca a linha 2 por “Maio: 10% de 100 = 10” e a resposta por “90 kg”; embaixo, 80 × 1,25 × 0,9 = 90 com visto. No "Justifique em voz alta por que a base do desconto de maio é a colheita de abril.", pausa de 3 s: a solução corrigida parada, com a conferência pelos fatores.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Somar taxas sucessivas ou dividir pela quantidade final quando a pergunta pede variação sobre a inicial. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] Na horta comunitária, a turma colheu oitenta quilos de verduras em março. Em abril, colheu vinte e cinco por cento a mais, e em maio, dez por cento a menos que em abril. [engaging, energetic, conversational voice] A Debinha escreveu a solução em quatro linhas. [curious] Qual linha tem a falha? [short pause] [reassuring, encouraging voice] A linha dois. O critério é perguntar: dez por cento de quê? O enunciado diz dez por cento a menos que em abril, então a base é a colheita de abril, cem quilos, e não os oitenta de março. [confident, clear, unhurried voice] Dez por cento de cem são dez quilos: em maio, a turma colheu noventa. [pleased, lively voice] A Debinha corrigiu a linha dois e conferiu com fatores: oitenta vezes um vírgula vinte e cinco vezes zero vírgula nove dá noventa. [upbeat, encouraging voice] Justifique em voz alta por que a base do desconto de maio é a colheita de abril. [short pause] Quando terminar, clique em Concluir aula.
 ```
-
-## Verificação formativa
-
-Uma quantidade de 400 aumenta 20% e depois diminui 25% do novo valor. Qual é o resultado?
-
-**Referência para quem acompanha:** 400×1,2×0,75=360.
-
-## Experiência ou aplicação breve
-
-Barras comparativas com bases nomeadas e tabela antes/depois; a alteração da base fica visível.
-
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

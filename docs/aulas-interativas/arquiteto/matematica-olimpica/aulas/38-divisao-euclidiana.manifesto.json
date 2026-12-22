@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-38-ideia",
-      "plannedVideo": "Título: Dividir em etapas e interpretar o resto\n\nFala integral e direção visual no roteiro 38-divisao-euclidiana.roteiro.md, Parte 1."
+      "plannedVideo": "Título: O zero do quociente\n\nFala integral e direção visual no roteiro 38-divisao-euclidiana.roteiro.md, Parte 1."
     },
     {
       "key": "video-38-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 38-divisao-euclidiana.roteiro.md, Parte 2."
+      "plannedVideo": "Título: O que a calculadora esconde\n\nFala integral e direção visual no roteiro 38-divisao-euclidiana.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,11 +26,11 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: 1125 é igual a 7 vezes 160 mais 5.",
+              "rever": "No vídeo: quando um tamanho de grupo não cabe, a etapa vale zero, e o zero fica no quociente.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Qual é o resto de 1125 dividido por 7? Tire grupos de 7 do estoque.",
+                "prompt": "Qual é o resto de 2130 dividido por 7? Tire grupos de 7 do estoque.",
                 "hints": [
                   "Comece pelos grupos grandes.",
                   "Quando não couber, passe para os menores."
@@ -38,7 +38,7 @@
                 "config": {
                   "mechanic": "aula_con_divisao",
                   "momento": 1,
-                  "dividendo": 1125,
+                  "dividendo": 2130,
                   "divisor": 7,
                   "lacunas": [
                     {
@@ -53,74 +53,71 @@
                   "plano": ["Grupos grandes", "Grupos menores", "O que sobra"],
                   "tema": "#b3261e",
                   "previsao": {
-                    "pergunta": "1125 ÷ 7: dá mais de 100 grupos?",
-                    "opcoes": ["Mais de 100", "Menos de 100"]
+                    "pergunta": "2130 ÷ 7: quantos algarismos tem o número de grupos?",
+                    "opcoes": ["2", "3", "4"]
                   },
                   "revisao": {
-                    "titulo": "A solução de um colega para 1125 ÷ 7",
+                    "titulo": "A solução de um colega para 2130 ÷ 7",
                     "linhas": [
-                      "100 grupos de 7 usam 700. Restam 425.",
-                      "50 grupos de 7 usam 350. Restam 75.",
-                      "Restam 75: já é pouco, então paro aqui.",
-                      "Resposta: o resto é 75."
+                      "300 grupos de 7 usam 2100. Restam 30.",
+                      "Grupos de 10 não cabem em 30; pulo essa etapa.",
+                      "4 grupos de 7 usam 28. Restam 2.",
+                      "Resposta: 2130 = 7 × 34 + 2."
                     ],
-                    "pergunta": "Como fica a linha 3 certa?",
+                    "pergunta": "O que está errado na linha 4?",
                     "itens": [
-                      "Paro aqui, porque 75 é menos que 100.",
-                      "Em 75 ainda cabem grupos de 7: sigo até sobrar menos que 7.",
-                      "Tiro mais 1 grupo de 7: restam 68, o resto."
+                      "Nada: 3 e 4 são os grupos que ele tirou.",
+                      "São 300 + 4 = 304 grupos: 2130 = 7 × 304 + 2.",
+                      "O resto está errado: deveria ser 30."
                     ]
-                  }
+                  },
+                  "semAntecipar": true
                 },
                 "solution": {
                   "mechanic": "aula_con_divisao",
                   "registro": [
                     {
-                      "certo": 160,
+                      "certo": 304,
                       "erros": [
                         {
-                          "valor": 1120,
-                          "fala": "1120 é o que os grupos usaram. Aqui vai quantos grupos."
+                          "valor": 2128,
+                          "fala": "2128 é o que os grupos usaram. Aqui vai quantos grupos."
                         },
                         {
-                          "valor": 106,
-                          "fala": "Cada toque do meio são 10 grupos. Veja o contador de grupos."
+                          "valor": 34,
+                          "fala": "Os 3 toques de 100 grupos valem 300. Confira as tiradas de cada tamanho."
+                        },
+                        {
+                          "valor": 340,
+                          "fala": "340 grupos de 7 usariam 2380, mais que 2130. Confira as tiradas de cada tamanho."
                         },
                         {
                           "valor": 7,
-                          "fala": "Cada toque do meio são 10 grupos. Veja o contador de grupos."
-                        },
-                        {
-                          "valor": 16,
-                          "fala": "Cada toque do meio são 10 grupos. Veja o contador de grupos."
-                        },
-                        {
-                          "valor": 5,
-                          "fala": "5 é o que sobrou. Aqui vai quantos grupos."
+                          "fala": "7 é o tamanho do grupo. Aqui vai quantos grupos."
                         }
                       ],
                       "outro": "Confira: some os grupos de cada etapa."
                     },
                     {
-                      "certo": 5,
+                      "certo": 2,
                       "outro": "Confira: o resto é o que fica no estoque no fim."
                     }
                   ],
-                  "explanation": "Isso! 1125 = 7 × 160 + 5. Sobram 5: o resto é 5.",
-                  "previsao": 0,
+                  "explanation": "Isso! 2130 = 7 × 304 + 2. Sobram 2: o resto é 2, menor que 7.",
+                  "previsao": 1,
                   "revisao": {
-                    "errada": 2,
+                    "errada": 3,
                     "falasLinhas": [
-                      "Esta está certa: 1125 − 700 = 425.",
-                      "Esta está certa: 425 − 350 = 75.",
-                      "",
-                      "A resposta vem do erro de antes. Procure onde ele começou."
+                      "Esta está certa: 7 × 300 = 2100, e 2130 − 2100 = 30.",
+                      "Esta está certa: 10 grupos de 7 usam 70, mais que 30.",
+                      "Esta está certa: 30 − 28 = 2.",
+                      ""
                     ],
                     "certo": 1,
                     "falas": [
-                      "O resto tem de ser menor que 7, não que 100. Em 75 ainda cabem grupos.",
-                      "Isso! 1125 = 7 × 160 + 5. Sobram 5: o resto é 5.",
-                      "Em 68 ainda cabem grupos de 7. O resto tem de ser menor que 7."
+                      "O 3 vale 300 grupos. Confira: 7 × 34 = 238, longe de 2130.",
+                      "Isso! 2130 = 7 × 304 + 2. Sobram 2: o resto é 2, menor que 7.",
+                      "Em 30 ainda cabem grupos de 7. O resto tem de ser menor que 7."
                     ]
                   }
                 }
@@ -129,17 +126,17 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: cem grupos de 7 usam 700 e deixam 534. Depois, grupos menores.",
+              "rever": "No vídeo: o resto é sempre menor que o divisor; se não for, ainda cabe mais um grupo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora 950 dividido por 6. Tire os grupos e digite só o resto.",
-                "hints": ["Tire 100 grupos de 6, depois grupos de 10, depois de 1. O que sobra?"],
+                "prompt": "Agora 862 dividido por 8. Tire os grupos e digite só o resto.",
+                "hints": ["Tire 100 grupos de 8, depois grupos de 10, depois de 1. O que sobra?"],
                 "config": {
                   "mechanic": "aula_con_divisao",
                   "momento": 2,
-                  "dividendo": 950,
-                  "divisor": 6,
+                  "dividendo": 862,
+                  "divisor": 8,
                   "lacunas": [
                     {
                       "caixas": 1,
@@ -149,54 +146,63 @@
                   "plano": ["Grupos grandes", "Grupos menores", "O que sobra"],
                   "tema": "#b3261e",
                   "previsao": {
-                    "pergunta": "950 ÷ 6: o resto pode ser 6?",
+                    "pergunta": "862 ÷ 8: o resto pode passar de 7?",
                     "opcoes": ["Pode", "Não pode"]
                   },
                   "revisao": {
-                    "titulo": "Outra solução, para 950 ÷ 6",
+                    "titulo": "Outra solução, para 862 ÷ 8",
                     "linhas": [
-                      "950 ÷ 6: a pergunta é o resto.",
-                      "O resto é o último algarismo, como em 1125 ÷ 7.",
-                      "O último algarismo de 950 é 0.",
-                      "Resposta: o resto é 0, a divisão é exata."
+                      "862 ÷ 8: a pergunta é o resto.",
+                      "Na calculadora, 862 ÷ 8 = 107,75.",
+                      "O resto é o que vem depois da vírgula: 75.",
+                      "Resposta: o resto é 75."
                     ],
-                    "pergunta": "O que está errado na linha 2?",
+                    "pergunta": "O que está errado na linha 3?",
                     "itens": [
-                      "Nada: o resto é sempre o último algarismo.",
-                      "O resto é o primeiro algarismo, 9.",
-                      "Um caso só não prova a regra. Os grupos dizem: 950 = 6 × 158 + 2."
+                      "Nada: o que vem depois da vírgula é o que sobra.",
+                      "0,75 é parte de um grupo: 0,75 × 8 = 6. Então 862 = 8 × 107 + 6.",
+                      "O resto é o 7 depois da vírgula."
                     ]
-                  }
+                  },
+                  "semAntecipar": true
                 },
                 "solution": {
                   "mechanic": "aula_con_divisao",
                   "registro": [
                     {
-                      "certo": 2,
+                      "certo": 6,
                       "erros": [
                         {
-                          "valor": 158,
-                          "fala": "158 são os grupos. A pergunta é o resto."
+                          "valor": 107,
+                          "fala": "107 são os grupos. A pergunta é o resto."
+                        },
+                        {
+                          "valor": 2,
+                          "fala": "2 é o último algarismo de 862, não o que sobra. Tire os grupos."
+                        },
+                        {
+                          "valor": 75,
+                          "fala": "O resto da divisão por 8 tem de ser menor que 8."
                         }
                       ],
                       "outro": "Confira: o resto é o que fica no estoque no fim."
                     }
                   ],
-                  "explanation": "Isso! 950 = 6 × 158 + 2. O resto é 2.",
+                  "explanation": "Isso! 862 = 8 × 107 + 6. O resto é 6, menor que 8.",
                   "previsao": 1,
                   "revisao": {
-                    "errada": 1,
+                    "errada": 2,
                     "falasLinhas": [
                       "Esta está certa: são os dados da divisão.",
+                      "Esta está certa: 8 × 107,75 = 862.",
                       "",
-                      "É verdade, mas o último algarismo não dá o resto. O erro vem de antes.",
                       "A resposta vem do erro de antes. Procure onde ele começou."
                     ],
-                    "certo": 2,
+                    "certo": 1,
                     "falas": [
-                      "1135 também termina em 5, e 1135 ÷ 7 deixa resto 1.",
-                      "O resto da divisão por 6 tem de ser menor que 6.",
-                      "Isso! 950 = 6 × 158 + 2. O resto é 2."
+                      "O resto da divisão por 8 tem de ser menor que 8. 75 não pode ser.",
+                      "Isso! 862 = 8 × 107 + 6. O resto é 6, menor que 8.",
+                      "Os algarismos depois da vírgula são pedaços de grupo, não peças que sobram."
                     ]
                   }
                 }
@@ -210,8 +216,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Dividir em etapas e interpretar o resto",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "O zero do quociente",
+      "objective": "Dividir tirando grupos de cem, de dez e de um, escrever o dividendo como divisor vezes quociente mais resto, com o resto menor que o divisor, e dizer o que o resto significa na pergunta.",
       "intent": "explanation",
       "blockKeys": ["video-38-ideia"],
       "workspaceKey": null,
@@ -224,8 +230,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "O que a calculadora esconde",
+      "objective": "Dividir tirando grupos de cem, de dez e de um, escrever o dividendo como divisor vezes quociente mais resto, com o resto menor que o divisor, e dizer o que o resto significa na pergunta.",
       "intent": "explanation",
       "blockKeys": ["video-38-aplicar"],
       "workspaceKey": null,
@@ -239,7 +245,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Dividir tirando grupos de cem, de dez e de um, escrever o dividendo como divisor vezes quociente mais resto, com o resto menor que o divisor, e dizer o que o resto significa na pergunta.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

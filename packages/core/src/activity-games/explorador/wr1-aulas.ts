@@ -1,4 +1,4 @@
-import { AULAS_ARQUITETO } from '../aulas-arquiteto'
+import { AULAS_ARQUITETO_BASE } from '../aulas-arquiteto'
 import type { AulaFaiscaMomento, AulasFaiscaDoGrupo } from './aulas-tipos'
 import { momentoDe, type PassoVis, temaVisionario, visionario } from './wr-comum'
 
@@ -19,8 +19,8 @@ const par = (
   aulaArquiteto: number,
   [m1, m2]: readonly [PassoVis, PassoVis],
 ): readonly [AulaFaiscaMomento, AulaFaiscaMomento] => [
-  visionario(momentoDe(AULAS_ARQUITETO, aulaArquiteto, 1), temaVisionario(aula), m1),
-  visionario(momentoDe(AULAS_ARQUITETO, aulaArquiteto, 2), temaVisionario(aula), m2),
+  visionario(momentoDe(AULAS_ARQUITETO_BASE, aulaArquiteto, 1), temaVisionario(aula), m1),
+  visionario(momentoDe(AULAS_ARQUITETO_BASE, aulaArquiteto, 2), temaVisionario(aula), m2),
 ]
 
 export const WR1_AULAS: AulasFaiscaDoGrupo = {

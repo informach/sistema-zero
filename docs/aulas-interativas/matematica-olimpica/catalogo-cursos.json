@@ -108,7 +108,7 @@
     "slug": "matematica-olimpica-arquiteto",
     "estado": "autoria-local",
     "pasta": "docs/aulas-interativas/arquiteto/matematica-olimpica",
-    "apresentador": "A definir pela direção: Helena ou Júlio. Avatar em vídeo; nenhuma voz foi atribuída.",
+    "apresentador": "Helena, desenhada em flat 2D e com a voz do ElevenLabs; Dedé e Debinha atuam sem voz própria.",
     "didaticaDoPerfil": {
       "entrada": "Diagnosticar cálculo, leitura da notação e relação matemática separadamente. Uma iniciação deve manter contexto juvenil.",
       "modelo": "Conectar exemplo, representação visual e expressão. Comparar métodos pelo que cada um torna visível e pelas condições de validade.",
@@ -117,7 +117,7 @@
       "evidencia": "Argumento verificável, contraexemplo quando cabível e revisão de uma solução. Não inferir transferência a outros domínios de um único acerto."
     },
     "aulas": 38,
-    "partes": 186
+    "partes": 98
   },
   {
     "nome": "Visionário",

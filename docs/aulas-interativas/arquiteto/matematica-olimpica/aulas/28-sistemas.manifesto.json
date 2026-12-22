@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-28-ideia",
-      "plannedVideo": "Título: Duas condições precisam valer ao mesmo tempo\n\nFala integral e direção visual no roteiro 28-sistemas.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Suco e pão de queijo\n\nFala integral e direção visual no roteiro 28-sistemas.roteiro.md, Parte 1."
     },
     {
       "key": "video-28-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 28-sistemas.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Uma relação só não decide\n\nFala integral e direção visual no roteiro 28-sistemas.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,12 +26,14 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: subtraia as duas relações: resta um ingresso inteiro, de valor 11.",
+              "rever": "No vídeo: tirando uma relação da outra, a parte igual some.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "2 inteiros e 1 reduzido custam 28; 1 inteiro e 1 reduzido, 17. Leve a 2ª barra até a 1ª.",
-                "hints": ["Leve a 2ª barra até a 1ª: a parte igual some e sobra 1 inteiro."],
+                "hints": [
+                  "Leve a 2ª barra até a 1ª: a parte que as duas têm igual some. Olhe o que sobra."
+                ],
                 "config": {
                   "mechanic": "aula_arq_sistema",
                   "momento": 1,
@@ -171,12 +173,14 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: confira o mesmo par de valores nas duas condições.",
+              "rever": "No vídeo: a primeira relação sozinha tem muitos pares; a segunda escolhe um.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Agora 34 e 21. Tire a 2ª da 1ª e ache os dois preços.",
-                "hints": ["Tire a 2ª da 1ª: o que sobra é 1 inteiro."],
+                "hints": [
+                  "Tire a 2ª da 1ª e olhe o que sobra. Depois confira o par nas duas barras."
+                ],
                 "config": {
                   "mechanic": "aula_arq_sistema",
                   "momento": 2,
@@ -321,8 +325,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Duas condições precisam valer ao mesmo tempo",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Suco e pão de queijo",
+      "objective": "Resolver duas relações ao mesmo tempo tirando uma da outra para isolar um preço, achar o outro e conferir o mesmo par nas duas relações.",
       "intent": "explanation",
       "blockKeys": ["video-28-ideia"],
       "workspaceKey": null,
@@ -335,8 +339,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Uma relação só não decide",
+      "objective": "Resolver duas relações ao mesmo tempo tirando uma da outra para isolar um preço, achar o outro e conferir o mesmo par nas duas relações.",
       "intent": "explanation",
       "blockKeys": ["video-28-aplicar"],
       "workspaceKey": null,
@@ -350,7 +354,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Resolver duas relações ao mesmo tempo tirando uma da outra para isolar um preço, achar o outro e conferir o mesmo par nas duas relações.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

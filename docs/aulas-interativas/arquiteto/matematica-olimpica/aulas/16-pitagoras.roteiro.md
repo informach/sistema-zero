@@ -1,14 +1,14 @@
 # Aula 16 · Distâncias com triângulos retângulos
 
-**Objetivo observável:** Explicar e aplicar distâncias com triângulos retângulos, conferindo condições e resultado.
+**Objetivo observável:** Identificar a hipotenusa (o lado de frente para o ângulo reto), explicar pela figura dos quadrados por que a soma das áreas dos quadrados dos catetos é a área do quadrado da hipotenusa e achar um lado desconhecido tirando os quadrados, e não os lados, conferindo que o cateto é menor que a hipotenusa.
 
 **Pré-requisitos e apoio:** Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade. Comparar estratégias com critérios. Manter exemplos e consulta disponíveis; ensinar a notação antes de exigi-la.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-16.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão Arquiteto (13 e 14 anos) do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena sem voz própria; todo adolescente ilustrado é um dos dois. O Zappy não aparece nem fala no vídeo: ele acompanha o Faça você na página.
 
-**Evolução dos personagens:** usar Dedé e Debinha em transição ou versão adolescente adequada a esta faixa. Preservar a fisionomia reconhecível dos originais; amadurecer proporções, postura, expressão e figurino. Conferir lado a lado com as referências oficiais antes de aprovar a arte.
+**Pausas:** cada `[short pause]` depois de uma pergunta, de uma previsão, de um pedido de justificativa ou de revisão é a vez de quem assiste. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -16,106 +16,57 @@
 
 **Modelo:** Conectar exemplo, representação visual e expressão. Comparar métodos pelo que cada um torna visível e pelas condições de validade.
 
-**Participacao:** Escolher entre representações, registrar hipótese e justificar uma exclusão. Aceitar planejamento oral, desenho ou esquema.
+**Participação:** Escolher entre representações, registrar hipótese e justificar uma exclusão. Aceitar planejamento oral, desenho ou esquema.
 
 **Retirada:** Retirar o modelo de resolução em um novo caso, mantendo exemplos e convenções para consulta. Pedir uma alteração que revele compreensão.
 
-**Evidencia:** Argumento verificável, contraexemplo quando cabível e revisão de uma solução. Não inferir transferência a outros domínios de um único acerto.
+**Evidência:** Argumento verificável, contraexemplo quando cabível e revisão de uma solução. Não inferir transferência a outros domínios de um único acerto.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · A ideia que organiza a solução
+## Parte 1 · O varal de luzes
 
 **Clipe:** `video-16-ideia`
 
-**Na tela:** No "O teorema de Pitágoras relaciona os quadrados dos lados de um triângulo retângulo", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "Para o festival da escola, a turma vai esticar um varal de luzes do alto de um poste de seis metros até uma estaca no chão, a oito metros do pé do poste.", quadra da escola; um poste de 6 m, a estaca no chão a 8 m do pé do poste e o rolo de fio de luzes; Debinha com a trena, Dedé segurando o rolo. Helena à esquerda. No "A Debinha calculou o fio em três linhas: seis mais oito, catorze metros.", a solução da Debinha em linhas numeradas: 1. “Poste: 6 m; chão: 8 m.” 2. “Fio = 6 + 8.” 3. “Fio de 14 m.”; ao lado, o triângulo poste, chão e fio, com o ângulo reto marcado. No "Qual linha não resiste a um teste?", pausa de 3 s: nada se mexe; as três linhas paradas. No "A linha dois.", o fio ganha o rótulo “hipotenusa” e o ângulo reto, entre o poste e o chão, pisca; a linha 2 ganha contorno. No "No triângulo retângulo, vale uma relação entre áreas: a ao quadrado mais b ao quadrado é igual a c ao quadrado.", a² + b² = c²; embaixo de a e b, “catetos: formam o ângulo reto”; embaixo de c, “hipotenusa: de frente para o ângulo reto”; os três quadrados aparecem sobre os lados do triângulo. No "Por que vale?", lado a lado, dois quadrados iguais de lado 6 + 8; no primeiro, quatro cópias do triângulo nos cantos e o quadrado inclinado livre no meio; no segundo, as mesmas quatro cópias em dois retângulos e os quadrados de 6 × 6 e 8 × 8 livres. No "Então trinta e seis mais sessenta e quatro dá cem, e o fio mede dez metros, porque dez vezes dez dá cem.", 36 + 64 = 100 = 10 × 10; a linha 3 da solução vira “Fio de 10 m”. No "O limite: isso só vale com ângulo reto.", Helena de frente; ao lado, um triângulo 4, 5, 6 sem ângulo reto e 16 + 25 = 41 ≠ 36 com um x. No "Aponte no varal qual lado é a hipotenusa e diga por quê.", pausa de 3 s: os dois arranjos parados ao lado do triângulo do varal.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] O teorema de Pitágoras relaciona os quadrados dos lados de um triângulo retângulo. Os catetos formam o ângulo reto; a hipotenusa fica em frente e é o maior lado. A soma dos quadrados dos catetos é o quadrado da hipotenusa. A figura dos quadrados construídos sobre os lados explica por que a relação envolve áreas, não soma simples de comprimentos. Para achar um cateto, subtraia os quadrados e depois extraia a raiz. No plano, diferenças de coordenadas podem formar os catetos de uma distância. Em blocos, aplique o teorema primeiro na base e depois na diagonal espacial. Verifique a presença de ângulo reto ou demonstre-a; aplicar a fórmula a qualquer triângulo é inválido. Conserve unidades compatíveis e só arredonde no final.
+[upbeat, welcoming voice] Para o festival da escola, a turma vai esticar um varal de luzes do alto de um poste de seis metros até uma estaca no chão, a oito metros do pé do poste. [thoughtful] A Debinha calculou o fio em três linhas: seis mais oito, catorze metros. [curious] Qual linha não resiste a um teste? [short pause] [reassuring, encouraging voice] A linha dois. A hipotenusa é o lado de frente para o ângulo reto, aqui o fio, e ela é mais curta que os outros dois lados juntos. [confident, clear, unhurried voice] No triângulo retângulo, vale uma relação entre áreas: a ao quadrado mais b ao quadrado é igual a c ao quadrado. O a e o b são os catetos, que formam o ângulo reto; o c é a hipotenusa; e cada quadrado é a área do quadrado construído sobre aquele lado. [interested, animated voice] Por que vale? Num quadrado de lado seis mais oito, quatro cópias do triângulo deixam livre o quadrado da hipotenusa. Rearrumadas, deixam livres os quadrados dos catetos. A área livre é a mesma nos dois arranjos. [pleased, lively voice] Então trinta e seis mais sessenta e quatro dá cem, e o fio mede dez metros, porque dez vezes dez dá cem. [thoughtful] O limite: isso só vale com ângulo reto. Num triângulo de lados quatro, cinco e seis, dezesseis mais vinte e cinco dá quarenta e um, e não trinta e seis. [upbeat, encouraging voice] Aponte no varal qual lado é a hipotenusa e diga por quê. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · O triângulo retângulo
+## Parte 2 · Desenhar e medir ou tirar os quadrados
 
 **Clipe:** `video-16-ideia-1`
 
-**Na tela:** No "Declare as condições e confira os fundamentos usados neste exemplo", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Um triângulo retângulo tem catetos 15 e 20 cm. Qual é a hipotenusa? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
+**Na tela:** No "O grêmio ganhou uma TV para a sala: cinquenta polegadas de diagonal e quarenta de largura.", sala do grêmio; a caixa da TV com “50 polegadas” e “largura 40”; o armário aberto ao lado. Dedé e Debinha de uniforme. Helena à esquerda. No "O Dedé desenhou a TV em escala no caderno e mediu a altura com a régua: deu mais ou menos trinta.", na metade esquerda, o caderno do Dedé: o retângulo desenhado, a régua na altura e “≈ 30”. No "A Debinha usou os quadrados: a diagonal é a hipotenusa, então o quadrado da altura é o que sobra.", na metade direita, na mesma altura: 2500 − 1600 = 900 = 30 × 30, com o quadrado da diagonal e o da largura desenhados. No "Os dois acharam trinta.", pausa de 3 s: as duas metades paradas, lado a lado. No "O desenho mostra o tamanho e serve para conferir, mas a régua dá um valor aproximado.", embaixo do desenho, “aproximado”; embaixo das contas, “exato, se a hipotenusa for a diagonal”; a diagonal pisca. No "Agora é a sua vez.", fusão para o palco do jogo da aula 16; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Achar a hipotenusa”, “Tirar os quadrados”, “O outro lado”. No "Um retângulo tem lado oito e diagonal dezessete.", visual do jogo: o retângulo com o lado 8 e a diagonal 17 marcados, o triângulo de baixo com o ângulo reto e o outro lado com um ponto de interrogação. No "Antes de tocar, aposte: o outro lado vai dar mais ou menos que dezessete menos oito, nove?", pausa de 3 s: nenhum lado tocado.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Declare as condições e confira os fundamentos usados neste exemplo. Identifique os dados, a condição e a pergunta antes de decidir. Um triângulo retângulo tem catetos 15 e 20 cm. Qual é a hipotenusa? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. (15) ao quadrado mais (20) ao quadrado é igual a 625; raiz é igual a 25. Separe leitura da notação, cálculo e relação matemática ao revisar. Compare outro caso: Em um triângulo retângulo, a hipotenusa é: Pause para tentar. Ao continuar, confira: A hipotenusa fica de frente para o ângulo reto e é o maior lado.
+[upbeat, welcoming voice] O grêmio ganhou uma TV para a sala: cinquenta polegadas de diagonal e quarenta de largura. A Debinha quer saber a altura, para ver se cabe no armário. [engaging, energetic, conversational voice] O Dedé desenhou a TV em escala no caderno e mediu a altura com a régua: deu mais ou menos trinta. A Debinha usou os quadrados: a diagonal é a hipotenusa, então o quadrado da altura é o que sobra. Cinquenta vezes cinquenta, dois mil e quinhentos, menos quarenta vezes quarenta, mil e seiscentos, dá novecentos, e trinta vezes trinta é novecentos. [curious] Os dois acharam trinta. O que cada jeito garante? [short pause] [pleased, lively voice] O desenho mostra o tamanho e serve para conferir, mas a régua dá um valor aproximado. A conta da Debinha é exata com quaisquer medidas, com uma condição: saber quem é a hipotenusa. Para achar um cateto, tire os quadrados, e não os lados. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: achar a hipotenusa, tirar os quadrados e encontrar o outro lado. [engaging, energetic, conversational voice] Um retângulo tem lado oito e diagonal dezessete. [curious] Antes de tocar, aposte: o outro lado vai dar mais ou menos que dezessete menos oito, nove? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Parte 3 · Achar um cateto
+## Faça você
 
-**Clipe:** `video-16-ideia-2`
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a revisão da solução de um colega: tocar a linha com o erro e escolher a correção entre três cartões. Depois do jogo, o vídeo 3 revisa com critério uma solução escrita em linhas, com o engano comum da aula, e fecha a aula.
 
-**Na tela:** No "Escolha uma representação e diga o que ela ajuda a enxergar", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Um triângulo retângulo tem catetos 18 e 24 cm. Qual é a hipotenusa? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
+1. **Como no vídeo:** Um retângulo tem lado 8 e diagonal 17. Qual é o outro lado? Toque primeiro na hipotenusa. Rever: “No vídeo: a hipotenusa é o lado de frente para o ângulo reto.”
+2. **Agora outro caso:** Agora lado 20 e diagonal 29. Toque na hipotenusa. Rever: “No vídeo: para achar um cateto, tire os quadrados, e não os lados.”
 
-**Fala para ElevenLabs:**
+**Verificação da apostila:** Um retângulo tem um lado 20 e diagonal 52. Qual é o outro lado? Referência para quem acompanha: Outro lado²=(52)²−(20)²=2304; lado=48.
 
-```text
-[engaging, energetic, conversational voice] Escolha uma representação e diga o que ela ajuda a enxergar. Identifique os dados, a condição e a pergunta antes de decidir. Um triângulo retângulo tem catetos 18 e 24 cm. Qual é a hipotenusa? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. (18) ao quadrado mais (24) ao quadrado é igual a 900; raiz é igual a 30. Compare sua escolha com o método mostrado, usando as mesmas condições. Compare outro caso: A hipotenusa de um triângulo retângulo mede 13 e um cateto mede 5. Quanto mede o outro cateto? Pause para tentar. Ao continuar, confira: 13 ao quadrado menos 5 ao quadrado é igual a 169 menos 25 é igual a 144, e a raiz de 144 é 12.
-```
+**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
 
-## Parte 4 · Pitágoras nas figuras
-
-**Clipe:** `video-16-ideia-3`
-
-**Na tela:** No "Antes de conferir, procure uma segunda maneira de começar", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Um retângulo tem um lado 10 e diagonal 26. Qual é o outro lado? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Antes de conferir, procure uma segunda maneira de começar. Identifique os dados, a condição e a pergunta antes de decidir. Um retângulo tem um lado 10 e diagonal 26. Qual é o outro lado? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Outro lado ao quadrado é igual a (26) ao quadrado menos (10) ao quadrado é igual a 576; lado é igual a 24. Explique qual método organiza melhor os dados deste caso e por quê. Compare outro caso: Um triângulo isósceles tem lados 13, 13 e 10. Qual é a altura relativa à base de medida 10? Pause para tentar. Ao continuar, confira: A altura divide a base em 5 e 5: 13 ao quadrado menos 5 ao quadrado é igual a 144, então a altura é 12.
-```
-
-## Parte 5 · Áreas com Pitágoras
-
-**Clipe:** `video-16-ideia-4`
-
-**Na tela:** No "Considere uma alteração e pergunte se o método continua válido", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Um retângulo tem um lado 15 e diagonal 39. Qual é o outro lado? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Considere uma alteração e pergunte se o método continua válido. Identifique os dados, a condição e a pergunta antes de decidir. Um retângulo tem um lado 15 e diagonal 39. Qual é o outro lado? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Outro lado ao quadrado é igual a (39) ao quadrado menos (15) ao quadrado é igual a 1296; lado é igual a 36. Procure uma condição necessária ou um contraexemplo permitido, sem depender da aparência. Compare outro caso: Um triângulo tem lados 10, 10 e 12. Qual é a sua área? Pause para tentar. Ao continuar, confira: A altura sobre a base 12 é a raiz de 100 menos 36 é igual a 8; área 12 vezes 8 dividido por 2 é igual a 48.
-```
-
-## Parte 6 · Pitágoras para argumentar
-
-**Clipe:** `video-16-ideia-5`
-
-**Na tela:** No "Construa uma justificativa verificável antes de consultar a referência", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Um colega afirma que qualquer triângulo de lados 6, 8 e 10 é retângulo. Justifique a conclusão sem depender do desenho. Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Construa uma justificativa verificável antes de consultar a referência. Identifique os dados, a condição e a pergunta antes de decidir. Um colega afirma que qualquer triângulo de lados 6, 8 e 10 é retângulo. Justifique a conclusão sem depender do desenho. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 6 ao quadrado mais 8 ao quadrado é igual a 36 mais 64 é igual a 100 é igual a 10 ao quadrado. Pela recíproca de Pitágoras, o triângulo é retângulo, com hipotenusa 10. Revise a conclusão, as hipóteses e os casos excluídos. Métodos diferentes podem produzir argumentos corretos. Compare outro caso: Um triângulo tem lados 7, 8 e 12. Ele é: Pause para tentar. Ao continuar, confira: 49 mais 64 é igual a 113, menor que 144: o ângulo oposto ao 12 é obtuso.
-```
-
-## Parte 7 · Uma escolha sua
+## Parte 3 · Revisão com critério: o maior lado da tirolesa
 
 **Clipe:** `video-16-conferir`
 
-**Na tela:** No "Somar os comprimentos em vez de seus quadrados ou escolher como hipotenusa um lado que encosta", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "Na viagem de formatura, a turma vai descer de tirolesa.", trilha do parque; a tirolesa com o cabo de 13 m e o desnível de 5 m marcado entre as plataformas; Dedé de capacete na plataforma de saída; Debinha ao lado. Helena à esquerda. No "O Dedé quis saber a distância na horizontal entre as plataformas e escreveu quatro linhas.", a solução do Dedé em linhas numeradas: 1. “Cabo: 13 m; desnível: 5 m.” 2. “13 × 13 = 169 e 5 × 5 = 25.” 3. “Os quadrados dos catetos somam: 169 + 25 = 194.” 4. “Na horizontal: quase 14 m.”. No "Em que linha está a falha?", pausa de 3 s: nada se mexe. No "Na linha três.", o triângulo da tirolesa com o ângulo reto embaixo da plataforma de saída; o cabo ganha o rótulo “hipotenusa”; “14 > 13” com um x ao lado da linha 3. No "Então o quadrado do cabo é a soma dos outros dois, e o que falta se acha tirando: cento e sessenta e nove menos vinte e cinco dá cento e quarenta e quatro.", o quadrado sobre o cabo e o quadrado sobre o desnível; o menor sai de dentro do maior: 169 − 25 = 144. No "O Dedé corrigiu: doze vezes doze dá cento e quarenta e quatro, então são doze metros na horizontal, menos que o cabo, como devia ser.", o Dedé troca a linha 3 por “O cabo é a hipotenusa: 169 − 25 = 144” e a linha 4 por “12 × 12 = 144: 12 m”, com “12 < 13” e visto. No "Refaça em voz alta a conferência que pegou o erro: qual lado tem que ser o maior, e por quê?", pausa de 3 s: a solução corrigida parada, com o cabo marcado como hipotenusa.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Somar os comprimentos em vez de seus quadrados ou escolher como hipotenusa um lado que encosta no ângulo reto. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] Na viagem de formatura, a turma vai descer de tirolesa. O cabo mede treze metros, e a plataforma de chegada fica cinco metros abaixo da de saída. [engaging, energetic, conversational voice] O Dedé quis saber a distância na horizontal entre as plataformas e escreveu quatro linhas. [curious] Em que linha está a falha? [short pause] [reassuring, encouraging voice] Na linha três. Um critério rápido: um cateto é sempre menor que a hipotenusa, e quase catorze passa do cabo de treze. O cabo fica de frente para o ângulo reto: ele é a hipotenusa, e não um cateto. [confident, clear, unhurried voice] Então o quadrado do cabo é a soma dos outros dois, e o que falta se acha tirando: cento e sessenta e nove menos vinte e cinco dá cento e quarenta e quatro. [pleased, lively voice] O Dedé corrigiu: doze vezes doze dá cento e quarenta e quatro, então são doze metros na horizontal, menos que o cabo, como devia ser. [upbeat, encouraging voice] Refaça em voz alta a conferência que pegou o erro: qual lado tem que ser o maior, e por quê? [short pause] Quando terminar, clique em Concluir aula.
 ```
-
-## Verificação formativa
-
-Um retângulo tem um lado 20 e diagonal 52. Qual é o outro lado?
-
-**Referência para quem acompanha:** Outro lado²=(52)²−(20)²=2304; lado=48.
-
-## Experiência ou aplicação breve
-
-Quadrados sobre os lados e peças de área, seguidos de distância na malha; comparar demonstração visual e expressão.
-
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

@@ -1,4 +1,4 @@
-import { AULAS_ARQUITETO } from '../aulas-arquiteto'
+import { AULAS_ARQUITETO_BASE } from '../aulas-arquiteto'
 import { AULAS_INVENTOR } from '../aulas-inventor'
 import { AULAS_VISIONARIO } from '../aulas-visionario'
 import { inventorComoAntes } from './antes-do-inventor'
@@ -1343,27 +1343,27 @@ export const RR2_AULAS: AulasFaiscaDoGrupo = {
   // R17 · Área e perímetro são perguntas diferentes (base I12; o M1 mede o contorno)
   17: par(17, INVENTOR, 12, [R17_M1, R17_M2], { m1: R17_MUDA_M1 }),
   // R20 · A porcentagem precisa de uma base (base A11)
-  20: par(20, AULAS_ARQUITETO, 11, [R20_M1, R20_M2]),
+  20: par(20, AULAS_ARQUITETO_BASE, 11, [R20_M1, R20_M2]),
   // R22 · Divisibilidade e o que sobra (base A07)
-  22: par(22, AULAS_ARQUITETO, 7, [R22_M1, R22_M2]),
+  22: par(22, AULAS_ARQUITETO_BASE, 7, [R22_M1, R22_M2]),
   // R23 · Pares, ímpares e impossibilidades (base A08; o M1 já é a verificação)
-  23: par(23, AULAS_ARQUITETO, 8, [R23_M1, R23_M2]),
+  23: par(23, AULAS_ARQUITETO_BASE, 8, [R23_M1, R23_M2]),
   // R25 · Transformar relações em equações (base A09)
-  25: par(25, AULAS_ARQUITETO, 9, [R25_M1, R25_M2]),
+  25: par(25, AULAS_ARQUITETO_BASE, 9, [R25_M1, R25_M2]),
   // R27 · Pontos e movimentos no plano (base A14; o M1 é B = (18, 24))
-  27: par(27, AULAS_ARQUITETO, 14, [R27_M1, R27_M2], { m1: R27_MUDA_M1, m2: R27_MUDA_M2 }),
+  27: par(27, AULAS_ARQUITETO_BASE, 14, [R27_M1, R27_M2], { m1: R27_MUDA_M1, m2: R27_MUDA_M2 }),
   // R28 · Relações geométricas que explicam a figura (base V14)
   28: par(28, AULAS_VISIONARIO, 14, [R28_M1, R28_M2]),
   // R29 · Construções, vistas, planificações e volume (base V18)
   29: par(29, AULAS_VISIONARIO, 18, [R29_M1, R29_M2]),
   // R31 · Contar chances sem supor igualdade indevida (base A20)
-  31: par(31, AULAS_ARQUITETO, 20, [R31_M1, R31_M2]),
+  31: par(31, AULAS_ARQUITETO_BASE, 20, [R31_M1, R31_M2]),
   // R32 · O que uma transformação não consegue mudar (base V22; o M1 já é a verificação)
   32: par(32, AULAS_VISIONARIO, 22, [R32_M1, R32_M2]),
   // R33 · Equações, restrições e soluções que precisam voltar ao início (base V06)
   33: par(33, AULAS_VISIONARIO, 6, [R33_M1, R33_M2]),
   // R34 · Bases diferentes e porcentagens de trás para frente (base A11; o M1 é 300 → 270)
-  34: par(34, AULAS_ARQUITETO, 11, [R34_M1, R34_M2], { m1: R34_MUDA_M1 }),
+  34: par(34, AULAS_ARQUITETO_BASE, 11, [R34_M1, R34_M2], { m1: R34_MUDA_M1 }),
   // R35 · Ligar tabelas, expressões e gráficos (base V07)
   35: par(35, AULAS_VISIONARIO, 7, [R35_M1, R35_M2]),
 }
