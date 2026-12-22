@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: O que importa nesta escolha?\n\nComparar necessidades, desejos, contexto e influência da publicidade sem moralizar o consumo.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a02-p01"
+      "plannedVideo": "Título: O que importa nesta escolha?\n\nSeparar a necessidade de uso da pressão do anúncio, comparar comprar e alugar pelo mesmo número de usos confirmados e reconhecer o custo de oportunidade de uma escolha.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a02-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Entradas, saídas e saldo\n\nOrganizar receitas e despesas do mesmo período e calcular ou representar o saldo.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a02-p02"
+      "plannedVideo": "Título: Entradas, saídas e saldo\n\nDistinguir orçamento de fluxo de caixa, acompanhar o saldo data a data e localizar o menor saldo do mês, que o fechamento esconde.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a02-p02"
     },
     {
       "key": "faca-voce",
@@ -32,9 +32,9 @@
                 "kind": "faisca_game",
                 "prompt": "Compare as opções dentro dos mesmos 30 dias.",
                 "hints": [
-                  "Divida o passe pelo preço unitário para descobrir quando os custos se igualam.",
-                  "As 16 viagens ficam dentro da franquia de 20.",
-                  "Verifique até onde vale o preço fixo anunciado."
+                  "Compare as duas opções para o mesmo número de viagens. Com quantas viagens elas custam igual?",
+                  "Confira se as viagens novas ainda cabem no que o passe inclui.",
+                  "Releia o que o passe inclui e o que ele não diz."
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
@@ -74,9 +74,9 @@
                   "fim": 1,
                   "previsao": 1,
                   "revisao": 3200,
-                  "variacao": "Confira a conta. As 16 viagens ficam dentro da franquia de 20.",
-                  "ajuste": "Confira o quadro. Divida o passe pelo preço unitário para descobrir quando os custos se igualam.",
-                  "tente": "Verifique até onde vale o preço fixo anunciado.",
+                  "variacao": "Confira a conta. Confira se as viagens novas ainda cabem no que o passe inclui.",
+                  "ajuste": "Confira o quadro. Compare as duas opções para o mesmo número de viagens. Com quantas viagens elas custam igual?",
+                  "tente": "Releia o que o passe inclui e o que ele não diz.",
                   "explanation": "Com 10 viagens, o avulso custa R$ 80, abaixo de R$ 96. Com 16, custa R$ 128. A economia passa a R$ 32. Para 24 viagens, seria preciso conhecer o preço das quatro extras."
                 }
               }
@@ -91,8 +91,8 @@
                 "prompt": "Ordene os saldos após cada lançamento.",
                 "hints": [
                   "Comece pelos R$ 80. Cada saldo passa a ser o início da linha seguinte.",
-                  "O dinheiro do dia 8 não está disponível no dia 6.",
-                  "Reorganize o pagamento para depois da entrada."
+                  "Com a entrada atrasada, o que já entrou até o dia 6?",
+                  "Qual opção resolve sem pegar dinheiro emprestado?"
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
@@ -132,9 +132,9 @@
                   "fim": 1,
                   "previsao": 1,
                   "revisao": 32000,
-                  "variacao": "Confira a conta. O dinheiro do dia 8 não está disponível no dia 6.",
+                  "variacao": "Confira a conta. Com a entrada atrasada, o que já entrou até o dia 6?",
                   "ajuste": "Confira o quadro. Comece pelos R$ 80. Cada saldo passa a ser o início da linha seguinte.",
-                  "tente": "Reorganize o pagamento para depois da entrada.",
+                  "tente": "Qual opção resolve sem pegar dinheiro emprestado?",
                   "explanation": "O saldo original mínimo após os lançamentos é R$ 40. Com o atraso, faltam R$ 320 no dia 6. Se houver acordo para pagar no dia 9, o saldo final continua em R$ 100."
                 }
               }
@@ -148,7 +148,7 @@
     {
       "key": "parte-1",
       "title": "O que importa nesta escolha?",
-      "objective": "Comparar necessidades, desejos, contexto e influência da publicidade sem moralizar o consumo.",
+      "objective": "Separar a necessidade de uso da pressão do anúncio, comparar comprar e alugar pelo mesmo número de usos confirmados e reconhecer o custo de oportunidade de uma escolha.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -162,7 +162,7 @@
     {
       "key": "parte-2",
       "title": "Entradas, saídas e saldo",
-      "objective": "Organizar receitas e despesas do mesmo período e calcular ou representar o saldo.",
+      "objective": "Distinguir orçamento de fluxo de caixa, acompanhar o saldo data a data e localizar o menor saldo do mês, que o fechamento esconde.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

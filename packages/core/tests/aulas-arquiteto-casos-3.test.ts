@@ -4,7 +4,7 @@ import { AULAS_CONSTRUTOR } from '../src/activity-games/aulas-construtor'
 import { AULAS_EXPLORADOR } from '../src/activity-games/aulas-explorador'
 import { AULAS_FAISCA } from '../src/activity-games/aulas-faisca'
 import { AULAS_INVENTOR } from '../src/activity-games/aulas-inventor'
-import { AULAS_REALIZADOR } from '../src/activity-games/aulas-realizador'
+import { AULAS_REALIZADOR, AULAS_REALIZADOR_BASE } from '../src/activity-games/aulas-realizador'
 import { AULAS_VISIONARIO, AULAS_VISIONARIO_BASE } from '../src/activity-games/aulas-visionario'
 import { faiscaGameDecides } from '../src/activity-games/decides'
 import { evaluateFaiscaGame } from '../src/activity-games/evaluate'
@@ -611,7 +611,7 @@ describe('Arquiteto, módulo 3 (aulas 10 a 16): o caso próprio de cada momento'
       AULAS_ARQUITETO_BASE[aula]?.[m]?.config as unknown as Record<string, unknown>
     for (const aula of [10, 13, 15, 16])
       for (const m of [0, 1]) expect(proto(aula, m)).not.toHaveProperty('semAntecipar')
-    for (const catalogo of [AULAS_VISIONARIO_BASE, AULAS_REALIZADOR])
+    for (const catalogo of [AULAS_VISIONARIO_BASE, AULAS_REALIZADOR_BASE])
       for (const momentos of Object.values(catalogo))
         for (const item of momentos) expect(item.config).not.toHaveProperty('semAntecipar')
     // Sem o campo, as falas do protótipo (os mesmos números, as falas de antes).

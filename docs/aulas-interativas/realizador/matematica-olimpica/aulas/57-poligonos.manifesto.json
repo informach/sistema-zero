@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-57-ideia",
-      "plannedVideo": "Título: Lados, cantos e decomposições de polígonos\n\nFala integral e direção visual no roteiro 57-poligonos.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Os cantos do canteiro\n\nFala integral e direção visual no roteiro 57-poligonos.roteiro.md, Parte 1."
     },
     {
       "key": "video-57-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 57-poligonos.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Desenhar ou usar a fórmula\n\nFala integral e direção visual no roteiro 57-poligonos.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,16 +26,16 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: são 7 triângulos de 180°: 1260°.",
+              "rever": "No vídeo: de um vértice, as diagonais cortam o polígono em triângulos, dois a menos que os lados.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Qual é a soma dos ângulos de um polígono de 9 lados? Do canto amarelo, trace as diagonais.",
+                "prompt": "Qual é a soma dos ângulos de um polígono de 11 lados? Do canto amarelo, trace as diagonais.",
                 "hints": ["Do canto amarelo, toque nos cantos que não são vizinhos."],
                 "config": {
                   "mechanic": "aula_con_diagonais",
                   "momento": 1,
-                  "lados": 9,
+                  "lados": 11,
                   "lacunas": [
                     {
                       "caixas": 1,
@@ -49,21 +49,21 @@
                   "plano": ["Diagonais de um canto", "Contar triângulos", "180 cada"],
                   "tema": "#0f5f9e",
                   "previsao": {
-                    "pergunta": "De um canto do polígono de 9 lados saem quantos triângulos?",
-                    "opcoes": ["9", "7", "6"]
+                    "pergunta": "De um canto do polígono de 11 lados saem quantos triângulos?",
+                    "opcoes": ["11", "10", "9"]
                   },
                   "situacao": {
-                    "contexto": "Um mestre de obras confere a planta de um quiosque de 8 lados. Quanto devem somar os 8 cantos internos?",
+                    "contexto": "Um marceneiro confere o molde de um tampo de mesa de 6 lados. Quanto devem somar os 6 cantos internos?",
                     "metodos": [
-                      "Um triângulo por lado: 8 × 180°",
-                      "8 − 2 = 6 triângulos: 6 × 180°",
-                      "Medir cada canto no papel e somar"
+                      "Um triângulo por lado: 6 × 180°",
+                      "6 − 2 = 4 triângulos, 180° cada",
+                      "Medir cada canto com o transferidor e somar"
                     ],
-                    "pergunta": "Por que a soma tem que dar 1080°?",
+                    "pergunta": "Por que a soma tem que dar 720°?",
                     "razoes": [
-                      "Cada canto de um quiosque mede 135°.",
-                      "Cada lado a mais soma 90° ao polígono.",
-                      "De um canto, as diagonais cortam o quiosque em 6 triângulos de 180°."
+                      "Cada canto de um tampo de 6 lados mede 120°.",
+                      "De um canto, as diagonais cortam o tampo em 4 triângulos de 180°.",
+                      "Cada lado a mais soma 90° ao polígono."
                     ]
                   }
                 },
@@ -71,40 +71,48 @@
                   "mechanic": "aula_con_diagonais",
                   "registro": [
                     {
-                      "certo": 7,
+                      "certo": 9,
                       "erros": [
                         {
-                          "valor": 6,
-                          "fala": "6 são as diagonais. Conte os triângulos pintados."
+                          "valor": 8,
+                          "fala": "8 são as diagonais. Conte os triângulos pintados."
+                        },
+                        {
+                          "valor": 11,
+                          "fala": "11 são os lados. Conte os triângulos pintados."
                         }
                       ],
                       "outro": "Conte os triângulos pintados."
                     },
                     {
-                      "certo": 1260,
+                      "certo": 1620,
                       "erros": [
                         {
-                          "valor": 1620,
-                          "fala": "1620 usa os 9 lados. Use os 7 triângulos: 7 × 180."
+                          "valor": 1980,
+                          "fala": "1980 usa os 11 lados. São os triângulos que valem 180°: 9 × 180."
+                        },
+                        {
+                          "valor": 1440,
+                          "fala": "1440 usa as 8 diagonais. São os triângulos que valem 180°."
                         }
                       ],
-                      "outro": "Confira a conta: 7 × 100 + 7 × 80."
+                      "outro": "Confira a conta: 9 × 100 + 9 × 80."
                     }
                   ],
-                  "explanation": "Isso! 7 triângulos de 180°: 7 × 180 = 1260°.",
-                  "previsao": 1,
+                  "explanation": "Isso! 9 triângulos de 180°: 9 × 180 = 1620°.",
+                  "previsao": 2,
                   "situacao": {
                     "metodo": 1,
                     "falasMetodos": [
-                      "8 × 180 = 1440 conta um triângulo por lado. De um canto, saem 2 triângulos a menos.",
-                      "É a mesma matemática da aula: de um canto saem 6 triângulos. 6 × 180 = 1080°.",
-                      "Faz sentido na obra, mas a medida no papel tem erro: a conta diz quanto a soma tem que dar."
+                      "6 × 180 = 1080 conta um triângulo por lado. De um canto, saem 2 triângulos a menos.",
+                      "É a mesma matemática da aula: 6 lados dão 4 triângulos, e a soma tem que dar 720°.",
+                      "Faz sentido na oficina, mas não responde: o transferidor tem erro, e a conta diz quanto a soma tem que dar."
                     ],
-                    "certa": 2,
+                    "certa": 1,
                     "falas": [
-                      "Só se os 8 cantos forem iguais. A soma 1080° vale para qualquer quiosque convexo de 8 lados.",
-                      "Do quadrado (360°) ao pentágono (540°), um lado a mais somou 180°, não 90°.",
-                      "Isso! 7 triângulos de 180°: 7 × 180 = 1260°."
+                      "Só se os 6 cantos forem iguais. A soma 720° vale para qualquer tampo convexo de 6 lados.",
+                      "Isso! 9 triângulos de 180°: 9 × 180 = 1620°.",
+                      "Do quadrado (360°) ao pentágono (540°), um lado a mais somou 180°, não 90°."
                     ]
                   }
                 }
@@ -113,16 +121,16 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: um polígono de 9 lados vira 7 triângulos de 180°.",
+              "rever": "No vídeo: cada lado a mais acrescenta um triângulo, cento e oitenta graus.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora um polígono de 7 lados. Trace as diagonais do canto amarelo e ache a soma dos ângulos.",
+                "prompt": "Agora um polígono de 14 lados. Trace as diagonais do canto amarelo e ache a soma dos ângulos.",
                 "hints": ["Trace todas as diagonais do canto amarelo.", "Cada triângulo tem 180°."],
                 "config": {
                   "mechanic": "aula_con_diagonais",
                   "momento": 2,
-                  "lados": 7,
+                  "lados": 14,
                   "lacunas": [
                     {
                       "caixas": 4,
@@ -132,21 +140,21 @@
                   "plano": ["Diagonais de um canto", "Contar triângulos", "180 cada"],
                   "tema": "#0f5f9e",
                   "previsao": {
-                    "pergunta": "Com 7 lados, a soma é menor que 1260?",
-                    "opcoes": ["Menor", "Igual", "Maior"]
+                    "pergunta": "De 11 para 14 lados, a soma dos ângulos cresce quanto?",
+                    "opcoes": ["540°", "270°", "Não dá para saber"]
                   },
                   "situacao": {
-                    "contexto": "Num mosaico, os cantos internos de uma peça somam 900°. Quantos lados tem essa peça?",
+                    "contexto": "Na planta de um terreno, os cantos internos do contorno somam 1440°. Quantos lados tem esse contorno?",
                     "metodos": [
-                      "900 ÷ 180 = 5 lados",
-                      "Olhar uma peça parecida e contar",
-                      "900 ÷ 180 = 5 triângulos; lados: 5 + 2"
+                      "1440 ÷ 180 = 8 lados",
+                      "Contar os lados na foto do satélite",
+                      "1440 ÷ 180 = 8 triângulos; lados: 8 + 2"
                     ],
-                    "pergunta": "O que garante que são 7 lados?",
+                    "pergunta": "O que garante que são 10 lados?",
                     "razoes": [
-                      "Com n lados saem n − 2 triângulos: 7 − 2 = 5, e 5 × 180 = 900.",
+                      "Com n lados saem n − 2 triângulos: 10 − 2 = 8, e 8 × 180 = 1440.",
                       "Cada lado soma 180° ao polígono.",
-                      "Peças de mosaico costumam ter 7 lados."
+                      "Terrenos costumam ter 10 lados."
                     ]
                   }
                 },
@@ -154,38 +162,38 @@
                   "mechanic": "aula_con_diagonais",
                   "registro": [
                     {
-                      "certo": 900,
+                      "certo": 2160,
                       "erros": [
                         {
-                          "valor": 1260,
-                          "fala": "1260 é para 9 lados."
+                          "valor": 2520,
+                          "fala": "2520 usa os 14 lados. São os triângulos que valem 180° cada."
                         },
                         {
-                          "valor": 1080,
-                          "fala": "Conte de novo os triângulos."
+                          "valor": 1980,
+                          "fala": "1980 usa as 11 diagonais. Conte os triângulos pintados."
                         },
                         {
-                          "valor": 720,
-                          "fala": "4 são as diagonais. Conte os triângulos pintados."
+                          "valor": 1620,
+                          "fala": "1620 era para 11 lados. Conte os triângulos deste."
                         }
                       ],
                       "outro": "Conte os triângulos pintados. Cada um tem 180°."
                     }
                   ],
-                  "explanation": "Isso! 5 triângulos de 180°: 900°.",
+                  "explanation": "Isso! 12 triângulos de 180°: 2160°, que são 1620° + 3 × 180°.",
                   "previsao": 0,
                   "situacao": {
                     "metodo": 2,
                     "falasMetodos": [
-                      "900 ÷ 180 = 5 conta os triângulos. A peça tem 2 lados a mais que triângulos.",
-                      "Faz sentido na oficina, mas não responde: a pergunta é o que a soma 900° garante.",
-                      "É a mesma matemática da aula: 5 triângulos saem de um polígono de 7 lados."
+                      "1440 ÷ 180 = 8 conta os triângulos. O contorno tem 2 lados a mais que triângulos.",
+                      "Faz sentido na prefeitura, mas não responde: a pergunta é o que a soma 1440° garante.",
+                      "É a mesma matemática da aula: 8 triângulos saem de um polígono de 10 lados."
                     ],
                     "certa": 0,
                     "falas": [
-                      "Isso! 5 triângulos de 180°: 900°.",
-                      "Então 7 lados dariam 1260°. São os triângulos que valem 180°, e há 2 a menos que lados.",
-                      "Muitas têm 4 ou 6 lados: 6 lados somariam 720°. É a soma 900° que garante 7."
+                      "Isso! 12 triângulos de 180°: 2160°, que são 1620° + 3 × 180°.",
+                      "Então 10 lados dariam 1800°. São os triângulos que valem 180°, e há 2 a menos que lados.",
+                      "A maioria tem 4 lados, que somam 360°. É a soma 1440° que garante 10."
                     ]
                   }
                 }
@@ -199,8 +207,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Lados, cantos e decomposições de polígonos",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Os cantos do canteiro",
+      "objective": "Traçar as diagonais de um só vértice de um polígono convexo, contar os n − 2 triângulos, calcular a soma dos ângulos internos, S = (n − 2) · 180°, justificar por que os cantos dos triângulos formam os cantos do polígono e dizer quando dividir a soma dá cada canto.",
       "intent": "explanation",
       "blockKeys": ["video-57-ideia"],
       "workspaceKey": null,
@@ -213,8 +221,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Desenhar ou usar a fórmula",
+      "objective": "Traçar as diagonais de um só vértice de um polígono convexo, contar os n − 2 triângulos, calcular a soma dos ângulos internos, S = (n − 2) · 180°, justificar por que os cantos dos triângulos formam os cantos do polígono e dizer quando dividir a soma dá cada canto.",
       "intent": "explanation",
       "blockKeys": ["video-57-aplicar"],
       "workspaceKey": null,
@@ -228,7 +236,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Traçar as diagonais de um só vértice de um polígono convexo, contar os n − 2 triângulos, calcular a soma dos ângulos internos, S = (n − 2) · 180°, justificar por que os cantos dos triângulos formam os cantos do polígono e dizer quando dividir a soma dá cada canto.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

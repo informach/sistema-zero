@@ -1,3 +1,5 @@
+import { ALVOS_RI } from './realizador-intermediario-casos'
+
 // O servidor recebe a máscara dos dois registros. O texto fica apenas na aba.
 export function mountEvidence({
   $,
@@ -96,37 +98,9 @@ export function mountEvidence({
     d.querySelector('.journal').prepend(section)
   }
 
-  // Índices da condição de referência e da mudança investigada em cada cenário.
-  const targetsRI = {
-    1: [4, 1],
-    4: [0, 1],
-    5: [4, 5],
-    6: [2, 3],
-    7: [2, 4],
-    8: [1, 2],
-    9: [0, 2],
-    10: [2, 4],
-    11: [4, 2],
-    12: [3, 4],
-    15: [2, 5],
-    18: [4, 1],
-    19: [5, 1],
-    23: [1, 2],
-    25: [8, 3],
-    26: [3, 1],
-    27: [1, 0],
-    28: [2, 3],
-    33: [6, 5],
-    40: [3, 2],
-    41: [3, 5],
-    42: [1, 1],
-    43: [3, 2],
-    44: [0, 0],
-    45: [4, 3],
-    46: [1, 2],
-    47: [2, 3],
-    48: [3, 4],
-  }
+  // Índices da condição de referência e da mudança investigada em cada cenário: os dos casos próprios do
+  // Realizador (revisão de 22/12/2026, realizador-intermediario-casos.js).
+  const targetsRI = ALVOS_RI
   function planRI() {
     const { n } = current()
     const e = logbook(),

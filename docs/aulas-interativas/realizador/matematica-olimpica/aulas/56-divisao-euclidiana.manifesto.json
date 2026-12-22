@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-56-ideia",
-      "plannedVideo": "Título: Dividir em etapas e interpretar o resto\n\nFala integral e direção visual no roteiro 56-divisao-euclidiana.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Parafusos em pacotes de seis\n\nFala integral e direção visual no roteiro 56-divisao-euclidiana.roteiro.md, Parte 1."
     },
     {
       "key": "video-56-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 56-divisao-euclidiana.roteiro.md, Parte 2."
+      "plannedVideo": "Título: A vírgula da calculadora e o estoque\n\nFala integral e direção visual no roteiro 56-divisao-euclidiana.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,11 +26,11 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: 1125 é igual a 7 vezes 160 mais 5.",
+              "rever": "No vídeo: tire primeiro os grupos de cem, depois os de dez, depois os de um.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Qual é o resto de 1125 dividido por 7? Tire grupos de 7 do estoque.",
+                "prompt": "Qual é o resto de 1390 dividido por 8? Tire grupos de 8 do estoque.",
                 "hints": [
                   "Comece pelos grupos grandes.",
                   "Quando não couber, passe para os menores."
@@ -38,8 +38,8 @@
                 "config": {
                   "mechanic": "aula_con_divisao",
                   "momento": 1,
-                  "dividendo": 1125,
-                  "divisor": 7,
+                  "dividendo": 1390,
+                  "divisor": 8,
                   "lacunas": [
                     {
                       "caixas": 3,
@@ -53,72 +53,71 @@
                   "plano": ["Grupos grandes", "Grupos menores", "O que sobra"],
                   "tema": "#9c3d6b",
                   "previsao": {
-                    "pergunta": "1125 ÷ 7: dá mais de 100 grupos?",
-                    "opcoes": ["Mais de 100", "Menos de 100"]
+                    "pergunta": "1390 ÷ 8: o número de grupos passa de 200?",
+                    "opcoes": ["Passa", "Não passa"]
                   },
                   "situacao": {
-                    "contexto": "Um evento tem 230 convidados, e cada mesa tem 8 lugares. Quantas mesas é preciso montar para todos sentarem?",
+                    "contexto": "Uma obra precisa de 75 sacos de cimento, e a caminhonete leva 9 por viagem. Quantas viagens são necessárias?",
                     "metodos": [
-                      "Só o quociente: 28 mesas",
-                      "Montar mesas até o salão encher",
-                      "Grupos de 8, e decidir o que fazer com o resto"
+                      "Só o quociente: 8 viagens",
+                      "Perguntar quanto custa cada viagem",
+                      "Grupos de 9, e decidir o que fazer com o resto"
                     ],
-                    "pergunta": "O que garante que são 29 mesas?",
+                    "pergunta": "O que garante que são 9 viagens?",
                     "razoes": [
                       "Sempre se arredonda a divisão para cima.",
-                      "230 = 8 × 28 + 6: as 28 mesas lotam, e os 6 que sobram pedem mais uma.",
-                      "O resto 6 é maior que a metade de 8."
+                      "75 = 9 × 8 + 3: as 8 viagens vão cheias, e os 3 que sobram pedem mais uma.",
+                      "O resto 3 é menor que a metade de 9."
                     ]
-                  }
+                  },
+                  "semAntecipar": true
                 },
                 "solution": {
                   "mechanic": "aula_con_divisao",
                   "registro": [
                     {
-                      "certo": 160,
+                      "certo": 173,
                       "erros": [
                         {
-                          "valor": 1120,
-                          "fala": "1120 é o que os grupos usaram. Aqui vai quantos grupos."
+                          "valor": 1384,
+                          "fala": "1384 é o que os grupos usaram. Aqui vai quantos grupos."
                         },
                         {
-                          "valor": 106,
-                          "fala": "Cada toque do meio são 10 grupos. Veja o contador de grupos."
+                          "valor": 11,
+                          "fala": "Cada toque vale 100, 10 ou 1 grupo, pelo tamanho. Confira as tiradas de cada tamanho."
                         },
                         {
-                          "valor": 7,
-                          "fala": "Cada toque do meio são 10 grupos. Veja o contador de grupos."
-                        },
-                        {
-                          "valor": 16,
-                          "fala": "Cada toque do meio são 10 grupos. Veja o contador de grupos."
-                        },
-                        {
-                          "valor": 5,
-                          "fala": "5 é o que sobrou. Aqui vai quantos grupos."
+                          "valor": 8,
+                          "fala": "8 é o tamanho do grupo. Aqui vai quantos grupos."
                         }
                       ],
                       "outro": "Confira: some os grupos de cada etapa."
                     },
                     {
-                      "certo": 5,
+                      "certo": 6,
+                      "erros": [
+                        {
+                          "valor": 0,
+                          "fala": "0 é o último algarismo de 1390, não o que sobra. Olhe o estoque no fim."
+                        }
+                      ],
                       "outro": "Confira: o resto é o que fica no estoque no fim."
                     }
                   ],
-                  "explanation": "Isso! 1125 = 7 × 160 + 5. Sobram 5: o resto é 5.",
-                  "previsao": 0,
+                  "explanation": "Isso! 1390 = 8 × 173 + 6. Sobram 6: o resto é 6, menor que 8.",
+                  "previsao": 1,
                   "situacao": {
                     "metodo": 2,
                     "falasMetodos": [
-                      "8 × 28 = 224: sobram 6 convidados sem lugar. O resto também precisa de mesa.",
-                      "Faz sentido na festa, mas não responde: a pergunta é quantas mesas os 230 pedem.",
-                      "É a mesma matemática da aula: 230 = 8 × 28 + 6. Os 6 de fora pedem mais uma: 29 mesas."
+                      "9 × 8 = 72: sobram 3 sacos na loja. O resto também precisa de viagem.",
+                      "Faz sentido na obra, mas não responde: a pergunta é quantas viagens os 75 sacos pedem.",
+                      "É a mesma matemática da aula: 75 = 9 × 8 + 3. Os 3 sacos de fora pedem mais uma: 9 viagens."
                     ],
                     "certa": 1,
                     "falas": [
-                      "Nem sempre: com R$ 230 e vales de R$ 8, só dá para comprar 28. O contexto decide.",
-                      "Isso! 1125 = 7 × 160 + 5. Sobram 5: o resto é 5.",
-                      "Com resto 1, essa pessoa também precisaria de mesa. Não é o tamanho do resto."
+                      "Nem sempre: com R$ 75 e fretes de R$ 9, só dá para pagar 8. O contexto decide.",
+                      "Isso! 1390 = 8 × 173 + 6. Sobram 6: o resto é 6, menor que 8.",
+                      "Com resto 8, também seria mais uma viagem. Não é o tamanho do resto: é sobrar algum."
                     ]
                   }
                 }
@@ -127,16 +126,18 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: cem grupos de 7 usam 700 e deixam 534. Depois, grupos menores.",
+              "rever": "No vídeo: o resto é sempre menor que o divisor, senão caberia mais um grupo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora 950 dividido por 6. Tire os grupos e digite só o resto.",
-                "hints": ["Tire 100 grupos de 6, depois grupos de 10, depois de 1. O que sobra?"],
+                "prompt": "Agora 2475 dividido por 6. Tire os grupos e digite só o resto.",
+                "hints": [
+                  "Tire 100 grupos de 6, depois grupos de 10, depois de 1. O que sobra no estoque?"
+                ],
                 "config": {
                   "mechanic": "aula_con_divisao",
                   "momento": 2,
-                  "dividendo": 950,
+                  "dividendo": 2475,
                   "divisor": 6,
                   "lacunas": [
                     {
@@ -147,52 +148,61 @@
                   "plano": ["Grupos grandes", "Grupos menores", "O que sobra"],
                   "tema": "#9c3d6b",
                   "previsao": {
-                    "pergunta": "950 ÷ 6: o resto pode ser 6?",
-                    "opcoes": ["Pode", "Não pode"]
+                    "pergunta": "2475 ÷ 6: o resto vai ser o último algarismo, o 5?",
+                    "opcoes": ["Vai ser 5", "Não vai"]
                   },
                   "situacao": {
-                    "contexto": "Um turno de 500 minutos é dividido em blocos de 45 minutos de trabalho. Quantos minutos sobram depois dos blocos completos?",
+                    "contexto": "Um rolo tem 250 m de fio, e cada instalação usa 14 m. Quantos metros sobram depois das instalações completas?",
                     "metodos": [
-                      "Tirar blocos de 45 e ver o que sobra",
-                      "Ler o resto na vírgula: 11,1 → 1 minuto",
-                      "Deixar um intervalo maior no fim"
+                      "Tirar instalações de 14 m e ver o que sobra",
+                      "Ler o resto na vírgula: 17,8 → 8 m",
+                      "Comprar outro rolo por garantia"
                     ],
-                    "pergunta": "Por que dá para confiar nos 5 minutos?",
+                    "pergunta": "Por que dá para confiar nos 12 m?",
                     "razoes": [
-                      "O resto é o último algarismo de 500.",
-                      "Num turno longo, o resto pode passar de 45.",
-                      "45 × 11 + 5 = 500 reconstrói o turno, e 5 é menor que 45."
+                      "O resto é o último algarismo de 250.",
+                      "Num rolo grande, o resto pode passar de 14.",
+                      "14 × 17 + 12 = 250 reconstrói o rolo, e 12 é menor que 14."
                     ]
-                  }
+                  },
+                  "semAntecipar": true
                 },
                 "solution": {
                   "mechanic": "aula_con_divisao",
                   "registro": [
                     {
-                      "certo": 2,
+                      "certo": 3,
                       "erros": [
                         {
-                          "valor": 158,
-                          "fala": "158 são os grupos. A pergunta é o resto."
+                          "valor": 412,
+                          "fala": "412 são os grupos. A pergunta é o resto."
+                        },
+                        {
+                          "valor": 5,
+                          "fala": "5 é o último algarismo de 2475, não o que sobra. Tire os grupos."
+                        },
+                        {
+                          "valor": 2472,
+                          "fala": "2472 é o que os grupos usaram. A pergunta é o que sobra."
                         }
                       ],
                       "outro": "Confira: o resto é o que fica no estoque no fim."
                     }
                   ],
-                  "explanation": "Isso! 950 = 6 × 158 + 2. O resto é 2.",
+                  "explanation": "Isso! 2475 = 6 × 412 + 3. O resto é 3, menor que 6.",
                   "previsao": 1,
                   "situacao": {
                     "metodo": 0,
                     "falasMetodos": [
-                      "É a mesma matemática da aula: 500 = 45 × 11 + 5. Sobram 5 minutos.",
-                      "500 ÷ 45 = 11,1…: a parte depois da vírgula não é o resto em minutos.",
-                      "Faz sentido na escala, mas não responde: a pergunta é quantos minutos sobram."
+                      "É a mesma matemática da aula: tirando as instalações completas, sobram 12 m de fio.",
+                      "250 ÷ 14 = 17,8…: o 8 depois da vírgula é pedaço de instalação, não metros.",
+                      "Faz sentido na obra, mas não responde: a pergunta é quantos metros sobram."
                     ],
                     "certa": 2,
                     "falas": [
-                      "O último algarismo de 500 é 0, e sobram 5. O resto vem da divisão, não do número.",
-                      "Se sobrassem 45 ou mais, caberia mais um bloco. O resto é sempre menor que 45.",
-                      "Isso! 950 = 6 × 158 + 2. O resto é 2."
+                      "O último algarismo de 250 é 0, e sobram 12. O resto vem da divisão, não do número.",
+                      "Se sobrassem 14 ou mais, caberia mais uma instalação. O resto é sempre menor que 14.",
+                      "Isso! 2475 = 6 × 412 + 3. O resto é 3, menor que 6."
                     ]
                   }
                 }
@@ -206,8 +216,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Dividir em etapas e interpretar o resto",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Parafusos em pacotes de seis",
+      "objective": "Dividir um número de quatro algarismos tirando grupos de cem, de dez e de um, escrever o registro a = b · q + r com 0 ≤ r < b, justificar por que o resto é menor que o divisor e decidir, pelo contexto, o que fazer com o resto.",
       "intent": "explanation",
       "blockKeys": ["video-56-ideia"],
       "workspaceKey": null,
@@ -220,8 +230,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "A vírgula da calculadora e o estoque",
+      "objective": "Dividir um número de quatro algarismos tirando grupos de cem, de dez e de um, escrever o registro a = b · q + r com 0 ≤ r < b, justificar por que o resto é menor que o divisor e decidir, pelo contexto, o que fazer com o resto.",
       "intent": "explanation",
       "blockKeys": ["video-56-aplicar"],
       "workspaceKey": null,
@@ -235,7 +245,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Dividir um número de quatro algarismos tirando grupos de cem, de dez e de um, escrever o registro a = b · q + r com 0 ≤ r < b, justificar por que o resto é menor que o divisor e decidir, pelo contexto, o que fazer com o resto.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

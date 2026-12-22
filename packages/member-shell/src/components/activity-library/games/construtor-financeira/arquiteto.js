@@ -1570,10 +1570,11 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
     }
     if (realizador && demo && m.kind === 'pair')
       $('work').querySelector('.sumline').textContent = [
-        'Observe as duas pistas',
-        'Escolha provisória',
-        'Compare a primeira linha',
-        'Duas pistas conferidas',
+        // O exemplo só mostra o gesto na primeira linha (revisão de 22/12/2026).
+        'Observe a primeira linha',
+        'Uma ficha na linha',
+        'Troque a ficha',
+        'Agora é a sua vez',
       ][stage]
     if (!demo && phase === 'work' && m.kind === 'pair') {
       const area = $('work').querySelector('.sumline')

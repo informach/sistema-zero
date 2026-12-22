@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-2-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 02-sequencias-iniciais.roteiro.md, Parte 1."
+      "plannedVideo": "Título: A posição pelo resto\n\nFala integral e direção visual no roteiro 02-sequencias-iniciais.roteiro.md, Parte 1."
     },
     {
       "key": "video-2-ideia-1",
-      "plannedVideo": "Título: O que se repete\n\nFala integral e direção visual no roteiro 02-sequencias-iniciais.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-2-ideia-2",
-      "plannedVideo": "Título: De 2 em 2, de 5 em 5\n\nFala integral e direção visual no roteiro 02-sequencias-iniciais.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-2-ideia-3",
-      "plannedVideo": "Título: Sequências que crescem\n\nFala integral e direção visual no roteiro 02-sequencias-iniciais.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-2-ideia-4",
-      "plannedVideo": "Título: Figuras que crescem\n\nFala integral e direção visual no roteiro 02-sequencias-iniciais.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-2-ideia-5",
-      "plannedVideo": "Título: Achar o que falta\n\nFala integral e direção visual no roteiro 02-sequencias-iniciais.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Quando a sobra é zero\n\nFala integral e direção visual no roteiro 02-sequencias-iniciais.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,40 +26,40 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: use o resto da posição na divisão por três. Na posição 23 fica o círculo.",
+              "rever": "No vídeo: pule blocos inteiros sem passar da posição e conte a sobra.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Estrela, círculo, quadrado... Qual fica na posição 23? Primeiro toque no bloco que se repete.",
+                "prompt": "Quadrado, círculo, estrela... Qual fica na posição 41? Primeiro toque no bloco que se repete.",
                 "hints": [
-                  "Pule de bloco em bloco sem passar do 23. Depois veja quantas posições sobram."
+                  "Pule de bloco em bloco sem passar do 41. Depois veja quantas posições sobram."
                 ],
                 "config": {
                   "mechanic": "aula_con_ciclo",
                   "momento": 1,
-                  "bloco": ["estrela", "circulo", "quadrado"],
+                  "bloco": ["quadrado", "circulo", "estrela"],
                   "mostra": 9,
-                  "posicao": 23,
+                  "posicao": 41,
                   "marcado": false,
                   "lacunas": [1],
                   "plano": ["Achar o bloco", "Pular blocos", "Ver a sobra"],
                   "tema": "#2b3d6e",
                   "previsao": {
-                    "pergunta": "A posição 23 cai no começo, no meio ou no fim de um bloco?",
+                    "pergunta": "A posição 41 cai no começo, no meio ou no fim de um bloco?",
                     "opcoes": ["Começo", "Meio", "Fim"]
                   },
                   "situacao": {
-                    "contexto": "Uma escala de trabalho repete manhã, tarde, noite, um turno por dia. O dia 1 é manhã. Qual turno cai no dia 23?",
+                    "contexto": "O André reveza na loja: balcão, estoque, entrega, uma função por dia, com o balcão no 1º dia. E no 44º dia?",
                     "metodos": [
-                      "Dividir 23 por 3 e olhar a sobra",
-                      "Perguntar a quem já fez essa escala",
-                      "Olhar o último algarismo: 3 é noite"
+                      "Olhar o último algarismo: 4, como o dia 4",
+                      "Dividir 44 por 3 e olhar a sobra",
+                      "Perguntar ao gerente no dia"
                     ],
                     "pergunta": "Por que esse caminho serve?",
                     "razoes": [
-                      "A escala recomeça a cada 3 dias: os blocos inteiros não mudam o turno.",
-                      "Porque 23 é um número ímpar.",
-                      "Porque dividir sempre resolve escala."
+                      "Porque 44 é par.",
+                      "O rodízio recomeça a cada 3 dias: blocos inteiros não mudam a função.",
+                      "Porque dividir sempre resolve rodízio."
                     ]
                   }
                 },
@@ -88,10 +72,14 @@
                       "erros": [
                         {
                           "valor": 3,
-                          "fala": "Com 3 fecha outro bloco: chegaria ao 24."
+                          "fala": "Com 3 fecha outro bloco: chegaria ao 42, depois do 41."
+                        },
+                        {
+                          "valor": 1,
+                          "fala": "Com sobra 1, a posição seria a 40. Confira até onde chegam os blocos."
                         }
                       ],
-                      "outro": "De 21 até 23 faltam quantas?"
+                      "outro": "Os blocos inteiros não passam da posição perguntada. Conte o que fica depois deles."
                     }
                   ],
                   "realce": [
@@ -107,30 +95,30 @@
                   ],
                   "porques": [
                     {
-                      "figura": "estrela",
-                      "text": "Sobra 2: é o 2º do bloco.",
+                      "figura": "quadrado",
+                      "text": "O quadrado abre o bloco: seria sobra 1. Confira a sobra do registro.",
                       "marca": "sobra"
                     },
                     {
-                      "figura": "quadrado",
-                      "text": "O quadrado fecha o bloco. Sobra 2: é o 2º.",
+                      "figura": "estrela",
+                      "text": "A estrela fecha o bloco: seria sobra zero. Confira a sobra do registro.",
                       "marca": "sobra"
                     }
                   ],
-                  "explanation": "Isso! 23 = 7 blocos de 3 + 2. Sobra 2: o 2º do bloco é o círculo.",
+                  "explanation": "Isso! 41 = 3 × 13 + 2. Sobra 2: o 2º do bloco é o círculo.",
                   "previsao": 1,
                   "situacao": {
-                    "metodo": 0,
+                    "metodo": 1,
                     "falasMetodos": [
-                      "É a mesma matemática da aula: 23 = 7 blocos de 3 + 2. Sobra 2: tarde.",
-                      "Faz sentido na vida, mas não responde: a escala tem regra, e a conta confere o dia.",
-                      "O algarismo final engana: o dia 13 também termina em 3 e cai de manhã."
+                      "O algarismo final engana: o dia 4 é balcão, mas o dia 24 também termina em 4 e cai na entrega.",
+                      "É a mesma matemática da aula: 44 = 14 blocos de 3 + 2. Sobra 2: estoque.",
+                      "Faz sentido na loja, mas não responde: o rodízio tem regra, e a conta diz a função."
                     ],
-                    "certa": 0,
+                    "certa": 1,
                     "falas": [
-                      "Isso! 23 = 7 blocos de 3 + 2. Sobra 2: o 2º do bloco é o círculo.",
-                      "Ser ímpar não decide: o dia 21 também é ímpar e cai à noite.",
-                      "Dividir por 7 daria outra sobra. Só serve dividir pelo tamanho do bloco: 3."
+                      "Ser par não decide: o dia 42 também é par e cai na entrega.",
+                      "Isso! 41 = 3 × 13 + 2. Sobra 2: o 2º do bloco é o círculo.",
+                      "Dividir por 7, os dias da semana, daria outra sobra. Só serve dividir pelo tamanho do bloco: 3."
                     ]
                   }
                 }
@@ -139,69 +127,71 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: resto zero indica o terceiro símbolo do bloco.",
+              "rever": "No vídeo: sobra zero quer dizer que a posição fecha um bloco.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora a posição 30. O bloco já está marcado: pule blocos e escolha o símbolo.",
-                "hints": ["Pule blocos até o 30. Se não sobrar nada, é o último do bloco."],
+                "prompt": "Agora a posição 54. O bloco já está marcado: pule blocos e escolha o símbolo.",
+                "hints": [
+                  "Pule blocos até o 54 e veja se sobra alguma posição. Em que símbolo termina cada bloco?"
+                ],
                 "config": {
                   "mechanic": "aula_con_ciclo",
                   "momento": 2,
-                  "bloco": ["estrela", "circulo", "quadrado"],
+                  "bloco": ["circulo", "quadrado", "estrela"],
                   "mostra": 9,
-                  "posicao": 30,
+                  "posicao": 54,
                   "marcado": true,
                   "plano": ["Achar o bloco", "Pular blocos", "Ver a sobra"],
                   "tema": "#2b3d6e",
                   "previsao": {
-                    "pergunta": "Na posição 30, o resto por 3 vai ser zero?",
+                    "pergunta": "Na posição 54, o resto da divisão por 3 vai ser zero?",
                     "opcoes": ["Sim", "Não"]
                   },
                   "situacao": {
-                    "contexto": "Na academia, a ficha repete perna, braço, costas, um treino por dia. O dia 1 é perna. Qual treino cai no dia 30?",
+                    "contexto": "A Débora e a colega revezam a faxina: cozinha, banheiro, sala, uma por sábado, a cozinha no 1º. E no 36º sábado?",
                     "metodos": [
-                      "Fazer o treino que der vontade no dia",
-                      "Sobra 0: volta ao começo, perna",
-                      "Dividir 30 por 3 e olhar a sobra"
+                      "Sobra 0: volta ao começo, a cozinha",
+                      "Dividir 36 por 3 e olhar a sobra",
+                      "Combinar na hora com a colega"
                     ],
-                    "pergunta": "O que garante que o dia 30 é costas?",
+                    "pergunta": "O que garante que é a sala?",
                     "razoes": [
-                      "Porque 30 é múltiplo de 10.",
-                      "Sem sobra, o dia 30 fecha um bloco: é o último dele, costas.",
-                      "Porque o mês tem 30 dias."
+                      "Porque 36 é um quadrado perfeito.",
+                      "Sem sobra, o 36º sábado fecha um bloco: é o último dele, a sala.",
+                      "Porque o ano tem 52 sábados."
                     ]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_con_ciclo",
-                  "figura": "quadrado",
+                  "figura": "estrela",
                   "porques": [
                     {
-                      "figura": "estrela",
-                      "text": "Sobra zero: a posição 30 fecha o 10º bloco.",
+                      "figura": "circulo",
+                      "text": "O círculo abre o bloco: seria sobra 1. Veja se sobra alguma posição depois dos blocos inteiros.",
                       "marca": "ultimo"
                     },
                     {
-                      "figura": "circulo",
-                      "text": "Círculo fica no meio do bloco.",
+                      "figura": "quadrado",
+                      "text": "O quadrado fica no meio do bloco. Veja onde termina o último bloco inteiro.",
                       "marca": "meio"
                     }
                   ],
-                  "explanation": "Quadrado! Sobra zero: o 30 fecha o 10º bloco.",
+                  "explanation": "Estrela! 54 = 3 × 18 + 0: o 54 fecha o 18º bloco, e este bloco termina na estrela.",
                   "previsao": 0,
                   "situacao": {
-                    "metodo": 2,
+                    "metodo": 1,
                     "falasMetodos": [
-                      "Faz sentido na vida, mas não responde: a ficha tem ordem, e a conta diz o treino.",
-                      "Sobra 0 não é o 1º: o dia 30 fecha o 10º bloco. Perna volta no dia 31.",
-                      "É a mesma matemática da aula: 30 = 10 blocos de 3, sem sobra. Fecha o bloco: costas."
+                      "Sobra 0 não é o 1º: o 36º sábado fecha o 12º bloco. A cozinha volta no 37º.",
+                      "É a mesma matemática da aula: 36 = 12 blocos de 3, sem sobra. Fecha o bloco: a sala.",
+                      "Faz sentido em casa, mas não responde: o rodízio tem ordem, e a conta diz o cômodo."
                     ],
                     "certa": 1,
                     "falas": [
-                      "Não decide: o dia 20 também é múltiplo de 10 e cai em braço.",
-                      "Quadrado! Sobra zero: o 30 fecha o 10º bloco.",
-                      "O tamanho do mês não entra: num mês de 31 dias, o dia 30 também é costas."
+                      "Não decide: 25 também é quadrado perfeito e cai na cozinha.",
+                      "Estrela! 54 = 3 × 18 + 0: o 54 fecha o 18º bloco, e este bloco termina na estrela.",
+                      "O tamanho do ano não entra: o rodízio conta de 3 em 3, desde o 1º sábado."
                     ]
                   }
                 }
@@ -213,14 +203,14 @@
     },
     {
       "key": "video-2-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 02-sequencias-iniciais.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Conferir a solução: o dia do aluguel\n\nFala integral e direção visual no roteiro 02-sequencias-iniciais.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar blocos repetidos e sequências que crescem, conferindo condições e resultado.",
+      "title": "A posição pelo resto",
+      "objective": "Achar o símbolo de uma posição distante num padrão que se repete, escrevendo a posição como blocos inteiros mais a sobra, justificar que blocos inteiros não mudam o símbolo e reconhecer que sobra zero corresponde ao último símbolo do bloco.",
       "intent": "explanation",
       "blockKeys": ["video-2-ideia"],
       "workspaceKey": null,
@@ -233,8 +223,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "O que se repete",
-      "objective": "Explicar e aplicar blocos repetidos e sequências que crescem, conferindo condições e resultado.",
+      "title": "Quando a sobra é zero",
+      "objective": "Achar o símbolo de uma posição distante num padrão que se repete, escrevendo a posição como blocos inteiros mais a sobra, justificar que blocos inteiros não mudam o símbolo e reconhecer que sobra zero corresponde ao último símbolo do bloco.",
       "intent": "explanation",
       "blockKeys": ["video-2-ideia-1"],
       "workspaceKey": null,
@@ -246,65 +236,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "De 2 em 2, de 5 em 5",
-      "objective": "Explicar e aplicar blocos repetidos e sequências que crescem, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-2-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-2-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Sequências que crescem",
-      "objective": "Explicar e aplicar blocos repetidos e sequências que crescem, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-2-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-2-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Figuras que crescem",
-      "objective": "Explicar e aplicar blocos repetidos e sequências que crescem, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-2-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-2-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Achar o que falta",
-      "objective": "Explicar e aplicar blocos repetidos e sequências que crescem, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-2-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-2-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar blocos repetidos e sequências que crescem, conferindo condições e resultado.",
+      "objective": "Achar o símbolo de uma posição distante num padrão que se repete, escrevendo a posição como blocos inteiros mais a sobra, justificar que blocos inteiros não mudam o símbolo e reconhecer que sobra zero corresponde ao último símbolo do bloco.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -317,8 +251,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar blocos repetidos e sequências que crescem, conferindo condições e resultado.",
+      "title": "Conferir a solução: o dia do aluguel",
+      "objective": "Achar o símbolo de uma posição distante num padrão que se repete, escrevendo a posição como blocos inteiros mais a sobra, justificar que blocos inteiros não mudam o símbolo e reconhecer que sobra zero corresponde ao último símbolo do bloco.",
       "intent": "explanation",
       "blockKeys": ["video-2-conferir"],
       "workspaceKey": null,
@@ -330,5 +264,12 @@
       }
     }
   ],
-  "retireBlockKeys": ["faca-voce-explorar", "faca-voce-aplicar"]
+  "retireBlockKeys": [
+    "faca-voce-explorar",
+    "faca-voce-aplicar",
+    "video-2-ideia-2",
+    "video-2-ideia-3",
+    "video-2-ideia-4",
+    "video-2-ideia-5"
+  ]
 }

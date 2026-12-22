@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-62-ideia",
-      "plannedVideo": "Título: Reais, raízes e potências sem regras inventadas\n\nFala integral e direção visual no roteiro 62-reais-potencias.roteiro.md, Parte 1."
+      "plannedVideo": "Título: O lado do quadrado e a raiz principal\n\nFala integral e direção visual no roteiro 62-reais-potencias.roteiro.md, Parte 1."
     },
     {
       "key": "video-62-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 62-reais-potencias.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Tentar na calculadora ou partir em quadrados\n\nFala integral e direção visual no roteiro 62-reais-potencias.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,74 +26,80 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: 12 ao quadrado é 144; a raiz principal é não negativa.",
+              "rever": "No vídeo: a raiz quadrada de um número é o lado do quadrado com aquela área. A metade não é o lado.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Monte um quadrado de 144 quadradinhos: toque em + borda, ou arraste o canto.",
-                "hints": ["A raiz de 144 é o lado do quadrado com 144 quadradinhos."],
+                "prompt": "Monte um quadrado de 169 quadradinhos: toque em + borda, ou arraste o canto.",
+                "hints": [
+                  "O lado é a quantidade de quadradinhos de uma fila. Cresça até o quadrado ter 169."
+                ],
                 "config": {
                   "mechanic": "aula_arq_raiz",
                   "momento": 1,
-                  "area": 144,
-                  "plano": ["Montar 144", "Ler o lado", "Raiz principal"],
+                  "area": 169,
+                  "plano": ["Montar 169", "Ler o lado", "Raiz principal"],
                   "tema": "#7a4b14",
                   "previsao": {
-                    "pergunta": "Um quadrado com 144 quadradinhos. O lado vai ficar entre 10 e 15?",
-                    "opcoes": ["Entre 10 e 15", "Acima de 15"]
+                    "pergunta": "Um quadrado com 169 quadradinhos. O lado fica perto de qual número?",
+                    "opcoes": ["Perto de 10", "Perto de 50", "Perto de 85"]
                   },
                   "situacao": {
-                    "contexto": "Uma horta quadrada tem 81 m². Quantos metros de cerca vão em cada lado dela?",
+                    "contexto": "Um terreno quadrado tem 400 m². Quantos metros de muro vão em cada lado dele?",
                     "metodos": [
-                      "Dividir a área por 2: 81 ÷ 2",
-                      "Achar o número que vezes ele mesmo dá 81",
-                      "Medir o terreno com a trena"
+                      "Dividir a área pelos 4 lados: 400 ÷ 4",
+                      "Achar o número que vezes ele mesmo dá 400",
+                      "Medir com a trena do pedreiro"
                     ],
-                    "pergunta": "O que garante os 9 m?",
+                    "pergunta": "O que garante os 20 m?",
                     "razoes": [
-                      "9 × 9 = 81, e um lado não é negativo: a raiz principal é 9.",
-                      "81 termina em 1, e toda raiz assim termina em 9.",
-                      "−9 × −9 também dá 81, então tanto faz."
+                      "20 × 20 = 400, e um lado não é negativo: a raiz principal é 20.",
+                      "400 termina em 00, e a raiz de todo número assim termina em 0.",
+                      "−20 × −20 também dá 400, então tanto faz o sinal."
                     ]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_arq_raiz",
-                  "lado": 12,
+                  "lado": 13,
                   "registro": [
                     {
-                      "certo": 12,
+                      "certo": 13,
                       "erros": [
                         {
-                          "valor": 72,
-                          "fala": "144 ÷ 2 = 72 é a metade, não o lado. 72 × 72 = 5.184."
+                          "valor": 84,
+                          "fala": "169 ÷ 2 = 84,5 é a metade, não o lado. Confira: lado × lado tem de dar 169."
+                        },
+                        {
+                          "valor": 85,
+                          "fala": "169 ÷ 2 = 84,5 é a metade, não o lado. Confira: lado × lado tem de dar 169."
                         }
                       ],
                       "outro": "O lado é quantos quadradinhos tem uma fila. Conte a de cima."
                     }
                   ],
-                  "ladoErrado": "Com lado {n} seriam {n} × {n} = {q}, não 144. Conte a fila de cima.",
-                  "negativa": "−12 × −12 também dá 144, mas a raiz principal não é negativa. E um lado não mede −12.",
+                  "ladoErrado": "Com lado {n} seriam {n} × {n} = {q}, não 169. Conte a fila de cima.",
+                  "negativa": "−13 × −13 também dá 169, mas a raiz principal não é negativa. E um lado não mede −13.",
                   "realce": [
                     {
                       "lacuna": 0,
                       "marca": "fila"
                     }
                   ],
-                  "explanation": "Isso! 12 × 12 = 144, e 12 não é negativo: √144 = 12.",
+                  "explanation": "Isso! 13 × 13 = 169, e 13 não é negativo: √169 = 13. A raiz é o número não negativo que, ao quadrado, dá o valor.",
                   "previsao": 0,
                   "situacao": {
                     "metodo": 1,
                     "falasMetodos": [
-                      "81 ÷ 2 = 40,5 é a metade, não o lado: 40,5 × 40,5 passa de 1.600.",
-                      "É a mesma matemática da aula: 9 × 9 = 81. Cada lado tem 9 m.",
-                      "Faz sentido na vida, mas não responde: com a área dada, a conta acha o lado."
+                      "400 ÷ 4 = 100 trata a área como se fosse o contorno: um lado de 100 m daria 10.000 m².",
+                      "É a mesma matemática da aula: 20 × 20 = 400. Cada lado tem 20 m.",
+                      "Faz sentido na obra, mas não responde: com a área dada, a conta já acha o lado."
                     ],
                     "certa": 0,
                     "falas": [
-                      "Isso! 12 × 12 = 144, e 12 não é negativo: √144 = 12.",
-                      "Regra inventada: 121 também termina em 1, e a raiz dele é 11.",
-                      "Dá 81, mas um lado não mede −9 m: a raiz principal é a não negativa."
+                      "Isso! 13 × 13 = 169, e 13 não é negativo: √169 = 13. A raiz é o número não negativo que, ao quadrado, dá o valor.",
+                      "Regra inventada: 1.000 termina em 00 e não tem raiz inteira: 31 × 31 = 961 e 32 × 32 = 1.024.",
+                      "Dá 400, mas um muro não mede −20 m: a raiz principal é a não negativa."
                     ]
                   }
                 }
@@ -102,73 +108,77 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: a raiz é o lado do quadrado. Confira lado × lado.",
+              "rever": "No vídeo: raiz de a vezes b é raiz de a vezes raiz de b, para a e b maiores ou iguais a zero. A raiz da soma não é a soma das raízes.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora 196 quadradinhos. Monte o quadrado e leia o lado.",
-                "hints": ["Cresça o quadrado até 196 e conte o lado."],
+                "prompt": "Agora 225 quadradinhos. Monte o quadrado e leia o lado.",
+                "hints": ["Cresça o quadrado até 225 e conte os quadradinhos de uma fila."],
                 "config": {
                   "mechanic": "aula_arq_raiz",
                   "momento": 2,
-                  "area": 196,
-                  "plano": ["Montar 196", "Ler o lado"],
+                  "area": 225,
+                  "plano": ["Montar 225", "Ler o lado"],
                   "tema": "#7a4b14",
                   "previsao": {
-                    "pergunta": "De 144 para 196 quadradinhos. O lado ganha quantas fileiras?",
-                    "opcoes": ["1", "2", "52"]
+                    "pergunta": "De 169 para 225 quadradinhos. O lado ganha quantas fileiras?",
+                    "opcoes": ["1", "2", "56"]
                   },
                   "situacao": {
-                    "contexto": "Uma tela mede 48 cm por 36 cm. A diagonal é √(48² + 36²) = √3600. Quantos centímetros tem a diagonal?",
+                    "contexto": "Um portão tem 120 cm por 160 cm. A barra diagonal mede √(120² + 160²) = √40.000 cm. Quanto mede a barra?",
                     "metodos": [
-                      "Achar o número que vezes ele mesmo dá 3600",
-                      "Tirar a raiz de cada parte: 48 + 36 = 84",
-                      "Confiar no tamanho escrito na caixa"
+                      "Achar o número que ao quadrado dá 40.000",
+                      "Tirar a raiz de cada parte: 120 + 160",
+                      "Usar a barra que sobrou da última obra"
                     ],
-                    "pergunta": "Por que dá para confiar nos 60 cm?",
+                    "pergunta": "Por que dá para confiar nos 200 cm?",
                     "razoes": [
                       "A raiz de uma soma é a soma das raízes.",
-                      "3600 fica entre 50 × 50 e 70 × 70, e 60 é o meio.",
-                      "60 × 60 = 3600 exato, e uma medida não é negativa."
+                      "40.000 tem 4 zeros, então a raiz é 2 com 2 zeros.",
+                      "200 × 200 = 40.000 exato, e uma medida não é negativa."
                     ]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_arq_raiz",
-                  "lado": 14,
+                  "lado": 15,
                   "registro": [
                     {
-                      "certo": 14,
+                      "certo": 15,
                       "erros": [
                         {
-                          "valor": 98,
-                          "fala": "196 ÷ 2 = 98 é a metade, não o lado. 98 × 98 = 9.604."
+                          "valor": 25,
+                          "fala": "225 termina em 25, mas 25 × 25 = 625. O lado é uma fila: conte a de cima."
+                        },
+                        {
+                          "valor": 45,
+                          "fala": "225 ÷ 5 = 45: dividir não dá o lado. Confira: lado × lado tem de dar 225."
                         }
                       ],
                       "outro": "O lado é quantos quadradinhos tem uma fila. Conte a de cima."
                     }
                   ],
-                  "ladoErrado": "Com lado {n} seriam {n} × {n} = {q}, não 196. Conte a fila de cima.",
+                  "ladoErrado": "Com lado {n} seriam {n} × {n} = {q}, não 225. Conte a fila de cima.",
                   "realce": [
                     {
                       "lacuna": 0,
                       "marca": "fila"
                     }
                   ],
-                  "explanation": "√196 = 14: 14 × 14 = 196, exato.",
+                  "explanation": "√225 = 15: 15 × 15 = 225, exato. A raiz de um quadrado perfeito é um inteiro, e não negativo.",
                   "previsao": 1,
                   "situacao": {
                     "metodo": 0,
                     "falasMetodos": [
-                      "É a mesma matemática da aula: 60 × 60 = 3600. A diagonal tem 60 cm.",
-                      "A raiz não se distribui na soma: 84 × 84 = 7056, e não 3600.",
-                      "Faz sentido na vida, mas não responde: a conta dá a medida exata."
+                      "É a mesma matemática da aula: 200 × 200 = 40.000. A barra mede 200 cm.",
+                      "A raiz não se distribui na soma: 280 × 280 = 78.400, e não 40.000.",
+                      "Faz sentido na obra, mas não responde: a conta dá a medida exata antes de cortar."
                     ],
                     "certa": 2,
                     "falas": [
-                      "Regra inventada: √(9 + 16) = √25 = 5, e não 3 + 4 = 7.",
-                      "Estar no meio não prova: 65 também está entre eles, e 65 × 65 = 4225.",
-                      "√196 = 14: 14 × 14 = 196, exato."
+                      "Regra inventada: √(36 + 64) = √100 = 10, e não 6 + 8 = 14.",
+                      "Contar zeros não basta: 90.000 também tem 4 zeros, e √90.000 = 300.",
+                      "√225 = 15: 15 × 15 = 225, exato. A raiz de um quadrado perfeito é um inteiro, e não negativo."
                     ]
                   }
                 }
@@ -182,8 +192,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Reais, raízes e potências sem regras inventadas",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "O lado do quadrado e a raiz principal",
+      "objective": "Montar um quadrado com a área dada e ler o lado como a raiz quadrada principal, justificar que ela não é negativa (√(x²) = |x|) e separar as regras que valem, como √(ab) = √a · √b para a e b não negativos, das inventadas, como a raiz de uma soma ser a soma das raízes.",
       "intent": "explanation",
       "blockKeys": ["video-62-ideia"],
       "workspaceKey": null,
@@ -196,8 +206,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Tentar na calculadora ou partir em quadrados",
+      "objective": "Montar um quadrado com a área dada e ler o lado como a raiz quadrada principal, justificar que ela não é negativa (√(x²) = |x|) e separar as regras que valem, como √(ab) = √a · √b para a e b não negativos, das inventadas, como a raiz de uma soma ser a soma das raízes.",
       "intent": "explanation",
       "blockKeys": ["video-62-aplicar"],
       "workspaceKey": null,
@@ -211,7 +221,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Montar um quadrado com a área dada e ler o lado como a raiz quadrada principal, justificar que ela não é negativa (√(x²) = |x|) e separar as regras que valem, como √(ab) = √a · √b para a e b não negativos, das inventadas, como a raiz de uma soma ser a soma das raízes.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

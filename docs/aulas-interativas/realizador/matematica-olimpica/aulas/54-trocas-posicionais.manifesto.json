@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-54-ideia",
-      "plannedVideo": "Título: Somar e subtrair entendendo as trocas\n\nFala integral e direção visual no roteiro 54-trocas-posicionais.roteiro.md, Parte 1."
+      "plannedVideo": "Título: O fio que saiu do estoque\n\nFala integral e direção visual no roteiro 54-trocas-posicionais.roteiro.md, Parte 1."
     },
     {
       "key": "video-54-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 54-trocas-posicionais.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Arredondar ou trocar\n\nFala integral e direção visual no roteiro 54-trocas-posicionais.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,25 +26,25 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: reagrupe pelas ordens e subtraia. Dá 2250; somando 1756, volta a 4006.",
+              "rever": "No vídeo: A troca reorganiza o valor, sem criar nem perder nada.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Comece pelas unidades: 6 − 6. Escreva o resultado embaixo da conta.",
+                "prompt": "Calcule 8030 − 4562 no quadro, das unidades para a esquerda. Quando faltar, troque.",
                 "hints": [
-                  "Comece pelas unidades. Se em cima tem menos, troque 1 ficha da ordem de cima."
+                  "Comece pelas unidades. Quando a ordem de cima não tem ficha, a troca vem de uma ordem mais alta."
                 ],
                 "config": {
                   "mechanic": "aula_con_trocas",
                   "momento": 1,
-                  "a": 4006,
-                  "b": 1756,
+                  "a": 8030,
+                  "b": 4562,
                   "lacunas": [1, 1, 1, 1, 4],
                   "plano": ["Trocar quando falta", "Tirar por ordem", "Conferir somando"],
                   "tema": "#9c3d6b",
                   "previsao": {
-                    "pergunta": "4006 − 1756 dá mais ou menos que 2000?",
-                    "opcoes": ["Mais", "Menos"]
+                    "pergunta": "8030 − 4562 dá mais ou menos que 4000?",
+                    "opcoes": ["Mais que 4000", "Menos que 4000"]
                   },
                   "situacao": {
                     "contexto": "Você tinha R$ 2.005 na conta e pagou um aluguel de R$ 1.380. Quanto sobrou? Confira antes de anotar.",
@@ -59,36 +59,41 @@
                       "625 + 1.380 = 2.005: a soma de volta reconstrói o saldo.",
                       "Porque as trocas sempre diminuem o resultado."
                     ]
-                  }
+                  },
+                  "semAntecipar": true
                 },
                 "solution": {
                   "mechanic": "aula_con_trocas",
                   "registro": [
                     {
-                      "certo": 0
+                      "certo": 8
                     },
                     {
-                      "certo": 5
+                      "certo": 6
                     },
                     {
-                      "certo": 2
+                      "certo": 4
                     },
                     {
-                      "certo": 2
+                      "certo": 3
                     },
                     {
-                      "certo": 4006,
+                      "certo": 8030,
                       "erros": [
                         {
-                          "valor": 494,
-                          "fala": "Para conferir, some: 2250 mais 1756."
+                          "valor": 7920,
+                          "fala": "Faltou o vai-um: quando passa de 9, troque 10 por 1 da ordem de cima."
+                        },
+                        {
+                          "valor": 1094,
+                          "fala": "Para conferir, some: 3468 mais 4562."
                         }
                       ],
                       "outro": "Some ordem por ordem, das unidades. Quando passa de 9, troque 10 por 1 da ordem de cima."
                     }
                   ],
-                  "explanation": "Isso! 4006 − 1756 = 2250, e 2250 + 1756 volta a 4006.",
-                  "previsao": 0,
+                  "explanation": "Isso! 8030 − 4562 = 3468, e 3468 + 4562 volta a 8030.",
+                  "previsao": 1,
                   "situacao": {
                     "metodo": 2,
                     "falasMetodos": [
@@ -99,7 +104,7 @@
                     "certa": 1,
                     "falas": [
                       "Ser menor não prova: 525 também é, e 525 + 1.380 = 1.905, não 2.005.",
-                      "Isso! 4006 − 1756 = 2250, e 2250 + 1756 volta a 4006.",
+                      "Isso! 8030 − 4562 = 3468, e 3468 + 4562 volta a 8030.",
                       "A troca não muda o valor: 1 centena vale o mesmo que 10 dezenas."
                     ]
                   }
@@ -109,25 +114,25 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: 10 unidades formam 1 dezena, 10 dezenas 1 centena e 10 centenas 1 milhar.",
+              "rever": "No vídeo: A conta com trocas serve para quaisquer números, e a soma de volta confere.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora 3005 − 1248, sem ajuda por coluna. Troque no quadro e escreva o resultado.",
+                "prompt": "Agora 6002 − 2747, sem ajuda por coluna. Troque no quadro e escreva o resultado.",
                 "hints": [
-                  "Nas unidades, 5 − 8 não dá. Dezenas e centenas estão vazias: comece pelo milhar."
+                  "Nas unidades, 2 − 7 não dá, e dezenas e centenas estão vazias: a troca começa no milhar."
                 ],
                 "config": {
                   "mechanic": "aula_con_trocas",
                   "momento": 2,
-                  "a": 3005,
-                  "b": 1248,
+                  "a": 6002,
+                  "b": 2747,
                   "lacunas": [4, 4],
                   "plano": ["Trocar quando falta", "Tirar por ordem", "Conferir somando"],
                   "tema": "#9c3d6b",
                   "previsao": {
-                    "pergunta": "3005 − 1248 vai precisar de troca?",
-                    "opcoes": ["Vai", "Não vai"]
+                    "pergunta": "6002 − 2747: o resultado passa de 3000?",
+                    "opcoes": ["Passa", "Não passa"]
                   },
                   "situacao": {
                     "contexto": "Uma obra recebeu 3.000 tijolos e já usou 1.465. Quantos tijolos restam no canteiro?",
@@ -142,41 +147,50 @@
                       "Porque sempre se tira o menor algarismo do maior.",
                       "1.535 + 1.465 = 3.000: somar o que saiu reconstrói o total."
                     ]
-                  }
+                  },
+                  "semAntecipar": true
                 },
                 "solution": {
                   "mechanic": "aula_con_trocas",
                   "registro": [
                     {
-                      "certo": 1757,
+                      "certo": 3255,
                       "erros": [
                         {
-                          "valor": 2243,
+                          "valor": 4745,
                           "fala": "Em cada ordem você tirou o menor do maior. Quando falta, troque."
                         },
                         {
-                          "valor": 1767,
+                          "valor": 4255,
                           "fala": "Depois de trocar, a ordem de cima fica com uma a menos."
                         },
                         {
-                          "valor": 1857,
+                          "valor": 3355,
+                          "fala": "Depois de trocar, a ordem de cima fica com uma a menos."
+                        },
+                        {
+                          "valor": 3265,
                           "fala": "Depois de trocar, a ordem de cima fica com uma a menos."
                         }
                       ],
                       "outro": "Confira ordem por ordem, das unidades para a esquerda. Quando falta, troque."
                     },
                     {
-                      "certo": 3005,
+                      "certo": 6002,
                       "erros": [
                         {
-                          "valor": 509,
-                          "fala": "Para conferir, some: 1757 mais 1248."
+                          "valor": 5992,
+                          "fala": "Faltou o vai-um: quando passa de 9, troque 10 por 1 da ordem de cima."
+                        },
+                        {
+                          "valor": 508,
+                          "fala": "Para conferir, some: 3255 mais 2747."
                         }
                       ],
                       "outro": "Some ordem por ordem, das unidades. Quando passa de 9, troque 10 por 1 da ordem de cima."
                     }
                   ],
-                  "explanation": "Isso! 3005 − 1248 = 1757, e 1757 + 1248 volta a 3005.",
+                  "explanation": "Isso! 6002 − 2747 = 3255, e 3255 + 2747 volta a 6002.",
                   "previsao": 0,
                   "situacao": {
                     "metodo": 0,
@@ -189,7 +203,7 @@
                     "falas": [
                       "Perto não prova: 1.500 também fica, e 1.500 + 1.465 = 2.965, não 3.000.",
                       "Assim 0 − 5 vira 5 − 0 e o resultado erra. Quando falta, troca-se da ordem de cima.",
-                      "Isso! 3005 − 1248 = 1757, e 1757 + 1248 volta a 3005."
+                      "Isso! 6002 − 2747 = 3255, e 3255 + 2747 volta a 6002."
                     ]
                   }
                 }
@@ -203,8 +217,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Somar e subtrair entendendo as trocas",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "O fio que saiu do estoque",
+      "objective": "Subtrair no quadro de ordens trocando um de uma ordem por dez da ordem de baixo, inclusive quando a troca vem de mais acima por causa de ordens vazias, conferir somando o resultado com o que foi tirado e comparar com arredondar e compensar.",
       "intent": "explanation",
       "blockKeys": ["video-54-ideia"],
       "workspaceKey": null,
@@ -217,8 +231,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Arredondar ou trocar",
+      "objective": "Subtrair no quadro de ordens trocando um de uma ordem por dez da ordem de baixo, inclusive quando a troca vem de mais acima por causa de ordens vazias, conferir somando o resultado com o que foi tirado e comparar com arredondar e compensar.",
       "intent": "explanation",
       "blockKeys": ["video-54-aplicar"],
       "workspaceKey": null,
@@ -232,7 +246,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Subtrair no quadro de ordens trocando um de uma ordem por dez da ordem de baixo, inclusive quando a troca vem de mais acima por causa de ordens vazias, conferir somando o resultado com o que foi tirado e comparar com arredondar e compensar.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

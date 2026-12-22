@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Ganhar reais e ganhar poder de compra\n\nCalcular resultado bruto, líquido e real em um modelo explícito e reconhecer suas hipóteses.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a13-p01"
+      "plannedVideo": "Título: Ganhar reais e ganhar poder de compra\n\nDistinguir saldo bruto, líquido e real, reconhecer o imposto de renda sobre o rendimento e calcular o ganho real dividindo os fatores, com a diferença de taxas como aproximação.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a13-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Comparar valores em datas diferentes\n\nOrganizar fluxos em linha do tempo e aplicar uma regra consistente para comparar datas.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a13-p02"
+      "plannedVideo": "Título: Comparar valores em datas diferentes\n\nLevar valores de datas diferentes a uma data comum com uma taxa de comparação, multiplicando para avançar e dividindo para voltar, e comparar propostas pelo valor presente.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a13-p02"
     },
     {
       "key": "faca-voce",
@@ -30,10 +30,10 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Calcule o ganho após custos e depois desconte a inflação pela razão dos fatores.",
+                "prompt": "Ligue cada número ao que ele mede.",
                 "hints": [
-                  "Divida o saldo líquido pelo inicial e depois pelo fator 1,08. Retire 1 e converta em percentual.",
-                  "Use 1,12 no numerador e 1,10 no denominador.",
+                  "Primeiro, quanto sobrou depois dos custos? Depois compare esse crescimento com a alta dos preços.",
+                  "Só a alta de preços mudou. Refaça a comparação com o fator novo.",
                   "Compare a diferença de taxas com a divisão dos fatores."
                 ],
                 "config": {
@@ -79,8 +79,8 @@
                   "fim": 2,
                   "previsao": 1,
                   "revisao": 182,
-                  "variacao": "Confira a conta. Use 1,12 no numerador e 1,10 no denominador.",
-                  "ajuste": "Confira o quadro. Divida o saldo líquido pelo inicial e depois pelo fator 1,08. Retire 1 e converta em percentual.",
+                  "variacao": "Confira a conta. Só a alta de preços mudou. Refaça a comparação com o fator novo.",
+                  "ajuste": "Confira o quadro. Primeiro, quanto sobrou depois dos custos? Depois compare esse crescimento com a alta dos preços.",
                   "tente": "Compare a diferença de taxas com a divisão dos fatores.",
                   "explanation": "O ganho líquido é R$ 90 sobre R$ 750, ou 12%. Com inflação de 8%, o ganho real é cerca de 3,70%. Com 10%, passa a cerca de 1,82%."
                 }
@@ -95,7 +95,7 @@
                 "kind": "faisca_game",
                 "prompt": "Traga as parcelas à data de hoje.",
                 "hints": [
-                  "Divida a primeira parcela por 1,05 e a segunda por 1,05 duas vezes.",
+                  "Leve cada pagamento para hoje. Quantos meses cada um precisa voltar?",
                   "A tarifa já está na data de comparação.",
                   "Compare R$ 790 com o valor líquido de hoje."
                 ],
@@ -142,7 +142,7 @@
                   "previsao": 1,
                   "revisao": 78200,
                   "variacao": "Confira a conta. A tarifa já está na data de comparação.",
-                  "ajuste": "Confira o quadro. Divida a primeira parcela por 1,05 e a segunda por 1,05 duas vezes.",
+                  "ajuste": "Confira o quadro. Leve cada pagamento para hoje. Quantos meses cada um precisa voltar?",
                   "tente": "Compare R$ 790 com o valor líquido de hoje.",
                   "explanation": "Cada parcela vale hoje R$ 400. Juntas valem R$ 800, acima de R$ 790. Com a tarifa de R$ 18, restam R$ 782, e receber hoje passa à frente."
                 }
@@ -157,7 +157,7 @@
     {
       "key": "parte-1",
       "title": "Ganhar reais e ganhar poder de compra",
-      "objective": "Calcular resultado bruto, líquido e real em um modelo explícito e reconhecer suas hipóteses.",
+      "objective": "Distinguir saldo bruto, líquido e real, reconhecer o imposto de renda sobre o rendimento e calcular o ganho real dividindo os fatores, com a diferença de taxas como aproximação.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -171,7 +171,7 @@
     {
       "key": "parte-2",
       "title": "Comparar valores em datas diferentes",
-      "objective": "Organizar fluxos em linha do tempo e aplicar uma regra consistente para comparar datas.",
+      "objective": "Levar valores de datas diferentes a uma data comum com uma taxa de comparação, multiplicando para avançar e dividindo para voltar, e comparar propostas pelo valor presente.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

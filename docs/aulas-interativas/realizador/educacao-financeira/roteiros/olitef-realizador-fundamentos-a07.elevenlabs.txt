@@ -1,13 +1,15 @@
-[curious] O boletim diz que a meta Selic passou de oito para dez por cento ao ano. São dois pontos percentuais. Para calcular a alta relativa, divida dois por oito. O resultado é vinte e cinco por cento.
+[curious] André viu a notícia no celular: o Copom subiu a Selic. No grupo do trabalho, um colega que está financiando um carro já reclamou. O que essa notícia diz? A Selic é a taxa básica de juros da economia, e quem define a meta dela é o Copom, um comitê do Banco Central, que sobe ou desce essa meta para tentar manter a inflação perto do alvo. A taxa básica influencia o custo do crédito novo e o rendimento de muitas aplicações, com atraso. Nas notícias aparecem ainda a taxa DI, ligada ao CDI, que é a referência dos empréstimos de um dia entre os bancos, e o IPCA, que acompanha os preços ao consumidor.
 
-[engaging, conversational voice] O Copom é o Comitê de Política Monetária do Banco Central. Define a meta da Selic para buscar a meta de inflação. As condições de crédito podem responder com atraso. Cada proposta também depende de prazo, risco e custos.
+[engaging, energetic, conversational voice] Num exemplo, a meta passa de dez para treze por cento ao ano. A Selic foi de dez para treze, subiu três por cento. Quase, Zappy. Três o quê?
 
-[engaging, conversational voice] Outros números respondem a outras perguntas. A taxa DI é uma referência de operações entre instituições financeiras. O IPCA acompanha preços ao consumidor. Se a meta Selic cair, que cláusula seria preciso consultar para avaliar um empréstimo em andamento?
+[confident, clear, unhurried voice] A diferença entre duas taxas se mede em pontos percentuais: de dez para treze, são três pontos percentuais. Já a variação relativa compara essa diferença com a taxa de partida: três sobre dez, trinta por cento. As duas contas estão certas, mas respondem a perguntas diferentes, e a notícia precisa dizer qual está usando.
+
+[curious] Agora um boletim de exemplo: a meta Selic passa de oito para dez por cento ao ano. No mesmo ano, a taxa DI acumulada é de nove por cento, e o IPCA, de quatro. Antes de ligar cada número à sua função, um palpite: em termos relativos, a meta aumentou dois por cento?
 
 [long pause]
 
-[curious] Uma cidade passou de quatrocentos para quatrocentos e sessenta e dois milhões de reais em produção anual. O produto interno bruto, ou PIB, mede o valor dos bens e serviços finais produzidos no território durante um período.
+[curious] Uma reportagem sobre a cidade de André comemora: o valor da produção subiu trinta e dois por cento em um ano. O prefeito disse que a cidade produziu um terço a mais. Isso é verdade?
 
-[engaging, conversational voice] Quanto cresceu o volume? O fator nominal é um vírgula um cinco cinco. Divida pelo fator de preços, um vírgula dez. O resultado é um vírgula zero cinco, equivalente a cinco por cento de alta real.
+[confident, clear, unhurried voice] Não dá para saber só com esse número. O produto interno bruto, o PIB, soma o valor dos bens e serviços finais produzidos num lugar durante um período, em reais. Se os reais sobem, pode ser porque se produziu mais ou porque os preços subiram. Para separar as duas coisas, use fatores. O valor cresceu trinta e dois por cento: fator um vírgula trinta e dois. Os preços da produção subiram dez por cento: fator um vírgula um. Dividindo um vírgula trinta e dois por um vírgula um, sobra um vírgula dois: o volume real cresceu vinte por cento, e não trinta e dois. Para olhar por habitante, divida ainda pelo fator da população: o PIB por habitante é uma média. E média não conta tudo: a mesma média cabe numa cidade em que quase todos ganham parecido e numa em que poucos ficam com quase tudo.
 
-[engaging, conversational voice] A população também cresceu cinco por cento. O volume por habitante ficou estável. Teste agora uma população constante. Mesmo com produção média maior, que outros dados seriam necessários para avaliar a renda e as condições de vida das pessoas?
+[curious] Agora uma cidade cujo PIB nominal passa de quatrocentos para quatrocentos e sessenta e dois milhões de reais. O índice de preços da produção sobe dez por cento, e a população cresce cinco por cento. Antes de separar preços e volume, um palpite: o volume produzido por habitante subiu, caiu ou ficou igual?

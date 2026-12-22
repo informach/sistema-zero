@@ -1,14 +1,14 @@
 # Aula 14 · Tempo, unidades e escalas
 
-**Objetivo observável:** Explicar e aplicar tempo, unidades e escalas, conferindo condições e resultado.
+**Objetivo observável:** Calcular uma duração em minutos indo até a hora cheia, somando as horas inteiras e os minutos que faltam (ou pelos minutos desde a meia-noite), justificar por que a hora não se subtrai como número decimal e converter uma fração de hora em minutos.
 
 **Pré-requisitos e apoio:** Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade. Partir de experiências reais, explicitar pré-requisitos e permitir pausas. Linguagem adulta, com diagramas e exemplos completos.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-14.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. André e Débora, as versões adultas do Dedé e da Debinha no acervo flat 2D (`art/aulas/flat-2d/`, `andre` e `debora`, adultos jovens de 18 a 24 anos), vivem a situação real de cada clipe e, só nos clipes que o storyboard indica, dizem uma frase curta de adulto com a própria voz (uma decisão, uma dúvida prática ou um atalho tentador, nunca a resposta); todo adulto ilustrado é um dos dois. O Zappy fica nas atividades e aparece raramente no vídeo: além da abertura do curso, só nos clipes que o storyboard indica, como contraponto breve, com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.
 
-**Personagens adultos:** usar André e Débora como evoluções adultas do Dedé e da Debinha, mantendo fisionomia reconhecível. No Realizador aluno, representar adultos jovens de 18 a 24 anos; nos casos de mediação, ajustar ao papel da cena. A escolha do avatar docente Helena ou Júlio permanece independente.
+**Pausas:** cada `[short pause]` depois de uma pergunta, de uma previsão, de uma escolha de caminho ou de um pedido de conferência é a vez de quem assiste. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -16,106 +16,57 @@
 
 **Modelo:** Usar situação significativa e modelo visual antes de notação extensa. Explicar todos os fundamentos necessários, independentemente de idade ou escolaridade declarada.
 
-**Participacao:** Permitir escolher representação e forma de registro. Oferecer demonstração, áudio, consulta, pausas e retomada sem associar apoio a incapacidade.
+**Participação:** Permitir escolher representação e forma de registro. Oferecer demonstração, áudio, consulta, pausas e retomada sem associar apoio a incapacidade.
 
 **Retirada:** Combinar um próximo passo possível e testar em outro contexto. Ajustar a ajuda ao que foi observado, conservando acessibilidade e registro.
 
-**Evidencia:** Explicar uma decisão e verificar uma solução em situação nova. Diferenciar experiência de vida, operação da interface e compreensão matemática.
+**Evidência:** Explicar uma decisão e verificar uma solução em situação nova. Diferenciar experiência de vida, operação da interface e compreensão matemática.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · A ideia que organiza a solução
+## Parte 1 · A hora tem sessenta minutos
 
 **Clipe:** `video-14-ideia`
 
-**Na tela:** No "Horas e minutos não formam um sistema de base cem: uma hora tem sessenta minutos", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "O André registrou o turno de sábado na loja: entrou às treze e cinquenta e saiu às dezessete e vinte.", loja de materiais; André no relógio de ponto, com o comprovante na mão: “13h50 → 17h20”. Helena à esquerda. No "Na calculadora, dezessete vírgula vinte menos treze vírgula cinquenta dá três vírgula setenta.", a calculadora mostra 17,20 − 13,50 = 3,70; o 70 ganha um ponto de interrogação. No "Se faz tempo que você não faz conta com horas: uma hora tem sessenta minutos, e a calculadora conta em base dez.", um relógio com o ponteiro dos minutos fazendo a volta inteira: “60 min = 1 h”; ao lado, a calculadora com “base 10” riscado sobre os minutos. No "Na linha do tempo: das treze e cinquenta até a hora cheia são dez minutos; dali até as dezessete, três horas inteiras; e faltam vinte minutos.", linha do tempo de 13h50 a 17h20, com três arcos: “10”, “3 h” e “20”. No "Escrevendo: duração igual a minutos até a hora cheia, mais sessenta vezes as horas inteiras, mais os minutos que faltam.", embaixo dos arcos: d = (até a hora cheia) + 60 · h + (o que falta) = 10 + 180 + 20 = 210 min; sob o 60, “minutos de uma hora”. No "Por que vale: na hora cheia, os minutos zeram, e dali em diante cada hora vale sessenta minutos.", o ponto da hora cheia ganha contorno: “:00”; ao lado, a condição “mesmo dia”. No "Uma decisão da Débora: a consulta dela é às nove e quarenta, e ela precisa sair às onze e cinco para voltar ao escritório.", o quadro de decisão aparece com as três áreas fixas; em Situação: “consulta 9h40; sair 11h05; quanto tempo?”. No "Três caminhos: ir até as dez, somar a hora inteira e o resto; fazer onze vírgula zero cinco menos nove vírgula quarenta; ou ver quanto a consulta costuma durar.", pausa de 3 s: em Caminhos: “Até 10h, a hora inteira e o resto”; “11,05 − 9,40 na calculadora”; “Quanto a consulta costuma durar”. No "O da hora cheia: vinte minutos até as dez, sessenta até as onze e mais cinco, oitenta e cinco minutos.", o primeiro caminho ganha contorno; em Razão: “na hora cheia os minutos zeram; a calculadora conta em base 10”. No "Calcule em voz alta quanto dura um turno das sete e quarenta às doze e dez.", pausa de 3 s: o quadro de decisão completo, parado, com a linha do tempo ao lado.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Horas e minutos não formam um sistema de base cem: uma hora tem sessenta minutos. Para calcular uma duração, avance até a hora cheia, conte as horas e complete os minutos restantes, ou converta tudo para a mesma unidade. Em um calendário, intervalos de sete dias preservam o dia da semana. Distinga contar acontecimentos de contar intervalos: entre quatro toques consecutivos há três intervalos. Em comprimento, massa e capacidade, escreva a equivalência antes da conversão. Em áreas, cada fator de dez no comprimento produz um fator de cem; em volumes, mil. A medida é uma quantidade acompanhada de unidade. Uma resposta numérica sem essa referência pode trocar distância por área e tornar uma conta aparentemente correta sem sentido.
+[upbeat, welcoming voice] O André registrou o turno de sábado na loja: entrou às treze e cinquenta e saiu às dezessete e vinte. Quanto tempo trabalhou, em minutos? [thoughtful] Na calculadora, dezessete vírgula vinte menos treze vírgula cinquenta dá três vírgula setenta. Três horas e setenta minutos não existe. [confident, clear, unhurried voice] Se faz tempo que você não faz conta com horas: uma hora tem sessenta minutos, e a calculadora conta em base dez. Ela empresta uma unidade como se a hora tivesse dez dezenas de minutos. [engaging, energetic, conversational voice] Na linha do tempo: das treze e cinquenta até a hora cheia são dez minutos; dali até as dezessete, três horas inteiras; e faltam vinte minutos. [confident, clear, unhurried voice] Escrevendo: duração igual a minutos até a hora cheia, mais sessenta vezes as horas inteiras, mais os minutos que faltam. Aqui, dez, mais cento e oitenta, mais vinte: duzentos e dez minutos. [thoughtful] Por que vale: na hora cheia, os minutos zeram, e dali em diante cada hora vale sessenta minutos. A conta vale dentro do mesmo dia; passou da meia-noite, o relógio recomeça. [engaging, energetic, conversational voice] Uma decisão da Débora: a consulta dela é às nove e quarenta, e ela precisa sair às onze e cinco para voltar ao escritório. [curious] Três caminhos: ir até as dez, somar a hora inteira e o resto; fazer onze vírgula zero cinco menos nove vírgula quarenta; ou ver quanto a consulta costuma durar. Qual responde? [short pause] [pleased, lively voice] O da hora cheia: vinte minutos até as dez, sessenta até as onze e mais cinco, oitenta e cinco minutos. A calculadora trataria os minutos como decimais. [upbeat, encouraging voice] Calcule em voz alta quanto dura um turno das sete e quarenta às doze e dez. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Horas e minutos
+## Parte 2 · Pela hora cheia ou desde a meia-noite
 
 **Clipe:** `video-14-ideia-1`
 
-**Na tela:** No "Comece dizendo o que esta situação pede", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma tarefa começa às 9h e dura 35 minutos. Quantos minutos depois das 9h ela termina? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
+**Na tela:** No "Na mesa de estudo, o André confere as entregas do fim de semana.", mesa de estudo à noite; André com o celular: “18h35 → 21h20”; Débora com o notebook ao lado. Helena à esquerda. No "A Débora vai pela hora cheia, como faz na planilha do trabalho: vinte e cinco minutos até as dezenove, duas horas inteiras, mais vinte minutos.", na metade esquerda, o método da Débora: a linha do tempo com os arcos “25”, “2 h” e “20”; embaixo, 25 + 120 + 20 = 165. No "O André conta os minutos desde a meia-noite: vinte e uma vezes sessenta, mais vinte, dá mil duzentos e oitenta; dezoito vezes sessenta, mais trinta e cinco, dá mil cento e quinze.", na metade direita, na mesma altura: 21 · 60 + 20 = 1280 e 18 · 60 + 35 = 1115; sob cada uma, “minutos desde 0h”; embaixo, 1280 − 1115 = 165. No "E se o turno for das vinte e três horas à uma e meia da manhã?", pausa de 3 s: as duas metades paradas; os horários mudam para 23h e 1h30, com a meia-noite marcada no meio. No "A hora cheia passa pela meia-noite sem susto: sessenta minutos até ela, mais uma hora e meia, cento e cinquenta.", na esquerda, os arcos “60” e “1 h 30” somando 150; na direita, 90 − 1380 com um sinal de alerta e “+ 24 h” no horário final. No "A hora cheia é rápida de cabeça e mostra os pedaços.", embaixo da esquerda, “rápido de cabeça, passa da meia-noite”; embaixo da direita, “uma conta só; no mesmo dia”. No "Agora é a sua vez.", fusão para o palco do jogo da aula 14; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Até a hora cheia”, “Horas inteiras”, “Minutos que faltam”. No "A linha do tempo começa às oito e vinte, e a bandeira fica às dez e dez.", visual do jogo: a linha do tempo com o marcador em 8h20 e a bandeira em 10h10. No "Antes de andar, aposte: de oito e vinte até dez e dez, dura mais ou menos que duas horas?", pausa de 3 s: o marcador parado no começo.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Comece dizendo o que esta situação pede. Escolha desenho, tabela ou conta para acompanhá-la. Identifique os dados, a condição e a pergunta antes de decidir. Uma tarefa começa às 9h e dura 35 minutos. Quantos minutos depois das 9h ela termina? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Termina às 9h35; o intervalo é 35 minutos. Se alguma operação ou palavra for nova, retome-a com o exemplo antes de avançar.
+[upbeat, welcoming voice] Na mesa de estudo, o André confere as entregas do fim de semana. No domingo, ele ficou conectado ao aplicativo das dezoito e trinta e cinco às vinte e uma e vinte. [engaging, energetic, conversational voice] A Débora vai pela hora cheia, como faz na planilha do trabalho: vinte e cinco minutos até as dezenove, duas horas inteiras, mais vinte minutos. Cento e sessenta e cinco minutos. [confident, clear, unhurried voice] O André conta os minutos desde a meia-noite: vinte e uma vezes sessenta, mais vinte, dá mil duzentos e oitenta; dezoito vezes sessenta, mais trinta e cinco, dá mil cento e quinze. A diferença também é cento e sessenta e cinco. [curious] E se o turno for das vinte e três horas à uma e meia da manhã? Os dois métodos funcionam do mesmo jeito? [short pause] [reassuring, encouraging voice] A hora cheia passa pela meia-noite sem susto: sessenta minutos até ela, mais uma hora e meia, cento e cinquenta. A conta do André daria um número negativo: o horário final precisa ganhar um dia inteiro, vinte e quatro horas. [pleased, lively voice] A hora cheia é rápida de cabeça e mostra os pedaços. Os minutos desde a meia-noite viram uma subtração só, boa para a planilha, com a condição do mesmo dia. Uma hora tem sessenta minutos, e a calculadora conta em base dez. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: até a hora cheia, horas inteiras, minutos que faltam. [engaging, energetic, conversational voice] A linha do tempo começa às oito e vinte, e a bandeira fica às dez e dez. [curious] Antes de andar, aposte: de oito e vinte até dez e dez, dura mais ou menos que duas horas? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Parte 3 · Dias, semanas e meses
+## Faça você
 
-**Clipe:** `video-14-ideia-2`
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a situação nova: tocar, num caso do dia a dia adulto, o caminho que usa a mesma matemática e escolher, entre três cartões, a razão da escolha. Depois do jogo, o vídeo 3 (“Conferir a solução”) confere uma solução escrita em linhas, acha a condição que não valia e fecha a aula.
 
-**Na tela:** No "Use a representação que ajudar a organizar os dados e registre uma previsão", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma fita começa na marca 6 e termina na marca 10 de uma régua em centímetros. Quanto mede? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Use a mesma unidade e observe a diferença entre início e fim.].
+1. **Como no vídeo:** A sessão começa às 8h20 e termina às 10h10. Ande pela linha do tempo até a bandeira. Rever: “No vídeo: na hora cheia, os minutos zeram, e dali em diante cada hora vale sessenta minutos.”
+2. **Agora outro caso:** Agora começa às 8h30 e termina às 10h10. Ande e depois digite o total. Rever: “No vídeo: uma hora tem sessenta minutos, e a calculadora conta em base dez.”
 
-**Fala para ElevenLabs:**
+**Verificação da apostila:** Uma sessão começa às 8h30 e termina às 10h10. Quantos minutos dura? Referência para quem acompanha: Das 8h30 às 9h são 30 minutos; mais 70 até 10h10: 100.
 
-```text
-[engaging, energetic, conversational voice] Use a representação que ajudar a organizar os dados e registre uma previsão. Use a mesma unidade e observe a diferença entre início e fim. Uma fita começa na marca 6 e termina na marca 10 de uma régua em centímetros. Quanto mede? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 10 menos 6 é igual a 4 cm. Compare o raciocínio com o modelo. Apoio de leitura continua disponível.
-```
+**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
 
-## Parte 4 · Comprimentos
-
-**Clipe:** `video-14-ideia-3`
-
-**Na tela:** No "Resolva este caso em etapas e mantenha um registro que permita retomar depois", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma sessão começa às 8h20 e termina às 10h10. Quantos minutos dura? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Resolva este caso em etapas e mantenha um registro que permita retomar depois. Identifique os dados, a condição e a pergunta antes de decidir. Uma sessão começa às 8h20 e termina às 10h10. Quantos minutos dura? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Das 8h20 às 9h são 40 minutos; mais 70 até 10h10: 110. Confira a unidade e as condições; você pode explicar por fala ou esquema antes da escrita.
-```
-
-## Parte 5 · Peso e capacidade
-
-**Clipe:** `video-14-ideia-4`
-
-**Na tela:** No "Observe uma mudança na pergunta e decida quais partes do método permanecem úteis", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma fita mede 3 metros e outra mede 335 centímetros. Qual é a diferença, em centímetros? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Use a mesma unidade e observe a diferença entre início e fim.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Observe uma mudança na pergunta e decida quais partes do método permanecem úteis. Use a mesma unidade e observe a diferença entre início e fim. Uma fita mede 3 metros e outra mede 335 centímetros. Qual é a diferença, em centímetros? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 3 m é igual a 300 cm; a diferença é 35 cm. Diga por que a resposta atende à situação, além de conferir a conta.
-```
-
-## Parte 6 · Medir para resolver
-
-**Clipe:** `video-14-ideia-5`
-
-**Na tela:** No "Prepare uma justificativa para este novo caso, com o apoio necessário", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Um sinal toca 6 vezes, com intervalos iguais de 3 segundos. Quanto tempo passa do primeiro ao último toque? Justifique. Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Prepare uma justificativa para este novo caso, com o apoio necessário. Identifique os dados, a condição e a pergunta antes de decidir. Um sinal toca 6 vezes, com intervalos iguais de 3 segundos. Quanto tempo passa do primeiro ao último toque? Justifique. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Passam 15 segundos. Entre 6 toques há 5 intervalos, cada um com 3 segundos. Combine uma retomada em outro contexto e observe se consegue escolher o método. A experiência anterior não dispensa essa verificação.
-```
-
-## Parte 7 · Uma escolha sua
+## Parte 3 · Conferir a solução: a vírgula da planilha
 
 **Clipe:** `video-14-conferir`
 
-**Na tela:** No "Tratar 1h30 como 1,30 hora ou multiplicar medidas de área pelo mesmo fator usado para comprimentos", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "No escritório, a Débora lança as horas extras de um cliente no sistema de ponto.", escritório; Débora diante dos dois monitores, a planilha com “3,5 h” em destaque; André chega com o almoço. Helena à esquerda. No "Na planilha está três vírgula cinco: lanço três horas e cinquenta.", Débora fala, apontando a célula da planilha; nada mais se mexe. No "Ela escreveu em linhas.", solução em linhas numeradas, uma de cada vez: 1. “3,5 h extras.” 2. “Inteira = horas; decimal = minutos.” 3. “3 h 50 min.” 4. “Lançar 3h50.”. No "Procure a linha que não se sustenta.", pausa de 3 s: nada se mexe; as quatro linhas paradas. No "A linha dois.", a linha 2 ganha contorno; ao lado, um relógio com metade da volta pintada: 0,5 · 60 = 30 min. No "Para passar de horas decimais a minutos, multiplique a parte decimal por sessenta.", embaixo das linhas: “decimal da hora × 60 = minutos”; “minutos ÷ 60 = fração da hora”. No "A Débora reescreveu as linhas dois e três: a decimal vezes sessenta; três horas e trinta minutos.", Débora risca as linhas 2 e 3 e escreve “Decimal × 60 = minutos.” e “3 h 30 min.”; André confere por cima do ombro. No "Diga em voz alta quantos minutos são duas vírgula vinte e cinco horas.", pausa de 3 s: a solução reescrita parada, com o relógio ao lado.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Tratar 1h30 como 1,30 hora ou multiplicar medidas de área pelo mesmo fator usado para comprimentos. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] No escritório, a Débora lança as horas extras de um cliente no sistema de ponto. A planilha mostra três vírgula cinco horas na semana. [confident, clear, unhurried voice] Na planilha está três vírgula cinco: lanço três horas e cinquenta. [engaging, energetic, conversational voice] Ela escreveu em linhas. Um: dados, três vírgula cinco horas extras. Dois: método, a parte inteira são as horas e a decimal são os minutos. Três: conta, três horas e cinquenta minutos. Quatro: lança três e cinquenta no ponto. [curious] Procure a linha que não se sustenta. [short pause] [reassuring, encouraging voice] A linha dois. A planilha escreve a hora em base dez: zero vírgula cinco é meia hora, metade de sessenta, trinta minutos. Os minutos não são a parte decimal. [confident, clear, unhurried voice] Para passar de horas decimais a minutos, multiplique a parte decimal por sessenta. O contrário também: minutos divididos por sessenta dão a fração da hora. [pleased, lively voice] A Débora reescreveu as linhas dois e três: a decimal vezes sessenta; três horas e trinta minutos. [upbeat, encouraging voice] Diga em voz alta quantos minutos são duas vírgula vinte e cinco horas. [short pause] Quando terminar, clique em Concluir aula.
 ```
-
-## Faça você na aula
-
-Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
-
-### Como no vídeo
-
-A sessão começa às 8h20 e termina às 10h10. Ande pela linha do tempo até a bandeira.
-
-### Agora outro caso
-
-Agora começa às 8h30 e termina às 10h10. Ande e depois digite o total.

@@ -16,7 +16,9 @@ import { M, model, num, pct, readData } from './arquiteto-intermediario-calculos
 import { usarEscalaDoJogo } from './escala-do-dinheiro'
 import { realizadorStyles } from './realizador'
 import { mountAdultAdvanced, stylesRA } from './realizador-avancado'
+import { EXPERIMENTOS_RA } from './realizador-avancado-casos'
 import { mountStudy, stylesRI } from './realizador-intermediario'
+import { CASOS_DO_REALIZADOR } from './realizador-intermediario-casos'
 import adultCases from './realizador-intermediario-cenarios.json'
 import { mountEvidence } from './realizador-intermediario-evidencias'
 import { visionStyles } from './visionario'
@@ -167,8 +169,11 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
   const visionAdvanced = adultAdvanced || host.tier === 'visionario-avancado'
   const advanced = visionAdvanced || host.tier === 'arquiteto-avancado'
   const vision = realizador || visionAdvanced || host.tier === 'visionario-intermediario'
-  // Só o intermediário do Visionário tem os testes dos casos próprios (revisão de 22/12/2026).
-  const casosDoVisionario = host.tier === 'visionario-intermediario'
+  // Os testes dos casos próprios (revisão de 22/12/2026): o intermediário do Visionário (`true`) e o do
+  // Realizador (a tabela dele); o Arquiteto e os avançados seguem com os testes de antes.
+  const casosDoVisionario =
+    host.tier === 'visionario-intermediario' ||
+    (host.tier === 'realizador-intermediario' && CASOS_DO_REALIZADOR)
   let bonus = false
   const games = adultAdvanced
     ? realizadorAdvancedGames
@@ -549,7 +554,9 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
   const experiments = advanced
     ? host.tier === 'visionario-avancado'
       ? EXPERIMENTOS_VA
-      : advancedExperiments
+      : adultAdvanced
+        ? EXPERIMENTOS_RA
+        : advancedExperiments
     : {
         1: [
           'Preço do livro',

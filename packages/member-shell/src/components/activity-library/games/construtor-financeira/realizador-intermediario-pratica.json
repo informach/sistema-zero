@@ -79,54 +79,54 @@
   ],
   [
     {
-      "q": "Entraram R$ 1.520 e saíram R$ 760. Depois entraram mais R$ 5. Quanto ficou?",
-      "a": 765,
+      "q": "Entraram R$ 4.560 e saíram R$ 2.280. Depois entraram mais R$ 15. Quanto ficou?",
+      "a": 2295,
       "opts": [],
-      "why": "1520 − 760 + 5 = 765. O segundo movimento é uma entrada.",
+      "why": "4560 − 2280 + 15 = 2295. O segundo movimento é uma entrada.",
       "unit": "reais",
       "rubric": []
     },
     {
-      "q": "Entraram R$ 1.540 e saíram R$ 770. Depois entraram mais R$ 10. Quanto ficou?",
-      "a": 780,
+      "q": "Entraram R$ 4.620 e saíram R$ 2.310. Depois entraram mais R$ 30. Quanto ficou?",
+      "a": 2340,
       "opts": [],
-      "why": "1540 − 770 + 10 = 780. O segundo movimento é uma entrada.",
+      "why": "4620 − 2310 + 30 = 2340. O segundo movimento é uma entrada.",
       "unit": "reais",
       "rubric": []
     }
   ],
   [
     {
-      "q": "O mesmo item custa 35 reais mais 9 de entrega em A. Em B custa 46 com entrega incluída. Quantos reais A custa a menos?",
-      "a": 2,
+      "q": "O mesmo item custa 700 reais mais 180 de entrega em A. Em B custa 920 com entrega incluída. Quantos reais A custa a menos?",
+      "a": 40,
       "opts": [],
-      "why": "A custa 44; B custa 46. A diferença é 2.",
+      "why": "A custa 880; B custa 920. A diferença é 40.",
       "unit": "reais",
       "rubric": []
     },
     {
-      "q": "O mesmo item custa 40 reais mais 10 de entrega em A. Em B custa 52 com entrega incluída. Quantos reais A custa a menos?",
-      "a": 2,
+      "q": "O mesmo item custa 800 reais mais 200 de entrega em A. Em B custa 1.040 com entrega incluída. Quantos reais A custa a menos?",
+      "a": 40,
       "opts": [],
-      "why": "A custa 50; B custa 52. A diferença é 2.",
+      "why": "A custa 1.000; B custa 1.040. A diferença é 40.",
       "unit": "reais",
       "rubric": []
     }
   ],
   [
     {
-      "q": "A meta é de 100. Já existem 20. Em cada rodada serão guardados mais 20, sem juros. Quantas novas rodadas completas são necessárias?",
+      "q": "A meta é de 5.000. Já existem 1.000. Em cada rodada serão guardados mais 1.000, sem juros. Quantas novas rodadas completas são necessárias?",
       "a": 4,
       "opts": [],
-      "why": "Faltam 80; 3 rodadas não bastam e 4 atingem a meta.",
+      "why": "Faltam 4.000; 3 rodadas não bastam e 4 atingem a meta.",
       "unit": "rodadas",
       "rubric": []
     },
     {
-      "q": "A meta é de 110. Já existem 20. Em cada rodada serão guardados mais 25, sem juros. Quantas novas rodadas completas são necessárias?",
+      "q": "A meta é de 5.500. Já existem 1.000. Em cada rodada serão guardados mais 1.250, sem juros. Quantas novas rodadas completas são necessárias?",
       "a": 4,
       "opts": [],
-      "why": "Faltam 90; 3 rodadas não bastam e 4 atingem a meta.",
+      "why": "Faltam 4.500; 3 rodadas não bastam e 4 atingem a meta.",
       "unit": "rodadas",
       "rubric": []
     }
@@ -151,16 +151,16 @@
   ],
   [
     {
-      "q": "Um item de R$ 100,00 aumenta 10% e depois recebe 10% de desconto sobre o novo preço. Quanto custa ao final?",
-      "a": 99.0,
+      "q": "Um item de R$ 2.500,00 aumenta 10% e depois recebe 10% de desconto sobre o novo preço. Quanto custa ao final?",
+      "a": 2475.0,
       "opts": [],
       "why": "Use os fatores 1.1 e 0.9. As bases das duas mudanças são diferentes.",
       "unit": "reais",
       "rubric": []
     },
     {
-      "q": "Um item de R$ 200,00 aumenta 10% e depois recebe 10% de desconto sobre o novo preço. Quanto custa ao final?",
-      "a": 198.0,
+      "q": "Um item de R$ 5.000,00 aumenta 10% e depois recebe 10% de desconto sobre o novo preço. Quanto custa ao final?",
+      "a": 4950.0,
       "opts": [],
       "why": "Use os fatores 1.1 e 0.9. As bases das duas mudanças são diferentes.",
       "unit": "reais",
@@ -169,16 +169,16 @@
   ],
   [
     {
-      "q": "Capital de R$ 100,00, taxa de 10% por período, 2 períodos e regime simples. Qual é o montante, sem outros movimentos?",
-      "a": 120.0,
+      "q": "Capital de R$ 1.500,00, taxa de 10% por período, 2 períodos e regime simples. Qual é o montante, sem outros movimentos?",
+      "a": 1800.0,
       "opts": [],
       "why": "A base é constante no simples e é atualizada a cada período no composto. Some o capital ao rendimento.",
       "unit": "reais",
       "rubric": []
     },
     {
-      "q": "Capital de R$ 200,00, taxa de 10% por período, 2 períodos e regime simples. Qual é o montante, sem outros movimentos?",
-      "a": 240.0,
+      "q": "Capital de R$ 3.000,00, taxa de 10% por período, 2 períodos e regime simples. Qual é o montante, sem outros movimentos?",
+      "a": 3600.0,
       "opts": [],
       "why": "A base é constante no simples e é atualizada a cada período no composto. Some o capital ao rendimento.",
       "unit": "reais",
@@ -187,16 +187,16 @@
   ],
   [
     {
-      "q": "Capital de R$ 100,00, taxa de 10% por período, 2 períodos e regime composto. Qual é o montante, sem outros movimentos?",
-      "a": 121.0,
+      "q": "Capital de R$ 1.500,00, taxa de 10% por período, 2 períodos e regime composto. Qual é o montante, sem outros movimentos?",
+      "a": 1815.0,
       "opts": [],
       "why": "A base é constante no simples e é atualizada a cada período no composto. Some o capital ao rendimento.",
       "unit": "reais",
       "rubric": []
     },
     {
-      "q": "Capital de R$ 200,00, taxa de 10% por período, 2 períodos e regime composto. Qual é o montante, sem outros movimentos?",
-      "a": 242.0,
+      "q": "Capital de R$ 3.000,00, taxa de 10% por período, 2 períodos e regime composto. Qual é o montante, sem outros movimentos?",
+      "a": 3630.0,
       "opts": [],
       "why": "A base é constante no simples e é atualizada a cada período no composto. Some o capital ao rendimento.",
       "unit": "reais",
@@ -205,18 +205,18 @@
   ],
   [
     {
-      "q": "Um item custa 180 reais à vista ou 4 parcelas de 50. Qual é o custo adicional nominal do parcelamento?",
-      "a": 20.0,
+      "q": "Um item custa 3.600 reais à vista ou 4 parcelas de 1.000. Qual é o custo adicional nominal do parcelamento?",
+      "a": 400.0,
       "opts": [],
-      "why": "Total parcelado 200; subtraia 180. A conta não determina a taxa efetiva mensal.",
+      "why": "Total parcelado 4.000; subtraia 3.600. A conta não determina a taxa efetiva mensal.",
       "unit": "reais",
       "rubric": []
     },
     {
-      "q": "Um item custa 200 reais à vista ou 4 parcelas de 60. Qual é o custo adicional nominal do parcelamento?",
-      "a": 40.0,
+      "q": "Um item custa 4.000 reais à vista ou 4 parcelas de 1.200. Qual é o custo adicional nominal do parcelamento?",
+      "a": 800.0,
       "opts": [],
-      "why": "Total parcelado 240; subtraia 200. A conta não determina a taxa efetiva mensal.",
+      "why": "Total parcelado 4.800; subtraia 4.000. A conta não determina a taxa efetiva mensal.",
       "unit": "reais",
       "rubric": []
     }
@@ -501,16 +501,16 @@
   ],
   [
     {
-      "q": "Uma participação custou 50, distribuiu 6 e foi vendida por 46. Qual o resultado bruto, sem custos?",
-      "a": 2,
+      "q": "Uma participação custou 1.000, distribuiu 120 e foi vendida por 920. Qual o resultado bruto, sem custos?",
+      "a": 40,
       "opts": [],
       "why": "Some venda e distribuição; subtraia o valor pago. Conte cada fluxo uma vez.",
       "unit": "reais",
       "rubric": []
     },
     {
-      "q": "Uma participação custou 60, distribuiu 8 e foi vendida por 56. Qual o resultado bruto, sem custos?",
-      "a": 4,
+      "q": "Uma participação custou 1.200, distribuiu 160 e foi vendida por 1.120. Qual o resultado bruto, sem custos?",
+      "a": 80,
       "opts": [],
       "why": "Some venda e distribuição; subtraia o valor pago. Conte cada fluxo uma vez.",
       "unit": "reais",
@@ -571,16 +571,16 @@
   ],
   [
     {
-      "q": "Com taxa hipotética de 10% por período, qual valor de hoje equivale a R$ 121,00 daqui a 2 períodos, sem custos?",
-      "a": 100,
+      "q": "Com taxa hipotética de 10% por período, qual valor de hoje equivale a R$ 3.025,00 daqui a 2 períodos, sem custos?",
+      "a": 2500,
       "opts": [],
       "why": "Traga os dois períodos para a mesma data: valor futuro dividido por 1,10².",
       "unit": "reais",
       "rubric": []
     },
     {
-      "q": "Com taxa hipotética de 10% por período, qual valor de hoje equivale a R$ 242,00 daqui a 2 períodos, sem custos?",
-      "a": 200,
+      "q": "Com taxa hipotética de 10% por período, qual valor de hoje equivale a R$ 6.050,00 daqui a 2 períodos, sem custos?",
+      "a": 5000,
       "opts": [],
       "why": "Traga os dois períodos para a mesma data: valor futuro dividido por 1,10².",
       "unit": "reais",

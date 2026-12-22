@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-40-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 40-polinomios.roteiro.md, Parte 1."
+      "plannedVideo": "Título: O resto sem dividir\n\nFala integral e direção visual no roteiro 40-polinomios.roteiro.md, Parte 1."
     },
     {
       "key": "video-40-ideia-1",
-      "plannedVideo": "Título: Grau, coeficientes e valor\n\nFala integral e direção visual no roteiro 40-polinomios.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-40-ideia-2",
-      "plannedVideo": "Título: Raízes e fatoração\n\nFala integral e direção visual no roteiro 40-polinomios.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-40-ideia-3",
-      "plannedVideo": "Título: Dividir e achar o resto\n\nFala integral e direção visual no roteiro 40-polinomios.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-40-ideia-4",
-      "plannedVideo": "Título: Coeficientes e raízes\n\nFala integral e direção visual no roteiro 40-polinomios.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-40-ideia-5",
-      "plannedVideo": "Título: Identidades para resolver\n\nFala integral e direção visual no roteiro 40-polinomios.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Trocar x ou dividir\n\nFala integral e direção visual no roteiro 40-polinomios.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,41 +26,41 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: pelo teorema do resto, P(2) = 8 + 4 + 5 = 17.",
+              "rever": "No vídeo: onde o divisor zera, a parcela com o quociente some e sobra o resto.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Qual é o resto de x³ + 2x + 5 por x − 2? Toque o x que zera o divisor.",
-                "hints": ["Procure na tabela o x em que x − 2 vale zero."],
+                "prompt": "Qual é o resto de x³ + 6x + 7 por x − 2? Toque o x que zera o divisor.",
+                "hints": ["Na tabela, procure o x em que o divisor x − 2 vira zero."],
                 "config": {
                   "mechanic": "aula_vis_polinomio",
                   "momento": 1,
-                  "linear": 2,
-                  "constante": 5,
+                  "linear": 6,
+                  "constante": 7,
                   "plano": ["Zerar o divisor", "Somar as parcelas", "Ler o resto"],
                   "tema": "#a3271f",
                   "previsao": {
-                    "pergunta": "Para achar o resto de x³ + 2x + 5 por x − 2, é preciso fazer a divisão toda?",
-                    "opcoes": ["É preciso", "Não é preciso"]
+                    "pergunta": "O resto de x³ + 6x + 7 por x − 2 vai passar de 30?",
+                    "opcoes": ["Passa de 30", "Não passa"]
                   },
                   "situacao": {
-                    "contexto": "Um técnico cobra (h − 2) × R$ 40 + R$ 90 por h horas de serviço, com h ≥ 2. Quanto custa um serviço de 2 horas?",
+                    "contexto": "Uma gráfica cobra (n − 2) × R$ 15 + R$ 60 por n cartazes, com n ≥ 2. Quanto custam 2 cartazes?",
                     "metodos": [
-                      "Trocar h por 2: o fator h − 2 zera",
-                      "Fazer 2 × 40 + 90 = R$ 170",
-                      "Pedir orçamento a outro técnico"
+                      "Trocar n por 2: o fator n − 2 zera",
+                      "Fazer 2 × 15 + 60 = R$ 90",
+                      "Pedir o preço no balcão"
                     ],
-                    "pergunta": "O que garante os R$ 90?",
+                    "pergunta": "O que garante os R$ 60?",
                     "razoes": [
-                      "R$ 90 é a taxa de visita de todo técnico.",
-                      "Em h = 2, h − 2 = 0: a parcela de R$ 40 por hora vira 0.",
-                      "Basta riscar os dois 2 da conta."
+                      "R$ 60 é o preço mínimo de toda gráfica.",
+                      "Basta riscar os dois 2 da conta.",
+                      "Em n = 2, n − 2 = 0: a parcela de R$ 15 por cartaz vira 0."
                     ]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_vis_polinomio",
-                  "resto": 17,
+                  "resto": 27,
                   "registro": [
                     {
                       "certo": 8,
@@ -90,51 +74,59 @@
                           "fala": "2³ não é 2 + 3: são três fatores 2 multiplicados."
                         }
                       ],
-                      "outro": "2³ é 2 · 2 · 2."
+                      "outro": "A potência 2³ multiplica o 2 por ele mesmo, três vezes."
                     },
                     {
-                      "certo": 4,
+                      "certo": 12,
                       "erros": [
                         {
-                          "valor": 22,
-                          "fala": "2x é 2 vezes x, não o número 22."
+                          "valor": 62,
+                          "fala": "6x é 6 vezes x, não o número 62."
+                        },
+                        {
+                          "valor": 8,
+                          "fala": "6x é uma multiplicação: 6 vezes x, não 6 mais x."
+                        },
+                        {
+                          "valor": 36,
+                          "fala": "6x não é 6 elevado a x: é 6 vezes x."
                         }
                       ],
-                      "outro": "2x com x = 2 é 2 vezes 2."
+                      "outro": "Na parcela 6x, multiplique o coeficiente 6 pelo valor de x."
                     },
                     {
-                      "certo": 17,
+                      "certo": 27,
                       "erros": [
                         {
-                          "valor": 13,
-                          "fala": "Faltou a parcela 2 · 2: são três parcelas."
-                        },
-                        {
-                          "valor": 12,
-                          "fala": "Faltou o 5: o termo constante também entra."
-                        },
-                        {
-                          "valor": 9,
+                          "valor": 19,
                           "fala": "Faltou a parcela 2³: são três parcelas."
+                        },
+                        {
+                          "valor": 20,
+                          "fala": "Faltou o 7: o termo constante também entra."
+                        },
+                        {
+                          "valor": 15,
+                          "fala": "Faltou a parcela 6 · 2: são três parcelas."
                         }
                       ],
-                      "outro": "Some as três parcelas do registro: 8, 4 e 5."
+                      "outro": "Some as três parcelas do registro, com o 7 do fim."
                     }
                   ],
-                  "explanation": "Isso! O resto é P(2) = 8 + 4 + 5 = 17.",
+                  "explanation": "Isso! O resto é P(2) = 8 + 12 + 7 = 27.",
                   "previsao": 1,
                   "situacao": {
                     "metodo": 0,
                     "falasMetodos": [
-                      "É a mesma matemática da aula: em h = 2, h − 2 = 0 e a parcela some. Custa R$ 90.",
-                      "Isso troca h − 2 por 2. Em h = 2, h − 2 vale 0: a conta é 0 × 40 + 90.",
-                      "Faz sentido na vida, mas não responde: a pergunta é quanto esta regra cobra."
+                      "É a mesma matemática da aula: em n = 2, n − 2 = 0 e a parcela some. Custam R$ 60.",
+                      "Isso troca n − 2 por 2. Em n = 2, n − 2 vale 0: a conta é 0 × 15 + 60.",
+                      "Faz sentido na gráfica, mas não responde: a pergunta é quanto esta regra cobra."
                     ],
-                    "certa": 1,
+                    "certa": 2,
                     "falas": [
-                      "Isso não está nos dados: o 90 sobra porque (2 − 2) × 40 = 0.",
-                      "Isso! O resto é P(2) = 8 + 4 + 5 = 17.",
-                      "Riscar parcelas não vale: a parcela some porque 0 × 40 = 0, pela conta."
+                      "Isso não está nos dados: o 60 sobra porque (2 − 2) × 15 = 0.",
+                      "Riscar números não vale: a parcela some porque 0 × 15 = 0, pela conta.",
+                      "Isso! O resto é P(2) = 8 + 12 + 7 = 27."
                     ]
                   }
                 }
@@ -143,83 +135,87 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: dividir por x − a deixa resto igual a P(a).",
+              "rever": "No vídeo: dividir por x menos a deixa resto igual ao valor do polinômio em a.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora x³ + 4x + 4 por x − 2, sem as parcelas. Ache o x e o resto.",
-                "hints": ["O resto por x − 2 é o valor de P onde x − 2 zera."],
+                "prompt": "Agora x³ + 5x + 3 por x − 2, sem as parcelas. Ache o x e o resto.",
+                "hints": ["O resto por x − 2 é o valor de P no x em que x − 2 vale zero."],
                 "config": {
                   "mechanic": "aula_vis_polinomio",
                   "momento": 2,
-                  "linear": 4,
-                  "constante": 4,
+                  "linear": 5,
+                  "constante": 3,
                   "plano": ["Zerar o divisor", "Calcular P(2)", "Ler o resto"],
                   "tema": "#a3271f",
                   "previsao": {
-                    "pergunta": "Só os números mudaram: 4x e 4. O atalho de trocar x por 2 ainda serve?",
-                    "opcoes": ["Serve", "Não: tem de dividir"]
+                    "pergunta": "Agora 6x vira 5x e o 7 vira 3. O resto aumenta ou diminui?",
+                    "opcoes": ["Aumenta", "Diminui", "Fica igual"]
                   },
                   "situacao": {
-                    "contexto": "Plano A: R$ 20 + R$ 5 por GB. Plano B: R$ 10 por GB. Com 4 GB, os dois dão R$ 40. Eles custam sempre igual?",
+                    "contexto": "Táxi A: R$ 6 + R$ 3 por km. Táxi B: R$ 4 por km. Numa corrida de 6 km, os dois cobram R$ 24. Cobram sempre igual?",
                     "metodos": [
-                      "Sim: deram igual com 4 GB",
-                      "Escolher o plano que os amigos usam",
-                      "Testar outro valor, como 10 GB"
+                      "Sim: deram igual com 6 km",
+                      "Testar outra distância, como 10 km",
+                      "Escolher o que chegar primeiro"
                     ],
                     "pergunta": "Por que 1 teste a mais já decide?",
                     "razoes": [
-                      "\"Sempre igual\" exige bater em todo GB: 1 valor diferente já derruba.",
-                      "10 GB é o uso mais comum.",
-                      "Se as contas batem em 1 valor, batem em todos."
+                      "10 km é a corrida mais comum.",
+                      "Se as contas batem em 1 valor, batem em todos.",
+                      "\"Sempre igual\" exige bater em todo km: 1 valor diferente já derruba."
                     ]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_vis_polinomio",
-                  "resto": 20,
+                  "resto": 21,
                   "registro": [
                     {
-                      "certo": 20,
+                      "certo": 21,
                       "erros": [
                         {
                           "valor": 9,
                           "fala": "9 é P(1), a soma dos coeficientes. Aqui x vale 2, não 1."
                         },
                         {
-                          "valor": 17,
-                          "fala": "17 era o resto de x³ + 2x + 5. Aqui as parcelas mudaram."
+                          "valor": 27,
+                          "fala": "27 era o resto de x³ + 6x + 7. Aqui as parcelas mudaram."
                         },
                         {
-                          "valor": 18,
+                          "valor": 19,
                           "fala": "2³ não é 3 · 2: são três fatores 2 multiplicados."
                         },
                         {
-                          "valor": 16,
-                          "fala": "Confira as três parcelas em x = 2: x³, 4x e o 4 do fim."
+                          "valor": 63,
+                          "fala": "5x é 5 vezes x, não o número 52."
                         },
                         {
-                          "valor": 12,
-                          "fala": "Confira as três parcelas em x = 2: x³, 4x e o 4 do fim."
+                          "valor": 11,
+                          "fala": "Confira as três parcelas em x = 2: x³, 5x e o 3 do fim."
+                        },
+                        {
+                          "valor": 18,
+                          "fala": "Faltou o 3: o termo constante também entra."
                         }
                       ],
-                      "outro": "Troque x por 2 em cada parcela de x³ + 4x + 4 e some."
+                      "outro": "Troque x por 2 em cada parcela de x³ + 5x + 3 e some."
                     }
                   ],
-                  "explanation": "O resto é P(2) = 8 + 8 + 4 = 20, sem fazer a divisão.",
-                  "previsao": 0,
+                  "explanation": "O resto é P(2) = 8 + 10 + 3 = 21, sem fazer a divisão.",
+                  "previsao": 1,
                   "situacao": {
-                    "metodo": 2,
+                    "metodo": 1,
                     "falasMetodos": [
-                      "Igual em 4 GB não é igual sempre: com 10 GB, A dá R$ 70 e B dá R$ 100.",
-                      "Faz sentido na vida, mas não responde: a pergunta é se as contas batem sempre.",
-                      "É a mesma matemática da aula: com 10 GB, A = 70 e B = 100. Não custam sempre igual."
+                      "Igual em 6 km não é igual sempre: com 10 km, A cobra R$ 36 e B, R$ 40.",
+                      "É a mesma matemática da aula: com 10 km, A = 36 e B = 40. Não cobram sempre igual.",
+                      "Faz sentido na rua, mas não responde: a pergunta é se as contas batem sempre."
                     ],
-                    "certa": 0,
+                    "certa": 2,
                     "falas": [
-                      "O resto é P(2) = 8 + 8 + 4 = 20, sem fazer a divisão.",
-                      "O uso não importa: com 5 GB, A dá R$ 45 e B dá R$ 50, também diferentes.",
-                      "Não: batem em 4 GB, mas em 10 GB dão R$ 70 e R$ 100."
+                      "A distância não importa: com 2 km, A cobra R$ 12 e B, R$ 8, também diferentes.",
+                      "Não: batem em 6 km, mas em 10 km dão R$ 36 e R$ 40.",
+                      "O resto é P(2) = 8 + 10 + 3 = 21, sem fazer a divisão."
                     ]
                   }
                 }
@@ -231,14 +227,14 @@
     },
     {
       "key": "video-40-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 40-polinomios.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Conferir a solução: duas fórmulas na planilha\n\nFala integral e direção visual no roteiro 40-polinomios.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar estrutura algébrica para economizar contas, conferindo condições e resultado.",
+      "title": "O resto sem dividir",
+      "objective": "Achar o resto da divisão de um polinômio por x − a pelo valor do polinômio em a, justificar pela parcela (x − a) · Q(x) que zera, e reconhecer que dois polinômios que coincidem em poucos valores não são, por isso, iguais.",
       "intent": "explanation",
       "blockKeys": ["video-40-ideia"],
       "workspaceKey": null,
@@ -251,8 +247,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Grau, coeficientes e valor",
-      "objective": "Explicar e aplicar estrutura algébrica para economizar contas, conferindo condições e resultado.",
+      "title": "Trocar x ou dividir",
+      "objective": "Achar o resto da divisão de um polinômio por x − a pelo valor do polinômio em a, justificar pela parcela (x − a) · Q(x) que zera, e reconhecer que dois polinômios que coincidem em poucos valores não são, por isso, iguais.",
       "intent": "explanation",
       "blockKeys": ["video-40-ideia-1"],
       "workspaceKey": null,
@@ -264,65 +260,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Raízes e fatoração",
-      "objective": "Explicar e aplicar estrutura algébrica para economizar contas, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-40-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-40-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Dividir e achar o resto",
-      "objective": "Explicar e aplicar estrutura algébrica para economizar contas, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-40-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-40-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Coeficientes e raízes",
-      "objective": "Explicar e aplicar estrutura algébrica para economizar contas, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-40-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-40-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Identidades para resolver",
-      "objective": "Explicar e aplicar estrutura algébrica para economizar contas, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-40-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-40-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar estrutura algébrica para economizar contas, conferindo condições e resultado.",
+      "objective": "Achar o resto da divisão de um polinômio por x − a pelo valor do polinômio em a, justificar pela parcela (x − a) · Q(x) que zera, e reconhecer que dois polinômios que coincidem em poucos valores não são, por isso, iguais.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -335,8 +275,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar estrutura algébrica para economizar contas, conferindo condições e resultado.",
+      "title": "Conferir a solução: duas fórmulas na planilha",
+      "objective": "Achar o resto da divisão de um polinômio por x − a pelo valor do polinômio em a, justificar pela parcela (x − a) · Q(x) que zera, e reconhecer que dois polinômios que coincidem em poucos valores não são, por isso, iguais.",
       "intent": "explanation",
       "blockKeys": ["video-40-conferir"],
       "workspaceKey": null,
@@ -348,5 +288,13 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
+  "retireBlockKeys": [
+    "verificacao",
+    "faca-voce-explorar",
+    "faca-voce-aplicar",
+    "video-40-ideia-2",
+    "video-40-ideia-3",
+    "video-40-ideia-4",
+    "video-40-ideia-5"
+  ]
 }

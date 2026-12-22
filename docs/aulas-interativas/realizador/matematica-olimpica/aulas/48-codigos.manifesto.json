@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-48-ideia",
-      "plannedVideo": "Título: Códigos e números escondidos\n\nFala integral e direção visual no roteiro 48-codigos.roteiro.md, Parte 1."
+      "plannedVideo": "Título: A matrícula e as duas mensalidades\n\nFala integral e direção visual no roteiro 48-codigos.roteiro.md, Parte 1."
     },
     {
       "key": "video-48-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 48-codigos.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Dois preços em duas pistas\n\nFala integral e direção visual no roteiro 48-codigos.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,23 +26,25 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: duas peças e mais 6 dão 16. Retire 6: sobram 10. Divida por duas peças: 5.",
+              "rever": "No vídeo: Tirar o mesmo dos dois lados mantém a igualdade.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "As duas peças são iguais. Tire 6 cubinhos dos dois lados, um de cada vez.",
-                "hints": ["Tire um cubinho de um lado e depois um do outro. A balança fica reta."],
+                "prompt": "Duas peças iguais e mais 5 cubinhos equilibram 17. Tire 5 cubinhos dos dois lados, um de cada vez.",
+                "hints": [
+                  "Alterne: um cubinho do prato das peças, um do outro prato. A balança fica reta."
+                ],
                 "config": {
                   "mechanic": "aula_con_codigo",
                   "momento": 1,
-                  "soltas": 6,
-                  "total": 16,
+                  "soltas": 5,
+                  "total": 17,
                   "lacunas": [2, 1, 2],
-                  "plano": ["Tirar o 6", "Repartir", "Conferir"],
+                  "plano": ["Tirar o 5", "Repartir", "Conferir"],
                   "tema": "#6b4fa0",
                   "previsao": {
-                    "pergunta": "Duas peças e mais 6 somam 16. Cada peça vale mais que 6?",
-                    "opcoes": ["Mais que 6", "Menos que 6"]
+                    "pergunta": "Duas peças e mais 5 somam 17. Cada peça vale mais que 5 ou menos que 5?",
+                    "opcoes": ["Mais que 5", "Menos que 5"]
                   },
                   "situacao": {
                     "contexto": "Duas camisetas iguais e um boné de R$ 6 custaram R$ 56 no total. Quanto custou cada camiseta?",
@@ -63,62 +65,62 @@
                   "mechanic": "aula_con_codigo",
                   "registro": [
                     {
-                      "certo": 10,
+                      "certo": 12,
                       "erros": [
                         {
                           "valor": 22,
-                          "fala": "22 é 16 mais 6. Tirar é menos: conte o que ficou do lado do 16."
+                          "fala": "22 é 17 mais 5. Tirar é menos: conte o que ficou do lado do 17."
                         },
                         {
-                          "valor": 16,
-                          "fala": "Os 6 já saíram. Conte os cubinhos que ficaram do lado do 16."
+                          "valor": 17,
+                          "fala": "Os 5 já saíram. Conte os cubinhos que ficaram do lado do 17."
                         },
                         {
-                          "valor": 6,
-                          "fala": "Os 6 já saíram. Conte os cubinhos que ficaram do lado do 16."
+                          "valor": 5,
+                          "fala": "Os 5 já saíram. Conte os cubinhos que ficaram do lado do 17."
                         }
                       ],
-                      "outro": "Confira: conte os cubinhos que ficaram do lado do 16."
+                      "outro": "Confira: conte os cubinhos que ficaram do lado do 17."
                     },
                     {
-                      "certo": 5,
+                      "certo": 6,
                       "erros": [
                         {
-                          "valor": 10,
-                          "fala": "10 é para as duas peças. Reparta o 10 nas duas."
+                          "valor": 12,
+                          "fala": "12 é das duas peças juntas. Reparta o 12 nas duas."
                         },
                         {
-                          "valor": 20,
-                          "fala": "20 é 10 vezes 2. Repartir é dividir: 10 em 2 partes iguais."
+                          "valor": 24,
+                          "fala": "24 é 12 vezes 2. Repartir é dividir: 12 em 2 partes iguais."
                         },
                         {
-                          "valor": 4,
-                          "fala": "Duas peças de 4 dão 8, não 10."
+                          "valor": 5,
+                          "fala": "Duas peças de 5 dão 10, não 12."
                         },
                         {
-                          "valor": 6,
-                          "fala": "Duas peças de 6 dão 12, não 10."
+                          "valor": 7,
+                          "fala": "Duas peças de 7 dão 14, não 12."
                         }
                       ],
-                      "outro": "Confira: duas peças iguais que juntas dão 10."
+                      "outro": "Confira: duas peças iguais que juntas dão 12."
                     },
                     {
-                      "certo": 16,
+                      "certo": 17,
                       "erros": [
                         {
-                          "valor": 10,
-                          "fala": "10 são só as duas peças. Some também o 6."
+                          "valor": 12,
+                          "fala": "12 são só as duas peças. Some também os 5 soltos."
                         },
                         {
                           "valor": 11,
-                          "fala": "São duas peças de 5, e mais 6."
+                          "fala": "São duas peças iguais, e mais 5."
                         }
                       ],
-                      "outro": "Confira: 5 mais 5 mais 6."
+                      "outro": "Confira: as duas peças e mais os 5 cubinhos."
                     }
                   ],
-                  "explanation": "Isso! Cada peça vale 5: 5 + 5 + 6 = 16.",
-                  "previsao": 1,
+                  "explanation": "Isso! Cada peça vale 6: 6 + 6 + 5 = 17.",
+                  "previsao": 0,
                   "situacao": {
                     "metodo": 0,
                     "falasMetodos": [
@@ -130,7 +132,7 @@
                     "falas": [
                       "Costume não prova: com um total de R$ 66, cada uma sairia R$ 30.",
                       "Isso confere só as camisetas. A nota tem o boné: é preciso ver se dá 56.",
-                      "Isso! Cada peça vale 5: 5 + 5 + 6 = 16."
+                      "Isso! Cada peça vale 6: 6 + 6 + 5 = 17."
                     ]
                   }
                 }
@@ -139,22 +141,22 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: estrela mais estrela vale 14, cada estrela 7. Estrela mais lua vale 11: a lua vale 4.",
+              "rever": "No vídeo: O valor achado vale em todas as pistas.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Cada símbolo esconde um número. Quanto vale a estrela? Olhe a pista 1.",
-                "hints": ["Na pista 1 só há estrelas: duas iguais que dão 16."],
+                "hints": ["Comece pela pista que só tem um tipo de símbolo."],
                 "config": {
                   "mechanic": "aula_con_codigo",
                   "momento": 2,
-                  "pistas": [16, 13],
+                  "pistas": [28, 23],
                   "lacunas": [2, 2, 2],
                   "plano": ["Achar a estrela", "Achar a lua", "Conferir a pista 3"],
                   "tema": "#6b4fa0",
                   "previsao": {
-                    "pergunta": "Estrela + estrela = 16 e estrela + lua = 13. A lua vale menos que a estrela?",
-                    "opcoes": ["Menos", "Mais"]
+                    "pergunta": "Estrela + estrela = 28 e estrela + lua = 23. A pista 3, lua + lua + estrela, dá mais ou menos que 28?",
+                    "opcoes": ["Mais que 28", "Menos que 28"]
                   },
                   "situacao": {
                     "contexto": "Num café, 2 cafés custam R$ 12, e 1 café com 1 pão de queijo, R$ 10. Quanto custam 2 pães de queijo e 1 café?",
@@ -175,23 +177,27 @@
                   "mechanic": "aula_con_codigo",
                   "registro": [
                     {
-                      "certo": 8
+                      "certo": 14
                     },
                     {
-                      "certo": 5
+                      "certo": 9
                     },
                     {
-                      "certo": 18,
+                      "certo": 32,
                       "erros": [
                         {
-                          "valor": 13,
+                          "valor": 23,
                           "fala": "São três símbolos: duas luas e uma estrela."
+                        },
+                        {
+                          "valor": 37,
+                          "fala": "A pista 3 tem duas luas e uma estrela, não duas estrelas."
                         }
                       ],
                       "outro": "Use os mesmos valores das outras pistas."
                     }
                   ],
-                  "explanation": "Estrela 8 e lua 5 em todas as pistas. A pista 3 dá 18.",
+                  "explanation": "Isso! Estrela 14 e lua 9 em todas as pistas. A pista 3 dá 9 + 9 + 14 = 32.",
                   "previsao": 0,
                   "situacao": {
                     "metodo": 2,
@@ -203,7 +209,7 @@
                     "certa": 1,
                     "falas": [
                       "Mais barato não dá o valor: R$ 3 ou R$ 5 também seriam, e não fecham os R$ 10.",
-                      "Estrela 8 e lua 5 em todas as pistas. A pista 3 dá 18.",
+                      "Isso! Estrela 14 e lua 9 em todas as pistas. A pista 3 dá 9 + 9 + 14 = 32.",
                       "Uma conta só não basta: 5 e 5 também dão 10, mas 2 cafés de 5 não dão 12."
                     ]
                   }
@@ -218,8 +224,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Códigos e números escondidos",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "A matrícula e as duas mensalidades",
+      "objective": "Tirar o mesmo valor dos dois lados de uma igualdade com duas parcelas iguais e um valor fixo, repartir o que sobra e conferir na igualdade de partida; descobrir dois valores escondidos em duas pistas, começando pela que tem um símbolo só, e conferir numa terceira.",
       "intent": "explanation",
       "blockKeys": ["video-48-ideia"],
       "workspaceKey": null,
@@ -232,8 +238,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Dois preços em duas pistas",
+      "objective": "Tirar o mesmo valor dos dois lados de uma igualdade com duas parcelas iguais e um valor fixo, repartir o que sobra e conferir na igualdade de partida; descobrir dois valores escondidos em duas pistas, começando pela que tem um símbolo só, e conferir numa terceira.",
       "intent": "explanation",
       "blockKeys": ["video-48-aplicar"],
       "workspaceKey": null,
@@ -247,7 +253,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Tirar o mesmo valor dos dois lados de uma igualdade com duas parcelas iguais e um valor fixo, repartir o que sobra e conferir na igualdade de partida; descobrir dois valores escondidos em duas pistas, começando pela que tem um símbolo só, e conferir numa terceira.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-55-ideia",
-      "plannedVideo": "Título: Multiplicação pela decomposição dos fatores\n\nFala integral e direção visual no roteiro 55-multiplicar-decompor.roteiro.md, Parte 1."
+      "plannedVideo": "Título: O salão que o atalho não cobria\n\nFala integral e direção visual no roteiro 55-multiplicar-decompor.roteiro.md, Parte 1."
     },
     {
       "key": "video-55-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 55-multiplicar-decompor.roteiro.md, Parte 2."
+      "plannedVideo": "Título: A conta armada e as quatro áreas\n\nFala integral e direção visual no roteiro 55-multiplicar-decompor.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,21 +26,21 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: 26 vezes 14. Os quatro retângulos têm 200, 80, 60 e 24: somam 364.",
+              "rever": "No vídeo: cada pedaço do salão entra uma vez, nenhum fica de fora.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "O retângulo mede 26 por 15. Corte cada lado em dezenas e unidades.",
+                "prompt": "O retângulo mede 46 por 18. Corte cada lado em dezenas e unidades.",
                 "hints": [
                   "Corte cada lado em dezenas e unidades. Depois faça a área de cada parte."
                 ],
                 "config": {
                   "mechanic": "aula_con_produtos",
                   "momento": 1,
-                  "largura": 26,
-                  "altura": 15,
-                  "cortesLargura": [[13, 13], [20, 6], [25, 1]],
-                  "cortesAltura": [[7, 8], [14, 1], [10, 5]],
+                  "largura": 46,
+                  "altura": 18,
+                  "cortesLargura": [[23, 23], [40, 6], [36, 10]],
+                  "cortesAltura": [[9, 9], [17, 1], [10, 8]],
                   "prontas": [0, 3],
                   "malha": true,
                   "ordem": [0, 2, 1, 3],
@@ -48,80 +48,81 @@
                   "plano": ["Cortar os lados", "Quatro áreas", "Somar"],
                   "tema": "#9c3d6b",
                   "previsao": {
-                    "pergunta": "26 × 15 passa de 300?",
+                    "pergunta": "46 × 18 passa de 800?",
                     "opcoes": ["Passa", "Não passa"]
                   },
                   "situacao": {
-                    "contexto": "Uma laje retangular mede 13 m por 12 m. Quantos metros quadrados de piso é preciso comprar para cobri-la?",
+                    "contexto": "Um galpão mede 23 m por 14 m. Quantos metros quadrados de piso é preciso comprar para cobrir o chão?",
                     "metodos": [
                       "Só dezena com dezena e unidade com unidade",
                       "Cortar em 4 partes e somar as áreas",
-                      "Pedir o que o vendedor sugerir"
+                      "Comprar pela metragem do galpão vizinho"
                     ],
-                    "pergunta": "O que garante que são 156 m²?",
+                    "pergunta": "O que garante que são 322 m²?",
                     "razoes": [
-                      "Cada parte da laje entra uma vez: 100 + 20 + 30 + 6 cobre tudo.",
-                      "Porque 156 passa de 13 + 12.",
-                      "Porque basta multiplicar dezena com dezena."
+                      "Cada parte do chão entra uma vez: 200 + 30 + 80 + 12 cobre tudo.",
+                      "Porque 322 fica perto de 20 × 15 = 300.",
+                      "Porque 20 × 10 já é quase tudo."
                     ]
-                  }
+                  },
+                  "semAntecipar": true
                 },
                 "solution": {
                   "mechanic": "aula_con_produtos",
                   "registro": [
                     {
-                      "certo": 200
+                      "certo": 400
                     },
                     {
                       "certo": 60
                     },
                     {
-                      "certo": 100
+                      "certo": 320
                     },
                     {
-                      "certo": 30
+                      "certo": 48
                     },
                     {
-                      "certo": 390,
+                      "certo": 828,
                       "erros": [
                         {
-                          "valor": 230,
+                          "valor": 448,
                           "fala": "Faltaram dois retângulos."
                         },
                         {
-                          "valor": 190,
+                          "valor": 428,
                           "fala": "Faltou um retângulo. Some as quatro áreas."
                         },
                         {
-                          "valor": 330,
+                          "valor": 768,
                           "fala": "Faltou um retângulo. Some as quatro áreas."
                         },
                         {
-                          "valor": 290,
+                          "valor": 508,
                           "fala": "Faltou um retângulo. Some as quatro áreas."
                         },
                         {
-                          "valor": 360,
+                          "valor": 780,
                           "fala": "Faltou um retângulo. Some as quatro áreas."
                         }
                       ],
                       "outro": "Some as quatro áreas, uma por uma."
                     }
                   ],
-                  "explanation": "Isso! 200 + 100 + 60 + 30 = 390. Então 26 × 15 = 390.",
+                  "explanation": "Isso! 400 + 60 + 320 + 48 = 828. Então 46 × 18 = (40 + 6)(10 + 8) = 828.",
                   "previsao": 0,
                   "situacao": {
                     "metodo": 1,
                     "falasMetodos": [
-                      "10 × 10 + 3 × 2 = 106 esquece 2 partes: 10 × 2 e 3 × 10. São 4 áreas.",
-                      "É a mesma matemática da aula: 100 + 20 + 30 + 6 = 156 m² de piso.",
-                      "Faz sentido na vida, mas não responde: a pergunta é a área, com 13 e 12."
+                      "20 × 10 + 3 × 4 = 212 esquece 2 partes: 3 × 10 e 20 × 4. São 4 áreas.",
+                      "É a mesma matemática da aula: as 4 partes do galpão somam 322 m².",
+                      "Faz sentido na obra, mas não responde: a pergunta é a área deste galpão, 23 por 14."
                     ],
                     "certa": 0,
                     "falas": [
-                      "Isso! 200 + 100 + 60 + 30 = 390. Então 26 × 15 = 390.",
-                      "Passar não prova: 106 também passa de 25, e faltam 2 partes da laje.",
-                      "10 × 10 = 100 cobre só um pedaço: a laje 13 × 12 tem mais 3 partes."
+                      "Isso! 400 + 60 + 320 + 48 = 828. Então 46 × 18 = (40 + 6)(10 + 8) = 828.",
+                      "Perto não prova: 312 também fica. A estimativa só confere a ordem de grandeza.",
+                      "20 × 10 = 200 deixa de fora 122 m²: as outras 3 partes também são chão."
                     ]
                   }
                 }
@@ -130,98 +131,99 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: divida os dois lados em dezenas e unidades e some as quatro áreas.",
+              "rever": "No vídeo: corte os dois lados em dezenas e unidades e some as quatro áreas.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora 34 por 12, sem nenhuma área pronta. Corte os lados.",
+                "prompt": "Agora 57 por 16, sem nenhuma área pronta. Corte os lados.",
                 "hints": ["Corte cada lado em dezenas e unidades. Faça as 4 áreas e some todas."],
                 "config": {
                   "mechanic": "aula_con_produtos",
                   "momento": 2,
-                  "largura": 34,
-                  "altura": 12,
-                  "cortesLargura": [[17, 17], [30, 4], [24, 10]],
-                  "cortesAltura": [[10, 2], [6, 6], [11, 1]],
+                  "largura": 57,
+                  "altura": 16,
+                  "cortesLargura": [[28, 29], [47, 10], [50, 7]],
+                  "cortesAltura": [[10, 6], [12, 4], [8, 8]],
                   "prontas": [],
                   "lacunas": [3, 3, 3, 3, 3],
                   "plano": ["Cortar os lados", "Quatro áreas", "Somar"],
                   "tema": "#9c3d6b",
                   "previsao": {
-                    "pergunta": "34 × 12 passa de 400?",
+                    "pergunta": "57 × 16 passa de 1000?",
                     "opcoes": ["Passa", "Não passa"]
                   },
                   "situacao": {
-                    "contexto": "Uma TV vai ser paga em 12 parcelas de R$ 45. Qual é o total pago?",
+                    "contexto": "Um curso é pago em 18 parcelas de R$ 35. Qual é o total pago?",
                     "metodos": [
-                      "Arredondar para R$ 50 e ver no que dá",
-                      "45 × 1 + 45 × 2 = 135",
-                      "Decompor 12 em 10 + 2: 45 × 10 + 45 × 2"
+                      "Arredondar para R$ 40 e ver no que dá",
+                      "35 × 1 + 35 × 8 = 315",
+                      "Decompor 18 em 10 + 8: 35 × 10 + 35 × 8"
                     ],
-                    "pergunta": "Por que dá para confiar em R$ 540?",
+                    "pergunta": "Por que dá para confiar em R$ 630?",
                     "razoes": [
-                      "Porque 540 termina em 0, como 450.",
-                      "12 parcelas são 10 + 2: 450 + 90 conta cada parcela uma vez.",
-                      "Porque 540 fica perto de 50 × 12 = 600."
+                      "Porque 630 termina em 0, como 350.",
+                      "18 parcelas são 10 + 8: 350 + 280 conta cada parcela uma vez.",
+                      "Porque 630 fica perto de 35 × 20 = 700."
                     ]
-                  }
+                  },
+                  "semAntecipar": true
                 },
                 "solution": {
                   "mechanic": "aula_con_produtos",
                   "registro": [
                     {
+                      "certo": 500
+                    },
+                    {
+                      "certo": 70
+                    },
+                    {
                       "certo": 300
                     },
                     {
-                      "certo": 40
+                      "certo": 42
                     },
                     {
-                      "certo": 60
-                    },
-                    {
-                      "certo": 8
-                    },
-                    {
-                      "certo": 408,
+                      "certo": 912,
                       "erros": [
                         {
-                          "valor": 308,
-                          "fala": "Faltaram dois retângulos: 30 × 2 e 4 × 10."
+                          "valor": 542,
+                          "fala": "Faltaram dois retângulos: 7 × 10 e 50 × 6."
                         },
                         {
-                          "valor": 108,
+                          "valor": 412,
                           "fala": "Faltou um retângulo. Some as quatro áreas."
                         },
                         {
-                          "valor": 368,
+                          "valor": 842,
                           "fala": "Faltou um retângulo. Some as quatro áreas."
                         },
                         {
-                          "valor": 348,
+                          "valor": 612,
                           "fala": "Faltou um retângulo. Some as quatro áreas."
                         },
                         {
-                          "valor": 400,
+                          "valor": 870,
                           "fala": "Faltou um retângulo. Some as quatro áreas."
                         }
                       ],
                       "outro": "Some as quatro áreas, uma por uma."
                     }
                   ],
-                  "explanation": "Isso! 300 + 40 + 60 + 8 = 408. Então 34 × 12 = 408.",
-                  "previsao": 0,
+                  "explanation": "Isso! 500 + 70 + 300 + 42 = 912. Então 57 × 16 = 912.",
+                  "previsao": 1,
                   "situacao": {
                     "metodo": 2,
                     "falasMetodos": [
-                      "Faz sentido na vida, mas não responde: 50 × 12 = 600 é estimativa, não o total.",
-                      "O 1 do 12 vale 10: a linha é 45 × 10 = 450, não 45.",
-                      "É a mesma matemática da aula: 450 + 90 = 540. O total é R$ 540."
+                      "Faz sentido para estimar, mas não responde: 40 × 18 = 720 passa do total.",
+                      "O 1 do 18 vale 10: a linha é 35 × 10 = 350, não 35.",
+                      "É a mesma matemática da aula: 10 parcelas mais 8 parcelas dão R$ 630."
                     ],
                     "certa": 1,
                     "falas": [
-                      "Terminar em 0 não prova: 530 também termina, e 530 não é 45 × 12.",
-                      "Isso! 300 + 40 + 60 + 8 = 408. Então 34 × 12 = 408.",
-                      "Perto não basta: 560 também fica. A estimativa só confere a ordem de grandeza."
+                      "Terminar em 0 não prova: 620 também termina, e 620 não é 35 × 18.",
+                      "Isso! 500 + 70 + 300 + 42 = 912. Então 57 × 16 = 912.",
+                      "Perto não basta: 650 também fica. A estimativa só confere a ordem de grandeza."
                     ]
                   }
                 }
@@ -235,8 +237,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Multiplicação pela decomposição dos fatores",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "O salão que o atalho não cobria",
+      "objective": "Multiplicar dois números de dois algarismos cortando cada fator em dezenas e unidades, calcular as quatro áreas e somá-las, justificar pela propriedade distributiva por que cada parte entra uma vez e conferir o resultado por uma estimativa.",
       "intent": "explanation",
       "blockKeys": ["video-55-ideia"],
       "workspaceKey": null,
@@ -249,8 +251,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "A conta armada e as quatro áreas",
+      "objective": "Multiplicar dois números de dois algarismos cortando cada fator em dezenas e unidades, calcular as quatro áreas e somá-las, justificar pela propriedade distributiva por que cada parte entra uma vez e conferir o resultado por uma estimativa.",
       "intent": "explanation",
       "blockKeys": ["video-55-aplicar"],
       "workspaceKey": null,
@@ -264,7 +266,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Multiplicar dois números de dois algarismos cortando cada fator em dezenas e unidades, calcular as quatro áreas e somá-las, justificar pela propriedade distributiva por que cada parte entra uma vez e conferir o resultado por uma estimativa.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

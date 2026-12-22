@@ -24,7 +24,7 @@
         "accepted": [[1, 1, 0]],
         "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "O valor cairia R$ 10. Conte as notas e some os reais separadamente.",
+        "lesson": "O valor cairia R$ 20. Uma coisa é o número de notas; outra é a soma em reais.",
         "investigation": 3
       }
     ]
@@ -45,16 +45,16 @@
         "accepted": [[0, 1]],
         "reason": 2,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "A meta da Selic é decidida pelo Copom no Banco Central.",
+        "lesson": "Quem assina a oferta do CDB? E quem assina a decisão sobre a meta?",
         "prediction": "Banco",
-        "detail": "Ajustou a oferta do CDB para atrair clientes. → Banco."
+        "detail": "Baixou a taxa do CDB oferecido a novos clientes. → Banco."
       },
       {
         "mechanic": "fin_realizador",
         "accepted": [[1, 0, 1]],
         "reason": 0,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "Nova decisão do Copom alterando a meta. Compare quem assina cada comunicado.",
+        "lesson": "Um novo comunicado do Copom com outra meta. Veja quem publicou cada informação.",
         "investigation": 3
       }
     ]
@@ -68,23 +68,23 @@
         "accepted": [[3, 4]],
         "reason": -1,
         "explanation": "Montagem conferida.",
-        "lesson": "Só a mochila atende à necessidade. O conjunto custa R$ 12 a mais."
+        "lesson": "Só a mochila atende à necessidade. O conjunto custa R$ 48 a mais."
       },
       {
         "mechanic": "fin_realizador",
         "accepted": [[4, 5]],
         "reason": 1,
         "explanation": "Montagem conferida.",
-        "lesson": "Separados custam R$ 110. Juntos custam R$ 105.",
+        "lesson": "Separados custam R$ 440. Juntos custam R$ 420.",
         "prediction": "Sim",
-        "detail": "Separados custam R$ 110. Juntos custam R$ 105."
+        "detail": "Separados custam R$ 440. Juntos custam R$ 420."
       },
       {
         "mechanic": "fin_realizador",
         "accepted": [[1, 0, 1]],
         "reason": 2,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "R$ 5. Compare com o custo de comprar o que será usado.",
+        "lesson": "R$ 25. Some só o que tem uso e compare com o preço do kit.",
         "investigation": 3
       }
     ]
@@ -98,23 +98,23 @@
         "accepted": [[3, 3]],
         "reason": -1,
         "explanation": "Montagem conferida.",
-        "lesson": "Só há R$ 760 livres. Para R$ 765, faltam R$ 5."
+        "lesson": "Só há R$ 3.800 livres. Para R$ 3.825, faltam R$ 25."
       },
       {
         "mechanic": "fin_realizador",
         "accepted": [[4, 5]],
         "reason": 0,
         "explanation": "Montagem conferida.",
-        "lesson": "Os R$ 770 livres precisam cobrir a compra inteira.",
+        "lesson": "Os R$ 3.850 livres precisam cobrir a compra inteira.",
         "prediction": "Negativo",
-        "detail": "Os R$ 770 livres precisam cobrir a compra inteira."
+        "detail": "Os R$ 3.850 livres precisam cobrir a compra inteira."
       },
       {
         "mechanic": "fin_realizador",
         "accepted": [[0, 1, 1]],
         "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "R$ 5. O valor comprometido só pode ser usado uma vez.",
+        "lesson": "R$ 15. O dinheiro que já tem destino não paga outra compra.",
         "investigation": 3
       }
     ]
@@ -128,23 +128,23 @@
         "accepted": [[2, 2]],
         "reason": -1,
         "explanation": "Montagem conferida.",
-        "lesson": "O pacote cobra R$ 34,50 por peça. Pagar R$ 35 por uma gasta menos."
+        "lesson": "O pacote cobra R$ 276 por peça. Pagar R$ 280 por uma gasta menos."
       },
       {
         "mechanic": "fin_realizador",
         "accepted": [[3, 4]],
         "reason": 2,
         "explanation": "Montagem conferida.",
-        "lesson": "R$ 79 menos R$ 40 deixam R$ 39 disponíveis.",
+        "lesson": "R$ 632 menos R$ 320 deixam R$ 312 disponíveis.",
         "prediction": "Não",
-        "detail": "R$ 79 menos R$ 40 deixam R$ 39 disponíveis."
+        "detail": "R$ 632 menos R$ 320 deixam R$ 312 disponíveis."
       },
       {
         "mechanic": "fin_realizador",
         "accepted": [[1, 1, 0]],
         "reason": 0,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "R$ 1. Mantenha a mesma necessidade ao comparar os totais.",
+        "lesson": "R$ 12. Compare os totais para a quantidade de que Márcio precisa.",
         "investigation": 3
       }
     ]
@@ -158,23 +158,23 @@
         "accepted": [[4, 5]],
         "reason": -1,
         "explanation": "Montagem conferida.",
-        "lesson": "Quatro aportes chegam a R$ 100. O novo preço exige outra rodada."
+        "lesson": "Quatro aportes chegam a R$ 2.500. O novo preço exige outra rodada."
       },
       {
         "mechanic": "fin_realizador",
         "accepted": [[5, 5]],
         "reason": 1,
         "explanation": "Montagem conferida.",
-        "lesson": "Quatro aportes deixam R$ 120. O quinto leva a R$ 145, com R$ 10 de sobra.",
+        "lesson": "Quatro aportes deixam R$ 3.000. O quinto leva a R$ 3.625, com R$ 250 de sobra.",
         "prediction": "Não",
-        "detail": "Quatro aportes deixam R$ 120. O quinto leva a R$ 145, com R$ 10 de sobra."
+        "detail": "Quatro aportes deixam R$ 3.000. O quinto leva a R$ 3.625, com R$ 250 de sobra."
       },
       {
         "mechanic": "fin_realizador",
         "accepted": [[1, 1, 0]],
         "reason": 2,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "R$ 28,75. Desconte o valor que já está guardado.",
+        "lesson": "R$ 360. Comece pelo que ainda falta, não pelo valor total.",
         "investigation": 3
       }
     ]
@@ -204,7 +204,7 @@
         "accepted": [[1, 0, 1]],
         "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "25%. Separe o tamanho da parte e o tamanho do todo.",
+        "lesson": "10%. Pergunte sempre: porcentagem de qual total?",
         "investigation": 3
       }
     ]
@@ -218,23 +218,23 @@
         "accepted": [[5, 5]],
         "reason": -1,
         "explanation": "Montagem conferida.",
-        "lesson": "O preço sobe a R$ 120 e cai R$ 24. Termina em R$ 96."
+        "lesson": "O preço sobe a R$ 3.000 e cai R$ 600. Termina em R$ 2.400."
       },
       {
         "mechanic": "fin_realizador",
         "accepted": [[5, 5]],
         "reason": 2,
         "explanation": "Montagem conferida.",
-        "lesson": "Os R$ 8 vêm da troca de base.",
+        "lesson": "Os R$ 200 vêm da troca de base.",
         "prediction": "Não",
-        "detail": "Os R$ 8 vêm da troca de base."
+        "detail": "Os R$ 200 vêm da troca de base."
       },
       {
         "mechanic": "fin_realizador",
         "accepted": [[0, 1, 1]],
         "reason": 0,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "R$ 180. O desconto usa o preço após o aumento.",
+        "lesson": "R$ 1.560. Cada porcentagem vale sobre o preço daquele momento.",
         "investigation": 3
       }
     ]
@@ -248,7 +248,7 @@
         "accepted": [[2, 3]],
         "reason": -1,
         "explanation": "Montagem conferida.",
-        "lesson": "O capital era R$ 100. Confira a evolução na tabela."
+        "lesson": "O capital era R$ 4.000. Confira a evolução na tabela."
       },
       {
         "mechanic": "fin_realizador",
@@ -264,7 +264,7 @@
         "accepted": [[0, 1, 1]],
         "reason": 2,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "R$ 280. A referência para os juros simples permanece fixa.",
+        "lesson": "R$ 1.680. Nos juros simples, de que valor saem os juros de cada mês?",
         "investigation": 3
       }
     ]
@@ -278,7 +278,7 @@
         "accepted": [[2, 3]],
         "reason": -1,
         "explanation": "Montagem conferida.",
-        "lesson": "O capital era R$ 100. Confira a evolução na tabela."
+        "lesson": "O capital era R$ 5.000. Confira a evolução na tabela."
       },
       {
         "mechanic": "fin_realizador",
@@ -294,7 +294,7 @@
         "accepted": [[1, 1, 0]],
         "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "R$ 242. Para voltar um mês, divida o saldo por 1,10.",
+        "lesson": "R$ 2.916. Nos juros compostos, cada mês cobra sobre o saldo de qual mês?",
         "investigation": 3
       }
     ]
@@ -308,23 +308,23 @@
         "accepted": [[3, 1]],
         "reason": -1,
         "explanation": "Montagem conferida.",
-        "lesson": "Com R$ 170 disponíveis, pagar R$ 200 hoje inviabiliza a reserva. Parcelar custa R$ 20 a mais."
+        "lesson": "Com R$ 1.360 disponíveis, pagar R$ 1.600 hoje inviabiliza a reserva. Parcelar custa R$ 160 a mais."
       },
       {
         "mechanic": "fin_realizador",
         "accepted": [[3, 2]],
         "reason": 2,
         "explanation": "Montagem conferida.",
-        "lesson": "Com R$ 340, a opção à vista preserva a reserva e custa R$ 20 a menos no total.",
+        "lesson": "Com R$ 2.720, a opção à vista preserva a reserva e custa R$ 160 a menos no total.",
         "prediction": "Sim",
-        "detail": "Com R$ 340, a opção à vista preserva a reserva e custa R$ 20 a menos no total."
+        "detail": "Com R$ 2.720, a opção à vista preserva a reserva e custa R$ 160 a menos no total."
       },
       {
         "mechanic": "fin_realizador",
         "accepted": [[1, 0, 1]],
         "reason": 0,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "R$ 10. Compare o caixa de amanhã e o total ao fim do contrato.",
+        "lesson": "R$ 150. Olhe o caixa até o dia do aluguel e também o total pago no fim.",
         "investigation": 3
       }
     ]
@@ -354,7 +354,7 @@
         "accepted": [[1, 0, 1]],
         "reason": 2,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "O ganho real zera. Compare fatores para o mesmo intervalo de tempo.",
+        "lesson": "O ganho real seria zero. Ponha o reajuste e a alta dos preços lado a lado, no mesmo ano.",
         "investigation": 3
       }
     ]
@@ -375,16 +375,16 @@
         "accepted": [[1, 0]],
         "reason": 0,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "A referência de juros não é a taxa obrigatória de todo empréstimo.",
+        "lesson": "O que o banco olha em Renato que o Copom não olha?",
         "prediction": "Meta Selic",
-        "detail": "Permaneceu em 9% na reunião do Copom. → Meta Selic."
+        "detail": "Ficou em 11,25% ao ano depois da reunião do comitê. → Meta Selic."
       },
       {
         "mechanic": "fin_realizador",
         "accepted": [[0, 1, 1]],
         "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "Precisamos verificar tarifas, impostos e demais encargos. Taxa e custo total têm o mesmo significado?",
+        "lesson": "É preciso conferir IOF, tarifas e outros encargos. Taxa de juros e custo efetivo total medem a mesma coisa?",
         "investigation": 3
       }
     ]
@@ -414,7 +414,7 @@
         "accepted": [[1, 1, 0]],
         "reason": 0,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "A receita seria R$ 1.080. Aplique os dois fatores sobre a receita inicial.",
+        "lesson": "O faturamento seria R$ 3.680. Leve as duas mudanças ao faturamento do começo, uma depois da outra.",
         "investigation": 3
       }
     ]
@@ -435,16 +435,16 @@
         "accepted": [[0, 1]],
         "reason": 1,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "A adequação depende da situação e das condições.",
+        "lesson": "Quando cada dinheiro vai ser usado?",
         "prediction": "Curto prazo",
-        "detail": "A escola cobra a inscrição nesta sexta. → Curto prazo."
+        "detail": "A segunda parcela do IPVA vence na próxima semana. → Curto prazo."
       },
       {
         "mechanic": "fin_realizador",
         "accepted": [[1, 1, 0]],
         "reason": 2,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "Reavaliar B, comparando riscos e valores líquidos. Veja a data de uso antes de olhar a taxa.",
+        "lesson": "Reavaliar B, comparando riscos e valores líquidos. Pergunte quando o dinheiro precisa estar livre.",
         "investigation": 3
       }
     ]
@@ -465,16 +465,16 @@
         "accepted": [[1, 0]],
         "reason": 0,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "Crédito e mercado são fontes diferentes de risco.",
+        "lesson": "Alguém deixou de cumprir o combinado, ou só o preço mudou?",
         "prediction": "Crédito",
-        "detail": "O devedor não pagou na data combinada. → Crédito."
+        "detail": "A empresa da debênture entrou em recuperação judicial e suspendeu os juros. → Crédito."
       },
       {
         "mechanic": "fin_realizador",
         "accepted": [[1, 0, 1]],
         "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "Crédito. Separe dívida vencida e preço do dia.",
+        "lesson": "Crédito. Separe a parcela que deixou de ser paga do preço que aparece na tela.",
         "investigation": 3
       }
     ]
@@ -495,16 +495,16 @@
         "accepted": [[0, 1]],
         "reason": 2,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "A regra contratada e o preço de saída antecipada são aspectos distintos.",
+        "lesson": "O valor previsto tem data. O que vale em outra data?",
         "prediction": "Vencimento",
-        "detail": "O título chega ao último dia e é pago. → Vencimento."
+        "detail": "Tânia espera até a data final e recebe o valor previsto. → Vencimento."
       },
       {
         "mechanic": "fin_realizador",
         "accepted": [[0, 1, 1]],
         "reason": 0,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "A venda agora gera ganho de R$ 50. Compare a oferta de hoje ao que foi pago.",
+        "lesson": "A venda agora dá ganho de R$ 180. Compare o preço oferecido hoje com o que Tânia pagou.",
         "investigation": 3
       }
     ]
@@ -534,7 +534,7 @@
         "accepted": [[0, 1, 1]],
         "reason": 2,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "8,8%. 110% de uma taxa equivale a 1,10 vezes essa taxa.",
+        "lesson": "8,28%. Primeiro a taxa do CDI do cenário; depois a fração dela que o contrato paga.",
         "investigation": 3
       }
     ]
@@ -555,16 +555,16 @@
         "accepted": [[1, 0]],
         "reason": 0,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "As condições e o patamar da Selic precisam ser considerados.",
+        "lesson": "A regra olha só a data do depósito?",
         "prediction": "Depósito antigo",
-        "detail": "Valor aplicado em 2010 e mantido na conta. → Depósito antigo."
+        "detail": "Valor depositado pelo pai em 2006 e nunca sacado. → Depósito antigo."
       },
       {
         "mechanic": "fin_realizador",
         "accepted": [[1, 1, 0]],
         "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "Ambas usam 0,5% ao mês, além da TR. Para depósitos novos, o limite entre as regras é 8,5% ao ano.",
+        "lesson": "Os dois usam 0,5% ao mês, além da TR. Compare a meta nova com o corte que separa as regras dos depósitos novos.",
         "investigation": 3
       }
     ]
@@ -585,16 +585,16 @@
         "accepted": [[0, 1]],
         "reason": 2,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "Tesouro Reserva, Selic, Prefixado e outros têm características que devem ser distinguidas.",
+        "lesson": "O que diz a ficha do título que Anderson tem?",
         "prediction": "Disponibilidade",
-        "detail": "O resgate solicitado hoje cai no próximo dia útil. → Disponibilidade."
+        "detail": "O resgate pedido numa segunda cai na conta na terça. → Disponibilidade."
       },
       {
         "mechanic": "fin_realizador",
         "accepted": [[1, 0, 1]],
         "reason": 0,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "Os horários coincidem nesses dois casos e nessa data. Observe o alcance e a data da informação.",
+        "lesson": "Os horários coincidem nesses dois títulos, nesta data. Confira de qual título fala a informação e de quando ela é.",
         "investigation": 3
       }
     ]
@@ -615,16 +615,16 @@
         "accepted": [[0, 1]],
         "reason": 1,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "Identificar o emissor e a natureza do compromisso esclarece as siglas.",
+        "lesson": "Quem assumiu cada dívida com Kátia?",
         "prediction": "RDC",
-        "detail": "Uma cooperativa emite recibo de depósito cooperativo. → RDC."
+        "detail": "A cooperativa de crédito registra o depósito de Kátia como associada. → RDC."
       },
       {
         "mechanic": "fin_realizador",
         "accepted": [[1, 0, 1]],
         "reason": 2,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "O canal de acesso. Localize a instituição que assumiu a dívida.",
+        "lesson": "O canal de acesso. Ache quem deve o dinheiro em cada contrato.",
         "investigation": 3
       }
     ]
@@ -654,7 +654,7 @@
         "accepted": [[0, 1, 1]],
         "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "R$ 240 mil. Some créditos do mesmo titular no mesmo grupo antes de aplicar o teto.",
+        "lesson": "R$ 220 mil. Os dois bancos contam como um só grupo?",
         "investigation": 3
       }
     ]
@@ -668,7 +668,7 @@
         "accepted": [[2, 5]],
         "reason": -1,
         "explanation": "Montagem conferida.",
-        "lesson": "Com compra e venda pelo mesmo preço, o ganho nesta simulação vem dos R$ 6 distribuídos."
+        "lesson": "Com compra e venda pelo mesmo preço, o ganho nesta simulação vem dos R$ 24 distribuídos."
       },
       {
         "mechanic": "fin_realizador",
@@ -684,7 +684,7 @@
         "accepted": [[1, 1, 0]],
         "reason": 0,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "Perda de R$ 3. Some a venda e o repasse e desconte a compra.",
+        "lesson": "Perda de R$ 26. Junte tudo o que entrou e compare com o que saiu na compra.",
         "investigation": 3
       }
     ]
@@ -705,16 +705,16 @@
         "accepted": [[0, 1]],
         "reason": 1,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "Os nomes se relacionam ao tipo de ativos e à estrutura dos produtos.",
+        "lesson": "Que tipo de bem cada fundo tem na carteira?",
         "prediction": "FII",
-        "detail": "Fundo imobiliário de escritórios para locação. → FII."
+        "detail": "Fundo dono de galpões de logística alugados a transportadoras. → FII."
       },
       {
         "mechanic": "fin_realizador",
         "accepted": [[1, 1, 0]],
         "reason": 2,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "Os riscos dos ativos que entraram e saíram. O nome do fundo basta para descrever a carteira?",
+        "lesson": "Os riscos dos ativos que entraram e saíram. O nome do fundo conta o que ele tem hoje?",
         "investigation": 3
       }
     ]
@@ -744,7 +744,7 @@
         "accepted": [[1, 0, 1]],
         "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "0%. Divida o saldo disponível pelo preço da cesta.",
+        "lesson": "0%. Compare o saldo líquido com o preço novo da cesta.",
         "investigation": 3
       }
     ]
@@ -758,23 +758,23 @@
         "accepted": [[4, 1]],
         "reason": -1,
         "explanation": "Montagem conferida.",
-        "lesson": "R$ 100 hoje equivalem a R$ 110 em um mês, sob essa taxa."
+        "lesson": "R$ 2.500 hoje equivalem a R$ 2.750 em um mês, sob essa taxa."
       },
       {
         "mechanic": "fin_realizador",
         "accepted": [[4, 2]],
         "reason": 2,
         "explanation": "Montagem conferida.",
-        "lesson": "Com 10% ao mês, R$ 100 passam a R$ 110 no primeiro mês e a R$ 121 no segundo.",
+        "lesson": "Com 10% ao mês, R$ 2.500 passam a R$ 2.750 no primeiro mês e a R$ 3.025 no segundo.",
         "prediction": "Não",
-        "detail": "Com 10% ao mês, R$ 100 passam a R$ 110 no primeiro mês e a R$ 121 no segundo."
+        "detail": "Com 10% ao mês, R$ 2.500 passam a R$ 2.750 no primeiro mês e a R$ 3.025 no segundo."
       },
       {
         "mechanic": "fin_realizador",
         "accepted": [[0, 1, 1]],
         "reason": 0,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "R$ 110. Escolha a mesma data para as duas propostas.",
+        "lesson": "R$ 1.248,48. Em que data você vai comparar o acerto de hoje com o de daqui a dois meses?",
         "investigation": 3
       }
     ]
@@ -795,16 +795,16 @@
         "accepted": [[0, 1]],
         "reason": 1,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "Código e urgência não devem substituir verificação. O estudo não exige transação real.",
+        "lesson": "Um banco de verdade pede senha ou transferência para uma “conta segura”?",
         "prediction": "Interromper",
-        "detail": "Chega um pedido de código por mensagem. → Interromper."
+        "detail": "O suposto gerente pede que ela confirme a senha do cartão por telefone. → Interromper."
       },
       {
         "mechanic": "fin_realizador",
         "accepted": [[0, 1, 1]],
         "reason": 2,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "Interromper e consultar o banco por canal independente. Dados pessoais e imagens podem ser copiados.",
+        "lesson": "Não responder e ligar para o banco pelo número oficial. Quem pode ter os números do cartão além do banco?",
         "investigation": 3
       }
     ]
@@ -825,16 +825,16 @@
         "accepted": [[1, 0]],
         "reason": 0,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "Aplicar em outra situação ajuda a distinguir compreensão e memorização.",
+        "lesson": "Que tipo de tarefa obriga a escolher o procedimento, em vez de copiar?",
         "prediction": "Repetir",
-        "detail": "Usa os mesmos números e imita a conta. → Repetir."
+        "detail": "Ele refaz o exercício do reajuste do aluguel com os mesmos números da apostila. → Repetir."
       },
       {
         "mechanic": "fin_realizador",
         "accepted": [[1, 1, 0]],
         "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "Encontrar o preço original após desconto de 10% e explicar a base. Procure uma mudança que obrigue a escolher o procedimento.",
+        "lesson": "Achar o salário bruto a partir do líquido, depois de um desconto de 12%, e explicar a base. Que pergunta faria Denise decidir qual conta usar?",
         "investigation": 3
       }
     ]
@@ -855,16 +855,16 @@
         "accepted": [[0, 1]],
         "reason": 2,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "CVM acompanha o mercado de valores mobiliários. Banco Central e outros supervisores têm campos próprios.",
+        "lesson": "Quem fiscaliza também vende o produto? Separe o papel de cada um.",
         "prediction": "Supervisão",
-        "detail": "O Banco Central inspeciona um banco. → Supervisão."
+        "detail": "O Banco Central abre um processo contra a financeira por cobrança indevida. → Supervisão."
       },
       {
         "mechanic": "fin_realizador",
         "accepted": [[1, 0, 1]],
         "reason": 0,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "O cliente, depois de investigar o alerta e as condições. Qual é a função de cada participante?",
+        "lesson": "Rogério, depois de ler o alerta e as condições. Qual é o papel de cada participante neste contrato?",
         "investigation": 3
       }
     ]
@@ -894,7 +894,7 @@
         "accepted": [[1, 0, 1]],
         "reason": 2,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "R$ 55. A referência vira taxa. A taxa atua sobre o capital.",
+        "lesson": "R$ 285. 95% de quê? Ache a taxa do cenário antes de olhar o capital.",
         "investigation": 3
       }
     ]
@@ -908,7 +908,7 @@
         "accepted": [[3, 4]],
         "reason": -1,
         "explanation": "Montagem conferida.",
-        "lesson": "A conta cresceu R$ 35, dos quais R$ 30 vieram de depósito."
+        "lesson": "A conta cresceu R$ 700, dos quais R$ 600 vieram de depósito."
       },
       {
         "mechanic": "fin_realizador",
@@ -924,7 +924,7 @@
         "accepted": [[0, 1, 1]],
         "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "R$ 0. Subtraia o aporte da variação observada.",
+        "lesson": "R$ 0. Que parte da alta veio de dinheiro que Elaine depositou?",
         "investigation": 3
       }
     ]
@@ -945,16 +945,16 @@
         "accepted": [[0, 1]],
         "reason": 2,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "Selic acompanha uma referência de juros. Prefixado tem taxa definida. IPCA+ combina inflação e taxa.",
+        "lesson": "A regra vale para quem fica até o fim. E para quem vende antes, o que vale?",
         "prediction": "Regra contratada",
-        "detail": "A ficha diz IPCA mais 5% ao ano. → Regra contratada."
+        "detail": "O extrato diz IPCA mais 6,2% ao ano até o vencimento. → Regra contratada."
       },
       {
         "mechanic": "fin_realizador",
         "accepted": [[1, 1, 0]],
         "reason": 0,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "O resultado bruto de vender hoje passa a positivo. Diferencie cotação de regra contratada.",
+        "lesson": "Vender hoje passa a dar ganho bruto de R$ 150. O que vale para quem vende hoje: a regra do contrato ou o preço do dia?",
         "investigation": 3
       }
     ]
@@ -975,16 +975,16 @@
         "accepted": [[0, 1]],
         "reason": 1,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "Educa+ organiza pagamentos por cinco anos. RendA+, por vinte anos, a partir de uma data.",
+        "lesson": "Separe a devolução do capital do ganho e confira a última parcela do contrato.",
         "prediction": "Amortização",
-        "detail": "R$ 75 da parcela reduzem o principal. → Amortização."
+        "detail": "R$ 410 da parcela abatem o capital aplicado. → Amortização."
       },
       {
         "mechanic": "fin_realizador",
         "accepted": [[1, 1, 0]],
         "reason": 2,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "R$ 20. Desconte o capital devolvido do pagamento.",
+        "lesson": "R$ 84. Que parte da parcela já era de Nair?",
         "investigation": 3
       }
     ]
@@ -1005,16 +1005,16 @@
         "accepted": [[1, 0]],
         "reason": 0,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "Tesouro Reserva e Tesouro Selic não devem receber automaticamente as mesmas condições de acesso.",
+        "lesson": "Quanto rende e quando o dinheiro sai são a mesma informação?",
         "prediction": "Rentabilidade",
-        "detail": "A proposta indica o indexador do título. → Rentabilidade."
+        "detail": "A tela da aplicação informa que o saldo rende 100% do CDI. → Rentabilidade."
       },
       {
         "mechanic": "fin_realizador",
         "accepted": [[1, 0, 1]],
         "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "Se o dinheiro estará disponível antes do vencimento. Leia a regra de acesso separada da taxa.",
+        "lesson": "Se o dinheiro cai na conta antes do vencimento. Onde está a regra que diz quando o dinheiro chega?",
         "investigation": 3
       }
     ]
@@ -1035,16 +1035,16 @@
         "accepted": [[0, 1]],
         "reason": 2,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "LCI se liga ao setor imobiliário. LCA, ao agronegócio, como títulos de instituições financeiras.",
+        "lesson": "O lastro diz de onde vem o crédito. Onde estão o emissor, o prazo e as regras?",
         "prediction": "LCI",
-        "detail": "O documento identifica uma letra de crédito imobiliário. → LCI."
+        "detail": "A letra tem lastro em financiamentos habitacionais. → LCI."
       },
       {
         "mechanic": "fin_realizador",
         "accepted": [[0, 1, 1]],
         "reason": 0,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "Ambas cabem no prazo. Compare emissor, custos e riscos. Observe quantos dias há até a meta.",
+        "lesson": "As duas cabem no prazo. Compare emissor, custos e riscos. Compare cada liberação com o dia da entrada.",
         "investigation": 3
       }
     ]
@@ -1065,16 +1065,16 @@
         "accepted": [[0, 1]],
         "reason": 1,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "RDC é depósito cooperativo. RDB é depósito bancário. Cooperativas têm mecanismo próprio, o FGCoop.",
+        "lesson": "Banco e cooperativa contam com o mesmo fundo garantidor?",
         "prediction": "FGC",
-        "detail": "Depósito elegível no banco associado ao fundo garantidor de créditos. → FGC."
+        "detail": "Uma LCA elegível emitida por um banco associado. → FGC."
       },
       {
         "mechanic": "fin_realizador",
         "accepted": [[0, 1, 1]],
         "reason": 2,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "A cota não recebe a garantia ordinária desses depósitos. Verifique primeiro se o instrumento é elegível.",
+        "lesson": "As cotas não têm a garantia desses depósitos. O produto é elegível? E qual fundo cuida daquela instituição?",
         "investigation": 3
       }
     ]
@@ -1104,7 +1104,7 @@
         "accepted": [[1, 1, 0]],
         "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "R$ 360 mil. Consulte o conglomerado de cada emissor.",
+        "lesson": "R$ 280 mil. A que conglomerado pertence cada banco?",
         "investigation": 3
       }
     ]
@@ -1125,16 +1125,16 @@
         "accepted": [[0, 1]],
         "reason": 2,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "FII se liga a ativos imobiliários. Fiagro, às cadeias do agronegócio.",
+        "lesson": "O que já caiu na conta e o que ainda é estimativa?",
         "prediction": "Histórico",
-        "detail": "O recibo confirma que houve distribuição ontem. → Histórico."
+        "detail": "O extrato da corretora mostra o rendimento creditado na sexta. → Histórico."
       },
       {
         "mechanic": "fin_realizador",
         "accepted": [[1, 0, 1]],
         "reason": 0,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "Como projeção sujeita a revisão. Diferencie as datas dos recibos e da projeção.",
+        "lesson": "Como estimativa, que pode mudar. Qual valor já está no extrato e qual ainda é previsão?",
         "investigation": 3
       }
     ]
@@ -1155,16 +1155,16 @@
         "accepted": [[0, 1]],
         "reason": 1,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "ETF busca acompanhar um índice. BDR representa ativo do exterior negociado por certificado no Brasil.",
+        "lesson": "Siga o certificado até a empresa que ele representa e a moeda em que ela é cotada.",
         "prediction": "Certificado",
-        "detail": "O recibo local foi comprado na bolsa brasileira. → Certificado."
+        "detail": "O BDR aparece na nota de corretagem da B3. → Certificado."
       },
       {
         "mechanic": "fin_realizador",
         "accepted": [[1, 0, 1]],
         "reason": 2,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "O efeito sobre o ativo que serve de lastro ao seu BDR. Procure o vínculo entre o certificado e o ativo representado.",
+        "lesson": "O efeito sobre a ação que dá lastro àquele BDR. Que empresa está por trás de cada BDR?",
         "investigation": 3
       }
     ]
@@ -1185,16 +1185,16 @@
         "accepted": [[1, 0]],
         "reason": 0,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "O retorno de uma participação pode envolver variação de preço e distribuições, além de custos pertinentes.",
+        "lesson": "De onde vem o retorno de quem é sócio? E qual parte é decidida a cada vez?",
         "prediction": "Resultado",
-        "detail": "O balanço mostra queda do lucro. → Resultado."
+        "detail": "A empresa divulga que o lucro caiu no ano. → Resultado."
       },
       {
         "mechanic": "fin_realizador",
         "accepted": [[0, 1, 1]],
         "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "R$ 12 neste repasse. Multiplique o repasse aprovado pela quantidade de ações.",
+        "lesson": "R$ 105 neste repasse. Separe o que a empresa lucrou do que ela decidiu repassar.",
         "investigation": 3
       }
     ]
@@ -1224,7 +1224,7 @@
         "accepted": [[1, 1, 0]],
         "reason": 0,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "6,17%. Eleve 1,005 à potência 12 antes de descontar a unidade.",
+        "lesson": "19,56%. Acumule a taxa mensal mês a mês, sobre o saldo que já cresceu.",
         "investigation": 3
       }
     ]
@@ -1254,7 +1254,7 @@
         "accepted": [[1, 1, 0]],
         "reason": 2,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "R$ 250 mil. Compare o limite ordinário e o espaço que resta no global.",
+        "lesson": "R$ 250 mil. Qual dos dois limites está mais apertado neste caso?",
         "investigation": 3
       }
     ]
@@ -1316,16 +1316,16 @@
         ],
         "reason": 0,
         "explanation": "Montagem conferida.",
-        "lesson": "A meta exige pelo menos R$ 1.600 em dez meses. Aumentar o prazo permitiria aportar menos.",
+        "lesson": "A meta exige pelo menos R$ 4.800 em dez meses. Aumentar o prazo permitiria aportar menos.",
         "prediction": "Não",
-        "detail": "A meta exige pelo menos R$ 1.600 em dez meses. Aumentar o prazo permitiria aportar menos."
+        "detail": "A meta exige pelo menos R$ 4.800 em dez meses. Aumentar o prazo permitiria aportar menos."
       },
       {
         "mechanic": "fin_realizador",
         "accepted": [[1, 0, 1]],
         "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "R$ 200. Divida o que falta pelo número de meses restantes.",
+        "lesson": "R$ 320. Tire da meta o que Kátia já guardou e reparta pelos meses.",
         "investigation": 3
       }
     ]
@@ -1339,7 +1339,7 @@
         "accepted": [[2, 6]],
         "reason": -1,
         "explanation": "Montagem conferida.",
-        "lesson": "Em seis meses, R$ 1.060 no simples e R$ 1.061,52 no composto."
+        "lesson": "Em seis meses, R$ 8.480 no simples e R$ 8.492,16 no composto."
       },
       {
         "mechanic": "fin_realizador",
@@ -1355,7 +1355,7 @@
         "accepted": [[0, 1, 1]],
         "reason": 0,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "Ao fim do segundo mês. Compare as bases depois do primeiro crédito de juros.",
+        "lesson": "No fim do segundo mês. Em qual regime os juros do primeiro mês entram na base do segundo?",
         "investigation": 3
       }
     ]
@@ -1385,7 +1385,7 @@
         "accepted": [[0, 1, 1]],
         "reason": 2,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "Alta de 5%. O peso multiplica a variação de cada grupo.",
+        "lesson": "Alta de 6,4%. Quanto cada grupo pesa no custo da casa?",
         "investigation": 3
       }
     ]
@@ -1415,7 +1415,7 @@
         "accepted": [[1, 1, 0]],
         "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "O dinheiro chega tarde. Confira se o recurso estará disponível no dia da despesa.",
+        "lesson": "O dinheiro chega tarde. Compare o mês de liberação com o mês da entrada.",
         "investigation": 3
       }
     ]
@@ -1429,23 +1429,23 @@
         "accepted": [[3, 2]],
         "reason": -1,
         "explanation": "Montagem conferida.",
-        "lesson": "Três pacotes de A custam R$ 40. Dois de B custam R$ 38. B poupa R$ 2."
+        "lesson": "Três pacotes de A custam R$ 160. Dois de B custam R$ 152. B poupa R$ 8."
       },
       {
         "mechanic": "fin_realizador",
         "accepted": [[4, 3]],
         "reason": 2,
         "explanation": "Montagem conferida.",
-        "lesson": "Quatro pacotes de A custam R$ 64. Três de B custam R$ 56, com os fretes.",
+        "lesson": "Quatro pacotes de A custam R$ 256. Três de B custam R$ 224, com os fretes.",
         "prediction": "Não",
-        "detail": "Quatro pacotes de A custam R$ 64. Três de B custam R$ 56, com os fretes."
+        "detail": "Quatro pacotes de A custam R$ 256. Três de B custam R$ 224, com os fretes."
       },
       {
         "mechanic": "fin_realizador",
         "accepted": [[1, 0, 1]],
         "reason": 0,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "A, por R$ 2. Compare os pedidos completos, com um frete por oferta.",
+        "lesson": "A, por R$ 6. Quantos pacotes inteiros cada pedido exige para chegar aos 4.000 g?",
         "investigation": 3
       }
     ]
@@ -1459,7 +1459,7 @@
         "accepted": [[2, 1]],
         "reason": -1,
         "explanation": "Montagem conferida.",
-        "lesson": "R$ 1.100 menos R$ 55 deixam R$ 1.045. Retorno de 4,5%."
+        "lesson": "R$ 6.600 menos R$ 330 deixam R$ 6.270. Retorno de 4,5%."
       },
       {
         "mechanic": "fin_realizador",
@@ -1475,7 +1475,7 @@
         "accepted": [[1, 0, 1]],
         "reason": 2,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "−2,25%. A queda incide sobre o saldo após a alta.",
+        "lesson": "−6,25%. A queda é calculada sobre os R$ 8.000 ou sobre o valor depois da alta?",
         "investigation": 3
       }
     ]

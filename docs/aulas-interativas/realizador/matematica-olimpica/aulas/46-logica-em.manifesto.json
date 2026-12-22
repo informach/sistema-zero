@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-46-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 46-logica-em.roteiro.md, Parte 1."
+      "plannedVideo": "Título: O que uma regra com todo garante\n\nFala integral e direção visual no roteiro 46-logica-em.roteiro.md, Parte 1."
     },
     {
       "key": "video-46-ideia-1",
-      "plannedVideo": "Título: Conectivos e valores\n\nFala integral e direção visual no roteiro 46-logica-em.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-46-ideia-2",
-      "plannedVideo": "Título: Todos, algum, nenhum\n\nFala integral e direção visual no roteiro 46-logica-em.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-46-ideia-3",
-      "plannedVideo": "Título: Quem diz a verdade?\n\nFala integral e direção visual no roteiro 46-logica-em.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-46-ideia-4",
-      "plannedVideo": "Título: Deduzir em etapas\n\nFala integral e direção visual no roteiro 46-logica-em.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-46-ideia-5",
-      "plannedVideo": "Título: Argumentos válidos\n\nFala integral e direção visual no roteiro 46-logica-em.roteiro.md, Parte 6."
+      "plannedVideo": "Título: A volta da regra\n\nFala integral e direção visual no roteiro 46-logica-em.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,41 +26,41 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: todos os triangulares são listrados. Um cartão é triangular: ele é listrado.",
+              "rever": "No vídeo: uma regra sobre todos de um grupo não diz nada sobre quem está fora dele.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Comece pelo plano: toque na placa e leia a regra.",
                 "hints": [
-                  "Leia a regra: ela fala de todo triângulo.",
-                  "O cartão é um triângulo. O que a regra diz dele?"
+                  "Leia a regra: de que forma ela fala?",
+                  "Compare a forma do cartão com a da regra."
                 ],
                 "config": {
                   "mechanic": "aula_con_pistas",
                   "momento": 1,
                   "regra": {
-                    "forma": "triangulo",
+                    "forma": "quadrado",
                     "pintura": "listrado"
                   },
                   "cartao": "triangulo",
                   "plano": ["Ler a regra", "Olhar o cartão", "Concluir"],
                   "tema": "#6b4fa0",
                   "previsao": {
-                    "pergunta": "A regra diz \"todo triângulo é listrado\". Pode existir um triângulo liso?",
+                    "pergunta": "A regra diz “todo quadrado é listrado”. Pode existir um triângulo liso?",
                     "opcoes": ["Pode", "Não pode"]
                   },
                   "situacao": {
-                    "contexto": "No contrato, toda parcela paga depois do dia 10 tem multa de R$ 5. A parcela de março foi paga no dia 14. Ela tem multa?",
+                    "contexto": "O aviso da empresa diz: todo turno da noite recebe adicional. Um funcionário é do turno da tarde. O aviso diz se ele recebe?",
                     "metodos": [
-                      "Lembrar se já pagou multa antes",
-                      "Nem toda parcela tem multa: então não",
-                      "Aplicar o \"toda\": 14 é depois do dia 10"
+                      "Concluir que não recebe: não é da noite",
+                      "Ver que o aviso não fala da tarde",
+                      "Comparar o salário com o de um colega"
                     ],
-                    "pergunta": "O que garante a multa?",
+                    "pergunta": "Por que o aviso não decide o caso da tarde?",
                     "razoes": [
-                      "14 é maior que 10 e é par.",
-                      "\"Toda\" não deixa exceção: qualquer parcela paga depois do dia 10 entra.",
-                      "Quem atrasa uma vez sempre paga multa."
+                      "Uma regra sobre a noite não diz nada sobre os outros turnos.",
+                      "Se a noite recebe, a tarde não recebe.",
+                      "A tarde é o turno com mais gente."
                     ]
                   }
                 },
@@ -84,46 +68,36 @@
                   "mechanic": "aula_con_pistas",
                   "falas": [
                     "Comece pelo plano: toque na placa e leia a regra.",
-                    "A regra: todo triângulo é listrado. Agora toque no cartão.",
-                    "O cartão é um triângulo. Como ele é por dentro?",
-                    "Isso! Agora complete o registro: leve o desenho certo para a lacuna."
+                    "A regra: todo quadrado é listrado. Agora toque no cartão.",
+                    "O cartão é um triângulo. Como ele é por dentro?"
                   ],
                   "conclusao": {
-                    "certa": "listrado",
+                    "certa": "nao",
                     "erros": [
                       {
-                        "valor": "liso",
-                        "fala": "Liso não pode: a regra vale para todo triângulo."
+                        "valor": "listrado",
+                        "fala": "Listrado pode ser, mas confira: de que forma a regra fala? E o cartão, que forma tem?"
                       },
                       {
-                        "valor": "nao",
-                        "fala": "Dá para saber, sim. A regra garante: todo triângulo é listrado."
-                      }
-                    ]
-                  },
-                  "desenho": {
-                    "certa": "listrado",
-                    "erros": [
-                      {
                         "valor": "liso",
-                        "fala": "Liso não pode: o cartão é triângulo, e todo triângulo é listrado."
+                        "fala": "Liso pode ser, mas confira: a regra fala de quadrados, e o cartão é um triângulo."
                       }
                     ]
                   },
-                  "explanation": "Isso! A regra vale para todo triângulo: esse cartão é listrado.",
-                  "previsao": 1,
+                  "explanation": "Isso! A regra só fala de quadrados. O cartão é um triângulo: pode ser listrado ou liso.",
+                  "previsao": 0,
                   "situacao": {
-                    "metodo": 2,
+                    "metodo": 1,
                     "falasMetodos": [
-                      "Faz sentido na vida, mas não responde: quem decide é a regra para esta parcela.",
-                      "Nem toda tem, mas a regra fala de toda parcela paga depois do dia 10. E 14 é depois.",
-                      "É a mesma lógica da aula: toda parcela depois do dia 10 tem multa, e 14 > 10. Tem multa de R$ 5."
+                      "O aviso só fala da noite. Concluir que a tarde não recebe é ler nele o que ele não diz.",
+                      "É a mesma lógica da aula: a regra fala de todo turno da noite; da tarde, não diz nada. Falta outra regra.",
+                      "Faz sentido na vida, mas não responde: a pergunta é o que o aviso garante."
                     ],
-                    "certa": 1,
+                    "certa": 0,
                     "falas": [
-                      "Ser par não importa: paga no dia 13, ímpar, a parcela também teria multa.",
-                      "Isso! A regra vale para todo triângulo: esse cartão é listrado.",
-                      "A regra é por parcela: uma outra paga no dia 8 não teria multa."
+                      "Isso! A regra só fala de quadrados. O cartão é um triângulo: pode ser listrado ou liso.",
+                      "Isso não está no aviso: a tarde pode receber adicional por outra regra.",
+                      "Quantas pessoas trabalham à tarde não muda o que o aviso garante."
                     ]
                   }
                 }
@@ -132,28 +106,27 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: confira cada pista sem trocar possível por necessário.",
+              "rever": "No vídeo: a volta de uma regra precisa ser conferida, e um caso basta para derrubá-la.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Um cartão é listrado. Precisa ser triângulo? Monte cartões e teste a regra.",
+                "prompt": "Um cartão é liso. Precisa ser círculo? Monte cartões e teste a regra.",
                 "hints": [
-                  "Monte cartões listrados de várias formas e veja a tabela.",
-                  "Procure um cartão listrado que respeite a regra sem ser triângulo."
+                  "Monte cartões lisos de formas diferentes e leia o porquê de cada linha.",
+                  "Procure um cartão liso que respeite a regra sem ser círculo."
                 ],
                 "config": {
                   "mechanic": "aula_con_pistas",
                   "momento": 2,
                   "regra": {
-                    "forma": "triangulo",
-                    "pintura": "listrado"
+                    "forma": "circulo",
+                    "pintura": "liso"
                   },
-                  "respostaPorRazao": true,
                   "plano": ["Montar cartões", "Conferir a regra", "Concluir"],
                   "tema": "#6b4fa0",
                   "previsao": {
-                    "pergunta": "Se é triângulo, então é listrado. E \"se é listrado, então é triângulo\" também vale?",
-                    "opcoes": ["Vale também", "Não vale"]
+                    "pergunta": "A regra diz “todo círculo é liso”. Então todo cartão liso é círculo?",
+                    "opcoes": ["É", "Não é"]
                   },
                   "situacao": {
                     "contexto": "O gerente diz: todos os 8 caixas aceitam cartão. Um cliente quer mostrar que ele está errado. O que basta mostrar?",
@@ -173,10 +146,11 @@
                 "solution": {
                   "mechanic": "aula_con_pistas",
                   "falas": [
-                    "Um cartão é listrado. Precisa ser triângulo? Monte cartões e teste a regra."
+                    "Um cartão é liso. Precisa ser círculo? Monte cartões e teste a regra.",
+                    "Então: um cartão liso precisa ser círculo?"
                   ],
-                  "dica": "Teste outras formas listradas.",
-                  "explanation": "Não precisa! Um listrado pode ser de outra forma e respeitar a regra.",
+                  "dica": "Monte um cartão liso de outra forma.",
+                  "explanation": "Não precisa! Um liso de outra forma também respeita a regra, que só fala de círculos.",
                   "previsao": 1,
                   "situacao": {
                     "metodo": 0,
@@ -189,7 +163,16 @@
                     "falas": [
                       "Não é média: \"todos\" cai com 1 caixa fora, seja em 8 ou em 100.",
                       "Não são a negação: com 7 aceitando e 1 não, as duas frases são falsas.",
-                      "Não precisa! Um listrado pode ser de outra forma e respeitar a regra."
+                      "Não precisa! Um liso de outra forma também respeita a regra, que só fala de círculos."
+                    ]
+                  },
+                  "resposta": {
+                    "certa": "nao",
+                    "erros": [
+                      {
+                        "valor": "sim",
+                        "fala": "Olhe a tabela: há um cartão liso que respeita a regra e não é círculo."
+                      }
                     ]
                   }
                 }
@@ -201,14 +184,14 @@
     },
     {
       "key": "video-46-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 46-logica-em.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Conferir a solução: a volta usada como regra\n\nFala integral e direção visual no roteiro 46-logica-em.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar argumentos com quantificadores e conectivos, conferindo condições e resultado.",
+      "title": "O que uma regra com todo garante",
+      "objective": "Ler uma regra com “todo”, concluir o que ela garante para um caso do grupo, reconhecer que ela não diz nada sobre quem está fora do grupo e derrubar a volta da regra com um contraexemplo.",
       "intent": "explanation",
       "blockKeys": ["video-46-ideia"],
       "workspaceKey": null,
@@ -221,8 +204,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Conectivos e valores",
-      "objective": "Explicar e aplicar argumentos com quantificadores e conectivos, conferindo condições e resultado.",
+      "title": "A volta da regra",
+      "objective": "Ler uma regra com “todo”, concluir o que ela garante para um caso do grupo, reconhecer que ela não diz nada sobre quem está fora do grupo e derrubar a volta da regra com um contraexemplo.",
       "intent": "explanation",
       "blockKeys": ["video-46-ideia-1"],
       "workspaceKey": null,
@@ -234,65 +217,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Todos, algum, nenhum",
-      "objective": "Explicar e aplicar argumentos com quantificadores e conectivos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-46-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-46-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Quem diz a verdade?",
-      "objective": "Explicar e aplicar argumentos com quantificadores e conectivos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-46-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-46-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Deduzir em etapas",
-      "objective": "Explicar e aplicar argumentos com quantificadores e conectivos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-46-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-46-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Argumentos válidos",
-      "objective": "Explicar e aplicar argumentos com quantificadores e conectivos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-46-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-46-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar argumentos com quantificadores e conectivos, conferindo condições e resultado.",
+      "objective": "Ler uma regra com “todo”, concluir o que ela garante para um caso do grupo, reconhecer que ela não diz nada sobre quem está fora do grupo e derrubar a volta da regra com um contraexemplo.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -305,8 +232,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar argumentos com quantificadores e conectivos, conferindo condições e resultado.",
+      "title": "Conferir a solução: a volta usada como regra",
+      "objective": "Ler uma regra com “todo”, concluir o que ela garante para um caso do grupo, reconhecer que ela não diz nada sobre quem está fora do grupo e derrubar a volta da regra com um contraexemplo.",
       "intent": "explanation",
       "blockKeys": ["video-46-conferir"],
       "workspaceKey": null,
@@ -318,5 +245,12 @@
       }
     }
   ],
-  "retireBlockKeys": ["faca-voce-explorar", "faca-voce-aplicar"]
+  "retireBlockKeys": [
+    "faca-voce-explorar",
+    "faca-voce-aplicar",
+    "video-46-ideia-2",
+    "video-46-ideia-3",
+    "video-46-ideia-4",
+    "video-46-ideia-5"
+  ]
 }

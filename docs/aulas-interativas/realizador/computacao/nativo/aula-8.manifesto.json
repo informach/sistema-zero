@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: O pico antes da pausa\n\nCalcular a ocupação por intervalo e testar o que muda quando as chegadas se concentram.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a08-p01"
+      "plannedVideo": "Título: O momento mais cheio\n\nCalcular a ocupação por intervalo e testar o que muda quando as chegadas se concentram.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a08-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Mesma procura, outra fila\n\nCalcular a ocupação por intervalo e testar o que muda quando as chegadas se concentram.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a08-p02"
+      "plannedVideo": "Título: O mesmo total, outra fila\n\nCalcular a ocupação por intervalo e testar o que muda quando as chegadas se concentram.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a08-p02"
     },
     {
       "key": "faca-voce",
@@ -26,20 +26,20 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "O maior número de pessoas pode ocorrer antes de uma saída. Registre a ocupação a cada mudança.",
+              "rever": "Um modelo de ocupação segue os fatos na ordem e registra o estado a cada mudança. No restaurante por quilo, a anotação do fim da hora dizia 7, mas logo depois das chegadas havia 27 pessoas para 25 cadeiras.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Encontre o pico real e o saldo depois do segundo intervalo.",
                 "hints": [
-                  "Após o primeiro intervalo, duas pessoas permanecem.",
-                  "Some as próximas cinco antes de retirar três."
+                  "Em que momento do intervalo a sala fica mais cheia: depois das entradas ou depois das saídas?",
+                  "Anote a ocupação a cada mudança, na ordem em que as mudanças acontecem."
                 ],
                 "config": {
                   "mechanic": "aula_rl_computacao",
                   "cena": "ocupacao",
-                  "historia": "Cada intervalo começa com as chegadas. As saídas só acontecem ao final. Uma sala pode terminar vazia e ainda assim ter ultrapassado a capacidade no meio do atendimento. Reconstrua a ocupação na ordem em que os fatos ocorrem.",
-                  "titulo": "O pico antes da pausa",
+                  "historia": "O restaurante por quilo perto do trabalho da Débora tem 25 cadeiras. O dono anota, de hora em hora, quantas pessoas entraram e quantas saíram, e confere a ocupação no fim de cada hora. Ao meio-dia, entram 18 e saem 6. Quantas pessoas ficam no restaurante no fim dessa hora? Diga o número. Doze. À uma, chegam mais 15, e só depois saem 20. No fim da hora, sobram 7, e a anotação diz que nunca faltou cadeira. Só que, logo depois das chegadas, havia 27 pessoas para 25 cadeiras. Um modelo da ocupação precisa seguir os fatos na ordem em que acontecem, e registrar o estado a cada mudança. E que outra decisão do dono ficaria errada, se ele olhasse só o número do fim da hora? Guarde essa ideia, porque daqui a pouco é você quem vai encontrar o pico da sala da oficina.",
+                  "titulo": "O momento mais cheio",
                   "quadro": "Começo • sala vazia. Primeiro entram 4 e depois saem 2. No intervalo seguinte entram mais 5 e saem 3. Sem limite de entrada neste teste.",
                   "grupos": [
                     {
@@ -55,6 +55,7 @@
                       "opcoes": ["4", "7"]
                     }
                   ],
+                  "exemplo": [1, 2, 1],
                   "previsao": {
                     "nome": "Com capacidade para seis pessoas, quantas precisariam esperar no pico?",
                     "opcoes": ["1", "2", "3"]
@@ -73,20 +74,20 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Quem espera no fim da primeira meia hora entra na conta da segunda. Oito chegadas podem formar filas diferentes.",
+              "rever": "O total do dia não diz sozinho qual será a maior fila: depende de como as chegadas se distribuem. Na lotérica, 80 pessoas espalhadas não formavam fila, e 50 chegando juntas na abertura deixavam 30 esperando. Quem espera entra na conta da meia hora seguinte.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Simule o evento e estime a maior fila que sobra após uma rodada de atendimento.",
                 "hints": [
-                  "Use as chegadas registradas no evento.",
-                  "No primeiro intervalo compare seis chegadas com quatro atendimentos."
+                  "Na primeira meia hora do evento, chegam mais pessoas do que a equipe atende?",
+                  "Quem sobra na primeira meia hora entra na conta da segunda?"
                 ],
                 "config": {
                   "mechanic": "aula_rl_computacao",
                   "cena": "pico",
-                  "historia": "Duas agendas recebem oito pessoas por hora. Se quatro chegarem em cada meia hora, a equipe atende todas sem espera. Se seis chegarem juntas, duas precisam aguardar. O total do dia não informa sozinho a maior fila.",
-                  "titulo": "Mesma procura, outra fila",
+                  "historia": "Na lotérica do bairro, o caixa atende 20 pessoas a cada meia hora, e 80 pessoas aparecem na manhã de quinta. Se elas chegarem espalhadas, 20 em cada meia hora, ninguém espera. Mas quinta é dia de pagamento, e 50 chegam logo na abertura. Se 50 chegam juntas e o caixa atende 20, quantas ficam na fila depois da primeira meia hora? Diga o número. Trinta. E quem ficou na fila entra na conta da meia hora seguinte, junto com quem chega. O total da manhã é o mesmo, 80, mas a fila depende de como as chegadas se distribuem no tempo. Por isso um modelo de fila precisa de uma hipótese sobre as chegadas, e ela precisa estar escrita. Que dado, além do total do dia, você pediria para prever a fila de amanhã? Agora é a sua vez: encontre o pico da sala e, depois, a maior fila do dia de evento na oficina.",
+                  "titulo": "O mesmo total, outra fila",
                   "quadro": "Atendimento • até 4 por meia hora. Rotina • 4 e 4 chegadas. Evento • 6 e 2. Quem espera mantém prioridade.",
                   "grupos": [
                     {
@@ -101,7 +102,8 @@
                       "nome": "Hipótese",
                       "opcoes": ["Chegada uniforme", "Pico no início"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 2, 0]
                 },
                 "solution": {
                   "mechanic": "aula_rl_computacao",
@@ -121,7 +123,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "O pico antes da pausa",
+      "title": "O momento mais cheio",
       "objective": "Calcular a ocupação por intervalo e testar o que muda quando as chegadas se concentram.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
@@ -135,7 +137,7 @@
     },
     {
       "key": "parte-2",
-      "title": "Mesma procura, outra fila",
+      "title": "O mesmo total, outra fila",
       "objective": "Calcular a ocupação por intervalo e testar o que muda quando as chegadas se concentram.",
       "intent": "explanation",
       "blockKeys": ["video-2"],

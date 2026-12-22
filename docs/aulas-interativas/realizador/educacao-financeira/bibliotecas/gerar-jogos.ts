@@ -15,13 +15,15 @@ import {
 import { INTERACTIVE_CRITERION_RULE_REF } from '../../../../../packages/core/src/activity-library/criteria'
 import { ActivityManifestSchema } from '../../../../../packages/core/src/activity-manifests'
 import advancedPractice from '../../../../../packages/member-shell/src/components/activity-library/games/construtor-financeira/realizador-avancado-pratica.json'
+// A prova da 3ª rodada do básico usa os casos próprios do Realizador (revisão de 22/12/2026).
+import {
+  FONTES_R,
+  PRATICA_R,
+  TESTES_R,
+} from '../../../../../packages/member-shell/src/components/activity-library/games/construtor-financeira/realizador-casos.js'
 import cases from '../../../../../packages/member-shell/src/components/activity-library/games/construtor-financeira/realizador-intermediario-cenarios.json'
 import topics from '../../../../../packages/member-shell/src/components/activity-library/games/construtor-financeira/realizador-intermediario-pratica.json'
 import practice from '../../../../../packages/member-shell/src/components/activity-library/games/construtor-financeira/realizador-pratica.json'
-import {
-  refsV,
-  testsV,
-} from '../../../../../packages/member-shell/src/components/activity-library/games/construtor-financeira/visionario.js'
 
 for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
   const advanced = tier === 'avancado',
@@ -195,9 +197,9 @@ for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
       ...practice.quizVA.flat().filter((t): t is string => typeof t === 'string'),
       ...practice.quizHint,
       ...practice.planRead,
-      ...Object.values(practice.practiceR).map((t) => String(t[1])),
-      ...Object.values(refsV).flat().map(String),
-      ...Object.values(testsV).map((t) => String(t[6])),
+      ...Object.values(PRATICA_R).map((t) => String(t[1])),
+      ...Object.values(FONTES_R).flat().map(String),
+      ...Object.values(TESTES_R).map((t) => String(t[6])),
       'Escolha uma situação do seu dia a dia. Cada percurso sugere quatro atividades. Você pode começar por qualquer uma.',
       'Compare o resultado com e sem o pagamento extra neste mês. Os planos originais continuam guardados.',
       'Duas frases conferidas. Falta registrar a evidência.',

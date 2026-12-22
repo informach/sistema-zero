@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Ofertas, pressão e proteção dos dados\n\nReconhecer custos ocultos, pressão comercial e pedidos de dados e comparar ofertas em simulação.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a14-p01"
+      "plannedVideo": "Título: Ofertas, pressão e proteção dos dados\n\nCalcular o custo mínimo de uma oferta com assinatura obrigatória, reconhecer o pedido de código como golpe e procurar a instituição pelo canal oficial, inclusive se o código já foi enviado.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a14-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Como pensar e conferir suas respostas\n\nIdentificar o que se pede, selecionar dados, verificar alternativas e planejar a revisão da prova.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a14-p02"
+      "plannedVideo": "Título: Como pensar e conferir suas respostas\n\nIdentificar a unidade da resposta, calcular a taxa composta por período pelo fator, evitar os enganos da taxa acumulada e da divisão simples e conferir reconstruindo o saldo.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a14-p02"
     },
     {
       "key": "faca-voce",
@@ -33,7 +33,7 @@
                 "prompt": "Some somente os custos verificados de B.",
                 "hints": [
                   "Não compartilhe códigos. Considere apenas o preço e os encargos confirmados.",
-                  "Use seis cobranças de R$ 15, sem incluir o suposto desconto.",
+                  "Só a duração da assinatura mudou. Refaça B e compare com A.",
                   "Quem controla o link e o telefone recebidos?"
                 ],
                 "config": {
@@ -75,7 +75,7 @@
                   "fim": 2,
                   "previsao": 1,
                   "revisao": 5200,
-                  "variacao": "Confira a conta. Use seis cobranças de R$ 15, sem incluir o suposto desconto.",
+                  "variacao": "Confira a conta. Só a duração da assinatura mudou. Refaça B e compare com A.",
                   "ajuste": "Confira o quadro. Não compartilhe códigos. Considere apenas o preço e os encargos confirmados.",
                   "tente": "Quem controla o link e o telefone recebidos?",
                   "explanation": "O custo mínimo de B é R$ 327. Com seis mensalidades chega a R$ 372, diferença de R$ 52. Se um código já foi enviado, contate imediatamente a instituição por um canal oficial."
@@ -91,8 +91,8 @@
                 "kind": "faisca_game",
                 "prompt": "Confira a unidade da taxa e reconstrua os saldos.",
                 "hints": [
-                  "Divida o saldo final pelo inicial. Procure um fator que multiplicado por si mesmo dê essa razão.",
-                  "No regime simples, os R$ 84 de ganho se dividem em duas partes iguais.",
+                  "Compare o saldo final com o inicial. Que fator por período, usado duas vezes, chega lá?",
+                  "No regime simples, sobre qual valor os juros de cada período são calculados?",
                   "Teste o valor obtido no enunciado antes de encerrar."
                 ],
                 "config": {
@@ -133,8 +133,8 @@
                   "fim": 1,
                   "previsao": 2,
                   "revisao": 1050,
-                  "variacao": "Confira a conta. No regime simples, os R$ 84 de ganho se dividem em duas partes iguais.",
-                  "ajuste": "Confira o quadro. Divida o saldo final pelo inicial. Procure um fator que multiplicado por si mesmo dê essa razão.",
+                  "variacao": "Confira a conta. No regime simples, sobre qual valor os juros de cada período são calculados?",
+                  "ajuste": "Confira o quadro. Compare o saldo final com o inicial. Que fator por período, usado duas vezes, chega lá?",
                   "tente": "Teste o valor obtido no enunciado antes de encerrar.",
                   "explanation": "No composto, R$ 400 passam a R$ 440 e depois a R$ 484. No simples, dois ganhos de R$ 42 usam sempre a mesma base. Cada um representa 10,5% de R$ 400."
                 }
@@ -149,7 +149,7 @@
     {
       "key": "parte-1",
       "title": "Ofertas, pressão e proteção dos dados",
-      "objective": "Reconhecer custos ocultos, pressão comercial e pedidos de dados e comparar ofertas em simulação.",
+      "objective": "Calcular o custo mínimo de uma oferta com assinatura obrigatória, reconhecer o pedido de código como golpe e procurar a instituição pelo canal oficial, inclusive se o código já foi enviado.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -163,7 +163,7 @@
     {
       "key": "parte-2",
       "title": "Como pensar e conferir suas respostas",
-      "objective": "Identificar o que se pede, selecionar dados, verificar alternativas e planejar a revisão da prova.",
+      "objective": "Identificar a unidade da resposta, calcular a taxa composta por período pelo fator, evitar os enganos da taxa acumulada e da divisão simples e conferir reconstruindo o saldo.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

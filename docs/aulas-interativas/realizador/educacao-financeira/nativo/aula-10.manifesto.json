@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Poupar é uma ação; poupança é um produto\n\nDistinguir o hábito de poupar da aplicação poupança e compreender sua regra de remuneração.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a10-p01"
+      "plannedVideo": "Título: Poupar é uma ação; poupança é um produto\n\nDistinguir poupar de poupança, aplicar a regra da poupança ligada à Selic e localizar o aniversário de cada depósito antes de somar rendimentos.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a10-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Os títulos do Tesouro e seus objetivos\n\nRelacionar emissão pública, regra de rendimento e fluxo de pagamentos dos principais títulos.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a10-p02"
+      "plannedVideo": "Título: Os títulos do Tesouro e seus objetivos\n\nReconhecer o Tesouro Nacional como emissor dos títulos públicos, o preço do dia na venda antes do vencimento e o calendário do Educa mais e do Renda mais, e distinguir a soma das parcelas do valor no tempo.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a10-p02"
     },
     {
       "key": "faca-voce",
@@ -32,9 +32,9 @@
                 "kind": "faisca_game",
                 "prompt": "Associe cada depósito ao seu primeiro crédito.",
                 "hints": [
-                  "Em 12 de maio, apenas um dos depósitos completou o ciclo.",
-                  "Some os dois capitais e os juros. A pergunta pede o saldo.",
-                  "A data de início determina o fechamento de cada ciclo."
+                  "Cada depósito tem o seu aniversário. Qual é a data de cada um?",
+                  "Quanto cada depósito rende no seu ciclo? A pergunta pede o saldo.",
+                  "O que cada depósito tem de próprio?"
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
@@ -78,9 +78,9 @@
                   "fim": 2,
                   "previsao": 1,
                   "revisao": 80400,
-                  "variacao": "Confira a conta. Some os dois capitais e os juros. A pergunta pede o saldo.",
-                  "ajuste": "Confira o quadro. Em 12 de maio, apenas um dos depósitos completou o ciclo.",
-                  "tente": "A data de início determina o fechamento de cada ciclo.",
+                  "variacao": "Confira a conta. Quanto cada depósito rende no seu ciclo? A pergunta pede o saldo.",
+                  "ajuste": "Confira o quadro. Cada depósito tem o seu aniversário. Qual é a data de cada um?",
+                  "tente": "O que cada depósito tem de próprio?",
                   "explanation": "Até o dia 12, apenas R$ 2,50 foram creditados. No dia 18 entram mais R$ 1,50. O saldo é R$ 804 sob as hipóteses dadas."
                 }
               }
@@ -95,7 +95,7 @@
                 "prompt": "Organize períodos e somas antes de comparar.",
                 "hints": [
                   "Converta cada prazo em meses. Multiplique a prestação pelo número de pagamentos.",
-                  "Distribua a soma em 240 meses.",
+                  "Qual soma o RendA+ precisa igualar? Em quantas parcelas?",
                   "Compare o calendário de recebimentos com o objetivo."
                 ],
                 "config": {
@@ -141,7 +141,7 @@
                   "fim": 0,
                   "previsao": 1,
                   "revisao": 20000,
-                  "variacao": "Confira a conta. Distribua a soma em 240 meses.",
+                  "variacao": "Confira a conta. Qual soma o RendA+ precisa igualar? Em quantas parcelas?",
                   "ajuste": "Confira o quadro. Converta cada prazo em meses. Multiplique a prestação pelo número de pagamentos.",
                   "tente": "Compare o calendário de recebimentos com o objetivo.",
                   "explanation": "O Educa+ soma R$ 48 mil e o RendA+, R$ 45.600. Com R$ 200 por 240 meses, as somas empatam. Para comparar o valor hoje, ainda faltam as datas e uma taxa de desconto."
@@ -157,7 +157,7 @@
     {
       "key": "parte-1",
       "title": "Poupar é uma ação; poupança é um produto",
-      "objective": "Distinguir o hábito de poupar da aplicação poupança e compreender sua regra de remuneração.",
+      "objective": "Distinguir poupar de poupança, aplicar a regra da poupança ligada à Selic e localizar o aniversário de cada depósito antes de somar rendimentos.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -171,7 +171,7 @@
     {
       "key": "parte-2",
       "title": "Os títulos do Tesouro e seus objetivos",
-      "objective": "Relacionar emissão pública, regra de rendimento e fluxo de pagamentos dos principais títulos.",
+      "objective": "Reconhecer o Tesouro Nacional como emissor dos títulos públicos, o preço do dia na venda antes do vencimento e o calendário do Educa mais e do Renda mais, e distinguir a soma das parcelas do valor no tempo.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

@@ -4,7 +4,7 @@ import { AULAS_CONSTRUTOR } from '../src/activity-games/aulas-construtor'
 import { AULAS_EXPLORADOR } from '../src/activity-games/aulas-explorador'
 import { AULAS_FAISCA } from '../src/activity-games/aulas-faisca'
 import { AULAS_INVENTOR } from '../src/activity-games/aulas-inventor'
-import { AULAS_REALIZADOR } from '../src/activity-games/aulas-realizador'
+import { AULAS_REALIZADOR, AULAS_REALIZADOR_BASE } from '../src/activity-games/aulas-realizador'
 import { AULAS_VISIONARIO, AULAS_VISIONARIO_BASE } from '../src/activity-games/aulas-visionario'
 import { faiscaGameDecides, faiscaGameHasCheckButton } from '../src/activity-games/decides'
 import { evaluateFaiscaGame } from '../src/activity-games/evaluate'
@@ -527,7 +527,13 @@ describe('Visionário, módulo 1 (aulas 1 a 5): o caso próprio', () => {
     )
     expect(check(item, { casas: [1, 0, 2], previsao: 2 }).feedback).not.toContain('6 rende')
     // Nenhuma outra faixa liga o campo.
-    for (const catalogo of [AULAS_CONSTRUTOR, AULAS_INVENTOR, AULAS_ARQUITETO, AULAS_REALIZADOR])
+    // (o Realizador parte dos protótipos e liga o campo no caso próprio dele; o protótipo segue sem.)
+    for (const catalogo of [
+      AULAS_CONSTRUTOR,
+      AULAS_INVENTOR,
+      AULAS_ARQUITETO,
+      AULAS_REALIZADOR_BASE,
+    ])
       for (const par of Object.values(catalogo))
         for (const m of par)
           if (m.config.mechanic === 'aula_con_casas')

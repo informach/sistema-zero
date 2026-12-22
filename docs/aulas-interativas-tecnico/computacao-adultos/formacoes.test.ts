@@ -56,6 +56,14 @@ test('formações de Computação • percurso adulto e práticas de mediação 
         'content' in b && isInteractiveBlock(b.content) ? [b.content] : [],
       )
       expect(exercicios).toHaveLength(2)
+      // A leitura das aulas da Oficina do Bairro é escrita para ler (producao-flat2d/leituras.json do
+      // Realizador), sem a voz do vídeo: apresentação, pausas, perguntas, ganchos e falas de personagem.
+      const leitura = doc.blocks.find((b) => b.key === 'leitura-1')
+      const texto = leitura && 'content' in leitura ? JSON.stringify(leitura.content) : ''
+      if (i < 15)
+        expect(texto).not.toMatch(
+          /Responda|Pense e|Diga o|Guarde essa ideia|Agora é a sua vez|Vamos começar|Eu acompanho|Zappy|\?/,
+        )
       if (i < 15) {
         const original = ler(
           'docs/aulas-interativas/realizador/computacao/nativo/aula-' + (i + 1) + '.manifesto.json',

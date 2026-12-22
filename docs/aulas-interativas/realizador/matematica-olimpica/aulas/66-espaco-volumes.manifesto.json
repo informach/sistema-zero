@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-66-ideia",
-      "plannedVideo": "Título: Área e volume nos sólidos usuais\n\nFala integral e direção visual no roteiro 66-espaco-volumes.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Por que um terço\n\nFala integral e direção visual no roteiro 66-espaco-volumes.roteiro.md, Parte 1."
     },
     {
       "key": "video-66-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 66-espaco-volumes.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Encher e medir ou usar a fórmula\n\nFala integral e direção visual no roteiro 66-espaco-volumes.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,18 +26,18 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: a pirâmide tem base 90 e altura 2. V = 90 × 2 ÷ 3 = 60.",
+              "rever": "No vídeo: a pirâmide é um terço do prisma de mesma base e mesma altura, e não a metade.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Monte o prisma de base 90 e altura 2, uma camada por vez.",
+                "prompt": "Monte o prisma de base 72 e altura 2, uma camada por vez.",
                 "hints": [
-                  "Monte o prisma camada por camada. Depois despeje a pirâmide até encher."
+                  "Cada camada do prisma tem a área da base. Depois veja quantas pirâmides enchem o prisma."
                 ],
                 "config": {
                   "mechanic": "aula_inv_piramide",
                   "momento": 1,
-                  "largura": 10,
+                  "largura": 8,
                   "profundidade": 9,
                   "altura": 2,
                   "lacunas": [
@@ -53,21 +53,21 @@
                   "plano": ["O prisma", "Encher com a pirâmide", "O volume"],
                   "tema": "#455066",
                   "previsao": {
-                    "pergunta": "A pirâmide cabe quantas vezes no prisma de mesma base e altura?",
-                    "opcoes": ["2 vezes", "3 vezes", "4 vezes"]
+                    "pergunta": "Base 72 e altura 2. O volume da pirâmide passa da metade da base?",
+                    "opcoes": ["Passa de 36", "Não passa"]
                   },
                   "situacao": {
-                    "contexto": "Na cozinha, um copo de medida cônico e um cilíndrico têm a mesma boca e a mesma altura. O cilíndrico leva 300 ml. E o cônico?",
+                    "contexto": "Uma casquinha de sorvete e um pote cilíndrico têm a mesma boca e a mesma altura. O pote leva 240 ml. Quanto leva a casquinha?",
                     "metodos": [
-                      "Tirar a metade: o cone é mais fino",
-                      "Dividir o volume do cilindro por 3",
-                      "Encher no olho e ver se transborda"
+                      "Tirar a metade, porque o cone é mais fino",
+                      "Dividir o volume do pote por 3",
+                      "Encher no olho e conferir"
                     ],
-                    "pergunta": "O que garante os 100 ml?",
+                    "pergunta": "O que garante os 80 ml?",
                     "razoes": [
-                      "Porque todo copo cônico leva 100 ml.",
-                      "Porque o cone tem a mesma boca do cilindro.",
-                      "Mesma base e mesma altura: o cone é um terço do cilindro."
+                      "Porque toda casquinha leva 80 ml.",
+                      "Mesma base e mesma altura: o cone é um terço do cilindro.",
+                      "Porque a casquinha tem a mesma boca do pote."
                     ]
                   }
                 },
@@ -75,32 +75,36 @@
                   "mechanic": "aula_inv_piramide",
                   "registro": [
                     {
-                      "certo": 180,
+                      "certo": 144,
                       "erros": [
                         {
-                          "valor": 92,
-                          "fala": "90 + 2 soma. São 2 camadas de 90: 90 × 2."
+                          "valor": 74,
+                          "fala": "72 + 2 soma a base com a altura. A altura conta camadas: cada camada tem 72."
                         },
                         {
-                          "valor": 90,
-                          "fala": "90 é uma camada só. O prisma tem 2 camadas."
+                          "valor": 72,
+                          "fala": "72 é uma camada só. O prisma tem 2 camadas."
                         }
                       ],
-                      "outro": "Conte: são 2 camadas de 90 cubinhos."
+                      "outro": "Conte: são 2 camadas iguais à base."
                     },
                     {
-                      "certo": 60,
+                      "certo": 48,
                       "erros": [
                         {
-                          "valor": 90,
-                          "fala": "90 é a área da base, e também a metade do prisma. A pirâmide enche um terço."
+                          "valor": 72,
+                          "fala": "72 é a área da base, e também a metade do prisma. A pirâmide enche menos que a metade."
                         },
                         {
-                          "valor": 30,
-                          "fala": "30 é um terço da base. A pirâmide é um terço do prisma todo."
+                          "valor": 24,
+                          "fala": "24 é um terço da base: a altura ficou de fora."
+                        },
+                        {
+                          "valor": 96,
+                          "fala": "96 são duas pirâmides. Uma pirâmide enche uma parte só."
                         }
                       ],
-                      "outro": "Três pirâmides fazem 180. Divida 180 em 3 partes iguais."
+                      "outro": "Três pirâmides encheram o prisma: reparta o prisma em 3 partes iguais."
                     }
                   ],
                   "realce": [
@@ -110,12 +114,12 @@
                     },
                     {
                       "lacuna": 1,
-                      "valor": 90,
+                      "valor": 72,
                       "marca": "base"
                     },
                     {
                       "lacuna": 1,
-                      "valor": 30,
+                      "valor": 24,
                       "marca": "base"
                     },
                     {
@@ -123,20 +127,20 @@
                       "marca": "prisma"
                     }
                   ],
-                  "explanation": "Isso! O prisma tem 180, e a pirâmide enche um terço: 60.",
-                  "previsao": 1,
+                  "explanation": "Isso! O prisma tem 144, e a pirâmide de mesma base e mesma altura enche um terço: 48.",
+                  "previsao": 0,
                   "situacao": {
                     "metodo": 1,
                     "falasMetodos": [
-                      "Metade daria 150 ml. Com mesma base e altura, 3 cones enchem o cilindro: é um terço.",
-                      "É a mesma matemática da aula: mesma base e mesma altura, um terço. 300 ÷ 3 = 100 ml.",
-                      "Faz sentido na vida, mas não responde: a pergunta é quantos ml, antes de encher."
+                      "A metade daria 120 ml. Com a mesma base e a mesma altura, 3 casquinhas enchem o pote: é um terço.",
+                      "É a mesma matemática da aula: mesma base e mesma altura, um terço. 240 ÷ 3 = 80 ml.",
+                      "Faz sentido na cozinha, mas não responde: a pergunta é quantos ml antes de encher."
                     ],
-                    "certa": 2,
+                    "certa": 1,
                     "falas": [
-                      "Não há esse padrão: junto de um cilindro de 600 ml, o cone igual levaria 200 ml.",
-                      "Só a boca não basta: com metade da altura, o cone levaria 50 ml, não 100.",
-                      "Isso! O prisma tem 180, e a pirâmide enche um terço: 60."
+                      "Não há esse padrão: ao lado de um pote de 360 ml, a casquinha igual levaria 120 ml.",
+                      "Isso! O prisma tem 144, e a pirâmide de mesma base e mesma altura enche um terço: 48.",
+                      "Só a boca não basta: com a metade da altura, a casquinha levaria 40 ml, não 80."
                     ]
                   }
                 }
@@ -145,17 +149,19 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: identifique a base e a altura perpendicular. V = Ab × h ÷ 3.",
+              "rever": "No vídeo: primeiro o prisma inteiro, depois um terço dele.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora a base é 8 × 6 = 48, e a altura é 2. Monte o prisma.",
-                "hints": ["Primeiro o prisma inteiro. A pirâmide enche que parte dele?"],
+                "prompt": "Agora a base é 5 × 9 = 45, e a altura é 2. Monte o prisma.",
+                "hints": [
+                  "O prisma tem 2 camadas iguais à base. A pirâmide de mesma base e altura enche que parte dele?"
+                ],
                 "config": {
                   "mechanic": "aula_inv_piramide",
                   "momento": 2,
-                  "largura": 8,
-                  "profundidade": 6,
+                  "largura": 5,
+                  "profundidade": 9,
                   "altura": 2,
                   "lacunas": [
                     {
@@ -166,21 +172,21 @@
                   "plano": ["O prisma", "Encher", "O volume"],
                   "tema": "#455066",
                   "previsao": {
-                    "pergunta": "Base menor (48), mesma altura. O volume passa de 60?",
-                    "opcoes": ["Passa", "Não passa"]
+                    "pergunta": "A base foi de 72 para 45, com a mesma altura. A pirâmide nova passa da metade da de antes?",
+                    "opcoes": ["Passa da metade", "Fica abaixo da metade"]
                   },
                   "situacao": {
-                    "contexto": "Numa obra, um monte de areia tem forma de pirâmide, com base quadrada de 3 m por 3 m e 2 m de altura. Quantos m³ de areia há?",
+                    "contexto": "Um monte de brita tem forma de pirâmide, com base quadrada de 5 m por 5 m e 3 m de altura. Quantos m³ de brita há?",
                     "metodos": [
                       "Base vezes altura, dividido por 3",
-                      "Base vezes altura: 9 × 2 = 18 m³",
+                      "Base vezes altura: 25 × 3 = 75 m³",
                       "Pedir um caminhão e ver se dá"
                     ],
                     "pergunta": "Por que dividir por 3 serve aqui?",
                     "razoes": [
                       "Porque volume em m³ sempre se divide por 3.",
-                      "A pirâmide é um terço da caixa de mesma base e altura: 18 ÷ 3 = 6.",
-                      "Porque a altura, 2 m, é menor que 3."
+                      "A pirâmide é um terço da caixa de mesma base e altura: 75 ÷ 3 = 25.",
+                      "Porque a altura do monte é 3 m."
                     ]
                   }
                 },
@@ -188,59 +194,68 @@
                   "mechanic": "aula_inv_piramide",
                   "registro": [
                     {
-                      "certo": 32,
+                      "certo": 30,
                       "erros": [
                         {
-                          "valor": 96,
-                          "fala": "96 é o prisma inteiro."
+                          "valor": 90,
+                          "fala": "90 é o prisma inteiro. A pirâmide enche só uma parte dele."
                         },
                         {
-                          "valor": 48,
-                          "fala": "48 é a área da base."
+                          "valor": 45,
+                          "fala": "45 é a área da base, uma camada só."
                         },
                         {
-                          "valor": 16,
-                          "fala": "Um terço de 96, e não de 48."
+                          "valor": 15,
+                          "fala": "15 é um terço da base: a altura ficou de fora."
+                        },
+                        {
+                          "valor": 60,
+                          "fala": "60 são duas pirâmides: dois terços do prisma."
                         }
                       ],
-                      "outro": "O prisma tem 2 camadas de 48. A pirâmide enche um terço dele."
+                      "outro": "O prisma tem 2 camadas iguais à base. A pirâmide enche um terço dele."
                     }
                   ],
                   "realce": [
                     {
                       "lacuna": 0,
-                      "valor": 96,
+                      "valor": 90,
                       "marca": "prisma"
                     },
                     {
                       "lacuna": 0,
-                      "valor": 48,
+                      "valor": 45,
                       "marca": "base"
                     },
                     {
                       "lacuna": 0,
-                      "valor": 16,
+                      "valor": 15,
                       "marca": "base"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 60,
+                      "marca": "prisma"
                     },
                     {
                       "lacuna": 0,
                       "marca": "prisma"
                     }
                   ],
-                  "explanation": "A pirâmide tem 32: um terço do prisma de 96.",
-                  "previsao": 1,
+                  "explanation": "A pirâmide tem 30: um terço do prisma de 90. Volume = área da base × altura ÷ 3.",
+                  "previsao": 0,
                   "situacao": {
                     "metodo": 0,
                     "falasMetodos": [
-                      "É a mesma matemática da aula: base 3 × 3 = 9 m², e 9 × 2 ÷ 3 = 6 m³.",
-                      "18 m³ é uma caixa com essa base e altura. A pirâmide é um terço dela.",
-                      "Faz sentido na vida, mas não responde: a pergunta é quantos m³ há no monte."
+                      "É a mesma matemática da aula: base 5 × 5 = 25 m², e 25 × 3 ÷ 3 = 25 m³.",
+                      "75 m³ é uma caixa com essa base e essa altura. A pirâmide é um terço dela.",
+                      "Faz sentido na obra, mas não responde: a pergunta é quantos m³ há no monte."
                     ],
                     "certa": 1,
                     "falas": [
-                      "Não: uma caixa de 3 × 3 × 2 tem 18 m³, sem dividir. O ÷ 3 é da pirâmide.",
-                      "A pirâmide tem 32: um terço do prisma de 96.",
-                      "A altura não decide: com 6 m, ainda seria um terço da caixa, 54 ÷ 3 = 18 m³."
+                      "Não: uma caixa de 5 × 5 × 3 tem 75 m³, sem dividir. O ÷ 3 é da pirâmide.",
+                      "A pirâmide tem 30: um terço do prisma de 90. Volume = área da base × altura ÷ 3.",
+                      "A altura não decide: com 6 m, ainda seria um terço da caixa, 150 ÷ 3 = 50 m³."
                     ]
                   }
                 }
@@ -254,8 +269,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Área e volume nos sólidos usuais",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Por que um terço",
+      "objective": "Calcular o volume de uma pirâmide como um terço do prisma de mesma base e mesma altura (V = área da base × altura ÷ 3), justificar pelo cubo cortado em três pirâmides, usar a altura perpendicular e aplicar o mesmo terço ao cone diante do cilindro.",
       "intent": "explanation",
       "blockKeys": ["video-66-ideia"],
       "workspaceKey": null,
@@ -268,8 +283,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "Encher e medir ou usar a fórmula",
+      "objective": "Calcular o volume de uma pirâmide como um terço do prisma de mesma base e mesma altura (V = área da base × altura ÷ 3), justificar pelo cubo cortado em três pirâmides, usar a altura perpendicular e aplicar o mesmo terço ao cone diante do cilindro.",
       "intent": "explanation",
       "blockKeys": ["video-66-aplicar"],
       "workspaceKey": null,
@@ -283,7 +298,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Calcular o volume de uma pirâmide como um terço do prisma de mesma base e mesma altura (V = área da base × altura ÷ 3), justificar pelo cubo cortado em três pirâmides, usar a altura perpendicular e aplicar o mesmo terço ao cone diante do cilindro.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

@@ -193,8 +193,12 @@ const changedTests = {
   ],
 }
 
-// `visionario`: só o Visionário (não o Realizador) usa os testes dos casos próprios (revisão de 22/12/2026).
+// `visionario`: `true` = os testes dos casos próprios do Visionário (revisão de 22/12/2026); um objeto
+// `{ experimentos, outros, graficos }` = os de outra faixa com casos próprios (o intermediário do
+// Realizador, realizador-intermediario-casos.js), sem cair nos testes antigos.
 export function experimentVI(n, experiments, other, visionario = false) {
+  if (visionario && typeof visionario === 'object')
+    return (other && visionario.outros[n]) || visionario.experimentos[n]
   if (visionario) {
     const proprio = (other && OUTROS_TESTES_VI[n]) || EXPERIMENTOS_VI[n]
     if (proprio) return proprio
@@ -274,6 +278,11 @@ export function experimentVI(n, experiments, other, visionario = false) {
 export function chartVi(n, v, other, cash = 270, visionario = false) {
   const money = M
   let rows, tip
+  if (visionario && typeof visionario === 'object') {
+    if (other && visionario.outros[n]) return ''
+    const g = visionario.graficos[n]?.(v)
+    return g ? barrasVi(g.rows, g.tip, g.fmt ?? money) : ''
+  }
   if (other && [1, 19].includes(n)) return ''
   if (visionario && GRAFICOS_VI[n]) {
     const g = GRAFICOS_VI[n](v)

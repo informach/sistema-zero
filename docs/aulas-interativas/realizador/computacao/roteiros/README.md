@@ -1,6 +1,8 @@
 # Oficina do Bairro · Orientações para a equipe
 
-Curso de Computação do Realizador, 18 anos ou mais. Os planos, as falas e as orientações são material de produção. O estudante combina blocos visuais, prevê resultados e corrige programas. Cada aula combina dois vídeos curtos a gravar com um bloco obrigatório de dois momentos. O primeiro retoma o exemplo e o segundo muda o caso. Preservar os tempos de apontar, prever e experimentar na gravação. Nenhuma leitura ou resposta oral é obrigatória.
+Curso de Computação do Realizador, 18 anos ou mais. Os planos, as falas e as orientações são material de produção. O estudante combina blocos visuais, prevê resultados e corrige programas. Cada aula combina dois vídeos a gravar, conduzidos pela Helena, com o André e a Débora (as versões adultas do Dedé e da Debinha) vivendo as situações e, em dez clipes, dizendo uma frase com a própria voz, e o Zappy em quatro clipes; e um bloco obrigatório de dois momentos. O primeiro momento aplica a ideia do primeiro vídeo e o segundo muda o caso, com a ideia do segundo vídeo; os vídeos ensinam a ideia numa cena da vida adulta e a atividade é a transferência para a Oficina do Bairro. Preservar as pausas de pensar, prever e explicar na gravação. Nenhuma leitura ou resposta oral é obrigatória.
+
+As falas, o Na tela e a retomada de cada momento saem do [gerador](../producao-flat2d/gerador/README.md); o storyboard, o elenco, os cenários, o review e o alinhamento com a BNCC estão em [producao-flat2d](../producao-flat2d/README.md). Editar um roteiro à mão sem mudar o gerador faz a próxima geração desfazer a edição.
 
 ## Referências e progressão
 
@@ -16,7 +18,7 @@ Quando não houver grupo, ferramenta ou conexão, ensaie localmente. Registre co
 
 ## Importação
 
-Ver [sequência](../nativo/curso.json), [módulos](../nativo/modulos.md) e [falas](../vozes/aulas-realizador.elevenlabs.txt). Cada aula contém dois vídeos planejados, ainda por gravar, e uma prática nativa obrigatória de dois momentos. A avaliação ocorre no servidor e aceita as alternativas previstas em cada roteiro. O curso não altera biblioteca, simulado ou registros de alunos.
+Ver [sequência](../nativo/curso.json), [módulos](../nativo/modulos.md), [voz da professora](../vozes/aulas-realizador.elevenlabs.txt), falas nos vídeos do [Zappy](../vozes/zappy-videos.elevenlabs.txt), do [André](../vozes/andre-videos.elevenlabs.txt) e da [Débora](../vozes/debora-videos.elevenlabs.txt) e [textos do Zappy na atividade](../vozes/zappy-atividades.elevenlabs.txt). Cada aula contém dois vídeos planejados, ainda por gravar, e uma prática nativa obrigatória de dois momentos. A avaliação ocorre no servidor e aceita as alternativas previstas em cada roteiro. O curso não altera biblioteca, simulado ou registros de alunos.
 
 ### Vinculação curricular no Admin
 

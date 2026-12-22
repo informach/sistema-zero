@@ -1,14 +1,14 @@
 # Aula 1 · Contar, comparar e transformar quantidades
 
-**Objetivo observável:** Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado.
+**Objetivo observável:** Formar o maior número de três algarismos com três cartões, justificar a escolha pelo valor de cada casa (cada casa vale dez vezes a da direita), escrever o número como centenas, dezenas e unidades e prever quanto ele muda quando o algarismo de uma casa aumenta em um.
 
 **Pré-requisitos e apoio:** Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade. Partir de experiências reais, explicitar pré-requisitos e permitir pausas. Linguagem adulta, com diagramas e exemplos completos.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-01.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. André e Débora, as versões adultas do Dedé e da Debinha no acervo flat 2D (`art/aulas/flat-2d/`, `andre` e `debora`, adultos jovens de 18 a 24 anos), vivem a situação real de cada clipe e, só nos clipes que o storyboard indica, dizem uma frase curta de adulto com a própria voz (uma decisão, uma dúvida prática ou um atalho tentador, nunca a resposta); todo adulto ilustrado é um dos dois. O Zappy fica nas atividades e aparece raramente no vídeo: além da abertura do curso, só nos clipes que o storyboard indica, como contraponto breve, com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.
 
-**Personagens adultos:** usar André e Débora como evoluções adultas do Dedé e da Debinha, mantendo fisionomia reconhecível. No Realizador aluno, representar adultos jovens de 18 a 24 anos; nos casos de mediação, ajustar ao papel da cena. A escolha do avatar docente Helena ou Júlio permanece independente.
+**Pausas:** cada `[short pause]` depois de uma pergunta, de uma previsão, de uma escolha de caminho ou de um pedido de conferência é a vez de quem assiste. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -16,106 +16,57 @@
 
 **Modelo:** Usar situação significativa e modelo visual antes de notação extensa. Explicar todos os fundamentos necessários, independentemente de idade ou escolaridade declarada.
 
-**Participacao:** Permitir escolher representação e forma de registro. Oferecer demonstração, áudio, consulta, pausas e retomada sem associar apoio a incapacidade.
+**Participação:** Permitir escolher representação e forma de registro. Oferecer demonstração, áudio, consulta, pausas e retomada sem associar apoio a incapacidade.
 
 **Retirada:** Combinar um próximo passo possível e testar em outro contexto. Ajustar a ajuda ao que foi observado, conservando acessibilidade e registro.
 
-**Evidencia:** Explicar uma decisão e verificar uma solução em situação nova. Diferenciar experiência de vida, operação da interface e compreensão matemática.
+**Evidência:** Explicar uma decisão e verificar uma solução em situação nova. Diferenciar experiência de vida, operação da interface e compreensão matemática.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · A ideia que organiza a solução
+## Parte 1 · O valor de cada casa
 
 **Clipe:** `video-1-ideia`
 
-**Na tela:** No "Imagine duas coleções espalhadas", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "Oi, eu sou a Helena, e este é o curso Matemática olímpica para retomar e avançar: a matemática que você já usa no troco, na medida e na conta de luz, com mais fôlego.", fundo claro do curso; Helena de frente, com o título “Matemática olímpica para retomar e avançar” ao lado dela. No "Olímpica, mesmo, para quem só quer acertar o troco?", o Zappy entra voando, aceso, e pousa ao lado do título. No "Boa pergunta, Zappy!", três desenhos aparecem um de cada vez, quando nomeados: um caderno antigo que se abre; duas setas para caminhos diferentes, uma com um visto; uma resposta com uma régua ao lado marcando até onde ela vale. No "Em cada aula, primeiro você assiste, depois aplica a ideia no Faça você, no seu ritmo.", os três desenhos ficam pequenos em fila; ao lado, um vídeo e, depois dele, a tela do Faça você. No "Vamos começar?", a abertura sai da tela; entra a loja de materiais de construção. No "No fim do turno, o André fecha o caixa da loja: três notas de cem, oito notas de dez e quatro moedas de um real.", loja de materiais; André de uniforme atrás do balcão, separando o dinheiro em três montes: notas de cem, notas de dez e moedas de um real. Helena à esquerda. No "Se faz tempo que você não pensa nas casas de um número: em trezentos e oitenta e quatro, o três está nas centenas, o oito nas dezenas, o quatro nas unidades.", os três montes viram o número 384 escrito grande; sob cada algarismo, o nome da casa: “centenas”, “dezenas”, “unidades”, e setas “×10” da direita para a esquerda. No "Na notação, o número é cem vezes a, mais dez vezes b, mais c: a é o algarismo da centena, b, o da dezena, e c, o da unidade.", embaixo do 384 aparece N = 100a + 10b + c; sob cada letra, o nome escrito: “centena”, “dezena”, “unidade”. No "O gerente pede a etiqueta da prateleira nova: o maior número de três algarismos com as plaquinhas um, quatro e oito.", três plaquinhas de plástico, 1, 4 e 8, sobre o balcão; acima, três casas vazias da etiqueta. No "Por qual casa você começaria?", pausa de 3 s: as três casas vazias pulsam; as plaquinhas paradas. No "Pela casa que vale mais.", o 8 entra na casa das centenas com o rótulo “800”; ao lado, um 8 apagado na dezena com “80”; depois o 4 e o 1: 841. No "Vale para qualquer trio, com uma condição: o zero nunca vai na frente, senão o número fica com dois algarismos.", embaixo, a condição escrita: “zero não vai na centena”. No "No quadro de decisão, dois orçamentos de frete que o André recebeu: um pede nove notas de dez; o outro, uma nota de cem.", o quadro de decisão com as três áreas fixas; na área Situação: “Frete A: 9 notas de R$ 10. Frete B: 1 nota de R$ 100. Qual custa mais?”. No "Os caminhos: contar as notas, e nove é mais que uma; ver quanto vale cada nota; ou ficar com a transportadora de sempre.", na área Caminhos, três cartões: “Contar as notas”, “Ver quanto vale cada nota”, “Ficar com a de sempre”. No "Qual caminho responde qual frete custa mais?", pausa de 3 s: os três cartões parados. No "Ver quanto vale cada nota: nove de dez são noventa, menos que cem.", o cartão do meio ganha um visto; na área Razão: “O valor depende da nota (da casa), não de quantas são.”. No "Diga em voz alta o maior número com dois, zero e seis, e onde fica o zero.", pausa de 3 s: volta ao quadro de decisão completo, parado, com a notação ao lado.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Imagine duas coleções espalhadas. A posição dos objetos pode enganar: uma fileira mais comprida nem sempre tem mais peças. Encoste uma peça de uma coleção em uma da outra. Se não sobrar nenhuma, as quantidades são iguais. Para contar, escolha um percurso, toque cada objeto uma vez e mantenha o que já foi contado separado. O último número diz quantos há. Agrupar dez unidades produz uma dezena; três dezenas e duas unidades representam trinta e dois, não cinco. Juntar, retirar, comparar e completar são perguntas diferentes. Ao transferir uma peça entre duas coleções, uma perde e a outra ganha; a diferença muda em dois. Antes da conta, mostre o que a ação transforma. Depois, reconte ou faça a operação inversa para conferir.
+[upbeat, welcoming voice] Oi, eu sou a Helena, e este é o curso Matemática olímpica para retomar e avançar: a matemática que você já usa no troco, na medida e na conta de luz, com mais fôlego. [curious] Olímpica, mesmo, para quem só quer acertar o troco? [pleased, lively voice] Boa pergunta, Zappy! Olímpica é pensar com cuidado, e o troco entra. Neste curso você vai retomar o que faz tempo que não usa, escolher e justificar um método e conferir até onde cada resposta vale. [engaging, energetic, conversational voice] Em cada aula, primeiro você assiste, depois aplica a ideia no Faça você, no seu ritmo. [curious] Vamos começar? [upbeat, welcoming voice] No fim do turno, o André fecha o caixa da loja: três notas de cem, oito notas de dez e quatro moedas de um real. [confident, clear, unhurried voice] Se faz tempo que você não pensa nas casas de um número: em trezentos e oitenta e quatro, o três está nas centenas, o oito nas dezenas, o quatro nas unidades. Cada casa vale dez vezes a casa da direita. Na notação, o número é cem vezes a, mais dez vezes b, mais c: a é o algarismo da centena, b, o da dezena, e c, o da unidade. [thoughtful] O gerente pede a etiqueta da prateleira nova: o maior número de três algarismos com as plaquinhas um, quatro e oito. [curious] Por qual casa você começaria? [short pause] [pleased, lively voice] Pela casa que vale mais. O oito na centena vale oitocentos; na dezena, valeria só oitenta. O maior algarismo vai para a esquerda, o menor fica na unidade: oitocentos e quarenta e um. [thoughtful] Vale para qualquer trio, com uma condição: o zero nunca vai na frente, senão o número fica com dois algarismos. No quadro de decisão, dois orçamentos de frete que o André recebeu: um pede nove notas de dez; o outro, uma nota de cem. [engaging, energetic, conversational voice] Os caminhos: contar as notas, e nove é mais que uma; ver quanto vale cada nota; ou ficar com a transportadora de sempre. [curious] Qual caminho responde qual frete custa mais? [short pause] [pleased, lively voice] Ver quanto vale cada nota: nove de dez são noventa, menos que cem. Contar notas compara papéis, não valores; a transportadora de sempre responde outra pergunta. [upbeat, encouraging voice] Diga em voz alta o maior número com dois, zero e seis, e onde fica o zero. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Quantos são?
+## Parte 2 · Quanto muda quando um algarismo sobe
 
 **Clipe:** `video-1-ideia-1`
 
-**Na tela:** No "Comece dizendo o que esta situação pede", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Um número tem 5 centenas, 3 dezenas e 2 unidades. Qual é ele? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Relacione cada algarismo ao valor da posição que ocupa.].
+**Na tela:** No "A Débora passa na loja para comprar tinta e encontra o André trocando uma plaquinha da etiqueta: oitocentos e quarenta e um vai mudar, porque o fornecedor mandou um cinco no lugar do quatro.", loja de materiais; André na escada, diante da etiqueta 841 da prateleira; Débora embaixo, com uma lata de tinta. Helena à esquerda. No "O André remonta tudo: oito, cinco e um dão oitocentos e cinquenta e um.", na metade esquerda do quadro, o método do André: 8, 5, 1 → 851; embaixo, 851 − 841 = 10. No "A Débora não remonta.", na metade direita, na mesma altura: 100a + 10(b + 1) + c − (100a + 10b + c) = 10, com “b = 4” ao lado. No "E se a plaquinha trocada fosse a do um, virando nove?", pausa de 3 s: as duas metades paradas; a plaquinha 1 pisca. No "Assim, não.", o 1 vira 9; na esquerda, 9, 8, 4 → 984; na direita, a conta “+10” riscada, com a etiqueta “a ordem mudou”. No "Remontar sempre funciona, mas não explica a mudança.", embaixo da esquerda, o rótulo “Sempre funciona”; embaixo da direita, “Prevê pela casa, se a ordem não muda”. No "Agora é a sua vez.", fusão para o palco do jogo da aula 1; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Maior na centena”, “Depois a dezena”, “Ler o número”. No "Os cartões são zero, cinco e sete.", visual do jogo: três casas vazias e os cartões 5, 0 e 7 fora delas, aparecendo quando nomeados. No "Antes de montar, aposte: com zero, cinco e sete, o maior número passa de setecentos e quarenta?", pausa de 3 s: nenhum cartão entra nas casas.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Comece dizendo o que esta situação pede. Escolha desenho, tabela ou conta para acompanhá-la. Relacione cada algarismo ao valor da posição que ocupa. Um número tem 5 centenas, 3 dezenas e 2 unidades. Qual é ele? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 5 vezes 100 mais 3 vezes 10 mais 2 é igual a 532. Se alguma operação ou palavra for nova, retome-a com o exemplo antes de avançar.
+[upbeat, welcoming voice] A Débora passa na loja para comprar tinta e encontra o André trocando uma plaquinha da etiqueta: oitocentos e quarenta e um vai mudar, porque o fornecedor mandou um cinco no lugar do quatro. [engaging, energetic, conversational voice] O André remonta tudo: oito, cinco e um dão oitocentos e cinquenta e um. Faz a conta: dez a mais. A Débora não remonta. O quatro estava na dezena, e cada unidade a mais na dezena vale dez: se b vira b mais um, o número cresce dez. [curious] E se a plaquinha trocada fosse a do um, virando nove? A conta da Débora ainda vale? [short pause] [reassuring, encouraging voice] Assim, não. O nove passa a ser o maior, e as plaquinhas mudam de casa. Remontando, o André chega a novecentos e oitenta e quatro. [pleased, lively voice] Remontar sempre funciona, mas não explica a mudança. A conta pela casa explica e prevê sem remontar, com uma condição: o algarismo vale pela casa em que fica, e a ordem dos cartões decide a casa. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: maior na centena, depois a dezena e ler o número. [engaging, energetic, conversational voice] Os cartões são zero, cinco e sete. [curious] Antes de montar, aposte: com zero, cinco e sete, o maior número passa de setecentos e quarenta? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Parte 3 · Mais ou menos?
+## Faça você
 
-**Clipe:** `video-1-ideia-2`
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a situação nova: tocar, num caso do dia a dia adulto, o caminho que usa a mesma matemática e escolher, entre três cartões, a razão da escolha. Depois do jogo, o vídeo 3 (“Conferir a solução”) confere uma solução escrita em linhas, acha a condição que não valia e fecha a aula.
 
-**Na tela:** No "Use a representação que ajudar a organizar os dados e registre uma previsão", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: 6+□=10. Qual é o número escondido? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Mostre o que os dois lados representam e preserve a equivalência.].
+1. **Como no vídeo:** Forme o maior número com 0, 5 e 7. Siga o plano: comece pela centena. Rever: “No vídeo: cada casa vale dez vezes a casa da direita.”
+2. **Agora outro caso:** Agora sem registro: forme o maior número com 0, 6 e 7. Rever: “No vídeo: o algarismo vale pela casa em que fica, e a ordem dos cartões decide a casa.”
 
-**Fala para ElevenLabs:**
+**Verificação da apostila:** Forme o maior número de três algarismos usando uma vez cada um: 0, 4, 5. Referência para quem acompanha: A maior ordem recebe 5, depois 4; zero fica na unidade.
 
-```text
-[engaging, energetic, conversational voice] Use a representação que ajudar a organizar os dados e registre uma previsão. Mostre o que os dois lados representam e preserve a equivalência. 6 mais um número escondido é igual a 10. Qual é o número escondido? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 10 menos 6 é igual a 4. Compare o raciocínio com o modelo. Apoio de leitura continua disponível.
-```
+**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
 
-## Parte 4 · Juntar e separar
-
-**Clipe:** `video-1-ideia-3`
-
-**Na tela:** No "Resolva este caso em etapas e mantenha um registro que permita retomar depois", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Numa fila de 12 pessoas, A está na posição 3 da esquerda e B na posição 4 da direita. Quantas pessoas há entre elas? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Resolva este caso em etapas e mantenha um registro que permita retomar depois. Identifique os dados, a condição e a pergunta antes de decidir. Numa fila de 12 pessoas, A está na posição 3 da esquerda e B na posição 4 da direita. Quantas pessoas há entre elas? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. B está na posição 9 da esquerda. Entre eles: 9 menos 3 menos 1 é igual a 5. Confira a unidade e as condições; você pode explicar por fala ou esquema antes da escrita.
-```
-
-## Parte 5 · Dobro, metade e grupos
-
-**Clipe:** `video-1-ideia-4`
-
-**Na tela:** No "Observe uma mudança na pergunta e decida quais partes do método permanecem úteis", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Forme o maior número de três algarismos usando uma vez cada um: 0, 3, 4. Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Relacione cada algarismo ao valor da posição que ocupa.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Observe uma mudança na pergunta e decida quais partes do método permanecem úteis. Relacione cada algarismo ao valor da posição que ocupa. Forme o maior número de três algarismos usando uma vez cada um: 0, 3, 4. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. A maior ordem recebe 4, depois 3; zero fica na unidade. Diga por que a resposta atende à situação, além de conferir a conta.
-```
-
-## Parte 6 · Pensar antes de contar
-
-**Clipe:** `video-1-ideia-5`
-
-**Na tela:** No "Prepare uma justificativa para este novo caso, com o apoio necessário", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma coleção tem o triplo de outra. Ao transferir 4 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique. Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Mostre o que os dois lados representam e preserve a equivalência.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Prepare uma justificativa para este novo caso, com o apoio necessário. Mostre o que os dois lados representam e preserve a equivalência. Uma coleção tem o triplo de outra. Ao transferir 4 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Na menor havia 4; na maior, 12. Se a menor é x, 3x menos 4 é igual a x mais 4, então x é igual a 4. Combine uma retomada em outro contexto e observe se consegue escolher o método. A experiência anterior não dispensa essa verificação.
-```
-
-## Parte 7 · Uma escolha sua
+## Parte 3 · Conferir a solução: o menor código
 
 **Clipe:** `video-1-conferir`
 
-**Na tela:** No "Somar os números escritos sem descobrir o que cada número representa", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "No computador do caixa, o André cadastra os sacos de areia.", loja de materiais; André diante do computador do caixa com a tela “Novo código: _ _ _” e as plaquinhas 0, 3 e 8; Débora ao lado do balcão. Helena à esquerda. No "Para o menor código, é só pôr os cartões em ordem crescente.", André fala, alinhando as plaquinhas no balcão; nada mais se mexe. No "Ele escreveu em linhas.", solução em linhas numeradas, uma de cada vez: 1. “O menor algarismo vai na casa que vale mais.” 2. “Ordem crescente: 0, 3, 8.” 3. “Código: 038.” 4. “O menor código é 38.”. No "Procure a linha que não se sustenta.", pausa de 3 s: nada se mexe; as quatro linhas paradas. No "A linha dois usou, sem dizer, que o menor algarismo não é zero.", a linha 2 ganha contorno e o rótulo “e se o menor for zero?”; o 038 da linha 3 aparece com o zero apagado. No "O menor número de três algarismos põe na frente o menor algarismo diferente de zero, depois o zero, depois o que sobrou: trezentos e oito.", embaixo, as plaquinhas se reorganizam: 3 na centena, 0 na dezena, 8 na unidade: 308. No "O André reescreveu a linha dois: em ordem crescente, mas com o menor algarismo diferente de zero na frente.", André risca a linha 2 e escreve “Crescente, com o menor não zero na frente: 308.”; Débora confere na tela. No "Diga em voz alta o menor número de três algarismos com zero, quatro e um, e a condição que você usou.", pausa de 3 s: a solução reescrita parada, com o 308 embaixo.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Somar os números escritos sem descobrir o que cada número representa. Compare também a pergunta: ela pede o total, a sobra ou a diferença? Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] No computador do caixa, o André cadastra os sacos de areia. A regra da loja: o código tem três algarismos diferentes, e areia leva o menor código possível com zero, três e oito. [confident, clear, unhurried voice] Para o menor código, é só pôr os cartões em ordem crescente. [engaging, energetic, conversational voice] Ele escreveu em linhas. Um: o menor algarismo vale menos na casa que vale mais. Dois: então a ordem crescente dá o menor, zero, três, oito. Três: o código é zero trinta e oito. Quatro: o menor código é trinta e oito. [curious] Procure a linha que não se sustenta. [short pause] [reassuring, encouraging voice] A linha dois usou, sem dizer, que o menor algarismo não é zero. Com o zero na frente, o código fica com dois algarismos, e a regra pede três. [confident, clear, unhurried voice] O menor número de três algarismos põe na frente o menor algarismo diferente de zero, depois o zero, depois o que sobrou: trezentos e oito. [pleased, lively voice] O André reescreveu a linha dois: em ordem crescente, mas com o menor algarismo diferente de zero na frente. [upbeat, encouraging voice] Diga em voz alta o menor número de três algarismos com zero, quatro e um, e a condição que você usou. [short pause] Quando terminar, clique em Concluir aula.
 ```
-
-## Faça você na aula
-
-Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
-
-### Como no vídeo
-
-Forme o maior número com 0, 3 e 4. Siga o plano: comece pela centena.
-
-### Agora outro caso
-
-Agora sem registro: forme o maior número com 0, 4 e 5.

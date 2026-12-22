@@ -1,14 +1,14 @@
 # Aula 29 · Construções, vistas, planificações e volume
 
-**Objetivo observável:** Explicar e aplicar construções, vistas, planificações e volume, conferindo condições e resultado.
+**Objetivo observável:** Achar o volume do prisma como área da base vezes altura e o da pirâmide como um terço dele, justificar pelas três pirâmides que enchem o prisma de mesma base e altura, prever como o volume muda com a área da base e usar como altura a distância vertical da ponta à base, não a face inclinada.
 
 **Pré-requisitos e apoio:** Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade. Partir de experiências reais, explicitar pré-requisitos e permitir pausas. Linguagem adulta, com diagramas e exemplos completos.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-29.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. André e Débora, as versões adultas do Dedé e da Debinha no acervo flat 2D (`art/aulas/flat-2d/`, `andre` e `debora`, adultos jovens de 18 a 24 anos), vivem a situação real de cada clipe e, só nos clipes que o storyboard indica, dizem uma frase curta de adulto com a própria voz (uma decisão, uma dúvida prática ou um atalho tentador, nunca a resposta); todo adulto ilustrado é um dos dois. O Zappy fica nas atividades e aparece raramente no vídeo: além da abertura do curso, só nos clipes que o storyboard indica, como contraponto breve, com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.
 
-**Personagens adultos:** usar André e Débora como evoluções adultas do Dedé e da Debinha, mantendo fisionomia reconhecível. No Realizador aluno, representar adultos jovens de 18 a 24 anos; nos casos de mediação, ajustar ao papel da cena. A escolha do avatar docente Helena ou Júlio permanece independente.
+**Pausas:** cada `[short pause]` depois de uma pergunta, de uma previsão, de uma escolha de caminho ou de um pedido de conferência é a vez de quem assiste. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -16,106 +16,57 @@
 
 **Modelo:** Usar situação significativa e modelo visual antes de notação extensa. Explicar todos os fundamentos necessários, independentemente de idade ou escolaridade declarada.
 
-**Participacao:** Permitir escolher representação e forma de registro. Oferecer demonstração, áudio, consulta, pausas e retomada sem associar apoio a incapacidade.
+**Participação:** Permitir escolher representação e forma de registro. Oferecer demonstração, áudio, consulta, pausas e retomada sem associar apoio a incapacidade.
 
 **Retirada:** Combinar um próximo passo possível e testar em outro contexto. Ajustar a ajuda ao que foi observado, conservando acessibilidade e registro.
 
-**Evidencia:** Explicar uma decisão e verificar uma solução em situação nova. Diferenciar experiência de vida, operação da interface e compreensão matemática.
+**Evidência:** Explicar uma decisão e verificar uma solução em situação nova. Diferenciar experiência de vida, operação da interface e compreensão matemática.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · A ideia que organiza a solução
+## Parte 1 · A pirâmide cabe três vezes
 
 **Clipe:** `video-29-ideia`
 
-**Na tela:** No "Um sólido pode exigir várias representações: montagem, vista de cima, frente, lado e planificação", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "Para mostrar aos clientes quanto concreto vai numa sapata em pirâmide, o André montou no balcão dois moldes de acrílico: uma caixa e uma pirâmide de mesma base e mesma altura.", loja de materiais; André no balcão com os dois moldes transparentes lado a lado, a caixa e a pirâmide, e um saco de areia. Helena à esquerda. No "Se faz tempo que você não calcula volume: volume conta os cubinhos que cabem.", a caixa se enche de cubinhos, camada por camada: 4 · 6 = 24 por camada, 3 camadas, 72. No "A pirâmide de mesma base e mesma altura enche quanto da caixa?", os dois moldes parados; a pirâmide vazia ao lado da caixa vazia. No "O André enche a pirâmide de areia e despeja na caixa: três vezes, e a caixa fica cheia.", a areia da pirâmide cai na caixa três vezes; cada despejo enche um terço, marcado na parede da caixa. No "Na notação: o volume do prisma é a área da base vezes a altura, e o da pirâmide é um terço disso.", embaixo: V prisma = Ab · h e V pirâmide = ⅓ · Ab · h; sob Ab, “área da base”; sob h, “altura, na vertical”. No "Por que vale: três pirâmides enchem o prisma, então o volume da pirâmide é um terço do prisma de mesma base e mesma altura.", os três terços da caixa ganham contorno; a condição: “mesma base e mesma altura”. No "No quadro, uma decisão da Débora: um saco de terra enche exatamente uma caixa, e ela quer encher vasos em pirâmide de mesma boca e mesma altura.", o quadro de decisão aparece com as três áreas fixas; na área Situação: “Um saco enche uma caixa de mesma base e altura. Quantos vasos em pirâmide?”. No "Três caminhos: um terço da caixa por vaso; metade da caixa, porque a pirâmide é pontuda; ou ver o preço do saco.", na área Caminhos, três cartões: “Um terço por vaso”, “Metade, é pontuda”, “Preço do saco”. No "Quantos vasos o saco enche, e por quê?", pausa de 3 s: a área Razão vazia, tracejada. No "Três vasos: cada um é um terço da caixa de mesma base e altura.", na área Razão: “cada vaso é um terço da caixa: 3 vasos”; o cartão “Metade” ganha “palpite pelo formato”. No "Diga em voz alta o volume de uma pirâmide de base vinte e quatro e altura seis.", pausa de 3 s: volta ao quadro de decisão completo, parado, com os moldes ao lado.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Um sólido pode exigir várias representações: montagem, vista de cima, frente, lado e planificação. Cada vista perde uma informação; combinar vistas reduz ambiguidades, mas nem sempre determina uma construção única. Contar cubos exige incluir os escondidos quando o apoio é obrigatório. Volume mede o espaço ocupado: em um bloco retangular, multiplicamos as três dimensões na mesma unidade. Área total soma as superfícies expostas, retirando as faces de contato. Uma planificação de cubo precisa dobrar em seis faces distintas sem sobreposição; ter seis quadrados é necessário, mas não suficiente. Em prismas, volume é área da base vezes altura perpendicular; pirâmides de mesma base e altura têm um terço desse volume. Distinga capacidade, volume e área da embalagem.
+[upbeat, welcoming voice] Para mostrar aos clientes quanto concreto vai numa sapata em pirâmide, o André montou no balcão dois moldes de acrílico: uma caixa e uma pirâmide de mesma base e mesma altura. [confident, clear, unhurried voice] Se faz tempo que você não calcula volume: volume conta os cubinhos que cabem. A caixa tem base de quatro por seis, vinte e quatro por camada, e três camadas: setenta e dois. [curious] A pirâmide de mesma base e mesma altura enche quanto da caixa? [engaging, energetic, conversational voice] O André enche a pirâmide de areia e despeja na caixa: três vezes, e a caixa fica cheia. [confident, clear, unhurried voice] Na notação: o volume do prisma é a área da base vezes a altura, e o da pirâmide é um terço disso. A altura é a distância da ponta até a base, na vertical. [thoughtful] Por que vale: três pirâmides enchem o prisma, então o volume da pirâmide é um terço do prisma de mesma base e mesma altura. Mudou a base ou a altura, muda a conta. No quadro, uma decisão da Débora: um saco de terra enche exatamente uma caixa, e ela quer encher vasos em pirâmide de mesma boca e mesma altura. [engaging, energetic, conversational voice] Três caminhos: um terço da caixa por vaso; metade da caixa, porque a pirâmide é pontuda; ou ver o preço do saco. [curious] Quantos vasos o saco enche, e por quê? [short pause] [pleased, lively voice] Três vasos: cada um é um terço da caixa de mesma base e altura. A metade é palpite pelo formato; o preço responde a outra pergunta. [upbeat, encouraging voice] Diga em voz alta o volume de uma pirâmide de base vinte e quatro e altura seis. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Vértices, arestas e faces
+## Parte 2 · Montar e dividir ou pensar na base
 
 **Clipe:** `video-29-ideia-1`
 
-**Na tela:** No "Comece dizendo o que esta situação pede", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Um bloco retangular tem dimensões 5, 3 e 2. Qual é seu volume? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique base, altura perpendicular e a grandeza pedida.].
+**Na tela:** No "A Débora quer comprar areia decorativa para duas luminárias em pirâmide, com a mesma altura, quatro decímetros.", apartamento da Débora; ela à mesa com as duas luminárias de vidro em pirâmide, as medidas anotadas; André sentado ao lado. Helena à esquerda. No "A Débora monta as camadas da caixa e tira um terço: dezoito vezes quatro, setenta e dois, e um terço dá vinte e quatro.", na metade esquerda, as contas da Débora em duas linhas: 18 · 4 = 72 → ⅓ = 24; 36 · 4 = 144 → ⅓ = 48. No "O André não refaz: com a mesma altura, o volume acompanha a área da base.", na metade direita, na mesma altura: “mesma h: V acompanha Ab”; uma seta “× 2” da base e outra “× 2” do volume. No "E se, em vez da área, a Débora dobrasse o lado da base quadrada de uma luminária?", pausa de 3 s: as duas metades paradas; embaixo, uma base quadrada e outra com o lado dobrado, lado a lado. No "Não dobra.", a base de lado dobrado se divide em quatro quadrados iguais à primeira; na direita, a etiqueta “× 4 na área, × 4 no volume”. No "Montar e dividir funciona sempre e mostra cada camada.", embaixo da esquerda, o rótulo “Sempre funciona”; embaixo da direita, “Prevê sem refazer, com a mesma altura”. No "Agora é a sua vez.", fusão para o palco do jogo da aula 29; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “O prisma”, “Encher com a pirâmide”, “O volume”. No "O prisma tem base vinte e um e altura dois.", visual do jogo: o prisma vazio de base 7 × 3 e altura 2, a pirâmide de areia ao lado e o botão “+1 camada”. No "Antes de montar, aposte: com base vinte e um e altura dois, o volume da pirâmide passa de dez?", pausa de 3 s: nenhuma camada é posta.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Comece dizendo o que esta situação pede. Escolha desenho, tabela ou conta para acompanhá-la. Identifique base, altura perpendicular e a grandeza pedida. Um bloco retangular tem dimensões 5, 3 e 2. Qual é seu volume? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. V é igual a 5 vezes 3 vezes 2 é igual a 30. Se alguma operação ou palavra for nova, retome-a com o exemplo antes de avançar.
+[upbeat, welcoming voice] A Débora quer comprar areia decorativa para duas luminárias em pirâmide, com a mesma altura, quatro decímetros. Uma tem base de três por seis, dezoito decímetros quadrados; a outra tem o dobro de base. [engaging, energetic, conversational voice] A Débora monta as camadas da caixa e tira um terço: dezoito vezes quatro, setenta e dois, e um terço dá vinte e quatro. Depois refaz tudo para a outra: trinta e seis vezes quatro, cento e quarenta e quatro, e um terço dá quarenta e oito. O André não refaz: com a mesma altura, o volume acompanha a área da base. Base dobrada, volume dobrado: o dobro de vinte e quatro. [curious] E se, em vez da área, a Débora dobrasse o lado da base quadrada de uma luminária? O volume dobra? [short pause] [reassuring, encouraging voice] Não dobra. Dobrar o lado de um quadrado deixa a área quatro vezes maior, e o volume também. A proporção do André vale para a área da base, com a mesma altura. [pleased, lively voice] Montar e dividir funciona sempre e mostra cada camada. A proporção prevê sem refazer, se a altura não muda e se o que dobra é a área. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: o prisma, encher com a pirâmide e o volume. [engaging, energetic, conversational voice] O prisma tem base vinte e um e altura dois. [curious] Antes de montar, aposte: com base vinte e um e altura dois, o volume da pirâmide passa de dez? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Parte 3 · Planificações e áreas
+## Faça você
 
-**Clipe:** `video-29-ideia-2`
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a situação nova: tocar, num caso do dia a dia adulto, o caminho que usa a mesma matemática e escolher, entre três cartões, a razão da escolha. Depois do jogo, o vídeo 3 (“Conferir a solução”) confere uma solução escrita em linhas, acha a condição que não valia e fecha a aula.
 
-**Na tela:** No "Use a representação que ajudar a organizar os dados e registre uma previsão", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Um bloco tem 6 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Diferencie cubos, faces e vistas; confira o que pode ficar escondido.].
+1. **Como no vídeo:** Monte o prisma de base 21 e altura 2, uma camada por vez. Rever: “No vídeo: o volume da pirâmide é um terço do prisma de mesma base e mesma altura.”
+2. **Agora outro caso:** Agora a base é 10 × 6 = 60, e a altura é 2. Monte o prisma. Rever: “No vídeo: com a mesma altura, o volume acompanha a área da base.”
 
-**Fala para ElevenLabs:**
+**Verificação da apostila:** Uma pirâmide tem área da base 48 e altura 2. Qual é seu volume? Referência para quem acompanha: V=Ab×h/3=48×2/3=32.
 
-```text
-[engaging, energetic, conversational voice] Use a representação que ajudar a organizar os dados e registre uma previsão. Diferencie cubos, faces e vistas; confira o que pode ficar escondido. Um bloco tem 6 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. São duas camadas com 12 cubos: 24. Compare o raciocínio com o modelo. Apoio de leitura continua disponível.
-```
+**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
 
-## Parte 4 · Volumes
-
-**Clipe:** `video-29-ideia-3`
-
-**Na tela:** No "Resolva este caso em etapas e mantenha um registro que permita retomar depois", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma pirâmide tem área da base 30 e altura 2. Qual é seu volume? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique base, altura perpendicular e a grandeza pedida.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Resolva este caso em etapas e mantenha um registro que permita retomar depois. Identifique base, altura perpendicular e a grandeza pedida. Uma pirâmide tem área da base 30 e altura 2. Qual é seu volume? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. V é igual a Ab vezes h/3 é igual a 30 vezes 2 dividido por 3 é igual a 20. Confira a unidade e as condições; você pode explicar por fala ou esquema antes da escrita.
-```
-
-## Parte 5 · Seções e sombras
-
-**Clipe:** `video-29-ideia-4`
-
-**Na tela:** No "Observe uma mudança na pergunta e decida quais partes do método permanecem úteis", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma construção tem três colunas de alturas 3, 4 e 5, todas apoiadas na mesa e completas. Quantos cubinhos há? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Diferencie cubos, faces e vistas; confira o que pode ficar escondido.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Observe uma mudança na pergunta e decida quais partes do método permanecem úteis. Diferencie cubos, faces e vistas; confira o que pode ficar escondido. Uma construção tem três colunas de alturas 3, 4 e 5, todas apoiadas na mesa e completas. Quantos cubinhos há? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Somando as alturas: 3 mais 4 mais 5 é igual a 12. Diga por que a resposta atende à situação, além de conferir a conta.
-```
-
-## Parte 6 · Coordenadas e decisões no espaço
-
-**Clipe:** `video-29-ideia-5`
-
-**Na tela:** No "Prepare uma justificativa para este novo caso, com o apoio necessário", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Um recipiente cilíndrico tem raio dobrado e altura reduzida à metade. Compare os volumes e explique. Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique base, altura perpendicular e a grandeza pedida.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Prepare uma justificativa para este novo caso, com o apoio necessário. Identifique base, altura perpendicular e a grandeza pedida. Um recipiente cilíndrico tem raio dobrado e altura reduzida à metade. Compare os volumes e explique. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Vnovo é igual a pi (2r) ao quadrado(h/2) é igual a 2 pi r ao quadradoh: o volume dobra. Combine uma retomada em outro contexto e observe se consegue escolher o método. A experiência anterior não dispensa essa verificação.
-```
-
-## Parte 7 · Uma escolha sua
+## Parte 3 · Conferir a solução: a altura do sabonete
 
 **Clipe:** `video-29-conferir`
 
-**Na tela:** No "Contar faces visíveis como área total ou aceitar qualquer conjunto de seis quadrados como planificação de", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "A Débora faz sabonetes artesanais para vender no escritório, numa forma de pirâmide de base quadrada, com seis centímetros de lado.", apartamento da Débora; ela à mesa com a forma de sabonete em pirâmide, uma régua e a panela da base glicerinada; André ao lado. Helena à esquerda. No "Ela escreveu em linhas.", solução em linhas numeradas, uma de cada vez: 1. “Base: 6 · 6 = 36 cm².” 2. “Régua na face até a ponta: 5 cm.” 3. “36 · 5 ÷ 3 = 60 cm³.” 4. “60 cm³ por sabonete.”. No "Procure a medida que entrou errada na conta.", pausa de 3 s: nada se mexe; as quatro linhas paradas e a forma com a régua encostada na face. No "A linha dois mediu a face inclinada, e a altura da pirâmide é a distância da ponta até a base, na vertical.", a linha 2 ganha contorno; na forma, a régua inclinada na face fica laranja e uma linha vertical da ponta ao centro da base aparece tracejada. No "No corte da pirâmide aparece um triângulo retângulo: metade do lado, três; a face, cinco; e a altura, quatro, porque três ao quadrado mais quatro ao quadrado dá cinco ao quadrado.", o corte da pirâmide mostra o triângulo retângulo: 3, 4 e 5, com 3² + 4² = 5²; embaixo, 36 · 4 ÷ 3 = 48 cm³. No "A Débora reescreveu a linha dois: a altura vai da ponta ao centro da base, na vertical, e mede quatro centímetros.", Débora risca a linha 2 e escreve “Altura: da ponta ao centro da base, na vertical: 4 cm.”; André confere. No "Diga em voz alta qual medida da pirâmide entra como altura na conta do volume.", pausa de 3 s: a solução reescrita parada, com o corte da pirâmide ao lado.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Contar faces visíveis como área total ou aceitar qualquer conjunto de seis quadrados como planificação de cubo. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] A Débora faz sabonetes artesanais para vender no escritório, numa forma de pirâmide de base quadrada, com seis centímetros de lado. Ela quer saber quanto de base glicerinada vai em cada um. [engaging, energetic, conversational voice] Ela escreveu em linhas. Um: a base tem seis por seis, trinta e seis centímetros quadrados. Dois: com a régua na face, da beirada até a ponta, cinco centímetros. Três: trinta e seis vezes cinco, dividido por três, sessenta centímetros cúbicos. Quatro: cada sabonete gasta sessenta centímetros cúbicos. [curious] Procure a medida que entrou errada na conta. [short pause] [reassuring, encouraging voice] A linha dois mediu a face inclinada, e a altura da pirâmide é a distância da ponta até a base, na vertical. A medida da face é maior que a altura. [confident, clear, unhurried voice] No corte da pirâmide aparece um triângulo retângulo: metade do lado, três; a face, cinco; e a altura, quatro, porque três ao quadrado mais quatro ao quadrado dá cinco ao quadrado. Com a altura certa, trinta e seis vezes quatro, dividido por três, dá quarenta e oito. [pleased, lively voice] A Débora reescreveu a linha dois: a altura vai da ponta ao centro da base, na vertical, e mede quatro centímetros. [upbeat, encouraging voice] Diga em voz alta qual medida da pirâmide entra como altura na conta do volume. [short pause] Quando terminar, clique em Concluir aula.
 ```
-
-## Faça você na aula
-
-Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
-
-### Como no vídeo
-
-Monte o prisma de base 30 e altura 2, uma camada por vez.
-
-### Agora outro caso
-
-Agora a base é 8 × 6 = 48, e a altura é 2. Monte o prisma.

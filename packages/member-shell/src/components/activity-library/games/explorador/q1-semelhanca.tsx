@@ -112,6 +112,39 @@ const GEO: Readonly<Record<ArqSemelhancaFigura, Geo>> = {
     rotMenor: [48, 188],
     rotMaior: [376, 130],
   },
+  // 8-15-17 (9 px por unidade); o maior 16-30-34 com o lado 30 em pé. A cópia é o canto de baixo à
+  // direita do maior: 72 × 135 (Realizador 36, momento 1).
+  'retangulo-8-15-17': {
+    menor: [
+      [86, 286],
+      [86, 358],
+      [221, 358],
+    ],
+    maior: [
+      [472, 458],
+      [616, 458],
+      [616, 188],
+    ],
+    rotMenor: [68, 234],
+    rotMaior: [420, 130],
+    copia: [72, 135],
+  },
+  // 10-10-16 (11 px por unidade), base 16 deitada e altura 6; o maior 20-20-32 com a base em pé
+  // (Realizador 36, só o momento 2: sem cópia).
+  'isosceles-10-10-16': {
+    menor: [
+      [60, 358],
+      [236, 358],
+      [148, 292],
+    ],
+    maior: [
+      [616, 468],
+      [616, 116],
+      [484, 292],
+    ],
+    rotMenor: [48, 222],
+    rotMaior: [404, 76],
+  },
 }
 const MARCA = ['|', '||', '|||']
 // A cópia do menor na pilha (a forma do canto de ângulo reto do maior) e a coluna do registro.

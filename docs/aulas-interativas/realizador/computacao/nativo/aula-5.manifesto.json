@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Quanto trabalho a lista dá?\n\nComparar custos de processamento e testar se uma ferramenta permite retomar uma tarefa interrompida.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a05-p01"
+      "plannedVideo": "Título: Quando a lista dobra\n\nComparar custos de processamento e testar se uma ferramenta permite retomar uma tarefa interrompida.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a05-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Sinal interrompido\n\nComparar custos de processamento e testar se uma ferramenta permite retomar uma tarefa interrompida.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a05-p02"
+      "plannedVideo": "Título: Rápido para abrir, lento para refazer\n\nComparar custos de processamento e testar se uma ferramenta permite retomar uma tarefa interrompida.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a05-p02"
     },
     {
       "key": "faca-voce",
@@ -26,20 +26,20 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Uma passagem visita cada linha uma vez. Comparar todos os pares exige uma passagem inteira para cada linha.",
+              "rever": "Comparar cada item com todos os outros cresce muito depressa: na lista de convidados da Débora, dez nomes davam cem comparações, e vinte davam quatrocentas. Uma passagem pela lista cresce junto com ela, no mesmo passo. O custo pesa mais quanto maior a lista.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Escolha a rotina com menos operações para oito linhas e estime a contagem.",
                 "hints": [
-                  "Some uma visita por linha em cada passagem.",
-                  "Duas passagens por oito linhas usam oito mais oito operações."
+                  "Quantas vezes cada rotina percorre a lista inteira?",
+                  "Com quatro linhas, quanto custa cada rotina? O que muda com oito?"
                 ],
                 "config": {
                   "mechanic": "aula_rl_computacao",
                   "cena": "custo",
-                  "historia": "Duas rotinas entregam o mesmo resultado nesta simulação. Uma compara cada linha com todas as linhas, inclusive ela mesma. A outra percorre a lista duas vezes. Vamos observar quatro e depois oito registros. Conte operações, sem transformar essa medida em segundos.",
-                  "titulo": "Quanto trabalho a lista dá?",
+                  "historia": "A Débora vai casar e quer achar nomes repetidos na lista de convidados antes de imprimir os convites. Um jeito é comparar cada nome com todos os outros. Com dez nomes, são cem comparações. E se a lista dobrar para vinte nomes? Diga quantas comparações. Quatrocentas: vinte vezes vinte. O dobro de nomes deu quatro vezes o trabalho. Outro jeito, com a lista em ordem alfabética, é passar uma vez só, olhando cada nome ao lado do vizinho: vinte nomes, vinte olhadas. Os dois dão o mesmo resultado, mas gastam recursos bem diferentes, e a diferença cresce com o tamanho da lista. Para uma lista de cinco nomes, vale a pena se preocupar com o jeito mais econômico? E para uma de quinhentos? Guarde essa ideia, porque daqui a pouco é você quem vai escolher a rotina que dá menos trabalho na oficina.",
+                  "titulo": "Quando a lista dobra",
                   "quadro": "Cada comparação ou visita custa 1 operação neste modelo. Compare todas com todas ou faça duas passagens. As duas rotinas já foram verificadas.",
                   "grupos": [
                     {
@@ -51,6 +51,7 @@
                       "opcoes": ["8", "16", "64"]
                     }
                   ],
+                  "exemplo": [0, 0],
                   "previsao": {
                     "nome": "Ao dobrar de quatro para oito linhas, por quanto se multiplica o custo de todas com todas?",
                     "opcoes": ["2", "4", "8"]
@@ -69,20 +70,20 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Cronometre também o trabalho que precisa ser refeito. Uma ferramenta rápida na abertura pode ser lenta na retomada.",
+              "rever": "Avaliar um programa é medir a tarefa inteira, nas condições reais de quem usa. O aplicativo que o André achou mais rápido abria em 2 segundos, mas perdia tudo quando o sinal caía no ônibus.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Escolha a opção que recupera o trabalho e um teste que comprove isso.",
                 "hints": [
-                  "O tempo de abertura é apenas uma parte da tarefa.",
-                  "Provoque a mesma interrupção e conte os campos recuperados."
+                  "Quando a rede cai, o que acontece com o que já foi digitado em cada ferramenta?",
+                  "Medir só a abertura mostra o retrabalho depois da queda?"
                 ],
                 "config": {
                   "mechanic": "aula_rl_computacao",
                   "cena": "retomada",
-                  "historia": "A associação usa uma conexão instável. Uma ferramenta abre mais rápido e perde o preenchimento quando a rede cai. Outra demora um pouco mais e recupera o rascunho. Faça o mesmo teste nas duas e avalie o que importa para terminar o atendimento.",
-                  "titulo": "Sinal interrompido",
+                  "historia": "O André vai se inscrever num curso de manipulação de alimentos, e o formulário tem vinte campos. Ele testou dois aplicativos. O primeiro abre em 2 segundos e não guarda nada até o fim. O segundo abre em 6 e salva cada campo preenchido. “Fico com o rápido, tempo é dinheiro.” Ele preenche no ônibus, e o sinal cai no meio do caminho. Se o sinal cair no campo quinze, quanto o aplicativo rápido guarda? Pense e responda. Nada. Ele começa do zero, e os 4 segundos ganhos na abertura viram minutos de retrabalho. Avaliar um programa é medir a tarefa inteira, nas condições reais de quem usa, e não só o número mais fácil. Além da abertura, que medida você anotaria para comparar os dois? Agora é a sua vez: escolha a rotina mais econômica e, depois, a ferramenta que aguenta a conexão da oficina.",
+                  "titulo": "Rápido para abrir, lento para refazer",
                   "quadro": "X abre em 1 s e não guarda rascunhos. Y abre em 2 s e salva após cada campo. A rede cai depois do segundo de três campos.",
                   "grupos": [
                     {
@@ -93,7 +94,8 @@
                       "nome": "Teste",
                       "opcoes": ["Interromper e reabrir", "Só medir a abertura"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 1]
                 },
                 "solution": {
                   "mechanic": "aula_rl_computacao",
@@ -113,7 +115,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Quanto trabalho a lista dá?",
+      "title": "Quando a lista dobra",
       "objective": "Comparar custos de processamento e testar se uma ferramenta permite retomar uma tarefa interrompida.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
@@ -127,7 +129,7 @@
     },
     {
       "key": "parte-2",
-      "title": "Sinal interrompido",
+      "title": "Rápido para abrir, lento para refazer",
       "objective": "Comparar custos de processamento e testar se uma ferramenta permite retomar uma tarefa interrompida.",
       "intent": "explanation",
       "blockKeys": ["video-2"],

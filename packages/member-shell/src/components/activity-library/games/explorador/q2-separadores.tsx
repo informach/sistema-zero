@@ -2,10 +2,13 @@
 
 import {
   arqChave,
+  arqComReserva,
   arqDistribuicao,
   arqFilas,
+  arqListar,
   arqPosicoes,
   arqSeparadoresFala,
+  arqTotalDeObjetos,
 } from '@sistemazero/core/activity-games/explorador/q2'
 import { useEffect, useRef, useState } from 'react'
 import { QuadroAula, registroCom, temaAula, useTeclado } from './kit-aulas'
@@ -35,8 +38,15 @@ import { useX2Arrasto, useX2Treme } from './x2-comum'
 
 const SX = 40
 const SY = 224
-const SLOT = 100
-const STEP = 112
+/** A altura da posição da fila. */
+const SLOT_ALTO = 100
+/**
+ * O passo da fila: 112 até 6 posições (como antes); com 7 ou 8 (Realizador 38, `listar` e
+ * `reserva`), as posições encolhem para a fila caber antes do registro e do teclado.
+ */
+const passoDaFila = (posicoes: number) => Math.min(112, Math.floor(712 / posicoes))
+/** A bolinha reservada (“pelo menos 1 em cada”), que já está na caixa antes da fila. */
+const OBJ_RESERVA = '#ffd2ad'
 const BOX_Y = 82
 const BOX_H = 124
 const TRAY_X = [40, 120] as const
@@ -66,9 +76,14 @@ export function ArqSeparadoresGame({
   const m1 = config.momento === 1
   const P = arqPosicoes(config)
   const total = arqFilas(config)
+  /** Quantas filas a lista do momento 1 pede (`listar`, ou todas). */
+  const alvoDaLista = arqListar(config)
+  const reserva = config.reserva ?? 0
+  const STEP = passoDaFila(P)
+  const SLOT = STEP - 12
   const passou = disabled && play.registro[0] != null
   const acertou = acertouQ2(marks, play, passou)
-  const cheia = m1 && play.lista.length >= total
+  const cheia = m1 && play.lista.length >= alvoDaLista
   const [sel, setSel] = useState<0 | 1 | null>(null)
   /** A fila que acabou de entrar na lista (ou foi recusada), à vista por um instante. */
   const [mostra, setMostra] = useState<{ seps: Seps; chip: number | null } | null>(null)
@@ -152,7 +167,7 @@ export function ArqSeparadoresGame({
     if (!m1) {
       if (!play.montou) return decide({ ...play, seps, montou: true })
       onPlay({ ...play, seps })
-      return onSay(arqSeparadoresFala.esta(fila))
+      return onSay(arqSeparadoresFala.esta(arqComReserva(config, fila) ?? fila))
     }
     const vazio: Seps = [null, null]
     const indice = play.lista.findIndex((f) => arqChave(f) === arqChave(seps))
@@ -167,14 +182,14 @@ export function ArqSeparadoresGame({
     }
     const lista = [...play.lista, [seps[0] ?? 0, seps[1] ?? 0] as const]
     mostrar(seps, null)
-    if (lista.length >= total) return decide({ ...play, seps: vazio, lista })
+    if (lista.length >= alvoDaLista) return decide({ ...play, seps: vazio, lista })
     onPlay({ ...play, seps: vazio, lista })
     onSay(arqSeparadoresFala.nova(fila))
   }
 
   const sepXY = (id: 0 | 1) => {
     const p = vista[id]
-    return p != null ? { x: SX + p * STEP + 20, y: SY } : { x: TRAY_X[id], y: TRAY_Y }
+    return p != null ? { x: SX + p * STEP + (SLOT - 60) / 2, y: SY } : { x: TRAY_X[id], y: TRAY_Y }
   }
   const arrasto = useX2Arrasto((item, dx, dy) => {
     const id = item === 's1' ? 1 : 0
@@ -186,7 +201,7 @@ export function ArqSeparadoresGame({
     let melhor = -1
     let dist = Number.POSITIVE_INFINITY
     for (let k = 0; k < P; k++) {
-      const q = Math.hypot(cx - (SX + k * STEP + SLOT / 2), cy - (SY + SLOT / 2))
+      const q = Math.hypot(cx - (SX + k * STEP + SLOT / 2), cy - (SY + SLOT_ALTO / 2))
       if (q < dist) {
         dist = q
         melhor = k
@@ -240,9 +255,11 @@ export function ArqSeparadoresGame({
           }}
         >
           <span style={{ ...NUNITO, fontSize: 17, color: '#5b6880' }}>{`caixa ${i + 1}`}</span>
-          <span style={{ ...BALOO, fontSize: 46, color: tema.deep }}>{d ? d[i] : '?'}</span>
+          <span style={{ ...BALOO, fontSize: 46, color: tema.deep }}>
+            {d ? (d[i] ?? 0) + reserva : '?'}
+          </span>
           <span className="flex" style={{ gap: 6, height: 22 }}>
-            {Array.from({ length: d?.[i] ?? 0 }, (_, j) => (
+            {Array.from({ length: reserva + (d?.[i] ?? 0) }, (_, j) => (
               <span
                 // biome-ignore lint/suspicious/noArrayIndexKey: as bolinhas da caixa são iguais
                 key={j}
@@ -250,7 +267,7 @@ export function ArqSeparadoresGame({
                   width: 20,
                   height: 20,
                   borderRadius: '50%',
-                  background: OBJ,
+                  background: j < reserva ? OBJ_RESERVA : OBJ,
                   boxShadow: `inset 0 0 0 3px ${OBJ_BORDA}`,
                 }}
               />
@@ -273,7 +290,7 @@ export function ArqSeparadoresGame({
             onClick={() => tocaSlot(k)}
             className="grid place-items-center p-0"
             style={{
-              ...em(SX + k * STEP, SY, SLOT, SLOT),
+              ...em(SX + k * STEP, SY, SLOT, SLOT_ALTO),
               boxSizing: 'border-box',
               border: `4px dashed ${livre ? '#e8a317' : obj || sep ? 'transparent' : tema.edge}`,
               borderRadius: 22,
@@ -299,7 +316,7 @@ export function ArqSeparadoresGame({
           aria-hidden="true"
           style={{
             ...NUNITO,
-            ...em(SX + k * STEP, SY + SLOT + 10, SLOT),
+            ...em(SX + k * STEP, SY + SLOT_ALTO + 10, SLOT),
             textAlign: 'center',
             fontSize: 15,
             color: '#8090a8',
@@ -430,9 +447,11 @@ export function ArqSeparadoresGame({
 
       <div className="flex flex-col" style={{ ...em(m1 ? 776 : 766, 82, 360), gap: 2, zIndex: 6 }}>
         <span style={{ ...BALOO, fontSize: 26, lineHeight: 1.1, color: tema.deep }}>
-          {`${config.objetos} objetos iguais, 3 caixas`}
+          {`${arqTotalDeObjetos(config)} objetos iguais, 3 caixas`}
         </span>
-        <span style={{ ...NUNITO, fontSize: 18, color: '#46536e' }}>caixa vazia vale</span>
+        <span style={{ ...NUNITO, fontSize: 18, color: '#46536e' }}>
+          {reserva ? `pelo menos ${reserva} em cada` : 'caixa vazia vale'}
+        </span>
       </div>
       <TextoN1
         left={m1 ? 776 : 766}
@@ -460,7 +479,9 @@ export function ArqSeparadoresGame({
         />
       )}
       <span role="status" className="sr-only">
-        {d ? `As caixas ficaram com ${d.join(', ')}.` : 'A fila ainda não tem os 2 separadores.'}
+        {d
+          ? `As caixas ficaram com ${(arqComReserva(config, d) ?? d).join(', ')}.`
+          : 'A fila ainda não tem os 2 separadores.'}
       </span>
       <TecladoN1
         teclado={teclado}

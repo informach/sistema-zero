@@ -458,6 +458,11 @@ const mediana = defineExplorador(
  * na solução, obrigatório aqui; a jogada leva a razão escolhida). A solução não tem `resposta` e
  * tem uma fala só (montar cartões). Tudo passa por `pistasResposta`, sem mexer na fábrica nem na
  * tabela. No Arquiteto (A21), a revisão do colega (`revisao`) toma o lugar dos cartões do porquê.
+ *
+ * O cartão de outra forma (Realizador R46, 22/12/2026; `aulaConPistasFora`): no momento 1, com
+ * `cartao` diferente da forma da regra, a regra não fala do cartão. A conclusão certa é “não dá
+ * para saber”, a solução não tem `desenho` e tem 3 falas, e o acerto da conclusão fecha o
+ * brinquedo (sem o registro). Com o cartão da forma da regra, tudo como antes.
  */
 export const AULA_CON_FORMAS = ['triangulo', 'quadrado', 'circulo'] as const
 export const AULA_CON_PINTURAS = ['listrado', 'liso'] as const
@@ -562,6 +567,13 @@ export const aulaConPistasQuebra = (regra: RegraPistas, cartao: CartaoPistas) =>
 /** O contraexemplo da volta: outra forma, com a pintura da regra. */
 export const aulaConPistasContra = (regra: RegraPistas, cartao: CartaoPistas) =>
   cartao.forma !== regra.forma && cartao.pintura === regra.pintura
+/**
+ * Momento 1 com o cartão de OUTRA forma que a da regra (o Realizador 46, revisão de 22/12/2026): a
+ * regra não fala dele, e a conclusão certa é “não dá para saber”; não há registro (“É …, então é
+ * ☐”). Só por acréscimo: com o cartão da forma da regra (todas as outras faixas), nada muda.
+ */
+export const aulaConPistasFora = (config: Readonly<{ regra: RegraPistas; cartao?: FormaPistas }>) =>
+  config.cartao !== undefined && config.cartao !== config.regra.forma
 /** O porquê de cada linha da tabela (✓ respeita, ✗ quebra), como no protótipo. */
 export function aulaConPistasPorque(regra: RegraPistas, cartao: CartaoPistas): string {
   const forma = AULA_CON_FORMA_NOME[regra.forma]
@@ -626,6 +638,7 @@ function pistasJogo(
         `conclusao-${play.conclusao}`,
       ])
     if (conclusao) return conclusao
+    if (aulaConPistasFora(config)) return xok(solution.explanation, resumo)
     if (play.desenho === null)
       return xnotYet(falas[3] ?? 'Complete o registro.', resumo, ['etapa-4'])
     const desenho =
@@ -690,6 +703,13 @@ const pistas = defineExplorador(
     solutionIssue(config, solution) {
       const kit = kitIssue(config, solution)
       if (kit) return kit
+      if (config.momento === 1 && aulaConPistasFora(config)) {
+        if (!solution.conclusao || solution.desenho || solution.resposta || solution.dica)
+          return 'Com o cartão de outra forma, o momento 1 confere só a conclusão.'
+        if (solution.conclusao.certa !== 'nao')
+          return 'A regra não fala do cartão de outra forma: não dá para saber a pintura.'
+        return falasIssue(solution.falas, 3)
+      }
       if (config.momento === 1) {
         if (!solution.conclusao || !solution.desenho || solution.resposta || solution.dica)
           return 'O momento 1 confere a conclusão e o desenho.'
@@ -727,6 +747,8 @@ const pistas = defineExplorador(
         if (play.olhou && !play.leu) return 'Primeiro a regra.'
         if (play.conclusao !== null && !play.olhou) return 'Primeiro olhe o cartão.'
         if (play.desenho !== null && play.conclusao === null) return 'Primeiro conclua.'
+        if (play.desenho !== null && aulaConPistasFora(config))
+          return 'Com o cartão de outra forma, não há registro.'
         return null
       }
       if (play.leu || play.olhou || play.conclusao !== null || play.desenho !== null)

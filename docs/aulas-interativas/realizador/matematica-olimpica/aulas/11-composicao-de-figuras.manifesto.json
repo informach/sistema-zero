@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-11-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 11-composicao-de-figuras.roteiro.md, Parte 1."
+      "plannedVideo": "Título: O piso da cozinha em L\n\nFala integral e direção visual no roteiro 11-composicao-de-figuras.roteiro.md, Parte 1."
     },
     {
       "key": "video-11-ideia-1",
-      "plannedVideo": "Título: Peças que formam figuras\n\nFala integral e direção visual no roteiro 11-composicao-de-figuras.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-11-ideia-2",
-      "plannedVideo": "Título: O contorno da figura\n\nFala integral e direção visual no roteiro 11-composicao-de-figuras.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-11-ideia-3",
-      "plannedVideo": "Título: Dobrar, cortar e abrir\n\nFala integral e direção visual no roteiro 11-composicao-de-figuras.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-11-ideia-4",
-      "plannedVideo": "Título: Cobrir sem deixar buracos\n\nFala integral e direção visual no roteiro 11-composicao-de-figuras.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-11-ideia-5",
-      "plannedVideo": "Título: Mover sem mudar\n\nFala integral e direção visual no roteiro 11-composicao-de-figuras.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Cortar em partes ou tirar o que falta\n\nFala integral e direção visual no roteiro 11-composicao-de-figuras.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,21 +26,21 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: de um retângulo 5 por 7, tira-se um 3 por 2. Área total, menos o pedaço.",
+              "rever": "No vídeo: primeiro a área do retângulo todo, depois tire a área do pedaço.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Quantos quadradinhos tem o retângulo todo, de 5 por 7? Complete o registro.",
-                "hints": ["Conte uma linha: 7. Quantas linhas de 7 há?"],
+                "prompt": "Quantos quadradinhos tem o retângulo todo, de 6 por 9? Complete o registro.",
+                "hints": ["Conte uma linha inteira. Quantas linhas iguais a ela há?"],
                 "config": {
                   "mechanic": "aula_con_area",
                   "momento": 1,
-                  "colunas": 7,
-                  "linhas": 5,
+                  "colunas": 9,
+                  "linhas": 6,
                   "pedaco": {
-                    "x": 4,
+                    "x": 5,
                     "y": 0,
-                    "w": 3,
+                    "w": 4,
                     "h": 2
                   },
                   "contas": ["total", "sobra"],
@@ -65,8 +49,8 @@
                   "plano": ["Área toda", "Tirar o pedaço", "O que sobra"],
                   "tema": "#0b7a3e",
                   "previsao": {
-                    "pergunta": "O pedaço de 3 por 2 cobre quantos quadradinhos?",
-                    "opcoes": ["5", "6", "9"]
+                    "pergunta": "O pedaço de 2 linhas de 4 cobre quantos quadradinhos?",
+                    "opcoes": ["6", "8", "12"]
                   },
                   "situacao": {
                     "contexto": "Uma sala de 5 m por 7 m vai receber piso, menos um canto de 3 m por 2 m onde fica um armário fixo. Quantos m² de piso?",
@@ -87,33 +71,43 @@
                   "mechanic": "aula_con_area",
                   "lacunas": [
                     {
-                      "certo": 35,
+                      "certo": 54,
                       "erros": [
                         {
-                          "valor": 12,
-                          "fala": "5 mais 7 não conta os quadradinhos. São 5 linhas de 7."
-                        }
-                      ],
-                      "outro": "Conte: são 5 linhas, cada uma com 7 quadradinhos."
-                    },
-                    {
-                      "certo": 29,
-                      "erros": [
-                        {
-                          "valor": 35,
-                          "fala": "35 era antes de tirar."
+                          "valor": 15,
+                          "fala": "6 mais 9 soma os lados, não conta os quadradinhos. São 6 linhas de 9."
                         },
                         {
-                          "valor": 24,
-                          "fala": "24 é o contorno. A área conta os quadradinhos."
+                          "valor": 30,
+                          "fala": "30 é o contorno. A área conta os quadradinhos de dentro."
                         }
                       ],
-                      "outro": "Confira: 35 menos os 6 quadradinhos do pedaço."
+                      "outro": "Conte: são 6 linhas, cada uma com 9 quadradinhos."
+                    },
+                    {
+                      "certo": 46,
+                      "erros": [
+                        {
+                          "valor": 54,
+                          "fala": "54 era antes de tirar."
+                        },
+                        {
+                          "valor": 30,
+                          "fala": "30 é o contorno. A área conta os quadradinhos."
+                        },
+                        {
+                          "valor": 48,
+                          "fala": "Tirar 4 + 2 soma os lados do pedaço. Ele tem 2 linhas de 4 quadradinhos."
+                        }
+                      ],
+                      "outro": "Confira: a área toda menos os quadradinhos do pedaço."
                     }
                   ],
-                  "proximos": ["Isso, 35! Agora tire o pedaço: arraste para fora ou toque nele."],
+                  "proximos": [
+                    "Isso, a área toda! Agora tire o pedaço: arraste para fora ou toque nele."
+                  ],
                   "diminui": "Tirar diminui. O pedaço saiu do retângulo.",
-                  "explanation": "Isso! A área toda é 35. Tirando 6, sobram 29 quadradinhos.",
+                  "explanation": "Isso! A área toda é 6 × 9 = 54. O pedaço tem 2 × 4 = 8: sobram 46 quadradinhos.",
                   "previsao": 1,
                   "situacao": {
                     "metodo": 0,
@@ -126,7 +120,7 @@
                     "falas": [
                       "A sobra é decisão de compra, depois da conta: a área a cobrir continua 29 m².",
                       "O lugar não muda a conta: no meio da sala, o armário tiraria os mesmos 6 m².",
-                      "Isso! A área toda é 35. Tirando 6, sobram 29 quadradinhos."
+                      "Isso! A área toda é 6 × 9 = 54. O pedaço tem 2 × 4 = 8: sobram 46 quadradinhos."
                     ]
                   }
                 }
@@ -135,22 +129,22 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: área total, menos a área do pedaço que saiu.",
+              "rever": "No vídeo: recortar não muda a área de cada parte: o todo é a soma das partes.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora 7 por 6, tirando um pedaço de 3 por 2. Tire o pedaço e diga quanto sobra.",
-                "hints": ["Primeiro a área toda, depois tire o pedaço."],
+                "prompt": "Agora 7 linhas de 10, tirando um pedaço de 3 linhas de 4. Tire o pedaço e diga quanto sobra.",
+                "hints": ["Primeiro a área toda, de cabeça; depois tire o pedaço e a área dele."],
                 "config": {
                   "mechanic": "aula_con_area",
                   "momento": 2,
-                  "colunas": 7,
-                  "linhas": 6,
+                  "colunas": 10,
+                  "linhas": 7,
                   "pedaco": {
-                    "x": 4,
-                    "y": 0,
-                    "w": 3,
-                    "h": 2
+                    "x": 0,
+                    "y": 4,
+                    "w": 4,
+                    "h": 3
                   },
                   "contas": ["sobra"],
                   "registro": [2],
@@ -158,8 +152,8 @@
                   "plano": ["Área toda", "Tirar o pedaço", "O que sobra"],
                   "tema": "#0b7a3e",
                   "previsao": {
-                    "pergunta": "Com uma linha de 7 a mais, o que sobra aumenta quanto?",
-                    "opcoes": ["7", "6", "1"]
+                    "pergunta": "7 linhas de 10, sem um pedaço de 3 linhas de 4. Sobram mais de 60?",
+                    "opcoes": ["Mais de 60", "Até 60"]
                   },
                   "situacao": {
                     "contexto": "Um banner junta 2 lonas lado a lado, sem sobrepor: uma de 4 m por 3 m e outra de 2 m por 3 m. Quantos m² de lona há?",
@@ -180,27 +174,27 @@
                   "mechanic": "aula_con_area",
                   "lacunas": [
                     {
-                      "certo": 36,
+                      "certo": 58,
                       "erros": [
                         {
-                          "valor": 42,
-                          "fala": "42 era antes de tirar."
+                          "valor": 70,
+                          "fala": "70 era antes de tirar."
                         },
                         {
-                          "valor": 26,
-                          "fala": "26 é o contorno. A área conta os quadradinhos."
+                          "valor": 34,
+                          "fala": "34 é o contorno. A área conta os quadradinhos."
                         },
                         {
-                          "valor": 48,
-                          "fala": "Tirar diminui."
+                          "valor": 63,
+                          "fala": "Tirar 4 + 3 soma os lados do pedaço. Ele tem 3 linhas de 4 quadradinhos."
                         }
                       ],
-                      "outro": "Confira: a área toda, 6 linhas de 7, menos o pedaço."
+                      "outro": "Confira: a área toda, 7 linhas de 10, menos o pedaço."
                     }
                   ],
                   "diminui": "Tirar diminui.",
-                  "explanation": "Isso! 42 menos 6: sobram 36 quadradinhos.",
-                  "previsao": 0,
+                  "explanation": "Isso! 7 × 10 = 70, menos o pedaço de 3 × 4 = 12: sobram 58 quadradinhos.",
+                  "previsao": 1,
                   "situacao": {
                     "metodo": 1,
                     "falasMetodos": [
@@ -210,7 +204,7 @@
                     ],
                     "certa": 0,
                     "falas": [
-                      "Isso! 42 menos 6: sobram 36 quadradinhos.",
+                      "Isso! 7 × 10 = 70, menos o pedaço de 3 × 4 = 12: sobram 58 quadradinhos.",
                       "Não dobra: as lonas têm 12 e 6 m². O total é 12 + 6 = 18, não 24.",
                       "É coincidência: 6 + 3 + 6 + 3 = 18 mede a borda. Com lonas de 4 por 4 e 2 por 4, não bate."
                     ]
@@ -224,14 +218,14 @@
     },
     {
       "key": "video-11-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 11-composicao-de-figuras.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Conferir a solução: a tela da horta\n\nFala integral e direção visual no roteiro 11-composicao-de-figuras.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar compor sem perder a geometria, conferindo condições e resultado.",
+      "title": "O piso da cozinha em L",
+      "objective": "Calcular a área de uma figura em L como a área do retângulo todo menos a do pedaço retirado, ou como a soma das partes, dizer a unidade quadrada, justificar que recortar não muda a área de cada parte e distinguir área de contorno.",
       "intent": "explanation",
       "blockKeys": ["video-11-ideia"],
       "workspaceKey": null,
@@ -244,8 +238,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Peças que formam figuras",
-      "objective": "Explicar e aplicar compor sem perder a geometria, conferindo condições e resultado.",
+      "title": "Cortar em partes ou tirar o que falta",
+      "objective": "Calcular a área de uma figura em L como a área do retângulo todo menos a do pedaço retirado, ou como a soma das partes, dizer a unidade quadrada, justificar que recortar não muda a área de cada parte e distinguir área de contorno.",
       "intent": "explanation",
       "blockKeys": ["video-11-ideia-1"],
       "workspaceKey": null,
@@ -257,65 +251,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "O contorno da figura",
-      "objective": "Explicar e aplicar compor sem perder a geometria, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-11-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-11-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Dobrar, cortar e abrir",
-      "objective": "Explicar e aplicar compor sem perder a geometria, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-11-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-11-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Cobrir sem deixar buracos",
-      "objective": "Explicar e aplicar compor sem perder a geometria, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-11-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-11-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Mover sem mudar",
-      "objective": "Explicar e aplicar compor sem perder a geometria, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-11-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-11-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar compor sem perder a geometria, conferindo condições e resultado.",
+      "objective": "Calcular a área de uma figura em L como a área do retângulo todo menos a do pedaço retirado, ou como a soma das partes, dizer a unidade quadrada, justificar que recortar não muda a área de cada parte e distinguir área de contorno.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -328,8 +266,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar compor sem perder a geometria, conferindo condições e resultado.",
+      "title": "Conferir a solução: a tela da horta",
+      "objective": "Calcular a área de uma figura em L como a área do retângulo todo menos a do pedaço retirado, ou como a soma das partes, dizer a unidade quadrada, justificar que recortar não muda a área de cada parte e distinguir área de contorno.",
       "intent": "explanation",
       "blockKeys": ["video-11-conferir"],
       "workspaceKey": null,
@@ -341,5 +279,13 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
+  "retireBlockKeys": [
+    "verificacao",
+    "faca-voce-explorar",
+    "faca-voce-aplicar",
+    "video-11-ideia-2",
+    "video-11-ideia-3",
+    "video-11-ideia-4",
+    "video-11-ideia-5"
+  ]
 }

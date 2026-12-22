@@ -1,14 +1,14 @@
 # Aula 65 · Retas, planos e distâncias em três dimensões
 
-**Objetivo observável:** Aplicar e justificar a relação apresentada no complemento.
+**Objetivo observável:** Achar o ponto em que uma reta P = t · v fura um plano, substituindo as coordenadas da reta na equação do plano e resolvendo a equação em t, conferir no desenho, reconhecer quando há um ponto, nenhum ou a reta inteira e medir a distância no espaço pela raiz da soma dos quadrados.
 
 **Pré-requisitos e apoio:** Conferir o domínio dos fundamentos indicados no mapa do curso. Partir de experiências reais, explicitar pré-requisitos e permitir pausas. Linguagem adulta, com diagramas e exemplos completos.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-65.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. André e Débora, as versões adultas do Dedé e da Debinha no acervo flat 2D (`art/aulas/flat-2d/`, `andre` e `debora`, adultos jovens de 18 a 24 anos), vivem a situação real de cada clipe e, só nos clipes que o storyboard indica, dizem uma frase curta de adulto com a própria voz (uma decisão, uma dúvida prática ou um atalho tentador, nunca a resposta); todo adulto ilustrado é um dos dois. O Zappy fica nas atividades e aparece raramente no vídeo: além da abertura do curso, só nos clipes que o storyboard indica, como contraponto breve, com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.
 
-**Personagens adultos:** usar André e Débora como evoluções adultas do Dedé e da Debinha, mantendo fisionomia reconhecível. No Realizador aluno, representar adultos jovens de 18 a 24 anos; nos casos de mediação, ajustar ao papel da cena. A escolha do avatar docente Helena ou Júlio permanece independente.
+**Pausas:** cada `[short pause]` depois de uma pergunta, de uma previsão, de uma escolha de caminho ou de um pedido de conferência é a vez de quem assiste. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -16,46 +16,45 @@
 
 **Modelo:** Usar situação significativa e modelo visual antes de notação extensa. Explicar todos os fundamentos necessários, independentemente de idade ou escolaridade declarada.
 
-**Participacao:** Permitir escolher representação e forma de registro. Oferecer demonstração, áudio, consulta, pausas e retomada sem associar apoio a incapacidade.
+**Participação:** Permitir escolher representação e forma de registro. Oferecer demonstração, áudio, consulta, pausas e retomada sem associar apoio a incapacidade.
 
 **Retirada:** Combinar um próximo passo possível e testar em outro contexto. Ajustar a ajuda ao que foi observado, conservando acessibilidade e registro.
 
-**Evidencia:** Explicar uma decisão e verificar uma solução em situação nova. Diferenciar experiência de vida, operação da interface e compreensão matemática.
+**Evidência:** Explicar uma decisão e verificar uma solução em situação nova. Diferenciar experiência de vida, operação da interface e compreensão matemática.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · Retas, planos e distâncias em três dimensões
+## Parte 1 · Da reta para uma equação só
 
 **Clipe:** `video-65-ideia`
 
-**Na tela:** No "Um ponto do espaço tem coordenadas (x,y,z)", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "O André estuda para o Enem com o vídeo de um drone de vistoria: saindo da origem, a cada segundo ele anda dois metros para o leste, um para o norte e dois para cima.", quarto e sala do André; no notebook, o vídeo do drone subindo ao lado de um galpão. André à escrivaninha; Helena à esquerda. No "Se faz tempo que você não usa coordenadas: um ponto do espaço tem três números, x, y e z, quanto ele anda em cada direção.", eixos x, y, z em perspectiva; P(t) = t · (2, 1, 2) = (2t, t, 2t), t ≥ 0; a legenda: t = segundos; (2, 1, 2) = o vetor direção, não nulo; x, y, z = leste, norte, altura. No "Em um segundo, o drone anda a raiz de dois ao quadrado mais um ao quadrado mais dois ao quadrado, a raiz de nove, três metros.", |v| = √(2² + 1² + 2²) = √9 = 3; o segmento de um segundo acende na reta. No "A cobertura inclinada de um galpão está no plano x mais y mais z igual a trinta e cinco.", o plano x + y + z = 35 aparece como um triângulo cortando os três eixos; a reta do drone sobe em direção a ele. No "Em que segundo o drone toca a cobertura?", pausa de 3 s: o ponto do drone para antes do plano, com um ponto de interrogação. No "Troque x, y e z da equação do plano pelas coordenadas da reta: dois t mais t mais dois t é cinco t, igual a trinta e cinco.", 2t + t + 2t = 5t = 35 ⇒ t = 7; P = (14, 7, 14), e 14 + 7 + 14 = 35; o ponto acende no plano. No "E se as coordenadas da direção somassem zero?", ao lado: “0t = 35: nenhum ponto” e “0t = 0: a reta inteira no plano”, com uma reta paralela ao plano e outra deitada nele. No "Explique em voz alta por que substituir a reta no plano deixa uma equação com uma letra só.", pausa de 3 s: volta ao quarto com o desenho e a equação, parados.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Um ponto do espaço tem coordenadas (x,y,z). Entre A e B, a distância é a raiz da soma dos quadrados das três diferenças. Para A é igual a (0,0,0) e B é igual a (2,3,6), obtemos raiz de 4 mais 9 mais 36 é igual a 7. Uma reta pode ser A mais t·v; t percorre reais e v é um vetor direção não nulo. Um plano ax mais by mais cz é igual a d tem vetor normal (a,b,c) não nulo. Para localizar a interseção de uma reta com o plano, substitua suas três coordenadas na equação. Pode haver um ponto, nenhum ou a reta inteira. Em paralelismo e perpendicularidade, use direções e produtos escalares, sem inferir pela perspectiva.
+[upbeat, welcoming voice] O André estuda para o Enem com o vídeo de um drone de vistoria: saindo da origem, a cada segundo ele anda dois metros para o leste, um para o norte e dois para cima. [confident, clear, unhurried voice] Se faz tempo que você não usa coordenadas: um ponto do espaço tem três números, x, y e z, quanto ele anda em cada direção. A posição do drone no segundo t é P igual a t vezes dois, um, dois: x é dois t, y é t e z é dois t, com t maior ou igual a zero. [thoughtful] Em um segundo, o drone anda a raiz de dois ao quadrado mais um ao quadrado mais dois ao quadrado, a raiz de nove, três metros. A distância no espaço é a raiz da soma dos quadrados das três diferenças. [engaging, energetic, conversational voice] A cobertura inclinada de um galpão está no plano x mais y mais z igual a trinta e cinco. [curious] Em que segundo o drone toca a cobertura? [short pause] [confident, clear, unhurried voice] Troque x, y e z da equação do plano pelas coordenadas da reta: dois t mais t mais dois t é cinco t, igual a trinta e cinco. Então t é sete segundos, e o drone toca a cobertura no ponto catorze, sete, catorze. A substituição transforma três coordenadas numa equação só, em t. [thoughtful] E se as coordenadas da direção somassem zero? Viraria zero t igual a um número: nenhum ponto, ou a reta inteira no plano, quando o número é zero. [upbeat, encouraging voice] Explique em voz alta por que substituir a reta no plano deixa uma equação com uma letra só. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Um exemplo para conferir
+## Parte 2 · Andar na reta ou substituir
 
 **Clipe:** `video-65-aplicar`
 
-**Na tela:** No "Use a representação que ajudar a organizar os dados e registre uma previsão", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "Na mesa de estudo, a Débora traz uma questão de simulado: a reta t vezes um, um, dois fura o plano x mais y mais z igual a vinte e oito.", mesa de estudo; no caderno, a questão: P = t · (1, 1, 2) e x + y + z = 28. André e Débora sentados; Helena à esquerda. No "A Débora andou na reta, um t de cada vez: a soma das coordenadas dá quatro, oito, doze, até chegar a vinte e oito, em t igual a sete.", metade esquerda: a reta com marcas em t = 1, 2, 3…, e ao lado de cada uma a soma 4, 8, 12, … até 28 em t = 7. No "O André substituiu: t mais t mais dois t é quatro t, igual a vinte e oito, então t é sete.", metade direita, a mesma reta de partida: t + t + 2t = 4t = 28 ⇒ t = 7. No "O que cada método mostra que o outro não mostra?", pausa de 3 s: as duas metades paradas, lado a lado. No "O passeio da Débora mostra o ponto chegando ao plano, mas só serve com t inteiro e pequeno.", embaixo da Débora, o rótulo “Mostra o ponto chegando”; embaixo do André, “Qualquer t, de uma vez”. No "No quadro de decisão, duas torneiras enchem uma caixa-d’água de cento e oitenta litros, com sete e treze litros por minuto.", quadro de decisão. Situação: “Caixa de 180 L; torneiras de 7 e de 13 L por minuto.” Caminhos: “180 ÷ 13, a maior”; “Somar as duas em t minutos”; “Ver o preço da água”. Razão: vazia. No "Qual caminho dá o tempo para encher?", pausa de 3 s: os três caminhos pulsam, um de cada vez. No "Somar as duas: vinte t igual a cento e oitenta, nove minutos.", na área Razão: 7t + 13t = 20t = 180 ⇒ t = 9; “180 ÷ 13” riscado. No "Agora é a sua vez.", fusão para o palco do jogo da aula 65; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Substituir”, “Achar t”, “Conferir no desenho”. No "No jogo, P anda na reta t vezes um, dois, três, e o plano é x mais y mais z igual a dezoito.", visual do jogo: os eixos em perspectiva, o plano x + y + z = 18 e a reta t · (1, 2, 3) com P na origem. No "Faça a sua aposta: o t que leva P ao plano é igual a dezoito, perto de nove, ou abaixo de cinco?", pausa de 3 s: p não sai da origem.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Use a representação que ajudar a organizar os dados e registre uma previsão. Identifique as condições e a pergunta antes de decidir. Na reta (x,y,z) é igual a (0,0,0) mais t(1,2,3), qual t produz um ponto no plano x mais y mais z é igual a 36? Pause para preparar sua ideia. Depois continue para conferir. t mais 2t mais 3t é igual a 36; t é igual a 6. Compare o raciocínio com o modelo. Apoio de leitura continua disponível. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] Na mesa de estudo, a Débora traz uma questão de simulado: a reta t vezes um, um, dois fura o plano x mais y mais z igual a vinte e oito. Qual é o t? [engaging, energetic, conversational voice] A Débora andou na reta, um t de cada vez: a soma das coordenadas dá quatro, oito, doze, até chegar a vinte e oito, em t igual a sete. [confident, clear, unhurried voice] O André substituiu: t mais t mais dois t é quatro t, igual a vinte e oito, então t é sete. [curious] Os dois acharam sete. O que cada método mostra que o outro não mostra? [short pause] [pleased, lively voice] O passeio da Débora mostra o ponto chegando ao plano, mas só serve com t inteiro e pequeno. A substituição do André vale para qualquer t real. [thoughtful] No quadro de decisão, duas torneiras enchem uma caixa-d’água de cento e oitenta litros, com sete e treze litros por minuto. Os caminhos: dividir só pela maior; somar as duas em t minutos; ou ver o preço da água. [curious] Qual caminho dá o tempo para encher? [short pause] [pleased, lively voice] Somar as duas: vinte t igual a cento e oitenta, nove minutos. Dividir só pela maior esquece a outra torneira. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: primeiro, substituir; depois, achar t; e, por fim, conferir no desenho. [engaging, energetic, conversational voice] No jogo, P anda na reta t vezes um, dois, três, e o plano é x mais y mais z igual a dezoito. [curious] Faça a sua aposta: o t que leva P ao plano é igual a dezoito, perto de nove, ou abaixo de cinco? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Faça você na aula
+## Faça você
 
-Inserir o jogo depois do segundo vídeo. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a situação nova: tocar, num caso do dia a dia adulto, o caminho que usa a mesma matemática e escolher, entre três cartões, a razão da escolha.
 
-### Como no vídeo
+1. **Como no vídeo:** P anda na reta t(1, 2, 3). Qual t põe P no plano x + y + z = 18? Substitua primeiro. Rever: “No vídeo: troque x, y e z da equação do plano pelas coordenadas da reta.”
+2. **Agora outro caso:** Agora o plano é x + y + z = 12. Qual t põe P nele? Rever: “No vídeo: a substituição transforma três coordenadas numa equação só, em t.”
 
-P anda na reta t(1, 2, 3). Qual t põe P no plano x + y + z = 36? Substitua primeiro.
+**Verificação da apostila:** Na reta (x,y,z)=(0,0,0)+t(1,2,3), qual t produz um ponto no plano x+y+z=36? Referência para quem acompanha: t+2t+3t=36; t=6.
 
-### Agora outro caso
-
-Agora o plano é x + y + z = 24. Qual t põe P nele?
+**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

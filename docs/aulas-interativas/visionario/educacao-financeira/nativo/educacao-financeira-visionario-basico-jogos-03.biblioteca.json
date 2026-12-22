@@ -3837,8 +3837,8 @@
                     "config": { "mechanic": "fin_visionario", "game": 18, "round": 2 },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "O multiplicador é 1,10. Multiplique a referência de 8% por ele.",
-                      "prediction": "8,8%",
+                      "detail": "A 100% do CDI, o modelo rende R$ 160. Para chegar a R$ 176, o percentual precisa passar de 100%.",
+                      "prediction": "Menos",
                       "accepted": [[6]],
                       "reason": 1,
                       "explanation": "Montagem conferida.",
@@ -5570,7 +5570,7 @@
                     "solution": {
                       "mechanic": "fin_visionario",
                       "detail": "Os juros do segundo mês incidem sobre R$ 2.100.",
-                      "prediction": "R$ 2.205",
+                      "prediction": "Acima",
                       "accepted": [[6]],
                       "reason": 2,
                       "explanation": "Montagem conferida.",
@@ -8587,8 +8587,8 @@
                     "config": { "mechanic": "fin_visionario", "game": 40, "round": 2 },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "A queda totalizou R$ 100. Os pagamentos somaram R$ 250.",
-                      "prediction": "R$ 150",
+                      "detail": "A queda totalizou R$ 100. Os pagamentos somaram R$ 200.",
+                      "prediction": "R$ 100",
                       "accepted": [[5]],
                       "reason": 0,
                       "explanation": "Montagem conferida.",
@@ -9892,7 +9892,7 @@
                     "solution": {
                       "mechanic": "fin_visionario",
                       "detail": "O mês de espera para o crédito também conta no prazo.",
-                      "prediction": "4 meses",
+                      "prediction": "Não dá tempo",
                       "accepted": [[4]],
                       "reason": 0,
                       "explanation": "Montagem conferida.",

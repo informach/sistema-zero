@@ -1,14 +1,14 @@
 # Aula 43 · Escolher coordenadas para revelar relações
 
-**Objetivo observável:** Explicar e aplicar escolher coordenadas para revelar relações, conferindo condições e resultado.
+**Objetivo observável:** Marcar dois pontos pelo par (x, y), escolher uma origem que simplifica a conta, calcular a distância em linha reta pela soma dos quadrados das diferenças das coordenadas e prever como essa distância muda quando os dois lados crescem na mesma razão.
 
 **Pré-requisitos e apoio:** Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade. Partir de experiências reais, explicitar pré-requisitos e permitir pausas. Linguagem adulta, com diagramas e exemplos completos.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-43.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. André e Débora, as versões adultas do Dedé e da Debinha no acervo flat 2D (`art/aulas/flat-2d/`, `andre` e `debora`, adultos jovens de 18 a 24 anos), vivem a situação real de cada clipe e, só nos clipes que o storyboard indica, dizem uma frase curta de adulto com a própria voz (uma decisão, uma dúvida prática ou um atalho tentador, nunca a resposta); todo adulto ilustrado é um dos dois. O Zappy fica nas atividades e aparece raramente no vídeo: além da abertura do curso, só nos clipes que o storyboard indica, como contraponto breve, com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.
 
-**Personagens adultos:** usar André e Débora como evoluções adultas do Dedé e da Debinha, mantendo fisionomia reconhecível. No Realizador aluno, representar adultos jovens de 18 a 24 anos; nos casos de mediação, ajustar ao papel da cena. A escolha do avatar docente Helena ou Júlio permanece independente.
+**Pausas:** cada `[short pause]` depois de uma pergunta, de uma previsão, de uma escolha de caminho ou de um pedido de conferência é a vez de quem assiste. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -16,106 +16,57 @@
 
 **Modelo:** Usar situação significativa e modelo visual antes de notação extensa. Explicar todos os fundamentos necessários, independentemente de idade ou escolaridade declarada.
 
-**Participacao:** Permitir escolher representação e forma de registro. Oferecer demonstração, áudio, consulta, pausas e retomada sem associar apoio a incapacidade.
+**Participação:** Permitir escolher representação e forma de registro. Oferecer demonstração, áudio, consulta, pausas e retomada sem associar apoio a incapacidade.
 
 **Retirada:** Combinar um próximo passo possível e testar em outro contexto. Ajustar a ajuda ao que foi observado, conservando acessibilidade e registro.
 
-**Evidencia:** Explicar uma decisão e verificar uma solução em situação nova. Diferenciar experiência de vida, operação da interface e compreensão matemática.
+**Evidência:** Explicar uma decisão e verificar uma solução em situação nova. Diferenciar experiência de vida, operação da interface e compreensão matemática.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · A ideia que organiza a solução
+## Parte 1 · A origem que facilita a conta
 
 **Clipe:** `video-43-ideia`
 
-**Na tela:** No "Uma boa escolha de eixos pode transformar uma figura em relações simples", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "O André faz entregas de bicicleta no fim de semana.", quarto e sala do André; ele de pé ao lado da bicicleta, o celular na mão com o mapa em quadras. Helena à esquerda. No "Cada ponto tem um par (x, y): quantas quadras para a direita, o x, e quantas para cima, o y.", no mapa, os eixos x e y aparecem; o ponto (2, 1) acende com as setas “2 →” e “1 ↑”; embaixo, “(x, y): direita, depois cima”. No "A coleta é na loja, em dois, um; a entrega, em catorze, seis.", loja em (2, 1) e cliente em (14, 6) marcados na malha; a reta entre eles tracejada. No "Se faz tempo que você não usa Pitágoras: num triângulo retângulo, o quadrado do lado maior é a soma dos quadrados dos outros dois.", ao lado, um triângulo retângulo com o canto reto marcado; os três lados com quadrados desenhados sobre eles, o maior com o rótulo “a soma dos outros dois”. No "Ponha a origem na loja: o cliente fica a doze para a direita e cinco para cima.", a origem (0, 0) passa para a loja; o cliente vira (12, 5); o triângulo aparece com os lados “12” e “5” e o canto reto. No "Cento e quarenta e quatro mais vinte e cinco, cento e sessenta e nove, que é treze vezes treze: treze quadras.", embaixo do triângulo: 12² + 5² = 144 + 25 = 169 = 13 × 13; a reta ganha o rótulo “13”. No "Em geral, d é a raiz da diferença dos x ao quadrado mais a diferença dos y ao quadrado.", a notação aparece: d = √((x₂ − x₁)² + (y₂ − y₁)²); sob cada parte, o nome: “diferença dos x”, “diferença dos y”, “distância”. No "Mudar a origem muda os pares, não as diferenças: a distância entre dois pontos sai das diferenças das coordenadas, não da posição da origem.", a origem desliza para outro canto; os pares mudam, as diferenças 12 e 5 continuam com contorno verde. No "Com a origem na loja, qual é o par do cliente?", pausa de 3 s: a malha parada com a loja na origem; o par do cliente vazio, tracejado. No "Agora, no quadro: o André vai de três, dois até sete, cinco.", o quadro de decisão aparece com as três áreas fixas; na área Situação: “De (3, 2) até (7, 5), em quadras: a distância em linha reta?”. No "Caminhos: usar as diferenças, quatro e três; somar e dizer sete quadras; ou ver o tempo no aplicativo.", na área Caminhos, um de cada vez: “Usar as diferenças 4 e 3”, “Somar: 7 quadras”, “Ver o tempo no aplicativo”. No "Qual caminho dá a distância em linha reta?", pausa de 3 s: os três caminhos parados; a área Razão vazia, tracejada. No "As diferenças: dezesseis mais nove, vinte e cinco, cinco quadras.", o caminho 1 ganha contorno verde; na área Razão: “4² + 3² = 25 = 5 × 5”; o caminho em L de 7 aparece tracejado ao lado da reta de 5. No "Diga a distância entre um, um e quatro, cinco, começando pelas diferenças.", pausa de 3 s: volta ao quadro de decisão completo, parado, com a notação ao lado.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Uma boa escolha de eixos pode transformar uma figura em relações simples. Coloque uma origem num ponto útil e alinhe um eixo a um lado quando isso reduzir as incógnitas. Distância vem das diferenças de coordenadas; ponto médio usa médias. Uma reta pode ser escrita por equação linear; retas verticais pedem x constante, sem coeficiente angular finito. Interseções resolvem um sistema. A equação de uma circunferência expressa distância fixa ao centro. Para áreas, decomponha em triângulos ou use um determinante com orientação controlada. No espaço, pontos têm três coordenadas; distância, ponto médio, retas parametrizadas e planos precisam considerar as três dimensões. Coordenadas não autorizam supor ângulos ou simetrias ausentes: as posições escolhidas devem preservar todas as condições da figura.
+[upbeat, welcoming voice] O André faz entregas de bicicleta no fim de semana. No mapa do aplicativo, as quadras formam uma malha. [confident, clear, unhurried voice] Cada ponto tem um par (x, y): quantas quadras para a direita, o x, e quantas para cima, o y. [engaging, energetic, conversational voice] A coleta é na loja, em dois, um; a entrega, em catorze, seis. Qual a distância em linha reta? [thoughtful] Se faz tempo que você não usa Pitágoras: num triângulo retângulo, o quadrado do lado maior é a soma dos quadrados dos outros dois. [confident, clear, unhurried voice] Ponha a origem na loja: o cliente fica a doze para a direita e cinco para cima. Essas diferenças são os lados do triângulo. Cento e quarenta e quatro mais vinte e cinco, cento e sessenta e nove, que é treze vezes treze: treze quadras. Em geral, d é a raiz da diferença dos x ao quadrado mais a diferença dos y ao quadrado. [pleased, lively voice] Mudar a origem muda os pares, não as diferenças: a distância entre dois pontos sai das diferenças das coordenadas, não da posição da origem. [curious] Com a origem na loja, qual é o par do cliente? [short pause] [thoughtful] É doze, cinco. Agora, no quadro: o André vai de três, dois até sete, cinco. [engaging, energetic, conversational voice] Caminhos: usar as diferenças, quatro e três; somar e dizer sete quadras; ou ver o tempo no aplicativo. [curious] Qual caminho dá a distância em linha reta? [short pause] [pleased, lively voice] As diferenças: dezesseis mais nove, vinte e cinco, cinco quadras. Sete é o caminho em L pelas ruas, e o tempo responde outra pergunta. [upbeat, encouraging voice] Diga a distância entre um, um e quatro, cinco, começando pelas diferenças. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Distâncias e pontos médios
+## Parte 2 · A planta que dobrou
 
 **Clipe:** `video-43-ideia-1`
 
-**Na tela:** No "Comece dizendo o que esta situação pede", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: O ponto (5,3) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
+**Na tela:** No "O escritório da Débora vai mudar de sala.", escritório da Débora; ela e o André diante da planta aberta na mesa, com o cabo desenhado na diagonal. Helena à esquerda. No "Sete ao quadrado mais vinte e quatro ao quadrado: quarenta e nove mais quinhentos e setenta e seis, seiscentos e vinte e cinco.", na planta: 7² + 24² = 49 + 576 = 625 = 25 × 25; o cabo ganha o rótulo “25 m”. No "Na sala nova, tudo fica no dobro: catorze e quarenta e oito.", na metade esquerda, a conta do André em linhas: 14² + 48² = 196 + 2304 = 2500 = 50 × 50. No "A Débora não refaz.", na metade direita, na mesma altura: o triângulo pequeno e o grande, um dentro do outro, com “× 2” nos três lados; embaixo, 25 × 2 = 50. No "E se só a largura da sala dobrar, e a altura ficar em vinte e quatro?", pausa de 3 s: as duas metades paradas; na planta, só o 7 vira 14, e o 24 fica; um ponto de interrogação no “× 2”. No "Não vale.", na esquerda, 14² + 24² = 196 + 576 = 772, “≈ 27,8”; na direita, o “× 2” riscado com a etiqueta “lados em razões diferentes”. No "Refazer sempre funciona.", embaixo da esquerda, o rótulo “Sempre funciona”; embaixo da direita, “Prevê sem refazer, se os lados crescem juntos”. No "Agora é a sua vez.", fusão para o palco do jogo da aula 43; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Andar até B”, “Os dois lados”, “A reta AB”. No "A está na origem, e B, em quarenta e quatro, trinta e três.", visual do jogo: a malha com os eixos marcados de 11 em 11, A em (0, 0) e a bandeira de B em (44, 33). No "Antes de andar, aposte: a reta AB mede mais ou menos que quarenta e quatro mais trinta e três?", pausa de 3 s: o ponto parado em A; nenhuma reta desenhada.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Comece dizendo o que esta situação pede. Escolha desenho, tabela ou conta para acompanhá-la. Identifique os dados, a condição e a pergunta antes de decidir. O ponto (5,3) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Apenas x aumenta três: x é igual a 8. Se alguma operação ou palavra for nova, retome-a com o exemplo antes de avançar.
+[upbeat, welcoming voice] O escritório da Débora vai mudar de sala. Na planta, o cabo de rede vai do canto até um ponto sete metros à direita e vinte e quatro para cima, em linha reta. [confident, clear, unhurried voice] Sete ao quadrado mais vinte e quatro ao quadrado: quarenta e nove mais quinhentos e setenta e seis, seiscentos e vinte e cinco. Vinte e cinco metros de cabo. [engaging, energetic, conversational voice] Na sala nova, tudo fica no dobro: catorze e quarenta e oito. O André refaz a conta inteira: cento e noventa e seis mais dois mil trezentos e quatro, dois mil e quinhentos, cinquenta metros. A Débora não refaz. Os dois lados dobraram: o triângulo é o mesmo, ampliado. Se os dois lados crescem na mesma razão, a reta entre os pontos cresce nessa razão. Vinte e cinco vezes dois, cinquenta. [curious] E se só a largura da sala dobrar, e a altura ficar em vinte e quatro? A conta da Débora ainda vale? [short pause] [reassuring, encouraging voice] Não vale. O triângulo muda de forma, e a reta não dobra: refazendo, dá a raiz de setecentos e setenta e dois, perto de vinte e oito. A conta do André mostra isso. [pleased, lively voice] Refazer sempre funciona. A razão poupa a conta e explica o resultado, com uma condição: os dois lados crescem na mesma razão. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: andar até B, os dois lados e a reta AB. [engaging, energetic, conversational voice] A está na origem, e B, em quarenta e quatro, trinta e três. Cada quadrado vale onze. [curious] Antes de andar, aposte: a reta AB mede mais ou menos que quarenta e quatro mais trinta e três? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Parte 3 · Retas no plano
+## Faça você
 
-**Clipe:** `video-43-ideia-2`
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a situação nova: tocar, num caso do dia a dia adulto, o caminho que usa a mesma matemática e escolher, entre três cartões, a razão da escolha. Depois do jogo, o vídeo 3 (“Conferir a solução”) confere uma solução escrita em linhas, acha a condição que não valia e fecha a aula.
 
-**Na tela:** No "Use a representação que ajudar a organizar os dados e registre uma previsão", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Qual é a distância da origem ao ponto (2,3,6)? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
+1. **Como no vídeo:** A está em (0, 0). Leve o ponto até B = (44, 33). Cada quadrado vale 11. Rever: “No vídeo: a distância entre dois pontos sai das diferenças das coordenadas, não da posição da origem.”
+2. **Agora outro caso:** Agora cada quadrado vale 19. Leve o ponto até B = (76, 57) e ache AB. Rever: “No vídeo: se os dois lados crescem na mesma razão, a reta entre os pontos cresce nessa razão.”
 
-**Fala para ElevenLabs:**
+**Verificação da apostila:** A=(0,0) e B=(24,32). Qual é a distância AB? Referência para quem acompanha: Pitágoras: raiz de 576+1024=40.
 
-```text
-[engaging, energetic, conversational voice] Use a representação que ajudar a organizar os dados e registre uma previsão. Identifique os dados, a condição e a pergunta antes de decidir. Qual é a distância da origem ao ponto (2,3,6)? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Raiz de 2 ao quadrado mais 3 ao quadrado mais 6 ao quadrado é igual a raiz de 49 é igual a 7. Compare o raciocínio com o modelo. Apoio de leitura continua disponível.
-```
+**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
 
-## Parte 4 · Interseções e sistemas
-
-**Clipe:** `video-43-ideia-3`
-
-**Na tela:** No "Resolva este caso em etapas e mantenha um registro que permita retomar depois", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: A=(0,0) e B=(12,16). Qual é a distância AB? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Resolva este caso em etapas e mantenha um registro que permita retomar depois. Identifique os dados, a condição e a pergunta antes de decidir. A é igual a (0,0) e B é igual a (12,16). Qual é a distância AB? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Pitágoras: raiz de 144 mais 256 é igual a 20. Confira a unidade e as condições; você pode explicar por fala ou esquema antes da escrita.
-```
-
-## Parte 5 · Áreas e circunferências
-
-**Clipe:** `video-43-ideia-4`
-
-**Na tela:** No "Observe uma mudança na pergunta e decida quais partes do método permanecem úteis", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Na reta (x,y,z)=(0,0,0)+t(1,2,3), qual t produz um ponto no plano x+y+z=18? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Observe uma mudança na pergunta e decida quais partes do método permanecem úteis. Identifique os dados, a condição e a pergunta antes de decidir. Na reta (x,y,z) é igual a (0,0,0) mais t(1,2,3), qual t produz um ponto no plano x mais y mais z é igual a 18? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. t mais 2t mais 3t é igual a 18; t é igual a 3. Diga por que a resposta atende à situação, além de conferir a conta.
-```
-
-## Parte 6 · Coordenadas para resolver
-
-**Clipe:** `video-43-ideia-5`
-
-**Na tela:** No "Prepare uma justificativa para este novo caso, com o apoio necessário", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Os pontos A=(0,0), B=(4,0), C=(4,3) formam um triângulo. Encontre o ponto médio de AC e explique por que ele equidista dos três vértices. Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Prepare uma justificativa para este novo caso, com o apoio necessário. Identifique os dados, a condição e a pergunta antes de decidir. Os pontos A é igual a (0,0), B é igual a (4,0), C é igual a (4,3) formam um triângulo. Encontre o ponto médio de AC e explique por que ele equidista dos três vértices. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. M é igual a (2; 1,5), onde 1,5 é a coordenada vertical. MA é igual a MC é igual a 2,5; MB também é raiz de 2 ao quadrado mais 1,5 ao quadrado é igual a 2,5. É o ponto médio da hipotenusa de um triângulo retângulo. Combine uma retomada em outro contexto e observe se consegue escolher o método. A experiência anterior não dispensa essa verificação.
-```
-
-## Parte 7 · Uma escolha sua
+## Parte 3 · Conferir a solução: a fórmula com a origem no lugar errado
 
 **Clipe:** `video-43-conferir`
 
-**Na tela:** No "Escolher coordenadas que acrescentam uma simetria não dada, ou tentar usar inclinação finita numa reta vertical", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "No quintal de uma obra, a torneira fica em um, dois e o canteiro em quatro, seis, em metros.", mesa de estudo; o André com o caderno, o desenho do quintal em malha ao lado: torneira em (1, 2), canteiro em (4, 6), a mangueira enrolada com “6 m”. A Débora ao lado. Helena à esquerda. No "Ele escreveu em linhas.", solução em linhas numeradas, uma de cada vez: 1. “Torneira (1, 2); canteiro (4, 6).” 2. “d = √(x² + y²).” 3. “√(4² + 6²) = √52 > 7.” 4. “Não alcança: comprar outra.”. No "Procure a linha que não se sustenta.", pausa de 3 s: as quatro linhas paradas. No "É a linha dois.", a linha 2 ganha contorno; ao lado, a reta da origem até (4, 6) aparece em cinza, com o rótulo “até a origem, não até a torneira”. No "Com a origem na torneira, o canteiro fica nas diferenças: três para a direita e quatro para cima.", a origem passa para a torneira; o triângulo de lados 3 e 4 aparece, e a reta ganha “5 m”. No "O André reescreveu as linhas dois e três com as diferenças.", o André risca as linhas 2 e 3 e escreve “d = √(3² + 4²) = 5”; a linha 4 vira “Alcança: sobra 1 m”. A Débora confere. No "Diga em voz alta: quando a raiz de x ao quadrado mais y ao quadrado dá a distância entre dois pontos?", pausa de 3 s: a solução reescrita parada, com o triângulo 3, 4, 5 ao lado.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Escolher coordenadas que acrescentam uma simetria não dada, ou tentar usar inclinação finita numa reta vertical. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] No quintal de uma obra, a torneira fica em um, dois e o canteiro em quatro, seis, em metros. A mangueira tem seis metros. O André calculou se ela alcança. [engaging, energetic, conversational voice] Ele escreveu em linhas. Um: torneira em um, dois; canteiro em quatro, seis. Dois: a distância é a raiz de x ao quadrado mais y ao quadrado. Três: quatro ao quadrado mais seis ao quadrado dá cinquenta e dois, e a raiz passa de sete. Quatro: a mangueira não alcança; comprar outra. [curious] Procure a linha que não se sustenta. [short pause] [reassuring, encouraging voice] É a linha dois. A raiz de x ao quadrado mais y ao quadrado mede a distância até a origem. Ela só serve aqui se a torneira estiver em zero, zero, e não está: o André usou o canteiro sozinho. [confident, clear, unhurried voice] Com a origem na torneira, o canteiro fica nas diferenças: três para a direita e quatro para cima. Nove mais dezesseis, vinte e cinco: cinco metros. [pleased, lively voice] O André reescreveu as linhas dois e três com as diferenças. A mangueira de seis metros alcança, com folga de um metro. [upbeat, encouraging voice] Diga em voz alta: quando a raiz de x ao quadrado mais y ao quadrado dá a distância entre dois pontos? [short pause] Quando terminar, clique em Concluir aula.
 ```
-
-## Faça você na aula
-
-Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
-
-### Como no vídeo
-
-A está em (0, 0). Leve o ponto até B = (12, 16). Cada quadrado vale 4.
-
-### Agora outro caso
-
-Agora cada quadrado vale 8. Leve o ponto até B = (24, 32) e ache AB.

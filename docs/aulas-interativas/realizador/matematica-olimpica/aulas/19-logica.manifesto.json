@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-19-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 19-logica.roteiro.md, Parte 1."
+      "plannedVideo": "Título: A etiqueta do lote\n\nFala integral e direção visual no roteiro 19-logica.roteiro.md, Parte 1."
     },
     {
       "key": "video-19-ideia-1",
-      "plannedVideo": "Título: O que as pistas permitem concluir\n\nFala integral e direção visual no roteiro 19-logica.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-19-ideia-2",
-      "plannedVideo": "Título: Convencer com um argumento\n\nFala integral e direção visual no roteiro 19-logica.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-19-ideia-3",
-      "plannedVideo": "Título: Pistas e conclusões\n\nFala integral e direção visual no roteiro 19-logica.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-19-ideia-4",
-      "plannedVideo": "Título: Condições sem inversão\n\nFala integral e direção visual no roteiro 19-logica.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-19-ideia-5",
-      "plannedVideo": "Título: Argumentos e contraexemplos\n\nFala integral e direção visual no roteiro 19-logica.roteiro.md, Parte 6."
+      "plannedVideo": "Título: A volta da regra\n\nFala integral e direção visual no roteiro 19-logica.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,28 +26,28 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: todos os triangulares são listrados. Um cartão é triangular: ele é listrado.",
+              "rever": "No vídeo: uma regra com todo vale para cada caso do grupo, sem exceção.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Comece pelo plano: toque na placa e leia a regra.",
                 "hints": [
-                  "Leia a regra: ela fala de todo triângulo.",
-                  "O cartão é um triângulo. O que a regra diz dele?"
+                  "Leia a regra: ela fala de todo círculo.",
+                  "O cartão é um círculo. O que a regra garante para ele?"
                 ],
                 "config": {
                   "mechanic": "aula_con_pistas",
                   "momento": 1,
                   "regra": {
-                    "forma": "triangulo",
+                    "forma": "circulo",
                     "pintura": "listrado"
                   },
-                  "cartao": "triangulo",
+                  "cartao": "circulo",
                   "plano": ["Ler a regra", "Olhar o cartão", "Concluir"],
                   "tema": "#b5470a",
                   "previsao": {
-                    "pergunta": "Todo triângulo é listrado e o cartão é triângulo. \"É listrado\" é:",
-                    "opcoes": ["Certeza", "Só uma possibilidade"]
+                    "pergunta": "A regra fala de todo círculo, e o cartão é um círculo. A pintura dele é:",
+                    "opcoes": ["Certa pela regra", "Só um palpite"]
                   },
                   "situacao": {
                     "contexto": "Uma loja garante: toda compra acima de R$ 200 tem frete grátis. Sua compra deu R$ 250. O frete vai ser cobrado?",
@@ -84,8 +68,8 @@
                   "mechanic": "aula_con_pistas",
                   "falas": [
                     "Comece pelo plano: toque na placa e leia a regra.",
-                    "A regra: todo triângulo é listrado. Agora toque no cartão.",
-                    "O cartão é um triângulo. Como ele é por dentro?",
+                    "A regra: todo círculo é listrado. Agora toque no cartão.",
+                    "O cartão é um círculo. Como ele é por dentro?",
                     "Isso! Agora complete o registro: leve o desenho certo para a lacuna."
                   ],
                   "conclusao": {
@@ -93,11 +77,11 @@
                     "erros": [
                       {
                         "valor": "liso",
-                        "fala": "Liso não pode: a regra vale para todo triângulo."
+                        "fala": "Liso contradiz a regra: ela vale para todo círculo, sem exceção."
                       },
                       {
                         "valor": "nao",
-                        "fala": "Dá para saber, sim. A regra garante: todo triângulo é listrado."
+                        "fala": "Dá para saber, sim: o cartão é círculo, e a regra não deixa nenhum círculo de fora."
                       }
                     ]
                   },
@@ -106,11 +90,11 @@
                     "erros": [
                       {
                         "valor": "liso",
-                        "fala": "Liso não pode: o cartão é triângulo, e todo triângulo é listrado."
+                        "fala": "Liso contradiz a regra: o cartão é círculo, e ela vale para todo círculo."
                       }
                     ]
                   },
-                  "explanation": "Isso! A regra vale para todo triângulo: esse cartão é listrado.",
+                  "explanation": "Isso! A regra vale para todo círculo: esse cartão é listrado.",
                   "previsao": 0,
                   "situacao": {
                     "metodo": 2,
@@ -122,7 +106,7 @@
                     "certa": 1,
                     "falas": [
                       "Isso é costume, não garantia: sem a regra, a loja poderia cobrar o frete.",
-                      "Isso! A regra vale para todo triângulo: esse cartão é listrado.",
+                      "Isso! A regra vale para todo círculo: esse cartão é listrado.",
                       "Isso inverte a regra: uma promoção pode dar frete grátis numa compra de R$ 80."
                     ]
                   }
@@ -132,64 +116,64 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: confira cada pista sem trocar possível por necessário.",
+              "rever": "No vídeo: a volta de uma regra não vem junto com ela.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Um cartão é listrado. Precisa ser triângulo? Monte cartões e teste a regra.",
+                "prompt": "Um cartão é liso. Precisa ser triângulo? Monte cartões e teste a regra.",
                 "hints": [
-                  "Monte cartões listrados de várias formas e veja a tabela.",
-                  "Procure um cartão listrado que respeite a regra sem ser triângulo."
+                  "Monte cartões lisos de várias formas e veja a tabela.",
+                  "Leia o porquê de cada linha da tabela: o que a regra proíbe de verdade?"
                 ],
                 "config": {
                   "mechanic": "aula_con_pistas",
                   "momento": 2,
                   "regra": {
                     "forma": "triangulo",
-                    "pintura": "listrado"
+                    "pintura": "liso"
                   },
                   "respostaPorRazao": true,
                   "plano": ["Montar cartões", "Conferir a regra", "Concluir"],
                   "tema": "#b5470a",
                   "previsao": {
-                    "pergunta": "Agora o cartão é listrado. \"É triângulo\" passa a ser:",
-                    "opcoes": ["Certeza", "Só uma possibilidade"]
+                    "pergunta": "Agora a regra é: todo triângulo é liso. Um cartão liso precisa ser triângulo?",
+                    "opcoes": ["Precisa", "Não precisa"]
                   },
                   "situacao": {
-                    "contexto": "Na empresa, todo funcionário do turno da noite recebe adicional. Um contracheque veio com adicional. A pessoa precisa ser da noite?",
+                    "contexto": "No condomínio, todo apartamento do bloco B tem vaga coberta. Um carro está numa vaga coberta. O dono precisa morar no bloco B?",
                     "metodos": [
-                      "Achar um caso com adicional fora da noite",
-                      "Inverter: quem tem adicional é da noite",
-                      "Perguntar a um colega como funciona"
+                      "Ver se a regra proíbe vaga coberta em outro bloco",
+                      "Inverter: vaga coberta é do bloco B",
+                      "Perguntar ao porteiro de quem é o carro"
                     ],
-                    "pergunta": "Por que dá para confiar na resposta \"não precisa\"?",
+                    "pergunta": "Por que dá para responder “não precisa”?",
                     "razoes": [
-                      "Quase todo mundo com adicional trabalha à noite.",
-                      "A regra vale nos dois sentidos.",
-                      "Um caso que respeita a regra e não é da noite mostra que não precisa."
+                      "A maioria das vagas cobertas é do bloco B.",
+                      "Se todo B tem vaga coberta, toda vaga coberta é do B.",
+                      "A regra não proíbe vaga coberta fora do bloco B."
                     ]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_con_pistas",
                   "falas": [
-                    "Um cartão é listrado. Precisa ser triângulo? Monte cartões e teste a regra."
+                    "Um cartão é liso. Precisa ser triângulo? Monte cartões e teste a regra."
                   ],
-                  "dica": "Teste outras formas listradas.",
-                  "explanation": "Não precisa! Um listrado pode ser de outra forma e respeitar a regra.",
+                  "dica": "Teste outras formas lisas.",
+                  "explanation": "Não precisa! Um liso pode ser de outra forma e respeitar a regra.",
                   "previsao": 1,
                   "situacao": {
                     "metodo": 0,
                     "falasMetodos": [
-                      "É a mesma matemática da aula: hora extra de dia também paga adicional. Não precisa ser da noite.",
-                      "Isso troca a regra de lado: ela fala do turno da noite, não de todo adicional.",
+                      "É a mesma matemática da aula: a regra só fala do bloco B e não proíbe vaga coberta nos outros. Não precisa.",
+                      "Isso troca a regra de lado: ela fala de quem mora no bloco B, não de toda vaga coberta.",
                       "Faz sentido na vida, mas não responde: a pergunta é o que a regra obriga."
                     ],
                     "certa": 2,
                     "falas": [
-                      "\"Quase todos\" não é \"todos\": um caso de dia com adicional já basta para dizer não.",
-                      "Não vale: todo triângulo é listrado, e mesmo assim existe quadrado listrado.",
-                      "Não precisa! Um listrado pode ser de outra forma e respeitar a regra."
+                      "“A maioria” não é “todas”: uma vaga coberta do bloco A já basta para dizer não.",
+                      "Essa é a volta da regra, e ela não vem junto: a regra só fala de quem mora no B.",
+                      "Não precisa! Um liso pode ser de outra forma e respeitar a regra."
                     ]
                   }
                 }
@@ -201,14 +185,14 @@
     },
     {
       "key": "video-19-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 19-logica.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Conferir a solução: o domingo que paga mais\n\nFala integral e direção visual no roteiro 19-logica.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar pistas, certezas e contraexemplos, conferindo condições e resultado.",
+      "title": "A etiqueta do lote",
+      "objective": "Tirar de uma regra com “todo” a conclusão que vale com certeza para um caso do grupo, escrever a regra como ∀x ∈ G, P(x) dizendo o significado de cada símbolo e decidir, com um contraexemplo que respeita a regra, que a volta dela não vale.",
       "intent": "explanation",
       "blockKeys": ["video-19-ideia"],
       "workspaceKey": null,
@@ -221,8 +205,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "O que as pistas permitem concluir",
-      "objective": "Explicar e aplicar pistas, certezas e contraexemplos, conferindo condições e resultado.",
+      "title": "A volta da regra",
+      "objective": "Tirar de uma regra com “todo” a conclusão que vale com certeza para um caso do grupo, escrever a regra como ∀x ∈ G, P(x) dizendo o significado de cada símbolo e decidir, com um contraexemplo que respeita a regra, que a volta dela não vale.",
       "intent": "explanation",
       "blockKeys": ["video-19-ideia-1"],
       "workspaceKey": null,
@@ -234,65 +218,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Convencer com um argumento",
-      "objective": "Explicar e aplicar pistas, certezas e contraexemplos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-19-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-19-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Pistas e conclusões",
-      "objective": "Explicar e aplicar pistas, certezas e contraexemplos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-19-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-19-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Condições sem inversão",
-      "objective": "Explicar e aplicar pistas, certezas e contraexemplos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-19-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-19-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Argumentos e contraexemplos",
-      "objective": "Explicar e aplicar pistas, certezas e contraexemplos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-19-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-19-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar pistas, certezas e contraexemplos, conferindo condições e resultado.",
+      "objective": "Tirar de uma regra com “todo” a conclusão que vale com certeza para um caso do grupo, escrever a regra como ∀x ∈ G, P(x) dizendo o significado de cada símbolo e decidir, com um contraexemplo que respeita a regra, que a volta dela não vale.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -305,8 +233,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar pistas, certezas e contraexemplos, conferindo condições e resultado.",
+      "title": "Conferir a solução: o domingo que paga mais",
+      "objective": "Tirar de uma regra com “todo” a conclusão que vale com certeza para um caso do grupo, escrever a regra como ∀x ∈ G, P(x) dizendo o significado de cada símbolo e decidir, com um contraexemplo que respeita a regra, que a volta dela não vale.",
       "intent": "explanation",
       "blockKeys": ["video-19-conferir"],
       "workspaceKey": null,
@@ -318,5 +246,12 @@
       }
     }
   ],
-  "retireBlockKeys": ["faca-voce-explorar", "faca-voce-aplicar"]
+  "retireBlockKeys": [
+    "faca-voce-explorar",
+    "faca-voce-aplicar",
+    "video-19-ideia-2",
+    "video-19-ideia-3",
+    "video-19-ideia-4",
+    "video-19-ideia-5"
+  ]
 }

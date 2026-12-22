@@ -1,14 +1,14 @@
 # Aula 27 · Pontos e movimentos no plano
 
-**Objetivo observável:** Explicar e aplicar pontos e movimentos no plano, conferindo condições e resultado.
+**Objetivo observável:** Localizar um ponto pelo par ordenado (horizontal, vertical), achar a distância em linha reta pela soma dos quadrados dos lados, usar a unidade da malha para escalar essa distância e reconhecer que a conta vale com ângulo reto e a mesma unidade nos dois eixos.
 
 **Pré-requisitos e apoio:** Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade. Partir de experiências reais, explicitar pré-requisitos e permitir pausas. Linguagem adulta, com diagramas e exemplos completos.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-27.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. André e Débora, as versões adultas do Dedé e da Debinha no acervo flat 2D (`art/aulas/flat-2d/`, `andre` e `debora`, adultos jovens de 18 a 24 anos), vivem a situação real de cada clipe e, só nos clipes que o storyboard indica, dizem uma frase curta de adulto com a própria voz (uma decisão, uma dúvida prática ou um atalho tentador, nunca a resposta); todo adulto ilustrado é um dos dois. O Zappy fica nas atividades e aparece raramente no vídeo: além da abertura do curso, só nos clipes que o storyboard indica, como contraponto breve, com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.
 
-**Personagens adultos:** usar André e Débora como evoluções adultas do Dedé e da Debinha, mantendo fisionomia reconhecível. No Realizador aluno, representar adultos jovens de 18 a 24 anos; nos casos de mediação, ajustar ao papel da cena. A escolha do avatar docente Helena ou Júlio permanece independente.
+**Pausas:** cada `[short pause]` depois de uma pergunta, de uma previsão, de uma escolha de caminho ou de um pedido de conferência é a vez de quem assiste. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -16,106 +16,57 @@
 
 **Modelo:** Usar situação significativa e modelo visual antes de notação extensa. Explicar todos os fundamentos necessários, independentemente de idade ou escolaridade declarada.
 
-**Participacao:** Permitir escolher representação e forma de registro. Oferecer demonstração, áudio, consulta, pausas e retomada sem associar apoio a incapacidade.
+**Participação:** Permitir escolher representação e forma de registro. Oferecer demonstração, áudio, consulta, pausas e retomada sem associar apoio a incapacidade.
 
 **Retirada:** Combinar um próximo passo possível e testar em outro contexto. Ajustar a ajuda ao que foi observado, conservando acessibilidade e registro.
 
-**Evidencia:** Explicar uma decisão e verificar uma solução em situação nova. Diferenciar experiência de vida, operação da interface e compreensão matemática.
+**Evidência:** Explicar uma decisão e verificar uma solução em situação nova. Diferenciar experiência de vida, operação da interface e compreensão matemática.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · A ideia que organiza a solução
+## Parte 1 · O caminho pelas ruas e a linha reta
 
 **Clipe:** `video-27-ideia`
 
-**Na tela:** No "Um par ordenado funciona como endereço: primeiro a posição horizontal, depois a vertical, em relação à", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "No fim de semana, o André faz entregas de bicicleta.", quarto e sala do André; ele com o celular, o mapa do bairro em quadrículas aberto; a partida na origem e o destino em (5, 12). Helena à esquerda. No "Um par ordenado é um endereço: primeiro a coordenada horizontal, depois a vertical.", o plano cartesiano com os eixos x e y; o ponto (5, 12) acende; ao lado, (12, 5) aparece apagado com “outro ponto”; sob o par, “(horizontal, vertical)”. No "Se pedalo cinco quadras e depois doze, a distância não é dezessete?", o Zappy aparece ao lado do caminho em L, desenhado pelas ruas, longe do destino. No "Boa pergunta, Zappy.", o caminho em L e a reta da partida ao destino formam um triângulo; o canto entre as ruas ganha a marca de ângulo reto. No "Se faz tempo que você não usa quadrados: cinco ao quadrado é cinco vezes cinco.", sobre cada lado, um quadrado: 5² = 25 e 12² = 144; embaixo, 25 + 144 = 169 = 13 · 13; a reta ganha “13”. No "Isso é o teorema de Pitágoras, e vale no triângulo retângulo: as ruas se cruzam em ângulo reto, e a quadra tem o mesmo tamanho nos dois sentidos.", embaixo: d² = a² + b², com “a e b: os lados do ângulo reto” e “d: a reta”; a condição: “ângulo reto e a mesma unidade nos dois eixos”. No "No quadro, uma decisão da Débora: ela quer um cabo de internet esticado de um canto da sala ao canto oposto, numa sala de dois metros e quarenta por três metros e vinte.", o quadro de decisão aparece com as três áreas fixas; na área Situação: “Cabo esticado de canto a canto; sala de 2,4 m por 3,2 m”. No "Três caminhos: somar os quadrados dos lados e achar a raiz; somar os dois lados; ou medir o perímetro da sala.", na área Caminhos, três cartões: “Quadrados e raiz”, “Somar os lados”, “Perímetro da sala”. No "Qual caminho dá o comprimento do cabo, e por quê?", pausa de 3 s: a área Razão vazia, tracejada. No "Os quadrados somam dezesseis, e quatro vezes quatro é dezesseis: quatro metros de cabo.", na área Razão: “5,76 + 10,24 = 16 = 4 · 4: quatro metros”; o cartão “Somar os lados” ganha “caminho pelas paredes”. No "Diga em voz alta a distância em linha reta de uma entrega em oito, quinze, pela soma dos quadrados.", pausa de 3 s: volta ao quadro de decisão completo, parado, com o triângulo do mapa ao lado.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Um par ordenado funciona como endereço: primeiro a posição horizontal, depois a vertical, em relação à origem e às unidades dos eixos. Trocar as coordenadas geralmente muda o ponto. Uma translação acrescenta o mesmo deslocamento aos pontos da figura; uma reflexão no eixo horizontal troca o sinal da coordenada vertical. Distância em linha reta é diferente de comprimento de um caminho pela malha. Para distâncias horizontais ou verticais, use a diferença das coordenadas; em outros casos, se houver pré-requisito, construa um triângulo retângulo. O ponto médio usa a média de cada coordenada. Um desenho com escalas diferentes nos eixos pode distorcer ângulos e comprimentos aparentes. Leia os valores e as unidades antes de tirar conclusões geométricas.
+[upbeat, welcoming voice] No fim de semana, o André faz entregas de bicicleta. No mapa do bairro, a partida fica na origem e a entrega em cinco, doze: cinco quadras para leste e doze para o norte. [confident, clear, unhurried voice] Um par ordenado é um endereço: primeiro a coordenada horizontal, depois a vertical. Cinco, doze é um ponto; doze, cinco é outro. [curious] Se pedalo cinco quadras e depois doze, a distância não é dezessete? [thoughtful] Boa pergunta, Zappy. Dezessete é o caminho pelas ruas. A distância em linha reta é o terceiro lado de um triângulo retângulo, e ela é mais curta. [confident, clear, unhurried voice] Se faz tempo que você não usa quadrados: cinco ao quadrado é cinco vezes cinco. Some os quadrados dos lados, vinte e cinco mais cento e quarenta e quatro, e procure o número que, vezes ele mesmo, dá a soma: treze. [thoughtful] Isso é o teorema de Pitágoras, e vale no triângulo retângulo: as ruas se cruzam em ângulo reto, e a quadra tem o mesmo tamanho nos dois sentidos. No quadro, uma decisão da Débora: ela quer um cabo de internet esticado de um canto da sala ao canto oposto, numa sala de dois metros e quarenta por três metros e vinte. [engaging, energetic, conversational voice] Três caminhos: somar os quadrados dos lados e achar a raiz; somar os dois lados; ou medir o perímetro da sala. [curious] Qual caminho dá o comprimento do cabo, e por quê? [short pause] [pleased, lively voice] Os quadrados somam dezesseis, e quatro vezes quatro é dezesseis: quatro metros de cabo. Somar os lados mede o caminho pelas paredes; o perímetro responde a outra pergunta. [upbeat, encouraging voice] Diga em voz alta a distância em linha reta de uma entrega em oito, quinze, pela soma dos quadrados. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Endereço de um ponto
+## Parte 2 · A planta na malha: quanto vale cada quadrado
 
 **Clipe:** `video-27-ideia-1`
 
-**Na tela:** No "Comece dizendo o que esta situação pede", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: O ponto (5,3) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
+**Na tela:** No "Na mesa de estudo, os dois conferem a planta de um terreno desenhada numa malha.", mesa de estudo à noite; André e Débora sentados diante da planta em papel quadriculado: o portão, o poste, “cada quadrado: 7 m”. Helena à esquerda. No "A Débora passa tudo para metros, cinquenta e seis e quarenta e dois, soma os quadrados na calculadora e acha a raiz: setenta metros.", na metade esquerda, a conta da Débora: lados 56 m e 42 m; a calculadora com a soma dos quadrados e a raiz: 70 m. No "O André fica nos quadrados: oito e seis dão dez quadrados em linha reta, porque sessenta e quatro mais trinta e seis é cem.", na metade direita, na mesma altura: 8² + 6² = 64 + 36 = 100 = 10 · 10; embaixo, 10 · 7 m = 70 m. No "E se cada quadrado valesse sete metros na horizontal e quatro na vertical?", pausa de 3 s: as duas metades paradas; na planta, os rótulos mudam: “7 m” na horizontal, “4 m” na vertical. No "Aí a conta do André não serve: a malha deixou de ter o mesmo tamanho nos dois sentidos.", na direita, a conta em quadrados ganha a etiqueta “só com a mesma unidade”; na esquerda, os lados viram 56 m e 24 m e a conta segue. No "Os metros sempre funcionam.", embaixo da esquerda, o rótulo “Sempre funciona”; embaixo da direita, “Poupa contas, com a mesma unidade nos dois eixos”. No "Agora é a sua vez.", fusão para o palco do jogo da aula 27; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Andar até B”, “Os dois lados”, “A reta AB”. No "A está na origem, B é o ponto dezoito, vinte e quatro, e cada quadrado vale seis.", visual do jogo: a malha com os eixos rotulados de 6 em 6, A em (0, 0) e B em (18, 24); o ponto parado em A. No "Antes de andar, aposte: a reta AB é menor que dezoito mais vinte e quatro?", pausa de 3 s: o ponto continua em A; nada se mexe.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Comece dizendo o que esta situação pede. Escolha desenho, tabela ou conta para acompanhá-la. Identifique os dados, a condição e a pergunta antes de decidir. O ponto (5,3) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Apenas x aumenta três: x é igual a 8. Se alguma operação ou palavra for nova, retome-a com o exemplo antes de avançar.
+[upbeat, welcoming voice] Na mesa de estudo, os dois conferem a planta de um terreno desenhada numa malha. Do portão ao poste, são oito quadrados para a direita e seis para cima, e cada quadrado vale sete metros. [engaging, energetic, conversational voice] A Débora passa tudo para metros, cinquenta e seis e quarenta e dois, soma os quadrados na calculadora e acha a raiz: setenta metros. O André fica nos quadrados: oito e seis dão dez quadrados em linha reta, porque sessenta e quatro mais trinta e seis é cem. Dez quadrados de sete metros: setenta metros. [curious] E se cada quadrado valesse sete metros na horizontal e quatro na vertical? [short pause] [reassuring, encouraging voice] Aí a conta do André não serve: a malha deixou de ter o mesmo tamanho nos dois sentidos. A da Débora continua: cinquenta e seis e vinte e quatro metros, quadrados somados, e a raiz. [pleased, lively voice] Os metros sempre funcionam. Ficar nos quadrados poupa contas grandes e mostra que, com a mesma unidade nos dois eixos, a reta cresce na mesma razão da unidade. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: andar até B, os dois lados e a reta AB. [engaging, energetic, conversational voice] A está na origem, B é o ponto dezoito, vinte e quatro, e cada quadrado vale seis. [curious] Antes de andar, aposte: a reta AB é menor que dezoito mais vinte e quatro? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Parte 3 · Andar pela malha
+## Faça você
 
-**Clipe:** `video-27-ideia-2`
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a situação nova: tocar, num caso do dia a dia adulto, o caminho que usa a mesma matemática e escolher, entre três cartões, a razão da escolha. Depois do jogo, o vídeo 3 (“Conferir a solução”) confere uma solução escrita em linhas, acha a condição que não valia e fecha a aula.
 
-**Na tela:** No "Use a representação que ajudar a organizar os dados e registre uma previsão", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: O ponto (6,4) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
+1. **Como no vídeo:** A está em (0, 0). Leve o ponto até B = (18, 24). Cada quadrado vale 6. Rever: “No vídeo: primeiro a coordenada horizontal, depois a vertical. Some os quadrados dos lados. Procure o número que, vezes ele mesmo, dá a soma.”
+2. **Agora outro caso:** Agora cada quadrado vale 13. Leve o ponto até B = (52, 39) e ache AB. Rever: “No vídeo: com a mesma unidade nos dois eixos, a reta cresce na mesma razão da unidade.”
 
-**Fala para ElevenLabs:**
+**Verificação da apostila:** A=(0,0) e B=(24,32). Qual é a distância AB? Referência para quem acompanha: Pitágoras: raiz de 576+1024=40.
 
-```text
-[engaging, energetic, conversational voice] Use a representação que ajudar a organizar os dados e registre uma previsão. Identifique os dados, a condição e a pergunta antes de decidir. O ponto (6,4) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Apenas x aumenta três: x é igual a 9. Compare o raciocínio com o modelo. Apoio de leitura continua disponível.
-```
+**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
 
-## Parte 4 · Distâncias e áreas na malha
-
-**Clipe:** `video-27-ideia-3`
-
-**Na tela:** No "Resolva este caso em etapas e mantenha um registro que permita retomar depois", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: A=(0,0) e B=(12,16). Qual é a distância AB? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Resolva este caso em etapas e mantenha um registro que permita retomar depois. Identifique os dados, a condição e a pergunta antes de decidir. A é igual a (0,0) e B é igual a (12,16). Qual é a distância AB? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Pitágoras: raiz de 144 mais 256 é igual a 20. Confira a unidade e as condições; você pode explicar por fala ou esquema antes da escrita.
-```
-
-## Parte 5 · Simetria e reflexão por coordenadas
-
-**Clipe:** `video-27-ideia-4`
-
-**Na tela:** No "Observe uma mudança na pergunta e decida quais partes do método permanecem úteis", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: A=(0,0) e B=(18,24). Qual é a distância AB? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Observe uma mudança na pergunta e decida quais partes do método permanecem úteis. Identifique os dados, a condição e a pergunta antes de decidir. A é igual a (0,0) e B é igual a (18,24). Qual é a distância AB? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Pitágoras: raiz de 324 mais 576 é igual a 30. Diga por que a resposta atende à situação, além de conferir a conta.
-```
-
-## Parte 6 · Coordenadas para argumentar
-
-**Clipe:** `video-27-ideia-5`
-
-**Na tela:** No "Prepare uma justificativa para este novo caso, com o apoio necessário", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Os pontos A=(0,0), B=(4,0), C=(4,3) formam um triângulo. Encontre o ponto médio de AC e explique por que ele equidista dos três vértices. Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Prepare uma justificativa para este novo caso, com o apoio necessário. Identifique os dados, a condição e a pergunta antes de decidir. Os pontos A é igual a (0,0), B é igual a (4,0), C é igual a (4,3) formam um triângulo. Encontre o ponto médio de AC e explique por que ele equidista dos três vértices. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. M é igual a (2; 1,5), onde 1,5 é a coordenada vertical. MA é igual a MC é igual a 2,5; MB também é raiz de 2 ao quadrado mais 1,5 ao quadrado é igual a 2,5. É o ponto médio da hipotenusa de um triângulo retângulo. Combine uma retomada em outro contexto e observe se consegue escolher o método. A experiência anterior não dispensa essa verificação.
-```
-
-## Parte 7 · Uma escolha sua
+## Parte 3 · Conferir a solução: quando a rua não cruza em ângulo reto
 
 **Clipe:** `video-27-conferir`
 
-**Na tela:** No "Trocar a ordem do par ou medir pelo desenho quando os eixos usam escalas diferentes", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "Antes da aula, a Débora quer saber a distância em linha reta da estação de trem até o cursinho, para comparar com o caminho a pé.", sala do cursinho; Débora com o mapa do centro no celular, projetado no quadro: a avenida, a rua que sai dela e os dois pontos. André numa carteira. Helena à esquerda. No "Ela escreveu em linhas.", solução em linhas numeradas, uma de cada vez: 1. “Lados: 8 e 15 quadras.” 2. “8² + 15² = 64 + 225 = 289.” 3. “17 · 17 = 289.” 4. “17 quadras em linha reta.”. No "Olhe o mapa da Débora e procure a linha que não se sustenta.", pausa de 3 s: nada se mexe; as quatro linhas paradas e, ao lado, o mapa: a rua sai da avenida num canto aberto, sem a marca de ângulo reto. No "A linha dois usou Pitágoras, que vale só no triângulo retângulo.", a linha 2 ganha contorno; no mapa, o canto entre a avenida e a rua ganha o arco “maior que 90°”, e a reta, a etiqueta “mais de 17”. No "Com o canto reto, dá dezessete; com um canto mais aberto, a reta cresce; com um mais fechado, ela diminui.", três triângulos lado a lado, com os mesmos lados 8 e 15: canto fechado, reto e aberto; a reta cresce da esquerda para a direita. No "A Débora reescreveu a linha dois: a rua não cruza a avenida em ângulo reto; medir a reta no mapa, pela escala, ou usar outra relação dos triângulos.", Débora risca a linha 2 e escreve “Sem ângulo reto: medir a reta no mapa, pela escala.”; André confere da carteira. No "Diga em voz alta a condição para somar os quadrados dos lados e achar a distância.", pausa de 3 s: a solução reescrita parada, com os três triângulos embaixo.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Trocar a ordem do par ou medir pelo desenho quando os eixos usam escalas diferentes. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] Antes da aula, a Débora quer saber a distância em linha reta da estação de trem até o cursinho, para comparar com o caminho a pé. No mapa: oito quadras por uma avenida e quinze por uma rua que sai dela. [engaging, energetic, conversational voice] Ela escreveu em linhas. Um: os lados medem oito e quinze quadras. Dois: oito ao quadrado mais quinze ao quadrado, sessenta e quatro mais duzentos e vinte e cinco, duzentos e oitenta e nove. Três: dezessete vezes dezessete é duzentos e oitenta e nove. Quatro: são dezessete quadras em linha reta. [curious] Olhe o mapa da Débora e procure a linha que não se sustenta. [short pause] [reassuring, encouraging voice] A linha dois usou Pitágoras, que vale só no triângulo retângulo. Ali a rua sai da avenida num canto aberto, maior que o reto, e a reta até o cursinho fica maior que dezessete quadras. [confident, clear, unhurried voice] Com o canto reto, dá dezessete; com um canto mais aberto, a reta cresce; com um mais fechado, ela diminui. A soma dos quadrados é a conta do canto reto. [pleased, lively voice] A Débora reescreveu a linha dois: a rua não cruza a avenida em ângulo reto; medir a reta no mapa, pela escala, ou usar outra relação dos triângulos. [upbeat, encouraging voice] Diga em voz alta a condição para somar os quadrados dos lados e achar a distância. [short pause] Quando terminar, clique em Concluir aula.
 ```
-
-## Faça você na aula
-
-Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
-
-### Como no vídeo
-
-A está em (0, 0). Leve o ponto até B = (18, 24). Cada quadrado vale 6.
-
-### Agora outro caso
-
-Agora cada quadrado vale 8. Leve o ponto até B = (24, 32) e ache AB.

@@ -8,6 +8,8 @@ import {
 import {
   calcular,
   cenarios,
+  PARADA_PEDIDOS,
+  quadrosDoExemplo,
   simularFila,
   simularOficina,
 } from '../src/components/activity-library/games/explorador/oficina-simulador'
@@ -68,13 +70,17 @@ test('O programa gerado executa instruções em ordem, uma etiqueta não emite s
     'Senha 43',
   ])
   expect(simularOficina(cena(10), [0, 1])).toHaveLength(1)
-  expect(simularOficina(cena(10, 1), [1, 0, 1]).at(-1)?.barras).toEqual([4, 0])
+  expect(simularOficina(cena(10, 1), [1, 0, 1]).at(-1)?.barras).toEqual([PARADA_PEDIDOS, 0])
+  expect(simularOficina(cena(10, 1), [0, 0, 1])).toHaveLength(PARADA_PEDIDOS - 1)
+  expect(simularOficina(cena(10, 1), [0, 0, 1]).at(-1)?.nota).toContain('um pedido na fila')
 })
 test('O carrinho percorre a rota e nenhuma escolha atravessa a caixa', () => {
   expect(simularOficina(cena(11), [0, 1, 1]).at(-1)?.caminho).toEqual([3, 0, 1, 2])
   expect(simularOficina(cena(11), [1, 1, 0]).at(-1)?.caminho).toEqual([3])
   for (const v of [0, 1, 2])
-    expect(simularOficina(cena(11, 1), [1, v]).map((q) => q.robo)).toEqual([1, 2, 2])
+    expect(simularOficina(cena(11, 1), [1, v]).map((q) => q.robo)).toEqual([1, 2, 3, 3])
+  expect(simularOficina(cena(11, 1), [1, 0]).at(-1)?.nota).toContain('colisão')
+  expect(simularOficina(cena(11, 1), [0, 1])).toHaveLength(1)
   expect(simularOficina(cena(11, 1), [1, 2]).at(-1)?.nota).toContain('aviso')
 })
 test('A agenda conserva lugares e pessoas, inclusive nos extremos, e preserva as duas soluções', () => {
@@ -112,4 +118,39 @@ test('A comparação preserva os dois cenários apenas quando solicitada e mostr
     expect(simularOficina(cena(15, 1), [a, 0, 0]).at(-1)?.comparacao).toBeUndefined()
     expect(simularOficina(cena(15, 1), [a, 1, 1]).at(-1)?.comparacao?.[0]).toContain('oculta')
   }
+})
+test('A rotina importada soma registro e revisão, e o tempo total está entre as opções', () => {
+  const c = cena(12)
+  const tempos = c.grupos[2]!.opcoes
+  for (const [plano, barras] of [
+    [
+      [1, 0, 1],
+      [10, 12, 22],
+    ],
+    [
+      [0, 0, 2],
+      [40, 12, 52],
+    ],
+    [
+      [1, 1, 0],
+      [10, 0, 10],
+    ],
+  ] as const) {
+    const fim = simularOficina(c, plano).at(-1)!
+    expect(fim.barras).toEqual([...barras])
+    expect(tempos).toContain(barras[2] + ' min')
+  }
+})
+test('O exemplo monta o plano da cena, uma escolha por quadro, e para antes do resultado', () => {
+  for (let n = 1; n <= 15; n++)
+    for (const j of [0, 1]) {
+      const c = cena(n, j)
+      const exemplo = c.exemplo ?? []
+      expect(exemplo).toHaveLength(c.grupos.length)
+      const quadros = quadrosDoExemplo(c)
+      expect(quadros).toHaveLength(c.grupos.length + 1)
+      expect(quadros.at(-1)?.texto).toBe('Exemplo montado')
+      const resultado = simularOficina(c, exemplo).at(-1)?.texto
+      expect(quadros.map((q) => q.texto)).not.toContain(resultado)
+    }
 })

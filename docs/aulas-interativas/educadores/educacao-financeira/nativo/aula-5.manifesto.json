@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: O valor inicial como referência\n\nDistinguir capital, juros e montante e calcular crescimento simples com taxa e prazo compatíveis.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a05-p01"
+      "plannedVideo": "Título: O valor inicial como referência\n\nDistinguir capital, juros e montante, converter a taxa para a unidade do prazo e calcular juros simples sobre a base fixa, reconhecendo o crescimento linear.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a05-p01"
     },
     {
       "key": "ponte-1",
@@ -18,7 +18,7 @@
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Quando os juros entram na base\n\nAcompanhar crescimento composto por períodos e explicar a mudança da base.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a05-p02"
+      "plannedVideo": "Título: Quando os juros entram na base\n\nLer numa planilha a fórmula dos juros simples e dos compostos, explicar por que os saldos só se separam depois do primeiro período e arredondar só no resultado final.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a05-p02"
     },
     {
       "key": "ponte-2",
@@ -99,7 +99,7 @@
     {
       "key": "parte-1",
       "title": "O valor inicial como referência",
-      "objective": "Distinguir capital, juros e montante e calcular crescimento simples com taxa e prazo compatíveis.",
+      "objective": "Distinguir capital, juros e montante, converter a taxa para a unidade do prazo e calcular juros simples sobre a base fixa, reconhecendo o crescimento linear.",
       "intent": "explanation",
       "blockKeys": ["video-1", "ponte-1"],
       "workspaceKey": null,
@@ -113,7 +113,7 @@
     {
       "key": "parte-2",
       "title": "Quando os juros entram na base",
-      "objective": "Acompanhar crescimento composto por períodos e explicar a mudança da base.",
+      "objective": "Ler numa planilha a fórmula dos juros simples e dos compostos, explicar por que os saldos só se separam depois do primeiro período e arredondar só no resultado final.",
       "intent": "explanation",
       "blockKeys": ["video-2", "ponte-2"],
       "workspaceKey": null,

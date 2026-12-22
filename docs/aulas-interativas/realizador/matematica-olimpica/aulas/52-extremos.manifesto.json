@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-52-ideia",
-      "plannedVideo": "Título: Como saber que não existe uma escolha melhor\n\nFala integral e direção visual no roteiro 52-extremos.roteiro.md, Parte 1."
+      "plannedVideo": "Título: A horta de quarenta metros quadrados\n\nFala integral e direção visual no roteiro 52-extremos.roteiro.md, Parte 1."
     },
     {
       "key": "video-52-aplicar",
-      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 52-extremos.roteiro.md, Parte 2."
+      "plannedVideo": "Título: O tapete de placas da sala\n\nFala integral e direção visual no roteiro 52-extremos.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -26,23 +26,23 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: com 12 quadradinhos, 1 × 12, 2 × 6 e 3 × 4. Contornos 26, 16 e 14.",
+              "rever": "No vídeo: Só a lista completa garante que não há escolha melhor.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Com 12 quadradinhos, que retângulos dá para fazer? 1 × 12 já está na lista. Mude as linhas e guarde.",
-                "hints": ["Mude as linhas uma de cada vez.", "Guarde cada retângulo novo."],
+                "prompt": "Com 15 quadradinhos, que retângulos dá para fazer? 1 × 15 já está na lista. Mude as linhas e guarde.",
+                "hints": ["Teste 2, 3 e 4 linhas.", "Guarde só o que fecha retângulo."],
                 "config": {
                   "mechanic": "aula_con_retangulos",
                   "momento": 1,
-                  "quadradinhos": 12,
-                  "linhasMax": 6,
-                  "prontos": [[1, 12]],
+                  "quadradinhos": 15,
+                  "linhasMax": 4,
+                  "prontos": [[1, 15]],
                   "plano": ["Listar todos", "Medir o contorno", "Escolher o menor"],
                   "tema": "#2d6a1f",
                   "previsao": {
-                    "pergunta": "O retângulo mais comprido, 1 × 12, tem o menor contorno?",
-                    "opcoes": ["Tem", "Não tem"]
+                    "pergunta": "Com 15 quadradinhos, além de 1 × 15, dá para fazer um retângulo de 2 linhas?",
+                    "opcoes": ["Dá", "Não dá"]
                   },
                   "situacao": {
                     "contexto": "Um celular de R$ 1.200 pode ser pago à vista com 10% de desconto, em 3 × R$ 400 ou em 12 × R$ 105. Qual sai mais barato?",
@@ -66,32 +66,18 @@
                       "certo": 16,
                       "erros": [
                         {
-                          "valor": 12,
-                          "fala": "12 são os quadradinhos de dentro. Some os 4 lados: 2 + 6 + 2 + 6."
+                          "valor": 15,
+                          "fala": "15 são os quadradinhos de dentro. Some os 4 lados: 3 + 5 + 3 + 5."
                         },
                         {
                           "valor": 8,
-                          "fala": "Isso é só a metade. Some os 4 lados: 2 + 6 + 2 + 6."
+                          "fala": "Isso é só a metade. Some os 4 lados: 3 + 5 + 3 + 5."
                         }
                       ],
-                      "outro": "Some os 4 lados: 2 + 6 + 2 + 6."
-                    },
-                    {
-                      "certo": 14,
-                      "erros": [
-                        {
-                          "valor": 12,
-                          "fala": "12 são os quadradinhos de dentro. Some os 4 lados: 3 + 4 + 3 + 4."
-                        },
-                        {
-                          "valor": 7,
-                          "fala": "Isso é só a metade. Some os 4 lados: 3 + 4 + 3 + 4."
-                        }
-                      ],
-                      "outro": "Some os 4 lados: 3 + 4 + 3 + 4."
+                      "outro": "Some os 4 lados: 3 + 5 + 3 + 5."
                     }
                   ],
-                  "explanation": "Isso! 3 × 4 tem o menor contorno: 14. Conferimos todas as escolhas.",
+                  "explanation": "Isso! 3 × 5 tem o menor contorno: 16. As linhas 2 e 4 não fecham, então não há outra escolha.",
                   "previsao": 1,
                   "situacao": {
                     "metodo": 0,
@@ -104,7 +90,7 @@
                     "falas": [
                       "Nem sempre: 1% à vista dá R$ 1.188, mais caro que 10 × R$ 115 = R$ 1.150.",
                       "Pesa menos por mês, mas 12 × 105 = R$ 1.260 no total, a opção mais cara.",
-                      "Isso! 3 × 4 tem o menor contorno: 14. Conferimos todas as escolhas."
+                      "Isso! 3 × 5 tem o menor contorno: 16. As linhas 2 e 4 não fecham, então não há outra escolha."
                     ]
                   }
                 }
@@ -113,23 +99,23 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: liste todos os pares de lados. Como todos foram vistos, 14 é o menor.",
+              "rever": "No vídeo: A regra prática diz onde olhar; a lista diz quais pares existem.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora são 24 quadradinhos, e a lista está vazia. Teste as linhas e guarde cada retângulo.",
-                "hints": ["Teste todas as linhas.", "Só guarde os que fecham retângulo."],
+                "prompt": "Agora são 14 quadradinhos, e a lista está vazia. Teste as linhas e guarde cada retângulo.",
+                "hints": ["Teste as linhas de 1 a 4.", "Guarde só os que fecham retângulo."],
                 "config": {
                   "mechanic": "aula_con_retangulos",
                   "momento": 2,
-                  "quadradinhos": 24,
-                  "linhasMax": 8,
+                  "quadradinhos": 14,
+                  "linhasMax": 4,
                   "prontos": [],
                   "plano": ["Listar todos", "Medir o contorno", "Escolher o menor"],
                   "tema": "#2d6a1f",
                   "previsao": {
-                    "pergunta": "Com 24, o menor contorno vai ser o mais parecido com um quadrado?",
-                    "opcoes": ["Sim", "Não"]
+                    "pergunta": "Com 14 quadradinhos, o retângulo de 1 linha tem o menor contorno?",
+                    "opcoes": ["Tem", "Não tem"]
                   },
                   "situacao": {
                     "contexto": "Uma obra precisa de 7 sacos de cimento. O saco custa R$ 40, e o pacote com 3 sacos, R$ 105. Qual é o menor gasto?",
@@ -150,64 +136,36 @@
                   "mechanic": "aula_con_retangulos",
                   "registro": [
                     {
-                      "certo": 50,
+                      "certo": 30,
                       "erros": [
-                        {
-                          "valor": 24,
-                          "fala": "24 são os quadradinhos de dentro. Some os 4 lados: 1 + 24 + 1 + 24."
-                        },
-                        {
-                          "valor": 25,
-                          "fala": "Isso é só a metade. Some os 4 lados: 1 + 24 + 1 + 24."
-                        }
-                      ],
-                      "outro": "Some os 4 lados: 1 + 24 + 1 + 24."
-                    },
-                    {
-                      "certo": 28,
-                      "erros": [
-                        {
-                          "valor": 24,
-                          "fala": "24 são os quadradinhos de dentro. Some os 4 lados: 2 + 12 + 2 + 12."
-                        },
                         {
                           "valor": 14,
-                          "fala": "Isso é só a metade. Some os 4 lados: 2 + 12 + 2 + 12."
-                        }
-                      ],
-                      "outro": "Some os 4 lados: 2 + 12 + 2 + 12."
-                    },
-                    {
-                      "certo": 22,
-                      "erros": [
-                        {
-                          "valor": 24,
-                          "fala": "24 são os quadradinhos de dentro. Some os 4 lados: 3 + 8 + 3 + 8."
+                          "fala": "14 são os quadradinhos de dentro. Some os 4 lados: 1 + 14 + 1 + 14."
                         },
                         {
-                          "valor": 11,
-                          "fala": "Isso é só a metade. Some os 4 lados: 3 + 8 + 3 + 8."
+                          "valor": 15,
+                          "fala": "Isso é só a metade. Some os 4 lados: 1 + 14 + 1 + 14."
                         }
                       ],
-                      "outro": "Some os 4 lados: 3 + 8 + 3 + 8."
+                      "outro": "Some os 4 lados: 1 + 14 + 1 + 14."
                     },
                     {
-                      "certo": 20,
+                      "certo": 18,
                       "erros": [
                         {
-                          "valor": 24,
-                          "fala": "24 são os quadradinhos de dentro. Some os 4 lados: 4 + 6 + 4 + 6."
+                          "valor": 14,
+                          "fala": "14 são os quadradinhos de dentro. Some os 4 lados: 2 + 7 + 2 + 7."
                         },
                         {
-                          "valor": 10,
-                          "fala": "Isso é só a metade. Some os 4 lados: 4 + 6 + 4 + 6."
+                          "valor": 9,
+                          "fala": "Isso é só a metade. Some os 4 lados: 2 + 7 + 2 + 7."
                         }
                       ],
-                      "outro": "Some os 4 lados: 4 + 6 + 4 + 6."
+                      "outro": "Some os 4 lados: 2 + 7 + 2 + 7."
                     }
                   ],
-                  "explanation": "Isso! 4 × 6 tem o menor contorno: 20. Nenhum é melhor.",
-                  "previsao": 0,
+                  "explanation": "Isso! Com 14 só há 1 × 14 e 2 × 7: o menor contorno é 18. As linhas 3 e 4 não fecham.",
+                  "previsao": 1,
                   "situacao": {
                     "metodo": 1,
                     "falasMetodos": [
@@ -217,7 +175,7 @@
                     ],
                     "certa": 0,
                     "falas": [
-                      "Isso! 4 × 6 tem o menor contorno: 20. Nenhum é melhor.",
+                      "Isso! Com 14 só há 1 × 14 e 2 × 7: o menor contorno é 18. As linhas 3 e 4 não fecham.",
                       "3 pacotes custam R$ 315, mais que 2 pacotes e 1 saco: sobra cimento pago.",
                       "Ser redondo não prova nada: 280 também é, e é o gasto com 7 sacos avulsos."
                     ]
@@ -233,8 +191,8 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Como saber que não existe uma escolha melhor",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "A horta de quarenta metros quadrados",
+      "objective": "Listar todos os retângulos de lados inteiros com uma área dada, testando o lado menor até ele passar do maior, medir o contorno de cada um como duas vezes a soma dos lados e justificar que a lista completa prova o menor contorno.",
       "intent": "explanation",
       "blockKeys": ["video-52-ideia"],
       "workspaceKey": null,
@@ -247,8 +205,8 @@
     },
     {
       "key": "aplicar",
-      "title": "Um exemplo para conferir",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "title": "O tapete de placas da sala",
+      "objective": "Listar todos os retângulos de lados inteiros com uma área dada, testando o lado menor até ele passar do maior, medir o contorno de cada um como duas vezes a soma dos lados e justificar que a lista completa prova o menor contorno.",
       "intent": "explanation",
       "blockKeys": ["video-52-aplicar"],
       "workspaceKey": null,
@@ -262,7 +220,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "objective": "Listar todos os retângulos de lados inteiros com uma área dada, testando o lado menor até ele passar do maior, medir o contorno de cada um como duas vezes a soma dos lados e justificar que a lista completa prova o menor contorno.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

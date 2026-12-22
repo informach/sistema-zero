@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { AULAS_REALIZADOR } from '../src/activity-games/aulas-realizador'
+import { AULAS_REALIZADOR_BASE } from '../src/activity-games/aulas-realizador'
 import { faiscaGameDecides, faiscaGameHasCheckButton } from '../src/activity-games/decides'
 import { evaluateFaiscaGame } from '../src/activity-games/evaluate'
 import {
@@ -367,7 +367,8 @@ const passo = (
 describe('aulas do Realizador, grupo y2 (R06 e R10 caminhos, R14 duração)', () => {
   test('as aulas 6, 10 e 14 têm os dois momentos, com o plano, o tema e o passo do Realizador', () => {
     expect(Object.keys(Y2_AULAS).map(Number)).toEqual([6, 10, 14])
-    for (const aula of [6, 10, 14]) expect(AULAS_REALIZADOR[aula]).toBe(Y2_AULAS[aula] as never)
+    for (const aula of [6, 10, 14])
+      expect(AULAS_REALIZADOR_BASE[aula]).toBe(Y2_AULAS[aula] as never)
     for (const chave of CHAVES) {
       const item = momento(chave)
       const p = PASSO[chave]

@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-8-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 08-tabelas.roteiro.md, Parte 1."
+      "plannedVideo": "Título: A escala antes da conta\n\nFala integral e direção visual no roteiro 08-tabelas.roteiro.md, Parte 1."
     },
     {
       "key": "video-8-ideia-1",
-      "plannedVideo": "Título: Linhas e colunas\n\nFala integral e direção visual no roteiro 08-tabelas.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-8-ideia-2",
-      "plannedVideo": "Título: Totais e diferenças\n\nFala integral e direção visual no roteiro 08-tabelas.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-8-ideia-3",
-      "plannedVideo": "Título: Barras que contam\n\nFala integral e direção visual no roteiro 08-tabelas.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-8-ideia-4",
-      "plannedVideo": "Título: Completar a tabela\n\nFala integral e direção visual no roteiro 08-tabelas.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-8-ideia-5",
-      "plannedVideo": "Título: Perguntas para a tabela\n\nFala integral e direção visual no roteiro 08-tabelas.roteiro.md, Parte 6."
+      "plannedVideo": "Título: A média da planilha e a medida do centro\n\nFala integral e direção visual no roteiro 08-tabelas.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: as medidas são 2, 4 e 9. Estão em ordem; a mediana é a do centro: 4.",
+              "rever": "No vídeo: primeiro leia quanto vale cada linha da escala.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -74,7 +58,8 @@
                       "Porque estava na última posição da lista.",
                       "Em ordem, um valor fica abaixo e um acima dele: é o centro."
                     ]
-                  }
+                  },
+                  "semAntecipar": true
                 },
                 "solution": {
                   "mechanic": "aula_rea_mediana",
@@ -147,7 +132,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: leia categorias, unidade e escala antes de comparar números.",
+              "rever": "No vídeo: em ordem, a mediana é a medida do centro.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -236,14 +221,14 @@
     },
     {
       "key": "video-8-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 08-tabelas.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Conferir a solução: as vendas que dobraram\n\nFala integral e direção visual no roteiro 08-tabelas.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar ler dados antes de calcular, conferindo condições e resultado.",
+      "title": "A escala antes da conta",
+      "objective": "Ler a escala de um gráfico de barras antes de usar os números, pôr as medidas em ordem e achar a mediana como a do centro, e explicar por que um valor extremo puxa a média e não move a mediana.",
       "intent": "explanation",
       "blockKeys": ["video-8-ideia"],
       "workspaceKey": null,
@@ -256,8 +241,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Linhas e colunas",
-      "objective": "Explicar e aplicar ler dados antes de calcular, conferindo condições e resultado.",
+      "title": "A média da planilha e a medida do centro",
+      "objective": "Ler a escala de um gráfico de barras antes de usar os números, pôr as medidas em ordem e achar a mediana como a do centro, e explicar por que um valor extremo puxa a média e não move a mediana.",
       "intent": "explanation",
       "blockKeys": ["video-8-ideia-1"],
       "workspaceKey": null,
@@ -269,65 +254,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Totais e diferenças",
-      "objective": "Explicar e aplicar ler dados antes de calcular, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-8-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-8-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Barras que contam",
-      "objective": "Explicar e aplicar ler dados antes de calcular, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-8-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-8-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Completar a tabela",
-      "objective": "Explicar e aplicar ler dados antes de calcular, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-8-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-8-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Perguntas para a tabela",
-      "objective": "Explicar e aplicar ler dados antes de calcular, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-8-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-8-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar ler dados antes de calcular, conferindo condições e resultado.",
+      "objective": "Ler a escala de um gráfico de barras antes de usar os números, pôr as medidas em ordem e achar a mediana como a do centro, e explicar por que um valor extremo puxa a média e não move a mediana.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -340,8 +269,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar ler dados antes de calcular, conferindo condições e resultado.",
+      "title": "Conferir a solução: as vendas que dobraram",
+      "objective": "Ler a escala de um gráfico de barras antes de usar os números, pôr as medidas em ordem e achar a mediana como a do centro, e explicar por que um valor extremo puxa a média e não move a mediana.",
       "intent": "explanation",
       "blockKeys": ["video-8-conferir"],
       "workspaceKey": null,
@@ -353,5 +282,13 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
+  "retireBlockKeys": [
+    "verificacao",
+    "faca-voce-explorar",
+    "faca-voce-aplicar",
+    "video-8-ideia-2",
+    "video-8-ideia-3",
+    "video-8-ideia-4",
+    "video-8-ideia-5"
+  ]
 }

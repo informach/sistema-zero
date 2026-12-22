@@ -1,14 +1,14 @@
 # Aula 45 · Dependência, condicionamento e equiprobabilidade
 
-**Objetivo observável:** Explicar e aplicar dependência, condicionamento e equiprobabilidade, conferindo condições e resultado.
+**Objetivo observável:** Listar numa tabela os casos de dois acontecimentos independentes, conferir que têm a mesma chance, calcular a chance de ao menos um pelo caso contrário e mostrar, contando casas, que as somas de dois dados não têm todas a mesma chance.
 
 **Pré-requisitos e apoio:** Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade. Partir de experiências reais, explicitar pré-requisitos e permitir pausas. Linguagem adulta, com diagramas e exemplos completos.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-45.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. André e Débora, as versões adultas do Dedé e da Debinha no acervo flat 2D (`art/aulas/flat-2d/`, `andre` e `debora`, adultos jovens de 18 a 24 anos), vivem a situação real de cada clipe e, só nos clipes que o storyboard indica, dizem uma frase curta de adulto com a própria voz (uma decisão, uma dúvida prática ou um atalho tentador, nunca a resposta); todo adulto ilustrado é um dos dois. O Zappy fica nas atividades e aparece raramente no vídeo: além da abertura do curso, só nos clipes que o storyboard indica, como contraponto breve, com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.
 
-**Personagens adultos:** usar André e Débora como evoluções adultas do Dedé e da Debinha, mantendo fisionomia reconhecível. No Realizador aluno, representar adultos jovens de 18 a 24 anos; nos casos de mediação, ajustar ao papel da cena. A escolha do avatar docente Helena ou Júlio permanece independente.
+**Pausas:** cada `[short pause]` depois de uma pergunta, de uma previsão, de uma escolha de caminho ou de um pedido de conferência é a vez de quem assiste. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -16,106 +16,57 @@
 
 **Modelo:** Usar situação significativa e modelo visual antes de notação extensa. Explicar todos os fundamentos necessários, independentemente de idade ou escolaridade declarada.
 
-**Participacao:** Permitir escolher representação e forma de registro. Oferecer demonstração, áudio, consulta, pausas e retomada sem associar apoio a incapacidade.
+**Participação:** Permitir escolher representação e forma de registro. Oferecer demonstração, áudio, consulta, pausas e retomada sem associar apoio a incapacidade.
 
 **Retirada:** Combinar um próximo passo possível e testar em outro contexto. Ajustar a ajuda ao que foi observado, conservando acessibilidade e registro.
 
-**Evidencia:** Explicar uma decisão e verificar uma solução em situação nova. Diferenciar experiência de vida, operação da interface e compreensão matemática.
+**Evidência:** Explicar uma decisão e verificar uma solução em situação nova. Diferenciar experiência de vida, operação da interface e compreensão matemática.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · A ideia que organiza a solução
+## Parte 1 · Pelo menos um: conte o contrário
 
 **Clipe:** `video-45-ideia`
 
-**Na tela:** No "O espaço amostral precisa corresponder ao experimento", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "No escritório, o plantão de sexta é sorteado na moeda entre a Débora e uma colega.", escritório da Débora; ela na mesa com o calendário de três sextas marcado e uma moeda na mão. Helena à esquerda. No "Se faz tempo que você não calcula chances: quando os casos têm a mesma chance, ela é casos que servem sobre casos possíveis.", embaixo do calendário: “chance = casos que servem ÷ casos possíveis”, com “se todos têm a mesma chance” em letra menor. No "Cada sexta tem dois resultados, e uma não influencia a outra: dois vezes dois vezes dois, oito casos de mesma chance.", a lista dos 8 casos aparece, um por linha: DDD, DDC, DCD, DCC, CDD, CDC, CCD, CCC (D = Débora, C = colega). No "Contar os casos com pelo menos um dá trabalho.", a linha CCC ganha contorno vermelho, com o rótulo “nenhum”; as outras sete ficam verdes. No "Na notação, P de A é a chance de A.", a notação aparece: P(ao menos um) = 1 − P(nenhum) = 1 − 1/8 = 7/8; sob cada parte, o nome: “a chance”, “o caso contrário”. No "Vale porque os casos com pelo menos um e o caso com nenhum dividem a tabela inteira, sem sobrar nem repetir, se todos têm a mesma chance.", a lista se divide em dois blocos, 7 e 1, que juntos dão 8; embaixo, “sorteio justo, uma sexta não influencia a outra”. No "Com duas sextas, qual seria a chance de nenhum plantão?", pausa de 3 s: a lista volta a 2 linhas por sexta; o lugar da chance vazio, tracejado. No "Agora, no quadro: dois boletos de clientes; cada um atrasa com chance de um terço, um sem influenciar o outro.", o quadro de decisão aparece com as três áreas fixas; na área Situação: “Dois boletos; cada um atrasa com chance 1/3. Chance de ao menos um atrasar?”. No "Caminhos: pelo contrário, nenhum atrasa; somar um terço mais um terço; ou ligar para os clientes.", na área Caminhos, um de cada vez: “Pelo contrário: nenhum atrasa”, “Somar: 1/3 + 1/3”, “Ligar para os clientes”. No "Qual caminho dá a chance de ao menos um atrasar?", pausa de 3 s: os três caminhos parados; a área Razão vazia, tracejada. No "Pelo contrário: nove casos de mesma chance, e nenhum atrasa em quatro: um menos quatro nonos, cinco nonos.", o caminho 1 ganha contorno verde; na área Razão, a tabela 3 × 3 com as 4 casas “em dia” marcadas e “1 − 4/9 = 5/9”; a casa “os dois atrasam” pisca ao lado do caminho 2. No "Calcule em voz alta a chance de nenhum dos dois boletos atrasar e confira com a tabela.", pausa de 3 s: volta ao quadro de decisão completo, parado.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] O espaço amostral precisa corresponder ao experimento. Resultados ordenados de dois lançamentos são pares, e suas somas não são equiprováveis. Para a união de eventos, some probabilidades e retire a interseção contada duas vezes. Uma probabilidade condicional restringe o universo aos casos em que a condição ocorreu; divida a interseção pela probabilidade da condição quando ela for positiva. Independência significa que conhecer um evento não altera a chance do outro; não é o mesmo que eventos disjuntos. Em retiradas sem reposição, a composição muda a cada etapa. Para ensaios independentes com duas saídas e chance fixa, a lei binomial combina a escolha das posições com o produto das probabilidades. Uma simulação pode apoiar a intuição, mas a justificativa depende do modelo e de suas hipóteses.
+[upbeat, welcoming voice] No escritório, o plantão de sexta é sorteado na moeda entre a Débora e uma colega. Nas próximas três sextas, qual a chance de ela pegar pelo menos um? [thoughtful] Se faz tempo que você não calcula chances: quando os casos têm a mesma chance, ela é casos que servem sobre casos possíveis. [engaging, energetic, conversational voice] Cada sexta tem dois resultados, e uma não influencia a outra: dois vezes dois vezes dois, oito casos de mesma chance. [confident, clear, unhurried voice] Contar os casos com pelo menos um dá trabalho. O contrário é curto: nenhum plantão, só a colega nas três, um caso em oito. Na notação, P de A é a chance de A. P de pelo menos um é um menos P de nenhum: um menos um oitavo, sete oitavos. [pleased, lively voice] Vale porque os casos com pelo menos um e o caso com nenhum dividem a tabela inteira, sem sobrar nem repetir, se todos têm a mesma chance. [curious] Com duas sextas, qual seria a chance de nenhum plantão? [short pause] [thoughtful] Um em quatro. Agora, no quadro: dois boletos de clientes; cada um atrasa com chance de um terço, um sem influenciar o outro. [engaging, energetic, conversational voice] Caminhos: pelo contrário, nenhum atrasa; somar um terço mais um terço; ou ligar para os clientes. [curious] Qual caminho dá a chance de ao menos um atrasar? [short pause] [pleased, lively voice] Pelo contrário: nove casos de mesma chance, e nenhum atrasa em quatro: um menos quatro nonos, cinco nonos. Somar conta duas vezes o caso em que os dois atrasam. [upbeat, encouraging voice] Calcule em voz alta a chance de nenhum dos dois boletos atrasar e confira com a tabela. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Casos favoráveis, casos possíveis
+## Parte 2 · As somas de dois dados
 
 **Clipe:** `video-45-ideia-1`
 
-**Na tela:** No "Comece dizendo o que esta situação pede", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Um dado justo foi lançado e sabemos que saiu número par. Qual é a probabilidade de ter saído 6? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Atualize o conjunto de possibilidades pela informação recebida.].
+**Na tela:** No "No cursinho, um jogo de revisão anda pela soma de dois dados.", sala do cursinho; o André e a Débora numa carteira com dois dados e o tabuleiro do jogo de revisão. Helena à esquerda. No "O André lança os dados sessenta vezes e anota: a soma três saiu quatro vezes, e a soma seis, nove.", na metade esquerda, a contagem do André em pauzinhos: “soma 3: 4 vezes”, “soma 6: 9 vezes”, “60 lançamentos”. No "A Débora monta a tabela dos pares: o primeiro dado nas linhas, o segundo nas colunas, trinta e seis casas de mesma chance.", na metade direita, na mesma altura: a tabela 6 × 6 com as somas; as 2 casas da soma 3 em azul e as 5 da soma 6 em laranja. No "Somas diferentes podem ocupar números diferentes de casas.", as casas (1, 2) e (2, 1) piscam uma de cada vez, com “1º dado” e “2º dado” marcados. No "E se um dos dados estiver viciado e cair mais vezes no seis?", pausa de 3 s: as duas metades paradas; um dos dados ganha um peso desenhado e um ponto de interrogação. No "Não vale do mesmo jeito: as casas deixam de ter a mesma chance.", na direita, a etiqueta “casas com chances diferentes” sobre a tabela; na esquerda, os pauzinhos ganham “mostra o dado real”. No "Lançar muitas vezes mostra a tendência e depende da sorte.", embaixo da esquerda, o rótulo “Tendência, muda a cada vez”; embaixo da direita, “Exata, se as casas valem igual”. No "Agora é a sua vez.", fusão para o palco do jogo da aula 45; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Todos os casos”, “Tirar sem Pix”, “A chance”. No "Dois clientes: cada um paga no Pix ou no cartão, meio a meio, um sem influenciar o outro.", visual do jogo: a tabela vazia com “1º cliente” nas linhas e “2º cliente” nas colunas, Pix e cartão nas entradas. No "Antes de montar a tabela, aposte: nenhum, um ou dois no Pix têm a mesma chance?", pausa de 3 s: nenhuma casa preenchida.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Comece dizendo o que esta situação pede. Escolha desenho, tabela ou conta para acompanhá-la. Atualize o conjunto de possibilidades pela informação recebida. Um dado justo foi lançado e sabemos que saiu número par. Qual é a probabilidade de ter saído 6? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. O novo universo é {2,4,6}, três possibilidades equiprováveis. Se alguma operação ou palavra for nova, retome-a com o exemplo antes de avançar.
+[upbeat, welcoming voice] No cursinho, um jogo de revisão anda pela soma de dois dados. O André e a Débora querem saber se a soma três sai tanto quanto a soma seis. [engaging, energetic, conversational voice] O André lança os dados sessenta vezes e anota: a soma três saiu quatro vezes, e a soma seis, nove. A Débora monta a tabela dos pares: o primeiro dado nas linhas, o segundo nas colunas, trinta e seis casas de mesma chance. A soma três ocupa duas casas; a soma seis, cinco. [confident, clear, unhurried voice] Somas diferentes podem ocupar números diferentes de casas. Um mais dois e dois mais um são casas diferentes, porque os dados são dois. [curious] E se um dos dados estiver viciado e cair mais vezes no seis? A tabela da Débora ainda vale? [short pause] [reassuring, encouraging voice] Não vale do mesmo jeito: as casas deixam de ter a mesma chance. Aí a contagem do André, com muitos lançamentos, mostra o que o dado faz de verdade. [pleased, lively voice] Lançar muitas vezes mostra a tendência e depende da sorte. A tabela dá a chance exata, com uma condição: cada casa com a mesma chance. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: todos os casos, tirar sem Pix e a chance. [engaging, energetic, conversational voice] Dois clientes: cada um paga no Pix ou no cartão, meio a meio, um sem influenciar o outro. [curious] Antes de montar a tabela, aposte: nenhum, um ou dois no Pix têm a mesma chance? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Parte 3 · Contar para calcular
+## Faça você
 
-**Clipe:** `video-45-ideia-2`
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a situação nova: tocar, num caso do dia a dia adulto, o caminho que usa a mesma matemática e escolher, entre três cartões, a razão da escolha. Depois do jogo, o vídeo 3 (“Conferir a solução”) confere uma solução escrita em linhas, acha a condição que não valia e fecha a aula.
 
-**Na tela:** No "Use a representação que ajudar a organizar os dados e registre uma previsão", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Um dado justo foi lançado e sabemos que saiu número par. Qual é a probabilidade de ter saído 6? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Atualize o conjunto de possibilidades pela informação recebida.].
+1. **Como no vídeo:** Dois clientes: cada um paga no Pix ou no cartão, meio a meio. Toque num resultado do 1º cliente. Rever: “No vídeo: os casos com pelo menos um e o caso com nenhum dividem a tabela inteira.”
+2. **Agora outro caso:** Agora dois dados. Toque num número do 1º dado: a linha ganha as somas. Rever: “No vídeo: somas diferentes podem ocupar números diferentes de casas.”
 
-**Fala para ElevenLabs:**
+**Verificação da apostila:** Dois lançamentos independentes de uma moeda justa são feitos. Qual é a chance de pelo menos uma cara? Referência para quem acompanha: O contrário é nenhuma cara, com chance 1/4. Logo, 1−1/4=3/4.
 
-```text
-[engaging, energetic, conversational voice] Use a representação que ajudar a organizar os dados e registre uma previsão. Atualize o conjunto de possibilidades pela informação recebida. Um dado justo foi lançado e sabemos que saiu número par. Qual é a probabilidade de ter saído 6? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. O novo universo é {2,4,6}, três possibilidades equiprováveis. Compare o raciocínio com o modelo. Apoio de leitura continua disponível.
-```
+**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
 
-## Parte 4 · Ou, e, não
-
-**Clipe:** `video-45-ideia-3`
-
-**Na tela:** No "Resolva este caso em etapas e mantenha um registro que permita retomar depois", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Dois lançamentos independentes de uma moeda justa são feitos. Qual é a chance de pelo menos uma cara? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Atualize o conjunto de possibilidades pela informação recebida.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Resolva este caso em etapas e mantenha um registro que permita retomar depois. Atualize o conjunto de possibilidades pela informação recebida. Dois lançamentos independentes de uma moeda justa são feitos. Qual é a chance de pelo menos uma cara? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. O contrário é nenhuma cara, com chance 1 dividido por 4. Logo, 1 menos 1 dividido por 4 é igual a 3 dividido por 4. Confira a unidade e as condições; você pode explicar por fala ou esquema antes da escrita.
-```
-
-## Parte 5 · Dado que...
-
-**Clipe:** `video-45-ideia-4`
-
-**Na tela:** No "Observe uma mudança na pergunta e decida quais partes do método permanecem úteis", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Dois lançamentos independentes de uma moeda justa são feitos. Qual é a chance de pelo menos uma cara? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Atualize o conjunto de possibilidades pela informação recebida.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Observe uma mudança na pergunta e decida quais partes do método permanecem úteis. Atualize o conjunto de possibilidades pela informação recebida. Dois lançamentos independentes de uma moeda justa são feitos. Qual é a chance de pelo menos uma cara? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. O contrário é nenhuma cara, com chance 1 dividido por 4. Logo, 1 menos 1 dividido por 4 é igual a 3 dividido por 4. Diga por que a resposta atende à situação, além de conferir a conta.
-```
-
-## Parte 6 · Decidir com probabilidade
-
-**Clipe:** `video-45-ideia-5`
-
-**Na tela:** No "Prepare uma justificativa para este novo caso, com o apoio necessário", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Num lançamento de dado justo, A é sair par e B é sair múltiplo de três. Eles são independentes? E são disjuntos? Justifique. Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Atualize o conjunto de possibilidades pela informação recebida.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Prepare uma justificativa para este novo caso, com o apoio necessário. Atualize o conjunto de possibilidades pela informação recebida. Num lançamento de dado justo, A é sair par e B é sair múltiplo de três. Eles são independentes? E são disjuntos? Justifique. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. P(A) é igual a 1 dividido por 2; P(B) é igual a 1 dividido por 3; interseção é igual a {6}, chance 1 dividido por 6, igual ao produto. São independentes e não disjuntos, pois 6 pertence a ambos. Combine uma retomada em outro contexto e observe se consegue escolher o método. A experiência anterior não dispensa essa verificação.
-```
-
-## Parte 7 · Uma escolha sua
+## Parte 3 · Conferir a solução: somar chances que se sobrepõem
 
 **Clipe:** `video-45-conferir`
 
-**Na tela:** No "Tratar somas equiprováveis porque os dados são justos, ou confundir independência com impossibilidade de acontecer junto", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "Na promoção da loja, cada compra dá uma raspadinha com chance de um quarto de prêmio, uma sem influenciar a outra.", loja de materiais; o André no balcão com quatro raspadinhas fechadas; a Débora do outro lado. Helena à esquerda. No "Ele escreveu em linhas.", solução em linhas numeradas, uma de cada vez: 1. “Cada uma: 1/4.” 2. “4 raspadinhas.” 3. “1/4 + 1/4 + 1/4 + 1/4 = 1.” 4. “Certeza de prêmio.”. No "Procure a linha que não se sustenta.", pausa de 3 s: as quatro linhas paradas. No "É a linha três.", a linha 3 ganha contorno; ao lado, duas raspadinhas premiadas juntas, com o rótulo “contado duas vezes”. No "Pelo contrário: nenhuma premiada tem chance de três quartos elevado à quarta, oitenta e um sobre duzentos e cinquenta e seis.", embaixo: P(nenhuma) = (3/4)⁴ = 81/256; P(ao menos uma) = 1 − 81/256 ≈ 0,68. No "O André reescreveu as linhas três e quatro: cerca de sete em dez, e não certeza.", o André risca as linhas 3 e 4 e escreve “1 − (3/4)⁴ ≈ 0,68” e “Chance alta, não certeza”. A Débora confere. No "Diga em voz alta: quando dá para somar duas chances, e quando é melhor contar o contrário?", pausa de 3 s: a solução reescrita parada, com a conta ao lado.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Tratar somas equiprováveis porque os dados são justos, ou confundir independência com impossibilidade de acontecer junto. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] Na promoção da loja, cada compra dá uma raspadinha com chance de um quarto de prêmio, uma sem influenciar a outra. O André fez quatro compras. [engaging, energetic, conversational voice] Ele escreveu em linhas. Um: cada raspadinha tem chance de um quarto. Dois: são quatro raspadinhas. Três: um quarto mais um quarto mais um quarto mais um quarto dá um. Quatro: certeza de prêmio; já vou contar com ele. [curious] Procure a linha que não se sustenta. [short pause] [reassuring, encouraging voice] É a linha três. Somar chances só vale quando os casos não acontecem juntos. Aqui duas raspadinhas podem ter prêmio ao mesmo tempo, e a soma conta esse caso mais de uma vez. [confident, clear, unhurried voice] Pelo contrário: nenhuma premiada tem chance de três quartos elevado à quarta, oitenta e um sobre duzentos e cinquenta e seis. Ao menos uma: um menos isso, cerca de sete em dez. [pleased, lively voice] O André reescreveu as linhas três e quatro: cerca de sete em dez, e não certeza. Ainda pode ficar sem prêmio. [upbeat, encouraging voice] Diga em voz alta: quando dá para somar duas chances, e quando é melhor contar o contrário? [short pause] Quando terminar, clique em Concluir aula.
 ```
-
-## Faça você na aula
-
-Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
-
-### Como no vídeo
-
-Duas moedas. Toque numa face da 1ª moeda para testar as faces da 2ª.
-
-### Agora outro caso
-
-Agora dois dados. Toque num número do 1º dado: a linha ganha as somas.

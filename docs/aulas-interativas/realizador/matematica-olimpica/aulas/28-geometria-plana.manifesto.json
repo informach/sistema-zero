@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-28-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 28-geometria-plana.roteiro.md, Parte 1."
+      "plannedVideo": "Título: A bancada de cinco cantos\n\nFala integral e direção visual no roteiro 28-geometria-plana.roteiro.md, Parte 1."
     },
     {
       "key": "video-28-ideia-1",
-      "plannedVideo": "Título: Ângulos que se encontram\n\nFala integral e direção visual no roteiro 28-geometria-plana.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-28-ideia-2",
-      "plannedVideo": "Título: Semelhança e razões\n\nFala integral e direção visual no roteiro 28-geometria-plana.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-28-ideia-3",
-      "plannedVideo": "Título: Áreas por decomposição\n\nFala integral e direção visual no roteiro 28-geometria-plana.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-28-ideia-4",
-      "plannedVideo": "Título: Círculos\n\nFala integral e direção visual no roteiro 28-geometria-plana.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-28-ideia-5",
-      "plannedVideo": "Título: Argumentar com figuras\n\nFala integral e direção visual no roteiro 28-geometria-plana.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Um ponto no meio ou um canto só\n\nFala integral e direção visual no roteiro 28-geometria-plana.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,16 +26,16 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: de um vértice, dividimos o pentágono em 3 triângulos: 540°.",
+              "rever": "No vídeo: de um canto saem n menos três diagonais e n menos dois triângulos.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Quanto somam os ângulos do pentágono? Do canto amarelo, trace as diagonais.",
+                "prompt": "Quanto somam os ângulos do heptágono, 7 lados? Do canto amarelo, trace as diagonais.",
                 "hints": ["Do canto amarelo, toque nos cantos que não são vizinhos."],
                 "config": {
                   "mechanic": "aula_con_diagonais",
                   "momento": 1,
-                  "lados": 5,
+                  "lados": 7,
                   "lacunas": [
                     {
                       "caixas": 1,
@@ -65,8 +49,8 @@
                   "plano": ["Diagonais de um canto", "Contar triângulos", "180 cada"],
                   "tema": "#a51957",
                   "previsao": {
-                    "pergunta": "Quantos triângulos saem de um canto do pentágono?",
-                    "opcoes": ["5, um por lado", "Menos de 5"]
+                    "pergunta": "Quantos triângulos saem de um canto do heptágono?",
+                    "opcoes": ["7, um por lado", "Menos de 7"]
                   },
                   "situacao": {
                     "contexto": "Na planta, um terreno de 4 lados tem cantos de 90°, 90° e 110°. Quanto deve medir o quarto canto?",
@@ -87,42 +71,46 @@
                   "mechanic": "aula_con_diagonais",
                   "registro": [
                     {
-                      "certo": 3,
+                      "certo": 5,
                       "erros": [
                         {
-                          "valor": 2,
-                          "fala": "2 são as diagonais. Conte os triângulos pintados."
+                          "valor": 4,
+                          "fala": "4 são as diagonais. Conte os triângulos pintados."
                         },
                         {
-                          "valor": 5,
-                          "fala": "5 são os lados. Conte os triângulos pintados."
+                          "valor": 7,
+                          "fala": "7 são os lados. Conte os triângulos pintados."
                         }
                       ],
                       "outro": "Conte os triângulos pintados."
                     },
                     {
-                      "certo": 540,
+                      "certo": 900,
                       "erros": [
                         {
-                          "valor": 900,
-                          "fala": "5 × 180 conta um triângulo por lado; de um canto saem 3."
+                          "valor": 1260,
+                          "fala": "7 × 180 conta um triângulo por lado; de um canto saem menos."
+                        },
+                        {
+                          "valor": 720,
+                          "fala": "720 conta 4 triângulos: use os que você contou."
                         }
                       ],
-                      "outro": "Confira a conta: 3 × 100 + 3 × 80."
+                      "outro": "Multiplique os triângulos que você contou por 180."
                     }
                   ],
-                  "explanation": "Isso! 3 triângulos de 180°: 3 × 180 = 540°.",
+                  "explanation": "Isso! 5 triângulos de 180°: 5 × 180 = 900°.",
                   "previsao": 1,
                   "situacao": {
                     "metodo": 2,
                     "falasMetodos": [
                       "4 × 180 = 720 conta um triângulo por lado. De um canto, o terreno vira só 2 triângulos.",
-                      "Faz sentido na vida, mas não responde: 90 + 90 + 110 + 90 = 380, passa de 360°.",
-                      "É a mesma matemática da aula: 2 triângulos dão 360°, e 360 − 290 = 70°."
+                      "Faz sentido na vida, mas não responde: 90 + 90 + 110 + 90 = 380, passa da soma do quadrilátero.",
+                      "É a mesma matemática da aula: uma diagonal faz 2 triângulos, e o quarto canto completa a soma deles: 70°."
                     ],
                     "certa": 0,
                     "falas": [
-                      "Isso! 3 triângulos de 180°: 3 × 180 = 540°.",
+                      "Isso! 5 triângulos de 180°: 5 × 180 = 900°.",
                       "O canto de 110° já mostra que não: só no retângulo os 4 cantos são retos.",
                       "Ampliar a planta não muda os ângulos: a soma depende só do número de lados."
                     ]
@@ -133,27 +121,29 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: de um canto, o polígono vira triângulos de 180° cada.",
+              "rever": "No vídeo: a soma dos ângulos é n menos dois, vezes cento e oitenta graus.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora o hexágono, 6 lados. Trace as diagonais do canto amarelo e ache a soma.",
-                "hints": ["Trace todas as diagonais do canto amarelo. Cada triângulo tem 180°."],
+                "prompt": "Agora o decágono, 10 lados. Trace as diagonais do canto amarelo e ache a soma.",
+                "hints": [
+                  "Trace todas as diagonais do canto amarelo e conte os triângulos: cada um tem 180°."
+                ],
                 "config": {
                   "mechanic": "aula_con_diagonais",
                   "momento": 2,
-                  "lados": 6,
+                  "lados": 10,
                   "lacunas": [
                     {
-                      "caixas": 3,
+                      "caixas": 4,
                       "max": 4
                     }
                   ],
                   "plano": ["Diagonais de um canto", "Contar triângulos", "180 cada"],
                   "tema": "#a51957",
                   "previsao": {
-                    "pergunta": "Um lado a mais (6 lados). A soma cresce quanto?",
-                    "opcoes": ["Mais 180°", "Mais 360°", "Não muda"]
+                    "pergunta": "Do heptágono ao decágono: cada lado a mais muda a soma em quanto?",
+                    "opcoes": ["Mais 180°", "Mais 360°", "Nada"]
                   },
                   "situacao": {
                     "contexto": "Uma calçada usa piso de 6 lados com todos os cantos iguais. Quanto mede cada canto, para ajustar o corte?",
@@ -174,37 +164,41 @@
                   "mechanic": "aula_con_diagonais",
                   "registro": [
                     {
-                      "certo": 720,
+                      "certo": 1440,
                       "erros": [
                         {
-                          "valor": 1080,
-                          "fala": "6 × 180 conta um por lado. De um canto saem 4 triângulos."
+                          "valor": 1800,
+                          "fala": "10 × 180 conta um triângulo por lado. De um canto saem menos."
                         },
                         {
-                          "valor": 540,
-                          "fala": "540 é do pentágono."
+                          "valor": 1260,
+                          "fala": "7 × 180 usa as diagonais. Conte os triângulos pintados."
                         },
                         {
-                          "valor": 360,
-                          "fala": "3 são as diagonais. Conte os triângulos pintados."
+                          "valor": 900,
+                          "fala": "900 é a soma do heptágono, com 3 lados a menos."
+                        },
+                        {
+                          "valor": 1620,
+                          "fala": "Um triângulo a mais: conte de novo os pintados."
                         }
                       ],
                       "outro": "Conte os triângulos pintados. Cada um tem 180°."
                     }
                   ],
-                  "explanation": "Isso! 4 triângulos de 180°: 720°.",
+                  "explanation": "Isso! 8 triângulos de 180°: 8 × 180 = 1440°.",
                   "previsao": 0,
                   "situacao": {
                     "metodo": 0,
                     "falasMetodos": [
-                      "É a mesma matemática da aula: 4 × 180 = 720, e 720 ÷ 6 = 120° em cada canto.",
+                      "É a mesma matemática da aula: 4 triângulos de um canto, e a soma repartida pelos 6 cantos iguais dá 120° em cada.",
                       "Faz sentido na obra, mas não responde: para cortar o primeiro piso, é preciso saber a medida.",
                       "6 × 180 ÷ 6 = 180° seria uma linha reta. De um canto saem 4 triângulos, não 6."
                     ],
                     "certa": 1,
                     "falas": [
                       "Um hexágono em L soma 720° e tem cantos de 90° e de 270°. Só com cantos iguais dá 120°.",
-                      "Isso! 4 triângulos de 180°: 720°.",
+                      "Isso! 8 triângulos de 180°: 8 × 180 = 1440°.",
                       "Bate por acaso: com 8 lados, 8 × 20 = 160, mas cada canto mede 1080 ÷ 8 = 135°."
                     ]
                   }
@@ -217,14 +211,14 @@
     },
     {
       "key": "video-28-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 28-geometria-plana.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Conferir a solução: o corte da peça de cinco lados\n\nFala integral e direção visual no roteiro 28-geometria-plana.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar relações geométricas que explicam a figura, conferindo condições e resultado.",
+      "title": "A bancada de cinco cantos",
+      "objective": "Dividir um polígono convexo em triângulos a partir de um canto, calcular a soma dos ângulos internos como (n − 2) · 180°, usar a soma para achar um canto que falta e reconhecer que dividir a soma igualmente entre os cantos só vale no polígono regular.",
       "intent": "explanation",
       "blockKeys": ["video-28-ideia"],
       "workspaceKey": null,
@@ -237,8 +231,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Ângulos que se encontram",
-      "objective": "Explicar e aplicar relações geométricas que explicam a figura, conferindo condições e resultado.",
+      "title": "Um ponto no meio ou um canto só",
+      "objective": "Dividir um polígono convexo em triângulos a partir de um canto, calcular a soma dos ângulos internos como (n − 2) · 180°, usar a soma para achar um canto que falta e reconhecer que dividir a soma igualmente entre os cantos só vale no polígono regular.",
       "intent": "explanation",
       "blockKeys": ["video-28-ideia-1"],
       "workspaceKey": null,
@@ -250,65 +244,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Semelhança e razões",
-      "objective": "Explicar e aplicar relações geométricas que explicam a figura, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-28-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-28-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Áreas por decomposição",
-      "objective": "Explicar e aplicar relações geométricas que explicam a figura, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-28-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-28-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Círculos",
-      "objective": "Explicar e aplicar relações geométricas que explicam a figura, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-28-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-28-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Argumentar com figuras",
-      "objective": "Explicar e aplicar relações geométricas que explicam a figura, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-28-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-28-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar relações geométricas que explicam a figura, conferindo condições e resultado.",
+      "objective": "Dividir um polígono convexo em triângulos a partir de um canto, calcular a soma dos ângulos internos como (n − 2) · 180°, usar a soma para achar um canto que falta e reconhecer que dividir a soma igualmente entre os cantos só vale no polígono regular.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -321,8 +259,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar relações geométricas que explicam a figura, conferindo condições e resultado.",
+      "title": "Conferir a solução: o corte da peça de cinco lados",
+      "objective": "Dividir um polígono convexo em triângulos a partir de um canto, calcular a soma dos ângulos internos como (n − 2) · 180°, usar a soma para achar um canto que falta e reconhecer que dividir a soma igualmente entre os cantos só vale no polígono regular.",
       "intent": "explanation",
       "blockKeys": ["video-28-conferir"],
       "workspaceKey": null,
@@ -334,5 +272,13 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
+  "retireBlockKeys": [
+    "verificacao",
+    "faca-voce-explorar",
+    "faca-voce-aplicar",
+    "video-28-ideia-2",
+    "video-28-ideia-3",
+    "video-28-ideia-4",
+    "video-28-ideia-5"
+  ]
 }

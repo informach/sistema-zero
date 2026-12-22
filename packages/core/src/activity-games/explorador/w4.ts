@@ -33,6 +33,10 @@ import {
  * - `objeto: 'dados'` (momento 2, outro caso): a tabela 6 × 6 dos dois dados; tocar num número do
  *   1º dado preenche a linha com as somas. Sem o registro do total: depois marca as casas com a
  *   `soma` (uma soma diferente a tela recusa, com a conta) e digita o b de “1/☐”.
+ * - `eventos` (opcional, só nas moedas; o Realizador 45, revisão de 22/12/2026): dois acontecimentos
+ *   do dia a dia com duas saídas de mesma chance (“1º cliente”, “2º cliente”; “Pix”, “cartão”) no
+ *   lugar das moedas. A conta é a mesma (4 casos, 3 com a 1ª saída); mudam os nomes nas falas e na
+ *   tela. Ausente, tudo como antes.
  * Usa o kit comum (`./kit-aulas`): o plano, o tema, o registro parcial pelo teclado de toque e o
  * passo do Visionário (a previsão antes; depois do acerto, a fronteira).
  *
@@ -75,6 +79,25 @@ const realce = z
   .readonly()
 type Realce = z.infer<typeof realce>
 
+const rotulo = z.string().trim().min(1).max(14)
+/**
+ * Opcional, só nas moedas (o Realizador 45, revisão de 22/12/2026; ausente = as moedas de sempre):
+ * dois acontecimentos do dia a dia, cada um com duas saídas de mesma chance, no lugar das duas
+ * moedas. `nomes`: quem dá cada resultado, no masculino (“1º cliente”, “2º cliente”); `faces`: as
+ * duas saídas (“Pix”, “cartão”). A primeira face é a procurada (“ao menos um Pix”, no lugar da cara)
+ * e a casa da segunda com a segunda (no lugar de coroa-coroa) fica de fora da conta.
+ */
+const eventos = z
+  .strictObject({
+    nomes: z.tuple([rotulo, rotulo]).readonly(),
+    faces: z.tuple([rotulo, rotulo]).readonly(),
+  })
+  .readonly()
+  .refine((e) => e.faces[0] !== e.faces[1] && e.nomes[0] !== e.nomes[1], {
+    message: 'Duas faces e dois nomes diferentes.',
+  })
+type Eventos = z.infer<typeof eventos>
+
 const tabelaConfig = z
   .strictObject({
     mechanic: z.literal('aula_vis_tabela_casos'),
@@ -82,6 +105,8 @@ const tabelaConfig = z
     objeto: z.enum(VIS_TABELA_OBJETOS),
     /** Dados: a soma cujas casas se marcam (a chance fica 1 em um número inteiro). */
     soma: xint(2, 12).optional(),
+    /** Moedas: os acontecimentos do dia a dia no lugar das moedas (veja `eventos`). */
+    eventos: eventos.optional(),
     card: z.never().optional(),
     ...KIT_CONFIG,
   })
@@ -109,7 +134,14 @@ const tabelaSolution = z
     ...KIT_SOLUCAO,
   })
   .readonly()
-type TabelaBase = Readonly<{ objeto: VisTabelaObjeto; soma?: number }>
+type TabelaBase = Readonly<{ objeto: VisTabelaObjeto; soma?: number; eventos?: Eventos }>
+
+/** As duas saídas de cada moeda: as faces, ou as do dia a dia (`eventos`). */
+export const visTabelaFaces = (config: Readonly<{ eventos?: Eventos }>): readonly string[] =>
+  config.eventos?.faces ?? VIS_TABELA_FACES
+/** Quem dá cada resultado: a 1ª e a 2ª moeda, ou os nomes do dia a dia (`eventos`). */
+export const visTabelaNomes = (config: Readonly<{ eventos?: Eventos }>): readonly string[] =>
+  config.eventos?.nomes ?? ['1ª moeda', '2ª moeda']
 
 /** As casas de cada lado da tabela: 2 faces ou 6 números. */
 export const visTabelaLado = (config: Readonly<{ objeto: VisTabelaObjeto }>) =>
@@ -152,37 +184,54 @@ export const visTabelaMaximos = (config: Readonly<{ objeto: VisTabelaObjeto }>) 
   config.objeto === 'moedas' ? [1, 1] : [2]
 /** O nome do par, como o Zappy diz: “cara-coroa” ou “2 + 3 = 5”. */
 export const visTabelaNome = (
-  config: Readonly<{ objeto: VisTabelaObjeto }>,
+  config: Readonly<{ objeto: VisTabelaObjeto; eventos?: Eventos }>,
   linha: number,
   coluna: number,
 ) =>
-  config.objeto === 'moedas'
-    ? `${VIS_TABELA_FACES[linha] ?? ''}-${VIS_TABELA_FACES[coluna] ?? ''}`
-    : `${linha + 1} + ${coluna + 1} = ${visTabelaSomaDe(linha, coluna)}`
+  config.objeto !== 'moedas'
+    ? `${linha + 1} + ${coluna + 1} = ${visTabelaSomaDe(linha, coluna)}`
+    : config.eventos
+      ? `${config.eventos.faces[linha] ?? ''} e ${config.eventos.faces[coluna] ?? ''}`
+      : `${VIS_TABELA_FACES[linha] ?? ''}-${VIS_TABELA_FACES[coluna] ?? ''}`
 
 const SEM_CARA = 'Coroa-coroa: nenhuma cara. É um caso possível, mas fica sem cara.'
+/** A casa fora da conta: coroa-coroa, ou a da 2ª face com a 2ª face (`eventos`). */
+const semAlvo = (config: TabelaBase) =>
+  config.eventos
+    ? `${config.eventos.faces[1]} e ${config.eventos.faces[1]}: nenhum ${config.eventos.faces[0]}. É um caso possível, mas fica fora da conta.`
+    : SEM_CARA
 /** As falas do protótipo que a tela também diz. */
 export const visTabelaFala = {
   comeco: (config: TabelaBase) =>
-    config.objeto === 'moedas'
-      ? 'Duas moedas. Toque numa face da 1ª moeda para testar as faces da 2ª.'
-      : 'Agora dois dados. Toque num número do 1º dado: a linha ganha as somas.',
+    config.objeto !== 'moedas'
+      ? 'Agora dois dados. Toque num número do 1º dado: a linha ganha as somas.'
+      : config.eventos
+        ? `Toque num resultado do ${config.eventos.nomes[0]}: a linha ganha os do ${config.eventos.nomes[1]}.`
+        : 'Duas moedas. Toque numa face da 1ª moeda para testar as faces da 2ª.',
   /** Uma casa só entrou (a tabela ainda não está cheia). */
   casa: (config: TabelaBase, linha: number, coluna: number) =>
-    visTabelaSemCara(config, linha, coluna) ? SEM_CARA : `${visTabelaNome(config, linha, coluna)}.`,
+    visTabelaSemCara(config, linha, coluna)
+      ? semAlvo(config)
+      : `${visTabelaNome(config, linha, coluna)}.`,
   /** A linha `linha` entrou inteira (`faltam`: as casas vazias que sobram, nos dados). */
   linha: (config: TabelaBase, linha: number, faltam: number) =>
-    config.objeto === 'moedas'
-      ? `A 1ª deu ${VIS_TABELA_FACES[linha] ?? ''}: a 2ª pode dar cara ou coroa. Agora a outra face.`
-      : `O 1º dado deu ${linha + 1}: somas de ${linha + 2} a ${linha + 7}. Faltam ${faltam} casas.`,
+    config.objeto !== 'moedas'
+      ? `O 1º dado deu ${linha + 1}: somas de ${linha + 2} a ${linha + 7}. Faltam ${faltam} casas.`
+      : config.eventos
+        ? `Com ${config.eventos.faces[linha] ?? ''} no ${config.eventos.nomes[0]}, o ${config.eventos.nomes[1]} pode ter ${config.eventos.faces[0]} ou ${config.eventos.faces[1]}. Agora a outra linha.`
+        : `A 1ª deu ${VIS_TABELA_FACES[linha] ?? ''}: a 2ª pode dar cara ou coroa. Agora a outra face.`,
   semCara: SEM_CARA,
+  /** A casa fora da conta entrou: a de sempre (`semCara`), ou a dos `eventos`. */
+  semAlvo,
   repetida: 'Esse par já está na tabela.',
   linhaCheia: 'Essa linha já está completa.',
   /** A tabela ficou cheia. */
   pronta: (config: TabelaBase) =>
-    config.objeto === 'moedas'
-      ? 'Tabela pronta. Registro: quantos casos há ao todo, com coroa-coroa?'
-      : `Tabela pronta. Agora toque nas casas com soma ${config.soma ?? 7}.`,
+    config.objeto !== 'moedas'
+      ? `Tabela pronta. Agora toque nas casas com soma ${config.soma ?? 7}.`
+      : config.eventos
+        ? `Tabela pronta. Registro: quantos casos há ao todo, com ${config.eventos.faces[1]} e ${config.eventos.faces[1]}?`
+        : 'Tabela pronta. Registro: quantos casos há ao todo, com coroa-coroa?',
   /** Tocou a linha de um dado na hora de marcar. */
   marcar: (config: TabelaBase) => `Agora toque nas casas com soma ${config.soma ?? 7}.`,
   /** Tocou uma casa com outra soma na hora de marcar. */
@@ -197,7 +246,7 @@ export const visTabelaFala = {
     `${visTabelaDaSoma(config).length} casas com soma ${config.soma ?? 7}, entre ${visTabelaTotal(config)}. A chance é 1 em quantas?`,
   /** Moedas: “2 × 2 = 4” certo; abre “4 − 1 = ☐”. */
   todos: (config: TabelaBase) =>
-    `Isso: ${visTabelaTotal(config)} casos, todos com a mesma chance. Agora tire o caso sem cara.`,
+    `Isso: ${visTabelaTotal(config)} casos, todos com a mesma chance. Agora tire o caso sem ${config.eventos?.faces[0] ?? 'cara'}.`,
   /** Tocou a tabela com o teclado aberto, ou depois de pronta. */
   teclado: (aberto: boolean) =>
     aberto ? 'Agora complete com o teclado.' : 'A tabela já está pronta.',
@@ -276,6 +325,7 @@ const tabela = defineExplorador(
         if (config.soma !== undefined) return [['soma'], 'As moedas não têm soma.']
         return null
       }
+      if (config.eventos) return [['eventos'], 'Os acontecimentos do dia a dia são só das moedas.']
       if (config.soma === undefined) return [['soma'], 'Os dados marcam as casas de uma soma.']
       const n = visTabelaDaSoma(config).length
       if (visTabelaTotal(config) % n !== 0)

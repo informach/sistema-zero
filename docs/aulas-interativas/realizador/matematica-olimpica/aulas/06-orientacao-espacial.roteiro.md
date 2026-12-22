@@ -1,14 +1,14 @@
 # Aula 6 · Localizar, girar e mudar de perspectiva
 
-**Objetivo observável:** Explicar e aplicar localizar, girar e mudar de perspectiva, conferindo condições e resultado.
+**Objetivo observável:** Localizar pontos numa malha por coordenadas, contar os caminhos que passam por um ponto multiplicando os trechos de antes e de depois, os que o evitam pelo total menos os que passam, e o total somando as entradas de cada esquina.
 
 **Pré-requisitos e apoio:** Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade. Partir de experiências reais, explicitar pré-requisitos e permitir pausas. Linguagem adulta, com diagramas e exemplos completos.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-06.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. André e Débora, as versões adultas do Dedé e da Debinha no acervo flat 2D (`art/aulas/flat-2d/`, `andre` e `debora`, adultos jovens de 18 a 24 anos), vivem a situação real de cada clipe e, só nos clipes que o storyboard indica, dizem uma frase curta de adulto com a própria voz (uma decisão, uma dúvida prática ou um atalho tentador, nunca a resposta); todo adulto ilustrado é um dos dois. O Zappy fica nas atividades e aparece raramente no vídeo: além da abertura do curso, só nos clipes que o storyboard indica, como contraponto breve, com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.
 
-**Personagens adultos:** usar André e Débora como evoluções adultas do Dedé e da Debinha, mantendo fisionomia reconhecível. No Realizador aluno, representar adultos jovens de 18 a 24 anos; nos casos de mediação, ajustar ao papel da cena. A escolha do avatar docente Helena ou Júlio permanece independente.
+**Pausas:** cada `[short pause]` depois de uma pergunta, de uma previsão, de uma escolha de caminho ou de um pedido de conferência é a vez de quem assiste. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -16,106 +16,57 @@
 
 **Modelo:** Usar situação significativa e modelo visual antes de notação extensa. Explicar todos os fundamentos necessários, independentemente de idade ou escolaridade declarada.
 
-**Participacao:** Permitir escolher representação e forma de registro. Oferecer demonstração, áudio, consulta, pausas e retomada sem associar apoio a incapacidade.
+**Participação:** Permitir escolher representação e forma de registro. Oferecer demonstração, áudio, consulta, pausas e retomada sem associar apoio a incapacidade.
 
 **Retirada:** Combinar um próximo passo possível e testar em outro contexto. Ajustar a ajuda ao que foi observado, conservando acessibilidade e registro.
 
-**Evidencia:** Explicar uma decisão e verificar uma solução em situação nova. Diferenciar experiência de vida, operação da interface e compreensão matemática.
+**Evidência:** Explicar uma decisão e verificar uma solução em situação nova. Diferenciar experiência de vida, operação da interface e compreensão matemática.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · A ideia que organiza a solução
+## Parte 1 · Os trajetos que passam pela esquina
 
 **Clipe:** `video-6-ideia`
 
-**Na tela:** No "Uma orientação só funciona com uma referência clara", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "A Débora vai a pé do apartamento ao escritório, duas quadras a leste e quatro ao norte, sem voltar, passando na lotérica para pagar uma conta.", mesa de estudo; o mapa do bairro em malha, visto de cima, com o apartamento no canto de baixo à esquerda, o escritório no alto e a lotérica marcada. Débora apontando o mapa. Helena à esquerda. No "Para localizar, o mapa conta a partir do apartamento: o primeiro número diz as quadras a leste; o segundo, ao norte.", a malha com os eixos “leste” e “norte”; o ponto (1, 2) acende com a lotérica; o (2, 1) aparece apagado ao lado, com “outra esquina”. No "Leste e norte são do mapa, não de quem anda: se a Débora vira o corpo, a lotérica continua no mesmo ponto.", uma figura da Débora gira no ponto de partida; a rosa dos ventos do mapa fica parada. No "Até a lotérica há três trajetos.", os três trajetos até (1, 2) acendem em azul, um de cada vez; depois, os três de (1, 2) até o escritório, em laranja. No "Três antes e três depois: então são seis trajetos, não é?", o Zappy aparece no canto do mapa, longe da lotérica, contando nos dedos. No "Boa tentativa, Zappy.", cada trecho azul se liga aos três laranjas, um de cada vez, formando a grade 3 × 3; embaixo, 3 · 3 = 9. No "Na notação: passam é igual a a vezes d, em que a conta os trechos até o ponto e d, os trechos do ponto até o destino.", embaixo: passam = a · d; evitam = total − passam; sob as letras, “até o ponto”, “do ponto ao destino”; a condição “só leste e norte, sem voltar”. No "No quadro de decisão, o André quer um trajeto diferente por noite, de segunda a sexta, do cursinho para casa: uma quadra a leste e duas ao norte, sem voltar.", o quadro de decisão com as três áreas fixas; na área Situação: “1 quadra a leste, 2 ao norte. Dá um trajeto diferente por noite, de segunda a sexta?”. No "Os caminhos: somar as entradas de cada esquina no mapa; multiplicar as quadras, uma vezes duas; ou ir pelo trajeto com menos semáforo.", na área Caminhos, três cartões: “Somar as entradas no mapa”, “Multiplicar as quadras”, “Menos semáforo”. No "Qual caminho responde se dá um trajeto por noite?", pausa de 3 s: os três cartões parados. No "Somar as entradas: são três trajetos, menos que as cinco noites.", o primeiro cartão ganha um visto; na área Razão: “Cada trajeto chega à esquina por baixo ou pela esquerda: somar conta cada um uma vez.”. No "Diga em voz alta quantos trajetos levam a duas quadras a leste e duas ao norte.", pausa de 3 s: volta ao quadro de decisão completo, parado, com a malha ao lado.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Uma orientação só funciona com uma referência clara. Na malha, uma instrução pode dizer andar duas casas para a direita da página; outra pode dizer virar à direita de quem caminha. Elas podem produzir movimentos diferentes. Marque a posição inicial e a direção para a qual o personagem olha. Transladar é deslizar sem virar; girar é mudar a orientação em torno de um ponto; refletir é produzir a imagem em um espelho. Ao olhar uma construção por trás, a ordem aparente pode se inverter. Use uma peça marcada para acompanhar a transformação. Não conclua que duas figuras são iguais apenas pela cor: compare posições relativas, medidas e orientação. Antes de executar uma sequência, acompanhe-a com o dedo ou com uma peça física.
+[upbeat, welcoming voice] A Débora vai a pé do apartamento ao escritório, duas quadras a leste e quatro ao norte, sem voltar, passando na lotérica para pagar uma conta. [confident, clear, unhurried voice] Para localizar, o mapa conta a partir do apartamento: o primeiro número diz as quadras a leste; o segundo, ao norte. A lotérica está no ponto um, dois. A ordem importa: dois, um é outra esquina. [thoughtful] Leste e norte são do mapa, não de quem anda: se a Débora vira o corpo, a lotérica continua no mesmo ponto. [engaging, energetic, conversational voice] Até a lotérica há três trajetos. Da lotérica até o escritório, outros três. [curious] Três antes e três depois: então são seis trajetos, não é? [reassuring, encouraging voice] Boa tentativa, Zappy. Somar conta os trechos soltos. Mas cada trecho de antes segue por cada trecho de depois, então os trechos se multiplicam: três vezes três, nove trajetos passam pela lotérica. [confident, clear, unhurried voice] Na notação: passam é igual a a vezes d, em que a conta os trechos até o ponto e d, os trechos do ponto até o destino. Os que evitam são o total menos os que passam. Vale só com passos a leste e ao norte, sem voltar. [thoughtful] No quadro de decisão, o André quer um trajeto diferente por noite, de segunda a sexta, do cursinho para casa: uma quadra a leste e duas ao norte, sem voltar. [engaging, energetic, conversational voice] Os caminhos: somar as entradas de cada esquina no mapa; multiplicar as quadras, uma vezes duas; ou ir pelo trajeto com menos semáforo. [curious] Qual caminho responde se dá um trajeto por noite? [short pause] [pleased, lively voice] Somar as entradas: são três trajetos, menos que as cinco noites. Multiplicar as quadras dá dois e esquece uma ordem; o semáforo responde outra pergunta. [upbeat, encouraging voice] Diga em voz alta quantos trajetos levam a duas quadras a leste e duas ao norte. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Onde está?
+## Parte 2 · Listar os trajetos ou somar as entradas
 
 **Clipe:** `video-6-ideia-1`
 
-**Na tela:** No "Comece dizendo o que esta situação pede", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Um trajeto tem 4 passos para a direita e 2 para cima, sem voltas. Quantos passos tem? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque partida, destino e movimentos permitidos antes de contar.].
+**Na tela:** No "No fim de semana, o André faz entregas pelo aplicativo.", apartamento do André; ele no notebook com o mapa do app de entregas, a loja no canto e o destino marcado; Débora ao lado. Helena à esquerda. No "A Débora lista: leste, leste, leste, norte; leste, leste, norte, leste; leste, norte, leste, leste; norte, leste, leste, leste.", na metade esquerda, a lista da Débora: LLLN, LLNL, LNLL, NLLL, cada um desenhado na malha ao lado. No "O André soma as entradas.", na metade direita, na mesma altura: o mapa de somas, com 1 na linha de baixo e, na de cima, 1, 2, 3, 4; as setas das duas entradas acendem em cada esquina. No "E se a entrega ficasse quatro quadras a leste e três ao norte?", pausa de 3 s: as duas metades paradas; embaixo, “4 a leste e 3 ao norte?”. No "A lista da Débora vira dezenas de linhas, e fica fácil repetir ou esquecer uma.", na esquerda, a lista cresce para fora do quadro; na direita, a malha maior se preenche esquina por esquina. No "A lista mostra cada trajeto, e serve para conferir poucos.", embaixo da esquerda, o rótulo “Mostra cada trajeto”; embaixo da direita, “Conta qualquer malha; esquina fechada vale 0”. No "Agora é a sua vez.", fusão para o palco do jogo da aula 6; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Marcar (1,1)”, “Passam por ele”, “Total e evitam”. No "Os caminhos vão do ponto zero, zero ao ponto três, dois, só para a direita ou para cima.", visual do jogo: a malha de pontos de (0,0) a (3,2), com a estrela no (3,2) e nenhum ponto marcado. No "Antes de contar, aposte: todos os caminhos passam pelo ponto um, um?", pausa de 3 s: nenhum ponto é marcado.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Comece dizendo o que esta situação pede. Escolha desenho, tabela ou conta para acompanhá-la. Marque partida, destino e movimentos permitidos antes de contar. Um trajeto tem 4 passos para a direita e 2 para cima, sem voltas. Quantos passos tem? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 4 mais 2 é igual a 6. Se alguma operação ou palavra for nova, retome-a com o exemplo antes de avançar.
+[upbeat, welcoming voice] No fim de semana, o André faz entregas pelo aplicativo. Uma delas fica três quadras a leste e uma ao norte da loja de onde ele sai, sem voltar. Quantos trajetos ele tem? [engaging, energetic, conversational voice] A Débora lista: leste, leste, leste, norte; leste, leste, norte, leste; leste, norte, leste, leste; norte, leste, leste, leste. Quatro trajetos. O André soma as entradas. Em cada esquina, some os caminhos que chegam por baixo e pela esquerda: a primeira linha tem um em cada esquina, e a de cima vai somando, um, dois, três, quatro. [curious] E se a entrega ficasse quatro quadras a leste e três ao norte? Qual método você usaria? [short pause] [reassuring, encouraging voice] A lista da Débora vira dezenas de linhas, e fica fácil repetir ou esquecer uma. O mapa do André continua uma soma por esquina, do mesmo tamanho da malha. [pleased, lively voice] A lista mostra cada trajeto, e serve para conferir poucos. O mapa de somas conta qualquer malha, com uma condição: só passos a leste e ao norte, e esquina fechada vale zero. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: marcar o ponto um, um; contar os que passam por ele; e achar o total e os que evitam. [engaging, energetic, conversational voice] Os caminhos vão do ponto zero, zero ao ponto três, dois, só para a direita ou para cima. [curious] Antes de contar, aposte: todos os caminhos passam pelo ponto um, um? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Parte 3 · Passos na malha
+## Faça você
 
-**Clipe:** `video-6-ideia-2`
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a situação nova: tocar, num caso do dia a dia adulto, o caminho que usa a mesma matemática e escolher, entre três cartões, a razão da escolha. Depois do jogo, o vídeo 3 (“Conferir a solução”) confere uma solução escrita em linhas, acha a condição que não valia e fecha a aula.
 
-**Na tela:** No "Use a representação que ajudar a organizar os dados e registre uma previsão", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma seta aponta para cima. Quantos quartos de volta no mesmo sentido a trazem à direção inicial? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
+1. **Como no vídeo:** Caminhos de (0,0) a (3,2), só → ou ↑. Primeiro, toque no ponto (1,1). Rever: “No vídeo: cada trecho de antes segue por cada trecho de depois, então os trechos se multiplicam.”
+2. **Agora outro caso:** Agora 4 para a direita e 2 para cima. Só as bordas têm 1. Toque nos pontos da linha 1 para somar. Rever: “No vídeo: em cada esquina, some os caminhos que chegam por baixo e pela esquerda.”
 
-**Fala para ElevenLabs:**
+**Verificação da apostila:** Numa malha sem obstáculos, quantos caminhos usam exatamente 4 passos para a direita e 2 para cima, em qualquer ordem? Referência para quem acompanha: Escolha as 2 posições dos passos para cima entre 6: C(6,2)=15.
 
-```text
-[engaging, energetic, conversational voice] Use a representação que ajudar a organizar os dados e registre uma previsão. Identifique os dados, a condição e a pergunta antes de decidir. Uma seta aponta para cima. Quantos quartos de volta no mesmo sentido a trazem à direção inicial? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Quatro quartos de volta completam uma volta. Compare o raciocínio com o modelo. Apoio de leitura continua disponível.
-```
+**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
 
-## Parte 4 · Giros e voltas
-
-**Clipe:** `video-6-ideia-3`
-
-**Na tela:** No "Resolva este caso em etapas e mantenha um registro que permita retomar depois", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Numa malha sem obstáculos, quantos caminhos usam exatamente 3 passos para a direita e 2 para cima, em qualquer ordem? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque partida, destino e movimentos permitidos antes de contar.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Resolva este caso em etapas e mantenha um registro que permita retomar depois. Marque partida, destino e movimentos permitidos antes de contar. Numa malha sem obstáculos, quantos caminhos usam exatamente 3 passos para a direita e 2 para cima, em qualquer ordem? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Escolha as 2 posições dos passos para cima entre 5: C(5,2) é igual a 10. Confira a unidade e as condições; você pode explicar por fala ou esquema antes da escrita.
-```
-
-## Parte 5 · De que lado se vê
-
-**Clipe:** `video-6-ideia-4`
-
-**Na tela:** No "Observe uma mudança na pergunta e decida quais partes do método permanecem úteis", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma roda avança um quarto de volta horário a cada passo. Após 13 passos, quantos quartos horários desde a posição inicial descrevem a posição final? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Observe uma mudança na pergunta e decida quais partes do método permanecem úteis. Identifique os dados, a condição e a pergunta antes de decidir. Uma roda avança um quarto de volta horário a cada passo. Após 13 passos, quantos quartos horários desde a posição inicial descrevem a posição final? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Reduza 13 módulo quatro: resto 1. Diga por que a resposta atende à situação, além de conferir a conta.
-```
-
-## Parte 6 · Mapas e instruções
-
-**Clipe:** `video-6-ideia-5`
-
-**Na tela:** No "Prepare uma justificativa para este novo caso, com o apoio necessário", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Na malha sem obstáculos, parta de (0,0) e chegue a (2,2), só para a direita ou para cima. Quantos caminhos passam por (1,1)? Quantos evitam esse ponto? Justifique. Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque partida, destino e movimentos permitidos antes de contar.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Prepare uma justificativa para este novo caso, com o apoio necessário. Marque partida, destino e movimentos permitidos antes de contar. Na malha sem obstáculos, parta de (0,0) e chegue a (2,2), só para a direita ou para cima. Quantos caminhos passam por (1,1)? Quantos evitam esse ponto? Justifique. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Passam 4: C(2,1) até o ponto e duas ordens depois. Totais C(4,2) é igual a 6. Evitam 2. Combine uma retomada em outro contexto e observe se consegue escolher o método. A experiência anterior não dispensa essa verificação.
-```
-
-## Parte 7 · Uma escolha sua
+## Parte 3 · Conferir a solução: a esquina em obra
 
 **Clipe:** `video-6-conferir`
 
-**Na tela:** No "Trocar direita da página por direita do personagem ou confundir um espelho com um giro", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "A Débora leva documentos do escritório ao banco toda semana: quatro quadras a leste e uma ao norte.", escritório da Débora; o mapa na tela, com o escritório, o banco e a esquina (2, 1) com uma placa de obra; André na porta. Helena à esquerda. No "Ela escreveu em linhas.", solução em linhas numeradas, uma de cada vez: 1. “Total: 5.” 2. “Até a obra: 3; depois: 1.” 3. “Passam: 3 + 1 = 4.” 4. “Sem obra: 1. Não dá para alternar.”. No "Procure a linha que não se sustenta.", pausa de 3 s: nada se mexe; as quatro linhas paradas. No "A linha três somou os trechos, como se cada trajeto fosse um trecho de antes ou um de depois.", a linha 3 ganha contorno; ao lado, cada um dos três trechos até a obra se liga ao único trecho depois: 3 · 1 = 3. No "Então evitam a obra cinco menos três, dois trajetos.", embaixo: 5 − 3 = 2; os dois trajetos sem obra aparecem desenhados na malha, os dois subindo depois da esquina da obra; o “não dá” da linha 4 é riscado. No "A Débora reescreveu a linha três: passam pela obra três vezes um, porque os trechos se combinam.", Débora risca a linha 3 e escreve “Passam: 3 · 1 = 3.”; André confere no celular. No "Diga em voz alta quando os trechos se somam e quando se multiplicam, com um exemplo seu.", pausa de 3 s: a solução reescrita parada, com os dois trajetos embaixo.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Trocar direita da página por direita do personagem ou confundir um espelho com um giro. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] A Débora leva documentos do escritório ao banco toda semana: quatro quadras a leste e uma ao norte. A esquina duas a leste e uma ao norte entrou em obra. Ela quer alternar entre pelo menos dois trajetos sem obra. [engaging, energetic, conversational voice] Ela escreveu em linhas. Um: ao todo, cinco trajetos. Dois: até a obra, três trechos; depois dela, um. Três: passam pela obra três mais um, quatro. Quatro: sobra um trajeto sem obra; não dá para alternar. [curious] Procure a linha que não se sustenta. [short pause] [reassuring, encouraging voice] A linha três somou os trechos, como se cada trajeto fosse um trecho de antes ou um de depois. Cada trajeto pela obra é um trecho de antes seguido de um de depois: três vezes um, três. [confident, clear, unhurried voice] Então evitam a obra cinco menos três, dois trajetos. Dá para alternar: um pela rua de baixo até o fim, outro subindo só na esquina três a leste, depois da obra. [pleased, lively voice] A Débora reescreveu a linha três: passam pela obra três vezes um, porque os trechos se combinam. [upbeat, encouraging voice] Diga em voz alta quando os trechos se somam e quando se multiplicam, com um exemplo seu. [short pause] Quando terminar, clique em Concluir aula.
 ```
-
-## Faça você na aula
-
-Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
-
-### Como no vídeo
-
-Caminhos de (0,0) a (2,2), só → ou ↑. Primeiro, toque no ponto (1,1).
-
-### Agora outro caso
-
-Agora 4 para a direita e 2 para cima. Só as bordas têm 1. Toque nos pontos da linha 1 para somar.

@@ -104,6 +104,16 @@ for (const [i, par] of planos.entries()) {
           Object.assign(sol, { planos: sol.planos.slice(1) })
           expect(isFaiscaGameActivityCompleta(copia)).toBe(false)
         }
+        // O "Ver exemplo" tem plano próprio, que não pode usar uma escolha aceita onde há escolha
+        // recusada: o mesmo exemplo com o primeiro plano aceito é recusado.
+        expect(c.exemplo?.length).toBe(c.grupos.length)
+        const comResposta = structuredClone(block.activity)
+        const cfg = comResposta.momentos[j]?.interaction.config
+        const sol = comResposta.momentos[j]?.interaction.solution
+        if (cfg?.mechanic !== 'aula_rl_computacao' || sol?.mechanic !== 'aula_rl_computacao')
+          throw Error('Cena inválida')
+        Object.assign(cfg, { exemplo: sol.planos[0] })
+        expect(isFaiscaGameActivityCompleta(comResposta)).toBe(false)
         if (j === 1)
           expect(
             evaluateLearningNoServidor(block, { momento: 1, estado1: resposta(certa) }).passed,
@@ -147,7 +157,9 @@ test('As aulas entregam as 26 referências ao mapa do professor, com as posiçõ
   }
 })
 test('Rever oferece um lembrete próprio em cada prática, com texto disponível para gravação', () => {
-  const voz = readFileSync(pasta + '../vozes/aulas-realizador.elevenlabs.txt', 'utf8')
+  // A voz da professora tem só as falas dos vídeos; o que o Zappy lê na atividade, inclusive o
+  // Rever, fica no arquivo dele (gerado pela produção flat 2D do curso).
+  const voz = readFileSync(pasta + '../vozes/zappy-atividades.elevenlabs.txt', 'utf8')
   const lembretes = new Set<string>()
   for (const file of curso.lessonFiles) {
     const bloco = JSON.parse(readFileSync(pasta + file, 'utf8')).blocks[2].content

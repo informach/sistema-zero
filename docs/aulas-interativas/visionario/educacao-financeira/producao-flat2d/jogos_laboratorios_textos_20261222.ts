@@ -131,6 +131,17 @@ export const TEXTOS_DOS_LABORATORIOS: Record<NivelDoVisionario, Record<string, T
     '18.2': {
       cena: {
         q: 'Você vai aplicar R$ 2.000 do estágio num período com CDI de 8%. Use um modelo proporcional, sem taxas ou impostos.',
+        cue: 'Ponto percentual mede a distância entre duas taxas. Ponha a taxa do contrato ao lado da do CDI.',
+        forecast: [
+          'Com CDI de 8% no período, um CDB a 100% do CDI renderia mais ou menos que R$ 176 sobre R$ 2.000?',
+          'Mais',
+          'Menos',
+        ],
+      },
+      gabarito: {
+        prediction: 'Menos',
+        detail:
+          'A 100% do CDI, o modelo rende R$ 160. Para chegar a R$ 176, o percentual precisa passar de 100%.',
       },
     },
     '23.1': {
@@ -161,6 +172,14 @@ export const TEXTOS_DOS_LABORATORIOS: Record<NivelDoVisionario, Record<string, T
     '26.2': {
       cena: {
         q: 'Outro cliente da loja de capinhas quer pagar depois. Compare R$ 2.000 hoje com uma proposta para daqui a dois meses. Taxa composta de 5% ao mês, sem custos.',
+        forecast: [
+          'A 5% ao mês compostos, o valor equivalente a R$ 2.000 no mês 2 fica acima ou abaixo de R$ 2.200?',
+          'Acima',
+          'Abaixo',
+        ],
+      },
+      gabarito: {
+        prediction: 'Acima',
       },
     },
     '40.1': {
@@ -171,6 +190,16 @@ export const TEXTOS_DOS_LABORATORIOS: Record<NivelDoVisionario, Record<string, T
     '40.2': {
       cena: {
         q: 'Depois, você comprou 5 cotas por R$ 1.000 cada e vendeu por R$ 980 cada. Os custos do pedido inteiro foram R$ 60.',
+        cue: 'A distribuição menor se repete em todas as cotas do pedido. Refaça o total recebido e o ganho.',
+        forecast: [
+          'Uma cota caiu R$ 20. Cinco cotas pagaram R$ 40 cada. Antes dos custos, quanto sobra após descontar a queda das cinco?',
+          'R$ 100',
+          'R$ 180',
+        ],
+      },
+      gabarito: {
+        prediction: 'R$ 100',
+        detail: 'A queda totalizou R$ 100. Os pagamentos somaram R$ 200.',
       },
     },
     '42.1': {
@@ -211,6 +240,7 @@ export const TEXTOS_DOS_LABORATORIOS: Record<NivelDoVisionario, Record<string, T
     '45.2': {
       cena: {
         q: 'A cesta do mês na república custa R$ 1.000, com quantidades fixas. Alimentos sobem 20%. Transporte cai 10%.',
+        cue: 'Calcule quanto a cesta inteira variou. A renda precisa subir na mesma proporção.',
       },
     },
     '46.1': {
@@ -221,11 +251,20 @@ export const TEXTOS_DOS_LABORATORIOS: Record<NivelDoVisionario, Record<string, T
     '46.2': {
       cena: {
         q: 'A matrícula do cursinho será paga no fim do mês 5. O crédito demora mais um mês depois da carência.',
+        forecast: [
+          'O uso é no fim do mês 5, e o crédito chega um mês depois da carência. Uma carência de 5 meses dá tempo?',
+          'Dá tempo',
+          'Não dá tempo',
+        ],
+      },
+      gabarito: {
+        prediction: 'Não dá tempo',
       },
     },
     '47.1': {
       cena: {
         q: 'Para a semana de provas, as castanhas A têm 750 g por R$ 60 e as B, 1 kg por R$ 75. Sem frete nem perdas.',
+        cue: 'Um pacote de A tem três quartos de quilo. Que preço teria um quilo inteiro de A?',
       },
     },
     '47.2': {

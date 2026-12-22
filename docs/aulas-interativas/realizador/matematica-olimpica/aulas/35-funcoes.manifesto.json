@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-35-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 35-funcoes.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Entrada, saída e empate\n\nFala integral e direção visual no roteiro 35-funcoes.roteiro.md, Parte 1."
     },
     {
       "key": "video-35-ideia-1",
-      "plannedVideo": "Título: Uma regra, muitos valores\n\nFala integral e direção visual no roteiro 35-funcoes.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-35-ideia-2",
-      "plannedVideo": "Título: Retas e taxas\n\nFala integral e direção visual no roteiro 35-funcoes.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-35-ideia-3",
-      "plannedVideo": "Título: Parábolas\n\nFala integral e direção visual no roteiro 35-funcoes.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-35-ideia-4",
-      "plannedVideo": "Título: Ler o gráfico\n\nFala integral e direção visual no roteiro 35-funcoes.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-35-ideia-5",
-      "plannedVideo": "Título: Funções para modelar\n\nFala integral e direção visual no roteiro 35-funcoes.roteiro.md, Parte 6."
+      "plannedVideo": "Título: A distância que encolhe\n\nFala integral e direção visual no roteiro 35-funcoes.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,86 +26,91 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: 2x + 2 = x + 7 dá x = 5. As duas saídas valem 12.",
+              "rever": "No vídeo: no empate, as duas regras dão a mesma saída; a resposta é a entrada.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Em x = 0, f dá 2 e g dá 7. Avance x, um passo por vez.",
-                "hints": ["Avance x e compare as duas saídas de cada coluna."],
+                "prompt": "Em x = 0, f dá 3 e g dá 9. Avance x, um passo por vez.",
+                "hints": ["Avance x e acompanhe a distância entre as duas saídas."],
                 "config": {
                   "mechanic": "aula_arq_regras",
                   "momento": 1,
-                  "fMais": 2,
-                  "gMais": 7,
+                  "fMais": 3,
+                  "gMais": 9,
                   "plano": ["Avançar x", "Achar o empate", "Pela regra"],
                   "tema": "#3f3fb5",
                   "previsao": {
-                    "pergunta": "f começa em 2 e g em 7. A saída de f vai alcançar a de g?",
-                    "opcoes": ["Vai alcançar", "Nunca alcança"]
+                    "pergunta": "f começa em 3 e g em 9. Quando as saídas empatarem, vão passar de 12?",
+                    "opcoes": ["Passam de 12", "Não passam"]
                   },
                   "situacao": {
-                    "contexto": "Um plano de celular cobra R$ 30 mais R$ 5 por GB; outro, R$ 50 mais R$ 3 por GB. Com quantos GB os dois custam igual?",
+                    "contexto": "Um frete cobra R$ 40 mais R$ 3 por km; outro, R$ 70 mais R$ 2 por km. Com quantos km os dois custam igual?",
                     "metodos": [
-                      "Igualar 30 + 5x = 50 + 3x",
+                      "Igualar 40 + 3x = 70 + 2x",
                       "Responder o preço do empate",
-                      "Ficar com o plano que um amigo usa"
+                      "Ficar com o frete que um vizinho usa"
                     ],
-                    "pergunta": "O que garante que 10 GB é o empate?",
+                    "pergunta": "O que garante que 30 km é o empate?",
                     "razoes": [
-                      "Porque 50 − 30 = 20 já é a resposta.",
-                      "Com x = 10: 30 + 50 = 80 e 50 + 30 = 80. As duas saídas batem.",
-                      "Porque o primeiro plano cobra mais por GB."
+                      "Porque 70 − 40 = 30 já é a resposta.",
+                      "Com x = 30: 40 + 90 = 130 e 70 + 60 = 130. As duas saídas batem.",
+                      "Porque o 1º frete cobra mais por km."
                     ]
-                  }
+                  },
+                  "semAntecipar": true
                 },
                 "solution": {
                   "mechanic": "aula_arq_regras",
-                  "entrada": 5,
-                  "saida": 12,
+                  "entrada": 6,
+                  "saida": 15,
                   "registro": [
                     {
-                      "certo": 7,
+                      "certo": 9,
                       "erros": [
                         {
-                          "valor": 12,
-                          "fala": "12 é a saída. Aqui é o lado direito sem o x: x + 7 menos x."
+                          "valor": 15,
+                          "fala": "Esse número é a saída. Aqui é o lado direito sem o x: x + 9 menos x."
                         },
                         {
-                          "valor": 14,
+                          "valor": 18,
                           "fala": "Tire x dos dois lados, não some."
                         }
                       ],
-                      "outro": "Do lado direito, x + 7 menos x: o que sobra?"
+                      "outro": "Do lado direito, x + 9 menos x: o que sobra?"
                     },
                     {
-                      "certo": 5,
+                      "certo": 6,
                       "erros": [
                         {
+                          "valor": 15,
+                          "fala": "Esse número é a saída. A pergunta pede a entrada x."
+                        },
+                        {
                           "valor": 12,
-                          "fala": "12 é a saída. A pergunta pede a entrada x."
+                          "fala": "Tire 3 dos dois lados; não some."
                         },
                         {
                           "valor": 9,
-                          "fala": "Tire 2, não some: 7 menos 2."
+                          "fala": "9 é o lado direito. Agora tire 3 dos dois lados."
                         }
                       ],
-                      "outro": "x + 2 = 7: que x mais 2 dá 7?"
+                      "outro": "Tire 3 dos dois lados da igualdade e leia o x."
                     }
                   ],
-                  "explanation": "Isso! x = 5: as duas regras dão 12. A resposta é a entrada.",
+                  "explanation": "Isso! x = 6: as duas regras dão 15. A resposta é a entrada.",
                   "previsao": 0,
                   "situacao": {
                     "metodo": 0,
                     "falasMetodos": [
-                      "É a mesma matemática da aula: 2x = 20, então x = 10 GB. Os dois custam R$ 80.",
-                      "O preço é a saída. A pergunta pede a entrada: quantos GB.",
-                      "Faz sentido na vida, mas não responde: a pergunta é em que consumo os preços empatam."
+                      "É a mesma matemática da aula: x = 30 km. Os dois cobram R$ 130.",
+                      "O preço é a saída. A pergunta pede a entrada: quantos km.",
+                      "Faz sentido na mudança, mas não responde: a pergunta é em que distância os preços empatam."
                     ],
                     "certa": 1,
                     "falas": [
-                      "20 é a diferença dos fixos, em reais. Cada GB encurta essa distância em 2.",
-                      "Isso! x = 5: as duas regras dão 12. A resposta é a entrada.",
-                      "Isso diz quem sobe mais rápido, não onde empatam: em 5 GB, um dá 55 e o outro 65."
+                      "Aqui coincide porque cada km encurta a distância em 1. Com R$ 4 por km no 1º, seriam 15 km.",
+                      "Isso! x = 6: as duas regras dão 15. A resposta é a entrada.",
+                      "Isso diz quem sobe mais rápido, não onde empatam: em 20 km, um dá 100 e o outro, 110."
                     ]
                   }
                 }
@@ -130,72 +119,77 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: f(x) = 2x + 3 e g(x) = x + 9 empatam em x = 6.",
+              "rever": "No vídeo: a distância entre as saídas cai pela diferença das taxas a cada passo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora f(x) = 2x + 4 e g(x) = x + 8. Avance x e ache o empate.",
+                "prompt": "Agora f(x) = 2x + 1 e g(x) = x + 6. Avance x e ache o empate.",
                 "hints": ["f sobe 2 por passo e g sobe 1: a distância cai 1 a cada passo."],
                 "config": {
                   "mechanic": "aula_arq_regras",
                   "momento": 2,
-                  "fMais": 4,
-                  "gMais": 8,
+                  "fMais": 1,
+                  "gMais": 6,
                   "plano": ["Avançar x", "Achar o empate", "Responder x"],
                   "tema": "#3f3fb5",
                   "previsao": {
-                    "pergunta": "Agora 2x + 4 e x + 8. O empate vem antes de x = 5?",
-                    "opcoes": ["Antes", "Em x = 5", "Depois"]
+                    "pergunta": "Agora 2x + 1 e x + 6. O empate vem antes de x = 6?",
+                    "opcoes": ["Vem antes", "Em x = 6", "Vem depois"]
                   },
                   "situacao": {
-                    "contexto": "Um eletricista cobra R$ 60 pela visita mais R$ 25 por hora; outro, R$ 100 mais R$ 15 por hora. Com quantas horas o preço é igual?",
+                    "contexto": "Uma diarista cobra R$ 50 mais R$ 30 por hora; outra, R$ 90 mais R$ 25 por hora. Com quantas horas o preço é igual?",
                     "metodos": [
-                      "Escolher a visita mais barata",
-                      "Dividir a diferença das visitas por 15",
-                      "Igualar 60 + 25h = 100 + 15h"
+                      "Escolher a taxa fixa mais barata",
+                      "Dividir a diferença das taxas fixas por 25",
+                      "Igualar 50 + 30h = 90 + 25h"
                     ],
-                    "pergunta": "Por que dá para confiar nas 4 horas?",
+                    "pergunta": "Por que dá para confiar nas 8 horas?",
                     "razoes": [
-                      "Com h = 4: 60 + 100 = 160 e 100 + 60 = 160. Os preços batem.",
-                      "Porque 4 horas é um serviço comum.",
-                      "Porque depois de 4 horas os preços seguem iguais."
+                      "Com h = 8: 50 + 240 = 290 e 90 + 200 = 290. Os preços batem.",
+                      "Porque 8 horas é um dia de trabalho.",
+                      "Porque depois de 8 horas os preços seguem iguais."
                     ]
-                  }
+                  },
+                  "semAntecipar": true
                 },
                 "solution": {
                   "mechanic": "aula_arq_regras",
-                  "entrada": 4,
-                  "saida": 12,
+                  "entrada": 5,
+                  "saida": 11,
                   "registro": [
                     {
-                      "certo": 4,
+                      "certo": 5,
                       "erros": [
                         {
-                          "valor": 12,
-                          "fala": "12 é a saída das duas regras. A pergunta pede a entrada x."
+                          "valor": 11,
+                          "fala": "Esse número é a saída das duas regras. A pergunta pede a entrada x."
                         },
                         {
-                          "valor": 8,
-                          "fala": "8 é a saída de g em x = 0. Leia o x da coluna do empate."
+                          "valor": 6,
+                          "fala": "6 é a saída de g em x = 0. Leia o x da coluna do empate."
+                        },
+                        {
+                          "valor": 1,
+                          "fala": "1 é a saída de f em x = 0. Leia o x da coluna do empate."
                         }
                       ],
                       "outro": "Leia o x da coluna onde f e g dão o mesmo."
                     }
                   ],
-                  "explanation": "x = 4: as duas regras dão 12. O 12 é a saída; a resposta é a entrada.",
+                  "explanation": "x = 5: as duas regras dão 11. O 11 é a saída; a resposta é a entrada.",
                   "previsao": 0,
                   "situacao": {
                     "metodo": 2,
                     "falasMetodos": [
-                      "Faz sentido na vida, mas não responde: a pergunta é com quantas horas os preços empatam.",
-                      "Cada hora aproxima os preços pela diferença 25 − 15, não por 15.",
-                      "É a mesma matemática da aula: 10h = 40, então h = 4. Em 4 horas, os dois cobram R$ 160."
+                      "Faz sentido no orçamento, mas não responde: a pergunta é com quantas horas os preços empatam.",
+                      "Cada hora aproxima os preços pela diferença 30 − 25, não por 25.",
+                      "É a mesma matemática da aula: 5h = 40, então h = 8. Em 8 horas, as duas cobram R$ 290."
                     ],
                     "certa": 0,
                     "falas": [
-                      "x = 4: as duas regras dão 12. O 12 é a saída; a resposta é a entrada.",
-                      "Ser comum não prova: em 3 horas, um cobra 135 e o outro 145.",
-                      "Não seguem: em 5 horas, um cobra 185 e o outro 175. Empatam só em 4."
+                      "x = 5: as duas regras dão 11. O 11 é a saída; a resposta é a entrada.",
+                      "Ser comum não prova: em 7 horas, uma cobra 260 e a outra, 265.",
+                      "Não seguem: em 9 horas, uma cobra 320 e a outra, 315. Empatam só em 8."
                     ]
                   }
                 }
@@ -207,14 +201,14 @@
     },
     {
       "key": "video-35-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 35-funcoes.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Conferir a solução: quem começa mais barato\n\nFala integral e direção visual no roteiro 35-funcoes.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar ligar tabelas, expressões e gráficos, conferindo condições e resultado.",
+      "title": "Entrada, saída e empate",
+      "objective": "Montar a tabela de duas regras afins, achar a entrada em que as saídas empatam pela tabela e pela equação, distinguir a entrada da saída e explicar pela diferença das taxas quanto a distância entre as saídas cai a cada passo.",
       "intent": "explanation",
       "blockKeys": ["video-35-ideia"],
       "workspaceKey": null,
@@ -227,8 +221,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Uma regra, muitos valores",
-      "objective": "Explicar e aplicar ligar tabelas, expressões e gráficos, conferindo condições e resultado.",
+      "title": "A distância que encolhe",
+      "objective": "Montar a tabela de duas regras afins, achar a entrada em que as saídas empatam pela tabela e pela equação, distinguir a entrada da saída e explicar pela diferença das taxas quanto a distância entre as saídas cai a cada passo.",
       "intent": "explanation",
       "blockKeys": ["video-35-ideia-1"],
       "workspaceKey": null,
@@ -240,65 +234,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Retas e taxas",
-      "objective": "Explicar e aplicar ligar tabelas, expressões e gráficos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-35-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-35-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Parábolas",
-      "objective": "Explicar e aplicar ligar tabelas, expressões e gráficos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-35-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-35-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Ler o gráfico",
-      "objective": "Explicar e aplicar ligar tabelas, expressões e gráficos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-35-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-35-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Funções para modelar",
-      "objective": "Explicar e aplicar ligar tabelas, expressões e gráficos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-35-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-35-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar ligar tabelas, expressões e gráficos, conferindo condições e resultado.",
+      "objective": "Montar a tabela de duas regras afins, achar a entrada em que as saídas empatam pela tabela e pela equação, distinguir a entrada da saída e explicar pela diferença das taxas quanto a distância entre as saídas cai a cada passo.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -311,8 +249,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar ligar tabelas, expressões e gráficos, conferindo condições e resultado.",
+      "title": "Conferir a solução: quem começa mais barato",
+      "objective": "Montar a tabela de duas regras afins, achar a entrada em que as saídas empatam pela tabela e pela equação, distinguir a entrada da saída e explicar pela diferença das taxas quanto a distância entre as saídas cai a cada passo.",
       "intent": "explanation",
       "blockKeys": ["video-35-conferir"],
       "workspaceKey": null,
@@ -324,5 +262,13 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
+  "retireBlockKeys": [
+    "verificacao",
+    "faca-voce-explorar",
+    "faca-voce-aplicar",
+    "video-35-ideia-2",
+    "video-35-ideia-3",
+    "video-35-ideia-4",
+    "video-35-ideia-5"
+  ]
 }

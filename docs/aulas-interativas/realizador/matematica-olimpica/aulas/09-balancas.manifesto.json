@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-9-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 09-balancas.roteiro.md, Parte 1."
+      "plannedVideo": "Título: A balança do rejunte\n\nFala integral e direção visual no roteiro 09-balancas.roteiro.md, Parte 1."
     },
     {
       "key": "video-9-ideia-1",
-      "plannedVideo": "Título: Pratos em equilíbrio\n\nFala integral e direção visual no roteiro 09-balancas.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-9-ideia-2",
-      "plannedVideo": "Título: Trocas justas\n\nFala integral e direção visual no roteiro 09-balancas.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-9-ideia-3",
-      "plannedVideo": "Título: Quem é mais pesado?\n\nFala integral e direção visual no roteiro 09-balancas.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-9-ideia-4",
-      "plannedVideo": "Título: O peso escondido\n\nFala integral e direção visual no roteiro 09-balancas.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-9-ideia-5",
-      "plannedVideo": "Título: Balanças com números\n\nFala integral e direção visual no roteiro 09-balancas.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Tentar valores ou desfazer a conta\n\nFala integral e direção visual no roteiro 09-balancas.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: retire 2: sobram 10; divida por duas peças: 5.",
+              "rever": "No vídeo: tirar o mesmo dos dois lados mantém a igualdade.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -73,7 +57,8 @@
                       "Tirar R$ 6 de um lado só não muda a conta.",
                       "Conferindo: 12 + 12 + 6 = 30, o mesmo total da nota."
                     ]
-                  }
+                  },
+                  "semAntecipar": true
                 },
                 "solution": {
                   "mechanic": "aula_rea_balanca",
@@ -122,34 +107,36 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: mostre o que os dois lados representam e preserve a igualdade.",
+              "rever": "No vídeo: primeiro tire dos dois lados a parte fixa; depois reparta o resto.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora 2 caixas e 4 kg contra 12 kg. Tire dos dois lados e digite quanto pesa cada caixa.",
-                "hints": ["Tire os 4 pesos dos dois lados. Depois reparta o que ficou em 2."],
+                "prompt": "Agora 2 caixas e 6 kg contra 12 kg. Tire dos dois lados e digite quanto pesa cada caixa.",
+                "hints": [
+                  "Tire do prato da direita tantos pesos quantos estão junto às caixas. Depois reparta o que ficou entre as caixas."
+                ],
                 "config": {
                   "mechanic": "aula_rea_balanca",
                   "momento": 2,
                   "caixas": 2,
-                  "junto": 4,
+                  "junto": 6,
                   "direita": 12,
                   "plano": ["Tirar dos dois lados", "Repartir", "Conferir"],
                   "tema": "#0b7a3e",
                   "previsao": {
-                    "pergunta": "Agora são 4 kg junto às caixas, e não 2. Cada caixa vai pesar…",
+                    "pergunta": "Agora são 6 kg junto às caixas, e não 2, contra os mesmos 12 kg. Cada caixa vai pesar…",
                     "opcoes": ["Mais que 5 kg", "Menos que 5 kg", "Os mesmos 5 kg"]
                   },
                   "situacao": {
-                    "contexto": "Na feira, 3 sacos iguais de feijão e um peso de 2 kg equilibram 11 kg na balança. Quanto pesa cada saco?",
+                    "contexto": "Na feira, 3 sacos iguais de feijão e um peso de 2 kg equilibram 17 kg na balança. Quanto pesa cada saco?",
                     "metodos": [
                       "Levantar um saco e estimar",
-                      "Repartir 11 por 3, sem tirar os 2 kg",
+                      "Repartir 17 por 3, sem tirar os 2 kg",
                       "Tirar 2 kg dos dois pratos e repartir em 3"
                     ],
-                    "pergunta": "O que garante que cada saco pesa 3 kg?",
+                    "pergunta": "O que garante que cada saco pesa 5 kg?",
                     "razoes": [
-                      "Tirar 2 kg dos dois pratos mantém o equilíbrio: 3 sacos valem 9 kg.",
+                      "Tirar 2 kg dos dois pratos mantém o equilíbrio: 3 sacos valem 15 kg.",
                       "Cada saco pesa o mesmo que o peso de 2 kg.",
                       "Os sacos ocupam mais espaço, então pesam mais."
                     ]
@@ -157,36 +144,40 @@
                 },
                 "solution": {
                   "mechanic": "aula_rea_balanca",
-                  "valor": 4,
+                  "valor": 3,
                   "registro": [
                     {
-                      "certo": 4,
+                      "certo": 3,
                       "erros": [
                         {
-                          "valor": 8,
-                          "fala": "8 kg é o peso das duas caixas juntas."
+                          "valor": 6,
+                          "fala": "6 kg é o peso das duas caixas juntas. Reparta entre elas."
                         },
                         {
-                          "valor": 6,
-                          "fala": "6 só tira 2 kg da conta. São 4 kg junto às caixas: tire os 4 dos dois lados."
+                          "valor": 5,
+                          "fala": "Esse era o peso com 2 kg junto às caixas. Agora são 6: tire os 6 dos dois lados."
+                        },
+                        {
+                          "valor": 4,
+                          "fala": "Faltou tirar peso: saem dos dois lados todos os quilos que estão junto às caixas."
                         }
                       ],
                       "outro": "Confira: tire o mesmo dos dois lados e reparta."
                     }
                   ],
-                  "explanation": "Isso! Tirando 4 kg dos dois lados, 2 caixas pesam 8. Cada caixa pesa 4 kg.",
+                  "explanation": "Isso! Tirando 6 kg dos dois lados, 2 caixas pesam 6. Cada caixa pesa 3 kg, menos que os 5 de antes.",
                   "previsao": 1,
                   "situacao": {
                     "metodo": 2,
                     "falasMetodos": [
                       "Faz sentido na feira, mas não responde: estimar na mão não dá o peso exato.",
-                      "11 ÷ 3 nem dá exato: o peso de 2 kg está junto. Tire os 2 kg dos dois lados primeiro.",
-                      "É a mesma matemática da aula: 11 − 2 = 9; 9 ÷ 3 = 3 kg cada saco."
+                      "17 ÷ 3 nem dá exato: o peso de 2 kg está junto. Tire os 2 kg dos dois lados primeiro.",
+                      "É a mesma matemática da aula: 17 − 2 = 15; 15 ÷ 3 = 5 kg cada saco."
                     ],
                     "certa": 0,
                     "falas": [
-                      "Isso! Tirando 4 kg dos dois lados, 2 caixas pesam 8. Cada caixa pesa 4 kg.",
-                      "Se cada saco tivesse 2 kg, 3 sacos + 2 kg dariam 8 kg, não 11. Os pesos são diferentes.",
+                      "Isso! Tirando 6 kg dos dois lados, 2 caixas pesam 6. Cada caixa pesa 3 kg, menos que os 5 de antes.",
+                      "Se cada saco tivesse 2 kg, 3 sacos + 2 kg dariam 8 kg, não 17.",
                       "Mais volume não quer dizer mais massa: quem decide é a balança em equilíbrio e a conta."
                     ]
                   }
@@ -199,14 +190,14 @@
     },
     {
       "key": "video-9-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 09-balancas.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Conferir a solução: a mensalidade do curso de inglês\n\nFala integral e direção visual no roteiro 09-balancas.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar igualdades que se mantêm, conferindo condições e resultado.",
+      "title": "A balança do rejunte",
+      "objective": "Manter uma igualdade tirando o mesmo dos dois lados, escrever a situação como a vezes x mais b igual a c, repartir o que sobra entre as partes iguais e conferir o valor recolocando-o na conta.",
       "intent": "explanation",
       "blockKeys": ["video-9-ideia"],
       "workspaceKey": null,
@@ -219,8 +210,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Pratos em equilíbrio",
-      "objective": "Explicar e aplicar igualdades que se mantêm, conferindo condições e resultado.",
+      "title": "Tentar valores ou desfazer a conta",
+      "objective": "Manter uma igualdade tirando o mesmo dos dois lados, escrever a situação como a vezes x mais b igual a c, repartir o que sobra entre as partes iguais e conferir o valor recolocando-o na conta.",
       "intent": "explanation",
       "blockKeys": ["video-9-ideia-1"],
       "workspaceKey": null,
@@ -232,65 +223,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Trocas justas",
-      "objective": "Explicar e aplicar igualdades que se mantêm, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-9-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-9-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Quem é mais pesado?",
-      "objective": "Explicar e aplicar igualdades que se mantêm, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-9-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-9-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "O peso escondido",
-      "objective": "Explicar e aplicar igualdades que se mantêm, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-9-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-9-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Balanças com números",
-      "objective": "Explicar e aplicar igualdades que se mantêm, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-9-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-9-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar igualdades que se mantêm, conferindo condições e resultado.",
+      "objective": "Manter uma igualdade tirando o mesmo dos dois lados, escrever a situação como a vezes x mais b igual a c, repartir o que sobra entre as partes iguais e conferir o valor recolocando-o na conta.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -303,8 +238,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar igualdades que se mantêm, conferindo condições e resultado.",
+      "title": "Conferir a solução: a mensalidade do curso de inglês",
+      "objective": "Manter uma igualdade tirando o mesmo dos dois lados, escrever a situação como a vezes x mais b igual a c, repartir o que sobra entre as partes iguais e conferir o valor recolocando-o na conta.",
       "intent": "explanation",
       "blockKeys": ["video-9-conferir"],
       "workspaceKey": null,
@@ -316,5 +251,13 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
+  "retireBlockKeys": [
+    "verificacao",
+    "faca-voce-explorar",
+    "faca-voce-aplicar",
+    "video-9-ideia-2",
+    "video-9-ideia-3",
+    "video-9-ideia-4",
+    "video-9-ideia-5"
+  ]
 }

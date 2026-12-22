@@ -54,6 +54,17 @@ const DIREITA = 796
 /** Quanto tempo a fila que entrou na lista (ou foi recusada) fica à vista antes de esvaziar. */
 const MOSTRA_MS = 1200
 
+/**
+ * O passo e o tamanho de cada posição da fila. Até 8 posições, os do protótipo (`STEP`, `SLOT`).
+ * Com a fila longa do Realizador (`filaLonga`: 9 ou 10 posições), o passo diminui para a fila caber
+ * no mesmo espaço, antes do texto da direita (a peça de 56 e o separador continuam cabendo).
+ */
+function geometriaDaFila(P: number): Readonly<{ STEP: number; SLOT: number }> {
+  if (P <= 8) return { STEP, SLOT }
+  const passo = Math.floor((DIREITA - 28 - SX) / P)
+  return { STEP: passo, SLOT: passo - 8 }
+}
+
 type Seps = readonly [number | null, number | null]
 
 export function VisSeparadoresGame({
@@ -71,6 +82,8 @@ export function VisSeparadoresGame({
   const tema = temaAula(config.tema)
   const m1 = config.momento === 1
   const P = visSepPosicoes(config)
+  // Até 8 posições, os mesmos números do protótipo; a fila longa aperta o passo.
+  const { STEP, SLOT } = geometriaDaFila(P)
   const total = visSepFilas(config)
   const meta = visSepListar(config)
   const passou = disabled && play.registro[0] != null

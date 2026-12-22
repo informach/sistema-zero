@@ -8,7 +8,7 @@
       "key": "leitura-1",
       "content": {
         "kind": "rich_text",
-        "markdown": "Ao abrir a agenda online, o navegador no aparelho envia um pedido. O roteador liga a rede local ao acesso do provedor. Na outra ponta, o servidor consulta a agenda e responde. Este desenho simplifica o trajeto para ajudar a localizar uma interrupção. Os dois balcões usam o mesmo serviço de reservas. Se ele cair, abrir outro balcão não resolve. Uma alternativa local permite anotar solicitações pendentes, sem garantir uma vaga que pode ter sido ocupada. A confirmação só vem depois de conferir o saldo atualizado."
+        "markdown": "O aplicativo do posto de saúde não carrega na casa da Débora, embora o wi-fi mostre o sinal cheio. O sinal mede só o trecho entre o celular e o roteador. Dali, o pedido segue para o provedor, a empresa da internet, atravessa outras redes até o servidor onde está a agenda, e a resposta volta pelo mesmo caminho. A internet é uma rede de redes, com regras combinadas, os protocolos. Testes simples, como trocar de rede ou abrir outro site, ajudam a descobrir em que trecho está a falha. Num sábado de feira, a maquininha de cartão do André para de aprovar pagamentos porque o sistema do banco caiu. Usar a maquininha da barraca vizinha não resolve, porque as duas dependem do mesmo serviço: trocar de aparelho só ajuda quando o problema está no aparelho. O que se pode fazer é anotar a venda como pendente e só considerá-la paga quando o pagamento aparecer confirmado. Anotar guarda o pedido; não garante o dinheiro."
       }
     },
     {
@@ -25,20 +25,20 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "O pedido começa no navegador e sai da rede local antes de chegar ao serviço. Que equipamento faz essa ligação?",
+              "rever": "A internet é uma rede de redes: um pedido sai do aparelho, atravessa vários equipamentos e redes até chegar ao servidor, e a resposta faz o caminho de volta. No celular da Débora, os risquinhos do wi-fi mostravam só o primeiro trecho.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Monte o caminho do pedido até a agenda remota.",
                 "hints": [
-                  "A consulta sai do aparelho.",
-                  "O roteador liga a rede local ao provedor."
+                  "O pedido é uma pergunta. Quem pergunta, e onde está quem responde?",
+                  "Antes de sair da associação, o pedido passa por um aparelho da própria rede. Qual?"
                 ],
                 "config": {
                   "mechanic": "aula_rl_computacao",
                   "cena": "rede",
-                  "historia": "Ao abrir a agenda online, o navegador no aparelho envia um pedido. O roteador liga a rede local ao acesso do provedor. Na outra ponta, o servidor consulta a agenda e responde. Este desenho simplifica o trajeto para ajudar a localizar uma interrupção.",
-                  "titulo": "O caminho da consulta",
+                  "historia": "A Débora tenta marcar uma consulta no aplicativo do posto de saúde, em casa, e a tela fica girando. “Se o wi-fi está com todos os risquinhos, a internet está funcionando, certo?” Boa pergunta, Zappy, porque os risquinhos medem só um pedaço do caminho. O pedido sai do celular, vai pelo wi-fi até o roteador, e o roteador liga a casa ao provedor, a empresa da internet. Dali, atravessa outras redes até o servidor, o computador com a agenda do posto, e a resposta volta pelo caminho. A internet é uma rede de redes, com regras combinadas, os protocolos. Os risquinhos mostram o sinal até onde? Aponte na tela. Só até o roteador. Que teste simples mostraria em que parte do caminho está o problema? Guarde essa ideia, porque daqui a pouco é você quem vai montar o caminho de uma consulta da oficina.",
+                  "titulo": "O caminho de um pedido",
                   "quadro": "O aparelho usa a rede da associação. O roteador se conecta ao provedor. O servidor da agenda está fora da associação.",
                   "grupos": [
                     {
@@ -57,14 +57,15 @@
                       "nome": "4º passo",
                       "opcoes": ["Provedor", "Servidor da agenda", "Aparelho", "Roteador"]
                     }
-                  ]
+                  ],
+                  "exemplo": [1, 0, 3, 2]
                 },
                 "solution": {
                   "mechanic": "aula_rl_computacao",
                   "cena": "rede",
                   "planos": [[2, 3, 0, 1]],
-                  "ajuste": "Quem faz o pedido é a pessoa usando o navegador.",
-                  "tente": "Confira o que liga a rede local à internet.",
+                  "ajuste": "Quem quer ver a agenda? O caminho começa em quem pergunta.",
+                  "tente": "Depois do aparelho, o pedido ainda está dentro da associação. Que equipamento ele encontra antes de sair?",
                   "explanation": "O pedido saiu do aparelho, passou pelo roteador e pelo provedor e chegou ao servidor."
                 }
               }
@@ -72,21 +73,21 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Dois terminais podem depender do mesmo serviço. Anotar um pedido pendente é diferente de prometer uma vaga.",
+              "rever": "Trocar de aparelho só ajuda quando o problema está no aparelho: na feira, as duas maquininhas dependiam do mesmo sistema do banco. Anotar um pedido como pendente guarda o pedido, mas não garante o pagamento.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Preserve o pedido durante a queda sem confirmar uma vaga incerta.",
                 "hints": [
-                  "Um segundo aparelho pode depender do mesmo serviço.",
-                  "Separe receber uma solicitação de garantir a vaga."
+                  "O outro balcão usa qual serviço para reservar?",
+                  "Anotar o pedido já garante a vaga? E o saldo das 9 h ainda vale às 11 h?"
                 ],
                 "config": {
                   "mechanic": "aula_rl_computacao",
                   "cena": "falha",
-                  "historia": "Os dois balcões usam o mesmo serviço de reservas. Se ele cair, abrir outro balcão não resolve. Uma alternativa local permite anotar solicitações pendentes, sem garantir uma vaga que pode ter sido ocupada. A confirmação só vem depois de conferir o saldo atualizado.",
-                  "titulo": "Um balcão pode continuar?",
-                  "quadro": "O serviço central caiu. Uma lista local protegida aceita pendências. O último saldo baixado pode estar desatualizado.",
+                  "historia": "Sábado de feira, e o André vende marmitas na barraca. Às onze, a maquininha de cartão para de aprovar os pagamentos: o problema é no sistema do banco. A barraca do lado oferece a maquininha dela. Se as duas dependem do mesmo sistema que caiu, trocar de maquininha resolve? O que você acha? Não resolve. Trocar de aparelho só ajuda quando o problema está no aparelho. O que o André pode fazer é separar duas coisas: anotar a venda no caderno, como pendente, e só considerar paga quando o pagamento aparecer confirmado. Anotar guarda o pedido; não garante o dinheiro. Por que entregar a marmita como paga, só porque a venda foi anotada, pode dar prejuízo? Agora é a sua vez: monte o caminho da consulta e, depois, mantenha o atendimento da oficina quando o serviço de reservas cair.",
+                  "titulo": "Quando o serviço cai",
+                  "quadro": "O serviço central caiu. Uma lista local protegida aceita pendências. O último saldo foi baixado às 9 h, e agora são 11 h.",
                   "grupos": [
                     {
                       "nome": "Durante a queda",
@@ -96,7 +97,8 @@
                       "nome": "Confirmar",
                       "opcoes": ["Depois de sincronizar", "Pelo saldo antigo"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 1]
                 },
                 "solution": {
                   "mechanic": "aula_rl_computacao",

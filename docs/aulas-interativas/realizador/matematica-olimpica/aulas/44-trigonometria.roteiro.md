@@ -1,14 +1,14 @@
 # Aula 44 · Relacionar ângulos e medidas
 
-**Objetivo observável:** Explicar e aplicar relacionar ângulos e medidas, conferindo condições e resultado.
+**Objetivo observável:** Escolher o ângulo, achar o cateto oposto e a hipotenusa, escrever o seno como a razão entre eles e simplificar a fração, e usar o seno de trinta graus para achar a altura e a área de um triângulo com dois lados e o ângulo entre eles.
 
 **Pré-requisitos e apoio:** Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade. Partir de experiências reais, explicitar pré-requisitos e permitir pausas. Linguagem adulta, com diagramas e exemplos completos.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-44.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. André e Débora, as versões adultas do Dedé e da Debinha no acervo flat 2D (`art/aulas/flat-2d/`, `andre` e `debora`, adultos jovens de 18 a 24 anos), vivem a situação real de cada clipe e, só nos clipes que o storyboard indica, dizem uma frase curta de adulto com a própria voz (uma decisão, uma dúvida prática ou um atalho tentador, nunca a resposta); todo adulto ilustrado é um dos dois. O Zappy fica nas atividades e aparece raramente no vídeo: além da abertura do curso, só nos clipes que o storyboard indica, como contraponto breve, com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.
 
-**Personagens adultos:** usar André e Débora como evoluções adultas do Dedé e da Debinha, mantendo fisionomia reconhecível. No Realizador aluno, representar adultos jovens de 18 a 24 anos; nos casos de mediação, ajustar ao papel da cena. A escolha do avatar docente Helena ou Júlio permanece independente.
+**Pausas:** cada `[short pause]` depois de uma pergunta, de uma previsão, de uma escolha de caminho ou de um pedido de conferência é a vez de quem assiste. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -16,106 +16,57 @@
 
 **Modelo:** Usar situação significativa e modelo visual antes de notação extensa. Explicar todos os fundamentos necessários, independentemente de idade ou escolaridade declarada.
 
-**Participacao:** Permitir escolher representação e forma de registro. Oferecer demonstração, áudio, consulta, pausas e retomada sem associar apoio a incapacidade.
+**Participação:** Permitir escolher representação e forma de registro. Oferecer demonstração, áudio, consulta, pausas e retomada sem associar apoio a incapacidade.
 
 **Retirada:** Combinar um próximo passo possível e testar em outro contexto. Ajustar a ajuda ao que foi observado, conservando acessibilidade e registro.
 
-**Evidencia:** Explicar uma decisão e verificar uma solução em situação nova. Diferenciar experiência de vida, operação da interface e compreensão matemática.
+**Evidência:** Explicar uma decisão e verificar uma solução em situação nova. Diferenciar experiência de vida, operação da interface e compreensão matemática.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · A ideia que organiza a solução
+## Parte 1 · O seno depende do ângulo escolhido
 
 **Clipe:** `video-44-ideia`
 
-**Na tela:** No "Em um triângulo retângulo, para um ângulo agudo, seno compara cateto oposto e hipotenusa; cosseno compara", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "No estoque, o André apoia uma escada de dez metros na parede: o pé fica a seis metros dela, e o topo chega a oito de altura.", loja de materiais; o André de uniforme ao lado da escada encostada na parede alta do estoque. Helena à esquerda. No "Escada, chão e parede formam um triângulo retângulo.", o triângulo aparece sobre a cena: chão 6, parede 8, escada 10; o canto reto marcado e o ângulo θ no pé da escada. No "De frente para teta fica o oposto, a altura, oito.", cada lado acende quando é nomeado: “oposto 8”, “hipotenusa 10”, “adjacente 6”. No "Seno é o lado oposto dividido pela hipotenusa, com o ângulo escolhido antes.", embaixo: sen θ = oposto ÷ hipotenusa = 8/10; sob cada parte, o nome: “ângulo escolhido”, “oposto”, “hipotenusa”. No "Se faz tempo que você não simplifica frações: divida em cima e embaixo pelo mesmo número.", a fração 8/10 vira 4/5, com “÷ 2” em cima e embaixo. No "Uma escada de cinco metros no mesmo ângulo sobe quatro: quatro quintos de novo.", um triângulo menor, 3, 4 e 5, aparece dentro do grande, com o mesmo θ; ao lado, 4/5 = 8/10 com contorno verde. No "E o seno do ângulo lá em cima, entre a escada e a parede?", pausa de 3 s: o ângulo do topo pisca; a fração dele vazia, tracejada. No "Agora, no quadro: o cabo de uma antena mede cinco metros, preso a quatro de altura e a três da base.", o quadro de decisão aparece com as três áreas fixas; na área Situação: “Cabo de 5 m, preso a 4 m de altura e a 3 m da base: o seno do ângulo com o chão?”. No "Caminhos: altura sobre cabo; base sobre cabo; ou altura sobre base.", na área Caminhos, um de cada vez: “Altura ÷ cabo”, “Base ÷ cabo”, “Altura ÷ base”. No "Qual caminho dá o seno do ângulo com o chão?", pausa de 3 s: os três caminhos parados; a área Razão vazia, tracejada. No "Altura sobre cabo, quatro quintos: a altura fica de frente para o ângulo do chão, e o cabo é a hipotenusa.", o caminho 1 ganha contorno verde; na área Razão: “oposto ao ângulo ÷ hipotenusa”; os outros dois ganham as etiquetas “cosseno” e “tangente”. No "Diga em voz alta o seno do ângulo do topo da antena, escolhendo primeiro o lado oposto.", pausa de 3 s: volta ao quadro de decisão completo, parado.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Em um triângulo retângulo, para um ângulo agudo, seno compara cateto oposto e hipotenusa; cosseno compara adjacente e hipotenusa; tangente compara oposto e adjacente. As razões não mudam quando o triângulo é ampliado, por semelhança. Identifique o ângulo antes de escolher os lados. Os valores de trinta, quarenta e cinco e sessenta graus podem ser construídos com triângulos especiais. Em triângulos gerais, a lei dos cossenos estende Pitágoras e a lei dos senos relaciona lados e senos dos ângulos opostos. A área também pode ser metade do produto de dois lados pelo seno do ângulo entre eles. Graus e radianos são unidades diferentes: uma volta tem trezentos e sessenta graus ou dois pi radianos. Confira a unidade antes de avaliar uma função trigonométrica.
+[upbeat, welcoming voice] No estoque, o André apoia uma escada de dez metros na parede: o pé fica a seis metros dela, e o topo chega a oito de altura. [confident, clear, unhurried voice] Escada, chão e parede formam um triângulo retângulo. Escolha primeiro o ângulo: teta, entre a escada e o chão. De frente para teta fica o oposto, a altura, oito. De frente para o ângulo reto, a hipotenusa, a escada, dez. Encostado em teta, o adjacente, o chão. Seno é o lado oposto dividido pela hipotenusa, com o ângulo escolhido antes. Aqui, oito sobre dez. [thoughtful] Se faz tempo que você não simplifica frações: divida em cima e embaixo pelo mesmo número. Oito décimos são quatro quintos. [pleased, lively voice] Uma escada de cinco metros no mesmo ângulo sobe quatro: quatro quintos de novo. Com os mesmos ângulos, o triângulo só muda de tamanho, e o seno só depende do ângulo. [curious] E o seno do ângulo lá em cima, entre a escada e a parede? [short pause] [thoughtful] Lá, o oposto é o chão: seis décimos. Agora, no quadro: o cabo de uma antena mede cinco metros, preso a quatro de altura e a três da base. [engaging, energetic, conversational voice] Caminhos: altura sobre cabo; base sobre cabo; ou altura sobre base. [curious] Qual caminho dá o seno do ângulo com o chão? [short pause] [pleased, lively voice] Altura sobre cabo, quatro quintos: a altura fica de frente para o ângulo do chão, e o cabo é a hipotenusa. Os outros são o cosseno e a tangente, que respondem outras perguntas. [upbeat, encouraging voice] Diga em voz alta o seno do ângulo do topo da antena, escolhendo primeiro o lado oposto. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Razões no triângulo retângulo
+## Parte 2 · A altura pelo seno de trinta graus
 
 **Clipe:** `video-44-ideia-1`
 
-**Na tela:** No "Comece dizendo o que esta situação pede", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Num triângulo retângulo, os catetos são 15 e 20. Qual é o seno do ângulo oposto ao cateto 15? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
+**Na tela:** No "A Débora quer uma prateleira de canto em triângulo: lados de dez e de oito decímetros, com trinta graus entre eles.", sala da Débora; ela com a trena junto à parede, o André segurando o esboço da prateleira. Helena à esquerda. No "A área é base vezes altura dividido por dois.", o triângulo 10, 8 e 30°; a altura tracejada do vértice até a base, com “?”; o lado 8 com a etiqueta “inclinado”. No "A Débora desenha em escala, com régua e esquadro, e mede a altura: quatro decímetros, quase certinho.", na metade esquerda, o desenho em escala com o esquadro e a régua marcando “≈ 4”. No "O André usa o seno: no triângulo pequeno, o lado inclinado é a hipotenusa.", na metade direita, na mesma altura: o triângulo pequeno destacado; “altura = 8 × sen 30° = 8 × 1/2 = 4”. No "Por que o seno de trinta graus é um meio?", um triângulo equilátero se divide ao meio; o lado curto, de frente para 30°, ganha “metade”; ao lado, “sen 30° = 1/2”. No "E se o ângulo fosse de cinquenta graus?", pausa de 3 s: as duas metades paradas; o 30° vira 50° com um ponto de interrogação. No "O meio só vale para trinta graus.", na direita, “sen 50° ≈ 0,77”, com a etiqueta “calculadora em graus”; na esquerda, a régua com “depende do desenho”. No "Medir mostra a altura daquele desenho.", embaixo da esquerda, “Mede o desenho”; embaixo da direita, “Exato, com o ângulo entre os lados”. No "Agora é a sua vez.", fusão para o palco do jogo da aula 44; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “A hipotenusa”, “Oposto e hipotenusa”, “Simplificar”. No "Os catetos são quarenta e cinco e vinte e quatro, e o ângulo teta fica de frente para o quarenta e cinco.", visual do jogo: o triângulo retângulo com os catetos 45 e 24, o θ marcado e a hipotenusa com “?”. No "Antes de calcular, aposte: a hipotenusa fica mais perto de quarenta e cinco ou de quarenta e cinco mais vinte e quatro?", pausa de 3 s: nada se mexe; a hipotenusa continua com “?”.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Comece dizendo o que esta situação pede. Escolha desenho, tabela ou conta para acompanhá-la. Identifique os dados, a condição e a pergunta antes de decidir. Num triângulo retângulo, os catetos são 15 e 20. Qual é o seno do ângulo oposto ao cateto 15? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. A hipotenusa é 5a. Seno é igual a oposto/hipotenusa é igual a 3 dividido por 5. Se alguma operação ou palavra for nova, retome-a com o exemplo antes de avançar.
+[upbeat, welcoming voice] A Débora quer uma prateleira de canto em triângulo: lados de dez e de oito decímetros, com trinta graus entre eles. Quanto de tampo ela compra? [thoughtful] A área é base vezes altura dividido por dois. A base é o lado de dez; a altura não é o lado de oito, que está inclinado. [engaging, energetic, conversational voice] A Débora desenha em escala, com régua e esquadro, e mede a altura: quatro decímetros, quase certinho. O André usa o seno: no triângulo pequeno, o lado inclinado é a hipotenusa. A altura é o lado inclinado vezes o seno do ângulo: oito vezes meio, quatro. [confident, clear, unhurried voice] Por que o seno de trinta graus é um meio? Corte ao meio um triângulo de lados iguais: o lado de frente para os trinta graus é metade do lado inteiro. [curious] E se o ângulo fosse de cinquenta graus? O que vale para cada método? [short pause] [reassuring, encouraging voice] O meio só vale para trinta graus. Com cinquenta, o André usa a calculadora em graus, não em radianos: perto de zero vírgula setenta e sete. A régua mede qualquer ângulo, até onde o desenho é preciso. [pleased, lively voice] Medir mostra a altura daquele desenho. O seno dá a altura exata, desde que o ângulo seja o que está entre os lados. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: a hipotenusa, oposto e hipotenusa, e simplificar. [engaging, energetic, conversational voice] Os catetos são quarenta e cinco e vinte e quatro, e o ângulo teta fica de frente para o quarenta e cinco. [curious] Antes de calcular, aposte: a hipotenusa fica mais perto de quarenta e cinco ou de quarenta e cinco mais vinte e quatro? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Parte 3 · Ângulos notáveis
+## Faça você
 
-**Clipe:** `video-44-ideia-2`
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a situação nova: tocar, num caso do dia a dia adulto, o caminho que usa a mesma matemática e escolher, entre três cartões, a razão da escolha. Depois do jogo, o vídeo 3 (“Conferir a solução”) confere uma solução escrita em linhas, acha a condição que não valia e fecha a aula.
 
-**Na tela:** No "Use a representação que ajudar a organizar os dados e registre uma previsão", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Num triângulo retângulo, os catetos são 18 e 24. Qual é o seno do ângulo oposto ao cateto 18? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
+1. **Como no vídeo:** Catetos 45 e 24. Qual é o seno de θ, o ângulo oposto ao 45? Primeiro, a hipotenusa. Rever: “No vídeo: seno é o lado oposto dividido pela hipotenusa, com o ângulo escolhido antes.”
+2. **Agora outro caso:** Lados 18 e 18 com 30° entre eles. Qual é a área? Comece pela altura. Rever: “No vídeo: a altura é o lado inclinado vezes o seno do ângulo.”
 
-**Fala para ElevenLabs:**
+**Verificação da apostila:** Um triângulo tem lados 8 e 8 formando ângulo de 30°. Qual é a área? Referência para quem acompanha: A=ab·senθ/2; aqui (8)×(8)×(1/2)/2=16.
 
-```text
-[engaging, energetic, conversational voice] Use a representação que ajudar a organizar os dados e registre uma previsão. Identifique os dados, a condição e a pergunta antes de decidir. Num triângulo retângulo, os catetos são 18 e 24. Qual é o seno do ângulo oposto ao cateto 18? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. A hipotenusa é 5a. Seno é igual a oposto/hipotenusa é igual a 3 dividido por 5. Compare o raciocínio com o modelo. Apoio de leitura continua disponível.
-```
+**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
 
-## Parte 4 · Leis dos senos e dos cossenos
-
-**Clipe:** `video-44-ideia-3`
-
-**Na tela:** No "Resolva este caso em etapas e mantenha um registro que permita retomar depois", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Um triângulo tem lados 4 e 10 formando ângulo de 30°. Qual é a área? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Resolva este caso em etapas e mantenha um registro que permita retomar depois. Identifique os dados, a condição e a pergunta antes de decidir. Um triângulo tem lados 4 e 10 formando ângulo de 30°. Qual é a área? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. A é igual a ab·sen teta /2; aqui (4) vezes (10) vezes (1 dividido por 2)/2 é igual a 10. Confira a unidade e as condições; você pode explicar por fala ou esquema antes da escrita.
-```
-
-## Parte 5 · Áreas com seno
-
-**Clipe:** `video-44-ideia-4`
-
-**Na tela:** No "Observe uma mudança na pergunta e decida quais partes do método permanecem úteis", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Um triângulo tem lados 6 e 12 formando ângulo de 30°. Qual é a área? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Observe uma mudança na pergunta e decida quais partes do método permanecem úteis. Identifique os dados, a condição e a pergunta antes de decidir. Um triângulo tem lados 6 e 12 formando ângulo de 30°. Qual é a área? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. A é igual a ab·sen teta /2; aqui (6) vezes (12) vezes (1 dividido por 2)/2 é igual a 18. Diga por que a resposta atende à situação, além de conferir a conta.
-```
-
-## Parte 6 · Medir sem alcançar
-
-**Clipe:** `video-44-ideia-5`
-
-**Na tela:** No "Prepare uma justificativa para este novo caso, com o apoio necessário", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Dois lados de um triângulo medem 5 e 7. Qual é a maior área possível? Justifique e diga quando ocorre. Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Prepare uma justificativa para este novo caso, com o apoio necessário. Identifique os dados, a condição e a pergunta antes de decidir. Dois lados de um triângulo medem 5 e 7. Qual é a maior área possível? Justifique e diga quando ocorre. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. A é igual a 5·7·sen teta /2 menor ou igual a 35 dividido por 2. O máximo é 17,5, quando o ângulo entre os lados é 90°. Combine uma retomada em outro contexto e observe se consegue escolher o método. A experiência anterior não dispensa essa verificação.
-```
-
-## Parte 7 · Uma escolha sua
+## Parte 3 · Conferir a solução: o ângulo que não era o do seno
 
 **Clipe:** `video-44-conferir`
 
-**Na tela:** No "Trocar o cateto oposto ao mudar o ângulo, ou misturar graus e radianos na mesma conta", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "Para lavar a janela da sala, a cinco metros do chão, a Débora vai usar uma escada de seis metros.", fachada do prédio da Débora; a escada de 6 m encostada, a janela marcada a 5 m; o ângulo de 30° entre a escada e a parede. O André segura a escada. Helena à esquerda. No "Com trinta graus, a altura é metade da escada: não alcança.", a Débora fala olhando a escada; nada mais se mexe. No "Ela escreveu em linhas.", solução em linhas numeradas, uma de cada vez: 1. “Escada 6 m; 30° com a parede.” 2. “Altura = 6 × sen 30°.” 3. “6 × 1/2 = 3 m.” 4. “Janela a 5 m: não alcança.”. No "Procure a linha que não se sustenta.", pausa de 3 s: as quatro linhas paradas. No "É a linha dois.", a linha 2 ganha contorno; no triângulo, o 30° no alto e o 60° no chão; a altura com a seta “de frente para o 60°”. No "A conta certa usa o seno de sessenta, perto de zero vírgula oitenta e sete: seis vezes isso dá cerca de cinco vírgula dois metros.", ao lado: “altura = 6 × sen 60° ≈ 6 × 0,87 ≈ 5,2 m”. No "A Débora reescreveu a linha dois com o ângulo do chão.", a Débora risca a linha 2 e escreve “Altura = 6 × sen 60°”; a linha 4 vira “Alcança: ≈ 5,2 m”. O André confere. No "Diga em voz alta: para usar o seno de trinta igual a meio, onde precisa estar o lado que você procura?", pausa de 3 s: a solução reescrita parada, com o triângulo ao lado.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Trocar o cateto oposto ao mudar o ângulo, ou misturar graus e radianos na mesma conta. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] Para lavar a janela da sala, a cinco metros do chão, a Débora vai usar uma escada de seis metros. Encostada, a escada faz trinta graus com a parede. [confident, clear, unhurried voice] Com trinta graus, a altura é metade da escada: não alcança. [engaging, energetic, conversational voice] Ela escreveu em linhas. Um: escada de seis metros, trinta graus entre a escada e a parede. Dois: altura é a escada vezes o seno de trinta. Três: seis vezes meio, três metros. Quatro: a janela está a cinco; vou chamar um profissional. [curious] Procure a linha que não se sustenta. [short pause] [reassuring, encouraging voice] É a linha dois. O seno de um ângulo usa o lado de frente para ele. Os trinta graus estão lá em cima, na parede, e a altura encosta neles. Quem fica de frente para a altura é o ângulo do chão, de sessenta graus. [confident, clear, unhurried voice] A conta certa usa o seno de sessenta, perto de zero vírgula oitenta e sete: seis vezes isso dá cerca de cinco vírgula dois metros. [pleased, lively voice] A Débora reescreveu a linha dois com o ângulo do chão. A escada alcança a janela, com uns vinte centímetros de sobra. [upbeat, encouraging voice] Diga em voz alta: para usar o seno de trinta igual a meio, onde precisa estar o lado que você procura? [short pause] Quando terminar, clique em Concluir aula.
 ```
-
-## Faça você na aula
-
-Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
-
-### Como no vídeo
-
-Catetos 15 e 20. Qual é o seno de θ, o ângulo oposto ao 15? Primeiro, a hipotenusa.
-
-### Agora outro caso
-
-Lados 8 e 8 com 30° entre eles. Qual é a área? Comece pela altura.

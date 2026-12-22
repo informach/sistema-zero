@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Uma ficha mais curta\n\nLimitar a coleta, proteger o acesso e buscar ajuda por um canal confiável.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a07-p01"
+      "plannedVideo": "Título: Cada dado com uma finalidade\n\nLimitar a coleta, proteger o acesso e buscar ajuda por um canal confiável.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a07-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Uma mensagem inesperada\n\nLimitar a coleta, proteger o acesso e buscar ajuda por um canal confiável.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a07-p02"
+      "plannedVideo": "Título: Um pedido com pressa\n\nLimitar a coleta, proteger o acesso e buscar ajuda por um canal confiável.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a07-p02"
     },
     {
       "key": "faca-voce",
@@ -26,20 +26,20 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Pense na tarefa da recepção. Para cada campo, pergunte o que a equipe deixaria de conseguir fazer sem ele.",
+              "rever": "A LGPD pede que cada dado tenha uma finalidade e que se colete só o necessário para ela; dados de saúde pedem ainda mais cuidado. Na planilha da caminhada, o documento não ajudava a avisar o horário, e o link aberto deixava qualquer um ver.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Confirme presença sem coletar dados além do necessário.",
                 "hints": [
-                  "Que dados a pessoa já tem na mão?",
-                  "Restrinja a consulta a quem confere a entrada."
+                  "Para conferir a entrada, o que a recepção precisa saber de cada pessoa?",
+                  "Quem precisa ver a lista para conferir a entrada?"
                 ],
                 "config": {
                   "mechanic": "aula_rl_computacao",
                   "cena": "minimo",
-                  "historia": "A oficina distribui uma senha numérica impressa. Para conferir presença, a recepção precisa da senha e do turno. Pedir documento completo e informações de saúde sem finalidade explicada amplia a exposição. Também importa decidir quem verá a lista.",
-                  "titulo": "Uma ficha mais curta",
+                  "historia": "O grupo de caminhada do bairro abriu inscrições numa planilha online. Os campos pedem nome, telefone, endereço, número do documento e os remédios que a pessoa usa, sem dizer para quê. E o link circula no grupo de mensagens, aberto para qualquer um ver. Para avisar o horário da caminhada, o número do documento ajuda em quê? Pense e responda. Em nada. Para avisar, basta um jeito de contato. A Lei Geral de Proteção de Dados, a LGPD, pede isto: que cada dado tenha uma finalidade, e que se colete só o necessário para ela. Remédio é dado de saúde, um dado sensível, que exige ainda mais cuidado. E proteger também é decidir quem consegue ver. Quem precisa ver essa planilha, e quem não precisa? Guarde essa ideia, porque daqui a pouco é você quem vai montar a ficha de presença da oficina.",
+                  "titulo": "Cada dado com uma finalidade",
                   "quadro": "A senha de atendimento é o número do pedido. A equipe da recepção precisa conferir o turno. Não há finalidade definida para outros campos.",
                   "grupos": [
                     {
@@ -50,7 +50,8 @@
                       "nome": "Acesso",
                       "opcoes": ["Link público", "Recepção autorizada"]
                     }
-                  ]
+                  ],
+                  "exemplo": [1, 0]
                 },
                 "solution": {
                   "mechanic": "aula_rl_computacao",
@@ -65,20 +66,20 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Um contato pode imitar o suporte. Como você chegaria à ajuda se apagasse a mensagem recebida?",
+              "rever": "Num pedido com pressa, confira por um canal que você já conhecia antes da mensagem, como o número antigo do sobrinho da Débora, e nunca pela própria conversa. Uma foto de perfil não prova quem está do outro lado.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Proteja a conta e confira o pedido por um caminho independente.",
                 "hints": [
-                  "O código é de uso pessoal.",
-                  "Escolha um canal conhecido antes da mensagem."
+                  "Quem precisa conhecer esse código para você entrar na sua conta?",
+                  "Como você chegaria ao suporte se essa mensagem nunca tivesse chegado?"
                 ],
                 "config": {
                   "mechanic": "aula_rl_computacao",
                   "cena": "apoio",
-                  "historia": "Uma mensagem afirma ser do suporte e pede um código de verificação. Esses códigos protegem o acesso à conta. Você pode encerrar o contato e procurar ajuda pelo aplicativo oficial que já utiliza. Este ensaio não solicita nenhum dado real.",
-                  "titulo": "Uma mensagem inesperada",
+                  "historia": "A Débora recebe uma mensagem de um número novo, que diz ser o sobrinho dela: troquei de número e preciso de um Pix urgente. Vem com a foto dele e o jeito dele de escrever. “Tem a foto do meu sobrinho, então posso fazer o Pix agora?” A pressa é parte do golpe: quem pede quer que você decida antes de conferir. Uma foto de perfil prova quem está do outro lado? Pense e responda. Não prova. Qualquer pessoa copia uma foto. O seguro é conferir por um canal que você já conhecia antes da mensagem: ligar para o número antigo dele ou para alguém da família. Se for golpe, avise o banco pelo aplicativo oficial. Por que conferir na própria conversa não serve, e ligar para o número antigo, sim? Agora é a sua vez: monte a ficha de presença da oficina e, depois, responda a uma mensagem que pede um código.",
+                  "titulo": "Um pedido com pressa",
                   "quadro": "O contato não foi solicitado. A mensagem pede um código temporário e oferece um link. O aplicativo oficial tem uma área de ajuda.",
                   "grupos": [
                     {
@@ -89,7 +90,8 @@
                       "nome": "Contato",
                       "opcoes": ["Encerrar e abrir ajuda no aplicativo", "Seguir o link recebido"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 1]
                 },
                 "solution": {
                   "mechanic": "aula_rl_computacao",
@@ -109,7 +111,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Uma ficha mais curta",
+      "title": "Cada dado com uma finalidade",
       "objective": "Limitar a coleta, proteger o acesso e buscar ajuda por um canal confiável.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
@@ -123,7 +125,7 @@
     },
     {
       "key": "parte-2",
-      "title": "Uma mensagem inesperada",
+      "title": "Um pedido com pressa",
       "objective": "Limitar a coleta, proteger o acesso e buscar ajuda por um canal confiável.",
       "intent": "explanation",
       "blockKeys": ["video-2"],

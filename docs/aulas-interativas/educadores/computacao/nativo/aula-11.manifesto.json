@@ -8,7 +8,7 @@
       "key": "leitura-1",
       "content": {
         "kind": "rich_text",
-        "markdown": "Um carrinho precisa levar ferramentas até a bancada. Ele começa na parte de baixo do mapa e pode seguir para cima ou para a direita. A casa à direita da saída está ocupada. Experimente uma rota e confira onde fazer a curva. No segundo percurso, o corredor tem duas casas livres e uma caixa. Antes de cada movimento, o carrinho consulta o sensor. Se houver obstáculo, pode parar e esperar ou parar e avisar. As duas alternativas evitam a colisão."
+        "markdown": "O André ganhou um robô aspirador e monta a rota dele no aplicativo, numa planta da sala em quadradinhos. Entre a porta e a janela, o sofá ocupa o caminho reto, e uma rota que vai reto bate nele. A rota é um programa, uma sequência de movimentos, e a ordem decide por onde o robô passa: os mesmos movimentos, em outra ordem, contornam o sofá. Testar a sequência na planta, um passo de cada vez, evita descobrir o erro na sala. No prédio da Débora, o portão da garagem fecha sozinho e tem um sensor perto do chão. A cada movimento, ele confere se há algo no caminho; se um carro entra na frente, o portão para e, em muitos modelos, volta a abrir. Desligar o sensor porque ele interrompe o portão seria tirar justamente a proteção. É uma regra com decisão, conferida de novo a cada movimento, porque o mundo muda enquanto o portão anda; uma lista fixa de movimentos não percebe isso."
       }
     },
     {
@@ -25,20 +25,20 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Marque a posição do carrinho depois de cada comando. Em qual linha ele pode passar pela coluna do meio?",
+              "rever": "Uma rota é um programa: uma sequência de movimentos em que a ordem decide por onde o robô passa. Na planta da sala do André, ir reto batia no sofá, e os mesmos movimentos em outra ordem contornavam. Teste a sequência na simulação antes de soltar o robô.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Chegue à bancada em três movimentos sem atravessar o bloqueio.",
                 "hints": [
-                  "Procure uma casa livre ao lado da saída.",
-                  "Depois de subir, percorra a fileira até a bancada."
+                  "Qual casa vizinha da saída está livre?",
+                  "Depois do primeiro movimento, onde o carrinho está? Confira antes de escolher o próximo."
                 ],
                 "config": {
                   "mechanic": "aula_rl_computacao",
                   "cena": "trajeto",
-                  "historia": "Um carrinho precisa levar ferramentas até a bancada. Ele começa na parte de baixo do mapa e pode seguir para cima ou para a direita. A casa à direita da saída está ocupada. Experimente uma rota e confira onde fazer a curva.",
-                  "titulo": "Entrega de ferramentas",
+                  "historia": "O André ganhou um robô aspirador. Pelo aplicativo, ele monta a rota numa planta da sala, em quadradinhos: andar para a frente, virar, andar de novo. Entre a porta e a janela, o sofá ocupa o caminho reto. Se a rota começar indo reto da porta até a janela, o robô chega? Responda em voz alta. Não chega: bate no sofá. A rota é um programa, uma sequência de movimentos, e a ordem decide por onde o robô passa. Os mesmos movimentos, em outra ordem, contornam o sofá. Por isso vale testar a sequência na planta, um passo de cada vez, antes de soltar o robô na sala. O que você ganha testando na planta, em vez de testar direto na sala? Guarde essa ideia, porque daqui a pouco é você quem vai levar o carrinho da oficina até a bancada.",
+                  "titulo": "Uma rota antes de soltar o robô",
                   "quadro": "Grade com 2 linhas e 3 colunas. Saída embaixo à esquerda e bancada em cima à direita. A casa inferior do meio está bloqueada.",
                   "grupos": [
                     {
@@ -53,7 +53,8 @@
                       "nome": "Movimento 3",
                       "opcoes": ["Subir", "Direita"]
                     }
-                  ]
+                  ],
+                  "exemplo": [1, 0, 0]
                 },
                 "solution": {
                   "mechanic": "aula_rl_computacao",
@@ -68,21 +69,21 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "O sensor consulta a próxima casa antes do movimento. Escolha o que fazer quando o caminho está livre e quando aparece uma caixa.",
+              "rever": "Um sensor permite uma regra com decisão: se o caminho está livre, segue; se não está, para. No portão da garagem do prédio da Débora, a conferência acontece a cada movimento, porque o mundo muda enquanto o portão anda.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Avance nas duas casas livres e evite a colisão na terceira.",
+                "prompt": "Avance nas três casas livres e evite a colisão na quarta.",
                 "hints": [
-                  "Comece verificando a ação para uma casa livre.",
-                  "Há duas opções que impedem o avanço diante da caixa."
+                  "O que o carrinho deve fazer quando a próxima casa está livre?",
+                  "E quando o sensor encontra a caixa? Há mais de um jeito seguro?"
                 ],
                 "config": {
                   "mechanic": "aula_rl_computacao",
                   "cena": "sensor",
-                  "historia": "No segundo percurso, o corredor tem duas casas livres e uma caixa. Antes de cada movimento, o carrinho consulta o sensor. Se houver obstáculo, pode parar e esperar ou parar e avisar. As duas alternativas evitam a colisão.",
-                  "titulo": "Uma caixa mudou de lugar",
-                  "quadro": "Pista reta • livre, livre, obstáculo. O veículo começa na posição zero. O aviso é apenas uma simulação.",
+                  "historia": "No prédio da Débora, o portão da garagem fecha sozinho. Ele tem um sensor perto do chão: enquanto fecha, a cada movimento, confere se tem algo no caminho. “Desliga esse sensor, ele vive parando o portão à toa.” O portão está fechando e um carro entra na frente. Com o sensor ligado, o que o portão faz? Pense e responda. Para. Em muitos modelos, ainda volta a abrir. É uma regra com decisão: se o caminho está livre, continua; se não está, para. E a conferência acontece de novo a cada movimento, porque o mundo muda enquanto o portão anda. Uma lista fixa de movimentos não percebe isso. Por que o portão confere o sensor a cada movimento, e não só uma vez, no começo? Agora é a sua vez: leve o carrinho até a bancada e, depois, programe o que ele faz quando o sensor encontra uma caixa.",
+                  "titulo": "O sensor decide",
+                  "quadro": "Pista reta • livre, livre, livre, obstáculo. O veículo começa na posição zero. O aviso é apenas uma simulação.",
                   "grupos": [
                     {
                       "nome": "Casa livre",
@@ -92,15 +93,16 @@
                       "nome": "Obstáculo",
                       "opcoes": ["Continuar", "Parar e esperar", "Parar e avisar"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 0]
                 },
                 "solution": {
                   "mechanic": "aula_rl_computacao",
                   "cena": "sensor",
                   "planos": [[1, 1], [1, 2]],
-                  "ajuste": "A pista começa livre. Use as duas casas disponíveis.",
+                  "ajuste": "A pista começa livre. Use as três casas disponíveis.",
                   "tente": "Se a caixa aparecer, não avance. Decida se quer emitir o aviso.",
-                  "explanation": "O carrinho parou na posição dois. O alerta é opcional e o sensor protegeu o percurso."
+                  "explanation": "O carrinho parou na posição três, antes da caixa. O alerta é opcional e o sensor protegeu o percurso."
                 }
               }
             }

@@ -10,7 +10,7 @@
 
 **Resumo:** Conhecer as relações, observar exemplos e preparar a aplicação em situações novas.
 
-### Aula 1. O dinheiro e as instituições
+### Aula 1. Dinheiro, reserva e conta
 
 ### Aula 2. Escolhas e organização
 

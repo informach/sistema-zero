@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Comparar o que realmente se compra\n\nComparar quantidades equivalentes, preço por unidade e custo completo.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a03-p01"
+      "plannedVideo": "Título: Comparar o que realmente se compra\n\nFixar a mesma quantidade antes de comparar ofertas, calcular o preço por unidade e somar o custo completo da compra, com a entrega ou o deslocamento contados uma vez.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a03-p01"
     },
     {
       "key": "ponte-1",
@@ -18,7 +18,7 @@
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Quanto falta e em quanto tempo?\n\nRelacionar valor inicial, objetivo, aporte e prazo sem confundir poupar e obter rendimento.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a03-p02"
+      "plannedVideo": "Título: Quanto falta e em quanto tempo?\n\nCalcular o aporte que leva a uma meta pelo que falta e pelo número de depósitos, conferir somando e refazer o plano quando um depósito falha, contando só os depósitos que restam.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a03-p02"
     },
     {
       "key": "ponte-2",
@@ -99,7 +99,7 @@
     {
       "key": "parte-1",
       "title": "Comparar o que realmente se compra",
-      "objective": "Comparar quantidades equivalentes, preço por unidade e custo completo.",
+      "objective": "Fixar a mesma quantidade antes de comparar ofertas, calcular o preço por unidade e somar o custo completo da compra, com a entrega ou o deslocamento contados uma vez.",
       "intent": "explanation",
       "blockKeys": ["video-1", "ponte-1"],
       "workspaceKey": null,
@@ -113,7 +113,7 @@
     {
       "key": "parte-2",
       "title": "Quanto falta e em quanto tempo?",
-      "objective": "Relacionar valor inicial, objetivo, aporte e prazo sem confundir poupar e obter rendimento.",
+      "objective": "Calcular o aporte que leva a uma meta pelo que falta e pelo número de depósitos, conferir somando e refazer o plano quando um depósito falha, contando só os depósitos que restam.",
       "intent": "explanation",
       "blockKeys": ["video-2", "ponte-2"],
       "workspaceKey": null,

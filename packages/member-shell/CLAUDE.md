@@ -1,5 +1,36 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## A Oficina do Bairro (Computação do Realizador): exemplo e números próprios (22/12/2026)
+
+- `explorador/aula-rl-computacao.tsx`: o "Ver exemplo" usa o plano da cena (`config.exemplo`, conferido no
+  core) e para antes do teste (`quadrosDoExemplo` em `oficina-simulador.ts`); sem `exemplo`, o botão não
+  aparece. A tabela `modelos` do player saiu: ela começava por escolhas certas e rodava até o resultado.
+- `oficina-simulador.ts`: três cenas trocaram os números para não repetir o caso do Visionário. A parada tem
+  seis pedidos e limite de cinco passos (`PARADA_PEDIDOS`); o turno tem registro manual de 40 min,
+  importação de 10 e revisão de 12; a pista do sensor tem três casas livres e a caixa na quarta (o
+  `oficina-painel.tsx` desenha cinco casas, e a escala das barras acompanha). O simulador e os manifestos de
+  `docs/aulas-interativas/realizador/computacao/nativo/` mudam juntos; a prévia local das formações de pais e
+  educadores embute este simulador (`docs/aulas-interativas-tecnico/computacao-adultos/previa.py`).
+- Testes: `tests/oficina-simulador.test.ts` e a fixture `tests/fixtures/aulas-rl-computacao-dom.fixture.tsx`
+  (via `tests/aulas-rl-computacao.test.ts`).
+
+## Os jogos de finanças do Realizador com casos próprios e escala (22/12/2026)
+
+- `escala-do-dinheiro.js`: `usarEscalaDoJogo` também aplica a tabela do core `realizador-laboratorios.ts`
+  quando o `host.tier` começa com `realizador`; `escalaDaConta()` põe na escala os números das contas sem
+  R$ (a fração do jogo 7 em `arquiteto-calculos.js`) só no Realizador; `comEscala(k, fn, conta = false)`.
+- Básico: a prova da 3ª rodada vem de `realizador-casos.js` (`TESTES_R`, `FONTES_R`, `PRATICA_R`, valores em
+  `comEscala(1)`; os índices são os do `investigation` do gabarito); o Visionário segue com `testsV`/`refsV`.
+  No modo Realizador, o exemplo das fichas desenha o `training`, que é a própria mesa (`arquiteto.js`).
+- Intermediário: `realizador-intermediario-casos.js` (testes, gráficos e `ALVOS_RI`) entra no
+  `experimentVI`/`chartVi` de `visionario-intermediario.js` pela tabela `CASOS_DO_REALIZADOR` (4º e 5º
+  argumentos: `true` = Visionário, `false` = Arquiteto) e no `targetsRI` de `realizador-intermediario-evidencias.js`.
+- Avançado: `realizador-avancado-casos.js` (`EXPERIMENTOS_RA`, `METAS_RA`) na investigação de
+  `visionario-avancado.js` e `arquiteto-intermediario.js`; o gabarito guarda a máscara 3, a meta só vale no player.
+- ⚠️ Os casos próprios usam `comEscala(1, ...)`: os números deles nunca escalam. Testes:
+  `tests/realizador-{basico,intermediario,avancado}-ver-exemplo.test.ts` (as 432 rodadas até a fala final;
+  levam alguns segundos cada, rode com `--timeout`) e `tests/realizador-{basico,intermediario,avancado}-laboratorios.test.ts`.
+
 ## As janelas da criança no pedido de jogo de outra família (22/12/2026)
 
 `components/multiplayer-pedido.tsx` (`@sistemazero/member-shell/components/multiplayer-pedido`):

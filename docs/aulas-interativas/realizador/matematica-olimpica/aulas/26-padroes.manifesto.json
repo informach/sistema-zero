@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-26-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 26-padroes.roteiro.md, Parte 1."
+      "plannedVideo": "Título: A cor da pastilha\n\nFala integral e direção visual no roteiro 26-padroes.roteiro.md, Parte 1."
     },
     {
       "key": "video-26-ideia-1",
-      "plannedVideo": "Título: Descobrir e verificar uma regra\n\nFala integral e direção visual no roteiro 26-padroes.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-26-ideia-2",
-      "plannedVideo": "Título: Do desenho à generalização\n\nFala integral e direção visual no roteiro 26-padroes.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-26-ideia-3",
-      "plannedVideo": "Título: Da repetição à regra\n\nFala integral e direção visual no roteiro 26-padroes.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-26-ideia-4",
-      "plannedVideo": "Título: Posição e termo\n\nFala integral e direção visual no roteiro 26-padroes.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-26-ideia-5",
-      "plannedVideo": "Título: Padrões de diferenças\n\nFala integral e direção visual no roteiro 26-padroes.roteiro.md, Parte 6."
+      "plannedVideo": "Título: A pasta que fecha o bloco\n\nFala integral e direção visual no roteiro 26-padroes.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: posições com diferença múltipla de três têm o mesmo símbolo: 25 e 28.",
+              "rever": "No vídeo: blocos inteiros não mudam a cor; só o resto decide.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -65,7 +49,7 @@
                     "ate": 30
                   },
                   "previsao": {
-                    "pergunta": "O 25 tem estrela. De 26 a 30, quantas posições também têm?",
+                    "pergunta": "De 26 a 30, quantas posições têm o mesmo símbolo do 25?",
                     "opcoes": ["Nenhuma", "Uma", "Duas"]
                   },
                   "situacao": {
@@ -96,10 +80,10 @@
                         },
                         {
                           "valor": 0,
-                          "fala": "Os blocos param no 24, e o 25 vem depois: sobra alguma posição."
+                          "fala": "Com sobra zero, o 25 fecharia um bloco. Confira onde param os blocos inteiros."
                         }
                       ],
-                      "outro": "De 24 até 25 faltam quantas?"
+                      "outro": "Veja onde param os blocos inteiros e conte as posições entre esse ponto e o 25."
                     }
                   ],
                   "realce": [
@@ -116,12 +100,12 @@
                   "porques": [
                     {
                       "figura": "circulo",
-                      "text": "Sobra 1: é o 1º do bloco, não o 2º.",
+                      "text": "O círculo é o 2º do bloco: seria sobra 2. Confira a sobra do registro.",
                       "marca": "sobra"
                     },
                     {
                       "figura": "quadrado",
-                      "text": "O quadrado fecha o bloco. Sobra 1: é o 1º.",
+                      "text": "O quadrado fecha o bloco: seria sobra zero. Confira a sobra do registro.",
                       "marca": "sobra"
                     }
                   ],
@@ -168,37 +152,39 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: resto zero indica o terceiro símbolo do bloco.",
+              "rever": "No vídeo: resto zero não é posição zero: é a última do bloco.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora a posição 30. O bloco já está marcado: pule blocos e escolha o símbolo.",
-                "hints": ["Pule blocos até o 30. Se não sobrar nada, é o último do bloco."],
+                "prompt": "Agora a posição 39. O bloco já está marcado: pule blocos e escolha o símbolo.",
+                "hints": [
+                  "Pule blocos até o 39. Se não sobrar posição, olhe qual símbolo fecha cada bloco."
+                ],
                 "config": {
                   "mechanic": "aula_con_ciclo",
                   "momento": 2,
                   "bloco": ["estrela", "circulo", "quadrado"],
                   "mostra": 9,
-                  "posicao": 30,
+                  "posicao": 39,
                   "marcado": true,
                   "plano": ["Achar o bloco", "Pular blocos", "Ver a sobra"],
                   "tema": "#a51957",
                   "previsao": {
-                    "pergunta": "Se o 25 tem estrela, o 30 também tem?",
+                    "pergunta": "O 25 tem estrela. O 39 também tem?",
                     "opcoes": ["Tem estrela", "Não tem"]
                   },
                   "situacao": {
-                    "contexto": "Um aplicativo de treino repete 3 exercícios: flexão, agachamento, prancha. Qual é o 30º exercício do mês?",
+                    "contexto": "Um aplicativo de treino repete 3 exercícios: flexão, agachamento, prancha. Qual é o 45º exercício do mês?",
                     "metodos": [
                       "Fazer o que tiver vontade no dia",
-                      "30 é par: cai no 2º, o agachamento",
-                      "Dividir 30 por 3 e olhar o resto"
+                      "45 é ímpar: cai no 1º, a flexão",
+                      "Dividir 45 por 3 e olhar o resto"
                     ],
                     "pergunta": "Por que o resto 0 leva à prancha?",
                     "razoes": [
-                      "Resto 0 quer dizer que o 30 fecha um bloco: é o último, a prancha.",
+                      "Resto 0 quer dizer que o 45º fecha um bloco: é o último, a prancha.",
                       "Porque o resto 0 indica o primeiro do bloco.",
-                      "Porque 30 é um número redondo."
+                      "Porque 45 termina em 5."
                     ]
                   }
                 },
@@ -208,29 +194,29 @@
                   "porques": [
                     {
                       "figura": "estrela",
-                      "text": "Sobra zero: a posição 30 fecha o 10º bloco.",
+                      "text": "A estrela abre cada bloco. Confira se depois dos blocos inteiros sobra alguma posição.",
                       "marca": "ultimo"
                     },
                     {
                       "figura": "circulo",
-                      "text": "Círculo fica no meio do bloco.",
+                      "text": "O círculo fica no meio do bloco. Onde termina o último bloco inteiro?",
                       "marca": "meio"
                     }
                   ],
-                  "explanation": "Quadrado! Sobra zero: o 30 fecha o 10º bloco.",
+                  "explanation": "Quadrado! 39 = 3 × 13 + 0: o 39 fecha o 13º bloco, e o bloco termina no quadrado.",
                   "previsao": 1,
                   "situacao": {
                     "metodo": 2,
                     "falasMetodos": [
-                      "Faz sentido na vida, mas não responde: a pergunta é o que a sequência marca no 30º.",
-                      "Par ou ímpar não decide: o bloco tem 3. 30 ÷ 3 = 10, sem sobra.",
-                      "É a mesma matemática da aula: 30 = 10 blocos de 3, resto 0. É o 3º: prancha."
+                      "Faz sentido na vida, mas não responde: a pergunta é o que a sequência marca no 45º.",
+                      "Par ou ímpar não decide: o bloco tem 3. 45 ÷ 3 = 15, sem sobra.",
+                      "É a mesma matemática da aula: 45 = 15 blocos de 3, resto 0. É o 3º: prancha."
                     ],
                     "certa": 0,
                     "falas": [
-                      "Quadrado! Sobra zero: o 30 fecha o 10º bloco.",
-                      "Resto 1 é o primeiro: 1º, 4º, 7º. Os que fecham bloco, como 3º, 6º e 30º, têm resto 0.",
-                      "Redondo não decide: 20 = 6 blocos de 3 + 2, e o 20º é o agachamento."
+                      "Quadrado! 39 = 3 × 13 + 0: o 39 fecha o 13º bloco, e o bloco termina no quadrado.",
+                      "Resto 1 é o primeiro: 1º, 4º, 7º. Os que fecham bloco, como 3º, 6º e 45º, têm resto 0.",
+                      "O final não decide: 35 = 11 blocos de 3 + 2, e o 35º é o agachamento."
                     ]
                   }
                 }
@@ -242,14 +228,14 @@
     },
     {
       "key": "video-26-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 26-padroes.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Conferir a solução: o rodízio que começa no dia cinco\n\nFala integral e direção visual no roteiro 26-padroes.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar do desenho à generalização, conferindo condições e resultado.",
+      "title": "A cor da pastilha",
+      "objective": "Achar o símbolo de uma posição num padrão que se repete escrevendo a posição como blocos inteiros mais um resto, justificar que posições cuja diferença é múltipla do tamanho do bloco têm o mesmo símbolo, reconhecer que resto zero é o último do bloco e contar a posição a partir do começo do padrão.",
       "intent": "explanation",
       "blockKeys": ["video-26-ideia"],
       "workspaceKey": null,
@@ -262,8 +248,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Descobrir e verificar uma regra",
-      "objective": "Explicar e aplicar do desenho à generalização, conferindo condições e resultado.",
+      "title": "A pasta que fecha o bloco",
+      "objective": "Achar o símbolo de uma posição num padrão que se repete escrevendo a posição como blocos inteiros mais um resto, justificar que posições cuja diferença é múltipla do tamanho do bloco têm o mesmo símbolo, reconhecer que resto zero é o último do bloco e contar a posição a partir do começo do padrão.",
       "intent": "explanation",
       "blockKeys": ["video-26-ideia-1"],
       "workspaceKey": null,
@@ -275,65 +261,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Do desenho à generalização",
-      "objective": "Explicar e aplicar do desenho à generalização, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-26-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-26-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Da repetição à regra",
-      "objective": "Explicar e aplicar do desenho à generalização, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-26-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-26-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Posição e termo",
-      "objective": "Explicar e aplicar do desenho à generalização, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-26-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-26-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Padrões de diferenças",
-      "objective": "Explicar e aplicar do desenho à generalização, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-26-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-26-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar do desenho à generalização, conferindo condições e resultado.",
+      "objective": "Achar o símbolo de uma posição num padrão que se repete escrevendo a posição como blocos inteiros mais um resto, justificar que posições cuja diferença é múltipla do tamanho do bloco têm o mesmo símbolo, reconhecer que resto zero é o último do bloco e contar a posição a partir do começo do padrão.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -346,8 +276,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar do desenho à generalização, conferindo condições e resultado.",
+      "title": "Conferir a solução: o rodízio que começa no dia cinco",
+      "objective": "Achar o símbolo de uma posição num padrão que se repete escrevendo a posição como blocos inteiros mais um resto, justificar que posições cuja diferença é múltipla do tamanho do bloco têm o mesmo símbolo, reconhecer que resto zero é o último do bloco e contar a posição a partir do começo do padrão.",
       "intent": "explanation",
       "blockKeys": ["video-26-conferir"],
       "workspaceKey": null,
@@ -359,5 +289,12 @@
       }
     }
   ],
-  "retireBlockKeys": ["faca-voce-explorar", "faca-voce-aplicar"]
+  "retireBlockKeys": [
+    "faca-voce-explorar",
+    "faca-voce-aplicar",
+    "video-26-ideia-2",
+    "video-26-ideia-3",
+    "video-26-ideia-4",
+    "video-26-ideia-5"
+  ]
 }

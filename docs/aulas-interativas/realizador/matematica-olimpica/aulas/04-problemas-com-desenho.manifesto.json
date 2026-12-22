@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-4-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 04-problemas-com-desenho.roteiro.md, Parte 1."
+      "plannedVideo": "Título: A barra que guarda a relação\n\nFala integral e direção visual no roteiro 04-problemas-com-desenho.roteiro.md, Parte 1."
     },
     {
       "key": "video-4-ideia-1",
-      "plannedVideo": "Título: Desenhar para entender\n\nFala integral e direção visual no roteiro 04-problemas-com-desenho.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-4-ideia-2",
-      "plannedVideo": "Título: Repartir igualmente\n\nFala integral e direção visual no roteiro 04-problemas-com-desenho.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-4-ideia-3",
-      "plannedVideo": "Título: Quem é maior? Quem vem antes?\n\nFala integral e direção visual no roteiro 04-problemas-com-desenho.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-4-ideia-4",
-      "plannedVideo": "Título: Tentar e conferir\n\nFala integral e direção visual no roteiro 04-problemas-com-desenho.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-4-ideia-5",
-      "plannedVideo": "Título: Explicar a resposta\n\nFala integral e direção visual no roteiro 04-problemas-com-desenho.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Tentar valores ou desenhar a barra\n\nFala integral e direção visual no roteiro 04-problemas-com-desenho.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: duas peças iguais e mais 2 somam 12. Retire 2: sobram 10; divida por duas peças: 5.",
+              "rever": "No vídeo: o que foi somado por último sai primeiro.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -135,23 +119,25 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: mostre o que os dois lados representam e preserve a equivalência.",
+              "rever": "No vídeo: o desenho guarda os números da pergunta.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora 2 peças iguais e mais 4 somam 12. Monte o desenho, tire as unidades e diga quanto vale cada peça.",
-                "hints": ["O desenho precisa dos números da pergunta: 2 peças e 4 unidades."],
+                "prompt": "Agora 2 peças iguais e mais 4 somam 10. Monte o desenho, tire as unidades e diga quanto vale cada peça.",
+                "hints": [
+                  "O desenho precisa dos números da pergunta: 2 peças e o bloco das unidades a mais."
+                ],
                 "config": {
                   "mechanic": "aula_rea_barras",
                   "momento": 2,
-                  "total": 12,
+                  "total": 10,
                   "unidades": 4,
                   "blocos": [2, 4],
                   "registro": "direto",
                   "plano": ["Montar o desenho", "Tirar as unidades", "Repartir em 2"],
                   "tema": "#2b3d6e",
                   "previsao": {
-                    "pergunta": "Agora são 4 unidades a mais, e não 2. Cada peça vai valer:",
+                    "pergunta": "Agora o total é 10, com 4 unidades a mais. Cada peça vai valer:",
                     "opcoes": ["Mais que antes", "Menos que antes", "O mesmo"]
                   },
                   "situacao": {
@@ -173,30 +159,29 @@
                   "mechanic": "aula_rea_barras",
                   "registro": [
                     {
-                      "certo": 4,
+                      "certo": 3,
                       "erros": [
                         {
-                          "valor": 8,
-                          "fala": "8 é das 2 peças juntas. Reparta em 2."
-                        },
-                        {
                           "valor": 6,
-                          "fala": "12 ÷ 2 reparte as unidades junto. Elas já saíram: reparta só o que sobrou."
+                          "fala": "Esse é o valor das 2 peças juntas. Reparta em 2."
                         },
                         {
-                          "valor": 16,
-                          "fala": "De trás para frente, as 4 unidades saem do total: 12 − 4, não 12 + 4."
+                          "valor": 5,
+                          "fala": "10 ÷ 2 reparte as unidades junto. Elas já saíram: reparta só o que sobrou."
+                        },
+                        {
+                          "valor": 14,
+                          "fala": "De trás para frente, as unidades saem do total: o total diminui, não aumenta."
+                        },
+                        {
+                          "valor": 4,
+                          "fala": "Essas são as unidades a mais da pergunta, não o valor de uma peça."
                         }
                       ],
-                      "outro": "Tire as 4 do total e reparta o resto em 2."
+                      "outro": "Tire as unidades do total e reparta o resto em 2."
                     }
                   ],
                   "realce": [
-                    {
-                      "lacuna": 0,
-                      "valor": 8,
-                      "marca": "total"
-                    },
                     {
                       "lacuna": 0,
                       "valor": 6,
@@ -204,7 +189,12 @@
                     },
                     {
                       "lacuna": 0,
-                      "valor": 16,
+                      "valor": 5,
+                      "marca": "total"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 14,
                       "marca": "total"
                     },
                     {
@@ -212,7 +202,7 @@
                       "marca": "total"
                     }
                   ],
-                  "explanation": "Isso! Tirando 4 do total, sobram 8. Cada peça vale 4.",
+                  "explanation": "Isso! Tirando 4 do total, sobram 6. Cada peça vale 3: 3 + 3 + 4 = 10.",
                   "previsao": 1,
                   "situacao": {
                     "metodo": 2,
@@ -223,7 +213,7 @@
                     ],
                     "certa": 0,
                     "falas": [
-                      "Isso! Tirando 4 do total, sobram 8. Cada peça vale 4.",
+                      "Isso! Tirando 4 do total, sobram 6. Cada peça vale 3: 3 + 3 + 4 = 10.",
                       "É coincidência: com R$ 100 a mais, o colega teria R$ 175, que não aparece.",
                       "Isso fala da vida, não da conta: o que garante é conferir 150 + 300 = 450."
                     ]
@@ -237,14 +227,14 @@
     },
     {
       "key": "video-4-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 04-problemas-com-desenho.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Conferir a solução: o aluguel dividido\n\nFala integral e direção visual no roteiro 04-problemas-com-desenho.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar desenhar a relação que importa, conferindo condições e resultado.",
+      "title": "A barra que guarda a relação",
+      "objective": "Representar com barras uma relação do tipo duas partes iguais mais uma quantidade conhecida dão um total, resolver de trás para frente tirando primeiro o que foi somado por último e conferir a resposta no próprio desenho.",
       "intent": "explanation",
       "blockKeys": ["video-4-ideia"],
       "workspaceKey": null,
@@ -257,8 +247,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Desenhar para entender",
-      "objective": "Explicar e aplicar desenhar a relação que importa, conferindo condições e resultado.",
+      "title": "Tentar valores ou desenhar a barra",
+      "objective": "Representar com barras uma relação do tipo duas partes iguais mais uma quantidade conhecida dão um total, resolver de trás para frente tirando primeiro o que foi somado por último e conferir a resposta no próprio desenho.",
       "intent": "explanation",
       "blockKeys": ["video-4-ideia-1"],
       "workspaceKey": null,
@@ -270,65 +260,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Repartir igualmente",
-      "objective": "Explicar e aplicar desenhar a relação que importa, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-4-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-4-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Quem é maior? Quem vem antes?",
-      "objective": "Explicar e aplicar desenhar a relação que importa, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-4-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-4-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Tentar e conferir",
-      "objective": "Explicar e aplicar desenhar a relação que importa, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-4-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-4-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Explicar a resposta",
-      "objective": "Explicar e aplicar desenhar a relação que importa, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-4-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-4-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar desenhar a relação que importa, conferindo condições e resultado.",
+      "objective": "Representar com barras uma relação do tipo duas partes iguais mais uma quantidade conhecida dão um total, resolver de trás para frente tirando primeiro o que foi somado por último e conferir a resposta no próprio desenho.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -341,8 +275,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar desenhar a relação que importa, conferindo condições e resultado.",
+      "title": "Conferir a solução: o aluguel dividido",
+      "objective": "Representar com barras uma relação do tipo duas partes iguais mais uma quantidade conhecida dão um total, resolver de trás para frente tirando primeiro o que foi somado por último e conferir a resposta no próprio desenho.",
       "intent": "explanation",
       "blockKeys": ["video-4-conferir"],
       "workspaceKey": null,
@@ -354,5 +288,13 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
+  "retireBlockKeys": [
+    "verificacao",
+    "faca-voce-explorar",
+    "faca-voce-aplicar",
+    "video-4-ideia-2",
+    "video-4-ideia-3",
+    "video-4-ideia-4",
+    "video-4-ideia-5"
+  ]
 }

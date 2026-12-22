@@ -1,14 +1,14 @@
 # Aula 25 · Transformar relações em equações
 
-**Objetivo observável:** Explicar e aplicar transformar relações em equações, conferindo condições e resultado.
+**Objetivo observável:** Achar dois números pela soma e pela diferença tirando o pedaço da diferença, repartindo e devolvendo o pedaço ao maior, escrever a situação como x + y = S e x − y = D, resolver somando as equações e reconhecer quando não existe resposta inteira (S e D de paridades diferentes) ou positiva (D maior que S).
 
 **Pré-requisitos e apoio:** Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade. Partir de experiências reais, explicitar pré-requisitos e permitir pausas. Linguagem adulta, com diagramas e exemplos completos.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-25.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. André e Débora, as versões adultas do Dedé e da Debinha no acervo flat 2D (`art/aulas/flat-2d/`, `andre` e `debora`, adultos jovens de 18 a 24 anos), vivem a situação real de cada clipe e, só nos clipes que o storyboard indica, dizem uma frase curta de adulto com a própria voz (uma decisão, uma dúvida prática ou um atalho tentador, nunca a resposta); todo adulto ilustrado é um dos dois. O Zappy fica nas atividades e aparece raramente no vídeo: além da abertura do curso, só nos clipes que o storyboard indica, como contraponto breve, com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.
 
-**Personagens adultos:** usar André e Débora como evoluções adultas do Dedé e da Debinha, mantendo fisionomia reconhecível. No Realizador aluno, representar adultos jovens de 18 a 24 anos; nos casos de mediação, ajustar ao papel da cena. A escolha do avatar docente Helena ou Júlio permanece independente.
+**Pausas:** cada `[short pause]` depois de uma pergunta, de uma previsão, de uma escolha de caminho ou de um pedido de conferência é a vez de quem assiste. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -16,106 +16,57 @@
 
 **Modelo:** Usar situação significativa e modelo visual antes de notação extensa. Explicar todos os fundamentos necessários, independentemente de idade ou escolaridade declarada.
 
-**Participacao:** Permitir escolher representação e forma de registro. Oferecer demonstração, áudio, consulta, pausas e retomada sem associar apoio a incapacidade.
+**Participação:** Permitir escolher representação e forma de registro. Oferecer demonstração, áudio, consulta, pausas e retomada sem associar apoio a incapacidade.
 
 **Retirada:** Combinar um próximo passo possível e testar em outro contexto. Ajustar a ajuda ao que foi observado, conservando acessibilidade e registro.
 
-**Evidencia:** Explicar uma decisão e verificar uma solução em situação nova. Diferenciar experiência de vida, operação da interface e compreensão matemática.
+**Evidência:** Explicar uma decisão e verificar uma solução em situação nova. Diferenciar experiência de vida, operação da interface e compreensão matemática.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · A ideia que organiza a solução
+## Parte 1 · Dois pedidos, uma diferença
 
 **Clipe:** `video-25-ideia`
 
-**Na tela:** No "Uma equação afirma que duas expressões têm o mesmo valor", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "Na loja, o André separa dois pedidos de cimento que, juntos, somam quarenta e seis sacos.", loja de materiais; André no balcão com duas notas de pedido, “Obra” e “Reforma”, e o total “juntos: 46 sacos”. Helena à esquerda. No "Quantos sacos vão em cada pedido?", pausa de 3 s: as duas notas paradas; um ponto de interrogação sobre cada uma. No "Desenhe duas barras: a da obra é a da reforma mais um pedaço de dez sacos.", duas barras horizontais: a de baixo, “reforma”; a de cima, igual a ela mais um pedaço laranja “10”; uma chave à direita, “46”. No "Sem o pedaço da diferença, sobram duas partes iguais: quarenta e seis menos dez, trinta e seis, e a metade, dezoito, para a reforma.", o pedaço laranja sai da barra de cima; as duas barras iguais ganham “46 − 10 = 36” e “36 ÷ 2 = 18”; o pedaço volta: “18 + 10 = 28”. No "Na notação: x é o maior e y, o menor; x mais y é S, a soma, e x menos y é D, a diferença.", embaixo das barras: x + y = S e x − y = D; sob x, “o maior”; sob y, “o menor”; sob S, “a soma”; sob D, “a diferença”; ao lado, S − D = 2y. No "Por que vale: as duas partes que sobram são iguais, cada uma S menos D, dividido por dois.", ao lado: y = (S − D) ÷ 2 e x = y + D; embaixo, a condição: “S e D com a mesma paridade; D ≤ S”. No "Agora uma decisão do André: ele e um colega somaram vinte e duas horas extras no mês, e ele fez quatro a mais.", o quadro de decisão aparece com as três áreas fixas; na área Situação: “22 h extras juntos; André fez 4 a mais. Quantas são dele?”. No "Três caminhos: tirar as quatro, repartir e devolver; metade para cada; ou perguntar quanto rende a hora.", na área Caminhos, três cartões: “Tirar 4, repartir, devolver”, “Metade para cada”, “Quanto rende a hora?”. No "Qual caminho responde à pergunta, e por quê?", pausa de 3 s: a área Razão vazia, tracejada. No "Tirar as quatro: dezoito, nove para o colega e treze para o André.", na área Razão: “13 + 9 = 22 e 13 − 9 = 4: as duas condições batem”; o cartão “Metade para cada” ganha “11 e 11: diferença 0”. No "Diga em voz alta a conta se o André tivesse feito seis horas a mais.", pausa de 3 s: volta ao quadro de decisão completo, parado, com as barras ao lado.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Uma equação afirma que duas expressões têm o mesmo valor. A letra pode representar uma quantidade desconhecida. Defina o significado e a unidade dessa quantidade antes de escrever. Fazer a mesma operação reversível nos dois lados conserva as soluções; dividir exige divisor não nulo. Para resolver, simplifique, isole o desconhecido e confira na relação original. Um sistema combina condições: a resposta precisa satisfazer todas. Substituir uma expressão por outra equivalente ou somar equações pode eliminar uma incógnita. Nos problemas com idades, partes ou transferências, desenhe as quantidades e registre o que muda. Nem toda equação tem uma única solução; pode haver nenhuma ou infinitas. As restrições do contexto, como quantidade inteira e não negativa, também fazem parte da resposta.
+[upbeat, welcoming voice] Na loja, o André separa dois pedidos de cimento que, juntos, somam quarenta e seis sacos. O da obra tem dez a mais que o da reforma. [curious] Quantos sacos vão em cada pedido? [short pause] [engaging, energetic, conversational voice] Desenhe duas barras: a da obra é a da reforma mais um pedaço de dez sacos. [confident, clear, unhurried voice] Sem o pedaço da diferença, sobram duas partes iguais: quarenta e seis menos dez, trinta e seis, e a metade, dezoito, para a reforma. O pedaço volta para a obra: vinte e oito. Na notação: x é o maior e y, o menor; x mais y é S, a soma, e x menos y é D, a diferença. Tirar o pedaço deixa S menos D, duas vezes y. [thoughtful] Por que vale: as duas partes que sobram são iguais, cada uma S menos D, dividido por dois. Em sacos, só há resposta inteira com S e D os dois pares ou os dois ímpares, e D até S. Agora uma decisão do André: ele e um colega somaram vinte e duas horas extras no mês, e ele fez quatro a mais. [engaging, energetic, conversational voice] Três caminhos: tirar as quatro, repartir e devolver; metade para cada; ou perguntar quanto rende a hora. [curious] Qual caminho responde à pergunta, e por quê? [short pause] [pleased, lively voice] Tirar as quatro: dezoito, nove para o colega e treze para o André. Treze mais nove dá vinte e dois, e treze menos nove, quatro. A metade, onze para cada, perde a diferença; o rendimento é outra pergunta. [upbeat, encouraging voice] Diga em voz alta a conta se o André tivesse feito seis horas a mais. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Da frase à igualdade
+## Parte 2 · Testar valores ou somar as equações
 
 **Clipe:** `video-25-ideia-1`
 
-**Na tela:** No "Comece dizendo o que esta situação pede", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Resolva 3x+5=14. Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Diga o domínio e substitua a resposta nas condições originais.].
+**Na tela:** No "No escritório, a Débora confere duas notas fiscais de um cliente: juntas somam oitocentos e quarenta reais, e uma é cento e sessenta reais mais cara.", escritório da Débora; ela diante dos dois monitores, com as duas notas na planilha: “juntas: R$ 840”, “diferença: R$ 160”. André de pé ao lado. Helena à esquerda. No "A Débora testa valores, como faz na planilha: quatrocentos e vinte para cada dá diferença zero; quatrocentos e sessenta e trezentos e oitenta dão oitenta; quinhentos e trezentos e quarenta dão cento e sessenta.", na metade esquerda, a tabela de tentativas da Débora, linha a linha: 420 e 420 → 0; 460 e 380 → 80; 500 e 340 → 160, com um visto. No "O André escreve x mais y igual a oitocentos e quarenta, e x menos y igual a cento e sessenta.", na metade direita, na mesma altura: x + y = 840 e x − y = 160; a soma das duas linhas, com o y riscado: 2x = 1000; embaixo, x = 500. No "Se a diferença passasse da soma, o que cada método mostraria?", pausa de 3 s: as duas metades paradas; embaixo, “D > S?”. No "As tentativas nunca fechariam, e a Débora não saberia se faltou tentar.", na esquerda, a tabela cresce sem visto; na direita, “y < 0” com a etiqueta “dados impossíveis”. No "Testar valores é um bom começo e mostra cada caso.", embaixo da esquerda, o rótulo “Mostra cada caso”; embaixo da direita, “Chega direto e avisa quando não há resposta”. No "Agora é a sua vez.", fusão para o palco do jogo da aula 25; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Tirar a diferença”, “Repartir”, “Achar o maior”. No "Juntos são trinta e um, e o maior tem o pedaço dezessete a mais.", visual do jogo: as duas barras, a do maior com o pedaço 17, e a chave “juntos: 31”. No "Antes de tirar o pedaço, aposte: com soma trinta e um e diferença dezessete, o maior passa da metade de trinta e um?", pausa de 3 s: o pedaço continua na barra; nada se mexe.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Comece dizendo o que esta situação pede. Escolha desenho, tabela ou conta para acompanhá-la. Diga o domínio e substitua a resposta nas condições originais. Resolva 3x mais 5 é igual a 14. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 3x é igual a 9; x é igual a 3. Conferir na equação inicial. Se alguma operação ou palavra for nova, retome-a com o exemplo antes de avançar.
+[upbeat, welcoming voice] No escritório, a Débora confere duas notas fiscais de um cliente: juntas somam oitocentos e quarenta reais, e uma é cento e sessenta reais mais cara. O André, que veio buscá-la, entra na conta. [engaging, energetic, conversational voice] A Débora testa valores, como faz na planilha: quatrocentos e vinte para cada dá diferença zero; quatrocentos e sessenta e trezentos e oitenta dão oitenta; quinhentos e trezentos e quarenta dão cento e sessenta. Achou. O André escreve x mais y igual a oitocentos e quarenta, e x menos y igual a cento e sessenta. Somando as duas equações, o menor desaparece: duas vezes x dá mil, e x é quinhentos. [curious] Se a diferença passasse da soma, o que cada método mostraria? [short pause] [reassuring, encouraging voice] As tentativas nunca fechariam, e a Débora não saberia se faltou tentar. A conta do André daria o menor negativo: nenhuma nota tem valor negativo, então os dados estão errados. [pleased, lively voice] Testar valores é um bom começo e mostra cada caso. Somar as equações chega direto e avisa quando não existe resposta. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: tirar a diferença, repartir e achar o maior. [engaging, energetic, conversational voice] Juntos são trinta e um, e o maior tem o pedaço dezessete a mais. [curious] Antes de tirar o pedaço, aposte: com soma trinta e um e diferença dezessete, o maior passa da metade de trinta e um? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Parte 3 · Mantendo o equilíbrio
+## Faça você
 
-**Clipe:** `video-25-ideia-2`
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a situação nova: tocar, num caso do dia a dia adulto, o caminho que usa a mesma matemática e escolher, entre três cartões, a razão da escolha. Depois do jogo, o vídeo 3 (“Conferir a solução”) confere uma solução escrita em linhas, acha a condição que não valia e fecha a aula.
 
-**Na tela:** No "Use a representação que ajudar a organizar os dados e registre uma previsão", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Resolva 3x+6=18. Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Diga o domínio e substitua a resposta nas condições originais.].
+1. **Como no vídeo:** Juntos são 31; o maior tem o pedaço 17 a mais. Tire o pedaço: arraste, toque nele ou no botão. Rever: “No vídeo: sem o pedaço da diferença, sobram duas partes iguais.”
+2. **Agora outro caso:** Agora somam 38 e a diferença é 12. Tire o pedaço e descubra o maior. Rever: “No vídeo: somando as duas equações, o menor desaparece.”
 
-**Fala para ElevenLabs:**
+**Verificação da apostila:** Dois números somam 8; a diferença entre o maior e o menor é 0. Qual é o maior? Referência para quem acompanha: Somando as equações, duas vezes o maior é 8; maior=4.
 
-```text
-[engaging, energetic, conversational voice] Use a representação que ajudar a organizar os dados e registre uma previsão. Diga o domínio e substitua a resposta nas condições originais. Resolva 3x mais 6 é igual a 18. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 3x é igual a 12; x é igual a 4. Conferir na equação inicial. Compare o raciocínio com o modelo. Apoio de leitura continua disponível.
-```
+**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
 
-## Parte 4 · Problemas que viram equações
-
-**Clipe:** `video-25-ideia-3`
-
-**Na tela:** No "Resolva este caso em etapas e mantenha um registro que permita retomar depois", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Dois números somam 7; a diferença entre o maior e o menor é 3. Qual é o maior? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Diga o domínio e substitua a resposta nas condições originais.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Resolva este caso em etapas e mantenha um registro que permita retomar depois. Diga o domínio e substitua a resposta nas condições originais. Dois números somam 7; a diferença entre o maior e o menor é 3. Qual é o maior? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Somando as equações, duas vezes o maior é 10; maior é igual a 5. Confira a unidade e as condições; você pode explicar por fala ou esquema antes da escrita.
-```
-
-## Parte 5 · Duas incógnitas, duas condições
-
-**Clipe:** `video-25-ideia-4`
-
-**Na tela:** No "Observe uma mudança na pergunta e decida quais partes do método permanecem úteis", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Dois números somam 9; a diferença entre o maior e o menor é 3. Qual é o maior? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Diga o domínio e substitua a resposta nas condições originais.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Observe uma mudança na pergunta e decida quais partes do método permanecem úteis. Diga o domínio e substitua a resposta nas condições originais. Dois números somam 9; a diferença entre o maior e o menor é 3. Qual é o maior? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Somando as equações, duas vezes o maior é 12; maior é igual a 6. Diga por que a resposta atende à situação, além de conferir a conta.
-```
-
-## Parte 6 · Equações que argumentam
-
-**Clipe:** `video-25-ideia-5`
-
-**Na tela:** No "Prepare uma justificativa para este novo caso, com o apoio necessário", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma pessoa escreve x²=16 e conclui que x=4. A conclusão contém todas as soluções reais? Justifique e depois explique o que muda se x for uma medida de comprimento positiva. Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Diga o domínio e substitua a resposta nas condições originais.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Prepare uma justificativa para este novo caso, com o apoio necessário. Diga o domínio e substitua a resposta nas condições originais. Uma pessoa escreve x ao quadrado é igual a 16 e conclui que x é igual a 4. A conclusão contém todas as soluções reais? Justifique e depois explique o que muda se x for uma medida de comprimento positiva. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. As soluções reais são 4 e menos 4. Se x representa comprimento positivo, só 4 é admissível. Combine uma retomada em outro contexto e observe se consegue escolher o método. A experiência anterior não dispensa essa verificação.
-```
-
-## Parte 7 · Uma escolha sua
+## Parte 3 · Conferir a solução: as duas turmas do cursinho
 
 **Clipe:** `video-25-conferir`
 
-**Na tela:** No "Escrever uma letra sem definir o que representa ou aceitar uma solução que satisfaz a conta", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "A Débora ajuda a coordenação do cursinho a dividir as salas.", sala do cursinho; Débora com a lista na mão diante do quadro branco; André sentado numa carteira. Helena à esquerda. No "Deu dezenove e meio: arredondo para vinte e fecho a lista das salas.", Débora fala, com a caneta já no quadro; nada mais se mexe. No "Ela escreveu em linhas.", solução em linhas numeradas, uma de cada vez: 1. “x + y = 35 e x − y = 4.” 2. “2x = 39.” 3. “x = 19,5 ≈ 20; y = 15.” 4. “Exatas: 20; humanas: 15.”. No "Confira as duas condições com vinte e quinze e procure a linha que não se sustenta.", pausa de 3 s: nada se mexe; as quatro linhas paradas. No "Vinte mais quinze dá trinta e cinco, mas vinte menos quinze dá cinco, e não quatro.", ao lado da linha 3: 20 + 15 = 35 com um visto e 20 − 15 = 5 com um X; a linha 3 ganha contorno e o rótulo “arredondou”. No "Com soma ímpar e diferença par, não existe resposta inteira: a soma e a diferença precisam ser as duas pares ou as duas ímpares.", embaixo: “35 ímpar, 4 par: sem solução inteira”; a condição “S e D com a mesma paridade” aparece em destaque. No "A Débora reescreveu a linha três: sem solução inteira; conferir a contagem das turmas antes de dividir as salas.", Débora risca a linha 3 e escreve “Sem solução inteira: conferir a contagem das turmas.”; André confere da carteira. No "Diga em voz alta a condição sobre a soma e a diferença para haver uma resposta inteira.", pausa de 3 s: a solução reescrita parada, com a condição embaixo.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Escrever uma letra sem definir o que representa ou aceitar uma solução que satisfaz a conta mas viola o contexto. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] A Débora ajuda a coordenação do cursinho a dividir as salas. A lista diz que as duas turmas da noite têm, juntas, trinta e cinco alunos, e a de exatas tem quatro alunos a mais. [confident, clear, unhurried voice] Deu dezenove e meio: arredondo para vinte e fecho a lista das salas. [engaging, energetic, conversational voice] Ela escreveu em linhas. Um: x mais y é trinta e cinco, e x menos y é quatro. Dois: somando, duas vezes x é trinta e nove. Três: x é dezenove e meio; arredondo para vinte, e y fica quinze. Quatro: exatas com vinte alunos, humanas com quinze. [curious] Confira as duas condições com vinte e quinze e procure a linha que não se sustenta. [short pause] [reassuring, encouraging voice] Vinte mais quinze dá trinta e cinco, mas vinte menos quinze dá cinco, e não quatro. A linha três arredondou um número de alunos, e alunos são inteiros: o arredondamento quebrou a segunda condição. [confident, clear, unhurried voice] Com soma ímpar e diferença par, não existe resposta inteira: a soma e a diferença precisam ser as duas pares ou as duas ímpares. A conta não errou; ela avisou que a lista tem um número trocado. [pleased, lively voice] A Débora reescreveu a linha três: sem solução inteira; conferir a contagem das turmas antes de dividir as salas. [upbeat, encouraging voice] Diga em voz alta a condição sobre a soma e a diferença para haver uma resposta inteira. [short pause] Quando terminar, clique em Concluir aula.
 ```
-
-## Faça você na aula
-
-Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
-
-### Como no vídeo
-
-Juntos são 7; o maior tem o pedaço 3 a mais. Tire o pedaço: arraste, toque nele ou no botão.
-
-### Agora outro caso
-
-Agora somam 8 e a diferença é 0. Comece tirando a diferença.

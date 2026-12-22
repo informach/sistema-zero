@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: O que importa nesta escolha?\n\nComparar necessidades, desejos, contexto e influência da publicidade sem moralizar o consumo.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a02-p01"
+      "plannedVideo": "Título: O que importa nesta escolha?\n\nSeparar a necessidade de uso da pressão do anúncio, comparar comprar e alugar pelo mesmo número de usos confirmados e reconhecer o custo de oportunidade de uma escolha.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a02-p01"
     },
     {
       "key": "ponte-1",
@@ -18,7 +18,7 @@
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Entradas, saídas e saldo\n\nOrganizar receitas e despesas do mesmo período e calcular ou representar o saldo.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a02-p02"
+      "plannedVideo": "Título: Entradas, saídas e saldo\n\nDistinguir orçamento de fluxo de caixa, acompanhar o saldo data a data e localizar o menor saldo do mês, que o fechamento esconde.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a02-p02"
     },
     {
       "key": "ponte-2",
@@ -99,7 +99,7 @@
     {
       "key": "parte-1",
       "title": "O que importa nesta escolha?",
-      "objective": "Comparar necessidades, desejos, contexto e influência da publicidade sem moralizar o consumo.",
+      "objective": "Separar a necessidade de uso da pressão do anúncio, comparar comprar e alugar pelo mesmo número de usos confirmados e reconhecer o custo de oportunidade de uma escolha.",
       "intent": "explanation",
       "blockKeys": ["video-1", "ponte-1"],
       "workspaceKey": null,
@@ -113,7 +113,7 @@
     {
       "key": "parte-2",
       "title": "Entradas, saídas e saldo",
-      "objective": "Organizar receitas e despesas do mesmo período e calcular ou representar o saldo.",
+      "objective": "Distinguir orçamento de fluxo de caixa, acompanhar o saldo data a data e localizar o menor saldo do mês, que o fechamento esconde.",
       "intent": "explanation",
       "blockKeys": ["video-2", "ponte-2"],
       "workspaceKey": null,

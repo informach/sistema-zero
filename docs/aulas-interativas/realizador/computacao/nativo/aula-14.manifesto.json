@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Escolher o que entra no aviso\n\nProduzir um aviso acessível, creditar recursos autorizados e comunicar uma correção.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a14-p01"
+      "plannedVideo": "Título: Crédito não é permissão\n\nProduzir um aviso acessível, creditar recursos autorizados e comunicar uma correção.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a14-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Corrigir o horário\n\nProduzir um aviso acessível, creditar recursos autorizados e comunicar uma correção.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a14-p02"
+      "plannedVideo": "Título: Uma correção que chega a todos\n\nProduzir um aviso acessível, creditar recursos autorizados e comunicar uma correção.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a14-p02"
     },
     {
       "key": "faca-voce",
@@ -26,20 +26,20 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Verifique a autorização antes do crédito. Uma licença pode exigir o nome da obra, de quem criou e a origem do material.",
+              "rever": "Crédito não é permissão: quem decide como uma obra pode ser usada é o autor, pela licença. Algumas licenças, como as Creative Commons, permitem o uso com o crédito da obra, do autor e da licença; outras não permitem. A foto do bazar da Débora vinha de uma busca, sem permissão conhecida.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Escolha um recurso autorizado e indique a autoria correspondente.",
                 "hints": [
-                  "Quais dois materiais têm uma permissão conhecida?",
-                  "Confirme que a ficha descreve a obra escolhida."
+                  "Qual material ainda não tem autorização de uso?",
+                  "A ficha de crédito descreve o mesmo material que você escolheu?"
                 ],
                 "config": {
                   "mechanic": "aula_rl_computacao",
                   "cena": "autoria",
-                  "historia": "A associação tem um gráfico próprio, um ícone com licença aberta que exige crédito e uma fotografia de visitantes sem autorização. Antes de montar o aviso, confira se o material pode ser usado e se a identificação corresponde à obra escolhida.",
-                  "titulo": "Escolher o que entra no aviso",
+                  "historia": "A Débora organiza um bazar beneficente na igreja e está montando o cartaz. Numa busca de imagens, encontrou uma foto linda de roupas penduradas. “Pego a foto da busca e escrevo imagem da internet embaixo.” Escrever o nome de quem fez a foto, ou de onde ela veio, já autoriza usar? Pense e responda. Não autoriza. Crédito não é permissão. Toda obra tem autor, e quem decide como ela pode ser usada é o autor, pela licença. Algumas licenças, como as Creative Commons, já dão permissão de uso, desde que você cite a obra, o autor e a licença. Outras não dão permissão nenhuma. E uma foto feita por alguém do bazar é de quem fez. Onde você procuraria uma imagem que pode usar, e o que anotaria junto dela? Guarde essa ideia, porque daqui a pouco é você quem vai escolher o que entra no aviso da oficina.",
+                  "titulo": "Crédito não é permissão",
                   "quadro": "O gráfico é da associação. O ícone Banco, de Iara, tem licença CC BY 4.0. A foto não tem autorização de uso.",
                   "grupos": [
                     {
@@ -50,7 +50,8 @@
                       "nome": "Crédito",
                       "opcoes": ["Associação", "Banco, Iara, fonte e CC BY 4.0", "Sem autoria"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 2]
                 },
                 "solution": {
                   "mechanic": "aula_rl_computacao",
@@ -65,21 +66,21 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Uma correção precisa alcançar quem recebeu o horário anterior. Confira o que a pessoa consegue entender sem ouvir o áudio.",
+              "rever": "Apagar um aviso errado não avisa quem já repassou. Uma correção diz o que mudou, de quanto para quanto, quando e com base em quê, e vai pelos mesmos caminhos do erro, como no folheto da vacinação com o endereço trocado. Em texto, ela chega também a quem usa leitor de tela.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Corrija o aviso no canal de origem e permita consultar a informação sem som.",
+                "prompt": "Publique a correção do horário para quem recebeu a primeira versão, de um jeito que todas as inscritas consigam entender.",
                 "hints": [
-                  "Comece pela ata atualizada.",
-                  "Confira se o texto funciona sem áudio e se o destino é o correto."
+                  "Qual documento diz o horário certo hoje?",
+                  "Quem não ouve áudio recebe a correção completa? E quem recebeu a primeira versão?"
                 ],
                 "config": {
                   "mechanic": "aula_rl_computacao",
                   "cena": "boletim",
-                  "historia": "O primeiro aviso dizia que a oficina começaria às nove horas. A ata mais recente confirma dez horas. A atualização deve chegar ao mesmo grupo, com fonte e data. Quem não ouve uma mensagem de voz também precisa receber o conteúdo completo.",
-                  "titulo": "Corrigir o horário",
-                  "quadro": "A ata de hoje confirma 10 h. A versão anterior, de 9 h, foi enviada ao grupo de inscritos. A autorização cobre apenas esse grupo.",
+                  "historia": "Um folheto da campanha de vacinação do bairro circulou com o endereço errado: dizia rua das Flores, 120, e o certo é 210. Quem fez o folheto apagou a imagem do grupo onde postou. Apagar o folheto errado avisa quem já tinha repassado? Responda em voz alta. Não avisa. Quem repassou continua com o endereço errado. Uma boa correção diz o que mudou, de quanto para quanto, quando e com base em quê, e vai pelos mesmos caminhos por onde o erro andou. E precisa chegar a todo mundo: o endereço escrito em texto, e não só dentro da imagem, chega também a quem usa leitor de tela, que lê o texto em voz alta. Que frase curta você mandaria para corrigir, sem deixar dúvida sobre qual endereço vale? Agora é a sua vez: monte o aviso com o material certo e, depois, publique a correção do horário da oficina.",
+                  "titulo": "Uma correção que chega a todos",
+                  "quadro": "A ata de hoje confirma 10 h. A versão de 9 h foi enviada em áudio ao grupo de inscritos, e uma das inscritas não ouve áudios. A autorização cobre só esse grupo.",
                   "grupos": [
                     {
                       "nome": "Horário",
@@ -93,7 +94,8 @@
                       "nome": "Destino",
                       "opcoes": ["Rede aberta", "Grupo original"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 1, 0]
                 },
                 "solution": {
                   "mechanic": "aula_rl_computacao",
@@ -113,7 +115,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Escolher o que entra no aviso",
+      "title": "Crédito não é permissão",
       "objective": "Produzir um aviso acessível, creditar recursos autorizados e comunicar uma correção.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
@@ -127,7 +129,7 @@
     },
     {
       "key": "parte-2",
-      "title": "Corrigir o horário",
+      "title": "Uma correção que chega a todos",
       "objective": "Produzir um aviso acessível, creditar recursos autorizados e comunicar uma correção.",
       "intent": "explanation",
       "blockKeys": ["video-2"],

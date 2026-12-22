@@ -10,6 +10,8 @@ ROOT = HERE.parents[2]
 AULAS = ROOT / 'docs/aulas-interativas'
 BASE = AULAS / 'realizador/computacao/nativo'
 FINAL = 'simulado-final-formacao.manifesto.json'
+# A leitura de cada parte da Oficina do Bairro, escrita para ler (sem a voz do vídeo do Realizador).
+LEITURAS = AULAS / 'realizador/computacao/producao-flat2d/leituras.json'
 
 
 def rows(name):
@@ -26,7 +28,7 @@ def dump(data):
 
 def save(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n')
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
 
 
 def experience(title, prompt, scene, items, check, seed, hint):
@@ -75,10 +77,9 @@ def build(folder, role, title, audience, teacher):
         if i <= 15:
             src = read(BASE / f'aula-{i}.manifesto.json')
             first = src['blocks'][-1]['content']
-            parts = [m['interaction']['config'] for m in first['activity']['momentos']]
             refs = read(BASE / 'referencias-bncc.json')[src['lessonSlug']]
             topic = src['title']
-            concept = ' '.join(p['historia'] for p in parts)
+            concept = ' '.join(read(LEITURAS)[src['lessonSlug']])
             guidance = intros[i-1][teacher]
             goal = src['sections'][0]['objective']
             band = 'Oficina do Bairro'
@@ -142,10 +143,10 @@ def build(folder, role, title, audience, teacher):
     save(native/'curso.json',dict(schemaVersion=1,courseSlug=slug,learner=learner,lessonFiles=files))
     save(native/'referencias-bncc.json',references)
     summary.append('### Simulado final\n\nDez casos de aplicação. Aprovação com sete acertos.')
-    (native/'modulos.md').write_text('\n\n'.join(summary)+'\n')
+    (native/'modulos.md').write_text('\n\n'.join(summary)+'\n', encoding='utf-8', newline='\n')
     (out/'roteiros').mkdir(exist_ok=True)
-    (out/'roteiros'/'falas.txt').write_text('\n\n'.join(scripts)+'\n')
-    (out/'leitura.md').write_text('# '+title+'\n\n'+'\n\n'.join(reading)+'\n')
+    (out/'roteiros'/'falas.txt').write_text('\n\n'.join(scripts)+'\n', encoding='utf-8', newline='\n')
+    (out/'leitura.md').write_text('# '+title+'\n\n'+'\n\n'.join(reading)+'\n', encoding='utf-8', newline='\n')
     (out/'fontes.md').write_text(f"""# Fontes de {title}
 
 O [Complemento à BNCC de Computação](https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf), anexo ao Parecer CNE/CEB nº 2/2022, orienta a seleção das habilidades. Consulte também a [transcrição no repositório](../../../familias-e-escolas/especificacao/bncc-computacao-anexo-parecer-cne-ceb-2-2022.txt).
@@ -154,7 +155,7 @@ O [Complemento à BNCC de Computação](https://basenacionalcomum.mec.gov.br/ima
 - As aulas 16 a 21 retomam a progressão da Educação Infantil ao Ensino Médio. O [mapa de cada aula](nativo/referencias-bncc.json) associa o código da habilidade ao texto de referência.
 - Os casos e as alternativas do [simulado](../../../aulas-interativas-tecnico/avaliacoes-adultas/computacao-{role}.txt) são autorais. A nota avalia a formação do adulto. Consulte os [critérios de acompanhamento](../../computacao/formacoes.md) para observar a prática.
 
-""".rstrip() + "\n")
+""".rstrip() + "\n", encoding='utf-8', newline='\n')
     (out/'README.md').write_text(f"""# {title}
 
 Formação para {audience.lower()}. [Abrir curso local](index.html) · [Leitura](leitura.md) · [Plano de aulas](nativo/modulos.md) · [Roteiros de voz](roteiros/falas.txt) · [Referências por aula](nativo/referencias-bncc.json) · [Fontes](fontes.md).
@@ -162,12 +163,12 @@ Formação para {audience.lower()}. [Abrir curso local](index.html) · [Leitura]
 Aulas 1 a 15 utilizam as 30 experiências da Oficina do Bairro. Cada aula leva o conceito a um caso de mediação próprio deste público. As aulas 16 a 21 propõem oficinas de progressão escolar. A prática sem tela é opcional. O simulado contém dez casos inéditos. A nota pertence à formação do adulto.
 
 A [orientação pedagógica](../../computacao/formacoes.md) explica o uso da BNCC. As gravações ainda estão pendentes. As duas partes de cada aula usam texto e prática verificável, sem exigir vídeos provisórios. A prévia oferece voz opcional do navegador. A versão local mantém progresso neste navegador e não emite certificado.
-""")
+""", encoding='utf-8', newline='\n')
     render(out, dict(title=title, audience=audience, teacher=teacher, slug=slug, modules=modules,
                          lessons=edition, quiz=read(native/FINAL)['blocks'][1]['content']))
-    return dict(profile='realizador-'+role, slug=slug,title=title,folder=str(native.relative_to(ROOT)),
+    return dict(profile='realizador-'+role, slug=slug,title=title,folder=native.relative_to(ROOT).as_posix(),
                 audience='adult' if teacher else 'kids', learner=learner,
-                distribution='escola' if teacher else 'familia', ageBand=None,lessons=[str((native/f).relative_to(ROOT)) for f in files],
+                distribution='escola' if teacher else 'familia', ageBand=None,lessons=[(native/f).relative_to(ROOT).as_posix() for f in files],
                 videoParts=videos,videoState='planned-not-recorded')
 
 

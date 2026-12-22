@@ -1,14 +1,14 @@
 # Aula 37 · Distâncias com triângulos retângulos
 
-**Objetivo observável:** Explicar e aplicar distâncias com triângulos retângulos, conferindo condições e resultado.
+**Objetivo observável:** Identificar a hipotenusa de um triângulo retângulo, achar um lado pela diferença dos quadrados (c² − a²) e não pela diferença dos lados, conferir o ângulo reto antes de usar a relação e julgar se a medida achada é plausível.
 
 **Pré-requisitos e apoio:** Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade. Partir de experiências reais, explicitar pré-requisitos e permitir pausas. Linguagem adulta, com diagramas e exemplos completos.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-37.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. André e Débora, as versões adultas do Dedé e da Debinha no acervo flat 2D (`art/aulas/flat-2d/`, `andre` e `debora`, adultos jovens de 18 a 24 anos), vivem a situação real de cada clipe e, só nos clipes que o storyboard indica, dizem uma frase curta de adulto com a própria voz (uma decisão, uma dúvida prática ou um atalho tentador, nunca a resposta); todo adulto ilustrado é um dos dois. O Zappy fica nas atividades e aparece raramente no vídeo: além da abertura do curso, só nos clipes que o storyboard indica, como contraponto breve, com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.
 
-**Personagens adultos:** usar André e Débora como evoluções adultas do Dedé e da Debinha, mantendo fisionomia reconhecível. No Realizador aluno, representar adultos jovens de 18 a 24 anos; nos casos de mediação, ajustar ao papel da cena. A escolha do avatar docente Helena ou Júlio permanece independente.
+**Pausas:** cada `[short pause]` depois de uma pergunta, de uma previsão, de uma escolha de caminho ou de um pedido de conferência é a vez de quem assiste. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -16,106 +16,57 @@
 
 **Modelo:** Usar situação significativa e modelo visual antes de notação extensa. Explicar todos os fundamentos necessários, independentemente de idade ou escolaridade declarada.
 
-**Participacao:** Permitir escolher representação e forma de registro. Oferecer demonstração, áudio, consulta, pausas e retomada sem associar apoio a incapacidade.
+**Participação:** Permitir escolher representação e forma de registro. Oferecer demonstração, áudio, consulta, pausas e retomada sem associar apoio a incapacidade.
 
 **Retirada:** Combinar um próximo passo possível e testar em outro contexto. Ajustar a ajuda ao que foi observado, conservando acessibilidade e registro.
 
-**Evidencia:** Explicar uma decisão e verificar uma solução em situação nova. Diferenciar experiência de vida, operação da interface e compreensão matemática.
+**Evidência:** Explicar uma decisão e verificar uma solução em situação nova. Diferenciar experiência de vida, operação da interface e compreensão matemática.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · A ideia que organiza a solução
+## Parte 1 · O esquadro da trena
 
 **Clipe:** `video-37-ideia`
 
-**Na tela:** No "O teorema de Pitágoras relaciona os quadrados dos lados de um triângulo retângulo", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "Uma cliente da loja quer saber se o canto do cômodo está no esquadro, com ângulo reto.", loja de materiais; André no balcão com a trena, uma cliente desenhada sem voz e a planta do cômodo sobre o balcão. Helena à esquerda. No "Ele marca trinta centímetros numa parede, quarenta na outra, e mede a diagonal entre as duas marcas.", vista de cima do canto: uma marca a 30 cm numa parede, outra a 40 cm na outra, e a trena esticada entre elas. No "Se faz tempo que você não mexe com potências: um número ao quadrado é ele vezes ele mesmo; cinco ao quadrado é vinte e cinco.", ao lado, um quadrado de 5 por 5 quadradinhos e embaixo “5² = 5 · 5 = 25”. No "Num triângulo com ângulo reto, os lados que formam o ângulo são os catetos, a e b.", o triângulo do canto com o ângulo reto marcado; sob os lados, “a: cateto”, “b: cateto” e, na diagonal, “c: hipotenusa”. No "A relação: a ao quadrado mais b ao quadrado é igual a c ao quadrado.", sobre cada lado do triângulo aparece um quadrado; os dois menores se repartem em peças que cobrem o maior; embaixo, “a² + b² = c², só com ângulo reto”. No "Na trena: novecentos mais mil e seiscentos dá cinquenta ao quadrado.", embaixo: 30² = 900, 40² = 1.600, 900 + 1.600 = 2.500 = 50²; a trena mostra 50 cm. No "Agora uma decisão no quadro.", o quadro de decisão com as três áreas fixas; na área Situação, a rampa desenhada: 12 m no chão, 5 m de altura. No "Três caminhos: somar doze e cinco; somar os quadrados e tirar a raiz; ou ver o preço do metro do piso.", na área Caminhos, três cartões: “12 + 5 = 17 m”, “12² + 5² e a raiz”, “Preço do metro do piso”. No "Qual caminho responde, e por quê?", pausa de 3 s: os três cartões parados; a área Razão vazia, tracejada. No "Os quadrados: chão e parede formam ângulo reto, e a rampa é a hipotenusa.", na área Razão: “ângulo reto: a rampa é a hipotenusa”; embaixo, 144 + 25 = 169 = 13²; o cartão “12 + 5” ganha o rótulo “caminho que dobra no canto”. No "Diga em voz alta: num triângulo retângulo de lados seis, oito e dez, qual é a hipotenusa?", pausa de 3 s: volta ao quadro de decisão completo, parado, com o triângulo do canto ao lado.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] O teorema de Pitágoras relaciona os quadrados dos lados de um triângulo retângulo. Os catetos formam o ângulo reto; a hipotenusa fica em frente e é o maior lado. A soma dos quadrados dos catetos é o quadrado da hipotenusa. A figura dos quadrados construídos sobre os lados explica por que a relação envolve áreas, não soma simples de comprimentos. Para achar um cateto, subtraia os quadrados e depois extraia a raiz. No plano, diferenças de coordenadas podem formar os catetos de uma distância. Em blocos, aplique o teorema primeiro na base e depois na diagonal espacial. Verifique a presença de ângulo reto ou demonstre-a; aplicar a fórmula a qualquer triângulo é inválido. Conserve unidades compatíveis e só arredonde no final.
+[upbeat, welcoming voice] Uma cliente da loja quer saber se o canto do cômodo está no esquadro, com ângulo reto. O André ensina o truque da trena. [engaging, energetic, conversational voice] Ele marca trinta centímetros numa parede, quarenta na outra, e mede a diagonal entre as duas marcas. [confident, clear, unhurried voice] Se faz tempo que você não mexe com potências: um número ao quadrado é ele vezes ele mesmo; cinco ao quadrado é vinte e cinco. Num triângulo com ângulo reto, os lados que formam o ângulo são os catetos, a e b. A hipotenusa fica de frente para o ângulo reto e é o maior lado: c. A relação: a ao quadrado mais b ao quadrado é igual a c ao quadrado. Os quadrados sobre os catetos, juntos, cobrem o quadrado sobre a hipotenusa: é área, não comprimento, e só com ângulo reto. Na trena: novecentos mais mil e seiscentos dá cinquenta ao quadrado. Se a trena der cinquenta, o canto está no esquadro. [thoughtful] Agora uma decisão no quadro. A rampa da loja avança doze metros no chão e sobe cinco. Quanto mede a rampa? [engaging, energetic, conversational voice] Três caminhos: somar doze e cinco; somar os quadrados e tirar a raiz; ou ver o preço do metro do piso. [curious] Qual caminho responde, e por quê? [short pause] [pleased, lively voice] Os quadrados: chão e parede formam ângulo reto, e a rampa é a hipotenusa. Cento e quarenta e quatro mais vinte e cinco, cento e sessenta e nove: treze metros. Somar os lados mede o caminho que dobra no canto. [upbeat, encouraging voice] Diga em voz alta: num triângulo retângulo de lados seis, oito e dez, qual é a hipotenusa? [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · O triângulo retângulo
+## Parte 2 · Tirar quadrados, não lados
 
 **Clipe:** `video-37-ideia-1`
 
-**Na tela:** No "Comece dizendo o que esta situação pede", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Um triângulo retângulo tem catetos 15 e 20 cm. Qual é a hipotenusa? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
+**Na tela:** No "Na mesa de estudo, o André e a Débora resolvem um pedido da loja: uma mão-francesa para prateleira, o suporte em triângulo.", mesa de estudo à noite; André e Débora sentados com o pedido da loja e o desenho de uma mão-francesa. Helena à esquerda. No "A peça inclinada mede vinte centímetros, e o braço preso na parede, doze.", o triângulo da mão-francesa: a peça inclinada com 20 cm, o braço na parede com 12 cm e o braço da prateleira com um ponto de interrogação. No "O André desenha em escala no papel quadriculado e mede com a régua: dá dezesseis.", na metade esquerda, o desenho do André no papel quadriculado, um quadradinho por centímetro, e a régua sobre o braço: 16. No "A Débora faz pelos quadrados: a peça inclinada é a hipotenusa.", na metade direita, na mesma altura: 20² − 12² = 400 − 144 = 256 e √256 = 16, com “hipotenusa” sob o 20. No "E se a peça inclinada tivesse vinte e um centímetros, com o mesmo braço?", pausa de 3 s: as duas metades paradas; o 20 vira 21 nas duas, com um ponto de interrogação. No "Os dois.", na esquerda, a régua marca “quase 17”; na direita, 21² − 12² = 297 e √297 ≈ 17,2, com o rótulo “não é exata”. No "O desenho confere e mostra a forma, mas depende da régua.", embaixo da esquerda, “Mostra e confere, aproxima”; embaixo da direita, “Vale sempre, se o maior lado é a hipotenusa”; ao lado, “20 − 12 = 8” riscado. No "Agora é a sua vez.", fusão para o palco do jogo da aula 37; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Achar a hipotenusa”, “Tirar os quadrados”, “O outro lado”. No "Um retângulo tem lado trinta e três e diagonal sessenta e cinco.", visual do jogo: o retângulo com o lado 33, a diagonal 65 e o outro lado em branco; nenhum lado tocado. No "Antes de tocar, aposte: lado trinta e três e diagonal sessenta e cinco, o outro lado passa de cinquenta?", pausa de 3 s: nada é tocado; o lado que falta pisca.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Comece dizendo o que esta situação pede. Escolha desenho, tabela ou conta para acompanhá-la. Identifique os dados, a condição e a pergunta antes de decidir. Um triângulo retângulo tem catetos 15 e 20 cm. Qual é a hipotenusa? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. (15) ao quadrado mais (20) ao quadrado é igual a 625; raiz é igual a 25. Se alguma operação ou palavra for nova, retome-a com o exemplo antes de avançar.
+[upbeat, welcoming voice] Na mesa de estudo, o André e a Débora resolvem um pedido da loja: uma mão-francesa para prateleira, o suporte em triângulo. [engaging, energetic, conversational voice] A peça inclinada mede vinte centímetros, e o braço preso na parede, doze. Quanto a prateleira avança? O André desenha em escala no papel quadriculado e mede com a régua: dá dezesseis. [confident, clear, unhurried voice] A Débora faz pelos quadrados: a peça inclinada é a hipotenusa. Para achar um cateto, tire os quadrados, não os lados: quatrocentos menos cento e quarenta e quatro, e a raiz do que sobra é dezesseis. [curious] E se a peça inclinada tivesse vinte e um centímetros, com o mesmo braço? Qual método ainda responde? [short pause] [reassuring, encouraging voice] Os dois. O desenho dá perto de dezessete na régua. A conta dá quatrocentos e quarenta e um menos cento e quarenta e quatro, duzentos e noventa e sete: a raiz não é exata, e a calculadora diz dezessete vírgula dois, aproximado. [pleased, lively voice] O desenho confere e mostra a forma, mas depende da régua. A conta vale para qualquer medida, com uma condição: o maior lado dado tem de ser a hipotenusa. Tirar os lados, vinte menos doze, daria oito, e oito e doze não fecham com vinte. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: achar a hipotenusa, tirar os quadrados e o outro lado. [engaging, energetic, conversational voice] Um retângulo tem lado trinta e três e diagonal sessenta e cinco. [curious] Antes de tocar, aposte: lado trinta e três e diagonal sessenta e cinco, o outro lado passa de cinquenta? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Parte 3 · Achar um cateto
+## Faça você
 
-**Clipe:** `video-37-ideia-2`
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a situação nova: tocar, num caso do dia a dia adulto, o caminho que usa a mesma matemática e escolher, entre três cartões, a razão da escolha. Depois do jogo, o vídeo 3 (“Conferir a solução”) confere uma solução escrita em linhas, acha a condição que não valia e fecha a aula.
 
-**Na tela:** No "Use a representação que ajudar a organizar os dados e registre uma previsão", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Um triângulo retângulo tem catetos 18 e 24 cm. Qual é a hipotenusa? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
+1. **Como no vídeo:** Um retângulo tem lado 33 e diagonal 65. Qual é o outro lado? Toque primeiro na hipotenusa. Rever: “No vídeo: a hipotenusa fica de frente para o ângulo reto e é o maior lado.”
+2. **Agora outro caso:** Agora lado 39 e diagonal 89. Toque na hipotenusa. Rever: “No vídeo: para achar um cateto, tire os quadrados, não os lados.”
 
-**Fala para ElevenLabs:**
+**Verificação da apostila:** Um retângulo tem um lado 20 e diagonal 52. Qual é o outro lado? Referência para quem acompanha: Outro lado²=(52)²−(20)²=2304; lado=48.
 
-```text
-[engaging, energetic, conversational voice] Use a representação que ajudar a organizar os dados e registre uma previsão. Identifique os dados, a condição e a pergunta antes de decidir. Um triângulo retângulo tem catetos 18 e 24 cm. Qual é a hipotenusa? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. (18) ao quadrado mais (24) ao quadrado é igual a 900; raiz é igual a 30. Compare o raciocínio com o modelo. Apoio de leitura continua disponível.
-```
+**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
 
-## Parte 4 · Pitágoras nas figuras
-
-**Clipe:** `video-37-ideia-3`
-
-**Na tela:** No "Resolva este caso em etapas e mantenha um registro que permita retomar depois", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Um retângulo tem um lado 10 e diagonal 26. Qual é o outro lado? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Resolva este caso em etapas e mantenha um registro que permita retomar depois. Identifique os dados, a condição e a pergunta antes de decidir. Um retângulo tem um lado 10 e diagonal 26. Qual é o outro lado? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Outro lado ao quadrado é igual a (26) ao quadrado menos (10) ao quadrado é igual a 576; lado é igual a 24. Confira a unidade e as condições; você pode explicar por fala ou esquema antes da escrita.
-```
-
-## Parte 5 · Áreas com Pitágoras
-
-**Clipe:** `video-37-ideia-4`
-
-**Na tela:** No "Observe uma mudança na pergunta e decida quais partes do método permanecem úteis", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Um retângulo tem um lado 15 e diagonal 39. Qual é o outro lado? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Observe uma mudança na pergunta e decida quais partes do método permanecem úteis. Identifique os dados, a condição e a pergunta antes de decidir. Um retângulo tem um lado 15 e diagonal 39. Qual é o outro lado? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Outro lado ao quadrado é igual a (39) ao quadrado menos (15) ao quadrado é igual a 1296; lado é igual a 36. Diga por que a resposta atende à situação, além de conferir a conta.
-```
-
-## Parte 6 · Pitágoras para argumentar
-
-**Clipe:** `video-37-ideia-5`
-
-**Na tela:** No "Prepare uma justificativa para este novo caso, com o apoio necessário", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Um colega afirma que qualquer triângulo de lados 6, 8 e 10 é retângulo. Justifique a conclusão sem depender do desenho. Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Prepare uma justificativa para este novo caso, com o apoio necessário. Identifique os dados, a condição e a pergunta antes de decidir. Um colega afirma que qualquer triângulo de lados 6, 8 e 10 é retângulo. Justifique a conclusão sem depender do desenho. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 6 ao quadrado mais 8 ao quadrado é igual a 36 mais 64 é igual a 100 é igual a 10 ao quadrado. Pela recíproca de Pitágoras, o triângulo é retângulo, com hipotenusa 10. Combine uma retomada em outro contexto e observe se consegue escolher o método. A experiência anterior não dispensa essa verificação.
-```
-
-## Parte 7 · Uma escolha sua
+## Parte 3 · Conferir a solução: a cerca do lote
 
 **Clipe:** `video-37-conferir`
 
-**Na tela:** No "Somar os comprimentos em vez de seus quadrados ou escolher como hipotenusa um lado que encosta", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "A tia do André comprou um lote triangular e quer cercar o fundo.", quarto e sala do André; ele na escrivaninha com a planta do lote; Débora em pé ao lado. Helena à esquerda. No "É só fazer Pitágoras e comprar a tela certinha, sem ir medir.", André fala, batendo o lápis na planta; nada mais se mexe. No "Ele escreveu em linhas.", solução em linhas numeradas, uma de cada vez: 1. “Lados do canto: 5 m e 12 m.” 2. “A cerca liga as pontas.” 3. “5² + 12² = 25 + 144 = 169.” 4. “Cerca de 13 m: compro 13 m de tela.”. No "Olhe a planta do lote e procure a linha que não se sustenta.", pausa de 3 s: nada se mexe; as quatro linhas e a planta paradas; o canto da frente desenhado mais aberto que um ângulo reto. No "A linha três usa a relação dos quadrados, que só vale com ângulo reto.", o esquadro encostado no canto não encaixa; a linha 3 ganha contorno e o rótulo “só com ângulo reto”; a cerca do fundo ganha a seta “mais que 13 m”. No "O limite da resposta: sem o ângulo reto, os dois lados não bastam para a conta desta aula.", embaixo das linhas, “sem ângulo reto: medir no local”. No "O André reescreveu a linha três: conferir o canto com o esquadro; só se for reto, a cerca tem treze metros.", André risca a linha 3 e escreve “Conferir o canto: só se for reto, 13 m. Não é: medir antes de comprar.”; Débora confere. No "Diga em voz alta: com o canto mais fechado que reto, a cerca do fundo fica maior ou menor que treze metros?", pausa de 3 s: a solução reescrita parada, com a planta do lote ao lado.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Somar os comprimentos em vez de seus quadrados ou escolher como hipotenusa um lado que encosta no ângulo reto. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] A tia do André comprou um lote triangular e quer cercar o fundo. Os dois lados que saem do canto da frente medem cinco e doze metros. [confident, clear, unhurried voice] É só fazer Pitágoras e comprar a tela certinha, sem ir medir. [engaging, energetic, conversational voice] Ele escreveu em linhas. Um: os lados do canto medem cinco e doze metros. Dois: a cerca do fundo liga as pontas. Três: cinco ao quadrado mais doze ao quadrado, vinte e cinco mais cento e quarenta e quatro, cento e sessenta e nove. Quatro: a cerca tem treze metros, compro treze metros de tela. [curious] Olhe a planta do lote e procure a linha que não se sustenta. [short pause] [reassuring, encouraging voice] A linha três usa a relação dos quadrados, que só vale com ângulo reto. O canto do lote é mais aberto que reto: o esquadro não encaixa. Com o canto mais aberto, as pontas se afastam, e a cerca do fundo fica maior que treze. [confident, clear, unhurried voice] O limite da resposta: sem o ângulo reto, os dois lados não bastam para a conta desta aula. É preciso medir a cerca no local, ou medir o ângulo. [pleased, lively voice] O André reescreveu a linha três: conferir o canto com o esquadro; só se for reto, a cerca tem treze metros. Como não é, ele vai medir antes de comprar. [upbeat, encouraging voice] Diga em voz alta: com o canto mais fechado que reto, a cerca do fundo fica maior ou menor que treze metros? [short pause] Quando terminar, clique em Concluir aula.
 ```
-
-## Faça você na aula
-
-Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
-
-### Como no vídeo
-
-Um retângulo tem lado 10 e diagonal 26. Qual é o outro lado? Toque primeiro na hipotenusa.
-
-### Agora outro caso
-
-Agora lado 20 e diagonal 52. Toque na hipotenusa.

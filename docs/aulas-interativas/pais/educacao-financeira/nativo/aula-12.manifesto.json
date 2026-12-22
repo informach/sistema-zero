@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Emprestar e ser sócio são papéis diferentes\n\nReconhecer participação societária, oscilação, dividendos e retorno total sem prometer ganhos.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a12-p01"
+      "plannedVideo": "Título: Emprestar e ser sócio são papéis diferentes\n\nDistinguir credor e sócio, reconstruir o caixa de uma ação só com o dinheiro que passou de mão, incluir dividendos e custos e calcular o retorno.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a12-p01"
     },
     {
       "key": "ponte-1",
@@ -18,7 +18,7 @@
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Bolsa, índices e diferentes fundos\n\nDistinguir bolsa e índice e reconhecer FII, Fiagro, ETF e BDR por suas características.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a12-p02"
+      "plannedVideo": "Título: Bolsa, índices e diferentes fundos\n\nDistinguir a bolsa, lugar de negociação, do índice, que resume uma carteira, calcular a variação de uma carteira pelos pesos e reconhecer ETF, FII, Fiagro e BDR pela sua função.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a12-p02"
     },
     {
       "key": "ponte-2",
@@ -99,7 +99,7 @@
     {
       "key": "parte-1",
       "title": "Emprestar e ser sócio são papéis diferentes",
-      "objective": "Reconhecer participação societária, oscilação, dividendos e retorno total sem prometer ganhos.",
+      "objective": "Distinguir credor e sócio, reconstruir o caixa de uma ação só com o dinheiro que passou de mão, incluir dividendos e custos e calcular o retorno.",
       "intent": "explanation",
       "blockKeys": ["video-1", "ponte-1"],
       "workspaceKey": null,
@@ -113,7 +113,7 @@
     {
       "key": "parte-2",
       "title": "Bolsa, índices e diferentes fundos",
-      "objective": "Distinguir bolsa e índice e reconhecer FII, Fiagro, ETF e BDR por suas características.",
+      "objective": "Distinguir a bolsa, lugar de negociação, do índice, que resume uma carteira, calcular a variação de uma carteira pelos pesos e reconhecer ETF, FII, Fiagro e BDR pela sua função.",
       "intent": "explanation",
       "blockKeys": ["video-2", "ponte-2"],
       "workspaceKey": null,

@@ -136,8 +136,11 @@ function registroPlayIssue(
 
 // ── A19 · Caixas e separadores ────────────────────────────────────────────────────────────
 
-/** A posição de um separador na fila (0 = a primeira). */
-const posicao = xint(0, 5)
+/**
+ * A posição de um separador na fila (0 = a primeira). Até a 8ª posição desde a revisão do
+ * Realizador de 22/12/2026 (`listar` e `reserva`, abaixo); sem eles, a fila tem até 6 posições.
+ */
+const posicao = xint(0, 7)
 /** Uma fila montada: a posição do separador 1 e a do separador 2. */
 const fila = z.tuple([posicao, posicao]).readonly()
 
@@ -152,8 +155,22 @@ const separadoresConfig = z
   .strictObject({
     mechanic: z.literal('aula_arq_separadores'),
     momento,
-    /** Os objetos iguais (a fila tem 2 posições a mais, as dos separadores). */
-    objetos: xint(1, 4),
+    /**
+     * Os objetos iguais (a fila tem 2 posições a mais, as dos separadores). Até 4; até 6 só com
+     * `listar` ou `reserva`.
+     */
+    objetos: xint(1, 6),
+    /**
+     * Momento 1 (Realizador 38, revisão de 22/12/2026): quantas filas diferentes listar antes de
+     * contar sem listar. Sem o campo, todas (como antes).
+     */
+    listar: xint(2, 6).optional(),
+    /**
+     * Momento 2 (Realizador 38, revisão de 22/12/2026): “pelo menos `reserva` em cada caixa”. Os
+     * reservados já estão nas caixas; `objetos` são os que sobram para a fila. Sem o campo, caixa
+     * vazia vale (como antes).
+     */
+    reserva: xint(1, 2).optional(),
     card: z.never().optional(),
     ...KIT_CONFIG,
   })
@@ -177,8 +194,8 @@ export const ARQ_SEPARADORES_REALCES = ['vazia'] as const
 const separadoresSolution = z
   .strictObject({
     mechanic: z.literal('aula_arq_separadores'),
-    /** Quantas filas diferentes existem (2 posições em `objetos + 2`). */
-    filas: xint(1, 15),
+    /** Quantas filas diferentes existem (2 posições em `objetos + 2`; até 28 com 6 objetos). */
+    filas: xint(1, 28),
     registro: kregistroSolucao,
     realce: realce.optional(),
     explanation: xexplanation,
@@ -195,6 +212,18 @@ export const arqFilas = (config: Readonly<{ objetos: number }>) => {
   const p = arqPosicoes(config)
   return (p * (p - 1)) / 2
 }
+/** Quantas filas o momento 1 lista antes do registro: `listar`, ou todas. */
+export const arqListar = (config: Readonly<{ objetos: number; listar?: number }>) =>
+  config.listar ?? arqFilas(config)
+/** Os objetos ao todo: os da fila e os reservados (`reserva` em cada uma das 3 caixas). */
+export const arqTotalDeObjetos = (config: Readonly<{ objetos: number; reserva?: number }>) =>
+  config.objetos + 3 * (config.reserva ?? 0)
+/** A distribuição de verdade: a da fila mais os reservados de cada caixa (sem `reserva`, a mesma). */
+export const arqComReserva = (
+  config: Readonly<{ reserva?: number }>,
+  d: readonly number[] | null,
+): [number, number, number] | null =>
+  d ? ([0, 1, 2].map((i) => (d[i] ?? 0) + (config.reserva ?? 0)) as [number, number, number]) : null
 /** Quantos objetos ficam em cada caixa com os separadores nas posições `seps` (ou `null`). */
 export function arqDistribuicao(
   posicoes: number,
@@ -214,8 +243,12 @@ const txt = (d: readonly number[]) => d.join(', ')
 export const arqSeparadoresFala = {
   comeco: (config: SeparadoresConfig) =>
     config.momento === 1
-      ? 'Ponha os 2 separadores na fila: toque num separador e depois numa posição.'
-      : `Agora ${config.objetos} objetos e ${arqPosicoes(config)} posições. Monte uma fila com os 2 separadores.`,
+      ? config.listar
+        ? `Ponha os 2 separadores na fila e monte ${config.listar} filas diferentes: toque num separador e depois numa posição.`
+        : 'Ponha os 2 separadores na fila: toque num separador e depois numa posição.'
+      : config.reserva
+        ? `Agora ${arqTotalDeObjetos(config)} objetos e pelo menos ${config.reserva} em cada caixa: sobram ${config.objetos} para ${arqPosicoes(config)} posições. Monte uma fila com os 2 separadores.`
+        : `Agora ${config.objetos} objetos e ${arqPosicoes(config)} posições. Monte uma fila com os 2 separadores.`,
   escolheu: 'Agora toque numa posição da fila.',
   escolheuNaFila: 'Toque noutra posição, ou neste separador de novo para tirar.',
   semSeparador: 'Toque primeiro num separador. Depois, numa posição da fila.',
@@ -230,6 +263,8 @@ export const arqSeparadoresFala = {
     `Os separadores são iguais: trocar um pelo outro dá a mesma fila, ${txt(d)}.`,
   todas: (config: SeparadoresConfig) => {
     const p = arqPosicoes(config)
+    if (config.listar)
+      return `Já são ${config.listar} filas diferentes, e há muitas mais. Agora conte sem listar: ${p} posições, escolha 2. ${p} × ${p - 1} ÷ 2 = ?`
     return `Todas na lista! Agora conte sem listar: ${p} posições, escolha 2. ${p} × ${p - 1} ÷ 2 = ?`
   },
   quantas: (d: readonly number[] | null) =>
@@ -249,7 +284,15 @@ const separadores = defineExplorador(
       home: 'Distribuam 2 balas iguais em 3 potes (pote vazio vale): listem todas, com 2 palitos como separadores. São 6: 4 posições, escolha 2, 4 × 3 ÷ 2. E com 4 balas?',
     },
     configIssue(config) {
-      if (config.momento === 1 && arqFilas(config) > 6)
+      if (config.objetos > 4 && !config.listar && !config.reserva)
+        return [['objetos'], 'Sem listar algumas filas nem reservar, a fila tem até 4 objetos.']
+      if (config.listar && config.momento !== 1)
+        return [['listar'], 'Listar algumas filas é do momento 1.']
+      if (config.reserva && config.momento !== 2)
+        return [['reserva'], 'A reserva em cada caixa é do momento 2.']
+      if (config.listar && config.listar >= arqFilas(config))
+        return [['listar'], 'Listar algumas é menos que todas as filas.']
+      if (config.momento === 1 && arqListar(config) > 6)
         return [['objetos'], 'A lista do momento 1 tem no máximo 6 filas.']
       return null
     },
@@ -284,8 +327,8 @@ const separadores = defineExplorador(
       if (play.lista.some(([a, b]) => a >= p || b >= p || a === b)) return 'Fila impossível.'
       const chaves = play.lista.map(arqChave)
       if (new Set(chaves).size !== chaves.length) return 'Fila repetida na lista.'
-      if (play.lista.length > arqFilas(config)) return 'Filas demais.'
-      if (temNumero(play.registro) && play.lista.length < arqFilas(config))
+      if (play.lista.length > arqListar(config)) return 'Filas demais.'
+      if (temNumero(play.registro) && play.lista.length < arqListar(config))
         return 'Primeiro liste todas as filas.'
       return registroPlayIssue(play.registro, [2])
     },
@@ -302,7 +345,7 @@ const separadores = defineExplorador(
         if (config.momento === 1) {
           if (!play.lista.length)
             return xnotYet(arqSeparadoresFala.comeco(config), summary, ['etapa-1'])
-          if (play.lista.length < total) {
+          if (play.lista.length < arqListar(config)) {
             const ultima = play.lista[play.lista.length - 1] ?? [0, 1]
             const d = arqDistribuicao(p, ultima) ?? [0, 0, 0]
             return xnotYet(arqSeparadoresFala.nova(d), summary, ['etapa-2'])
@@ -320,9 +363,11 @@ const separadores = defineExplorador(
           extras: ['etapa-2'],
         })
         if (conta.tipo === 'falta')
-          return xnotYet(arqSeparadoresFala.quantas(arqDistribuicao(p, play.seps)), summary, [
-            'etapa-2',
-          ])
+          return xnotYet(
+            arqSeparadoresFala.quantas(arqComReserva(config, arqDistribuicao(p, play.seps))),
+            summary,
+            ['etapa-2'],
+          )
         if (conta.tipo === 'errado') return conta.avaliacao
         return xok(solution.explanation, `${summary} ${total} filas.`)
       })()
@@ -333,7 +378,7 @@ const separadores = defineExplorador(
     // meio a tela guia. O número e a revisão também decidem.
     decides: (config, before, after) =>
       (config.momento === 1 &&
-        after.lista.length === arqFilas(config) &&
+        after.lista.length === arqListar(config) &&
         before.lista.length < after.lista.length) ||
       (after.montou && !before.montou) ||
       kDigitou(before.registro, after.registro) ||

@@ -1,14 +1,14 @@
 # Aula 33 · Equações, restrições e soluções que precisam voltar ao início
 
-**Objetivo observável:** Explicar e aplicar equações, restrições e soluções que precisam voltar ao início, conferindo condições e resultado.
+**Objetivo observável:** Resolver um sistema de soma e diferença testando candidatos numa tabela e somando as duas equações, conferir a resposta nas duas condições do enunciado e descartar a solução da equação que não cumpre a restrição do problema.
 
 **Pré-requisitos e apoio:** Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade. Partir de experiências reais, explicitar pré-requisitos e permitir pausas. Linguagem adulta, com diagramas e exemplos completos.
 
-**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-33.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
 
-**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+**Personagens:** Helena conduz e fala. André e Débora, as versões adultas do Dedé e da Debinha no acervo flat 2D (`art/aulas/flat-2d/`, `andre` e `debora`, adultos jovens de 18 a 24 anos), vivem a situação real de cada clipe e, só nos clipes que o storyboard indica, dizem uma frase curta de adulto com a própria voz (uma decisão, uma dúvida prática ou um atalho tentador, nunca a resposta); todo adulto ilustrado é um dos dois. O Zappy fica nas atividades e aparece raramente no vídeo: além da abertura do curso, só nos clipes que o storyboard indica, como contraponto breve, com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.
 
-**Personagens adultos:** usar André e Débora como evoluções adultas do Dedé e da Debinha, mantendo fisionomia reconhecível. No Realizador aluno, representar adultos jovens de 18 a 24 anos; nos casos de mediação, ajustar ao papel da cena. A escolha do avatar docente Helena ou Júlio permanece independente.
+**Pausas:** cada `[short pause]` depois de uma pergunta, de uma previsão, de uma escolha de caminho ou de um pedido de conferência é a vez de quem assiste. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.
 
 ## Como ensinar nesta faixa
 
@@ -16,106 +16,57 @@
 
 **Modelo:** Usar situação significativa e modelo visual antes de notação extensa. Explicar todos os fundamentos necessários, independentemente de idade ou escolaridade declarada.
 
-**Participacao:** Permitir escolher representação e forma de registro. Oferecer demonstração, áudio, consulta, pausas e retomada sem associar apoio a incapacidade.
+**Participação:** Permitir escolher representação e forma de registro. Oferecer demonstração, áudio, consulta, pausas e retomada sem associar apoio a incapacidade.
 
 **Retirada:** Combinar um próximo passo possível e testar em outro contexto. Ajustar a ajuda ao que foi observado, conservando acessibilidade e registro.
 
-**Evidencia:** Explicar uma decisão e verificar uma solução em situação nova. Diferenciar experiência de vida, operação da interface e compreensão matemática.
+**Evidência:** Explicar uma decisão e verificar uma solução em situação nova. Diferenciar experiência de vida, operação da interface e compreensão matemática.
 
-**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+**Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · A ideia que organiza a solução
+## Parte 1 · Somar as duas condições
 
 **Clipe:** `video-33-ideia`
 
-**Na tela:** No "Resolver uma equação exige preservar seu conjunto de soluções", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "No escritório, a Débora confere dois boletos de um cliente: juntos, somam setecentos reais, e o do cartão é cento e cinquenta reais maior que o da internet.", escritório da Débora; nos dois monitores, os boletos “cartão” e “internet” e a anotação “juntos: R$ 700; cartão = internet + R$ 150”. Helena à esquerda. No "Se faz tempo que você não monta uma equação, dê nome ao que falta: c para o cartão, i para a internet.", embaixo: c + i = 700 e c − i = 150; sob as letras, “cartão” e “internet”. No "Como achar os dois valores sem tentar um por um?", pausa de 3 s: as duas equações paradas, uma sobre a outra. No "Some as equações, lado com lado.", a soma das linhas: c + i + c − i = 700 + 150; o “+ i” e o “− i” se cancelam com um risco; fica 2c = 850, c = 425. No "Volte ao enunciado: o outro boleto é duzentos e setenta e cinco, e os dois somam setecentos, com diferença de cento e cinquenta.", ao lado: i = 275; 425 + 275 = 700 ✓ e 425 − 275 = 150 ✓. No "Agora uma decisão.", o quadro de decisão aparece com as três áreas fixas; na área Situação: “90 bilhetes ao todo; Débora vendeu 25 a mais. Quantos cada um?”. No "Três caminhos: dividir noventa por dois; somar e subtrair as duas condições e conferir no enunciado; ou perguntar quem vendeu mais.", na área Caminhos, três cartões: “Dividir 90 por 2”, “Somar e subtrair as condições”, “Perguntar quem vendeu mais”. No "Qual caminho decide, e o que ele revela?", pausa de 3 s: os três cartões parados; a área Razão vazia, tracejada. No "Somar as condições: o dobro dos bilhetes da Débora dá cento e quinze, e meio bilhete não existe.", o cartão “Somar e subtrair as condições” ganha contorno; na área Razão: “2D = 115, D = 57,5: não existe meio bilhete; confira os dados”. No "Diga em voz alta como você confere a resposta dos dois boletos da Débora, voltando ao enunciado.", pausa de 3 s: volta ao quadro completo, parado, com as equações ao lado.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Resolver uma equação exige preservar seu conjunto de soluções. Elevar ao quadrado pode introduzir candidatos que não resolvem a equação original; dividir por uma expressão pode apagar casos em que ela vale zero. Registre domínio e restrições primeiro. Em segundo grau, fatorar pode revelar as raízes; completar quadrados mostra também o vértice e ajuda em máximos e mínimos. Módulo representa distância: o valor absoluto de x menos a é a distância de x a a. Em inequações, multiplicar por um número negativo inverte a ordem. Equações exponenciais e logarítmicas exigem bases e argumentos admissíveis. Ao terminar, substitua os candidatos na expressão original e nas condições do contexto. Um cálculo correto numa transformação não reversível ainda pode produzir uma resposta incorreta.
+[upbeat, welcoming voice] No escritório, a Débora confere dois boletos de um cliente: juntos, somam setecentos reais, e o do cartão é cento e cinquenta reais maior que o da internet. [confident, clear, unhurried voice] Se faz tempo que você não monta uma equação, dê nome ao que falta: c para o cartão, i para a internet. Então c mais i igual a setecentos, e c menos i igual a cento e cinquenta. [curious] Como achar os dois valores sem tentar um por um? [short pause] [pleased, lively voice] Some as equações, lado com lado. Somando as duas condições, o menor some e sobra o dobro do maior: dois c igual a oitocentos e cinquenta, e c igual a quatrocentos e vinte e cinco. [thoughtful] Volte ao enunciado: o outro boleto é duzentos e setenta e cinco, e os dois somam setecentos, com diferença de cento e cinquenta. A conta vale para quaisquer soma e diferença. Agora uma decisão. Numa rifa da turma do cursinho, foram vendidos noventa bilhetes entre o André e a Débora, e a Débora vendeu vinte e cinco a mais. Quantos vendeu cada um? [engaging, energetic, conversational voice] Três caminhos: dividir noventa por dois; somar e subtrair as duas condições e conferir no enunciado; ou perguntar quem vendeu mais. [curious] Qual caminho decide, e o que ele revela? [short pause] [pleased, lively voice] Somar as condições: o dobro dos bilhetes da Débora dá cento e quinze, e meio bilhete não existe. Algum dado está errado. Dividir por dois ignora a diferença; perguntar é outra coisa. [upbeat, encouraging voice] Diga em voz alta como você confere a resposta dos dois boletos da Débora, voltando ao enunciado. [short pause] Agora clique em Próxima parte.
 ```
 
-## Parte 2 · Segundo grau e além
+## Parte 2 · A solução que não serve
 
 **Clipe:** `video-33-ideia-1`
 
-**Na tela:** No "Comece dizendo o que esta situação pede", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Resolva 3x+5=14. Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Diga o domínio e substitua a resposta nas condições originais.].
+**Na tela:** No "Na loja, o André ajuda um cliente a escolher um tapete retangular de dez metros quadrados, com o comprimento três metros maior que a largura.", loja de materiais, setor de tapetes; André com a trena e um tapete enrolado; na etiqueta, “área: 10 m², comprimento = largura + 3 m”. Débora ao lado, com o celular. Helena à esquerda. No "O André testa larguras inteiras numa tabela: um dá um vezes quatro, quatro; dois dá dois vezes cinco, dez.", na metade esquerda, a tabela do André: largura 1 → 1 × 4 = 4; largura 2 → 2 × 5 = 10 ✓. No "Se a tabela já achou a largura, para que montar a equação?", André fala, apontando a tabela; nada mais se mexe. No "A Débora escreve x vezes x mais três igual a dez, com x a largura em metros.", na metade direita, na mesma altura: x(x + 3) = 10 → x² + 3x − 10 = 0 → (x + 5)(x − 2) = 0 → x = 2 ou x = −5; sob o x, “largura, em metros”. No "Qual das duas soluções serve para o tapete?", pausa de 3 s: o x = −5 pisca; as duas metades paradas. No "Só o dois.", o x = −5 ganha um X e a etiqueta “largura > 0”; o x = 2 ganha contorno. No "E se a área fosse onze metros quadrados?", embaixo da esquerda, “Só acha o que você testa”; embaixo da direita, “Acha todas; depois, confira o enunciado”. No "Agora é a sua vez.", fusão para o palco do jogo da aula 33; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Testar os pares”, “Voltar ao enunciado”, “Só um par?”. No "Os pares da tabela somam oito, e a diferença pedida é quatro.", visual do jogo: a tabela dos pares que somam 8 e o gráfico com a linha tracejada da diferença 4. No "Antes de testar, aposte: quantos pares somam oito e têm diferença quatro?", pausa de 3 s: nenhum par é testado.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Comece dizendo o que esta situação pede. Escolha desenho, tabela ou conta para acompanhá-la. Diga o domínio e substitua a resposta nas condições originais. Resolva 3x mais 5 é igual a 14. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 3x é igual a 9; x é igual a 3. Conferir na equação inicial. Se alguma operação ou palavra for nova, retome-a com o exemplo antes de avançar.
+[upbeat, welcoming voice] Na loja, o André ajuda um cliente a escolher um tapete retangular de dez metros quadrados, com o comprimento três metros maior que a largura. [engaging, energetic, conversational voice] O André testa larguras inteiras numa tabela: um dá um vezes quatro, quatro; dois dá dois vezes cinco, dez. A largura é dois metros. [curious] Se a tabela já achou a largura, para que montar a equação? [engaging, energetic, conversational voice] A Débora escreve x vezes x mais três igual a dez, com x a largura em metros. Isso dá x ao quadrado mais três x menos dez igual a zero, que fatora em x mais cinco vezes x menos dois. As soluções são dois e menos cinco. [curious] Qual das duas soluções serve para o tapete? [short pause] [pleased, lively voice] Só o dois. Depois de achar, volte ao enunciado e confira as duas condições: a equação e a medida positiva. Menos cinco resolve a conta, mas largura não é negativa. [thoughtful] E se a área fosse onze metros quadrados? A tabela de inteiros não acha nada, porque a largura não é inteira. A equação acha, com a mesma volta ao enunciado. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: testar os pares, voltar ao enunciado e perguntar se é só um par. [engaging, energetic, conversational voice] Os pares da tabela somam oito, e a diferença pedida é quatro. [curious] Antes de testar, aposte: quantos pares somam oito e têm diferença quatro? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
 ```
 
-## Parte 3 · Sistemas
+## Faça você
 
-**Clipe:** `video-33-ideia-2`
+Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a situação nova: tocar, num caso do dia a dia adulto, o caminho que usa a mesma matemática e escolher, entre três cartões, a razão da escolha. Depois do jogo, o vídeo 3 (“Conferir a solução”) confere uma solução escrita em linhas, acha a condição que não valia e fecha a aula.
 
-**Na tela:** No "Use a representação que ajudar a organizar os dados e registre uma previsão", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Quanto vale 2 elevado a 6? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
+1. **Como no vídeo:** Estes pares somam 8. Toque num par para testar a diferença. Rever: “No vídeo: somando as duas condições, o menor some e sobra o dobro do maior.”
+2. **Agora outro caso:** Agora os pares somam 7 e a diferença é 1. Teste os pares. Rever: “No vídeo: depois de achar, volte ao enunciado e confira as duas condições.”
 
-**Fala para ElevenLabs:**
+**Verificação da apostila:** Dois números somam 8; a diferença entre o maior e o menor é 0. Qual é o maior? Referência para quem acompanha: Somando as equações, duas vezes o maior é 8; maior=4.
 
-```text
-[engaging, energetic, conversational voice] Use a representação que ajudar a organizar os dados e registre uma previsão. Identifique os dados, a condição e a pergunta antes de decidir. Quanto vale 2 elevado a 6? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Multiplique 6 fatores iguais a dois: 64. Compare o raciocínio com o modelo. Apoio de leitura continua disponível.
-```
+**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
 
-## Parte 4 · Módulos e raízes
-
-**Clipe:** `video-33-ideia-3`
-
-**Na tela:** No "Resolva este caso em etapas e mantenha um registro que permita retomar depois", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Dois números somam 7; a diferença entre o maior e o menor é 3. Qual é o maior? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Diga o domínio e substitua a resposta nas condições originais.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Resolva este caso em etapas e mantenha um registro que permita retomar depois. Diga o domínio e substitua a resposta nas condições originais. Dois números somam 7; a diferença entre o maior e o menor é 3. Qual é o maior? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Somando as equações, duas vezes o maior é 10; maior é igual a 5. Confira a unidade e as condições; você pode explicar por fala ou esquema antes da escrita.
-```
-
-## Parte 5 · Exponenciais e logaritmos
-
-**Clipe:** `video-33-ideia-4`
-
-**Na tela:** No "Observe uma mudança na pergunta e decida quais partes do método permanecem úteis", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Calcule a raiz quadrada principal de 36. Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Observe uma mudança na pergunta e decida quais partes do método permanecem úteis. Identifique os dados, a condição e a pergunta antes de decidir. Calcule a raiz quadrada principal de 36. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 6 ao quadrado é igual a 36; a raiz principal é não negativa. Diga por que a resposta atende à situação, além de conferir a conta.
-```
-
-## Parte 6 · Inequações e decisões
-
-**Clipe:** `video-33-ideia-5`
-
-**Na tela:** No "Prepare uma justificativa para este novo caso, com o apoio necessário", apresentar a relação desta parte [na edição: Mostrar o enunciado por etapas, usando exatamente estes dados: Uma pessoa escreve x²=16 e conclui que x=4. A conclusão contém todas as soluções reais? Justifique e depois explique o que muda se x for uma medida de comprimento positiva. Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Diga o domínio e substitua a resposta nas condições originais.].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Prepare uma justificativa para este novo caso, com o apoio necessário. Diga o domínio e substitua a resposta nas condições originais. Uma pessoa escreve x ao quadrado é igual a 16 e conclui que x é igual a 4. A conclusão contém todas as soluções reais? Justifique e depois explique o que muda se x for uma medida de comprimento positiva. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. As soluções reais são 4 e menos 4. Se x representa comprimento positivo, só 4 é admissível. Combine uma retomada em outro contexto e observe se consegue escolher o método. A experiência anterior não dispensa essa verificação.
-```
-
-## Parte 7 · Uma escolha sua
+## Parte 3 · Conferir a solução: a lata que não existe
 
 **Clipe:** `video-33-conferir`
 
-**Na tela:** No "Aceitar raízes após elevar ao quadrado sem conferir a equação original ou esquecer as restrições do", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+**Na tela:** No "O André e um colega da loja dividiram uma compra de latas de tinta para a obra de um cliente.", loja de materiais; André com a nota de compra: “total: 15 latas; André: 19 a mais que o colega”, e as latas empilhadas no balcão. Débora ao lado. Helena à esquerda. No "A solução está em linhas.", solução em linhas numeradas, uma de cada vez: 1. “a + b = 15; a − b = 19.” 2. “2a = 34.” 3. “a = 17.” 4. “Levei 17 latas.”. No "Qual linha não se sustenta?", pausa de 3 s: nada se mexe; as quatro linhas paradas. No "A linha quatro.", ao lado da linha 4: b = 15 − 17 = −2, com um X e a etiqueta “lata negativa?”. No "Quando a diferença passa da soma, a conta dá um número negativo: o problema está nos dados, não na álgebra.", embaixo: “diferença 19 > soma 15 → um dos números é negativo”. No "O André reescreveu a linha quatro: b dá menos dois, que não serve para latas; a nota tem um erro, e é preciso conferir o total ou a diferença.", André risca a linha 4 e escreve “b = −2: não serve. Conferir o total ou a diferença na nota.”; Débora confere. No "Diga em voz alta a condição que a soma e a diferença precisam cumprir para as duas quantidades fazerem sentido.", pausa de 3 s: a solução reescrita parada, com a nota ao lado.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Aceitar raízes após elevar ao quadrado sem conferir a equação original ou esquecer as restrições do denominador e do logaritmo. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] O André e um colega da loja dividiram uma compra de latas de tinta para a obra de um cliente. Na nota, ele anotou: quinze latas ao todo, e ele levou dezenove a mais que o colega. [engaging, energetic, conversational voice] A solução está em linhas. Um: chamo de a as minhas latas e de b as do colega; a mais b é quinze e a menos b é dezenove. Dois: somando, dois a é trinta e quatro. Três: a é dezessete. Quatro: eu levei dezessete latas, e anoto isso na nota. [curious] Qual linha não se sustenta? Volte ao enunciado antes de responder. [short pause] [reassuring, encouraging voice] A linha quatro. As contas das linhas dois e três estão certas, mas faltou voltar ao início: se o André levou dezessete de quinze latas, o colega levou menos duas, e não existe lata negativa. A solução usou, sem dizer, que os dados da nota fecham. [confident, clear, unhurried voice] Quando a diferença passa da soma, a conta dá um número negativo: o problema está nos dados, não na álgebra. Algum número da nota foi anotado errado. [pleased, lively voice] O André reescreveu a linha quatro: b dá menos dois, que não serve para latas; a nota tem um erro, e é preciso conferir o total ou a diferença. [upbeat, encouraging voice] Diga em voz alta a condição que a soma e a diferença precisam cumprir para as duas quantidades fazerem sentido. [short pause] Quando terminar, clique em Concluir aula.
 ```
-
-## Faça você na aula
-
-Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
-
-### Como no vídeo
-
-Estes pares somam 7. Toque num par para testar a diferença.
-
-### Agora outro caso
-
-Agora os pares somam 8 e a diferença é 0. Teste os pares.

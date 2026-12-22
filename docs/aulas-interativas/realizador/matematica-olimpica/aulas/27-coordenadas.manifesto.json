@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-27-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 27-coordenadas.roteiro.md, Parte 1."
+      "plannedVideo": "Título: O caminho pelas ruas e a linha reta\n\nFala integral e direção visual no roteiro 27-coordenadas.roteiro.md, Parte 1."
     },
     {
       "key": "video-27-ideia-1",
-      "plannedVideo": "Título: Endereço de um ponto\n\nFala integral e direção visual no roteiro 27-coordenadas.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-27-ideia-2",
-      "plannedVideo": "Título: Andar pela malha\n\nFala integral e direção visual no roteiro 27-coordenadas.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-27-ideia-3",
-      "plannedVideo": "Título: Distâncias e áreas na malha\n\nFala integral e direção visual no roteiro 27-coordenadas.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-27-ideia-4",
-      "plannedVideo": "Título: Simetria e reflexão por coordenadas\n\nFala integral e direção visual no roteiro 27-coordenadas.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-27-ideia-5",
-      "plannedVideo": "Título: Coordenadas para argumentar\n\nFala integral e direção visual no roteiro 27-coordenadas.roteiro.md, Parte 6."
+      "plannedVideo": "Título: A planta na malha: quanto vale cada quadrado\n\nFala integral e direção visual no roteiro 27-coordenadas.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: A = (0, 0) e B = (18, 24). 324 + 576 = 900, e 30 × 30 = 900: AB = 30.",
+              "rever": "No vídeo: primeiro a coordenada horizontal, depois a vertical. Some os quadrados dos lados. Procure o número que, vezes ele mesmo, dá a soma.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -161,19 +145,19 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: Pitágoras. Some os quadrados dos lados e ache o número que, vezes ele mesmo, dá a soma.",
+              "rever": "No vídeo: com a mesma unidade nos dois eixos, a reta cresce na mesma razão da unidade.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora cada quadrado vale 8. Leve o ponto até B = (24, 32) e ache AB.",
+                "prompt": "Agora cada quadrado vale 13. Leve o ponto até B = (52, 39) e ache AB.",
                 "hints": [
-                  "Cada quadrado vale 8. Chegue a B; depois, que número vezes ele mesmo dá 1600?"
+                  "Cada quadrado vale 13. Chegue a B; depois, que número vezes ele mesmo dá a soma dos quadrados dos lados?"
                 ],
                 "config": {
                   "mechanic": "aula_inv_malha",
                   "momento": 2,
-                  "unidade": 8,
-                  "alvo": [3, 4],
+                  "unidade": 13,
+                  "alvo": [4, 3],
                   "lacunas": [
                     {
                       "caixas": 2,
@@ -183,8 +167,8 @@
                   "plano": ["Andar até B", "A reta AB"],
                   "tema": "#a51957",
                   "previsao": {
-                    "pergunta": "Agora B = (24, 32). A distância AB vai ser…",
-                    "opcoes": ["Maior que 30", "Igual a 30", "Menor que 30"]
+                    "pergunta": "Cada quadrado agora vale 13, mais que o dobro de 6. AB passa de 60, o dobro de 30?",
+                    "opcoes": ["Passa de 60", "Não passa"]
                   },
                   "situacao": {
                     "contexto": "Um drone de entregas sai do depósito e voa em linha reta até um ponto 600 m a leste e 800 m ao norte. Quantos metros voa?",
@@ -205,15 +189,15 @@
                   "mechanic": "aula_inv_malha",
                   "registro": [
                     {
-                      "certo": 40,
+                      "certo": 65,
                       "erros": [
                         {
-                          "valor": 56,
-                          "fala": "Pela malha são 56. AB é a reta."
+                          "valor": 91,
+                          "fala": "Pela malha são 91: os dois lados somados. AB é a reta, mais curta."
                         },
                         {
-                          "valor": 1600,
-                          "fala": "1600 é AB vezes AB."
+                          "valor": 4225,
+                          "fala": "4225 é AB vezes AB. Falta o número que, vezes ele mesmo, dá isso."
                         }
                       ]
                     }
@@ -221,7 +205,7 @@
                   "realce": [
                     {
                       "lacuna": 0,
-                      "valor": 56,
+                      "valor": 91,
                       "marca": "malha"
                     },
                     {
@@ -229,7 +213,7 @@
                       "marca": "quad"
                     }
                   ],
-                  "explanation": "AB = 40: 24 × 24 + 32 × 32 = 1600 = 40 × 40.",
+                  "explanation": "AB = 65: 52 × 52 + 39 × 39 = 4225 = 65 × 65.",
                   "previsao": 0,
                   "situacao": {
                     "metodo": 2,
@@ -241,7 +225,7 @@
                     "certa": 1,
                     "falas": [
                       "Redondo não prova: 1.200 também é, e 1.200 × 1.200 = 1.440.000, não 1.000.000.",
-                      "AB = 40: 24 × 24 + 32 × 32 = 1600 = 40 × 40.",
+                      "AB = 65: 52 × 52 + 39 × 39 = 4225 = 65 × 65.",
                       "A metade de 1.400 é 700, e 700 × 700 = 490.000, não 1.000.000."
                     ]
                   }
@@ -254,14 +238,14 @@
     },
     {
       "key": "video-27-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 27-coordenadas.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Conferir a solução: quando a rua não cruza em ângulo reto\n\nFala integral e direção visual no roteiro 27-coordenadas.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar pontos e movimentos no plano, conferindo condições e resultado.",
+      "title": "O caminho pelas ruas e a linha reta",
+      "objective": "Localizar um ponto pelo par ordenado (horizontal, vertical), achar a distância em linha reta pela soma dos quadrados dos lados, usar a unidade da malha para escalar essa distância e reconhecer que a conta vale com ângulo reto e a mesma unidade nos dois eixos.",
       "intent": "explanation",
       "blockKeys": ["video-27-ideia"],
       "workspaceKey": null,
@@ -274,8 +258,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Endereço de um ponto",
-      "objective": "Explicar e aplicar pontos e movimentos no plano, conferindo condições e resultado.",
+      "title": "A planta na malha: quanto vale cada quadrado",
+      "objective": "Localizar um ponto pelo par ordenado (horizontal, vertical), achar a distância em linha reta pela soma dos quadrados dos lados, usar a unidade da malha para escalar essa distância e reconhecer que a conta vale com ângulo reto e a mesma unidade nos dois eixos.",
       "intent": "explanation",
       "blockKeys": ["video-27-ideia-1"],
       "workspaceKey": null,
@@ -287,65 +271,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Andar pela malha",
-      "objective": "Explicar e aplicar pontos e movimentos no plano, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-27-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-27-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Distâncias e áreas na malha",
-      "objective": "Explicar e aplicar pontos e movimentos no plano, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-27-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-27-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Simetria e reflexão por coordenadas",
-      "objective": "Explicar e aplicar pontos e movimentos no plano, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-27-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-27-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Coordenadas para argumentar",
-      "objective": "Explicar e aplicar pontos e movimentos no plano, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-27-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-27-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar pontos e movimentos no plano, conferindo condições e resultado.",
+      "objective": "Localizar um ponto pelo par ordenado (horizontal, vertical), achar a distância em linha reta pela soma dos quadrados dos lados, usar a unidade da malha para escalar essa distância e reconhecer que a conta vale com ângulo reto e a mesma unidade nos dois eixos.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -358,8 +286,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar pontos e movimentos no plano, conferindo condições e resultado.",
+      "title": "Conferir a solução: quando a rua não cruza em ângulo reto",
+      "objective": "Localizar um ponto pelo par ordenado (horizontal, vertical), achar a distância em linha reta pela soma dos quadrados dos lados, usar a unidade da malha para escalar essa distância e reconhecer que a conta vale com ângulo reto e a mesma unidade nos dois eixos.",
       "intent": "explanation",
       "blockKeys": ["video-27-conferir"],
       "workspaceKey": null,
@@ -371,5 +299,13 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
+  "retireBlockKeys": [
+    "verificacao",
+    "faca-voce-explorar",
+    "faca-voce-aplicar",
+    "video-27-ideia-2",
+    "video-27-ideia-3",
+    "video-27-ideia-4",
+    "video-27-ideia-5"
+  ]
 }

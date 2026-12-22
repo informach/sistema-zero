@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Uma parte de qual total?\n\nRelacionar fração, decimal e porcentagem e identificar a base de cálculo.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a04-p01"
+      "plannedVideo": "Título: Uma parte de qual total?\n\nIdentificar a base de cada porcentagem numa regra em etapas e calcular a participação no total multiplicando as frações de cada etapa.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a04-p01"
     },
     {
       "key": "ponte-1",
@@ -18,7 +18,7 @@
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Desconto, aumento e nova base\n\nCalcular variações percentuais e verificar a base em mudanças sucessivas.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a04-p02"
+      "plannedVideo": "Título: Desconto, aumento e nova base\n\nAplicar aumentos e descontos percentuais seguidos, cada um sobre o preço que está valendo, e explicar por que as porcentagens não se somam nem se anulam e os fatores se multiplicam.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a04-p02"
     },
     {
       "key": "ponte-2",
@@ -99,7 +99,7 @@
     {
       "key": "parte-1",
       "title": "Uma parte de qual total?",
-      "objective": "Relacionar fração, decimal e porcentagem e identificar a base de cálculo.",
+      "objective": "Identificar a base de cada porcentagem numa regra em etapas e calcular a participação no total multiplicando as frações de cada etapa.",
       "intent": "explanation",
       "blockKeys": ["video-1", "ponte-1"],
       "workspaceKey": null,
@@ -113,7 +113,7 @@
     {
       "key": "parte-2",
       "title": "Desconto, aumento e nova base",
-      "objective": "Calcular variações percentuais e verificar a base em mudanças sucessivas.",
+      "objective": "Aplicar aumentos e descontos percentuais seguidos, cada um sobre o preço que está valendo, e explicar por que as porcentagens não se somam nem se anulam e os fatores se multiplicam.",
       "intent": "explanation",
       "blockKeys": ["video-2", "ponte-2"],
       "workspaceKey": null,

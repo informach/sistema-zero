@@ -8,7 +8,7 @@
       "key": "leitura-1",
       "content": {
         "kind": "rich_text",
-        "markdown": "Um anúncio oferece uma formação com certificado reconhecido. Há muitos comentários positivos, mas o material não identifica o registro. Uma busca útil procura a instituição, o curso e o órgão mencionado. Até confirmar a informação, não apresente a promessa como fato. Um assistente de inteligência artificial escreveu que há dez vagas. O documento da associação mostra oito lugares, dos quais dois já estão ocupados. Um texto convincente pode confundir lugares e vagas disponíveis. Compare o resumo com os dados e identifique a contribuição da ferramenta."
+        "markdown": "No grupo da família chega uma mensagem em letras grandes dizendo que quem não fizer um recadastramento até segunda perde um benefício. Não tem data, não diz quem escreveu e já tem quinhentos compartilhamentos. Compartilhamentos mostram só que muita gente repassou. Conferir é procurar quem tem autoridade sobre o assunto, como o site ou o aplicativo oficial, o telefone oficial ou o posto de atendimento, e olhar quem publicou, quando e com base em quê. Enquanto nada confirma, a mensagem é só uma alegação. A Débora pediu a um assistente de inteligência artificial um resumo da conta de luz. O texto ficou claro e bem escrito, mas dizia que a conta vence no dia 15, e a conta diz dia 10. Um assistente desses gera o texto mais provável a partir de muitos exemplos, e escrever bem não garante acertar o dado. O resumo ajuda a escrever, mas o dado se confere no documento, e quem lê merece saber que o texto teve ajuda de uma ferramenta e quem o conferiu."
       }
     },
     {
@@ -25,21 +25,21 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Comentários descrevem experiências de outras pessoas. Para conferir um reconhecimento, procure quem tem autoridade para concedê-lo.",
+              "rever": "Compartilhamentos mostram só que muita gente repassou. Para conferir, procure quem tem autoridade sobre o assunto e veja quem publicou, quando e com base em quê. Enquanto nada confirma, como na mensagem do benefício no grupo da família, é só uma alegação.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Escolha onde verificar o certificado e o que já é possível afirmar.",
                 "hints": [
                   "Uma opinião favorável confirma o reconhecimento oficial?",
-                  "Sem confirmação, evite tanto a garantia quanto a acusação."
+                  "A busca não achou o registro. Isso prova o quê, exatamente?"
                 ],
                 "config": {
                   "mechanic": "aula_rl_computacao",
                   "cena": "fonte",
-                  "historia": "Um anúncio oferece uma formação com certificado reconhecido. Há muitos comentários positivos, mas o material não identifica o registro. Uma busca útil procura a instituição, o curso e o órgão mencionado. Até confirmar a informação, não apresente a promessa como fato.",
-                  "titulo": "Uma promessa no anúncio",
-                  "quadro": "O anúncio não cita registro. A consulta simulada ao órgão não trouxe confirmação. A ausência de resultado não prova fraude.",
+                  "historia": "No grupo da família chega uma mensagem em letras grandes: quem não fizer o recadastramento até segunda perde o benefício. Não tem data, não diz quem escreveu e já tem quinhentos compartilhamentos. “Vou mandar no grupo da igreja também, melhor prevenir.” Quinhentos compartilhamentos provam que a notícia é verdadeira? Pense e responda. Não provam. Mostram só que muita gente repassou. Conferir é procurar quem tem autoridade sobre o assunto: o site ou o aplicativo oficial do benefício, o telefone oficial, o posto de atendimento. E olhar quem publicou, quando e com base em quê. Enquanto nada confirma, a mensagem é só uma alegação. Onde você procuraria primeiro, e por que lá? Guarde essa ideia, porque daqui a pouco é você quem vai conferir a promessa de um anúncio na oficina.",
+                  "titulo": "Quem pode confirmar?",
+                  "quadro": "O anúncio não cita registro. A consulta simulada ao cadastro do órgão não trouxe confirmação.",
                   "grupos": [
                     {
                       "nome": "Referência",
@@ -53,7 +53,8 @@
                         "Fraude comprovada"
                       ]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 1]
                 },
                 "solution": {
                   "mechanic": "aula_rl_computacao",
@@ -68,20 +69,20 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Um texto gerado por inteligência artificial pode soar convincente e errar uma conta. Refazer a conta exige uma fonte independente.",
+              "rever": "Um assistente de inteligência artificial gera o texto mais provável, e escrever bem não garante acertar o dado: o resumo da conta de luz da Débora dizia dia 15, e a conta dizia 10. O dado se confere no documento, e quem lê merece saber como o texto foi feito.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Corrija o número disponível e deixe claro como o aviso foi preparado.",
                 "hints": [
-                  "Comece pelo documento da associação.",
-                  "Desconte as reservas e identifique quem revisou."
+                  "Qual dos dois textos você consegue conferir com um registro?",
+                  "Oito lugares são oito vagas livres? E quem ler o aviso vai saber como ele foi feito?"
                 ],
                 "config": {
                   "mechanic": "aula_rl_computacao",
                   "cena": "ia",
-                  "historia": "Um assistente de inteligência artificial escreveu que há dez vagas. O documento da associação mostra oito lugares, dos quais dois já estão ocupados. Um texto convincente pode confundir lugares e vagas disponíveis. Compare o resumo com os dados e identifique a contribuição da ferramenta.",
-                  "titulo": "O resumo inventou vagas",
+                  "historia": "A Débora pediu a um assistente de inteligência artificial um resumo da conta de luz, para o grupo da casa. O texto ficou claro e diz que a conta vence no dia 15. Na conta, é dia 10. “Escreveu tão bem que deve estar certo, não?” Não necessariamente, Zappy. Um assistente desses gera o texto mais provável a partir de muitos exemplos, e escrever bem não garante acertar o dado. Entre o resumo e a conta, qual é a fonte da data? Pense e responda. A conta. O resumo ajuda a escrever; o dado se confere no documento. E quem lê merece saber como ele foi feito: com uma ferramenta, e conferido por quem. Por que contar no grupo que o resumo teve ajuda de uma ferramenta? Agora é a sua vez: decida o que dá para afirmar sobre o anúncio e, depois, corrija o aviso preparado com inteligência artificial.",
+                  "titulo": "Um texto bonito e errado",
                   "quadro": "Resumo automático • 10 vagas. Registro de hoje • 8 lugares, 2 reservas ativas. Nenhuma outra fonte foi fornecida.",
                   "grupos": [
                     {
@@ -96,14 +97,15 @@
                       "nome": "Crédito",
                       "opcoes": ["Omitir apoio", "Rascunho automático com revisão humana"]
                     }
-                  ]
+                  ],
+                  "exemplo": [1, 2, 0]
                 },
                 "solution": {
                   "mechanic": "aula_rl_computacao",
                   "cena": "ia",
                   "planos": [[0, 0, 1]],
                   "ajuste": "O resumo não é a fonte do saldo.",
-                  "tente": "Confira oito menos dois e registre a assistência recebida.",
+                  "tente": "Refaça a conta com o registro de hoje. Quem ler o aviso vai saber como ele foi preparado?",
                   "explanation": "O aviso revisado informa seis vagas, identifica a fonte e reconhece o apoio da inteligência artificial."
                 }
               }

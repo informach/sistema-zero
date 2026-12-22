@@ -47,8 +47,8 @@
   width: min(100%, 260px);
 }
 .of-grade[data-pista="true"] {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  width: min(100%, 350px);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  width: min(100%, 430px);
 }
 .of-grade span {
   border: 1px solid #7d8ed0;

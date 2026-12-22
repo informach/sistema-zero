@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-43-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 43-coordenadas-em.roteiro.md, Parte 1."
+      "plannedVideo": "Título: A origem que facilita a conta\n\nFala integral e direção visual no roteiro 43-coordenadas-em.roteiro.md, Parte 1."
     },
     {
       "key": "video-43-ideia-1",
-      "plannedVideo": "Título: Distâncias e pontos médios\n\nFala integral e direção visual no roteiro 43-coordenadas-em.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-43-ideia-2",
-      "plannedVideo": "Título: Retas no plano\n\nFala integral e direção visual no roteiro 43-coordenadas-em.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-43-ideia-3",
-      "plannedVideo": "Título: Interseções e sistemas\n\nFala integral e direção visual no roteiro 43-coordenadas-em.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-43-ideia-4",
-      "plannedVideo": "Título: Áreas e circunferências\n\nFala integral e direção visual no roteiro 43-coordenadas-em.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-43-ideia-5",
-      "plannedVideo": "Título: Coordenadas para resolver\n\nFala integral e direção visual no roteiro 43-coordenadas-em.roteiro.md, Parte 6."
+      "plannedVideo": "Título: A planta que dobrou\n\nFala integral e direção visual no roteiro 43-coordenadas-em.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,32 +26,32 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: A = (0, 0) e B = (12, 16). 144 + 256 = 400, e 20 × 20 = 400: AB = 20.",
+              "rever": "No vídeo: a distância entre dois pontos sai das diferenças das coordenadas, não da posição da origem.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "A está em (0, 0). Leve o ponto até B = (12, 16). Cada quadrado vale 4.",
-                "hints": ["Primeiro x: para a direita até 12. Depois y: para cima até 16."],
+                "prompt": "A está em (0, 0). Leve o ponto até B = (44, 33). Cada quadrado vale 11.",
+                "hints": ["Primeiro x: para a direita até 44. Depois y: para cima até 33."],
                 "config": {
                   "mechanic": "aula_inv_malha",
                   "momento": 1,
-                  "unidade": 4,
-                  "alvo": [3, 4],
+                  "unidade": 11,
+                  "alvo": [4, 3],
                   "lacunas": [
                     {
-                      "caixas": 3,
-                      "max": 3
+                      "caixas": 4,
+                      "max": 4
                     },
                     {
                       "caixas": 2,
-                      "max": 3
+                      "max": 4
                     }
                   ],
                   "plano": ["Andar até B", "Os dois lados", "A reta AB"],
                   "tema": "#1f6f5c",
                   "previsao": {
-                    "pergunta": "A em (0, 0) e B em (12, 16). A reta AB fica mais perto de 20 ou de 28?",
-                    "opcoes": ["De 20", "De 28"]
+                    "pergunta": "A em (0, 0) e B em (44, 33). A reta AB mede mais ou menos que 44 + 33?",
+                    "opcoes": ["Mais que 44 + 33", "Menos que 44 + 33"]
                   },
                   "situacao": {
                     "contexto": "No mapa do bairro, em quadras, a farmácia está em (3, 1) e o mercado em (9, 9). Qual é a distância em linha reta entre eles?",
@@ -88,33 +72,37 @@
                   "mechanic": "aula_inv_malha",
                   "registro": [
                     {
-                      "certo": 400,
+                      "certo": 3025,
                       "erros": [
                         {
-                          "valor": 28,
-                          "fala": "12 + 16 soma os lados. Aqui some os quadrados: 144 + 256."
+                          "valor": 77,
+                          "fala": "44 + 33 soma os lados. Aqui some os quadrados dos lados."
                         },
                         {
-                          "valor": 144,
-                          "fala": "Esse é um quadrado só. Some os dois."
+                          "valor": 1936,
+                          "fala": "Esse é um quadrado só, o do lado de baixo. Some os dois."
                         },
                         {
-                          "valor": 256,
-                          "fala": "Esse é um quadrado só. Some os dois."
+                          "valor": 1089,
+                          "fala": "Esse é um quadrado só, o do lado em pé. Some os dois."
                         }
                       ],
-                      "outro": "Some os números dos dois quadrados: 144 e 256."
+                      "outro": "Some os números dos dois quadrados: o de 44 e o de 33."
                     },
                     {
-                      "certo": 20,
+                      "certo": 55,
                       "erros": [
                         {
-                          "valor": 28,
-                          "fala": "Pela malha são 28. AB é a reta, mais curta."
+                          "valor": 77,
+                          "fala": "Pela malha são 77. AB é a reta, mais curta que o caminho."
                         },
                         {
-                          "valor": 400,
-                          "fala": "400 é AB vezes AB."
+                          "valor": 3025,
+                          "fala": "Esse número é AB vezes AB. Falta achar AB."
+                        },
+                        {
+                          "valor": 44,
+                          "fala": "44 é só o lado de baixo. AB é a reta, mais longa que cada lado."
                         }
                       ]
                     }
@@ -122,7 +110,7 @@
                   "realce": [
                     {
                       "lacuna": 0,
-                      "valor": 28,
+                      "valor": 77,
                       "marca": "malha"
                     },
                     {
@@ -131,7 +119,7 @@
                     },
                     {
                       "lacuna": 1,
-                      "valor": 28,
+                      "valor": 77,
                       "marca": "malha"
                     },
                     {
@@ -139,8 +127,8 @@
                       "marca": "quad"
                     }
                   ],
-                  "explanation": "Isso! AB = 20. A reta é mais curta que os 28 pela malha.",
-                  "previsao": 0,
+                  "explanation": "Isso! AB = 55. A reta é mais curta que os 77 pela malha.",
+                  "previsao": 1,
                   "situacao": {
                     "metodo": 1,
                     "falasMetodos": [
@@ -150,7 +138,7 @@
                     ],
                     "certa": 0,
                     "falas": [
-                      "Isso! AB = 20. A reta é mais curta que os 28 pela malha.",
+                      "Isso! AB = 55. A reta é mais curta que os 77 pela malha.",
                       "6 + 8 = 14 é o caminho em L. A reta é menor: 10 × 10 = 100 = 36 + 64.",
                       "Maior não diz quanto: de (8, 9) até (9, 9), coordenadas grandes, a distância é 1."
                     ]
@@ -161,17 +149,19 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: da origem até (2, 3, 6), √(4 + 9 + 36) = √49 = 7.",
+              "rever": "No vídeo: se os dois lados crescem na mesma razão, a reta entre os pontos cresce nessa razão.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora cada quadrado vale 8. Leve o ponto até B = (24, 32) e ache AB.",
-                "hints": ["Cada quadrado vale 8. O triângulo é o de antes, ampliado."],
+                "prompt": "Agora cada quadrado vale 19. Leve o ponto até B = (76, 57) e ache AB.",
+                "hints": [
+                  "O triângulo tem os mesmos quadrados de antes: só o valor de cada um mudou."
+                ],
                 "config": {
                   "mechanic": "aula_inv_malha",
                   "momento": 2,
-                  "unidade": 8,
-                  "alvo": [3, 4],
+                  "unidade": 19,
+                  "alvo": [4, 3],
                   "lacunas": [
                     {
                       "caixas": 2,
@@ -181,21 +171,21 @@
                   "plano": ["Andar até B", "A reta AB"],
                   "tema": "#1f6f5c",
                   "previsao": {
-                    "pergunta": "Agora B = (24, 32): o dobro de cada coordenada. É preciso refazer tudo do zero?",
-                    "opcoes": ["É preciso", "Não: AB dobra"]
+                    "pergunta": "O quadrado passou de 11 para 19. AB muda na mesma razão que os lados?",
+                    "opcoes": ["Na mesma razão", "Precisa refazer tudo"]
                   },
                   "situacao": {
-                    "contexto": "Num galpão, a câmera fica no canto (0, 0). Uma prateleira está em (24, 32) e outra em (32, 24), em metros. Qual fica mais longe?",
+                    "contexto": "A diagonal de um galpão retangular mede 10 m. A reforma multiplica o comprimento e a largura por 1,5. Quanto mede a diagonal nova?",
                     "metodos": [
-                      "Calcular as duas distâncias por Pitágoras",
-                      "A de (32, 24): está mais à direita",
-                      "Ver qual parece longe na imagem"
+                      "Multiplicar a diagonal por 1,5",
+                      "Multiplicar por 1,5 × 1,5",
+                      "Esperar a obra e medir"
                     ],
-                    "pergunta": "O que garante que ficam à mesma distância?",
+                    "pergunta": "O que garante a diagonal nova?",
                     "razoes": [
-                      "As duas estão no mesmo lado do galpão.",
-                      "Nas duas, os catetos são 24 e 32, só em outra ordem: a soma dá 1600.",
-                      "Todo ponto com x + y = 56 fica a 40 m."
+                      "A diagonal sempre cresce o mesmo que o comprimento: + 5 m.",
+                      "Com os dois lados × 1,5, o triângulo é o mesmo ampliado: a diagonal também × 1,5.",
+                      "Toda medida da planta cresce como a área."
                     ]
                   }
                 },
@@ -203,15 +193,23 @@
                   "mechanic": "aula_inv_malha",
                   "registro": [
                     {
-                      "certo": 40,
+                      "certo": 95,
                       "erros": [
                         {
-                          "valor": 56,
-                          "fala": "Pela malha são 56. AB é a reta."
+                          "valor": 133,
+                          "fala": "Pela malha são 133. AB é a reta."
                         },
                         {
-                          "valor": 1600,
-                          "fala": "1600 é AB vezes AB."
+                          "valor": 9025,
+                          "fala": "Esse número é AB vezes AB. Falta achar AB."
+                        },
+                        {
+                          "valor": 55,
+                          "fala": "55 é a AB de antes, com quadrados de 11. Agora cada um vale 19."
+                        },
+                        {
+                          "valor": 76,
+                          "fala": "76 é só o lado de baixo. AB é a reta de A até B."
                         }
                       ]
                     }
@@ -219,7 +217,7 @@
                   "realce": [
                     {
                       "lacuna": 0,
-                      "valor": 56,
+                      "valor": 133,
                       "marca": "malha"
                     },
                     {
@@ -227,20 +225,20 @@
                       "marca": "quad"
                     }
                   ],
-                  "explanation": "AB = 40: o triângulo dobrou, e a distância também dobrou.",
-                  "previsao": 1,
+                  "explanation": "AB = 95: são 5 quadrados de 19, como antes eram 5 quadrados de 11.",
+                  "previsao": 0,
                   "situacao": {
                     "metodo": 0,
                     "falasMetodos": [
-                      "É a mesma matemática da aula: 576 + 1024 = 1600 nas duas. Ficam a 40 m, empatadas.",
-                      "A direita não decide: 32 × 32 + 24 × 24 = 1600, igual a 24 × 24 + 32 × 32.",
-                      "Faz sentido na vida, mas não responde: a imagem engana, a conta dá a distância."
+                      "É a mesma matemática da aula: os dois lados × 1,5, a diagonal também × 1,5. Dá 15 m.",
+                      "1,5 × 1,5 = 2,25 é o fator da área, não o de um comprimento. A diagonal é comprimento.",
+                      "Faz sentido na vida, mas não responde: dá para saber antes da obra."
                     ],
                     "certa": 1,
                     "falas": [
-                      "Mesmo lado não basta: (10, 10) também está ali e fica a só uns 14 m.",
-                      "AB = 40: o triângulo dobrou, e a distância também dobrou.",
-                      "Não: (56, 0) tem x + y = 56 e fica a 56 m da câmera."
+                      "Cresce na mesma razão, não na mesma quantidade: com os lados × 2, iria a 20 m.",
+                      "AB = 95: são 5 quadrados de 19, como antes eram 5 quadrados de 11.",
+                      "A área cresce × 2,25; comprimentos crescem × 1,5, e a diagonal é um comprimento."
                     ]
                   }
                 }
@@ -252,14 +250,14 @@
     },
     {
       "key": "video-43-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 43-coordenadas-em.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Conferir a solução: a fórmula com a origem no lugar errado\n\nFala integral e direção visual no roteiro 43-coordenadas-em.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar escolher coordenadas para revelar relações, conferindo condições e resultado.",
+      "title": "A origem que facilita a conta",
+      "objective": "Marcar dois pontos pelo par (x, y), escolher uma origem que simplifica a conta, calcular a distância em linha reta pela soma dos quadrados das diferenças das coordenadas e prever como essa distância muda quando os dois lados crescem na mesma razão.",
       "intent": "explanation",
       "blockKeys": ["video-43-ideia"],
       "workspaceKey": null,
@@ -272,8 +270,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Distâncias e pontos médios",
-      "objective": "Explicar e aplicar escolher coordenadas para revelar relações, conferindo condições e resultado.",
+      "title": "A planta que dobrou",
+      "objective": "Marcar dois pontos pelo par (x, y), escolher uma origem que simplifica a conta, calcular a distância em linha reta pela soma dos quadrados das diferenças das coordenadas e prever como essa distância muda quando os dois lados crescem na mesma razão.",
       "intent": "explanation",
       "blockKeys": ["video-43-ideia-1"],
       "workspaceKey": null,
@@ -285,65 +283,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Retas no plano",
-      "objective": "Explicar e aplicar escolher coordenadas para revelar relações, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-43-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-43-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Interseções e sistemas",
-      "objective": "Explicar e aplicar escolher coordenadas para revelar relações, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-43-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-43-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Áreas e circunferências",
-      "objective": "Explicar e aplicar escolher coordenadas para revelar relações, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-43-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-43-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Coordenadas para resolver",
-      "objective": "Explicar e aplicar escolher coordenadas para revelar relações, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-43-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-43-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar escolher coordenadas para revelar relações, conferindo condições e resultado.",
+      "objective": "Marcar dois pontos pelo par (x, y), escolher uma origem que simplifica a conta, calcular a distância em linha reta pela soma dos quadrados das diferenças das coordenadas e prever como essa distância muda quando os dois lados crescem na mesma razão.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -356,8 +298,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar escolher coordenadas para revelar relações, conferindo condições e resultado.",
+      "title": "Conferir a solução: a fórmula com a origem no lugar errado",
+      "objective": "Marcar dois pontos pelo par (x, y), escolher uma origem que simplifica a conta, calcular a distância em linha reta pela soma dos quadrados das diferenças das coordenadas e prever como essa distância muda quando os dois lados crescem na mesma razão.",
       "intent": "explanation",
       "blockKeys": ["video-43-conferir"],
       "workspaceKey": null,
@@ -369,5 +311,13 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
+  "retireBlockKeys": [
+    "verificacao",
+    "faca-voce-explorar",
+    "faca-voce-aplicar",
+    "video-43-ideia-2",
+    "video-43-ideia-3",
+    "video-43-ideia-4",
+    "video-43-ideia-5"
+  ]
 }

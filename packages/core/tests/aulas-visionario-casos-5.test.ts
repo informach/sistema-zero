@@ -721,9 +721,10 @@ describe('Matemática do Visionário, módulo 5 (aulas 20 a 23): o caso próprio
               iguais.push(`visionario/${a}/${i + 1}`)
           })
       if (chave === '20-1') {
-        // As duas moedas não têm número para trocar: a mecânica é do Visionário, e o Realizador
-        // 45 parte do protótipo dela (só a situação dele muda).
-        expect(iguais, chave).toEqual(['realizador/45/1'])
+        // As duas moedas não têm número para trocar: a mecânica é do Visionário. O Realizador 45
+        // partia do protótipo dela e, desde a revisão dele (22/12/2026), tem caso próprio (os
+        // `eventos` do dia a dia no lugar das moedas).
+        expect(iguais, chave).toEqual([])
         expect(casoDe(AULAS_VISIONARIO_BASE[20]?.[m - 1]?.config)).toBe(meu)
       } else expect(iguais, chave).toEqual([])
     }

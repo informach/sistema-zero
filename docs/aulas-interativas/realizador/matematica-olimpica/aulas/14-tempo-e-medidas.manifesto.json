@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-14-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 14-tempo-e-medidas.roteiro.md, Parte 1."
+      "plannedVideo": "Título: A hora tem sessenta minutos\n\nFala integral e direção visual no roteiro 14-tempo-e-medidas.roteiro.md, Parte 1."
     },
     {
       "key": "video-14-ideia-1",
-      "plannedVideo": "Título: Horas e minutos\n\nFala integral e direção visual no roteiro 14-tempo-e-medidas.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-14-ideia-2",
-      "plannedVideo": "Título: Dias, semanas e meses\n\nFala integral e direção visual no roteiro 14-tempo-e-medidas.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-14-ideia-3",
-      "plannedVideo": "Título: Comprimentos\n\nFala integral e direção visual no roteiro 14-tempo-e-medidas.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-14-ideia-4",
-      "plannedVideo": "Título: Peso e capacidade\n\nFala integral e direção visual no roteiro 14-tempo-e-medidas.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-14-ideia-5",
-      "plannedVideo": "Título: Medir para resolver\n\nFala integral e direção visual no roteiro 14-tempo-e-medidas.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Pela hora cheia ou desde a meia-noite\n\nFala integral e direção visual no roteiro 14-tempo-e-medidas.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: das 8h20 às 9h são 40 minutos; mais 70 até 10h10: 110.",
+              "rever": "No vídeo: na hora cheia, os minutos zeram, e dali em diante cada hora vale sessenta minutos.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -90,7 +74,7 @@
                         },
                         {
                           "valor": 150,
-                          "fala": "1h50 não são 150 minutos: 1 hora tem 60. Some os trechos."
+                          "fala": "Esse número junta as horas e os minutos como se fossem um número só. Uma hora tem 60 minutos."
                         },
                         {
                           "valor": 50,
@@ -123,7 +107,7 @@
                     "metodo": 1,
                     "falasMetodos": [
                       "Hora não é base 100: 1 hora tem 60 minutos. 9,20 − 7,45 mistura as unidades.",
-                      "É a mesma matemática da aula: 15 até as 8h, mais 60, mais 20. São 95 minutos.",
+                      "É a mesma matemática da aula: 15 até as 8h, mais a hora inteira até as 9h, mais 20. São 95 minutos.",
                       "Faz sentido na vida, mas não responde: os horários de saída e chegada já dão a duração."
                     ],
                     "certa": 0,
@@ -139,12 +123,14 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: avance até a hora cheia, conte as horas e complete os minutos restantes.",
+              "rever": "No vídeo: uma hora tem sessenta minutos, e a calculadora conta em base dez.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Agora começa às 8h30 e termina às 10h10. Ande e depois digite o total.",
-                "hints": ["Primeiro chegue à hora cheia. Uma hora tem 60 minutos, não 100."],
+                "hints": [
+                  "Primeiro chegue à hora cheia. Depois conte cada hora inteira como 60 minutos."
+                ],
                 "config": {
                   "mechanic": "aula_rea_duracao",
                   "momento": 2,
@@ -183,11 +169,11 @@
                       "erros": [
                         {
                           "valor": 180,
-                          "fala": "Isso conta a hora como 100 minutos. Uma hora tem 60."
+                          "fala": "Isso subtrai os horários como números comuns. Uma hora tem 60 minutos: some os trechos."
                         },
                         {
                           "valor": 140,
-                          "fala": "1h40 não são 140 minutos: 1 hora tem 60. Some os trechos."
+                          "fala": "Esse número junta as horas e os minutos como se fossem um número só. Uma hora tem 60 minutos."
                         },
                         {
                           "valor": 110,
@@ -239,14 +225,14 @@
     },
     {
       "key": "video-14-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 14-tempo-e-medidas.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Conferir a solução: a vírgula da planilha\n\nFala integral e direção visual no roteiro 14-tempo-e-medidas.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar tempo, unidades e escalas, conferindo condições e resultado.",
+      "title": "A hora tem sessenta minutos",
+      "objective": "Calcular uma duração em minutos indo até a hora cheia, somando as horas inteiras e os minutos que faltam (ou pelos minutos desde a meia-noite), justificar por que a hora não se subtrai como número decimal e converter uma fração de hora em minutos.",
       "intent": "explanation",
       "blockKeys": ["video-14-ideia"],
       "workspaceKey": null,
@@ -259,8 +245,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Horas e minutos",
-      "objective": "Explicar e aplicar tempo, unidades e escalas, conferindo condições e resultado.",
+      "title": "Pela hora cheia ou desde a meia-noite",
+      "objective": "Calcular uma duração em minutos indo até a hora cheia, somando as horas inteiras e os minutos que faltam (ou pelos minutos desde a meia-noite), justificar por que a hora não se subtrai como número decimal e converter uma fração de hora em minutos.",
       "intent": "explanation",
       "blockKeys": ["video-14-ideia-1"],
       "workspaceKey": null,
@@ -272,65 +258,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Dias, semanas e meses",
-      "objective": "Explicar e aplicar tempo, unidades e escalas, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-14-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-14-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Comprimentos",
-      "objective": "Explicar e aplicar tempo, unidades e escalas, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-14-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-14-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Peso e capacidade",
-      "objective": "Explicar e aplicar tempo, unidades e escalas, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-14-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-14-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Medir para resolver",
-      "objective": "Explicar e aplicar tempo, unidades e escalas, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-14-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-14-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar tempo, unidades e escalas, conferindo condições e resultado.",
+      "objective": "Calcular uma duração em minutos indo até a hora cheia, somando as horas inteiras e os minutos que faltam (ou pelos minutos desde a meia-noite), justificar por que a hora não se subtrai como número decimal e converter uma fração de hora em minutos.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -343,8 +273,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar tempo, unidades e escalas, conferindo condições e resultado.",
+      "title": "Conferir a solução: a vírgula da planilha",
+      "objective": "Calcular uma duração em minutos indo até a hora cheia, somando as horas inteiras e os minutos que faltam (ou pelos minutos desde a meia-noite), justificar por que a hora não se subtrai como número decimal e converter uma fração de hora em minutos.",
       "intent": "explanation",
       "blockKeys": ["video-14-conferir"],
       "workspaceKey": null,
@@ -356,5 +286,13 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
+  "retireBlockKeys": [
+    "verificacao",
+    "faca-voce-explorar",
+    "faca-voce-aplicar",
+    "video-14-ideia-2",
+    "video-14-ideia-3",
+    "video-14-ideia-4",
+    "video-14-ideia-5"
+  ]
 }

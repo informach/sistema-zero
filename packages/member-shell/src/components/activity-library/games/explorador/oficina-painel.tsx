@@ -23,7 +23,7 @@ function Grafico({ c, q, retorno }: { c: Cenario; q: Quadro; retorno: boolean })
         role="img"
         aria-label={
           pista
-            ? 'Carrinho na posição ' + q.robo + '. Caixa na posição 3.'
+            ? 'Carrinho na posição ' + q.robo + '. Caixa na posição 4.'
             : 'Carrinho na linha ' +
               (1 + Math.floor(q.robo / 3)) +
               ', coluna ' +
@@ -31,7 +31,7 @@ function Grafico({ c, q, retorno }: { c: Cenario; q: Quadro; retorno: boolean })
               '. Obstáculo no meio da segunda linha. Bancada no canto superior direito.'
         }
       >
-        {Array.from({ length: pista ? 4 : 6 }, (_, i) => (
+        {Array.from({ length: pista ? 5 : 6 }, (_, i) => (
           <span
             key={'pos' + String(i)}
             data-ativo-oficina={i === q.robo}
@@ -39,7 +39,7 @@ function Grafico({ c, q, retorno }: { c: Cenario; q: Quadro; retorno: boolean })
           >
             {i === q.robo ? (
               <Bot />
-            ) : i === (pista ? 3 : 4) ? (
+            ) : i === 4 ? (
               <TriangleAlert />
             ) : !pista && i === 2 ? (
               <Wrench />
@@ -65,8 +65,8 @@ function Grafico({ c, q, retorno }: { c: Cenario; q: Quadro; retorno: boolean })
           pico: 6,
           saldo: 11,
           custo: 64,
-          parada: 4,
-          turno: 30,
+          parada: 6,
+          turno: 52,
           agenda: 7,
           acordo: 5,
         } as Record<string, number>

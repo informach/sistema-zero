@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-30-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 30-contagem-casos.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Cada cor com cada acabamento\n\nFala integral e direção visual no roteiro 30-contagem-casos.roteiro.md, Parte 1."
     },
     {
       "key": "video-30-ideia-1",
-      "plannedVideo": "Título: Multiplicar possibilidades\n\nFala integral e direção visual no roteiro 30-contagem-casos.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-30-ideia-2",
-      "plannedVideo": "Título: Separar em casos\n\nFala integral e direção visual no roteiro 30-contagem-casos.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-30-ideia-3",
-      "plannedVideo": "Título: Arranjos e ordem\n\nFala integral e direção visual no roteiro 30-contagem-casos.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-30-ideia-4",
-      "plannedVideo": "Título: Escolher sem ordem\n\nFala integral e direção visual no roteiro 30-contagem-casos.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-30-ideia-5",
-      "plannedVideo": "Título: Contagem para argumentar\n\nFala integral e direção visual no roteiro 30-contagem-casos.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Contar o que pode ou tirar o que não pode\n\nFala integral e direção visual no roteiro 30-contagem-casos.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: para cada símbolo há 3 molduras; 5 × 3 = 15.",
+              "rever": "No vídeo: cada casa da tabela é uma combinação, e nenhuma se repete nem fica de fora.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -59,8 +43,8 @@
                   "plano": ["Todos os pares", "5 × 3", "Contar"],
                   "tema": "#8a5a00",
                   "previsao": {
-                    "pergunta": "Cada símbolo vai com 3 molduras. O total sai de qual conta?",
-                    "opcoes": ["5 + 3", "5 × 3"]
+                    "pergunta": "Antes de tocar: o total de pares passa de 10?",
+                    "opcoes": ["Passa de 10", "Não passa"]
                   },
                   "situacao": {
                     "contexto": "Uma lanchonete monta lanches com 1 de 4 pães e 1 de 6 recheios. Quantos lanches diferentes ela pode anunciar?",
@@ -101,13 +85,13 @@
                   ],
                   "proximos": [],
                   "explanation": "Isso! 5 símbolos, cada um com 3 molduras: 5 × 3 = 15 pares.",
-                  "previsao": 1,
+                  "previsao": 0,
                   "situacao": {
                     "metodo": 2,
                     "falasMetodos": [
                       "4 + 6 = 10 conta as opções, não os lanches. Cada pão vai com cada um dos 6 recheios.",
                       "Faz sentido no balcão, mas não responde: a pergunta é quantos lanches diferentes existem.",
-                      "É a mesma matemática da aula: 4 linhas de 6. São 24 lanches diferentes."
+                      "É a mesma matemática da aula: cada pão com cada recheio, 4 linhas de 6."
                     ],
                     "certa": 0,
                     "falas": [
@@ -122,18 +106,20 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: conte todos os pares e retire só o proibido.",
+              "rever": "No vídeo: a Débora conta a tabela toda e tira o que não pode.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora 4 símbolos e 4 molduras. Um par é proibido. Faça a tabela.",
-                "hints": ["Conte a tabela toda e tire só o proibido."],
+                "prompt": "Agora 5 símbolos e 4 molduras. Um par é proibido. Faça a tabela.",
+                "hints": [
+                  "Cada linha tem 4 casas, e a do cadeado não entra. Conte tudo e tire só ela."
+                ],
                 "config": {
                   "mechanic": "aula_con_tabela",
                   "momento": 2,
-                  "simbolos": ["estrela", "lua", "coracao", "gota"],
+                  "simbolos": ["estrela", "lua", "coracao", "gota", "raio"],
                   "molduras": ["circulo", "quadrado", "triangulo", "losango"],
-                  "proibido": [2, 1],
+                  "proibido": [4, 1],
                   "contas": ["podem"],
                   "registro": [2],
                   "plano": ["Todos os pares", "Tirar o proibido", "Contar"],
@@ -161,34 +147,46 @@
                   "mechanic": "aula_con_tabela",
                   "lacunas": [
                     {
-                      "certo": 15,
+                      "certo": 19,
                       "erros": [
                         {
-                          "valor": 16,
-                          "fala": "16 é a tabela toda. Um par é proibido."
+                          "valor": 20,
+                          "fala": "Essa conta inclui a casa do cadeado, e esse par não pode ser feito."
                         },
                         {
-                          "valor": 8,
-                          "fala": "4 mais 4 conta as peças, não os pares."
+                          "valor": 9,
+                          "fala": "5 mais 4 soma símbolos e molduras, não conta os pares."
+                        },
+                        {
+                          "valor": 18,
+                          "fala": "Tirou um par a mais: só a casa do cadeado sai."
+                        },
+                        {
+                          "valor": 16,
+                          "fala": "Tirou uma linha inteira: só a casa do cadeado sai."
+                        },
+                        {
+                          "valor": 15,
+                          "fala": "Tirou uma coluna inteira: só a casa do cadeado sai."
                         }
                       ],
-                      "outro": "Conte os pares de cada linha e some."
+                      "outro": "Conte os pares que cada linha pode e some."
                     }
                   ],
-                  "explanation": "Isso! 16 pares na tabela, menos o proibido: 15.",
+                  "explanation": "Isso! 20 pares na tabela, menos o proibido: 19.",
                   "previsao": 0,
                   "situacao": {
                     "metodo": 1,
                     "falasMetodos": [
                       "Só aquele par não conecta. 12 − 4 joga fora 3 trajetos que servem.",
-                      "É a mesma matemática da aula: 3 × 4 = 12 trajetos, menos o que não conecta: 11.",
+                      "É a mesma matemática da aula: a tabela 3 × 4 inteira, menos o único par que não conecta.",
                       "Faz sentido no dia a dia, mas não responde: a pergunta é quantos trajetos servem."
                     ],
                     "certa": 2,
                     "falas": [
                       "Esse ônibus ainda conecta com os outros 3 trens: só aquele par sai.",
                       "Bate por acaso: com 2 pares que não conectam, 3 + 4 + 4 ainda daria 11, mas são 10.",
-                      "Isso! 16 pares na tabela, menos o proibido: 15."
+                      "Isso! 20 pares na tabela, menos o proibido: 19."
                     ]
                   }
                 }
@@ -200,14 +198,14 @@
     },
     {
       "key": "video-30-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 30-contagem-casos.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Conferir a solução: as duplas do rodízio\n\nFala integral e direção visual no roteiro 30-contagem-casos.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar contagem em etapas e por casos, conferindo condições e resultado.",
+      "title": "Cada cor com cada acabamento",
+      "objective": "Contar combinações numa tabela de linhas e colunas pelo princípio multiplicativo, contar pelo complementar tirando só os pares proibidos e reconhecer quando o produto em etapas conta cada caso duas vezes, como na dupla em que a ordem não importa.",
       "intent": "explanation",
       "blockKeys": ["video-30-ideia"],
       "workspaceKey": null,
@@ -220,8 +218,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Multiplicar possibilidades",
-      "objective": "Explicar e aplicar contagem em etapas e por casos, conferindo condições e resultado.",
+      "title": "Contar o que pode ou tirar o que não pode",
+      "objective": "Contar combinações numa tabela de linhas e colunas pelo princípio multiplicativo, contar pelo complementar tirando só os pares proibidos e reconhecer quando o produto em etapas conta cada caso duas vezes, como na dupla em que a ordem não importa.",
       "intent": "explanation",
       "blockKeys": ["video-30-ideia-1"],
       "workspaceKey": null,
@@ -233,65 +231,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Separar em casos",
-      "objective": "Explicar e aplicar contagem em etapas e por casos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-30-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-30-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Arranjos e ordem",
-      "objective": "Explicar e aplicar contagem em etapas e por casos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-30-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-30-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Escolher sem ordem",
-      "objective": "Explicar e aplicar contagem em etapas e por casos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-30-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-30-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Contagem para argumentar",
-      "objective": "Explicar e aplicar contagem em etapas e por casos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-30-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-30-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar contagem em etapas e por casos, conferindo condições e resultado.",
+      "objective": "Contar combinações numa tabela de linhas e colunas pelo princípio multiplicativo, contar pelo complementar tirando só os pares proibidos e reconhecer quando o produto em etapas conta cada caso duas vezes, como na dupla em que a ordem não importa.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -304,8 +246,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar contagem em etapas e por casos, conferindo condições e resultado.",
+      "title": "Conferir a solução: as duplas do rodízio",
+      "objective": "Contar combinações numa tabela de linhas e colunas pelo princípio multiplicativo, contar pelo complementar tirando só os pares proibidos e reconhecer quando o produto em etapas conta cada caso duas vezes, como na dupla em que a ordem não importa.",
       "intent": "explanation",
       "blockKeys": ["video-30-conferir"],
       "workspaceKey": null,
@@ -317,5 +259,13 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
+  "retireBlockKeys": [
+    "verificacao",
+    "faca-voce-explorar",
+    "faca-voce-aplicar",
+    "video-30-ideia-2",
+    "video-30-ideia-3",
+    "video-30-ideia-4",
+    "video-30-ideia-5"
+  ]
 }

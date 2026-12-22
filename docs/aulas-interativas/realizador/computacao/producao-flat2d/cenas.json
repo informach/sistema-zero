@@ -1,0 +1,5355 @@
+{
+  "curso": "computacao-realizador",
+  "versao": 1,
+  "clipes": [
+    {
+      "clipe": "computacao-realizador-a01-p01",
+      "aula": 1,
+      "titulo": "Link ou cópia?",
+      "duracaoEstimadaS": 114,
+      "elenco": ["helena", "zappy"],
+      "cenario": "entrada-do-estadio",
+      "objetos": [
+        "telas-do-dia-a-dia",
+        "quadros-do-curso",
+        "botao-de-pausa",
+        "mural-da-oficina",
+        "catraca-do-estadio",
+        "celular-sem-sinal",
+        "link-e-copia",
+        "documentos-do-dia-a-dia",
+        "aviso-da-oficina"
+      ],
+      "planos": [
+        {
+          "ancora": "Oi! Eu sou a Helena,",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Você já marcou uma consulta pelo aplicativo,",
+          "plano": "proximo",
+          "alvo": "telas-do-dia-a-dia"
+        },
+        {
+          "ancora": "Comigo está o Zappy.",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Eu pergunto o que dá vergonha de perguntar, combinado?",
+          "plano": "proximo",
+          "alvo": "zappy"
+        },
+        {
+          "ancora": "organizar e proteger os seus arquivos e dados,",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Primeiro você assiste a uma situação,",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "se precisar de mais tempo, pause o vídeo.",
+          "plano": "detalhe",
+          "alvo": "botao-de-pausa"
+        },
+        {
+          "ancora": "Vamos começar?",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Eu acompanho a Oficina do Bairro,",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Você chega à entrada do estádio",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "a internet não carrega,",
+          "plano": "detalhe",
+          "alvo": "celular-sem-sinal"
+        },
+        {
+          "ancora": "Sem sinal, o link abre o ingresso?",
+          "plano": "detalhe",
+          "alvo": "celular-sem-sinal"
+        },
+        {
+          "ancora": "Não abre.",
+          "plano": "detalhe",
+          "alvo": "celular-sem-sinal"
+        },
+        {
+          "ancora": "O link guarda só o caminho até o site,",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "abre mesmo sem rede.",
+          "plano": "detalhe",
+          "alvo": "link-e-copia"
+        },
+        {
+          "ancora": "E que documento seu você precisaria abrir num lugar sem sinal?",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Guarde essa ideia,",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Oi! Eu sou a Helena,",
+          "alvo": "helena",
+          "mecanismo": "aparecer",
+          "detalhe": "Helena no balcão de atendimento da Oficina do Bairro: ferramentas penduradas na parede e uma tela grande desligada ao fundo"
+        },
+        {
+          "ancora": "Oi! Eu sou a Helena,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Você já marcou uma consulta pelo aplicativo,",
+          "alvo": "telas-do-dia-a-dia",
+          "mecanismo": "aparecer",
+          "detalhe": "Ao lado de Helena, três telas de celular desenhadas acendem uma de cada vez: um calendário de consulta, um recibo de Pix e um balão de grupo; nenhuma tem nome, número ou valor legível"
+        },
+        {
+          "ancora": "Você já marcou uma consulta pelo aplicativo,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Comigo está o Zappy.",
+          "alvo": "zappy",
+          "mecanismo": "aparecer",
+          "detalhe": "O Zappy entra voando, aceso, e pousa na ponta do balcão, longe das telas"
+        },
+        {
+          "ancora": "Comigo está o Zappy.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Comigo está o Zappy.",
+          "alvo": "zappy",
+          "pose": "saudacao",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Eu pergunto o que dá vergonha de perguntar, combinado?",
+          "alvo": "zappy",
+          "pose": "falando",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "organizar e proteger os seus arquivos e dados,",
+          "alvo": "quadros-do-curso",
+          "mecanismo": "contar",
+          "detalhe": "Três quadros do curso entram um por um, cada um na sua frase: uma pasta com um cadeado, uma regra com uma seta de teste e um balão de mensagem com uma lupa; nenhum mostra número nem resposta"
+        },
+        {
+          "ancora": "organizar e proteger os seus arquivos e dados,",
+          "alvo": "helena",
+          "pose": "contar-dedos",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Primeiro você assiste a uma situação,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "se precisar de mais tempo, pause o vídeo.",
+          "alvo": "botao-de-pausa",
+          "mecanismo": "aparecer",
+          "detalhe": "Ao lado de Helena, um símbolo de pausa desenhado acende e apaga uma vez"
+        },
+        {
+          "ancora": "se precisar de mais tempo, pause o vídeo.",
+          "alvo": "helena",
+          "pose": "palma",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Vamos começar?",
+          "alvo": "zappy",
+          "mecanismo": "trajeto",
+          "detalhe": "Os quadros saem, e o Zappy acena e voa para fora do quadro"
+        },
+        {
+          "ancora": "Vamos começar?",
+          "alvo": "helena",
+          "pose": "comemorar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Vamos começar?",
+          "alvo": "zappy",
+          "pose": "saudacao",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Eu acompanho a Oficina do Bairro,",
+          "alvo": "mural-da-oficina",
+          "mecanismo": "aparecer",
+          "detalhe": "Na parede atrás de Helena, o mural da Oficina do Bairro com fichas de inscrição presas e uma agenda de turnos, sem nomes legíveis"
+        },
+        {
+          "ancora": "Eu acompanho a Oficina do Bairro,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Você chega à entrada do estádio",
+          "alvo": "catraca-do-estadio",
+          "mecanismo": "aparecer",
+          "detalhe": "Corte para a entrada de um estádio: uma catraca, uma fila de torcedores sem rosto detalhado e, em primeiro plano, um celular na mão de quem assiste, com um e-mail aberto e um link sublinhado"
+        },
+        {
+          "ancora": "Você chega à entrada do estádio",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "a internet não carrega,",
+          "alvo": "celular-sem-sinal",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "No celular, o ícone de sinal fica com um tracinho só e um círculo de carregando gira sem parar; a fila atrás cresce, um torcedor de cada vez"
+        },
+        {
+          "ancora": "a internet não carrega,",
+          "alvo": "helena",
+          "pose": "pensar",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "Sem sinal, o link abre o ingresso?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Não abre.",
+          "alvo": "celular-sem-sinal",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A tela do link fica cinza, com um xis redondo no lugar do ingresso"
+        },
+        {
+          "ancora": "Não abre.",
+          "alvo": "helena",
+          "pose": "joinha-baixo",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Não abre.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "O link guarda só o caminho até o site,",
+          "alvo": "link-e-copia",
+          "mecanismo": "comparar-lado-a-lado",
+          "detalhe": "Lado a lado: à esquerda, o link vira uma seta tracejada que sai do celular e se perde numa nuvem riscada; à direita, o arquivo do ingresso inteiro dentro do celular, com o código desenhado sem números"
+        },
+        {
+          "ancora": "O link guarda só o caminho até o site,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "abre mesmo sem rede.",
+          "alvo": "link-e-copia",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O arquivo da direita se abre, e a catraca gira uma vez; o lado do link continua cinza"
+        },
+        {
+          "ancora": "abre mesmo sem rede.",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "E que documento seu você precisaria abrir num lugar sem sinal?",
+          "alvo": "documentos-do-dia-a-dia",
+          "mecanismo": "lugar-vazio-pulsando",
+          "detalhe": "Três cartões virados, sem desenho, ao lado do celular; um lugar vazio pulsa no meio deles"
+        },
+        {
+          "ancora": "E que documento seu você precisaria abrir num lugar sem sinal?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 7
+        },
+        {
+          "ancora": "Guarde essa ideia,",
+          "alvo": "aviso-da-oficina",
+          "mecanismo": "aparecer",
+          "detalhe": "Corte para o balcão da Oficina do Bairro: Helena volta ao primeiro plano; na tela grande ao fundo, um aviso de horários com o texto escondido e um ícone de sinal oscilando"
+        },
+        {
+          "ancora": "Guarde essa ideia,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        }
+      ],
+      "terminaEm": "o aviso da oficina com o texto escondido e o sinal oscilando na tela grande; Helena olha para quem assiste"
+    },
+    {
+      "clipe": "computacao-realizador-a01-p02",
+      "aula": 1,
+      "titulo": "A versão que dá para editar",
+      "duracaoEstimadaS": 70,
+      "elenco": ["helena", "andre", "debora"],
+      "cenario": "cozinha-da-debora",
+      "objetos": [
+        "curriculo-em-dois-arquivos",
+        "anuncio-da-vaga",
+        "versoes-com-data",
+        "agenda-da-oficina"
+      ],
+      "planos": [
+        {
+          "ancora": "A Débora tem dois arquivos do currículo:",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "ela apagou do texto o emprego antigo na padaria.",
+          "plano": "detalhe",
+          "alvo": "curriculo-em-dois-arquivos"
+        },
+        {
+          "ancora": "Salva por cima mesmo, ninguém vai querer a versão velha.",
+          "plano": "proximo",
+          "alvo": "andre"
+        },
+        {
+          "ancora": "a vaga seguinte pedia experiência com atendimento,",
+          "plano": "detalhe",
+          "alvo": "anuncio-da-vaga"
+        },
+        {
+          "ancora": "Ele serve para editar o currículo como o arquivo de texto?",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Não do mesmo jeito:",
+          "plano": "detalhe",
+          "alvo": "curriculo-em-dois-arquivos"
+        },
+        {
+          "ancora": "cada mudança como uma versão nova, com nome e data,",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Que nome você daria aos arquivos para achar a versão certa daqui a um mês?",
+          "plano": "detalhe",
+          "alvo": "versoes-com-data"
+        },
+        {
+          "ancora": "Agora é a sua vez:",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "A Débora tem dois arquivos do currículo:",
+          "alvo": "curriculo-em-dois-arquivos",
+          "mecanismo": "aparecer",
+          "detalhe": "Cozinha da casa da Débora: ela no notebook, na mesa; o André à mesa com uma xícara; na tela, dois ícones lado a lado, um documento de texto com um lápis e um PDF com um cadeado de leitura"
+        },
+        {
+          "ancora": "A Débora tem dois arquivos do currículo:",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "A Débora tem dois arquivos do currículo:",
+          "alvo": "debora",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "A Débora tem dois arquivos do currículo:",
+          "alvo": "andre",
+          "pose": "repouso",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "ela apagou do texto o emprego antigo na padaria.",
+          "alvo": "curriculo-em-dois-arquivos",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "No documento de texto, um bloco com o ícone de um pão some, e a folha encolhe para uma página"
+        },
+        {
+          "ancora": "ela apagou do texto o emprego antigo na padaria.",
+          "alvo": "debora",
+          "pose": "pensar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Salva por cima mesmo, ninguém vai querer a versão velha.",
+          "alvo": "andre",
+          "pose": "falando",
+          "expressao": "satisfeita",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Salva por cima mesmo, ninguém vai querer a versão velha.",
+          "alvo": "debora",
+          "pose": "pensar",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "a vaga seguinte pedia experiência com atendimento,",
+          "alvo": "anuncio-da-vaga",
+          "mecanismo": "aparecer",
+          "detalhe": "Um anúncio de vaga desenhado chega ao celular, com um ícone de balcão de atendimento em destaque; o bloco da padaria já não está no texto"
+        },
+        {
+          "ancora": "a vaga seguinte pedia experiência com atendimento,",
+          "alvo": "debora",
+          "pose": "surpresa",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "Ele serve para editar o currículo como o arquivo de texto?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Ele serve para editar o currículo como o arquivo de texto?",
+          "alvo": "debora",
+          "pose": "pensar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Não do mesmo jeito:",
+          "alvo": "curriculo-em-dois-arquivos",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O cadeado do PDF se fecha; o lápis do documento de texto acende"
+        },
+        {
+          "ancora": "Não do mesmo jeito:",
+          "alvo": "helena",
+          "pose": "joinha-baixo",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Não do mesmo jeito:",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "cada mudança como uma versão nova, com nome e data,",
+          "alvo": "versoes-com-data",
+          "mecanismo": "contar",
+          "detalhe": "Uma pasta se abre e mostra três arquivos em escada, cada um com uma etiqueta curta de data; o mais antigo ainda tem o ícone do pão"
+        },
+        {
+          "ancora": "cada mudança como uma versão nova, com nome e data,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "Que nome você daria aos arquivos para achar a versão certa daqui a um mês?",
+          "alvo": "versoes-com-data",
+          "mecanismo": "lugar-vazio-pulsando",
+          "detalhe": "A pasta com os três arquivos e, embaixo, uma etiqueta de nome em branco pulsando"
+        },
+        {
+          "ancora": "Que nome você daria aos arquivos para achar a versão certa daqui a um mês?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 7
+        },
+        {
+          "ancora": "Agora é a sua vez:",
+          "alvo": "agenda-da-oficina",
+          "mecanismo": "aparecer",
+          "detalhe": "Corte para o balcão da Oficina: Helena volta ao primeiro plano; na tela grande, o aviso dos horários e uma agenda de dois dias, os dois virados para baixo"
+        },
+        {
+          "ancora": "Agora é a sua vez:",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        }
+      ],
+      "terminaEm": "o aviso e a agenda da oficina virados na tela grande; Helena olha para quem assiste"
+    },
+    {
+      "clipe": "computacao-realizador-a02-p01",
+      "aula": 2,
+      "titulo": "De uma intenção a uma regra",
+      "duracaoEstimadaS": 70,
+      "elenco": ["helena", "debora"],
+      "cenario": "portaria-do-predio",
+      "objetos": [
+        "salao-de-festas",
+        "grupo-dos-moradores",
+        "aviso-organizar-melhor",
+        "entrada-regra-saida",
+        "fila-da-oficina"
+      ],
+      "planos": [
+        {
+          "ancora": "No prédio da Débora,",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "a discussão foi parar no grupo dos moradores.",
+          "plano": "detalhe",
+          "alvo": "grupo-dos-moradores"
+        },
+        {
+          "ancora": "a portaria vai organizar melhor as reservas.",
+          "plano": "detalhe",
+          "alvo": "aviso-organizar-melhor"
+        },
+        {
+          "ancora": "Organizar melhor é uma regra que o porteiro consegue seguir",
+          "plano": "detalhe",
+          "alvo": "aviso-organizar-melhor"
+        },
+        {
+          "ancora": "Não é.",
+          "plano": "detalhe",
+          "alvo": "aviso-organizar-melhor"
+        },
+        {
+          "ancora": "que dado entra, o que a regra decide e o que sai para cada pessoa,",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Se a regra fosse dar o salão para quem precisa mais,",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Guarde essa ideia,",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "No prédio da Débora,",
+          "alvo": "salao-de-festas",
+          "mecanismo": "aparecer",
+          "detalhe": "Portaria de um prédio: na parede, o calendário de reservas do salão de festas, com um sábado marcado duas vezes, por um círculo e por um quadrado; a Débora passa com as chaves"
+        },
+        {
+          "ancora": "No prédio da Débora,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "No prédio da Débora,",
+          "alvo": "debora",
+          "pose": "repouso",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "a discussão foi parar no grupo dos moradores.",
+          "alvo": "grupo-dos-moradores",
+          "mecanismo": "aparecer",
+          "detalhe": "Um celular com balões de mensagem chegando em sequência, ilegíveis, e um contador de mensagens subindo"
+        },
+        {
+          "ancora": "a discussão foi parar no grupo dos moradores.",
+          "alvo": "debora",
+          "pose": "pensar",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "a portaria vai organizar melhor as reservas.",
+          "alvo": "aviso-organizar-melhor",
+          "mecanismo": "aparecer",
+          "detalhe": "Um papel colado na portaria, com uma nuvem de pensamento vazia no lugar das instruções"
+        },
+        {
+          "ancora": "a portaria vai organizar melhor as reservas.",
+          "alvo": "helena",
+          "pose": "pensar",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "Organizar melhor é uma regra que o porteiro consegue seguir",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Não é.",
+          "alvo": "aviso-organizar-melhor",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A nuvem do papel se desfaz em três rabiscos diferentes, um para cada morador que lê"
+        },
+        {
+          "ancora": "Não é.",
+          "alvo": "helena",
+          "pose": "joinha-baixo",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Não é.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "que dado entra, o que a regra decide e o que sai para cada pessoa,",
+          "alvo": "entrada-regra-saida",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A cena vira esquema: à esquerda, uma ficha de pedido; no meio, uma caixa de regra ainda vazia; à direita, duas saídas, um selo redondo de confirmado e um selo quadrado de aguarde, sem nomes"
+        },
+        {
+          "ancora": "que dado entra, o que a regra decide e o que sai para cada pessoa,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "Se a regra fosse dar o salão para quem precisa mais,",
+          "alvo": "entrada-regra-saida",
+          "mecanismo": "lugar-vazio-pulsando",
+          "detalhe": "A caixa de regra do meio com uma nuvem de pensamento, e a ficha de pedido ao lado sem nenhum campo que responda; a caixa pulsa"
+        },
+        {
+          "ancora": "Se a regra fosse dar o salão para quem precisa mais,",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 7
+        },
+        {
+          "ancora": "Guarde essa ideia,",
+          "alvo": "fila-da-oficina",
+          "mecanismo": "aparecer",
+          "detalhe": "Corte para o balcão da Oficina: Helena volta ao primeiro plano; na tela grande, três fichas de pedido viradas e duas cadeiras de vaga"
+        },
+        {
+          "ancora": "Guarde essa ideia,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        }
+      ],
+      "terminaEm": "as três fichas viradas e as duas cadeiras de vaga na tela grande; Helena olha para quem assiste"
+    },
+    {
+      "clipe": "computacao-realizador-a02-p02",
+      "aula": 2,
+      "titulo": "Confirmar só o que existe",
+      "duracaoEstimadaS": 69,
+      "elenco": ["helena", "andre"],
+      "cenario": "cozinha-das-marmitas",
+      "objetos": [
+        "cozinha-das-marmitas",
+        "pedidos-no-celular",
+        "promessas-e-marmitas",
+        "etapas-do-atendimento",
+        "fila-da-oficina"
+      ],
+      "planos": [
+        {
+          "ancora": "O André vende marmitas pelo celular.",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "os pedidos chegam todos ao mesmo tempo.",
+          "plano": "detalhe",
+          "alvo": "pedidos-no-celular"
+        },
+        {
+          "ancora": "Confirmo logo, depois eu vejo se tem.",
+          "plano": "proximo",
+          "alvo": "andre"
+        },
+        {
+          "ancora": "doze feijoadas prometidas para dez marmitas.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "quantas pessoas ficam sem a marmita prometida?",
+          "plano": "detalhe",
+          "alvo": "promessas-e-marmitas"
+        },
+        {
+          "ancora": "Duas.",
+          "plano": "detalhe",
+          "alvo": "promessas-e-marmitas"
+        },
+        {
+          "ancora": "trocar a ordem muda o resultado:",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Em que ponto da conversa a panela precisa ser conferida,",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Agora é a sua vez:",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "O André vende marmitas pelo celular.",
+          "alvo": "cozinha-das-marmitas",
+          "mecanismo": "aparecer",
+          "detalhe": "Cozinha do André: uma panela grande no fogão, dez marmitas fechadas na bancada e o celular apoiado num pote"
+        },
+        {
+          "ancora": "O André vende marmitas pelo celular.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "O André vende marmitas pelo celular.",
+          "alvo": "andre",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "os pedidos chegam todos ao mesmo tempo.",
+          "alvo": "pedidos-no-celular",
+          "mecanismo": "contar",
+          "detalhe": "No celular, balões de pedido chegam um atrás do outro, ilegíveis, cada um com um ícone de marmita"
+        },
+        {
+          "ancora": "os pedidos chegam todos ao mesmo tempo.",
+          "alvo": "andre",
+          "pose": "surpresa",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Confirmo logo, depois eu vejo se tem.",
+          "alvo": "andre",
+          "pose": "falando",
+          "expressao": "satisfeita",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "doze feijoadas prometidas para dez marmitas.",
+          "alvo": "promessas-e-marmitas",
+          "mecanismo": "comparar-lado-a-lado",
+          "detalhe": "Lado a lado, na mesma escala: doze selos de confirmado numa coluna e dez marmitas na outra; dois selos ficam sem par"
+        },
+        {
+          "ancora": "doze feijoadas prometidas para dez marmitas.",
+          "alvo": "andre",
+          "pose": "pensar",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "quantas pessoas ficam sem a marmita prometida?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Duas.",
+          "alvo": "promessas-e-marmitas",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Os dois selos sem par ganham um contorno tracejado e um xis redondo"
+        },
+        {
+          "ancora": "Duas.",
+          "alvo": "helena",
+          "pose": "contar-dedos",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "trocar a ordem muda o resultado:",
+          "alvo": "etapas-do-atendimento",
+          "mecanismo": "separar-e-juntar",
+          "detalhe": "A cena vira esquema: quatro cartões de etapa sem nome, com ícones (balão, panela, caderno e selo), se embaralham; nenhuma ordem é marcada"
+        },
+        {
+          "ancora": "trocar a ordem muda o resultado:",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "Em que ponto da conversa a panela precisa ser conferida,",
+          "alvo": "etapas-do-atendimento",
+          "mecanismo": "lugar-vazio-pulsando",
+          "detalhe": "Uma fila de quatro casas vazias e os quatro cartões soltos ao lado; as casas pulsam, sem dizer qual cartão vai onde"
+        },
+        {
+          "ancora": "Em que ponto da conversa a panela precisa ser conferida,",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 7
+        },
+        {
+          "ancora": "Agora é a sua vez:",
+          "alvo": "fila-da-oficina",
+          "mecanismo": "aparecer",
+          "detalhe": "Corte para o balcão da Oficina: Helena volta ao primeiro plano; na tela grande, três fichas de pedido e quatro cartões de etapa virados"
+        },
+        {
+          "ancora": "Agora é a sua vez:",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        }
+      ],
+      "terminaEm": "as fichas de pedido e os quatro cartões de etapa virados na tela grande; Helena olha para quem assiste"
+    },
+    {
+      "clipe": "computacao-realizador-a03-p01",
+      "aula": 3,
+      "titulo": "Uma regra, dois tamanhos",
+      "duracaoEstimadaS": 69,
+      "elenco": ["helena"],
+      "cenario": "estacionamento-do-mercado",
+      "objetos": ["painel-de-vagas", "regra-do-painel", "dois-andares", "turnos-da-oficina"],
+      "planos": [
+        {
+          "ancora": "Na entrada do estacionamento do mercado,",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "vagas do andar menos carros que estão lá dentro.",
+          "plano": "detalhe",
+          "alvo": "regra-do-painel"
+        },
+        {
+          "ancora": "Quando um carro entra, o número desce;",
+          "plano": "detalhe",
+          "alvo": "painel-de-vagas"
+        },
+        {
+          "ancora": "Quantas vagas livres o painel mostra?",
+          "plano": "detalhe",
+          "alvo": "painel-de-vagas"
+        },
+        {
+          "ancora": "Quatro: 30 menos 26.",
+          "plano": "detalhe",
+          "alvo": "painel-de-vagas"
+        },
+        {
+          "ancora": "O subsolo é menor, com 18 vagas,",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "só mudaram os números de entrada.",
+          "plano": "detalhe",
+          "alvo": "regra-do-painel"
+        },
+        {
+          "ancora": "O que precisa ser igual nos dois andares para a mesma regra servir,",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Guarde essa ideia,",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Na entrada do estacionamento do mercado,",
+          "alvo": "painel-de-vagas",
+          "mecanismo": "aparecer",
+          "detalhe": "Entrada de um estacionamento de mercado: uma cancela e um painel com duas linhas, térreo e subsolo, cada uma com o número de vagas livres ainda apagado"
+        },
+        {
+          "ancora": "Na entrada do estacionamento do mercado,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "vagas do andar menos carros que estão lá dentro.",
+          "alvo": "regra-do-painel",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Ao lado do painel, uma caixa de regra desenhada: um quadrado de vagas, um sinal de menos e um carrinho; um contorno passa pelas três partes"
+        },
+        {
+          "ancora": "vagas do andar menos carros que estão lá dentro.",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Quando um carro entra, o número desce;",
+          "alvo": "painel-de-vagas",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Um carro passa pela cancela, e o número do térreo desce um; outro sai, e o número sobe um"
+        },
+        {
+          "ancora": "Quando um carro entra, o número desce;",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Quantas vagas livres o painel mostra?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Quatro: 30 menos 26.",
+          "alvo": "painel-de-vagas",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O número do térreo acende: 4"
+        },
+        {
+          "ancora": "Quatro: 30 menos 26.",
+          "alvo": "helena",
+          "pose": "contar-dedos",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "O subsolo é menor, com 18 vagas,",
+          "alvo": "dois-andares",
+          "mecanismo": "comparar-lado-a-lado",
+          "detalhe": "Os dois andares lado a lado, na mesma escala: o térreo maior e o subsolo menor, com a mesma caixa de regra encaixada nos dois"
+        },
+        {
+          "ancora": "O subsolo é menor, com 18 vagas,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "só mudaram os números de entrada.",
+          "alvo": "regra-do-painel",
+          "mecanismo": "copiar",
+          "detalhe": "A caixa de regra fica igual; só as duas entradas, vagas e carros, trocam de valor no subsolo, com o resultado do subsolo ainda escondido"
+        },
+        {
+          "ancora": "só mudaram os números de entrada.",
+          "alvo": "helena",
+          "pose": "apontar-e",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "O que precisa ser igual nos dois andares para a mesma regra servir,",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 7
+        },
+        {
+          "ancora": "Guarde essa ideia,",
+          "alvo": "turnos-da-oficina",
+          "mecanismo": "aparecer",
+          "detalhe": "Corte para o balcão da Oficina: Helena volta ao primeiro plano; na tela grande, duas salas de tamanhos diferentes, manhã e tarde, com os números escondidos"
+        },
+        {
+          "ancora": "Guarde essa ideia,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        }
+      ],
+      "terminaEm": "as duas salas da oficina, de tamanhos diferentes, com os números escondidos; Helena olha para quem assiste"
+    },
+    {
+      "clipe": "computacao-realizador-a03-p02",
+      "aula": 3,
+      "titulo": "O lugar que não existia",
+      "duracaoEstimadaS": 70,
+      "elenco": ["helena", "debora"],
+      "cenario": "sede-da-associacao",
+      "objetos": ["van-da-excursao", "regra-ate-16", "casos-de-fronteira", "turnos-da-oficina"],
+      "planos": [
+        {
+          "ancora": "A associação de moradores fretou uma van de 16 lugares",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "enquanto o número de inscritos for até 16.",
+          "plano": "detalhe",
+          "alvo": "regra-ate-16"
+        },
+        {
+          "ancora": "a planilha nunca recusou ninguém.",
+          "plano": "detalhe",
+          "alvo": "regra-ate-16"
+        },
+        {
+          "ancora": "Com 16 inscritos, a regra até 16 deixa entrar mais um?",
+          "plano": "detalhe",
+          "alvo": "regra-ate-16"
+        },
+        {
+          "ancora": "Deixa, porque 16 ainda está dentro do até 16.",
+          "plano": "detalhe",
+          "alvo": "regra-ate-16"
+        },
+        {
+          "ancora": "no dia do passeio faltou um banco.",
+          "plano": "detalhe",
+          "alvo": "van-da-excursao"
+        },
+        {
+          "ancora": "O erro mora no limite,",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Que inscrições você testaria antes de abrir a planilha para o bairro,",
+          "plano": "detalhe",
+          "alvo": "casos-de-fronteira"
+        },
+        {
+          "ancora": "Agora é a sua vez:",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "A associação de moradores fretou uma van de 16 lugares",
+          "alvo": "van-da-excursao",
+          "mecanismo": "aparecer",
+          "detalhe": "Frente da sede da associação de moradores: uma van estacionada, com dezesseis bancos desenhados em fileiras pela janela, e a Débora com uma prancheta"
+        },
+        {
+          "ancora": "A associação de moradores fretou uma van de 16 lugares",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "A associação de moradores fretou uma van de 16 lugares",
+          "alvo": "debora",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "enquanto o número de inscritos for até 16.",
+          "alvo": "regra-ate-16",
+          "mecanismo": "aparecer",
+          "detalhe": "Na planilha do notebook, uma caixa de regra com o rótulo até 16 e um contador de inscritos ao lado"
+        },
+        {
+          "ancora": "enquanto o número de inscritos for até 16.",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "a planilha nunca recusou ninguém.",
+          "alvo": "regra-ate-16",
+          "mecanismo": "contar",
+          "detalhe": "O contador sobe de um em um, e a regra deixa passar cada inscrição com um selo redondo; a Débora acompanha, tranquila"
+        },
+        {
+          "ancora": "a planilha nunca recusou ninguém.",
+          "alvo": "debora",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Com 16 inscritos, a regra até 16 deixa entrar mais um?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Com 16 inscritos, a regra até 16 deixa entrar mais um?",
+          "alvo": "debora",
+          "pose": "pensar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Deixa, porque 16 ainda está dentro do até 16.",
+          "alvo": "regra-ate-16",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O contador passa para 17, e a regra deixa passar; um contorno marca o 16 como fronteira"
+        },
+        {
+          "ancora": "Deixa, porque 16 ainda está dentro do até 16.",
+          "alvo": "helena",
+          "pose": "joinha-cima",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Deixa, porque 16 ainda está dentro do até 16.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "no dia do passeio faltou um banco.",
+          "alvo": "van-da-excursao",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Dentro da van, dezesseis bancos ocupados e uma pessoa de pé no corredor, sem rosto detalhado"
+        },
+        {
+          "ancora": "no dia do passeio faltou um banco.",
+          "alvo": "debora",
+          "pose": "surpresa",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "O erro mora no limite,",
+          "alvo": "casos-de-fronteira",
+          "mecanismo": "contar",
+          "detalhe": "A cena vira esquema: uma régua de inscritos de 14 a 17, com o 16 marcado como fronteira; nenhum caso é testado ainda"
+        },
+        {
+          "ancora": "O erro mora no limite,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "Que inscrições você testaria antes de abrir a planilha para o bairro,",
+          "alvo": "casos-de-fronteira",
+          "mecanismo": "lugar-vazio-pulsando",
+          "detalhe": "A régua de 14 a 17 com casas de teste vazias embaixo; as casas pulsam"
+        },
+        {
+          "ancora": "Que inscrições você testaria antes de abrir a planilha para o bairro,",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 7
+        },
+        {
+          "ancora": "Agora é a sua vez:",
+          "alvo": "turnos-da-oficina",
+          "mecanismo": "aparecer",
+          "detalhe": "Corte para o balcão da Oficina: Helena volta ao primeiro plano; na tela grande, as duas salas e dois pedidos esperando diante de uma vaga"
+        },
+        {
+          "ancora": "Agora é a sua vez:",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        }
+      ],
+      "terminaEm": "as duas salas e os dois pedidos diante de uma vaga na tela grande; Helena olha para quem assiste"
+    },
+    {
+      "clipe": "computacao-realizador-a04-p01",
+      "aula": 4,
+      "titulo": "Quantos pagaram de verdade?",
+      "duracaoEstimadaS": 68,
+      "elenco": ["helena"],
+      "cenario": "campinho-do-bairro",
+      "objetos": [
+        "vaquinha-no-grupo",
+        "planilha-de-comprovantes",
+        "consulta-filtro-contagem",
+        "tabela-de-reservas"
+      ],
+      "planos": [
+        {
+          "ancora": "O grupo do futebol de sábado fez uma vaquinha",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "A planilha juntou doze comprovantes.",
+          "plano": "detalhe",
+          "alvo": "planilha-de-comprovantes"
+        },
+        {
+          "ancora": "dois eram o mesmo Pix enviado duas vezes,",
+          "plano": "detalhe",
+          "alvo": "planilha-de-comprovantes"
+        },
+        {
+          "ancora": "um pagamento foi devolvido,",
+          "plano": "detalhe",
+          "alvo": "planilha-de-comprovantes"
+        },
+        {
+          "ancora": "Dois comprovantes com o mesmo código de transação são dois pagamentos?",
+          "plano": "detalhe",
+          "alvo": "planilha-de-comprovantes"
+        },
+        {
+          "ancora": "Não são.",
+          "plano": "detalhe",
+          "alvo": "planilha-de-comprovantes"
+        },
+        {
+          "ancora": "uma consulta:",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Se você ordenasse os comprovantes pelo nome de quem pagou,",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Guarde essa ideia,",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "O grupo do futebol de sábado fez uma vaquinha",
+          "alvo": "vaquinha-no-grupo",
+          "mecanismo": "aparecer",
+          "detalhe": "Um campinho de terra ao fundo e, em primeiro plano, um celular com o grupo do futebol: comprovantes de Pix chegam como cartõezinhos, sem nomes nem valores legíveis"
+        },
+        {
+          "ancora": "O grupo do futebol de sábado fez uma vaquinha",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "A planilha juntou doze comprovantes.",
+          "alvo": "planilha-de-comprovantes",
+          "mecanismo": "contar",
+          "detalhe": "Uma planilha com doze linhas, e cada linha acende quando é contada, com um código curto de letras desenhado em cada uma"
+        },
+        {
+          "ancora": "A planilha juntou doze comprovantes.",
+          "alvo": "helena",
+          "pose": "contar-dedos",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "dois eram o mesmo Pix enviado duas vezes,",
+          "alvo": "planilha-de-comprovantes",
+          "mecanismo": "comparar-lado-a-lado",
+          "detalhe": "Duas linhas com o mesmo código de letras acendem juntas, ligadas por um traço"
+        },
+        {
+          "ancora": "dois eram o mesmo Pix enviado duas vezes,",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "um pagamento foi devolvido,",
+          "alvo": "planilha-de-comprovantes",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Uma linha ganha uma seta de volta e fica esmaecida, com textura de rascunho"
+        },
+        {
+          "ancora": "um pagamento foi devolvido,",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Dois comprovantes com o mesmo código de transação são dois pagamentos?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Não são.",
+          "alvo": "planilha-de-comprovantes",
+          "mecanismo": "separar-e-juntar",
+          "detalhe": "As duas linhas iguais se juntam numa só"
+        },
+        {
+          "ancora": "Não são.",
+          "alvo": "helena",
+          "pose": "joinha-baixo",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Não são.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "uma consulta:",
+          "alvo": "consulta-filtro-contagem",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A cena vira esquema: um funil de filtro e, depois dele, um contador de códigos diferentes; a planilha passa pelo funil, sem o total aparecer"
+        },
+        {
+          "ancora": "uma consulta:",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "Se você ordenasse os comprovantes pelo nome de quem pagou,",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 7
+        },
+        {
+          "ancora": "Guarde essa ideia,",
+          "alvo": "tabela-de-reservas",
+          "mecanismo": "aparecer",
+          "detalhe": "Corte para o balcão da Oficina: Helena volta ao primeiro plano; na tela grande, uma tabela de reservas com códigos e situações escondidos"
+        },
+        {
+          "ancora": "Guarde essa ideia,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        }
+      ],
+      "terminaEm": "a tabela de reservas da oficina com códigos e situações escondidos; Helena olha para quem assiste"
+    },
+    {
+      "clipe": "computacao-realizador-a04-p02",
+      "aula": 4,
+      "titulo": "A linha certa",
+      "duracaoEstimadaS": 68,
+      "elenco": ["helena", "andre"],
+      "cenario": "cozinha-das-marmitas",
+      "objetos": ["planilha-de-clientes", "codigo-do-cliente", "tabela-de-reservas"],
+      "planos": [
+        {
+          "ancora": "O André guarda numa planilha os clientes fixos das marmitas:",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "A cliente de código 7 mudou de casa,",
+          "plano": "detalhe",
+          "alvo": "planilha-de-clientes"
+        },
+        {
+          "ancora": "ordenou a planilha por bairro,",
+          "plano": "detalhe",
+          "alvo": "planilha-de-clientes"
+        },
+        {
+          "ancora": "Ordenei por bairro, agora é só mudar a linha 3.",
+          "plano": "proximo",
+          "alvo": "andre"
+        },
+        {
+          "ancora": "quem estava na linha 3 continua na linha 3?",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Nem sempre.",
+          "plano": "detalhe",
+          "alvo": "planilha-de-clientes"
+        },
+        {
+          "ancora": "o código é o que identifica a pessoa.",
+          "plano": "detalhe",
+          "alvo": "codigo-do-cliente"
+        },
+        {
+          "ancora": "muda só o campo que precisa.",
+          "plano": "detalhe",
+          "alvo": "codigo-do-cliente"
+        },
+        {
+          "ancora": "Se dois clientes tiverem o mesmo nome,",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Agora é a sua vez:",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "O André guarda numa planilha os clientes fixos das marmitas:",
+          "alvo": "planilha-de-clientes",
+          "mecanismo": "aparecer",
+          "detalhe": "Cozinha do André, com o notebook na bancada: uma planilha com quatro colunas desenhadas (código, nome, bairro, endereço) e linhas sem texto legível"
+        },
+        {
+          "ancora": "O André guarda numa planilha os clientes fixos das marmitas:",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "O André guarda numa planilha os clientes fixos das marmitas:",
+          "alvo": "andre",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "A cliente de código 7 mudou de casa,",
+          "alvo": "planilha-de-clientes",
+          "mecanismo": "aparecer",
+          "detalhe": "Uma linha com o código 7 acende, com um ícone de casinha e uma seta de mudança"
+        },
+        {
+          "ancora": "A cliente de código 7 mudou de casa,",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "ordenou a planilha por bairro,",
+          "alvo": "planilha-de-clientes",
+          "mecanismo": "mover",
+          "detalhe": "As linhas trocam de lugar, uma de cada vez, com origem e chegada visíveis; a linha do código 7 vai parar na primeira posição"
+        },
+        {
+          "ancora": "ordenou a planilha por bairro,",
+          "alvo": "andre",
+          "pose": "apontar-d",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Ordenei por bairro, agora é só mudar a linha 3.",
+          "alvo": "andre",
+          "pose": "falando",
+          "expressao": "satisfeita",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "quem estava na linha 3 continua na linha 3?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Nem sempre.",
+          "alvo": "planilha-de-clientes",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Na terceira linha da planilha ordenada, o código não é 7: o endereço trocado pisca com um xis redondo"
+        },
+        {
+          "ancora": "Nem sempre.",
+          "alvo": "helena",
+          "pose": "joinha-baixo",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Nem sempre.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Nem sempre.",
+          "alvo": "andre",
+          "pose": "surpresa",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "o código é o que identifica a pessoa.",
+          "alvo": "codigo-do-cliente",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Um contorno percorre a coluna de código, que fica presa à mesma pessoa nas duas ordens"
+        },
+        {
+          "ancora": "o código é o que identifica a pessoa.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "muda só o campo que precisa.",
+          "alvo": "codigo-do-cliente",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Na linha do código 7, só a célula de endereço troca; nome e bairro ficam parados"
+        },
+        {
+          "ancora": "muda só o campo que precisa.",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Se dois clientes tiverem o mesmo nome,",
+          "alvo": "codigo-do-cliente",
+          "mecanismo": "lugar-vazio-pulsando",
+          "detalhe": "Duas linhas com o mesmo desenho de nome, lado a lado; a coluna que as separa fica vazia, pulsando"
+        },
+        {
+          "ancora": "Se dois clientes tiverem o mesmo nome,",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 7
+        },
+        {
+          "ancora": "Agora é a sua vez:",
+          "alvo": "tabela-de-reservas",
+          "mecanismo": "aparecer",
+          "detalhe": "Corte para o balcão da Oficina: Helena volta ao primeiro plano; na tela grande, a tabela de reservas com as linhas viradas"
+        },
+        {
+          "ancora": "Agora é a sua vez:",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        }
+      ],
+      "terminaEm": "a tabela de reservas da oficina com as linhas viradas; Helena olha para quem assiste"
+    },
+    {
+      "clipe": "computacao-realizador-a05-p01",
+      "aula": 5,
+      "titulo": "Quando a lista dobra",
+      "duracaoEstimadaS": 70,
+      "elenco": ["helena", "debora"],
+      "cenario": "mesa-da-debora",
+      "objetos": [
+        "lista-de-convidados",
+        "grade-de-comparacoes",
+        "passagem-unica",
+        "barras-de-custo",
+        "lista-da-oficina"
+      ],
+      "planos": [
+        {
+          "ancora": "A Débora vai casar",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "comparar cada nome com todos os outros.",
+          "plano": "detalhe",
+          "alvo": "grade-de-comparacoes"
+        },
+        {
+          "ancora": "Com dez nomes, são cem comparações.",
+          "plano": "detalhe",
+          "alvo": "grade-de-comparacoes"
+        },
+        {
+          "ancora": "E se a lista dobrar para vinte nomes?",
+          "plano": "detalhe",
+          "alvo": "grade-de-comparacoes"
+        },
+        {
+          "ancora": "Quatrocentas: vinte vezes vinte.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "olhando cada nome ao lado do vizinho:",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "a diferença cresce com o tamanho da lista.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Para uma lista de cinco nomes,",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Guarde essa ideia,",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "A Débora vai casar",
+          "alvo": "lista-de-convidados",
+          "mecanismo": "aparecer",
+          "detalhe": "Mesa da casa da Débora: um caderno aberto com uma lista de convidados, os nomes como risquinhos, e uma pilha de convites ainda sem nome"
+        },
+        {
+          "ancora": "A Débora vai casar",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "A Débora vai casar",
+          "alvo": "debora",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "comparar cada nome com todos os outros.",
+          "alvo": "grade-de-comparacoes",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A lista vira uma grade, com cada nome na linha e na coluna; um traço liga um nome a todos os outros, um de cada vez"
+        },
+        {
+          "ancora": "comparar cada nome com todos os outros.",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Com dez nomes, são cem comparações.",
+          "alvo": "grade-de-comparacoes",
+          "mecanismo": "contar",
+          "detalhe": "A grade de dez por dez se completa, quadradinho por quadradinho, e um contador para em 100"
+        },
+        {
+          "ancora": "Com dez nomes, são cem comparações.",
+          "alvo": "helena",
+          "pose": "contar-dedos",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "E se a lista dobrar para vinte nomes?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "E se a lista dobrar para vinte nomes?",
+          "alvo": "debora",
+          "pose": "pensar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Quatrocentas: vinte vezes vinte.",
+          "alvo": "grade-de-comparacoes",
+          "mecanismo": "barra-em-escala-fixa",
+          "detalhe": "A grade grande se preenche; duas barras na mesma escala mostram 100 e 400"
+        },
+        {
+          "ancora": "Quatrocentas: vinte vezes vinte.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Quatrocentas: vinte vezes vinte.",
+          "alvo": "debora",
+          "pose": "surpresa",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "olhando cada nome ao lado do vizinho:",
+          "alvo": "passagem-unica",
+          "mecanismo": "trajeto",
+          "detalhe": "A lista em ordem alfabética, e uma seta desce uma vez por ela, comparando cada nome com o de baixo; um contador ao lado para em 20"
+        },
+        {
+          "ancora": "olhando cada nome ao lado do vizinho:",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "a diferença cresce com o tamanho da lista.",
+          "alvo": "barras-de-custo",
+          "mecanismo": "barra-em-escala-fixa",
+          "detalhe": "Duas barras por tamanho de lista, lado a lado e na mesma escala: a da grade dispara e a da passagem cresce devagar"
+        },
+        {
+          "ancora": "a diferença cresce com o tamanho da lista.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "Para uma lista de cinco nomes,",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 7
+        },
+        {
+          "ancora": "Guarde essa ideia,",
+          "alvo": "lista-da-oficina",
+          "mecanismo": "aparecer",
+          "detalhe": "Corte para o balcão da Oficina: Helena volta ao primeiro plano; na tela grande, uma lista de inscrições com as linhas viradas"
+        },
+        {
+          "ancora": "Guarde essa ideia,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        }
+      ],
+      "terminaEm": "a lista de inscrições da oficina com as linhas viradas; Helena olha para quem assiste"
+    },
+    {
+      "clipe": "computacao-realizador-a05-p02",
+      "aula": 5,
+      "titulo": "Rápido para abrir, lento para refazer",
+      "duracaoEstimadaS": 70,
+      "elenco": ["helena", "andre"],
+      "cenario": "onibus",
+      "objetos": [
+        "formulario-no-celular",
+        "dois-aplicativos",
+        "tarefa-inteira",
+        "lista-da-oficina"
+      ],
+      "planos": [
+        {
+          "ancora": "O André vai se inscrever num curso de manipulação de alimentos,",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "O primeiro abre em 2 segundos",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Fico com o rápido, tempo é dinheiro.",
+          "plano": "proximo",
+          "alvo": "andre"
+        },
+        {
+          "ancora": "o sinal cai no meio do caminho.",
+          "plano": "detalhe",
+          "alvo": "formulario-no-celular"
+        },
+        {
+          "ancora": "Se o sinal cair no campo quinze,",
+          "plano": "detalhe",
+          "alvo": "dois-aplicativos"
+        },
+        {
+          "ancora": "Nada.",
+          "plano": "detalhe",
+          "alvo": "dois-aplicativos"
+        },
+        {
+          "ancora": "Avaliar um programa é medir a tarefa inteira,",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Além da abertura, que medida você anotaria para comparar os dois?",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Agora é a sua vez:",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "O André vai se inscrever num curso de manipulação de alimentos,",
+          "alvo": "formulario-no-celular",
+          "mecanismo": "aparecer",
+          "detalhe": "O André sentado num banco de ônibus, com o celular na mão; na tela, um formulário longo com campos vazios"
+        },
+        {
+          "ancora": "O André vai se inscrever num curso de manipulação de alimentos,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "O André vai se inscrever num curso de manipulação de alimentos,",
+          "alvo": "andre",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "O primeiro abre em 2 segundos",
+          "alvo": "dois-aplicativos",
+          "mecanismo": "barra-em-escala-fixa",
+          "detalhe": "Dois celulares lado a lado, com barras de abertura na mesma escala, 2 e 6 segundos; o primeiro tem os campos sem marca, e o segundo, um pequeno símbolo de salvo em cada campo"
+        },
+        {
+          "ancora": "O primeiro abre em 2 segundos",
+          "alvo": "helena",
+          "pose": "contar-dedos",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Fico com o rápido, tempo é dinheiro.",
+          "alvo": "andre",
+          "pose": "falando",
+          "expressao": "satisfeita",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "o sinal cai no meio do caminho.",
+          "alvo": "formulario-no-celular",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O ícone de sinal do celular cai para zero, com o formulário preenchido até a metade"
+        },
+        {
+          "ancora": "o sinal cai no meio do caminho.",
+          "alvo": "andre",
+          "pose": "surpresa",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "Se o sinal cair no campo quinze,",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Nada.",
+          "alvo": "dois-aplicativos",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Os quinze campos do primeiro celular esvaziam de uma vez; o segundo mantém os seus, cada um com o símbolo de salvo"
+        },
+        {
+          "ancora": "Nada.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Nada.",
+          "alvo": "andre",
+          "pose": "pensar",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "Avaliar um programa é medir a tarefa inteira,",
+          "alvo": "tarefa-inteira",
+          "mecanismo": "barra-em-escala-fixa",
+          "detalhe": "Duas barras novas, na mesma escala, da tarefa inteira (abrir, preencher e refazer); a barra do primeiro fica bem mais comprida"
+        },
+        {
+          "ancora": "Avaliar um programa é medir a tarefa inteira,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "Além da abertura, que medida você anotaria para comparar os dois?",
+          "alvo": "tarefa-inteira",
+          "mecanismo": "lugar-vazio-pulsando",
+          "detalhe": "Uma tabela com a coluna tempo de abertura preenchida e uma segunda coluna em branco, pulsando"
+        },
+        {
+          "ancora": "Além da abertura, que medida você anotaria para comparar os dois?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 7
+        },
+        {
+          "ancora": "Agora é a sua vez:",
+          "alvo": "lista-da-oficina",
+          "mecanismo": "aparecer",
+          "detalhe": "Corte para o balcão da Oficina: Helena volta ao primeiro plano; na tela grande, a lista de inscrições e dois formulários virados"
+        },
+        {
+          "ancora": "Agora é a sua vez:",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        }
+      ],
+      "terminaEm": "a lista de inscrições e os dois formulários virados na tela grande; Helena olha para quem assiste"
+    },
+    {
+      "clipe": "computacao-realizador-a06-p01",
+      "aula": 6,
+      "titulo": "O caminho de um pedido",
+      "duracaoEstimadaS": 70,
+      "elenco": ["helena", "debora", "zappy"],
+      "cenario": "sala-da-debora",
+      "objetos": ["sala-da-debora", "caminho-do-pedido", "rede-da-oficina"],
+      "planos": [
+        {
+          "ancora": "A Débora tenta marcar uma consulta no aplicativo do posto de saúde,",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Se o wi-fi está com todos os risquinhos, a internet está funcionando, certo?",
+          "plano": "proximo",
+          "alvo": "zappy"
+        },
+        {
+          "ancora": "Boa pergunta, Zappy,",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "O pedido sai do celular,",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "o roteador liga a casa ao provedor,",
+          "plano": "detalhe",
+          "alvo": "caminho-do-pedido"
+        },
+        {
+          "ancora": "até o servidor,",
+          "plano": "detalhe",
+          "alvo": "caminho-do-pedido"
+        },
+        {
+          "ancora": "uma rede de redes,",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Os risquinhos mostram o sinal até onde?",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Só até o roteador.",
+          "plano": "detalhe",
+          "alvo": "caminho-do-pedido"
+        },
+        {
+          "ancora": "Que teste simples mostraria em que parte do caminho está o problema?",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Guarde essa ideia,",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "A Débora tenta marcar uma consulta no aplicativo do posto de saúde,",
+          "alvo": "sala-da-debora",
+          "mecanismo": "aparecer",
+          "detalhe": "Sala da casa da Débora: ela no sofá, com o celular; na tela, um calendário de consulta com um círculo girando; na estante, um roteador com as luzes acesas"
+        },
+        {
+          "ancora": "A Débora tenta marcar uma consulta no aplicativo do posto de saúde,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "A Débora tenta marcar uma consulta no aplicativo do posto de saúde,",
+          "alvo": "debora",
+          "pose": "pensar",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "Se o wi-fi está com todos os risquinhos, a internet está funcionando, certo?",
+          "alvo": "zappy",
+          "pose": "falando",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Boa pergunta, Zappy,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Boa pergunta, Zappy,",
+          "alvo": "zappy",
+          "pose": "pensando",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "O pedido sai do celular,",
+          "alvo": "caminho-do-pedido",
+          "mecanismo": "trajeto",
+          "detalhe": "A cena vira esquema: o celular à esquerda e uma linha que se desenha até o roteador, com um envelope de pedido andando por ela"
+        },
+        {
+          "ancora": "O pedido sai do celular,",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "o roteador liga a casa ao provedor,",
+          "alvo": "caminho-do-pedido",
+          "mecanismo": "trajeto",
+          "detalhe": "O envelope passa do roteador para um prédio com antena, o provedor, por um cabo que sai da casa"
+        },
+        {
+          "ancora": "o roteador liga a casa ao provedor,",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "até o servidor,",
+          "alvo": "caminho-do-pedido",
+          "mecanismo": "trajeto",
+          "detalhe": "O envelope cruza várias nuvens pequenas ligadas entre si e chega a um armário de servidor com o ícone do calendário"
+        },
+        {
+          "ancora": "até o servidor,",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "uma rede de redes,",
+          "alvo": "caminho-do-pedido",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "O caminho inteiro se contorna, de ida e de volta, com um selo pequeno de aperto de mão em cada ligação, os protocolos"
+        },
+        {
+          "ancora": "uma rede de redes,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "Os risquinhos mostram o sinal até onde?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Só até o roteador.",
+          "alvo": "caminho-do-pedido",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O trecho do celular ao roteador acende; o resto do caminho fica em traço comum"
+        },
+        {
+          "ancora": "Só até o roteador.",
+          "alvo": "helena",
+          "pose": "apontar-e",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Que teste simples mostraria em que parte do caminho está o problema?",
+          "alvo": "caminho-do-pedido",
+          "mecanismo": "lugar-vazio-pulsando",
+          "detalhe": "O caminho com uma lupa vazia pulsando sobre os trechos, sem parar em nenhum"
+        },
+        {
+          "ancora": "Que teste simples mostraria em que parte do caminho está o problema?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 7
+        },
+        {
+          "ancora": "Guarde essa ideia,",
+          "alvo": "rede-da-oficina",
+          "mecanismo": "aparecer",
+          "detalhe": "Corte para o balcão da Oficina: Helena volta ao primeiro plano; na tela grande, um aparelho da recepção e quatro cartões de caminho virados"
+        },
+        {
+          "ancora": "Guarde essa ideia,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        }
+      ],
+      "terminaEm": "o aparelho da recepção e os quatro cartões de caminho virados na tela grande; Helena olha para quem assiste"
+    },
+    {
+      "clipe": "computacao-realizador-a06-p02",
+      "aula": 6,
+      "titulo": "Quando o serviço cai",
+      "duracaoEstimadaS": 69,
+      "elenco": ["helena", "andre"],
+      "cenario": "feira-de-rua",
+      "objetos": [
+        "barraca-da-feira",
+        "maquininhas",
+        "sistema-do-banco",
+        "caderno-de-pendencias",
+        "rede-da-oficina"
+      ],
+      "planos": [
+        {
+          "ancora": "Sábado de feira,",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "a maquininha de cartão para de aprovar os pagamentos:",
+          "plano": "detalhe",
+          "alvo": "maquininhas"
+        },
+        {
+          "ancora": "o problema é no sistema do banco.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "trocar de maquininha resolve?",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Não resolve.",
+          "plano": "detalhe",
+          "alvo": "sistema-do-banco"
+        },
+        {
+          "ancora": "anotar a venda no caderno, como pendente,",
+          "plano": "detalhe",
+          "alvo": "caderno-de-pendencias"
+        },
+        {
+          "ancora": "Anotar guarda o pedido; não garante o dinheiro.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Por que entregar a marmita como paga,",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Agora é a sua vez:",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Sábado de feira,",
+          "alvo": "barraca-da-feira",
+          "mecanismo": "aparecer",
+          "detalhe": "Uma feira de rua: a barraca do André com marmitas empilhadas e uma maquininha de cartão no balcão; ao lado, outra barraca com a sua maquininha"
+        },
+        {
+          "ancora": "Sábado de feira,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Sábado de feira,",
+          "alvo": "andre",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "a maquininha de cartão para de aprovar os pagamentos:",
+          "alvo": "maquininhas",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A tela da maquininha do André mostra um xis redondo no lugar do sinal de aprovado"
+        },
+        {
+          "ancora": "a maquininha de cartão para de aprovar os pagamentos:",
+          "alvo": "andre",
+          "pose": "surpresa",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "o problema é no sistema do banco.",
+          "alvo": "sistema-do-banco",
+          "mecanismo": "trajeto",
+          "detalhe": "A cena vira esquema: as duas maquininhas, cada uma com uma linha até a mesma nuvem do banco, que está apagada"
+        },
+        {
+          "ancora": "o problema é no sistema do banco.",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "trocar de maquininha resolve?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Não resolve.",
+          "alvo": "sistema-do-banco",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A linha da maquininha do vizinho também chega à nuvem apagada, e as duas telas ficam com o mesmo xis"
+        },
+        {
+          "ancora": "Não resolve.",
+          "alvo": "helena",
+          "pose": "joinha-baixo",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Não resolve.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "anotar a venda no caderno, como pendente,",
+          "alvo": "caderno-de-pendencias",
+          "mecanismo": "aparecer",
+          "detalhe": "Um caderno na barraca, com uma linha nova e um reloginho de pendente ao lado, sem valor escrito"
+        },
+        {
+          "ancora": "anotar a venda no caderno, como pendente,",
+          "alvo": "helena",
+          "pose": "apontar-e",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "anotar a venda no caderno, como pendente,",
+          "alvo": "andre",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Anotar guarda o pedido; não garante o dinheiro.",
+          "alvo": "caderno-de-pendencias",
+          "mecanismo": "comparar-lado-a-lado",
+          "detalhe": "Lado a lado: o caderno com o reloginho de pendente e um selo de pago ainda apagado, separados por uma linha"
+        },
+        {
+          "ancora": "Anotar guarda o pedido; não garante o dinheiro.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "Por que entregar a marmita como paga,",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 7
+        },
+        {
+          "ancora": "Agora é a sua vez:",
+          "alvo": "rede-da-oficina",
+          "mecanismo": "aparecer",
+          "detalhe": "Corte para o balcão da Oficina: Helena volta ao primeiro plano; na tela grande, dois balcões ligados ao mesmo serviço, apagado, e uma lista local virada"
+        },
+        {
+          "ancora": "Agora é a sua vez:",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        }
+      ],
+      "terminaEm": "os dois balcões ligados ao serviço apagado e a lista local virada; Helena olha para quem assiste"
+    },
+    {
+      "clipe": "computacao-realizador-a07-p01",
+      "aula": 7,
+      "titulo": "Cada dado com uma finalidade",
+      "duracaoEstimadaS": 69,
+      "elenco": ["helena"],
+      "cenario": "praca-da-caminhada",
+      "objetos": ["praca-da-caminhada", "colunas-da-ficha", "link-aberto", "ficha-da-oficina"],
+      "planos": [
+        {
+          "ancora": "O grupo de caminhada do bairro abriu inscrições numa planilha online.",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "nome, telefone, endereço, número do documento e os remédios que a pessoa usa,",
+          "plano": "detalhe",
+          "alvo": "colunas-da-ficha"
+        },
+        {
+          "ancora": "aberto para qualquer um ver.",
+          "plano": "detalhe",
+          "alvo": "link-aberto"
+        },
+        {
+          "ancora": "o número do documento ajuda em quê?",
+          "plano": "detalhe",
+          "alvo": "colunas-da-ficha"
+        },
+        {
+          "ancora": "Em nada.",
+          "plano": "detalhe",
+          "alvo": "colunas-da-ficha"
+        },
+        {
+          "ancora": "A Lei Geral de Proteção de Dados, a LGPD,",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "um dado sensível,",
+          "plano": "detalhe",
+          "alvo": "colunas-da-ficha"
+        },
+        {
+          "ancora": "Quem precisa ver essa planilha, e quem não precisa?",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Guarde essa ideia,",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "O grupo de caminhada do bairro abriu inscrições numa planilha online.",
+          "alvo": "praca-da-caminhada",
+          "mecanismo": "aparecer",
+          "detalhe": "Uma praça de manhã cedo com um grupo de caminhada ao fundo e, em primeiro plano, um celular com uma planilha de inscrição de cinco colunas"
+        },
+        {
+          "ancora": "O grupo de caminhada do bairro abriu inscrições numa planilha online.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "nome, telefone, endereço, número do documento e os remédios que a pessoa usa,",
+          "alvo": "colunas-da-ficha",
+          "mecanismo": "contar",
+          "detalhe": "As cinco colunas acendem uma de cada vez, cada uma com um ícone (crachá, telefone, casa, documento e frasco de remédio), sem nenhum dado escrito"
+        },
+        {
+          "ancora": "nome, telefone, endereço, número do documento e os remédios que a pessoa usa,",
+          "alvo": "helena",
+          "pose": "contar-dedos",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "aberto para qualquer um ver.",
+          "alvo": "link-aberto",
+          "mecanismo": "aparecer",
+          "detalhe": "O link da planilha sai do grupo e se espalha para vários balões de outros grupos, todos com um cadeado aberto"
+        },
+        {
+          "ancora": "aberto para qualquer um ver.",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "o número do documento ajuda em quê?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Em nada.",
+          "alvo": "colunas-da-ficha",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A coluna do documento esmaece, com textura de rascunho; a coluna do telefone continua acesa"
+        },
+        {
+          "ancora": "Em nada.",
+          "alvo": "helena",
+          "pose": "joinha-baixo",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Em nada.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "A Lei Geral de Proteção de Dados, a LGPD,",
+          "alvo": "helena",
+          "mecanismo": "aparecer",
+          "detalhe": "Helena ao lado da ficha, com dois ícones desenhados: um alvo, para a finalidade, e uma régua curta, para o necessário"
+        },
+        {
+          "ancora": "A Lei Geral de Proteção de Dados, a LGPD,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "um dado sensível,",
+          "alvo": "colunas-da-ficha",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A coluna do remédio ganha uma moldura dupla e um cadeado"
+        },
+        {
+          "ancora": "um dado sensível,",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Quem precisa ver essa planilha, e quem não precisa?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 7
+        },
+        {
+          "ancora": "Guarde essa ideia,",
+          "alvo": "ficha-da-oficina",
+          "mecanismo": "aparecer",
+          "detalhe": "Corte para o balcão da Oficina: Helena volta ao primeiro plano; na tela grande, uma ficha de presença em branco e uma senha impressa"
+        },
+        {
+          "ancora": "Guarde essa ideia,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        }
+      ],
+      "terminaEm": "a ficha de presença em branco e a senha impressa na tela grande; Helena olha para quem assiste"
+    },
+    {
+      "clipe": "computacao-realizador-a07-p02",
+      "aula": 7,
+      "titulo": "Um pedido com pressa",
+      "duracaoEstimadaS": 70,
+      "elenco": ["helena", "debora"],
+      "cenario": "ponto-de-onibus",
+      "objetos": [
+        "mensagem-do-sobrinho",
+        "foto-de-perfil",
+        "canal-independente",
+        "ficha-da-oficina"
+      ],
+      "planos": [
+        {
+          "ancora": "A Débora recebe uma mensagem de um número novo,",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "troquei de número e preciso de um Pix urgente.",
+          "plano": "detalhe",
+          "alvo": "mensagem-do-sobrinho"
+        },
+        {
+          "ancora": "Tem a foto do meu sobrinho, então posso fazer o Pix agora?",
+          "plano": "proximo",
+          "alvo": "debora"
+        },
+        {
+          "ancora": "A pressa é parte do golpe:",
+          "plano": "detalhe",
+          "alvo": "mensagem-do-sobrinho"
+        },
+        {
+          "ancora": "Uma foto de perfil prova quem está do outro lado?",
+          "plano": "detalhe",
+          "alvo": "foto-de-perfil"
+        },
+        {
+          "ancora": "Não prova.",
+          "plano": "detalhe",
+          "alvo": "foto-de-perfil"
+        },
+        {
+          "ancora": "conferir por um canal que você já conhecia antes da mensagem:",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "avise o banco pelo aplicativo oficial",
+          "plano": "detalhe",
+          "alvo": "canal-independente"
+        },
+        {
+          "ancora": "Por que conferir na própria conversa não serve,",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Agora é a sua vez:",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "A Débora recebe uma mensagem de um número novo,",
+          "alvo": "mensagem-do-sobrinho",
+          "mecanismo": "aparecer",
+          "detalhe": "A Débora no ponto de ônibus, com o celular; na tela, uma conversa nova com a foto de perfil de um rapaz desenhado e um balão com um cifrão e um relógio"
+        },
+        {
+          "ancora": "A Débora recebe uma mensagem de um número novo,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "A Débora recebe uma mensagem de um número novo,",
+          "alvo": "debora",
+          "pose": "surpresa",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "troquei de número e preciso de um Pix urgente.",
+          "alvo": "mensagem-do-sobrinho",
+          "mecanismo": "aparecer",
+          "detalhe": "O balão da mensagem cresce, com o relógio girando rápido ao lado do cifrão; nenhum valor escrito"
+        },
+        {
+          "ancora": "troquei de número e preciso de um Pix urgente.",
+          "alvo": "debora",
+          "pose": "pensar",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "Tem a foto do meu sobrinho, então posso fazer o Pix agora?",
+          "alvo": "debora",
+          "pose": "falando",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "A pressa é parte do golpe:",
+          "alvo": "mensagem-do-sobrinho",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O relógio da mensagem para de girar, e a cena fica parada"
+        },
+        {
+          "ancora": "A pressa é parte do golpe:",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Uma foto de perfil prova quem está do outro lado?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Não prova.",
+          "alvo": "foto-de-perfil",
+          "mecanismo": "copiar",
+          "detalhe": "A foto de perfil se copia para outro celular, igualzinha; o original fica"
+        },
+        {
+          "ancora": "Não prova.",
+          "alvo": "helena",
+          "pose": "joinha-baixo",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Não prova.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "conferir por um canal que você já conhecia antes da mensagem:",
+          "alvo": "canal-independente",
+          "mecanismo": "comparar-lado-a-lado",
+          "detalhe": "Lado a lado: a conversa nova, com um xis redondo, e o contato antigo do sobrinho na agenda do celular, com um telefone de forma redonda"
+        },
+        {
+          "ancora": "conferir por um canal que você já conhecia antes da mensagem:",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "avise o banco pelo aplicativo oficial",
+          "alvo": "canal-independente",
+          "mecanismo": "aparecer",
+          "detalhe": "O ícone do aplicativo do banco aparece ao lado do contato antigo, com um escudo"
+        },
+        {
+          "ancora": "avise o banco pelo aplicativo oficial",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Por que conferir na própria conversa não serve,",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 7
+        },
+        {
+          "ancora": "Agora é a sua vez:",
+          "alvo": "ficha-da-oficina",
+          "mecanismo": "aparecer",
+          "detalhe": "Corte para o balcão da Oficina: Helena volta ao primeiro plano; na tela grande, a ficha de presença e um celular com uma mensagem fechada"
+        },
+        {
+          "ancora": "Agora é a sua vez:",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        }
+      ],
+      "terminaEm": "a ficha de presença e o celular com a mensagem fechada na tela grande; Helena olha para quem assiste"
+    },
+    {
+      "clipe": "computacao-realizador-a08-p01",
+      "aula": 8,
+      "titulo": "O momento mais cheio",
+      "duracaoEstimadaS": 68,
+      "elenco": ["helena"],
+      "cenario": "restaurante-por-quilo",
+      "objetos": [
+        "restaurante-por-quilo",
+        "caderno-do-caixa",
+        "ocupacao-hora-a-hora",
+        "grafico-da-ocupacao",
+        "sala-da-oficina"
+      ],
+      "planos": [
+        {
+          "ancora": "O restaurante por quilo perto do trabalho da Débora tem 25 cadeiras.",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "confere a ocupação no fim de cada hora.",
+          "plano": "detalhe",
+          "alvo": "caderno-do-caixa"
+        },
+        {
+          "ancora": "Ao meio-dia, entram 18 e saem 6.",
+          "plano": "detalhe",
+          "alvo": "ocupacao-hora-a-hora"
+        },
+        {
+          "ancora": "Quantas pessoas ficam no restaurante no fim dessa hora?",
+          "plano": "detalhe",
+          "alvo": "ocupacao-hora-a-hora"
+        },
+        {
+          "ancora": "Doze.",
+          "plano": "detalhe",
+          "alvo": "caderno-do-caixa"
+        },
+        {
+          "ancora": "À uma, chegam mais 15,",
+          "plano": "detalhe",
+          "alvo": "ocupacao-hora-a-hora"
+        },
+        {
+          "ancora": "No fim da hora, sobram 7,",
+          "plano": "detalhe",
+          "alvo": "caderno-do-caixa"
+        },
+        {
+          "ancora": "havia 27 pessoas para 25 cadeiras.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Um modelo da ocupação precisa seguir os fatos na ordem em que acontecem,",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "E que outra decisão do dono ficaria errada,",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Guarde essa ideia,",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "O restaurante por quilo perto do trabalho da Débora tem 25 cadeiras.",
+          "alvo": "restaurante-por-quilo",
+          "mecanismo": "aparecer",
+          "detalhe": "Um restaurante por quilo: balcão de comida, mesas e 25 cadeiras desenhadas em fileiras, todas vazias; um caderno de anotações no caixa"
+        },
+        {
+          "ancora": "O restaurante por quilo perto do trabalho da Débora tem 25 cadeiras.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "confere a ocupação no fim de cada hora.",
+          "alvo": "caderno-do-caixa",
+          "mecanismo": "aparecer",
+          "detalhe": "O caderno do caixa com uma coluna por hora e um espaço só no fim de cada hora"
+        },
+        {
+          "ancora": "confere a ocupação no fim de cada hora.",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Ao meio-dia, entram 18 e saem 6.",
+          "alvo": "ocupacao-hora-a-hora",
+          "mecanismo": "contar",
+          "detalhe": "Dezoito figuras entram e ocupam cadeiras, uma a uma; depois, seis saem"
+        },
+        {
+          "ancora": "Ao meio-dia, entram 18 e saem 6.",
+          "alvo": "helena",
+          "pose": "contar-dedos",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Quantas pessoas ficam no restaurante no fim dessa hora?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Doze.",
+          "alvo": "caderno-do-caixa",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "No caderno, a coluna do meio-dia mostra 12"
+        },
+        {
+          "ancora": "Doze.",
+          "alvo": "helena",
+          "pose": "joinha-cima",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Doze.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "À uma, chegam mais 15,",
+          "alvo": "ocupacao-hora-a-hora",
+          "mecanismo": "contar",
+          "detalhe": "Quinze figuras entram; as cadeiras acabam, e duas figuras ficam de pé, com a bandeja, ao lado do balcão"
+        },
+        {
+          "ancora": "À uma, chegam mais 15,",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "No fim da hora, sobram 7,",
+          "alvo": "caderno-do-caixa",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Vinte figuras saem; o caderno mostra 7, com um selo de tudo certo"
+        },
+        {
+          "ancora": "No fim da hora, sobram 7,",
+          "alvo": "helena",
+          "pose": "pensar",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "havia 27 pessoas para 25 cadeiras.",
+          "alvo": "grafico-da-ocupacao",
+          "mecanismo": "barra-em-escala-fixa",
+          "detalhe": "A cena vira gráfico: barras da ocupação a cada mudança, 18, 12, 27 e 7, na mesma escala, com a linha das 25 cadeiras; a barra de 27 passa da linha"
+        },
+        {
+          "ancora": "havia 27 pessoas para 25 cadeiras.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "Um modelo da ocupação precisa seguir os fatos na ordem em que acontecem,",
+          "alvo": "grafico-da-ocupacao",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Um contorno percorre as barras na ordem das mudanças, uma de cada vez"
+        },
+        {
+          "ancora": "Um modelo da ocupação precisa seguir os fatos na ordem em que acontecem,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "E que outra decisão do dono ficaria errada,",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 7
+        },
+        {
+          "ancora": "Guarde essa ideia,",
+          "alvo": "sala-da-oficina",
+          "mecanismo": "aparecer",
+          "detalhe": "Corte para o balcão da Oficina: Helena volta ao primeiro plano; na tela grande, a sala da oficina com cadeiras e os números escondidos"
+        },
+        {
+          "ancora": "Guarde essa ideia,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        }
+      ],
+      "terminaEm": "a sala da oficina com cadeiras e os números escondidos; Helena olha para quem assiste"
+    },
+    {
+      "clipe": "computacao-realizador-a08-p02",
+      "aula": 8,
+      "titulo": "O mesmo total, outra fila",
+      "duracaoEstimadaS": 70,
+      "elenco": ["helena"],
+      "cenario": "loterica",
+      "objetos": [
+        "loterica",
+        "ritmo-do-caixa",
+        "chegadas-no-tempo",
+        "fila-da-loterica",
+        "sala-da-oficina"
+      ],
+      "planos": [
+        {
+          "ancora": "Na lotérica do bairro,",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "o caixa atende 20 pessoas a cada meia hora,",
+          "plano": "detalhe",
+          "alvo": "ritmo-do-caixa"
+        },
+        {
+          "ancora": "Se elas chegarem espalhadas, 20 em cada meia hora,",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "e 50 chegam logo na abertura.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "quantas ficam na fila depois da primeira meia hora?",
+          "plano": "detalhe",
+          "alvo": "fila-da-loterica"
+        },
+        {
+          "ancora": "Trinta.",
+          "plano": "detalhe",
+          "alvo": "fila-da-loterica"
+        },
+        {
+          "ancora": "quem ficou na fila entra na conta da meia hora seguinte,",
+          "plano": "detalhe",
+          "alvo": "fila-da-loterica"
+        },
+        {
+          "ancora": "a fila depende de como as chegadas se distribuem no tempo.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Que dado, além do total do dia,",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Agora é a sua vez:",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Na lotérica do bairro,",
+          "alvo": "loterica",
+          "mecanismo": "aparecer",
+          "detalhe": "Fachada de uma lotérica com um caixa e uma faixa de chão para a fila, vazia; um relógio marca a abertura"
+        },
+        {
+          "ancora": "Na lotérica do bairro,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "o caixa atende 20 pessoas a cada meia hora,",
+          "alvo": "ritmo-do-caixa",
+          "mecanismo": "contar",
+          "detalhe": "Ao lado do caixa, um marcador de meia hora com 20 bolinhas que acendem em fila"
+        },
+        {
+          "ancora": "o caixa atende 20 pessoas a cada meia hora,",
+          "alvo": "helena",
+          "pose": "contar-dedos",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Se elas chegarem espalhadas, 20 em cada meia hora,",
+          "alvo": "chegadas-no-tempo",
+          "mecanismo": "barra-em-escala-fixa",
+          "detalhe": "Quatro barras iguais de chegadas, uma por meia hora, na mesma escala do marcador; a faixa da fila continua vazia"
+        },
+        {
+          "ancora": "Se elas chegarem espalhadas, 20 em cada meia hora,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "e 50 chegam logo na abertura.",
+          "alvo": "chegadas-no-tempo",
+          "mecanismo": "barra-em-escala-fixa",
+          "detalhe": "Ao lado, outra fileira de barras: a primeira muito alta e as outras baixas; as duas fileiras na mesma escala"
+        },
+        {
+          "ancora": "e 50 chegam logo na abertura.",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "quantas ficam na fila depois da primeira meia hora?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Trinta.",
+          "alvo": "fila-da-loterica",
+          "mecanismo": "contar",
+          "detalhe": "Vinte figuras passam pelo caixa; trinta continuam na faixa"
+        },
+        {
+          "ancora": "Trinta.",
+          "alvo": "helena",
+          "pose": "joinha-cima",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Trinta.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "quem ficou na fila entra na conta da meia hora seguinte,",
+          "alvo": "fila-da-loterica",
+          "mecanismo": "mover",
+          "detalhe": "As trinta figuras andam para a frente da faixa, e as novas chegadas entram atrás delas"
+        },
+        {
+          "ancora": "quem ficou na fila entra na conta da meia hora seguinte,",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "a fila depende de como as chegadas se distribuem no tempo.",
+          "alvo": "chegadas-no-tempo",
+          "mecanismo": "comparar-lado-a-lado",
+          "detalhe": "As duas fileiras de barras lado a lado, com a mesma soma embaixo de cada uma, 80, e a fila desenhada só no segundo dia"
+        },
+        {
+          "ancora": "a fila depende de como as chegadas se distribuem no tempo.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "Que dado, além do total do dia,",
+          "alvo": "chegadas-no-tempo",
+          "mecanismo": "lugar-vazio-pulsando",
+          "detalhe": "As duas fileiras paradas e uma terceira fileira vazia, a de amanhã, pulsando"
+        },
+        {
+          "ancora": "Que dado, além do total do dia,",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 7
+        },
+        {
+          "ancora": "Agora é a sua vez:",
+          "alvo": "sala-da-oficina",
+          "mecanismo": "aparecer",
+          "detalhe": "Corte para o balcão da Oficina: Helena volta ao primeiro plano; na tela grande, a sala da oficina e duas agendas de chegada viradas"
+        },
+        {
+          "ancora": "Agora é a sua vez:",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        }
+      ],
+      "terminaEm": "a sala da oficina e as duas agendas de chegada viradas; Helena olha para quem assiste"
+    },
+    {
+      "clipe": "computacao-realizador-a09-p01",
+      "aula": 9,
+      "titulo": "Quem pode confirmar?",
+      "duracaoEstimadaS": 69,
+      "elenco": ["helena", "debora"],
+      "cenario": "cozinha-da-debora",
+      "objetos": ["mensagem-do-beneficio", "fontes-oficiais", "anuncio-da-oficina"],
+      "planos": [
+        {
+          "ancora": "No grupo da família chega uma mensagem em letras grandes:",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Não tem data,",
+          "plano": "detalhe",
+          "alvo": "mensagem-do-beneficio"
+        },
+        {
+          "ancora": "Vou mandar no grupo da igreja também, melhor prevenir.",
+          "plano": "proximo",
+          "alvo": "debora"
+        },
+        {
+          "ancora": "Quinhentos compartilhamentos provam que a notícia é verdadeira?",
+          "plano": "detalhe",
+          "alvo": "mensagem-do-beneficio"
+        },
+        {
+          "ancora": "Não provam.",
+          "plano": "detalhe",
+          "alvo": "mensagem-do-beneficio"
+        },
+        {
+          "ancora": "procurar quem tem autoridade sobre o assunto:",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "quem publicou, quando e com base em quê.",
+          "plano": "detalhe",
+          "alvo": "mensagem-do-beneficio"
+        },
+        {
+          "ancora": "a mensagem é só uma alegação.",
+          "plano": "detalhe",
+          "alvo": "mensagem-do-beneficio"
+        },
+        {
+          "ancora": "Onde você procuraria primeiro, e por que lá?",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Guarde essa ideia,",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "No grupo da família chega uma mensagem em letras grandes:",
+          "alvo": "mensagem-do-beneficio",
+          "mecanismo": "aparecer",
+          "detalhe": "A Débora na cozinha, com o celular; na tela, uma imagem com letras grandes e um sinal de alerta, sem texto legível, e um contador de compartilhamentos"
+        },
+        {
+          "ancora": "No grupo da família chega uma mensagem em letras grandes:",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "No grupo da família chega uma mensagem em letras grandes:",
+          "alvo": "debora",
+          "pose": "surpresa",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Não tem data,",
+          "alvo": "mensagem-do-beneficio",
+          "mecanismo": "contar",
+          "detalhe": "Três lugares vazios acendem embaixo da imagem, um de cada vez: data, autor e fonte, todos em branco"
+        },
+        {
+          "ancora": "Não tem data,",
+          "alvo": "helena",
+          "pose": "contar-dedos",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Vou mandar no grupo da igreja também, melhor prevenir.",
+          "alvo": "debora",
+          "pose": "falando",
+          "expressao": "satisfeita",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Quinhentos compartilhamentos provam que a notícia é verdadeira?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Não provam.",
+          "alvo": "mensagem-do-beneficio",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O contador fica esmaecido, com textura de rascunho; os três lugares vazios continuam vazios"
+        },
+        {
+          "ancora": "Não provam.",
+          "alvo": "helena",
+          "pose": "joinha-baixo",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Não provam.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "procurar quem tem autoridade sobre o assunto:",
+          "alvo": "fontes-oficiais",
+          "mecanismo": "aparecer",
+          "detalhe": "Ao lado da mensagem, três ícones de fonte oficial entram um por um: um site com selo, um telefone com selo e um balcão de atendimento"
+        },
+        {
+          "ancora": "procurar quem tem autoridade sobre o assunto:",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "quem publicou, quando e com base em quê.",
+          "alvo": "mensagem-do-beneficio",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Um contorno passa pelos três lugares vazios: autor, data e fonte"
+        },
+        {
+          "ancora": "quem publicou, quando e com base em quê.",
+          "alvo": "helena",
+          "pose": "apontar-e",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "a mensagem é só uma alegação.",
+          "alvo": "mensagem-do-beneficio",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A mensagem ganha um selo redondo com um ponto de interrogação, nem verdadeiro nem falso"
+        },
+        {
+          "ancora": "a mensagem é só uma alegação.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "Onde você procuraria primeiro, e por que lá?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 7
+        },
+        {
+          "ancora": "Guarde essa ideia,",
+          "alvo": "anuncio-da-oficina",
+          "mecanismo": "aparecer",
+          "detalhe": "Corte para o balcão da Oficina: Helena volta ao primeiro plano; na tela grande, um anúncio de formação com um selo de certificado e comentários, o texto escondido"
+        },
+        {
+          "ancora": "Guarde essa ideia,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        }
+      ],
+      "terminaEm": "o anúncio de formação com o selo de certificado e o texto escondido; Helena olha para quem assiste"
+    },
+    {
+      "clipe": "computacao-realizador-a09-p02",
+      "aula": 9,
+      "titulo": "Um texto bonito e errado",
+      "duracaoEstimadaS": 70,
+      "elenco": ["helena", "debora", "zappy"],
+      "cenario": "cozinha-da-debora",
+      "objetos": ["resumo-e-conta", "assistente-de-ia", "credito-do-resumo", "anuncio-da-oficina"],
+      "planos": [
+        {
+          "ancora": "A Débora pediu a um assistente de inteligência artificial um resumo da conta de luz,",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "diz que a conta vence no dia 15.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Escreveu tão bem que deve estar certo, não?",
+          "plano": "proximo",
+          "alvo": "zappy"
+        },
+        {
+          "ancora": "Não necessariamente, Zappy.",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "gera o texto mais provável a partir de muitos exemplos,",
+          "plano": "detalhe",
+          "alvo": "assistente-de-ia"
+        },
+        {
+          "ancora": "qual é a fonte da data?",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "A conta.",
+          "plano": "detalhe",
+          "alvo": "resumo-e-conta"
+        },
+        {
+          "ancora": "com uma ferramenta, e conferido por quem.",
+          "plano": "detalhe",
+          "alvo": "credito-do-resumo"
+        },
+        {
+          "ancora": "Por que contar no grupo que o resumo teve ajuda de uma ferramenta?",
+          "plano": "detalhe",
+          "alvo": "credito-do-resumo"
+        },
+        {
+          "ancora": "Agora é a sua vez:",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "A Débora pediu a um assistente de inteligência artificial um resumo da conta de luz,",
+          "alvo": "resumo-e-conta",
+          "mecanismo": "aparecer",
+          "detalhe": "A Débora na mesa, com a conta de luz em papel e o celular; na tela do celular, um balão de assistente com linhas regulares de texto, sem palavras legíveis"
+        },
+        {
+          "ancora": "A Débora pediu a um assistente de inteligência artificial um resumo da conta de luz,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "A Débora pediu a um assistente de inteligência artificial um resumo da conta de luz,",
+          "alvo": "debora",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "diz que a conta vence no dia 15.",
+          "alvo": "resumo-e-conta",
+          "mecanismo": "comparar-lado-a-lado",
+          "detalhe": "Lado a lado, na mesma altura: no balão do resumo, um calendário com o 15; na conta de papel, um calendário com o 10"
+        },
+        {
+          "ancora": "diz que a conta vence no dia 15.",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Escreveu tão bem que deve estar certo, não?",
+          "alvo": "zappy",
+          "pose": "falando",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Não necessariamente, Zappy.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Não necessariamente, Zappy.",
+          "alvo": "zappy",
+          "pose": "pensando",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "gera o texto mais provável a partir de muitos exemplos,",
+          "alvo": "assistente-de-ia",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Um esquema simples: muitos textos pequenos entram numa caixa, e dela sai uma frase bem arrumada; um selo de conferido, apagado, fica do lado de fora"
+        },
+        {
+          "ancora": "gera o texto mais provável a partir de muitos exemplos,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "qual é a fonte da data?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "A conta.",
+          "alvo": "resumo-e-conta",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A conta de papel ganha um contorno; o 15 do resumo fica esmaecido"
+        },
+        {
+          "ancora": "A conta.",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "com uma ferramenta, e conferido por quem.",
+          "alvo": "credito-do-resumo",
+          "mecanismo": "aparecer",
+          "detalhe": "Embaixo do resumo, uma linha curta com dois ícones: uma engrenagem e uma pessoa com uma lupa"
+        },
+        {
+          "ancora": "com uma ferramenta, e conferido por quem.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "Por que contar no grupo que o resumo teve ajuda de uma ferramenta?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 7
+        },
+        {
+          "ancora": "Agora é a sua vez:",
+          "alvo": "anuncio-da-oficina",
+          "mecanismo": "aparecer",
+          "detalhe": "Corte para o balcão da Oficina: Helena volta ao primeiro plano; na tela grande, o anúncio da formação e um aviso de vagas com o número escondido"
+        },
+        {
+          "ancora": "Agora é a sua vez:",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        }
+      ],
+      "terminaEm": "o anúncio da formação e o aviso de vagas com o número escondido; Helena olha para quem assiste"
+    },
+    {
+      "clipe": "computacao-realizador-a10-p01",
+      "aula": 10,
+      "titulo": "Um programa que cria alarmes",
+      "duracaoEstimadaS": 70,
+      "elenco": ["helena", "debora"],
+      "cenario": "cozinha-da-debora",
+      "objetos": [
+        "receita-e-celular",
+        "gerador-de-alarmes",
+        "relogio-do-celular",
+        "bilhete-na-geladeira",
+        "senhas-da-oficina"
+      ],
+      "planos": [
+        {
+          "ancora": "O médico receitou à Débora um remédio de 8 em 8 horas,",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "ele criou sozinho a lista de alarmes.",
+          "plano": "detalhe",
+          "alvo": "gerador-de-alarmes"
+        },
+        {
+          "ancora": "Quem toca, depois, é o relógio do celular,",
+          "plano": "detalhe",
+          "alvo": "relogio-do-celular"
+        },
+        {
+          "ancora": "quantos alarmes o aplicativo precisa criar?",
+          "plano": "detalhe",
+          "alvo": "gerador-de-alarmes"
+        },
+        {
+          "ancora": "Seis: três por dia, em dois dias.",
+          "plano": "detalhe",
+          "alvo": "gerador-de-alarmes"
+        },
+        {
+          "ancora": "metaprogramação:",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "é só um dado, e não toca nada.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Por que conferir a lista de alarmes que o aplicativo criou,",
+          "plano": "detalhe",
+          "alvo": "gerador-de-alarmes"
+        },
+        {
+          "ancora": "Guarde essa ideia,",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "O médico receitou à Débora um remédio de 8 em 8 horas,",
+          "alvo": "receita-e-celular",
+          "mecanismo": "aparecer",
+          "detalhe": "A Débora na cozinha, com uma receita médica desenhada, sem texto legível, uma caixa de remédio e o celular"
+        },
+        {
+          "ancora": "O médico receitou à Débora um remédio de 8 em 8 horas,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "O médico receitou à Débora um remédio de 8 em 8 horas,",
+          "alvo": "debora",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "ele criou sozinho a lista de alarmes.",
+          "alvo": "gerador-de-alarmes",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "No celular, três campos com ícones (primeira dose, intervalo e dias) entram numa caixa de engrenagem; dela sai uma lista de alarmes, com os horários escondidos"
+        },
+        {
+          "ancora": "ele criou sozinho a lista de alarmes.",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Quem toca, depois, é o relógio do celular,",
+          "alvo": "relogio-do-celular",
+          "mecanismo": "trajeto",
+          "detalhe": "A lista de alarmes desliza para um relógio, que a recebe; uma seta liga a engrenagem ao relógio"
+        },
+        {
+          "ancora": "Quem toca, depois, é o relógio do celular,",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "quantos alarmes o aplicativo precisa criar?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "quantos alarmes o aplicativo precisa criar?",
+          "alvo": "debora",
+          "pose": "pensar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Seis: três por dia, em dois dias.",
+          "alvo": "gerador-de-alarmes",
+          "mecanismo": "contar",
+          "detalhe": "Seis linhas de alarme acendem, três sob um dia e três sob o outro, com reloginhos sem números"
+        },
+        {
+          "ancora": "Seis: três por dia, em dois dias.",
+          "alvo": "helena",
+          "pose": "contar-dedos",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "metaprogramação:",
+          "alvo": "gerador-de-alarmes",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "O esquema se completa: o programa que gera, à esquerda; a lista de instruções, no meio; o programa que executa, à direita"
+        },
+        {
+          "ancora": "metaprogramação:",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "é só um dado, e não toca nada.",
+          "alvo": "bilhete-na-geladeira",
+          "mecanismo": "comparar-lado-a-lado",
+          "detalhe": "Lado a lado: o bilhete preso à geladeira, parado, e a lista de alarmes ligada ao relógio"
+        },
+        {
+          "ancora": "é só um dado, e não toca nada.",
+          "alvo": "helena",
+          "pose": "apontar-e",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "Por que conferir a lista de alarmes que o aplicativo criou,",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 7
+        },
+        {
+          "ancora": "Guarde essa ideia,",
+          "alvo": "senhas-da-oficina",
+          "mecanismo": "aparecer",
+          "detalhe": "Corte para o balcão da Oficina: Helena volta ao primeiro plano; na tela grande, um emissor de senhas e um contador com o número escondido"
+        },
+        {
+          "ancora": "Guarde essa ideia,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        }
+      ],
+      "terminaEm": "o emissor de senhas e o contador com o número escondido; Helena olha para quem assiste"
+    },
+    {
+      "clipe": "computacao-realizador-a10-p02",
+      "aula": 10,
+      "titulo": "Travou ou está demorando?",
+      "duracaoEstimadaS": 69,
+      "elenco": ["helena", "andre", "zappy"],
+      "cenario": "sala-do-andre",
+      "objetos": [
+        "atualizacao-do-celular",
+        "limite-de-tempo",
+        "vigia-impossivel",
+        "senhas-da-oficina"
+      ],
+      "planos": [
+        {
+          "ancora": "O celular do André está atualizando o sistema,",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "a barra parou em 99 por cento há vinte minutos.",
+          "plano": "detalhe",
+          "alvo": "atualizacao-do-celular"
+        },
+        {
+          "ancora": "Dá para ter certeza de que travou?",
+          "plano": "detalhe",
+          "alvo": "atualizacao-do-celular"
+        },
+        {
+          "ancora": "Não dá.",
+          "plano": "detalhe",
+          "alvo": "atualizacao-do-celular"
+        },
+        {
+          "ancora": "os sistemas usam um limite de tempo:",
+          "plano": "detalhe",
+          "alvo": "limite-de-tempo"
+        },
+        {
+          "ancora": "Põe um programa para vigiar o outro e avisar se travou!",
+          "plano": "proximo",
+          "alvo": "zappy"
+        },
+        {
+          "ancora": "Muita gente já pensou nisso, Zappy.",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "não existe um vigia que acerte sempre,",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "mesmo sabendo que ele pode cortar um programa que ia terminar?",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Agora é a sua vez:",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "O celular do André está atualizando o sistema,",
+          "alvo": "atualizacao-do-celular",
+          "mecanismo": "aparecer",
+          "detalhe": "O André no sofá, com o celular na mão; na tela, uma barra de progresso quase cheia, parada; um relógio de parede ao fundo"
+        },
+        {
+          "ancora": "O celular do André está atualizando o sistema,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "O celular do André está atualizando o sistema,",
+          "alvo": "andre",
+          "pose": "pensar",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "a barra parou em 99 por cento há vinte minutos.",
+          "alvo": "atualizacao-do-celular",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O ponteiro do relógio de parede anda vinte minutos; a barra continua no mesmo lugar"
+        },
+        {
+          "ancora": "a barra parou em 99 por cento há vinte minutos.",
+          "alvo": "andre",
+          "pose": "pensar",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "Dá para ter certeza de que travou?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Não dá.",
+          "alvo": "atualizacao-do-celular",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Ao lado da barra, dois futuros desenhados em balões: num, a barra chega ao fim; no outro, continua parada; nenhum é marcado"
+        },
+        {
+          "ancora": "Não dá.",
+          "alvo": "helena",
+          "pose": "joinha-baixo",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Não dá.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "os sistemas usam um limite de tempo:",
+          "alvo": "limite-de-tempo",
+          "mecanismo": "aparecer",
+          "detalhe": "Uma ampulheta com uma linha de corte desenhada; quando a areia chega à linha, uma tesoura corta a barra"
+        },
+        {
+          "ancora": "os sistemas usam um limite de tempo:",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "Põe um programa para vigiar o outro e avisar se travou!",
+          "alvo": "zappy",
+          "pose": "falando",
+          "expressao": "satisfeita",
+          "tom": "[excited]"
+        },
+        {
+          "ancora": "Muita gente já pensou nisso, Zappy.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Muita gente já pensou nisso, Zappy.",
+          "alvo": "zappy",
+          "pose": "pensando",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "não existe um vigia que acerte sempre,",
+          "alvo": "vigia-impossivel",
+          "mecanismo": "aparecer",
+          "detalhe": "Um vigia desenhado diante de uma fila sem fim de programas diferentes, com um ponto de interrogação sobre a cabeça; nenhum programa é marcado"
+        },
+        {
+          "ancora": "não existe um vigia que acerte sempre,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "mesmo sabendo que ele pode cortar um programa que ia terminar?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 7
+        },
+        {
+          "ancora": "Agora é a sua vez:",
+          "alvo": "senhas-da-oficina",
+          "mecanismo": "aparecer",
+          "detalhe": "Corte para o balcão da Oficina: Helena volta ao primeiro plano; na tela grande, o emissor de senhas e um verificador com uma ampulheta"
+        },
+        {
+          "ancora": "Agora é a sua vez:",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        }
+      ],
+      "terminaEm": "o emissor de senhas e o verificador com a ampulheta na tela grande; Helena olha para quem assiste"
+    },
+    {
+      "clipe": "computacao-realizador-a11-p01",
+      "aula": 11,
+      "titulo": "Uma rota antes de soltar o robô",
+      "duracaoEstimadaS": 65,
+      "elenco": ["helena", "andre"],
+      "cenario": "sala-do-andre",
+      "objetos": ["sala-do-andre", "planta-da-sala", "fita-de-movimentos", "carrinho-da-oficina"],
+      "planos": [
+        {
+          "ancora": "O André ganhou um robô aspirador.",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "ele monta a rota numa planta da sala, em quadradinhos:",
+          "plano": "superior"
+        },
+        {
+          "ancora": "o sofá ocupa o caminho reto.",
+          "plano": "superior"
+        },
+        {
+          "ancora": "o robô chega?",
+          "plano": "superior"
+        },
+        {
+          "ancora": "Não chega: bate no sofá.",
+          "plano": "superior"
+        },
+        {
+          "ancora": "A rota é um programa,",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Os mesmos movimentos, em outra ordem, contornam o sofá.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "O que você ganha testando na planta,",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Guarde essa ideia,",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "O André ganhou um robô aspirador.",
+          "alvo": "sala-do-andre",
+          "mecanismo": "aparecer",
+          "detalhe": "Sala do André: um robô aspirador redondo perto da porta, um sofá no meio e uma janela do outro lado; o André com o celular"
+        },
+        {
+          "ancora": "O André ganhou um robô aspirador.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "O André ganhou um robô aspirador.",
+          "alvo": "andre",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "ele monta a rota numa planta da sala, em quadradinhos:",
+          "alvo": "planta-da-sala",
+          "mecanismo": "aparecer",
+          "detalhe": "Vista de cima desenhada: a sala vira uma grade de quadradinhos, com a porta, o sofá ocupando três quadradinhos e a janela"
+        },
+        {
+          "ancora": "ele monta a rota numa planta da sala, em quadradinhos:",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "o sofá ocupa o caminho reto.",
+          "alvo": "planta-da-sala",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Um contorno marca a linha reta da porta à janela, passando por cima do sofá"
+        },
+        {
+          "ancora": "o sofá ocupa o caminho reto.",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "o robô chega?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "o robô chega?",
+          "alvo": "andre",
+          "pose": "pensar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Não chega: bate no sofá.",
+          "alvo": "planta-da-sala",
+          "mecanismo": "trajeto",
+          "detalhe": "O robô anda reto e para, com um xis redondo, na borda do sofá"
+        },
+        {
+          "ancora": "Não chega: bate no sofá.",
+          "alvo": "helena",
+          "pose": "joinha-baixo",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Não chega: bate no sofá.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "A rota é um programa,",
+          "alvo": "fita-de-movimentos",
+          "mecanismo": "aparecer",
+          "detalhe": "Ao lado da planta, uma fita de cartões de movimento (seta para a frente e seta de virar), ainda sem ordem definida"
+        },
+        {
+          "ancora": "A rota é um programa,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "Os mesmos movimentos, em outra ordem, contornam o sofá.",
+          "alvo": "fita-de-movimentos",
+          "mecanismo": "separar-e-juntar",
+          "detalhe": "Os cartões trocam de ordem na fita; um trajeto pontilhado contorna o sofá, sem chegar a ser executado"
+        },
+        {
+          "ancora": "Os mesmos movimentos, em outra ordem, contornam o sofá.",
+          "alvo": "helena",
+          "pose": "apontar-e",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "O que você ganha testando na planta,",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 7
+        },
+        {
+          "ancora": "Guarde essa ideia,",
+          "alvo": "carrinho-da-oficina",
+          "mecanismo": "aparecer",
+          "detalhe": "Corte para o balcão da Oficina: Helena volta ao primeiro plano; na tela grande, uma grade de seis casas com um carrinho na saída e uma bancada no canto"
+        },
+        {
+          "ancora": "Guarde essa ideia,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        }
+      ],
+      "terminaEm": "a grade de seis casas com o carrinho na saída e a bancada no canto; Helena olha para quem assiste"
+    },
+    {
+      "clipe": "computacao-realizador-a11-p02",
+      "aula": 11,
+      "titulo": "O sensor decide",
+      "duracaoEstimadaS": 69,
+      "elenco": ["helena", "debora"],
+      "cenario": "garagem-do-predio",
+      "objetos": [
+        "portao-da-garagem",
+        "sensor-do-portao",
+        "regra-do-sensor",
+        "lista-fixa",
+        "carrinho-da-oficina"
+      ],
+      "planos": [
+        {
+          "ancora": "No prédio da Débora, o portão da garagem fecha sozinho.",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "a cada movimento, confere se tem algo no caminho.",
+          "plano": "detalhe",
+          "alvo": "sensor-do-portao"
+        },
+        {
+          "ancora": "Desliga esse sensor, ele vive parando o portão à toa.",
+          "plano": "proximo",
+          "alvo": "debora"
+        },
+        {
+          "ancora": "Com o sensor ligado, o que o portão faz?",
+          "plano": "detalhe",
+          "alvo": "sensor-do-portao"
+        },
+        {
+          "ancora": "Para.",
+          "plano": "detalhe",
+          "alvo": "sensor-do-portao"
+        },
+        {
+          "ancora": "É uma regra com decisão:",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "a conferência acontece de novo a cada movimento,",
+          "plano": "detalhe",
+          "alvo": "regra-do-sensor"
+        },
+        {
+          "ancora": "Uma lista fixa de movimentos não percebe isso.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Por que o portão confere o sensor a cada movimento,",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Agora é a sua vez:",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "No prédio da Débora, o portão da garagem fecha sozinho.",
+          "alvo": "portao-da-garagem",
+          "mecanismo": "aparecer",
+          "detalhe": "Entrada da garagem do prédio: um portão de correr meio aberto, com um sensor pequeno perto do chão; a Débora na calçada, com sacolas"
+        },
+        {
+          "ancora": "No prédio da Débora, o portão da garagem fecha sozinho.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "No prédio da Débora, o portão da garagem fecha sozinho.",
+          "alvo": "debora",
+          "pose": "repouso",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "a cada movimento, confere se tem algo no caminho.",
+          "alvo": "sensor-do-portao",
+          "mecanismo": "contar",
+          "detalhe": "O portão anda um pedaço de cada vez; a cada pedaço, um feixe pontilhado sai do sensor e volta"
+        },
+        {
+          "ancora": "a cada movimento, confere se tem algo no caminho.",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Desliga esse sensor, ele vive parando o portão à toa.",
+          "alvo": "debora",
+          "pose": "falando",
+          "expressao": "duvida",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "Com o sensor ligado, o que o portão faz?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Para.",
+          "alvo": "sensor-do-portao",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O feixe do sensor encontra o carro, e o portão para; depois, volta um pedaço"
+        },
+        {
+          "ancora": "Para.",
+          "alvo": "helena",
+          "pose": "joinha-cima",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Para.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "É uma regra com decisão:",
+          "alvo": "regra-do-sensor",
+          "mecanismo": "aparecer",
+          "detalhe": "A cena vira esquema: um losango de decisão com duas saídas, uma seta cheia e um sinal de parar, cada uma com a sua forma"
+        },
+        {
+          "ancora": "É uma regra com decisão:",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "a conferência acontece de novo a cada movimento,",
+          "alvo": "regra-do-sensor",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Uma seta circular volta da ação para o losango, uma vez por movimento"
+        },
+        {
+          "ancora": "a conferência acontece de novo a cada movimento,",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Uma lista fixa de movimentos não percebe isso.",
+          "alvo": "lista-fixa",
+          "mecanismo": "comparar-lado-a-lado",
+          "detalhe": "Ao lado, uma fita de movimentos fixa, sem losango, que segue reto mesmo com o carro desenhado em traço no caminho"
+        },
+        {
+          "ancora": "Uma lista fixa de movimentos não percebe isso.",
+          "alvo": "helena",
+          "pose": "apontar-e",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Por que o portão confere o sensor a cada movimento,",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 7
+        },
+        {
+          "ancora": "Agora é a sua vez:",
+          "alvo": "carrinho-da-oficina",
+          "mecanismo": "aparecer",
+          "detalhe": "Corte para o balcão da Oficina: Helena volta ao primeiro plano; na tela grande, a grade com o carrinho e uma pista reta com uma caixa no fim"
+        },
+        {
+          "ancora": "Agora é a sua vez:",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        }
+      ],
+      "terminaEm": "a grade com o carrinho e a pista reta com a caixa no fim; Helena olha para quem assiste"
+    },
+    {
+      "clipe": "computacao-realizador-a12-p01",
+      "aula": 12,
+      "titulo": "O que a automação muda no trabalho",
+      "duracaoEstimadaS": 69,
+      "elenco": ["helena", "andre"],
+      "cenario": "mesa-do-andre",
+      "objetos": [
+        "fechamento-do-mes",
+        "importacao-do-extrato",
+        "tempos-do-mes",
+        "registro-da-oficina"
+      ],
+      "planos": [
+        {
+          "ancora": "Todo mês, o André passa a limpo, numa planilha,",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "separa por tipo em 5 minutos.",
+          "plano": "detalhe",
+          "alvo": "importacao-do-extrato"
+        },
+        {
+          "ancora": "A planilha classificou sozinha, pode mandar para o contador assim.",
+          "plano": "proximo",
+          "alvo": "andre"
+        },
+        {
+          "ancora": "classificou como venda o Pix da irmã dele,",
+          "plano": "detalhe",
+          "alvo": "importacao-do-extrato"
+        },
+        {
+          "ancora": "quanto leva o fechamento agora?",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Vinte minutos.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "A automação mudou o trabalho do André:",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Em que tipo de lançamento você não deixaria a planilha decidir sozinha?",
+          "plano": "detalhe",
+          "alvo": "importacao-do-extrato"
+        },
+        {
+          "ancora": "Guarde essa ideia,",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Todo mês, o André passa a limpo, numa planilha,",
+          "alvo": "fechamento-do-mes",
+          "mecanismo": "aparecer",
+          "detalhe": "Mesa do André à noite: uma pilha de comprovantes, um caderno e o notebook com uma planilha; um relógio marca uma hora inteira"
+        },
+        {
+          "ancora": "Todo mês, o André passa a limpo, numa planilha,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Todo mês, o André passa a limpo, numa planilha,",
+          "alvo": "andre",
+          "pose": "pensar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "separa por tipo em 5 minutos.",
+          "alvo": "importacao-do-extrato",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O extrato do banco entra na planilha de uma vez, e as linhas ganham ícones de tipo (marmita, mercado e conta); o relógio marca 5 minutos"
+        },
+        {
+          "ancora": "separa por tipo em 5 minutos.",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "A planilha classificou sozinha, pode mandar para o contador assim.",
+          "alvo": "andre",
+          "pose": "falando",
+          "expressao": "satisfeita",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "classificou como venda o Pix da irmã dele,",
+          "alvo": "importacao-do-extrato",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Uma linha com o ícone de um coração de família recebe, por engano, o ícone de marmita; a linha ganha um contorno tracejado"
+        },
+        {
+          "ancora": "classificou como venda o Pix da irmã dele,",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "classificou como venda o Pix da irmã dele,",
+          "alvo": "andre",
+          "pose": "surpresa",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "quanto leva o fechamento agora?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Vinte minutos.",
+          "alvo": "tempos-do-mes",
+          "mecanismo": "barra-em-escala-fixa",
+          "detalhe": "As duas barras se juntam numa só, de 20 minutos, ao lado da barra antiga, de uma hora"
+        },
+        {
+          "ancora": "Vinte minutos.",
+          "alvo": "helena",
+          "pose": "contar-dedos",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "A automação mudou o trabalho do André:",
+          "alvo": "tempos-do-mes",
+          "mecanismo": "separar-e-juntar",
+          "detalhe": "A barra de 20 minutos se separa em duas partes de forma diferente: a repetitiva, lisa, e a de decidir, com a figura de uma pessoa com lupa"
+        },
+        {
+          "ancora": "A automação mudou o trabalho do André:",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "Em que tipo de lançamento você não deixaria a planilha decidir sozinha?",
+          "alvo": "importacao-do-extrato",
+          "mecanismo": "lugar-vazio-pulsando",
+          "detalhe": "A planilha com uma linha em branco pulsando, sem ícone de tipo"
+        },
+        {
+          "ancora": "Em que tipo de lançamento você não deixaria a planilha decidir sozinha?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 7
+        },
+        {
+          "ancora": "Guarde essa ideia,",
+          "alvo": "registro-da-oficina",
+          "mecanismo": "aparecer",
+          "detalhe": "Corte para o balcão da Oficina: Helena volta ao primeiro plano; na tela grande, dez fichas de pedido e um relógio com os ponteiros escondidos"
+        },
+        {
+          "ancora": "Guarde essa ideia,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        }
+      ],
+      "terminaEm": "as dez fichas de pedido e o relógio com os ponteiros escondidos; Helena olha para quem assiste"
+    },
+    {
+      "clipe": "computacao-realizador-a12-p02",
+      "aula": 12,
+      "titulo": "Revisar sem estar na reunião",
+      "duracaoEstimadaS": 70,
+      "elenco": ["helena", "debora"],
+      "cenario": "sede-da-associacao",
+      "objetos": [
+        "ata-da-associacao",
+        "permissao-do-documento",
+        "tres-combinados",
+        "registro-da-oficina"
+      ],
+      "planos": [
+        {
+          "ancora": "A associação de moradores escreve a ata das reuniões num documento online.",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "A Débora, da diretoria, trabalha no turno da noite",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "qualquer pessoa com o link pode editar,",
+          "plano": "detalhe",
+          "alvo": "permissao-do-documento"
+        },
+        {
+          "ancora": "um parágrafo sumiu.",
+          "plano": "detalhe",
+          "alvo": "ata-da-associacao"
+        },
+        {
+          "ancora": "quem consegue mudar a ata?",
+          "plano": "detalhe",
+          "alvo": "permissao-do-documento"
+        },
+        {
+          "ancora": "Qualquer pessoa com o link,",
+          "plano": "detalhe",
+          "alvo": "permissao-do-documento"
+        },
+        {
+          "ancora": "Colaborar num documento é combinar três coisas:",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "inclusive para quem não usa mouse.",
+          "plano": "detalhe",
+          "alvo": "tres-combinados"
+        },
+        {
+          "ancora": "Como a Débora revisa a ata no turno dela,",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Agora é a sua vez:",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "A associação de moradores escreve a ata das reuniões num documento online.",
+          "alvo": "ata-da-associacao",
+          "mecanismo": "aparecer",
+          "detalhe": "Sede da associação de moradores: uma mesa de reunião vazia e, numa tela, um documento com parágrafos em linhas, sem texto legível"
+        },
+        {
+          "ancora": "A associação de moradores escreve a ata das reuniões num documento online.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "A Débora, da diretoria, trabalha no turno da noite",
+          "alvo": "ata-da-associacao",
+          "mecanismo": "aparecer",
+          "detalhe": "A Débora de uniforme de trabalho, à noite, com o celular, longe da mesa de reunião; uma janela mostra a lua"
+        },
+        {
+          "ancora": "A Débora, da diretoria, trabalha no turno da noite",
+          "alvo": "debora",
+          "pose": "pensar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "qualquer pessoa com o link pode editar,",
+          "alvo": "permissao-do-documento",
+          "mecanismo": "aparecer",
+          "detalhe": "No canto do documento, um cadeado aberto com um elo de corrente; o link sai em vários balões"
+        },
+        {
+          "ancora": "qualquer pessoa com o link pode editar,",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "um parágrafo sumiu.",
+          "alvo": "ata-da-associacao",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Um dos parágrafos se apaga, deixando um buraco no documento"
+        },
+        {
+          "ancora": "um parágrafo sumiu.",
+          "alvo": "debora",
+          "pose": "surpresa",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "quem consegue mudar a ata?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Qualquer pessoa com o link,",
+          "alvo": "permissao-do-documento",
+          "mecanismo": "contar",
+          "detalhe": "Vários bonequinhos sem rosto, dentro e fora de um círculo da diretoria, ganham um lápis cada um"
+        },
+        {
+          "ancora": "Qualquer pessoa com o link,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Colaborar num documento é combinar três coisas:",
+          "alvo": "tres-combinados",
+          "mecanismo": "contar",
+          "detalhe": "Três quadros entram, um por item: um cadeado com uma lista curta de pessoas, um balão de comentário com um relógio e uma pilha de versões; nenhum é aplicado ainda"
+        },
+        {
+          "ancora": "Colaborar num documento é combinar três coisas:",
+          "alvo": "helena",
+          "pose": "contar-dedos",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "inclusive para quem não usa mouse.",
+          "alvo": "tres-combinados",
+          "mecanismo": "aparecer",
+          "detalhe": "Um teclado desenhado aparece ao lado dos três quadros, com uma seta de tabulação"
+        },
+        {
+          "ancora": "inclusive para quem não usa mouse.",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Como a Débora revisa a ata no turno dela,",
+          "alvo": "tres-combinados",
+          "mecanismo": "lugar-vazio-pulsando",
+          "detalhe": "O documento com o buraco e a Débora à noite, ligados por um espaço vazio pulsando"
+        },
+        {
+          "ancora": "Como a Débora revisa a ata no turno dela,",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 7
+        },
+        {
+          "ancora": "Agora é a sua vez:",
+          "alvo": "registro-da-oficina",
+          "mecanismo": "aparecer",
+          "detalhe": "Corte para o balcão da Oficina: Helena volta ao primeiro plano; na tela grande, as dez fichas e uma agenda com um cadeado, as duas viradas"
+        },
+        {
+          "ancora": "Agora é a sua vez:",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        }
+      ],
+      "terminaEm": "as dez fichas e a agenda com o cadeado viradas na tela grande; Helena olha para quem assiste"
+    },
+    {
+      "clipe": "computacao-realizador-a13-p01",
+      "aula": 13,
+      "titulo": "Uma piada que fere",
+      "duracaoEstimadaS": 69,
+      "elenco": ["helena", "andre"],
+      "cenario": "intervalo-do-trabalho",
+      "objetos": [
+        "grupo-do-trabalho",
+        "print-espalhado",
+        "resposta-que-protege",
+        "reuniao-da-oficina"
+      ],
+      "planos": [
+        {
+          "ancora": "No grupo de mensagens do trabalho do André,",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "a colega sai do grupo.",
+          "plano": "detalhe",
+          "alvo": "grupo-do-trabalho"
+        },
+        {
+          "ancora": "ajuda a colega ou espalha a piada?",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Espalha.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Zombar de alguém pela origem é discriminação,",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "apoiar a pessoa em particular,",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "com só o necessário.",
+          "plano": "detalhe",
+          "alvo": "resposta-que-protege"
+        },
+        {
+          "ancora": "O que você diria a ela em particular, numa mensagem curta?",
+          "plano": "detalhe",
+          "alvo": "resposta-que-protege"
+        },
+        {
+          "ancora": "Guarde essa ideia,",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "No grupo de mensagens do trabalho do André,",
+          "alvo": "grupo-do-trabalho",
+          "mecanismo": "aparecer",
+          "detalhe": "O André no intervalo do trabalho, com o celular; na tela, um grupo com balões ilegíveis e uma figurinha com ondas de riso, sem o rosto de ninguém"
+        },
+        {
+          "ancora": "No grupo de mensagens do trabalho do André,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "No grupo de mensagens do trabalho do André,",
+          "alvo": "andre",
+          "pose": "repouso",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "a colega sai do grupo.",
+          "alvo": "grupo-do-trabalho",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Um ícone de pessoa sai da lista do grupo, com uma seta de saída"
+        },
+        {
+          "ancora": "a colega sai do grupo.",
+          "alvo": "andre",
+          "pose": "pensar",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "ajuda a colega ou espalha a piada?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Espalha.",
+          "alvo": "print-espalhado",
+          "mecanismo": "copiar",
+          "detalhe": "O print se copia para vários grupos, que acendem um por um; o original fica"
+        },
+        {
+          "ancora": "Espalha.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Zombar de alguém pela origem é discriminação,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "apoiar a pessoa em particular,",
+          "alvo": "resposta-que-protege",
+          "mecanismo": "aparecer",
+          "detalhe": "Dois quadros entram: uma conversa particular com um balão de cuidado e um escudo com o ícone de quem administra o grupo"
+        },
+        {
+          "ancora": "apoiar a pessoa em particular,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "com só o necessário.",
+          "alvo": "resposta-que-protege",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Do print, só o trecho e o horário seguem para o escudo; o resto da conversa fica para trás, esmaecido"
+        },
+        {
+          "ancora": "com só o necessário.",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "O que você diria a ela em particular, numa mensagem curta?",
+          "alvo": "resposta-que-protege",
+          "mecanismo": "lugar-vazio-pulsando",
+          "detalhe": "A conversa particular com um balão vazio pulsando"
+        },
+        {
+          "ancora": "O que você diria a ela em particular, numa mensagem curta?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 7
+        },
+        {
+          "ancora": "Guarde essa ideia,",
+          "alvo": "reuniao-da-oficina",
+          "mecanismo": "aparecer",
+          "detalhe": "Corte para o balcão da Oficina: Helena volta ao primeiro plano; na tela grande, uma reunião virtual com quadradinhos sem rosto e um balão escondido"
+        },
+        {
+          "ancora": "Guarde essa ideia,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        }
+      ],
+      "terminaEm": "a reunião virtual com quadradinhos sem rosto e o balão escondido; Helena olha para quem assiste"
+    },
+    {
+      "clipe": "computacao-realizador-a13-p02",
+      "aula": 13,
+      "titulo": "Nem tudo é para agora",
+      "duracaoEstimadaS": 70,
+      "elenco": ["helena", "andre"],
+      "cenario": "quarto-do-andre",
+      "objetos": [
+        "quarto-do-andre",
+        "pedido-da-noite",
+        "regras-de-disponibilidade",
+        "reuniao-da-oficina"
+      ],
+      "planos": [
+        {
+          "ancora": "O André recebe pedidos de marmita pelo celular a qualquer hora,",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Dorme mal e começa o dia cansado na cozinha.",
+          "plano": "detalhe",
+          "alvo": "quarto-do-andre"
+        },
+        {
+          "ancora": "Um pedido para amanhã, mandado às onze da noite, precisa de resposta na hora?",
+          "plano": "detalhe",
+          "alvo": "pedido-da-noite"
+        },
+        {
+          "ancora": "Não precisa.",
+          "plano": "detalhe",
+          "alvo": "pedido-da-noite"
+        },
+        {
+          "ancora": "Estar disponível o tempo todo tem preço no sono,",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "um horário de atendimento,",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "como alguém consegue avisar sem que o André fique de plantão todas as noites?",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Agora é a sua vez:",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "O André recebe pedidos de marmita pelo celular a qualquer hora,",
+          "alvo": "quarto-do-andre",
+          "mecanismo": "aparecer",
+          "detalhe": "Quarto do André à noite, luz apagada: o celular aceso na mesa de cabeceira, com balões chegando; um relógio marca 23 h"
+        },
+        {
+          "ancora": "O André recebe pedidos de marmita pelo celular a qualquer hora,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "O André recebe pedidos de marmita pelo celular a qualquer hora,",
+          "alvo": "andre",
+          "pose": "pensar",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "Dorme mal e começa o dia cansado na cozinha.",
+          "alvo": "quarto-do-andre",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Corte rápido para a cozinha de manhã: o André com olheiras desenhadas, devagar diante da panela"
+        },
+        {
+          "ancora": "Dorme mal e começa o dia cansado na cozinha.",
+          "alvo": "andre",
+          "pose": "repouso",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "Um pedido para amanhã, mandado às onze da noite, precisa de resposta na hora?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Não precisa.",
+          "alvo": "pedido-da-noite",
+          "mecanismo": "mover",
+          "detalhe": "O balão desliza para uma caixinha com um sol desenhado, a de amanhã"
+        },
+        {
+          "ancora": "Não precisa.",
+          "alvo": "helena",
+          "pose": "joinha-baixo",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Não precisa.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Estar disponível o tempo todo tem preço no sono,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "um horário de atendimento,",
+          "alvo": "regras-de-disponibilidade",
+          "mecanismo": "contar",
+          "detalhe": "Três quadros entram, um por item: um relógio com uma faixa de horário, um balão de resposta automática e um caderno de pendências"
+        },
+        {
+          "ancora": "um horário de atendimento,",
+          "alvo": "helena",
+          "pose": "contar-dedos",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "como alguém consegue avisar sem que o André fique de plantão todas as noites?",
+          "alvo": "regras-de-disponibilidade",
+          "mecanismo": "lugar-vazio-pulsando",
+          "detalhe": "Os três quadros parados e um quarto quadro vazio, com um sino, pulsando"
+        },
+        {
+          "ancora": "como alguém consegue avisar sem que o André fique de plantão todas as noites?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 7
+        },
+        {
+          "ancora": "Agora é a sua vez:",
+          "alvo": "reuniao-da-oficina",
+          "mecanismo": "aparecer",
+          "detalhe": "Corte para o balcão da Oficina: Helena volta ao primeiro plano; na tela grande, a reunião virtual e três avisos noturnos virados"
+        },
+        {
+          "ancora": "Agora é a sua vez:",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        }
+      ],
+      "terminaEm": "a reunião virtual e os três avisos noturnos virados; Helena olha para quem assiste"
+    },
+    {
+      "clipe": "computacao-realizador-a14-p01",
+      "aula": 14,
+      "titulo": "Crédito não é permissão",
+      "duracaoEstimadaS": 70,
+      "elenco": ["helena", "debora"],
+      "cenario": "salao-da-igreja",
+      "objetos": ["cartaz-do-bazar", "foto-da-busca", "tres-licencas", "aviso-da-oficina"],
+      "planos": [
+        {
+          "ancora": "A Débora organiza um bazar beneficente na igreja",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "encontrou uma foto linda de roupas penduradas.",
+          "plano": "detalhe",
+          "alvo": "foto-da-busca"
+        },
+        {
+          "ancora": "Pego a foto da busca e escrevo imagem da internet embaixo.",
+          "plano": "proximo",
+          "alvo": "debora"
+        },
+        {
+          "ancora": "já autoriza usar?",
+          "plano": "detalhe",
+          "alvo": "foto-da-busca"
+        },
+        {
+          "ancora": "Crédito não é permissão.",
+          "plano": "detalhe",
+          "alvo": "foto-da-busca"
+        },
+        {
+          "ancora": "Toda obra tem autor,",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "desde que você cite a obra, o autor e a licença.",
+          "plano": "detalhe",
+          "alvo": "tres-licencas"
+        },
+        {
+          "ancora": "Onde você procuraria uma imagem que pode usar,",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Guarde essa ideia,",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "A Débora organiza um bazar beneficente na igreja",
+          "alvo": "cartaz-do-bazar",
+          "mecanismo": "aparecer",
+          "detalhe": "Salão da igreja com araras de roupa ao fundo; a Débora no notebook, montando um cartaz com um espaço vazio para imagem"
+        },
+        {
+          "ancora": "A Débora organiza um bazar beneficente na igreja",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "A Débora organiza um bazar beneficente na igreja",
+          "alvo": "debora",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "encontrou uma foto linda de roupas penduradas.",
+          "alvo": "foto-da-busca",
+          "mecanismo": "aparecer",
+          "detalhe": "Uma foto desenhada de roupas num varal entra no espaço do cartaz, com uma marca de origem pequena no canto, sem texto legível"
+        },
+        {
+          "ancora": "encontrou uma foto linda de roupas penduradas.",
+          "alvo": "debora",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Pego a foto da busca e escrevo imagem da internet embaixo.",
+          "alvo": "debora",
+          "pose": "falando",
+          "expressao": "satisfeita",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "já autoriza usar?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Crédito não é permissão.",
+          "alvo": "foto-da-busca",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Ao lado da linha de crédito, um cadeado fechado aparece sobre a foto"
+        },
+        {
+          "ancora": "Crédito não é permissão.",
+          "alvo": "helena",
+          "pose": "joinha-baixo",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Crédito não é permissão.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Toda obra tem autor,",
+          "alvo": "tres-licencas",
+          "mecanismo": "aparecer",
+          "detalhe": "A cena vira esquema: três fotos lado a lado, cada uma com um selo de forma diferente (um cadeado fechado, um selo CC e um selo de casa)"
+        },
+        {
+          "ancora": "Toda obra tem autor,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "desde que você cite a obra, o autor e a licença.",
+          "alvo": "tres-licencas",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Sob a foto do selo CC, uma ficha com três linhas vazias se contorna: obra, autor e licença"
+        },
+        {
+          "ancora": "desde que você cite a obra, o autor e a licença.",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Onde você procuraria uma imagem que pode usar,",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 7
+        },
+        {
+          "ancora": "Guarde essa ideia,",
+          "alvo": "aviso-da-oficina",
+          "mecanismo": "aparecer",
+          "detalhe": "Corte para o balcão da Oficina: Helena volta ao primeiro plano; na tela grande, um aviso em branco e três materiais virados"
+        },
+        {
+          "ancora": "Guarde essa ideia,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        }
+      ],
+      "terminaEm": "o aviso em branco e os três materiais virados na tela grande; Helena olha para quem assiste"
+    },
+    {
+      "clipe": "computacao-realizador-a14-p02",
+      "aula": 14,
+      "titulo": "Uma correção que chega a todos",
+      "duracaoEstimadaS": 70,
+      "elenco": ["helena"],
+      "cenario": "grupos-do-bairro",
+      "objetos": [
+        "folheto-da-vacinacao",
+        "endereco-errado",
+        "correcao-completa",
+        "leitor-de-tela",
+        "aviso-da-oficina"
+      ],
+      "planos": [
+        {
+          "ancora": "Um folheto da campanha de vacinação do bairro circulou com o endereço errado:",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "dizia rua das Flores, 120, e o certo é 210.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "apagou a imagem do grupo onde postou.",
+          "plano": "detalhe",
+          "alvo": "folheto-da-vacinacao"
+        },
+        {
+          "ancora": "Apagar o folheto errado avisa quem já tinha repassado?",
+          "plano": "detalhe",
+          "alvo": "folheto-da-vacinacao"
+        },
+        {
+          "ancora": "Não avisa.",
+          "plano": "detalhe",
+          "alvo": "folheto-da-vacinacao"
+        },
+        {
+          "ancora": "o que mudou, de quanto para quanto, quando e com base em quê,",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "vai pelos mesmos caminhos por onde o erro andou.",
+          "plano": "detalhe",
+          "alvo": "correcao-completa"
+        },
+        {
+          "ancora": "quem usa leitor de tela,",
+          "plano": "detalhe",
+          "alvo": "leitor-de-tela"
+        },
+        {
+          "ancora": "Que frase curta você mandaria para corrigir,",
+          "plano": "detalhe",
+          "alvo": "correcao-completa"
+        },
+        {
+          "ancora": "Agora é a sua vez:",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Um folheto da campanha de vacinação do bairro circulou com o endereço errado:",
+          "alvo": "folheto-da-vacinacao",
+          "mecanismo": "aparecer",
+          "detalhe": "Um celular com um folheto desenhado de vacinação, com um ícone de seringa e uma plaquinha de endereço; o mesmo folheto aparece em três grupos"
+        },
+        {
+          "ancora": "Um folheto da campanha de vacinação do bairro circulou com o endereço errado:",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "dizia rua das Flores, 120, e o certo é 210.",
+          "alvo": "endereco-errado",
+          "mecanismo": "comparar-lado-a-lado",
+          "detalhe": "Lado a lado: a plaquinha com 120, com um xis redondo, e outra com 210, com um círculo"
+        },
+        {
+          "ancora": "dizia rua das Flores, 120, e o certo é 210.",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "apagou a imagem do grupo onde postou.",
+          "alvo": "folheto-da-vacinacao",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O folheto some do primeiro grupo; nos outros dois, continua lá"
+        },
+        {
+          "ancora": "apagou a imagem do grupo onde postou.",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Apagar o folheto errado avisa quem já tinha repassado?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Não avisa.",
+          "alvo": "folheto-da-vacinacao",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Os dois folhetos restantes ganham um contorno tracejado e continuam com o 120"
+        },
+        {
+          "ancora": "Não avisa.",
+          "alvo": "helena",
+          "pose": "joinha-baixo",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Não avisa.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "o que mudou, de quanto para quanto, quando e com base em quê,",
+          "alvo": "correcao-completa",
+          "mecanismo": "contar",
+          "detalhe": "Uma ficha de correção com quatro linhas que acendem uma por vez (o que mudou, de para, data e fonte), todas com ícones e sem texto"
+        },
+        {
+          "ancora": "o que mudou, de quanto para quanto, quando e com base em quê,",
+          "alvo": "helena",
+          "pose": "contar-dedos",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "vai pelos mesmos caminhos por onde o erro andou.",
+          "alvo": "correcao-completa",
+          "mecanismo": "trajeto",
+          "detalhe": "A ficha de correção percorre os mesmos três grupos, um por um"
+        },
+        {
+          "ancora": "vai pelos mesmos caminhos por onde o erro andou.",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "quem usa leitor de tela,",
+          "alvo": "leitor-de-tela",
+          "mecanismo": "aparecer",
+          "detalhe": "Um celular com um ícone de alto-falante e ondas de som saindo de uma linha de texto; a imagem sem texto fica muda ao lado"
+        },
+        {
+          "ancora": "quem usa leitor de tela,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "Que frase curta você mandaria para corrigir,",
+          "alvo": "correcao-completa",
+          "mecanismo": "lugar-vazio-pulsando",
+          "detalhe": "Um balão de mensagem vazio pulsando, ao lado da ficha de correção"
+        },
+        {
+          "ancora": "Que frase curta você mandaria para corrigir,",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 7
+        },
+        {
+          "ancora": "Agora é a sua vez:",
+          "alvo": "aviso-da-oficina",
+          "mecanismo": "aparecer",
+          "detalhe": "Corte para o balcão da Oficina: Helena volta ao primeiro plano; na tela grande, o aviso da oficina e um áudio no grupo de inscritos, os dois fechados"
+        },
+        {
+          "ancora": "Agora é a sua vez:",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        }
+      ],
+      "terminaEm": "o aviso da oficina e o áudio no grupo de inscritos, fechados; Helena olha para quem assiste"
+    },
+    {
+      "clipe": "computacao-realizador-a15-p01",
+      "aula": 15,
+      "titulo": "Vagas onde a procura está",
+      "duracaoEstimadaS": 69,
+      "elenco": ["helena", "debora"],
+      "cenario": "posto-de-saude",
+      "objetos": ["posto-de-saude", "procura-por-turno", "agenda-da-oficina"],
+      "planos": [
+        {
+          "ancora": "O posto de saúde do bairro tem 12 consultas por dia,",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "a procura é de 9 pessoas de manhã e 3 à tarde.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Seis e seis é o mais justo, ninguém pode reclamar.",
+          "plano": "proximo",
+          "alvo": "debora"
+        },
+        {
+          "ancora": "quantas pessoas da manhã ficam sem consulta?",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Três, e à tarde sobram três vagas vazias.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "a vaga só serve no horário em que a pessoa pode ir.",
+          "plano": "detalhe",
+          "alvo": "procura-por-turno"
+        },
+        {
+          "ancora": "é preciso negociar.",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Se a direção só aceitar até 8 consultas de manhã,",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Guarde essa ideia,",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "O posto de saúde do bairro tem 12 consultas por dia,",
+          "alvo": "posto-de-saude",
+          "mecanismo": "aparecer",
+          "detalhe": "Recepção de um posto de saúde: um quadro de consultas com doze casinhas, divididas em manhã e tarde, ainda vazias; a Débora no balcão, com o crachá de recepcionista"
+        },
+        {
+          "ancora": "O posto de saúde do bairro tem 12 consultas por dia,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "O posto de saúde do bairro tem 12 consultas por dia,",
+          "alvo": "debora",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "a procura é de 9 pessoas de manhã e 3 à tarde.",
+          "alvo": "procura-por-turno",
+          "mecanismo": "barra-em-escala-fixa",
+          "detalhe": "Duas barras de procura na mesma escala, manhã com 9 e tarde com 3, sob o quadro de consultas"
+        },
+        {
+          "ancora": "a procura é de 9 pessoas de manhã e 3 à tarde.",
+          "alvo": "helena",
+          "pose": "contar-dedos",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Seis e seis é o mais justo, ninguém pode reclamar.",
+          "alvo": "debora",
+          "pose": "falando",
+          "expressao": "satisfeita",
+          "tom": "[confident, clear, unhurried voice]"
+        },
+        {
+          "ancora": "quantas pessoas da manhã ficam sem consulta?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Três, e à tarde sobram três vagas vazias.",
+          "alvo": "procura-por-turno",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Três figuras da manhã ficam do lado de fora do quadro, e três casinhas da tarde ficam vazias, com textura de rascunho"
+        },
+        {
+          "ancora": "Três, e à tarde sobram três vagas vazias.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "a vaga só serve no horário em que a pessoa pode ir.",
+          "alvo": "procura-por-turno",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Um contorno liga cada figura de fora às casinhas vazias da tarde, e a ligação se parte, com um relógio entre elas"
+        },
+        {
+          "ancora": "a vaga só serve no horário em que a pessoa pode ir.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "é preciso negociar.",
+          "alvo": "helena",
+          "mecanismo": "aparecer",
+          "detalhe": "Helena ao lado do quadro, com uma mesa de conversa desenhada e duas cadeiras, sem ninguém"
+        },
+        {
+          "ancora": "é preciso negociar.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Se a direção só aceitar até 8 consultas de manhã,",
+          "alvo": "procura-por-turno",
+          "mecanismo": "lugar-vazio-pulsando",
+          "detalhe": "O quadro com uma linha de limite no 8 da manhã e as casinhas vazias pulsando, sem divisão escolhida"
+        },
+        {
+          "ancora": "Se a direção só aceitar até 8 consultas de manhã,",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 7
+        },
+        {
+          "ancora": "Guarde essa ideia,",
+          "alvo": "agenda-da-oficina",
+          "mecanismo": "aparecer",
+          "detalhe": "Corte para o balcão da Oficina: Helena volta ao primeiro plano; na tela grande, oito vagas e duas filas de pedidos, manhã e tarde, viradas"
+        },
+        {
+          "ancora": "Guarde essa ideia,",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        }
+      ],
+      "terminaEm": "as oito vagas e as duas filas de pedidos viradas na tela grande; Helena olha para quem assiste"
+    },
+    {
+      "clipe": "computacao-realizador-a15-p02",
+      "aula": 15,
+      "titulo": "Um plano que aguenta dois dias",
+      "duracaoEstimadaS": 69,
+      "elenco": ["helena", "andre"],
+      "cenario": "cozinha-das-marmitas",
+      "objetos": [
+        "cozinha-das-marmitas",
+        "dois-cenarios",
+        "divisao-do-andre",
+        "ficha-de-apresentacao",
+        "agenda-da-oficina"
+      ],
+      "planos": [
+        {
+          "ancora": "O André vai contratar uma ajudante",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "na segunda, os pedidos se concentram no almoço;",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "na sexta, no jantar.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Ele montou uma divisão olhando só a segunda.",
+          "plano": "detalhe",
+          "alvo": "divisao-do-andre"
+        },
+        {
+          "ancora": "serve também para a sexta?",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "Nem sempre.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "os resultados ficam guardados lado a lado.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "a escolha, o que ela resolve e o que o teste não cobriu.",
+          "plano": "detalhe",
+          "alvo": "ficha-de-apresentacao"
+        },
+        {
+          "ancora": "Ao apresentar a sua escolha à equipe,",
+          "plano": "detalhe",
+          "alvo": "ficha-de-apresentacao"
+        },
+        {
+          "ancora": "Agora é a sua vez:",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "O André vai contratar uma ajudante",
+          "alvo": "cozinha-das-marmitas",
+          "mecanismo": "aparecer",
+          "detalhe": "Cozinha do André: duas bancadas, uma com um sol e outra com uma lua, para o almoço e o jantar; o André com um caderno"
+        },
+        {
+          "ancora": "O André vai contratar uma ajudante",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "O André vai contratar uma ajudante",
+          "alvo": "andre",
+          "pose": "pensar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "na segunda, os pedidos se concentram no almoço;",
+          "alvo": "dois-cenarios",
+          "mecanismo": "barra-em-escala-fixa",
+          "detalhe": "Duas barras de pedidos sob o rótulo segunda, almoço alto e jantar baixo, na mesma escala"
+        },
+        {
+          "ancora": "na segunda, os pedidos se concentram no almoço;",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "na sexta, no jantar.",
+          "alvo": "dois-cenarios",
+          "mecanismo": "barra-em-escala-fixa",
+          "detalhe": "Ao lado, duas barras sob o rótulo sexta, almoço baixo e jantar alto, na mesma escala"
+        },
+        {
+          "ancora": "na sexta, no jantar.",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Ele montou uma divisão olhando só a segunda.",
+          "alvo": "divisao-do-andre",
+          "mecanismo": "aparecer",
+          "detalhe": "No caderno do André, uma divisão desenhada em dois blocos, sol maior e lua menor, encaixada só sobre a segunda"
+        },
+        {
+          "ancora": "Ele montou uma divisão olhando só a segunda.",
+          "alvo": "andre",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "serve também para a sexta?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Nem sempre.",
+          "alvo": "dois-cenarios",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Na sexta, a divisão sobra no almoço, com marmitas paradas, e falta no jantar, com pedidos do lado de fora"
+        },
+        {
+          "ancora": "Nem sempre.",
+          "alvo": "helena",
+          "pose": "joinha-baixo",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Nem sempre.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Nem sempre.",
+          "alvo": "andre",
+          "pose": "pensar",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "os resultados ficam guardados lado a lado.",
+          "alvo": "dois-cenarios",
+          "mecanismo": "comparar-lado-a-lado",
+          "detalhe": "Os dois cenários lado a lado, cada um com o seu resultado guardado numa ficha, sem nenhum veredito"
+        },
+        {
+          "ancora": "os resultados ficam guardados lado a lado.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "a escolha, o que ela resolve e o que o teste não cobriu.",
+          "alvo": "ficha-de-apresentacao",
+          "mecanismo": "contar",
+          "detalhe": "Uma ficha de apresentação com três linhas que acendem uma por vez: escolha, o que resolve e limite"
+        },
+        {
+          "ancora": "a escolha, o que ela resolve e o que o teste não cobriu.",
+          "alvo": "helena",
+          "pose": "contar-dedos",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Ao apresentar a sua escolha à equipe,",
+          "alvo": "ficha-de-apresentacao",
+          "mecanismo": "lugar-vazio-pulsando",
+          "detalhe": "A ficha com a linha do limite vazia, pulsando"
+        },
+        {
+          "ancora": "Ao apresentar a sua escolha à equipe,",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 7
+        },
+        {
+          "ancora": "Agora é a sua vez:",
+          "alvo": "agenda-da-oficina",
+          "mecanismo": "aparecer",
+          "detalhe": "Corte para o balcão da Oficina: Helena volta ao primeiro plano; na tela grande, a agenda da oficina com dez vagas e dois cenários de procura, A e B, virados"
+        },
+        {
+          "ancora": "Agora é a sua vez:",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        }
+      ],
+      "terminaEm": "a agenda da oficina com dez vagas e os dois cenários virados; Helena olha para quem assiste"
+    }
+  ]
+}

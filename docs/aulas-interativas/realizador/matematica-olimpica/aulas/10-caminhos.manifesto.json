@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-10-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 10-caminhos.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Rotas de bicicleta até o cursinho\n\nFala integral e direção visual no roteiro 10-caminhos.roteiro.md, Parte 1."
     },
     {
       "key": "video-10-ideia-1",
-      "plannedVideo": "Título: Quantos caminhos?\n\nFala integral e direção visual no roteiro 10-caminhos.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-10-ideia-2",
-      "plannedVideo": "Título: O caminho mais curto\n\nFala integral e direção visual no roteiro 10-caminhos.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-10-ideia-3",
-      "plannedVideo": "Título: Caminhos com regras\n\nFala integral e direção visual no roteiro 10-caminhos.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-10-ideia-4",
-      "plannedVideo": "Título: Labirintos e becos\n\nFala integral e direção visual no roteiro 10-caminhos.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-10-ideia-5",
-      "plannedVideo": "Título: Escolher o caminho\n\nFala integral e direção visual no roteiro 10-caminhos.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Listar as rotas ou escolher os passos\n\nFala integral e direção visual no roteiro 10-caminhos.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: ponha 1 no ponto inicial e, em cada encontro, some as contagens das entradas.",
+              "rever": "No vídeo: em cada ponto, some os caminhos que chegam de baixo e os que chegam da esquerda.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -67,14 +51,14 @@
                   "situacao": {
                     "contexto": "Numa pizzaria, você escolhe 2 coberturas diferentes entre 5. Quantas pizzas de 2 coberturas dá para montar?",
                     "metodos": [
-                      "Escolher 2 lugares entre 5: C(5,2)",
+                      "Escolher 2 entre 5, sem ordem: C(5,2)",
                       "Multiplicar 5 × 4",
                       "Pedir a sugestão do garçom"
                     ],
                     "pergunta": "O que garante as 10 pizzas?",
                     "razoes": [
                       "Cada cobertura combina com 4, e 5 × 4 dá o total.",
-                      "A ordem não importa: é escolher 2 lugares em 5, como os passos.",
+                      "A ordem não importa: é escolher 2 entre 5, como os passos para cima.",
                       "São 5 coberturas, então dá 5 pizzas."
                     ]
                   }
@@ -117,39 +101,41 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: em cada encontro, some as contagens das entradas possíveis.",
+              "rever": "No vídeo: cada caminho curto é uma escolha de em quais passos subir.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora 4 para a direita e 2 para cima. Só as bordas têm 1. Toque nos pontos da linha 1 para somar.",
-                "hints": ["Some o número de baixo com o da esquerda."],
+                "prompt": "Agora 5 para a direita e 2 para cima. Só as bordas têm 1. Toque nos pontos da linha 1 para somar.",
+                "hints": [
+                  "Cada ponto recebe os caminhos que chegam por baixo e pela esquerda: some as duas entradas."
+                ],
                 "config": {
                   "mechanic": "aula_rea_caminhos",
                   "momento": 2,
-                  "direita": 4,
+                  "direita": 5,
                   "cima": 2,
                   "dados": [],
-                  "toque": [[1, 1], [2, 1], [3, 1], [4, 1]],
-                  "pontos": [[1, 2], [2, 2], [3, 2], [4, 2]],
-                  "registro": [2, 2, 2, 2],
+                  "toque": [[1, 1], [2, 1], [3, 1], [4, 1], [5, 1]],
+                  "pontos": [[1, 2], [2, 2], [3, 2], [4, 2], [5, 2]],
+                  "registro": [1, 1, 2, 2, 2],
                   "plano": ["Somar as entradas", "Chegar à estrela"],
                   "tema": "#0b7a3e",
                   "previsao": {
-                    "pergunta": "Agora são 4 para a direita, e não 3. Os 10 caminhos passam a ser…",
-                    "opcoes": ["11, só um a mais", "Bem mais que 11"]
+                    "pergunta": "A estrela fica agora dois passos mais à direita. Os caminhos de antes passam a ser…",
+                    "opcoes": ["Só dois a mais, um por passo", "Mais que o dobro"]
                   },
                   "situacao": {
-                    "contexto": "Numa semana de 6 dias de trabalho, cada pessoa escolhe 2 dias de folga. De quantas formas dá para escolher?",
+                    "contexto": "Numa equipe de 7 pessoas, 2 vão cobrir o plantão de sábado. Quantas duplas diferentes dá para formar?",
                     "metodos": [
-                      "Folgar nos dias de menos movimento",
-                      "Escolher 2 dias entre 6: C(6,2)",
-                      "Multiplicar 6 dias × 2 folgas"
+                      "Sortear a dupla no grupo da equipe",
+                      "Escolher 2 entre 7, sem ordem",
+                      "Multiplicar 7 × 6"
                     ],
-                    "pergunta": "Por que confiar em 15 formas?",
+                    "pergunta": "Por que confiar em 21 duplas?",
                     "razoes": [
-                      "A folga ocupa 2 dos 6 dias: 6 − 2 = 4 formas.",
-                      "Um dia a mais dá 1 forma a mais: de 5 para 6 dias, 10 vira 11.",
-                      "Listando: o 1º dia faz par com 5, o 2º com mais 4… 5+4+3+2+1 = 15."
+                      "Uma pessoa a mais dá uma dupla a mais: de 6 para 7, 15 vira 16.",
+                      "Cada pessoa faz dupla com 6, e 7 × 6 é o total.",
+                      "Listando: a 1ª faz dupla com 6, a 2ª com mais 5… 6 + 5 + 4 + 3 + 2 + 1."
                     ]
                   }
                 },
@@ -158,41 +144,67 @@
                   "lacunas": [
                     {
                       "certo": 3,
+                      "erros": [
+                        {
+                          "valor": 2,
+                          "fala": "2 é só uma entrada. Some as duas: a de baixo e a da esquerda."
+                        }
+                      ],
                       "outro": "Some as duas entradas: a de baixo e a da esquerda."
                     },
                     {
                       "certo": 6,
+                      "erros": [
+                        {
+                          "valor": 9,
+                          "fala": "3 × 3 não conta caminhos: cada caminho chega por uma entrada. Some."
+                        }
+                      ],
                       "outro": "Some as duas entradas: a de baixo e a da esquerda."
                     },
                     {
                       "certo": 10,
+                      "erros": [
+                        {
+                          "valor": 24,
+                          "fala": "Multiplicar as entradas não conta caminhos: cada caminho chega por uma delas. Some."
+                        }
+                      ],
                       "outro": "Some as duas entradas: a de baixo e a da esquerda."
                     },
                     {
                       "certo": 15,
+                      "outro": "Some as duas entradas: a de baixo e a da esquerda."
+                    },
+                    {
+                      "certo": 21,
                       "erros": [
                         {
-                          "valor": 6,
-                          "fala": "6 é só para 2 e 2. Continue somando até a estrela."
+                          "valor": 7,
+                          "fala": "7 é o tamanho de um caminho: 5 + 2 passos. Aqui é quantos caminhos."
+                        },
+                        {
+                          "valor": 11,
+                          "fala": "Um passo a mais não dá só um caminho a mais. Some as duas entradas da estrela."
                         }
                       ],
                       "outro": "Some as duas entradas: a de baixo e a da esquerda."
                     }
                   ],
-                  "explanation": "Isso! 15 caminhos chegam à estrela.",
+                  "explanation": "Isso! 21 caminhos chegam à estrela: escolher os 2 passos para cima entre 7. Mais que o dobro dos 10 de antes.",
                   "previsao": 1,
                   "situacao": {
                     "metodo": 1,
                     "falasMetodos": [
-                      "Faz sentido no trabalho, mas não responde: a pergunta é quantas escolhas existem.",
-                      "É a mesma matemática da aula: 2 dias entre 6, como 2 passos para cima entre 6. São 15.",
-                      "6 × 2 = 12 não conta pares de dias: cada escolha é uma dupla de dias entre os 6."
+                      "Faz sentido na equipe, mas não responde: a pergunta é quantas duplas existem.",
+                      "É a mesma matemática da aula: 2 entre 7, como 2 passos para cima entre 7. São 21 duplas.",
+                      "7 × 6 = 42 conta cada dupla duas vezes, uma em cada ordem."
                     ],
                     "certa": 2,
                     "falas": [
-                      "4 são os dias de trabalho, não as escolhas. Isso confunde tamanho com contagem.",
-                      "O dia novo faz par com cada um dos 5 dias antigos: 10 + 5 = 15, não 11.",
-                      "Isso! 15 caminhos chegam à estrela."
+                      "A pessoa nova faz dupla com cada uma das 6 de antes: 15 + 6 = 21, não 16.",
+                      "7 × 6 = 42 conta cada dupla 2 vezes, uma em cada ordem: 42 ÷ 2 = 21.",
+                      "Isso! 21 caminhos chegam à estrela: escolher os 2 passos para cima entre 7. Mais que o dobro dos 10 de antes."
                     ]
                   }
                 }
@@ -204,14 +216,14 @@
     },
     {
       "key": "video-10-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 10-caminhos.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Conferir a solução: a rota com menos curvas\n\nFala integral e direção visual no roteiro 10-caminhos.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar caminhos possíveis, curtos e permitidos, conferindo condições e resultado.",
+      "title": "Rotas de bicicleta até o cursinho",
+      "objective": "Contar os caminhos mais curtos numa malha, só para a direita e para cima, pondo um no começo e somando as entradas de cada ponto, reconhecer o total como o número de jeitos de escolher em quais passos subir e dizer quando a soma das entradas vale e a fórmula não (com uma esquina fechada).",
       "intent": "explanation",
       "blockKeys": ["video-10-ideia"],
       "workspaceKey": null,
@@ -224,8 +236,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Quantos caminhos?",
-      "objective": "Explicar e aplicar caminhos possíveis, curtos e permitidos, conferindo condições e resultado.",
+      "title": "Listar as rotas ou escolher os passos",
+      "objective": "Contar os caminhos mais curtos numa malha, só para a direita e para cima, pondo um no começo e somando as entradas de cada ponto, reconhecer o total como o número de jeitos de escolher em quais passos subir e dizer quando a soma das entradas vale e a fórmula não (com uma esquina fechada).",
       "intent": "explanation",
       "blockKeys": ["video-10-ideia-1"],
       "workspaceKey": null,
@@ -237,65 +249,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "O caminho mais curto",
-      "objective": "Explicar e aplicar caminhos possíveis, curtos e permitidos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-10-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-10-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Caminhos com regras",
-      "objective": "Explicar e aplicar caminhos possíveis, curtos e permitidos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-10-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-10-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Labirintos e becos",
-      "objective": "Explicar e aplicar caminhos possíveis, curtos e permitidos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-10-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-10-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Escolher o caminho",
-      "objective": "Explicar e aplicar caminhos possíveis, curtos e permitidos, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-10-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-10-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar caminhos possíveis, curtos e permitidos, conferindo condições e resultado.",
+      "objective": "Contar os caminhos mais curtos numa malha, só para a direita e para cima, pondo um no começo e somando as entradas de cada ponto, reconhecer o total como o número de jeitos de escolher em quais passos subir e dizer quando a soma das entradas vale e a fórmula não (com uma esquina fechada).",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -308,8 +264,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar caminhos possíveis, curtos e permitidos, conferindo condições e resultado.",
+      "title": "Conferir a solução: a rota com menos curvas",
+      "objective": "Contar os caminhos mais curtos numa malha, só para a direita e para cima, pondo um no começo e somando as entradas de cada ponto, reconhecer o total como o número de jeitos de escolher em quais passos subir e dizer quando a soma das entradas vale e a fórmula não (com uma esquina fechada).",
       "intent": "explanation",
       "blockKeys": ["video-10-conferir"],
       "workspaceKey": null,
@@ -321,5 +277,13 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
+  "retireBlockKeys": [
+    "verificacao",
+    "faca-voce-explorar",
+    "faca-voce-aplicar",
+    "video-10-ideia-2",
+    "video-10-ideia-3",
+    "video-10-ideia-4",
+    "video-10-ideia-5"
+  ]
 }

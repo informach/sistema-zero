@@ -1,423 +1,459 @@
 [
   {
-    "ask": "E se Bia aceitar o jogo diretamente pelo livro?",
+    "ask": "Se Sueli aceitar a bicicleta ergométrica como pagamento, de que Joel deixa de depender?",
     "opts": [
-      "A troca direta passa a ser possível.",
-      "O dinheiro continua obrigatório.",
-      "O livro fica sem valor."
+      "De outra pessoa que compre a bicicleta.",
+      "De saber o preço da furadeira.",
+      "De ter onde guardar a furadeira."
     ],
-    "explain": "A troca direta passa a ser possível.",
-    "h": "A troca direta depende de os dois aceitarem o que vão receber."
+    "explain": "De outra pessoa que compre a bicicleta.",
+    "h": "Na troca direta, quem precisa querer o quê? E na troca com dinheiro?"
   },
   {
-    "ask": "Se o segundo lançamento aparecer só numa captura enviada por mensagem, qual o próximo passo?",
+    "ask": "Um suposto atendente liga e promete devolver os R$ 1.200 se Patrícia fizer um Pix de teste. O que fazer?",
     "opts": [
-      "Pagar novamente para liberar o saldo.",
-      "Enviar o código de acesso ao remetente.",
-      "Consultar o extrato pelo canal oficial."
+      "Fazer o Pix de teste para agilizar.",
+      "Desligar e abrir a contestação no aplicativo ou no canal oficial.",
+      "Passar o código que chegou por SMS."
     ],
-    "explain": "Consultar o extrato pelo canal oficial.",
-    "h": "Diferencie comprovante recebido, lançamento na conta e análise da seguradora."
-  },
-  {
-    "ask": "Que mudança tornaria a bicicleta mais necessária?",
-    "opts": [
-      "O anúncio ganhou mais curtidas.",
-      "O ônibus deixou de circular e não há outra rota viável.",
-      "A loja trocou a foto."
-    ],
-    "explain": "O ônibus deixou de circular e não há outra rota viável.",
-    "h": "Compare a finalidade com as alternativas disponíveis para essa pessoa.",
+    "explain": "Desligar e abrir a contestação no aplicativo ou no canal oficial.",
+    "h": "Uma devolução de verdade não pede pagamento antes. Quem pode desfazer um Pix repetido?",
     "sources": [
-      "Transporte",
-      "Ônibus gratuito",
-      "Linha suspensa",
-      "O ônibus atende ao horário do treino sem custo. Há outra forma de chegar.",
-      "Não sobrou rota viável para o treino. Agora o deslocamento depende da bicicleta.",
+      "Contato",
+      "Ligação recebida",
+      "Aplicativo do banco",
+      "Quem ligou pediu um Pix de teste e um código. A instituição não cobra nada para devolver um valor.",
+      "No aplicativo, a contestação do Pix repetido é aberta pelo lançamento, sem pagar nada.",
+      "Pix de teste",
+      "Código por SMS",
+      "Um Pix de teste sai da conta como qualquer outro e pode não voltar.",
+      "O código por SMS libera o acesso à conta. Ele não deve ser passado a ninguém."
+    ]
+  },
+  {
+    "ask": "Tiago foi transferido para uma unidade sem ônibus à noite, e o colega mudou de turno. Como fica a avaliação?",
+    "opts": [
+      "Continua preferência, porque a moto é usada.",
+      "Passa a ser necessidade, porque não sobrou alternativa viável.",
+      "Depende só do tamanho do desconto."
+    ],
+    "explain": "Passa a ser necessidade, porque não sobrou alternativa viável.",
+    "h": "Conte quantos jeitos viáveis de chegar ainda existem.",
+    "sources": [
+      "Depois da transferência",
+      "Com a carona",
+      "Sem a carona",
+      "Se o colega ainda fizesse o turno de Tiago, a carona cobriria o trajeto.",
+      "Sem carona e sem ônibus à noite, não sobra jeito viável de chegar à unidade nova.",
       "Anúncio",
-      "Sem contagem",
-      "O anúncio cria urgência, mas não muda o trajeto.",
-      "Sem a contagem, há mais tempo para comparar. As opções de transporte continuam as mesmas."
+      "Sem prazo",
+      "O prazo da loja continua não sendo motivo para comprar.",
+      "Sem pressa, dá para comparar modelos, seguro e manutenção."
     ]
   },
   {
-    "ask": "E se o extra for uma devolução que a equipe deve pagar amanhã?",
+    "ask": "E se os R$ 120 fossem uma parcela que Ronaldo paga amanhã, em vez de receber?",
     "opts": [
-      "O saldo cairá para R$ 760.",
-      "O saldo subirá para R$ 780.",
-      "O saldo cairá para R$ 750."
+      "A conta cairá para R$ 830.",
+      "A conta subirá para R$ 1.070.",
+      "A conta cairá para R$ 710."
     ],
-    "explain": "O saldo cairá para R$ 760.",
-    "h": "Registre a data e veja se a quantia entra ou sai."
+    "explain": "A conta cairá para R$ 830.",
+    "h": "Antes de somar, decida o sinal: a quantia entra ou sai da conta?"
   },
   {
-    "ask": "Qual frete de A faria B custar R$ 1 a menos?",
-    "opts": ["R$ 12.", "R$ 11.", "R$ 13."],
-    "explain": "R$ 13.",
-    "h": "Somando R$ 13 a R$ 40, A chega a R$ 53."
+    "ask": "A entrega de A volta a R$ 110, e B dá R$ 60 de desconto no Pix. Qual loja sai mais barata?",
+    "opts": ["A, por R$ 40.", "B, por R$ 20.", "As duas empatam."],
+    "explain": "B, por R$ 20.",
+    "h": "Refaça o total de B com o desconto e compare com o total de A."
   },
   {
-    "ask": "Se a última contribuição puder ser menor, quanto basta na quarta rodada?",
-    "opts": ["R$ 25.", "R$ 15.", "R$ 20."],
-    "explain": "R$ 15.",
-    "h": "O último aporte pode cobrir apenas a distância entre R$ 95 e R$ 110."
+    "ask": "Se a caução cair para R$ 2.800, quanto basta depositar no quarto mês?",
+    "opts": ["R$ 100.", "R$ 700.", "R$ 300."],
+    "explain": "R$ 100.",
+    "h": "A meta mudou. Quanto falta depois dos três meses?"
   },
   {
-    "ask": "Se os 25% incidissem sobre a coleção inteira, quantas peças seriam vendidas?",
-    "opts": ["30.", "15.", "60."],
-    "explain": "30.",
-    "h": "A fração só ganha sentido quando você identifica o conjunto de referência."
+    "ask": "Com 180 caixas separadas, a venda cai para 20% delas. Quantas caixas saem?",
+    "opts": ["36.", "45.", "80."],
+    "explain": "36.",
+    "h": "A fatia mudou, mas a base continua sendo as separadas."
   },
   {
-    "ask": "Partindo de R$ 220, qual desconto em reais devolve o preço anterior?",
-    "opts": ["R$ 22.", "R$ 18.", "R$ 20."],
-    "explain": "R$ 20.",
-    "h": "Os percentuais eram iguais, mas a segunda base era maior."
-  },
-  {
-    "ask": "Qual alteração faria o segundo mês render R$ 22 sem novo depósito?",
+    "ask": "Marina consegue R$ 180 de abatimento sobre o aluguel reajustado. Como fica frente ao início?",
     "opts": [
-      "Reduzir o prazo a um mês.",
-      "Calcular 10% sobre o saldo de R$ 220.",
-      "Manter a base em R$ 200."
+      "R$ 1.470, R$ 30 abaixo do início.",
+      "R$ 1.320, R$ 180 abaixo do início.",
+      "R$ 1.530, R$ 30 acima do início."
     ],
-    "explain": "Calcular 10% sobre o saldo de R$ 220.",
-    "h": "Quando os juros entram na base, o regime passa a ser composto."
+    "explain": "R$ 1.470, R$ 30 abaixo do início.",
+    "h": "O abatimento sai do aluguel reajustado. Compare o resultado com os R$ 1.500."
   },
   {
-    "ask": "E se os R$ 20 do primeiro mês fossem retirados imediatamente?",
+    "ask": "Se os juros de cada mês fossem somados à dívida, quanto renderia o segundo mês?",
+    "opts": ["R$ 48.", "R$ 48,96.", "R$ 96."],
+    "explain": "R$ 48,96.",
+    "h": "Quando os juros entram na dívida, qual é a base do segundo mês?"
+  },
+  {
+    "ask": "Se Luana sacar R$ 1.080 depois do primeiro mês, quanto o segundo mês rende?",
+    "opts": ["R$ 81,60.", "R$ 60.", "R$ 80."],
+    "explain": "R$ 60.",
+    "h": "Descubra a base que sobra depois do saque. O rendimento do mês sai dela."
+  },
+  {
+    "ask": "Perto do fim do contrato, os juros de uma parcela caem para R$ 100. Quanto essa parcela amortiza?",
+    "opts": ["R$ 420.", "R$ 520.", "R$ 100."],
+    "explain": "R$ 420.",
+    "h": "A parcela é a mesma. Mudou só a parte de juros dentro dela."
+  },
+  {
+    "ask": "Se a reserva rendesse só 3% no ano, com o supermercado subindo 5%, o que aconteceria?",
     "opts": [
-      "O segundo mês renderia R$ 20.",
-      "O segundo mês renderia R$ 22.",
-      "O segundo mês não renderia nada."
+      "Pagaria um pouco menos de um mês de compras.",
+      "Pagaria um mês e mais 3%.",
+      "Pagaria exatamente um mês."
     ],
-    "explain": "O segundo mês renderia R$ 20.",
-    "h": "O que sai da conta deixa de compor a próxima base."
+    "explain": "Pagaria um pouco menos de um mês de compras.",
+    "h": "Compare o crescimento do saldo com o dos preços no mesmo período."
   },
   {
-    "ask": "Se R$ 8 da primeira parcela forem juros e não houver encargos, qual é a amortização?",
-    "opts": ["R$ 60.", "R$ 68.", "R$ 52."],
-    "explain": "R$ 52.",
-    "h": "Amortização é a parte do pagamento que reduz o principal."
-  },
-  {
-    "ask": "Se a cesta subisse 15%, o que ocorreria com o mesmo saldo?",
-    "opts": ["Compraria 12% mais.", "Perderia poder de compra.", "Manteria o poder de compra."],
-    "explain": "Perderia poder de compra.",
-    "h": "Compare o saldo e a cesta na mesma data."
-  },
-  {
-    "ask": "O IPCA veio menor. Isso contradiz necessariamente a notícia sobre a Selic?",
+    "ask": "No mês seguinte, o IPCA subiu mesmo com a meta mantida. O que isso mostra?",
     "opts": [
-      "Não. Podem seguir direções diferentes.",
-      "Sim. Devem coincidir mês a mês.",
-      "Sim. O Copom mede a cesta do IPCA."
+      "Que a reunião errou a conta da inflação.",
+      "Que juros e preços são séries diferentes e podem andar separados no mês.",
+      "Que o IPCA passou a ser decidido pelo Copom."
     ],
-    "explain": "Não. Podem seguir direções diferentes.",
-    "h": "Uma taxa de política monetária não é a medição das compras do mês."
+    "explain": "Que juros e preços são séries diferentes e podem andar separados no mês.",
+    "h": "Quem decide a meta e quem mede os preços? Compare as duas fontes."
   },
   {
-    "ask": "Dá para concluir que o valor em reais recebido pelo grupo caiu?",
+    "ask": "Se a renda total do segundo ano tivesse ficado em R$ 500 milhões, o que aconteceria com o valor do grupo?",
     "opts": [
-      "Sim, basta olhar a participação.",
-      "Sim, basta usar o crescimento do PIB.",
-      "Falta saber a renda total nas duas datas."
+      "Cairia para R$ 75 milhões.",
+      "Subiria para R$ 96 milhões.",
+      "Ficaria em R$ 90 milhões."
     ],
-    "explain": "Falta saber a renda total nas duas datas.",
-    "h": "Compare a parte e o total. O PIB e a renda dos moradores são medidas diferentes."
+    "explain": "Cairia para R$ 75 milhões.",
+    "h": "Mantenha a fatia nova e troque só o total. Compare com o valor do primeiro ano."
   },
   {
-    "ask": "Se os R$ 5 viessem só de juros, qual seria a taxa do período?",
-    "opts": ["0%.", "50%.", "5%."],
-    "explain": "50%.",
-    "h": "A variação do saldo pode vir de um aporte ou do próprio rendimento."
+    "ask": "Se o depósito fosse de R$ 250 e o resto da alta viesse de juros, qual seria a taxa da aplicação?",
+    "opts": ["10%.", "20%.", "5%."],
+    "explain": "10%.",
+    "h": "Separe a parte que é depósito. Só o que sobra entra na taxa da aplicação."
   },
   {
-    "ask": "A viagem passou para o dia 95. Que dado ainda pode impedir o pagamento?",
+    "ask": "A imobiliária aceita receber a caução no dia 126. O que ainda precisa ser confirmado?",
     "opts": [
-      "O prazo entre o pedido e o crédito em conta.",
-      "A cor do cartão.",
-      "O nome da agência de viagens."
+      "Se o pedido sai mesmo no dia 120 e o crédito leva no máximo 5 dias.",
+      "Se a taxa do CDB é a maior do mercado.",
+      "Se a imobiliária fica perto do banco."
     ],
-    "explain": "O prazo entre o pedido e o crédito em conta.",
-    "h": "Poder solicitar o resgate e receber o dinheiro são momentos distintos."
+    "explain": "Se o pedido sai mesmo no dia 120 e o crédito leva no máximo 5 dias.",
+    "h": "Conte do pedido até o dinheiro cair. Que datas sustentam esse prazo?"
   },
   {
-    "ask": "Que cláusula tornaria a taxa nominal conhecida até o vencimento?",
+    "ask": "O gerente diz que o CDI deve ficar em 10% no próximo ano. Isso torna conhecido o rendimento da aplicação de 100% do CDI?",
     "opts": [
-      "O último resultado do indicador.",
-      "O nome do distribuidor.",
-      "Uma taxa prefixada de 8% ao ano."
+      "Sim, a previsão vira regra.",
+      "Não. A previsão pode mudar; só a fração do CDI está combinada.",
+      "Sim, desde que o banco seja grande."
     ],
-    "explain": "Uma taxa prefixada de 8% ao ano.",
-    "h": "Compare a fórmula contratada com o dado histórico."
+    "explain": "Não. A previsão pode mudar; só a fração do CDI está combinada.",
+    "h": "Compare o que o gerente estima com o que está escrito no contrato."
   },
   {
-    "ask": "Se a referência cair para 5%, qual será o ganho no mesmo modelo?",
-    "opts": ["15%.", "5,5%.", "11%."],
-    "explain": "5,5%.",
-    "h": "Multiplique a nova referência por 1,10. A regra é simplificada para um período."
+    "ask": "Se o CDI subir para 11%, quanto rende o contrato no mesmo modelo?",
+    "opts": ["13,2%.", "31%.", "11,2%."],
+    "explain": "13,2%.",
+    "h": "Transforme 120% em fator e aplique sobre a taxa nova."
   },
   {
-    "ask": "E se os R$ 100 fossem sacados só depois do crédito?",
+    "ask": "Heloísa podia esperar o crédito de amanhã para sacar os R$ 400. O que mudaria?",
     "opts": [
-      "Teriam participado do ciclo completo.",
-      "Apagariam os juros já creditados.",
-      "O banco impediria o saque."
+      "Os R$ 1.200 inteiros completariam o ciclo.",
+      "O banco devolveria os R$ 400 em dobro.",
+      "Nada, porque o saque apaga o rendimento."
     ],
-    "explain": "Teriam participado do ciclo completo.",
-    "h": "O momento da retirada muda a parcela que completa o ciclo."
+    "explain": "Os R$ 1.200 inteiros completariam o ciclo.",
+    "h": "Mude só o dia da retirada e confira quanto estava na conta no aniversário."
   },
   {
-    "ask": "Que informação falta para saber se a renda atenderá ao início do curso?",
+    "ask": "Se Rita escolhesse um título com a primeira parcela caindo em março, o que mudaria?",
     "opts": [
-      "O número de letras do nome.",
-      "O preço de uma ação.",
-      "A data do primeiro pagamento."
+      "A renda passaria a durar 240 meses.",
+      "As mensalidades do curso teriam a parcela desde o começo.",
+      "O título viraria prefixado."
     ],
-    "explain": "A data do primeiro pagamento.",
-    "h": "Além da duração, compare o início da renda com o da necessidade."
+    "explain": "As mensalidades do curso teriam a parcela desde o começo.",
+    "h": "Compare o mês em que a renda começa com o mês da primeira mensalidade."
   },
   {
-    "ask": "Qual documento mudaria a relação para participação societária?",
+    "ask": "Ivone quer receber juros com data marcada da rede, sem ser sócia. Que papel ela deveria comprar?",
     "opts": [
-      "Novo calendário da debênture.",
-      "Comprovante de compra de ações da empresa.",
-      "Extrato de juros da dívida."
+      "Mais ações da companhia.",
+      "Uma debênture simples da rede.",
+      "Uma fatia do lucro futuro."
     ],
-    "explain": "Comprovante de compra de ações da empresa.",
-    "h": "Uma obrigação de pagamento é diferente de uma fração do capital.",
+    "explain": "Uma debênture simples da rede.",
+    "h": "Compare quem tem dia certo para receber e quem divide o resultado do negócio.",
     "sources": [
-      "Documento",
-      "Debênture comum",
+      "Papel comprado",
       "Ação",
-      "O titular tem direito de crédito nas condições da emissão. A empresa é devedora.",
-      "O titular passa a participar do capital da companhia. A renda não é garantida.",
-      "Antes da conversão",
-      "Após conversão",
-      "Em uma debênture conversível, o direito de converter ainda não foi exercido.",
-      "A parcela efetivamente convertida passou a representar participação na companhia."
+      "Debênture simples",
+      "Ivone participa do capital. Os dividendos dependem do lucro e da decisão da empresa.",
+      "Quem compra é credor: juros e valor investido nas datas da escritura, se a rede pagar.",
+      "Data de pagamento",
+      "Prazo da dívida",
+      "Ações não têm data para devolver o dinheiro investido.",
+      "A debênture tem vencimento definido na escritura."
     ]
   },
   {
-    "ask": "Se o fundo comprar só CDBs, a cota ganha FGC direto para o cotista?",
+    "ask": "Fernanda já tem R$ 240 mil em CDBs de um banco associado. Ela quer aplicar mais R$ 30 mil noutro CDB do mesmo banco. O que observar?",
     "opts": [
-      "Não. O investidor continua com uma cota.",
-      "Sim, a carteira transfere a garantia.",
-      "Sim, em qualquer valor."
+      "Todo o novo valor fica coberto, por ser outro CDB.",
+      "Só R$ 10 mil do novo CDB cabem no teto daquele banco.",
+      "Nenhum dos CDBs fica coberto."
     ],
-    "explain": "Não. O investidor continua com uma cota.",
-    "h": "Identifique o instrumento do investidor e quem o emitiu."
+    "explain": "Só R$ 10 mil do novo CDB cabem no teto daquele banco.",
+    "h": "O teto vale por pessoa e por grupo do banco. Some o que já está lá."
   },
   {
-    "ask": "Qual distribuição teria equilibrado exatamente a perda na venda?",
-    "opts": ["R$ 8.", "R$ 12.", "R$ 4."],
-    "explain": "R$ 4.",
-    "h": "Some a distribuição à venda e desconte a compra."
+    "ask": "Que dividendo faria o lote fechar com ganho bruto de R$ 100?",
+    "opts": ["R$ 100.", "R$ 250.", "R$ 200."],
+    "explain": "R$ 200.",
+    "h": "Parta da perda na venda e acrescente o ganho que se quer."
   },
   {
-    "ask": "Que informação ajuda a investigar a diferença?",
+    "ask": "Noutro ano, as taxas tiraram 0,3 ponto, mas a cota ficou 1,5 ponto abaixo do índice. O que investigar?",
     "opts": [
-      "O número de investidores da bolsa.",
-      "Taxas e composição do fundo no período.",
-      "A cor do gráfico."
+      "Nada, as taxas explicam tudo.",
+      "A composição da carteira e outros custos naquele ano.",
+      "Quantas pessoas usam o aplicativo."
     ],
-    "explain": "Taxas e composição do fundo no período.",
-    "h": "Use a mesma janela de comparação e examine os custos."
+    "explain": "A composição da carteira e outros custos naquele ano.",
+    "h": "Compare o que as taxas explicam com a distância total. Sobra alguma diferença?"
   },
   {
-    "ask": "Se a tarifa caísse para R$ 3, qual seria o novo ganho real aproximado?",
-    "opts": ["2,83%.", "3% exatos.", "9% exatos."],
-    "explain": "2,83%.",
-    "h": "Divida 109 por 106 e retire uma unidade. O resultado é uma fração da cesta."
+    "ask": "Se a tarifa caísse para R$ 30, qual seria o ganho real aproximado da reserva de Márcia?",
+    "opts": ["0,94%.", "1% exato.", "8% exatos."],
+    "explain": "0,94%.",
+    "h": "Com a tarifa menor, quanto sobra da reserva? Compare esse valor com o preço novo das compras."
   },
   {
-    "ask": "Se o pagamento de R$ 242 fosse em apenas um mês, quanto equivaleria hoje?",
-    "opts": ["R$ 200.", "R$ 217,80.", "R$ 220."],
-    "explain": "R$ 220.",
-    "h": "Para voltar um período, divida por 1,10."
+    "ask": "Se Otávio recebesse os R$ 4.840 em um mês só, quanto isso valeria hoje?",
+    "opts": ["R$ 4.400.", "R$ 4.356.", "R$ 4.000."],
+    "explain": "R$ 4.400.",
+    "h": "Agora só um mês separa o pagamento de hoje. Desfaça um único passo."
   },
   {
-    "ask": "Se a mensalidade de A fosse cobrada só uma vez, qual seria a diferença?",
+    "ask": "Se o plano A cobrasse só três mensalidades, qual seria a diferença para o plano B?",
     "opts": [
-      "B ficaria R$ 8 mais barata.",
-      "A ficaria R$ 8 mais barata.",
-      "A ficaria R$ 4 mais cara."
+      "B ficaria R$ 104 mais barato.",
+      "A ficaria R$ 104 mais barato.",
+      "A ficaria R$ 13 mais caro."
     ],
-    "explain": "A ficaria R$ 8 mais barata.",
-    "h": "Compare o gasto de todo o contrato. Uma cobrança leva A a R$ 54."
+    "explain": "A ficaria R$ 104 mais barato.",
+    "h": "O chip continua sendo pago uma vez. Some só as mensalidades cobradas e compare com B."
   },
   {
-    "ask": "Se a pergunta pedisse a taxa de ganho do período, qual seria a resposta?",
-    "opts": ["12%.", "36%.", "112%."],
-    "explain": "12%.",
-    "h": "Primeiro isole o ganho. Depois compare com a quantia inicial."
+    "ask": "Se o saldo final fosse R$ 2.710 e o campo pedisse a taxa de ganho do período, o que preencher?",
+    "opts": ["8,4%.", "R$ 210.", "108,4%."],
+    "explain": "8,4%.",
+    "h": "A taxa compara o ganho com o que foi aplicado no começo. Qual valor fica embaixo na divisão?"
   },
   {
-    "ask": "Quem deve substituir a CVM na linha da fiscalização bancária?",
-    "opts": ["Copom.", "FGC.", "Banco Central."],
-    "explain": "Banco Central.",
-    "h": "A CVM supervisiona o mercado de valores mobiliários. O Banco Central fiscaliza os bancos."
-  },
-  {
-    "ask": "Qual dado procurar para calcular 100% do CDI de um período?",
-    "opts": ["A TR do primeiro dia.", "A taxa DI acumulada no período.", "A inflação de um item."],
-    "explain": "A taxa DI acumulada no período.",
-    "h": "Identifique a referência exata e as datas da regra."
-  },
-  {
-    "ask": "O que verificar para analisar a remuneração do saldo que ficou?",
-    "opts": [
-      "O saldo elegível e o lançamento na data de aniversário.",
-      "Apenas o limite de Pix.",
-      "A quantidade de saques em outros bancos."
-    ],
-    "explain": "O saldo elegível e o lançamento na data de aniversário.",
-    "h": "Separe autorização de saque e lançamento do rendimento."
-  },
-  {
-    "ask": "O que muda em Z se a inflação futura vier maior, mantida a parte fixa?",
-    "opts": [
-      "A parte fixa desaparece.",
-      "Z se transforma em Tesouro Selic.",
-      "O fator nominal acumulado aumenta."
-    ],
-    "explain": "O fator nominal acumulado aumenta.",
-    "h": "A parte ligada ao IPCA reage à inflação do período."
-  },
-  {
-    "ask": "Após mais 12 pagamentos em cada série, quantos restarão no total?",
-    "opts": ["240.", "180.", "192."],
-    "explain": "180.",
-    "h": "A primeira série termina. A segunda completa 60 de 240."
-  },
-  {
-    "ask": "Uma nova tela informa fim da pausa às 2h15. O que ainda falta confirmar?",
-    "opts": [
-      "Se o crédito em conta ocorrerá até as 2h30.",
-      "Se o nome do título mudou.",
-      "Se a taxa de retorno dobrou."
-    ],
-    "explain": "Se o crédito em conta ocorrerá até as 2h30.",
-    "h": "O fim da manutenção não comprova a hora do crédito. Horários fictícios."
-  },
-  {
-    "ask": "Se a meta for reduzir exposição a esse banco, trocar somente uma letra pela outra basta?",
-    "opts": [
-      "Sim. A sigla elimina o risco comum.",
-      "Sim. O titular vira proprietário rural.",
-      "Não. O emissor ainda é o mesmo."
-    ],
-    "explain": "Não. O emissor ainda é o mesmo.",
-    "h": "Compare os devedores, além dos nomes e setores."
-  },
-  {
-    "ask": "Qual é a primeira verificação para o recibo da cooperativa?",
-    "opts": [
-      "Número de letras da sigla.",
-      "Elegibilidade da instituição e do produto no FGCoop.",
-      "Cotação da ação da cooperativa."
-    ],
-    "explain": "Elegibilidade da instituição e do produto no FGCoop.",
-    "h": "Verifique o vínculo institucional antes de aplicar qualquer limite."
-  },
-  {
-    "ask": "Se a ação for substituída por outro CDB elegível do mesmo banco, quanto entra no cálculo?",
-    "opts": ["R$ 50 mil.", "R$ 30 mil.", "R$ 20 mil."],
-    "explain": "R$ 50 mil.",
-    "h": "Primeiro filtre os produtos elegíveis. Depois agrupe os créditos.",
+    "ask": "Se a apostila trocasse o fundo de pensão por um plano de previdência aberta vendido por uma seguradora, que órgão caberia?",
+    "opts": ["Susep.", "Previc.", "CVM."],
+    "explain": "Susep.",
+    "h": "Confira quem oferece o plano: um fundo de pensão da empresa ou uma seguradora aberta ao público?",
     "sources": [
-      "Posição de R$ 20 mil",
-      "Ações",
-      "CDB elegível",
-      "O cálculo considera apenas os R$ 30 mil do outro CDB elegível.",
-      "Os dois depósitos elegíveis somam R$ 50 mil, dentro dos limites do caso.",
+      "Tipo de previdência",
+      "Fundo de pensão",
+      "Plano aberto",
+      "Entidade fechada, só para empregados de um grupo. Campo da Previc.",
+      "Plano vendido ao público por seguradora ou entidade aberta. Campo da Susep.",
+      "Banco",
+      "Bolsa",
+      "Conta e crédito ficam com o Banco Central.",
+      "Ações e fundos ficam com a CVM."
+    ]
+  },
+  {
+    "ask": "O FGTS de Nelson é corrigido pela TR mais 3% ao ano. Que dado procurar para saber a correção de um ano?",
+    "opts": ["A TR acumulada no ano.", "O IPCA de um mês.", "O CDI de um dia."],
+    "explain": "A TR acumulada no ano.",
+    "h": "A regra cita uma referência e uma parte fixa. Qual das duas muda e precisa ser consultada?"
+  },
+  {
+    "ask": "Se Sérgio tivesse esperado até o dia 16 para sacar, o que mudaria no ciclo?",
+    "opts": [
+      "Os R$ 2.000 também completariam o ciclo do dia 15.",
+      "O banco cobraria uma multa pelo atraso.",
+      "O rendimento do mês anterior seria cancelado."
+    ],
+    "explain": "Os R$ 2.000 também completariam o ciclo do dia 15.",
+    "h": "Compare a data do saque com a do aniversário. Que parte do dinheiro estaria na conta no dia 15?"
+  },
+  {
+    "ask": "Se a inflação do prazo vier abaixo do esperado, qual título mantém o valor nominal combinado na compra?",
+    "opts": ["Z, porque tem taxa real.", "X, o Prefixado.", "Y, o Tesouro Selic."],
+    "explain": "X, o Prefixado.",
+    "h": "Releia o que ficou travado no dia da compra em cada ficha."
+  },
+  {
+    "ask": "Depois de mais 12 pagamentos de cada série, quantas parcelas restarão ao todo?",
+    "opts": ["174.", "180.", "168."],
+    "explain": "174.",
+    "h": "Avance um ano nas duas séries. Uma série que acabou fica com zero, não com saldo negativo."
+  },
+  {
+    "ask": "O crédito passou a levar 20 minutos e a pausa termina às 4h10. Quando o dinheiro chega?",
+    "opts": [
+      "Às 4h30, antes do prazo.",
+      "Às 4h50, depois do prazo.",
+      "Às 4h10, quando a pausa acaba."
+    ],
+    "explain": "Às 4h30, antes do prazo.",
+    "h": "Comece do fim da pausa e acrescente a espera do crédito. Depois compare com 4h40.",
+    "sources": [
+      "Tempo de crédito",
+      "40 minutos",
+      "20 minutos",
+      "Com o pedido aceito às 4h10, o crédito chega às 4h50.",
+      "Com o pedido aceito às 4h10, o crédito chega 20 minutos depois do aceite.",
+      "Manutenção",
+      "Liquidação",
+      "Durante a pausa de treino, nenhum pedido é aceito.",
+      "Com o serviço de volta, ainda pode haver espera entre o pedido e o crédito."
+    ]
+  },
+  {
+    "ask": "Márcia aplica R$ 120 mil na LCI e R$ 120 mil na LCA do mesmo banco. Neste caso, as duas são elegíveis ao FGC. Como olhar a garantia?",
+    "opts": [
+      "Somar as duas no limite por pessoa e por instituição.",
+      "Dar a cada letra um limite próprio.",
+      "Ignorar o FGC, porque a LCI é um imóvel."
+    ],
+    "explain": "Somar as duas no limite por pessoa e por instituição.",
+    "h": "O limite da garantia olha para a pessoa e para o grupo que emitiu. Quantos emissores há aqui?"
+  },
+  {
+    "ask": "Otávio tem R$ 280 mil em RDC elegível na mesma cooperativa. Neste caso, quanto o FGCoop cobre?",
+    "opts": ["R$ 280 mil.", "R$ 250 mil.", "Nada, porque cooperativa não tem proteção."],
+    "explain": "R$ 250 mil.",
+    "h": "O fundo das cooperativas também tem um limite por pessoa. Compare o depósito com esse teto."
+  },
+  {
+    "ask": "Se Cristiano mantiver as ações e aplicar mais R$ 10 mil num CDB elegível do mesmo banco, quanto entra na conta da garantia?",
+    "opts": ["R$ 35 mil.", "R$ 70 mil.", "R$ 10 mil."],
+    "explain": "R$ 35 mil.",
+    "h": "Separe primeiro o que é elegível. Depois junte os depósitos do mesmo banco.",
+    "sources": [
+      "Aporte novo em CDB",
+      "Sem o aporte",
+      "Com o aporte",
+      "Só o CDB de R$ 25 mil entra na conta. As ações seguem de fora.",
+      "O CDB novo de R$ 10 mil é do mesmo banco e também é elegível. O primeiro CDB continua na conta.",
       "Emissor",
       "Canal de venda",
-      "Confira quem emitiu cada papel. O mesmo aplicativo pode oferecer títulos de instituições diferentes.",
-      "Um único aplicativo pode apresentar investimentos com proteções distintas."
+      "Confira quem emitiu cada papel. A mesma corretora mostra títulos de bancos diferentes.",
+      "A corretora só distribui. A garantia depende de quem emitiu o produto."
     ]
   },
   {
-    "ask": "Que mudança reduz diretamente a dependência de um único locatário?",
+    "ask": "Que informação Fábio deve procurar para saber se o Fiagro também concentra risco?",
     "opts": [
-      "Trocar o nome do fundo.",
-      "Comprar mais um galpão com o mesmo locatário.",
-      "Distribuir os contratos entre locatários independentes."
+      "O peso dos maiores devedores na carteira.",
+      "A cor do logotipo do fundo.",
+      "Quantas cotas ele pretende comprar."
     ],
-    "explain": "Distribuir os contratos entre locatários independentes.",
-    "h": "Conte fontes de pagamento, além dos ativos."
+    "explain": "O peso dos maiores devedores na carteira.",
+    "h": "No Fiagro, quem paga? Procure quanto cada pagador representa no total.",
+    "sources": [
+      "Devedores do Fiagro",
+      "Um comprador",
+      "Muitos produtores",
+      "Se a maior parte dos créditos for de um só comprador de grãos, um atraso dele pesa muito.",
+      "Se os créditos se espalham por muitos produtores, cada atraso pesa pouco no total.",
+      "Regulamento",
+      "Relatório mensal",
+      "O regulamento diz o que o fundo pode comprar.",
+      "O relatório mostra o que ele comprou e o peso de cada devedor."
+    ]
   },
   {
-    "ask": "Como verificar se o BDR e o ETF de ações têm uma exposição em comum?",
+    "ask": "Se Beatriz quiser diminuir a exposição repetida à montadora, que mudança ajuda?",
     "opts": [
-      "Ver se têm o mesmo preço em reais.",
-      "Comparar o ativo representado com a carteira do ETF.",
-      "Comparar só os códigos."
+      "Vender o BDR e manter o ETF.",
+      "Comprar mais BDRs da montadora.",
+      "Trocar o código do ETF na tela."
     ],
-    "explain": "Comparar o ativo representado com a carteira do ETF.",
-    "h": "Instrumentos distintos podem carregar exposição à mesma empresa."
+    "explain": "Vender o BDR e manter o ETF.",
+    "h": "Por quantos caminhos ela chega à montadora hoje? Qual mudança tira um deles?"
   },
   {
-    "ask": "Se a distribuição fosse de R$ 4, qual seria o resultado?",
-    "opts": ["Perda de R$ 2.", "Ganho de R$ 2.", "Perda de R$ 6."],
-    "explain": "Perda de R$ 2.",
-    "h": "A distribuição compensa só uma parte da queda quando é menor que ela."
+    "ask": "Se os rendimentos fossem de R$ 90, qual seria o resultado?",
+    "opts": ["Perda de R$ 60.", "Ganho de R$ 60.", "Perda de R$ 150."],
+    "explain": "Perda de R$ 60.",
+    "h": "Os rendimentos cobrem a queda inteira das cotas ou só uma parte?"
   },
   {
-    "ask": "Se a meta fosse 9% ao ano, qual adicional se aplicaria no modelo?",
-    "opts": ["6,3% ao mês, além da TR.", "9% ao mês, sem TR.", "0,5% ao mês, além da TR."],
+    "ask": "Se a meta fosse 11% ao ano, que adicional valeria para um depósito novo?",
+    "opts": ["7,7% ao ano, antes da TR.", "0,5% ao mês, além da TR.", "11% ao mês, sem TR."],
     "explain": "0,5% ao mês, além da TR.",
-    "h": "Para depósitos novos, acima de 8,5% ao ano a regra muda. Confira a data do depósito."
+    "h": "Acima de 8,5% ao ano a regra é outra. Em que faixa cai a meta nova?"
   },
   {
-    "ask": "Se fossem de conglomerados independentes, mantidas as condições, quanto caberia na cobertura?",
-    "opts": ["R$ 180 mil.", "R$ 270 mil.", "R$ 250 mil."],
-    "explain": "R$ 270 mil.",
-    "h": "Agrupe por pessoa e conglomerado. O limite global precisa ser verificado separadamente."
+    "ask": "Se o CDB e a LCI fossem do mesmo conglomerado, com a janela global livre, quanto ficaria coberto?",
+    "opts": ["R$ 285 mil.", "R$ 250 mil.", "R$ 210 mil."],
+    "explain": "R$ 250 mil.",
+    "h": "Junte os créditos por conglomerado antes de aplicar o teto."
   },
   {
-    "ask": "Se o prazo cair para seis meses, qual o menor aporte mensal igual em centavos?",
-    "opts": ["R$ 166,67.", "R$ 166,66.", "R$ 165."],
-    "explain": "R$ 166,67.",
-    "h": "Seis depósitos de R$ 166,66 deixam quatro centavos faltando. Arredonde para cima."
+    "ask": "Se o prazo virar nove meses, qual o menor aporte mensal igual, em centavos?",
+    "opts": ["R$ 400.", "R$ 400,01.", "R$ 544,45."],
+    "explain": "R$ 400.",
+    "h": "Divida o que falta pelo prazo novo. Quando a conta fecha nos centavos, ainda é preciso arredondar?"
   },
   {
-    "ask": "O que faria o total ser R$ 1.060, com a mesma taxa e prazo?",
+    "ask": "Que regra faria o total ser exatamente R$ 5.300, com a mesma taxa e o mesmo prazo?",
     "opts": [
-      "Capitalizar a cada mês.",
-      "Reinvestir os juros todo mês.",
-      "Usar os R$ 1.000 como base fixa."
+      "Reaplicar os juros todo mês.",
+      "Manter os R$ 5.000 como base fixa.",
+      "Capitalizar os juros a cada mês."
     ],
-    "explain": "Usar os R$ 1.000 como base fixa.",
-    "h": "Se a base ficar fixa, cada um dos seis meses acrescenta R$ 10."
+    "explain": "Manter os R$ 5.000 como base fixa.",
+    "h": "R$ 300 em quatro meses dá quanto por mês? Que base produz sempre esse valor?"
   },
   {
-    "ask": "Se os dois subissem 10%, qual seria o ganho real?",
-    "opts": ["1%.", "0%.", "10%."],
+    "ask": "Se os preços também subissem 9%, qual seria o ganho real?",
+    "opts": ["0%.", "9%.", "4,5%."],
     "explain": "0%.",
-    "h": "Divida o fator do saldo pelo fator dos preços. Fatores iguais dão razão 1."
+    "h": "Ponha os dois fatores lado a lado. O que acontece com a razão quando eles são iguais?"
   },
   {
-    "ask": "Se a liberação atrasar dois meses, quando o dinheiro chegará?",
+    "ask": "Se a liberação atrasar três meses, como fica a parcela?",
     "opts": [
-      "O dinheiro chegará um mês depois da conta.",
-      "Ainda chegará um mês antes.",
-      "Chegará no mesmo dia."
+      "O dinheiro chega dois meses depois da parcela.",
+      "Chega um mês antes.",
+      "Chega no mesmo dia."
     ],
-    "explain": "O dinheiro chegará um mês depois da conta.",
-    "h": "Compare o mês efetivo do crédito com o mês de uso."
+    "explain": "O dinheiro chega dois meses depois da parcela.",
+    "h": "Some o atraso ao mês da liberação e compare com o vencimento."
   },
   {
-    "ask": "Com perda de 10% em cada pacote, quantos seriam necessários?",
-    "opts": ["Três pacotes.", "Dois pacotes.", "Quatro pacotes."],
-    "explain": "Quatro pacotes.",
-    "h": "Cada pacote daria 675 g úteis. Três forneceriam 2.025 g."
+    "ask": "Com perda de 15% em cada saco, quantos sacos seriam necessários?",
+    "opts": ["Três sacos.", "Quatro sacos.", "Cinco sacos."],
+    "explain": "Quatro sacos.",
+    "h": "Calcule o peso útil de um saco com essa perda e some saco a saco até passar de 3.400 g."
   },
   {
-    "ask": "Qual alta recuperaria os R$ 300 sobre a nova base?",
-    "opts": ["30%.", "25%.", "20%."],
-    "explain": "25%.",
-    "h": "O ganho necessário é de R$ 300 sobre R$ 1.200. A base da recuperação é menor."
+    "ask": "Se a alta depois da queda fosse de 40%, como ficaria a posição frente à compra?",
+    "opts": ["Sobram R$ 120.", "Faltam R$ 120.", "Volta exatamente ao valor da compra."],
+    "explain": "Sobram R$ 120.",
+    "h": "Calcule a alta sobre o valor depois da queda e compare com os R$ 2.400."
   }
 ]

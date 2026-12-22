@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-5-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 05-medir-e-comparar.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Mesma unidade antes da conta\n\nFala integral e direção visual no roteiro 05-medir-e-comparar.roteiro.md, Parte 1."
     },
     {
       "key": "video-5-ideia-1",
-      "plannedVideo": "Título: Maior, menor, mais comprido\n\nFala integral e direção visual no roteiro 05-medir-e-comparar.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-5-ideia-2",
-      "plannedVideo": "Título: Pesado e leve, cheio e vazio\n\nFala integral e direção visual no roteiro 05-medir-e-comparar.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-5-ideia-3",
-      "plannedVideo": "Título: Horas e dias\n\nFala integral e direção visual no roteiro 05-medir-e-comparar.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-5-ideia-4",
-      "plannedVideo": "Título: Dinheiro de brincadeira\n\nFala integral e direção visual no roteiro 05-medir-e-comparar.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-5-ideia-5",
-      "plannedVideo": "Título: Qual medida usar?\n\nFala integral e direção visual no roteiro 05-medir-e-comparar.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Alinhar os começos\n\nFala integral e direção visual no roteiro 05-medir-e-comparar.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: uma fita mede 2 m e outra 235 cm. 2 m é igual a 200 cm; a diferença é 35 cm.",
+              "rever": "No vídeo: antes de comparar, ponha as duas medidas na mesma unidade.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -66,14 +50,14 @@
                     "contexto": "A vaga do fogão na cozinha tem 1 m de largura. O fogão novo mede 76 cm. Quantos centímetros de folga sobram?",
                     "metodos": [
                       "Fazer 76 − 1 = 75",
-                      "Passar 1 m para 100 cm e tirar 76",
+                      "Passar 1 m para cm e tirar 76",
                       "Levar o fogão e testar se entra"
                     ],
                     "pergunta": "Por que dá para confiar nos 24 cm?",
                     "razoes": [
                       "Porque o número maior é sempre a medida maior.",
                       "Porque a folga é sempre pequena.",
-                      "As duas medidas estão em cm antes da conta: 100 − 76 = 24."
+                      "As duas medidas estão em cm antes da conta."
                     ]
                   }
                 },
@@ -122,8 +106,8 @@
                   "situacao": {
                     "metodo": 1,
                     "falasMetodos": [
-                      "76 está em cm e 1 em metro: misturou unidades. 1 m = 100 cm, então 100 − 76 = 24.",
-                      "É a mesma matemática da aula: 100 − 76 = 24. Sobram 24 cm de folga.",
+                      "76 está em cm e 1 em metro: misturou unidades. Passe o metro para cm antes da conta.",
+                      "É a mesma matemática da aula: a vaga, passada para cm, menos os 76 cm do fogão. Sobram 24 cm de folga.",
                       "Faz sentido na vida, mas não responde: a pergunta é quantos cm de folga sobram."
                     ],
                     "certa": 2,
@@ -139,22 +123,22 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: use a mesma unidade e observe a diferença entre início e fim.",
+              "rever": "No vídeo: com os começos alinhados, a diferença é a sobra do mais comprido.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora 4 m e 435 cm. Troque os metros, alinhe os começos e diga a diferença em cm.",
+                "prompt": "Agora 4 m e 432 cm. Troque os metros, alinhe os começos e diga a diferença em cm.",
                 "hints": ["Troque os metros por cm, alinhe os começos e leia a sobra."],
                 "config": {
                   "mechanic": "aula_rea_fios",
                   "momento": 2,
                   "metros": 4,
-                  "centimetros": 435,
+                  "centimetros": 432,
                   "troca": false,
                   "plano": ["Tudo em cm", "Alinhar os começos", "Ver a diferença"],
                   "tema": "#1b5cf3",
                   "previsao": {
-                    "pergunta": "Agora são 4 m e 435 cm. A diferença muda em relação aos 35 cm?",
+                    "pergunta": "Agora são 4 m e 432 cm. Comparada aos 35 cm de antes, a diferença:",
                     "opcoes": ["Aumenta", "Fica igual", "Diminui"]
                   },
                   "situacao": {
@@ -176,19 +160,19 @@
                   "mechanic": "aula_rea_fios",
                   "registro": [
                     {
-                      "certo": 35,
+                      "certo": 32,
                       "erros": [
                         {
-                          "valor": 431,
-                          "fala": "435 está em cm e 4 em metros: misturou unidades. 4 m = 400 cm."
+                          "valor": 428,
+                          "fala": "432 está em cm e 4 em metros: misturou unidades. Passe os metros para cm."
                         },
                         {
-                          "valor": 835,
+                          "valor": 832,
                           "fala": "Isso soma os dois fios. A diferença é só a sobra além do fio A."
                         },
                         {
-                          "valor": 435,
-                          "fala": "435 é a medida de um fio. A pergunta é a diferença entre eles."
+                          "valor": 432,
+                          "fala": "432 é a medida de um fio. A pergunta é a diferença entre eles."
                         },
                         {
                           "valor": 400,
@@ -198,8 +182,8 @@
                       "outro": "Passe 4 m para cm e veja quanto o fio B passa do fio A."
                     }
                   ],
-                  "explanation": "Isso! 4 m são 400 cm. De 400 até 435 sobram 35 cm.",
-                  "previsao": 1,
+                  "explanation": "Isso! 4 m são 400 cm. De 400 até 432 sobram 32 cm: menos que antes, mesmo com mais metros.",
+                  "previsao": 2,
                   "situacao": {
                     "metodo": 2,
                     "falasMetodos": [
@@ -209,7 +193,7 @@
                     ],
                     "certa": 0,
                     "falas": [
-                      "Isso! 4 m são 400 cm. De 400 até 435 sobram 35 cm.",
+                      "Isso! 4 m são 400 cm. De 400 até 432 sobram 32 cm: menos que antes, mesmo com mais metros.",
                       "Caixa é jeito de vender, não medida: com réguas de 60 cm, caberiam 5.",
                       "3 parece pequeno, mas 3 m são 300 cm: o número depende da unidade."
                     ]
@@ -223,14 +207,14 @@
     },
     {
       "key": "video-5-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 05-medir-e-comparar.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Conferir a solução: o rodapé que faltou\n\nFala integral e direção visual no roteiro 05-medir-e-comparar.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar o que uma medida realmente conta, conferindo condições e resultado.",
+      "title": "Mesma unidade antes da conta",
+      "objective": "Comparar duas medidas passando as duas para a mesma unidade, alinhar os começos para ler a diferença como a sobra do mais comprido e justificar por que comparar só os números de medidas em unidades diferentes engana.",
       "intent": "explanation",
       "blockKeys": ["video-5-ideia"],
       "workspaceKey": null,
@@ -243,8 +227,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Maior, menor, mais comprido",
-      "objective": "Explicar e aplicar o que uma medida realmente conta, conferindo condições e resultado.",
+      "title": "Alinhar os começos",
+      "objective": "Comparar duas medidas passando as duas para a mesma unidade, alinhar os começos para ler a diferença como a sobra do mais comprido e justificar por que comparar só os números de medidas em unidades diferentes engana.",
       "intent": "explanation",
       "blockKeys": ["video-5-ideia-1"],
       "workspaceKey": null,
@@ -256,65 +240,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Pesado e leve, cheio e vazio",
-      "objective": "Explicar e aplicar o que uma medida realmente conta, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-5-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-5-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Horas e dias",
-      "objective": "Explicar e aplicar o que uma medida realmente conta, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-5-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-5-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Dinheiro de brincadeira",
-      "objective": "Explicar e aplicar o que uma medida realmente conta, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-5-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-5-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Qual medida usar?",
-      "objective": "Explicar e aplicar o que uma medida realmente conta, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-5-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-5-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar o que uma medida realmente conta, conferindo condições e resultado.",
+      "objective": "Comparar duas medidas passando as duas para a mesma unidade, alinhar os começos para ler a diferença como a sobra do mais comprido e justificar por que comparar só os números de medidas em unidades diferentes engana.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -327,8 +255,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar o que uma medida realmente conta, conferindo condições e resultado.",
+      "title": "Conferir a solução: o rodapé que faltou",
+      "objective": "Comparar duas medidas passando as duas para a mesma unidade, alinhar os começos para ler a diferença como a sobra do mais comprido e justificar por que comparar só os números de medidas em unidades diferentes engana.",
       "intent": "explanation",
       "blockKeys": ["video-5-conferir"],
       "workspaceKey": null,
@@ -340,5 +268,13 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
+  "retireBlockKeys": [
+    "verificacao",
+    "faca-voce-explorar",
+    "faca-voce-aplicar",
+    "video-5-ideia-2",
+    "video-5-ideia-3",
+    "video-5-ideia-4",
+    "video-5-ideia-5"
+  ]
 }

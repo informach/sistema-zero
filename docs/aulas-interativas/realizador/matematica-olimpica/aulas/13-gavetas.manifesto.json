@@ -6,27 +6,11 @@
   "blocks": [
     {
       "key": "video-13-ideia",
-      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 13-gavetas.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Sorte não é garantia\n\nFala integral e direção visual no roteiro 13-gavetas.roteiro.md, Parte 1."
     },
     {
       "key": "video-13-ideia-1",
-      "plannedVideo": "Título: Quando uma repetição é certa\n\nFala integral e direção visual no roteiro 13-gavetas.roteiro.md, Parte 2."
-    },
-    {
-      "key": "video-13-ideia-2",
-      "plannedVideo": "Título: Inventar os grupos certos\n\nFala integral e direção visual no roteiro 13-gavetas.roteiro.md, Parte 3."
-    },
-    {
-      "key": "video-13-ideia-3",
-      "plannedVideo": "Título: Quando repetir é inevitável\n\nFala integral e direção visual no roteiro 13-gavetas.roteiro.md, Parte 4."
-    },
-    {
-      "key": "video-13-ideia-4",
-      "plannedVideo": "Título: Garantias no pior caso\n\nFala integral e direção visual no roteiro 13-gavetas.roteiro.md, Parte 5."
-    },
-    {
-      "key": "video-13-ideia-5",
-      "plannedVideo": "Título: Distribuições e limites\n\nFala integral e direção visual no roteiro 13-gavetas.roteiro.md, Parte 6."
+      "plannedVideo": "Título: Mais caixas, a mesma meta\n\nFala integral e direção visual no roteiro 13-gavetas.roteiro.md, Parte 2."
     },
     {
       "key": "faca-voce",
@@ -42,82 +26,100 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: sem quatro, cabem no máximo três por caixa: 6; mais uma garante quatro.",
+              "rever": "No vídeo: garantir é dar certo até no pior caso.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Quantas peças garantem 4 numa caixa? Monte o pior caso: 3 em cada.",
+                "prompt": "Quantas peças garantem 3 numa caixa, com 3 caixas? Monte o pior caso: 2 em cada.",
                 "hints": [
-                  "Espalhe: ponha nas caixas por igual, sem deixar 4 numa.",
+                  "Espalhe: ponha nas caixas por igual, sem deixar 3 numa.",
                   "Toque numa caixa para pôr a próxima peça."
                 ],
                 "config": {
                   "mechanic": "aula_con_caixas",
                   "momento": 1,
-                  "caixas": 2,
-                  "limite": 3,
-                  "pecas": 8,
+                  "caixas": 3,
+                  "limite": 2,
+                  "pecas": 9,
                   "lacunas": [1, 1],
-                  "plano": ["Pior caso: 3 em cada", "Mais uma", "Contar"],
+                  "plano": ["Pior caso: 2 em cada", "Mais uma", "Contar"],
                   "tema": "#7036a7",
                   "previsao": {
-                    "pergunta": "Para garantir 4 numa caixa, com 2 caixas, bastam 4 peças?",
+                    "pergunta": "Com 3 caixas, bastam 4 peças para garantir 3 numa caixa?",
                     "opcoes": ["Bastam", "Precisa mais"]
                   },
                   "situacao": {
-                    "contexto": "Numa gaveta escura há meias pretas e brancas, misturadas. Quantas meias tirar, sem olhar, para garantir 4 da mesma cor?",
+                    "contexto": "Numa caixa do estoque há parafusos de 5 tamanhos, misturados. Quantos pegar, sem olhar, para garantir 3 do mesmo tamanho?",
                     "metodos": [
-                      "Pior caso: 3 de cada cor, e mais 1",
-                      "Tirar 4: pode sair tudo da mesma cor",
-                      "Acender a luz e escolher"
+                      "Pegar 3: podem sair do mesmo tamanho",
+                      "Separar todos por tamanho antes",
+                      "Pior caso: 2 de cada tamanho, e mais 1"
                     ],
-                    "pergunta": "O que garante 4 iguais com 7 meias?",
+                    "pergunta": "O que garante 3 iguais com 11 parafusos?",
                     "razoes": [
-                      "Na média, 7 meias dão 3,5 de cada cor.",
-                      "Com 6, ainda pode ser 3 e 3; a 7ª meia força uma cor a ter 4.",
-                      "Porque são só 2 cores."
+                      "Com 10, ainda pode ser 2 de cada tamanho; o 11º força um tamanho a ter 3.",
+                      "Porque 11 é ímpar.",
+                      "Porque a caixa tem muito mais que 11 parafusos."
                     ]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_con_caixas",
-                  "espalhar": "Com 4 numa caixa ficou fácil. Espalhe.",
+                  "espalhar": "Com 3 numa caixa ficou fácil. Espalhe.",
                   "registro": [
                     {
                       "certo": 6,
-                      "outro": "Conte as peças nas duas caixas: 3 e 3."
+                      "erros": [
+                        {
+                          "valor": 4,
+                          "fala": "Faltou uma caixa: conte as peças das 3 caixas."
+                        },
+                        {
+                          "valor": 3,
+                          "fala": "Esse conta as caixas. Conte as peças dentro delas."
+                        }
+                      ],
+                      "outro": "Conte as peças nas 3 caixas."
                     },
                     {
                       "certo": 7,
                       "erros": [
                         {
                           "valor": 6,
-                          "fala": "Com 6 dá para não ter 4. Conte a peça a mais."
+                          "fala": "Com essas ainda dá para não ter 3. Conte a peça a mais."
+                        },
+                        {
+                          "valor": 9,
+                          "fala": "Esse é 3 em todas. Basta uma caixa com 3."
+                        },
+                        {
+                          "valor": 3,
+                          "fala": "3 é numa caixa só, se tiver sorte. Garantir é no pior caso."
                         }
                       ],
-                      "outro": "Some a peça que fez 4: 6 mais 1."
+                      "outro": "Some a peça que fez 3 ao pior caso."
                     }
                   ],
                   "falas": [
-                    "Quantas peças garantem 4 numa caixa? Monte o pior caso: 3 em cada.",
-                    "3 em cada: é o pior caso. Complete o registro: 3 + 3 é quanto?",
-                    "6 peças e ainda nenhuma caixa com 4. Ponha mais uma.",
-                    "Mais uma fez 4 numa caixa! Complete: 6 + 1 é quanto?"
+                    "Quantas peças garantem 3 numa caixa, com 3 caixas? Monte o pior caso: 2 em cada.",
+                    "Todas com 2: é o pior caso. Registre quantas peças há nas caixas.",
+                    "Ainda nenhuma caixa com 3. Ponha mais uma.",
+                    "Mais uma fez 3 numa caixa! Registre: quantas peças ao todo?"
                   ],
-                  "explanation": "Isso! No pior caso, 3 em cada: 6. Mais uma garante 4: 7.",
+                  "explanation": "Isso! No pior caso, 2 em cada uma das 3 caixas: 6. A peça seguinte garante 3: 7.",
                   "previsao": 1,
                   "situacao": {
-                    "metodo": 0,
+                    "metodo": 2,
                     "falasMetodos": [
-                      "É a mesma matemática da aula: 3 pretas e 3 brancas são 6 sem 4 iguais. A 7ª garante.",
-                      "Pode sair, mas não é garantido: 2 pretas e 2 brancas também são 4 meias.",
-                      "Faz sentido na vida, mas não responde: a pergunta é quantas tirar sem olhar."
+                      "Podem sair, mas não é garantido: 3 parafusos podem ser de 3 tamanhos diferentes.",
+                      "Faz sentido na vida, mas não responde: a pergunta é quantos pegar sem olhar.",
+                      "É a mesma matemática da aula: 2 de cada um dos 5 tamanhos são 10, sem 3 iguais. O 11º garante."
                     ],
-                    "certa": 1,
+                    "certa": 0,
                     "falas": [
-                      "Média não garante: o pior caso com 6 é 3 e 3, e nenhuma cor chega a 4.",
-                      "Isso! No pior caso, 3 em cada: 6. Mais uma garante 4: 7.",
-                      "As 2 cores entram na conta, mas sozinhas não dão o 7: são 2 × 3 + 1."
+                      "Isso! No pior caso, 2 em cada uma das 3 caixas: 6. A peça seguinte garante 3: 7.",
+                      "Ser ímpar não decide: para garantir 4 iguais, seriam 16 parafusos, um número par.",
+                      "O total da caixa não muda a conta: com 20 ou com 200 parafusos, o pior caso é 2 de cada tamanho."
                     ]
                   }
                 }
@@ -126,85 +128,93 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: para garantir, pense no pior caso: espalhe o máximo.",
+              "rever": "No vídeo: o pior caso espalha o máximo, sem chegar à meta em nenhuma caixa.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora 4 caixas. Pior caso: ponha sem deixar 4 numa. Toque na caixa para pôr.",
+                "prompt": "Agora 6 caixas e a mesma meta: 3 numa. Pior caso: ponha sem deixar 3 numa. Toque na caixa para pôr.",
                 "hints": [
-                  "Encha todas as caixas por igual, uma de cada vez.",
-                  "Com todas com 3, o que faz a próxima peça?"
+                  "Encha todas as caixas por igual, uma peça de cada vez.",
+                  "Com todas no limite, o que faz a próxima peça?"
                 ],
                 "config": {
                   "mechanic": "aula_con_caixas",
                   "momento": 2,
-                  "caixas": 4,
-                  "limite": 3,
-                  "pecas": 16,
+                  "caixas": 6,
+                  "limite": 2,
+                  "pecas": 15,
                   "lacunas": [2],
-                  "plano": ["Pior caso: 3 em cada", "Mais uma", "Contar"],
+                  "plano": ["Pior caso: 2 em cada", "Mais uma", "Contar"],
                   "tema": "#7036a7",
                   "previsao": {
-                    "pergunta": "Com 4 caixas, precisa de 14 peças ou mais?",
-                    "opcoes": ["Menos de 14", "14 ou mais"]
+                    "pergunta": "O dobro de caixas e a mesma meta. Precisa do dobro de peças?",
+                    "opcoes": ["Sim, o dobro", "Não, menos que o dobro"]
                   },
                   "situacao": {
-                    "contexto": "Num grupo, cada pessoa nasceu numa das 4 estações do ano. Quantas pessoas garantem 4 nascidas na mesma estação?",
+                    "contexto": "Numa turma do cursinho, quantas pessoas garantem 3 que fazem aniversário no mesmo mês?",
                     "metodos": [
-                      "Fazer uma enquete no grupo",
-                      "4 pessoas por estação: 4 × 4 = 16",
-                      "Pior caso: 3 por estação, e mais 1"
+                      "3 por mês: 3 × 12 = 36",
+                      "Pior caso: 2 por mês, e mais 1",
+                      "Perguntar a data de cada pessoa"
                     ],
-                    "pergunta": "Por que dá para confiar em 13?",
+                    "pergunta": "Por que dá para confiar em 25?",
                     "razoes": [
-                      "Com 12 pode haver 3 em cada estação; com 13, alguma passa de 3.",
-                      "Porque 13 é o dobro de 6, mais 1.",
-                      "Porque cada estação tem 3 meses."
+                      "Porque 25 é a metade de 50.",
+                      "Com 24 pode haver 2 em cada mês; com 25, algum mês passa de 2.",
+                      "Porque o ano tem 365 dias."
                     ]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_con_caixas",
-                  "espalhar": "Com 4 numa caixa ficou fácil. Espalhe.",
+                  "espalhar": "Com 3 numa caixa ficou fácil. Espalhe.",
                   "registro": [
                     {
                       "certo": 13,
                       "erros": [
                         {
                           "valor": 12,
-                          "fala": "Com 12 todas ficam com 3."
+                          "fala": "Com essas ainda dá para ter 2 em cada caixa. Conte a peça a mais."
                         },
                         {
-                          "valor": 16,
-                          "fala": "16 é 4 em todas. Basta uma caixa com 4."
+                          "valor": 18,
+                          "fala": "Esse é 3 em todas. Basta uma caixa com 3."
                         },
                         {
-                          "valor": 4,
-                          "fala": "4 é numa caixa só, se tiver sorte. Garantir é no pior caso."
+                          "valor": 14,
+                          "fala": "Uma peça além do pior caso já basta. Confira as peças postas."
+                        },
+                        {
+                          "valor": 7,
+                          "fala": "Esse era com 3 caixas. Agora são 6: o pior caso cresceu."
+                        },
+                        {
+                          "valor": 3,
+                          "fala": "3 é numa caixa só, se tiver sorte. Garantir é no pior caso."
                         }
                       ],
                       "outro": "Conte as peças postas: o pior caso e mais uma."
                     }
                   ],
                   "falas": [
-                    "Agora 4 caixas. Pior caso: ponha sem deixar 4 numa. Toque na caixa para pôr.",
-                    "Todas com 3: é o pior caso. E a próxima peça?",
-                    "Com mais uma, uma caixa ficou com 4! Quantas peças garantem 4?"
+                    "Agora 6 caixas e a mesma meta: 3 numa. Pior caso: ponha sem deixar 3 numa. Toque na caixa para pôr.",
+                    "Todas com 2: é o pior caso. E a próxima peça?",
+                    "Com mais uma, uma caixa ficou com 3! Quantas peças garantem 3?"
                   ],
-                  "explanation": "Isso! Com 12, todas podem ficar com 3. Com 13, alguma fica com 4.",
-                  "previsao": 0,
+                  "explanation": "Isso! Com 12, pode ser 2 em cada uma das 6 caixas. A 13ª força uma caixa a ter 3.",
+                  "previsao": 1,
                   "situacao": {
-                    "metodo": 2,
+                    "metodo": 1,
                     "falasMetodos": [
-                      "Faz sentido na vida, mas não responde: a pergunta é quantas pessoas garantem, em qualquer grupo.",
-                      "16 garante, mas não é o menor: com 13 já não dá para ter só 3 em cada estação.",
-                      "É a mesma matemática da aula: 3 × 4 = 12 ainda pode ter 3 em cada. A 13ª pessoa garante 4."
+                      "36 garante, mas não é o menor: com 25 já não dá para ter só 2 em cada mês.",
+                      "É a mesma matemática da aula: 2 × 12 = 24 ainda pode ter 2 em cada mês. A 25ª pessoa garante 3.",
+                      "Faz sentido na vida, mas não responde: a pergunta é quantas pessoas garantem, em qualquer turma."
                     ],
-                    "certa": 0,
+                    "certa": 1,
                     "falas": [
-                      "Isso! Com 12, todas podem ficar com 3. Com 13, alguma fica com 4.",
-                      "É conta solta: 2 × 6 + 1 = 13 por acaso. O que conta é 4 estações × 3 + 1.",
-                      "Os meses não entram: com 6 estações seriam 6 × 3 + 1 = 19 pessoas."
+                      "É conta solta: 25 sai de 12 meses × 2 + 1, não de 50 ÷ 2.",
+                      "Isso! Com 12, pode ser 2 em cada uma das 6 caixas. A 13ª força uma caixa a ter 3.",
+                      "Os dias não entram: as caixas desta conta são os 12 meses."
                     ]
                   }
                 }
@@ -216,14 +226,14 @@
     },
     {
       "key": "video-13-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 13-gavetas.roteiro.md, Parte 7."
+      "plannedVideo": "Título: Conferir a solução: o parafuso que faltava\n\nFala integral e direção visual no roteiro 13-gavetas.roteiro.md, Parte 3."
     }
   ],
   "sections": [
     {
       "key": "ideia",
-      "title": "A ideia que organiza a solução",
-      "objective": "Explicar e aplicar garantir exige olhar o pior caso, conferindo condições e resultado.",
+      "title": "Sorte não é garantia",
+      "objective": "Montar o pior caso de uma distribuição (o máximo de peças sem chegar à meta em nenhuma caixa), escrever a quantidade que garante como n vezes k menos um, mais um, e justificar por que uma situação de sorte não prova garantia.",
       "intent": "explanation",
       "blockKeys": ["video-13-ideia"],
       "workspaceKey": null,
@@ -236,8 +246,8 @@
     },
     {
       "key": "ideia-1",
-      "title": "Quando uma repetição é certa",
-      "objective": "Explicar e aplicar garantir exige olhar o pior caso, conferindo condições e resultado.",
+      "title": "Mais caixas, a mesma meta",
+      "objective": "Montar o pior caso de uma distribuição (o máximo de peças sem chegar à meta em nenhuma caixa), escrever a quantidade que garante como n vezes k menos um, mais um, e justificar por que uma situação de sorte não prova garantia.",
       "intent": "explanation",
       "blockKeys": ["video-13-ideia-1"],
       "workspaceKey": null,
@@ -249,65 +259,9 @@
       }
     },
     {
-      "key": "ideia-2",
-      "title": "Inventar os grupos certos",
-      "objective": "Explicar e aplicar garantir exige olhar o pior caso, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-13-ideia-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-13-ideia-2"]
-      }
-    },
-    {
-      "key": "ideia-3",
-      "title": "Quando repetir é inevitável",
-      "objective": "Explicar e aplicar garantir exige olhar o pior caso, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-13-ideia-3"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-13-ideia-3"]
-      }
-    },
-    {
-      "key": "ideia-4",
-      "title": "Garantias no pior caso",
-      "objective": "Explicar e aplicar garantir exige olhar o pior caso, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-13-ideia-4"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-13-ideia-4"]
-      }
-    },
-    {
-      "key": "ideia-5",
-      "title": "Distribuições e limites",
-      "objective": "Explicar e aplicar garantir exige olhar o pior caso, conferindo condições e resultado.",
-      "intent": "explanation",
-      "blockKeys": ["video-13-ideia-5"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-13-ideia-5"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Explicar e aplicar garantir exige olhar o pior caso, conferindo condições e resultado.",
+      "objective": "Montar o pior caso de uma distribuição (o máximo de peças sem chegar à meta em nenhuma caixa), escrever a quantidade que garante como n vezes k menos um, mais um, e justificar por que uma situação de sorte não prova garantia.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,
@@ -320,8 +274,8 @@
     },
     {
       "key": "conferir",
-      "title": "Uma escolha sua",
-      "objective": "Explicar e aplicar garantir exige olhar o pior caso, conferindo condições e resultado.",
+      "title": "Conferir a solução: o parafuso que faltava",
+      "objective": "Montar o pior caso de uma distribuição (o máximo de peças sem chegar à meta em nenhuma caixa), escrever a quantidade que garante como n vezes k menos um, mais um, e justificar por que uma situação de sorte não prova garantia.",
       "intent": "explanation",
       "blockKeys": ["video-13-conferir"],
       "workspaceKey": null,
@@ -333,5 +287,13 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
+  "retireBlockKeys": [
+    "verificacao",
+    "faca-voce-explorar",
+    "faca-voce-aplicar",
+    "video-13-ideia-2",
+    "video-13-ideia-3",
+    "video-13-ideia-4",
+    "video-13-ideia-5"
+  ]
 }
