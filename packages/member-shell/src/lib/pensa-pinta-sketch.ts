@@ -1,4 +1,4 @@
-import { faiscaPintaSketchId } from '@sistemazero/core/pensa/faisca'
+import { faiscaPintaSketchId, isFaiscaPintaSketchId } from '@sistemazero/core/pensa/faisca'
 import type { PensaPintaSketchOrigin } from '@sistemazero/pensa'
 import type { PintaWorkshopAsset } from '@sistemazero/pinta/assets'
 import { z } from 'zod'
@@ -24,7 +24,9 @@ const journeySchema = z.object({
   boardId: z.uuid(),
   nodeId: z.uuid(),
   art: z.string(),
-  image: z.string().max(PENSA_BOARD_IMAGE_MAX_CHARS).optional(),
+  returned: z
+    .object({ image: z.string().max(PENSA_BOARD_IMAGE_MAX_CHARS), source: z.string() })
+    .optional(),
 })
 
 function readJourney(viewerId: string, boardId: string) {
@@ -51,20 +53,23 @@ export function rememberPensaSketchOrigin(
 
 export function takePensaSketchReturn(viewerId: string, boardId: string) {
   const journey = readJourney(viewerId, boardId)
-  if (!journey?.image) return null
+  if (!journey?.returned || !isFaiscaPintaSketchId(boardId, journey.returned.source)) return null
   sessionStorage.removeItem(returnKey)
   return {
     nodeId: journey.nodeId,
     art: journey.art,
-    source: faiscaPintaSketchId(boardId),
-    image: journey.image,
+    ...journey.returned,
   }
 }
 
-export function pintaReturnToPensaPlan(viewerId: string, boardId: string, namespace: string) {
+export function pintaReturnToPensaPlan(
+  viewerId: string,
+  boardId: string,
+  namespace: string,
+  assetId: string,
+) {
   const original = readJourney(viewerId, boardId)
-  if (!original || original.image) return undefined
-  const assetId = faiscaPintaSketchId(boardId)
+  if (!original || original.returned || !isFaiscaPintaSketchId(boardId, assetId)) return undefined
   return {
     assetId,
     async apply(signal: AbortSignal) {
@@ -72,7 +77,10 @@ export function pintaReturnToPensaPlan(viewerId: string, boardId: string, namesp
       signal.throwIfAborted()
       const current = readJourney(viewerId, boardId)
       if (current?.token !== original.token) throw new Error('A ida do Pensa mudou.')
-      sessionStorage.setItem(returnKey, JSON.stringify({ ...original, image }))
+      sessionStorage.setItem(
+        returnKey,
+        JSON.stringify({ ...original, returned: { image, source: assetId } }),
+      )
       window.location.replace(pensaIdeaBoardPath(boardId))
     },
   }
@@ -97,7 +105,22 @@ export async function openPensaSketchInPinta(input: {
 async function loadOrCreatePensaSketch(input: Parameters<typeof openPensaSketchInPinta>[0]) {
   const { boardId, viewerId, persistence, existsInAccount, signal } = input
   signal.throwIfAborted()
-  const id = faiscaPintaSketchId(boardId)
+  const story = await loadPensaIdeaStory(boardId, viewerId, signal)
+  const strokes = story?.tracosQuem
+  const art = strokes?.length ? JSON.stringify(strokes) : story?.imagens?.quem
+  const journey = readJourney(viewerId, boardId)
+  if (journey && art !== journey.art) throw new Error('Quem? mudou antes de abrir o desenho.')
+  let id = story?.personagemPintaId
+  if (!id || !isFaiscaPintaSketchId(boardId, id)) {
+    if (!strokes?.length) throw new Error('O desenho do Pensa não veio.')
+    // Um novo rascunho recebe a sua própria cópia. O mesmo rascunho conserva as edições no Pinta.
+    const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(art))
+    const version = Array.from(new Uint8Array(hash, 0, 5), (byte) =>
+      byte.toString(16).padStart(2, '0'),
+    ).join('')
+    id = faiscaPintaSketchId(boardId, version)
+  }
+  signal.throwIfAborted()
   const local = await persistence.loadAssetById(id)
   signal.throwIfAborted()
   if (local) return id
@@ -108,8 +131,7 @@ async function loadOrCreatePensaSketch(input: Parameters<typeof openPensaSketchI
     return id
   }
 
-  const story = await loadPensaIdeaStory(boardId, viewerId, signal)
-  if (!story?.tracosQuem?.length) throw new Error('O desenho do Pensa não veio.')
+  if (!strokes?.length) throw new Error('O desenho do Pensa não está no Pinta.')
   const { createPintaPensaSketch, PINTA_LIMITS } = await import('@sistemazero/pinta/assets')
   const indexed = await persistence.listGalleryIndex?.()
   const assets = indexed ? [...indexed.assets, ...indexed.cards] : await persistence.listAllAssets()
@@ -118,7 +140,7 @@ async function loadOrCreatePensaSketch(input: Parameters<typeof openPensaSketchI
 
   const taken = new Set(assets.map((asset) => asset.name))
   const name = uniqueCreationName('meu-personagem', taken, PINTA_LIMITS.maxNameChars)
-  const drawing = createPintaPensaSketch(id, name, story.tracosQuem)
+  const drawing = createPintaPensaSketch(id, name, strokes)
   await persistence.persistAsset(drawing)
   return id
 }

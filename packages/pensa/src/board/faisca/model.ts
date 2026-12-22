@@ -27,7 +27,7 @@ import {
   type PensaBoardNode,
   pensaBoardNode,
 } from '@sistemazero/core/pensa'
-import { faiscaPintaSketchId } from '@sistemazero/core/pensa/faisca'
+import { isFaiscaPintaSketchId } from '@sistemazero/core/pensa/faisca'
 import type { PensaPintaSketchOrigin } from '../../core/types'
 
 export const FAISCA_SLOT_IDS = PENSA_FAISCA_SLOTS
@@ -210,8 +210,9 @@ export function faiscaPolishOrigin(
   const who = view.items.quem
   if (!who) return null
   if (who.strokes?.length) return { nodeId: who.nodeId, art: JSON.stringify(who.strokes) }
-  const source = `${PINTA_PREFIX}${faiscaPintaSketchId(boardId)}`
-  if (who.image && doc.nodes.find((node) => node.id === who.nodeId)?.labels.includes(source)) {
+  const node = who.image && doc.nodes.find((node) => node.id === who.nodeId)
+  const source = node && labelValue(node, PINTA_PREFIX)
+  if (who.image && source && isFaiscaPintaSketchId(boardId, source)) {
     return { nodeId: who.nodeId, art: who.image }
   }
   return null

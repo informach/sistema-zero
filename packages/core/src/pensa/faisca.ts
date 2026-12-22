@@ -21,6 +21,7 @@ export {
   faiscaPintaSketchId,
   faiscaSketchPaths,
   faiscaSketchSprite,
+  isFaiscaPintaSketchId,
   strokePath,
 } from './faisca-sketch'
 

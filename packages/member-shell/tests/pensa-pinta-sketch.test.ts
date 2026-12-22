@@ -15,6 +15,17 @@ test('Caprichar cria um vetor editável e reencontra a mesma cópia na segunda v
     ...pensaBoardNode('group', 30, 45),
     labels: [`faisca:${slot}`],
   }))
+  let who = {
+    ...pensaBoardNode('drawing', 30, 60),
+    groupId: groups[0]?.id,
+    strokes: [
+      [{ x: 20, y: 20 }],
+      [
+        { x: 10, y: 20 },
+        { x: 30, y: 45 },
+      ],
+    ],
+  }
   globalThis.fetch = Object.assign(
     async () =>
       Response.json({
@@ -24,20 +35,7 @@ test('Caprichar cria um vetor editável e reencontra a mesma cópia na segunda v
         document: {
           version: 1,
           title: 'Minha ideia',
-          nodes: [
-            ...groups,
-            {
-              ...pensaBoardNode('drawing', 30, 60),
-              groupId: groups[0]?.id,
-              strokes: [
-                [{ x: 20, y: 20 }],
-                [
-                  { x: 10, y: 20 },
-                  { x: 30, y: 45 },
-                ],
-              ],
-            },
-          ],
+          nodes: [...groups, who],
           links: [],
         },
       }),
@@ -71,4 +69,29 @@ test('Caprichar cria um vetor editável e reencontra a mesma cópia na segunda v
   expect(await openPensaSketchInPinta(options)).toBe(id)
   expect(persistAsset).toHaveBeenCalledTimes(1)
   expect(saved.get(id)?.name).toBe('meu-personagem-colorido')
+
+  who = {
+    ...who,
+    strokes: [
+      [
+        { x: 80, y: 20 },
+        { x: 100, y: 70 },
+        { x: 50, y: 35 },
+      ],
+    ],
+  }
+  const newId = await openPensaSketchInPinta(options)
+  expect(newId).not.toBe(id)
+  expect(persistAsset).toHaveBeenCalledTimes(2)
+  expect(saved.get(id)?.name).toBe('meu-personagem-colorido')
+
+  who = {
+    ...who,
+    kind: 'image',
+    strokes: [],
+    labels: [`pinta:${id}`],
+    image: 'data:image/webp;base64,UklGRgAAAA',
+  }
+  expect(await openPensaSketchInPinta(options)).toBe(id)
+  expect(persistAsset).toHaveBeenCalledTimes(2)
 })

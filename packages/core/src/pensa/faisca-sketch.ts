@@ -8,8 +8,17 @@ export const FAISCA_SKETCH_SPRITE_SIZE = 256
 export const FAISCA_SKETCH_INK = { color: '#0f1a33', width: 10 } as const
 
 /** Identifica a cópia editável criada pelo Caprichar para este quadro. */
-export function faiscaPintaSketchId(boardId: string): string {
-  return `pensa-${boardId.toLowerCase()}`
+export function faiscaPintaSketchId(boardId: string, version?: string): string {
+  const base = `pensa-${boardId.toLowerCase()}`
+  return version ? `${base}-${version}` : base
+}
+
+export function isFaiscaPintaSketchId(boardId: string, assetId: string): boolean {
+  const base = faiscaPintaSketchId(boardId)
+  return (
+    assetId === base ||
+    (assetId.startsWith(`${base}-`) && /^[0-9a-f]{10}$/.test(assetId.slice(base.length + 1)))
+  )
 }
 
 export function strokePath(stroke: readonly Point[]): string {

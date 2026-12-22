@@ -322,7 +322,11 @@ test('Caprichar leva a arte confirmada no plano para um sprite independente no j
   const image = 'data:image/webp;base64,UklGRhoAAABXRUJQVlA4TA0AAAAvAAAAEAcQERGIiP4HAA=='
   let imports = 0
   const { id } = await openCenaProjectFromPensaStory(
-    { ...story, personagemPintaId: faiscaPintaSketchId(boardId), imagens: { quem: image } },
+    {
+      ...story,
+      personagemPintaId: faiscaPintaSketchId(boardId, '12ab34cd56'),
+      imagens: { quem: image },
+    },
     {
       namespace,
       boardId,

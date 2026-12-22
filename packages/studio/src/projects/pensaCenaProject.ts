@@ -9,7 +9,7 @@
  * blocos); a faixa "Minha ideia" do editor lê a história de novo a cada abertura.
  */
 import {
-  faiscaPintaSketchId,
+  isFaiscaPintaSketchId,
   type PensaFaiscaStory,
   pensaIdeaProjectId,
 } from '@sistemazero/core/pensa/faisca'
@@ -80,7 +80,7 @@ export async function openCenaProjectFromPensaStory(
   const source = story.personagemPintaId
   const image = story.imagens?.quem
   const actor =
-    source && source !== faiscaPintaSketchId(options.boardId) && image && options.loadActor
+    source && !isFaiscaPintaSketchId(options.boardId, source) && image && options.loadActor
       ? await options.loadActor(source, image).catch(() => null)
       : null
   signal?.throwIfAborted()

@@ -272,7 +272,7 @@ export function PintaClient({
   const pensaPlanReturn = useMemo(
     () =>
       session?.pensaDrawingId && viewerId && pensaBoardId
-        ? pintaReturnToPensaPlan(viewerId, pensaBoardId, localNamespace)
+        ? pintaReturnToPensaPlan(viewerId, pensaBoardId, localNamespace, session.pensaDrawingId)
         : undefined,
     [session?.pensaDrawingId, viewerId, pensaBoardId, localNamespace],
   )
