@@ -127,6 +127,13 @@
       "when": 1797954148530,
       "tag": "0017_trusted_play_links_and_guardian_admission",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1797957271414,
+      "tag": "0018_sponsored_play_guests",
+      "breakpoints": true
     }
   ]
 }

@@ -471,6 +471,22 @@ dbTest(
   },
 )
 
+dbTest('5.4: o convidado gratuito nunca recebe a vez de anfitrião', async () => {
+  const ctx = await setup()
+  const { rig, invitations, host, room, store } = ctx
+  const { invitation } = await invitations.issue(host, room.roomId)
+  const visitor = childOf(host, 'Convidada')
+  await seated(ctx, visitor, invitation.code)
+  // O lugar foi reservado pela sessão de convidado (como a borda a injeta para o convidado).
+  await rig.db.sql`
+    update multiplayer.room_participants set session_kind='guest', session_id=${randomUUID()},
+      session_account_id=${host.accountId}
+    where room_id=${room.roomId} and profile_id=${visitor.subjectId}`
+  expect(
+    await store.transferHost(room.roomId, room.generation, host.subjectId, [visitor.subjectId]),
+  ).toEqual({ kind: 'none' })
+})
+
 dbTest(
   'sem anfitrião (5.5): a reserva recusa gente nova; quem tem lugar e quem hospedava voltam',
   async () => {

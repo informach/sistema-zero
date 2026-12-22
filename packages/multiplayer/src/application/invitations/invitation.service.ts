@@ -1,4 +1,5 @@
 import { createHash, randomUUID } from 'node:crypto'
+import { parseSponsoredGuestNickname } from '@sistemazero/core/family-identity/sponsored-play'
 import { TEAM_ROLES } from '@sistemazero/core/identity'
 import type { HostingSession } from '@sistemazero/core/multiplayer/hosting-decision'
 import {
@@ -145,16 +146,24 @@ export class InvitationService {
     const profileId = actor.subjectId.toLowerCase()
     // Quem hospeda não pede para entrar na própria sala.
     if (profileId === found.room.hostProfileId) return refuse('INVITE_INVALID')
-    const sameFamily = actor.accountId.toLowerCase() === found.room.authorAccountId
+    // 5.4: o convidado gratuito pede SEMPRE como criança de outra família (espera o responsável que
+    // o criou, ou o vínculo de confiança), mesmo quando esse responsável é da família da sala.
+    const guest = actor.session?.kind === 'guest'
+    const sameFamily = !guest && actor.accountId.toLowerCase() === found.room.authorAccountId
     const kids = actor.edge?.['x-auth-kids-context'] === 'student'
-    // 5.3b: de outra conta, só a criança na sessão dela de estudante. O adulto não pede: convidado
-    // adulto não existe (os convidados da 5.4 são perfis com responsável).
-    if (!sameFamily && !kids) return refuse('SPACE_FORBIDDEN', 'other_family_adult')
+    // 5.3b: de outra conta, só a criança na sessão dela de estudante ou o convidado. O adulto não
+    // pede: convidado adulto não existe (os convidados da 5.4 são perfis com responsável).
+    if (!sameFamily && !kids && !guest) return refuse('SPACE_FORBIDDEN', 'other_family_adult')
     const now = this.deps.clock()
     const decision = await this.deps.policy.authorizeParticipation({ actor, now })
     if (!decision.allowed) return refuse(decision.reason)
-    // Quem hospeda vê de outra família só o apelido público; sem ele, o pedido não nasce.
-    const label = sameFamily ? labelOf(actor) : await this.publicNickname(profileId)
+    // Quem hospeda vê de outra família só o apelido público (do convidado, o apelido montado e
+    // assinado no token); sem ele, o pedido não nasce.
+    const label = guest
+      ? guestLabelOf(actor)
+      : sameFamily
+        ? labelOf(actor)
+        : await this.publicNickname(profileId)
     if (label === null) return refuse('SPACE_FORBIDDEN', 'public_nickname_required')
     return this.inRoom(found.room.id, async (context, room) => {
       const at = this.deps.clock()
@@ -232,7 +241,11 @@ export class InvitationService {
           status: sameFamily || link ? 'pending' : 'guardian_pending',
           displayLabel: label,
           participantAccountId: actor.accountId.toLowerCase(),
-          participantAudience: actor.edge?.['x-auth-kids-context'] !== undefined ? 'kids' : 'adult',
+          participantAudience: guest
+            ? 'guest'
+            : actor.edge?.['x-auth-kids-context'] !== undefined
+              ? 'kids'
+              : 'adult',
           participantTeam: TEAM.has(actor.role),
           hostProfileId: room.hostProfileId,
           guardianVia: sameFamily ? 'same_family' : link ? 'trusted_link' : null,
@@ -445,7 +458,7 @@ export class InvitationService {
     | { state: 'exempt' }
     | {
         state: 'participant'
-        participant: { accountId: string; profileId: string; audience: 'kids' | 'adult' }
+        participant: { accountId: string; profileId: string; audience: 'kids' | 'adult' | 'guest' }
         /** A sessão com que a pessoa reservou o lugar pela última vez (5.5). */
         session: HostingSession | null
       }
@@ -946,6 +959,22 @@ function viaRevokedLink(row: {
   linkRevokedAt: Date | null
 }): boolean {
   return row.request.guardianVia === 'trusted_link' && row.linkRevokedAt !== null
+}
+
+/**
+ * O rótulo do convidado gratuito (5.4): o apelido montado que a borda injetou do token assinado,
+ * conferido na forma exata ("Raposa Roxa 14"). Fora da forma: `null` (o pedido não nasce).
+ */
+function guestLabelOf(actor: MultiplayerActor): string | null {
+  const raw = actor.edge?.['x-auth-profile-name']
+  if (!raw) return null
+  let name = raw
+  try {
+    name = decodeURIComponent(raw)
+  } catch {
+    return null
+  }
+  return parseSponsoredGuestNickname(name) ? name : null
 }
 
 /**

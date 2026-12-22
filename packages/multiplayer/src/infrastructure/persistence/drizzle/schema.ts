@@ -236,9 +236,10 @@ export const roomParticipants = multiplayer.table(
      * A sessão com que a pessoa reservou o lugar pela última vez (5.5) e a conta dona dela (na
      * criança com dois responsáveis, a do aparelho usado). A reconferência do lugar a prova no
      * Auth; sessão que deixou de valer tira a pessoa. `null`: lugar de antes da 5.5 ou sem sessão
-     * própria, que a reconferência nega.
+     * própria, que a reconferência nega. `guest` (5.4): a sessão do convidado gratuito, com a conta
+     * do responsável que o criou.
      */
-    sessionKind: text('session_kind', { enum: ['regular', 'study'] }),
+    sessionKind: text('session_kind', { enum: ['regular', 'study', 'guest'] }),
     sessionId: uuid('session_id'),
     sessionAccountId: uuid('session_account_id'),
   },
@@ -246,7 +247,7 @@ export const roomParticipants = multiplayer.table(
     primaryKey({ columns: [t.roomId, t.profileId] }),
     strictCheck(
       'room_participant_session_shape',
-      sql`(${t.sessionKind} is null) = (${t.sessionId} is null) and (${t.sessionKind} is null) = (${t.sessionAccountId} is null) and (${t.sessionKind} is null or ${t.sessionKind} in ('regular','study'))`,
+      sql`(${t.sessionKind} is null) = (${t.sessionId} is null) and (${t.sessionKind} is null) = (${t.sessionAccountId} is null) and (${t.sessionKind} is null or ${t.sessionKind} in ('regular','study','guest'))`,
     ),
     strictCheck('room_participant_slot_range', sql`${t.slot} between 1 and 4`),
     strictCheck('room_participant_epoch_range', sql`${t.seatEpoch} between 1 and 4294967295`),
@@ -397,7 +398,8 @@ export const admissionRequests = multiplayer.table(
     displayLabel: text('display_label'),
     /** Etapa 5.3c: a conta e o público de quem pediu (a sessão), para reconferir o lugar sem ela. */
     participantAccountId: uuid('participant_account_id'),
-    participantAudience: text('participant_audience', { enum: ['kids', 'adult'] }),
+    /** 5.4: `guest` = o convidado gratuito (a conta é a do responsável que o criou). */
+    participantAudience: text('participant_audience', { enum: ['kids', 'adult', 'guest'] }),
     /** A equipe (papel da sessão) entrou por pedido: a reconferência por lugar não a trata como criança. */
     participantTeam: boolean('participant_team').notNull().default(false),
     /**
@@ -430,10 +432,10 @@ export const admissionRequests = multiplayer.table(
       'admission_guardian_via_allowed',
       sql`${t.guardianVia} is null or ${t.guardianVia} in ('same_family','guardian','trusted_link')`,
     ),
-    // Esperando o responsável: só criança, e a espera ainda não foi cumprida por nenhum caminho.
+    // Esperando o responsável: só criança ou convidado (5.4), e a espera ainda não foi cumprida.
     strictCheck(
       'admission_guardian_pending_shape',
-      sql`${t.status} <> 'guardian_pending' or (${t.guardianVia} is null and ${t.participantAudience} = 'kids' and ${t.trustedLinkId} is null)`,
+      sql`${t.status} <> 'guardian_pending' or (${t.guardianVia} is null and ${t.participantAudience} in ('kids','guest') and ${t.trustedLinkId} is null)`,
     ),
     strictCheck(
       'admission_guardian_proof',
@@ -447,7 +449,7 @@ export const admissionRequests = multiplayer.table(
     strictCheck('admission_expiry_order', sql`${t.expiresAt} > ${t.createdAt}`),
     strictCheck(
       'admission_participant_audience_allowed',
-      sql`${t.participantAudience} is null or ${t.participantAudience} in ('kids','adult')`,
+      sql`${t.participantAudience} is null or ${t.participantAudience} in ('kids','adult','guest')`,
     ),
     strictCheck(
       'admission_label_length',

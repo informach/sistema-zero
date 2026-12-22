@@ -67,7 +67,8 @@ export interface HostingPolicy {
     readonly participant: {
       readonly accountId: string
       readonly profileId: string
-      readonly audience: 'kids' | 'adult'
+      /** 5.4: `guest` = o convidado gratuito (a conta é a do responsável que o criou). */
+      readonly audience: 'kids' | 'adult' | 'guest'
     }
     /** A sessão com que a pessoa reservou o lugar (5.5). */
     readonly session: HostingSession | null

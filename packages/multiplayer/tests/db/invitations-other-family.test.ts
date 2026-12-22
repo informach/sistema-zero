@@ -321,6 +321,89 @@ dbTest(
   },
 )
 
+/**
+ * 5.4: o convidado gratuito, como a borda o injeta: o convidado no `sub`, a conta do responsável
+ * que o criou, o apelido montado (assinado no token) e a sessão de convidado.
+ */
+function freeGuest(sponsorAccountId: string, nickname = 'Raposa Roxa 14'): MultiplayerActor {
+  const id = randomUUID()
+  const sessionId = randomUUID()
+  return {
+    subjectId: id,
+    accountId: sponsorAccountId,
+    role: 'customer',
+    delegatedSession: true,
+    edge: {
+      'x-auth-user-id': id,
+      'x-auth-account-id': sponsorAccountId,
+      'x-auth-user-role': 'customer',
+      'x-auth-user-status': 'active',
+      'x-auth-profile-name': encodeURIComponent(nickname),
+      'x-auth-guest-session-id': sessionId,
+    },
+    session: { kind: 'guest', sessionId, accountId: sponsorAccountId },
+  }
+}
+
+dbTest(
+  '5.4: o convidado pede como criança de outra família; quem hospeda vê o apelido e ele entra',
+  async () => {
+    const { rooms, invitations, host, room, invitation, guardian, directory } = await setup()
+    const guest = freeGuest(guardian.accountId)
+    // A guarda do convidado é a da conta que o criou (o Members responde pelo Auth).
+    directory.guardians.add(`${guardian.accountId}:${guest.subjectId}`)
+    const asked = await invitations.request(guest, invitation.code)
+    expect(asked.request).toMatchObject({ status: 'guardian_pending', room: null })
+    expect((await invitations.pending(host, room.roomId)).requests).toEqual([])
+    const list = await invitations.guardianPending(guardian, guest.subjectId)
+    expect(list.requests.map((item) => item.id)).toEqual([asked.request.id])
+    await invitations.guardianDecide(guardian, asked.request.id, 'approve')
+    const pending = await invitations.pending(host, room.roomId)
+    expect(pending.requests).toEqual([
+      {
+        id: asked.request.id,
+        label: 'Raposa Roxa 14',
+        otherFamily: true,
+        createdAt: expect.any(String),
+      },
+    ])
+    await invitations.decide(host, room.roomId, asked.request.id, 'approve')
+    await rooms.reserveSeat(guest, { roomId: room.roomId, generation: room.generation })
+    // A reconferência do lugar pergunta pelo convidado, com a sessão de convidado guardada.
+    expect(await invitations.seatStanding(room.roomId, guest.subjectId)).toEqual({
+      state: 'participant',
+      participant: { accountId: guardian.accountId, profileId: guest.subjectId, audience: 'guest' },
+      session: {
+        kind: 'guest',
+        sessionId: guest.session?.sessionId as string,
+        accountId: guardian.accountId,
+      },
+    })
+  },
+)
+
+dbTest(
+  '5.4: convidado do responsável da própria sala também espera; apelido fora da forma não pede',
+  async () => {
+    const { invitations, host, invitation, directory } = await setup()
+    // O responsável que criou o convidado é a própria conta de quem abriu a sala.
+    const own = freeGuest(host.accountId)
+    directory.guardians.add(`${host.accountId}:${own.subjectId}`)
+    expect((await invitations.request(own, invitation.code)).request.status).toBe(
+      'guardian_pending',
+    )
+    // Rótulo livre (nunca deveria vir da borda): o pedido não nasce.
+    expect(
+      await reasonOf(invitations.request(freeGuest(randomUUID(), 'Ana Souza'), invitation.code)),
+    ).toEqual(['SPACE_FORBIDDEN', 'public_nickname_required'])
+    // Responsável de outra conta não vê nem decide pelo convidado alheio.
+    const stranger = adult()
+    expect(await refusalCode(invitations.guardianPending(stranger, own.subjectId))).toBe(
+      'INVITE_INVALID',
+    )
+  },
+)
+
 async function reasonOf(promise: Promise<unknown>): Promise<[string, string | undefined]> {
   try {
     await promise

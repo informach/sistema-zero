@@ -85,6 +85,17 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   manda reconferir os lugares de A na hora, e o lugar aprovado só pelo vínculo desfeito sai
   (`seatStanding` = `removed`, `admitted` = falso). A trava `mp.trust:<criança>` serializa o
   pedido e o desfazer. A 0016 tirou a `trusted_play_links` da fundação (modelo de token, sem uso).
+- **Convidado gratuito (5.4, migration 0018).** A borda o identifica pela sessão de convidado
+  (`x-auth-guest-session-id`, com `x-auth-account-id` = o responsável que o criou e
+  `x-auth-profile-name` = o apelido montado): `actor.session.kind = 'guest'`, sessão delegada.
+  Pede SEMPRE como criança de outra família (nasce `guardian_pending`, `participant_audience =
+  'guest'`; vale o vínculo de confiança), mesmo quando o responsável é da família da sala; quem
+  hospeda vê o apelido do token, conferido na forma exata (`parseSponsoredGuestNickname`; fora
+  dela, `public_nickname_required`). O Members decide o `participate` dele (perfil vivo e sessão de
+  convidado; sem licença nem chave dos pais) e o lugar grava `session_kind = 'guest'`. Nunca
+  hospeda: `MembersHostingPolicy.authorizeRoom` recusa sem perguntar, a construção recusa a sessão
+  delegada e `transferHost` pula o lugar de convidado. Apagar o convidado (Auth) manda o aviso
+  `profile_archived` pelo convidado e a reconferência do lugar o tira.
 - **Quem pode jogar** é só a porta `HostingPolicy`. Na construção, `ConstructionTeamPolicy` (só a
   equipe, falando por si mesma). Não espalhe regra de direito pelos serviços.
 - **Identidade** só dos `x-auth-*` da borda e do `x-internal-token`. Na sessão de perfil,

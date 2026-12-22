@@ -3,16 +3,20 @@ import {
   type HostingEdgeIdentity,
   type HostingSession,
 } from '@sistemazero/core/multiplayer/hosting-decision'
-import { safeEqual } from '@sistemazero/core/security'
+import { GUEST_IDENTITY_HEADERS, safeEqual } from '@sistemazero/core/security'
 import type { MultiplayerActor } from '../../domain/actor'
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
-/** Sessões em nome de outro: perfil de criança na conta, suporte, Kids e o computador da equipe. */
+/**
+ * Sessões em nome de outro: perfil de criança na conta, suporte, Kids, o computador da equipe e o
+ * convidado gratuito (5.4).
+ */
 const DELEGATED_SESSION_HEADERS = [
   'x-auth-account-id',
   'x-auth-impersonator-id',
   'x-auth-kids-context',
   'x-auth-desktop-device-id',
+  GUEST_IDENTITY_HEADERS.sessionId,
 ] as const
 
 export class HttpAuthError extends Error {
@@ -57,10 +61,19 @@ export function actorFromGateway(headers: Headers): MultiplayerActor {
 
 /**
  * A sessão própria que a borda injetou (5.5): a de estudo da criança (`x-auth-kids-session-id`,
- * só com o contexto Kids) ou a regular do adulto (`x-auth-regular-session-id`, que a borda só põe
- * na sessão da própria conta). Valor fora do formato não vira sessão.
+ * só com o contexto Kids), a regular do adulto (`x-auth-regular-session-id`, que a borda só põe
+ * na sessão da própria conta) ou a do convidado gratuito (5.4, `x-auth-guest-session-id`, com a
+ * conta do responsável que o criou). Valor fora do formato, ou misturado, não vira sessão.
  */
 function sessionFromGateway(headers: Headers, accountId: string): HostingSession | null {
+  const guest = headers.get(GUEST_IDENTITY_HEADERS.sessionId)
+  if (guest)
+    return UUID.test(guest) &&
+      headers.get('x-auth-account-id') &&
+      !headers.get('x-auth-kids-context') &&
+      !headers.get('x-auth-regular-session-id')
+      ? { kind: 'guest', sessionId: guest.toLowerCase(), accountId }
+      : null
   const kids = headers.get('x-auth-kids-context')
   const study = headers.get('x-auth-kids-session-id')
   if (kids)
