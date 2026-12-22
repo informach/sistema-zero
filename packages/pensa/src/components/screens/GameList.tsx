@@ -47,6 +47,7 @@ export function GameList({
   joining: boolean
 }) {
   const { readOnly, copy, adapter } = usePensaUi()
+  const canPlan = adapter.aiAllowed !== false
   const [code, setCode] = useState('')
   const codeId = useId()
   const tabs = useRef<HTMLDivElement>(null)
@@ -74,8 +75,9 @@ export function GameList({
       />
       <div className="pz-list__body">
         <p className="pz-lead">
-          Conte o jogo que está na sua cabeça. O Zappy ajuda a dividir em missões, e você constrói
-          uma de cada vez no Estúdio, no Pinta e no Molda.
+          {canPlan
+            ? 'Conte o jogo que está na sua cabeça. O Zappy ajuda a dividir em missões, e você constrói uma de cada vez no Estúdio, no Pinta e no Molda.'
+            : 'Abra um dos seus jogos ou use o código de um amigo para entrar no jogo dele.'}
         </p>
         <div
           className="pz-tabs"
@@ -117,7 +119,7 @@ export function GameList({
           aria-labelledby={archived ? 'pz-tab-archived' : 'pz-tab-active'}
           className="pz-games"
         >
-          {!archived && adapter.aiAllowed !== false ? (
+          {!archived && canPlan ? (
             <article className="pz-new-card">
               <div className="pz-new-card__top">
                 <span className="pz-mark pz-mark--plus" aria-hidden="true">
@@ -203,6 +205,12 @@ export function GameList({
               </article>
             )
           })}
+          {!archived && !canPlan && projects.length === 0 ? (
+            <p className="pz-card pz-empty">
+              Você ainda não tem jogos em andamento.
+              {onOpenBoards ? ' Para começar uma ideia, toque em “Meus quadros de ideias”.' : null}
+            </p>
+          ) : null}
           {archived && projects.length === 0 ? (
             <p className="pz-card pz-empty">
               Nenhum jogo em Guardados. Pelo botão de três pontos de um jogo, dá para guardar.
@@ -249,7 +257,7 @@ export function GameList({
           ) : null}
         </form>
       </div>
-      {!archived && adapter.aiAllowed !== false ? (
+      {!archived && canPlan ? (
         <div className="pz-list__sticky">
           <button
             type="button"

@@ -120,6 +120,7 @@ function PensaWorkspace({
     view?.operation?.status,
     view?.revision?.id,
     adapter.mode,
+    adapter.aiAllowed !== false,
   )
   const kids = adapter.mode === 'kids'
   const copy = pensaCopy(adapter.mode)

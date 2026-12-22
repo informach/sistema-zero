@@ -559,20 +559,24 @@ describe('no PensaBoardApp', () => {
     const undo = within(status.closest('[role="status"]') as HTMLElement).getByRole('button', {
       name: 'Desfazer',
     })
+    // A gravação automática aguarda 700 ms tanto na volta do Pinta quanto ao desfazer.
+    const saveOptions = { timeout: 4000 }
     await waitFor(() => {
       expect(faiscaSlots(document)?.items.quem).toMatchObject({ image, caption: 'Meu amigo' })
       expect(document.nodes.find(({ id }) => id === original.nodeId)?.labels).toEqual([
         `pinta:${source}`,
       ])
       expect(undo.hasAttribute('disabled')).toBe(false)
-    })
+    }, saveOptions)
     fireEvent.click(undo)
-    await waitFor(() =>
-      expect(faiscaSlots(document)?.items.quem).toMatchObject({
-        strokes: previous === 'rascunho' ? strokes : null,
-        image: previous === 'rascunho' ? null : previousImage,
-        caption: 'Meu amigo',
-      }),
+    await waitFor(
+      () =>
+        expect(faiscaSlots(document)?.items.quem).toMatchObject({
+          strokes: previous === 'rascunho' ? strokes : null,
+          image: previous === 'rascunho' ? null : previousImage,
+          caption: 'Meu amigo',
+        }),
+      saveOptions,
     )
     expect(screen.queryByText('Seu desenho está em Quem?')).toBeNull()
   })
