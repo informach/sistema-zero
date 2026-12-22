@@ -62,6 +62,7 @@ export const recipe = z.strictObject({
   versao: z.literal(1),
   cenario: id,
   retomada: z.strictObject({ arte: id, em: time, duracao: z.number().min(0.2).max(2) }).optional(),
+  iris: time.optional(),
   som: z
     .strictObject({
       palma: z.number().min(0).max(1).default(1),
@@ -84,6 +85,7 @@ export const recipe = z.strictObject({
               'trilha',
               'sinal',
               'pedra',
+              'chuva',
             ]),
             volume: z.number().min(0).max(1),
           }),
@@ -145,6 +147,12 @@ export const recipe = z.strictObject({
                 'calcar-tenis',
                 'joinha-cima',
                 'joinha-baixo',
+                'mao-pare',
+                'dedos-andando',
+                'bracos-abertos',
+                'telhado',
+                'dar-mao-d',
+                'dar-mao-e',
               ].includes(v),
             'Pose não cadastrada',
           ),
@@ -242,7 +250,7 @@ export function inspect(e: Entry, r: Recipe) {
     names = [...cast, ...r.pecas.map((p) => p.id)]
   if (
     names.length !== new Set(names).size ||
-    names.some((n) => ['camera', 'marca', 'cenario', 'retomada'].includes(n))
+    names.some((n) => ['camera', 'marca', 'cenario', 'retomada', 'iris'].includes(n))
   )
     throw Error('Identificador repetido ou reservado')
   if (
@@ -736,12 +744,44 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
         dy = ny
       }
     }
+    if (r.iris !== undefined) {
+      const t = time(r.iris)
+      if (t < 0.45 || t + 0.45 > duration) throw Error('Sem margem para a íris')
+      check(t - 0.45, t + 0.45, 'íris')
+      const mask = api.draw(
+        'iris',
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 2400"><circle cx="1200" cy="1200" r="1200" fill="#ffcd53"/><circle cx="1200" cy="1200" r="1112" fill="#fff5db"/></svg>',
+        -240,
+        -660,
+        1,
+        0,
+        duration,
+        false,
+      )
+      const aperture: Key[] = [
+        [0, 0],
+        [t - 0.45, 0],
+        [t - 0.11, 1],
+        [t + 0.11, 1],
+        [t + 0.45, 0],
+      ]
+      for (const axis of ['x', 'y']) {
+        api.key(mask, 's' + axis, aperture)
+        api.key(
+          mask,
+          axis,
+          aperture.map(([at, v]) => [at, 1200 * (1 - v)]),
+        )
+      }
+    }
     for (const g of r.gestos) {
       const t = time(g.em),
         box = boxes.get(g.ator)!
       if (t < box.start || t + (g.segundos ?? 0) > box.end)
         throw Error('Gesto fora de cena ' + g.ator)
       check(t - 0.22, t, g.ator)
+      if (g.pose === 'telhado') check(t - 0.64, t, g.ator)
+      if (g.pose === 'dedos-andando') check(t, t + 0.88, g.ator)
       if (g.pose === 'palma') cue('palma', t, r.som.palma)
       if (['bater-asas', 'vestir-meia', 'calcar-tenis'].includes(g.pose)) {
         if (!g.segundos || g.segundos < 1)

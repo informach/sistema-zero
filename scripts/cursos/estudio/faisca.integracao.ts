@@ -105,3 +105,33 @@ test('Faísca • o teste da abelha para na pedra e a borboleta aguarda a previs
     'onde você acha que o voo vai parar? Aponte.',
   )
 })
+
+test('Faísca • os sinais, os gestos e as condições da aula 6 continuam distintos', () => {
+  const partes = clips.filter((e) => e.curso === 'computacao-faisca' && e.c.aula === 6)
+  expect(partes).toHaveLength(2)
+  const [rua, parque] = partes.map((e) => recipe.parse(JSON.parse(read(e.file))))
+  expect(rua!.dialogos.map((d) => d.ator)).toEqual(['debinha-crianca'])
+  expect(parque!.dialogos.map((d) => d.ator)).toEqual(['zappy'])
+  const gestos = ['mao-pare', 'dedos-andando', 'bracos-abertos', 'telhado']
+  expect(
+    [rua!, parque!].flatMap((r) =>
+      r.gestos.filter((g) => gestos.includes(g.pose)).map((g) => g.pose),
+    ),
+  ).toEqual(gestos)
+  const contato = rua!.gestos.filter((g) => g.pose.startsWith('dar-mao-'))
+  expect(contato.map((g) => g.ator)).toEqual(['helena', 'debinha-crianca'])
+  expect(contato[0]!.em).toEqual(contato[1]!.em)
+  expect(contato[0]!.segundos).toBe(contato[1]!.segundos)
+  for (const e of partes)
+    expect(
+      e.c.eventos
+        .filter((v: { pausaS?: number }) => v.pausaS)
+        .map((v: { pausaS: number }) => v.pausaS),
+    ).toEqual([2, 2, 3])
+  expect(parque!.pecas.find((p) => p.id === 'cesta')!.pegada?.ator).toBe('dede-crianca')
+  for (const id of ['ensolarado', 'chuvoso', 'arvore', 'casinha', 'cesta']) {
+    const piece = parque!.pecas.find((p) => p.id === id)!
+    expect(piece.ate).toBeUndefined()
+    expect(piece.mover).toHaveLength(0)
+  }
+})
