@@ -101,6 +101,7 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
     return node
   }
   const shots: Shot[] = []
+  const tracados: { name: string; start: number; span: number }[] = []
   type Alvo = { x: number; y: number }
   const gestures: { at: number; pose: string; actor: string; aim?: Alvo; seconds?: number }[] = []
   const gesture = (t: number, pose: string, actor = speaker, aim?: Alvo, seconds?: number) =>
@@ -113,9 +114,10 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
       gesture,
       key,
       shots,
-      draw(name, xml, x, y, s, start, end) {
+      draw(name, xml, x, y, s, start, end, deslizar = true, tracarS) {
         const id = scene.svg(name, xml, { x, y, escala: s, ancora: [0, 0] })
-        show(id, start, end)
+        show(id, start, end, deslizar)
+        if (tracarS) tracados.push({ name, start, span: tracarS })
         return id
       },
     })
@@ -164,6 +166,20 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
     const n = nodes.get(name)
     if (!n) throw Error('Sem peça ' + name)
     return n
+  }
+  // Segmentos em ordem de desenho. Cada um continua editável na linha do tempo.
+  for (const { name, start, span } of tracados) {
+    const parts = node(name).children
+    if (!parts?.length || parts.some((n: any) => n.tag !== 'path'))
+      throw Error('O traçado precisa de caminhos SVG em sequência em ' + name)
+    const step = span / parts.length
+    parts.forEach((n: any, i: number) => {
+      const finish = start + step * (i + 1)
+      key(n.id, 'opacity', [
+        [Math.max(0, finish - Math.max(1 / fps, step)), 0],
+        [finish, 100],
+      ])
+    })
   }
   for (const who of cast) {
     const body = node(who + '-corpo')

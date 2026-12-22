@@ -1392,7 +1392,7 @@
           "transicao": "corte"
         },
         {
-          "ancora": "Com o dedo, faça no ar o caminho",
+          "ancora": "Com o dedo, faça no ar o caminho que você acha que ela pode voar.",
           "plano": "superior",
           "alvo": "tabuleiro",
           "transicao": "corte"
@@ -1499,13 +1499,13 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "Com o dedo, faça no ar o caminho",
+          "ancora": "Com o dedo, faça no ar o caminho que você acha que ela pode voar.",
           "alvo": "tabuleiro",
           "mecanismo": "lugar-vazio-pulsando",
           "detalhe": "Nenhum trajeto é desenhado."
         },
         {
-          "ancora": "Com o dedo, faça no ar o caminho",
+          "ancora": "Com o dedo, faça no ar o caminho que você acha que ela pode voar.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
