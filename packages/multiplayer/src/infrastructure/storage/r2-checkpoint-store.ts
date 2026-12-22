@@ -1,6 +1,7 @@
 import { S3Client } from 'bun'
 import {
   assertBlobKey,
+  type CheckpointBlobLister,
   type CheckpointBlobStore,
 } from '../../domain/ports/checkpoint-blob-store.port'
 
@@ -16,7 +17,7 @@ export interface R2CheckpointStoreConfig {
  * API S3 do R2 pelo cliente do Bun; não depende de cabeçalhos S3 que o R2 não suporta (a
  * integridade é o SHA-256 que a aplicação calcula e confere). Credencial só do serviço.
  */
-export class R2CheckpointStore implements CheckpointBlobStore {
+export class R2CheckpointStore implements CheckpointBlobStore, CheckpointBlobLister {
   readonly #client: S3Client
 
   constructor(config: R2CheckpointStoreConfig) {
@@ -41,5 +42,20 @@ export class R2CheckpointStore implements CheckpointBlobStore {
 
   async delete(key: string): Promise<void> {
     await this.#client.delete(assertBlobKey(key))
+  }
+
+  async list(prefix: string, limit: number): Promise<string[]> {
+    const keys: string[] = []
+    let continuationToken: string | undefined
+    do {
+      const page = await this.#client.list({
+        prefix: assertBlobKey(prefix),
+        maxKeys: Math.min(1000, limit - keys.length),
+        ...(continuationToken ? { continuationToken } : {}),
+      })
+      for (const item of page.contents ?? []) if (item.key) keys.push(item.key)
+      continuationToken = page.isTruncated ? page.nextContinuationToken : undefined
+    } while (continuationToken && keys.length < limit)
+    return keys.slice(0, limit)
   }
 }

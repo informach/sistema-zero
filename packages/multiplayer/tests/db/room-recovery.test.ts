@@ -1,8 +1,15 @@
 import { afterEach, expect } from 'bun:test'
 import { randomBytes, randomUUID } from 'node:crypto'
+import { mkdtemp, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { MULTIPLAYER_LIMITS_V1 as limits } from '@sistemazero/core/multiplayer'
 import race2d from '../../../multiplayer-sim/tests/fixtures/2d-race.json'
 import { RecoveryRefusal } from '../../src/application/recovery/checkpoint.service'
+import {
+  CLOSED_ROOM_RETENTION_MS,
+  JournalRetentionService,
+} from '../../src/application/recovery/journal-retention.service'
 import { RoomService } from '../../src/application/rooms/room.service'
 import {
   RECOVERY_WINDOW_MS,
@@ -11,6 +18,7 @@ import {
 import { RoomRefusal } from '../../src/domain/room-refusal'
 import { ConstructionTeamPolicy } from '../../src/infrastructure/policy/construction-team.policy'
 import { loadCommittedKernel } from '../../src/infrastructure/simulation/committed-kernel'
+import { FileCheckpointStore } from '../../src/infrastructure/storage/file-checkpoint-store'
 import { dbTest } from '../helpers/db-test'
 import { createMultiplayerRig, type MultiplayerRig } from '../helpers/rig'
 import { key, refusalCode, teamActor } from '../helpers/room-service'
@@ -34,8 +42,8 @@ const blob = () => ({
 })
 
 /** Uma sala aberta pelo processo A (o dono), num banco compartilhado entre testes. */
-async function setup() {
-  const rig = await createMultiplayerRig()
+async function setup(options: { isolatedDatabase?: true } = {}) {
+  const rig = await createMultiplayerRig(options)
   rigs.push(rig)
   const kernel = await loadCommittedKernel()
   const publications = new ManifestPublications()
@@ -240,4 +248,104 @@ dbTest(
     })
   },
   30_000,
+)
+
+dbTest(
+  '6.5: a retenção compacta a sala aberta (dois checkpoints ficam) e limpa a fechada depois de um dia',
+  async () => {
+    // Banco próprio: a limpeza varre todas as salas, e as dos outros testes não podem entrar.
+    const { rig, a, roomId, host } = await setup({ isolatedDatabase: true })
+    const dir = await mkdtemp(join(tmpdir(), 'mp-retencao-'))
+    const blobs = new FileCheckpointStore(dir)
+    try {
+      const retention = new JournalRetentionService({ db: rig.db.orm, blobs, clock: rig.clock.now })
+      // Cada linha aponta para um objeto de verdade no armazenamento.
+      const stored = async (key: string) => {
+        await blobs.put(key, new TextEncoder().encode(key))
+        return { ...blob(), blobRef: key }
+      }
+      const prefix = `rooms/${roomId}/g1`
+      for (const [first, last] of [
+        [1, 2],
+        [3, 4],
+        [5, 6],
+        [7, 8],
+      ] as const) {
+        await a.appendJournal({
+          roomId,
+          generation: 1,
+          firstSeq: first,
+          lastSeq: last,
+          blob: await stored(`${prefix}/journal/${first}-${last}`),
+          commands: [],
+        })
+        if (last < 8)
+          await a.recordCheckpoint({
+            roomId,
+            generation: 1,
+            seq: last,
+            blob: await stored(`${prefix}/checkpoint/${last}`),
+          })
+      }
+      // Um órfão (enviado sem a linha) e um objeto de OUTRA sala.
+      await blobs.put(`${prefix}/checkpoint/orfao`, new Uint8Array([1]))
+      const otherRoom = `rooms/${randomUUID()}/g1/checkpoint/1`
+      await blobs.put(otherRoom, new Uint8Array([1]))
+      const before = await a.journalRows(roomId)
+
+      // Aberta: ficam os checkpoints 6 e 4 (reserva); saem o 2 e os lotes que terminam até o 4.
+      expect(await retention.compactOpen()).toBe(1)
+      const ticks = await rig.db.sql<{ tick: number }[]>`
+        select tick::integer as tick from multiplayer.room_checkpoints where room_id=${roomId}
+        order by tick`
+      expect(ticks.map((row) => row.tick)).toEqual([4, 6])
+      const batches = await rig.db.sql<{ last: number }[]>`
+        select last_tick::integer as last from multiplayer.room_input_batches
+        where room_id=${roomId} order by last_tick`
+      expect(batches.map((row) => row.last)).toEqual([6, 8])
+      expect(await blobs.get(`${prefix}/checkpoint/2`)).toBeNull()
+      expect(await blobs.get(`${prefix}/journal/3-4`)).toBeNull()
+      expect(await blobs.get(`${prefix}/checkpoint/4`)).not.toBeNull()
+      // A retomada lê exatamente o mesmo de antes (o checkpoint mais novo e os lotes depois dele).
+      expect(await a.journalRows(roomId)).toEqual(before)
+      // Já compactada: nada a fazer.
+      expect(await retention.compactOpen()).toBe(0)
+
+      // Fechada há menos de um dia: nada sai.
+      await a.close(roomId, 1, 'teste')
+      expect(await retention.purgeClosed()).toBe(0)
+      expect(await blobs.get(`${prefix}/checkpoint/6`)).not.toBeNull()
+      // Depois de um dia, com denúncia aberta: o diário fica até a equipe fechar a denúncia.
+      advance(rig, CLOSED_ROOM_RETENTION_MS + 1_000)
+      await rig.db.sql`
+        insert into multiplayer.reports (id, room_id, reporter_profile_id, reason, status,
+          correlation_id, created_at)
+        values (${randomUUID()}, ${roomId}, ${host.subjectId}, 'other', 'open', ${randomUUID()},
+          ${rig.clock.now().toISOString()})`
+      expect(await retention.purgeClosed()).toBe(0)
+      expect(await blobs.get(`${prefix}/checkpoint/6`)).not.toBeNull()
+      await rig.db.sql`
+        update multiplayer.reports set status='closed', closed_at=${rig.clock.now().toISOString()},
+          closed_by_account_id=${host.accountId}
+        where room_id=${roomId}`
+      // Denúncia fechada: linhas e objetos da sala saem, inclusive o órfão; a outra sala fica.
+      expect(await retention.purgeClosed()).toBe(1)
+      expect(await blobs.list(`rooms/${roomId}/`, 100)).toEqual([])
+      expect(await blobs.get(otherRoom)).not.toBeNull()
+      const [left] = await rig.db.sql<{ n: number }[]>`
+        select ((select count(*) from multiplayer.room_checkpoints where room_id=${roomId})
+          + (select count(*) from multiplayer.room_input_batches where room_id=${roomId})
+          + (select count(*) from multiplayer.room_commands where room_id=${roomId}))::integer as n`
+      expect(left?.n).toBe(0)
+      const [purge] = await rig.db.sql<{ objects: number }[]>`
+        select objects from multiplayer.room_journal_purges where room_id=${roomId}`
+      // Os 5 que sobraram da compactação: checkpoints 4 e 6, lotes 5-6 e 7-8, e o órfão.
+      expect(purge?.objects).toBe(5)
+      // Uma vez só.
+      expect(await retention.purgeClosed()).toBe(0)
+    } finally {
+      await rm(dir, { recursive: true, force: true })
+    }
+  },
+  60_000,
 )

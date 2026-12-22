@@ -11,6 +11,22 @@ export interface CheckpointBlobStore {
   delete(key: string): Promise<void>
 }
 
+/**
+ * Listar por prefixo (retenção do diário, 6.5): acha também os objetos órfãos, os enviados sem a
+ * linha no banco (o envio deu certo e a gravação do ponteiro não). Devolve as chaves completas;
+ * para no teto e devolve o que achou (a próxima volta continua).
+ */
+export interface CheckpointBlobLister {
+  list(prefix: string, limit: number): Promise<string[]>
+}
+
+/** O armazenamento também lista por prefixo (R2 e diretório local; os falsos dos testes, não). */
+export function canListBlobs(
+  store: CheckpointBlobStore,
+): store is CheckpointBlobStore & CheckpointBlobLister {
+  return 'list' in store && typeof store.list === 'function'
+}
+
 /** As chaves são só do serviço: caminho relativo, minúsculo, sem `..`, até 512 caracteres. */
 export const CHECKPOINT_BLOB_KEY = /^(?!.*\.\.)[a-z0-9][a-z0-9/._-]{0,511}$/
 

@@ -70,6 +70,8 @@ export class RoomRuntimeFactory {
       pool: Pick<KernelProcessPool, 'kernelHash' | 'forRoom'>
       recovery?: RoomRecoveryStorage
       clock?: () => Date
+      /** Depois de cada checkpoint gravado (6.5b: a compactação do diário da sala). */
+      afterCheckpoint?: (roomId: string) => void
     },
   ) {}
 
@@ -174,6 +176,7 @@ export class RoomRuntimeFactory {
           cipher: recovery.cipher,
           durableSeq,
           now: () => performance.now(),
+          ...(this.deps.afterCheckpoint ? { afterCheckpoint: this.deps.afterCheckpoint } : {}),
         })
       : new VolatileDurability()
     const authority = new RoomAuthority({

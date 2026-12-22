@@ -15,12 +15,13 @@ import {
   CHECKPOINT_FORMAT_VERSION,
   JOURNAL_FORMAT_VERSION,
 } from './application/recovery/checkpoint.service'
+import { JournalRetentionService } from './application/recovery/journal-retention.service'
 import { RoomRecoveryService } from './application/recovery/recover-room.service'
 import { RevocationService } from './application/rooms/revocation.service'
 import { RoomService } from './application/rooms/room.service'
 import { RoomRightsService } from './application/rooms/room-rights.service'
 import { RoomRuntimeStore } from './application/rooms/room-runtime.store'
-import type { CheckpointBlobStore } from './domain/ports/checkpoint-blob-store.port'
+import { type CheckpointBlobStore, canListBlobs } from './domain/ports/checkpoint-blob-store.port'
 import type { HostingPolicy } from './domain/ports/hosting-policy.port'
 import type { PresenceStore } from './domain/ports/presence-store.port'
 import type { RoomArtifactSource } from './domain/ports/room-artifact-source.port'
@@ -64,6 +65,8 @@ import { createHttpApi, FORWARDED_HEADER } from './interfaces/http/api'
 const SWEEP_INTERVAL_MS = 5_000
 /** A cada quanto as regras de projetos salvos sem sala aberta saem da memória. */
 const ARTIFACT_SWEEP_INTERVAL_MS = 30_000
+/** A retenção do diário (6.5): salas fechadas há mais de um dia e compactação das abertas. */
+const RETENTION_SWEEP_INTERVAL_MS = 10 * 60_000
 /** Prazo de um pedido entre os nós (repasse ao dono, retomada pedida, aviso de fim). */
 const PEER_TIMEOUT_MS = 5_000
 /** A retomada pedida a outro nó lê o diário inteiro: prazo maior que o repasse comum. */
@@ -481,6 +484,18 @@ export function createApplication(
 
   let sweep: ReturnType<typeof setInterval> | undefined
   let artifactSweep: ReturnType<typeof setInterval> | undefined
+  let retentionSweep: ReturnType<typeof setInterval> | undefined
+  // Retenção do diário (6.5): só com o armazenamento que lista por prefixo (R2 ou diretório local).
+  const retention =
+    blobs && canListBlobs(blobs)
+      ? new JournalRetentionService({
+          db,
+          blobs,
+          clock: overrides.clock ?? (() => new Date()),
+          log,
+        })
+      : null
+  let retaining: Promise<unknown> | undefined
   let sweeping: Promise<void> | undefined
   return {
     processId,
@@ -512,6 +527,19 @@ export function createApplication(
         pool,
         recovery: recoveryStorage,
         clock: overrides.clock,
+        // Retenção (6.5b): a sala compacta o próprio diário logo depois de cada checkpoint.
+        ...(retention
+          ? {
+              afterCheckpoint: (roomId: string) => {
+                void retention.compactRoom(roomId).catch((error) =>
+                  log('retention.compact_failed', {
+                    roomId,
+                    name: error instanceof Error ? error.name : 'unknown',
+                  }),
+                )
+              },
+            }
+          : {}),
       })
       roomsServer = await createRoomsServer({
         store: runtime,
@@ -579,6 +607,23 @@ export function createApplication(
             }),
           )
       }, ARTIFACT_SWEEP_INTERVAL_MS)
+      if (retention)
+        retentionSweep = setInterval(() => {
+          if (retaining || draining) return
+          retaining = retention
+            .sweep()
+            .then(({ purged, compacted }) => {
+              if (purged || compacted) log('retention.swept', { purged, compacted })
+            })
+            .catch((error) =>
+              log('retention.sweep_failed', {
+                name: error instanceof Error ? error.name : 'unknown',
+              }),
+            )
+            .finally(() => {
+              retaining = undefined
+            })
+        }, RETENTION_SWEEP_INTERVAL_MS)
       log('app.started', { port: env.PORT, processId, release })
     },
     drain: drainNode,
@@ -588,6 +633,9 @@ export function createApplication(
       if (heartbeat && identity) await heartbeat.stop(identity)
       if (sweep) clearInterval(sweep)
       if (artifactSweep) clearInterval(artifactSweep)
+      if (retentionSweep) clearInterval(retentionSweep)
+      if (retaining)
+        await Promise.race([retaining, new Promise((resolve) => setTimeout(resolve, 5_000))])
       await roomsServer?.stop()
       await pool?.dispose()
       // A varredura em curso termina antes de o banco fechar; prazo para não travar o desligamento.

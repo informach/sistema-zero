@@ -322,6 +322,8 @@ export class RoomJournalWriter implements RoomDurability {
       cipher: JournalCipher
       durableSeq: number
       now: () => number
+      /** Depois de cada checkpoint gravado (6.5b: a compactação da sala, no próprio nó dono). */
+      afterCheckpoint?: (roomId: string) => void
     },
   ) {
     this.#durableSeq = deps.durableSeq
@@ -436,6 +438,7 @@ export class RoomJournalWriter implements RoomDurability {
       blob,
     })
     this.#durableSeq = Math.max(this.#durableSeq, captured.snapshot.seq)
+    this.deps.afterCheckpoint?.(roomId)
   }
 }
 

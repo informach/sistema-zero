@@ -47,7 +47,17 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   salas abertas da conta ou com lugar das pessoas (pela sessão gravada) e manda o nó dono
   reconferir já (`/internal/v1/rooms/:id/recheck` → `recheckNow` → `RightsWatch.demand`). O aviso
   não tira ninguém: a regra de sempre decide. Falha do aviso só registra; a reconferência
-  periódica continua valendo. Sala da equipe (sem prazo nem reconferência) não reconfere. A troca de anfitrião
+  periódica continua valendo. Sala da equipe (sem prazo nem reconferência) não reconfere.
+- **Retenção do diário (6.5b, migration 0015).** Só com armazenamento que lista por prefixo (R2 ou
+  diretório local). (1) Sala ABERTA: o nó dono compacta logo depois de cada checkpoint
+  (`afterCheckpoint` → `compactRoom`): ficam os dois checkpoints mais novos (a retomada usa só o
+  mais novo; o segundo é folga contra corrida, não volta automática) e saem os mais antigos e os
+  lotes que terminam até o segundo, a linha antes do objeto. Os comandos ficam (deduplicação). (2)
+  A cada 10 min, a varredura compacta as abertas mais lotadas (rede de segurança) e limpa as
+  FECHADAS há mais de 24 h sem denúncia aberta: linhas do diário e todos os objetos de
+  `rooms/{id}/` (inclusive órfãos e a cópia das regras), registro em `room_journal_purges` (a sala
+  fechada não muda, por gatilho). Prazo de 2 min por volta, 8 apagamentos por vez, sala que falha
+  espera 1 h. Tudo idempotente entre réplicas. A troca de anfitrião
   apaga o estado na mesma transação, a volta de quem hospedava também, e a sala retomada continua o
   prazo pelo começo gravado. Erro na gravação: a limpeza tenta de novo a cada segundo.
 - **Quem pode jogar** é só a porta `HostingPolicy`. Na construção, `ConstructionTeamPolicy` (só a

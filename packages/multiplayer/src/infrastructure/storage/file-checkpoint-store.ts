@@ -1,7 +1,8 @@
-import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises'
-import { dirname, join, resolve, sep } from 'node:path'
+import { mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises'
+import { dirname, join, relative, resolve, sep } from 'node:path'
 import {
   assertBlobKey,
+  type CheckpointBlobLister,
   type CheckpointBlobStore,
 } from '../../domain/ports/checkpoint-blob-store.port'
 
@@ -10,7 +11,7 @@ import {
  * mesmo diretório para os dois). Fora da produção; lá vale o bucket privado do R2. A escrita vai
  * num arquivo temporário e troca de nome: ninguém lê objeto pela metade.
  */
-export class FileCheckpointStore implements CheckpointBlobStore {
+export class FileCheckpointStore implements CheckpointBlobStore, CheckpointBlobLister {
   readonly #root: string
 
   constructor(root: string) {
@@ -48,5 +49,30 @@ export class FileCheckpointStore implements CheckpointBlobStore {
 
   async delete(key: string): Promise<void> {
     await rm(this.#path(key), { force: true })
+  }
+
+  async list(prefix: string, limit: number): Promise<string[]> {
+    const start = this.#path(prefix.replace(/\/+$/, ''))
+    let entries: string[]
+    try {
+      entries = await readdir(start, { recursive: true })
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === 'ENOENT') return []
+      throw error
+    }
+    const keys: string[] = []
+    for (const entry of entries) {
+      if (entry.endsWith('.tmp')) continue
+      const key = relative(this.#root, join(start, entry)).split(sep).join('/')
+      // Diretórios intermediários não são objetos: só o que tem bytes.
+      if (
+        await this.get(key)
+          .then((bytes) => bytes !== null)
+          .catch(() => false)
+      )
+        keys.push(key)
+      if (keys.length >= limit) break
+    }
+    return keys
   }
 }
