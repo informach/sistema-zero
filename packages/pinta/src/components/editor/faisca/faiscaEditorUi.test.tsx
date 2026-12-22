@@ -314,8 +314,9 @@ describe('formas, peças e o Mexer', () => {
     )
     const formas = await screen.findByRole('group', { name: COPY.faisca.shapes })
     const botoes = within(formas).getAllByRole('button')
-    expect(botoes.map((botao) => botao.getAttribute('aria-label'))).toEqual(opcoes)
-    if (allowTools.includes('line')) expect(botoes[0]?.getAttribute('aria-pressed')).toBe('true')
+    expect(botoes.map((botao) => botao.getAttribute('aria-label'))).toEqual([...opcoes])
+    if (allowTools.some((tool) => tool === 'line'))
+      expect(botoes[0]?.getAttribute('aria-pressed')).toBe('true')
   })
 
   test('Levar muda a posição por toque e um desfazer devolve a figura', async () => {
