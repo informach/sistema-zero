@@ -1,4 +1,4 @@
-Teste a mudança. Compare as duas sobras com R$ 55.
+Teste a mudança. Com a reserva maior, quanto fica livre para o pedido? Teste de novo cada suporte.
 
 E se a reserva subir para R$ 55?
 
@@ -16,7 +16,7 @@ Monte uma proposta com a reserva mínima.
 
 Inclua impressões e um único suporte. Confira a sobra.
 
-Compare as duas sobras com R$ 55.
+Com a reserva maior, quanto fica livre para o pedido? Teste de novo cada suporte.
 
 Separe o que mudou no orçamento do que continuou igual nas etiquetas.
 
@@ -28,7 +28,7 @@ Por que mudou a escolha?
 
 Com painel sobram R$ 40,50 e com varal, R$ 58,50. Os preços são os mesmos. A nova reserva reduz o que se pode gastar.
 
-Teste a mudança. Retire R$ 30 apenas uma vez, quando a ordem for executada.
+Teste a mudança. O que acontece amanhã com a ordem marcada? Parta do saldo de hoje.
 
 E se o banco efetivar amanhã a transferência e nada mais mudar?
 
@@ -44,21 +44,21 @@ Opção 1. O Pix empresta R$ 80. Opção 2. O limite pertence ao saldo. Opção 
 
 Registre apenas movimentos concluídos.
 
-O limite é crédito. Uma ordem futura ainda não saiu.
+Pergunte de cada linha: o dinheiro já se mexeu hoje? Ele é mesmo da conta?
 
-Retire R$ 30 apenas uma vez, quando a ordem for executada.
+O que acontece amanhã com a ordem marcada? Parta do saldo de hoje.
 
-Identifique quem guarda o dinheiro e por qual meio ele se move.
+Confira cada frase com o extrato: o que é da conta, o que é empréstimo e o que só transfere?
 
 Marque para incluir e desmarque para retirar. Uma conta tem R$ 95. Hoje recebeu R$ 65 via Pix e pagou R$ 42 no débito. Há limite de R$ 80 e uma transferência de R$ 30 agendada para amanhã.
 
-Confira o quadro. O limite é crédito. Uma ordem futura ainda não saiu.
+Confira o quadro. Pergunte de cada linha: o dinheiro já se mexeu hoje? Ele é mesmo da conta?
 
 Qual afirmação distingue os papéis?
 
 Os R$ 118 caem para R$ 88 com a saída. O Pix é um meio de transferência. Usar o limite do banco pode gerar uma dívida.
 
-Teste a mudança. Pergunte se gravar exige ter a propriedade do cabo.
+Teste a mudança. Com o cabo emprestado, o que ainda impede a gravação de hoje?
 
 E se L conseguir um cabo emprestado a tempo? Quem precisa comprar hoje para gravar?
 
@@ -74,21 +74,21 @@ Opção 1. O contador comprovou a economia. Opção 2. O empréstimo atende ao u
 
 Relacione cada fato ao seu papel.
 
-Compare a tarefa que fica bloqueada com a vantagem estética.
+Pergunte de cada fato: o que acontece com a gravação de hoje se ele não for atendido?
 
-Pergunte se gravar exige ter a propriedade do cabo.
+Com o cabo emprestado, o que ainda impede a gravação de hoje?
 
-Compare a tarefa urgente com a necessidade de ser dono do equipamento.
+Volte ao objetivo de hoje: do que L precisa para gravar?
 
 Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. A equipe L precisa gravar hoje e perdeu o único cabo. M tem cabo e quer outra cor. Uma loja mostra um contador de dois minutos para o fim da oferta.
 
-Confira o quadro. Compare a tarefa que fica bloqueada com a vantagem estética.
+Confira o quadro. Pergunte de cada fato: o que acontece com a gravação de hoje se ele não for atendido?
 
 O que mudou?
 
 A urgência era conseguir gravar. O empréstimo atende à necessidade sem tornar errada uma compra futura por preferência.
 
-Teste a mudança. Retire o apoio e mantenha os R$ 80 iniciais.
+Teste a mudança. Sem o apoio, refaça o resultado de abril. O saldo final usa só ele?
 
 E se o apoio de R$ 90 só chegasse no mês seguinte? Qual seria o saldo final agora?
 
@@ -104,21 +104,21 @@ Opção 1. O saldo anterior absorveria os R$ 50 de déficit. Opção 2. A promes
 
 Reconstrua o fechamento de caixa.
 
-Marque o que entrou ou saiu. Mantenha a promessa fora do caixa.
+Confira de cada linha: o dinheiro já entrou ou saiu do caixa?
 
-Retire o apoio e mantenha os R$ 80 iniciais.
+Sem o apoio, refaça o resultado de abril. O saldo final usa só ele?
 
-Separe o saldo que veio de março do resultado gerado em abril.
+Compare as duas contas: o que abril gerou e o que havia no caixa no fim.
 
 Marque para incluir e desmarque para retirar. O caixa abre abril com R$ 80. Entram R$ 260 em bilhetes e R$ 90 de apoio. Saem R$ 210 de locação e R$ 100 de transporte. Uma promessa de R$ 50 ainda não foi paga.
 
-Confira o quadro. Marque o que entrou ou saiu. Mantenha a promessa fora do caixa.
+Confira o quadro. Confira de cada linha: o dinheiro já entrou ou saiu do caixa?
 
 Como o caixa ficaria positivo com déficit no mês?
 
 O primeiro fechamento dá R$ 120. Sem o apoio, o movimento mensal é de menos R$ 50. Ainda restam R$ 30 dos R$ 80 iniciais.
 
-Teste a mudança. Compare a diferença entre os custos sem frete com a entrega de A.
+Teste a mudança. Com o frete novo, monte de novo o total de A e compare com o de B.
 
 E se o frete de A cair para R$ 24?
 
@@ -134,21 +134,21 @@ Opção 1. Frete menor que R$ 24. Opção 2. Frete de R$ 24. Opção 3. Qualquer
 
 Compare pedidos de 48 unidades.
 
-Faça quatro pacotes de A e seis de B. Some o frete uma vez.
+Quantos pacotes de cada loja fazem 48 camisetas? Veja como cada loja cobra a entrega.
 
-Compare a diferença entre os custos sem frete com a entrega de A.
+Com o frete novo, monte de novo o total de A e compare com o de B.
 
-Para A vencer, o frete precisa deixar o custo total abaixo do de B. Empate não basta.
+Releia a pergunta: ela pede o empate ou que A fique mais barata?
 
 Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Para 48 camisetas, A vende pacotes de 12 por R$ 96 mais R$ 30 por pedido. B vende pacotes de 8 por R$ 68 com entrega incluída.
 
-Confira o quadro. Faça quatro pacotes de A e seis de B. Some o frete uma vez.
+Confira o quadro. Quantos pacotes de cada loja fazem 48 camisetas? Veja como cada loja cobra a entrega.
 
 Quando A fica estritamente mais barata?
 
 A parte dos produtos em A custa R$ 384 e em B, R$ 408. A diferença é R$ 24. Com esse frete há empate. Abaixo dele A vence.
 
-Teste a mudança. A diferença de R$ 20 ocorre uma vez. Confira o saldo do sexto mês.
+Teste a mudança. O depósito menor muda só aquele mês ou também os saldos seguintes?
 
 E se no terceiro mês entrarem só R$ 40 e os demais depósitos forem de R$ 60?
 
@@ -164,21 +164,21 @@ Opção 1. Os juros diminuíram. Opção 2. O saldo inicial mudou. Opção 3. Ap
 
 Teste o último mês e o anterior.
 
-Some ao saldo inicial cinco depósitos e depois mais um.
+Comece pelo que falta. Depois acompanhe o saldo depósito a depósito.
 
-A diferença de R$ 20 ocorre uma vez. Confira o saldo do sexto mês.
+O depósito menor muda só aquele mês ou também os saldos seguintes?
 
-Compare o saldo do sexto mês com a meta. A equipe recebe juros?
+Que dado do quadro mostra se a meta foi atingida no sexto mês?
 
 Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Meta de R$ 500. A equipe parte de R$ 145 e guarda R$ 60 no fim de cada mês, sem rendimentos. Não há resgates.
 
-Confira o quadro. Some ao saldo inicial cinco depósitos e depois mais um.
+Confira o quadro. Comece pelo que falta. Depois acompanhe o saldo depósito a depósito.
 
 O que justifica o novo prazo?
 
 Antes, o sexto depósito levava a R$ 505. Com o aporte menor, são R$ 485, e o sétimo eleva o total a R$ 545. Não houve juros.
 
-Teste a mudança. A mesma fração passa a incidir sobre R$ 512.
+Teste a mudança. Primeiro ache o novo total. A fração do som continua a mesma?
 
 E se o orçamento diminuir 20% e a fração for mantida? Quanto vai para o som?
 
@@ -194,21 +194,21 @@ Opção 1. O som recebe R$ 240 sempre. Opção 2. O valor do som também cai 20%
 
 Converta a fração e distribua o orçamento.
 
-Divida o total por oito, tome três partes e reserve as outras cinco.
+Quanto vale uma das oito partes? Para a porcentagem, pense em quanto seria em cada cem.
 
-A mesma fração passa a incidir sobre R$ 512.
+Primeiro ache o novo total. A fração do som continua a mesma?
 
-Se o total perde um quinto, observe o que acontece com cada uma das oito partes.
+Compare a parte do som antes e depois: em que proporção ela mudou?
 
 Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. A feira destinou três oitavos de R$ 640 ao som. A parcela restante financia a iluminação.
 
-Confira o quadro. Divida o total por oito, tome três partes e reserve as outras cinco.
+Confira o quadro. Quanto vale uma das oito partes? Para a porcentagem, pense em quanto seria em cada cem.
 
 Qual relação continua válida?
 
 Três oitavos equivalem a 37,5%. A quantia cai de R$ 240 para R$ 192, pois o total e a parte variam na mesma proporção.
 
-Teste a mudança. Compare R$ 120 com o valor depois do aumento.
+Teste a mudança. Faça a conta dos 20% sobre a etiqueta que está valendo e compare com o preço do começo.
 
 E se o desconto sobre a nova etiqueta fosse de 20%?
 
@@ -224,21 +224,21 @@ Opção 1. Os percentuais se somam. Opção 2. Os R$ 120 são 20% de R$ 600. Op�
 
 Reconstrua a mudança de base.
 
-Calcule o desconto sobre o preço aumentado.
+Antes de calcular o desconto, confira qual preço está na etiqueta naquele momento.
 
-Compare R$ 120 com o valor depois do aumento.
+Faça a conta dos 20% sobre a etiqueta que está valendo e compare com o preço do começo.
 
 Pergunte de qual preço os R$ 120 precisam ser retirados.
 
 Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Uma câmera de R$ 480 aumenta 25%. Depois recebe desconto de 25% sobre a nova etiqueta.
 
-Confira o quadro. Calcule o desconto sobre o preço aumentado.
+Confira o quadro. Antes de calcular o desconto, confira qual preço está na etiqueta naquele momento.
 
 Por que 20% desfaz o aumento de 25%?
 
 O aumento levou a R$ 600. O desconto de 25% tirou R$ 150. Para voltar a R$ 480, basta retirar R$ 120, ou 20% da nova base.
 
-Teste a mudança. Conte quantos trimestres completos cabem no prazo.
+Teste a mudança. Com a taxa por trimestre, em que unidade o prazo precisa ser contado?
 
 E se a mesma taxa de 2% fosse por trimestre, ainda por meio ano? Qual seria o montante?
 
@@ -254,21 +254,21 @@ Opção 1. O capital passou a R$ 520. Opção 2. O regime virou composto. Opçã
 
 Faça taxa e prazo usarem a mesma unidade.
 
-Meio ano tem seis meses. O capital de referência continua o mesmo.
+Quantos meses cabem no prazo? Em juros simples, sobre qual valor cada mês é calculado?
 
-Conte quantos trimestres completos cabem no prazo.
+Com a taxa por trimestre, em que unidade o prazo precisa ser contado?
 
-Compare quantos meses e quantos trimestres cabem no mesmo intervalo.
+Volte ao capital e à taxa: eles mudaram? Então o que mudou na conta?
 
 Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Uma simulação aplica juros simples de 2% ao mês sobre R$ 500 por meio ano, sem custos.
 
-Confira o quadro. Meio ano tem seis meses. O capital de referência continua o mesmo.
+Confira o quadro. Quantos meses cabem no prazo? Em juros simples, sobre qual valor cada mês é calculado?
 
 Por que o resultado muda?
 
 A taxa incide sobre os mesmos R$ 500. São seis meses ou dois trimestres. Uma taxa sem unidade de tempo não permite comparar os resultados.
 
-Teste a mudança. Calcule um décimo do saldo composto ao fim do segundo período.
+Teste a mudança. No terceiro período, qual é a base do plano composto?
 
 E se houver um terceiro período composto? Quanto rende só esse período?
 
@@ -284,21 +284,21 @@ Opção 1. Juros sobre os R$ 84 já acumulados. Opção 2. A taxa passou a 12,1%
 
 Compare as duas bases no segundo período.
 
-O plano composto usa o primeiro saldo como nova base.
+Em cada caminho, ache a base do segundo período antes de somar.
 
-Calcule um décimo do saldo composto ao fim do segundo período.
+No terceiro período, qual é a base do plano composto?
 
-Separe o juro sobre o capital inicial do juro sobre o que já foi acumulado.
+De onde vem cada parte dos juros do terceiro período?
 
 Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Compare R$ 400 a 10% por período durante dois períodos. Um plano usa juros simples e o outro, compostos. Sem custos ou aportes.
 
-Confira o quadro. O plano composto usa o primeiro saldo como nova base.
+Confira o quadro. Em cada caminho, ache a base do segundo período antes de somar.
 
 O que explica os R$ 8,40 além dos R$ 40 iniciais?
 
 Os dois primeiros juros foram R$ 40 e R$ 44 no regime composto. O terceiro usa R$ 484 como base. A taxa continua a mesma.
 
-Teste a mudança. Retire juros e tarifa da prestação antes de abater o principal.
+Teste a mudança. A tarifa sai de dentro da mesma prestação. O que muda na parte que abate a dívida?
 
 E se no mesmo mês houvesse uma tarifa de R$ 8 incluída nos R$ 138? Qual seria a nova dívida?
 
@@ -312,21 +312,21 @@ Opção 1. A taxa dobrou. Opção 2. A tarifa deixa R$ 8 a menos para amortizar.
 
 Separe juros, amortização e saldo.
 
-Primeiro pague os juros. O restante da prestação reduz a dívida.
+Ache primeiro os juros do mês sobre o saldo. Que parte da prestação sobra depois deles?
 
-Retire juros e tarifa da prestação antes de abater o principal.
+A tarifa sai de dentro da mesma prestação. O que muda na parte que abate a dívida?
 
-Divida o pagamento entre juros, tarifa e redução do principal.
+Compare as partes da prestação nos dois casos: qual delas encolheu?
 
 Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Saldo devedor de R$ 600. No mês, juros de 3% sobre esse saldo. Prestação de R$ 138 no fim do mês. Não há tarifas.
 
-Confira o quadro. Primeiro pague os juros. O restante da prestação reduz a dívida.
+Confira o quadro. Ache primeiro os juros do mês sobre o saldo. Que parte da prestação sobra depois deles?
 
 O que explica a diferença?
 
 A parcela reduz R$ 120 da dívida no primeiro caso e R$ 112 no segundo. Para comparar crédito, examine também prazo, total e custo efetivo total.
 
-Teste a mudança. Compare a nova cesta de R$ 208 com a verba atualizada.
+Teste a mudança. Refaça a cesta com a alimentação mais barata e compare com a verba nova.
 
 E se alimentação cair R$ 12 enquanto o transporte continuar mais caro?
 
@@ -340,21 +340,21 @@ Opção 1. O transporte não tem peso. Opção 2. A inflação é sempre 5%. Op�
 
 Atualize os preços mantendo as quantidades.
 
-Aplique os 25% só ao transporte e os 5% à verba inteira.
+Quais preços mudaram? E sobre qual valor cada porcentagem é calculada?
 
-Compare a nova cesta de R$ 208 com a verba atualizada.
+Refaça a cesta com a alimentação mais barata e compare com a verba nova.
 
-Diferencie o peso do transporte na cesta da equipe e seu peso num índice nacional.
+Pense em quem um índice como o IPCA acompanha: só a equipe?
 
 Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Cesta inicial de R$ 200. Transporte custa R$ 80 e alimentação, R$ 120. Transporte sobe 25% e alimentação fica estável. O orçamento sobe 5%.
 
-Confira o quadro. Aplique os 25% só ao transporte e os 5% à verba inteira.
+Confira o quadro. Quais preços mudaram? E sobre qual valor cada porcentagem é calculada?
 
 Por que o aumento do transporte não mede a inflação do país?
 
 A cesta foi de R$ 200 a R$ 220. Com a queda na alimentação ela custaria R$ 208. Uma cesta específica pode variar de forma diferente do IPCA.
 
-Teste a mudança. Divida a diferença pela taxa inicial de 8%.
+Teste a mudança. A alta relativa compara a mudança com qual valor: o de antes ou o de depois?
 
 E se a pergunta pedir a alta relativa da meta inicial em vez de pontos percentuais?
 
@@ -372,7 +372,7 @@ Ligue os números às medidas.
 
 Separe a meta definida pelo Copom dos dois dados acumulados.
 
-Divida a diferença pela taxa inicial de 8%.
+A alta relativa compara a mudança com qual valor: o de antes ou o de depois?
 
 Diferencie a mudança da meta do que pode ocorrer nos contratos de cada banco.
 
@@ -384,7 +384,7 @@ O que esse cálculo autoriza a afirmar?
 
 De 8% a 10% são dois pontos percentuais. A variação relativa é 2 dividido por 8. O efeito sobre o crédito depende também do contrato, do custo e do risco.
 
-Teste a mudança. Inclua apenas o novo serviço relacionado à bicicleta.
+Teste a mudança. A bicicleta continua usada. O que a revenda produziu de novo neste período?
 
 E se a revenda gerar R$ 15 de serviço novo de intermediação na ilha?
 
@@ -400,21 +400,21 @@ Opção 1. Sim, cada pessoa recebeu R$ 15. Opção 2. Não, falta saber como a r
 
 Conte cada bem ou serviço final novo uma vez.
 
-O valor das frutas já está nos sucos. A bicicleta já existia.
+Pergunte de cada linha: foi produzido agora? Já está dentro de outro produto?
 
-Inclua apenas o novo serviço relacionado à bicicleta.
+A bicicleta continua usada. O que a revenda produziu de novo neste período?
 
-Investigue se o total produzido informa quanto cada pessoa recebeu.
+Volte à pergunta: o que você precisaria saber sobre cada pessoa?
 
 Marque para incluir e desmarque para retirar. Numa ilha, frutas de R$ 80 viram sucos vendidos por R$ 220. Consertos novos valem R$ 140. Há revenda de uma bicicleta usada por R$ 120, sem comissão.
 
-Confira o quadro. O valor das frutas já está nos sucos. A bicicleta já existia.
+Confira o quadro. Pergunte de cada linha: foi produzido agora? Já está dentro de outro produto?
 
 A alta do PIB prova que todos ganharam renda?
 
 Os R$ 360 de produção passam a R$ 375 ao incluir a comissão. O PIB soma produção final no período. Não revela a renda individual nem todo o bem-estar.
 
-Teste a mudança. O novo aporte acrescenta R$ 20 à conta anterior.
+Teste a mudança. Só o aporte mudou. O que acontece com o saldo final?
 
 E se o aporte fosse de R$ 100, mantendo o rendimento e as saídas?
 
@@ -430,15 +430,15 @@ Opção 1. Aumenta R$ 20. Opção 2. Passa a R$ 77. Opção 3. Continua em R$ 12
 
 Monte o saldo de fechamento.
 
-Inclua as entradas e saídas efetivas, inclusive a taxa.
+Confira de cada linha: o dinheiro já entrou ou saiu da conta?
 
-O novo aporte acrescenta R$ 20 à conta anterior.
+Só o aporte mudou. O que acontece com o saldo final?
 
-Separe o que a pessoa depositou do que a aplicação gerou depois da taxa.
+O aporte veio da aplicação ou da própria turma?
 
 Marque para incluir e desmarque para retirar. Saldo inicial de R$ 320. Entram aporte de R$ 80 e rendimento de R$ 16. Saem R$ 35 de saque e R$ 4 de taxa. Há promessa de R$ 10 de bônus.
 
-Confira o quadro. Inclua as entradas e saídas efetivas, inclusive a taxa.
+Confira o quadro. Confira de cada linha: o dinheiro já entrou ou saiu da conta?
 
 O que acontece com o resultado líquido?
 
@@ -464,7 +464,7 @@ Compare quem deve pagar, quanto vale a venda e quando o valor fica disponível.
 
 Compare primeiro as datas e depois os valores nas duas opções elegíveis.
 
-Confira quais alternativas cumprem o prazo antes de comparar seus valores.
+O que a mudança de data fez com a lista de opções possíveis?
 
 Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Pagamento no dia 18. A libera R$ 410 no dia 17. B libera R$ 425 no dia 21. Em C é possível vender antes, a preço incerto. A prioridade é receber a tempo sem vender.
 
@@ -474,7 +474,7 @@ Por que a escolha muda?
 
 O prazo excluía B no primeiro caso. O adiamento permite comparar os valores sob as hipóteses dadas. Recebimento previsto não é garantia contra inadimplência.
 
-Teste a mudança. Compare 100% da referência com 9% sobre o mesmo capital.
+Teste a mudança. Com o CDI em 8%, quanto rende B? Compare com a taxa de A.
 
 E se o CDI acumulado for 8%? Entre A e B, qual paga mais no período?
 
@@ -484,27 +484,27 @@ Em qual contrato a taxa nominal já é conhecida desde o início?
 
 C ou B ou A.
 
-No mesmo período, A paga 9% prefixados, B acompanha 100% do CDI e C combina IPCA com 4%. Considere o vencimento e ignore custos. Destinos. Prefixado, Pós-fixado, Híbrido. Peças. C · índice e taxa, A · 9%, B · CDI.
+No mesmo período, A paga 9% combinados na contratação, B acompanha 100% do CDI e C combina IPCA com 4%. Considere o vencimento e ignore custos. Destinos. Prefixado, Pós-fixado, Híbrido. Peças. C · índice e taxa, A · 9%, B · CDI.
 
 Opção 1. O valor da taxa de A. Opção 2. O valor do CDI neste cenário. Opção 3. O resultado de C, pois falta o IPCA.
 
 Separe taxa conhecida e regra conhecida.
 
-Uma regra híbrida combina um índice variável e uma taxa fixa.
+Para cada contrato, pergunte: o número final já é conhecido hoje, depende de uma referência ou mistura as duas coisas?
 
-Compare 100% da referência com 9% sobre o mesmo capital.
+Com o CDI em 8%, quanto rende B? Compare com a taxa de A.
 
-Procure a informação que ainda falta para calcular o contrato híbrido.
+Com os dados do quadro, qual contrato você ainda não consegue calcular?
 
-Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. No mesmo período, A paga 9% prefixados, B acompanha 100% do CDI e C combina IPCA com 4%. Considere o vencimento e ignore custos.
+Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. No mesmo período, A paga 9% combinados na contratação, B acompanha 100% do CDI e C combina IPCA com 4%. Considere o vencimento e ignore custos.
 
-Confira o quadro. Uma regra híbrida combina um índice variável e uma taxa fixa.
+Confira o quadro. Para cada contrato, pergunte: o número final já é conhecido hoje, depende de uma referência ou mistura as duas coisas?
 
 O que ainda não sabemos?
 
 B rende 8% nesse cenário e A, 9%. Para calcular C precisamos do índice de preços. Renda fixa descreve uma regra e não elimina riscos.
 
-Teste a mudança. Use 0,9 vezes a nova referência. A taxa de B é fixa.
+Teste a mudança. Só o CDI mudou. Refaça A e veja se B se mexe.
 
 E se o CDI acumulado ficar em 10%?
 
@@ -518,15 +518,15 @@ Opção 1. A ordem de rendimento depende do CDI do período. Opção 2. A sempre
 
 Compare as taxas para o mesmo prazo.
 
-Calcule nove décimos de 12%. Depois subtraia a taxa de B.
+Comece pela taxa de referência do período e compare com a taxa fixa de B.
 
-Use 0,9 vezes a nova referência. A taxa de B é fixa.
+Só o CDI mudou. Refaça A e veja se B se mexe.
 
-Compare as duas classificações. Qual regra depende da referência variável?
+O que mudou entre os dois cenários, e qual contrato reagiu a essa mudança?
 
 Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Para um período, compare A a 90% do CDI com B a 10% prefixados. Use CDI de 12% e uma aproximação proporcional, sem tributos nem custos.
 
-Confira o quadro. Calcule nove décimos de 12%. Depois subtraia a taxa de B.
+Confira o quadro. Comece pela taxa de referência do período e compare com a taxa fixa de B.
 
 Qual conclusão resiste aos dois cenários?
 
@@ -548,21 +548,21 @@ Opção 1. O saque cobrou multa de R$ 4. Opção 2. Acesso ao dinheiro e crédit
 
 Calcule o saldo mantendo todo o depósito até o crédito.
 
-Meio por cento corresponde a cinco milésimos.
+Meio por cento é metade de 1%. Como fica isso em número decimal?
 
 Compare o dia de retirada com o aniversário do depósito.
 
-Localize a data em que é possível sacar e a data em que os juros são creditados.
+Pense no que aconteceu em 9 de maio e no que só aconteceria em 10 de maio.
 
 Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Pessoa física, depósito único de R$ 800 na poupança em 10 de abril. Neste ciclo, use adicional de 0,5% ao mês e TR igual a zero. Aniversário em 10 de maio.
 
-Confira o quadro. Meio por cento corresponde a cinco milésimos.
+Confira o quadro. Meio por cento é metade de 1%. Como fica isso em número decimal?
 
 Que diferença explica o resultado?
 
 Os R$ 4 seriam creditados no aniversário. Sacar tudo antes interrompe esse ciclo. A simulação usa TR zero e uma regra específica, sem prever taxas futuras.
 
-Teste a mudança. Compare 240 vezes R$ 50 com 60 vezes R$ 200.
+Teste a mudança. Com a parcela nova, refaça a soma do plano mais longo e compare.
 
 E se só a parcela de RendA+ cair para R$ 50? Como ficam as somas em reais de hoje, sem desconto pelo tempo?
 
@@ -578,21 +578,21 @@ Opção 1. As datas e os valores mensais diferem. Opção 2. Os emissores são d
 
 Compare durações e some as parcelas do Educa+.
 
-Use doze parcelas por ano.
+Quantos meses tem cada ano? Conte as parcelas de cada plano.
 
-Compare 240 vezes R$ 50 com 60 vezes R$ 200.
+Com a parcela nova, refaça a soma do plano mais longo e compare.
 
-Compare o número de meses e o tamanho das parcelas, mesmo quando as somas coincidem.
+Uma soma igual diz quando e quanto se recebe em cada mês?
 
 Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Educa+ paga renda mensal por 5 anos e RendA+ por 20 anos. Neste modelo, ambas começam no mesmo mês e cada parcela vale R$ 200 em poder de compra constante.
 
-Confira o quadro. Use doze parcelas por ano.
+Confira o quadro. Quantos meses tem cada ano? Conte as parcelas de cada plano.
 
 Por que as somas iguais não tornam os planos idênticos?
 
 Ambos são títulos públicos federais. As somas do segundo cenário chegam a R$ 12 mil, mas a distribuição no tempo é diferente. A comparação não calcula o valor presente.
 
-Teste a mudança. A troca elimina uma dívida da lista e acrescenta participação.
+Teste a mudança. Depois da troca, a debênture ainda existe? O que entrou no lugar dela?
 
 E se a empresa substituir a debênture por outra classe de ação? Quantos dos quatro papéis representam crédito?
 
@@ -610,7 +610,7 @@ Associe os instrumentos de dívida aos emissores.
 
 Diferencie credor de sócio mesmo quando o aplicativo é o mesmo.
 
-A troca elimina uma dívida da lista e acrescenta participação.
+Depois da troca, a debênture ainda existe? O que entrou no lugar dela?
 
 Pergunte o que o titular recebe em troca do dinheiro em cada instrumento.
 
@@ -622,7 +622,7 @@ Qual é a evidência decisiva?
 
 LCI e RDC continuam ligados a obrigações do banco e da cooperativa. As duas classes de ação são participações, com direitos que podem variar.
 
-Teste a mudança. Teste cada quantia separadamente contra o limite por grupo.
+Teste a mudança. Em grupos diferentes, cada depósito tem o seu limite? Compare.
 
 E se fossem grupos independentes e o limite global estivesse disponível? Quanto excederia o limite por grupo?
 
@@ -636,23 +636,23 @@ CDB de R$ 185 mil e RDB de R$ 95 mil, com juros, em bancos do mesmo conglomerado
 
 Opção 1. Produto, emissor e limites precisam ser verificados. Opção 2. Usar dois bancos cobre qualquer produto. Opção 3. Toda ação é um depósito elegível.
 
-Aplique o limite uma vez ao grupo.
+Organize os valores diante do limite do FGC.
 
-Some antes de comparar com R$ 250 mil.
+Confira se os dois bancos são do mesmo grupo antes de aplicar o limite.
 
-Teste cada quantia separadamente contra o limite por grupo.
+Em grupos diferentes, cada depósito tem o seu limite? Compare.
 
 Separe a instituição que vende o produto da regra que garante o depósito.
 
 Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. CDB de R$ 185 mil e RDB de R$ 95 mil, com juros, em bancos do mesmo conglomerado. Use só o limite ordinário do FGC de R$ 250 mil por titular e grupo. Considere os dois depósitos elegíveis.
 
-Confira o quadro. Some antes de comparar com R$ 250 mil.
+Confira o quadro. Confira se os dois bancos são do mesmo grupo antes de aplicar o limite.
 
 O que impede concluir que todo investimento tem garantia?
 
 No primeiro caso, R$ 280 mil superam o limite em R$ 30 mil. No segundo, cada valor fica abaixo dele. Há outros critérios e limite global. Cooperativas têm regras próprias do FGCoop.
 
-Teste a mudança. Reduza em R$ 4 apenas a entrada dos dividendos.
+Teste a mudança. Só os dividendos mudaram. Refaça o caixa com o valor novo.
 
 E se os dividendos fossem de R$ 5?
 
@@ -668,21 +668,21 @@ Opção 1. R$ 6 porque só conta o preço. Opção 2. R$ 2 porque só conta a ta
 
 Registre somente fluxos realizados.
 
-Inclua custos e dividendos. A máxima não foi preço de venda.
+Pense no dinheiro que saiu e no que voltou de verdade para quem comprou.
 
-Reduza em R$ 4 apenas a entrada dos dividendos.
+Só os dividendos mudaram. Refaça o caixa com o valor novo.
 
-Calcule o valor que compensa tanto a diferença de preço quanto os custos.
+Para não perder nada, o dividendo precisa cobrir o quê?
 
 Marque para incluir e desmarque para retirar. Uma ação foi comprada por R$ 120 e vendida por R$ 114. Pagou R$ 9 de dividendos. A cotação máxima foi R$ 131. Há R$ 2 de custos totais. Ignore impostos.
 
-Confira o quadro. Inclua custos e dividendos. A máxima não foi preço de venda.
+Confira o quadro. Pense no dinheiro que saiu e no que voltou de verdade para quem comprou.
 
 Qual dividendo cobriria exatamente a perda e os custos?
 
 O primeiro resultado é R$ 1 e o segundo, menos R$ 3. A cotação máxima não é uma entrada no caixa. Dividendos futuros não são garantidos.
 
-Teste a mudança. Calcule 10% e 20% sobre R$ 200. Um ganho e uma perda.
+Teste a mudança. Com R$ 200 em cada uma, quanto cada posição ganha ou perde em reais?
 
 E se o capital inicial fosse R$ 200 em cada uma, com as mesmas taxas?
 
@@ -700,9 +700,9 @@ Calcule em reais antes de juntar as taxas.
 
 Use o valor inicial de cada posição como base.
 
-Calcule 10% e 20% sobre R$ 200. Um ganho e uma perda.
+Com R$ 200 em cada uma, quanto cada posição ganha ou perde em reais?
 
-Compare a distribuição inicial do capital nos dois cenários.
+As porcentagens mudaram de um cenário para o outro? Então o que mudou?
 
 Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Uma carteira fictícia começa com R$ 300 em A e R$ 100 em B. A sobe 10% e B cai 20%. Sem outras mudanças.
 
@@ -726,9 +726,9 @@ R$ 500 viraram R$ 560 antes de custos de R$ 10. No mesmo período, uma cesta de 
 
 Opção 1. O custo é pago duas vezes. Opção 2. A razão é 1,10 dividido por 1,05, menos 1. Opção 3. Basta subtrair as taxas em qualquer situação.
 
-Divida o fator do saldo líquido pelo fator dos preços e retire 1.
+Ligue cada número ao que ele mede.
 
-Compare R$ 550 com R$ 525. A base do ganho real é o preço novo da cesta.
+Primeiro, quanto sobrou depois dos custos? Depois compare esse crescimento com a alta da cesta.
 
 Compare quantas cestas inteiras se compram no início e no fim.
 
@@ -736,13 +736,13 @@ Para obter um ganho real, pergunte quanto o saldo líquido compra aos preços no
 
 Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. R$ 500 viraram R$ 560 antes de custos de R$ 10. No mesmo período, uma cesta de R$ 500 passou a R$ 525. Use a cesta como referência de preços.
 
-Confira o quadro. Compare R$ 550 com R$ 525. A base do ganho real é o preço novo da cesta.
+Confira o quadro. Primeiro, quanto sobrou depois dos custos? Depois compare esse crescimento com a alta da cesta.
 
 Por que a primeira conta não dá exatamente 5% reais?
 
 O saldo líquido subiu 10%. A alta da cesta foi 5%. A razão entre os fatores dá cerca de 4,76% de ganho real. Com a cesta a R$ 550, o poder de compra fica igual.
 
-Teste a mudança. Leve R$ 400 ao fim do ano com fator 1,15.
+Teste a mudança. Com a taxa nova, onde os R$ 400 chegam no fim do ano?
 
 E se a taxa disponível fosse de 15% ao ano?
 
@@ -758,21 +758,21 @@ Opção 1. O pagamento futuro mudou. Opção 2. R$ 400 já são mais que R$ 450.
 
 Compare na mesma data. Arredonde para centavos.
 
-Para avançar um ano multiplique por 1,10. Para voltar divida pelo mesmo fator.
+Leve os dois valores para a mesma data antes de comparar. Onde R$ 400 chegam em um ano a 10%?
 
-Leve R$ 400 ao fim do ano com fator 1,15.
+Com a taxa nova, onde os R$ 400 chegam no fim do ano?
 
-Compare o que R$ 400 geram em cada taxa com o mesmo pagamento futuro.
+Qual dos valores do quadro mudou quando a taxa mudou?
 
 Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Compare receber R$ 400 agora ou R$ 450 daqui a um ano. Pode-se aplicar o dinheiro por um ano a 10%, sem risco, custos ou tributos neste modelo.
 
-Confira o quadro. Para avançar um ano multiplique por 1,10. Para voltar divida pelo mesmo fator.
+Confira o quadro. Leve os dois valores para a mesma data antes de comparar. Onde R$ 400 chegam em um ano a 10%?
 
 Por que a preferência se inverte?
 
 Com 10%, os R$ 450 futuros equivalem a R$ 409,09 hoje. Com 15%, R$ 400 chegam a R$ 460. A conclusão depende da taxa e das condições assumidas.
 
-Teste a mudança. Some produto e entrega sem o cupom. Ignore a promessa da mensagem.
+Teste a mudança. Sem o cupom, refaça o total de A e compare com o de B.
 
 E se o cupom oficial expirar e os preços não mudarem?
 
@@ -790,7 +790,7 @@ Reconstrua o custo confirmado de A.
 
 Use preço, entrega e cupom verificável da mesma loja.
 
-Some produto e entrega sem o cupom. Ignore a promessa da mensagem.
+Sem o cupom, refaça o total de A e compare com o de B.
 
 Considere o que alguém poderia fazer ao receber o código de acesso.
 
@@ -802,7 +802,7 @@ Como verificar a oferta com segurança?
 
 Com o cupom, A custa R$ 244. Sem ele, sobe para R$ 274. B permanece em R$ 249. Um código de acesso não deve ser compartilhado para obter desconto.
 
-Teste a mudança. Distribua a taxa total igualmente pelos quatro meses no regime indicado.
+Teste a mudança. Em juros simples, os meses rendem igual. O que isso diz sobre a taxa de cada mês?
 
 E se a questão pedir a taxa mensal simples?
 
@@ -818,15 +818,15 @@ Opção 1. Dividir R$ 90 por R$ 840. Opção 2. Somar quatro vezes 3% de R$ 750 
 
 Reconstrua o cálculo na unidade pedida.
 
-Divida o acréscimo pelo valor recebido no início.
+Quanto foi só de juros? Compare esse valor com o que foi emprestado.
 
-Distribua a taxa total igualmente pelos quatro meses no regime indicado.
+Em juros simples, os meses rendem igual. O que isso diz sobre a taxa de cada mês?
 
-Parta da taxa mensal e reconstrua o pagamento ao fim dos quatro meses.
+Volte ao caso: a taxa que você achou leva de R$ 750 a R$ 840?
 
 Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Empréstimo de R$ 750 por quatro meses. Pagamento único de R$ 840 ao final. Juros simples, sem outras cobranças. A questão pede a taxa total.
 
-Confira o quadro. Divida o acréscimo pelo valor recebido no início.
+Confira o quadro. Quanto foi só de juros? Compare esse valor com o que foi emprestado.
 
 Como verificar o resultado sem repetir a divisão?
 

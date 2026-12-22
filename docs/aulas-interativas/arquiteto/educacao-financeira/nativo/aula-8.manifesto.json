@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Guardar, investir e ter um objetivo\n\nDistinguir aportes, rendimento e risco e relacionar objetivo, prazo e recurso disponível.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a08-p01"
+      "plannedVideo": "Título: Rendimento ou dinheiro novo?\n\nDistinguir poupar de investir e separar, num extrato, o dinheiro movido por decisão (aporte e saque) do que a aplicação gerou (rendimento e taxa), deixando fora o prometido.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a08-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Risco, retorno, prazo e liquidez\n\nDistinguir riscos de crédito, mercado e liquidez e comparar opções segundo uma finalidade.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a08-p02"
+      "plannedVideo": "Título: Risco, retorno, prazo e liquidez\n\nDistinguir risco de crédito, de mercado e de liquidez em acontecimentos concretos e verificar a data em que o dinheiro fica disponível antes de comparar valores.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a08-p02"
     },
     {
       "key": "faca-voce",
@@ -32,9 +32,9 @@
                 "kind": "faisca_game",
                 "prompt": "Monte o saldo de fechamento.",
                 "hints": [
-                  "Inclua as entradas e saídas efetivas, inclusive a taxa.",
-                  "O novo aporte acrescenta R$ 20 à conta anterior.",
-                  "Separe o que a pessoa depositou do que a aplicação gerou depois da taxa."
+                  "Confira de cada linha: o dinheiro já entrou ou saiu da conta?",
+                  "Só o aporte mudou. O que acontece com o saldo final?",
+                  "O aporte veio da aplicação ou da própria turma?"
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
@@ -73,9 +73,9 @@
                   "fim": 2,
                   "previsao": 2,
                   "revisao": 1,
-                  "variacao": "Teste a mudança. O novo aporte acrescenta R$ 20 à conta anterior.",
-                  "ajuste": "Confira o quadro. Inclua as entradas e saídas efetivas, inclusive a taxa.",
-                  "tente": "Separe o que a pessoa depositou do que a aplicação gerou depois da taxa.",
+                  "variacao": "Teste a mudança. Só o aporte mudou. O que acontece com o saldo final?",
+                  "ajuste": "Confira o quadro. Confira de cada linha: o dinheiro já entrou ou saiu da conta?",
+                  "tente": "O aporte veio da aplicação ou da própria turma?",
                   "explanation": "O saldo de R$ 377 passaria a R$ 397. O ganho líquido continua em R$ 16 menos R$ 4. Aumentar o saldo e obter retorno são situações distintas."
                 }
               }
@@ -91,7 +91,7 @@
                 "hints": [
                   "Compare quem deve pagar, quanto vale a venda e quando o valor fica disponível.",
                   "Compare primeiro as datas e depois os valores nas duas opções elegíveis.",
-                  "Confira quais alternativas cumprem o prazo antes de comparar seus valores."
+                  "O que a mudança de data fez com a lista de opções possíveis?"
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
@@ -131,7 +131,7 @@
                   "revisao": 1,
                   "variacao": "Teste a mudança. Compare primeiro as datas e depois os valores nas duas opções elegíveis.",
                   "ajuste": "Confira o quadro. Compare quem deve pagar, quanto vale a venda e quando o valor fica disponível.",
-                  "tente": "Confira quais alternativas cumprem o prazo antes de comparar seus valores.",
+                  "tente": "O que a mudança de data fez com a lista de opções possíveis?",
                   "explanation": "O prazo excluía B no primeiro caso. O adiamento permite comparar os valores sob as hipóteses dadas. Recebimento previsto não é garantia contra inadimplência."
                 }
               }
@@ -144,8 +144,8 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Guardar, investir e ter um objetivo",
-      "objective": "Distinguir aportes, rendimento e risco e relacionar objetivo, prazo e recurso disponível.",
+      "title": "Rendimento ou dinheiro novo?",
+      "objective": "Distinguir poupar de investir e separar, num extrato, o dinheiro movido por decisão (aporte e saque) do que a aplicação gerou (rendimento e taxa), deixando fora o prometido.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -159,7 +159,7 @@
     {
       "key": "parte-2",
       "title": "Risco, retorno, prazo e liquidez",
-      "objective": "Distinguir riscos de crédito, mercado e liquidez e comparar opções segundo uma finalidade.",
+      "objective": "Distinguir risco de crédito, de mercado e de liquidez em acontecimentos concretos e verificar a data em que o dinheiro fica disponível antes de comparar valores.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

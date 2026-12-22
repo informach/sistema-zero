@@ -1,13 +1,15 @@
-[curious] Para quarenta e oito camisetas, compare quantidades iguais. Uma loja vende doze peças por noventa e seis reais. Outra vende oito por sessenta e oito. Divida o preço de cada pacote pelo número de peças para encontrar o custo unitário.
+[curious] A turma vai fazer camisetas para a viagem de formatura, quarenta e oito ao todo, e Dedé ficou com a pesquisa de preço. A loja A vende um pacote com doze camisetas por noventa e seis reais. A loja B vende um pacote com oito por sessenta e oito. Com pacotes de tamanhos diferentes, a etiqueta sozinha engana. Qual parece mais barata?
 
-[engaging, conversational voice] A primeira loja cobra entrega por pedido. A segunda inclui o frete. Monte quatro pacotes de uma loja e seis da outra. Some a entrega uma única vez, mesmo quando o pedido inclui vários pacotes.
+[engaging, energetic, conversational voice] Um jeito de comparar é achar o preço de cada camiseta: dividir o preço do pacote pelo número de peças. Em A, noventa e seis dividido por doze dá oito reais por camiseta. Em B, sessenta e oito dividido por oito dá oito e cinquenta. Só que a turma não compra uma camiseta: compra quarenta e oito. Por isso, a comparação justa é montar a mesma quantidade nas duas lojas e ver quanto sai do caixa em cada pedido inteiro.
 
-[engaging, conversational voice] Há um valor de frete que iguala os pedidos. Compare os totais antes da entrega e procure essa diferença. Se o frete cair só um real abaixo dela, qual pedido vence?
+[thoughtful] E aí aparece a letrinha embaixo do preço: a loja A cobra trinta reais de entrega por pedido, não importa quantos pacotes, e a B já entrega sem cobrar a mais. Antes de fazer a conta, arrisque: com a entrega incluída, qual pedido de quarenta e oito camisetas sai mais barato?
 
 [long pause]
 
-[curious] O projeto precisa de quinhentos reais. A equipe já tem cento e quarenta e cinco e guarda sessenta no fim de cada mês. Sem rendimento, o crescimento depende apenas dos aportes. Primeiro calcule quanto falta para a meta.
+[upbeat, welcoming voice] A tela do celular de Debinha trincou, e ela decidiu juntar para um aparelho de seiscentos reais. Já tem cento e cinquenta e consegue guardar oitenta no fim de cada mês, do dinheiro que ganha cuidando dos primos à tarde. Cada depósito do plano se chama aporte. Antes de contar meses, ela descobre quanto falta: de cento e cinquenta até seiscentos, quatrocentos e cinquenta.
 
-[engaging, conversational voice] Uma divisão pode dar uma parte de mês. Mas um depósito só entra na data combinada. Compare o saldo depois do quinto depósito com o saldo depois do sexto. Só assim você confirma o primeiro mês em que a meta é atingida.
+[confident, clear, unhurried voice] Quatrocentos e cinquenta divididos por oitenta dá cinco e mais um pedaço. Só que não existe meio aporte: o dinheiro só entra no fim de cada mês. Então ela confere o saldo depósito a depósito. Depois do quinto, tem quinhentos e cinquenta, e ainda faltam cinquenta. Depois do sexto, seiscentos e trinta: é aí que a meta fecha. E aqui o dinheiro parado não rende nada, então tudo o que cresce vem dos aportes.
 
-[engaging, conversational voice] Agora tire vinte reais de um único depósito. Essa mudança se repete nos meses seguintes ou afeta a soma uma única vez? Refaça o fechamento antes de mudar o prazo.
+[thoughtful] Só que, no segundo mês, ela ganhou menos e guardou quarenta, e não oitenta. Essa diferença acontece uma vez, mas empurra todos os saldos seguintes, e no sexto mês ela chega a quinhentos e noventa. O que dá para fazer? Esperar mais um mês ou reforçar um depósito com dez a mais. Os dois funcionam, e a escolha depende de quando ela precisa do celular.
+
+[curious] Agora o projeto da turma: a meta é de quinhentos reais, a equipe já tem cento e quarenta e cinco e guarda sessenta no fim de cada mês, sem rendimento. Antes de calcular, um palpite: quantos depósitos serão necessários para chegar à meta?

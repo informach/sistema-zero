@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: O valor inicial como referência\n\nDistinguir capital, juros e montante e calcular crescimento simples com taxa e prazo compatíveis.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a05-p01"
+      "plannedVideo": "Título: O valor inicial como referência\n\nDistinguir capital, juros e montante e explicar que, nos juros simples, cada período é calculado sobre o capital do começo, com taxa e prazo na mesma unidade.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a05-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Quando os juros entram na base\n\nAcompanhar crescimento composto por períodos e explicar a mudança da base.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a05-p02"
+      "plannedVideo": "Título: Quando os juros entram na base\n\nComparar juros simples e compostos pela base de cada período e explicar a diferença como juros sobre juros.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a05-p02"
     },
     {
       "key": "faca-voce",
@@ -32,9 +32,9 @@
                 "kind": "faisca_game",
                 "prompt": "Faça taxa e prazo usarem a mesma unidade.",
                 "hints": [
-                  "Meio ano tem seis meses. O capital de referência continua o mesmo.",
-                  "Conte quantos trimestres completos cabem no prazo.",
-                  "Compare quantos meses e quantos trimestres cabem no mesmo intervalo."
+                  "Quantos meses cabem no prazo? Em juros simples, sobre qual valor cada mês é calculado?",
+                  "Com a taxa por trimestre, em que unidade o prazo precisa ser contado?",
+                  "Volte ao capital e à taxa: eles mudaram? Então o que mudou na conta?"
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
@@ -72,9 +72,9 @@
                   "fim": 2,
                   "previsao": 1,
                   "revisao": 0,
-                  "variacao": "Teste a mudança. Conte quantos trimestres completos cabem no prazo.",
-                  "ajuste": "Confira o quadro. Meio ano tem seis meses. O capital de referência continua o mesmo.",
-                  "tente": "Compare quantos meses e quantos trimestres cabem no mesmo intervalo.",
+                  "variacao": "Teste a mudança. Com a taxa por trimestre, em que unidade o prazo precisa ser contado?",
+                  "ajuste": "Confira o quadro. Quantos meses cabem no prazo? Em juros simples, sobre qual valor cada mês é calculado?",
+                  "tente": "Volte ao capital e à taxa: eles mudaram? Então o que mudou na conta?",
                   "explanation": "A taxa incide sobre os mesmos R$ 500. São seis meses ou dois trimestres. Uma taxa sem unidade de tempo não permite comparar os resultados."
                 }
               }
@@ -88,9 +88,9 @@
                 "kind": "faisca_game",
                 "prompt": "Compare as duas bases no segundo período.",
                 "hints": [
-                  "O plano composto usa o primeiro saldo como nova base.",
-                  "Calcule um décimo do saldo composto ao fim do segundo período.",
-                  "Separe o juro sobre o capital inicial do juro sobre o que já foi acumulado."
+                  "Em cada caminho, ache a base do segundo período antes de somar.",
+                  "No terceiro período, qual é a base do plano composto?",
+                  "De onde vem cada parte dos juros do terceiro período?"
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
@@ -128,9 +128,9 @@
                   "fim": 0,
                   "previsao": 0,
                   "revisao": 1,
-                  "variacao": "Teste a mudança. Calcule um décimo do saldo composto ao fim do segundo período.",
-                  "ajuste": "Confira o quadro. O plano composto usa o primeiro saldo como nova base.",
-                  "tente": "Separe o juro sobre o capital inicial do juro sobre o que já foi acumulado.",
+                  "variacao": "Teste a mudança. No terceiro período, qual é a base do plano composto?",
+                  "ajuste": "Confira o quadro. Em cada caminho, ache a base do segundo período antes de somar.",
+                  "tente": "De onde vem cada parte dos juros do terceiro período?",
                   "explanation": "Os dois primeiros juros foram R$ 40 e R$ 44 no regime composto. O terceiro usa R$ 484 como base. A taxa continua a mesma."
                 }
               }
@@ -144,7 +144,7 @@
     {
       "key": "parte-1",
       "title": "O valor inicial como referência",
-      "objective": "Distinguir capital, juros e montante e calcular crescimento simples com taxa e prazo compatíveis.",
+      "objective": "Distinguir capital, juros e montante e explicar que, nos juros simples, cada período é calculado sobre o capital do começo, com taxa e prazo na mesma unidade.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -158,7 +158,7 @@
     {
       "key": "parte-2",
       "title": "Quando os juros entram na base",
-      "objective": "Acompanhar crescimento composto por períodos e explicar a mudança da base.",
+      "objective": "Comparar juros simples e compostos pela base de cada período e explicar a diferença como juros sobre juros.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

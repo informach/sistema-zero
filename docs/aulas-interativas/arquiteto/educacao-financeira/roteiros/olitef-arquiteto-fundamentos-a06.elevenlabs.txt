@@ -1,13 +1,13 @@
-[curious] Uma dívida de seiscentos reais tem juros de três por cento no mês. A prestação é de cento e trinta e oito. Se você tirar a prestação inteira da dívida, onde ficaram os juros?
+[upbeat, welcoming voice] Aos sábados, Dedé ajuda na oficina de bicicletas do tio, e o tio pediu uma força para entender o empréstimo que fez para comprar ferramentas. A dívida está em seiscentos reais, os juros são de três por cento ao mês sobre o que ainda se deve, e a prestação do mês é de cento e trinta e oito. Dedé fez a conta rápida: seiscentos menos cento e trinta e oito, a dívida cai para quatrocentos e sessenta e dois. Faz sentido?
 
-[engaging, conversational voice] Calcule dezoito reais de juros. O que sobra da parcela reduz o principal. Essa parte se chama amortização. Na comparação de contratos, observe o prazo, o total das prestações e o custo efetivo total, que reúne juros e outros encargos aplicáveis.
+[confident, clear, unhurried voice] Não faz, porque, se a prestação inteira saísse da dívida, os juros teriam sumido. A prestação tem duas partes. A primeira paga o aluguel do dinheiro naquele mês, os juros, calculados sobre o saldo devedor. Só o que sobra depois dos juros diminui a dívida, e essa parte se chama amortização. Ou seja, pagar a prestação em dia não quer dizer abater a prestação inteira. Por isso, numa compra a prazo, vale olhar o total de todas as prestações e o prazo, e não só se a parcela cabe no mês.
 
-[engaging, conversational voice] Mantenha o pagamento e inclua uma tarifa dentro dele. Mostre de qual parte sairá o dinheiro. Com o mesmo desembolso, dá para terminar devendo mais?
+[curious] Agora pense no próximo saldo do tio, sem tarifas. Antes de fazer a conta, um palpite: depois dessa prestação, a dívida fica abaixo de quatrocentos e setenta reais?
 
 [long pause]
 
-[curious] Uma cesta de duzentos reais inclui transporte e alimentação. Só o transporte ficou vinte e cinco por cento mais caro. Aplicar essa taxa ao orçamento inteiro exageraria o efeito, porque a outra parte não mudou.
+[curious] Debinha gasta, por semana, cinquenta reais de ônibus e cinquenta de lanche, cem ao todo. Neste ano, a passagem subiu vinte por cento, e o lanche ficou igual. A boa notícia é que a mesada também subiu, cinco por cento. Então ela ficou com mais dinheiro. Mas consegue comprar a mesma coisa?
 
-[engaging, conversational voice] Calcule o aumento sobre oitenta reais. Depois compare a nova cesta com um orçamento que cresceu cinco por cento sobre duzentos. É possível ter mais dinheiro e comprar menos da mesma cesta.
+[engaging, energetic, conversational voice] Dá para conferir com calma. Vinte por cento de cinquenta são dez, então o ônibus foi a sessenta, e a semana inteira passou a custar cento e dez. A mesada subiu cinco por cento sobre cem e foi a cento e cinco. Repare que o aumento de vinte por cento vale só para o ônibus: aplicar essa taxa à semana inteira exageraria, porque o lanche não mudou. Mesmo assim, faltam cinco reais. Ela tem mais reais e compra menos, ou seja, perdeu poder de compra. Quando os preços em geral sobem, isso se chama inflação, e o IPCA é um índice que acompanha uma cesta bem ampla de compras das famílias, cada item com o seu peso. Por isso, a cesta de uma pessoa pode subir mais ou menos que essa média.
 
-[engaging, conversational voice] E se a alimentação ficar mais barata? Refaça o total sem mexer no transporte. Um índice como o IPCA acompanha uma cesta mais ampla com pesos próprios. A experiência de uma equipe pode ser diferente dessa média.
+[curious] Agora a cesta da equipe: duzentos reais, com oitenta de transporte e cento e vinte de alimentação. O transporte sobe vinte e cinco por cento, a alimentação fica igual, e o orçamento sobe cinco por cento. Antes de calcular, um palpite: a verba nova cobre a mesma cesta?

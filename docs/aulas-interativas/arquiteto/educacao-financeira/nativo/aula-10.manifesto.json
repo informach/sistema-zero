@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Poupar é uma ação; poupança é um produto\n\nDistinguir o hábito de poupar da aplicação poupança e compreender sua regra de remuneração.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a10-p01"
+      "plannedVideo": "Título: Poupar é uma ação; poupança é um produto\n\nDistinguir o hábito de poupar da poupança e reconhecer que o rendimento de cada depósito é creditado no aniversário, com a regra simplificada da atividade.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a10-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Os títulos do Tesouro e seus objetivos\n\nRelacionar emissão pública, regra de rendimento e fluxo de pagamentos dos principais títulos.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a10-p02"
+      "plannedVideo": "Título: Emprestar ao governo\n\nReconhecer o título público como um empréstimo ao governo e comparar planos de pagamentos mensais pela duração e pelo valor de cada parcela, separadamente.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a10-p02"
     },
     {
       "key": "faca-voce",
@@ -32,9 +32,9 @@
                 "kind": "faisca_game",
                 "prompt": "Calcule o saldo mantendo todo o depósito até o crédito.",
                 "hints": [
-                  "Meio por cento corresponde a cinco milésimos.",
+                  "Meio por cento é metade de 1%. Como fica isso em número decimal?",
                   "Compare o dia de retirada com o aniversário do depósito.",
-                  "Localize a data em que é possível sacar e a data em que os juros são creditados."
+                  "Pense no que aconteceu em 9 de maio e no que só aconteceria em 10 de maio."
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
@@ -73,8 +73,8 @@
                   "previsao": 1,
                   "revisao": 0,
                   "variacao": "Teste a mudança. Compare o dia de retirada com o aniversário do depósito.",
-                  "ajuste": "Confira o quadro. Meio por cento corresponde a cinco milésimos.",
-                  "tente": "Localize a data em que é possível sacar e a data em que os juros são creditados.",
+                  "ajuste": "Confira o quadro. Meio por cento é metade de 1%. Como fica isso em número decimal?",
+                  "tente": "Pense no que aconteceu em 9 de maio e no que só aconteceria em 10 de maio.",
                   "explanation": "Os R$ 4 seriam creditados no aniversário. Sacar tudo antes interrompe esse ciclo. A simulação usa TR zero e uma regra específica, sem prever taxas futuras."
                 }
               }
@@ -88,9 +88,9 @@
                 "kind": "faisca_game",
                 "prompt": "Compare durações e some as parcelas do Educa+.",
                 "hints": [
-                  "Use doze parcelas por ano.",
-                  "Compare 240 vezes R$ 50 com 60 vezes R$ 200.",
-                  "Compare o número de meses e o tamanho das parcelas, mesmo quando as somas coincidem."
+                  "Quantos meses tem cada ano? Conte as parcelas de cada plano.",
+                  "Com a parcela nova, refaça a soma do plano mais longo e compare.",
+                  "Uma soma igual diz quando e quanto se recebe em cada mês?"
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
@@ -128,9 +128,9 @@
                   "fim": 0,
                   "previsao": 2,
                   "revisao": 1,
-                  "variacao": "Teste a mudança. Compare 240 vezes R$ 50 com 60 vezes R$ 200.",
-                  "ajuste": "Confira o quadro. Use doze parcelas por ano.",
-                  "tente": "Compare o número de meses e o tamanho das parcelas, mesmo quando as somas coincidem.",
+                  "variacao": "Teste a mudança. Com a parcela nova, refaça a soma do plano mais longo e compare.",
+                  "ajuste": "Confira o quadro. Quantos meses tem cada ano? Conte as parcelas de cada plano.",
+                  "tente": "Uma soma igual diz quando e quanto se recebe em cada mês?",
                   "explanation": "Ambos são títulos públicos federais. As somas do segundo cenário chegam a R$ 12 mil, mas a distribuição no tempo é diferente. A comparação não calcula o valor presente."
                 }
               }
@@ -144,7 +144,7 @@
     {
       "key": "parte-1",
       "title": "Poupar é uma ação; poupança é um produto",
-      "objective": "Distinguir o hábito de poupar da aplicação poupança e compreender sua regra de remuneração.",
+      "objective": "Distinguir o hábito de poupar da poupança e reconhecer que o rendimento de cada depósito é creditado no aniversário, com a regra simplificada da atividade.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -157,8 +157,8 @@
     },
     {
       "key": "parte-2",
-      "title": "Os títulos do Tesouro e seus objetivos",
-      "objective": "Relacionar emissão pública, regra de rendimento e fluxo de pagamentos dos principais títulos.",
+      "title": "Emprestar ao governo",
+      "objective": "Reconhecer o título público como um empréstimo ao governo e comparar planos de pagamentos mensais pela duração e pelo valor de cada parcela, separadamente.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

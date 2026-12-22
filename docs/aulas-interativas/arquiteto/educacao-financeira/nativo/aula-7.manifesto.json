@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: A taxa de referência e o Copom\n\nDistinguir Selic, inflação e CDI e explicar a influência dos juros sem relações automáticas.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a07-p01"
+      "plannedVideo": "Título: A taxa de referência e o Copom\n\nReconhecer a Selic como taxa básica definida pelo Copom, distinguir pontos percentuais de variação relativa e ligar a taxa DI e o IPCA ao que cada um mede.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a07-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Produção não conta toda a história\n\nExplicar o que o PIB mede e reconhecer limites de interpretações sobre bem-estar e distribuição.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a07-p02"
+      "plannedVideo": "Título: Produção não conta toda a história\n\nSomar só os bens e serviços finais e novos de um período, cada um uma vez, e reconhecer o que o total da produção não mostra.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a07-p02"
     },
     {
       "key": "faca-voce",
@@ -33,7 +33,7 @@
                 "prompt": "Ligue os números às medidas.",
                 "hints": [
                   "Separe a meta definida pelo Copom dos dois dados acumulados.",
-                  "Divida a diferença pela taxa inicial de 8%.",
+                  "A alta relativa compara a mudança com qual valor: o de antes ou o de depois?",
                   "Diferencie a mudança da meta do que pode ocorrer nos contratos de cada banco."
                 ],
                 "config": {
@@ -72,7 +72,7 @@
                   "fim": 0,
                   "previsao": 0,
                   "revisao": 2,
-                  "variacao": "Teste a mudança. Divida a diferença pela taxa inicial de 8%.",
+                  "variacao": "Teste a mudança. A alta relativa compara a mudança com qual valor: o de antes ou o de depois?",
                   "ajuste": "Confira o quadro. Separe a meta definida pelo Copom dos dois dados acumulados.",
                   "tente": "Diferencie a mudança da meta do que pode ocorrer nos contratos de cada banco.",
                   "explanation": "De 8% a 10% são dois pontos percentuais. A variação relativa é 2 dividido por 8. O efeito sobre o crédito depende também do contrato, do custo e do risco."
@@ -88,9 +88,9 @@
                 "kind": "faisca_game",
                 "prompt": "Conte cada bem ou serviço final novo uma vez.",
                 "hints": [
-                  "O valor das frutas já está nos sucos. A bicicleta já existia.",
-                  "Inclua apenas o novo serviço relacionado à bicicleta.",
-                  "Investigue se o total produzido informa quanto cada pessoa recebeu."
+                  "Pergunte de cada linha: foi produzido agora? Já está dentro de outro produto?",
+                  "A bicicleta continua usada. O que a revenda produziu de novo neste período?",
+                  "Volte à pergunta: o que você precisaria saber sobre cada pessoa?"
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
@@ -129,9 +129,9 @@
                   "fim": 1,
                   "previsao": 1,
                   "revisao": 0,
-                  "variacao": "Teste a mudança. Inclua apenas o novo serviço relacionado à bicicleta.",
-                  "ajuste": "Confira o quadro. O valor das frutas já está nos sucos. A bicicleta já existia.",
-                  "tente": "Investigue se o total produzido informa quanto cada pessoa recebeu.",
+                  "variacao": "Teste a mudança. A bicicleta continua usada. O que a revenda produziu de novo neste período?",
+                  "ajuste": "Confira o quadro. Pergunte de cada linha: foi produzido agora? Já está dentro de outro produto?",
+                  "tente": "Volte à pergunta: o que você precisaria saber sobre cada pessoa?",
                   "explanation": "Os R$ 360 de produção passam a R$ 375 ao incluir a comissão. O PIB soma produção final no período. Não revela a renda individual nem todo o bem-estar."
                 }
               }
@@ -145,7 +145,7 @@
     {
       "key": "parte-1",
       "title": "A taxa de referência e o Copom",
-      "objective": "Distinguir Selic, inflação e CDI e explicar a influência dos juros sem relações automáticas.",
+      "objective": "Reconhecer a Selic como taxa básica definida pelo Copom, distinguir pontos percentuais de variação relativa e ligar a taxa DI e o IPCA ao que cada um mede.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -159,7 +159,7 @@
     {
       "key": "parte-2",
       "title": "Produção não conta toda a história",
-      "objective": "Explicar o que o PIB mede e reconhecer limites de interpretações sobre bem-estar e distribuição.",
+      "objective": "Somar só os bens e serviços finais e novos de um período, cada um uma vez, e reconhecer o que o total da produção não mostra.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

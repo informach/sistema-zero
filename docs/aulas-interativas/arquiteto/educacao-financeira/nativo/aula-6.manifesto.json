@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Uma parcela faz parte de um compromisso\n\nComparar total, prazo e condições de crédito e distinguir juros de amortização.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a06-p01"
+      "plannedVideo": "Título: Uma parcela faz parte de um compromisso\n\nSeparar a prestação em juros do mês e amortização e explicar por que só a amortização diminui a dívida.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a06-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: O mesmo dinheiro compra a mesma coisa?\n\nRelacionar aumento geral de preços e poder de compra, distinguindo preço isolado e índice.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a06-p02"
+      "plannedVideo": "Título: O mesmo dinheiro compra a mesma coisa?\n\nAtualizar uma cesta com um preço que subiu, comparar com uma verba que subiu menos e distinguir o preço isolado do índice de inflação.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a06-p02"
     },
     {
       "key": "faca-voce",
@@ -32,9 +32,9 @@
                 "kind": "faisca_game",
                 "prompt": "Separe juros, amortização e saldo.",
                 "hints": [
-                  "Primeiro pague os juros. O restante da prestação reduz a dívida.",
-                  "Retire juros e tarifa da prestação antes de abater o principal.",
-                  "Divida o pagamento entre juros, tarifa e redução do principal."
+                  "Ache primeiro os juros do mês sobre o saldo. Que parte da prestação sobra depois deles?",
+                  "A tarifa sai de dentro da mesma prestação. O que muda na parte que abate a dívida?",
+                  "Compare as partes da prestação nos dois casos: qual delas encolheu?"
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
@@ -72,9 +72,9 @@
                   "fim": 1,
                   "previsao": 1,
                   "revisao": 2,
-                  "variacao": "Teste a mudança. Retire juros e tarifa da prestação antes de abater o principal.",
-                  "ajuste": "Confira o quadro. Primeiro pague os juros. O restante da prestação reduz a dívida.",
-                  "tente": "Divida o pagamento entre juros, tarifa e redução do principal.",
+                  "variacao": "Teste a mudança. A tarifa sai de dentro da mesma prestação. O que muda na parte que abate a dívida?",
+                  "ajuste": "Confira o quadro. Ache primeiro os juros do mês sobre o saldo. Que parte da prestação sobra depois deles?",
+                  "tente": "Compare as partes da prestação nos dois casos: qual delas encolheu?",
                   "explanation": "A parcela reduz R$ 120 da dívida no primeiro caso e R$ 112 no segundo. Para comparar crédito, examine também prazo, total e custo efetivo total."
                 }
               }
@@ -88,9 +88,9 @@
                 "kind": "faisca_game",
                 "prompt": "Atualize os preços mantendo as quantidades.",
                 "hints": [
-                  "Aplique os 25% só ao transporte e os 5% à verba inteira.",
-                  "Compare a nova cesta de R$ 208 com a verba atualizada.",
-                  "Diferencie o peso do transporte na cesta da equipe e seu peso num índice nacional."
+                  "Quais preços mudaram? E sobre qual valor cada porcentagem é calculada?",
+                  "Refaça a cesta com a alimentação mais barata e compare com a verba nova.",
+                  "Pense em quem um índice como o IPCA acompanha: só a equipe?"
                 ],
                 "config": {
                   "mechanic": "aula_ct_financas",
@@ -128,9 +128,9 @@
                   "fim": 2,
                   "previsao": 1,
                   "revisao": 1,
-                  "variacao": "Teste a mudança. Compare a nova cesta de R$ 208 com a verba atualizada.",
-                  "ajuste": "Confira o quadro. Aplique os 25% só ao transporte e os 5% à verba inteira.",
-                  "tente": "Diferencie o peso do transporte na cesta da equipe e seu peso num índice nacional.",
+                  "variacao": "Teste a mudança. Refaça a cesta com a alimentação mais barata e compare com a verba nova.",
+                  "ajuste": "Confira o quadro. Quais preços mudaram? E sobre qual valor cada porcentagem é calculada?",
+                  "tente": "Pense em quem um índice como o IPCA acompanha: só a equipe?",
                   "explanation": "A cesta foi de R$ 200 a R$ 220. Com a queda na alimentação ela custaria R$ 208. Uma cesta específica pode variar de forma diferente do IPCA."
                 }
               }
@@ -144,7 +144,7 @@
     {
       "key": "parte-1",
       "title": "Uma parcela faz parte de um compromisso",
-      "objective": "Comparar total, prazo e condições de crédito e distinguir juros de amortização.",
+      "objective": "Separar a prestação em juros do mês e amortização e explicar por que só a amortização diminui a dívida.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
       "workspaceKey": null,
@@ -158,7 +158,7 @@
     {
       "key": "parte-2",
       "title": "O mesmo dinheiro compra a mesma coisa?",
-      "objective": "Relacionar aumento geral de preços e poder de compra, distinguindo preço isolado e índice.",
+      "objective": "Atualizar uma cesta com um preço que subiu, comparar com uma verba que subiu menos e distinguir o preço isolado do índice de inflação.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
       "workspaceKey": null,

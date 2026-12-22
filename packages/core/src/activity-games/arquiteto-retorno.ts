@@ -36,17 +36,16 @@ export function orientarArquiteto(c: FinanceConfig, p: FinanceMove, s: FinanceAn
           scene.h
       : 'Marque duas frases. Para remover uma, toque nela de novo.'
   if (scene.kind === 'link') {
+    // Aponta o bilhete, sem dizer a descrição da ficha certa (revisão de 22/12/2026).
     const i = v.findIndex((x, j) => x !== s.accepted[0]?.[j])
-    return 'Bilhete ' + (i + 1) + ' · ' + scene.rows?.[s.accepted[0]?.[i] ?? 0]?.[2] + '.'
+    return `Confira o bilhete ${i + 1}. De que ele fala? Compare com a descrição de cada ficha.`
   }
-  if (scene.kind === 'pair') {
-    const cards = scene.visual.cards as string[][]
+  if (scene.kind === 'pair')
     return v.includes(-1)
       ? 'Ainda falta uma linha. Compare as duas fichas.'
       : v[0] === a
         ? 'A primeira linha está certa. Reveja a outra condição.'
-        : 'Volte à primeira linha. ' + cards[a]?.[2] + '.'
-  }
+        : 'Volte à primeira linha. Releia a pergunta e compare as duas fichas.'
   const [x = 0, y = 0] = v.map((j, i) => scene.visual.controls?.[i]?.values[j] ?? 0)
   if (c.tier === 'avancado') {
     switch (c.game) {
@@ -54,9 +53,10 @@ export function orientarArquiteto(c: FinanceConfig, p: FinanceMove, s: FinanceAn
         const change = 10 * x + 20 * y - (second ? 60 : 50)
         if (second && x + y > 4)
           return change === 0
-            ? 'Troque duas notas de R$ 10 por uma de R$ 20.'
+            ? 'O valor confere, mas há notas demais. Que troca mantém o valor com menos notas?'
             : 'Há mais de quatro notas. Retire uma e confira o total.'
-        if (!change) return 'Troque duas notas de R$ 10 por uma de R$ 20.'
+        if (!change)
+          return 'O valor confere. Agora use pelo menos uma nota de R$ 20, sem mudar o total.'
         return (
           (change < 0 ? 'Faltam ' : 'Sobram ') +
           'R$ ' +
