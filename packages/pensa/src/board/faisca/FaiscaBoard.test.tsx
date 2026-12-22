@@ -260,6 +260,24 @@ describe('o quadro da Faísca', () => {
     expect((strokes?.[0]?.length ?? 0) >= 2).toBe(true)
   })
 
+  test('Caprichar aparece no desenho de Quem e mantém os traços ao abrir o Pinta', async () => {
+    const start = faiscaEmptyBoard()
+    const view = faiscaSlots(start)
+    if (!view) throw Error('Faltam os lugares')
+    const strokes = [[{ x: 20, y: 30 }]]
+    const { doc } = setFaiscaItem(start, view, 'quem', { strokes })
+    const onOpenPinta = mock(async () => {})
+    render(<Harness start={doc} host={adapter()} extra={{ onOpenPinta }} />)
+    expect(screen.queryByRole('button', { name: 'Caprichar no Pinta' })).toBeNull()
+    fireEvent.click(within(slot('Quem?')).getByRole('button', { name: /Toque para mudar/ }))
+    fireEvent.click(screen.getByRole('button', { name: 'Caprichar no Pinta' }))
+    await waitFor(() => expect(onOpenPinta).toHaveBeenCalledTimes(1))
+    expect(faiscaSlots(current())?.items.quem?.strokes).toEqual(strokes)
+    figure('Onde?', 'floresta')
+    fireEvent.click(within(slot('Onde?')).getByRole('button', { name: /Toque para mudar/ }))
+    expect(screen.queryByRole('button', { name: 'Caprichar no Pinta' })).toBeNull()
+  })
+
   test('"Do Pinta" põe o desenho do Pinta no lugar; a falha avisa e deixa tentar de novo', async () => {
     const WEBP = 'data:image/webp;base64,UklGRgAAAA'
     let fail = true

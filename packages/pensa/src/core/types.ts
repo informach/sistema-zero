@@ -94,6 +94,8 @@ export interface PensaHostAdapter {
    * campo, o botão não aparece.
    */
   onOpenStudio?: (input: { story: PensaFaiscaStory; boardId: string }) => Promise<void>
+  /** Leva os traços guardados de Quem? para um desenho editável no Pinta. */
+  onOpenPintaSketch?: (boardId: string) => void
   /**
    * O selo "No Estúdio" da galeria da Faísca (15/12/2026): dos quadros pedidos, os que já têm o
    * projeto da ideia no Estúdio deste aparelho. Sem o campo (ou falhando), nenhum cartão mostra

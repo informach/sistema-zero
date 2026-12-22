@@ -1,0 +1,60 @@
+import type { PintaWorkshopAsset } from '@sistemazero/pinta/assets'
+import { z } from 'zod'
+import { uniqueCreationName } from './creation-names'
+import { loadPensaIdeaStory } from './pensa-idea'
+import type { PintaPersistenceLike } from './pinta-cloud-persistence'
+
+/** Só o identificador do quadro viaja no endereço. O Pinta lê o quadro da sessão atual. */
+export function pensaPolishPath(boardId: string): string {
+  return `/pinta?caprichar=${encodeURIComponent(boardId)}`
+}
+
+export function readPensaPolishBoardId(value: string | null): string | null {
+  const result = z.uuid().safeParse(value)
+  return result.success ? result.data.toLowerCase() : null
+}
+
+export async function openPensaSketchInPinta(input: {
+  boardId: string
+  viewerId: string
+  persistence: PintaPersistenceLike<PintaWorkshopAsset>
+  existsInAccount?: (id: string) => Promise<boolean>
+  signal: AbortSignal
+}): Promise<string> {
+  const { viewerId, boardId, signal } = input
+  if (typeof navigator !== 'undefined' && navigator.locks) {
+    return navigator.locks.request(`pinta:pensa:${viewerId}:${boardId}`, { signal }, () =>
+      loadOrCreatePensaSketch(input),
+    )
+  }
+  return loadOrCreatePensaSketch(input)
+}
+
+async function loadOrCreatePensaSketch(input: Parameters<typeof openPensaSketchInPinta>[0]) {
+  const { boardId, viewerId, persistence, existsInAccount, signal } = input
+  signal.throwIfAborted()
+  const id = `pensa-${boardId}`
+  const local = await persistence.loadAssetById(id)
+  signal.throwIfAborted()
+  if (local) return id
+
+  // A cópia do Pinta é independente. Reabrir em outro aparelho usa a cópia da conta.
+  if (await existsInAccount?.(id)) {
+    signal.throwIfAborted()
+    return id
+  }
+
+  const story = await loadPensaIdeaStory(boardId, viewerId, signal)
+  if (!story?.tracosQuem?.length) throw new Error('O desenho do Pensa não veio.')
+  const { createPintaPensaSketch, PINTA_LIMITS } = await import('@sistemazero/pinta/assets')
+  const indexed = await persistence.listGalleryIndex?.()
+  const assets = indexed ? [...indexed.assets, ...indexed.cards] : await persistence.listAllAssets()
+  signal.throwIfAborted()
+  if (assets.some((asset) => asset.id === id)) return id
+
+  const taken = new Set(assets.map((asset) => asset.name))
+  const name = uniqueCreationName('meu-personagem', taken, PINTA_LIMITS.maxNameChars)
+  const drawing = createPintaPensaSketch(id, name, story.tracosQuem)
+  await persistence.persistAsset(drawing)
+  return id
+}

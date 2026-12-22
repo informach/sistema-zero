@@ -896,6 +896,16 @@ function BoardWorkspace({
             {...(!lesson && adapter.onOpenStudio && state.board
               ? { onOpenStudio: () => openInStudio(adapter.onOpenStudio, state.board?.id) }
               : {})}
+            {...(!lesson && adapter.onOpenPintaSketch && state.board
+              ? {
+                  onOpenPinta: async () => {
+                    const boardId = state.board?.id
+                    if (!boardId || !(await state.flush()))
+                      throw new Error('O quadro não foi guardado')
+                    adapter.onOpenPintaSketch?.(boardId)
+                  },
+                }
+              : {})}
           />
         ) : (
           <>

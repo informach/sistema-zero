@@ -5,6 +5,7 @@ type Strokes = PensaBoardNode['strokes']
 type Point = Strokes[number][number]
 
 export const FAISCA_SKETCH_SPRITE_SIZE = 256
+export const FAISCA_SKETCH_INK = { color: '#0f1a33', width: 10 } as const
 
 export function strokePath(stroke: readonly Point[]): string {
   const first = stroke[0]
@@ -12,8 +13,8 @@ export function strokePath(stroke: readonly Point[]): string {
   return stroke.map((point, index) => `${index ? 'L' : 'M'}${point.x} ${point.y}`).join('')
 }
 
-/** Só coordenadas numéricas entram no SVG. A folha branca é da interface, não da arte. */
-export function faiscaSketchSprite(strokes: Strokes): string {
+/** Enquadra os traços na folha quadrada, mantendo a proporção do personagem. */
+export function faiscaSketchPaths(strokes: Strokes, size: number, maxPoints = Infinity): string[] {
   let minX = Infinity
   let minY = Infinity
   let maxX = -Infinity
@@ -26,13 +27,11 @@ export function faiscaSketchSprite(strokes: Strokes): string {
       maxY = Math.max(maxY, y)
     }
   }
-  const size = FAISCA_SKETCH_SPRITE_SIZE
-  const scale = (size - 32) / Math.max(maxX - minX, maxY - minY, 1)
+  const scale = (size * 0.875) / Math.max(maxX - minX, maxY - minY, 1)
   const centerX = (minX + maxX) / 2
   const centerY = (minY + maxY) / 2
-  const paths = strokes.map((stroke) => {
-    // Um desenho muito denso ainda precisa caber como material do Estúdio. Mantém as pontas.
-    const stride = Math.max(1, Math.ceil(stroke.length / 500))
+  return strokes.map((stroke) => {
+    const stride = Math.max(1, Math.ceil(stroke.length / maxPoints))
     const points = stroke.flatMap(({ x, y }, index) =>
       index % stride === 0 || index === stroke.length - 1
         ? [
@@ -45,7 +44,15 @@ export function faiscaSketchSprite(strokes: Strokes): string {
     )
     return strokePath(points)
   })
-  return `data:image/svg+xml;base64,${btoa(`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><path d="${paths.join('')}" fill="none" stroke="#0f1a33" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>`)}`
+}
+
+/** Só coordenadas numéricas entram no SVG. A folha branca é da interface, não da arte. */
+export function faiscaSketchSprite(strokes: Strokes): string {
+  const size = FAISCA_SKETCH_SPRITE_SIZE
+  // Um traço denso ainda precisa caber como material do Estúdio. Mantém as pontas.
+  const path = faiscaSketchPaths(strokes, size, 500).join('')
+  const { color, width } = FAISCA_SKETCH_INK
+  return `data:image/svg+xml;base64,${btoa(`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><path d="${path}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/></svg>`)}`
 }
 
 /** No Quem? que só tem um balão, a figura neutra representa o personagem contado. */
