@@ -94,6 +94,8 @@ export interface OnlineLabSession {
   pause(): void
   resume(): void
   restart(): void
+  /** Quem hospeda encerra a sala para todos (o lugar de anfitriã fica livre na hora). */
+  end(): Promise<void>
   leave(): Promise<void>
 }
 
@@ -315,6 +317,25 @@ export function createOnlineLabSession(deps: OnlineLabDeps): OnlineLabSession {
     },
     restart() {
       if (current && state.isHost) current.session.control('restart')
+    },
+    async end() {
+      const active = current
+      if (!active || !state.isHost) return
+      // O fim que o servidor manda à sessão depois do encerramento não é falha para quem encerrou.
+      active.leaving = true
+      try {
+        await deps.online.close({
+          roomId: active.room.roomId,
+          generation: active.room.generation,
+          signal: active.lifetime.signal,
+        })
+      } catch (error) {
+        if (current !== active) return
+        active.leaving = false
+        set({ problem: { code: codeOf(error) } })
+        return
+      }
+      if (current === active) await teardown('closed', { code: 'ended-by-you' })
     },
     async leave() {
       await teardown('closed', null)

@@ -286,6 +286,11 @@ export function OnlineRoomSection({
               {t('restart')}
             </Button>
           ) : null}
+          {state.isHost ? (
+            <Button size="sm" variant="ghost" onClick={() => void session?.end()}>
+              {t('online.end')}
+            </Button>
+          ) : null}
           <Button size="sm" variant="ghost" onClick={() => void session?.leave()}>
             {t('online.leave')}
           </Button>

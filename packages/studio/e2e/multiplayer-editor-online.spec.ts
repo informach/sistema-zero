@@ -160,7 +160,26 @@ test('duas pessoas da equipe jogam a mesma sala online do Jogo 2D pelo editor', 
   await expectPhase(b, 'closed')
   await expect.poll(() => connected(screenA, factsB.slot), { timeout: 20_000 }).toBe(false)
 
-  await online(a.page).getByRole('button', { name: 'Sair da sala' }).click()
+  // Quem só joga não encerra a sala; quem abriu encerra para todos e o lugar de anfitriã fica
+  // livre na hora (sem esperar os 2 min da sala vazia).
+  await expect(online(b.page).getByRole('button', { name: 'Encerrar a sala' })).toHaveCount(0)
+  await online(a.page).getByRole('button', { name: 'Encerrar a sala' }).click()
   await expectPhase(a, 'closed')
+  await expect(status(a.page)).toHaveText('Você encerrou a sala. Já pode abrir outra.')
   await expect(online(a.page).locator('iframe[data-online-screen]')).toHaveCount(0)
+
+  await online(a.page).getByRole('button', { name: 'Abrir a sala online' }).click()
+  await expectPhase(a, 'lobby', 90_000)
+  const second = (await online(a.page).locator('[data-online-code]').textContent())?.trim() ?? ''
+  expect(second).not.toBe(code)
+  await online(b.page).locator('[data-online-code-input]').fill(second)
+  await online(b.page).getByRole('button', { name: 'Entrar na sala' }).click()
+  await expectPhase(b, 'lobby', 60_000)
+  await expect(status(a.page)).toContainText('Na sala: 2 de 4', { timeout: 30_000 })
+
+  // Encerrada pela anfitriã, a sala sai da tela de quem estava junto, com o aviso.
+  await online(a.page).getByRole('button', { name: 'Encerrar a sala' }).click()
+  await expectPhase(a, 'closed')
+  await expectPhase(b, 'failed', 30_000)
+  await expect(status(b.page)).toHaveText('A sala foi encerrada.')
 })

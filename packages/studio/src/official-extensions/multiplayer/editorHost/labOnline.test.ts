@@ -240,6 +240,65 @@ describe('laboratório online no editor (só a equipe): abrir, entrar, jogar e r
     await session.leave()
   })
 
+  test('encerrar: só quem hospeda encerra a sala no servidor e sai dela', async () => {
+    const ends: unknown[] = []
+    const r = rig({
+      online: {
+        ...rig().deps.online,
+        async close(input) {
+          ends.push({ roomId: input.roomId, generation: input.generation })
+        },
+      },
+    })
+    const session = createOnlineLabSession(r.deps)
+    await session.open()
+    const fake = r.sessions[0]!
+    // Quem só joga não encerra: nada vai ao servidor e a pessoa continua na sala.
+    fake.room({ hostSlot: 2, you: { slot: 1, seatEpoch: 1 } })
+    await session.end()
+    expect(ends).toEqual([])
+    expect(session.state.phase).toBe('lobby')
+    // Quem hospeda encerra: o fim da sala vai ao servidor e a tela sai, sem virar falha.
+    fake.room({ hostSlot: 1, you: { slot: 1, seatEpoch: 1 } })
+    await session.end()
+    expect(ends).toEqual([{ roomId: ROOM, generation: 1 }])
+    expect(fake.closes).toBe(1)
+    expect(session.state).toMatchObject({
+      phase: 'closed',
+      room: null,
+      problem: { code: 'ended-by-you' },
+    })
+    // O servidor fecha a sessão com "encerrada" depois: quem encerrou não vê isso como falha.
+    fake.end('ended')
+    await settle()
+    expect(session.state).toMatchObject({ phase: 'closed', problem: { code: 'ended-by-you' } })
+  })
+
+  test('encerrar recusado pelo servidor mantém a pessoa na sala com o motivo', async () => {
+    const r = rig({
+      online: {
+        ...rig().deps.online,
+        async close() {
+          throw new OnlineRoomRefusal('SERVICE_UNAVAILABLE')
+        },
+      },
+    })
+    const session = createOnlineLabSession(r.deps)
+    await session.open()
+    const fake = r.sessions[0]!
+    fake.room({ hostSlot: 1, you: { slot: 1, seatEpoch: 1 } })
+    await session.end()
+    expect(fake.closes).toBe(0)
+    expect(session.state).toMatchObject({
+      phase: 'lobby',
+      problem: { code: 'SERVICE_UNAVAILABLE' },
+    })
+    // A sessão continua viva: o fim que o servidor mandar depois vale como antes.
+    fake.end('ended')
+    await settle()
+    expect(session.state).toMatchObject({ phase: 'failed', problem: { code: 'ended' } })
+  })
+
   test('trocar de projeto ou de fontes revoga: sai da sala e tira a tela', async () => {
     for (const next of [{ id: 'outro' }, { id: PROJECT, key: 'k2' }, null]) {
       const r = rig()
