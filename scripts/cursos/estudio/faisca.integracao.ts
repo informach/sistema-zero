@@ -84,3 +84,24 @@ test('Faísca • voo até a flor preserva o desafio e termina a instrução ant
   expect(fim!.pecas.some((p) => p.mover.length)).toBe(false)
   expect(fim!.dialogos.map((d) => d.ator)).toEqual(['zappy'])
 })
+
+test('Faísca • o teste da abelha para na pedra e a borboleta aguarda a previsão', () => {
+  const partes = clips.filter((e) => e.curso === 'computacao-faisca' && e.c.aula === 5)
+  expect(partes).toHaveLength(2)
+  const [inicio, fim] = partes.map((e) => recipe.parse(JSON.parse(read(e.file))))
+  const voo = inicio!.pecas.find((p) => p.id === 'abelha')!
+  expect(voo.mover[0]!.x).toBeGreaterThan(voo.x)
+  expect(voo.mover.at(-1)).toMatchObject({ x: voo.x, y: voo.y })
+  expect(
+    inicio!.pecas.find((p) => p.id === 'telhado')!.mover.filter((m) => m.encaixarCom),
+  ).toHaveLength(2)
+  expect(inicio!.dialogos.map((d) => d.ator)).toEqual(['zappy'])
+  expect(fim!.gestos.filter((g) => g.pose.startsWith('joinha-')).map((g) => g.pose)).toEqual([
+    'joinha-cima',
+    'joinha-baixo',
+  ])
+  expect(fim!.pecas.filter((p) => p.mover.length).map((p) => p.id)).toEqual(['nova'])
+  expect(partes[1]!.c.eventos.find((v: { pausaS?: number }) => v.pausaS === 2)?.ancora).toBe(
+    'onde você acha que o voo vai parar? Aponte.',
+  )
+})

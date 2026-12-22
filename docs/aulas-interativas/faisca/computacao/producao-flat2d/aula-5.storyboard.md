@@ -36,7 +36,7 @@ Duração estimada: 57 s (pela fala) · Elenco: Helena · Cenário: `jardim-tabu
 | 2 | “bem em cima da borboleta.” | superior | A pedra cai na casinha acima da borboleta. | Helena `surpresa` | plano | mudar o caso |
 | 3 | “vamos prever:” | médio da professora | Helena mostra os dois gestos, um de cada vez; o tabuleiro fica ao fundo, sem teste. | Helena faz `joinha-cima` e depois `joinha-baixo` | tabuleiro | prever |
 | 4 | “faça um joinha para baixo.” | médio da professora | Os dois gestos ficam desenhados ao lado de Helena como ícones. **Pausa de 3 s.** | Helena `escuta` | tudo | prever |
-| 5 | “onde você acha que o voo vai parar?” | superior | Nada se move no tabuleiro. **Pausa de 2 s.** | Helena `escuta` | tudo | localizar |
+| 5 | “onde você acha que o voo vai parar? Aponte.” | superior | Nada se move no tabuleiro. **Pausa de 2 s.** | Helena `escuta` | tudo | localizar |
 | 6 | “Quando a pedra muda de lugar,” | comparação | O tabuleiro da abelha aparece pequeno à esquerda, com a pedra ao lado dela; o da borboleta à direita, com a pedra em cima. | Helena aponta uma pedra e depois a outra | planos | nomear a ideia |
 | 7 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; os tabuleiros ao fundo. | Helena `apresentar` para a câmera | tabuleiros | passar a vez |
 

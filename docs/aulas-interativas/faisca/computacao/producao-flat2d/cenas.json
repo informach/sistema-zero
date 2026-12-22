@@ -1745,7 +1745,7 @@
           "plano": "medio-da-professora"
         },
         {
-          "ancora": "onde você acha que o voo vai parar?",
+          "ancora": "onde você acha que o voo vai parar? Aponte.",
           "plano": "superior",
           "alvo": "tabuleiro"
         },
@@ -1810,13 +1810,13 @@
           "pausaS": 3
         },
         {
-          "ancora": "onde você acha que o voo vai parar?",
+          "ancora": "onde você acha que o voo vai parar? Aponte.",
           "alvo": "tabuleiro",
           "mecanismo": "lugar-vazio-pulsando",
           "detalhe": "Nada se move no tabuleiro."
         },
         {
-          "ancora": "onde você acha que o voo vai parar?",
+          "ancora": "onde você acha que o voo vai parar? Aponte.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",

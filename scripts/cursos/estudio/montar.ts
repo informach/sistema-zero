@@ -81,11 +81,29 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
       ])
   }
   const handNodes = new Set<string>()
+  const handsFor = (who: string, side: string) => {
+    const shapes = ['point', 'present', 'alto', 'palma', 'open']
+    if (side === 'd' && plan?.r.gestos.some((g) => g.ator === who && g.pose.startsWith('joinha-')))
+      shapes.push('joinha-cima', 'joinha-baixo')
+    return shapes
+  }
   const cast: string[] = []
   function actor(who: string, x: number, y: number, s: number, start = 0, end = duration) {
     cast.push(who)
     let side = 'e'
-    const svg = read(join(art, 'prototipos', who + '.svg'))
+    let source = read(join(art, 'prototipos', who + '.svg'))
+    if (handsFor(who, 'd').includes('joinha-cima')) {
+      // No sistema local da mão, y segue o antebraço e x aponta para o polegar.
+      const anchor = /(<g data-hand-anatomy="d"[^>]*>)(?=<g data-hand="open">)/
+      const skin = source.match(
+        /data-hand-anatomy="d"[^>]*><g data-hand="open"><path [^>]*fill="(#[a-fA-F0-9]+)"/,
+      )?.[1]
+      if (!skin) throw Error('Confira a mão direita de ' + who)
+      const thumb = (dir: string, flip: number) =>
+        `<g data-hand="joinha-${dir}" style="display:none"><g transform="scale(${flip} 1)"><path d="M-8-5Q0-7 8-5C10 1 17 4 23 4C28 4 29 9 25 12C22 14 18 14 14 13L14 23Q14 29 8 28Q4 31 0 29Q-5 30-7 27Q-12 27-12 21L-12 10Q-12 6-8 2Z" fill="${skin}"/><path d="M8 28Q6 26 6 21M0 29L0 22M-7 27L-6 21M14 13Q11 13 8 12" fill="none" stroke="#a5583b" stroke-width="1.1" stroke-linecap="round" opacity=".64"/></g></g>`
+      source = source.replace(anchor, '$1' + thumb('cima', 1) + thumb('baixo', -1))
+    }
+    const svg = source
       .replace(/<g([^>]*)>/g, (a, attrs) => {
         const role = attrs.match(/data-part="([^"]+)"/)?.[1]
         const hand = attrs.match(/data-hand="([^"]+)"/)?.[1]
@@ -299,7 +317,8 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
           .map(Number)
         Object.assign(part.transform, { px: xy[0], py: xy[1] })
       }
-      for (const shape of ['point', 'present', 'alto', 'palma', 'open']) {
+      const shapes = handsFor(person, side)
+      for (const shape of shapes) {
         const n = node(person + '-' + shape + '-' + side)
         handNodes.add(n.id)
         delete n.attrs.display
@@ -312,7 +331,11 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
       for (const event of gestures.filter((e) => e.actor === person).sort((a, b) => a.at - b.at)) {
         const t = event.at
         if (['olhar', 'piscar', 'surpresa', 'pensar'].includes(event.pose)) continue
-        if (event.pose === 'segurar-d' || event.pose === 'soltar-d') {
+        if (
+          event.pose === 'segurar-d' ||
+          event.pose === 'soltar-d' ||
+          event.pose === 'encaixar-d'
+        ) {
           if (side === 'e') continue
           const wrist = node(person + '-mao-d')
           if (event.pose === 'soltar-d') {
@@ -331,7 +354,14 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
           const a = plan!.r.atores.find((a) => a.id === person)!
           const dx = (event.aim!.x - a.x) / a.escala + 240 - arm.transform.px
           const dy = (event.aim!.y - a.y) / a.escala - arm.transform.py
-          const angles = pointAt(dx, dy, fore.transform.py, wrist.transform.py || 84, 1)
+          const touch = event.pose === 'encaixar-d'
+          const angles = pointAt(
+            dx,
+            dy,
+            fore.transform.py,
+            wrist.transform.py || 84,
+            touch ? -1 : 1,
+          )
           if (!angles.reachable) throw Error('Objeto fora do alcance de ' + person)
           const target = [angles.shoulder + 10, angles.elbow - 5]
           for (const [i, part] of [arm, fore].entries())
@@ -339,7 +369,12 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
               [t - event.seconds!, prev[i]!],
               [t, target[i]!],
             ])
-          key(wrist.id, 'opacity', [[t, 0]])
+          if (touch) {
+            for (const shape of shapes)
+              key(node(person + '-' + shape + '-' + side).id, 'opacity', [
+                [t, shape === 'open' ? 100 : 0],
+              ])
+          } else key(wrist.id, 'opacity', [[t, 0]])
           prev = target
           continue
         }
@@ -361,7 +396,7 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
             ])
             prev[i] = path.at(-1)![i]!
           }
-          for (const shape of ['point', 'present', 'alto', 'palma', 'open'])
+          for (const shape of shapes)
             key(node(person + '-' + shape + '-' + side).id, 'opacity', [
               [t - 0.16, shape === 'open' ? 100 : 0],
             ])
@@ -382,7 +417,7 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
             key(part.id, 'rotation', wave)
             prev[i] = sign * (i ? -20 : -87)
           }
-          for (const shape of ['point', 'present', 'alto', 'palma', 'open'])
+          for (const shape of shapes)
             key(node(person + '-' + shape + '-' + side).id, 'opacity', [
               [t - 0.21, shape === 'open' ? 100 : 0],
             ])
@@ -396,8 +431,13 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
           person,
         )
         const lifting = event.pose === 'maos-ao-alto' || event.pose === 'comemorar'
-        const hand = pose.hand
+        const thumb = side === 'd' && event.pose.startsWith('joinha-')
+        const hand = thumb ? event.pose : pose.hand
         let { shoulder, elbow } = pose
+        if (thumb) {
+          shoulder = event.pose === 'joinha-cima' ? -44 : -34
+          elbow = -85 - shoulder
+        }
         if (event.aim && hand === 'point' && plan) {
           const a = plan.r.atores.find((a) => a.id === person)!
           const dx = (event.aim.x - a.x) / a.escala + 240 - arm.transform.px
@@ -496,7 +536,7 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
             ])
         }
         prev = [shoulder, elbow]
-        for (const shape of ['point', 'present', 'alto', 'palma', 'open']) {
+        for (const shape of shapes) {
           const n = node(person + '-' + shape + '-' + side)
           delete n.attrs.display
           delete n.attrs.opacity
