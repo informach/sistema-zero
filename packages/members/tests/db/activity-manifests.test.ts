@@ -132,6 +132,56 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       }
     }
 
+    test('repara uma cópia importada incompatível sem interpretar nem publicar o conteúdo antigo', async () => {
+      const manifest = fresh()
+      const item = (await importFile(manifest)).items[0]!
+      const [draft] = await h.db
+        .select()
+        .from(activityDrafts)
+        .where(eq(activityDrafts.id, item.draftId))
+      const legacy = { ...ActivityDraftContentSchema.parse(draft!.content), title: '' }
+      const digest = sha256Hex(canonicalJson(legacy))
+      expect(ActivityDraftContentSchema.safeParse(legacy).success).toBe(false)
+      const command = previewCommand(titleChange(manifest, 'Pergunta revisada'))
+      const refused = () =>
+        expect(service.preview(command)).rejects.toMatchObject({
+          code: 'ACTIVITY_MANIFEST_CONFLICT',
+        })
+      await h.db
+        .update(activityDrafts)
+        .set({ content: legacy })
+        .where(eq(activityDrafts.id, item.draftId))
+      // O selo gravado ainda confere com a origem, mas não com o corpo.
+      await refused()
+      await h.db
+        .update(activityDrafts)
+        .set({ contentSha256: digest })
+        .where(eq(activityDrafts.id, item.draftId))
+      // Uma edição local tem selo próprio e também deve bloquear a reposição.
+      await refused()
+      await h.db
+        .update(activityManifestActivities)
+        .set({ lastImportedSha256: digest })
+        .where(eq(activityManifestActivities.activityId, item.activityId))
+      const preview = await service.preview(command)
+      expect(preview.items[0]).toMatchObject({
+        status: 'update',
+        currentContent: null,
+        activityId: item.activityId,
+        draftId: item.draftId,
+      })
+      const before = await effects()
+      await service.apply(h.author, await prepared(command))
+      const [after] = await h.db
+        .select()
+        .from(activityDrafts)
+        .where(eq(activityDrafts.id, item.draftId))
+      expect(ActivityDraftContentSchema.parse(after!.content).title).toBe('Pergunta revisada')
+      expect(after!.version).toBe(draft!.version + 1)
+      expect((await effects()).revisions).toBe(before.revisions)
+      expect((await service.preview(command)).items[0]?.status).toBe('unchanged')
+    })
+
     test('prévia não escreve; aplicar cria rascunhos normais sem publicar, revisar, acessar ou premiar', async () => {
       const manifest = fresh()
       const before = await effects()

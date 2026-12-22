@@ -483,8 +483,24 @@ export class DrizzleActivityManifestRepository implements ActivityManifestReposi
         const [row] = await (lock ? query.for('update') : query)
         draft = row ?? null
       }
-      let currentDraft = draft ? ActivityDraftContentSchema.parse(draft.content) : null
-      if (!currentDraft && activity?.currentRevisionId) {
+      let currentDraft: ActivityDraftContent | null = null
+      if (draft) {
+        const parsed = ActivityDraftContentSchema.safeParse(draft.content)
+        if (parsed.success) currentDraft = parsed.data
+        // As cenas podem mudar antes de chegar o novo manifesto. Um gabarito antigo
+        // só pode ser substituído sem interpretá-lo se for a cópia exata da origem.
+        // Nunca o exporte como conteúdo válido nem use a revisão publicada no lugar dele.
+        else if (
+          draft.state !== 'active' ||
+          bound?.activityId !== draft.activityId ||
+          bound.lastImportedSha256 !== draft.contentSha256 ||
+          draftHash(draft.content) !== draft.contentSha256
+        ) {
+          throw conflict(
+            'O rascunho não é mais compatível e não corresponde à última importação. Confira a edição local antes de importar.',
+          )
+        }
+      } else if (activity?.currentRevisionId) {
         const [revision] = await tx
           .select({ content: activityRevisions.content })
           .from(activityRevisions)
