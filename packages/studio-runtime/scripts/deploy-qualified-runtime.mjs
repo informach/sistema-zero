@@ -115,6 +115,9 @@ async function reviewedPythonTransition(before, desired, selected) {
   const descriptor = JSON.parse(
     await readFile(`${root}../../scripts/release/objectives-python-${target}.json`, 'utf8'),
   )
+  const releases = JSON.parse(
+    await readFile(`${root}../../scripts/release/objectives-python-releases.json`, 'utf8'),
+  )
   const bucket = selected.r2_buckets.find((item) => item.binding === 'PYTHON_INPUTS')?.bucket_name
   assert.equal(
     bucket,
@@ -147,6 +150,7 @@ async function reviewedPythonTransition(before, desired, selected) {
     afterBytes,
     markerBytes,
     target,
+    releases[target],
   )
 }
 const applicationNames = (env, name) =>

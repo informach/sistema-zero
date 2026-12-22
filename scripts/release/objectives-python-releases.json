@@ -1,0 +1,11 @@
+{
+  "staging": {
+    "releaseId": "2026-12-22-multiplayer-1",
+    "multiplayer": true,
+    "beforePolicySha256": "fb64348b44f6c0e23b840829e9345e1474482b4d7594d3531122e1b4c3d4dafc"
+  },
+  "production": {
+    "releaseId": "2026-12-12-objectives-1",
+    "beforePolicySha256": "1d2224e29fd44e80811c276ba597807017b43b3541d8763a74808719e839c38d"
+  }
+}

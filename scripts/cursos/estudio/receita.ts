@@ -3,6 +3,7 @@ import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { z } from 'zod'
 import { EDISVG_APP } from '../lib/edisvg'
+import { type Entry, clipId as id } from './catalogo'
 import { art, kit, read, sha, work } from './kit'
 import { lengths, type Sound } from './som'
 import { narrar } from './voz'
@@ -10,7 +11,6 @@ import { narrar } from './voz'
 const { gestures, focusBox } = await import(
   pathToFileURL(join(EDISVG_APP, '../../packages/edi-motion/src/acting.ts')).href
 )
-const id = z.string().regex(/^[a-z0-9][a-z0-9-]{0,75}$/)
 const time = z.union([
   z.number().nonnegative(),
   z.string().min(1),
@@ -115,48 +115,7 @@ export const recipe = z.strictObject({
     .default([]),
 })
 export type Recipe = z.output<typeof recipe>
-export type Entry = {
-  id: string
-  texto: string
-  hash: string
-  arquivo: string
-  curso: string
-  area: 'kids' | 'familia' | 'escola'
-  faixa: string
-  papel: string
-  c: any
-  key: string
-  file: string
-  take: string
-}
-export function catalog(): Entry[] {
-  const map = new Map()
-  const entries: Entry[] = []
-  for (const raw of JSON.parse(read(join(work, 'catalogo.json')))) {
-    const [curso, clip] = raw.id.split('/').map((s: string) => id.parse(s))
-    if (raw.id !== curso + '/' + clip || sha(raw.texto) !== raw.hash)
-      throw Error('Fonte inválida ' + raw.id)
-    if (!raw.extra && !map.has(curso))
-      map.set(curso, JSON.parse(read(join(art, '../direcao', curso + '.json'))))
-    const doc = raw.extra ?? map.get(curso),
-      c = doc.clipes.find((x: any) => x.clipe === clip)
-    if (!c || doc.curso !== curso || !c.elenco.includes(c.locutor))
-      throw Error('Verifique o elenco ' + raw.id)
-    const take = 'voz-' + sha(c.locutor + '\n' + raw.texto).slice(0, 24)
-    entries.push({
-      ...raw,
-      c,
-      curso,
-      area: doc.area,
-      faixa: doc.faixa,
-      papel: doc.papel,
-      key: curso + '--' + clip,
-      file: join(art, '../receitas', curso, clip + '.json'),
-      take,
-    })
-  }
-  return entries
-}
+export { catalog, type Entry } from './catalogo'
 export const pathSVG = (id: string, actor = false) => {
   const file = join(art, actor ? 'prototipos' : '../estudio', id + '.svg')
   return actor || existsSync(file) ? file : join(art, 'ilustracoes', id + '.svg')
