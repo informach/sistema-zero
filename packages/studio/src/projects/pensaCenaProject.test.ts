@@ -337,7 +337,8 @@ test('Caprichar leva a arte confirmada no plano para um sprite independente no j
     },
   )
   const saved = await loadProjectById(id, getProjectStorageScope(namespace))
-  expect(saved?.assets[0]).toMatchObject({ name: 'meu-desenho', source: 'upload', dataUrl: image })
-  expect(saved?.assets[0]?.libId).toBeUndefined()
+  expect(saved?.assets).toEqual([
+    { id: 'meu-desenho', name: 'meu-desenho', kind: 'image', source: 'upload', dataUrl: image },
+  ])
   expect(imports).toBe(0)
 })
