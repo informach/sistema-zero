@@ -1,0 +1,1417 @@
+{
+  "schemaVersion": 2,
+  "direction": "flat-2d-svg",
+  "method": "567 overview frames at 6s intervals; 352 detail frames at 4fps in 11 windows; all inspected visually; no soundtrack listening",
+  "videos": [
+    {
+      "id": "V01",
+      "title": "SQL e Postgres · apresentação promocional",
+      "audience": "Referência adulta de apresentação; não é uma aula técnica completa.",
+      "use": "Alternância entre apresentador, ambiente e conceito gráfico.",
+      "grammar": "Abertura frontal em fundo liso → plano geral do escritório → telas gráficas → cenas de uso → retorno ao escritório. O apresentador não precisa permanecer na tela para sustentar a identidade.",
+      "layers": [
+        "Fundo liso ou escritório modular",
+        "Corpo recortado com braços articulados",
+        "Cabeça, olhos e boca independentes",
+        "Texto entrando por linhas",
+        "Ícones de produto e redes",
+        "Máscara circular de transição"
+      ],
+      "milestones": [
+        [
+          0,
+          "Plano frontal do apresentador",
+          "Figura à esquerda e área vazia à direita; controles da captura aparecem no início.",
+          "Separar o primeiro frame útil dos elementos do player."
+        ],
+        [
+          2,
+          "Plano estável; gesto local",
+          "Título entra pela direita; o braço se abre e a cabeça inclina.",
+          "Animar grupos de texto e articulações. Não é necessário mover a câmera."
+        ],
+        [
+          5,
+          "Íris circular → plano geral",
+          "O escritório aparece fora de um círculo que ainda contém a cena anterior.",
+          "Reconstrução possível: clipPath circular sobre a cena de saída, raio decrescente."
+        ],
+        [
+          18,
+          "Tela gráfica sem apresentador",
+          "Servidores e texto ocupam a composição.",
+          "Trocar o foco para o objeto que explica; manter identidade por tipos e paleta."
+        ],
+        [
+          24,
+          "Cena de uso",
+          "Pessoa diante do computador; mais tarde, outras pessoas e escritórios.",
+          "Reutilizar cenário e trocar ações/personagens, sem presumir uma nova câmera 3D."
+        ],
+        [
+          36,
+          "Diagrama em tela cheia",
+          "Rede de pessoas e conexões.",
+          "Instâncias de personagens e caminhos que aparecem progressivamente."
+        ],
+        [
+          54,
+          "Cartela de texto",
+          "Texto cresce por etapas dentro de uma moldura.",
+          "Preferir tópicos curtos e leitura acompanhada; não transformar toda fala em parágrafo na tela."
+        ],
+        [
+          78,
+          "Retorno ao plano geral",
+          "O mesmo escritório reaparece com chamada de inscrição.",
+          "A reprise de cenário fecha a unidade. No Sistema Zero, fechar com ação pedagógica."
+        ]
+      ],
+      "detailStart": 1,
+      "detailEnd": 9,
+      "detail": [
+        [
+          "00:01–00:02",
+          "Título entra em blocos; corpo ainda quase em repouso."
+        ],
+        [
+          "00:02–00:04",
+          "Gesto abre o espaço do conteúdo; boca assume silhuetas diferentes e a cabeça inclina."
+        ],
+        [
+          "~00:04,75–00:05,50",
+          "Íris encolhe e entrega o escritório. Intervalo aproximado, observado na grade de 0,25 s."
+        ],
+        [
+          "00:05,50–00:09",
+          "Plano geral mantém câmera estável; o corpo gesticula dentro do cenário."
+        ]
+      ],
+      "takeaway": "Um ator vetorial simples consegue transmitir presença com uma pequena biblioteca de poses, sem gerar um rosto novo a cada fala.",
+      "caution": "O ritmo de uma chamada de venda não serve de medida para a duração ou a didática de uma aula adulta. Os olhos semicerrados e a gesticulação recorrente não devem virar expressão padrão do docente.",
+      "adaptations": {
+        "crianca": "Aproveitar a transição entre pessoa e objeto; usar menos texto e um objeto concreto.",
+        "adolescente": "Aproveitar o recorte de apresentador com projeto/diagrama, reduzindo o cenário genérico.",
+        "adulto": "É a melhor referência do lote para composição adulta, mas precisa de um caso ensinado e de evidência de compreensão."
+      },
+      "source": {
+        "id": "V01",
+        "name": "bandicam 2026-12-21 17-58-10-294.mp4",
+        "bytes": 16827366,
+        "sha256": "d2dff7d813b36365a6cc4ad1af85f28d0b628b3c4d3ce76fbb392b0f20b0fb9d",
+        "durationSeconds": 84.47997916666667,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "hasAudioTrack": true,
+        "audioAudited": false,
+        "initialOverviewFrames": 12
+      },
+      "sampling": {
+        "id": "V01",
+        "overviewFrames": 15,
+        "detailFrames": 32,
+        "detailStart": 1,
+        "detailEnd": 9,
+        "clip": "evidencias/v01-trecho.mp4",
+        "poster": "evidencias/v01-quadro.jpg"
+      },
+      "poster": "evidencias/v01-quadro.jpg",
+      "clip": "evidencias/v01-trecho.mp4"
+    },
+    {
+      "id": "V02",
+      "title": "Amizade na era digital",
+      "audience": "Produção para crianças, com situações e aparência de jovens.",
+      "use": "Encenação de situações, emoção facial e passagem entre animação e imagem real.",
+      "grammar": "Situação no quarto → conversa no banco → globo/rede → cenas de jogo e mensagens → contraponto real → retomada. A narração é acompanhada por mudanças de representação, não apenas por troca de fundos.",
+      "layers": [
+        "Cenários de quarto, praça e quadra",
+        "Personagens em vistas frontal, lateral e de costas",
+        "Olhos, sobrancelhas, boca e braços",
+        "Telas de celular e balões de mensagem",
+        "Ícones e conexões",
+        "Insertos com pessoas reais e molduras"
+      ],
+      "milestones": [
+        [
+          6,
+          "Plano de situação",
+          "Jovem joga sentado na cama; monitor é parte do ambiente.",
+          "A cena situa uma ação antes da explicação abstrata."
+        ],
+        [
+          24,
+          "Sobre o ombro",
+          "Vemos o jovem de costas diante da tela.",
+          "Exige uma vista desenhada de costas/3⁄4; girar o SVG frontal não cria essa vista."
+        ],
+        [
+          42,
+          "Plano de dupla",
+          "Dois jovens conversam no banco; braços abertos organizam o diálogo.",
+          "Direção de olhar e gesto precisa conectar os dois interlocutores."
+        ],
+        [
+          60,
+          "Gráfico geográfico",
+          "Globo, avatares e trajetos representam distância.",
+          "Instâncias e caminhos traduzem a relação, sem detalhar o ambiente inteiro."
+        ],
+        [
+          78,
+          "Inserto real",
+          "Duas pessoas aparecem num vídeo emoldurado.",
+          "A mudança de mídia pode exemplificar uma situação, conservando o mesmo papel narrativo."
+        ],
+        [
+          132,
+          "Rede gráfica",
+          "Pessoas se organizam em torno do jogador.",
+          "Evitar o acúmulo de nós quando a relação central já está clara."
+        ],
+        [
+          178,
+          "Plano médio + mensagem",
+          "O jovem lê a resposta e muda de expressão; texto fica à direita.",
+          "Manter o balão legível enquanto o ator reage. Não fazer a câmera competir com a leitura."
+        ],
+        [
+          192,
+          "Plano de situação alternativa",
+          "Jovem com bola em uma quadra.",
+          "O contraponto de contexto ajuda a interpretar a mensagem anterior."
+        ],
+        [
+          240,
+          "Situação de sobrecarga",
+          "Muitos alertas acima da pessoa apoiada na mesa.",
+          "A quantidade visual comunica sobrecarga; depois é necessário limpar a tela."
+        ],
+        [
+          264,
+          "Retomada na praça",
+          "Ícones de interesses aparecem ao redor do personagem.",
+          "Retomar a mesma pessoa e um contexto familiar fecha o argumento."
+        ]
+      ],
+      "detailStart": 178,
+      "detailEnd": 186,
+      "detail": [
+        [
+          "02:58,00–02:58,50",
+          "Expressão passa de sorriso para preocupação; o celular permanece na mão."
+        ],
+        [
+          "02:59–03:01",
+          "O corpo reduz o gesto, a cabeça inclina e as sobrancelhas mudam."
+        ],
+        [
+          "~03:01,25 e ~03:02,50",
+          "Os olhos aparecem fechados em amostras da sequência, com os óculos/rosto estáveis."
+        ],
+        [
+          "03:02–03:05,75",
+          "O plano sustenta ator e mensagem; o conteúdo continua disponível para leitura."
+        ]
+      ],
+      "takeaway": "O rosto conta uma interpretação, enquanto a mensagem continua visível. Expressão, olhar e postura podem carregar mais intenção que um movimento de câmera.",
+      "caution": "Não confundir identificação por idade com o repertório real do público. O contorno de adesivo, a paleta muito variável e as estrelas decorativas precisam de ajuste para a identidade do Sistema Zero.",
+      "adaptations": {
+        "crianca": "Situações pequenas com uma emoção/decisão visível e leitura oral do que importa.",
+        "adolescente": "Boa referência para contexto social e expressão contida; amadurecer tipografia e composição.",
+        "adulto": "Aproveitar casos de comunicação e mediação, com figuras adultas e menos ornamento."
+      },
+      "source": {
+        "id": "V02",
+        "name": "bandicam 2026-12-21 18-00-34-751.mp4",
+        "bytes": 178225176,
+        "sha256": "f694a4d07f9f5f76e000396abe5cc739281b5a4d0d5ae31f77c8b092a3c1fa5e",
+        "durationSeconds": 291.0506458333333,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "hasAudioTrack": true,
+        "audioAudited": false,
+        "initialOverviewFrames": 12
+      },
+      "sampling": {
+        "id": "V02",
+        "overviewFrames": 49,
+        "detailFrames": 32,
+        "detailStart": 178,
+        "detailEnd": 186,
+        "clip": "evidencias/v02-trecho.mp4",
+        "poster": "evidencias/v02-quadro.jpg"
+      },
+      "poster": "evidencias/v02-quadro.jpg",
+      "clip": "evidencias/v02-trecho.mp4"
+    },
+    {
+      "id": "V03",
+      "title": "Animais de estimação",
+      "audience": "Referência infantil de nomeação e reconhecimento.",
+      "use": "Objeto dominante, rótulo estável e contorno que seleciona uma parte.",
+      "grammar": "Apresentação do conjunto → um animal por ambiente → detalhe de uma característica → revisão do conjunto. A câmera permanece estável em boa parte das apresentações; a animação ocorre dentro do quadro.",
+      "layers": [
+        "Ambiente simples e recorrente",
+        "Animal em poses alternativas",
+        "Olhos, cauda, patas e corpo",
+        "Contorno de destaque por parte",
+        "Rótulo inferior",
+        "Apresentadora e cartela de encerramento"
+      ],
+      "milestones": [
+        [
+          12,
+          "Plano de conjunto",
+          "Menina com animais no ambiente de apresentação.",
+          "Abrir o repertório visual sem exigir leitura."
+        ],
+        [
+          18,
+          "Plano do objeto",
+          "Cachorro com nome junto ao chão da composição.",
+          "Fixar o rótulo perto do referente."
+        ],
+        [
+          30,
+          "Detalhe sinalizado",
+          "Contorno seleciona patas do cachorro.",
+          "Contorno vetorial duplicado ou caminho de realce, sem mudar o resto do desenho."
+        ],
+        [
+          50,
+          "Objeto em repouso",
+          "Gato no tapete; o ambiente mantém suas referências.",
+          "A estabilidade facilita perceber a mudança seguinte."
+        ],
+        [
+          54,
+          "Objeto em ação",
+          "Gato se alonga; contorno azul aparece em patas e cauda.",
+          "Pose ou morph local + contorno separado."
+        ],
+        [
+          72,
+          "Parte destacada",
+          "Casco da tartaruga recebe contorno.",
+          "Mesmo recurso de seleção reaproveitado com outro desenho."
+        ],
+        [
+          96,
+          "Movimento recorrente",
+          "Hamster/roda exemplificam ação no ambiente.",
+          "Mover o que representa a ação e manter o restante em repouso."
+        ],
+        [
+          138,
+          "Animal no ambiente aquático",
+          "Peixe ocupa o aquário; depois o enquadramento fica mais amplo.",
+          "Plano aberto/de detalhe pode variar por corte ou escala da cena."
+        ],
+        [
+          192,
+          "Retomada da personagem",
+          "Apresentadora reaparece e os animais voltam ao conjunto.",
+          "Revisão visual breve antes de passar a vez."
+        ]
+      ],
+      "detailStart": 50,
+      "detailEnd": 58,
+      "detail": [
+        [
+          "00:50–00:51",
+          "Gato sentado; câmera e cenário estáveis."
+        ],
+        [
+          "~00:51,25",
+          "Silhueta muda para alongamento; não é um deslocamento da câmera."
+        ],
+        [
+          "00:53,75–00:56,25",
+          "Contorno azul percorre/seleciona partes do animal, primeiro patas e depois cauda."
+        ],
+        [
+          "~00:56,50",
+          "Retorno à pose sentada; o rótulo continua no mesmo lugar."
+        ]
+      ],
+      "takeaway": "A atenção pode ser conduzida por uma única linha de contorno, sem zoom, efeitos de luz ou apresentador gesticulando ao lado.",
+      "caution": "Nomear e reconhecer não basta para todas as aulas de 5–10 anos. No Construtor, a mesma linguagem precisa sustentar comparação, relação e escolha. A versão final não deve copiar a decoração dos rótulos de terceiros.",
+      "adaptations": {
+        "crianca": "Referência central para 5–8: foco grande e sinalização junto do objeto.",
+        "adolescente": "Reaproveitar o contorno para destacar um detalhe de projeto, com desenho e tipografia juvenis.",
+        "adulto": "Usar a técnica para selecionar parte de diagrama ou ferramenta, com marcação sóbria."
+      },
+      "source": {
+        "id": "V03",
+        "name": "bandicam 2026-12-21 18-07-47-938.mp4",
+        "bytes": 73011055,
+        "sha256": "3b3f067bcdd6d4668ee9738e14640436a3ac9b6617fc228326a038d56d496c88",
+        "durationSeconds": 224.213,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "hasAudioTrack": true,
+        "audioAudited": false,
+        "initialOverviewFrames": 12
+      },
+      "sampling": {
+        "id": "V03",
+        "overviewFrames": 38,
+        "detailFrames": 32,
+        "detailStart": 50,
+        "detailEnd": 58,
+        "clip": "evidencias/v03-trecho.mp4",
+        "poster": "evidencias/v03-quadro.jpg"
+      },
+      "poster": "evidencias/v03-quadro.jpg",
+      "clip": "evidencias/v03-trecho.mp4"
+    },
+    {
+      "id": "V04",
+      "title": "Equações · transformação e verificação",
+      "audience": "Referência de matemática com apresentação infantojuvenil; há mudança marcante de desenho no material.",
+      "use": "Separação de termos, substituição e histórico visual de resolução.",
+      "grammar": "Abertura no laboratório → professor ao lado do quadro → quadro em tela cheia → manipulação de termos → verificação → outra fase visual de multiplicação/divisão. A pessoa sai do centro quando o cálculo pede espaço.",
+      "layers": [
+        "Laboratório e moldura de quadro",
+        "Apresentador com vistas e gestos",
+        "Termos e sinais como objetos separados",
+        "Caixa de seleção",
+        "Posições de antes/depois",
+        "Histórico de resolução e resultado"
+      ],
+      "milestones": [
+        [
+          24,
+          "Plano médio do apresentador",
+          "Astronauta abre os braços diante do laboratório.",
+          "Estabelecer a intenção antes de ocupar o quadro com notação."
+        ],
+        [
+          42,
+          "Quadro em tela cheia",
+          "Equação domina o plano.",
+          "Aproximar o conteúdo e remover o ator quando houver leitura detalhada."
+        ],
+        [
+          78,
+          "Detalhe com rótulo",
+          "A incógnita é colorida e nomeada com seta.",
+          "Termo e rótulo devem manter correspondência."
+        ],
+        [
+          120,
+          "Mudança de cenário/vista",
+          "Apresentador com óculos e quadro de outra cor.",
+          "Registrar continuidade; a variação não deve mudar a identidade sem motivo."
+        ],
+        [
+          158,
+          "Detalhe da equação",
+          "O +3 está em caixa rosa; o fundo não acompanha sua escala.",
+          "Destaque pertence ao termo, não à câmera inteira."
+        ],
+        [
+          163,
+          "Quadro estável; termo deslocado",
+          "A caixa chega ao lado direito e aparece como −3.",
+          "A reconstrução deve explicar a operação que conserva a igualdade, em vez de depender de uma passagem mágica."
+        ],
+        [
+          198,
+          "Retomada com resultado",
+          "x=6 e personagem voltam ao mesmo quadro.",
+          "Retomar o ator depois da transformação."
+        ],
+        [
+          294,
+          "Transição de universo visual",
+          "Nave e, logo depois, outro acabamento do personagem/laboratório.",
+          "Não tomar a troca de desenho como requisito do formato; nosso elenco precisa permanecer consistente."
+        ],
+        [
+          372,
+          "Detalhe de divisão",
+          "x=15/3 recebe tela própria.",
+          "Separar fórmula, valores e resultado para leitura."
+        ],
+        [
+          384,
+          "Histórico empilhado",
+          "Passos anteriores ficam acima do resultado atual.",
+          "Manter estados anteriores quando a comparação precisa deles."
+        ],
+        [
+          510,
+          "Resultado final de novo caso",
+          "x=18 fecha a sequência visível; depois há encerramento.",
+          "Fechar o raciocínio e conduzir à prática, sem manter a vinheta promocional."
+        ]
+      ],
+      "detailStart": 158,
+      "detailEnd": 166,
+      "detail": [
+        [
+          "02:38–02:40,50",
+          "Caixa rosa e termo variam de escala; quadro mantém posição."
+        ],
+        [
+          "~02:40,75",
+          "O termo se eleva e deixa espaço entre x e =9."
+        ],
+        [
+          "02:42,25–02:42,75",
+          "O bloco se desloca para a direita e o sinal muda na sequência."
+        ],
+        [
+          "02:43–02:45,75",
+          "A caixa fica suspensa à direita antes do novo arranjo da conta."
+        ]
+      ],
+      "takeaway": "Objetos tipográficos separados permitem mover, destacar e comparar um raciocínio com excelente legibilidade.",
+      "caution": "A animação de um termo atravessando o sinal de igualdade pode consolidar uma regra mecânica se o motivo não for ensinado. Para nosso material, representar a mesma operação nos dois membros e conservar a igualdade.",
+      "adaptations": {
+        "crianca": "Começar com objetos/coleções adequados ao repertório; não impor álgebra por causa do estilo colorido.",
+        "adolescente": "Boa base para transformação justificada e comparação de etapas.",
+        "adulto": "Usar o mesmo rigor com notação mais sóbria e fundamentos disponíveis para consulta."
+      },
+      "source": {
+        "id": "V04",
+        "name": "bandicam 2026-12-21 18-16-27-110.mp4",
+        "bytes": 131608183,
+        "sha256": "cde99960ff5622bed7308262e665c09af207db82a757bf3d8f1cf5ac85edf63a",
+        "durationSeconds": 554.9439791666666,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "hasAudioTrack": true,
+        "audioAudited": false,
+        "initialOverviewFrames": 12
+      },
+      "sampling": {
+        "id": "V04",
+        "overviewFrames": 93,
+        "detailFrames": 32,
+        "detailStart": 158,
+        "detailEnd": 166,
+        "clip": "evidencias/v04-trecho.mp4",
+        "poster": "evidencias/v04-quadro.jpg"
+      },
+      "poster": "evidencias/v04-quadro.jpg",
+      "clip": "evidencias/v04-trecho.mp4"
+    },
+    {
+      "id": "V05",
+      "title": "E-mail · partes e organização",
+      "audience": "Referência infantil de explicação de interface; a técnica é transferível.",
+      "use": "Mostrar o todo, aproximar uma parte e retornar ao contexto.",
+      "grammar": "Cena com apresentadora e computador → explicação da relação → interface em tela cheia → lista de partes → detalhe de cada campo → retomada. Há versões do plano geral e do plano médio da mesma situação.",
+      "layers": [
+        "Ambiente da apresentadora",
+        "Personagem, gato e mascote",
+        "Interface desenhada em grupos",
+        "Cursor vetorial grande",
+        "Cabeçalho de tópico e lista",
+        "Exemplos de texto, balões e ícones"
+      ],
+      "milestones": [
+        [
+          12,
+          "Plano de situação",
+          "Apresentadora no computador, com objetos do ambiente.",
+          "Situar uso antes de detalhar campos."
+        ],
+        [
+          30,
+          "Plano médio",
+          "Rosto e gato ocupam o enquadramento.",
+          "A aproximação serve à intenção da fala; não mostra uma nova tarefa."
+        ],
+        [
+          66,
+          "Interface em tela cheia",
+          "Lista de mensagens.",
+          "O conteúdo assume o foco."
+        ],
+        [
+          96,
+          "Apresentadora + lista",
+          "Partes do e-mail aparecem em uma coluna.",
+          "Registrar a estrutura e sinalizar a parte atual."
+        ],
+        [
+          118,
+          "Detalhe de campo",
+          "Endereço ampliado e cursor próximo.",
+          "Aproximação precisa conservar contexto suficiente para identificar o campo."
+        ],
+        [
+          121,
+          "Detalhe com exemplo",
+          "Parte do endereço é colorida; ícone/pessoa aparece em balão.",
+          "Combinar destaque textual e exemplo sem esconder o endereço."
+        ],
+        [
+          150,
+          "Tela dividida",
+          "Campo de assunto e pessoa no computador dividem o quadro.",
+          "Separar área da interface e comentário."
+        ],
+        [
+          192,
+          "Detalhe do corpo",
+          "Texto da mensagem recebe exemplos e variações.",
+          "Não pedir que se leia tudo enquanto três elementos competem pelo foco."
+        ],
+        [
+          222,
+          "Detalhe de anexo",
+          "Cursor destaca o ícone e aparece uma janela de arquivos.",
+          "Para o Sistema Zero, a operação deve ser captura da ferramenta real e obedecer ao Na tela."
+        ],
+        [
+          282,
+          "Retorno à lista",
+          "Linha da caixa de entrada recebe contorno.",
+          "Devolver localização após um detalhe."
+        ],
+        [
+          300,
+          "Retomada do ambiente",
+          "Personagem, mascote e computador reaparecem.",
+          "A retomada encerra a unidade."
+        ],
+        [
+          342,
+          "Material posterior",
+          "Surge outro tema, com personagem e alimentos, após encerramento/player.",
+          "É material de sequência/autoplay da gravação; não é desenvolvimento da explicação de e-mail."
+        ]
+      ],
+      "detailStart": 118,
+      "detailEnd": 126,
+      "detail": [
+        [
+          "01:58–02:00",
+          "Cursor indica endereço em plano de detalhe."
+        ],
+        [
+          "~02:00,50",
+          "Uma parte do texto assume a cor de destaque."
+        ],
+        [
+          "~02:00,75–02:01,25",
+          "A composição abre espaço e o exemplo em balão cresce até seu tamanho de repouso."
+        ],
+        [
+          "02:01,50–02:05,75",
+          "A cena sustenta o exemplo com texto e cursor legíveis, sem novo deslocamento de câmera relevante."
+        ]
+      ],
+      "takeaway": "A sequência todo → parte → contexto é mais útil para nossa aula do que uma sucessão de zooms sem referência.",
+      "caution": "A interface ilustrada ensina uma estrutura genérica, e não o caminho na plataforma. Não copiar controles desenhados para fingir uma demonstração real. Excluir o início do próximo conteúdo ao analisar duração útil.",
+      "adaptations": {
+        "crianca": "Campos grandes e comando falado; uma ação de interface por vez.",
+        "adolescente": "Relacionar organização da mensagem ao público e propósito de um projeto.",
+        "adulto": "Excelente mecanismo para tutoriais e apoio aos pais, com interface real e composição discreta."
+      },
+      "source": {
+        "id": "V05",
+        "name": "bandicam 2026-12-21 18-30-02-771.mp4",
+        "bytes": 77997958,
+        "sha256": "2872672e85282ce1ade0dfc437f2145d00c6ee4734b0b950e50a47ec7864fad0",
+        "durationSeconds": 346.09996666666666,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "hasAudioTrack": true,
+        "audioAudited": false,
+        "initialOverviewFrames": 12
+      },
+      "sampling": {
+        "id": "V05",
+        "overviewFrames": 58,
+        "detailFrames": 32,
+        "detailStart": 118,
+        "detailEnd": 126,
+        "clip": "evidencias/v05-trecho.mp4",
+        "poster": "evidencias/v05-quadro.jpg"
+      },
+      "poster": "evidencias/v05-quadro.jpg",
+      "clip": "evidencias/v05-trecho.mp4"
+    },
+    {
+      "id": "V06",
+      "title": "Propriedades da adição",
+      "audience": "Referência matemática infantojuvenil.",
+      "use": "Relacionar coleções, posição dos grupos e expressão numérica.",
+      "grammar": "Plano geral espacial → diálogo com mascote → título → coleções em cápsulas → troca de ordem → registro numérico → agrupamento de planetas → comparação. Fundo e moldura recorrentes mantêm uma unidade visual.",
+      "layers": [
+        "Fundo espacial",
+        "Moldura/quadro",
+        "Apresentador e mascote",
+        "Cápsulas com instâncias de personagens",
+        "Planetas/coleções",
+        "Contagem, parênteses e resultado"
+      ],
+      "milestones": [
+        [
+          12,
+          "Plano geral",
+          "Personagem pequeno na estação espacial.",
+          "Apresentar o ambiente sem usá-lo durante toda a resolução."
+        ],
+        [
+          30,
+          "Plano de dupla",
+          "Mascote e apresentador reagem um ao outro.",
+          "Alternar emissor/receptor: quem escuta não precisa manter boca em movimento."
+        ],
+        [
+          78,
+          "Quadro de coleções",
+          "Três figuras amarelas e duas roxas ocupam cápsulas.",
+          "Manter associação entre cor e grupo, com quantidade contável."
+        ],
+        [
+          96,
+          "Mudança de ordem",
+          "Cápsulas e figuras saem; depois reaparecem em outra ordem.",
+          "A ordem muda, mas os grupos precisam conservar identidade e quantidade."
+        ],
+        [
+          120,
+          "Expressão em foco",
+          "3+2=5 passa para 2+3=5.",
+          "Conectar rearranjo visual ao registro."
+        ],
+        [
+          180,
+          "Outro modelo concreto",
+          "Planetas são apresentados em grupos.",
+          "Um modelo novo precisa explicar o que cada objeto e número representa."
+        ],
+        [
+          204,
+          "Etapa de cálculo",
+          "Parênteses e resultado parcial aparecem.",
+          "Preservar relação entre agrupamento e operação."
+        ],
+        [
+          240,
+          "Comparação simultânea",
+          "Duas expressões com agrupamentos diferentes ficam na mesma tela.",
+          "Excelente formato para comparar sem depender da memória do plano anterior."
+        ],
+        [
+          288,
+          "Retorno do apresentador",
+          "Personagem reaparece diante do exemplo.",
+          "Evitar sobrepor o ator à expressão ainda em leitura."
+        ],
+        [
+          342,
+          "Abertura posterior",
+          "Após encerramento e player, aparece outra sequência espacial.",
+          "O arquivo contém início do próximo material; não usar esse tempo como duração da aula de adição."
+        ]
+      ],
+      "detailStart": 96,
+      "detailEnd": 104,
+      "detail": [
+        [
+          "01:36–01:37,75",
+          "As cápsulas e os grupos se deslocam para fora do quadro; fundo e moldura permanecem."
+        ],
+        [
+          "01:38–01:39",
+          "O grupo roxo reaparece à esquerda e assenta; o registro mostra 2."
+        ],
+        [
+          "~01:41,25–01:42",
+          "O grupo amarelo entra à direita, com a quantidade preservada."
+        ],
+        [
+          "01:42,50–01:43",
+          "O registro completa 2+3 enquanto as cápsulas ficam em repouso."
+        ]
+      ],
+      "takeaway": "O movimento pode representar uma transformação matemática, desde que preserve os objetos e torne a invariância do total observável.",
+      "caution": "A saída de todos os grupos tira temporariamente a referência da tela. Na nossa versão, testar uma troca por trajetos que conserve uma comparação, ou manter uma miniatura do estado anterior. Não exigir essa operação de uma faixa que ainda precisa vivenciar as quantidades.",
+      "adaptations": {
+        "crianca": "Coleções grandes e contáveis antes da notação; observar e comparar.",
+        "adolescente": "Usar transformações e registro simultâneo para justificar uma propriedade.",
+        "adulto": "Manter o modelo visual acessível e reduzir o cenário quando ele não ajuda a decisão."
+      },
+      "source": {
+        "id": "V06",
+        "name": "bandicam 2026-12-21 18-36-06-676.mp4",
+        "bytes": 137876899,
+        "sha256": "c568703c2660438ad7c563d03ead92649b80e28d0c0d3ff9da3e96e904d8591c",
+        "durationSeconds": 378.66664583333335,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "hasAudioTrack": true,
+        "audioAudited": false,
+        "initialOverviewFrames": 12
+      },
+      "sampling": {
+        "id": "V06",
+        "overviewFrames": 63,
+        "detailFrames": 32,
+        "detailStart": 96,
+        "detailEnd": 104,
+        "clip": "evidencias/v06-trecho.mp4",
+        "poster": "evidencias/v06-quadro.jpg"
+      },
+      "poster": "evidencias/v06-quadro.jpg",
+      "clip": "evidencias/v06-trecho.mp4"
+    },
+    {
+      "id": "V07",
+      "title": "Uso responsável de inteligência artificial",
+      "audience": "Produção para crianças com gramática aproveitável em faixas juvenis.",
+      "use": "Ator + diagrama + imagem real + exemplo em uma interface.",
+      "grammar": "Situação no quarto → conversa com mascote → termo/definição visual → ícones → exemplo de ferramenta → comparação → síntese. Cabeçalhos curtos identificam tópicos e cenários retornam.",
+      "layers": [
+        "Quarto e fundos gráficos",
+        "Personagem em planos médio e próximo",
+        "Mascote/robô com estados de expressão",
+        "Ícones em cartões",
+        "Janela de exemplo e imagem ilustrativa",
+        "Insertos reais e marcadores de comparação"
+      ],
+      "milestones": [
+        [
+          12,
+          "Sobre o ombro",
+          "Pessoa usa notebook; vemos parte da tela.",
+          "A vista exige desenho próprio; uma escala do frontal não resolve."
+        ],
+        [
+          30,
+          "Plano médio com mascote",
+          "Braço se abre para o lado da explicação.",
+          "Intenção do gesto deve apontar a área realmente usada."
+        ],
+        [
+          60,
+          "Inserto ilustrativo",
+          "Imagem de circuito ocupa a composição.",
+          "Uma mídia externa entra por função, sem mudar a identidade do restante."
+        ],
+        [
+          90,
+          "Diagrama por categorias",
+          "Ícones de linguagem/música aparecem em conjunto.",
+          "Construir o conjunto progressivamente e manter os rótulos necessários."
+        ],
+        [
+          138,
+          "Plano próximo",
+          "Rosto e tronco ocupam grande parte do quadro, com boca em estados distintos.",
+          "Dar contexto à presença: um plano próximo não precisa ficar ativo durante leitura longa."
+        ],
+        [
+          150,
+          "Interface ilustrada",
+          "Texto de solicitação aparece e uma imagem é apresentada.",
+          "Separar exemplo ilustrativo de demonstração real de uma ferramenta."
+        ],
+        [
+          180,
+          "Comparação gráfica",
+          "Pessoa, imagem e marcadores visualizam uma avaliação.",
+          "O diagrama precisa expressar um critério, não apenas um símbolo de certo/errado."
+        ],
+        [
+          198,
+          "Metáfora visual",
+          "Balança relaciona elementos da explicação.",
+          "A metáfora não substitui a definição do que se compara."
+        ],
+        [
+          240,
+          "Inserto real com tela",
+          "Notebook mostra o personagem da animação.",
+          "Boa técnica de continuidade entre mídia real e personagem; manter o conteúdo legível."
+        ],
+        [
+          264,
+          "Síntese com ícones",
+          "Pessoa, coração/cérebro e outras marcas aparecem.",
+          "Limitar elementos concorrentes e conduzir a aplicação."
+        ]
+      ],
+      "detailStart": 138,
+      "detailEnd": 146,
+      "detail": [
+        [
+          "02:18–02:20",
+          "Enquadramento próximo mantém fundo e corpo quase fixos."
+        ],
+        [
+          "02:20–02:24",
+          "Boca alterna abertura, sorriso e forma arredondada; o resto do rosto sustenta a expressão."
+        ],
+        [
+          "02:24–02:25,75",
+          "Há pequenos ajustes de cabeça e alternância de boca, sem viagem de câmera."
+        ]
+      ],
+      "takeaway": "Movimento facial seletivo e continuidade gráfica podem sustentar uma explicação longa sem animar o cenário inteiro.",
+      "caution": "Um exemplo gerado ou ilustrativo pode mostrar algo que não é verdade. Em nossos conceitos, valores, quantidades, relações e interfaces devem ser verificados e construídos de forma determinística.",
+      "adaptations": {
+        "crianca": "Um caso próximo e uma pergunta para observar; poucos ícones simultâneos.",
+        "adolescente": "Boa base para hipótese, comparação e verificação de uma sugestão.",
+        "adulto": "Mostrar propósito, critério e aplicação; usar o personagem e o mascote com menor presença."
+      },
+      "source": {
+        "id": "V07",
+        "name": "bandicam 2026-12-21 18-42-39-934.mp4",
+        "bytes": 109700718,
+        "sha256": "fe07664ac5d258431f9e0ece6a609a97bd6af767276fdb64afd97e88a5104bb3",
+        "durationSeconds": 304.79996666666665,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "hasAudioTrack": true,
+        "audioAudited": false,
+        "initialOverviewFrames": 12
+      },
+      "sampling": {
+        "id": "V07",
+        "overviewFrames": 51,
+        "detailFrames": 32,
+        "detailStart": 138,
+        "detailEnd": 146,
+        "clip": "evidencias/v07-trecho.mp4",
+        "poster": "evidencias/v07-quadro.jpg"
+      },
+      "poster": "evidencias/v07-quadro.jpg",
+      "clip": "evidencias/v07-trecho.mp4"
+    },
+    {
+      "id": "V08",
+      "title": "Programação · loop FOR",
+      "audience": "Referência infantil de programação, com demonstração de jogo.",
+      "use": "Conduzir o olhar entre origem, destino e execução de uma regra.",
+      "grammar": "Apresentação no quarto → cartão do conceito → jogo em tela → seleção/encaixe → execução → retorno da apresentadora. O quadro da ferramenta é preservado durante a operação, com aproximações em momentos de observação.",
+      "layers": [
+        "Ambiente da apresentadora",
+        "Pessoa e cartão de referência",
+        "Jogo com aparência 3D",
+        "Área de comandos e repetição",
+        "Peça duplicada em movimento",
+        "Máscara de foco, setas e execução destacada"
+      ],
+      "milestones": [
+        [
+          12,
+          "Plano de contexto",
+          "Pessoa apresenta o assunto no quarto.",
+          "Vínculo e tarefa antes de ocupar o quadro com controles."
+        ],
+        [
+          36,
+          "Detalhe de cartão",
+          "Cartões de regras e mão indicadora.",
+          "Separar modelo conceitual da interface do editor."
+        ],
+        [
+          66,
+          "Jogo + comandos",
+          "Tabuleiro e área de montagem aparecem juntos.",
+          "Guardar referência de origem/destino."
+        ],
+        [
+          90,
+          "Execução",
+          "Caminho e passo ativo ficam sinalizados.",
+          "O destaque acompanha o acontecimento do jogo."
+        ],
+        [
+          108,
+          "Aproximação do tabuleiro",
+          "O quadro privilegia o trajeto em torno do alvo.",
+          "Recurso útil para observar o efeito, fora do gesto de encaixe."
+        ],
+        [
+          145,
+          "Plano estável de operação",
+          "Peça e destino recebem foco em momentos diferentes.",
+          "Ensinar onde a peça vai antes de começar a carregá-la."
+        ],
+        [
+          150,
+          "Abertura de repetição",
+          "Painel mostra espaços e quantidades de repetição.",
+          "Demonstrar campos/valores quando são parte da montagem."
+        ],
+        [
+          222,
+          "Comentário sobre a ferramenta",
+          "Apresentadora volta sobre o jogo.",
+          "Retirar da área de procedimento se encobrir estado ou controles."
+        ],
+        [
+          264,
+          "Execução do conjunto",
+          "Comandos e trajetória permanecem visíveis.",
+          "Conferir causa e efeito, não só o encaixe."
+        ],
+        [
+          288,
+          "Retorno ao ambiente",
+          "A demonstração termina e a pessoa retoma a conversa.",
+          "O fechamento deve entregar a vez ao aluno."
+        ]
+      ],
+      "detailStart": 145,
+      "detailEnd": 153,
+      "detail": [
+        [
+          "02:25,75–02:26,50",
+          "Peça rosa recebe destaque; uma camada amarela reduz o contraste do entorno."
+        ],
+        [
+          "~02:27,50–02:28,75",
+          "A área de destino recebe sinalização própria."
+        ],
+        [
+          "~02:29–02:29,75",
+          "Uma cópia da peça percorre o caminho e assenta no primeiro espaço; a origem continua visível."
+        ],
+        [
+          "02:30–02:31",
+          "Painel adicional cresce/entra acima da área de montagem. Câmera fica estável durante esse encaixe."
+        ]
+      ],
+      "takeaway": "O destino visível, o trajeto da cópia e a pausa após assentar tornam o gesto rastreável.",
+      "caution": "O amarelo aplicado a uma área grande pode diminuir a leitura. Preferir foco local com contexto preservado e sem pulsações contínuas. Nosso vídeo conceitual não deve resolver a experiência livre; a montagem real, por outro lado, conserva todos os gestos.",
+      "adaptations": {
+        "crianca": "Referência forte para procedimentos: um gesto por frase, alvo grande e resultado visível.",
+        "adolescente": "Mostrar o propósito da repetição e abrir espaço para uma hipótese antes do teste.",
+        "adulto": "Mesma precisão operacional, com foco sóbrio e controle de pausa/consulta."
+      },
+      "source": {
+        "id": "V08",
+        "name": "bandicam 2026-12-21 18-48-00-206.mp4",
+        "bytes": 112068917,
+        "sha256": "6c44410596b586b2a8c1885a4c8e67c3a3d77e68fc237349720dc816d57db1ad",
+        "durationSeconds": 329.76663333333335,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "hasAudioTrack": true,
+        "audioAudited": false,
+        "initialOverviewFrames": 12
+      },
+      "sampling": {
+        "id": "V08",
+        "overviewFrames": 55,
+        "detailFrames": 32,
+        "detailStart": 145,
+        "detailEnd": 153,
+        "clip": "evidencias/v08-trecho.mp4",
+        "poster": "evidencias/v08-quadro.jpg"
+      },
+      "poster": "evidencias/v08-quadro.jpg",
+      "clip": "evidencias/v08-trecho.mp4"
+    },
+    {
+      "id": "V09",
+      "title": "Programação · loop WHILE",
+      "audience": "Referência infantil de decisão e repetição; o título WHILE aparece na abertura.",
+      "use": "Conectar condição, repetição e saída por um trajeto visual.",
+      "grammar": "Título → situação de recolher objetos vista de cima → fluxograma → fluxo ao lado do caso → jogo com comandos → execução expandida. É uma boa passagem entre representações, apesar de algumas sobreposições grandes da personagem.",
+      "layers": [
+        "Quarto em vista frontal e superior",
+        "Pessoa, mão e objetos recolhidos",
+        "Cartão da regra",
+        "Fluxograma com caminho ativo",
+        "Jogo e comandos",
+        "Apresentadora sobre fundo reduzido em contraste"
+      ],
+      "milestones": [
+        [
+          12,
+          "Plano de contexto",
+          "Título LOOP WHILE acompanha a pessoa.",
+          "Nomear o conceito sem tratar o nome como pré-requisito."
+        ],
+        [
+          48,
+          "Vista superior",
+          "Objetos no quarto e personagem vista de cima.",
+          "Vista superior é desenho próprio, útil para ordem e espaço."
+        ],
+        [
+          72,
+          "Ação na vista superior",
+          "Personagem se desloca entre objetos e recipiente.",
+          "O movimento corresponde à tarefa, não a uma câmera aleatória."
+        ],
+        [
+          114,
+          "Fluxograma em foco",
+          "Condição e caminho de retorno organizam a regra.",
+          "Mostrar o teste da condição em cada retorno, não só uma volta decorativa."
+        ],
+        [
+          148,
+          "Fluxo animado",
+          "Linha azul percorre as etapas; marca verde aparece no teste.",
+          "Animar caminho e estado como camadas separadas."
+        ],
+        [
+          153,
+          "Saída do fluxo",
+          "Marca vermelha e ramo de saída passam a ter foco.",
+          "Mudança de estado deve governar a animação seguinte."
+        ],
+        [
+          162,
+          "Tela dividida",
+          "Fluxograma e quarto aparecem lado a lado.",
+          "Sincronizar o caso com a etapa, mantendo ambos comparáveis."
+        ],
+        [
+          186,
+          "Jogo em tela",
+          "Comandos e condição são apresentados no contexto de execução.",
+          "Distinguir edição da regra e execução."
+        ],
+        [
+          258,
+          "Pessoa sobre a ferramenta",
+          "Figura ocupa uma área grande diante dos comandos.",
+          "Evitar cobrir o elemento que precisa ser consultado."
+        ],
+        [
+          300,
+          "Programa expandido",
+          "A sequência longa permanece visível junto do comando composto.",
+          "Esse paralelo permite comparar instrução compacta e execução."
+        ],
+        [
+          378,
+          "Encerramento do jogo",
+          "Comemoração e retorno ao quarto.",
+          "Separar a conclusão do procedimento e o material do player."
+        ]
+      ],
+      "detailStart": 148,
+      "detailEnd": 156,
+      "detail": [
+        [
+          "02:28–02:30,50",
+          "Realce azul percorre retorno, condição e etapas. A topologia do fluxo permanece fixa."
+        ],
+        [
+          "~02:30,75–02:31,50",
+          "Marca verde no teste e realce de etapas mostram outro ciclo."
+        ],
+        [
+          "~02:32,75",
+          "A marca no teste passa a X vermelho; o caminho de saída assume o foco."
+        ],
+        [
+          "02:33–02:35,75",
+          "A condição e o ramo final ficam estáveis, sem movimento adicional de câmera."
+        ]
+      ],
+      "takeaway": "Uma boa animação explica por onde o controle passa e por que a repetição termina; o brilho deve acompanhar um estado verificável.",
+      "caution": "Não usar o mesmo loop de realce para resultados diferentes. A troca de expressão da personagem não deve encobrir a evidência de execução. Não atribuir a compreensão de WHILE ao simples fato de o aluno acompanhar setas.",
+      "adaptations": {
+        "crianca": "Condição vivenciada com objetos e apoios, antes de um diagrama abstrato.",
+        "adolescente": "Excelente formato para relacionar hipótese, teste e caso de saída.",
+        "adulto": "Usar a regra em um projeto com propósito, preservando consulta ao exemplo e à representação."
+      },
+      "source": {
+        "id": "V09",
+        "name": "bandicam 2026-12-21 18-53-56-224.mp4",
+        "bytes": 184329243,
+        "sha256": "d73167ec48baf4dcaaa247ae214373a26a31ee7482c0ce37561d981d2673bba7",
+        "durationSeconds": 420.96663333333333,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "hasAudioTrack": true,
+        "audioAudited": false,
+        "initialOverviewFrames": 12
+      },
+      "sampling": {
+        "id": "V09",
+        "overviewFrames": 71,
+        "detailFrames": 32,
+        "detailStart": 148,
+        "detailEnd": 156,
+        "clip": "evidencias/v09-trecho.mp4",
+        "poster": "evidencias/v09-quadro.jpg"
+      },
+      "poster": "evidencias/v09-quadro.jpg",
+      "clip": "evidencias/v09-trecho.mp4"
+    },
+    {
+      "id": "V10",
+      "title": "Subtração na reta numérica",
+      "audience": "Referência de matemática infantojuvenil.",
+      "use": "Movimento que representa distância e composição de uma diferença.",
+      "grammar": "Cena espacial → questão com dois valores → reta em tela cheia → saltos progressivos → registro e resposta → outro caso → retomada. O quadro fica estável enquanto o arco se desenha.",
+      "layers": [
+        "Fundo espacial e personagens",
+        "Quadro de problema",
+        "Reta e marcas numéricas",
+        "Arcos e pontos de origem/destino",
+        "Rótulo de cada salto",
+        "Conta e resultado"
+      ],
+      "milestones": [
+        [
+          12,
+          "Plano de contexto",
+          "Nave ocupa uma cena espacial; depois aparece uma reta.",
+          "A ambientação dá entrada, mas deve recuar ao raciocínio."
+        ],
+        [
+          36,
+          "Plano da questão",
+          "45 e 25 aparecem junto do apresentador.",
+          "Situar o significado dos valores, não só exibi-los."
+        ],
+        [
+          60,
+          "Reta em tela cheia",
+          "Origem e destino podem ser localizados.",
+          "Manter escala e marcas legíveis."
+        ],
+        [
+          78,
+          "Primeiro intervalo",
+          "Arco +10 está desenhado e permanece visível.",
+          "Estado anterior consultável."
+        ],
+        [
+          80,
+          "Segundo intervalo em construção",
+          "Novo arco se revela da esquerda para a direita.",
+          "Caminho vetorial com trim/dashoffset; origem e destino permanecem fixos."
+        ],
+        [
+          96,
+          "Registro dos intervalos",
+          "10+10=20 aparece acima dos arcos.",
+          "Relacionar a representação visual ao resultado."
+        ],
+        [
+          138,
+          "Segundo caso",
+          "64−37 prepara outra sequência de saltos.",
+          "Novo caso permite conferir o método."
+        ],
+        [
+          162,
+          "Composição de passos",
+          "Arcos de 10, 10, 3 e 4 permanecem juntos.",
+          "Tamanho do arco e rótulo precisam representar o mesmo intervalo."
+        ],
+        [
+          186,
+          "Resposta no contexto",
+          "Resultado 27 reaparece diante do cenário.",
+          "Confirmar a relação e passar a uma tentativa própria."
+        ],
+        [
+          204,
+          "Retorno ao deslocamento espacial",
+          "Nave e personagem voltam; depois há encerramento.",
+          "Retomar a história sem apagar a aprendizagem."
+        ]
+      ],
+      "detailStart": 77,
+      "detailEnd": 85,
+      "detail": [
+        [
+          "01:17–01:19,75",
+          "Primeiro arco +10 é mantido; a cena sustenta a leitura."
+        ],
+        [
+          "~01:20–01:20,75",
+          "Segundo arco cresce sobre a reta até alcançar o próximo marco."
+        ],
+        [
+          "~01:21",
+          "Ponto de chegada e arco já estão completos."
+        ],
+        [
+          "01:21–01:24,75",
+          "Os dois intervalos permanecem visíveis; a câmera não precisa continuar se aproximando."
+        ]
+      ],
+      "takeaway": "O desenho do caminho explica uma relação espacial exata. Um pequeno movimento semântico vale mais que muita animação decorativa.",
+      "caution": "Se a câmera mover a reta durante o salto, o aluno perde a referência de distância. Valores, escala, pontos e rótulos devem ser conferidos por dados.",
+      "adaptations": {
+        "crianca": "Representar intervalos compatíveis com quantidades conhecidas, com apoio oral e concreto.",
+        "adolescente": "Comparar decomposições e justificar por que chegam ao mesmo total.",
+        "adulto": "Usar a mesma clareza visual em um caso relevante, sem cenário infantil obrigatório."
+      },
+      "source": {
+        "id": "V10",
+        "name": "bandicam 2026-12-21 19-09-35-829.mp4",
+        "bytes": 66101548,
+        "sha256": "d14d18279720218d338f669a34c50e176f98bdb38da9d71629f10177e063715a",
+        "durationSeconds": 245.909,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "hasAudioTrack": true,
+        "audioAudited": false,
+        "initialOverviewFrames": 12
+      },
+      "sampling": {
+        "id": "V10",
+        "overviewFrames": 41,
+        "detailFrames": 32,
+        "detailStart": 77,
+        "detailEnd": 85,
+        "clip": "evidencias/v10-trecho.mp4",
+        "poster": "evidencias/v10-quadro.jpg"
+      },
+      "poster": "evidencias/v10-quadro.jpg",
+      "clip": "evidencias/v10-trecho.mp4"
+    },
+    {
+      "id": "V11",
+      "title": "Programação por blocos · para frente",
+      "audience": "Referência infantil de primeira instrução.",
+      "use": "Uma ação, seu destino e seu efeito; mascote como apresentador.",
+      "grammar": "Mascote em deslocamento na cidade → cartão do jogo → visão do tabuleiro → comando → encaixe e repetição → execução → retorno à cidade. A ação concreta liga a narrativa ao comando.",
+      "layers": [
+        "Cidade em planos",
+        "Mascote, patinete e braços",
+        "Cartão com o personagem/jogo",
+        "Jogo em perspectiva",
+        "Peças e espaços de montagem",
+        "Realce local e retorno do mascote"
+      ],
+      "milestones": [
+        [
+          12,
+          "Plano geral de deslocamento",
+          "Mascote de patinete em cenário urbano.",
+          "Mover corpo/veículo e planos do cenário em trilhas independentes."
+        ],
+        [
+          18,
+          "Plano próximo",
+          "Mascote e cartão se tornam dominantes.",
+          "Corte de aproximação para apresentar algo; em 2D, basta escalar a cena."
+        ],
+        [
+          36,
+          "Visão do jogo",
+          "Tabuleiro e personagem ficam em tela inteira.",
+          "Passagem clara da situação para a ferramenta."
+        ],
+        [
+          48,
+          "Foco de comando",
+          "Área inferior recebe realce.",
+          "Conservar contexto enquanto se seleciona uma parte."
+        ],
+        [
+          60,
+          "Cartela de comandos",
+          "Setas de direção são mostradas junto do mascote.",
+          "Ensinar o significado antes de exigir o gesto."
+        ],
+        [
+          108,
+          "Destino sinalizado",
+          "Espaços de montagem recebem borda/realce.",
+          "O destino aparece antes do transporte da peça."
+        ],
+        [
+          111,
+          "Cópia em movimento",
+          "Seta sai da paleta e percorre um arco até o espaço.",
+          "A paleta mantém sua peça; é uma cópia que viaja."
+        ],
+        [
+          120,
+          "Três passos no plano",
+          "Sequência já montada fica disponível para comparação.",
+          "Relacionar cada peça a uma ação durante a execução."
+        ],
+        [
+          144,
+          "Execução",
+          "Caminho do personagem é sinalizado.",
+          "O resultado precisa permanecer visível."
+        ],
+        [
+          156,
+          "Retomada da cidade",
+          "Mascote volta ao patinete e ao cartão.",
+          "Fechar a unidade e passar a vez."
+        ]
+      ],
+      "detailStart": 108,
+      "detailEnd": 116,
+      "detail": [
+        [
+          "01:48–01:49,25",
+          "Bordas dos espaços chamam atenção para o destino."
+        ],
+        [
+          "~01:51–01:52,75",
+          "Cópia da seta sobe da paleta, percorre um trajeto e assenta no primeiro espaço."
+        ],
+        [
+          "01:53–01:54",
+          "A cópia já inserida fica parada; a paleta conserva o original."
+        ],
+        [
+          "~01:54,25–01:55,75",
+          "Outra cópia percorre o caminho até o espaço seguinte. A câmera continua estável."
+        ]
+      ],
+      "takeaway": "A preparação do destino e a permanência da origem tornam o transporte de uma peça compreensível, mesmo sem uma mão humana filmada.",
+      "caution": "O mascote grande sobre a ferramenta pode atrapalhar a consulta. Para o aluno iniciante, mostrar a cópia voando não substitui ensinar como selecionar e inserir a peça no aparelho que ele usa.",
+      "adaptations": {
+        "crianca": "Boa referência para entrada Faísca/Explorador, mantendo mediação e alternativas ao arrasto.",
+        "adolescente": "Mesma precisão, com contexto e personagens de idade adequada.",
+        "adulto": "Recurso operacional útil quando necessário, com exemplo adulto e ajuda acessível."
+      },
+      "source": {
+        "id": "V11",
+        "name": "bandicam 2026-12-21 19-13-53-349.mp4",
+        "bytes": 78014901,
+        "sha256": "6616dfe0e7e91fa2e91db9b1738b4af515de26e7574f063103fa7ae289155a4b",
+        "durationSeconds": 196.26664583333334,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "hasAudioTrack": true,
+        "audioAudited": false,
+        "initialOverviewFrames": 12
+      },
+      "sampling": {
+        "id": "V11",
+        "overviewFrames": 33,
+        "detailFrames": 32,
+        "detailStart": 108,
+        "detailEnd": 116,
+        "clip": "evidencias/v11-trecho.mp4",
+        "poster": "evidencias/v11-quadro.jpg"
+      },
+      "poster": "evidencias/v11-quadro.jpg",
+      "clip": "evidencias/v11-trecho.mp4"
+    }
+  ]
+}

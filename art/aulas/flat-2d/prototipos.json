@@ -1,0 +1,298 @@
+{
+  "schemaVersion": 2,
+  "direction": "flat-2d-vector-only",
+  "source": "acervo-canonico",
+  "status": "art-review; official-zappy-preserved",
+  "assets": [
+    {
+      "id": "helena",
+      "nome": "Helena",
+      "idade": "docente",
+      "path": "art/aulas/flat-2d/prototipos/helena.svg",
+      "estado": "desenho-flat; figurino-por-idade-e-funcao; importado-no-edisvg",
+      "kind": "family-redraw",
+      "view": "frontal",
+      "raster": false,
+      "reference": "packages/funnel/public/img/desafio-primeiro-jogo/familia-helena-julio-kids.webp",
+      "source": "acervo-canonico",
+      "sha256": "c2f15340c4f06cacca38c46c4385df2238949151087192e8bbbfe20909f43003",
+      "wardrobe": {
+        "style": "wrap",
+        "shirt": "#ae416e",
+        "inner": "#f4ead8",
+        "sleeve": "long",
+        "pants": "#3a3f4f",
+        "shoe": "#a7785c",
+        "label": "Blusa transpassada em tom de amora, pingente dourado, calça grafite e sapatilha caramelo."
+      }
+    },
+    {
+      "id": "julio",
+      "nome": "Júlio",
+      "idade": "docente",
+      "path": "art/aulas/flat-2d/prototipos/julio.svg",
+      "estado": "desenho-flat; figurino-por-idade-e-funcao; importado-no-edisvg",
+      "kind": "family-redraw",
+      "view": "frontal",
+      "raster": false,
+      "reference": "packages/funnel/public/img/desafio-primeiro-jogo/familia-helena-julio-kids.webp",
+      "source": "acervo-canonico",
+      "sha256": "acd43768cfd58081eff95237ba91ce4d28447b8b038c1de500dced2bd35d187f",
+      "wardrobe": {
+        "style": "overshirt",
+        "shirt": "#5c6675",
+        "inner": "#22304d",
+        "sleeve": "rolled",
+        "pants": "#a8946f",
+        "shoe": "#5a3f2e",
+        "label": "Professor: sobrecamisa cinza aberta sobre camiseta azul-marinho, calça cáqui e sapato marrom."
+      }
+    },
+    {
+      "id": "dede-crianca",
+      "nome": "Dedé",
+      "idade": "criança",
+      "path": "art/aulas/flat-2d/prototipos/dede-crianca.svg",
+      "estado": "desenho-flat; figurino-por-idade-e-funcao; importado-no-edisvg",
+      "kind": "family-redraw",
+      "view": "frontal",
+      "raster": false,
+      "reference": "packages/funnel/public/img/desafio-primeiro-jogo/dede-fala.webp",
+      "source": "acervo-canonico",
+      "sha256": "bd84f83e4428ccc1495d83df73217aeca61e8cfafa0d9cd1786c32af0dd9ac7a",
+      "wardrobe": {
+        "style": "tee",
+        "shirt": "#213c61",
+        "inner": "#213c61",
+        "sleeve": "short",
+        "pants": "#2a2d33",
+        "shoe": "#d9473f",
+        "badge": "star",
+        "label": "Camiseta azul-marinho com estrela amarela, calça escura e tênis vermelho."
+      }
+    },
+    {
+      "id": "debinha-crianca",
+      "nome": "Debinha",
+      "idade": "criança",
+      "path": "art/aulas/flat-2d/prototipos/debinha-crianca.svg",
+      "estado": "desenho-flat; figurino-por-idade-e-funcao; importado-no-edisvg",
+      "kind": "family-redraw",
+      "view": "frontal",
+      "raster": false,
+      "reference": "packages/funnel/public/img/desafio-primeiro-jogo/debinha-fala.webp",
+      "source": "acervo-canonico",
+      "sha256": "e86593a60e457204fdaf084b5faa3df7bd89436d71f692055cee9e473eafe4dc",
+      "wardrobe": {
+        "style": "dress",
+        "shirt": "#ea9aa7",
+        "inner": "#fbe3e4",
+        "sleeve": "short",
+        "pants": "#34364b",
+        "shoe": "#ec97a6",
+        "skirt": {
+          "color": "#ea9aa7",
+          "length": 0.6,
+          "width": 88
+        },
+        "label": "Vestido rosa com gola clara, legging azul-marinho e sapatilha rosa."
+      }
+    },
+    {
+      "id": "dede-inventor",
+      "nome": "Dedé · Inventor",
+      "idade": "11–12",
+      "path": "art/aulas/flat-2d/prototipos/dede-inventor.svg",
+      "estado": "desenho-flat; figurino-por-idade-e-funcao; importado-no-edisvg",
+      "kind": "family-redraw",
+      "view": "frontal",
+      "raster": false,
+      "reference": "docs/aulas-interativas/educacao-financeira/ilustracoes/personagens-adolescentes.png",
+      "source": "acervo-canonico",
+      "sha256": "8b19d1a96125ecd4e49ffb6ffe0f4c54b1974bda9f60aae1d59b03ad22770e62",
+      "wardrobe": {
+        "style": "overshirt",
+        "shirt": "#b8413b",
+        "inner": "#213c61",
+        "sleeve": "short",
+        "pants": "#2f4a70",
+        "shoe": "#d9473f",
+        "label": "Camisa vermelha aberta sobre camiseta azul-marinho, jeans e tênis vermelho."
+      }
+    },
+    {
+      "id": "debinha-inventor",
+      "nome": "Debinha · Inventor",
+      "idade": "11–12",
+      "path": "art/aulas/flat-2d/prototipos/debinha-inventor.svg",
+      "estado": "desenho-flat; figurino-por-idade-e-funcao; importado-no-edisvg",
+      "kind": "family-redraw",
+      "view": "frontal",
+      "raster": false,
+      "reference": "docs/aulas-interativas/educacao-financeira/ilustracoes/personagens-adolescentes.png",
+      "source": "acervo-canonico",
+      "sha256": "3cadce6ef794f675c193dcf237ec0bd33d019fa3e2234654da3c02bfed794233",
+      "wardrobe": {
+        "style": "jacket",
+        "shirt": "#8eaccb",
+        "inner": "#ea9aa7",
+        "sleeve": "rolled",
+        "pants": "#34364b",
+        "shoe": "#ec97a6",
+        "skirt": {
+          "color": "#c9677e",
+          "length": 0.62,
+          "width": 80
+        },
+        "label": "Jaqueta jeans clara sobre camiseta rosa, saia rosa-escuro com legging e sapatilha rosa."
+      }
+    },
+    {
+      "id": "dede-arquiteto",
+      "nome": "Dedé · Arquiteto",
+      "idade": "13–14",
+      "path": "art/aulas/flat-2d/prototipos/dede-arquiteto.svg",
+      "estado": "desenho-flat; figurino-por-idade-e-funcao; importado-no-edisvg",
+      "kind": "family-redraw",
+      "view": "frontal",
+      "raster": false,
+      "reference": "docs/aulas-interativas/educacao-financeira/ilustracoes/personagens-adolescentes.png",
+      "source": "acervo-canonico",
+      "sha256": "785c654380724d339bd35f7a57f14cc300b80ba36913e392497424fba0f2b3ca",
+      "wardrobe": {
+        "style": "hoodie",
+        "shirt": "#22385e",
+        "inner": "#d9e2ee",
+        "sleeve": "long",
+        "pants": "#2f4a70",
+        "shoe": "#d9473f",
+        "label": "Moletom azul-marinho com capuz, jeans e tênis vermelho."
+      }
+    },
+    {
+      "id": "debinha-arquiteto",
+      "nome": "Debinha · Arquiteto",
+      "idade": "13–14",
+      "path": "art/aulas/flat-2d/prototipos/debinha-arquiteto.svg",
+      "estado": "desenho-flat; figurino-por-idade-e-funcao; importado-no-edisvg",
+      "kind": "family-redraw",
+      "view": "frontal",
+      "raster": false,
+      "reference": "docs/aulas-interativas/educacao-financeira/ilustracoes/personagens-adolescentes.png",
+      "source": "acervo-canonico",
+      "sha256": "9d8035e3e76a403cf255c6b98b1f512779b2116adb3d0de3beb62e0935fcef93",
+      "wardrobe": {
+        "style": "cardigan",
+        "shirt": "#d98fa0",
+        "inner": "#f8e9df",
+        "sleeve": "long",
+        "pants": "#3e5679",
+        "shoe": "#f1e6d6",
+        "label": "Cardigã rosa sobre blusa creme, jeans e tênis claro."
+      }
+    },
+    {
+      "id": "dede-visionario",
+      "nome": "Dedé · Visionário",
+      "idade": "15–17",
+      "path": "art/aulas/flat-2d/prototipos/dede-visionario.svg",
+      "estado": "desenho-flat; figurino-por-idade-e-funcao; importado-no-edisvg",
+      "kind": "family-redraw",
+      "view": "frontal",
+      "raster": false,
+      "reference": "docs/aulas-interativas/educacao-financeira/ilustracoes/personagens-adolescentes.png",
+      "source": "acervo-canonico",
+      "sha256": "3835127b8dd127594052f6d49e4c70501a8b6e5b657d4da782e224f305ca7766",
+      "wardrobe": {
+        "style": "jacket",
+        "shirt": "#4a5a46",
+        "inner": "#213c61",
+        "sleeve": "long",
+        "pants": "#2b2f38",
+        "shoe": "#d9473f",
+        "label": "Jaqueta verde-oliva sobre camiseta azul-marinho, calça escura e tênis vermelho."
+      }
+    },
+    {
+      "id": "debinha-visionario",
+      "nome": "Debinha · Visionário",
+      "idade": "15–17",
+      "path": "art/aulas/flat-2d/prototipos/debinha-visionario.svg",
+      "estado": "desenho-flat; figurino-por-idade-e-funcao; importado-no-edisvg",
+      "kind": "family-redraw",
+      "view": "frontal",
+      "raster": false,
+      "reference": "docs/aulas-interativas/educacao-financeira/ilustracoes/personagens-adolescentes.png",
+      "source": "acervo-canonico",
+      "sha256": "d9db0ac6c3c07fac7509f2d534a04778e069aa0a7ca655090f6798cf6e02522c",
+      "wardrobe": {
+        "style": "jacket",
+        "shirt": "#c77f92",
+        "inner": "#f6eadf",
+        "sleeve": "long",
+        "pants": "#2e3245",
+        "shoe": "#f3ece2",
+        "label": "Blazer rosa-antigo sobre blusa creme, calça azul-marinho e tênis branco."
+      }
+    },
+    {
+      "id": "andre",
+      "nome": "André",
+      "idade": "adulto",
+      "path": "art/aulas/flat-2d/prototipos/andre.svg",
+      "estado": "desenho-flat; figurino-por-idade-e-funcao; importado-no-edisvg",
+      "kind": "family-redraw",
+      "view": "frontal",
+      "raster": false,
+      "reference": "docs/aulas-interativas/educacao-financeira/ilustracoes/personagens-adultos.png",
+      "source": "acervo-canonico",
+      "sha256": "9b6b70126667de232f205cfb6e6ea6ad7a81601ee44724c8095368b7b45fe78f",
+      "wardrobe": {
+        "style": "shirt",
+        "shirt": "#22355a",
+        "inner": "#e9e4da",
+        "sleeve": "rolled",
+        "pants": "#26282e",
+        "shoe": "#2c3a55",
+        "belt": "#3a2c25",
+        "label": "Camisa azul-marinho de manga dobrada, cinto, calça preta e tênis marinho."
+      }
+    },
+    {
+      "id": "debora",
+      "nome": "Débora",
+      "idade": "adulto",
+      "path": "art/aulas/flat-2d/prototipos/debora.svg",
+      "estado": "desenho-flat; figurino-por-idade-e-funcao; importado-no-edisvg",
+      "kind": "family-redraw",
+      "view": "frontal",
+      "raster": false,
+      "reference": "docs/aulas-interativas/educacao-financeira/ilustracoes/personagens-adultos.png",
+      "source": "acervo-canonico",
+      "sha256": "811f345d8cd0ec41b10354f7803f342452ad194a67f5c6652b8352f6dcc7d141",
+      "wardrobe": {
+        "style": "shirt",
+        "shirt": "#e28f9d",
+        "inner": "#f6dfd9",
+        "sleeve": "rolled",
+        "pants": "#2e3245",
+        "shoe": "#efe3cf",
+        "belt": "#7a5a4c",
+        "label": "Camisa rosa de manga dobrada, cinto fino, calça azul-marinho e sapatilha creme."
+      }
+    },
+    {
+      "id": "zappy",
+      "nome": "Zappy · arte oficial",
+      "idade": "todas",
+      "path": "art/aulas/flat-2d/prototipos/zappy.svg",
+      "estado": "arte-oficial-reutilizada; exportacao-estatica",
+      "kind": "official-existing",
+      "view": "frontal",
+      "raster": false,
+      "reference": "art/edisvg/derived/zappy-falando.edisvg",
+      "source": "acervo-canonico",
+      "sha256": "911befbdfc2c3ea85671f032d0522f5d55aafcdca921642dd667cdd253cd6c8a"
+    }
+  ]
+}
